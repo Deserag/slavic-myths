@@ -19,6 +19,7 @@ public record ClayGolemPose(float heavy,float light,float leftLeg,float rightLeg
  }
  public static float ease(float t){t=Math.clamp(t,0,1);return t*t*(3-2*t);}
  public ClayGolemPose blend(ClayGolemPose to,float t){
+  if(t<=0)return this;if(t>=1)return to;
   t=ease(t);return new ClayGolemPose(mix(heavy,to.heavy,t),mix(light,to.light,t),mix(leftLeg,to.leftLeg,t),mix(rightLeg,to.rightLeg,t),mix(twist,to.twist,t),mix(lean,to.lean,t),mix(lift,to.lift,t),mix(heavyYaw,to.heavyYaw,t));
  }
  private static float mix(float a,float b,float t){return a+(b-a)*t;}
