@@ -9875,5 +9875,9 @@
   "storm_idol_launch": {"subtitle":"subtitles.slavicmyths.storm_idol_launch","sounds":[{"name":"minecraft:entity.breeze.shoot","type":"event","pitch":0.85,"volume":1}]},
   "storm_idol_impact": {"subtitle":"subtitles.slavicmyths.storm_idol_impact","sounds":[{"name":"minecraft:entity.iron_golem.attack","type":"event","pitch":0.75,"volume":1}]},
   "storm_idol_updraft": {"subtitle":"subtitles.slavicmyths.storm_idol_updraft","sounds":[{"name":"minecraft:entity.wind_charge.wind_burst","type":"event","pitch":0.85,"volume":1}]},
-  "storm_idol_storm": {"subtitle":"subtitles.slavicmyths.storm_idol_storm","sounds":[{"name":"minecraft:entity.breeze.jump","type":"event","pitch":0.55,"volume":1}]}
+  "storm_idol_storm": {"subtitle":"subtitles.slavicmyths.storm_idol_storm","sounds":[{"name":"minecraft:entity.breeze.jump","type":"event","pitch":0.55,"volume":1}]},
+  "basilisk_growl": {"subtitle":"subtitles.slavicmyths.basilisk_growl","sounds":[{"name":"slavicmyths:basilisk/growl","volume":0.85}]},
+  "basilisk_venom": {"subtitle":"subtitles.slavicmyths.basilisk_venom","sounds":[{"name":"slavicmyths:basilisk/venom","volume":0.85}]},
+  "basilisk_scream": {"subtitle":"subtitles.slavicmyths.basilisk_scream","sounds":[{"name":"slavicmyths:basilisk/scream","volume":0.85}]},
+  "basilisk_collapse": {"subtitle":"subtitles.slavicmyths.basilisk_collapse","sounds":[{"name":"slavicmyths:basilisk/collapse","volume":0.85}]}
 }

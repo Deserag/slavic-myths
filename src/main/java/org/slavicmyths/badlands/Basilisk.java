@@ -9,6 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import org.slavicmyths.registry.ModSounds;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -72,6 +74,9 @@ public final class Basilisk extends Monster {
   return next;
  }
  private void change(int action){float[] p=channels(pose(0));p[15]=(p[15]%360+360)%360;if(p[15]>180)p[15]-=360;for(int i=0;i<p.length;i++)entityData.set(FROM.get(i),p[i]);entityData.set(ACTION,action);entityData.set(AGE,0);entityData.set(SERIAL,entityData.get(SERIAL)+1);}
+ @Override protected SoundEvent getAmbientSound(){return ModSounds.BASILISK_GROWL.get();}
+ @Override protected SoundEvent getHurtSound(DamageSource s){return ModSounds.BASILISK_GROWL.get();}
+ @Override protected SoundEvent getDeathSound(){return ModSounds.BASILISK_COLLAPSE.get();}
  @Override public boolean canBeAffected(MobEffectInstance e){return !e.getEffect().equals(MobEffects.POISON)&&super.canBeAffected(e);}
  @Override public boolean removeWhenFarAway(double d){return false;}
  @Override public boolean isPushable(){return false;}
@@ -117,7 +122,7 @@ public final class Basilisk extends Monster {
  private void ring(ServerLevel w,Vec3 pos,double radius){for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.CLOUD,pos.x+Math.cos(a)*radius,pos.y+.15,pos.z+Math.sin(a)*radius,1,0,0,0,0);}}
  private void coneFX(ServerLevel w,Vec3 o,Vec3 d,double length,boolean poison){for(int i=1;i<=5;i++){Vec3 q=o.add(d.scale(length*i/5));w.sendParticles(poison?ParticleTypes.HAPPY_VILLAGER:ParticleTypes.END_ROD,q.x,q.y,q.z,3,.3,.3,.3,.01);}}
  private boolean ready(Attack a,ServerPlayer p){if(!a.allowed(phase())||ready[a.ordinal()]>level().getGameTime())return false;double d=flat(p.position().subtract(position())).length();double max=switch(a){case BEAK,CLAWS->4.5;case TAIL->7;case WINGS->8;case JUMP->15;case SPIT->24;case GAZE->22;case BREATH->14;case SCREAM->18;default->32;};return d<=max&&Math.abs(p.getY()-getY())<8&&hasLineOfSight(p);}
- private void start(Attack a,ServerPlayer p,boolean turn){if(turn)face(p.position());aim=p.position();marks.clear();stop();change(id(a));ready[a.ordinal()]=level().getGameTime()+a.cooldown;playSound(a==Attack.SCREAM||a==Attack.ULTIMATE?SoundEvents.RAVAGER_ROAR:SoundEvents.PHANTOM_AMBIENT,1.5F,.7F);if(a==Attack.SPIKES&&level() instanceof ServerLevel w)for(var target:players(w))if(distanceToSqr(target)<=32*32)marks.add(target.position());}
+ private void start(Attack a,ServerPlayer p,boolean turn){if(turn)face(p.position());aim=p.position();marks.clear();stop();change(id(a));ready[a.ordinal()]=level().getGameTime()+a.cooldown;playSound(switch(a){case SCREAM,ULTIMATE,STATUES,GAZE->ModSounds.BASILISK_SCREAM.get();case SPIT,BREATH->ModSounds.BASILISK_VENOM.get();default->ModSounds.BASILISK_GROWL.get();},1.5F,a==Attack.TAIL?.8F:1F);if(a==Attack.SPIKES&&level() instanceof ServerLevel w)for(var target:players(w))if(distanceToSqr(target)<=32*32)marks.add(target.position());}
  private void finish(){change(IDLE);rest=phase()==2?10:18;marks.clear();}
  private void choose(ServerLevel w,ServerPlayer p){
   if(rest>0){rest--;stop();return;}
@@ -177,7 +182,7 @@ public final class Basilisk extends Monster {
   var list=players(w);ServerPlayer p=getTarget() instanceof ServerPlayer t&&valid(t)?t:null;
   if(p==null||action()==IDLE&&tickCount%100==0){p=list.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(p);}
   if(p!=null)scale(w);tickHazards(w);
-  if(phase()==1&&BasiliskRules.phase(getHealth(),getMaxHealth())==2){change(TRANSITION);entityData.set(PHASE,2);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(SPEED_II);playSound(SoundEvents.RAVAGER_ROAR,2,.6F);}
+  if(phase()==1&&BasiliskRules.phase(getHealth(),getMaxHealth())==2){change(TRANSITION);entityData.set(PHASE,2);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(SPEED_II);playSound(ModSounds.BASILISK_SCREAM.get(),2,.85F);}
   if(action()!=IDLE){entityData.set(AGE,age()+1);if(action()==TRANSITION)advance(w,p);else if(p==null)finish();else advance(w,p);}
   else {entityData.set(AGE,Math.min(1000000000,age()+1));if(p!=null)choose(w,p);else if(position().distanceToSqr(home)>9)getNavigation().moveTo(home.x,home.y,home.z,1);else stop();}
   updateSections();
