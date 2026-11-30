@@ -64,12 +64,37 @@ public final class RegionalTrialDungeonGameTests {
         }
         h.assertTrue(steps>0&&gates>0,"test covered stairs and gates");
         for(boolean region:new boolean[]{false,true}){
-            var piece=new DungeonPiece(plan,BlockPos.ZERO,plan.top()+4,region);
+            var regionalPlan=DungeonPlan.create(plan.seed,4,region);
+            var piece=new DungeonPiece(regionalPlan,BlockPos.ZERO,plan.top()+4,region);
             var tag=new CompoundTag();
             piece.addAdditionalSaveData(null,tag);
             h.assertTrue(tag.getBoolean("BadlandsPalette")==region,"region saved");
+            h.assertTrue(tag.getBoolean("BadlandsRoster")==region,"boss roster saved");
             h.assertTrue(tag.getLong("Seed")==plan.seed&&tag.getInt("Floors")==4&&tag.getInt("PlanVersion")==plan.version,"shared plan saved");
         }
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void regionalBossesOnly(GameTestHelper h){
+        boolean single=false,doubled=false;
+        for(int count=3;count<=5;count++)for(long seed=0;seed<32;seed++){
+            var desert=DungeonPlan.create(seed,count);
+            var badlands=DungeonPlan.create(seed,count,true);
+            h.assertTrue(desert.boxes.equals(badlands.boxes),"same geometry");
+            h.assertTrue(desert.doubled==badlands.doubled,"same double arena chance");
+            for(int i=0;i<count;i++){
+                var d=desert.floors.get(i);var b=badlands.floors.get(i);
+                h.assertTrue(d.rooms().equals(b.rooms())&&d.edges().equals(b.edges()),"same room graph");
+                h.assertTrue(desert.encounters(d).equals(badlands.encounters(b)),"ordinary encounters unchanged");
+                h.assertTrue(DungeonPlan.BADLANDS_BOSSES.containsAll(b.bosses()),"only regional floor bosses");
+                for(String id:b.bosses())h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.fromNamespaceAndPath("slavicmyths",id)),"registered regional boss "+id);
+            }
+            var last=badlands.floors.getLast().bosses();
+            if(badlands.doubled){doubled=true;h.assertTrue(last.equals(java.util.List.of("basilisk","clay_ivanushka")),"paired final");}
+            else{single=true;h.assertTrue(last.equals(java.util.List.of("clay_ivanushka")),"single final");}
+            h.assertTrue(DungeonPlan.create(seed,count,badlands.version,true).floors.equals(badlands.floors),"deterministic reload");
+        }
+        h.assertTrue(single&&doubled,"covered both final variants");
         h.succeed();
     }
 }
