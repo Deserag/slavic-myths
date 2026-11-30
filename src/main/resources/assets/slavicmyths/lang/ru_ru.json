@@ -7186,5 +7186,8 @@
   "block.slavicmyths.agate_ore": "Агатовая руда",
   "block.slavicmyths.mountain_stone_bricks": "Горные каменные кирпичи",
   "block.slavicmyths.cracked_mountain_stone_bricks": "Потрескавшиеся горные кирпичи",
-  "block.slavicmyths.ore_rubble": "Рудный отвал"
+  "block.slavicmyths.ore_rubble": "Рудный отвал",
+  "item.slavicmyths.malachite": "Малахит",
+  "item.slavicmyths.jasper": "Яшма",
+  "item.slavicmyths.agate": "Агат"
 }

@@ -7188,5 +7188,8 @@
   "block.slavicmyths.agate_ore": "Agate Ore",
   "block.slavicmyths.mountain_stone_bricks": "Mountain Stone Bricks",
   "block.slavicmyths.cracked_mountain_stone_bricks": "Cracked Mountain Stone Bricks",
-  "block.slavicmyths.ore_rubble": "Ore Rubble"
+  "block.slavicmyths.ore_rubble": "Ore Rubble",
+  "item.slavicmyths.malachite": "Malachite",
+  "item.slavicmyths.jasper": "Jasper",
+  "item.slavicmyths.agate": "Agate"
 }

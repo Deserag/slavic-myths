@@ -11,6 +11,7 @@ import org.slavicmyths.registry.*;
 public final class MountainMineBlocks {
     public static final Map<String,DeferredHolder<Block,Block>> ALL=new LinkedHashMap<>();
     static {
+        for(String mineral:List.of("malachite","jasper","agate"))ModItems.ITEMS.register(mineral,()->new Item(new Item.Properties()));
         add("layered_mountain_stone",Blocks.STONE,0);
         add("dark_mountain_slate",Blocks.DEEPSLATE,0);
         add("copper_bearing_stone",Blocks.STONE,0);
