@@ -111,7 +111,8 @@ public final class GriffonVulture extends PathfinderMob {
         if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(flock==null)flock=UUID.randomUUID();
         if(home==null)home=blockPosition();
-        if(bossOwner!=null){if(w.getEntity(bossOwner) instanceof GriffonBoss boss&&boss.isAlive()){ownerMissing=0;if(!boss.inCombat()){aggressor=null;angerUntil=0;}}else if(++ownerMissing>100)releaseBoss();}
+        if(isNoAi())return;
+        if(bossOwner!=null){if(w.getEntity(bossOwner) instanceof GriffonBoss boss&&boss.isAlive()){ownerMissing=0;if(!boss.inCombat()){aggressor=null;angerUntil=0;}}else if(w.hasChunkAt(home)&&++ownerMissing>100)releaseBoss();}
         if(pendingFlock>0){
             if(tickCount%20==1&&!formFlock(w)&&++spawnRetries>=5)discard();
             if(pendingFlock>0)return;

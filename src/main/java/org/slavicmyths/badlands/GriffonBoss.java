@@ -37,7 +37,7 @@ public final class GriffonBoss extends PathfinderMob {
     private final long[] ready=new long[12];
     private Vec3 home,aim,actionOrigin;
     private UUID locked,grabbed;
-    private int flockSize,reinforcements=REINFORCEMENTS,rest=30,groundWindow,sequence,landingTicks,flockAttempts;
+    private int flockSize,reinforcements=REINFORCEMENTS,rest=30,groundWindow,sequence,landingTicks;
     private boolean flockCreated,forceLand,callUsed;
     private float leftDamage,rightDamage,escape;
     private long dustUntil;
@@ -190,6 +190,7 @@ public final class GriffonBoss extends PathfinderMob {
     private void start(int a,ServerPlayer p){
         entityData.set(ACTION,a);entityData.set(AGE,0);hit.clear();escape=0;grabbed=null;
         locked=p==null?null:p.getUUID();aim=p==null?position():p.position();actionOrigin=position();landingTicks=0;
+        getNavigation().stop();
         if(a>=DIVE&&a<=CHARGE){ready[a]=level().getGameTime()+cooldown(a,phase());playSound(SoundEvents.PHANTOM_AMBIENT,1.4F,.65F);}
         if(a==FLIGHT||a==DIVE||a==GRAB)air(true);
     }
@@ -210,7 +211,7 @@ public final class GriffonBoss extends PathfinderMob {
     private void land(ServerLevel w,ServerPlayer target){
         if(onGround()){air(false);stop();groundWindow=100;finish();return;}
         if(++landingTicks%15==1||aim==null){Vec3 p=surface(w,target==null?(home==null?position():home):target.position());if(p==null&&home!=null)p=surface(w,home);if(p!=null)aim=p;}
-        if(aim!=null&&flat(aim.subtract(position())).lengthSqr()>2&&landingTicks<100)fly(new Vec3(aim.x,Math.max(aim.y+1,getY()-.3),aim.z),.43);
+        if(phase()==1&&airborne()&&aim!=null&&flat(aim.subtract(position())).lengthSqr()>2&&landingTicks<100)fly(new Vec3(aim.x,Math.max(aim.y+1,getY()-.3),aim.z),.43);
         else{air(false);setDeltaMovement(getDeltaMovement().multiply(.25,1,.25).add(0,-.07,0));}
         if(landingTicks>160){air(false);setDeltaMovement(0,Math.min(getDeltaMovement().y,-.18),0);}
     }
@@ -218,8 +219,9 @@ public final class GriffonBoss extends PathfinderMob {
         super.tick();
         if(!(level() instanceof ServerLevel w)){updateSections(GriffonBossPose.sample(action(),phase(),actionAge(),airborne(),0));return;}
         if(!isAlive()){bar.removeAllPlayers();return;}
+        if(isNoAi())return;
         if(home==null)home=position();
-        if(!flockCreated&&tickCount%20==1&&flockAttempts++<10){
+        if(!flockCreated&&tickCount%100==1){
             if(flockSize==0)flockSize=FLOCK_MIN+random.nextInt(FLOCK_MAX-FLOCK_MIN+1);
             if(spawnFlock(w,flockSize))flockCreated=true;
         }
@@ -228,7 +230,7 @@ public final class GriffonBoss extends PathfinderMob {
             for(var p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=80*80&&!bar.getPlayers().contains(p))bar.addPlayer(p);
         }
         bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
-        ServerPlayer target=select(w);setTarget(target);
+        ServerPlayer target=select(w);if(getTarget()!=target)setTarget(target);
         if(target!=null&&tickCount%40==0)orderFlock(w,target);
         if(groundWindow>0&&onGround())groundWindow--;
         if(dustAt!=null&&w.getGameTime()<dustUntil){
@@ -238,7 +240,7 @@ public final class GriffonBoss extends PathfinderMob {
         if(phase()==1&&getHealth()<=500){
             entityData.set(PHASE,2);forceLand=false;start(TRANSITION,target);air(false);playSound(SoundEvents.PHANTOM_HURT,2,.55F);
         }
-        if(forceLand&&phase()==1&&action()!=LAND){forceLand=false;start(LAND,target);}
+        if(forceLand&&phase()==1){forceLand=false;if(action()!=LAND)start(LAND,target);}
         if(target==null&&action()!=REST&&action()!=LAND&&action()!=TRANSITION){start(LAND,null);}
         if(action()!=REST){entityData.set(AGE,actionAge()+1);advance(w,target);}
         else if(target==null){
@@ -282,18 +284,18 @@ public final class GriffonBoss extends PathfinderMob {
             case DIVE->{
                 if(n<22){fly(actionOrigin.add(0,7,0),.57);if(n==15)ring(w,p.position(),3);}
                 else if(n==22){aim=p.position();ring(w,aim,3);}
-                else if(n<=40){fly(aim.add(0,.3,0),1.2);if(position().distanceToSqr(aim)<5||n==40){area(w,DIVE,position(),4,3,-1,1.2);ring(w,position(),3);entityData.set(AGE,40);stop();air(false);}}
+                else if(n<=40){fly(aim.add(0,.3,0),1.2);if(position().distanceToSqr(aim)<5||n==40){if(position().distanceToSqr(aim)<16){area(w,DIVE,position(),4,3,-1,1.2);ring(w,position(),3);}entityData.set(AGE,40);stop();air(false);}}
                 else if(n>=duration(a))start(LAND,p);
             }
             case WING->{stop();if(n<9)face(p.position());if(n==contact(a)){area(w,a,position(),7,3,-1,1.9);ring(w,position(),6);}if(n>=duration(a))finish();}
             case PECK->{stop();if(n<7)face(p.position());if(n==contact(a))area(w,a,position().add(forward().scale(1.7)),3,2.8,.45,.6);if(n>=duration(a))finish();}
             case GRAB->{
-                if(n<22)fly(p.position().add(0,.9,0),.8);
-                if(n==contact(a)&&distanceToSqr(p)<16&&CombatTargeting.canControl(this,p)&&hitPlayer(p,a,.1))grabbed=p.getUUID();
+                if(n<22)fly(p.position().add(0,2.4,0),.8);
+                if(n==contact(a)&&distanceToSqr(p)<16&&getY()-p.getY()>=1.8&&CombatTargeting.canControl(this,p)&&hitPlayer(p,a,.1)){grabbed=p.getUUID();actionOrigin=position();}
                 if(n>=22&&n<49&&grabbed!=null){
                     ServerPlayer victim=player(w,grabbed);
                     if(!hostile(victim)||escape>=GRAB_ESCAPE){grabbed=null;start(LAND,p);return;}
-                    fly(actionOrigin.add(0,8,0),.42);
+                    fly(actionOrigin.add(0,Math.min(8,w.getMaxBuildHeight()-6-actionOrigin.y),0),.42);
                     Vec3 at=position().add(forward().scale(.6)).add(0,-1.2,0);
                     Vec3 delta=at.subtract(victim.position());
                     if(delta.lengthSqr()>16||!w.noCollision(victim,victim.getBoundingBox().expandTowards(delta))||!hasLineOfSight(victim)){grabbed=null;start(LAND,p);return;}
@@ -311,7 +313,7 @@ public final class GriffonBoss extends PathfinderMob {
         }
     }
     @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)releaseFlock(w);grabbed=null;bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);super.die(s);}
-    @Override protected void tickDeath(){entityData.set(AGE,Math.min(50,actionAge()+1));super.tickDeath();}
+    @Override protected void tickDeath(){entityData.set(AGE,Math.min(duration(DEATH),actionAge()+1));super.tickDeath();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();if(level() instanceof ServerLevel w&&r.shouldDestroy())releaseFlock(w);super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){
         super.addAdditionalSaveData(n);n.putInt("GriffonPhase",phase());n.putInt("FlockSize",flockSize);n.putBoolean("FlockCreated",flockCreated);n.putBoolean("CallUsed",callUsed);n.putInt("Reinforcements",reinforcements);n.putLongArray("Ready",ready);n.putFloat("LeftWing",leftDamage);n.putFloat("RightWing",rightDamage);n.putInt("GroundWindow",groundWindow);

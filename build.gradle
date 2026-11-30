@@ -977,3 +977,17 @@ if (project.hasProperty('polkanCheck')) {
         systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
     } }
 }
+
+// Badlands-specific GameTests (opt-in; excluded from release JAR).
+if (project.hasProperty('badlandsCheck')) {
+    sourceSets { badlandsCheck { java.srcDir 'tools/badlands-tests/gametest'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.badlandsCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.badlandsCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileBadlandsCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.badlandsCheck)
+    neoForge.runs { badlandsTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-badlands-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
