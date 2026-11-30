@@ -7131,5 +7131,11 @@
   "entity.slavicmyths.clay_ivanushka": "Clay Ivanushka",
   "entity.slavicmyths.clay_ivanushka_minion": "Clay Fragment",
   "item.slavicmyths.clay_ivanushka_spawn_egg": "Clay Ivanushka Spawn Egg",
-  "block.slavicmyths.clay_golem_temporary": "Unstable Clay"
+  "block.slavicmyths.clay_golem_temporary": "Unstable Clay",
+  "entity.slavicmyths.basilisk": "Basilisk",
+  "entity.slavicmyths.basilisk_guard": "Petrified Guard",
+  "item.slavicmyths.basilisk_spawn_egg": "Basilisk Spawn Egg",
+  "item.slavicmyths.basilisk_antidote": "Petrification Antidote",
+  "item.slavicmyths.basilisk_mirror_shield": "Mirror Shield",
+  "hud.slavicmyths.basilisk_stone": "Petrification: %s%%"
 }

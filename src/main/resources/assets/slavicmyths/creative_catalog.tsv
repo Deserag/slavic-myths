@@ -1614,3 +1614,6 @@ skarapeya_scale	resources	steppe
 skarapeya_gland	resources	steppe
 skarapeya_fang	resources	steppe
 steppe_needle_projectile	hidden	technical
+basilisk_spawn_egg	mobs	badlands
+basilisk_antidote	magic	badlands
+basilisk_mirror_shield	armor	badlands
