@@ -1,0 +1,16 @@
+import org.slavicmyths.badlands.ClayGolemRules;
+import static org.slavicmyths.badlands.ClayGolemRules.*;
+public class ClayGolemRulesTest {
+ static void check(boolean b){if(!b)throw new AssertionError();}
+ public static void main(String[] args){
+  check(HP==1500&&phase(751)==1&&phase(750)==2);
+  check(armor(ALL)==24&&armor(0)==6&&speed(0)==1.5F);
+  check(duration(SLAM,0)<duration(SLAM,ALL));
+  check(!allowed(SLAM,2,ALL&~(1<<HEAVY),0));
+  check(allowed(REBUILD,1,0,2)&&!allowed(REBUILD,1,0,3)&&!allowed(REBUILD,2,0,0));
+  check(!allowed(BURST,1,ALL,0)&&allowed(BURST,2,ALL,0));
+  check(trapLimit(1)==3&&trapLimit(2)==5&&trapTicks(2)==200&&contact(BURIAL,ALL,2)==30);
+  check(damage(SLAM,2)==48&&damage(BURST,2)==55);
+  System.out.println("ClayGolemRulesTest passed");
+ }
+}
