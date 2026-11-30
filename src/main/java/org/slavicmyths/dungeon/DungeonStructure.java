@@ -26,22 +26,51 @@ public final class DungeonStructure extends Structure {
     public DungeonStructure(StructureSettings settings){this(settings,false);}
     private DungeonStructure(StructureSettings settings,boolean badlands){super(settings);this.badlands=badlands;}
     @Override public StructureType<?> type(){return badlands?BADLANDS_TYPE.get():TYPE.get();}
-    private int height(GenerationContext c,int x,int z){
-        return c.chunkGenerator().getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,c.heightAccessor(),c.randomState());
+    private int height(GenerationContext c,int x,int z,Heightmap.Types type){
+        if(badlands)return StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
+        return c.chunkGenerator().getBaseHeight(x,z,type,c.heightAccessor(),c.randomState());
     }
+    private int height(GenerationContext c,int x,int z){return height(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);}
+    private static final int[][] BADLANDS_OFFSETS={{0,0},{8,0},{0,8},{-8,0},{0,-8},{8,8},{-8,8},{-8,-8},{8,-8},{16,0},{0,16},{-16,0},{0,-16}};
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         long seed=c.random().nextLong();
+        if(!badlands)return candidate(c,x,z,seed);
+        // Keep the native owning chunk and placement salt. Try only a bounded set
+        // of nearby sites on the rough Badlands terrain, with the same seeded plan.
+        try(var samples=StructureCoverageService.sampleTerrain(c)){
+            for(int[] offset:BADLANDS_OFFSETS){
+                var result=candidate(c,x+offset[0],z+offset[1],seed);
+                if(result.isPresent())return result;
+            }
+        }
+        return Optional.empty();
+    }
+    private boolean dryWell(GenerationContext c,int x,int z,int surface){
+        // The 5x5 entrance must sit on dry ground, not over a cliff or in a lake.
+        for(int dx=-2;dx<=2;dx+=2)for(int dz=-2;dz<=2;dz+=2){
+            int ground=height(c,x+dx,z+dz);
+            if(Math.abs(ground-surface)>1||height(c,x+dx,z+dz,Heightmap.Types.WORLD_SURFACE_WG)!=ground)return false;
+        }
+        return true;
+    }
+    private Optional<GenerationStub> candidate(GenerationContext c,int x,int z,long seed){
         for(int count=4;count>=3;count--){
             DungeonPlan p=DungeonPlan.create(seed,count);var entry=p.entrance();
             int wx=x+entry.x(),wz=z+entry.z(),surface=height(c,wx,wz);
             var biome=c.biomeSource().getNoiseBiome(wx>>2,surface>>2,wz>>2,c.randomState().sampler());
             if(badlands?!(biome.is(Biomes.BADLANDS)||biome.is(Biomes.WOODED_BADLANDS)||biome.is(Biomes.ERODED_BADLANDS)):!biome.is(Biomes.DESERT))return Optional.empty();
-            int water=c.chunkGenerator().getBaseHeight(wx,wz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
-            if(water!=surface)return Optional.empty();
+            int water=height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG);
+            if(water!=surface||badlands&&!dryWell(c,wx,wz,surface))return Optional.empty();
             int low=surface;
             for(var b:p.boxes)if(b.floor()==0){
                 for(int dx=b.x0();dx<=b.x1();dx+=8)for(int dz=b.z0();dz<=b.z1();dz+=8)low=Math.min(low,height(c,x+dx,z+dz));
+                // Include the far edges that an eight-block grid may miss.
+                if(badlands){
+                    for(int dx=b.x0();dx<=b.x1();dx+=8)low=Math.min(low,height(c,x+dx,z+b.z1()));
+                    for(int dz=b.z0();dz<=b.z1();dz+=8)low=Math.min(low,height(c,x+b.x1(),z+dz));
+                    low=Math.min(low,height(c,x+b.x1(),z+b.z1()));
+                }
             }
             int y;try{y=p.anchorY(low,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());}catch(IllegalArgumentException invalid){continue;}
             if(y>=low||surface+4>=c.heightAccessor().getMaxBuildHeight())continue;
