@@ -306,6 +306,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> PERSIAN_LEOPARD_SPAWN_EGG=egg("persian_leopard_spawn_egg",ModEntities.PERSIAN_LEOPARD,0xc99543,0x4e3728);
     public static final DeferredHolder<Item, Item> PHEASANT_SPAWN_EGG=egg("pheasant_spawn_egg",ModEntities.PHEASANT,0xa85d32,0x225a50);
     public static final DeferredHolder<Item, Item> GREAT_GRIFFON_VULTURE_SPAWN_EGG=egg("great_griffon_vulture_spawn_egg",ModEntities.GREAT_GRIFFON_VULTURE,0x68442d,0xf3e8d2);
+    public static final DeferredHolder<Item, Item> GOLD_LIZARD_SPAWN_EGG=egg("gold_lizard_spawn_egg",ModEntities.GOLD_LIZARD,0x9b4e31,0xf5b82b);
     public static final DeferredHolder<Item, Item> GRIFFON_VULTURE_SPAWN_EGG=egg("griffon_vulture_spawn_egg",ModEntities.GRIFFON_VULTURE,0x93633d,0xeee2ca);
     public static final DeferredHolder<Item, Item> STEPPE_EAGLE_SPAWN_EGG=egg("steppe_eagle_spawn_egg",ModEntities.STEPPE_EAGLE,0x67452d,0x382b25);
     public static final DeferredHolder<Item, Item> FOREST_WOLF_SPAWN_EGG=egg("forest_wolf_spawn_egg",ModEntities.FOREST_WOLF,0x292b2e,0xb2a98f);
