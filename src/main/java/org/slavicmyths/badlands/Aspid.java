@@ -95,13 +95,14 @@ public final class Aspid extends Monster {
         ServerPlayer p=id==null?null:w.getServer().getPlayerList().getPlayer(id);return valid(p)?p:null;
     }
     @Override public boolean hurt(DamageSource source,float amount){
-        if(!(level() instanceof ServerLevel w)||!isAlive()||amount<=0||!Float.isFinite(amount)||isInvulnerableTo(source))return super.hurt(source,amount);
+        if(!isAlive()||amount<=0||!Float.isFinite(amount)||isInvulnerableTo(source))return false;
+        if(!(level() instanceof ServerLevel w))return super.hurt(source,amount);
         ServerPlayer p=owner(w,source.getEntity());boolean added=p!=null&&participants.size()<MAX_PLAYERS&&participants.add(p.getUUID());
         float before=getHealth();double old=getMaxHealth();
         if(added){getAttribute(Attributes.MAX_HEALTH).setBaseValue(maximum(participants.size()));setHealth((float)Math.min(getMaxHealth(),before+Math.max(0,getMaxHealth()-old)));}
         boolean hit=super.hurt(source,amount*(cooling()>0?1.25F:1F));
         if(!hit&&added){participants.remove(p.getUUID());getAttribute(Attributes.MAX_HEALTH).setBaseValue(maximum(participants.size()));setHealth(Math.min(before,getMaxHealth()));}
-        if(hit&&p!=null&&isAlive())setTarget(p);
+        if(hit&&p!=null&&isAlive()){if(added&&participants.size()==1&&!airborne())groundTicks=0;setTarget(p);}
         return hit;
     }
     private Vec3 fwd(){return Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();}
@@ -166,7 +167,7 @@ public final class Aspid extends Monster {
     private void land(ServerLevel w,ServerPlayer target){
         landAge++;
         if(landing==null||landAge%80==0)landing=findLanding(w,landAge>160?home:target==null?position():target.position());
-        if(landing==null){air(false);setDeltaMovement(0,Math.min(-.12,getDeltaMovement().y),0);if(onGround())finishLand();return;}
+        if(landing==null||landAge>320){air(false);setDeltaMovement(0,Math.min(-.12,getDeltaMovement().y),0);if(onGround())finishLand();return;}
         if(flat(landing.subtract(position())).lengthSqr()>2){air(true);fly(w,new Vec3(landing.x,Math.max(getY(),landing.y+4),landing.z),.65);return;}
         if(getY()>landing.y+.6){air(true);Vec3 down=new Vec3(0,-Math.min(.4,getY()-landing.y),0);if(clear(w,down))setDeltaMovement(down);else{air(false);setDeltaMovement(0,-.12,0);}return;}
         air(false);if(onGround()||Math.abs(getY()-landing.y)<.2){
@@ -266,8 +267,8 @@ public final class Aspid extends Monster {
         }else if(a==ULTIMATE){
             if(n<60){if(n%5==0)ring(w,aim,24);fly(w,aim.add(0,16,0),.6);}
             else if(n<140){if(n%20==0){for(int i=0;i<8;i++){double angle=i*Math.PI/4+n*.03;Vec3 at=aim.add(Math.cos(angle)*12,0,Math.sin(angle)*12);ring(w,at,3);}}if(n%20==10){for(int i=0;i<8;i++){double angle=i*Math.PI/4+(n-10)*.03;Vec3 at=aim.add(Math.cos(angle)*12,0,Math.sin(angle)*12);trail(w,at.add(0,12,0),at);area(w,at,3,4,10,20,.25);}}}
-            else if(n<180){face(aim);fly(w,aim.add(0,1,0),1.4);if(position().distanceToSqr(aim)<36)area(w,aim,6,4,40,60,1.5);}
-            else if(n<220){for(int i=0;i<3;i++){double r=(n-180-i*10)*1.2;if(r>0&&r<=24){ring(w,aim,r);for(var t:players(w))if(t.onGround()&&Math.abs(t.getY()-aim.y)<3&&Math.abs(flat(t.position().subtract(aim)).length()-r)<1.3&&line(w,aim.add(0,1,0),t))hit(t,aim,10,80,1.2);}}}
+            else if(n<180){if(n==140)dealt.clear();face(aim);fly(w,aim.add(0,1,0),1.4);if(position().distanceToSqr(aim)<36)area(w,aim,6,4,40,40,1.5);}
+            else if(n<220){if(n==180)dealt.clear();stop();for(int i=0;i<3;i++){double r=(n-180-i*10)*1.2;if(r>0&&r<=24){ring(w,aim,r);for(var t:players(w))if(t.onGround()&&Math.abs(t.getY()-aim.y)<3&&Math.abs(flat(t.position().subtract(aim)).length()-r)<1.3&&line(w,aim.add(0,1,0),t))hit(t,aim,10,20,1.2);}}}
             else{warm(100);beginLand(false);return;}
         }
         if(n>=a.duration){if(a==DIVE||a==ULTIMATE){if(a==ULTIMATE)warm(100);beginLand(false);}else{change(IDLE);rest=phase()==3?14:24;}}

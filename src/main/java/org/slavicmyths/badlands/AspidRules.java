@@ -35,7 +35,7 @@ public final class AspidRules {
     }
     public static int maximum(int players){return BASE_HP+EXTRA_HP*(Math.clamp(players,1,MAX_PLAYERS)-1);}
     public static int phase(double hp,double max,int previous){
-        int next=hp<=max*.3?3:hp<=max*.7?2:1;
+        int next=hp*10<=max*3?3:hp*10<=max*7?2:1;
         return Math.max(Math.clamp(previous,1,3),next);
     }
     public static int armor(int phase,boolean cooling){return cooling?8:phase==3?14:ARMOR;}
