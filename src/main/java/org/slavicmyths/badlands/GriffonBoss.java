@@ -112,7 +112,7 @@ public final class GriffonBoss extends PathfinderMob {
             place(s<0?5:6,leg,p);
         }
     }
-    private boolean valid(ServerPlayer p){return p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<80*80&&(home==null||p.position().distanceToSqr(home)<80*80);}
+    private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<80*80&&(home==null||p.position().distanceToSqr(home)<80*80);}
     public void provoke(ServerPlayer p){
         if(!valid(p)||!(level() instanceof ServerLevel w)||!isAlive())return;
         threats.put(p.getUUID(),w.getGameTime()+1200);
@@ -180,7 +180,11 @@ public final class GriffonBoss extends PathfinderMob {
             double a=i*Math.PI/4,rad=i==0?0:3+(i/9)*4;
             BlockPos p=BlockPos.containing(near.x+Math.cos(a)*rad,0,near.z+Math.sin(a)*rad);
             if(!w.hasChunkAt(p))continue;
-            p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);
+            if(org.slavicmyths.dungeon.DungeonGuardians.guardian(this)){
+                // Dungeon arenas are covered: use the spawn floor rather than the surface above the roof.
+                if(home==null)continue;
+                p=BlockPos.containing(p.getX()+.5,home.y,p.getZ()+.5);
+            }else p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);
             if(!w.getFluidState(p).isEmpty()||!w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP))continue;
             Vec3 v=Vec3.atBottomCenterOf(p);
             if(w.noCollision(this,getBoundingBox().move(v.subtract(position()))))return v;
