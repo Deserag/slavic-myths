@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -20,7 +22,15 @@ public final class ExtendedLightData extends SavedData {
     private final LinkedHashSet<Long> active=new LinkedHashSet<>(),urgent=new LinkedHashSet<>();
     private final LinkedHashMap<Long,Integer> scans=new LinkedHashMap<>();
     public static ExtendedLightData get(ServerLevel w){return w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(ExtendedLightData::new,(n,r)->load(n)),"slavicmyths_extended_lights");}
-    public void changed(BlockPos p){urgent.add(p.asLong());}
+    public void changed(BlockPos p){urgent.addFirst(p.asLong());}
+    private void invalidateNear(BlockPos p){
+        int cx=p.getX()>>4,cz=p.getZ()>>4;
+        for(int x=cx-2;x<=cx+2;x++)for(int z=cz-2;z<=cz+2;z++)for(long id:sourceChunks.getOrDefault(ChunkPos.asLong(x,z),Set.of())){
+            BlockPos s=BlockPos.of(id);if(Math.abs(s.getX()-p.getX())+Math.abs(s.getY()-p.getY())+Math.abs(s.getZ()-p.getZ())<=18)urgent.add(id);
+        }
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void placed(BlockEvent.EntityPlaceEvent e){if(!e.isCanceled()&&e.getLevel() instanceof ServerLevel w)get(w).invalidateNear(e.getPos());}
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void broken(BlockEvent.BreakEvent e){if(!e.isCanceled()&&e.getLevel() instanceof ServerLevel w)get(w).invalidateNear(e.getPos());}
     private static long chunk(long id){BlockPos p=BlockPos.of(id);return ChunkPos.asLong(p.getX()>>4,p.getZ()>>4);}
     private static void index(Map<Long,Set<Long>> map,long id){map.computeIfAbsent(chunk(id),k->new HashSet<>()).add(id);}
     private static void unindex(Map<Long,Set<Long>> map,long id){long key=chunk(id);var set=map.get(key);if(set!=null){set.remove(id);if(set.isEmpty())map.remove(key);}}

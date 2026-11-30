@@ -13,10 +13,10 @@ import net.minecraft.world.phys.shapes.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 public final class BadlandsLights {
-    public static final DeferredHolder<Block,Block> FIRE_TORCH=ModBlocks.BLOCKS.register("fire_torch",()->new FireTorch(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH).lightLevel(s->15)));
-    public static final DeferredHolder<Block,Block> WALL_FIRE_TORCH=ModBlocks.BLOCKS.register("wall_fire_torch",()->new FireWallTorch(BlockBehaviour.Properties.ofFullCopy(Blocks.WALL_TORCH).lightLevel(s->15)));
-    public static final DeferredHolder<Block,Block> GLOWING_COAL=ModBlocks.BLOCKS.register("glowing_coal_block",()->new Source(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
-    public static final DeferredHolder<Block,Block> SUN_HEART=ModBlocks.BLOCKS.register("sun_heart",()->new Source(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
+    public static final DeferredHolder<Block,Block> FIRE_TORCH=ModBlocks.BLOCKS.register("fire_torch",()->new FireTorch(torchProperties()));
+    public static final DeferredHolder<Block,Block> WALL_FIRE_TORCH=ModBlocks.BLOCKS.register("wall_fire_torch",()->new FireWallTorch(torchProperties()));
+    public static final DeferredHolder<Block,Block> GLOWING_COAL=ModBlocks.BLOCKS.register("glowing_coal_block",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
+    public static final DeferredHolder<Block,Block> SUN_HEART=ModBlocks.BLOCKS.register("sun_heart",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
     public static final DeferredHolder<Block,Block> NODE=ModBlocks.BLOCKS.register("extended_light_node",()->new Node(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable().pushReaction(PushReaction.DESTROY).lightLevel(s->15)));
     static {
         ModItems.ITEMS.register("fire_torch",()->new StandingAndWallBlockItem(FIRE_TORCH.get(),WALL_FIRE_TORCH.get(),new Item.Properties(),Direction.DOWN){
@@ -30,6 +30,7 @@ public final class BadlandsLights {
             @Override public Component getName(ItemStack s){return Component.translatableWithFallback(getDescriptionId(),name);}
         });
     }
+    private static BlockBehaviour.Properties torchProperties(){return BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY).lightLevel(s->15);}
     public static int reach(BlockState s){
         if(s.is(FIRE_TORCH.get())||s.is(WALL_FIRE_TORCH.get()))return 18;
         if(s.is(GLOWING_COAL.get()))return 24;
