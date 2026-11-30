@@ -257,7 +257,7 @@ public final class ClayGolemGeometry {
 20 -6.4 37 1 0.25 2 0 17
 """;
  public static final float[][] BOXES=DATA.lines().filter(s->!s.isBlank()).map(s->{String[] a=s.trim().split(" +");float[] v=new float[a.length];for(int i=0;i<a.length;i++)v[i]=Float.parseFloat(a[i]);return v;}).toArray(float[][]::new);
- public static int zone(float[] b){return switch((int)b[7]){case 0->ClayGolemRules.LEFT_LEG;case 1->ClayGolemRules.RIGHT_LEG;case 8,10->ClayGolemRules.CHEST;case 9->ClayGolemRules.CORE;case 12->ClayGolemRules.HEAD;case 13,14->ClayGolemRules.HEAVY;case 15,16->ClayGolemRules.LIGHT;case 17->b[0]<-13?ClayGolemRules.HEAVY:b[0]>13?ClayGolemRules.LIGHT:b[2]>40?ClayGolemRules.CHEST:ClayGolemRules.CORE;default->ClayGolemRules.CORE;};}
+ public static int zone(float[] b){return switch((int)b[7]){case 0->ClayGolemRules.LEFT_LEG;case 1->ClayGolemRules.RIGHT_LEG;case 8,10->ClayGolemRules.CHEST;case 9->ClayGolemRules.CORE;case 12->ClayGolemRules.HEAD;case 13,14->ClayGolemRules.HEAVY;case 15,16->ClayGolemRules.LIGHT;case 17->b[0]<-13?ClayGolemRules.HEAVY:b[0]>13?ClayGolemRules.LIGHT:b[2]>40?ClayGolemRules.CHEST:b[0]<0?ClayGolemRules.LEFT_LEG:ClayGolemRules.RIGHT_LEG;default->ClayGolemRules.CORE;};}
  public static boolean visible(float[] b,int mask){
   int g=(int)b[7],z=zone(b);
   if(z==ClayGolemRules.CORE||ClayGolemRules.intact(mask,z))return true;

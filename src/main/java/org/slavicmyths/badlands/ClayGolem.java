@@ -29,10 +29,11 @@ public final class ClayGolem extends Monster {
  PHASE=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT), DURATION=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),
  CONTACT=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.clay_ivanushka","Глиняный Иванушка"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
- private final Section[] sections=new Section[7];
+ private final Section[] sections=new Section[12];
  private final float[] partDamage=new float[7];
  private final long[] ready=new long[14];
  private final Set<UUID> hit=new HashSet<>();
+ private final List<Set<UUID>> quakeHits=List.of(new HashSet<>(),new HashSet<>(),new HashSet<>());
  private final List<Vec3> marks=new ArrayList<>();
  private final List<Temporary> placed=new ArrayList<>();
  private final List<Trap> traps=new ArrayList<>();
@@ -41,7 +42,7 @@ public final class ClayGolem extends Monster {
  private int rest=20,sequence,rebuilds,rebuildPart=-1,lockedMask=ALL;
  private float interrupt;
  private record Temporary(BlockPos pos,long expires){}
- private record Trap(BlockPos center,long expires,int phase){}
+ private record Trap(ClayGolemBurialPlan plan,long expires,int phase){}
  private static final class Shot {
   Vec3 pos,velocity;int remaining=50;final float damage;
   Shot(Vec3 p,Vec3 v,float d){pos=p;velocity=v;damage=d;}
@@ -89,26 +90,34 @@ public final class ClayGolem extends Monster {
   @Override public boolean isPickable(){return getParent().isAlive()&&(index!=HEAVY&&index!=LIGHT||intact(getParent().mask(),index));}
   @Override public boolean shouldBeSaved(){return false;}
   @Override public boolean is(Entity e){return e==this||e==getParent();}
-  @Override public boolean hurt(DamageSource s,float a){return isPickable()&&getParent().hurtZone(index,s,a);}
+  @Override public boolean hurt(DamageSource s,float a){return isPickable()&&getParent().hurtZone(index>6?CHEST:index,s,a);}
  }
  private Vec3 forward(){return Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();}
  private static Vec3 flat(Vec3 v){return v.multiply(1,0,1);}
  private Vec3 world(float[] p){Vec3 f=forward(),side=new Vec3(-f.z,0,f.x);return position().add(side.scale(p[0])).add(0,p[1],0).add(f.scale(-p[2]));}
  private void updateSections(){
   if(sections[0]==null)return;
-  ClayGolemPose p=pose(0);double[][] limits=new double[7][6];
+  ClayGolemPose p=pose(0);double[][] limits=new double[sections.length][6];
   for(double[] a:limits){Arrays.fill(a,0,3,Double.POSITIVE_INFINITY);Arrays.fill(a,3,6,Double.NEGATIVE_INFINITY);}
   for(float[] b:ClayGolemGeometry.BOXES){
    if(!ClayGolemGeometry.visible(b,mask()))continue;
-   int zone=ClayGolemGeometry.zone(b);if(zone==CORE&&(int)b[7]!=9)zone=CHEST;
+   int zone=sectionFor(b);
    double[] a=limits[zone];
    for(int i=0;i<8;i++){Vec3 v=world(p.point((int)b[7],b[0]+((i&1)==0?0:b[3]),b[1]+((i&2)==0?0:b[4]),b[2]+((i&4)==0?0:b[5])));
     a[0]=Math.min(a[0],v.x);a[1]=Math.min(a[1],v.y);a[2]=Math.min(a[2],v.z);a[3]=Math.max(a[3],v.x);a[4]=Math.max(a[4],v.y);a[5]=Math.max(a[5],v.z);}
   }
-  for(int i=0;i<7;i++){Section s=sections[i];double[] a=limits[i];
+  for(int i=0;i<sections.length;i++){Section s=sections[i];double[] a=limits[i];
    if(!Double.isFinite(a[0])){s.setPos(getX(),getY(),getZ());s.setBoundingBox(new AABB(position(),position()));continue;}
    s.setPos((a[0]+a[3])*.5,a[1],(a[2]+a[5])*.5);s.setBoundingBox(new AABB(a[0],a[1],a[2],a[3],a[4],a[5]).inflate(.04));
   }
+ }
+ private static int sectionFor(float[] b){
+  int g=(int)b[7],z=ClayGolemGeometry.zone(b);
+  if(g==11)return HEAD;
+  if(g>=2&&g<=5)return 11;
+  if(g==6||g==7||g==10)return 10;
+  if(g==8||g==17&&z==CHEST){float h=b[2]+b[5]*.5F;return h>=59?7:h<=47?8:b[0]+b[3]*.5F<0?CHEST:9;}
+  return z;
  }
  private void armorMask(int m){
   entityData.set(MASK,m&ALL);var a=getAttribute(Attributes.ARMOR);if(a!=null)a.setBaseValue(armor(mask()));
@@ -143,11 +152,11 @@ public final class ClayGolem extends Monster {
  private void dust(ServerLevel w,Vec3 c){w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),c.x,c.y+.2,c.z,25,.75,.3,.75,.06);}
  private void start(int a,ServerPlayer p,ServerLevel w){
   lockedMask=mask();entityData.set(ACTION,a);entityData.set(AGE,0);entityData.set(DURATION,duration(a,lockedMask));entityData.set(CONTACT,contact(a,lockedMask,phase()));
-  hit.clear();marks.clear();stop();if(p!=null){face(p.position());aim=p.position();}else aim=position();dir=forward();
+  hit.clear();quakeHits.forEach(Set::clear);marks.clear();stop();if(p!=null){face(p.position());aim=p.position();}else aim=position();dir=forward();
   if(a>=SLAM&&a<=BURIAL)ready[a]=w.getGameTime()+cooldown(a,lockedMask,phase());
   if(a==REBUILD){interrupt=0;rebuildPart=-1;for(int z:new int[]{HEAVY,LIGHT,CHEST,HEAD,LEFT_LEG,RIGHT_LEG})if(!intact(mask(),z)){rebuildPart=z;break;}}
   if(a==BURIAL||a==GRAB)w.players().stream().filter(this::valid).filter(q->distanceToSqr(q)<=32*32&&hasLineOfSight(q)).sorted(Comparator.comparingDouble(q->distanceToSqr(q))).limit(a==BURIAL?trapLimit(phase()):3)
-   .forEach(q->{Vec3 v=Vec3.atBottomCenterOf(q.blockPosition());if(marks.stream().noneMatch(m->flat(m.subtract(v)).lengthSqr()<9))marks.add(v);});
+   .forEach(q->{Vec3 v=q.position();if(marks.stream().noneMatch(m->ClayGolemBurialPlan.at(m.x,m.y,m.z).overlaps(ClayGolemBurialPlan.at(v.x,v.y,v.z))))marks.add(v);});
   playSound(SoundEvents.RAVAGER_ROAR,1.4F,.57F);
  }
  private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);entityData.set(DURATION,40);entityData.set(CONTACT,0);marks.clear();hit.clear();rebuildPart=-1;rest=phase()==1?18:11;stop();}
@@ -162,21 +171,24 @@ public final class ClayGolem extends Monster {
   w.scheduleTick(p,b,ticks);placed.add(new Temporary(p.immutable(),w.getGameTime()+ticks));return true;
  }
  private void burial(ServerLevel w,Vec3 v){
-  BlockPos center=BlockPos.containing(v);List<BlockPos> shell=new ArrayList<>();
-  for(int y=0;y<4;y++)for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)if(y==3||x!=0||z!=0)shell.add(center.offset(x,y,z));
+  ClayGolemBurialPlan plan=ClayGolemBurialPlan.at(v.x,v.y,v.z);if(!plan.valid())return;
+  List<BlockPos> shell=plan.shell().stream().map(c->new BlockPos(c.x(),c.y(),c.z())).toList();
   for(BlockPos b:shell)if(!free(w,b))return;
   int duration=trapTicks(phase());List<BlockPos> made=new ArrayList<>();
   for(BlockPos b:shell){if(!place(w,b,duration)){for(BlockPos q:made)removeBlock(w,q);return;}made.add(b);}
-  traps.add(new Trap(center,w.getGameTime()+duration,phase()));
-  for(ServerPlayer p:w.players())if(valid(p)&&inside(p,center))p.hurt(damageSources().mobAttack(this),damage(BURIAL,phase()));
+  traps.add(new Trap(plan,w.getGameTime()+duration,phase()));
+  for(ServerPlayer p:w.players())if(valid(p)&&inside(p,plan))p.hurt(damageSources().mobAttack(this),damage(BURIAL,phase()));
   dust(w,v);playSound(SoundEvents.STONE_PLACE,1.7F,.6F);
  }
- private static boolean inside(ServerPlayer p,BlockPos c){return new AABB(c.getX(),c.getY(),c.getZ(),c.getX()+1,c.getY()+3,c.getZ()+1).intersects(p.getBoundingBox());}
+ private static boolean inside(ServerPlayer p,ClayGolemBurialPlan c){return new AABB(c.minX(),c.y(),c.minZ(),c.maxX()+1,c.y()+3,c.maxZ()+1).intersects(p.getBoundingBox());}
  private void removeBlock(ServerLevel w,BlockPos p){if(w.hasChunkAt(p)&&w.getBlockState(p).is(ModBlocks.CLAY_GOLEM_TEMP.get()))w.removeBlock(p,false);}
  private void cleanup(ServerLevel w){for(Temporary t:placed)removeBlock(w,t.pos());placed.clear();traps.clear();shots.clear();}
  private void effects(ServerLevel w){
   long now=w.getGameTime();placed.removeIf(t->t.expires()<=now||w.hasChunkAt(t.pos())&&!w.getBlockState(t.pos()).is(ModBlocks.CLAY_GOLEM_TEMP.get()));traps.removeIf(t->t.expires()<=now);
-  if(now%20==0)for(Trap t:traps){if(!w.hasChunkAt(t.center()))continue;boolean closed=true;for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)if(x!=0||z!=0)closed&=w.getBlockState(t.center().offset(x,0,z)).is(ModBlocks.CLAY_GOLEM_TEMP.get())&&w.getBlockState(t.center().offset(x,1,z)).is(ModBlocks.CLAY_GOLEM_TEMP.get());if(closed)for(ServerPlayer p:w.players())if(valid(p)&&inside(p,t.center()))p.hurt(damageSources().mobAttack(this),trapDot(t.phase()));}
+  if(now%20==0)for(Trap t:traps){
+   boolean closed=t.plan().shell().stream().filter(c->c.y()<=t.plan().y()+1).allMatch(c->{BlockPos q=new BlockPos(c.x(),c.y(),c.z());return w.hasChunkAt(q)&&w.getBlockState(q).is(ModBlocks.CLAY_GOLEM_TEMP.get());});
+   if(closed)for(ServerPlayer p:w.players())if(valid(p)&&inside(p,t.plan()))p.hurt(damageSources().mobAttack(this),trapDot(t.phase()));
+  }
   Iterator<Shot> it=shots.iterator();while(it.hasNext()){
    Shot s=it.next();Vec3 old=s.pos,next=old.add(s.velocity);s.velocity=s.velocity.add(0,-.045,0);
    if(--s.remaining<=0||!w.hasChunkAt(BlockPos.containing(next))){it.remove();continue;}
@@ -229,7 +241,7 @@ public final class ClayGolem extends Monster {
    case SPIKES->{int delta=n-c;if(delta>=0&&delta<=20&&delta%4==0){Vec3 at=position().add(dir.scale(4+delta*.65));BlockPos b=BlockPos.containing(at);for(int y=0;y<3;y++)place(w,b.above(y),60);dust(w,at);area(w,a,at,2.1,3,-1,.8,false);}}
    case THROW->{if(n==c){Vec3 at=world(pose(0).point(16,18,-2,28));Vec3 v=aim.add(0,.8,0).subtract(at);if(v.lengthSqr()>.01)shots.add(new Shot(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase())));}}
    case GRAB->{if(n==c)for(Vec3 v:marks){dust(w,v);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(v)<=4&&hit.add(p.getUUID())){p.hurt(damageSources().mobAttack(this),damage(a,phase()));if(CombatTargeting.canControl(this,p))p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,2));}}}
-   case QUAKE->{for(int i=0;i<3;i++){int start=c+i*scaled(18,lockedMask);int dt=n-start;if(dt<0||dt>15)continue;if(dt==0){hit.clear();dust(w,position());}double r=1+dt;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&hit.add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
+   case QUAKE->{for(int i=0;i<3;i++){int start=c+i*scaled(18,lockedMask);int dt=n-start;if(dt<0||dt>15)continue;if(dt==0){dust(w,position());}double r=1+dt;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&quakeHits.get(i).add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
    case MINIONS->{if(n==c)minions(w);}
    case REBUILD->{if(n==c&&phase()==1&&rebuildPart>=0&&rebuilds<MAX_REBUILDS){partDamage[rebuildPart]=0;armorMask(mask()|(1<<rebuildPart));rebuilds++;dust(w,position());}}
    case WALL->{if(n==c){Vec3 side=new Vec3(-dir.z,0,dir.x);BlockPos center=BlockPos.containing(position().add(dir.scale(5)));for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)place(w,BlockPos.containing(Vec3.atBottomCenterOf(center).add(side.scale(x)).add(0,y,0)),100);}if(n==Math.min(actionDuration()-1,c+20)){Vec3 at=position().add(dir.scale(5));for(Temporary t:List.copyOf(placed))if(Vec3.atCenterOf(t.pos()).distanceToSqr(at)<16)removeBlock(w,t.pos());area(w,a,at,4,3,-1,.7,false);}}
@@ -246,16 +258,16 @@ public final class ClayGolem extends Monster {
   ListTag ds=new ListTag();for(float d:partDamage)ds.add(FloatTag.valueOf(d));n.put("ClayDamage",ds);
   if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}
   ListTag blocks=new ListTag();for(Temporary t:placed){CompoundTag q=new CompoundTag();q.putLong("Pos",t.pos().asLong());q.putLong("Until",t.expires());blocks.add(q);}n.put("ClayBlocks",blocks);
-  ListTag ts=new ListTag();for(Trap t:traps){CompoundTag q=new CompoundTag();q.putLong("Pos",t.center().asLong());q.putLong("Until",t.expires());q.putInt("Phase",t.phase());ts.add(q);}n.put("ClayTraps",ts);
+  ListTag ts=new ListTag();for(Trap t:traps){CompoundTag q=new CompoundTag();q.putIntArray("Plan",new int[]{t.plan().minX(),t.plan().maxX(),t.plan().minZ(),t.plan().maxZ(),t.plan().y()});q.putLong("Until",t.expires());q.putInt("Phase",t.phase());ts.add(q);}n.put("ClayTraps",ts);
  }
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
-  entityData.set(PHASE,Math.max(ClayGolemRules.phase(getHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
+  entityData.set(PHASE,Math.max(ClayGolemRules.phase(getHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
   long[] cd=n.getLongArray("ClayReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));
   ListTag ds=n.getList("ClayDamage",5);for(int i=0;i<Math.min(7,ds.size());i++)partDamage[i]=((FloatTag)ds.get(i)).getAsFloat();
   if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));
   placed.clear();for(var v:n.getList("ClayBlocks",10)){CompoundTag q=(CompoundTag)v;if(q.getLong("Until")>level().getGameTime())placed.add(new Temporary(BlockPos.of(q.getLong("Pos")),q.getLong("Until")));}
-  traps.clear();for(var v:n.getList("ClayTraps",10)){CompoundTag q=(CompoundTag)v;if(q.getLong("Until")>level().getGameTime())traps.add(new Trap(BlockPos.of(q.getLong("Pos")),q.getLong("Until"),Math.clamp(q.getInt("Phase"),1,2)));}
+  traps.clear();for(var v:n.getList("ClayTraps",10)){CompoundTag q=(CompoundTag)v;int[] a=q.getIntArray("Plan");if(a.length==5&&q.getLong("Until")>level().getGameTime()){var p=new ClayGolemBurialPlan(a[0],a[1],a[2],a[3],a[4]);if(p.valid())traps.add(new Trap(p,q.getLong("Until"),Math.clamp(q.getInt("Phase"),1,2)));}}
   finish();
  }
 }

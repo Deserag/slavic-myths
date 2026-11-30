@@ -11,6 +11,10 @@ public class ClayGolemRulesTest {
   check(!allowed(BURST,1,ALL,0)&&allowed(BURST,2,ALL,0));
   check(trapLimit(1)==3&&trapLimit(2)==5&&trapTicks(2)==200&&contact(BURIAL,ALL,2)==30);
   check(damage(SLAM,2)==48&&damage(BURST,2)==55);
+  var centered=org.slavicmyths.badlands.ClayGolemBurialPlan.at(.5,64,.5);
+  var seam=org.slavicmyths.badlands.ClayGolemBurialPlan.at(.99,64,.99);
+  check(centered.shell().size()==33&&seam.shell().size()==52);
+  check(seam.valid()&&seam.overlaps(centered)&&!seam.overlaps(org.slavicmyths.badlands.ClayGolemBurialPlan.at(9.5,64,9.5)));
   System.out.println("ClayGolemRulesTest passed");
  }
 }
