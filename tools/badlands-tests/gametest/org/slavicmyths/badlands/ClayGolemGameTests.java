@@ -48,6 +48,19 @@ public final class ClayGolemGameTests {
   h.assertTrue(w.getBlockState(pos).is(block),"Temporary clay missing");
   h.runAfterDelay(8,()->{h.assertTrue(w.getBlockState(pos).isAir(),"Temporary clay did not expire");h.succeed();});
  }
+ @GameTest(template="empty",timeoutTicks=40)
+ public static void clayOwnershipAndExpiry(GameTestHelper h){
+  var w=h.getLevel();var block=ModBlocks.CLAY_GOLEM_TEMP.get();BlockPos pos=h.absolutePos(new BlockPos(1,2,1));
+  java.util.UUID first=java.util.UUID.randomUUID(),second=java.util.UUID.randomUUID();
+  w.setBlock(pos,block.defaultBlockState(),3);
+  h.assertTrue(w.getBlockEntity(pos) instanceof ClayTemporaryTile,"Temporary clay must have a persistent owner");
+  var tile=(ClayTemporaryTile)w.getBlockEntity(pos);tile.bind(first,w.getGameTime()+5);w.scheduleTick(pos,block,5);
+  h.assertTrue(tile.belongsTo(first)&&!tile.belongsTo(second),"Incorrect ownership");
+  w.removeBlock(pos,false);w.setBlock(pos,block.defaultBlockState(),3);
+  var replacement=(ClayTemporaryTile)w.getBlockEntity(pos);replacement.bind(second,w.getGameTime()+15);
+  h.runAfterDelay(8,()->{h.assertTrue(w.getBlockEntity(pos) instanceof ClayTemporaryTile t&&t.belongsTo(second),"Old scheduled tick removed another owner's replacement");});
+  h.runAfterDelay(19,()->{h.assertTrue(w.getBlockState(pos).isAir(),"Replacement failed to expire");h.succeed();});
+ }
  @GameTest(template="empty")
  public static void clayMinionOwnership(GameTestHelper h){
   var b=boss(h);var m=ModEntities.CLAY_GOLEM_MINION.get().create(h.getLevel());

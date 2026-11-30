@@ -53,7 +53,7 @@ public final class ClayGolem extends Monster {
  }
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes()
   .add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,24).add(Attributes.ARMOR_TOUGHNESS,4)
-  .add(Attributes.ATTACK_DAMAGE,40).add(Attributes.MOVEMENT_SPEED,.165)
+  .add(Attributes.ATTACK_DAMAGE,40).add(Attributes.MOVEMENT_SPEED,.14)
   .add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1);}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
@@ -71,7 +71,7 @@ public final class ClayGolem extends Monster {
  public int actionDuration(){return entityData.get(DURATION);}
  public int releaseTick(){return entityData.get(CONTACT);}
  public float progress(float partial){return Math.clamp((actionAge()+partial)/Math.max(1,actionDuration()),0,1);}
- public ClayGolemPose pose(float partial){return ClayGolemPose.sample(action(),progress(partial),walkAnimation.position(partial),walkAnimation.speed(partial));}
+ public ClayGolemPose pose(float partial){return ClayGolemPose.sample(action(),action()==IDLE?((tickCount+partial)%40)/40F:progress(partial),walkAnimation.position(partial),walkAnimation.speed(partial));}
  @Override public boolean removeWhenFarAway(double d){return false;}
  @Override public boolean isPushable(){return false;}
  @Override public boolean canBeAffected(MobEffectInstance e){return !e.getEffect().equals(MobEffects.POISON)&&super.canBeAffected(e);}
@@ -242,7 +242,7 @@ public final class ClayGolem extends Monster {
    case SPIKES->{int delta=n-c;if(delta>=0&&delta<=20&&delta%4==0){Vec3 at=position().add(dir.scale(4+delta*.65));BlockPos b=BlockPos.containing(at);for(int y=0;y<3;y++)place(w,b.above(y),60);dust(w,at);area(w,a,at,2.1,3,-1,.8,false);}}
    case THROW->{if(n==c){Vec3 at=world(pose(0).point(16,18,-2,28));Vec3 v=aim.add(0,.8,0).subtract(at);if(v.lengthSqr()>.01)shots.add(new Shot(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase())));}}
    case GRAB->{if(n==c)for(Vec3 v:marks){dust(w,v);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(v)<=4&&hit.add(p.getUUID())){p.hurt(damageSources().mobAttack(this),damage(a,phase()));if(CombatTargeting.canControl(this,p))p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,2));}}}
-   case QUAKE->{for(int i=0;i<3;i++){int start=c+i*scaled(18,lockedMask);int dt=n-start;if(dt<0||dt>15)continue;if(dt==0){dust(w,position());}double r=1+dt;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&quakeHits.get(i).add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
+   case QUAKE->{for(int i=0;i<3;i++){int start=c+i*(actionDuration()/3);int dt=n-start,max=scaled(15,lockedMask);if(dt<0||dt>max)continue;if(dt==0){dust(w,position());}double r=1+15.0*dt/max;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&quakeHits.get(i).add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
    case MINIONS->{if(n==c)minions(w);}
    case REBUILD->{if(n==c&&phase()==1&&rebuildPart>=0&&rebuilds<MAX_REBUILDS){partDamage[rebuildPart]=0;armorMask(mask()|(1<<rebuildPart));rebuilds++;dust(w,position());}}
    case WALL->{if(n==c){Vec3 side=new Vec3(-dir.z,0,dir.x);BlockPos center=BlockPos.containing(position().add(dir.scale(5)));for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)place(w,BlockPos.containing(Vec3.atBottomCenterOf(center).add(side.scale(x)).add(0,y,0)),100);}if(n==Math.min(actionDuration()-1,c+20)){Vec3 at=position().add(dir.scale(5));for(Temporary t:List.copyOf(placed))if(Vec3.atCenterOf(t.pos()).distanceToSqr(at)<16)removeBlock(w,t.pos());area(w,a,at,4,3,-1,.7,false);}}

@@ -6,6 +6,10 @@ public class ClayGolemRulesTest {
   check(HP==1500&&phase(751)==1&&phase(750)==2);
   check(armor(ALL)==24&&armor(0)==6&&speed(0)==1.5F);
   check(duration(SLAM,0)<duration(SLAM,ALL));
+  check(Math.abs(contact(SLAM,ALL,1)/(double)duration(SLAM,ALL)-.60)<.02);
+  check(Math.abs(contact(THROW,ALL,1)/(double)duration(THROW,ALL)-.56)<.03);
+  check(movement(ALL)==.14&&movement(0)<.19);
+  var sweep=org.slavicmyths.badlands.ClayGolemPose.sample(SWEEP,.52F,0,0);check(sweep.heavyYaw()>50);
   check(!allowed(SLAM,2,ALL&~(1<<HEAVY),0));
   check(allowed(REBUILD,1,0,2)&&!allowed(REBUILD,1,0,3)&&!allowed(REBUILD,2,0,0));
   check(!allowed(BURST,1,ALL,0)&&allowed(BURST,2,ALL,0));
