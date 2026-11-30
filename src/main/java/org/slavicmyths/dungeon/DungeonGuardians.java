@@ -51,6 +51,14 @@ public final class DungeonGuardians {
         return DungeonRecords.get(player.serverLevel()).canSeeBoss(BlockPos.of(tag.getLong(ORIGIN)),tag.getInt(FLOOR),
             tag.contains("SlavicDungeonRoom")?tag.getInt("SlavicDungeonRoom"):-1,tag.getBoolean("SlavicDungeonRoaming"),player.blockPosition());
     }
+    /** Regional bosses must not acquire players through the floors of other arenas. */
+    public static boolean canTarget(LivingEntity boss,net.minecraft.server.level.ServerPlayer player){
+        if(!guardian(boss))return true;
+        if(player==null||boss.level()!=player.level())return false;
+        var tag=boss.getPersistentData();
+        return DungeonRecords.get(player.serverLevel()).canSeeBoss(BlockPos.of(tag.getLong(ORIGIN)),tag.getInt(FLOOR),
+            tag.contains("SlavicDungeonRoom")?tag.getInt("SlavicDungeonRoom"):-1,tag.getBoolean("SlavicDungeonRoaming"),player.blockPosition());
+    }
     public static boolean guardian(Entity e){return e!=null&&e.getPersistentData().hasUUID(GROUP);}
     public static double logicalHealth(LivingEntity e){return guardian(e)?Math.max(e.getMaxHealth(),e.getPersistentData().getDouble(HP)):e.getMaxHealth();}
     private static UUID group(Entity e){
