@@ -6,3 +6,11 @@ New 11 blocks use vanilla texture placeholders. Mineral ore drops existing miner
 The luminous dripstone base lights vanilla pointed dripstone; a true glowing pointed dripstone with fully preserved vanilla growth is not implemented. Aspid combat code exists but its entity is not registered, so the final cavern is reserved and no boss is spawned. Natural worldgen, new resources, traversal and build must be verified before release.
 
 Follow-up: registered bilingual names, reused existing silver ore, opened the bottom of the entrance shaft, kept graded corridor floors, and placed actual vanilla dripstone blocks and water above the growth formations (luminous support beside them). Trial structures take priority over new mines; vanilla mineshaft candidate checks are intentionally omitted rather than rejecting every mountain based on unconfirmed mineshaft cells. A registry and seeded geometry GameTest is included. This remains a prototype pending traversal, ore balance, texture and actual natural-world verification.
+
+## Manual test generation (operator level 2)
+
+- `/slavicmyths dev dungeon generate mountain_mine` — random seed and variant.
+- `/slavicmyths dev dungeon generate mountain_mine 12345` — deterministic seed.
+- `/slavicmyths dev dungeon generate mountain_mine abandoned_mine`, `crystal_cavern`, or `mineral_rift` — select a variant; prints the actual seed for reproduction.
+
+Uses the same geometry renderer as natural generation, at the command source's X/Z entrance coordinates. On shallow superflat worlds it raises the complex above ground; the natural mountain/biome selection checks are deliberately bypassed. The OP-only command can replace terrain and buildings: use an empty disposable test world, stay out of the footprint until the completion message, and do not close the world mid-build. It places blocks, not a native structure start, so manually generated sites are not discoverable via /locate. No boss is generated yet. Build and runtime verification are still required.
