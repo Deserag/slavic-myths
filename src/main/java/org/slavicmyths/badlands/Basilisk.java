@@ -31,7 +31,7 @@ public final class Basilisk extends Monster {
     SERIAL=SynchedEntityData.defineId(Basilisk.class,EntityDataSerializers.INT);
  private static final List<EntityDataAccessor<Float>> FROM=new ArrayList<>();
  static {for(int i=0;i<18;i++)FROM.add(SynchedEntityData.defineId(Basilisk.class,EntityDataSerializers.FLOAT));}
- private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.basilisk","Василиск"),BossEvent.BossBarColor.YELLOW,BossEvent.BossBarOverlay.PROGRESS);
+ private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.basilisk","Василиск"),BossEvent.BossBarColor.WHITE,BossEvent.BossBarOverlay.PROGRESS);
  private final Section[] sections=new Section[12];
  private final long[] ready=new long[12];
  private final List<Vec3> marks=new ArrayList<>();
@@ -43,7 +43,7 @@ public final class Basilisk extends Monster {
  private boolean scaled;
  private record Puddle(Vec3 position,long until){}
  private static final class Shot{Vec3 pos,vel;int life=32;Shot(Vec3 p,Vec3 v){pos=p;vel=v;}}
- public Basilisk(EntityType<? extends Basilisk> type,Level world){super(type,world);setPersistenceRequired();xpReward=250;for(int i=0;i<sections.length;i++)sections[i]=new Section(this);}
+ public Basilisk(EntityType<? extends Basilisk> type,Level world){super(type,world);setPersistenceRequired();xpReward=250;setHealth(getMaxHealth());for(int i=0;i<sections.length;i++)sections[i]=new Section(this);}
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes()
     .add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,ARMOR).add(Attributes.ARMOR_TOUGHNESS,TOUGHNESS)
     .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE).add(Attributes.MOVEMENT_SPEED,SPEED_I)
@@ -66,6 +66,7 @@ public final class Basilisk extends Monster {
  public BasiliskPose pose(float partial){
   double t=Math.min(duration(),animationAge(partial));
   BasiliskPose next=action()==DEATH?BasiliskPose.death(t,phase()):action()==TRANSITION?BasiliskPose.transition(t):attack()!=null?BasiliskPose.attack(attack(),t,phase()):BasiliskPose.rest(tickCount+partial,getDeltaMovement().horizontalDistanceSqr()>.002,phase());
+  if(action()==IDLE&&hurtTime>0){double h=Math.clamp((10-hurtTime+partial)/10.0,0,1);next=BasiliskPose.blend(next,BasiliskPose.hurt(h*24,phase()),Math.sin(Math.PI*h));}
   if(t<6&&entityData.get(SERIAL)!=0)next=BasiliskPose.blend(previous(),next,t/6);
   if(attack()==Attack.JUMP&&!onGround())next=new BasiliskPose(next.neck(),next.yaw(),next.jaw(),next.wing(),next.tail(),next.pitch(),next.roll(),0,next.travel(),next.leftStride(),next.rightStride(),next.leftLift(),next.rightLift(),next.glow(),next.stone(),next.spin(),next.collapse(),next.tailRelax());
   return next;
@@ -75,6 +76,7 @@ public final class Basilisk extends Monster {
  @Override public boolean removeWhenFarAway(double d){return false;}
  @Override public boolean isPushable(){return false;}
  @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
+ @Override public boolean isPickable(){return false;}
  @Override public boolean isMultipartEntity(){return true;}
  @Override public PartEntity<?>[] getParts(){return sections;}
  @Override public void setId(int id){super.setId(id);if(sections!=null)for(int i=0;i<sections.length;i++)if(sections[i]!=null)sections[i].setId(id+i+1);}
@@ -89,7 +91,7 @@ public final class Basilisk extends Monster {
   @Override public boolean shouldBeSaved(){return false;}
   @Override public boolean is(Entity e){return e==this||e==getParent();}
   @Override public boolean hurt(DamageSource s,float a){return getParent().hurt(s,a);}
-  void fit(double[] a){if(!Double.isFinite(a[0]))return;float w=(float)Math.max(.16,Math.max(a[3]-a[0],a[5]-a[2])),h=(float)Math.max(.16,a[4]-a[1]);if(Math.abs(width-w)>.02||Math.abs(height-h)>.02){width=w;height=h;refreshDimensions();}setPos((a[0]+a[3])/2,a[1],(a[2]+a[5])/2);}
+  void fit(double[] a){if(!Double.isFinite(a[0]))return;float w=(float)Math.max(.16,Math.max(a[3]-a[0],a[5]-a[2])),h=(float)Math.max(.16,a[4]-a[1]);if(Math.abs(width-w)>.02||Math.abs(height-h)>.02){width=w;height=h;refreshDimensions();}setPos((a[0]+a[3])/2,a[1],(a[2]+a[5])/2);setBoundingBox(new AABB(a[0],a[1],a[2],a[3],a[4],a[5]).inflate(.04));}
  }
  private int zone(BasiliskGeometry.Face f){int g=f.group();if(g==BasiliskGeometry.TAIL){double y=0;for(var v:f.points())y+=v.y()/f.points().length;return y<48?4:y<72?9:y<90?10:11;}return g;}
  private void updateSections(){
@@ -159,11 +161,11 @@ public final class Basilisk extends Monster {
    case JUMP->{area(w,position(),4,3,-1,a.damage,1);ring(w,position(),4);}
    case WINGS->{area(w,position(),8,4,-1,a.damage,1.8);ring(w,position(),8);}
    case SCREAM->{for(var p:players(w))if(distanceToSqr(p)<18*18&&los(w,mouth(),p)){hurtPlayer(p,a.damage,.4);p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0));expose(p,SCREAM_STONE);}ring(w,position(),18);}
-   case SPIKES->{Set<UUID> hit=new HashSet<>();for(Vec3 mark:marks){ring(w,mark,2);w.sendParticles(ParticleTypes.POOF,mark.x,mark.y+1,mark.z,18,.4,1,.4,.01);for(var p:players(w))if(flat(p.position().subtract(mark)).lengthSqr()<4&&Math.abs(p.getY()-mark.y)<3&&hit.add(p.getUUID()))hurtPlayer(p,a.damage,.8);}}
+   case SPIKES->{Set<UUID> hit=new HashSet<>();for(Vec3 mark:marks){ring(w,mark,2);w.sendParticles(ParticleTypes.POOF,mark.x,mark.y+1,mark.z,18,.4,1,.4,.01);for(var p:players(w))if(flat(p.position().subtract(mark)).lengthSqr()<4&&Math.abs(p.getY()-mark.y)<3&&los(w,mark.add(0,.15,0),p)&&hit.add(p.getUUID()))hurtPlayer(p,a.damage,.8);}}
    case STATUES->summon(w);
    default->{}
   }
-  if(gazeActive(a,n)){double spin=a==Attack.ULTIMATE?BasiliskPose.attack(a,n,phase()).spin():0;Vec3 d=Vec3.directionFromRotation(0,(float)(getYRot()+spin));Vec3 o=mouth();if(n%4==0)coneFX(w,o,d,22,false);for(var p:players(w))if(inCone(w,p,o,d,22,Math.cos(Math.toRadians(27.5)))&&BasiliskStone.canReceiveGaze(p,o,a==Attack.ULTIMATE))expose(p,a==Attack.ULTIMATE?ULTIMATE_PER_TICK:gazePerTick(phase()));}
+  if(gazeActive(a,n)){var visual=pose(0);double spin=visual.spin()+visual.yaw();Vec3 d=Vec3.directionFromRotation(0,(float)(getYRot()+spin));Vec3 o=mouth();if(n%4==0)coneFX(w,o,d,22,false);for(var p:players(w))if(inCone(w,p,o,d,22,Math.cos(Math.toRadians(27.5)))&&BasiliskStone.canReceiveGaze(p,o,a==Attack.ULTIMATE))expose(p,a==Attack.ULTIMATE?ULTIMATE_PER_TICK:gazePerTick(phase()));}
   if(a==Attack.BREATH&&breathActive(n)){Vec3 d=Vec3.directionFromRotation(0,(float)(getYRot()+BasiliskPose.attack(a,n,phase()).yaw()));Vec3 o=mouth();if(n%4==0)coneFX(w,o,d,14,true);if((n-24)%20==0)for(var p:players(w))if(inCone(w,p,o,d,14,.7)){hurtPlayer(p,a.damage,0);poison(p,80);}}
   if(n>=a.duration)finish();
  }
@@ -180,7 +182,7 @@ public final class Basilisk extends Monster {
   else {entityData.set(AGE,Math.min(1000000000,age()+1));if(p!=null)choose(w,p);else if(position().distanceToSqr(home)>9)getNavigation().moveTo(home.x,home.y,home.z,1);else stop();}
   updateSections();
  }
- @Override public void die(DamageSource s){bar.removeAllPlayers();getNavigation().stop();puddles.clear();shots.clear();change(DEATH);super.die(s);}
+ @Override public void die(DamageSource s){bar.removeAllPlayers();getNavigation().stop();puddles.clear();shots.clear();if(level() instanceof ServerLevel w)for(var guard:w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())))guard.discard();change(DEATH);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(DEATH_TICKS,age()+1));deathTime++;if(deathTime>=DEATH_TICKS&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
  @Override public void addAdditionalSaveData(CompoundTag n){
