@@ -106,4 +106,33 @@ public final class RegionalTrialDungeonGameTests {
         h.assertTrue(effect.getDuration()==20,"original knockdown duration");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void everyTrialBossCanBeConstructed(GameTestHelper h){
+        var ids=new java.util.LinkedHashSet<String>();
+        for(boolean region:new boolean[]{false,true})for(int count=3;count<=5;count++)for(long seed=0;seed<32;seed++){
+            var plan=DungeonPlan.create(seed,count,region);
+            for(var floor:plan.floors){
+                ids.addAll(floor.bosses());
+                for(var encounter:plan.encounters(floor))ids.addAll(encounter.bosses());
+            }
+        }
+        h.assertTrue(ids.size()==14,"all 14 common and regional trial opponents covered: "+ids);
+        var registry=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
+        for(String id:ids){
+            var key=ResourceLocation.fromNamespaceAndPath("slavicmyths",id);
+            h.assertTrue(registry.containsKey(key),"missing entity registration: "+id);
+            var entity=registry.get(key).create(h.getLevel());
+            h.assertTrue(entity instanceof net.minecraft.world.entity.Mob,"cannot construct boss "+id);
+            var mob=(net.minecraft.world.entity.Mob)entity;
+            h.assertTrue(mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH)!=null,"missing health attribute: "+id);
+            h.assertTrue(mob.getMaxHealth()>0&&Float.isFinite(mob.getMaxHealth()),"invalid health: "+id);
+            mob.addEffect(new net.minecraft.world.effect.MobEffectInstance(org.slavicmyths.registry.ModEffects.DUNGEON_GUARDIAN,-1,0,false,true,true));
+            h.assertTrue(mob.hasEffect(org.slavicmyths.registry.ModEffects.DUNGEON_GUARDIAN),"guardian effect not applied: "+id);
+        }
+        for(var effect:java.util.List.of(org.slavicmyths.registry.ModEffects.BASILISK_STONE,org.slavicmyths.registry.ModEffects.SOLAR_BURN,org.slavicmyths.underground.UndergroundMobs.KNOCKDOWN))
+            h.assertTrue(effect.value()!=null,"combat effect must be bound");
+        for(var entry:java.util.Map.of("kladovik",java.util.List.of("idle","hurt","death","impact","rage","burrow","stone","coins"),"large_podzemnik",java.util.List.of("idle","hurt","death","warning","impact","rage","charge"),"podzemnik",java.util.List.of("idle","hurt","death")).entrySet())
+            for(String action:entry.getValue())h.assertTrue(org.slavicmyths.underground.UndergroundSounds.sound(entry.getKey(),action)!=null,"registered underground combat sound "+entry.getKey()+"/"+action);
+        h.succeed();
+    }
 }
