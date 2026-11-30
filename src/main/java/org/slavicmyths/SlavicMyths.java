@@ -108,6 +108,7 @@ public final class SlavicMyths {
         org.slavicmyths.mor.MorBlocks.init();
         org.slavicmyths.winter.FrozenStoneBlocks.init();
         org.slavicmyths.desert.DesertBlocks.init();
+        org.slavicmyths.badlands.BadlandsBlocks.init();
         org.slavicmyths.desert.SandKingContent.init(bus);
         org.slavicmyths.desert.AntContent.init(bus);
         org.slavicmyths.desert.HalaContent.init(bus);

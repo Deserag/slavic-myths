@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:oxidized_copper_bricks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:oxidized_copper_bricks_wall",
+    "count": 6
+  }
+}

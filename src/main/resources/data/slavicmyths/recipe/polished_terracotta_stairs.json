@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S  ",
+    "SS ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:polished_terracotta"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:polished_terracotta_stairs",
+    "count": 4
+  }
+}

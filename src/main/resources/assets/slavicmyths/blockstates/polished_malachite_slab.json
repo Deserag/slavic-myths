@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "slavicmyths:block/polished_malachite_slab"
+    },
+    "type=top": {
+      "model": "slavicmyths:block/polished_malachite_slab_top"
+    },
+    "type=double": {
+      "model": "slavicmyths:block/polished_malachite"
+    }
+  }
+}

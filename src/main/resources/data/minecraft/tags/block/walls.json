@@ -26,6 +26,12 @@
     "slavicmyths:ancient_sandstone_wall",
     "slavicmyths:sandstone_bricks_wall",
     "slavicmyths:cracked_sandstone_bricks_wall",
-    "slavicmyths:dark_sandstone_wall"
+    "slavicmyths:dark_sandstone_wall",
+    "slavicmyths:terracotta_bricks_wall",
+    "slavicmyths:cracked_terracotta_bricks_wall",
+    "slavicmyths:polished_terracotta_wall",
+    "slavicmyths:copper_bricks_wall",
+    "slavicmyths:oxidized_copper_bricks_wall",
+    "slavicmyths:polished_malachite_wall"
   ]
 }

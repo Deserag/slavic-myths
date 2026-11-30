@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:cracked_terracotta_bricks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:cracked_terracotta_bricks_slab",
+    "count": 6
+  }
+}

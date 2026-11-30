@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:polished_malachite"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:polished_malachite_wall",
+    "count": 6
+  }
+}
