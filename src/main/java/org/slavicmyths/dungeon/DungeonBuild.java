@@ -75,6 +75,8 @@ public final class DungeonBuild {
             return true;
         }
     }
+    // Package-private probe for headless regional regression tests.
+    static BlockState sample(DungeonPlan.Box box,int pass,int x,int y,int z,boolean badlands){return stateAt(new Layer(box,pass),x,y,z,palette(badlands),badlands);}
     private static BlockState stateAt(Layer l,int x,int y,int z,Palette materials,boolean badlands){
         var b=l.box;
             boolean border=x==b.x0()||x==b.x1()||z==b.z0()||z==b.z1();
