@@ -63,6 +63,7 @@ public final class PosadNativeDedicated {
  private static Path manifest(MinecraftServer server){return server.getWorldPath(LevelResource.ROOT).resolve("posad-native.properties");}
  private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
  @SubscribeEvent public static void started(ServerStartedEvent event)throws Exception{
+  if(Boolean.getBoolean("netherboss.survey")||Boolean.getBoolean("netherboss.census"))return;
   var server=event.getServer();check(server.isDedicatedServer(),"Not a dedicated server");startedNanos=System.nanoTime();
   structure=server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad"));
   check(structure!=null,"Missing native registry ID");
@@ -90,6 +91,7 @@ public final class PosadNativeDedicated {
   for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)chunks.add(new ChunkPos(x,z));
  }
  @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+  if(Boolean.getBoolean("netherboss.survey")||Boolean.getBoolean("netherboss.census"))return;
   if(finished||++ticks<5)return;var server=event.getServer();var world=server.getLevel(Level.NETHER);long begin=System.nanoTime();
   try{
    if(piece==null){
