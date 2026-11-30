@@ -97,4 +97,13 @@ public final class RegionalTrialDungeonGameTests {
         h.assertTrue(single&&doubled,"covered both final variants");
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void undergroundKnockdownRegistered(GameTestHelper h){
+        var holder=org.slavicmyths.underground.UndergroundMobs.KNOCKDOWN;
+        var id=ResourceLocation.fromNamespaceAndPath("slavicmyths","underground_knockdown");
+        h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.get(id)==holder.value(),"knockdown effect is bound to the registry");
+        var effect=new net.minecraft.world.effect.MobEffectInstance(holder,20,0,false,false,true);
+        h.assertTrue(effect.getDuration()==20,"original knockdown duration");
+        h.succeed();
+    }
 }
