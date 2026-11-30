@@ -1,0 +1,3 @@
+# Clay Ivanushka — implementation checkpoint
+Issue #540, approved two phases, actual 1500 HP, slow tank, loss of clay armor increases attack speed, multi-target clay burial. V1 geometry imported directly from approved Python cuboids (251 boxes, 7.5 blocks high, 17 articulated groups, 10 colors). Data format is base64(zlib(big-endian 6 signed shorts in Python coordinate order at 1/100 unit, unsigned color index, unsigned group index)), no procedural replacement geometry.
+This checkpoint defines the geometry and combat constants only. Entity registration, authoritative attacks, safe temporary-block lifecycle, renderer/animation binding, rewards, and runtime verification remain required. Do not mark the boss complete based on this commit.
