@@ -50,3 +50,28 @@ for jar in jars:
         assert read(d+"worldgen/structure/badlands_trial_dungeon.json")["type"]=="slavicmyths:badlands_trial_dungeon"
         assert set(read(d+"tags/worldgen/biome/has_structure/badlands_trial_dungeon.json")["values"])=={"minecraft:badlands","minecraft:wooded_badlands","minecraft:eroded_badlands"}
         print(jar,": 34 regional blocks, 16 decoded textures, recipe/loot/model/catalog and worldgen resources verified")
+        for n in ("malachite","jasper","agate"):
+            mineral="slavicmyths:"+n
+            ore=mineral+"_ore"
+            assert "item.slavicmyths."+n in en and "item.slavicmyths."+n in ru,n
+            assert cat.count(n)==1 and cat.count(n+"_ore")==1,n
+            model("slavicmyths:item/"+n)
+            for texture in ("item/"+n,"block/"+n+"_ore"):
+                im=Image.open(io.BytesIO(z.read(a+"textures/"+texture+".png"))); im.load()
+                assert im.size==(16,16) and len(im.getcolors(256))>4,texture
+            recipe=read(d+"recipe/"+n+"_block.json")
+            assert recipe["pattern"]==["SSS","SMS","SSS"] and recipe["key"]["S"]["item"]=="minecraft:stone"
+            assert recipe["key"]["M"]["item"]==mineral and recipe["result"]["count"]==9,n
+            children=read(d+"loot_table/blocks/"+n+"_ore.json")["pools"][0]["entries"][0]["children"]
+            assert children[0]["name"]==ore and children[1]["name"]==mineral,n
+            assert any(f.get("enchantment")=="minecraft:fortune" for f in children[1]["functions"]),n
+            config=read(d+"worldgen/configured_feature/"+n+"_ore.json")["config"]
+            assert all(t["state"]["Name"]==ore for t in config["targets"]),n
+            for suffix,count,biomes in (("",1,"#minecraft:is_overworld"),("_badlands",3,"#slavicmyths:has_structure/badlands_mountain_mine")):
+                feature=n+"_ore"+suffix
+                placement=read(d+"worldgen/placed_feature/"+feature+".json")
+                modifier=read(d+"neoforge/biome_modifier/add_"+feature+".json")
+                assert placement["feature"]==ore and placement["placement"][0]["count"]==count,n
+                assert modifier["biomes"]==biomes and modifier["features"]=="slavicmyths:"+feature,n
+                assert modifier["step"]=="underground_ores",n
+        print(jar,": mineral items, recipes, loot and global/Badlands ore features verified")
