@@ -189,6 +189,17 @@
     "slavicmyths:terracotta_pillar",
     "slavicmyths:copper_pillar",
     "slavicmyths:oxidized_copper_pillar",
-    "slavicmyths:malachite_pillar"
+    "slavicmyths:malachite_pillar",
+    "slavicmyths:layered_mountain_stone",
+    "slavicmyths:dark_mountain_slate",
+    "slavicmyths:copper_bearing_stone",
+    "slavicmyths:mineralized_stone",
+    "slavicmyths:luminous_dripstone_base",
+    "slavicmyths:malachite_ore",
+    "slavicmyths:jasper_ore",
+    "slavicmyths:agate_ore",
+    "slavicmyths:mountain_stone_bricks",
+    "slavicmyths:cracked_mountain_stone_bricks",
+    "slavicmyths:ore_rubble"
   ]
 }

@@ -1,0 +1,92 @@
+package org.slavicmyths.badlands.mine;
+
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import org.slavicmyths.registry.ModBlocks;
+
+public final class MountainMinePiece extends StructurePiece {
+    private final MountainMinePlan plan;
+    private final BlockPos origin;
+    private final int entranceHeight;
+    public MountainMinePiece(MountainMinePlan plan,BlockPos origin,int entranceHeight){
+        super(MountainMineStructure.PIECE.get(),0,new BoundingBox(origin.getX()-MountainMinePlan.RADIUS,origin.getY()+MountainMinePlan.BOTTOM,origin.getZ()-MountainMinePlan.RADIUS,
+            origin.getX()+MountainMinePlan.RADIUS,origin.getY()+Math.max(MountainMinePlan.TOP,entranceHeight+2),origin.getZ()+MountainMinePlan.RADIUS));
+        this.plan=plan;this.origin=origin;this.entranceHeight=entranceHeight;
+    }
+    public MountainMinePiece(CompoundTag n){
+        super(MountainMineStructure.PIECE.get(),n);
+        if(n.getInt("MineVersion")!=MountainMinePlan.VERSION)throw new IllegalArgumentException("Unknown mountain mine plan version");
+        plan=new MountainMinePlan(n.getLong("Seed"));origin=BlockPos.of(n.getLong("Origin"));entranceHeight=n.getInt("EntranceHeight");
+    }
+    @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag n){
+        n.putInt("MineVersion",MountainMinePlan.VERSION);n.putLong("Seed",plan.seed);n.putLong("Origin",origin.asLong());n.putInt("EntranceHeight",entranceHeight);
+    }
+    private BlockState stone(int x,int y,int z,MountainMinePlan.Zone zone){
+        int wy=origin.getY()+y;
+        int v=(int)Math.floorMod(plan.hash(x,y,z),100);
+        int vein=plan.vein(x,y,z);
+        if(vein>=0){
+            if(vein<13)return (wy<0?Blocks.DEEPSLATE_COPPER_ORE:Blocks.COPPER_ORE).defaultBlockState();
+            if(vein<23)return (wy<0?Blocks.DEEPSLATE_IRON_ORE:Blocks.IRON_ORE).defaultBlockState();
+            if(vein<30&&wy<=32)return (wy<0?Blocks.DEEPSLATE_GOLD_ORE:Blocks.GOLD_ORE).defaultBlockState();
+            if(vein<33&&wy<=16)return (wy<0?Blocks.DEEPSLATE_DIAMOND_ORE:Blocks.DIAMOND_ORE).defaultBlockState();
+            if(vein<38&&wy<=16)return (wy<0?Blocks.DEEPSLATE_REDSTONE_ORE:Blocks.REDSTONE_ORE).defaultBlockState();
+            if(vein<44&&wy<=64)return (wy<0?Blocks.DEEPSLATE_LAPIS_ORE:Blocks.LAPIS_ORE).defaultBlockState();
+            if(vein<50&&wy>=0)return Blocks.COAL_ORE.defaultBlockState();
+            if(vein<57)return MountainMineBlocks.get("malachite_ore").defaultBlockState();
+            if(vein<64)return MountainMineBlocks.get("jasper_ore").defaultBlockState();
+            if(vein<71)return MountainMineBlocks.get("agate_ore").defaultBlockState();
+        }
+        if(zone==MountainMinePlan.Zone.CRYSTAL&&v<22)return Blocks.CALCITE.defaultBlockState();
+        if(zone==MountainMinePlan.Zone.MINE&&v<8)return MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+        return MountainMineBlocks.get(wy<0?"dark_mountain_slate":v<12?"copper_bearing_stone":"layered_mountain_stone").defaultBlockState();
+    }
+    private BlockState formation(int x,int y,int z,MountainMinePlan.Column inner){
+        if(inner.zone()==MountainMinePlan.Zone.CRYSTAL){
+            long h=plan.hash(x,0,z);
+            if(Math.floorMod(h,29)==0){
+                if(y==inner.floor()+1)return Blocks.POINTED_DRIPSTONE.defaultBlockState().setValue(BlockStateProperties.VERTICAL_DIRECTION,Direction.UP);
+                if(y==inner.roof()-1)return Blocks.POINTED_DRIPSTONE.defaultBlockState().setValue(BlockStateProperties.VERTICAL_DIRECTION,Direction.DOWN);
+            }
+            if(Math.floorMod(h,41)==0&&y==inner.floor()+1)return org.slavicmyths.badlands.BadlandsBlocks.get("malachite_block").defaultBlockState();
+        }
+        if(inner.zone()==MountainMinePlan.Zone.MINE&&Math.floorMod(x,13)==0&&Math.floorMod(z,11)==0&&y>inner.floor()&&y<inner.roof())return Blocks.OAK_LOG.defaultBlockState();
+        return Blocks.CAVE_AIR.defaultBlockState();
+    }
+    @Override public void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
+        var bounds=getBoundingBox();var p=new BlockPos.MutableBlockPos();
+        for(int wx=Math.max(bounds.minX(),clip.minX());wx<=Math.min(bounds.maxX(),clip.maxX());wx++)for(int wz=Math.max(bounds.minZ(),clip.minZ());wz<=Math.min(bounds.maxZ(),clip.maxZ());wz++){
+            int x=wx-origin.getX(),z=wz-origin.getZ();
+            var outer=plan.column(x,z,2);var inner=plan.column(x,z,0);
+            boolean shaft=Math.abs(x-plan.entry.x())<=2&&Math.abs(z-plan.entry.z())<=2;
+            if(outer==null&&!shaft)continue;
+            int lo=outer==null?plan.entry.y():outer.floor()-2;
+            int hi=outer==null?plan.entry.y()+1:outer.roof()+2;
+            if(shaft){lo=Math.min(lo,plan.entry.y());hi=Math.max(hi,entranceHeight+1);}
+            for(int y=Math.max(lo,clip.minY()-origin.getY());y<=Math.min(hi,clip.maxY()-origin.getY());y++){
+                p.set(wx,origin.getY()+y,wz);
+                if(w.getBlockState(p).is(Blocks.BEDROCK)||w.getBlockEntity(p)!=null)continue;
+                BlockState state;
+                if(shaft&&y>plan.entry.y()&&y<=entranceHeight){
+                    int dx=x-plan.entry.x(),dz=z-plan.entry.z();
+                    if(Math.abs(dx)==2||Math.abs(dz)==2)state=MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+                    else if(dz==1&&dx==0)state=Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+                    else state=Blocks.CAVE_AIR.defaultBlockState();
+                }else if(shaft&&y==entranceHeight+1)state=Blocks.AIR.defaultBlockState();
+                else if(inner!=null&&y>inner.floor()&&y<inner.roof())state=formation(x,y,z,inner);
+                else if(inner!=null&&inner.zone()==MountainMinePlan.Zone.CRYSTAL&&(y==inner.floor()||y==inner.roof())&&Math.floorMod(plan.hash(x,0,z),29)==0)
+                    state=MountainMineBlocks.get("luminous_dripstone_base").defaultBlockState();
+                else state=stone(x,y,z,outer==null?MountainMinePlan.Zone.ENTRY:outer.zone());
+                w.setBlock(p,state,2);
+            }
+        }
+    }
+}

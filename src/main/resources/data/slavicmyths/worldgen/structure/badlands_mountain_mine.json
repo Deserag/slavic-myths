@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:badlands_mountain_mine",
+  "biomes": "#slavicmyths:has_structure/badlands_mountain_mine",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -86,6 +86,7 @@ public final class SlavicMyths {
         org.slavicmyths.kurgan.BurialCoffinMenu.register();
         org.slavicmyths.kurgan.KurganStructures.register();
         org.slavicmyths.dungeon.DungeonStructure.init();
+        org.slavicmyths.badlands.mine.MountainMineStructure.init();
         org.slavicmyths.desert.temple.SunTempleStructure.init();
         org.slavicmyths.desert.oasis.LostOasisStructure.init();
         org.slavicmyths.desert.winds.FourWindsStructure.init();
@@ -109,6 +110,7 @@ public final class SlavicMyths {
         org.slavicmyths.winter.FrozenStoneBlocks.init();
         org.slavicmyths.desert.DesertBlocks.init();
         org.slavicmyths.badlands.BadlandsBlocks.init();
+        org.slavicmyths.badlands.mine.MountainMineBlocks.init();
         org.slavicmyths.desert.SandKingContent.init(bus);
         org.slavicmyths.desert.AntContent.init(bus);
         org.slavicmyths.desert.HalaContent.init(bus);
