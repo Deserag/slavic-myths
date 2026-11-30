@@ -24,6 +24,7 @@ public final class PosadPiece extends StructurePiece {
     private final int schema;
     public BlockPos anchor() { return anchor; }
     public int turns() { return turns; }
+    public int bridgeLength() { return terrain.bridgeLength(); }
     private final PosadTerrain.Plan terrain;
     private final java.util.Map<Long,Integer> supports=new java.util.HashMap<>();
     private static long key(int x,int z){return ((long)x<<32)^(z&0xffffffffL);}
@@ -39,7 +40,7 @@ public final class PosadPiece extends StructurePiece {
     }
     private static BoundingBox bounds(PosadTerrain.Plan plan) {
         var a=plan.world(0,0);var b=plan.world(112,112);
-        var c=plan.world(52,112+plan.bridgeLength());var d=plan.world(60,112+plan.bridgeLength());
+        var c=plan.world(52,120+plan.bridgeLength());var d=plan.world(60,120+plan.bridgeLength());
         return new BoundingBox(Math.min(Math.min(a.x(),b.x()),Math.min(c.x(),d.x())),plan.deckY()-48,
             Math.min(Math.min(a.z(),b.z()),Math.min(c.z(),d.z())),
             Math.max(Math.max(a.x(),b.x()),Math.max(c.x(),d.x())),plan.deckY()+17,
@@ -124,6 +125,10 @@ public final class PosadPiece extends StructurePiece {
             if(x==56&&z==14&&y==2)return org.slavicmyths.furniture.Furniture.get("posad_throne").defaultBlockState().setValue(org.slavicmyths.furniture.FurnitureBlock.FACING,Direction.SOUTH);
             return Blocks.AIR.defaultBlockState();
         }
+        // Keep the council throne visible from the aisle: the old crimson
+        // stair seats formed a high rail immediately in front of its dais.
+        if(schema>=28&&y==2&&z==16&&x>=55&&x<=57)return Blocks.AIR.defaultBlockState();
+        if(schema>=28&&y==1&&z==16&&x>=55&&x<=57)return Blocks.POLISHED_BLACKSTONE_BRICK_SLAB.defaultBlockState();
         // Replace the reception chair with one coherent, fireproof throne model.
         // Historic pieces retain their original furniture and saved inventories.
         if(schema>=27&&x==69&&y==1&&z==82)return Blocks.AIR.defaultBlockState();
@@ -221,6 +226,11 @@ public final class PosadPiece extends StructurePiece {
             if(y>=-2&&y<=0)return Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
             if(y==1||y==2)return (x==52||x==60?Blocks.POLISHED_BLACKSTONE_BRICKS:Blocks.AIR).defaultBlockState();
             if(y==3&&x>52&&x<60)return Blocks.AIR.defaultBlockState();
+        }
+        if(schema>=29&&terrain.bridgeLength()>0&&z>112+terrain.bridgeLength()
+            &&z<=120+terrain.bridgeLength()&&x>=55&&x<=57){
+            if(y>=-2&&y<=0)return Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+            if(y>=1&&y<=3)return Blocks.AIR.defaultBlockState();
         }
         return null;
     }
@@ -363,6 +373,8 @@ public final class PosadPiece extends StructurePiece {
                     && PosadGeometry.CITY.contains(local.x(),local.z());
                 boolean freshInterior=schema>=27&&world instanceof net.minecraft.server.level.WorldGenRegion
                     &&PosadGeometry.CITY.contains(local.x(),local.z())&&y>=1&&y<=17;
+                boolean shoreApproach=schema>=29&&terrain.bridgeLength()>0&&local.x()>=55&&local.x()<=57
+                    &&local.z()>112+terrain.bridgeLength()&&local.z()<=120+terrain.bridgeLength();
                 if ((cutTerrain||freshInterior) && state == null) state = Blocks.AIR.defaultBlockState();
                 if(state==null || lateAttachment(state)!=(pass==1))continue;
                 BlockPos at=new BlockPos(wx,anchor.getY()+y,wz);
@@ -371,7 +383,9 @@ public final class PosadPiece extends StructurePiece {
                 boolean generatedVegetation=schema>=27&&world instanceof net.minecraft.server.level.WorldGenRegion
                     &&(org.slavicmyths.worldgen.LandTerrain.vegetation(old)||old.is(Blocks.NETHER_WART_BLOCK)||old.is(Blocks.WARPED_WART_BLOCK)||old.is(Blocks.SHROOMLIGHT)||old.is(Blocks.WEEPING_VINES)||old.is(Blocks.WEEPING_VINES_PLANT)||old.is(Blocks.TWISTING_VINES)||old.is(Blocks.TWISTING_VINES_PLANT)||old.is(Blocks.GLOW_LICHEN));
                 if(old.hasBlockEntity()||old.is(Blocks.BEDROCK)||!(old.isAir()||old.is(Blocks.LAVA)||NetherBridgeTerrain.natural(old)||generatedVegetation))continue;
-                if(state.isAir()&&!old.isAir() && !(cutTerrain && NetherBridgeTerrain.natural(old)) && !generatedVegetation && !(schema>=17 && PosadHallR2.isOpening(local.x(),y,local.z())))continue;
+                if(state.isAir()&&!old.isAir() && !(cutTerrain && NetherBridgeTerrain.natural(old))
+                    && !(shoreApproach&&NetherBridgeTerrain.natural(old)) && !generatedVegetation
+                    && !(schema>=17 && PosadHallR2.isOpening(local.x(),y,local.z())))continue;
                 try {
                     var placed=resolvedConnections(state,local.x(),y,local.z(),world,at);
                     if (schema < 25 && state.getBlock() instanceof net.minecraft.world.level.block.IronBarsBlock) {

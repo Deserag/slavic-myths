@@ -7122,5 +7122,8 @@
   "item.slavicmyths.lamya_weapon": "Lamya Polearm",
   "item.slavicmyths.buried_hammer": "Buried Hammer",
   "entity.slavicmyths.griffon_vulture": "Griffon Vulture",
-  "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg"
+  "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg",
+  "subtitles.slavicmyths.posad_resident_idle": "Infernal resident murmurs",
+  "subtitles.slavicmyths.posad_resident_hurt": "Infernal resident hurts",
+  "subtitles.slavicmyths.posad_resident_death": "Infernal resident dies"
 }

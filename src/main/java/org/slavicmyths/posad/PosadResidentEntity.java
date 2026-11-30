@@ -667,17 +667,17 @@ public final class PosadResidentEntity extends PathfinderMob implements Merchant
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PIGLIN_AMBIENT;
+        return org.slavicmyths.registry.ModSounds.POSAD_RESIDENT_IDLE.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PIGLIN_HURT;
+        return org.slavicmyths.registry.ModSounds.POSAD_RESIDENT_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PIGLIN_DEATH;
+        return org.slavicmyths.registry.ModSounds.POSAD_RESIDENT_DEATH.get();
     }
 
     @Override

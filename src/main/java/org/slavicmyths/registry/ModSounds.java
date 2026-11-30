@@ -8,6 +8,9 @@ import net.minecraft.core.registries.Registries;
 
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, "slavicmyths");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_IDLE=sound("posad_resident_idle");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_HURT=sound("posad_resident_hurt");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_DEATH=sound("posad_resident_death");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_INTRO=sound("rusalka_song_intro");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_LOOP=sound("rusalka_song_loop");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_INTENSE=sound("rusalka_song_intense");
