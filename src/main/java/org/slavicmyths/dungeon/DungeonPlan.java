@@ -23,8 +23,10 @@ public final class DungeonPlan {
     public final List<Floor> floors;
     public final List<Box> boxes;
     public final boolean doubled;
-    private DungeonPlan(long seed,List<Floor> floors,List<Box> boxes,boolean doubled,int version){
-        this.seed=seed;this.version=version;this.floors=List.copyOf(floors);this.boxes=List.copyOf(boxes);this.doubled=doubled;
+    public final boolean badlandsRoster;
+    public static final List<String> BADLANDS_BOSSES=List.of("great_griffon_vulture","gold_lizard","basilisk","clay_ivanushka");
+    private DungeonPlan(long seed,List<Floor> floors,List<Box> boxes,boolean doubled,int version,boolean badlandsRoster){
+        this.seed=seed;this.version=version;this.floors=List.copyOf(floors);this.boxes=List.copyOf(boxes);this.doubled=doubled;this.badlandsRoster=badlandsRoster;
     }
     private static Point cell(int i){return new Point((i%4)*STEP-39,(i/4)*STEP-39);}
     private static Point rotate(Point p,int k){return switch(k&3){case 1->new Point(-p.z,p.x);case 2->new Point(-p.x,-p.z);case 3->new Point(p.z,-p.x);default->p;};}
@@ -47,7 +49,9 @@ public final class DungeonPlan {
         segment(out,p,elbow,y,floor);if(!elbow.equals(q))segment(out,elbow,q,y,floor);
     }
     public static DungeonPlan create(long seed,int count){return create(seed,count,VERSION);}
-    public static DungeonPlan create(long seed,int count,int version){
+    public static DungeonPlan create(long seed,int count,int version){return create(seed,count,version,false);}
+    public static DungeonPlan create(long seed,int count,boolean badlandsRoster){return create(seed,count,VERSION,badlandsRoster);}
+    public static DungeonPlan create(long seed,int count,int version,boolean badlandsRoster){
         if(version<1||version>VERSION)throw new IllegalArgumentException("Unknown dungeon plan version "+version);
         int pitch=version==1?LEGACY_PITCH:PITCH;
         if(count<3||count>5)throw new IllegalArgumentException("Expected 3–5 floors");
@@ -112,7 +116,21 @@ public final class DungeonPlan {
             if(version>=2)for(Box b:rooms)if(b.kind==Kind.FLOODED)all.add(new Box(b.x0,b.y0-2,b.z0,b.x1,b.y0,b.z1,Kind.POOL,f));
             previous=exit;
         }
-        DungeonPlan plan=new DungeonPlan(seed,floors,all,doubled,version);plan.validate();return plan;
+        // Replace only the gate roster after generating the shared graph, so no geometry
+        // or encounter RNG is changed by the regional choice.
+        if(badlandsRoster){
+            List<String> early=new ArrayList<>(BADLANDS_BOSSES.subList(0,2));
+            Collections.shuffle(early,new Random(seed^0x4241444C414E4453L));
+            for(int i=0;i<count;i++){
+                Floor f=floors.get(i);
+                List<String> bosses;
+                if(i==count-1)bosses=doubled?List.of("basilisk","clay_ivanushka"):List.of("clay_ivanushka");
+                else if(i==count-2&&!doubled)bosses=List.of("basilisk");
+                else bosses=List.of(early.get(i%early.size()));
+                floors.set(i,new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));
+            }
+        }
+        DungeonPlan plan=new DungeonPlan(seed,floors,all,doubled,version,badlandsRoster);plan.validate();return plan;
     }
     public void validate(){
         for(Floor floor:floors){
@@ -124,6 +142,13 @@ public final class DungeonPlan {
             }
             if(seen.size()!=floor.rooms.size()||!seen.contains(floor.trial)||!seen.contains(floor.boss))throw new IllegalStateException("Disconnected floor "+floor.index);
             for(int i=0;i<floor.rooms.size();i++)for(int j=i+1;j<floor.rooms.size();j++)if(floor.rooms.get(i).overlaps(floor.rooms.get(j)))throw new IllegalStateException("Overlapping rooms");
+        }
+        if(badlandsRoster){
+            for(Floor floor:floors)if(floor.bosses.isEmpty()||!BADLANDS_BOSSES.containsAll(floor.bosses))throw new IllegalStateException("Invalid Badlands floor bosses");
+            long basilisk=floors.stream().flatMap(f->f.bosses.stream()).filter("basilisk"::equals).count();
+            long clay=floors.stream().flatMap(f->f.bosses.stream()).filter("clay_ivanushka"::equals).count();
+            if(basilisk!=1||clay!=1)throw new IllegalStateException("Missing/duplicate Badlands final bosses");
+            return;
         }
         long queen=floors.stream().flatMap(f->f.bosses.stream()).filter("ant_queen"::equals).count();
         long king=floors.stream().flatMap(f->f.bosses.stream()).filter("sand_king"::equals).count();
