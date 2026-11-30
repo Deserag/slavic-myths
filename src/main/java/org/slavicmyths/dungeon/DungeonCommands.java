@@ -12,8 +12,12 @@ import org.slavicmyths.commands.CommandTree;
 
 public final class DungeonCommands {
     public static void register(CommandTree tree){
-        tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2))
-            .then(Commands.literal("dungeon").then(Commands.literal("generate").then(region("desert",false)).then(region("badlands",true)))));
+        var generate = Commands.literal("generate")
+            .then(region("desert", false))
+            .then(region("badlands", true));
+        var dungeon = Commands.literal("dungeon").then(generate);
+        var dev = Commands.literal("dev").requires(s -> s.hasPermission(2)).then(dungeon);
+        tree.add(Commands.literal("slavicmyths").then(dev));
     }
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> region(String name,boolean badlands){
         return Commands.literal(name)
