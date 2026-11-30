@@ -135,4 +135,29 @@ public final class RegionalTrialDungeonGameTests {
             for(String action:entry.getValue())h.assertTrue(org.slavicmyths.underground.UndergroundSounds.sound(entry.getKey(),action)!=null,"registered underground combat sound "+entry.getKey()+"/"+action);
         h.succeed();
     }
+    @GameTest(template="empty")
+    public static void mountainMineContainsEveryChamber(GameTestHelper h){
+        for(long seed=0;seed<12;seed++){
+            var plan=new org.slavicmyths.badlands.mine.MountainMinePlan(seed);
+            var zones=java.util.EnumSet.noneOf(org.slavicmyths.badlands.mine.MountainMinePlan.Zone.class);
+            var reached=new java.util.HashSet<org.slavicmyths.badlands.mine.MountainMinePlan.Room>();
+            reached.add(plan.entry);
+            for(int i=0;i<plan.rooms.size();i++)for(var p:plan.passages){
+                if(reached.contains(p.a()))reached.add(p.b());
+                if(reached.contains(p.b()))reached.add(p.a());
+            }
+            for(var room:plan.rooms){
+                zones.add(room.zone());
+                h.assertTrue(reached.contains(room),"unconnected chamber "+room.zone());
+                h.assertTrue(plan.column(room.x(),room.z(),0)!=null,"empty chamber "+room.zone());
+                h.assertTrue(Math.abs(room.x())+room.rx()+2<=org.slavicmyths.badlands.mine.MountainMinePlan.RADIUS
+                    &&Math.abs(room.z())+room.rz()+2<=org.slavicmyths.badlands.mine.MountainMinePlan.RADIUS,"chamber outside piece bounds");
+            }
+            h.assertTrue(plan.rooms.size()==9&&zones.size()==9,"all nine chamber types in one complex");
+            var reload=new org.slavicmyths.badlands.mine.MountainMinePlan(seed,plan.version);
+            h.assertTrue(reload.rooms.equals(plan.rooms)&&reload.passages.equals(plan.passages),"deterministic geometry");
+            h.assertTrue(new org.slavicmyths.badlands.mine.MountainMinePlan(seed,1).rooms.size()==5,"legacy plan geometry retained");
+        }
+        h.succeed();
+    }
 }
