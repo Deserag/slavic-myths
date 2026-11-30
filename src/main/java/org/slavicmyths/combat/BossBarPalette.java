@@ -63,6 +63,7 @@ public final class BossBarPalette {
         Map.entry("morovoy_fire_zmey",8),
         Map.entry("brown_bear",5),
         Map.entry("ice_queen",9),
+        Map.entry("great_griffon_vulture",6),
         Map.entry("ant_queen",6),
         Map.entry("div",8),
         Map.entry("skarapeya",9),

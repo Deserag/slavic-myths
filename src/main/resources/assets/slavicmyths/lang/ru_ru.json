@@ -7120,5 +7120,7 @@
   "item.slavicmyths.lamya_weapon": "Оружие Лами",
   "item.slavicmyths.buried_hammer": "Молот погребённых",
   "entity.slavicmyths.griffon_vulture": "Белоголовый сип",
-  "item.slavicmyths.griffon_vulture_spawn_egg": "Яйцо призыва белоголового сипа"
+  "item.slavicmyths.griffon_vulture_spawn_egg": "Яйцо призыва белоголового сипа",
+  "entity.slavicmyths.great_griffon_vulture": "Великий белоголовый сип",
+  "item.slavicmyths.great_griffon_vulture_spawn_egg": "Яйцо призыва Великого сипа"
 }

@@ -214,6 +214,7 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.hunt.HuntSpawns::placements);
         bus.addListener(org.slavicmyths.world.SpiritSpawns::registerPlacements);
         bus.addListener(org.slavicmyths.world.WildlifeSpawns::placements);
+        bus.addListener(org.slavicmyths.badlands.GriffonBoss::placements);
         bus.addListener(org.slavicmyths.badlands.GriffonVulture::placements);
         bus.addListener(org.slavicmyths.savanna.SavannaSpawns::placements);
         bus.addListener(org.slavicmyths.water.WaterSpawns::placements);

@@ -22,7 +22,8 @@ public final class GriffonVulture extends PathfinderMob {
     public static final int REST=0, FLAP=1, GLIDE=2, DIVE=3, STRIKE=4, LAND=5;
     private static final EntityDataAccessor<Integer> MOTION=SynchedEntityData.defineId(GriffonVulture.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> STRIKE_AGE=SynchedEntityData.defineId(GriffonVulture.class,EntityDataSerializers.INT);
-    private UUID flock, aggressor;
+    private UUID flock, aggressor, bossOwner;
+    private int ownerMissing;
     private long angerUntil;
     private BlockPos home;
     private int rest=60,cooldown,strikeAge,flightAge,pendingFlock,spawnRetries;
@@ -41,7 +42,7 @@ public final class GriffonVulture extends PathfinderMob {
         super.finalizeSpawn(w,d,reason,group);
         FlockData data=group instanceof FlockData f?f:new FlockData(UUID.randomUUID(),blockPosition());
         if(reason==MobSpawnType.SPAWN_EGG&&group==null){
-            for(var bird:w.getLevel().getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(12),v->v.isAlive()&&v.flock!=null&&v.pendingFlock==0)){
+            for(var bird:w.getLevel().getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(12),v->v.isAlive()&&v.flock!=null&&v.pendingFlock==0&&v.bossOwner==null)){
                 if(bird.members(w.getLevel()).size()<6){data=new FlockData(bird.flock,bird.home==null?bird.blockPosition():bird.home);break;}
             }
         }
@@ -75,12 +76,17 @@ public final class GriffonVulture extends PathfinderMob {
         for(var bird:created){if(!w.addFreshEntity(bird)){added.forEach(Entity::discard);return false;}added.add(bird);}
         pendingFlock=0;rest=0;motion(FLAP);return true;
     }
+    public boolean belongsTo(UUID owner){return owner.equals(bossOwner);}
+    public void bindBoss(GriffonBoss boss){bossOwner=boss.getUUID();flock=bossOwner;home=boss.blockPosition();pendingFlock=0;rest=0;motion(FLAP);}
+    public void bossOrder(ServerPlayer p,long until){if(bossOwner!=null)anger(p.getUUID(),until);}
+    public void releaseBoss(){bossOwner=null;aggressor=null;angerUntil=0;strikeAge=0;entityData.set(STRIKE_AGE,0);setTarget(null);flock=UUID.randomUUID();home=blockPosition();rest=0;flightAge=0;}
     private void anger(UUID id,long until){aggressor=id;angerUntil=until;rest=0;}
     @Override public boolean hurt(DamageSource source,float amount){
         boolean hit=super.hurt(source,amount);
         if(hit&&level() instanceof ServerLevel w&&source.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()){
             long until=w.getGameTime()+600;
             anger(p.getUUID(),until);
+            if(bossOwner!=null&&w.getEntity(bossOwner) instanceof GriffonBoss boss)boss.provoke(p);
             for(var bird:members(w))bird.anger(p.getUUID(),until);
         }
         return hit;
@@ -105,6 +111,7 @@ public final class GriffonVulture extends PathfinderMob {
         if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(flock==null)flock=UUID.randomUUID();
         if(home==null)home=blockPosition();
+        if(bossOwner!=null){if(w.getEntity(bossOwner) instanceof GriffonBoss boss&&boss.isAlive()){ownerMissing=0;if(!boss.inCombat()){aggressor=null;angerUntil=0;}}else if(++ownerMissing>100)releaseBoss();}
         if(pendingFlock>0){
             if(tickCount%20==1&&!formFlock(w)&&++spawnRetries>=5)discard();
             if(pendingFlock>0)return;
@@ -147,6 +154,6 @@ public final class GriffonVulture extends PathfinderMob {
             steer(new Vec3(x,Math.min(w.getMaxBuildHeight()-4,Math.max(home.getY(),ground.getY())+10+(getId()%3)*1.5),z),.38);
         }
     }
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(flock!=null)n.putUUID("Flock",flock);if(aggressor!=null)n.putUUID("Aggressor",aggressor);n.putLong("AngerUntil",angerUntil);if(home!=null)n.putLong("FlockHome",home.asLong());n.putInt("PendingFlock",pendingFlock);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("Flock"))flock=n.getUUID("Flock");if(n.hasUUID("Aggressor"))aggressor=n.getUUID("Aggressor");angerUntil=n.getLong("AngerUntil");if(n.contains("FlockHome"))home=BlockPos.of(n.getLong("FlockHome"));pendingFlock=Math.max(0,Math.min(6,n.getInt("PendingFlock")));motion(REST);}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(bossOwner!=null)n.putUUID("BossOwner",bossOwner);if(flock!=null)n.putUUID("Flock",flock);if(aggressor!=null)n.putUUID("Aggressor",aggressor);n.putLong("AngerUntil",angerUntil);if(home!=null)n.putLong("FlockHome",home.asLong());n.putInt("PendingFlock",pendingFlock);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("BossOwner"))bossOwner=n.getUUID("BossOwner");if(n.hasUUID("Flock"))flock=n.getUUID("Flock");if(n.hasUUID("Aggressor"))aggressor=n.getUUID("Aggressor");angerUntil=n.getLong("AngerUntil");if(n.contains("FlockHome"))home=BlockPos.of(n.getLong("FlockHome"));pendingFlock=Math.max(0,Math.min(6,n.getInt("PendingFlock")));motion(REST);}
 }

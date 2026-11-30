@@ -7122,5 +7122,7 @@
   "item.slavicmyths.lamya_weapon": "Lamya Polearm",
   "item.slavicmyths.buried_hammer": "Buried Hammer",
   "entity.slavicmyths.griffon_vulture": "Griffon Vulture",
-  "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg"
+  "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg",
+  "entity.slavicmyths.great_griffon_vulture": "Great Griffon Vulture",
+  "item.slavicmyths.great_griffon_vulture_spawn_egg": "Great Griffon Vulture Spawn Egg"
 }
