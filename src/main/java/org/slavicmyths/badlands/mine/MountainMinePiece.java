@@ -64,6 +64,10 @@ public final class MountainMinePiece extends StructurePiece {
         return Blocks.CAVE_AIR.defaultBlockState();
     }
     @Override public void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
+        render(w,clip);
+    }
+    // Shared with the bounded developer generation command.
+    void render(WorldGenLevel w,BoundingBox clip){
         var bounds=getBoundingBox();var p=new BlockPos.MutableBlockPos();
         for(int wx=Math.max(bounds.minX(),clip.minX());wx<=Math.min(bounds.maxX(),clip.maxX());wx++)for(int wz=Math.max(bounds.minZ(),clip.minZ());wz<=Math.min(bounds.maxZ(),clip.maxZ());wz++){
             int x=wx-origin.getX(),z=wz-origin.getZ();
