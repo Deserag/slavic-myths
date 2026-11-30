@@ -66,7 +66,7 @@ public final class BasiliskTempleBuild {
     }
     static boolean start(ServerLevel w,BlockPos o,long seed,java.util.function.Consumer<Boolean> done){
         var b=bounds(o);
-        if(JOBS.containsKey(w)||b.minY()<w.getMinBuildHeight()||b.maxY()>=w.getMaxBuildHeight()
+        if(JOBS.containsKey(w)||o.getY()<w.getMinBuildHeight()+1||b.maxY()>=w.getMaxBuildHeight()
             ||!w.getWorldBorder().isWithinBounds(new BlockPos(b.minX(),b.minY(),b.minZ()))||!w.getWorldBorder().isWithinBounds(new BlockPos(b.maxX(),b.maxY(),b.maxZ()))
             ||!BasiliskTempleRecords.get(w).reserve(o))return false;
         JOBS.put(w,new Job(w,o,seed,done));return true;

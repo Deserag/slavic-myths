@@ -6,6 +6,7 @@ import java.util.*;
 public final class BasiliskTemplePlan {
     public static final int MIN=-29,MAX=30,H=30,CZ=8,VERSION=1;
     public enum Material { AIR, TERRAIN, STONE, CRACKED, BRICK, RED, GOLD, TRIM, CARVED, PILLAR, DARK, PURPLE, CRYSTAL, RUBBLE, WOOD, FENCE, CHEST, STAIR, COPPER }
+    private static final Material[] MATERIALS=Material.values();
     public record Cache(int x,int y,int z,String loot){}
     public final long seed;
     private final byte[] cells=new byte[60*60*H];
@@ -89,11 +90,19 @@ public final class BasiliskTemplePlan {
         box(-2,24,CZ-5,2,24,CZ-1,Material.TRIM);
         box(-1,25,CZ-5,1,25,CZ-2,Material.DARK);
         for(int x:new int[]{-3,3}){put(x,26,CZ-4,Material.PURPLE);put(x/3*2,25,CZ-6,Material.TRIM);put(x/3*2,24,CZ-6,Material.TRIM);}
-        for(Cache c:caches)put(c.x,c.y,c.z,Material.CHEST);
+        // Carved serpent motifs in the facade, with dark red backing.
+        for(int s:new int[]{-1,1})for(int y=2;y<=7;y++){
+            for(int dx=-2;dx<=2;dx++)put(s*12+dx,y,-18,Material.RED);
+            int dx=(int)Math.round(1.3*Math.sin((y-2)*1.4));
+            put(s*12+dx,y,-19,Material.GOLD);
+        }
+        // Open the jaws and leave actual teeth; not a dark solid cube.
+        box(-1,25,CZ-6,1,25,CZ-3,Material.AIR);
+        for(Cache c:caches){put(c.x,c.y,c.z,Material.CHEST);put(c.x,c.y+1,c.z,Material.AIR);}
     }
     public boolean authored(int x,int z){return x>=MIN&&x<=MAX&&z>=MIN&&z<=MAX&&!(Math.abs(x)>26&&Math.abs(z)>26);}
     private int index(int x,int y,int z){return ((x-MIN)*60+(z-MIN))*H+y;}
-    public Material at(int x,int y,int z){return !authored(x,z)||y<0||y>=H?Material.AIR:Material.values()[cells[index(x,y,z)]];}
+    public Material at(int x,int y,int z){return !authored(x,z)||y<0||y>=H?Material.AIR:MATERIALS[cells[index(x,y,z)]];}
     private void put(int x,int y,int z,Material m){if(authored(x,z)&&y>=0&&y<H)cells[index(x,y,z)]=(byte)m.ordinal();}
     private void box(int x0,int y0,int z0,int x1,int y1,int z1,Material m){for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)for(int y=y0;y<=y1;y++)put(x,y,z,m);}
     private void ball(int x,int y,int z,int r,Material m){for(int a=-r;a<=r;a++)for(int b=-r;b<=r;b++)for(int c=-r;c<=r;c++)if(a*a+b*b+c*c<=r*r+1)put(x+a,y+b,z+c,m);}
@@ -107,7 +116,8 @@ public final class BasiliskTemplePlan {
         for(int x=cx-3;x<=cx+3;x++)for(int z=cz-3;z<=cz+3;z++){
             boolean edge=Math.abs(x-cx)==3||Math.abs(z-cz)==3;
             for(int y=1;y<=10;y++){
-                if(y<=3&&Math.abs(x-cx)<=1&&z==cz+(cz<0?3:-3))continue;
+                if(y<9&&!edge){put(x,y,z,Material.AIR);continue;}
+                if(y<=3&&Math.abs(x-cx)<=1&&z==cz+(cz<0?3:-3)){put(x,y,z,Material.AIR);continue;}
                 if(y==9||edge&&y<9)put(x,y,z,y==9||y==8?Material.TRIM:y==4?Material.GOLD:weather(x,y,z,Material.BRICK));
                 if(y==10&&edge&&Math.floorMod(x+z,2)==0)put(x,y,z,Material.CARVED);
             }

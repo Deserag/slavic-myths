@@ -14,7 +14,7 @@ public final class BasiliskTempleCommands {
     private static int generate(CommandSourceStack s,long seed){
         var w=s.getLevel();var at=BlockPos.containing(s.getPosition());
         int surface=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ());
-        int y=Math.max(w.getMinBuildHeight()+12,Math.min(surface-1,w.getMaxBuildHeight()-BasiliskTemplePlan.H));
+        int y=Math.max(w.getMinBuildHeight()+1,Math.min(surface-1,w.getMaxBuildHeight()-BasiliskTemplePlan.H));
         var origin=new BlockPos(at.getX(),y,at.getZ()+29);
         if(!BasiliskTempleBuild.start(w,origin,seed,spawned->s.sendSuccess(()->Component.literal("Basilisk temple complete. Boss: "+(spawned?"spawned":"awaits survival player; check difficulty")),true))){
             s.sendFailure(Component.literal("Temple generation already running, overlaps an existing temple, or exceeds world bounds."));return 0;
