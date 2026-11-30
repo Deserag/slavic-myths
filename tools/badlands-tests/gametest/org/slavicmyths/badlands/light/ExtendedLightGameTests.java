@@ -34,4 +34,34 @@ public final class ExtendedLightGameTests {
         h.assertTrue(BadlandsLights.NODE.get().asItem()==Items.AIR,"helper has no item");
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=120)
+    public static void sharedNodesAndCleanup(GameTestHelper h){
+        var w=h.getLevel();
+        // Entire 11x3x3 sealed tunnel fits the 12x6x12 empty test template.
+        // Two floor torches four blocks from the common node. All other rays blocked.
+        for(int x=0;x<=10;x++)for(int y=1;y<=3;y++)for(int z=4;z<=6;z++){
+            boolean edge=x==0||x==10||y!=2||z!=5;
+            w.setBlock(h.absolutePos(new BlockPos(x,y,z)),(edge?net.minecraft.world.level.block.Blocks.STONE:net.minecraft.world.level.block.Blocks.CAVE_AIR).defaultBlockState(),3);
+        }
+        var a=h.absolutePos(new BlockPos(1,2,5));
+        var b=h.absolutePos(new BlockPos(9,2,5));
+        var node=h.absolutePos(new BlockPos(5,2,5));
+        // Use the world X/Z orientation chosen by GameTest, preserving distance.
+        w.setBlock(a,BadlandsLights.FIRE_TORCH.get().defaultBlockState(),3);
+        w.setBlock(b,BadlandsLights.FIRE_TORCH.get().defaultBlockState(),3);
+        h.runAfterDelay(20,()->{
+            h.assertTrue(w.getBlockState(node).is(BadlandsLights.NODE.get()),"shared light node created");
+            h.assertTrue(w.getBrightness(net.minecraft.world.level.LightLayer.BLOCK,node)==15,"helper contributes real block light");
+            w.removeBlock(a,false);
+        });
+        h.runAfterDelay(40,()->{
+            h.assertTrue(w.getBlockState(node).is(BadlandsLights.NODE.get()),"second source keeps shared node alive");
+            w.removeBlock(b,false);
+        });
+        h.runAfterDelay(65,()->{
+            h.assertTrue(w.getBlockState(node).is(net.minecraft.world.level.block.Blocks.CAVE_AIR),"restore original cave air");
+            h.assertTrue(w.getBrightness(net.minecraft.world.level.LightLayer.BLOCK,node)==0,"no ghost light after final removal");
+            h.succeed();
+        });
+    }
 }
