@@ -20,21 +20,21 @@ public final class ClayGolemRenderer extends EntityRenderer<ClayGolem> {
   p.popPose();super.render(b,yaw,partial,p,buffers,light);
  }
  private static void mesh(PoseStack stack,MultiBufferSource buffers,int light,int overlay,ClayGolemPose pose,int mask,float death,float burst,float transition,float rebuild,float pulse){
-  var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float[][] vertices=new float[8][];int index=0,repair=-1;
+  var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float[][] vertices=new float[8][3];ClayGolemPose.Prepared prepared=pose.prepare();int index=0,repair=-1;
   if(rebuild>=0)for(int z:new int[]{HEAVY,LIGHT,CHEST,HEAD,LEFT_LEG,RIGHT_LEG})if(!intact(mask,z)){repair=z;break;}
   for(float[] b:ClayGolemGeometry.BOXES){
    int id=index++;int zone=ClayGolemGeometry.zone(b);boolean visible=ClayGolemGeometry.visible(b,mask),falling=!visible&&transition>=0&&transition<.90F&&(zone==CHEST||zone==HEAD),restoring=!visible&&repair==zone&&rebuild>=0;
    if(!visible&&!falling&&!restoring)continue;
    int group=(int)b[7],color=ClayGolemGeometry.COLORS[(int)b[6]],packed=b[6]==5||b[6]==8||b[6]==9?LightTexture.FULL_BRIGHT:light;
    if(death>0&&group==9){packed=light;color=0xff672d23;}
-   float cx=0,cy=0,cz=0;
+   float cx=0,cy=0,cz=0;int bone=ClayGolemPose.resolveGroup(group,b[0]+b[3]*.5F,b[2]+b[5]*.5F);
    for(int j=0;j<8;j++){
-    float[] v=pose.point(group,b[0]+((j&1)==0?0:b[3]),b[1]+((j&2)==0?0:b[4]),b[2]+((j&4)==0?0:b[5]));
+    float[] v=vertices[j];prepared.point(bone,b[0]+((j&1)==0?0:b[3]),b[1]+((j&2)==0?0:b[4]),b[2]+((j&4)==0?0:b[5]),v);
     if(falling){float t=Math.max(0,(transition-.35F)/.55F);v[0]+=(float)Math.sin(id*2.7)*t*2;v[2]+=(float)Math.cos(id*3.1)*t*1.5F;v[1]=Math.max(.05F,v[1]-t*t*(3+(id%5)*.4F));}
     if(restoring){float t=Math.clamp(1-(rebuild-.25F)/.72F,0,1);v[0]+=(float)Math.sin(id*2.7)*t*1.8F;v[2]+=(float)Math.cos(id*3.1)*t*1.4F;v[1]+=t*(.3F+id%4*.18F);}
     if(death>0){v[0]+=(float)Math.sin(id*2.7)*death*1.7F;v[2]+=(float)Math.cos(id*3.1)*death*1.2F;v[1]=Math.max(.05F,v[1]-death*death*(3+(id%5)*.4F));}
     if(group==9&&death==0){float s=1+.035F*(float)Math.sin(pulse)+.2F*(float)Math.sin(burst*Math.PI);v[0]*=s;v[1]=5.4F+(v[1]-5.4F)*s;}
-    vertices[j]=v;cx+=v[0]/8;cy+=v[1]/8;cz+=v[2]/8;
+    cx+=v[0]/8;cy+=v[1]/8;cz+=v[2]/8;
    }for(int[] f:FACES)face(stack.last(),out,vertices,f,cx,cy,cz,color,packed,overlay);
   }
  }

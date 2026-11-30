@@ -27,7 +27,17 @@ public final class ClayGolem extends Monster {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),
  AGE=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT), MASK=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),
  PHASE=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT), DURATION=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),
- CONTACT=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT);
+ CONTACT=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),
+ SERIAL=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT);
+ private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.LONG);
+ private static final List<EntityDataAccessor<Float>> FROM=List.of(
+  SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),
+  SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),
+  SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),
+  SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT),SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.FLOAT));
+ private static final float BLEND_TICKS=6;
+ private int clientSerial=Integer.MIN_VALUE;
+ private float clientPreviousAge,clientAge;
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.clay_ivanushka","Глиняный Иванушка"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
  private final Section[] sections=new Section[12];
  private final float[] partDamage=new float[7];
@@ -62,7 +72,7 @@ public final class ClayGolem extends Monster {
  }
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){
-  super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(AGE,0);b.define(MASK,ALL);b.define(PHASE,1);b.define(DURATION,40);b.define(CONTACT,0);
+  super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(AGE,0);b.define(MASK,ALL);b.define(PHASE,1);b.define(DURATION,40);b.define(CONTACT,0);b.define(SERIAL,0);b.define(START,0L);for(var id:FROM)b.define(id,0F);
  }
  public int action(){return entityData.get(ACTION);}
  public int actionAge(){return entityData.get(AGE);}
@@ -70,8 +80,30 @@ public final class ClayGolem extends Monster {
  public int phase(){return entityData.get(PHASE);}
  public int actionDuration(){return entityData.get(DURATION);}
  public int releaseTick(){return entityData.get(CONTACT);}
- public float progress(float partial){return Math.clamp((actionAge()+partial)/Math.max(1,actionDuration()),0,1);}
- public ClayGolemPose pose(float partial){return ClayGolemPose.sample(action(),action()==IDLE?((tickCount+partial)%40)/40F:progress(partial),walkAnimation.position(partial),walkAnimation.speed(partial));}
+ private float serverAnimationAge(){return action()==IDLE?Math.clamp(level().getGameTime()-entityData.get(START),0,1000000000L):actionAge();}
+ private void advanceClientAnimation(){
+  int serial=entityData.get(SERIAL);
+  float authoritative=serverAnimationAge();
+  if(clientSerial!=serial){clientSerial=serial;clientPreviousAge=clientAge=action()==IDLE?Math.min(authoritative,BLEND_TICKS):Math.min(authoritative,actionDuration());return;}
+  clientPreviousAge=clientAge;
+  clientAge=action()==IDLE?Math.min(BLEND_TICKS,clientAge+1):ClayGolemPose.advanceClock(clientAge,authoritative,actionDuration());
+ }
+ private float animationAge(float partial){
+  if(!level().isClientSide||clientSerial!=entityData.get(SERIAL))return serverAnimationAge()+partial;
+  return clientPreviousAge+(clientAge-clientPreviousAge)*Math.clamp(partial,0,1);
+ }
+ public float progress(float partial){return Math.clamp(animationAge(partial)/Math.max(1,actionDuration()),0,1);}
+ public ClayGolemPose pose(float partial){
+  float age=animationAge(partial);
+  ClayGolemPose next=ClayGolemPose.sample(action(),action()==IDLE?((tickCount+partial)%40)/40F:ClayGolemPose.contactProgress(action(),age,actionDuration(),releaseTick()),walkAnimation.position(partial),walkAnimation.speed(partial));
+  if(age>=BLEND_TICKS||entityData.get(SERIAL)==0)return next;
+  float[] previous=new float[FROM.size()];for(int i=0;i<previous.length;i++)previous[i]=entityData.get(FROM.get(i));
+  return ClayGolemPose.from(previous).blend(next,age/BLEND_TICKS);
+ }
+ private void changeAnimation(int next,int duration,int contact){
+  float[] previous=pose(0).channels();for(int i=0;i<previous.length;i++)entityData.set(FROM.get(i),previous[i]);
+  entityData.set(START,level().getGameTime());entityData.set(ACTION,next);entityData.set(AGE,0);entityData.set(DURATION,duration);entityData.set(CONTACT,contact);entityData.set(SERIAL,entityData.get(SERIAL)+1);
+ }
  @Override public boolean removeWhenFarAway(double d){return false;}
  @Override public boolean isPushable(){return false;}
  @Override public boolean canBeAffected(MobEffectInstance e){return !e.getEffect().equals(MobEffects.POISON)&&super.canBeAffected(e);}
@@ -97,14 +129,15 @@ public final class ClayGolem extends Monster {
  private Vec3 world(float[] p){Vec3 f=forward(),side=new Vec3(-f.z,0,f.x);return position().add(side.scale(p[0])).add(0,p[1],0).add(f.scale(-p[2]));}
  private void updateSections(){
   if(sections[0]==null)return;
-  ClayGolemPose p=pose(0);double[][] limits=new double[sections.length][6];
+  ClayGolemPose.Prepared p=pose(0).prepare();float[] vertex=new float[3];Vec3 f=forward();double sx=-f.z,sz=f.x;double ox=getX(),oy=getY(),oz=getZ();double[][] limits=new double[sections.length][6];
   for(double[] a:limits){Arrays.fill(a,0,3,Double.POSITIVE_INFINITY);Arrays.fill(a,3,6,Double.NEGATIVE_INFINITY);}
   for(float[] b:ClayGolemGeometry.BOXES){
    if(!ClayGolemGeometry.visible(b,mask()))continue;
    int zone=sectionFor(b);
    double[] a=limits[zone];
-   for(int i=0;i<8;i++){Vec3 v=world(p.point((int)b[7],b[0]+((i&1)==0?0:b[3]),b[1]+((i&2)==0?0:b[4]),b[2]+((i&4)==0?0:b[5])));
-    a[0]=Math.min(a[0],v.x);a[1]=Math.min(a[1],v.y);a[2]=Math.min(a[2],v.z);a[3]=Math.max(a[3],v.x);a[4]=Math.max(a[4],v.y);a[5]=Math.max(a[5],v.z);}
+   int group=ClayGolemPose.resolveGroup((int)b[7],b[0]+b[3]*.5F,b[2]+b[5]*.5F);
+   for(int i=0;i<8;i++){p.point(group,b[0]+((i&1)==0?0:b[3]),b[1]+((i&2)==0?0:b[4]),b[2]+((i&4)==0?0:b[5]),vertex);double x=ox+sx*vertex[0]-f.x*vertex[2],y=oy+vertex[1],z=oz+sz*vertex[0]-f.z*vertex[2];
+    a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.min(a[2],z);a[3]=Math.max(a[3],x);a[4]=Math.max(a[4],y);a[5]=Math.max(a[5],z);}
   }
   for(int i=0;i<sections.length;i++){Section s=sections[i];double[] a=limits[i];
    if(!Double.isFinite(a[0])){s.setPos(getX(),getY(),getZ());s.setBoundingBox(new AABB(position(),position()));continue;}
@@ -146,12 +179,12 @@ public final class ClayGolem extends Monster {
   }return ok;
  }
  private boolean valid(ServerPlayer p){return p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
- private void face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return;float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);yHeadRot=yBodyRot=yaw;}
+ private boolean face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return true;float wanted=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float delta=net.minecraft.util.Mth.wrapDegrees(wanted-getYRot()),yaw=getYRot()+Math.clamp(delta,-8F,8F);setYRot(yaw);yHeadRot=yBodyRot=yaw;return Math.abs(delta)<=8F;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
  private void ring(ServerLevel w,Vec3 c,double r){for(int i=0;i<28;i++){double a=i*Math.PI/14;w.sendParticles(ParticleTypes.CRIT,c.x+Math.cos(a)*r,c.y+.12,c.z+Math.sin(a)*r,1,0,0,0,0);}}
  private void dust(ServerLevel w,Vec3 c){w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),c.x,c.y+.2,c.z,25,.75,.3,.75,.06);}
  private void start(int a,ServerPlayer p,ServerLevel w){
-  lockedMask=mask();entityData.set(ACTION,a);entityData.set(AGE,0);entityData.set(DURATION,duration(a,lockedMask));entityData.set(CONTACT,contact(a,lockedMask,phase()));
+  lockedMask=mask();changeAnimation(a,duration(a,lockedMask),contact(a,lockedMask,phase()));
   hit.clear();quakeHits.forEach(Set::clear);marks.clear();stop();if(p!=null){face(p.position());aim=p.position();}else aim=position();dir=forward();
   if(a>=SLAM&&a<=BURIAL)ready[a]=w.getGameTime()+cooldown(a,lockedMask,phase());
   if(a==REBUILD){interrupt=0;rebuildPart=-1;for(int z:new int[]{HEAVY,LIGHT,CHEST,HEAD,LEFT_LEG,RIGHT_LEG})if(!intact(mask(),z)){rebuildPart=z;break;}}
@@ -159,7 +192,7 @@ public final class ClayGolem extends Monster {
    .forEach(q->{Vec3 v=q.position();if(marks.stream().noneMatch(m->ClayGolemBurialPlan.at(m.x,m.y,m.z).overlaps(ClayGolemBurialPlan.at(v.x,v.y,v.z))))marks.add(v);});
   playSound(SoundEvents.RAVAGER_ROAR,1.4F,.57F);
  }
- private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);entityData.set(DURATION,40);entityData.set(CONTACT,0);marks.clear();hit.clear();rebuildPart=-1;rest=phase()==1?18:11;stop();}
+ private void finish(){changeAnimation(IDLE,40,0);marks.clear();hit.clear();rebuildPart=-1;rest=phase()==1?18:11;stop();}
  private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double sector,double knock,boolean ground){
   for(ServerPlayer p:w.players()){Vec3 delta=flat(p.position().subtract(center)),from=flat(p.position().subtract(position()));
    if(!valid(p)||delta.lengthSqr()>radius*radius||Math.abs(p.getY()-center.y)>height||ground&&!p.onGround()||sector>-1&&dir.dot(from.normalize())<sector||!hasLineOfSight(p)||!hit.add(p.getUUID()))continue;
@@ -208,7 +241,7 @@ public final class ClayGolem extends Monster {
    var m=ModEntities.CLAY_GOLEM_MINION.get().create(w);if(m==null)continue;m.bind(this);m.moveTo(v.x,v.y,v.z,getYRot(),0);if(w.noCollision(m,m.getBoundingBox()))w.addFreshEntity(m);}
  }
  @Override public void tick(){
-  super.tick();updateSections();if(!(level() instanceof ServerLevel w))return;
+  super.tick();if(level().isClientSide){advanceClientAnimation();updateSections();return;}updateSections();if(!(level() instanceof ServerLevel w))return;
   if(!isAlive()){bar.removeAllPlayers();return;}if(home==null)home=position();bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
   if(tickCount%20==0){for(var p:List.copyOf(bar.getPlayers()))if(p.isSpectator()||distanceToSqr(p)>4096)bar.removePlayer(p);for(var p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=4096&&!bar.getPlayers().contains(p))bar.addPlayer(p);}
   effects(w);if(isNoAi())return;
@@ -221,7 +254,7 @@ public final class ClayGolem extends Monster {
   for(int i=0;i<order.length;i++){
    int a=order[Math.floorMod(sequence+i,order.length)];double reach=switch(a){case SLAM,SWEEP->7;case QUAKE->16;case BURST->12;case SPIKES->18;case GRAB->16;case THROW,WALL,BURIAL->32;case MINIONS,REBUILD->24;default->0;};
    if(!allowed(a,phase(),mask(),rebuilds)||ready[a]>w.getGameTime()||d>reach||(!hasLineOfSight(p)&&a!=REBUILD&&a!=MINIONS)||a==THROW&&d<7||a==WALL&&d<10)continue;
-   sequence+=i+1;start(a,p,w);return;
+   if(!face(p.position())){stop();return;}sequence+=i+1;start(a,p,w);return;
   }
   if(d>5)getNavigation().moveTo(p,1);else{face(p.position());stop();}
  }
@@ -251,7 +284,7 @@ public final class ClayGolem extends Monster {
   }
   if(n>=actionDuration())finish();
  }
- @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)cleanup(w);bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);entityData.set(DURATION,20);super.die(s);}
+ @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)cleanup(w);bar.removeAllPlayers();changeAnimation(DEATH,20,0);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(20,actionAge()+1));super.tickDeath();}
  @Override public void remove(RemovalReason r){if(level() instanceof ServerLevel w&&r.shouldDestroy())cleanup(w);bar.removeAllPlayers();super.remove(r);}
  @Override public void addAdditionalSaveData(CompoundTag n){

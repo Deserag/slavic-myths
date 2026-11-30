@@ -10,6 +10,25 @@ public class ClayGolemRulesTest {
   check(Math.abs(contact(THROW,ALL,1)/(double)duration(THROW,ALL)-.56)<.03);
   check(movement(ALL)==.14&&movement(0)<.19);
   var sweep=org.slavicmyths.badlands.ClayGolemPose.sample(SWEEP,.52F,0,0);check(sweep.heavyYaw()>50);
+  // Sub-frame sampling at 240 Hz must be finite and continuous, even at fastest armor stage.
+  for(int action=IDLE;action<=DEATH;action++){
+   int ticks=duration(action,0),release=contact(action,0,2);
+   var prev=org.slavicmyths.badlands.ClayGolemPose.sample(action,0,0,0);
+   for(int i=1;i<=ticks*12;i++){
+    float p=org.slavicmyths.badlands.ClayGolemPose.contactProgress(action,i/12F,ticks,release);
+    var next=org.slavicmyths.badlands.ClayGolemPose.sample(action,p,0,0);
+    float[] a=prev.channels(),b=next.channels();
+    for(int j=0;j<a.length;j++)check(Float.isFinite(b[j])&&Math.abs(a[j]-b[j])<12);
+    float[] point=next.point(13,-23,-5,59),fast=new float[3];next.prepare().point(13,-23,-5,59,fast);
+    for(int j=0;j<3;j++)check(Math.abs(point[j]-fast[j])<.0001F);
+    prev=next;
+   }
+  }
+  var outgoing=org.slavicmyths.badlands.ClayGolemPose.sample(SLAM,.44F,0,0);
+  var incoming=org.slavicmyths.badlands.ClayGolemPose.sample(IDLE,0,0,0);
+  check(outgoing.blend(incoming,0).equals(outgoing));check(outgoing.blend(incoming,1).equals(incoming));
+  check(Math.abs(org.slavicmyths.badlands.ClayGolemPose.contactProgress(BURIAL,30,duration(BURIAL,0),30)-.55F)<.00001F);
+  float clock=0;for(int i=0;i<100;i++){float next=org.slavicmyths.badlands.ClayGolemPose.advanceClock(clock,(i/4)*4,80);check(next>=clock&&next-clock<1.36F);clock=next;}check(clock==80);
   check(!allowed(SLAM,2,ALL&~(1<<HEAVY),0));
   check(allowed(REBUILD,1,0,2)&&!allowed(REBUILD,1,0,3)&&!allowed(REBUILD,2,0,0));
   check(!allowed(BURST,1,ALL,0)&&allowed(BURST,2,ALL,0));
