@@ -45,9 +45,9 @@ public final class MountainMinePlan {
         entry=new Room(0,22,-76,8,8,9,Zone.ENTRY);
         if(version>=2){
             Room hub=new Room(0,16,-53,12,10,12,Zone.HUB);
-            Room mine=new Room(-flip*(42+r.nextInt(5)),9,-48,19+r.nextInt(4),15,14,Zone.MINE);
-            Room crystal=new Room(flip*(42+r.nextInt(5)),5,-44,20+r.nextInt(4),17,23,Zone.CRYSTAL);
-            Room deposit=new Room(-flip*56,-5,-11,16+r.nextInt(4),13,15,Zone.DEPOSIT);
+            Room mine=new Room(-flip*(42+r.nextInt(5)),9,-48,19+r.nextInt(4)+(variant==Variant.ABANDONED_MINE?4:0),15,14,Zone.MINE);
+            Room crystal=new Room(flip*(42+r.nextInt(5)),5,-44,20+r.nextInt(4)+(variant==Variant.CRYSTAL_CAVERN?4:0),17,23,Zone.CRYSTAL);
+            Room deposit=new Room(-flip*56,-5,-11,16+r.nextInt(4)+(variant==Variant.MINERAL_RIFT?4:0),13,15,Zone.DEPOSIT);
             Room cavern=new Room(flip*56,-5,-9,16+r.nextInt(4),15,19,Zone.CAVERN);
             Room workshop=new Room(-flip*62,-15,24,12,11,11,Zone.WORKSHOP);
             Room geode=new Room(flip*62,-15,24,12,11,16,Zone.GEODE);
