@@ -4,9 +4,9 @@ import java.util.*;
 
 /** Versioned, seed-only geometry. Coordinates are relative to the owning chunk center. */
 public final class MountainMinePlan {
-    public static final int VERSION=1, RADIUS=94, BOTTOM=-31, TOP=48;
+    public static final int VERSION=2, RADIUS=94, BOTTOM=-31, TOP=48;
     public enum Variant { ABANDONED_MINE, CRYSTAL_CAVERN, MINERAL_RIFT }
-    public enum Zone { ENTRY, MINE, CRYSTAL, DEPOSIT, LAIR, TUNNEL }
+    public enum Zone { ENTRY, MINE, CRYSTAL, DEPOSIT, LAIR, TUNNEL, HUB, CAVERN, WORKSHOP, GEODE }
     public record Room(int x,int y,int z,int rx,int rz,int height,Zone zone){
         boolean covers(int px,int pz,int margin){
             double dx=(px-x)/(double)(rx+margin),dz=(pz-z)/(double)(rz+margin);
@@ -30,16 +30,36 @@ public final class MountainMinePlan {
     }
     public record Column(int floor,int roof,Zone zone){}
     public final long seed;
+    public final int version;
     public final Variant variant;
     public final List<Room> rooms;
     public final List<Passage> passages;
     public final Room entry,lair;
-    public MountainMinePlan(long seed){
-        this.seed=seed;
+    public MountainMinePlan(long seed){this(seed,VERSION);}
+    public MountainMinePlan(long seed,int version){
+        if(version<1||version>VERSION)throw new IllegalArgumentException("Unknown mountain mine plan version "+version);
+        this.seed=seed;this.version=version;
         Random r=new Random(seed);
         variant=Variant.values()[r.nextInt(Variant.values().length)];
         int flip=r.nextBoolean()?1:-1;
         entry=new Room(0,22,-76,8,8,9,Zone.ENTRY);
+        if(version>=2){
+            Room hub=new Room(0,16,-53,12,10,12,Zone.HUB);
+            Room mine=new Room(-flip*(42+r.nextInt(5)),9,-48,19+r.nextInt(4),15,14,Zone.MINE);
+            Room crystal=new Room(flip*(42+r.nextInt(5)),5,-44,20+r.nextInt(4),17,23,Zone.CRYSTAL);
+            Room deposit=new Room(-flip*56,-5,-11,16+r.nextInt(4),13,15,Zone.DEPOSIT);
+            Room cavern=new Room(flip*56,-5,-9,16+r.nextInt(4),15,19,Zone.CAVERN);
+            Room workshop=new Room(-flip*62,-15,24,12,11,11,Zone.WORKSHOP);
+            Room geode=new Room(flip*62,-15,24,12,11,16,Zone.GEODE);
+            lair=new Room(0,-29,49,43,38,53,Zone.LAIR);
+            rooms=List.of(entry,hub,mine,crystal,deposit,cavern,workshop,geode,lair);
+            List<Passage> connections=new ArrayList<>(List.of(new Passage(entry,hub,4),new Passage(hub,mine,4),new Passage(hub,crystal,4),
+                new Passage(mine,deposit,4),new Passage(crystal,cavern,4),new Passage(deposit,workshop,4),new Passage(cavern,geode,4),
+                new Passage(workshop,lair,5),new Passage(geode,lair,5)));
+            if(r.nextBoolean())connections.add(new Passage(deposit,cavern,4));
+            passages=List.copyOf(connections);
+            return;
+        }
         Room mine=new Room(-flip*30,12,-40,variant==Variant.ABANDONED_MINE?26:19,22,14,Zone.MINE);
         Room crystal=new Room(flip*43,4,-28,variant==Variant.CRYSTAL_CAVERN?34:24,25,25,Zone.CRYSTAL);
         Room deposit=new Room(-flip*49,-13,15,variant==Variant.MINERAL_RIFT?29:22,23,19,Zone.DEPOSIT);
