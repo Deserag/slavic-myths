@@ -50,6 +50,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> STRIPED_HYENA = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.STRIPED_HYENA, 0.85F, 1.1F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> PERSIAN_LEOPARD = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD, 0.85F, 1.1F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> PHEASANT = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT, 0.45F, 0.65F);
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.Basilisk>> BASILISK=ENTITIES.register("basilisk",()->EntityType.Builder.of(org.slavicmyths.badlands.Basilisk::new,MobCategory.MONSTER).sized(2.5F,4.6F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:basilisk"));
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.BasiliskGuard>> BASILISK_GUARD=ENTITIES.register("basilisk_guard",()->EntityType.Builder.of(org.slavicmyths.badlands.BasiliskGuard::new,MobCategory.MONSTER).sized(.9F,1.8F).clientTrackingRange(16).build("slavicmyths:basilisk_guard"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GriffonBoss>> GREAT_GRIFFON_VULTURE = ENTITIES.register("great_griffon_vulture",()->EntityType.Builder.of(org.slavicmyths.badlands.GriffonBoss::new,MobCategory.CREATURE).sized(2.2F,4.5F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:great_griffon_vulture"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GoldLizard>> GOLD_LIZARD = ENTITIES.register("gold_lizard",()->EntityType.Builder.of(org.slavicmyths.badlands.GoldLizard::new,MobCategory.MONSTER).sized(4.5F,4.3F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:gold_lizard"));
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.ClayGolem>> CLAY_GOLEM=ENTITIES.register("clay_ivanushka",()->EntityType.Builder.of(org.slavicmyths.badlands.ClayGolem::new,MobCategory.MONSTER).sized(2.5F,7.5F).fireImmune().clientTrackingRange(32).updateInterval(1).build("slavicmyths:clay_ivanushka"));
@@ -136,6 +138,8 @@ public final class ModEntities {
         event.put(STRIPED_HYENA.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.STRIPED_HYENA).build());
         event.put(PERSIAN_LEOPARD.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD).build());
         event.put(PHEASANT.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT).build());
+        event.put(BASILISK.get(),org.slavicmyths.badlands.Basilisk.attributes().build());
+        event.put(BASILISK_GUARD.get(),org.slavicmyths.badlands.BasiliskGuard.attributes().build());
         event.put(GREAT_GRIFFON_VULTURE.get(),org.slavicmyths.badlands.GriffonBoss.attributes().build());
         event.put(GOLD_LIZARD.get(),org.slavicmyths.badlands.GoldLizard.attributes().build());
         event.put(CLAY_GOLEM.get(),org.slavicmyths.badlands.ClayGolem.attributes().build());

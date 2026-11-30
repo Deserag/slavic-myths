@@ -499,6 +499,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.STRIPED_HYENA.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.STRIPED_HYENA,0.47F));
         event.registerEntityRenderer(ModEntities.PERSIAN_LEOPARD.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD,0.47F));
         event.registerEntityRenderer(ModEntities.PHEASANT.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT,0.25F));
+        event.registerEntityRenderer(ModEntities.BASILISK.get(),BasiliskRenderer::new);
+        event.registerEntityRenderer(ModEntities.BASILISK_GUARD.get(),BasiliskRenderer.Guard::new);
         event.registerEntityRenderer(ModEntities.GREAT_GRIFFON_VULTURE.get(),GriffonBossRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLD_LIZARD.get(),GoldLizardRenderer::new);
         event.registerEntityRenderer(ModEntities.CLAY_GOLEM.get(),ClayGolemRenderer::new);

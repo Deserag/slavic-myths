@@ -305,6 +305,9 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> STRIPED_HYENA_SPAWN_EGG=egg("striped_hyena_spawn_egg",ModEntities.STRIPED_HYENA,0xa89980,0x3c3836);
     public static final DeferredHolder<Item, Item> PERSIAN_LEOPARD_SPAWN_EGG=egg("persian_leopard_spawn_egg",ModEntities.PERSIAN_LEOPARD,0xc99543,0x4e3728);
     public static final DeferredHolder<Item, Item> PHEASANT_SPAWN_EGG=egg("pheasant_spawn_egg",ModEntities.PHEASANT,0xa85d32,0x225a50);
+    public static final DeferredHolder<Item,Item> BASILISK_SPAWN_EGG=egg("basilisk_spawn_egg",ModEntities.BASILISK,0x526b40,0xb94b32);
+    public static final DeferredHolder<Item,Item> BASILISK_ANTIDOTE=ITEMS.register("basilisk_antidote",()->new org.slavicmyths.badlands.BasiliskAntidote(new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item,Item> BASILISK_MIRROR_SHIELD=ITEMS.register("basilisk_mirror_shield",()->new ShieldItem(new Item.Properties().durability(672)));
     public static final DeferredHolder<Item, Item> GREAT_GRIFFON_VULTURE_SPAWN_EGG=egg("great_griffon_vulture_spawn_egg",ModEntities.GREAT_GRIFFON_VULTURE,0x68442d,0xf3e8d2);
     public static final DeferredHolder<Item, Item> GOLD_LIZARD_SPAWN_EGG=egg("gold_lizard_spawn_egg",ModEntities.GOLD_LIZARD,0x9b4e31,0xf5b82b);
     public static final DeferredHolder<Item, Item> CLAY_GOLEM_SPAWN_EGG=egg("clay_ivanushka_spawn_egg",ModEntities.CLAY_GOLEM,0xa64729,0xff9c22);

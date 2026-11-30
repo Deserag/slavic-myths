@@ -141,6 +141,12 @@ public final class SlavicMyths {
         org.slavicmyths.marine.MarineAccessories.init();
         org.slavicmyths.marine.MarineArtifacts.init();
         org.slavicmyths.viy.ViyContent.init(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::jump);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::attack);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::item);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::block);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::rescue);
         org.slavicmyths.auka.AukaContent.init(bus);
         org.slavicmyths.sanctuary.SanctuaryContent.init(bus);
         org.slavicmyths.guardians.GuardianContent.init(bus);
