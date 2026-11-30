@@ -54,7 +54,7 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  private Vec3 forward(){return Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();}
  private void face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return;float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);yHeadRot=yBodyRot=yaw;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
- private boolean valid(ServerPlayer p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096);}
+ private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096);}
  private void start(int a,ServerPlayer p){entityData.set(ACTION,a);entityData.set(AGE,0);hit.clear();stop();if(p!=null){face(p.position());aim=p.position();}else aim=position();dir=forward();if(a>=BITE&&a<=RIFT){ready[a]=level().getGameTime()+cooldown(a,phase());playSound(SoundEvents.RAVAGER_ROAR,1.3F,.7F);}}
  private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);hit.clear();rest=phase()==3?10:18;stop();}
  private void ring(ServerLevel w,Vec3 c,double r){for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.CLOUD,c.x+Math.cos(a)*r,c.y+.15,c.z+Math.sin(a)*r,1,0,0,0,0);}}
