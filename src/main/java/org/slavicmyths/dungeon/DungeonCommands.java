@@ -31,7 +31,7 @@ public final class DungeonCommands {
         ServerLevel world=source.getLevel();
         BlockPos at=BlockPos.containing(source.getPosition());
         try{
-            DungeonPlan plan=DungeonPlan.create(seed,floors);
+            DungeonPlan plan=DungeonPlan.create(seed,floors,badlands);
             int surface=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ());
             int y=plan.anchorY(surface,world.getMinBuildHeight(),world.getMaxBuildHeight());
             var entrance=plan.entrance();
