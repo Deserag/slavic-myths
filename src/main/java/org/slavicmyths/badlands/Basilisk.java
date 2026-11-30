@@ -109,7 +109,7 @@ public final class Basilisk extends Monster {
  private static Vec3 flat(Vec3 v){return v.multiply(1,0,1);}
  private void face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return;float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);yHeadRot=yBodyRot=yaw;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
- private boolean valid(ServerPlayer p){return p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=48*48&&(home==null||p.position().distanceToSqr(home)<=64*64)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
+ private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=48*48&&(home==null||p.position().distanceToSqr(home)<=64*64)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
  private List<ServerPlayer> players(ServerLevel w){return w.players().stream().filter(this::valid).toList();}
  private void scale(ServerLevel w){if(scaled)return;scaled=true;double old=getMaxHealth();float hp=getHealth();getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthForPlayers(players(w).size()));setHealth(CreatureHealthBalance.proportional(hp,old,getMaxHealth()));}
  @Override public boolean hurt(DamageSource s,float amount){if(level() instanceof ServerLevel w&&s.getEntity() instanceof ServerPlayer p&&valid(p)){scale(w);setTarget(p);}return super.hurt(s,amount);}
