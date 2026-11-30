@@ -21,7 +21,7 @@ import org.slavicmyths.combat.CombatTargeting;
 import org.slavicmyths.combat.CreatureBossBar;
 import static org.slavicmyths.badlands.GoldLizardRules.*;
 
-public final class GoldLizard extends PathfinderMob {
+public final class GoldLizard extends net.minecraft.world.entity.monster.Monster {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT), AGE=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT), PHASE=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.gold_lizard","Золотоносный ящер"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
  private final long[] ready=new long[11];
@@ -29,8 +29,12 @@ public final class GoldLizard extends PathfinderMob {
  private Vec3 home,aim,dir=Vec3.ZERO;
  private int rest=20,sequence;
  public GoldLizard(EntityType<? extends GoldLizard> type,Level level){super(type,level);setPersistenceRequired();xpReward=100;}
- public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,1);}
- @Override protected void registerGoals(){}
+ public static AttributeSupplier.Builder attributes(){return net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,1);}
+ @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+ @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
+ @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Золотоносный ящер");}
+ @Override public SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor w,net.minecraft.world.DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){var result=super.finalizeSpawn(w,d,reason,data);setHealth(HP);return result;}
+ @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(AGE,0);b.define(PHASE,1);}
  public int action(){return entityData.get(ACTION);}
  public int actionAge(){return entityData.get(AGE);}

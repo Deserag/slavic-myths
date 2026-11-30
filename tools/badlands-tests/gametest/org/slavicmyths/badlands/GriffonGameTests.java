@@ -70,4 +70,16 @@ public final class GriffonGameTests {
         h.assertTrue(b.getTarget()==null,"non-player damage provoked boss");
         b.discard();h.succeed();
     }
+    @GameTest(template="empty")
+    public static void goldLizardStatsAndReload(GameTestHelper h){
+        var b=ModEntities.GOLD_LIZARD.get().create(h.getLevel());
+        h.assertTrue(b!=null,"missing gold lizard");
+        h.assertTrue(b.getMaxHealth()==1200&&b.getHealth()==1200,"incorrect health or vanilla cap");
+        h.assertTrue(BossBarPalette.levelForId("gold_lizard")==6,"wrong danger level");
+        h.assertTrue(org.slavicmyths.registry.ModItems.GOLD_LIZARD_SPAWN_EGG.get()!=null,"missing egg");
+        b.setHealth(419);
+        var tag=new CompoundTag();b.addAdditionalSaveData(tag);b.readAdditionalSaveData(tag);
+        h.assertTrue(b.phase()==3&&b.action()==GoldLizardRules.IDLE&&!b.underground(),"unsafe phase restoration");
+        b.discard();h.succeed();
+    }
 }
