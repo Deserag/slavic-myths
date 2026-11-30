@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "LCL",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:malachite"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    },
+    "C": {
+      "item": "slavicmyths:solar_crystal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:sun_heart",
+    "count": 1
+  }
+}

@@ -200,6 +200,8 @@
     "slavicmyths:agate_ore",
     "slavicmyths:mountain_stone_bricks",
     "slavicmyths:cracked_mountain_stone_bricks",
-    "slavicmyths:ore_rubble"
+    "slavicmyths:ore_rubble",
+    "slavicmyths:glowing_coal_block",
+    "slavicmyths:sun_heart"
   ]
 }

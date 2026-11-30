@@ -1665,3 +1665,6 @@ ore_rubble	decor	badlands_stone
 malachite	resources	metals
 jasper	resources	metals
 agate	resources	metals
+fire_torch	decor	badlands_stone
+glowing_coal_block	decor	badlands_stone
+sun_heart	decor	badlands_stone
