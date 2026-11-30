@@ -16,6 +16,7 @@ public final class ModBlocks {
 
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(Registries.BLOCK, SlavicMyths.MOD_ID);
+    public static final DeferredHolder<Block, Block> CLAY_GOLEM_TEMP=BLOCKS.register("clay_golem_temporary",()->new org.slavicmyths.badlands.ClayTemporaryBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.TERRACOTTA).strength(.7F).noLootTable()));
     public static final DeferredHolder<Block, Block> HEAT_BERRY_BUSH = BLOCKS.register("heat_berry_bush",()->new org.slavicmyths.farming.NetherPlant(0,plantProperties().randomTicks().noOcclusion()));
     public static final DeferredHolder<Block, Block> SERNICA_CROP = BLOCKS.register("sernica_crop",()->new org.slavicmyths.farming.NetherPlant(1,plantProperties().randomTicks().noOcclusion()));
     public static final DeferredHolder<Block, Block> COAL_PLUM_SAPLING = BLOCKS.register("coal_plum_sapling",()->new org.slavicmyths.farming.NetherPlant(2,plantProperties().randomTicks().noOcclusion()));

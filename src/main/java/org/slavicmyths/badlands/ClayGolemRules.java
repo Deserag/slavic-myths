@@ -22,7 +22,7 @@ public final class ClayGolemRules {
  public static int cooldown(int a,int mask,int phase){if(a==BURIAL)return phase==1?500:360;if(a==REBUILD)return 900;return scaled(COOLDOWN[a],mask);}
  public static float damage(int a,int phase){return (phase==1?DAMAGE:DAMAGE2)[a];}
  public static float threshold(int part){return switch(part){case HEAD->105;case CHEST->220;case HEAVY->165;case LIGHT->125;case LEFT_LEG,RIGHT_LEG->140;default->Float.MAX_VALUE;};}
- public static boolean allowed(int a,int phase,int mask,int rebuilds){return switch(a){case SLAM,SWEEP,SPIKES->intact(mask,HEAVY);case THROW,GRAB,WALL,BURIAL->intact(mask,LIGHT)||a==BURIAL;case QUAKE->intact(mask,LEFT_LEG)||intact(mask,RIGHT_LEG);case MINIONS->broken(mask)>0&&phase==1;case REBUILD->phase==1&&broken(mask)>0&&rebuilds<MAX_REBUILDS;case BURST->phase==2;default->false;};}
+ public static boolean allowed(int a,int phase,int mask,int rebuilds){return switch(a){case SLAM,SWEEP,SPIKES->intact(mask,HEAVY);case THROW,GRAB,WALL,BURIAL->intact(mask,LIGHT)||a==BURIAL;case QUAKE->intact(mask,LEFT_LEG)||intact(mask,RIGHT_LEG);case MINIONS->broken(mask)>0;case REBUILD->phase==1&&broken(mask)>0&&rebuilds<MAX_REBUILDS;case BURST->phase==2;default->false;};}
  public static int trapLimit(int phase){return phase==1?3:5;}
  public static int trapTicks(int phase){return phase==1?140:200;}
  public static int trapDot(int phase){return phase==1?3:4;}

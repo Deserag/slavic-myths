@@ -52,6 +52,8 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> PHEASANT = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT, 0.45F, 0.65F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GriffonBoss>> GREAT_GRIFFON_VULTURE = ENTITIES.register("great_griffon_vulture",()->EntityType.Builder.of(org.slavicmyths.badlands.GriffonBoss::new,MobCategory.CREATURE).sized(2.2F,4.5F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:great_griffon_vulture"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GoldLizard>> GOLD_LIZARD = ENTITIES.register("gold_lizard",()->EntityType.Builder.of(org.slavicmyths.badlands.GoldLizard::new,MobCategory.MONSTER).sized(4.5F,4.3F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:gold_lizard"));
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.ClayGolem>> CLAY_GOLEM=ENTITIES.register("clay_ivanushka",()->EntityType.Builder.of(org.slavicmyths.badlands.ClayGolem::new,MobCategory.MONSTER).sized(2.5F,7.5F).fireImmune().clientTrackingRange(32).updateInterval(1).build("slavicmyths:clay_ivanushka"));
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.ClayGolemMinion>> CLAY_GOLEM_MINION=ENTITIES.register("clay_ivanushka_minion",()->EntityType.Builder.of(org.slavicmyths.badlands.ClayGolemMinion::new,MobCategory.MONSTER).sized(1.15F,1.8F).fireImmune().clientTrackingRange(12).updateInterval(2).build("slavicmyths:clay_ivanushka_minion"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GriffonVulture>> GRIFFON_VULTURE = ENTITIES.register("griffon_vulture",()->EntityType.Builder.of(org.slavicmyths.badlands.GriffonVulture::new,MobCategory.CREATURE).sized(.85F,1.25F).clientTrackingRange(16).updateInterval(2).build("slavicmyths:griffon_vulture"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> STEPPE_EAGLE = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.STEPPE_EAGLE, 0.75F, 1.05F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.Skarapeya>> SKARAPEYA = ENTITIES.register("skarapeya",()->EntityType.Builder.<org.slavicmyths.savanna.Skarapeya>of(org.slavicmyths.savanna.Skarapeya::new,MobCategory.MONSTER).sized(4.5F,7F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:skarapeya"));
@@ -136,6 +138,8 @@ public final class ModEntities {
         event.put(PHEASANT.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT).build());
         event.put(GREAT_GRIFFON_VULTURE.get(),org.slavicmyths.badlands.GriffonBoss.attributes().build());
         event.put(GOLD_LIZARD.get(),org.slavicmyths.badlands.GoldLizard.attributes().build());
+        event.put(CLAY_GOLEM.get(),org.slavicmyths.badlands.ClayGolem.attributes().build());
+        event.put(CLAY_GOLEM_MINION.get(),org.slavicmyths.badlands.ClayGolemMinion.attributes().build());
         event.put(GRIFFON_VULTURE.get(),org.slavicmyths.badlands.GriffonVulture.attributes().build());
         event.put(STEPPE_EAGLE.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.STEPPE_EAGLE).build());
         event.put(FOREST_WOLF.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.WOLF).build());
