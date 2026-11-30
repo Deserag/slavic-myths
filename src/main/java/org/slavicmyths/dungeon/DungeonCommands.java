@@ -14,7 +14,8 @@ public final class DungeonCommands {
     public static void register(CommandTree tree){
         var generate = Commands.literal("generate")
             .then(region("desert", false))
-            .then(region("badlands", true));
+            .then(region("badlands", true))
+            .then(org.slavicmyths.badlands.mine.MountainMineCommands.command());
         var dungeon = Commands.literal("dungeon").then(generate);
         var dev = Commands.literal("dev").requires(s -> s.hasPermission(2)).then(dungeon);
         tree.add(Commands.literal("slavicmyths").then(dev));
