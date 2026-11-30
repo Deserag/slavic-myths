@@ -46,6 +46,21 @@ public final class DungeonRecords extends SavedData {
     void complete(BlockPos origin){
         for(int i=0;i<sites.size();i++){Site s=sites.get(i);if(s.origin.equals(origin)){sites.set(i,new Site(s.origin,s.seed,s.floors,s.plan,true,s.fights));setDirty();return;}}
     }
+    // Read-only diagnosis of the actual saved roster, not the current generator defaults.
+    public List<String> describe(BlockPos p){
+        for(Site s:sites){
+            int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
+            if(s.plan.boxes.stream().noneMatch(b->b.contains(x,y,z)))continue;
+            List<String> lines=new ArrayList<>();
+            lines.add("Trial site: "+s.origin.toShortString()+"; seed "+s.seed+"; plan v"+s.plan.version+"; roster "+(s.plan.badlandsRoster?"badlands":"desert/legacy"));
+            for(var floor:s.plan.floors){
+                Fight fight=s.fights.get(floor.index());
+                lines.add("Floor "+(floor.index()+1)+": "+String.join(", ",floor.bosses())+"; "+(fight==null?"not spawned":fight.dead.size()+"/"+fight.spawned.size()+" defeated"));
+            }
+            return List.copyOf(lines);
+        }
+        return List.of();
+    }
     public boolean contains(BlockPos p){
         for(Site s:sites){int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
             for(var b:s.plan.boxes)if(b.contains(x,y,z))return true;
