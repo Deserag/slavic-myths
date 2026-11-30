@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/stone_bricks"
+    "all": "slavicmyths:block/mountain_stone_bricks"
   }
 }

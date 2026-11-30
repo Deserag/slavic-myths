@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/gravel"
+    "all": "slavicmyths:block/ore_rubble"
   }
 }

@@ -76,6 +76,7 @@ public final class MountainMinePiece extends StructurePiece {
             if(outer==null&&!shaft)continue;
             int lo=outer==null?plan.entry.y():outer.floor()-2;
             int hi=outer==null?plan.entry.y()+1:outer.roof()+2;
+            if(inner!=null){lo=Math.min(lo,inner.floor()-2);hi=Math.max(hi,inner.roof()+2);}
             if(shaft){lo=Math.min(lo,plan.entry.y());hi=Math.max(hi,entranceHeight+1);}
             for(int y=Math.max(lo,clip.minY()-origin.getY());y<=Math.min(hi,clip.maxY()-origin.getY());y++){
                 p.set(wx,origin.getY()+y,wz);

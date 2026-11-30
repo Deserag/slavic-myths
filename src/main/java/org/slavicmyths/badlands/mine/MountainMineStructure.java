@@ -42,7 +42,7 @@ public final class MountainMineStructure extends Structure {
             var origin=new BlockPos(x,y,z);
             var piece=new MountainMinePiece(plan,origin,surface-y);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&(id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("badlands_mountain_mine")||StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost"))?10:0))return Optional.empty();
+            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&id.getNamespace().equals("slavicmyths")&&(id.getPath().equals("badlands_trial_dungeon")||id.getPath().equals("desert_trial_dungeon"))?14:id!=null&&(id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("badlands_mountain_mine")||StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost"))?10:0))return Optional.empty();
             return Optional.of(new GenerationStub(new BlockPos(ex,surface,ez),b->b.addPiece(piece)));
         }
     }
