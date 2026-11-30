@@ -16,7 +16,8 @@ public final class DungeonCommands {
             .then(region("desert", false))
             .then(region("badlands", true))
             .then(org.slavicmyths.badlands.mine.MountainMineCommands.command());
-        var dungeon = Commands.literal("dungeon").then(generate);
+        var dungeon = Commands.literal("dungeon").then(generate)
+            .then(Commands.literal("info").executes(c->info(c.getSource())));
         var dev = Commands.literal("dev").requires(s -> s.hasPermission(2)).then(dungeon);
         tree.add(Commands.literal("slavicmyths").then(dev));
     }
@@ -48,6 +49,15 @@ public final class DungeonCommands {
             }
             return 1;
         }catch(IllegalArgumentException|IllegalStateException ex){source.sendFailure(Component.literal(ex.getMessage()));return 0;}
+    }
+    private static int info(CommandSourceStack source){
+        var lines=DungeonRecords.get(source.getLevel()).describe(BlockPos.containing(source.getPosition()));
+        if(lines.isEmpty()){
+            source.sendFailure(Component.literal("No saved trial dungeon at this position. Enter one of its rooms."));
+            return 0;
+        }
+        for(String line:lines)source.sendSuccess(()->Component.literal(line),false);
+        return 1;
     }
     private DungeonCommands(){}
 }
