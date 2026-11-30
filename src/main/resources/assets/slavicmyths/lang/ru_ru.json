@@ -7118,5 +7118,7 @@
   "item.slavicmyths.colony_scepter": "Скипетр колонии",
   "item.slavicmyths.four_winds_fists": "Кулаки четырёх ветров",
   "item.slavicmyths.lamya_weapon": "Оружие Лами",
-  "item.slavicmyths.buried_hammer": "Молот погребённых"
+  "item.slavicmyths.buried_hammer": "Молот погребённых",
+  "entity.slavicmyths.griffon_vulture": "Белоголовый сип",
+  "item.slavicmyths.griffon_vulture_spawn_egg": "Яйцо призыва белоголового сипа"
 }

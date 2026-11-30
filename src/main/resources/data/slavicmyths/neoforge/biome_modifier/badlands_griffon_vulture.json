@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "spawners": [
+    {
+      "type": "slavicmyths:griffon_vulture",
+      "weight": 7,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

@@ -7120,5 +7120,7 @@
   "item.slavicmyths.colony_scepter": "Colony Scepter",
   "item.slavicmyths.four_winds_fists": "Fists of the Four Winds",
   "item.slavicmyths.lamya_weapon": "Lamya Polearm",
-  "item.slavicmyths.buried_hammer": "Buried Hammer"
+  "item.slavicmyths.buried_hammer": "Buried Hammer",
+  "entity.slavicmyths.griffon_vulture": "Griffon Vulture",
+  "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg"
 }
