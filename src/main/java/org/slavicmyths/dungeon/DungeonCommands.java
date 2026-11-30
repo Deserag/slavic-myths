@@ -43,6 +43,9 @@ public final class DungeonCommands {
                 source.sendFailure(Component.literal("Dungeon generation already running or site conflicts with world bounds."));return 0;
             }
             source.sendSuccess(()->Component.literal("Dungeon geometry queued ("+(badlands?"badlands":"desert")+"): "+floors+" floors, seed "+seed+"; "+(y<surface?"underground":"above ground")+"; well "+well.toShortString()+"; origin "+origin.toShortString()),true);
+            for(var floor:plan.floors){
+                source.sendSuccess(()->Component.literal("Floor "+(floor.index()+1)+" bosses: "+String.join(", ",floor.bosses())),false);
+            }
             return 1;
         }catch(IllegalArgumentException|IllegalStateException ex){source.sendFailure(Component.literal(ex.getMessage()));return 0;}
     }
