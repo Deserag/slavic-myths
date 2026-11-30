@@ -54,11 +54,19 @@ public final class MountainMinePlan {
             Column next=new Column(r.y,r.ceiling(x,z),r.zone);
             best=merge(best,next);
         }
+        // A corridor's graded floor must survive overlap with an adjacent lower room.
+        Column ramp=null;
+        double nearest=Double.POSITIVE_INFINITY;
         for(Passage p:passages)if(p.covers(x,z,margin)){
-            int y=p.floor(x,z);
-            best=merge(best,new Column(y,y+7,Zone.TUNNEL));
+            double t=p.t(x,z),dx=x-(p.a.x+(p.b.x-p.a.x)*t),dz=z-(p.a.z+(p.b.z-p.a.z)*t);
+            double distance=dx*dx+dz*dz;
+            if(distance<nearest){
+                nearest=distance;int y=p.floor(x,z);
+                ramp=new Column(y,y+7,Zone.TUNNEL);
+            }
         }
-        return best;
+        if(ramp==null)return best;
+        return new Column(ramp.floor,Math.max(ramp.roof,best==null?ramp.roof:best.roof),best==null?Zone.TUNNEL:best.zone);
     }
     private static Column merge(Column a,Column b){
         if(a==null)return b;

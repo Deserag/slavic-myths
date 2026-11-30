@@ -77,7 +77,7 @@ public final class DungeonStructure extends Structure {
             BlockPos origin=new BlockPos(x,y,z),well=new BlockPos(wx,surface,wz);
             DungeonPiece piece=new DungeonPiece(p,origin,surface-y,badlands);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))continue;
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals(badlands?"badlands_trial_dungeon":"desert_trial_dungeon"))?8:0))return Optional.empty();
+            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("badlands_mountain_mine")&&!id.getPath().equals(badlands?"badlands_trial_dungeon":"desert_trial_dungeon"))?8:0))return Optional.empty();
             return Optional.of(new GenerationStub(well,b->b.addPiece(piece)));
         }
         return Optional.empty();

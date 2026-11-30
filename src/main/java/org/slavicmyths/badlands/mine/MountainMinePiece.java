@@ -44,9 +44,11 @@ public final class MountainMinePiece extends StructurePiece {
             if(vein<57)return MountainMineBlocks.get("malachite_ore").defaultBlockState();
             if(vein<64)return MountainMineBlocks.get("jasper_ore").defaultBlockState();
             if(vein<71)return MountainMineBlocks.get("agate_ore").defaultBlockState();
+            if(vein<77&&wy<=72)return ModBlocks.SILVER_ORE.get().defaultBlockState();
         }
-        if(zone==MountainMinePlan.Zone.CRYSTAL&&v<22)return Blocks.CALCITE.defaultBlockState();
-        if(zone==MountainMinePlan.Zone.MINE&&v<8)return MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+        if(zone==MountainMinePlan.Zone.CRYSTAL&&v<22)return MountainMineBlocks.get("mineralized_stone").defaultBlockState();
+        if(zone==MountainMinePlan.Zone.DEPOSIT&&v<7)return MountainMineBlocks.get("ore_rubble").defaultBlockState();
+        if(zone==MountainMinePlan.Zone.MINE&&v<8)return MountainMineBlocks.get(v<2?"cracked_mountain_stone_bricks":"mountain_stone_bricks").defaultBlockState();
         return MountainMineBlocks.get(wy<0?"dark_mountain_slate":v<12?"copper_bearing_stone":"layered_mountain_stone").defaultBlockState();
     }
     private BlockState formation(int x,int y,int z,MountainMinePlan.Column inner){
@@ -77,12 +79,16 @@ public final class MountainMinePiece extends StructurePiece {
                 BlockState state;
                 if(shaft&&y>plan.entry.y()&&y<=entranceHeight){
                     int dx=x-plan.entry.x(),dz=z-plan.entry.z();
-                    if(Math.abs(dx)==2||Math.abs(dz)==2)state=MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+                    if(dz==2&&dx==0||y>plan.entry.y()+4&&(Math.abs(dx)==2||Math.abs(dz)==2))state=MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
                     else if(dz==1&&dx==0)state=Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
                     else state=Blocks.CAVE_AIR.defaultBlockState();
                 }else if(shaft&&y==entranceHeight+1)state=Blocks.AIR.defaultBlockState();
                 else if(inner!=null&&y>inner.floor()&&y<inner.roof())state=formation(x,y,z,inner);
                 else if(inner!=null&&inner.zone()==MountainMinePlan.Zone.CRYSTAL&&(y==inner.floor()||y==inner.roof())&&Math.floorMod(plan.hash(x,0,z),29)==0)
+                    state=Blocks.DRIPSTONE_BLOCK.defaultBlockState();
+                else if(inner!=null&&inner.zone()==MountainMinePlan.Zone.CRYSTAL&&y==inner.roof()+1&&Math.floorMod(plan.hash(x,0,z),29)==0)
+                    state=Blocks.WATER.defaultBlockState();
+                else if(inner!=null&&inner.zone()==MountainMinePlan.Zone.CRYSTAL&&(y==inner.floor()||y==inner.roof())&&Math.floorMod(plan.hash(x+1,0,z),29)==0)
                     state=MountainMineBlocks.get("luminous_dripstone_base").defaultBlockState();
                 else state=stone(x,y,z,outer==null?MountainMinePlan.Zone.ENTRY:outer.zone());
                 w.setBlock(p,state,2);

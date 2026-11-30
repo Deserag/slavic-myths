@@ -7177,5 +7177,16 @@
   "block.slavicmyths.terracotta_pillar": "Terracotta Pillar",
   "block.slavicmyths.copper_pillar": "Copper Pillar",
   "block.slavicmyths.oxidized_copper_pillar": "Oxidized Copper Pillar",
-  "block.slavicmyths.malachite_pillar": "Malachite Pillar"
+  "block.slavicmyths.malachite_pillar": "Malachite Pillar",
+  "block.slavicmyths.layered_mountain_stone": "Layered Mountain Stone",
+  "block.slavicmyths.dark_mountain_slate": "Dark Mountain Slate",
+  "block.slavicmyths.copper_bearing_stone": "Copper-bearing Stone",
+  "block.slavicmyths.mineralized_stone": "Mineralized Stone",
+  "block.slavicmyths.luminous_dripstone_base": "Luminous Dripstone Base",
+  "block.slavicmyths.malachite_ore": "Malachite Ore",
+  "block.slavicmyths.jasper_ore": "Jasper Ore",
+  "block.slavicmyths.agate_ore": "Agate Ore",
+  "block.slavicmyths.mountain_stone_bricks": "Mountain Stone Bricks",
+  "block.slavicmyths.cracked_mountain_stone_bricks": "Cracked Mountain Stone Bricks",
+  "block.slavicmyths.ore_rubble": "Ore Rubble"
 }

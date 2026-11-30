@@ -7175,5 +7175,16 @@
   "block.slavicmyths.terracotta_pillar": "Терракотовая колонна",
   "block.slavicmyths.copper_pillar": "Медная колонна",
   "block.slavicmyths.oxidized_copper_pillar": "Окисленная медная колонна",
-  "block.slavicmyths.malachite_pillar": "Малахитовая колонна"
+  "block.slavicmyths.malachite_pillar": "Малахитовая колонна",
+  "block.slavicmyths.layered_mountain_stone": "Слоистый горный камень",
+  "block.slavicmyths.dark_mountain_slate": "Тёмный горный сланец",
+  "block.slavicmyths.copper_bearing_stone": "Медистый камень",
+  "block.slavicmyths.mineralized_stone": "Минерализованный камень",
+  "block.slavicmyths.luminous_dripstone_base": "Светящийся натёчный камень",
+  "block.slavicmyths.malachite_ore": "Малахитовая руда",
+  "block.slavicmyths.jasper_ore": "Яшмовая руда",
+  "block.slavicmyths.agate_ore": "Агатовая руда",
+  "block.slavicmyths.mountain_stone_bricks": "Горные каменные кирпичи",
+  "block.slavicmyths.cracked_mountain_stone_bricks": "Потрескавшиеся горные кирпичи",
+  "block.slavicmyths.ore_rubble": "Рудный отвал"
 }
