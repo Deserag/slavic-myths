@@ -1,0 +1,5 @@
+# Regional trial dungeon — Badlands
+
+A separate natural structure ID uses the existing DungeonPlan, room types, floor count, gate logic, encounter roster and persistent fight records. The region is persisted on each StructurePiece; missing NBT keeps the original desert palette. No desert resources or structure IDs removed. Badlands variants use terracotta bricks, polished terracotta stairs/floors, carved trim, cracked accents, copper inlays and mosaic. Water, air, soul lanterns, ladders and iron bar gates remain common. Existing desert roster is unchanged pending regional encounter design approval.
+
+Natural starts only in the three Badlands biomes; spacing 96 / separation 48 chunks (provisional same as desert). Existing placement clearance checks retained. This is the trial dungeon, not the separate future mountain mine/crystal dungeon; no guarantee per massif is implied for trials. Test command: /slavicmyths dev dungeon generate badlands [floors] [seed]. Use a disposable world. Runtime worldgen, visuals, existing gameplay and multiplayer still need verification.
