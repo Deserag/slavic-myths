@@ -178,7 +178,7 @@ public final class ClayGolem extends Monster {
    if(action()==REBUILD&&zone==CORE){interrupt+=actual;if(interrupt>=50)finish();}
   }return ok;
  }
- private boolean valid(ServerPlayer p){return p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
+ private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
  private boolean face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return true;float wanted=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float delta=net.minecraft.util.Mth.wrapDegrees(wanted-getYRot()),yaw=getYRot()+Math.clamp(delta,-8F,8F);setYRot(yaw);yHeadRot=yBodyRot=yaw;return Math.abs(delta)<=8F;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
  private void ring(ServerLevel w,Vec3 c,double r){for(int i=0;i<28;i++){double a=i*Math.PI/14;w.sendParticles(ParticleTypes.CRIT,c.x+Math.cos(a)*r,c.y+.12,c.z+Math.sin(a)*r,1,0,0,0,0);}}
