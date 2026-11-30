@@ -178,6 +178,7 @@ public final class ClayGolem extends Monster {
    if(action()==REBUILD&&zone==CORE){interrupt+=actual;if(interrupt>=50)finish();}
   }return ok;
  }
+ private float phaseHealth(){return org.slavicmyths.dungeon.DungeonGuardians.guardian(this)?getHealth()/getMaxHealth()*HP:getHealth();}
  private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
  private boolean face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return true;float wanted=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float delta=net.minecraft.util.Mth.wrapDegrees(wanted-getYRot()),yaw=getYRot()+Math.clamp(delta,-8F,8F);setYRot(yaw);yHeadRot=yBodyRot=yaw;return Math.abs(delta)<=8F;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
@@ -246,7 +247,7 @@ public final class ClayGolem extends Monster {
   if(tickCount%20==0){for(var p:List.copyOf(bar.getPlayers()))if(p.isSpectator()||distanceToSqr(p)>4096)bar.removePlayer(p);for(var p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=4096&&!bar.getPlayers().contains(p))bar.addPlayer(p);}
   effects(w);if(isNoAi())return;
   ServerPlayer p=w.players().stream().filter(this::valid).min(Comparator.comparingDouble(q->distanceToSqr(q))).orElse(null);setTarget(p);
-  if(phase()==1&&ClayGolemRules.phase(getHealth())==2){entityData.set(PHASE,2);breakPart(CHEST);breakPart(HEAD);start(TRANSITION,p,w);}
+  if(phase()==1&&ClayGolemRules.phase(phaseHealth())==2){entityData.set(PHASE,2);breakPart(CHEST);breakPart(HEAD);start(TRANSITION,p,w);}
   if(action()!=IDLE){entityData.set(AGE,actionAge()+1);advance(w,p);updateSections();return;}
   if(p==null){stop();if(position().distanceToSqr(home)>25)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(rest>0){rest--;stop();return;}
@@ -296,7 +297,7 @@ public final class ClayGolem extends Monster {
  }
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
-  entityData.set(PHASE,Math.max(ClayGolemRules.phase(getHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
+  entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
   long[] cd=n.getLongArray("ClayReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));
   ListTag ds=n.getList("ClayDamage",5);for(int i=0;i<Math.min(7,ds.size());i++)partDamage[i]=((FloatTag)ds.get(i)).getAsFloat();
   if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));
