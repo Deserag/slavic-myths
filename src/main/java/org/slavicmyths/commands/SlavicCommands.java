@@ -30,6 +30,7 @@ public final class SlavicCommands {
   org.slavicmyths.kalin.KalinEvents.commands(tree);
   org.slavicmyths.kurgan.KurganCommands.register(tree);
   org.slavicmyths.dungeon.DungeonCommands.register(tree);
+  org.slavicmyths.badlands.temple.BasiliskTempleCommands.register(tree);
   org.slavicmyths.desert.temple.SunTempleCommands.register(tree);
   org.slavicmyths.desert.winds.FourWindsCommands.register(tree);
   org.slavicmyths.desert.indrik.IndrikLairCommands.register(tree);

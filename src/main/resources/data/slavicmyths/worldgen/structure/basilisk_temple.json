@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:basilisk_temple",
+  "biomes": "#slavicmyths:has_structure/basilisk_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

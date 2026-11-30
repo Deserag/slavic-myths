@@ -109,7 +109,7 @@ public final class Basilisk extends Monster {
  private static Vec3 flat(Vec3 v){return v.multiply(1,0,1);}
  private void face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return;float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);yHeadRot=yBodyRot=yaw;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
- private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=48*48&&(home==null||p.position().distanceToSqr(home)<=64*64)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
+ private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&org.slavicmyths.badlands.temple.BasiliskTempleRecords.allows(this,p)&&p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=48*48&&(home==null||p.position().distanceToSqr(home)<=64*64)&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
  private List<ServerPlayer> players(ServerLevel w){return w.players().stream().filter(this::valid).toList();}
  private void scale(ServerLevel w){if(scaled)return;scaled=true;double old=getMaxHealth();float hp=getHealth();getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthForPlayers(players(w).size()));setHealth(CreatureHealthBalance.proportional(hp,old,getMaxHealth()));}
  @Override public boolean hurt(DamageSource s,float amount){if(level() instanceof ServerLevel w&&s.getEntity() instanceof ServerPlayer p&&valid(p)){scale(w);setTarget(p);}return super.hurt(s,amount);}
@@ -176,7 +176,7 @@ public final class Basilisk extends Monster {
  }
  @Override public void tick(){
   super.tick();if(level().isClientSide){updateClientClock();updateSections();return;}if(!(level() instanceof ServerLevel w))return;
-  if(!isAlive()){bar.removeAllPlayers();return;}if(home==null)home=position();if(isNoAi()){updateSections();return;}
+  if(!isAlive()){bar.removeAllPlayers();return;}if(home==null)home=position();if(org.slavicmyths.badlands.temple.BasiliskTempleRecords.bound(this)&&position().distanceToSqr(home)>48*48){stop();setPos(home.x,home.y,home.z);change(IDLE);}if(isNoAi()){updateSections();return;}
   if(tickCount%20==1){for(var p:List.copyOf(bar.getPlayers()))if(p.isSpectator()||distanceToSqr(p)>48*48)bar.removePlayer(p);for(var p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=48*48)bar.addPlayer(p);}
   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
   var list=players(w);ServerPlayer p=getTarget() instanceof ServerPlayer t&&valid(t)?t:null;

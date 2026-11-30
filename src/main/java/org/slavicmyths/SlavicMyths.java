@@ -87,6 +87,7 @@ public final class SlavicMyths {
         org.slavicmyths.kurgan.KurganStructures.register();
         org.slavicmyths.dungeon.DungeonStructure.init();
         org.slavicmyths.badlands.mine.MountainMineStructure.init();
+        org.slavicmyths.badlands.temple.BasiliskTempleStructure.init();
         org.slavicmyths.desert.temple.SunTempleStructure.init();
         org.slavicmyths.desert.oasis.LostOasisStructure.init();
         org.slavicmyths.desert.winds.FourWindsStructure.init();
