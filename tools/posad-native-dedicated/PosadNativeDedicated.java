@@ -21,6 +21,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @Mod("slavicmyths_posadnative") @EventBusSubscriber(modid="slavicmyths_posadnative")
 public final class PosadNativeDedicated {
  private static int candidate,cursor,ticks;private static PosadPiece piece;private static Structure structure;
+ private static final List<ChunkPos> searchCells=new ArrayList<>();
  private static final List<ChunkPos> chunks=new ArrayList<>();private static boolean finished;
  private static long worstNanos,startedNanos;
  private static int populationPhase=-1,untilTick,popCursor,verifiedBlocks;
@@ -64,6 +65,17 @@ public final class PosadNativeDedicated {
   var server=event.getServer();check(server.isDedicatedServer(),"Not a dedicated server");startedNanos=System.nanoTime();
   structure=server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad"));
   check(structure!=null,"Missing native registry ID");
+  if(Boolean.getBoolean("posadnative.radial")){
+   var w=server.getLevel(Level.NETHER);
+   var placement=(RandomSpreadStructurePlacement)server.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
+    .get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad")).placement();
+   for(int gx=-7;gx<=7;gx++)for(int gz=-7;gz<=7;gz++){
+    var cp=placement.getPotentialStructureChunk(w.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+    if(Math.hypot(cp.getMiddleBlockX(),cp.getMiddleBlockZ())<=4800)searchCells.add(cp);
+   }
+   searchCells.sort(Comparator.comparingDouble(cp->Math.hypot(cp.getMiddleBlockX(),cp.getMiddleBlockZ())));
+   System.out.println("POSAD_RADIAL_BUDGET seed="+w.getSeed()+" radius=4800 cells="+searchCells.size());
+  }
   if(System.getProperty("posadnative.stage").equals("reload")){
    var p=new Properties();try(var input=Files.newInputStream(manifest(server))){p.load(input);}
    var w=server.getLevel(Level.NETHER);int cx=Integer.parseInt(p.getProperty("startX")),cz=Integer.parseInt(p.getProperty("startZ"));
@@ -80,10 +92,10 @@ public final class PosadNativeDedicated {
   if(finished||++ticks<5)return;var server=event.getServer();var world=server.getLevel(Level.NETHER);long begin=System.nanoTime();
   try{
    if(piece==null){
-    check(candidate<64,"No accepted native start in 64 placement cells");
+    check(candidate<(searchCells.isEmpty()?64:searchCells.size()),"No accepted native start in bounded search cells");
     var placement=(RandomSpreadStructurePlacement)server.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
      .get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad")).placement();
-    var cp=placement.getPotentialStructureChunk(world.getSeed(),candidate++*placement.spacing(),0);
+    var cp=searchCells.isEmpty()?placement.getPotentialStructureChunk(world.getSeed(),candidate++*placement.spacing(),0):searchCells.get(candidate++);
     var chunk=world.getChunkSource().getChunk(cp.x,cp.z,ChunkStatus.STRUCTURE_STARTS,true);
     var start=chunk.getStartForStructure(structure);
     System.out.println("POSAD_REAL_NATIVE_CANDIDATE seed="+world.getSeed()+" index="+(candidate-1)+" chunk="+cp+" accepted="+(start!=null&&start.isValid())+" nanos="+(System.nanoTime()-begin));
