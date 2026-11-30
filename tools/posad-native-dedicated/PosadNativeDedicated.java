@@ -25,6 +25,7 @@ public final class PosadNativeDedicated {
  private static final List<ChunkPos> chunks=new ArrayList<>();private static boolean finished;
  private static long worstNanos,startedNanos;
  private static int populationPhase=-1,untilTick,popCursor,verifiedBlocks;
+ private static int verifyAfterTick;
  private static ServerPlayer first,second;
  private static void move(ServerLevel world,ServerPlayer player,int x,int z){
   var cell=PosadGeometry.rotate(new PosadGeometry.Cell(x,z),piece.turns());var at=piece.anchor().offset(cell.x(),1,cell.z());
@@ -112,8 +113,10 @@ public final class PosadNativeDedicated {
    }
    if(cursor<chunks.size()){
     var cp=chunks.get(cursor++);world.getChunk(cp.x,cp.z);
+    if(cursor==chunks.size())verifyAfterTick=ticks+40;
     System.out.println("POSAD_REAL_NATIVE_CHUNK seed="+world.getSeed()+" built="+cursor+"/"+chunks.size()+" nanos="+(System.nanoTime()-begin));return;
    }
+   if(ticks<verifyAfterTick)return;
    if(populationPhase>=0){
     if(!population(world))return;
    }else{

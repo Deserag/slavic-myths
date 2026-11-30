@@ -24,6 +24,7 @@ public final class PosadPiece extends StructurePiece {
     private final int schema;
     public BlockPos anchor() { return anchor; }
     public int turns() { return turns; }
+    public int schema() { return schema; }
     public int bridgeLength() { return terrain.bridgeLength(); }
     private final PosadTerrain.Plan terrain;
     private final java.util.Map<Long,Integer> supports=new java.util.HashMap<>();
