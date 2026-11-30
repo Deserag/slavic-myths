@@ -54,6 +54,7 @@ public final class GriffonBoss extends PathfinderMob {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,REST);b.define(AGE,0);b.define(PHASE,1);b.define(AIR,false);}
     public int action(){return entityData.get(ACTION);}
     public int actionAge(){return entityData.get(AGE);}
+    private float phaseHealth(){return org.slavicmyths.dungeon.DungeonGuardians.guardian(this)?getHealth()/getMaxHealth()*HP:getHealth();}
     public int phase(){return entityData.get(PHASE);}
     public boolean airborne(){return entityData.get(AIR);}
     public boolean inCombat(){return !threats.isEmpty()&&getTarget()!=null;}
@@ -119,7 +120,7 @@ public final class GriffonBoss extends PathfinderMob {
         if(getTarget()==null)setTarget(p);
         orderFlock(w,p);
     }
-    private boolean hostile(ServerPlayer p){return valid(p)&&threats.getOrDefault(p.getUUID(),0L)>level().getGameTime();}
+    private boolean hostile(ServerPlayer p){return valid(p)&&(org.slavicmyths.dungeon.DungeonGuardians.guardian(this)||threats.getOrDefault(p.getUUID(),0L)>level().getGameTime());}
     @Override public boolean hurt(DamageSource src,float amount){
         float before=getHealth();boolean h=super.hurt(src,amount);
         if(h&&!level().isClientSide&&grabbed!=null)escape+=Math.max(0,before-getHealth());
@@ -155,7 +156,7 @@ public final class GriffonBoss extends PathfinderMob {
         for(var v:made){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}
         return true;
     }
-    private void releaseFlock(ServerLevel w){for(var v:flock(w))v.releaseBoss();}
+    private void releaseFlock(ServerLevel w){for(var v:flock(w)){if(org.slavicmyths.dungeon.DungeonGuardians.guardian(this))v.discard();else v.releaseBoss();}}
     private ServerPlayer player(ServerLevel w,UUID id){return id==null?null:w.getServer().getPlayerList().getPlayer(id);}
     private ServerPlayer select(ServerLevel w){
         long now=w.getGameTime();threats.entrySet().removeIf(x->x.getValue()<=now);
@@ -241,7 +242,7 @@ public final class GriffonBoss extends PathfinderMob {
             if(tickCount%5==0)w.sendParticles(ParticleTypes.CLOUD,dustAt.x,dustAt.y+1,dustAt.z,22,4,.9,4,.01);
             if(tickCount%10==0)for(var p:w.players())if(hostile(p)&&p.position().distanceToSqr(dustAt)<64&&hasLineOfSight(p)){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,0));p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,25,0));}
         }else dustAt=null;
-        if(phase()==1&&getHealth()<=500){
+        if(phase()==1&&GriffonBossRules.phase(phaseHealth())==2){
             entityData.set(PHASE,2);forceLand=false;start(TRANSITION,target);air(false);playSound(SoundEvents.PHANTOM_HURT,2,.55F);
         }
         if(forceLand&&phase()==1){forceLand=false;if(action()!=LAND)start(LAND,target);}
@@ -325,7 +326,7 @@ public final class GriffonBoss extends PathfinderMob {
         ListTag list=new ListTag();threats.forEach((id,until)->{CompoundTag t=new CompoundTag();t.putUUID("Player",id);t.putLong("Until",until);list.add(t);});n.put("Threats",list);
     }
     @Override public void readAdditionalSaveData(CompoundTag n){
-        super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GriffonBossRules.phase(getHealth()),Math.clamp(n.getInt("GriffonPhase"),1,2)));flockSize=n.getInt("FlockSize");flockCreated=n.getBoolean("FlockCreated");callUsed=n.getBoolean("CallUsed");reinforcements=n.contains("Reinforcements")?Math.clamp(n.getInt("Reinforcements"),0,REINFORCEMENTS):REINFORCEMENTS;long[] cd=n.getLongArray("Ready");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));leftDamage=n.getFloat("LeftWing");rightDamage=n.getFloat("RightWing");groundWindow=n.getInt("GroundWindow");
+        super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GriffonBossRules.phase(phaseHealth()),Math.clamp(n.getInt("GriffonPhase"),1,2)));flockSize=n.getInt("FlockSize");flockCreated=n.getBoolean("FlockCreated");callUsed=n.getBoolean("CallUsed");reinforcements=n.contains("Reinforcements")?Math.clamp(n.getInt("Reinforcements"),0,REINFORCEMENTS):REINFORCEMENTS;long[] cd=n.getLongArray("Ready");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));leftDamage=n.getFloat("LeftWing");rightDamage=n.getFloat("RightWing");groundWindow=n.getInt("GroundWindow");
         if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));
         threats.clear();for(var v:n.getList("Threats",10)){CompoundTag t=(CompoundTag)v;if(t.hasUUID("Player"))threats.put(t.getUUID("Player"),t.getLong("Until"));}
         air(false);finish();
