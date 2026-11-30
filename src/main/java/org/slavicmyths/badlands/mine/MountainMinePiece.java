@@ -23,11 +23,10 @@ public final class MountainMinePiece extends StructurePiece {
     }
     public MountainMinePiece(CompoundTag n){
         super(MountainMineStructure.PIECE.get(),n);
-        if(n.getInt("MineVersion")!=MountainMinePlan.VERSION)throw new IllegalArgumentException("Unknown mountain mine plan version");
-        plan=new MountainMinePlan(n.getLong("Seed"));origin=BlockPos.of(n.getLong("Origin"));entranceHeight=n.getInt("EntranceHeight");
+        plan=new MountainMinePlan(n.getLong("Seed"),n.getInt("MineVersion"));origin=BlockPos.of(n.getLong("Origin"));entranceHeight=n.getInt("EntranceHeight");
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag n){
-        n.putInt("MineVersion",MountainMinePlan.VERSION);n.putLong("Seed",plan.seed);n.putLong("Origin",origin.asLong());n.putInt("EntranceHeight",entranceHeight);
+        n.putInt("MineVersion",plan.version);n.putLong("Seed",plan.seed);n.putLong("Origin",origin.asLong());n.putInt("EntranceHeight",entranceHeight);
     }
     private BlockState stone(int x,int y,int z,MountainMinePlan.Zone zone){
         int wy=origin.getY()+y;
@@ -46,6 +45,11 @@ public final class MountainMinePiece extends StructurePiece {
             if(vein<71)return MountainMineBlocks.get("agate_ore").defaultBlockState();
             if(vein<77&&wy<=72)return ModBlocks.SILVER_ORE.get().defaultBlockState();
         }
+        if(plan.version>=2){
+            if(zone==MountainMinePlan.Zone.GEODE&&v<32)return Blocks.CALCITE.defaultBlockState();
+            if(zone==MountainMinePlan.Zone.WORKSHOP)return MountainMineBlocks.get(v<12?"cracked_mountain_stone_bricks":"mountain_stone_bricks").defaultBlockState();
+            if(zone==MountainMinePlan.Zone.HUB&&v<15)return MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+        }
         if(zone==MountainMinePlan.Zone.CRYSTAL&&v<22)return MountainMineBlocks.get("mineralized_stone").defaultBlockState();
         if(zone==MountainMinePlan.Zone.DEPOSIT&&v<7)return MountainMineBlocks.get("ore_rubble").defaultBlockState();
         if(zone==MountainMinePlan.Zone.MINE&&v<8)return MountainMineBlocks.get(v<2?"cracked_mountain_stone_bricks":"mountain_stone_bricks").defaultBlockState();
@@ -59,6 +63,23 @@ public final class MountainMinePiece extends StructurePiece {
                 if(y==inner.roof()-1)return Blocks.POINTED_DRIPSTONE.defaultBlockState().setValue(BlockStateProperties.VERTICAL_DIRECTION,Direction.DOWN);
             }
             if(Math.floorMod(h,41)==0&&y==inner.floor()+1)return org.slavicmyths.badlands.BadlandsBlocks.get("malachite_block").defaultBlockState();
+        }
+        if(plan.version>=2){
+            int h=y-inner.floor(),v=(int)Math.floorMod(plan.hash(x,0,z),100);
+            if(inner.zone()==MountainMinePlan.Zone.WORKSHOP){
+                if(h==1&&Math.floorMod(x,7)==0&&Math.floorMod(z,5)==0)return Blocks.CRAFTING_TABLE.defaultBlockState();
+                if(h==1&&Math.floorMod(x,7)==1&&Math.floorMod(z,5)==0)return Blocks.FURNACE.defaultBlockState();
+                if(h==2&&Math.floorMod(x,11)==0&&Math.floorMod(z,9)==0)return Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING,false);
+                if(h==1&&Math.floorMod(x,11)==0&&Math.floorMod(z,9)==0)return MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+            }
+            if(inner.zone()==MountainMinePlan.Zone.GEODE&&h==1){
+                if(v<7)return Blocks.AMETHYST_BLOCK.defaultBlockState();
+                if(v<12)return org.slavicmyths.badlands.BadlandsBlocks.get("agate_block").defaultBlockState();
+                if(v<17)return org.slavicmyths.badlands.BadlandsBlocks.get("jasper_block").defaultBlockState();
+            }
+            if(inner.zone()==MountainMinePlan.Zone.CAVERN&&v<4&&h<=Math.min(3,inner.roof()-inner.floor()-2))
+                return MountainMineBlocks.get("layered_mountain_stone").defaultBlockState();
+            if(inner.zone()==MountainMinePlan.Zone.HUB&&h==1&&v<3)return MountainMineBlocks.get("luminous_dripstone_base").defaultBlockState();
         }
         if(inner.zone()==MountainMinePlan.Zone.MINE&&Math.floorMod(x,13)==0&&Math.floorMod(z,11)==0&&y>inner.floor()&&y<inner.roof())return Blocks.OAK_LOG.defaultBlockState();
         return Blocks.CAVE_AIR.defaultBlockState();
