@@ -7137,5 +7137,9 @@
   "item.slavicmyths.basilisk_mirror_shield": "Зеркальный щит",
   "hud.slavicmyths.basilisk_stone": "Окаменение: %s%%"
 ,
-  "effect.slavicmyths.basilisk_stone": "Окаменение Василиска"
+  "effect.slavicmyths.basilisk_stone": "Окаменение Василиска",
+  "subtitles.slavicmyths.basilisk_growl": "Василиск рычит",
+  "subtitles.slavicmyths.basilisk_venom": "Василиск шипит",
+  "subtitles.slavicmyths.basilisk_scream": "Василиск кричит",
+  "subtitles.slavicmyths.basilisk_collapse": "Василиск падает"
 }

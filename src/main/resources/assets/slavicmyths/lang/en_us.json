@@ -7139,5 +7139,9 @@
   "item.slavicmyths.basilisk_mirror_shield": "Mirror Shield",
   "hud.slavicmyths.basilisk_stone": "Petrification: %s%%"
 ,
-  "effect.slavicmyths.basilisk_stone": "Basilisk Petrification"
+  "effect.slavicmyths.basilisk_stone": "Basilisk Petrification",
+  "subtitles.slavicmyths.basilisk_growl": "Basilisk growls",
+  "subtitles.slavicmyths.basilisk_venom": "Basilisk hisses",
+  "subtitles.slavicmyths.basilisk_scream": "Basilisk screams",
+  "subtitles.slavicmyths.basilisk_collapse": "Basilisk collapses"
 }

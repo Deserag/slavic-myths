@@ -1,11 +1,12 @@
-# Basilisk — implementation in progress
-Approved: cockatrice mesh V1; 1200 HP, difficulty 9, two phases; 12 attacks; belly-collapse death V2.
-This commit implements the dependency-free combat rules, individual petrification state, fractional-tick pose sampler and standalone contract tests. It does NOT register or spawn the entity. No gameplay/build/GameTest pass is claimed.
+# Basilisk — implemented boss
+Approved: cockatrice mesh V1 (1361 faces); 1200 HP, difficulty 9, two phases; 12 attacks; belly-collapse death V2 (80 ticks).
 
-Remaining: port every approved polygon and deformation (including hock fold and tail relaxation), renderer and multipart hitboxes from the same pose, capped-health integration using existing CreatureHealthBalance, authoritative attack scheduler and exposure/LOS checks, statue summons, ally rescue and antidote/shield, boss bar, registry/egg, RU/EN, sounds, persistence and multiplayer tests, natural encounter in petrified city. No changes to Viy or other bosses.
+- Java geometry is a procedural port of the approved polygon mesh. The client renderer and twelve server hit zones use the shared pose transforms.
+- Server-authoritative attack timeline, gaze/line-of-sight checks, poison, puddles, stone guards, independent persistent petrification state, antidote, mirror shield and ally rescue with validated keepalive packets.
+- Multiplayer encounter HP scales by 360 per extra participant up to 3000, via the existing uncapped-health implementation.
+- Boss bar, spawn egg, creative catalog, recipes, Russian/English translations, synchronized player stone overlay and four original OGG sound events.
+- Death V2: no roll, body drops 24 model units, hock fold and tail relaxation, terminal pose held until removal (80 ticks).
 
-ViyBoss already has long-memory glance accumulation; Basilisk uses a separate rapidly decaying 0–100 exposure meter, contact poison and bounded rescue immunity. Do not reuse Viy persistent keys/effect.
+Verification: standalone rules/geometry tests and Badlands native GameTests are part of the branch CI. Workflows for 57a1605, c45d8a6 and 78ba01b passed clean build and native tests; see GitHub Actions for subsequent commits. This does not constitute a manual client visual/audio or multi-client playthrough.
 
-Standalone check: compile BasiliskRules.java, BasiliskPose.java and tools/basilisk-runtime/BasiliskContractTest.java with javac -d <temp>; run org.slavicmyths.badlands.BasiliskContractTest. This is not a substitute for Gradle/GameTests.
-
-Death V2 in original model coordinates: no roll, body drops 24 model units, hock fold driven by collapse; keep foot contact, bend knees backwards, relax tail toward ground. Final pose must be held until removal (80 ticks); do not blend back to idle.
+Natural encounter placement is deferred to the planned petrified-city structure; the boss is currently accessible through its spawn egg and /summon slavicmyths:basilisk. No other boss or branch is intentionally changed.

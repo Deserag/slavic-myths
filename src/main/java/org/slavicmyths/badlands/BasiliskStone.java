@@ -48,8 +48,15 @@ public final class BasiliskStone {
  }
  public static void jump(LivingEvent.LivingJumpEvent e){if(e.getEntity() instanceof ServerPlayer p&&!canJump(amount(p)))p.setDeltaMovement(p.getDeltaMovement().multiply(1,0,1));}
  public static void attack(AttackEntityEvent e){if(e.getEntity() instanceof ServerPlayer p&&frozen(p))e.setCanceled(true);}
- public static void item(PlayerInteractEvent.RightClickItem e){if(e.getEntity() instanceof ServerPlayer p&&frozen(p))e.setCanceled(true);}
+ public static void item(PlayerInteractEvent.RightClickItem e){if(e.getEntity() instanceof ServerPlayer p&&frozen(p)&&!(e.getItemStack().getItem() instanceof BasiliskAntidote))e.setCanceled(true);}
  public static void block(PlayerInteractEvent.RightClickBlock e){if(e.getEntity() instanceof ServerPlayer p&&frozen(p))e.setCanceled(true);}
- public static void rescue(PlayerInteractEvent.EntityInteract e){if(!(e.getEntity() instanceof ServerPlayer r))return;if(frozen(r)){e.setCanceled(true);return;}if(e.getTarget() instanceof ServerPlayer p&&frozen(p)&&r.distanceToSqr(p)<=9){var n=p.getPersistentData().getCompound(KEY);if(!n.hasUUID("Rescuer")){n.putUUID("Rescuer",r.getUUID());n.putLong("RescueEnd",now(p)+ALLY_RESCUE_TICKS);}if(n.getUUID("Rescuer").equals(r.getUUID())){n.putLong("RescueLast",now(p));p.getPersistentData().put(KEY,n);}e.setCanceled(true);}}
+ public static void leftBlock(PlayerInteractEvent.LeftClickBlock e){if(e.getEntity() instanceof ServerPlayer p&&frozen(p))e.setCanceled(true);}
+ public static void rescue(PlayerInteractEvent.EntityInteract e){if(!(e.getEntity() instanceof ServerPlayer r))return;if(frozen(r)){e.setCanceled(true);return;}if(e.getTarget() instanceof ServerPlayer p&&frozen(p)){requestRescue(r,p);e.setCanceled(true);}}
+ public static void requestRescue(ServerPlayer r,ServerPlayer p){
+  if(r==p||!r.isAlive()||r.isSpectator()||r.level()!=p.level()||!p.isAlive()||!frozen(p)||frozen(r)||r.distanceToSqr(p)>9||!r.hasLineOfSight(p)||r.getLookAngle().dot(p.getEyePosition().subtract(r.getEyePosition()).normalize())<.65)return;
+  var n=p.getPersistentData().getCompound(KEY);long t=now(p);
+  if(!n.hasUUID("Rescuer")||t-n.getLong("RescueLast")>10){n.putUUID("Rescuer",r.getUUID());n.putLong("RescueEnd",t+ALLY_RESCUE_TICKS);}
+  if(n.getUUID("Rescuer").equals(r.getUUID())){n.putLong("RescueLast",t);p.getPersistentData().put(KEY,n);}
+ }
  private BasiliskStone(){}
 }
