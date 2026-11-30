@@ -7125,5 +7125,9 @@
   "item.slavicmyths.great_griffon_vulture_spawn_egg": "Яйцо призыва Великого сипа"
 ,
   "entity.slavicmyths.gold_lizard": "Золотоносный ящер",
-  "item.slavicmyths.gold_lizard_spawn_egg": "Яйцо призыва золотоносного ящера"
+  "item.slavicmyths.gold_lizard_spawn_egg": "Яйцо призыва золотоносного ящера",
+  "entity.slavicmyths.clay_ivanushka": "Глиняный Иванушка",
+  "entity.slavicmyths.clay_ivanushka_minion": "Глиняный прислужник",
+  "item.slavicmyths.clay_ivanushka_spawn_egg": "Яйцо призыва Глиняного Иванушки",
+  "block.slavicmyths.clay_golem_temporary": "Нестабильная глина"
 }

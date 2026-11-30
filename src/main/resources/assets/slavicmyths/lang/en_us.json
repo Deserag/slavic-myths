@@ -7127,5 +7127,9 @@
   "item.slavicmyths.great_griffon_vulture_spawn_egg": "Great Griffon Vulture Spawn Egg"
 ,
   "entity.slavicmyths.gold_lizard": "Gold-bearing Lizard",
-  "item.slavicmyths.gold_lizard_spawn_egg": "Gold-bearing Lizard Spawn Egg"
+  "item.slavicmyths.gold_lizard_spawn_egg": "Gold-bearing Lizard Spawn Egg",
+  "entity.slavicmyths.clay_ivanushka": "Clay Ivanushka",
+  "entity.slavicmyths.clay_ivanushka_minion": "Clay Fragment",
+  "item.slavicmyths.clay_ivanushka_spawn_egg": "Clay Ivanushka Spawn Egg",
+  "block.slavicmyths.clay_golem_temporary": "Unstable Clay"
 }
