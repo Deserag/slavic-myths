@@ -172,13 +172,13 @@ public final class DungeonRecords extends SavedData {
                 for(Tag id:f.getList("Dead",8))fight.dead.add(UUID.fromString(id.getAsString()));
                 fights.put(f.getInt("Floor"),fight);
             }
-            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1),s.getBoolean("Complete"),fights));
+            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1,s.getBoolean("BadlandsRoster")),s.getBoolean("Complete"),fights));
         }return d;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
         ListTag list=new ListTag();
         for(Site s:sites){
-            CompoundTag t=new CompoundTag();t.putLong("Origin",s.origin.asLong());t.putLong("Seed",s.seed);t.putInt("Floors",s.floors);t.putInt("PlanVersion",s.plan.version);t.putBoolean("Complete",s.complete);
+            CompoundTag t=new CompoundTag();t.putLong("Origin",s.origin.asLong());t.putLong("Seed",s.seed);t.putInt("Floors",s.floors);t.putInt("PlanVersion",s.plan.version);t.putBoolean("BadlandsRoster",s.plan.badlandsRoster);t.putBoolean("Complete",s.complete);
             ListTag fights=new ListTag();
             for(var entry:s.fights.entrySet()){
                 CompoundTag f=new CompoundTag();f.putInt("Floor",entry.getKey());ListTag spawned=new ListTag(),dead=new ListTag();
