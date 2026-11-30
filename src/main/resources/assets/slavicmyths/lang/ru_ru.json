@@ -7136,4 +7136,6 @@
   "item.slavicmyths.basilisk_antidote": "Противоядие от окаменения",
   "item.slavicmyths.basilisk_mirror_shield": "Зеркальный щит",
   "hud.slavicmyths.basilisk_stone": "Окаменение: %s%%"
+,
+  "effect.slavicmyths.basilisk_stone": "Окаменение Василиска"
 }

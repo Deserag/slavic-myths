@@ -7138,4 +7138,6 @@
   "item.slavicmyths.basilisk_antidote": "Petrification Antidote",
   "item.slavicmyths.basilisk_mirror_shield": "Mirror Shield",
   "hud.slavicmyths.basilisk_stone": "Petrification: %s%%"
+,
+  "effect.slavicmyths.basilisk_stone": "Basilisk Petrification"
 }

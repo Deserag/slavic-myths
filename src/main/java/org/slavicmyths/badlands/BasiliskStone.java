@@ -4,6 +4,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.effect.MobEffectInstance;
+import org.slavicmyths.registry.ModEffects;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.*;
@@ -20,10 +22,17 @@ public final class BasiliskStone {
  public static void expose(ServerPlayer p,double gain){if(p.isCreative()||p.isSpectator()||!p.isAlive())return;Stone before=read(p),after=before.expose(gain,now(p));write(p,after);if(!before.frozen(now(p))&&after.frozen(now(p))){var n=p.getPersistentData().getCompound(KEY);n.remove("Rescuer");n.remove("RescueEnd");n.remove("RescueLast");n.putDouble("X",p.getX());n.putDouble("Z",p.getZ());p.getPersistentData().put(KEY,n);}}
  public static void antidote(ServerPlayer p){write(p,read(p).antidote(now(p)));}
  public static boolean frozen(ServerPlayer p){return read(p).frozen(now(p));}
+ private static void visual(ServerPlayer p,double amount){
+  int stage=amount>=100?3:amount>=75?2:amount>=50?1:amount>=25?0:-1;
+  var old=p.getEffect(ModEffects.BASILISK_STONE);
+  if(stage<0){if(old!=null)p.removeEffect(ModEffects.BASILISK_STONE);return;}
+  if(old!=null&&old.getAmplifier()!=stage){p.removeEffect(ModEffects.BASILISK_STONE);old=null;}
+  if(old==null||old.getDuration()<15)p.addEffect(new MobEffectInstance(ModEffects.BASILISK_STONE,40,stage,true,false,false));
+ }
  private static void modifier(AttributeInstance instance,ResourceLocation id,double factor){if(instance==null)return;var m=instance.getModifier(id);if(m!=null&&Math.abs(m.amount()-(factor-1))<.0001)return;instance.removeModifier(id);if(factor!=1)instance.addTransientModifier(new AttributeModifier(id,factor-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
  public static void tick(PlayerTickEvent.Post e){
   if(!(e.getEntity() instanceof ServerPlayer p))return;
-  if(!p.getPersistentData().contains(KEY)){modifier(p.getAttribute(Attributes.MOVEMENT_SPEED),MOVE,1);modifier(p.getAttribute(Attributes.ATTACK_SPEED),ATTACK,1);return;}
+  if(!p.getPersistentData().contains(KEY)){visual(p,0);modifier(p.getAttribute(Attributes.MOVEMENT_SPEED),MOVE,1);modifier(p.getAttribute(Attributes.ATTACK_SPEED),ATTACK,1);return;}
   Stone s=read(p).advance(now(p));if(!p.isAlive()||p.isCreative()||p.isSpectator())s=Stone.empty();
   var n=p.getPersistentData().getCompound(KEY);
   if(n.hasUUID("Rescuer")&&s.frozen(now(p))){
@@ -32,7 +41,7 @@ public final class BasiliskStone {
    else if(now(p)>=n.getLong("RescueEnd")){s=s.release(now(p));n.remove("Rescuer");p.getPersistentData().put(KEY,n);}
   }
   if(!s.frozen(now(p))&&n.hasUUID("Rescuer")){n.remove("Rescuer");n.remove("RescueEnd");n.remove("RescueLast");p.getPersistentData().put(KEY,n);}
-  write(p,s);modifier(p.getAttribute(Attributes.MOVEMENT_SPEED),MOVE,speedFactor(s.amount()));modifier(p.getAttribute(Attributes.ATTACK_SPEED),ATTACK,attackFactor(s.amount()));
+  write(p,s);visual(p,s.amount());modifier(p.getAttribute(Attributes.MOVEMENT_SPEED),MOVE,speedFactor(s.amount()));modifier(p.getAttribute(Attributes.ATTACK_SPEED),ATTACK,attackFactor(s.amount()));
   if(s.frozen(now(p))){p.stopUsingItem();p.setDeltaMovement(0,p.getDeltaMovement().y,0);if(n.contains("X")&&Math.hypot(p.getX()-n.getDouble("X"),p.getZ()-n.getDouble("Z"))>.1)p.teleportTo(n.getDouble("X"),p.getY(),n.getDouble("Z"));}
   if(s.amount()>0&&p.tickCount%10==0)p.displayClientMessage(Component.translatableWithFallback("hud.slavicmyths.basilisk_stone","Окаменение: %s%%",(int)Math.ceil(s.amount())),true);
   if(s.amount()==0&&!s.immune(now(p)))p.getPersistentData().remove(KEY);
