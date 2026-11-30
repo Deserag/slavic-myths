@@ -54,6 +54,7 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  private Vec3 forward(){return Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();}
  private void face(Vec3 v){Vec3 d=flat(v.subtract(position()));if(d.lengthSqr()<.001)return;float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);yHeadRot=yBodyRot=yaw;}
  private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
+ private float phaseHealth(){return org.slavicmyths.dungeon.DungeonGuardians.guardian(this)?getHealth()/getMaxHealth()*HP:getHealth();}
  private boolean valid(ServerPlayer p){return p!=null&&org.slavicmyths.dungeon.DungeonGuardians.canTarget(this,p)&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()&&distanceToSqr(p)<4096&&(home==null||p.position().distanceToSqr(home)<4096);}
  private void start(int a,ServerPlayer p){entityData.set(ACTION,a);entityData.set(AGE,0);hit.clear();stop();if(p!=null){face(p.position());aim=p.position();}else aim=position();dir=forward();if(a>=BITE&&a<=RIFT){ready[a]=level().getGameTime()+cooldown(a,phase());playSound(SoundEvents.RAVAGER_ROAR,1.3F,.7F);}}
  private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);hit.clear();rest=phase()==3?10:18;stop();}
@@ -82,7 +83,7 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
   if(tickCount%20==0){for(var p:List.copyOf(bar.getPlayers()))if(p.isSpectator()||distanceToSqr(p)>4096)bar.removePlayer(p);for(var p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=4096&&!bar.getPlayers().contains(p))bar.addPlayer(p);}
   if(isNoAi())return;
   ServerPlayer p=w.players().stream().filter(this::valid).min(Comparator.comparingDouble(q->distanceToSqr(q))).orElse(null);setTarget(p);
-  int next=GoldLizardRules.phase(getHealth());if(next>phase()){entityData.set(PHASE,next);start(TRANSITION,p);}
+  int next=GoldLizardRules.phase(phaseHealth());if(next>phase()){entityData.set(PHASE,next);start(TRANSITION,p);}
   if(action()!=IDLE){entityData.set(AGE,actionAge()+1);advance(w,p);return;}
   if(p==null){stop();if(position().distanceToSqr(home)>25)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(rest>0){rest--;stop();return;}
@@ -112,5 +113,5 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(duration(DEATH),actionAge()+1));super.tickDeath();}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("GoldLizardPhase",phase());n.putLongArray("GoldLizardReady",ready);if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GoldLizardRules.phase(getHealth()),Math.clamp(n.getInt("GoldLizardPhase"),1,3)));long[] cd=n.getLongArray("GoldLizardReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));finish();}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GoldLizardRules.phase(phaseHealth()),Math.clamp(n.getInt("GoldLizardPhase"),1,3)));long[] cd=n.getLongArray("GoldLizardReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));finish();}
 }
