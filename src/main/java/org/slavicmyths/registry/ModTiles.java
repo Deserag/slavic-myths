@@ -14,5 +14,6 @@ public final class ModTiles {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<org.slavicmyths.water.FishingNetTile>> FISHING_NET=TILES.register("fishing_net",()->BlockEntityType.Builder.of(org.slavicmyths.water.FishingNetTile::new,ModBlocks.FISHING_NET.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<org.slavicmyths.depth.PoolStoneTile>> POOL_STONE=TILES.register("pool_stone",()->BlockEntityType.Builder.of(org.slavicmyths.depth.PoolStoneTile::new,ModBlocks.POOL_STONE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<org.slavicmyths.kurgan.BurialCoffinTile>> BURIAL_COFFIN=TILES.register("burial_coffin",()->BlockEntityType.Builder.of(org.slavicmyths.kurgan.BurialCoffinTile::new,ModBlocks.BURIAL_COFFIN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<org.slavicmyths.badlands.ClayTemporaryTile>> CLAY_GOLEM_TEMP=TILES.register("clay_golem_temporary",()->BlockEntityType.Builder.of(org.slavicmyths.badlands.ClayTemporaryTile::new,ModBlocks.CLAY_GOLEM_TEMP.get()).build(null));
     private ModTiles() { }
 }

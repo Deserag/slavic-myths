@@ -163,12 +163,12 @@ public final class ClayGolem extends Monster {
  private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double sector,double knock,boolean ground){
   for(ServerPlayer p:w.players()){Vec3 delta=flat(p.position().subtract(center)),from=flat(p.position().subtract(position()));
    if(!valid(p)||delta.lengthSqr()>radius*radius||Math.abs(p.getY()-center.y)>height||ground&&!p.onGround()||sector>-1&&dir.dot(from.normalize())<sector||!hasLineOfSight(p)||!hit.add(p.getUUID()))continue;
-   if(p.hurt(damageSources().mobAttack(this),damage(a,phase()))&&knock>0)p.knockback(knock,center.x-p.getX(),center.z-p.getZ());}
+   if(p.hurt(damageSources().mobAttack(this),damage(a,phase()))&&knock>0&&CombatTargeting.canControl(this,p))p.knockback(knock,center.x-p.getX(),center.z-p.getZ());}
  }
  private boolean free(ServerLevel w,BlockPos p){return w.hasChunkAt(p)&&p.getY()>w.getMinBuildHeight()&&p.getY()<w.getMaxBuildHeight()&&w.getBlockState(p).isAir()&&w.getFluidState(p).isEmpty()&&w.getEntities(this,new AABB(p),e->e instanceof LivingEntity&&e.isAlive()).isEmpty();}
  private boolean place(ServerLevel w,BlockPos p,int ticks){
   if(!free(w,p))return false;var b=ModBlocks.CLAY_GOLEM_TEMP.get();if(!w.setBlock(p,b.defaultBlockState(),3))return false;
-  w.scheduleTick(p,b,ticks);placed.add(new Temporary(p.immutable(),w.getGameTime()+ticks));return true;
+  if(!(w.getBlockEntity(p) instanceof ClayTemporaryTile tile)){w.removeBlock(p,false);return false;}long expires=w.getGameTime()+ticks;tile.bind(getUUID(),expires);w.scheduleTick(p,b,ticks);placed.add(new Temporary(p.immutable(),expires));return true;
  }
  private void burial(ServerLevel w,Vec3 v){
   ClayGolemBurialPlan plan=ClayGolemBurialPlan.at(v.x,v.y,v.z);if(!plan.valid())return;
@@ -181,12 +181,13 @@ public final class ClayGolem extends Monster {
   dust(w,v);playSound(SoundEvents.STONE_PLACE,1.7F,.6F);
  }
  private static boolean inside(ServerPlayer p,ClayGolemBurialPlan c){return new AABB(c.minX(),c.y(),c.minZ(),c.maxX()+1,c.y()+3,c.maxZ()+1).intersects(p.getBoundingBox());}
- private void removeBlock(ServerLevel w,BlockPos p){if(w.hasChunkAt(p)&&w.getBlockState(p).is(ModBlocks.CLAY_GOLEM_TEMP.get()))w.removeBlock(p,false);}
+ private boolean ownsBlock(ServerLevel w,BlockPos p){return w.hasChunkAt(p)&&w.getBlockEntity(p) instanceof ClayTemporaryTile tile&&tile.belongsTo(getUUID());}
+ private void removeBlock(ServerLevel w,BlockPos p){if(ownsBlock(w,p))w.removeBlock(p,false);}
  private void cleanup(ServerLevel w){for(Temporary t:placed)removeBlock(w,t.pos());placed.clear();traps.clear();shots.clear();}
  private void effects(ServerLevel w){
-  long now=w.getGameTime();placed.removeIf(t->t.expires()<=now||w.hasChunkAt(t.pos())&&!w.getBlockState(t.pos()).is(ModBlocks.CLAY_GOLEM_TEMP.get()));traps.removeIf(t->t.expires()<=now);
+  long now=w.getGameTime();placed.removeIf(t->t.expires()<=now||w.hasChunkAt(t.pos())&&!ownsBlock(w,t.pos()));traps.removeIf(t->t.expires()<=now);
   if(now%20==0)for(Trap t:traps){
-   boolean closed=t.plan().shell().stream().filter(c->c.y()<=t.plan().y()+1).allMatch(c->{BlockPos q=new BlockPos(c.x(),c.y(),c.z());return w.hasChunkAt(q)&&w.getBlockState(q).is(ModBlocks.CLAY_GOLEM_TEMP.get());});
+   boolean closed=t.plan().shell().stream().allMatch(c->ownsBlock(w,new BlockPos(c.x(),c.y(),c.z())));
    if(closed)for(ServerPlayer p:w.players())if(valid(p)&&inside(p,t.plan()))p.hurt(damageSources().mobAttack(this),trapDot(t.phase()));
   }
   Iterator<Shot> it=shots.iterator();while(it.hasNext()){
@@ -195,7 +196,7 @@ public final class ClayGolem extends Monster {
    var block=w.clip(new ClipContext(old,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
    boolean impact=block.getType()!=HitResult.Type.MISS;Vec3 at=impact?block.getLocation():next;
    for(ServerPlayer p:w.players())if(valid(p)&&p.getBoundingBox().inflate(.5).clip(old,at).isPresent()){impact=true;at=p.position();break;}
-   if(impact){dust(w,at);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(at)<=9)p.hurt(damageSources().mobAttack(this),s.damage);it.remove();}
+   if(impact){dust(w,at);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(at)<=9&&w.clip(new ClipContext(at.add(0,.15,0),p.getBoundingBox().getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS)p.hurt(damageSources().mobAttack(this),s.damage);it.remove();}
    else{s.pos=next;w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),next.x,next.y,next.z,12,.28,.28,.28,.015);}
   }
  }

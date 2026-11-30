@@ -7,7 +7,7 @@ public final class ClayGolemRules {
  public static final int HEAD=0,CHEST=1,CORE=2,HEAVY=3,LIGHT=4,LEFT_LEG=5,RIGHT_LEG=6;
  public static final int ALL=(1<<7)-1-(1<<CORE), MAX_REBUILDS=3;
  private static final int[] LENGTH={40,112,54,76,60,62,110,70,120,72,100,72,55,40};
- private static final int[] HIT={0,46,30,34,32,40,36,45,120,40,60,40,0,0};
+ private static final int[] HIT={0,67,28,40,34,34,36,45,120,40,60,40,0,0};
  private static final int[] COOLDOWN={0,140,80,180,120,240,360,600,900,360,700,500,0,0};
  private static final float[] DAMAGE={0,40,28,24,30,10,12,0,0,12,0,12,0,0};
  private static final float[] DAMAGE2={0,48,34,28,36,12,15,0,0,12,55,16,0,0};
@@ -26,6 +26,6 @@ public final class ClayGolemRules {
  public static int trapLimit(int phase){return phase==1?3:5;}
  public static int trapTicks(int phase){return phase==1?140:200;}
  public static int trapDot(int phase){return phase==1?3:4;}
- public static double movement(int mask){return .14+(intact(mask,LEFT_LEG)&&intact(mask,RIGHT_LEG)?.025:0);}
+ public static double movement(int mask){return Math.min(.19,.14+broken(mask)*.008)*(intact(mask,LEFT_LEG)&&intact(mask,RIGHT_LEG)?1:.75);}
  private ClayGolemRules(){}
 }
