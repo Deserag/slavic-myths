@@ -142,6 +142,13 @@ public final class DungeonRecords extends SavedData {
         for(Site s:sites){
             if(!s.complete)continue;
             int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
+            // A gate may have been outside the loaded chunks when its boss died.
+            // Reapply a cleared gate when a player approaches the descent, including after reload.
+            for(var b:s.plan.boxes)if((b.kind()==DungeonPlan.Kind.STAIR_DESCENT||b.kind()==DungeonPlan.Kind.SHAFT)&&b.floor()>0
+                &&x>=b.x0()-4&&x<=b.x1()+4&&y>=b.y0()-4&&y<=b.y1()+4&&z>=b.z0()-4&&z<=b.z1()+4){
+                Fight previous=s.fights.get(b.floor()-1);
+                if(previous!=null&&previous.cleared())openGate(player.serverLevel(),s,b.floor()-1);
+            }
             for(var f:s.plan.floors){
                 var arena=f.rooms().get(f.boss());
                 if(arena.contains(x,y,z)&&x>arena.x0()+2&&x<arena.x1()-2&&z>arena.z0()+2&&z<arena.z1()-2)activate(player.serverLevel(),player,s,f,false);
