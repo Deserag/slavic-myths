@@ -22,6 +22,7 @@ jobs:
       - run: javac -d /tmp/griffon-rules src/main/java/org/slavicmyths/badlands/GoldLizardRules.java tools/badlands-tests/GoldLizardRulesTest.java && java -cp /tmp/griffon-rules GoldLizardRulesTest
       - run: javac -d /tmp/griffon-rules src/main/java/org/slavicmyths/badlands/ClayGolemRules.java src/main/java/org/slavicmyths/badlands/ClayGolemPose.java src/main/java/org/slavicmyths/badlands/ClayGolemBurialPlan.java tools/badlands-tests/ClayGolemRulesTest.java && java -cp /tmp/griffon-rules ClayGolemRulesTest
       - run: javac -d /tmp/griffon-rules src/main/java/org/slavicmyths/badlands/BasiliskRules.java src/main/java/org/slavicmyths/badlands/BasiliskPose.java src/main/java/org/slavicmyths/badlands/BasiliskGeometry.java tools/basilisk-runtime/BasiliskContractTest.java && java -cp /tmp/griffon-rules org.slavicmyths.badlands.BasiliskContractTest
+      - run: mkdir -p /tmp/aspid-rules && javac -d /tmp/aspid-rules src/main/java/org/slavicmyths/badlands/AspidRules.java src/main/java/org/slavicmyths/badlands/AspidCombatPose.java tools/badlands-tests/AspidRulesTest.java && java -cp /tmp/aspid-rules org.slavicmyths.badlands.AspidRulesTest
       - run: chmod +x gradlew
       - run: ./gradlew clean build --no-daemon
 
