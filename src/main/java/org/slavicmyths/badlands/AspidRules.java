@@ -18,7 +18,7 @@ public final class AspidRules {
         SKY_WHIP(2,260,60,44,44,0,false,true),
         LAND(1,400,60,34,34,0,false,true),
         COPPER_DUST(1,400,90,7,42,15,true,true),
-        BLADE_RAIN(2,360,60,16,48,12,false,true),
+        BLADE_RAIN(2,360,64,16,48,12,false,true),
         VORTEX(2,600,120,8,48,15,false,true),
         ULTIMATE(3,1300,280,0,80,0,false,true),
         TRANSITION(1,0,50,0,0,0,false,false),

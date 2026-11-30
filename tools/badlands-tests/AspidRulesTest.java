@@ -18,6 +18,15 @@ public final class AspidRulesTest {
         check(damageMultiplier(3,BITE)==1.2F&&damageMultiplier(3,ULTIMATE)==1,"phase damage");
         check(maxFlight(2)==500&&minGround(1)==360&&OVERHEAT_TICKS==240,"flight windows");
         for(var a:Attack.values())if(a.ground||a.air)check(a.duration>0&&a.cooldown>0&&a.cap>=a.damage,"attack contract "+a);
-        System.out.println("Aspid rules passed");
+        for(boolean air:new boolean[]{false,true})for(var action:Attack.values())for(int age:new int[]{0,16,32,55,80,110,150}){
+            var p=AspidCombatPose.line(air,action,age,1);
+            check(p.length==65,"V2 links");
+            for(int i=1;i<p.length;i++)check(Math.abs(p[i].sub(p[i-1]).length()-AspidCombatPose.LINK)<1e-8,"constant segment length "+action);
+            check(Double.isFinite(AspidCombatPose.tail(p).length()),"finite tail");
+            var l=AspidCombatPose.wing(p,1,7,1,.9,air,action,age);
+            var r=AspidCombatPose.wing(p,-1,7,1,.9,air,action,age);
+            check(l.sub(r).length()>4,"two separated wings "+action);
+        }
+        System.out.println("Aspid rules and V2 sockets passed");
     }
 }

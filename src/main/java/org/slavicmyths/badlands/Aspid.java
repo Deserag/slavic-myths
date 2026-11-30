@@ -42,7 +42,10 @@ public final class Aspid extends Monster {
     private final Map<UUID,Float> dealt=new HashMap<>();
     private final long[] ready=new long[Attack.values().length];
     private Vec3 home,aim=Vec3.ZERO,launch=Vec3.ZERO,landing;
-    private int rest=30,airTicks,groundTicks,sequence,landAge;
+    private int rest=30,airTicks,groundTicks,sequence,landAge,coilSign=1;
+    private int poseTick=-1,poseAge=-1;private Attack poseAction;private boolean poseAir;private AspidCombatPose.Point[] pose;
+    private record Blade(Vec3 position,Vec3 velocity,int life){}
+    private final List<Blade> blades=new ArrayList<>();
     private boolean forcedLanding,overheatPending,landingShock;
     public Aspid(EntityType<? extends Aspid> type,Level world){
         super(type,world);setPersistenceRequired();xpReward=300;setHealth(getMaxHealth());
@@ -70,7 +73,7 @@ public final class Aspid extends Monster {
     public int cooling(){return entityData.get(COOLING);}
     public boolean airborne(){return entityData.get(AIR);}
     private void air(boolean a){entityData.set(AIR,a);setNoGravity(a);}
-    private void change(Attack a){entityData.set(ACTION,a.ordinal());entityData.set(AGE,0);dealt.clear();}
+    private void change(Attack a){entityData.set(ACTION,a.ordinal());entityData.set(AGE,0);dealt.clear();blades.clear();poseTick=-1;}
     private void warm(double delta){entityData.set(HEAT,(float)AspidRules.heat(heat(),delta));if(heat()>=MAX_HEAT)overheatPending=true;}
     private void applyAttributes(){
         getAttribute(Attributes.ARMOR).setBaseValue(armor(phase(),cooling()>0));
@@ -112,17 +115,17 @@ public final class Aspid extends Monster {
     private void stop(){getNavigation().stop();setDeltaMovement(0,airborne()?0:getDeltaMovement().y,0);}
     private boolean los(ServerLevel w,Vec3 at,Vec3 to){return w.clip(new ClipContext(at,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
     private boolean line(ServerLevel w,Vec3 at,ServerPlayer p){return los(w,at,p.getEyePosition());}
-    private Vec3 head(){return position().add(fwd().scale(1.7)).add(0,1.8,0);}
-    // The local proxy follows the V2 fixed-link centreline. Final attack/hitbox sockets must be
-    // replaced with the exact shared animated geometry at the renderer integration gate.
-    private Vec3 body(double u){
-        Vec3 f=fwd(),side=new Vec3(-f.z,0,f.x);
-        double length=18, bend=Math.sin(Math.PI*u)*Math.sin(2*Math.PI*u-.45)*(airborne()?1.1:2.4);
-        double y=airborne()?Math.sin(Math.PI*u)*2.1:1.0+1.5*Math.exp(-u*u*60);
-        if(action()==BODY_WAVE)y+=Math.sin(Math.PI*AspidRules.smooth((age()-16)/40.0))*Math.sin(2*Math.PI*(u-age()/60.0))*1.2;
-        return position().subtract(f.scale(length*u)).add(side.scale(bend)).add(0,y,0);
+    private AspidCombatPose.Point[] pose(){
+        if(poseTick!=tickCount||poseAge!=age()||poseAction!=action()||poseAir!=airborne()){
+            pose=AspidCombatPose.line(airborne(),action(),age(),coilSign);poseTick=tickCount;poseAge=age();poseAction=action();poseAir=airborne();
+        }
+        return pose;
     }
-    private Vec3 tail(){return body(1).subtract(fwd().scale(1.5));}
+    private Vec3 world(AspidCombatPose.Point p){Vec3 f=fwd(),side=new Vec3(-f.z,0,f.x);return position().add(side.scale(p.x())).add(0,p.y(),0).subtract(f.scale(p.z()));}
+    private Vec3 head(){return world(AspidCombatPose.mouth(pose(),age(),action()));}
+    private Vec3 body(double u){return world(AspidCombatPose.at(pose(),u));}
+    private Vec3 tail(){return world(AspidCombatPose.tail(pose()));}
+    private Vec3 wing(int sign,double span,double aft,double up){return world(AspidCombatPose.wing(pose(),sign,span,aft,up,airborne(),action(),age()));}
     private boolean loaded(ServerLevel w,AABB a){
         if(a.minY<w.getMinBuildHeight()||a.maxY>=w.getMaxBuildHeight())return false;
         int x0=(int)Math.floor(a.minX)>>4,x1=(int)Math.floor(a.maxX)>>4,z0=(int)Math.floor(a.minZ)>>4,z1=(int)Math.floor(a.maxZ)>>4;
@@ -132,10 +135,8 @@ public final class Aspid extends Monster {
     private boolean clear(ServerLevel w,Vec3 d){
         AABB box=getBoundingBox().expandTowards(d);
         if(!loaded(w,box)||!w.noCollision(this,box))return false;
-        if(!airborne())return true;
-        for(int i=1;i<=9;i++){Vec3 p=body(i/9.0);double r=1.5-i*.10;AABB part=new AABB(p.x-r,p.y-r,p.z-r,p.x+r,p.y+r,p.z+r).expandTowards(d);if(!loaded(w,part)||!w.noCollision(this,part))return false;}
-        // Conservative leading wing samples, not final per-plate collision geometry.
-        if(action()!=DIVE&&action()!=LAND){Vec3 f=fwd(),side=new Vec3(-f.z,0,f.x);for(int s:new int[]{-1,1})for(int i=1;i<=3;i++){Vec3 p=body(.22).add(side.scale(s*i*3)).add(0,1,0);AABB part=new AABB(p.x-.7,p.y-.5,p.z-.7,p.x+.7,p.y+.5,p.z+.7).expandTowards(d);if(!loaded(w,part)||!w.noCollision(this,part))return false;}}
+        for(int i=1;i<=16;i++){double u=i/16.0;Vec3 p=body(u);double r=AspidCombatPose.radius(u)*.85;AABB part=new AABB(p.x-r,p.y-r*.80,p.z-r,p.x+r,p.y+r*.80,p.z+r).expandTowards(d);if(!loaded(w,part)||!w.noCollision(this,part))return false;}
+        if(airborne())for(int sign:new int[]{-1,1})for(int i=1;i<=4;i++)for(double aft:new double[]{.5,2.4,3.8}){Vec3 p=wing(sign,i*1.65,aft,.8);AABB part=new AABB(p.x-.65,p.y-.4,p.z-.65,p.x+.65,p.y+.4,p.z+.65).expandTowards(d);if(!loaded(w,part)||!w.noCollision(this,part))return false;}
         return true;
     }
     private boolean fly(ServerLevel w,Vec3 to,double speed){
@@ -194,18 +195,31 @@ public final class Aspid extends Monster {
     }
     private void cone(ServerLevel w,Vec3 from,Vec3 direction,double range,double dot,float damage,float cap){
         for(var p:players(w)){Vec3 d=p.getEyePosition().subtract(from);if(d.lengthSqr()<=range*range&&direction.dot(d.normalize())>=dot&&line(w,from,p)){
-            hit(p,from,damage,cap,.1);p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0));
+            float before=dealt.getOrDefault(p.getUUID(),0F);hit(p,from,damage,cap,.1);if(dealt.getOrDefault(p.getUUID(),0F)>before)p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0));
         }}
     }
     private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){
-        Vec3 d=to.subtract(from);if(d.length()>36)to=from.add(d.normalize().scale(36));trail(w,from,to);
-        Vec3 v=to.subtract(from);double l=v.lengthSqr();if(l<.01)return;
-        for(var p:players(w)){Vec3 q=p.getEyePosition().subtract(from);double t=Math.clamp(q.dot(v)/l,0,1);Vec3 closest=from.add(v.scale(t));
-            if(closest.distanceToSqr(p.getEyePosition())<=1.5&&line(w,from,p))hit(p,from,damage,cap,.25);
+        Vec3 direction=to.subtract(from);if(direction.lengthSqr()<.01||blades.size()>=24)return;
+        blades.add(new Blade(from,direction.normalize().scale(1.5),24));sparks(w,from,8);
+    }
+    private void tickBlades(ServerLevel w){
+        for(int i=blades.size()-1;i>=0;i--){
+            Blade b=blades.get(i);Vec3 end=b.position().add(b.velocity());
+            if(!loaded(w,new AABB(b.position(),end).inflate(.3))||!los(w,b.position(),end)){blades.remove(i);continue;}
+            sparks(w,end,3);ServerPlayer nearest=null;double best=Double.POSITIVE_INFINITY;
+            for(var p:players(w)){
+                var intercept=p.getBoundingBox().inflate(.25).clip(b.position(),end);
+                if(intercept.isPresent()&&line(w,b.position(),p)){double d=intercept.get().distanceToSqr(b.position());if(d<best){best=d;nearest=p;}}
+            }
+            if(nearest!=null){hit(nearest,b.position(),BLADE_RAIN.damage,BLADE_RAIN.cap,.25);blades.remove(i);}
+            else if(b.life()<=1)blades.remove(i);else blades.set(i,new Blade(end,b.velocity(),b.life()-1));
         }
     }
     private void begin(Attack a,ServerPlayer p){
-        aim=p.position();launch=position();if(!airborne())face(aim);change(a);stop();
+        aim=p.position();launch=position();if(!airborne())face(aim);
+        if(a==COILS){Vec3 d=flat(aim.subtract(position()));if(d.lengthSqr()>.01){Vec3 radial=d.normalize();coilSign=1;face(position().add(new Vec3(radial.z,0,-radial.x)));aim=position().add(radial.scale(4.4));}}
+        else coilSign=random.nextBoolean()?1:-1;
+        change(a);stop();
         ready[a.ordinal()]=level().getGameTime()+a.cooldown;warm(a.heat);
         playSound(SoundEvents.IRON_GOLEM_ATTACK,1.6F,.65F);
         if(a==LAND){forcedLanding=true;landingShock=true;landing=null;landAge=0;}
@@ -216,9 +230,10 @@ public final class Aspid extends Monster {
         double d=flat(p.position().subtract(position())).length();
         for(int i=0;i<choices.length;i++){Attack a=choices[Math.floorMod(sequence+i,choices.length)];
             if(!a.allowed(phase(),airborne(),cooling()>0)||ready[a.ordinal()]>level().getGameTime())continue;
+            if(airborne()&&a!=LAND&&a!=ULTIMATE&&airTicks+a.duration>maxFlight(phase()))continue;
             if(a==COILS&&phase()==2||a==TAKEOFF&&groundTicks<minGround(phase())||a==ULTIMATE&&heat()>75||a==LAND&&airTicks<100)continue;
-            double range=switch(a){case BITE->7;case TAIL,SLAM,BODY_WAVE->30;case COILS->14;case COPPER_DUST->18;case TAKEOFF,LAND->96;default->48;};
-            if(d>range)continue;if(a==TAIL&&flat(p.position().subtract(tail())).length()>15)continue;
+            double range=switch(a){case BITE->7;case TAIL,SLAM,BODY_WAVE->30;case COILS->7;case COPPER_DUST->18;case TAKEOFF,LAND->96;default->48;};
+            if(d>range)continue;if(a==COILS&&d<2.8)continue;if(a==TAIL&&flat(p.position().subtract(tail())).length()>15)continue;
             sequence+=i+1;return a;
         }
         return IDLE;
@@ -232,17 +247,17 @@ public final class Aspid extends Monster {
             if(n==20){area(w,position(),8,4,a.damage,a.cap,1.2);air(true);airTicks=0;}
             if(n>=20)fly(w,launch.add(0,10,0),.55);
         }else if(a==BITE){
-            if(n<16)face(aim);if(n==16)area(w,head().add(fwd().scale(2)),4,4,a.damage,a.cap,.5);
+            if(n==16)area(w,head(),3.5,3,a.damage,a.cap,.5);
         }else if(a==TAIL||a==SLAM){
             if(n<28&&n%5==0)ring(w,tail(),a==TAIL?11:12);
-            if(a==TAIL&&n==28)area(w,tail(),11,3,a.damage,a.cap,1.6);
+            if(a==TAIL&&n>=24&&n<=35){Vec3 at=tail();sparks(w,at,5);area(w,at,3.8,3,a.damage,a.cap,1.6);}
             if(a==SLAM&&n>=35&&n<=58){double r=(n-34)*.5;ring(w,tail(),r);
                 for(var t:players(w))if(t.onGround()&&Math.abs(t.getY()-tail().y)<3&&Math.abs(flat(t.position().subtract(tail())).length()-r)<1.25&&line(w,tail(),t))hit(t,tail(),a.damage,a.cap,1.4);}
         }else if(a==BODY_WAVE){
             if(n>=10&&n<=50){double u=Math.clamp((n-10)/40.0,0,1);Vec3 at=body(u);sparks(w,at,6);if(n>=20)area(w,at,3.8,3,a.damage,a.cap,1);}
         }else if(a==COILS){
-            if(n%5==0)ring(w,aim,9);
-            if(n>=40&&n<=100&&n%20==0)for(var t:players(w)){Vec3 d=flat(t.position().subtract(aim));if(d.lengthSqr()<=81&&d.normalize().dot(fwd())<.65&&Math.abs(t.getY()-aim.y)<3&&line(w,aim.add(0,1,0),t))hit(t,aim,a.damage,a.cap,0);}
+            if(n%5==0){for(int i=0;i<=12;i++)sparks(w,body(i/12.0),2);ring(w,aim,4.4);}
+            if(n>=40&&n<=100&&n%20==0)for(var t:players(w)){Vec3 d=flat(t.position().subtract(aim));Vec3 gap=flat(body(1).lerp(body(0),.5).subtract(aim)).normalize();if(d.lengthSqr()<=25&&d.normalize().dot(gap)<.65&&Math.abs(t.getY()-aim.y)<3&&line(w,aim.add(0,1,0),t))hit(t,aim,a.damage,a.cap,0);}
         }else if(a==DIVE){
             if(n<25){if(n%5==0)ring(w,aim,6);fly(w,launch.add(0,2,0),.35);}
             else{face(aim);fly(w,aim.add(0,1.2,0),1.4);if(position().distanceToSqr(aim.add(0,1,0))<49)area(w,aim,6,3,a.damage,a.cap,1.6);}
@@ -250,16 +265,17 @@ public final class Aspid extends Monster {
         }else if(a==WING_PASS){
             if(n<20){if(n%5==0){Vec3 d=flat(aim.subtract(launch)).normalize();trail(w,aim.subtract(d.scale(15)),aim.add(d.scale(15)));}fly(w,launch,.25);}
             else{Vec3 d=flat(aim.subtract(launch)).normalize();if(d.lengthSqr()<.01)d=fwd();Vec3 dest=aim.add(d.scale(15)).add(0,2.4,0);face(dest);fly(w,dest,flightSpeed(phase()));
-                Vec3 f=fwd(),s=new Vec3(-f.z,0,f.x);for(int sign:new int[]{-1,1})for(int k=1;k<=4;k++)area(w,body(.22).add(s.scale(sign*k*2.7)),2.5,2.2,a.damage,a.cap,1.0);}
+                for(int sign:new int[]{-1,1})for(int k=1;k<=5;k++)area(w,wing(sign,k*1.35,2.5,.65),2.1,2.2,a.damage,a.cap,1.0);}
         }else if(a==SKY_WHIP){
             if(n<30&&n%5==0)ring(w,aim,14);
-            if(n>=30&&n<=45){Vec3 at=tail();sparks(w,at,8);area(w,at,14,6,a.damage,a.cap,1.1);}
+            if(n>=26&&n<=45){Vec3 at=tail();sparks(w,at,8);area(w,at,4.5,4,a.damage,a.cap,1.1);}
         }else if(a==COPPER_DUST){
             Vec3 at=head(),d=aim.add(0,1,0).subtract(at).normalize();
             if(n<25){if(n%5==0)sparks(w,at,8);}else if(n>=25&&n<85&&n%10==5){trail(w,at,at.add(d.scale(18)));cone(w,at,d,18,.84,a.damage,a.cap);}
         }else if(a==BLADE_RAIN){
             if(n<20&&n%5==0)ring(w,aim,5);
-            if(n>=20&&n<=44&&n%8==4){Vec3 f=fwd(),s=new Vec3(-f.z,0,f.x);for(int sign:new int[]{-1,1})blade(w,body(.22).add(s.scale(sign*6)),aim.add(s.scale(sign*(n-28)*.18)).add(0,1,0),a.damage,a.cap);}
+            if(n>=20&&n<=36&&n%8==4){Vec3 f=fwd(),s=new Vec3(-f.z,0,f.x);for(int sign:new int[]{-1,1})blade(w,wing(sign,5.1,2.7,.8),aim.add(s.scale(sign*(n-28)*.18)).add(0,1,0),a.damage,a.cap);}
+            tickBlades(w);
         }else if(a==VORTEX){
             if(n%5==0)ring(w,aim,14);
             if(n>=20&&n%20==0)for(var t:players(w)){Vec3 d=aim.subtract(t.position());if(flat(d).lengthSqr()<=196&&Math.abs(d.y)<5&&line(w,aim.add(0,1,0),t)){
@@ -289,18 +305,18 @@ public final class Aspid extends Monster {
         if(airborne()){airTicks++;if(action()!=ULTIMATE)warm(.1);}
         else{groundTicks++;if(cooling()>0){entityData.set(COOLING,cooling()-1);if(cooling()==0){entityData.set(HEAT,(float)RESET_HEAT);applyAttributes();}}else if(!overheatPending)warm(-.2);}
         if(action()==LAND){land(w,p);return;}
-        if(overheatPending&&action()!=ULTIMATE&&action()!=DIVE){
+        if(overheatPending&&action()==IDLE){
             if(airborne()){beginLand(false);return;}
             if(cooling()==0){overheatPending=false;entityData.set(COOLING,OVERHEAT_TICKS);applyAttributes();change(IDLE);rest=10;}
         }
-        if(airborne()&&airTicks>=maxFlight(phase())&&action()!=ULTIMATE&&action()!=DIVE){beginLand(false);return;}
+        if(airborne()&&airTicks>=maxFlight(phase())&&action()==IDLE){beginLand(false);return;}
         if(p==null){if(airborne())beginLand(false);else{stop();change(IDLE);}return;}
         if(action()!=IDLE){tickAttack(w,p);return;}
         if(rest>0)rest--;else{Attack a=choose(p);if(a!=IDLE){begin(a,p);return;}rest=8;}
         if(airborne()){
             double a=(tickCount+getId()*11)*.035;Vec3 desired=p.position().add(Math.cos(a)*16,Math.clamp(home.y+14-p.getY(),8,26),Math.sin(a)*16);
             face(desired);fly(w,desired,flightSpeed(phase()));
-        }else if(cooling()==0&&flat(p.position().subtract(position())).lengthSqr()>36){face(p.position());if(tickCount%10==0)getNavigation().moveTo(p,1);}
+        }else if(cooling()==0&&flat(p.position().subtract(position())).lengthSqr()>36){face(p.position());Vec3 d=fwd().scale(groundSpeed(phase()));if(clear(w,d))setDeltaMovement(d.x,getDeltaMovement().y,d.z);else stop();}
         else stop();
     }
     @Override public void die(DamageSource source){bar.removeAllPlayers();air(false);getNavigation().stop();change(DEATH);super.die(source);}
