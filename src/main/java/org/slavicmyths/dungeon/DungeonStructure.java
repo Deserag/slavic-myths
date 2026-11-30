@@ -56,7 +56,7 @@ public final class DungeonStructure extends Structure {
     }
     private Optional<GenerationStub> candidate(GenerationContext c,int x,int z,long seed){
         for(int count=4;count>=3;count--){
-            DungeonPlan p=DungeonPlan.create(seed,count);var entry=p.entrance();
+            DungeonPlan p=DungeonPlan.create(seed,count,badlands);var entry=p.entrance();
             int wx=x+entry.x(),wz=z+entry.z(),surface=height(c,wx,wz);
             var biome=c.biomeSource().getNoiseBiome(wx>>2,surface>>2,wz>>2,c.randomState().sampler());
             if(badlands?!(biome.is(Biomes.BADLANDS)||biome.is(Biomes.WOODED_BADLANDS)||biome.is(Biomes.ERODED_BADLANDS)):!biome.is(Biomes.DESERT))return Optional.empty();
