@@ -64,7 +64,7 @@ public final class BadlandsWeapons {
     public static final class Weapon extends Item implements WeaponInputHandler, top.theillusivec4.curios.api.type.capability.ICurioItem {
         @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext c,ItemStack s){return kind==Kind.CROWN&&"charm".equals(c.identifier());}
         final Kind kind;
-        Weapon(Kind k){super(props(k).attributes(MaceItem.attributes(k.damage,k.speed>0?k.speed:1)));kind=k;}
+        Weapon(Kind k){super(props(k).attributes(org.slavicmyths.combat.MaceItem.attributes(k.damage,k.speed>0?k.speed:1)));kind=k;}
         @Override public boolean isValidRepairItem(ItemStack s,ItemStack repair){return repair.is(kind.repair());}
         @Override public int getEnchantmentValue(){return 18;}
         @Override public boolean isEnchantable(ItemStack s){return true;}
