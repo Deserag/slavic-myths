@@ -71,6 +71,8 @@ public final class ZnakharRecipes {
         recipe("berry_extract", 1, "slavicmyths:blueberry,slavicmyths:cranberry,slavicmyths:lingonberry,minecraft:glass_bottle", "");
         recipe("poison_concentrate", 1, "minecraft:spider_eye*2,slavicmyths:ground_wormwood,minecraft:glass_bottle", "");
         recipe("ointment_base", 2, "slavicmyths:animal_fat*2,slavicmyths:znakhar_healing_extract", "");
+        recipe("cleansing_base", 2, "minecraft:milk_bucket,minecraft:honey_bottle,slavicmyths:garlic", "");
+        recipe("blood_base", 2, "minecraft:rotten_flesh*2,slavicmyths:znakhar_berry_extract,minecraft:water_bucket", "");
         recipe("mystic_base", 1, "slavicmyths:nav_essence,slavicmyths:ghost_fungus,minecraft:glass_bottle", "");
         recipe("bandage_heal", 2, "slavicmyths:linen_cloth,slavicmyths:znakhar_healing_extract", "");
         recipe("bandage_food", 2, "slavicmyths:linen_cloth,minecraft:honey_bottle,slavicmyths:znakhar_berry_extract", "");
@@ -128,6 +130,14 @@ public final class ZnakharRecipes {
         if(id.startsWith("doll_")||id.startsWith("ritual_"))return 6;
         if(id.startsWith("template_"))return 7;
         return 0;
+    }
+    public static String station(Recipe r) {
+        return switch(r.id()) {
+            case "healing_extract","berry_extract" -> "Пресс";
+            case "blood_base","poison_concentrate" -> "Котёл";
+            case "cleansing_base" -> "Чан";
+            default -> "";
+        };
     }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
     private static List<Part> parts(String value) {

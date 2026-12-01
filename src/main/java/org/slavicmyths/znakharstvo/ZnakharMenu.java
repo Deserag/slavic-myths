@@ -39,7 +39,8 @@ public final class ZnakharMenu extends AbstractContainerMenu {
         return needed.entrySet().stream().allMatch(e -> have.getOrDefault(e.getKey(),0)>=e.getValue());
     }
     public boolean ready() {
-        var r=recipe(); ItemStack made=preparedResult(r), current=result.getItem(0);
+        var r=recipe(); if(!ZnakharRecipes.station(r).isEmpty())return false;
+        ItemStack made=preparedResult(r), current=result.getItem(0);
         if(made.isEmpty())return false;
         return matches(r.input(),0,9,true)&&matches(r.catalysts(),9,13,false)&&r.catalysts().stream().allMatch(this::usableCatalyst)&&
             (current.isEmpty()||(ItemStack.isSameItemSameComponents(current,made)&&current.getCount()+made.getCount()<=current.getMaxStackSize()));

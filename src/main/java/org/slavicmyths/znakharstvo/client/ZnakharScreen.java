@@ -30,13 +30,15 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         for(var slot:menu.slots){int x=leftPos+slot.x,y=topPos+slot.y;g.fill(x-1,y-1,x+17,y+17,0xff675440);g.fill(x,y,x+16,y+16,0xffad9a79);}
         g.fill(leftPos+8,topPos+103,leftPos+240,topPos+137,0xffe6d6b3);
         var r=menu.recipe();var output=r.result();
-        String name=output.getHoverName().getString();
+        String name=r.id().equals("berry_extract")?"Ягодный экстракт (3 любые ягоды)":output.getHoverName().getString();
         g.drawCenteredString(font,font.plainSubstrByWidth(name,188),leftPos+124,topPos+104,0xff3e3025);
         int x=leftPos+33,y=topPos+118;
         for(var part:r.input()){var s=part.stack();g.renderItem(s,x,y);g.renderItemDecorations(font,s,x,y);x+=18;}
         for(var part:r.catalysts()){var s=part.stack();g.fill(x-1,y-1,x+17,y+17,switch(part.mode()){case KEEP->0xffa77e3d;case CONSUME->0xffa65e49;case DAMAGE->0xff678692;});g.renderItem(s,x,y);g.renderItemDecorations(font,s,x,y);x+=18;}
         g.renderItem(output,leftPos+200,y);g.renderItemDecorations(font,output,leftPos+200,y);
         category.setMessage(Component.literal(ZnakharRecipes.CATEGORIES.get(ZnakharRecipes.category(r))));
+        String station=ZnakharRecipes.station(r);
+        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));
         craft.active=menu.ready();
     }
     @Override protected void renderLabels(GuiGraphics g,int x,int y){g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,0xff3e3025,false);}

@@ -1,6 +1,6 @@
 {
-  "type": "slavicmyths:vat",
-  "mode": "INFUSION",
+  "type": "slavicmyths:kitchen",
+  "mode": "ALCHEMY",
   "ingredients": [
     {
       "ingredient": {
@@ -21,6 +21,9 @@
       "count": 1
     }
   ],
+  "tool": {
+    "item": "slavicmyths:metal_pot"
+  },
   "time": 1200,
   "result": {
     "id": "slavicmyths:znakhar_blood_base",

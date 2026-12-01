@@ -33,7 +33,7 @@ public final class KitchenTile extends BlockEntity implements MenuProvider {
   dirty=false;KitchenInput input=input();
   for(RecipeHolder<KitchenRecipe> holder:level.getRecipeManager().getRecipesFor(KitchenRecipe.TYPE.get(),input,level)){
    KitchenRecipe r=holder.value();int tool=r.pot()?1:0;
-   if(!r.tool().test(inventory.getItem(tool))||r.pot()&&servings>0||!r.pot()&&!resultFits(r.result()))continue;
+   if(!r.tool().test(inventory.getItem(tool))||r.pot()&&servings>0||r.servings()==0&&!resultFits(r.result()))continue;
    ItemStack[] rem=returns(r);if(rem==null)continue;int[]used=r.allocation(input);if(used==null)continue;
    updating=true;for(int i=0;i<4;i++)inventory.removeItem(i+2,used[i]);inventory.setItem(7,rem[0]);inventory.setItem(8,rem[1]);
    pending=r.result().copy();activePot=r.pot();pendingServings=r.servings();activeId=holder.id().toString();total=r.time();progress=0;lastVisualProgress=0;dirty=false;updating=false;setChanged();sync();break;
@@ -44,8 +44,8 @@ public final class KitchenTile extends BlockEntity implements MenuProvider {
   if(!t.busy()){if(t.dirty)t.start();return;}
   t.progress++;t.setChanged();
   if(t.progress>=t.total){
-   if(!t.activePot&&!t.resultFits(t.pending))return; // Keep the saved pending result until actual capacity exists.
-   t.updating=true;if(t.activePot){t.dish=t.pending.copyWithCount(1);t.maxServings=t.pendingServings;t.servings=t.maxServings;}else{ItemStack out=t.inventory.getItem(6);if(out.isEmpty())t.inventory.setItem(6,t.pending.copy());else out.grow(t.pending.getCount());}
+   if(t.pendingServings==0&&!t.resultFits(t.pending))return; // Keep the saved pending result until actual capacity exists.
+   t.updating=true;if(t.activePot&&t.pendingServings>0){t.dish=t.pending.copyWithCount(1);t.maxServings=t.pendingServings;t.servings=t.maxServings;}else{ItemStack out=t.inventory.getItem(6);if(out.isEmpty())t.inventory.setItem(6,t.pending.copy());else out.grow(t.pending.getCount());}
    t.pending=ItemStack.EMPTY;t.total=0;t.progress=0;t.activeId="";t.updating=false;t.dirty=true;t.sync();w.playSound(null,p,SoundEvents.UI_LOOM_TAKE_RESULT,SoundSource.BLOCKS,.5F,1F);
   }else if(t.progress/10!=t.lastVisualProgress/10){t.lastVisualProgress=t.progress;t.sync();}
  }
