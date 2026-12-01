@@ -163,11 +163,11 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
             if(inside(mx,my,rx,ry,20,20))g.fill(rx+1,ry+1,rx+19,ry+19,0xffd4bd96);
             var stack=r.result();g.renderItem(stack,rx+2,ry+2);g.renderItemDecorations(font,stack,rx+2,ry+2);
         }
-        if(shown.isEmpty())centered(g,cols==1?"—":"Нет рецептов",x+layout.pageCenter(),y+90,0xffe6d5bd,layout.gridWidth());
+        if(shown.isEmpty())centered(g,cols==1?"—":"Нет рецептов",x+layout.gridCenter(),y+90,0xffe6d5bd,layout.gridWidth());
         int prev=x+layout.previousX(),next=x+layout.nextX();
-        frame(g,prev,y+layout.prevY(),14,14,0xff827364);centered(g,"‹",prev+7,y+layout.prevY()+3,0xffffffff,12);
-        frame(g,next,y+layout.nextY(),14,14,0xff827364);centered(g,"›",next+7,y+layout.nextY()+3,0xffffffff,12);
-        centered(g,(page+1)+"/"+pages(),x+layout.pageCenter(),y+layout.pageLabelY(),0xfff4e3bf,Math.max(1,layout.gridWidth()-(cols==1?0:30)));
+        frame(g,prev,y+layout.prevY(),14,12,0xff827364);centered(g,"‹",prev+7,y+layout.prevY()+2,0xffffffff,12);
+        frame(g,next,y+layout.nextY(),14,12,0xff827364);centered(g,"›",next+7,y+layout.nextY()+2,0xffffffff,12);
+        centered(g,(page+1)+"/"+pages(),x+layout.pageCenter(),y+layout.pageLabelY(),0xfff4e3bf,layout.bookWidth()-44);
     }
     private int recipeAt(double x,double y){
         int rx=(int)Math.floor(x-bx()-layout.gridX()),ry=(int)Math.floor(y-by()-ZnakharLayout.GRID_Y);
@@ -244,8 +244,8 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         search.setFocused(false);
         if(inside(x,y,l+layout.filterX(),t+23,layout.filterWidth(),18)){onlyCraftable=!onlyCraftable;page=0;refresh();return true;}
         for(int row=0;row<=ZnakharRecipes.CATEGORIES.size();row++)if(inside(x,y,l+6,t+ZnakharLayout.CATEGORY_Y+row*ZnakharLayout.CATEGORY_STEP,layout.categoryWidth(),18)){category=row-1;page=0;rebuild();return true;}
-        if(inside(x,y,l+layout.previousX(),t+layout.prevY(),14,14)){page=Math.max(0,page-1);return true;}
-        if(inside(x,y,l+layout.nextX(),t+layout.nextY(),14,14)){page=Math.min(pages()-1,page+1);return true;}
+        if(inside(x,y,l+layout.previousX(),t+layout.prevY(),14,12)){page=Math.max(0,page-1);return true;}
+        if(inside(x,y,l+layout.nextX(),t+layout.nextY(),14,12)){page=Math.min(pages()-1,page+1);return true;}
         int index=recipeAt(x,y);
         if(index>=0)send(ZnakharMenu.SELECT_RECIPE+index);
         return true;

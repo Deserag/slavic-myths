@@ -12,7 +12,7 @@ public record ZnakharLayout(int tableX,int top,int bookX,int bookWidth,
     public static ZnakharLayout of(int width,int height,boolean open){
         int top=Math.max(0,(height-TABLE_H)/2);
         int bw=Math.min(BOOK_MAX,Math.max(BOOK_MIN,width-TABLE_W-GAP-MARGIN*2));
-        int cat=bw>=166?92:bw>=137?66:23;
+        int cat=bw>=166?92:bw>=118?66:23;
         int cols=Math.max(1,(bw-(cat+9)-5)/CELL);
         if(!open)return new ZnakharLayout((width-TABLE_W)/2,top,0,bw,cat,cols,TABLE_H);
         int total=bw+GAP+TABLE_W;
@@ -26,13 +26,14 @@ public record ZnakharLayout(int tableX,int top,int bookX,int bookWidth,
     public int filterX(){return bookWidth-filterWidth()-7;}
     public int searchWidth(){return filterX()-10;}
     public int closeX(){return bookWidth-20;}
-    public int previousX(){return gridX();}
-    public int nextX(){return gridX()+gridWidth()-14;}
-    public int pageCenter(){return gridX()+gridWidth()/2;}
-    public int pageY(){return 198;}
+    public int previousX(){return 6;}
+    public int nextX(){return bookWidth-20;}
+    public int pageCenter(){return bookWidth/2;}
+    public int gridCenter(){return gridX()+gridWidth()/2;}
+    public int pageY(){return 215;}
     public boolean compact(){return categoryWidth==23;}
-    public int pageLabelY(){return columns==1?pageY()-12:pageY()+5;}
+    public int pageLabelY(){return pageY()+2;}
     public int prevY(){return pageY();}
-    public int nextY(){return columns==1?pageY()+18:pageY();}
+    public int nextY(){return pageY();}
     public boolean containsBook(double x,double y){return x>=bookX&&x<bookX+bookWidth&&y>=top&&y<top+height;}
 }

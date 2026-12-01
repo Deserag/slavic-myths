@@ -39,3 +39,5 @@ Static follow-up audit: 95 registrations; 102 variants / 91 distinct recipe outp
 
 ## Responsive side-by-side recipe book (windowed UI fix)
 Removed the narrow-window overlay entirely. Both panels now use one layout record for rendering, pointer hit tests, paging and JEI exclusion dimensions. The book consumes available width, up to 270 logical GUI pixels; narrow screens use compact category icons with full-name tooltips and fewer recipe columns. The regular crafting-table icon is replaced by the actual Znakhar table item. The book background is drawn in the same pass as the table, before vanilla slots and cursor items; no elevated artificial Z layer. The book stays open after selection, and crafting/inventory remain interactive. Geometry audit: 6405 window sizes (logical width 320–1600 and five heights >=240), including 428×240, passed containment and separation. No compiled/in-game verification yet.
+
+Compact pagination follow-up: full-width footer below the last category, so page counter is not truncated even with two recipe columns. Previous/next drawing and hit rectangles use identical 14×12 bounds. Static geometry verified at logical widths 320–1600.
