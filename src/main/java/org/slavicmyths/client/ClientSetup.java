@@ -33,6 +33,7 @@ public final class ClientSetup {
         bus.addListener(GreatswordClient::extensions);
 
         bus.addListener(InfernalFurnaceClient::screens);
+        bus.addListener(org.slavicmyths.znakharstvo.client.ZnakharScreen::register);
 
         bus.addListener(NetherTrophyKeys.Registration::register);
 

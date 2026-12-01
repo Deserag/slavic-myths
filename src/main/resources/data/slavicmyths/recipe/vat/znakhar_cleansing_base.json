@@ -1,0 +1,39 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "INFUSION",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:milk_bucket"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:honey_bottle"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:garlic"
+      },
+      "count": 1
+    }
+  ],
+  "time": 1000,
+  "result": {
+    "id": "slavicmyths:znakhar_cleansing_base",
+    "count": 2
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    },
+    {
+      "id": "minecraft:glass_bottle",
+      "count": 1
+    }
+  ]
+}

@@ -35,6 +35,7 @@ public final class SlavicMyths {
         org.slavicmyths.kitchen.KitchenII.init(bus);
         org.slavicmyths.storage.Household.init();
         org.slavicmyths.brewing.Brewing.init(bus);
+        org.slavicmyths.znakharstvo.ZnakharContent.init();
         org.slavicmyths.village.VillageRoles.init(bus);
         org.slavicmyths.village.VillageFoundation.init(bus);
         org.slavicmyths.kitchen.KitchenRecipe.SERIALIZER.getId();

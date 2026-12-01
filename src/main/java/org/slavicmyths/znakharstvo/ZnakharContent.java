@@ -1,0 +1,75 @@
+package org.slavicmyths.znakharstvo;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import org.slavicmyths.registry.*;
+import org.slavicmyths.rpg.RpgMenu;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.minecraft.world.inventory.MenuType;
+
+public final class ZnakharContent {
+    public enum Effect { VITAL, HEAL, FOOD, CLEANSE, GUARD, SWIFT, WARM, STRENGTH }
+    public static final Map<String, DeferredHolder<Item, Item>> ITEMS = new LinkedHashMap<>();
+    public static final DeferredHolder<Block, Block> TABLE = ModBlocks.BLOCKS.register("znakhar_table", ZnakharTable::new);
+    public static final DeferredHolder<Item, Item> TABLE_ITEM = ModItems.ITEMS.register("znakhar_table",
+        () -> new BlockItem(TABLE.get(), new Item.Properties()) {
+            @Override public Component getName(ItemStack stack) {
+                return Component.translatableWithFallback("block.slavicmyths.znakhar_table", "Знахарский стол");
+            }
+        });
+    public static final DeferredHolder<MenuType<?>, MenuType<ZnakharMenu>> MENU =
+        RpgMenu.MENUS.register("znakhar_table", () -> IMenuTypeExtension.create((id, inv, buf) -> new ZnakharMenu(id, inv, buf.readBlockPos())));
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = ModItemGroup.TABS.register("znakharstvo",
+        () -> CreativeModeTab.builder().title(Component.translatableWithFallback("itemGroup.slavicmyths.znakharstvo", "Знахарство"))
+            .icon(() -> new ItemStack(item("vitality_1_1")))
+            .displayItems((params, out) -> { out.accept(TABLE_ITEM.get()); ITEMS.values().forEach(holder -> out.accept(holder.get())); }).build());
+    static {
+        add("herbal_powder", "Травяной порошок", null, 0, 0, false);
+        add("bone_powder", "Костный порошок", null, 0, 0, false);
+        add("healing_extract", "Лечебный экстракт", null, 0, 0, false);
+        add("berry_extract", "Ягодный экстракт", null, 0, 0, false);
+        add("poison_concentrate", "Концентрат яда", null, 0, 0, false);
+        add("cleansing_base", "Очищающая основа", null, 0, 0, false);
+        add("ointment_base", "Мазевая основа", null, 0, 0, false);
+        add("mystic_base", "Мистическая основа", null, 0, 0, false);
+        add("blood_base", "Кровавая основа", null, 0, 0, false);
+        add("bandage_heal", "Лечебный бинт", Effect.HEAL, 0, 0, false);
+        add("bandage_food", "Питательная повязка", Effect.FOOD, 0, 0, false);
+        add("bandage_cleanse", "Очищающая повязка", Effect.CLEANSE, 0, 0, false);
+        add("bandage_guard", "Укрепляющая повязка", Effect.GUARD, 0, 0, false);
+        add("bandage_swift", "Повязка проворства", Effect.SWIFT, 0, 0, false);
+        add("bandage_warm", "Согревающая повязка", Effect.WARM, 0, 0, false);
+        add("decoction_strength", "Отвар богатыря", Effect.STRENGTH, 0, 0, true);
+        add("decoction_guard", "Отвар живучести", Effect.GUARD, 0, 0, true);
+        add("decoction_swift", "Отвар проворства", Effect.SWIFT, 0, 0, true);
+        add("decoction_cleanse", "Отвар очищения", Effect.CLEANSE, 0, 0, true);
+        add("decoction_food", "Отвар насыщения", Effect.FOOD, 0, 0, true);
+        add("vitality_1_1", "Отвар жизненной силы I/I", Effect.VITAL, 1, 1, true);
+        add("vitality_1_2", "Отвар жизненной силы I/II", Effect.VITAL, 1, 2, true);
+        add("vitality_1_3", "Отвар жизненной силы I/III", Effect.VITAL, 1, 3, true);
+        add("vitality_1_4", "Отвар жизненной силы I/IV", Effect.VITAL, 1, 4, true);
+        add("vitality_2_1", "Отвар жизненной силы II/I", Effect.VITAL, 2, 1, true);
+        add("vitality_2_2", "Отвар жизненной силы II/II", Effect.VITAL, 2, 2, true);
+        add("vitality_2_3", "Отвар жизненной силы II/III", Effect.VITAL, 2, 3, true);
+        add("vitality_2_4", "Отвар жизненной силы II/IV", Effect.VITAL, 2, 4, true);
+        add("vitality_3_1", "Отвар жизненной силы III/I", Effect.VITAL, 3, 1, true);
+        add("vitality_3_2", "Отвар жизненной силы III/II", Effect.VITAL, 3, 2, true);
+        add("vitality_3_3", "Отвар жизненной силы III/III", Effect.VITAL, 3, 3, true);
+        add("vitality_3_4", "Отвар жизненной силы III/IV", Effect.VITAL, 3, 4, true);
+        add("vitality_4_1", "Отвар жизненной силы IV/I", Effect.VITAL, 4, 1, true);
+        add("vitality_4_2", "Отвар жизненной силы IV/II", Effect.VITAL, 4, 2, true);
+        add("vitality_4_3", "Отвар жизненной силы IV/III", Effect.VITAL, 4, 3, true);
+        add("vitality_4_4", "Отвар жизненной силы IV/IV", Effect.VITAL, 4, 4, true);
+    }
+    private static void add(String id, String name, Effect effect, int power, int duration, boolean bottle) {
+        ITEMS.put(id, ModItems.ITEMS.register("znakhar_" + id,
+            () -> new ZnakharItem(id, name, effect, power, duration, bottle)));
+    }
+    public static Item item(String id) { return ITEMS.get(id).get(); }
+    public static void init() {}
+    private ZnakharContent() {}
+}

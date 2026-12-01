@@ -1,0 +1,74 @@
+package org.slavicmyths.znakharstvo;
+
+import java.util.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.*;
+
+public final class ZnakharRecipes {
+    public record Part(String id, int count) {
+        public boolean matches(ItemStack stack) { return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(id); }
+        public ItemStack stack() { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), count); }
+    }
+    public record Recipe(String id, int count, List<Part> input, List<Part> catalysts) {
+        public ItemStack result() { return new ItemStack(ZnakharContent.item(id), count); }
+    }
+    private static final List<Recipe> RECIPES = new ArrayList<>();
+    static {
+        recipe("herbal_powder", 2, "slavicmyths:chamomile,slavicmyths:yarrow", "");
+        recipe("bone_powder", 2, "minecraft:bone", "");
+        recipe("healing_extract", 1, "slavicmyths:chamomile,slavicmyths:yarrow,slavicmyths:wild_aloe,minecraft:glass_bottle", "");
+        recipe("berry_extract", 1, "slavicmyths:blueberry,slavicmyths:cranberry,slavicmyths:lingonberry,minecraft:glass_bottle", "");
+        recipe("poison_concentrate", 1, "minecraft:spider_eye*2,slavicmyths:ground_wormwood,minecraft:glass_bottle", "");
+        recipe("ointment_base", 2, "slavicmyths:animal_fat*2,slavicmyths:znakhar_healing_extract", "");
+        recipe("mystic_base", 1, "slavicmyths:nav_essence,slavicmyths:ghost_fungus,minecraft:glass_bottle", "");
+        recipe("bandage_heal", 2, "slavicmyths:linen_cloth,slavicmyths:znakhar_healing_extract", "");
+        recipe("bandage_food", 2, "slavicmyths:linen_cloth,minecraft:honey_bottle,slavicmyths:znakhar_berry_extract", "");
+        recipe("bandage_cleanse", 2, "slavicmyths:linen_cloth,slavicmyths:znakhar_cleansing_base", "");
+        recipe("bandage_guard", 2, "slavicmyths:linen_cloth,slavicmyths:znakhar_bone_powder", "");
+        recipe("bandage_swift", 2, "slavicmyths:linen_cloth,minecraft:sugar,slavicmyths:znakhar_decoction_swift", "");
+        recipe("bandage_warm", 2, "slavicmyths:linen_cloth,slavicmyths:animal_fat,slavicmyths:black_pepper", "");
+        recipe("decoction_strength", 1, "slavicmyths:znakhar_bone_powder,slavicmyths:garlic,minecraft:blaze_powder,minecraft:glass_bottle", "");
+        recipe("decoction_guard", 1, "slavicmyths:znakhar_bone_powder,slavicmyths:animal_fat,slavicmyths:black_radish,minecraft:glass_bottle", "");
+        recipe("decoction_swift", 1, "minecraft:sugar,minecraft:rabbit_foot,slavicmyths:yarrow,minecraft:glass_bottle", "");
+        recipe("decoction_cleanse", 1, "slavicmyths:znakhar_cleansing_base,slavicmyths:chamomile", "");
+        recipe("decoction_food", 1, "slavicmyths:honey_infusion,slavicmyths:znakhar_berry_extract,slavicmyths:barley_grain", "");
+        recipe("vitality_1_1", 1, "slavicmyths:honey_infusion,slavicmyths:nettle,slavicmyths:znakhar_healing_extract", "");
+        recipe("vitality_1_2", 1, "slavicmyths:znakhar_vitality_1_1,minecraft:redstone,minecraft:honey_bottle", "");
+        recipe("vitality_1_3", 1, "slavicmyths:znakhar_vitality_1_2,minecraft:redstone,slavicmyths:juniper_berries", "");
+        recipe("vitality_1_4", 1, "slavicmyths:znakhar_vitality_1_3,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+        recipe("vitality_2_1", 1, "slavicmyths:znakhar_vitality_1_1,minecraft:glowstone_dust,slavicmyths:znakhar_healing_extract", "");
+        recipe("vitality_2_2", 1, "slavicmyths:znakhar_vitality_1_2,minecraft:glowstone_dust,slavicmyths:znakhar_healing_extract", "");
+        recipe("vitality_2_2", 1, "slavicmyths:znakhar_vitality_2_1,minecraft:redstone,minecraft:honey_bottle", "");
+        recipe("vitality_2_3", 1, "slavicmyths:znakhar_vitality_1_3,minecraft:glowstone_dust,slavicmyths:znakhar_healing_extract", "");
+        recipe("vitality_2_3", 1, "slavicmyths:znakhar_vitality_2_2,minecraft:redstone,slavicmyths:juniper_berries", "");
+        recipe("vitality_2_4", 1, "slavicmyths:znakhar_vitality_1_4,minecraft:glowstone_dust,slavicmyths:znakhar_healing_extract", "");
+        recipe("vitality_2_4", 1, "slavicmyths:znakhar_vitality_2_3,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+        recipe("vitality_3_1", 1, "slavicmyths:znakhar_vitality_2_1,minecraft:ghast_tear,slavicmyths:living_root", "");
+        recipe("vitality_3_2", 1, "slavicmyths:znakhar_vitality_2_2,minecraft:ghast_tear,slavicmyths:living_root", "");
+        recipe("vitality_3_2", 1, "slavicmyths:znakhar_vitality_3_1,minecraft:redstone,minecraft:honey_bottle", "");
+        recipe("vitality_3_3", 1, "slavicmyths:znakhar_vitality_2_3,minecraft:ghast_tear,slavicmyths:living_root", "");
+        recipe("vitality_3_3", 1, "slavicmyths:znakhar_vitality_3_2,minecraft:redstone,slavicmyths:juniper_berries", "");
+        recipe("vitality_3_4", 1, "slavicmyths:znakhar_vitality_2_4,minecraft:ghast_tear,slavicmyths:living_root", "");
+        recipe("vitality_3_4", 1, "slavicmyths:znakhar_vitality_3_3,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+        recipe("vitality_4_1", 1, "slavicmyths:znakhar_vitality_3_1,slavicmyths:znakhar_mystic_base", "slavicmyths:leshy_heart");
+        recipe("vitality_4_2", 1, "slavicmyths:znakhar_vitality_3_2,slavicmyths:znakhar_mystic_base", "slavicmyths:leshy_heart");
+        recipe("vitality_4_2", 1, "slavicmyths:znakhar_vitality_4_1,minecraft:redstone,minecraft:honey_bottle", "");
+        recipe("vitality_4_3", 1, "slavicmyths:znakhar_vitality_3_3,slavicmyths:znakhar_mystic_base", "slavicmyths:leshy_heart");
+        recipe("vitality_4_3", 1, "slavicmyths:znakhar_vitality_4_2,minecraft:redstone,slavicmyths:juniper_berries", "");
+        recipe("vitality_4_4", 1, "slavicmyths:znakhar_vitality_3_4,slavicmyths:znakhar_mystic_base", "slavicmyths:leshy_heart");
+        recipe("vitality_4_4", 1, "slavicmyths:znakhar_vitality_4_3,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+    }
+    public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
+    private static List<Part> parts(String value) {
+        if (value.isEmpty()) return List.of();
+        return Arrays.stream(value.split(",")).map(s -> {
+            String[] split = s.split("\\*");
+            return new Part(split[0], split.length == 1 ? 1 : Integer.parseInt(split[1]));
+        }).toList();
+    }
+    private static void recipe(String id, int count, String input, String catalysts) {
+        RECIPES.add(new Recipe(id, count, parts(input), parts(catalysts)));
+    }
+    private ZnakharRecipes() {}
+}

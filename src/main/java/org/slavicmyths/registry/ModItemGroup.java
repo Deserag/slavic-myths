@@ -94,6 +94,7 @@ public final class ModItemGroup {
         var key = BuiltInRegistries.ITEM.getKey(item);
         if (!key.getNamespace().equals("slavicmyths")) return -1;
         String path = key.getPath();
+        if (path.startsWith("znakhar_")) return -1; // Dedicated znakhars tab.
         if (path.equals("wooden_barrel")) return -1; // Registered only for old saves.
         if (path.equals("raft_2511_test") || path.startsWith("raft_") || path.startsWith("ship_") ||
                 path.equals("shipyard_key") || path.equals("reinforced_sailcloth") || path.equals("shipyard_workbench")) return -1; // Shipbuilding only.
