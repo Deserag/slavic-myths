@@ -67,6 +67,7 @@ public final class ZnakharContent {
         add("vitality_4_2", "Отвар жизненной силы IV/II", Effect.VITAL, 4, 2, true);
         add("vitality_4_3", "Отвар жизненной силы IV/III", Effect.VITAL, 4, 3, true);
         add("vitality_4_4", "Отвар жизненной силы IV/IV", Effect.VITAL, 4, 4, true);
+        ZnakharRelics.register(ITEMS);
     }
     private static void add(String id, String name, Effect effect, int power, int duration, boolean bottle) {
         ITEMS.put(id, ModItems.ITEMS.register("znakhar_" + id,

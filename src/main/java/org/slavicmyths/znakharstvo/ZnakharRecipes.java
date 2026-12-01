@@ -61,6 +61,12 @@ public final class ZnakharRecipes {
         recipe("vitality_4_3", 1, "slavicmyths:znakhar_vitality_4_2,minecraft:redstone,slavicmyths:juniper_berries", "");
         recipe("vitality_4_4", 1, "slavicmyths:znakhar_vitality_3_4,slavicmyths:znakhar_mystic_base", "slavicmyths:leshy_heart");
         recipe("vitality_4_4", 1, "slavicmyths:znakhar_vitality_4_3,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+        recipe("relic_last_breath", 1, "slavicmyths:amber,minecraft:ghast_tear,slavicmyths:znakhar_healing_extract", "");
+        recipe("relic_cleanse", 1, "slavicmyths:amber,slavicmyths:znakhar_cleansing_base,minecraft:amethyst_shard", "");
+        recipe("relic_food", 1, "slavicmyths:amber,slavicmyths:znakhar_decoction_food,minecraft:honey_bottle", "");
+        recipe("relic_blood", 1, "slavicmyths:amber,slavicmyths:upyr_fang,slavicmyths:znakhar_blood_base", "");
+        recipe("relic_guard", 1, "slavicmyths:amber,slavicmyths:znakhar_bone_powder,minecraft:slime_ball", "");
+        recipe("relic_ghost", 1, "slavicmyths:amber,slavicmyths:nav_essence,slavicmyths:ghost_fungus", "");
     }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
     private static List<Part> parts(String value) {
