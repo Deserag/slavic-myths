@@ -139,6 +139,10 @@ public final class ZnakharRecipes {
             default -> "";
         };
     }
+    public static boolean valid(Recipe r) {
+        return ZnakharContent.ITEMS.containsKey(r.id())&&r.input().stream().allMatch(p->!p.stack().isEmpty())
+            &&r.catalysts().stream().allMatch(p->!p.stack().isEmpty());
+    }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
     private static List<Part> parts(String value) {
         if (value.isEmpty()) return List.of();
