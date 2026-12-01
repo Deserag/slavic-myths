@@ -75,6 +75,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
             if(!q.isEmpty()&&!r.result().getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)&&!r.id().contains(q))continue;
             shown.add(i);
         }
+        shown.sort(Comparator.comparing(i->all.get(i).id(),ZnakharCatalog.ORDER));
         page=Math.max(0,Math.min(page,pages()-1));
     }
     private int pages(){return Math.max(1,(shown.size()+layout.perPage()-1)/layout.perPage());}
@@ -118,16 +119,17 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         g.fill(leftPos+73,topPos+34,leftPos+74,topPos+108,0xffb69b74);
         g.drawString(font,"→",leftPos+155,topPos+65,EDGE,false);
         var r=menu.recipe();
-        for(int i=0;i<r.input().size()&&i<9;i++)ghost(g,i,r.input().get(i));
-        for(int i=0;i<r.catalysts().size()&&i<4;i++)ghost(g,9+i,r.catalysts().get(i));
-        if(!menu.slots.get(13).hasItem()){
+        boolean preview=category<0||ZnakharRecipes.category(r)==category||!bookOpen;
+        if(preview)for(int i=0;i<r.input().size()&&i<9;i++)ghost(g,i,r.input().get(i));
+        if(preview)for(int i=0;i<r.catalysts().size()&&i<4;i++)ghost(g,9+i,r.catalysts().get(i));
+        if(preview&&!menu.slots.get(13).hasItem()){
             int x=leftPos+182,y=topPos+61;g.renderItem(r.result(),x,y);g.fill(x,y,x+16,y+16,0x88d7c3a0);
         }
         frame(g,leftPos+8,topPos+113,20,20,bookOpen?0xffa38b67:0xffd5bd90);
         g.renderItem(new ItemStack(Items.KNOWLEDGE_BOOK),leftPos+10,topPos+115);
         String station=ZnakharRecipes.station(r);
-        String name=r.result().getHoverName().getString();
-        if(!station.isEmpty())name=station+": "+name;
+        String name=preview?r.result().getHoverName().getString():"Выберите рецепт";
+        if(preview&&!station.isEmpty())name=station+": "+name;
         g.drawString(font,font.plainSubstrByWidth(name,182),leftPos+34,topPos+123,INK,false);
         g.fill(leftPos+8,topPos+134,leftPos+imageWidth-8,topPos+135,0xffb69b74);
         // Same background pass as the table; vanilla then draws slots and carried items.
@@ -178,7 +180,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     @Override protected void renderLabels(GuiGraphics g,int x,int y){g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,INK,false);}
     @Override public void render(GuiGraphics g,int x,int y,float t){
         String station=ZnakharRecipes.station(menu.recipe());
-        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready();
+        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready()&&(!bookOpen||category<0||ZnakharRecipes.category(menu.recipe())==category);
         super.render(g,x,y,t);
         if(bookOpen&&layout.containsBook(x,y)){
             if(!menu.getCarried().isEmpty())return;
@@ -197,6 +199,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
             g.renderTooltip(font,Component.literal(bookOpen?"Закрыть книгу":"Открыть книгу рецептов"),x,y);return;
         }
         var r=menu.recipe();
+        if(bookOpen&&category>=0&&ZnakharRecipes.category(r)!=category){renderTooltip(g,x,y);return;}
         if(inside(x,y,leftPos+34,topPos+121,182,12)||!menu.slots.get(13).hasItem()&&inside(x,y,leftPos+182,topPos+61,16,16)){
             recipeTooltip(g,r,x,y);return;
         }

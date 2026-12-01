@@ -48,7 +48,7 @@ public final class ZnakharRelics {
     private static final class Relic extends Item {
         final Kind kind;
         Relic(Kind kind){super(new Properties().stacksTo(1).rarity(kind.reusable?Rarity.EPIC:Rarity.UNCOMMON));this.kind=kind;}
-        @Override public Component getName(ItemStack stack){return Component.translatableWithFallback("item.slavicmyths.znakhar_relic_"+kind.id,kind.name);}
+        @Override public Component getName(ItemStack stack){return ZnakharCatalog.name("relic_"+kind.id,Component.translatableWithFallback("item.slavicmyths.znakhar_relic_"+kind.id,kind.name));}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             lines.add(Component.literal(kind.description));
             lines.add(Component.literal("Активируется из инвентаря").withStyle(ChatFormatting.GOLD));

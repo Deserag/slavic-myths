@@ -116,21 +116,13 @@ public final class ZnakharRecipes {
         recipe("relic_blood", 1, "slavicmyths:amber,slavicmyths:upyr_fang,slavicmyths:znakhar_blood_base", "");
         recipe("relic_guard", 1, "slavicmyths:amber,slavicmyths:znakhar_bone_powder,minecraft:slime_ball", "");
         recipe("relic_ghost", 1, "slavicmyths:amber,slavicmyths:nav_essence,slavicmyths:ghost_fungus", "");
+        recipe("powder_protection", 2, "slavicmyths:znakhar_herbal_powder,slavicmyths:znakhar_cleansing_base,slavicmyths:znakhar_poison_concentrate,minecraft:glowstone_dust", "");
+        recipe("staff_reflection", 1, "slavicmyths:znakhar_staff_cleanse,slavicmyths:nine_mor_heart,slavicmyths:znakhar_mystic_base,minecraft:amethyst_shard*3", "slavicmyths:leshy_heart");
         recipe("herbal_powder", 2, "slavicmyths:st_johns_wort,slavicmyths:nettle", "minecraft:shears@DAMAGE");
         recipe("ointment_base", 2, "slavicmyths:animal_fat,slavicmyths:wild_aloe", "minecraft:honey_bottle@CONSUME");
     }
     public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги","Обряды","Украшения");
-    public static int category(Recipe r){
-        String id=r.id();
-        if(id.startsWith("vitality_")||id.startsWith("decoction_"))return 1;
-        if(id.startsWith("bandage_"))return 2;
-        if(id.startsWith("coating_"))return 3;
-        if(id.startsWith("staff_")||id.startsWith("charge_"))return 4;
-        if(id.startsWith("relic_"))return 5;
-        if(id.startsWith("doll_")||id.startsWith("ritual_"))return 6;
-        if(id.startsWith("template_"))return 7;
-        return 0;
-    }
+    public static int category(Recipe r){return ZnakharCatalog.category(r.id());}
     public static String station(Recipe r) {
         return switch(r.id()) {
             case "healing_extract","berry_extract" -> "Пресс";

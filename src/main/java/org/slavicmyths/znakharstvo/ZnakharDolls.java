@@ -62,7 +62,7 @@ public final class ZnakharDolls {
     }
     public static final class Needle extends Item {
         Needle(){super(new Properties().stacksTo(1));}
-        @Override public Component getName(ItemStack stack){return Component.translatableWithFallback("item.slavicmyths.znakhar_ritual_needle","Обрядовая игла");}
+        @Override public Component getName(ItemStack stack){return ZnakharCatalog.name("ritual_needle",Component.translatableWithFallback("item.slavicmyths.znakhar_ritual_needle","Обрядовая игла"));}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             lines.add(Component.literal(hasSample(s)?"Образец: "+tag(s).getString(NAME):"Ударьте цель, чтобы взять образец."));
         }
@@ -79,7 +79,7 @@ public final class ZnakharDolls {
     public static final class Compound extends Item {
         private final Kind kind;
         Compound(Kind k){super(new Properties().stacksTo(16).rarity(k==Kind.DEATH?Rarity.RARE:Rarity.UNCOMMON));kind=k;}
-        @Override public Component getName(ItemStack s){return Component.translatableWithFallback("item.slavicmyths.znakhar_ritual_"+kind.id,kind.name);}
+        @Override public Component getName(ItemStack s){return ZnakharCatalog.name("ritual_"+kind.id,Component.translatableWithFallback("item.slavicmyths.znakhar_ritual_"+kind.id,kind.name));}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){lines.add(Component.literal("Возьмите привязанную куклу в другую руку и нажмите ПКМ."));}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             ItemStack item=player.getItemInHand(hand),doll=player.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);
@@ -94,7 +94,7 @@ public final class ZnakharDolls {
     public static final class Doll extends Item {
         private final boolean bound;
         Doll(boolean bound){super(new Properties().stacksTo(1));this.bound=bound;}
-        @Override public Component getName(ItemStack s){return Component.translatableWithFallback(bound?"item.slavicmyths.znakhar_doll_bound":"item.slavicmyths.znakhar_doll_blank",bound?"Кукла-подобие":"Пустая кукла-подобие");}
+        @Override public Component getName(ItemStack s){return ZnakharCatalog.name(bound?"doll_bound":"doll_blank",Component.translatableWithFallback(bound?"item.slavicmyths.znakhar_doll_bound":"item.slavicmyths.znakhar_doll_blank",bound?"Кукла-подобие":"Пустая кукла-подобие"));}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             if(!bound){lines.add(Component.literal("Привяжите к цели на знахарском столе."));return;}
             var n=tag(s);lines.add(Component.literal("Цель: "+n.getString(NAME)));

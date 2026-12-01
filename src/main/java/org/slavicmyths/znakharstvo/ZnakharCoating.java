@@ -12,6 +12,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -43,12 +45,15 @@ public final class ZnakharCoating extends Item {
     private final Kind kind;
     private final int tier;
     ZnakharCoating(Kind kind) {this(kind,1);}
-    ZnakharCoating(Kind kind,int tier) { super(new Properties().stacksTo(16)); this.kind=kind; this.tier=Math.clamp(tier,1,3); }
+    ZnakharCoating(Kind kind,int tier) { super(new Properties().stacksTo(16).rarity(tier>=3?Rarity.EPIC:tier==2?Rarity.RARE:Rarity.UNCOMMON)); this.kind=kind; this.tier=Math.clamp(tier,1,3); }
     @Override public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.slavicmyths.znakhar_coating_"+kind.id+(tier==1?"":"_"+tier),kind.name+(tier==1?"":" "+(tier==2?"II":"III")));
+        String id="coating_"+kind.id+(tier==1?"":"_"+tier);
+        return ZnakharCatalog.name(id,Component.translatableWithFallback("item.slavicmyths.znakhar_"+id,kind.name+(tier==1?"":" "+(tier==2?"II":"III"))));
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,List<Component> lines,TooltipFlag flags) {
-        lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.use","Возьмите оружие в другую руку и нажмите ПКМ."));
+        lines.add(Component.literal("ПКМ составом по оружию в инвентаре."));
+        lines.add(Component.literal("Или держите оружие в другой руке и нажмите ПКМ."));
+        lines.add(Component.literal("Расходуется при нанесении."));
         lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.limits.dynamic","%s попаданий или %s мин.",HITS[tier-1],TICKS[tier-1]/1200));
     }
     private static CompoundTag data(ItemStack stack) { return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag(); }
@@ -64,21 +69,30 @@ public final class ZnakharCoating extends Item {
         ItemStack bag=player.getItemInHand(hand);
         ItemStack weapon=player.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);
         if (!weapon(weapon) || weapon.getCount()!=1 || player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(bag);
-        if (!level.isClientSide && player instanceof ServerPlayer p) {
-            CompoundTag old=data(weapon).getCompound(KEY);
-            long now=p.serverLevel().getGameTime();
-            if (old.getLong("Until")>now && old.getInt("Hits")>0) {
-                p.displayClientMessage(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.active","На оружии уже есть действующее покрытие."),true);
-                return InteractionResultHolder.fail(bag);
-            }
-            CompoundTag coating=new CompoundTag();
-            coating.putString("Kind",kind.id); coating.putInt("Hits",HITS[tier-1]); coating.putLong("Until",now+TICKS[tier-1]);
-            write(weapon,coating);
-            if (!p.getAbilities().instabuild) bag.shrink(1);
-            p.getCooldowns().addCooldown(this,20);
-            p.displayClientMessage(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.applied","Покрытие нанесено: %s",kind.name),true);
-        }
+        if(player instanceof ServerPlayer p&&!apply(p,bag,weapon))return InteractionResultHolder.fail(bag);
         return InteractionResultHolder.sidedSuccess(bag,level.isClientSide);
+    }
+    @Override public boolean overrideStackedOnOther(ItemStack bag,Slot slot,ClickAction action,Player player){
+        if(action!=ClickAction.SECONDARY||!weapon(slot.getItem())||slot.container!=player.getInventory()
+            ||!slot.mayPickup(player)||!slot.mayPlace(slot.getItem())||player.isSpectator())return false;
+        if(player instanceof ServerPlayer p&&apply(p,bag,slot.getItem()))slot.setChanged();
+        return true;
+    }
+    private boolean apply(ServerPlayer p,ItemStack bag,ItemStack weapon){
+        if(bag.isEmpty()||weapon.getCount()!=1||p.getCooldowns().isOnCooldown(this))return false;
+        long now=p.serverLevel().getServer().overworld().getGameTime();
+        CompoundTag old=data(weapon).getCompound(KEY);
+        if(old.getLong("Until")>now&&old.getInt("Hits")>0){
+            p.displayClientMessage(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.active","На оружии уже есть действующее покрытие."),true);
+            return false;
+        }
+        CompoundTag coating=new CompoundTag();
+        coating.putString("Kind",kind.id);coating.putInt("Hits",HITS[tier-1]);coating.putLong("Until",now+TICKS[tier-1]);
+        write(weapon,coating);
+        if(!p.getAbilities().instabuild)bag.shrink(1);
+        p.getInventory().setChanged();p.getCooldowns().addCooldown(this,20);
+        p.displayClientMessage(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.applied","Покрытие нанесено: %s",kind.name),true);
+        return true;
     }
     @SubscribeEvent public static void hit(LivingDamageEvent.Post event) {
         if (event.getNewDamage()<=0 || !event.getSource().is(DamageTypes.PLAYER_ATTACK)
@@ -92,7 +106,7 @@ public final class ZnakharCoating extends Item {
         CompoundTag coating=tag.getCompound(KEY);
         Kind kind=Kind.byId(coating.getString("Kind"));
         int remaining=coating.getInt("Hits");
-        if (kind==null || remaining<=0 || coating.getLong("Until")<=player.serverLevel().getGameTime()) {
+        if (kind==null || remaining<=0 || coating.getLong("Until")<=player.serverLevel().getServer().overworld().getGameTime()) {
             write(weapon,null); return;
         }
         boolean control=org.slavicmyths.combat.CombatTargeting.canControl(player,target);

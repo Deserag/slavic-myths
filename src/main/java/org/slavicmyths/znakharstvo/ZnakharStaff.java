@@ -32,7 +32,7 @@ public final class ZnakharStaff extends Item {
         CustomData.update(DataComponents.CUSTOM_DATA,s,tag->tag.putInt(KEY,Math.clamp(n,0,CAPACITY)));
     }
     @Override public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.slavicmyths.znakhar_staff_"+kind.id,kind.name);
+        return ZnakharCatalog.name("staff_"+kind.id,Component.translatableWithFallback("item.slavicmyths.znakhar_staff_"+kind.id,kind.name));
     }
     @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f) {
         lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.staff.charges","Заряды: %s/%s",charges(s),CAPACITY));

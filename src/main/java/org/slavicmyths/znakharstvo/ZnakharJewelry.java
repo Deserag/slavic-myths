@@ -49,7 +49,7 @@ public final class ZnakharJewelry {
     private static final class Template extends Item {
         final Kind kind;
         Template(Kind k){super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON));kind=k;}
-        @Override public Component getName(ItemStack stack){return Component.translatableWithFallback("item.slavicmyths.znakhar_template_"+kind.id,"Шаблон "+kind.name);}
+        @Override public Component getName(ItemStack stack){return ZnakharCatalog.name("template_"+kind.id,Component.translatableWithFallback("item.slavicmyths.znakhar_template_"+kind.id,"Шаблон "+kind.name));}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             lines.add(Component.literal(kind.description));
             lines.add(Component.literal("Шаблон в основную руку, украшение в другую; ПКМ по свободному алтарю.").withStyle(ChatFormatting.GRAY));

@@ -26,7 +26,7 @@ public final class ZnakharContent {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = ModItemGroup.TABS.register("znakharstvo",
         () -> CreativeModeTab.builder().title(Component.translatableWithFallback("itemGroup.slavicmyths.znakharstvo", "Знахарство"))
             .icon(() -> new ItemStack(item("vitality_1_1")))
-            .displayItems((params, out) -> { out.accept(TABLE_ITEM.get()); ITEMS.values().forEach(holder -> out.accept(holder.get())); }).build());
+            .displayItems((params, out) -> { out.accept(TABLE_ITEM.get()); ITEMS.keySet().stream().sorted(ZnakharCatalog.ORDER).forEach(id -> out.accept(item(id))); }).build());
     static {
         ITEMS.put("coating_poison", ModItems.ITEMS.register("znakhar_coating_poison", () -> new ZnakharCoating(ZnakharCoating.Kind.POISON)));
         ITEMS.put("coating_paralysis", ModItems.ITEMS.register("znakhar_coating_paralysis", () -> new ZnakharCoating(ZnakharCoating.Kind.PARALYSIS)));
@@ -109,6 +109,8 @@ public final class ZnakharContent {
         add("vitality_4_4", "Отвар жизненной силы IV/IV", Effect.VITAL, 4, 4, true);
         ZnakharRelics.register(ITEMS);
         ZnakharJewelry.register(ITEMS);
+        ITEMS.put("powder_protection",ModItems.ITEMS.register("znakhar_powder_protection",ZnakharSpecial.ProtectionPowder::new));
+        ITEMS.put("staff_reflection",ModItems.ITEMS.register("znakhar_staff_reflection",ZnakharSpecial.ReflectionStaff::new));
     }
     private static void add(String id, String name, Effect effect, int power, int duration, boolean bottle) {
         ITEMS.put(id, ModItems.ITEMS.register("znakhar_" + id,

@@ -17,11 +17,11 @@ public final class ZnakharItem extends Item {
     private final boolean bottle;
     private static final int[] VITAL_SECONDS = {180, 360, 720, 1440};
     ZnakharItem(String id, String name, ZnakharContent.Effect effect, int power, int duration, boolean bottle) {
-        super(new Properties().stacksTo(effect == null ? 64 : 16));
+        super(new Properties().stacksTo(effect == null ? 64 : 16).rarity(ZnakharCatalog.rarity(id)));
         this.id = id; this.name = name; this.effect = effect; this.power = power; this.duration = duration; this.bottle = bottle;
     }
     @Override public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.slavicmyths.znakhar_" + id, name);
+        return ZnakharCatalog.name(id,Component.translatableWithFallback("item.slavicmyths.znakhar_" + id, name));
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
