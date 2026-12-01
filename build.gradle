@@ -991,3 +991,6 @@ if (project.hasProperty('badlandsCheck')) {
         systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
     } }
 }
+
+// Badlands weapon resource layer; deterministic recolors and skill art.
+apply from: 'tools/badlands_assets.gradle'

@@ -1,0 +1,181 @@
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+import java.awt.Color
+import java.awt.BasicStroke
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+// Only produces resources in build/; existing base meshes, UVs and animations remain unchanged.
+def generatedBadlands = layout.buildDirectory.dir('generated/badlandsRewardResources')
+def sourceAssets = file('src/main/resources/assets/slavicmyths')
+def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
+    inputs.file('tools/badlands_palette.txt')
+    inputs.file('tools/badlands_assets.gradle')
+    inputs.dir(new File(sourceAssets,'models/item'))
+    inputs.dir(new File(sourceAssets,'textures/item'))
+    outputs.dir(generatedBadlands)
+    doLast {
+        def out = generatedBadlands.get().asFile
+        project.delete(out)
+        def assets = new File(out,'assets/slavicmyths')
+        def write = { String path, Object value ->
+            File dst = new File(assets,path); dst.parentFile.mkdirs()
+            dst.setText(JsonOutput.prettyPrint(JsonOutput.toJson(value))+'\n','UTF-8')
+        }
+        def save = { String path, BufferedImage image ->
+            File dst = new File(assets,path); dst.parentFile.mkdirs()
+            if(!ImageIO.write(image,'png',dst)) throw new GradleException('PNG writer absent: '+path)
+        }
+        def read = { String path ->
+            File f = new File(sourceAssets,path)
+            if(!f.isFile()) throw new GradleException('Missing base Badlands asset: '+f)
+            new JsonSlurper().parse(f)
+        }
+        def color = { String hex -> Color.decode('#'+hex) }
+        def material = file('tools/badlands_palette.txt').readLines().findAll{!it.isBlank()}
+        BufferedImage palette = new BufferedImage(256,16,BufferedImage.TYPE_INT_ARGB)
+        for(int i=0;i<16;i++){
+            int rgb=color(material[i]).RGB
+            for(int y=0;y<16;y++)for(int x=0;x<16;x++)palette.setRGB(i*16+x,y,rgb)
+        }
+        save('textures/item/badlands/weapon_palette.png',palette)
+        def replacements = [:]
+        def tint = { String loc ->
+            if(!loc.startsWith('slavicmyths:')) return loc
+            if(replacements.containsKey(loc))return replacements[loc]
+            String src = loc.substring('slavicmyths:'.length())
+            if(src.endsWith('burial_wood')||src.endsWith('burial_leather')||src.endsWith('burial_amber')) return loc
+            File input = new File(sourceAssets,'textures/'+src+'.png')
+            if(!input.isFile())throw new GradleException('Missing recolor input: '+input)
+            BufferedImage old=ImageIO.read(input)
+            BufferedImage image=new BufferedImage(old.width,old.height,BufferedImage.TYPE_INT_ARGB)
+            for(int y=0;y<old.height;y++)for(int x=0;x<old.width;x++){
+                int argb=old.getRGB(x,y),alpha=(argb>>>24)&255
+                if(alpha==0){image.setRGB(x,y,0);continue}
+                int r=(argb>>>16)&255,g=(argb>>>8)&255,b=argb&255
+                float[] hsb=Color.RGBtoHSB(r,g,b,null)
+                // Preserve wood/leather and neutral bright strings. Recolor the metal palette by luminance.
+                boolean wood=r>g*1.12&&g>b*1.05&&r<152&&g<112&&b<90
+                boolean string=(Math.max(r,Math.max(g,b))-Math.min(r,Math.min(g,b)))<24&&r>215&&g>215&&b>215&&!src.contains('palette')&&!src.contains('burial')
+                boolean copper=r>g*1.25&&g>b*1.3&&r>150&&g<180
+                int newRgb
+                if(wood||string)newRgb=argb
+                else if(copper)newRgb=Color.HSBtoRGB(.075f,Math.min(.62f,hsb[1]),hsb[2])
+                else newRgb=Color.HSBtoRGB(.42f,Math.max(.32f,Math.min(.72f,hsb[1]+.14f)),Math.max(.13f,hsb[2]*.94f))
+                image.setRGB(x,y,(alpha<<24)|(newRgb&0xffffff))
+            }
+            String dest='item/badlands/recolor/'+src.substring('item/'.length()).replace('/','_')
+            save('textures/'+dest+'.png',image)
+            replacements[loc]='slavicmyths:'+dest
+            return replacements[loc]
+        }
+        // Recursively recolor only texture references, preserving exact source mesh IDs and transforms.
+        def replaceTextures
+        replaceTextures = { Object node ->
+            if(node instanceof Map){node.each{k,v->
+                if(k=='textures'&&v instanceof Map)v.each{tk,tv->if(tv instanceof String&&!tv.startsWith('#'))v[tk]=tint(tv)}
+                else replaceTextures(v)
+            }}else if(node instanceof List)node.each{replaceTextures(it)}
+        }
+        def cloneModel = { String old,String name,Map rename ->
+            def m=read('models/item/'+old+'.json')
+            replaceTextures(m)
+            if(m.overrides)m.overrides.each{entry->
+                String from=entry.model.toString().tokenize('/').last()
+                if(rename.containsKey(from))entry.model='slavicmyths:item/'+rename[from]
+                else throw new GradleException('Unmapped override: '+entry.model)
+                // Winter-only charge predicate is native charged for the new crossbow.
+                if(entry.predicate.containsKey('slavicmyths:winter_charged'))entry.predicate=['charged':1]
+            }
+            write('models/item/'+name+'.json',m)
+        }
+        ['sword','axe','mace','scythe'].each{cloneModel('desert_'+it,'badlands_'+it,[:])}
+        cloneModel('desert_halberd','badlands_berdysh',[:])
+        def spear=read('models/item/steppe_spear.json')
+        replaceTextures(spear)
+        String spearIcon=tint('slavicmyths:item/iron_spear')
+        write('models/item/badlands_spear.json',[loader:'neoforge:separate_transforms',gui_light:'front',base:spear,perspectives:[gui:[parent:'minecraft:item/generated',textures:[layer0:spearIcon]]],textures:[particle:spearIcon]])
+        def bowMap=['winter_hunt_bow':'badlands_bow','winter_hunt_bow_pull_0':'badlands_bow_pull_0','winter_hunt_bow_pull_1':'badlands_bow_pull_1','winter_hunt_bow_pull_2':'badlands_bow_pull_2']
+        bowMap.each{k,v->cloneModel(k,v,bowMap)}
+        def crossMap=['ice_crossbow':'badlands_crossbow','ice_crossbow_pull_0':'badlands_crossbow_pull_0','ice_crossbow_pull_1':'badlands_crossbow_pull_1','ice_crossbow_charged':'badlands_crossbow_charged']
+        crossMap.each{k,v->cloneModel(k,v,crossMap)}
+        // Draw the mini-spear icon on its own transparent grid, not a cropped weapon sprite.
+        BufferedImage ammo=new BufferedImage(32,32,BufferedImage.TYPE_INT_ARGB)
+        def a=ammo.createGraphics();a.color=color('835b3c');a.stroke=new BasicStroke(3);a.drawLine(4,27,24,7)
+        a.color=color('b5cf9c');a.fillPolygon([21,23,30,27,24] as int[],[9,3,1,7,11] as int[],5)
+        a.color=color('69866a');a.fillPolygon([2,4,10,6] as int[],[23,29,25,22] as int[],4);a.dispose()
+        save('textures/item/badlands/basilisk_spear_arrow.png',ammo)
+
+        // Each skill has a distinct 32px pixel glyph; no font/generic fallback and no added HUD subsystem.
+        def drawIcon={String id,String symbol,String main,String bright->
+            BufferedImage im=new BufferedImage(32,32,BufferedImage.TYPE_INT_ARGB)
+            def g=im.createGraphics();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_OFF)
+            Color c=color(main),hi=color(bright),dark=color('25312c')
+            g.color=color('27362f');g.fillRect(1,1,30,30);g.color=c.darker();g.drawRect(1,1,29,29)
+            def rect={int x,int y,int w,int h,Color col->g.color=col;g.fillRect(x,y,w,h)}
+            def line={int x,int y,int x2,int y2,Color col,int width=2->g.color=col;g.stroke=new BasicStroke(width);g.drawLine(x,y,x2,y2)}
+            def poly={List xs,List ys,Color col->g.color=col;g.fillPolygon(xs as int[],ys as int[],xs.size())}
+            def arc={int x,int y,int w,int h,int start,int angle,Color col,int width=2->g.color=col;g.stroke=new BasicStroke(width);g.drawArc(x,y,w,h,start,angle)}
+            def arrow={int x,int y,int ex,int ey,Color col->
+                line(x,y,ex,ey,col,2);double ang=Math.atan2(ey-y,ex-x)
+                poly([ex,(int)Math.round(ex-6*Math.cos(ang-.55)),(int)Math.round(ex-6*Math.cos(ang+.55))],[ey,(int)Math.round(ey-6*Math.sin(ang-.55)),(int)Math.round(ey-6*Math.sin(ang+.55))],col)
+            }
+            def golem={int x,int y,int s,Color col->
+                rect(x+2*s,y,5*s,4*s,col);rect(x+s,y+5*s,7*s,6*s,col)
+                rect(x,y+5*s,s,7*s,col);rect(x+8*s,y+5*s,s,7*s,col)
+                rect(x+2*s,y+11*s,2*s,4*s,col);rect(x+5*s,y+11*s,2*s,4*s,col)
+                rect(x+3*s,y+s,s,s,hi);rect(x+5*s,y+s,s,s,hi)
+            }
+            def flame={int x,int y->poly([x,x-6,x-5,x-8,x-7,x,x+7,x+8,x+4,x+3],[y-12,y-3,y+1,y+5,y+9,y+12,y+9,y+3,y-2,y+2],c);poly([x,x-4,x-2,x+3,x+4],[y-2,y+5,y+10,y+9,y+4],hi)}
+            def spike={int x,int y,boolean down->int s=down?1:-1;poly([x-4,x-2,x,x+2,x+4],[y,y+s*8,y+s*14,y+s*8,y],c);line(x,y+s*12,x+1,y,hi,2)}
+            def hammer={int x,int y->rect(x+4,y+6,3,13,c);rect(x,y,11,7,hi);rect(x,y+5,11,2,c)}
+            switch(symbol){
+                case 'sweep': line(7,25,23,7,hi,3);arc(5,5,23,21,30,155,c,3);break
+                case 'axe': line(8,25,20,7,c,4);poly([18,27,28,21],[4,4,12,16],hi);break
+                case 'spear': arrow(5,27,27,5,hi);line(7,23,5,18,c);break
+                case 'berdysh': line(8,27,21,5,c,3);poly([20,28,28,23,18],[4,5,12,20,13],hi);break
+                case 'mace':hammer(11,5);arc(5,23,22,6,0,180,c,2);break
+                case 'scythe':line(9,27,19,10,c,3);arc(10,4,17,14,0,130,hi,4);break
+                case 'bow':arc(3,3,24,26,-90,180,c,3);line(15,4,15,28,hi,1);arrow(8,16,28,16,hi);break
+                case 'crossbow':line(8,7,24,23,c,4);arc(5,5,23,19,10,170,hi,3);arrow(7,23,25,7,hi);break
+                case 'wind':for(int n=0;n<3;n++){arc(4,5+n*7,23,9,0,160,hi,2);line(5,9+n*7,12,9+n*7,c,2)};break
+                case 'vortex':for(int n=0;n<4;n++){int w=24-n*5;arc(16-(int)(w/2),5+n*5,w,8,0,320,n%2?c:hi,2)};break
+                case 'grab':line(8,26,15,15,hi,4);line(25,26,17,15,hi,4);arc(5,3,14,15,-110,200,c,4);arc(13,3,14,15,-10,200,c,4);rect(14,13,4,4,hi);break
+                case 'gold_spikes':spike(7,25,false);spike(16,25,false);spike(25,25,false);line(3,26,29,26,hi,1);break
+                case 'fist':rect(7,13,18,11,c);rect(11,23,13,5,c);for(int n=0;n<4;n++)rect(7+n*5,7,4,8,hi);rect(4,16,5,7,hi);break
+                case 'burial':golem(12,9,1,hi);for(int x=4;x<=24;x+=5){rect(x,4,4,5,c);rect(x,24,4,5,c)};rect(4,9,4,15,c);rect(24,9,4,15,c);break
+                case 'clay_golems':golem(3,8,1,c);golem(20,8,1,c);break
+                case 'armor':golem(7,3,2,c);rect(12,15,8,6,hi);break
+                case 'stone_arrow':arrow(5,26,27,5,hi);spike(11,25,false);break
+                case 'poison_arrow':arrow(4,26,26,4,hi);poly([22,17,18,22,26,27],[11,20,24,27,24,20],c);break
+                case 'pierce':for(int n=0;n<3;n++)rect(8+n*7,12,4,8,c);arrow(3,16,29,16,hi);break
+                case 'curse':for(int n=-1;n<=1;n++)arrow(16,26,16+n*11,5,hi);arc(4,22,24,7,0,360,c,2);break
+                case 'ember':flame(16,16);arrow(3,25,10,20,hi);break
+                case 'breath':for(int n=0;n<3;n++)line(5,12+n*4,27,5+n*10,n%2?c:hi,3);break
+                case 'shrapnel':for(int n=0;n<5;n++)arrow(7,25,5+n*5,5, n%2?c:hi);break
+                case 'eruption':flame(16,15);for(int n=0;n<5;n++)line(4+n*6,28,7+n*5,24,hi);break
+                case 'hammers':hammer(3,4);hammer(18,9);break
+                case 'pick':line(7,27,21,8,c,4);arc(7,4,22,13,0,165,hi,4);break
+                case 'water':for(int n=0;n<3;n++){arc(3,6+n*6,14,8,0,180,hi,2);arc(15,6+n*6,14,8,180,180,c,2)};break
+                case 'fire':flame(16,16);break
+                case 'ore':for(int n=0;n<3;n++){rect(5+n*8,6+n*6,7,6,c);rect(6+n*8,7+n*6,3,2,hi)};break
+                case 'spikes':spike(10,4,true);spike(22,28,false);break
+                case 'magnet':arc(7,3,18,22,180,180,c,5);rect(5,3,6,8,hi);rect(21,3,6,8,hi);arrow(2,17,10,17,hi);arrow(30,17,22,17,hi);break
+                case 'golems':golem(7,3,2,c);break
+                default:throw new GradleException('Unknown Badlands skill glyph: '+symbol)
+            }
+            g.dispose();save('textures/gui/weapon_skills/'+id+'.png',im)
+        }
+        def groups=[
+            badlands_sword:['sweep'],badlands_axe:['axe'],badlands_spear:['spear'],badlands_berdysh:['berdysh'],badlands_mace:['mace'],badlands_scythe:['scythe'],badlands_bow:['bow'],badlands_crossbow:['crossbow'],
+            badlands_wind_horn:['wind','vortex'],badlands_gold_tongs:['grab','gold_spikes'],badlands_clay_heart:['fist','burial','clay_golems','armor'],badlands_great_bow:['stone_arrow','poison_arrow','pierce','curse'],
+            badlands_aspid_furnace:['ember','breath','shrapnel','eruption'],badlands_malachite_gauntlets:['hammers','pick','water','fire'],badlands_copper_crown:['ore','spikes','magnet','golems']]
+        groups.each{id,names->names.eachWithIndex{sym,i->
+            def pair=id.contains('horn')?['80b5b7','e6f4e3']:id.contains('tongs')?['b88b42','ffe9a0']:id.contains('heart')?['b96c45','ffc18a']:id.contains('great_bow')?['849874','d9e8a7']:id.contains('furnace')||sym=='fire'?['d96b34','ffd17c']:sym=='water'?['409fc0','c9eff6']:['4c9e74','d0edaf']
+            drawIcon(id+'_'+i,sym,pair[0],pair[1])
+        }}
+    }
+}
+sourceSets.main.resources.srcDir(generatedBadlands)
+tasks.named('processResources') { dependsOn(generateBadlands) }
