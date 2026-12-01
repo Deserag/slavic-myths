@@ -135,7 +135,7 @@ public final class CopperMistressModel extends EntityModel<CopperMistress> {
             leftArm.xRot=-1.05F*raise;rightArm.xRot=-1.05F*raise;
             leftArm.zRot=-.45F*raise;rightArm.zRot=.45F*raise;
             switch(s){
-                case HAMMERS -> {for(int i=0;i<2;i++){var h=i==0?hammerA:hammerB;float a=age*.09F+i*Mth.PI;h.setPos(Mth.cos(a)*22,-36+5*Mth.sin(t*.16F+i*Mth.PI),Mth.sin(a)*22);h.zRot=.7F*Mth.sin(a);h.xRot=.5F*Mth.cos(t*.17F+i*Mth.PI);}}
+                case HAMMERS -> {for(int i=0;i<2;i++)hammerPose(e,i==0?hammerA:hammerB,i,age,t);}
                 case PICK -> {float swing=Mth.clamp((t-20)/12F,0,1);rightArm.xRot=-1.55F;rightArm.yRot=-1.2F+2.4F*swing;pick.setPos(15*Mth.cos(swing*Mth.PI),-30,-15);pick.yRot=-1.4F+2.8F*swing;pick.zRot=.8F;}
                 case WATER,FIRE -> {leftArm.xRot=-1.4F+.25F*Mth.sin(t*.17F);rightArm.xRot=-1.4F-.25F*Mth.sin(t*.17F);}
                 case RISE,FALL,WAVE -> {leftArm.xRot=rightArm.xRot=t<30?-2.25F:-.8F;body.xRot=t>=30?.09F:0;}
@@ -145,6 +145,21 @@ public final class CopperMistressModel extends EntityModel<CopperMistress> {
             }
         }
         if(s==Skill.YIELD){head.xRot=.12F;leftArm.xRot=rightArm.xRot=0;leftLeg.xRot=rightLeg.xRot=0;}
+    }
+    private void hammerPose(CopperMistress e,ModelPart hammer,int i,float age,float t){
+        float a=age*.09F+i*Mth.PI;
+        float ox=Mth.cos(a)*22,oy=-36+5*Mth.sin(t*.16F+i*Mth.PI),oz=Mth.sin(a)*22;
+        float delta=t-e.hammerStart(i);
+        float weight=delta<0||delta>36?0:delta<7?delta/7:delta<=19?1:1-(delta-19)/17;
+        var target=net.minecraft.world.phys.Vec3.atBottomCenterOf(e.hammerTarget(i)).subtract(e.position());
+        double yaw=Math.toRadians(e.getYRot());
+        float tx=(float)(16*(target.x*Math.cos(yaw)+target.z*Math.sin(yaw)));
+        float tz=(float)(16*(target.x*Math.sin(yaw)-target.z*Math.cos(yaw)));
+        float descent=Mth.clamp((delta-12)/6,0,1);
+        float ty=(float)(-16*target.y)-48+29*descent;
+        hammer.setPos(Mth.lerp(weight,ox,tx),Mth.lerp(weight,oy,ty),Mth.lerp(weight,oz,tz));
+        hammer.xRot=Mth.lerp(weight,.5F*Mth.cos(t*.17F+i*Mth.PI),Mth.PI);
+        hammer.zRot=(1-weight)*.7F*Mth.sin(a);hammer.yRot=0;
     }
     @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){root.render(pose,out,light,overlay,color);}
 }

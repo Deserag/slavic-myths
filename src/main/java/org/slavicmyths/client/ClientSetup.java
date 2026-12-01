@@ -503,6 +503,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.ASPID.get(),AspidRenderer::new);
         event.registerEntityRenderer(ModEntities.COPPER_MISTRESS.get(),CopperMistressRenderer::new);
         event.registerEntityRenderer(ModEntities.COPPER_TRIAL_GOLEM.get(),CopperMistressRenderer.Golem::new);
+        event.registerEntityRenderer(ModEntities.COPPER_TRIAL_VISUAL.get(),CopperTrialVisualRenderer::new);
         event.registerEntityRenderer(ModEntities.BASILISK.get(),BasiliskRenderer::new);
         event.registerEntityRenderer(ModEntities.BASILISK_GUARD.get(),BasiliskRenderer.Guard::new);
         event.registerEntityRenderer(ModEntities.GREAT_GRIFFON_VULTURE.get(),GriffonBossRenderer::new);
