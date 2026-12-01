@@ -173,9 +173,10 @@ public final class BadlandsCombat {
                 if(p.tickCount%10==0){ring(p,z.at(),3,mineral(3));for(var t:area(p,z.at().add(0,.6,0),3))stone(p,t,12,z.mode()==1);}return false;});
             if(state.zones.isEmpty()&&state.pulses.isEmpty())ACTIVE.remove(p.getUUID());
         }
-        ItemStack s=p.getMainHandItem();Kind k=BadlandsWeapons.kind(s);if(k==null)return;
+        ItemStack s=p.getMainHandItem();Kind k=BadlandsWeapons.kind(s);
+        if(p.tickCount%200==0&&(k==Kind.CROWN||BadlandsWeapons.crownWorn(p)))p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,40,0));
+        if(k==null)return;
         if(k==Kind.HEART&&p.tickCount%240==0&&p.getAbsorptionAmount()<2)p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,0));
-        if(k==Kind.CROWN&&p.tickCount%200==0)p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,40,0));
         if(k==Kind.FURNACE&&p.tickCount%10==0&&heat(s)>0)heat(s,heat(s)-(heat(s)==100?3:1));
         var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();boolean changed=false;
         for(int i=0;i<k.skills.length;i++){long v=PathData.data(p).getLong(k.key(i));if(n.getLong(k.key(i))!=v){n.putLong(k.key(i),v);changed=true;}}

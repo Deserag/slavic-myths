@@ -60,7 +60,9 @@ public final class BadlandsWeapons {
     }
     public static int mode(ItemStack s){return Math.clamp(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsBowMode"),0,3);}
     static void mode(ItemStack s,int i){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt("BadlandsBowMode",i);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
-    public static final class Weapon extends Item implements WeaponInputHandler {
+    public static boolean crownWorn(LivingEntity e){return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(e).map(i->i.findCurios(s->s.is(item(Kind.CROWN))).stream().anyMatch(x->"charm".equals(x.slotContext().identifier()))).orElse(false);}
+    public static final class Weapon extends Item implements WeaponInputHandler, top.theillusivec4.curios.api.type.capability.ICurioItem {
+        @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext c,ItemStack s){return kind==Kind.CROWN&&"charm".equals(c.identifier());}
         final Kind kind;
         Weapon(Kind k){super(props(k).attributes(MaceItem.attributes(k.damage,k.speed>0?k.speed:1)));kind=k;}
         @Override public boolean isValidRepairItem(ItemStack s,ItemStack repair){return repair.is(kind.repair());}
