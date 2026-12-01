@@ -31,6 +31,8 @@ public final class ShipMovingContraption {
     private final ListTag cargo;
     private final Map<BlockPos, BlockState> palette;
     private double hullEfficiency;
+    private double rigEfficiency;
+    private double rudderEfficiency;
     private final Set<BlockPos> openDoors = new HashSet<>();
     private final int waterlineY;
     private final TravelMode mode;
@@ -49,6 +51,8 @@ public final class ShipMovingContraption {
         this.motion = motion;
         this.palette = FirstShipBlockHull.localMotionPalette(snapshot);
         this.hullEfficiency = 1D;
+        this.rigEfficiency = 1D;
+        this.rudderEfficiency = 1D;
         this.detached = detached;
     }
 
@@ -63,30 +67,46 @@ public final class ShipMovingContraption {
         this.motion = motion;
         this.palette = new LinkedHashMap<>(
                 ShipModularBlockHull.localMotionPalette(modular, cargo));
-        this.hullEfficiency = calculateHullEfficiency(modular, cargo);
+        updateDamageState();
         if (this.palette.isEmpty()) throw new IllegalArgumentException("Invalid modular palette");
         this.detached = detached;
     }
 
-    private static double calculateHullEfficiency(ShipBuildConfiguration modular, ListTag cargo) {
+    private void updateDamageState() {
         var layout = ShipHullVoxelLayout.generate(modular.structure());
         double maximum = 0D, missing = 0D;
-        for (var part : layout.values()) maximum += damageWeight(part);
+        double rigMaximum = 0D, rigMissing = 0D;
+        boolean helmMissing = false;
+        for (var part : layout.values()) {
+            maximum += damageWeight(part);
+            if (part == ShipHullVoxelLayout.Part.MAST
+                    || part == ShipHullVoxelLayout.Part.SAIL
+                    || part == ShipHullVoxelLayout.Part.YARD) rigMaximum++;
+        }
         for (int i = 0; i < cargo.size(); i++) {
             var row = cargo.getCompound(i);
             if (row.getInt("Kind") != 5) continue;
             var cell = new ShipHullVoxelLayout.Cell(row.getInt("X"),
                     row.getInt("Y"), row.getInt("Z"));
             var part = layout.get(cell);
-            if (part != null) missing += damageWeight(part);
+            if (part != null) {
+                missing += damageWeight(part);
+                if (part == ShipHullVoxelLayout.Part.MAST
+                        || part == ShipHullVoxelLayout.Part.SAIL
+                        || part == ShipHullVoxelLayout.Part.YARD) rigMissing++;
+                if (part == ShipHullVoxelLayout.Part.HELM) helmMissing = true;
+            }
         }
         double integrity = maximum == 0D ? 0D
                 : Math.max(0D, 1D - missing / maximum);
-        return integrity >= .90D ? 1D
+        hullEfficiency = integrity >= .90D ? 1D
                 : integrity >= .70D ? .85D
                 : integrity >= .50D ? .65D
                 : integrity >= .30D ? .40D
                 : integrity >= .15D ? .15D : 0D;
+        rigEfficiency = rigMaximum == 0D ? 1D
+                : Math.max(.25D, 1D - .75D * rigMissing / rigMaximum);
+        rudderEfficiency = helmMissing ? .25D : 1D;
     }
 
     public static double damageWeight(ShipHullVoxelLayout.Part part) {
@@ -156,7 +176,7 @@ public final class ShipMovingContraption {
             throw new IllegalStateException("Air travel requires a three-dimensional controller");
         ShipRigidMotion.Frame frame = motion.advance(helm,
                 pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette),
-                hullEfficiency);
+                hullEfficiency * rigEfficiency, rudderEfficiency);
         if (!frame.blocked() && !frame.before().equals(frame.after()))
             ShipMovingClearance.clearSoftObstacles(world, frame.after(), waterlineY, palette);
         return frame;
@@ -219,7 +239,7 @@ public final class ShipMovingContraption {
                 world, motion.pose(), waterlineY, nextPalette)) return false;
         cargo.clear();
         cargo.addAll(next);
-        hullEfficiency = calculateHullEfficiency(modular, cargo);
+        updateDamageState();
         palette.clear();
         palette.putAll(nextPalette);
         for (BlockPos door : openDoors) {
@@ -257,7 +277,7 @@ public final class ShipMovingContraption {
         if (nextPalette.isEmpty()) return false;
         cargo.clear();
         cargo.addAll(next);
-        hullEfficiency = calculateHullEfficiency(modular, cargo);
+        updateDamageState();
         palette.clear();
         palette.putAll(nextPalette);
         for (BlockPos door : openDoors) {

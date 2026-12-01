@@ -105,9 +105,17 @@ public final class ShipRigidMotion {
 
     /** Cached hull efficiency supplied by the owning contraption. */
     public Frame advance(Control control, HullClearance collision, double efficiency) {
+        return advance(control, collision, efficiency, 1D);
+    }
+
+    public Frame advance(Control control, HullClearance collision,
+            double efficiency, double rudderEfficiency) {
         if (collision == null) throw new IllegalArgumentException("Missing full-hull collision");
         if (!Double.isFinite(efficiency) || efficiency < 0D || efficiency > 1D)
             throw new IllegalArgumentException("Invalid hull efficiency");
+        if (!Double.isFinite(rudderEfficiency) || rudderEfficiency < 0D
+                || rudderEfficiency > 1D)
+            throw new IllegalArgumentException("Invalid rudder efficiency");
         Pose from = pose;
         previous = from;
         double desiredSpeed = control.throttle >= 0
@@ -121,7 +129,7 @@ public final class ShipRigidMotion {
         speed *= LINEAR_DRAG;
         if (Math.abs(speed) < 1E-5D) speed = 0D;
         // A ship may rotate nearly on the spot, but does so with rudder inertia.
-        double desiredAngular = control.rudder * angularLimit;
+        double desiredAngular = control.rudder * angularLimit * rudderEfficiency;
         angularVelocity = approach(angularVelocity, desiredAngular, ANGULAR_ACCELERATION);
         angularVelocity *= control.rudder == 0D ? ANGULAR_DRAG : 0.96D;
         if (Math.abs(angularVelocity) < 1E-5D) angularVelocity = 0D;

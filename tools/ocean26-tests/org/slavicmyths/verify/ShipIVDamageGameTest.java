@@ -26,6 +26,17 @@ import java.util.Map;
 public final class ShipIVDamageGameTest {
     @GameTest(template = "empty", timeoutTicks = 100, batch = "damage_speed")
     public static void cachedHullEfficiencyLimitsMotion(GameTestHelper test) {
+        var intactRudder = new ShipRigidMotion(new ShipRigidMotion.Pose(0D, 0D, 0D));
+        var damagedRudder = new ShipRigidMotion(new ShipRigidMotion.Pose(0D, 0D, 0D));
+        for (int tick = 0; tick < 30; tick++) {
+            intactRudder.advance(new ShipRigidMotion.Control(0D, 1D), pose -> true,
+                    1D, 1D);
+            damagedRudder.advance(new ShipRigidMotion.Control(0D, 1D), pose -> true,
+                    1D, .25D);
+        }
+        test.assertTrue(Math.abs(damagedRudder.angularVelocity())
+                        < Math.abs(intactRudder.angularVelocity()),
+                "Damaged steering did not reduce turn rate");
         test.assertTrue(ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.KEEL)
                         > ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.DECK)
                         && ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.MAST)
