@@ -500,7 +500,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
                     0xfff8e1b5, false);
             if (!createRafts && shown != null) {
                 ShipSectionPlan.ShipClass type = shown.shipClass();
-                int maximumLength = ShipBuildConfiguration.hullLength(type, type.maxLength);
+                int maximumLength = shown.maximumLength();
                 int maximumWidth = type == ShipSectionPlan.ShipClass.LARGE
                         && shown.hullRevision() == 3 ? 19
                         : ShipBuildConfiguration.hullWidth(type, type.maxWidth);

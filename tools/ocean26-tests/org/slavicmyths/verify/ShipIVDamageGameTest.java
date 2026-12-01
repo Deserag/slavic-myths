@@ -30,6 +30,49 @@ public final class ShipIVDamageGameTest {
                 ShipSectionPlan.ShipClass.LARGEST, false, true);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 150, batch = "length_profile")
+    public static void largeShipLengthUpgradesChangeRealPalette(GameTestHelper test) {
+        for (var type : new ShipSectionPlan.ShipClass[]{ShipSectionPlan.ShipClass.LARGE,
+                ShipSectionPlan.ShipClass.LARGEST}) {
+            for (int w = 0; w <= type.maxWidth; w++) {
+                var base = ShipBuildConfiguration.initial(type).resize(0, w);
+                var previous = base;
+                for (int l = 1; l <= type.maxLength; l++) {
+                    var next = base.resize(l, w);
+                    test.assertTrue(next.length() == previous.length() + 4,
+                            "Length step was absorbed by width minimum: " + type + "/" + w + "/" + l);
+                    var before = ShipHullVoxelLayout.generate(previous.structure());
+                    var after = ShipHullVoxelLayout.generate(next.structure());
+                    test.assertTrue(!before.equals(after)
+                            && !org.slavicmyths.ships.ShipyardModular.costs(previous, next).empty(),
+                            "Geometry or material bill did not change");
+                    test.assertTrue(next.equals(ShipBuildConfiguration.load(next.save()))
+                            && next.equals(ShipBuildConfiguration.fromWire(next.wire())),
+                            "Corrected profile failed NBT/network round trip");
+                    var old = new ShipBuildConfiguration(type, l, w, base.sailTiers(),
+                            1, false, false, base.hullRevision());
+                    int legacyLength = Math.max(ShipBuildConfiguration.hullLength(type, l),
+                            base.length());
+                    test.assertTrue(old.length() == legacyLength
+                            && old.equals(ShipBuildConfiguration.load(old.save()))
+                            && old.equals(ShipBuildConfiguration.fromWire(old.wire())),
+                            "Old saved geometry changed automatically");
+                    test.assertTrue(next.withSail(0, 2).correctedLength(),
+                            "Mast upgrade lost length profile");
+                    if (l < type.maxLength) {
+                        var explicit = old.resize(l + 1, w);
+                        test.assertTrue(explicit.correctedLength() && explicit.length() > old.length(),
+                                "Explicit legacy length upgrade did not grow");
+                    }
+                    previous = next;
+                }
+                test.assertTrue(previous.length() == base.maximumLength(),
+                        "Displayed maximum does not match actual length");
+            }
+        }
+        test.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100, batch = "boarding_stations")
     public static void boardingStationsUseActualDimensions(GameTestHelper test) {
         for (var type : ShipSectionPlan.ShipClass.values()) {

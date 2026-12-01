@@ -12,7 +12,15 @@ import net.minecraft.nbt.Tag;
  */
 public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
         int extraLength, int extraWidth, List<Integer> sailTiers,
-        int decks, boolean bridge, boolean cabin, int hullRevision) {
+        int decks, boolean bridge, boolean cabin, int hullRevision, boolean correctedLength) {
+    /** Existing constructor keeps its original saved-layout interpretation. */
+    public ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass, int extraLength,
+            int extraWidth, List<Integer> sailTiers, int decks, boolean bridge,
+            boolean cabin, int hullRevision) {
+        this(shipClass, extraLength, extraWidth, sailTiers, decks, bridge, cabin,
+                hullRevision, false);
+    }
+
     public ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass, int extraLength,
             int extraWidth, List<Integer> sailTiers, int decks, boolean bridge, boolean cabin) {
         this(shipClass, extraLength, extraWidth, sailTiers, decks, bridge, cabin, 1);
@@ -28,13 +36,15 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 || (hullRevision == 3 && shipClass != ShipSectionPlan.ShipClass.LARGE)
                 || (hullRevision == 4 && shipClass != ShipSectionPlan.ShipClass.LARGEST))
             throw new IllegalArgumentException("Unsupported hull revision");
+        if (correctedLength && hullRevision != 3 && hullRevision != 4)
+            throw new IllegalArgumentException("Invalid corrected length profile");
         ShipSectionPlan.validate(shipClass, extraLength, extraWidth);
         if (sailTiers == null) throw new IllegalArgumentException("Missing sails");
         sailTiers = List.copyOf(sailTiers);
         new ShipSuperstructurePlan(shipClass,
                 hullRevision == 3 && shipClass == ShipSectionPlan.ShipClass.LARGE
                         ? 15 + extraWidth * 2 : hullWidth(shipClass, extraWidth),
-                profileLength(shipClass, extraLength, extraWidth, hullRevision),
+                profileLength(shipClass, extraLength, extraWidth, hullRevision, correctedLength),
                 sailTiers, decks, bridge, cabin, hullRevision);
     }
 
@@ -68,17 +78,26 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 ? 15 + extraWidth * 2 : hullWidth(shipClass, extraWidth);
     }
     private static int profileLength(ShipSectionPlan.ShipClass type,
-            int extraLength, int extraWidth, int revision) {
+            int extraLength, int extraWidth, int revision, boolean correctedLength) {
         int base = hullLength(type, extraLength);
         if (revision != 3 && revision != 4) return base;
         int width = revision == 3 ? 15 + extraWidth * 2 : hullWidth(type, extraWidth);
         int minimum = (int)Math.ceil(width * 3.6D);
         if ((minimum & 1) == 0) minimum++;
-        return Math.max(base, minimum);
+        // Legacy layouts must retain their exact world footprint on load.
+        if (!correctedLength) return Math.max(base, minimum);
+        return Math.addExact(Math.max(hullLength(type, 0), minimum),
+                Math.multiplyExact(extraLength, 4));
     }
 
     public int length() {
-        return profileLength(shipClass, extraLength, extraWidth, hullRevision);
+        return profileLength(shipClass, extraLength, extraWidth, hullRevision, correctedLength);
+    }
+
+    /** Prospective length cap for this width, including an explicit legacy upgrade. */
+    public int maximumLength() {
+        return profileLength(shipClass, shipClass.maxLength, extraWidth, hullRevision,
+                hullRevision == 3 || hullRevision == 4);
     }
 
     public ShipSuperstructurePlan structure() {
@@ -92,12 +111,18 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 type == ShipSectionPlan.ShipClass.LARGEST ? List.of(1, 1, 1, 1)
                         : type == ShipSectionPlan.ShipClass.LARGE ? List.of(1, 1) : List.of(1),
                 1, false, false, type == ShipSectionPlan.ShipClass.LARGEST ? 4
-                        : type == ShipSectionPlan.ShipClass.LARGE ? 3 : 1);
+                        : type == ShipSectionPlan.ShipClass.LARGE ? 3 : 1,
+                type == ShipSectionPlan.ShipClass.LARGE
+                        || type == ShipSectionPlan.ShipClass.LARGEST);
     }
 
     public ShipBuildConfiguration resize(int lengthSections, int widthSections) {
+        // Opt in only through a deliberate length upgrade, not a save/load
+        // or an unrelated cabin, mast or width modification.
+        boolean nextProfile = correctedLength || (hullRevision == 3 || hullRevision == 4)
+                && lengthSections > extraLength;
         return new ShipBuildConfiguration(shipClass, lengthSections, widthSections,
-                sailTiers, decks, bridge, cabin, hullRevision);
+                sailTiers, decks, bridge, cabin, hullRevision, nextProfile);
     }
 
     public ShipBuildConfiguration withSail(int mast, int tier) {
@@ -107,28 +132,29 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
         if (mast == next.size()) next.add(tier);
         else next.set(mast, tier);
         return new ShipBuildConfiguration(shipClass, extraLength, extraWidth,
-                next, decks, bridge, cabin, hullRevision);
+                next, decks, bridge, cabin, hullRevision, correctedLength);
     }
 
     public ShipBuildConfiguration withDecks(int count) {
         return new ShipBuildConfiguration(shipClass, extraLength, extraWidth,
-                sailTiers, count, bridge, cabin, hullRevision);
+                sailTiers, count, bridge, cabin, hullRevision, correctedLength);
     }
 
     public ShipBuildConfiguration withBridge(boolean enabled) {
         return new ShipBuildConfiguration(shipClass, extraLength, extraWidth,
-                sailTiers, decks, enabled, cabin, hullRevision);
+                sailTiers, decks, enabled, cabin, hullRevision, correctedLength);
     }
 
     public ShipBuildConfiguration withCabin(boolean enabled) {
         return new ShipBuildConfiguration(shipClass, extraLength, extraWidth,
-                sailTiers, decks, bridge, enabled, hullRevision);
+                sailTiers, decks, bridge, enabled, hullRevision, correctedLength);
     }
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putInt("Version", VERSION);
         if (hullRevision != 1) tag.putInt("HullRevision", hullRevision);
+        if (correctedLength) tag.putBoolean("CorrectedLength", true);
         tag.putString("Class", shipClass.name());
         tag.putInt("ExtraLength", extraLength);
         tag.putInt("ExtraWidth", extraWidth);
@@ -148,7 +174,8 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 || !tag.contains("ExtraLength", Tag.TAG_INT)
                 || !tag.contains("ExtraWidth", Tag.TAG_INT)
                 || !tag.contains("Bridge", Tag.TAG_BYTE)
-                || !tag.contains("Cabin", Tag.TAG_BYTE))
+                || !tag.contains("Cabin", Tag.TAG_BYTE)
+                || (tag.contains("CorrectedLength") && !tag.contains("CorrectedLength", Tag.TAG_BYTE)))
             throw new IllegalArgumentException("Invalid ship blueprint format");
         ShipSectionPlan.ShipClass type = ShipSectionPlan.ShipClass.valueOf(tag.getString("Class"));
         List<Integer> sails = new ArrayList<>();
@@ -156,7 +183,8 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
         return new ShipBuildConfiguration(type, tag.getInt("ExtraLength"),
                 tag.getInt("ExtraWidth"), sails, tag.getInt("Decks"),
                 tag.getBoolean("Bridge"), tag.getBoolean("Cabin"),
-                tag.contains("HullRevision", Tag.TAG_INT) ? tag.getInt("HullRevision") : 1);
+                tag.contains("HullRevision", Tag.TAG_INT) ? tag.getInt("HullRevision") : 1,
+                tag.getBoolean("CorrectedLength"));
     }
 
     /** Compact string for synced entity metadata, validated on every decode. */
@@ -170,6 +198,7 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
             out.append(sailTiers.get(i));
         }
         if (hullRevision != 1) out.append(":").append(hullRevision);
+        if (correctedLength) out.append(":1");
         return out.toString();
     }
 
@@ -177,18 +206,20 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
         if (value == null || value.length() > 90)
             throw new IllegalArgumentException("Invalid blueprint wire value");
         String[] parts = value.split(":", -1);
-        if (parts.length != 7 && parts.length != 8)
+        if (parts.length != 7 && parts.length != 8 && parts.length != 9)
             throw new IllegalArgumentException("Wrong blueprint fields");
         List<Integer> sails = new ArrayList<>();
         if (!parts[6].isEmpty()) for (String tier : parts[6].split(","))
             sails.add(Integer.parseInt(tier));
         if (!parts[4].equals("0") && !parts[4].equals("1")
-                || !parts[5].equals("0") && !parts[5].equals("1"))
+                || !parts[5].equals("0") && !parts[5].equals("1")
+                || parts.length == 9 && !parts[8].equals("1"))
             throw new IllegalArgumentException("Invalid blueprint flags");
         return new ShipBuildConfiguration(
                 ShipSectionPlan.ShipClass.valueOf(parts[0]),
                 Integer.parseInt(parts[1]), Integer.parseInt(parts[2]),
                 sails, Integer.parseInt(parts[3]), parts[4].equals("1"),
-                parts[5].equals("1"), parts.length == 8 ? Integer.parseInt(parts[7]) : 1);
+                parts[5].equals("1"), parts.length >= 8 ? Integer.parseInt(parts[7]) : 1,
+                parts.length == 9);
     }
 }

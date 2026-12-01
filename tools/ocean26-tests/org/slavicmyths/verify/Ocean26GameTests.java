@@ -1224,6 +1224,8 @@ public final class Ocean26GameTests {
             captain.stopRiding();
             captain.setPos(ship.getX() + 12D, ship.deckY(), ship.getZ());
             walker.setPos(ship.getX() + 12D, ship.deckY(), ship.getZ() + 2D);
+            captain.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new ItemStack(RaftContent.SHIPYARD_KEY.get()));
             t.assertTrue(ship.packWithKey(captain) == InteractionResult.CONSUME,
                     "Stationary unoccupied ship cannot be safely packed");
             ItemStack packed = ItemStack.EMPTY;
@@ -2598,6 +2600,8 @@ public final class Ocean26GameTests {
                         && org.slavicmyths.ships.ShipCargoPlacementGuard.forbidden(
                                 Blocks.WHEAT.defaultBlockState()),
                 type + " farm placement guard does not reject the expected states");
+        builder.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                new ItemStack(RaftContent.SHIPYARD_KEY.get()));
         t.assertTrue(vessel.packWithKey(builder) == InteractionResult.CONSUME,
                 type + " ship wrench cannot pick up attached real cargo");
 

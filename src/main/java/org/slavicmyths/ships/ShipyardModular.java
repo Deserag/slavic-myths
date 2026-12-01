@@ -207,6 +207,9 @@ public final class ShipyardModular {
             ShipBuildConfiguration next) {
         if (old == null || next == null || old.shipClass() != next.shipClass()
                 || old.hullRevision() != next.hullRevision()
+                || old.correctedLength() && !next.correctedLength()
+                || !old.correctedLength() && next.correctedLength()
+                        && next.extraLength() <= old.extraLength()
                 || next.extraLength() < old.extraLength()
                 || next.extraWidth() < old.extraWidth()
                 || next.decks() < old.decks()
