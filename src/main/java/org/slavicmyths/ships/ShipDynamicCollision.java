@@ -51,7 +51,8 @@ public final class ShipDynamicCollision {
             return false;
         Carry carry = CARRY.get();
         for (FirstShipEntity ship : level.getEntitiesOfClass(FirstShipEntity.class,
-                region.inflate(46D, 50D, 46D)))
+                region.inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH)))
             if (!ship.isRemoved() && ship.isMoving()
                     && (carry == null || carry.player() != player || carry.ship() != ship))
                 return true;
@@ -82,7 +83,8 @@ public final class ShipDynamicCollision {
     public static boolean onMovingLadder(Player player) {
         if (!player.isAlive() || player.isPassenger() || player.isSpectator()) return false;
         for (FirstShipEntity ship : player.level().getEntitiesOfClass(FirstShipEntity.class,
-                player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             if (ship.isRemoved() || !ship.isMoving()) continue;
             FirstShipHull.Point local = FirstShipHull.toLocal(player.getX(), player.getZ(),
                     ship.getX(), ship.getZ(), ship.getYRot());
@@ -99,7 +101,8 @@ public final class ShipDynamicCollision {
                 || player.isFallFlying() || player.isPassenger()) return;
         Carry carry = CARRY.get();
         for (FirstShipEntity ship : level.getEntitiesOfClass(FirstShipEntity.class,
-                region.inflate(46D, 50D, 46D))) {
+                region.inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             if (ship.isRemoved() || !ship.isMoving()
                     || carry != null && carry.player() == player && carry.ship() == ship)
                 continue;

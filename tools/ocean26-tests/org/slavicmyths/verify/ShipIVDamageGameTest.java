@@ -43,6 +43,11 @@ public final class ShipIVDamageGameTest {
                             "Length step was absorbed by width minimum: " + type + "/" + w + "/" + l);
                     var before = ShipHullVoxelLayout.generate(previous.structure());
                     var after = ShipHullVoxelLayout.generate(next.structure());
+                    test.assertTrue(after.keySet().stream().allMatch(cell ->
+                                    Math.hypot(cell.x(), cell.z()) <= next.physicalRadius()
+                                    && next.physicalRadius() + 6D
+                                        <= ShipBuildConfiguration.MAX_INTERACTION_REACH),
+                            "Corrected hull exceeds supported interaction/collision radius");
                     test.assertTrue(!before.equals(after)
                             && !org.slavicmyths.ships.ShipyardModular.costs(previous, next).empty(),
                             "Geometry or material bill did not change");

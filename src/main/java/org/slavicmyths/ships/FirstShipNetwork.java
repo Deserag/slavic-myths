@@ -166,8 +166,11 @@ public final class FirstShipNetwork {
                     || ship.isRemoved() || ship.level() != player.level()) return;
             // Native hull center is 5.5 blocks away from its sharpest extremity.
             ShipBuildConfiguration configuration = ship.modularConfiguration();
-            double reach = configuration == null ? 14D : configuration.length() / 2D + 7D;
-            if (player.distanceToSqr(ship) > reach * reach) return;
+            double reach = configuration == null ? 14D : configuration.physicalRadius() + 7D;
+            double dx = player.getX() - ship.getX(), dz = player.getZ() - ship.getZ();
+            if (dx * dx + dz * dz > reach * reach
+                    || Math.abs(player.getY() - ship.getY()) > (configuration == null ? 14D : 50D))
+                return;
             int action = packet.action();
             if ("true".equals(System.getenv("GITHUB_ACTIONS"))
                     && "github-hosted".equals(System.getenv("RUNNER_ENVIRONMENT"))

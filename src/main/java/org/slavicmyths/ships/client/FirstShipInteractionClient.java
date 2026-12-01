@@ -75,7 +75,8 @@ public final class FirstShipInteractionClient {
             FirstShipEntity nearestHelm = null;
             double nearestHelmDistance = Double.POSITIVE_INFINITY;
             for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                    FirstShipEntity.class, mc.player.getBoundingBox().inflate(64D, 50D, 64D))) {
+                    FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
                 if (!ship.isMoving() || ship.isRemoved() || ship.helmBlockLocal() == null) continue;
                 var hit = ShipMovingCargoTarget.hit(ship, eye, end, palette(ship));
                 if (hit == null || !ship.helmBlockLocal().equals(hit.cell())) continue;
@@ -107,7 +108,8 @@ public final class FirstShipInteractionClient {
         // Candidate ships are still independently validated by helm reach and
         // the authoritative server before a command can mount the player.
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(64D, 50D, 64D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             if (ship.isRemoved() || (!ship.isNativeHull() && !(mc.player.isShiftKeyDown() && key))) continue;
             FirstShipHull.Point at = FirstShipHull.toLocal(mc.player.getX(), mc.player.getZ(),
                     ship.getX(), ship.getZ(), ship.shipYaw());
@@ -236,7 +238,8 @@ public final class FirstShipInteractionClient {
         Vec3 eye = mc.player.getEyePosition();
         Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
@@ -257,7 +260,8 @@ public final class FirstShipInteractionClient {
         Vec3 eye = mc.player.getEyePosition();
         Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
@@ -293,7 +297,8 @@ public final class FirstShipInteractionClient {
         BlockPos selectedCell = null;
         double nearestDistance = Double.POSITIVE_INFINITY;
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (ship.isRemoved() || !ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);

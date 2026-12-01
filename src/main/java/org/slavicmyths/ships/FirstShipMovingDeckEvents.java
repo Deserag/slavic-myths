@@ -35,7 +35,8 @@ public final class FirstShipMovingDeckEvents {
         }
         Contact last = LAST.get(player);
         for (FirstShipEntity ship : player.level().getEntitiesOfClass(
-                FirstShipEntity.class, player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH,
+                        50D, ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             if (ship.isRemoved() || !ship.isMoving()) continue;
             boolean continuing = last != null && last.shipId() == ship.getId();
             // A newly dismounted player has already been placed at the
@@ -101,9 +102,8 @@ public final class FirstShipMovingDeckEvents {
     public static void carryServerCrew(FirstShipEntity ship, double oldX, double oldZ,
                                        float oldYaw) {
         if (!(ship.level() instanceof net.minecraft.server.level.ServerLevel server)) return;
-        double reach = ship.modularConfiguration() != null
-                && ship.modularConfiguration().shipClass() == ShipSectionPlan.ShipClass.LARGEST
-                && ship.modularConfiguration().hullRevision() == 4 ? 46D : 30D;
+        var config = ship.modularConfiguration();
+        double reach = config == null ? 30D : config.physicalRadius() + 3D;
         for (Player player : server.getEntitiesOfClass(Player.class,
                 new net.minecraft.world.phys.AABB(oldX - reach, ship.getY() - 1D, oldZ - reach,
                         oldX + reach, ship.getY() + 30D, oldZ + reach))) {

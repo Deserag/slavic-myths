@@ -689,13 +689,9 @@ public final class FirstShipEntity extends Boat {
 
     private boolean hasWalkers(Player except) {
         ShipBuildConfiguration config = modularConfiguration();
-        double beam = config == null ? 8D : config.width() / 2D + 3D;
-        double length = config == null ? 8D : config.length() / 2D + 3D;
-        double vertical = config != null
-                && config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
-                && config.hullRevision() == 4 ? 50D : 18D;
-        AABB area = getBoundingBox().inflate(Math.max(beam, length), vertical,
-                Math.max(beam, length));
+        double reach = config == null ? 8D : config.physicalRadius() + 3D;
+        double vertical = config == null ? 18D : 50D;
+        AABB area = getBoundingBox().inflate(reach, vertical, reach);
         for (Player player : level().getEntitiesOfClass(Player.class, area)) {
             if (player == except || player.isPassenger()) continue;
             FirstShipHull.Point local = FirstShipHull.toLocal(
@@ -703,8 +699,8 @@ public final class FirstShipEntity extends Boat {
             if (withinShip(local.x(), local.z())
                     && player.getY() >= holdY() - .55D
                     && player.getY() <= getY() + (config == null ? 7.2D
-                            : config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
-                                    && config.hullRevision() == 4 ? 28.2D : 16.2D))
+                            : config.hullRevision() == 4 ? 48.2D
+                            : config.hullRevision() == 3 ? 40.2D : 22.2D))
                 return true;
         }
         return false;

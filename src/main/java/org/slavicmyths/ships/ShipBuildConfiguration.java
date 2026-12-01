@@ -100,6 +100,17 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 hullRevision == 3 || hullRevision == 4);
     }
 
+    /** Conservative planar bound, including the actual forward spar and a margin. */
+    public double physicalRadius() {
+        double bow = length() / 2D
+                + (hullRevision == 4 ? 19D : hullRevision == 3 ? 4D : 1D);
+        return Math.hypot(width() / 2D + 1D, bow);
+    }
+
+    /** The largest supported corrected hull is 25 x 103, with a forward spar.
+     * Broad-phase only; no full block scan is needed to find a candidate. */
+    public static final double MAX_INTERACTION_REACH = 80D;
+
     public ShipSuperstructurePlan structure() {
         return new ShipSuperstructurePlan(shipClass, width(), length(),
                 sailTiers, decks, bridge, cabin, hullRevision);
