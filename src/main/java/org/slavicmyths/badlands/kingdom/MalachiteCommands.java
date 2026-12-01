@@ -29,18 +29,18 @@ public final class MalachiteCommands {
             ||!w.getWorldBorder().isWithinBounds(o.offset(-RING,0,-RING))
             ||!w.getWorldBorder().isWithinBounds(o.offset(W+RING-1,0,D+RING-1))
             ||MalachitePopulation.get(w).overlaps(o)){
-            s.sendFailure(Component.literal("Kingdom job already active, outside bounds, or overlaps a recorded kingdom."));return 0;
+            s.sendFailure(Component.translatableWithFallback("commands.slavicmyths.kingdom.conflict","Генерация царства уже выполняется, участок выходит за границы мира или пересекает существующее царство."));return 0;
         }
-        try{JOBS.put(w,new Job(w,s,o));}catch(RuntimeException ex){s.sendFailure(Component.literal("Cannot load kingdom: "+ex.getMessage()));return 0;}
-        s.sendSuccess(()->Component.literal("Kingdom placement started at "+o.toShortString()+". Replaces terrain in 212 x 184 blocks; disposable world only. Stay clear."),true);
+        try{JOBS.put(w,new Job(w,s,o));}catch(RuntimeException ex){s.sendFailure(Component.translatableWithFallback("commands.slavicmyths.kingdom.load_error","Не удалось загрузить царство: %s",String.valueOf(ex.getMessage())));return 0;}
+        s.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.kingdom.start","Начата генерация Малахитового царства: %s. Изменяется ландшафт 212×184 блока. Только для тестового мира. Не заходите в зону строительства.",o.toShortString()),true);
         return 1;
     }
     private static int status(CommandSourceStack s){
-        var job=JOBS.get(s.getLevel());s.sendSuccess(()->Component.literal(job==null?"No kingdom placement running":"Kingdom placement: "+job.cursor+"/"+Job.COLUMNS+" columns"),false);return 1;
+        var job=JOBS.get(s.getLevel());s.sendSuccess(()->(job==null?Component.translatableWithFallback("commands.slavicmyths.kingdom.inactive","Генерация царства не выполняется."):Component.translatableWithFallback("commands.slavicmyths.kingdom.status","Генерация царства: %s/%s столбцов.",job.cursor,Job.COLUMNS)),false);return 1;
     }
     private static int cancel(CommandSourceStack s){
-        if(JOBS.remove(s.getLevel())==null){s.sendFailure(Component.literal("No kingdom placement running"));return 0;}
-        s.sendSuccess(()->Component.literal("Placement cancelled; already placed terrain remains. No population activated."),true);return 1;
+        if(JOBS.remove(s.getLevel())==null){s.sendFailure(Component.translatableWithFallback("commands.slavicmyths.kingdom.inactive","Генерация царства не выполняется."));return 0;}
+        s.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.kingdom.cancel","Генерация отменена. Уже размещённые блоки остаются. Заселение не запущено."),true);return 1;
     }
     private static final class Job {
         static final int COLUMNS=(W+2*RING)*(D+2*RING);
@@ -62,9 +62,9 @@ public final class MalachiteCommands {
             try{
                 if(!job.step()){
                     it.remove();MalachitePopulation.get(job.w).manual(job.o);
-                    job.s.sendSuccess(()->Component.literal("Malachite Kingdom built. Entrance: "+job.o.offset(92,9,12).toShortString()+". Residents activate as you approach."),true);
+                    job.s.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.kingdom.complete","Малахитовое царство построено. Вход: %s. Жители появятся при приближении.",job.o.offset(92,9,12).toShortString()),true);
                 }
-            }catch(RuntimeException ex){it.remove();job.s.sendFailure(Component.literal("Kingdom placement interrupted: "+ex.getMessage()));org.slf4j.LoggerFactory.getLogger(MalachiteCommands.class).error("Kingdom placement failed",ex);}
+            }catch(RuntimeException ex){it.remove();job.s.sendFailure(Component.translatableWithFallback("commands.slavicmyths.kingdom.error","Генерация Малахитового царства прервана: %s",String.valueOf(ex.getMessage())));org.slf4j.LoggerFactory.getLogger(MalachiteCommands.class).error("Kingdom placement failed",ex);}
         }
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent e){JOBS.entrySet().removeIf(x->x.getKey().getServer()==e.getServer());}

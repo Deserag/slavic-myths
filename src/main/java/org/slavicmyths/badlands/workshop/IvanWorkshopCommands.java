@@ -23,19 +23,19 @@ public final class IvanWorkshopCommands {
     }
     private static int start(CommandSourceStack source){
         var world=source.getLevel();
-        if(JOBS.containsKey(world)){source.sendFailure(Component.literal("Workshop generation already running."));return 0;}
+        if(JOBS.containsKey(world)){source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.active","Генерация гончарной фабрики уже выполняется."));return 0;}
         var at=BlockPos.containing(source.getPosition());
         var origin=at.offset(-22,-1,5);
         var end=origin.offset(IvanWorkshopPlan.W-1,IvanWorkshopPlan.H-1,IvanWorkshopPlan.D-1);
         if(origin.getY()<world.getMinBuildHeight()||end.getY()>=world.getMaxBuildHeight()
             ||!world.getWorldBorder().isWithinBounds(origin)||!world.getWorldBorder().isWithinBounds(end)){
-            source.sendFailure(Component.literal("Workshop exceeds world bounds."));return 0;
+            source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.bounds","Гончарная фабрика выходит за границы мира."));return 0;
         }
         try{
             JOBS.put(world,new Job(world,source,origin,new IvanWorkshopPlan()));
-            source.sendSuccess(()->Component.literal("Ivan workshop queued at "+origin.toShortString()+". Keep clear of the 45x49 build area."),true);
+            source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.workshop.start","Начата генерация гончарной фабрики: %s. Не заходите в зону строительства 45×49.",origin.toShortString()),true);
             return 1;
-        }catch(RuntimeException e){source.sendFailure(Component.literal("Workshop prototype error: "+e.getMessage()));return 0;}
+        }catch(RuntimeException e){source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.prototype_error","Ошибка прототипа фабрики: %s",String.valueOf(e.getMessage())));return 0;}
     }
     private static final class Job {
         final ServerLevel world;
@@ -71,11 +71,11 @@ public final class IvanWorkshopCommands {
             try{
                 if(!job.step()){
                     it.remove();
-                    job.source.sendSuccess(()->Component.literal("Ivan workshop built. Entrance: "+job.origin.offset(22,1,0).toShortString()),true);
+                    job.source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.workshop.complete","Гончарная фабрика построена. Вход: %s.",job.origin.offset(22,1,0).toShortString()),true);
                 }
             }catch(RuntimeException e){
                 it.remove();
-                job.source.sendFailure(Component.literal("Workshop generation failed: "+e.getMessage()));
+                job.source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.error","Ошибка генерации гончарной фабрики: %s",String.valueOf(e.getMessage())));
                 org.slf4j.LoggerFactory.getLogger(IvanWorkshopCommands.class).error("Workshop generation failed",e);
             }
         }

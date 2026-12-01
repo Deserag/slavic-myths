@@ -16,10 +16,10 @@ public final class BasiliskTempleCommands {
         int surface=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ());
         int y=Math.max(w.getMinBuildHeight()+1,Math.min(surface-1,w.getMaxBuildHeight()-BasiliskTemplePlan.H));
         var origin=new BlockPos(at.getX(),y,at.getZ()+29);
-        if(!BasiliskTempleBuild.start(w,origin,seed,spawned->s.sendSuccess(()->Component.literal("Basilisk temple complete. Boss: "+(spawned?"spawned":"awaits survival player; check difficulty")),true))){
-            s.sendFailure(Component.literal("Temple generation already running, overlaps an existing temple, or exceeds world bounds."));return 0;
+        if(!BasiliskTempleBuild.start(w,origin,seed,spawned->s.sendSuccess(()->(spawned?Component.translatableWithFallback("commands.slavicmyths.temple.complete","Храм Василиска построен. Босс появился."):Component.translatableWithFallback("commands.slavicmyths.temple.await","Храм Василиска построен. Босс ожидает игрока в режиме выживания; проверьте сложность.")),true))){
+            s.sendFailure(Component.translatableWithFallback("commands.slavicmyths.temple.conflict","Генерация храма уже выполняется, пересекает существующий храм или выходит за границы мира."));return 0;
         }
-        s.sendSuccess(()->Component.literal("Basilisk temple queued: 60x60; seed "+seed+"; center "+origin.toShortString()+". Keep clear of the construction area."),true);return 1;
+        s.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.temple.start","Начата генерация храма Василиска (60×60). Сид: %s; центр: %s. Не заходите в зону строительства.",seed,origin.toShortString()),true);return 1;
     }
     private BasiliskTempleCommands(){}
 }

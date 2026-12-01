@@ -102,7 +102,7 @@ public final class IvanWorkshop {
     private static int start(CommandSourceStack source){
         ServerLevel world=source.getLevel();
         if(JOBS.containsKey(world)){
-            source.sendFailure(Component.literal("Workshop placement already running"));return 0;
+            source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.active","Генерация гончарной фабрики уже выполняется."));return 0;
         }
         BlockPos at=BlockPos.containing(source.getPosition());
         // The player stands outside the front doorway, facing the positive-Z build area.
@@ -110,15 +110,15 @@ public final class IvanWorkshop {
         BlockPos far=origin.offset(WIDTH-1,HEIGHT-1,DEPTH-1);
         if(origin.getY()<world.getMinBuildHeight()||far.getY()>=world.getMaxBuildHeight()
             ||!world.getWorldBorder().isWithinBounds(origin)||!world.getWorldBorder().isWithinBounds(far)){
-            source.sendFailure(Component.literal("Workshop exceeds world bounds"));return 0;
+            source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.bounds","Гончарная фабрика выходит за границы мира."));return 0;
         }
         try{
             byte[] cells=load();
             JOBS.put(world,new Job(world,source,origin,cells,palette(cells)));
         }catch(IOException|RuntimeException ex){
-            source.sendFailure(Component.literal("Workshop import failed: "+ex.getMessage()));return 0;
+            source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.import_error","Ошибка загрузки фабрики: %s",String.valueOf(ex.getMessage())));return 0;
         }
-        source.sendSuccess(()->Component.literal("Workshop queued; replaces all blocks in the 45x49x40 volume at "+origin.toShortString()),true);
+        source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.workshop.start_volume","Начата генерация гончарной фабрики: %s. Заменяются блоки в объёме 45×49×40.",origin.toShortString()),true);
         return 1;
     }
 
@@ -163,11 +163,11 @@ public final class IvanWorkshop {
             try{
                 if(!job.step()){
                     it.remove();
-                    job.source.sendSuccess(()->Component.literal("Ivan pottery workshop built at "+job.origin.toShortString()),true);
+                    job.source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.workshop.complete_origin","Гончарная фабрика построена: %s.",job.origin.toShortString()),true);
                 }
             }catch(RuntimeException ex){
                 it.remove();
-                job.source.sendFailure(Component.literal("Workshop placement interrupted: "+ex.getMessage()));
+                job.source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.workshop.error","Ошибка генерации гончарной фабрики: %s",String.valueOf(ex.getMessage())));
                 org.slf4j.LoggerFactory.getLogger(IvanWorkshop.class).error("Workshop placement failed",ex);
             }
         }

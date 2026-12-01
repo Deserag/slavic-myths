@@ -40,20 +40,20 @@ public final class DungeonCommands {
             BlockPos origin=new BlockPos(at.getX()-entrance.x(),y,at.getZ()-entrance.z());
             BlockPos well=new BlockPos(at.getX(),Math.max(surface,y+plan.top()+4),at.getZ());
             int expected=plan.expectedBosses();
-            if(!DungeonBuild.start(world,origin,plan,surface,spawned->source.sendSuccess(()->Component.literal("Подземелье построено. Боссы: "+spawned+"/"+expected+(spawned<expected?" (проверьте сложность и свободное место на аренах)":"")),true),badlands)){
-                source.sendFailure(Component.literal("Dungeon generation already running or site conflicts with world bounds."));return 0;
+            if(!DungeonBuild.start(world,origin,plan,surface,spawned->source.sendSuccess(()->(spawned<expected?Component.translatableWithFallback("commands.slavicmyths.dungeon.partial","Подземелье построено. Боссы: %s/%s (проверьте сложность и свободное место на аренах).",spawned,expected):Component.translatableWithFallback("commands.slavicmyths.dungeon.complete","Подземелье построено. Боссы: %s/%s.",spawned,expected)),true),badlands)){
+                source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.dungeon.conflict","Генерация подземелья уже выполняется или участок выходит за границы мира."));return 0;
             }
-            source.sendSuccess(()->Component.literal("Dungeon geometry queued ("+(badlands?"badlands":"desert")+"): "+floors+" floors, seed "+seed+"; "+(y<surface?"underground":"above ground")+"; well "+well.toShortString()+"; origin "+origin.toShortString()),true);
+            source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.dungeon.start","Начата генерация подземелья (%s). Этажей: %s; сид: %s; %s; колодец: %s; начало: %s.",(badlands?Component.translatableWithFallback("commands.slavicmyths.region.badlands","Пустоши"):Component.translatableWithFallback("commands.slavicmyths.region.desert","Пустыня")),floors,seed,(y<surface?Component.translatableWithFallback("commands.slavicmyths.placement.underground","под землёй"):Component.translatableWithFallback("commands.slavicmyths.placement.above","над землёй")),well.toShortString(),origin.toShortString()),true);
             for(var floor:plan.floors){
-                source.sendSuccess(()->Component.literal("Floor "+(floor.index()+1)+" bosses: "+String.join(", ",floor.bosses())),false);
+                source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.dungeon.floor","Этаж %s. Боссы: %s",floor.index()+1,String.join(", ",floor.bosses())),false);
             }
             return 1;
-        }catch(IllegalArgumentException|IllegalStateException ex){source.sendFailure(Component.literal(ex.getMessage()));return 0;}
+        }catch(IllegalArgumentException|IllegalStateException ex){source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.dungeon.error","Ошибка генерации подземелья: %s",String.valueOf(ex.getMessage())));return 0;}
     }
     private static int info(CommandSourceStack source){
         var lines=DungeonRecords.get(source.getLevel()).describe(BlockPos.containing(source.getPosition()));
         if(lines.isEmpty()){
-            source.sendFailure(Component.literal("No saved trial dungeon at this position. Enter one of its rooms."));
+            source.sendFailure(Component.translatableWithFallback("commands.slavicmyths.dungeon.not_found","В этой точке нет сохранённого подземелья испытаний. Войдите в одно из его помещений."));
             return 0;
         }
         for(String line:lines)source.sendSuccess(()->Component.literal(line),false);
