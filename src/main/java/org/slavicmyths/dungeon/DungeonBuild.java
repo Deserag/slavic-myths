@@ -9,6 +9,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.slavicmyths.badlands.light.BadlandsLights;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -77,15 +78,26 @@ public final class DungeonBuild {
     }
     // Package-private probe for headless regional regression tests.
     static BlockState sample(DungeonPlan.Box box,int pass,int x,int y,int z,boolean badlands){return stateAt(new Layer(box,pass),x,y,z,palette(badlands),badlands);}
+    private static BlockState coal(){return BadlandsLights.GLOWING_COAL.get().defaultBlockState();}
+    private static BlockState sun(){return BadlandsLights.SUN_HEART.get().defaultBlockState();}
+    private static boolean arena(DungeonPlan.Kind k){return k==DungeonPlan.Kind.BOSS||k==DungeonPlan.Kind.DOUBLE||k==DungeonPlan.Kind.TRIAL;}
     private static BlockState stateAt(Layer l,int x,int y,int z,Palette materials,boolean badlands){
         var b=l.box;
             boolean border=x==b.x0()||x==b.x1()||z==b.z0()||z==b.z1();
             boolean interior=!border&&y>b.y0()&&y<b.y1();
             BlockState state=null;
             if(l.pass==0){
-                // Only architectural materials change. Shared air, lanterns, water, ladders and gate bars stay identical.
+                // Regional lights are flush with floors and walls. Desert states are unchanged.
                 if(y==b.y0())state=badlands&&b.kind()!=DungeonPlan.Kind.CORRIDOR&&Math.floorMod(x-b.x0(),6)==3&&Math.floorMod(z-b.z0(),6)==3?materials.mosaic:materials.floor;
-                else if(y==b.y1()||border){state=(y-b.y0())%5==0?materials.trim:materials.wall;
+                if(badlands&&y==b.y0()&&!border){
+                    int dx=x-b.x0(),dz=z-b.z0(),width=b.x1()-b.x0(),depth=b.z1()-b.z0();
+                    if(b.kind()==DungeonPlan.Kind.CORRIDOR){
+                        boolean alongX=width>=depth;
+                        if((alongX?dz==depth/2:dx==width/2)&&Math.floorMod(alongX?x:z,6)==0)state=coal();
+                    }else if(Math.floorMod(dx,6)==1&&Math.floorMod(dz,6)==1)
+                        state=arena(b.kind())?sun():coal();
+                }
+                else if(y==b.y1()||border&&y!=b.y0()){state=(y-b.y0())%5==0?materials.trim:materials.wall;
                     if(badlands&&border&&(y-b.y0())%5==2&&Math.floorMod(x*31+z*17+y*13,23)==0)state=materials.cracked;
                 }
             }
@@ -96,14 +108,14 @@ public final class DungeonBuild {
                 boolean pillar=(dx==4||dx==w-4)&&(dz==4||dz==d-4);
                 if(pillar&&height<=b.y1()-b.y0()-1&&b.kind()!=DungeonPlan.Kind.SECRET)state=height==1||y==b.y1()-1?(badlands?materials.accent:materials.trim):materials.column;
                 if(l.legacy&&height==1&&b.kind()==DungeonPlan.Kind.FLOODED&&dx>=w/2-2&&dx<=w/2+2&&dz>=4&&dz<=d-4)state=Blocks.WATER.defaultBlockState();
-                if(height==2&&((dx==3&&dz==3)||(dx==w-3&&dz==d-3)))state=Blocks.SOUL_LANTERN.defaultBlockState();
-                if(height==1&&((dx==3&&dz==3)||(dx==w-3&&dz==d-3)))state=materials.trim;
+                if(height==2&&((dx==3&&dz==3)||(dx==w-3&&dz==d-3)))state=badlands?BadlandsLights.FIRE_TORCH.get().defaultBlockState():Blocks.SOUL_LANTERN.defaultBlockState();
+                if(height==1&&((dx==3&&dz==3)||(dx==w-3&&dz==d-3)))state=badlands?coal():materials.trim;
             }
             if(l.pass==3){
                 // Sealed shaft; open the lower landing, and seal the upper boss gate.
                 boolean lowerDoor=z==b.z1()&&x>b.x0()&&x<b.x1()&&y<b.y0()+3;
                 if(b.floor()>0&&y==b.y1())state=materials.floor;
-                else if(border&&!lowerDoor)state=materials.wall;
+                else if(border&&!lowerDoor)state=badlands&&x==b.x1()&&z==(b.z0()+b.z1())/2&&Math.floorMod(y-b.y0(),5)==2?coal():materials.wall;
                 else if(z==b.z0()+1&&x==b.x0()+2)state=ladder();
                 else state=Blocks.AIR.defaultBlockState();
             }
@@ -111,7 +123,7 @@ public final class DungeonBuild {
         if(l.pass==4){
             int dx=x-b.x0(),dz=z-b.z0(),h=y-b.y0();
             boolean edge=dx==0||dx==4||dz==0||dz==4;
-            if(h==0)state=materials.floor;
+            if(h==0)state=badlands&&(dx==2&&dz==2||Math.abs(dx-2)==2&&dz==2)?coal():materials.floor;
             else if(h==1)state=edge?materials.trim:Blocks.WATER.defaultBlockState();
             else if(h==5)state=materials.floor;
             else if((dx==0||dx==4)&&(dz==0||dz==4))state=materials.column;
@@ -120,7 +132,7 @@ public final class DungeonBuild {
         if(l.pass==5){
             boolean water=DungeonPlan.poolWater(b,x,z);
             boolean rim=!water&&(DungeonPlan.poolWater(b,x-1,z)||DungeonPlan.poolWater(b,x+1,z)||DungeonPlan.poolWater(b,x,z-1)||DungeonPlan.poolWater(b,x,z+1));
-            if(water)state=y==b.y0()?materials.floor:Blocks.AIR.defaultBlockState();
+            if(water)state=y==b.y0()?(badlands&&Math.floorMod(x-b.x0(),5)==2&&Math.floorMod(z-b.z0(),5)==2?coal():materials.floor):Blocks.AIR.defaultBlockState();
             else if(rim)state=materials.column;
         }
         if(l.pass==7&&y>b.y0()&&DungeonPlan.poolWater(b,x,z)){
@@ -129,7 +141,7 @@ public final class DungeonBuild {
         if(l.pass==6){
             int u=DungeonPlan.stairU(b,x,z),v=DungeonPlan.stairV(b,x,z);
             int h=DungeonPlan.stairY(b,u);
-            if(Math.abs(v)==2){if(y>=h-1&&y<=h+4)state=materials.wall;}
+            if(Math.abs(v)==2){if(y>=h-1&&y<=h+4)state=badlands&&y==h+1&&Math.floorMod(u,4)==2?coal():materials.wall;}
             else if(y==h-1)state=materials.floor;
             else if(y==h){
                 if(u>=1&&u<=DungeonPlan.PITCH){

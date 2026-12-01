@@ -5,7 +5,7 @@ import java.util.*;
 /** Version 1: a 60x60 ruined enclosure, rotunda and rooftop serpent. Pure block geometry. */
 public final class BasiliskTemplePlan {
     public static final int MIN=-29,MAX=30,H=30,CZ=8,VERSION=1;
-    public enum Material { AIR, TERRAIN, STONE, CRACKED, BRICK, RED, GOLD, TRIM, CARVED, PILLAR, DARK, PURPLE, CRYSTAL, RUBBLE, WOOD, FENCE, CHEST, STAIR, COPPER }
+    public enum Material { AIR, TERRAIN, STONE, CRACKED, BRICK, RED, GOLD, TRIM, CARVED, PILLAR, DARK, PURPLE, CRYSTAL, RUBBLE, WOOD, FENCE, CHEST, STAIR, COPPER, GLOWING_COAL, SUN_HEART, FIRE_TORCH }
     private static final Material[] MATERIALS=Material.values();
     public record Cache(int x,int y,int z,String loot){}
     public final long seed;
@@ -99,6 +99,41 @@ public final class BasiliskTemplePlan {
         // Open the jaws and leave actual teeth; not a dark solid cube.
         box(-1,25,CZ-6,1,25,CZ-3,Material.AIR);
         for(Cache c:caches){put(c.x,c.y,c.z,Material.CHEST);put(c.x,c.y+1,c.z,Material.AIR);}
+        lighting();
+    }
+    private void floorLight(int x,int y,int z,Material light){
+        Material floor=at(x,y,z);
+        if((floor==Material.STONE||floor==Material.CRACKED||floor==Material.TRIM||floor==Material.BRICK)
+            &&at(x,y+1,z)==Material.AIR&&at(x,y+2,z)==Material.AIR)put(x,y,z,light);
+    }
+    private void lighting(){
+        // Shrine floor: preserve the serpent mosaic, altar, pillars and open boss volume.
+        for(int x=-10;x<=10;x+=5)for(int z=-2;z<=18;z+=5)
+            if(Math.hypot(x,z-CZ)<12)floorLight(x,1,z,Material.SUN_HEART);
+        // Court and entrance: illuminated paths without flattening the ruined silhouette.
+        for(int side:new int[]{-1,1}){
+            for(int z=-14;z<=21;z+=7)floorLight(side*16,0,z,Material.GLOWING_COAL);
+            for(int z:new int[]{-25,-20,-12}){
+                int x=side*4;
+                floorLight(x,0,z,Material.GLOWING_COAL);
+            }
+            // Light the interior of all four corner towers at walking height.
+            for(int z:new int[]{-17,24}){
+                int x=side*21;
+                floorLight(x,0,z,Material.GLOWING_COAL);
+                floorLight(x+1,0,z,Material.GLOWING_COAL);
+            }
+            // Torches on solid existing pedestals, away from doorways and combat.
+            for(int z:new int[]{-13,1,17}){
+                int x=side*19;
+                for(int y=3;y<=7;y++)if(at(x,y,z)==Material.CARVED&&at(x,y+1,z)==Material.AIR){
+                    put(x,y+1,z,Material.FIRE_TORCH);break;
+                }
+            }
+        }
+        // Keep every cache and its opening volume intact.
+        for(Cache c:caches)for(int dx:new int[]{-1,1})
+            floorLight(c.x+dx,c.y-1,c.z,Material.GLOWING_COAL);
     }
     public boolean authored(int x,int z){return x>=MIN&&x<=MAX&&z>=MIN&&z<=MAX&&!(Math.abs(x)>26&&Math.abs(z)>26);}
     private int index(int x,int y,int z){return ((x-MIN)*60+(z-MIN))*H+y;}

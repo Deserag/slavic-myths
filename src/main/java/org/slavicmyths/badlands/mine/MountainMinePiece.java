@@ -11,6 +11,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import org.slavicmyths.registry.ModBlocks;
+import org.slavicmyths.badlands.light.BadlandsLights;
 
 public final class MountainMinePiece extends StructurePiece {
     private final MountainMinePlan plan;
@@ -55,6 +56,20 @@ public final class MountainMinePiece extends StructurePiece {
         if(zone==MountainMinePlan.Zone.MINE&&v<8)return MountainMineBlocks.get(v<2?"cracked_mountain_stone_bricks":"mountain_stone_bricks").defaultBlockState();
         return MountainMineBlocks.get(wy<0?"dark_mountain_slate":v<12?"copper_bearing_stone":"layered_mountain_stone").defaultBlockState();
     }
+    // Deterministic floor lighting: preserve ores, dripstone growth, solid floors and headroom.
+    // The strongest existing source is reserved for the largest chambers.
+    public static BlockState floorLight(MountainMinePlan plan,int x,int z,MountainMinePlan.Column inner){
+        if(inner==null)return null;
+        int spacing=inner.zone()==MountainMinePlan.Zone.TUNNEL?4:6;
+        if(Math.floorMod(x,spacing)!=0||Math.floorMod(z,spacing)!=0)return null;
+        int vein=plan.vein(x,inner.floor(),z);
+        if(vein>=0&&vein<77)return null;
+        if(inner.zone()==MountainMinePlan.Zone.CRYSTAL&&(Math.floorMod(plan.hash(x,0,z),29)==0||Math.floorMod(plan.hash(x+1,0,z),29)==0))return null;
+        return switch(inner.zone()){
+            case LAIR,CRYSTAL,GEODE,CAVERN -> BadlandsLights.SUN_HEART.get().defaultBlockState();
+            default -> BadlandsLights.GLOWING_COAL.get().defaultBlockState();
+        };
+    }
     private BlockState formation(int x,int y,int z,MountainMinePlan.Column inner){
         if(inner.zone()==MountainMinePlan.Zone.CRYSTAL){
             long h=plan.hash(x,0,z);
@@ -82,6 +97,8 @@ public final class MountainMinePiece extends StructurePiece {
             if(inner.zone()==MountainMinePlan.Zone.HUB&&h==1&&v<3)return MountainMineBlocks.get("luminous_dripstone_base").defaultBlockState();
         }
         if(inner.zone()==MountainMinePlan.Zone.MINE&&Math.floorMod(x,13)==0&&Math.floorMod(z,11)==0&&y>inner.floor()&&y<inner.roof())return Blocks.OAK_LOG.defaultBlockState();
+        if(y==inner.floor()+1&&(inner.zone()==MountainMinePlan.Zone.TUNNEL||inner.zone()==MountainMinePlan.Zone.ENTRY||inner.zone()==MountainMinePlan.Zone.MINE)
+            &&Math.floorMod(x,6)==2&&Math.floorMod(z,6)==2)return BadlandsLights.FIRE_TORCH.get().defaultBlockState();
         return Blocks.CAVE_AIR.defaultBlockState();
     }
     @Override public void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
@@ -105,7 +122,7 @@ public final class MountainMinePiece extends StructurePiece {
                 BlockState state;
                 if(shaft&&y>plan.entry.y()&&y<=entranceHeight){
                     int dx=x-plan.entry.x(),dz=z-plan.entry.z();
-                    if(dz==2&&dx==0||y>plan.entry.y()+4&&(Math.abs(dx)==2||Math.abs(dz)==2))state=MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
+                    if(dz==2&&dx==0||y>plan.entry.y()+4&&(Math.abs(dx)==2||Math.abs(dz)==2))state=dx==2&&dz==0&&Math.floorMod(y-plan.entry.y(),5)==0?BadlandsLights.GLOWING_COAL.get().defaultBlockState():MountainMineBlocks.get("mountain_stone_bricks").defaultBlockState();
                     else if(dz==1&&dx==0)state=Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
                     else state=Blocks.CAVE_AIR.defaultBlockState();
                 }else if(shaft&&y==entranceHeight+1)state=Blocks.AIR.defaultBlockState();
@@ -116,6 +133,10 @@ public final class MountainMinePiece extends StructurePiece {
                     state=Blocks.WATER.defaultBlockState();
                 else if(inner!=null&&inner.zone()==MountainMinePlan.Zone.CRYSTAL&&(y==inner.floor()||y==inner.roof())&&Math.floorMod(plan.hash(x+1,0,z),29)==0)
                     state=MountainMineBlocks.get("luminous_dripstone_base").defaultBlockState();
+                else if(inner!=null&&y==inner.floor()){
+                    BlockState light=floorLight(plan,x,z,inner);
+                    state=light!=null?light:stone(x,y,z,outer==null?MountainMinePlan.Zone.ENTRY:outer.zone());
+                }
                 else state=stone(x,y,z,outer==null?MountainMinePlan.Zone.ENTRY:outer.zone());
                 w.setBlock(p,state,2);
             }

@@ -36,6 +36,19 @@ public final class MountainMineGameTests {
             }
         }
         h.assertTrue(variants.size()==3,"all variants reachable");
+        for(long seed=0;seed<8;seed++){
+            var plan=new MountainMinePlan(seed);int lairLights=0,otherLights=0;
+            for(int x=-MountainMinePlan.RADIUS;x<=MountainMinePlan.RADIUS;x++)for(int z=-MountainMinePlan.RADIUS;z<=MountainMinePlan.RADIUS;z++){
+                var column=plan.column(x,z,0);
+                var light=MountainMinePiece.floorLight(plan,x,z,column);
+                if(light==null)continue;
+                h.assertTrue(column!=null&&light.getLightEmission()==15,"valid floor light");
+                if(column.zone()==MountainMinePlan.Zone.LAIR){
+                    h.assertTrue(light.is(org.slavicmyths.badlands.light.BadlandsLights.SUN_HEART.get()),"lair uses sun heart");lairLights++;
+                }else otherLights++;
+            }
+            h.assertTrue(lairLights>=30&&otherLights>=20,"distributed mine lighting");
+        }
         h.succeed();
     }
 }

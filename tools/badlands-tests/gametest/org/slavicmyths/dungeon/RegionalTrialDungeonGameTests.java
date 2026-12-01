@@ -22,8 +22,16 @@ public final class RegionalTrialDungeonGameTests {
         h.assertTrue(DungeonBuild.sample(box,0,3,0,3,true).is(BadlandsBlocks.get("terracotta_mosaic")),"mosaic floor");
         for(boolean region:new boolean[]{false,true}){
             h.assertTrue(DungeonBuild.sample(box,1,2,2,2,region).isAir(),"interior must stay air");
-            h.assertTrue(DungeonBuild.sample(box,2,3,2,3,region).is(Blocks.SOUL_LANTERN),"common lantern");
+            h.assertTrue(DungeonBuild.sample(box,2,3,2,3,region).is(region?org.slavicmyths.badlands.light.BadlandsLights.FIRE_TORCH.get():Blocks.SOUL_LANTERN),"regional or desert fixture");
         }
+        var coal=org.slavicmyths.badlands.light.BadlandsLights.GLOWING_COAL.get();
+        var sun=org.slavicmyths.badlands.light.BadlandsLights.SUN_HEART.get();
+        h.assertTrue(DungeonBuild.sample(box,0,7,0,7,true).is(coal),"room floor light");
+        h.assertTrue(DungeonBuild.sample(box,0,7,0,7,false).is(Blocks.SMOOTH_SANDSTONE),"desert light unchanged");
+        var arena=new DungeonPlan.Box(0,0,0,40,18,40,DungeonPlan.Kind.BOSS,0);
+        h.assertTrue(DungeonBuild.sample(arena,0,19,0,19,true).is(sun),"arena interior light");
+        var corridor=new DungeonPlan.Box(0,0,0,20,6,4,DungeonPlan.Kind.CORRIDOR,0);
+        h.assertTrue(DungeonBuild.sample(corridor,0,6,0,2,true).is(coal),"corridor floor light");
         h.assertTrue(DungeonStructure.TYPE.get()!=DungeonStructure.BADLANDS_TYPE.get(),"separate registry IDs");
         h.succeed();
     }
@@ -47,7 +55,7 @@ public final class RegionalTrialDungeonGameTests {
     public static void sharedGatesAndRegionPersistence(GameTestHelper h){
         var plan=DungeonPlan.create(12345L,4);
         var stair=plan.boxes.stream().filter(b->b.kind()==DungeonPlan.Kind.STAIR_DESCENT).findFirst().orElseThrow();
-        int steps=0,gates=0;
+        int steps=0,gates=0,lights=0;
         for(int x=stair.x0();x<=stair.x1();x++)for(int z=stair.z0();z<=stair.z1();z++){
             int u=DungeonPlan.stairU(stair,x,z),v=DungeonPlan.stairV(stair,x,z);
             int y=DungeonPlan.stairY(stair,u);
@@ -56,13 +64,18 @@ public final class RegionalTrialDungeonGameTests {
                 h.assertTrue(DungeonBuild.sample(stair,6,x,y,z,false).is(Blocks.SMOOTH_SANDSTONE_STAIRS),"desert stairs");
                 steps++;
             }
+            if(Math.abs(v)==2&&Math.floorMod(u,4)==2){
+                h.assertTrue(DungeonBuild.sample(stair,6,x,y+1,z,true).is(org.slavicmyths.badlands.light.BadlandsLights.GLOWING_COAL.get()),"stair wall light");
+                h.assertTrue(DungeonBuild.sample(stair,6,x,y+1,z,false).is(Blocks.SANDSTONE),"desert stair wall unchanged");
+                lights++;
+            }
             for(int gy=y+1;gy<=y+3;gy++)if(DungeonPlan.stairGate(stair,x,gy,z)){
                 h.assertTrue(DungeonBuild.sample(stair,6,x,gy,z,true).equals(DungeonBuild.sample(stair,6,x,gy,z,false)),"same gate geometry");
                 h.assertTrue(DungeonBuild.sample(stair,6,x,gy,z,true).is(Blocks.IRON_BARS),"common gate");
                 gates++;
             }
         }
-        h.assertTrue(steps>0&&gates>0,"test covered stairs and gates");
+        h.assertTrue(steps>0&&gates>0&&lights>0,"test covered stairs and gates");
         for(boolean region:new boolean[]{false,true}){
             var regionalPlan=DungeonPlan.create(plan.seed,4,region);
             var piece=new DungeonPiece(regionalPlan,BlockPos.ZERO,plan.top()+4,region);

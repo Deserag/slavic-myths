@@ -13,3 +13,6 @@ Verification in a fresh disposable world: `/locate structure slavicmyths:badland
 ## Regional floor bosses
 
 Only the mandatory gate fights differ: early floors alternate great griffon vulture and gold lizard in seeded order; Basilisk and Clay Ivanushka occupy the final two boss slots (or share the final arena on a doubled plan). Three-to-five-floor geometry and ordinary room/roaming encounters remain identical for the same seed. Aspid is excluded until its entity registration and underground combat integration are available. Both the structure piece and saved site persist the new roster flag; older sites lacking the flag retain the original roster so existing fight UUIDs stay valid. Iron-bar descent gates are shared: the death of every registered boss of the preceding floor opens the gate, not the death of an optional room guardian.
+
+## Regional lighting
+Badlands-only existing fire torches on glowing coal pedestals; coal floor inlays in corridors and rooms, sun hearts in trial/boss/double arenas, coal along stair/shaft walls and pool floors. Desert materials, gates, geometry and encounters unchanged. Invisible light nodes are accepted at boss spawn points. Newly generated sites only; runtime brightness and GameTests require verification.

@@ -26,7 +26,10 @@ public final class BasiliskTempleBuild {
         mod("terracotta_pillar"),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(),Blocks.PURPLE_STAINED_GLASS.defaultBlockState(),
         Blocks.AMETHYST_BLOCK.defaultBlockState(),Blocks.COBBLESTONE.defaultBlockState(),Blocks.DARK_OAK_PLANKS.defaultBlockState(),
         Blocks.DARK_OAK_FENCE.defaultBlockState(),Blocks.CHEST.defaultBlockState(),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH),
-        Blocks.OXIDIZED_COPPER.defaultBlockState()};}
+        Blocks.OXIDIZED_COPPER.defaultBlockState(),
+        org.slavicmyths.badlands.light.BadlandsLights.GLOWING_COAL.get().defaultBlockState(),
+        org.slavicmyths.badlands.light.BadlandsLights.SUN_HEART.get().defaultBlockState(),
+        org.slavicmyths.badlands.light.BadlandsLights.FIRE_TORCH.get().defaultBlockState()};}
     static BoundingBox bounds(BlockPos o){return new BoundingBox(o.getX()+MIN,o.getY()-12,o.getZ()+MIN,o.getX()+MAX,o.getY()+H-1,o.getZ()+MAX);}
     static void render(WorldGenLevel w,BlockPos o,BasiliskTemplePlan plan,BoundingBox clip,Set<Long> initialized){
         BlockState[] p=palette();var pos=new BlockPos.MutableBlockPos();

@@ -16,3 +16,6 @@ Follow-up: registered bilingual names, reused existing silver ore, opened the bo
 Uses the same geometry renderer as natural generation, at the command source's X/Z entrance coordinates. On shallow superflat worlds it raises the complex above ground; the natural mountain/biome selection checks are deliberately bypassed. The OP-only command can replace terrain and buildings: use an empty disposable test world, stay out of the footprint until the completion message, and do not close the world mid-build. It places blocks, not a native structure start, so manually generated sites are not discoverable via /locate. No boss is generated yet. Build and runtime verification are still required.
 
 Trial-dungeon candidate clearance is 14 chunks. Textures are provisional pending visual inspection.
+
+## Lighting pass
+Existing sun hearts in the lair, crystal caverns, geodes and natural caves; glowing coal in other chamber floors and entrance shaft walls; fire torches in mine and tunnel floors. Deterministic spacing, ore veins and dripstone bases excluded from floor light substitution. No new registry IDs. Newly generated sites only; in-game brightness and performance require verification.

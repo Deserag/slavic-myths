@@ -101,6 +101,10 @@ public final class DungeonRecords extends SavedData {
         }
         return spawn(w,player,s,f,f.boss(),f.index(),f.bosses(),manual,false);
     }
+    private static boolean spawnAir(ServerLevel w,BlockPos p){
+        var state=w.getBlockState(p);
+        return (state.isAir()||state.is(org.slavicmyths.badlands.light.BadlandsLights.NODE.get()))&&w.getFluidState(p).isEmpty();
+    }
     private int spawn(ServerLevel w,ServerPlayer player,Site s,DungeonPlan.Floor f,int room,int key,List<String> roster,boolean manual,boolean roaming){
         if(s.fights.containsKey(key)||w.getDifficulty()==Difficulty.PEACEFUL)return 0;
         var arena=f.rooms().get(room);
@@ -112,7 +116,7 @@ public final class DungeonRecords extends SavedData {
             int dx=count==1?0:i==0?(main?-13:-3):(main?13:3);
             BlockPos at=s.origin.offset(x+dx,y,z+(main?9:0));
             if(manual)w.getChunk(at.getX()>>4,at.getZ()>>4);
-            if(!w.hasChunkAt(at)||!w.isEmptyBlock(at)||!w.isEmptyBlock(at.above()))return 0;
+            if(!w.hasChunkAt(at)||!spawnAir(w,at)||!spawnAir(w,at.above()))return 0;
             Mob boss=DungeonGuardians.create(w,roster.get(i),at,s.origin,f.index(),group,key,room,roaming);
             if(boss==null)return 0;
             prepared.add(boss);

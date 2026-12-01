@@ -36,7 +36,7 @@ public final class BasiliskTempleRecords extends SavedData {
     boolean spawn(ServerLevel w,BlockPos o){
         Site s=sites.get(o);if(s==null||!s.ready||s.dead||s.boss!=null||w.getDifficulty()==Difficulty.PEACEFUL)return false;
         for(int x=(o.getX()-29)>>4;x<=(o.getX()+30)>>4;x++)for(int z=(o.getZ()-29)>>4;z<=(o.getZ()+30)>>4;z++)if(!w.hasChunk(x,z))return false;
-        BlockPos at=center(o);if(!w.getBlockState(at.below()).isSolidRender(w,at.below())||!w.isEmptyBlock(at))return false;
+        BlockPos at=center(o);if(!w.getBlockState(at.below()).isSolidRender(w,at.below())||(!w.isEmptyBlock(at)&&!w.getBlockState(at).is(org.slavicmyths.badlands.light.BadlandsLights.NODE.get())))return false;
         Basilisk b=ModEntities.BASILISK.get().create(w);if(b==null)return false;
         b.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);b.setPersistenceRequired();b.getPersistentData().putLong(ORIGIN,o.asLong());
         if(!w.noCollision(b)||!w.addFreshEntity(b))return false;
