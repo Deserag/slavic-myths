@@ -54,9 +54,23 @@ public final class BadlandsWeapons {
     public static Kind kind(ItemStack s){return s.getItem() instanceof Weapon w?w.kind:s.getItem() instanceof Bow b?b.kind:s.getItem() instanceof Crossbow c?c.kind:null;}
     static Item.Properties props(Kind k){return new Item.Properties().durability(k.durability).rarity(k.rank==2?Rarity.EPIC:k.rank==1?Rarity.RARE:Rarity.UNCOMMON);}
     static void tips(Kind k,ItemStack s,List<Component> lines){
-        for(int i=0;i<k.skills.length;i++)lines.add(Component.literal(k.keyLabel(i)+" — "+k.skills[i]+" ("+BadlandsCombat.cooldown(k,i)/20.0+" с.)"));
-        if(k==Kind.GREAT_BOW){lines.add(Component.literal("ПКМ: натяжение 2,5 с. Другие клавиши выбирают следующий выстрел."));lines.add(Component.literal("Стрела-копьё: гиблая зона на месте попадания. Режим: "+k.skills[mode(s)]));}
-        if(k==Kind.FURNACE)lines.add(Component.literal("Жар: "+s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsHeat")+"%"));
+        String prefix="tooltip.slavicmyths.badlands."+k.id;
+        for(int i=0;i<k.skills.length;i++){
+            int ticks=BadlandsCombat.cooldown(k,i);
+            lines.add(Component.translatable(prefix+"."+i,ticks%20==0?Integer.toString(ticks/20):Double.toString(ticks/20.0)));
+        }
+        switch(k){
+            case HORN,TONGS,HEART,GAUNTLETS,CROWN -> lines.add(Component.translatable(prefix+".passive"));
+            case GREAT_BOW -> {
+                lines.add(Component.translatable(prefix+".passive"));
+                lines.add(Component.translatable(prefix+".mode",Component.translatable(prefix+".mode."+mode(s))));
+            }
+            case FURNACE -> {
+                lines.add(Component.translatable(prefix+".passive"));
+                lines.add(Component.translatable(prefix+".heat",s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsHeat")));
+            }
+            default -> {}
+        }
     }
     public static int mode(ItemStack s){return Math.clamp(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsBowMode"),0,3);}
     static void mode(ItemStack s,int i){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt("BadlandsBowMode",i);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
@@ -80,7 +94,7 @@ public final class BadlandsWeapons {
         @Override public boolean intercepts(Action a){return kind==Kind.GREAT_BOW&&a!=Action.RIGHT_CLICK;}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
             if(kind!=Kind.GREAT_BOW||p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.isShiftKeyDown()!=(a.id()>=2))return;
-            int slot=kind.slot(a);if(slot<1||!BadlandsCombat.ready(p,kind,slot))return;mode(s,mode(s)==slot?0:slot);p.displayClientMessage(Component.literal(kind.skills[mode(s)]),true);
+            int slot=kind.slot(a);if(slot<1||!BadlandsCombat.ready(p,kind,slot))return;mode(s,mode(s)==slot?0:slot);p.displayClientMessage(Component.translatable("tooltip.slavicmyths.badlands."+kind.id+".mode."+mode(s)),true);
         }
         @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand h){
             if(kind!=Kind.GREAT_BOW)return super.use(w,p,h);

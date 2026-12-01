@@ -133,7 +133,7 @@ public final class BadlandsCombat {
         if(!plan.valid())return false;
         var shell=plan.shell().stream().map(c->new BlockPos(c.x(),c.y(),c.z())).toList();
         var block=org.slavicmyths.registry.ModBlocks.CLAY_GOLEM_TEMP.get();
-        for(var b:shell)if(!w.hasChunkAt(b)||b.getY()<=w.getMinBuildHeight()||b.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(b)||!w.getBlockState(b).isAir()||!w.getFluidState(b).isEmpty()||!w.mayInteract(p,b)||!p.mayUseItemAt(b,net.minecraft.core.Direction.UP,held)||!w.getEntities(null,new AABB(b),e->e instanceof LivingEntity&&e.isAlive()).isEmpty())return false;
+        for(var b:shell)if(!w.hasChunkAt(b)||b.getY()<=w.getMinBuildHeight()||b.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(b)||!w.getBlockState(b).isAir()||!w.getFluidState(b).isEmpty()||!w.mayInteract(p,b)||!p.mayUseItemAt(b,net.minecraft.core.Direction.UP,held)||!w.getEntitiesOfClass(LivingEntity.class,new AABB(b),LivingEntity::isAlive).isEmpty())return false;
         var made=new ArrayList<BlockPos>();
         for(var b:shell){
             var snapshot=net.neoforged.neoforge.common.util.BlockSnapshot.create(w.dimension(),w,b);
@@ -188,7 +188,16 @@ public final class BadlandsCombat {
             case CROWN -> {if(i==0){ok=false;for(int n=-2;n<=2;n++)ok|=shot(p,new ItemStack(Items.RAW_COPPER),18,-1,n*5,2.2F,false);}else if(i==1){for(int n=1;n<=5;n++)pulse(p,p.position().add(dir.scale(n*2)),n*6,28,8);}else if(i==2){for(var q:area(p,p.position().add(0,1,0),8)){push(p,q,p.position(),-1,.12);hit(p,q,20);}ring(p,p.position(),8,ParticleTypes.END_ROD);}else ok=summon(p,false);}
             default -> {return;}
         }
-        if(ok)commit(p,s,k,i,1);
+        if(ok){
+            commit(p,s,k,i,1);
+            // Reuse the existing recorded folk horn sounds; broadcast once on accepted casts.
+            if(k==Kind.HORN){
+                p.serverLevel().playSound(null,p.blockPosition(),org.slavicmyths.registry.ModSounds.NIGHTINGALE_HORN.get(),SoundSource.PLAYERS,0.9F,i==0?1.0F:1.15F);
+            }else if(k==Kind.FURNACE){
+                p.serverLevel().playSound(null,p.blockPosition(),org.slavicmyths.poloz.PolozContent.sound("mor_horn_call"),SoundSource.PLAYERS,0.75F,i==3?0.65F:0.85F);
+                p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.BLAZE_SHOOT,SoundSource.PLAYERS,0.5F,i==3?0.65F:1.1F);
+            }
+        }
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;

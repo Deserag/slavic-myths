@@ -26,17 +26,19 @@ public final class BowDrawClient {
                 HumanoidArm usingArm=player.getUsedItemHand()==InteractionHand.MAIN_HAND?player.getMainArm():player.getMainArm().getOpposite();
                 if(usingArm!=arm)return false;
                 float ticks=stack.getUseDuration(player)-(player.getUseItemRemainingTicks()-partialTick+1.0F);
-                if(stack.getItem() instanceof org.slavicmyths.desert.MirageBowItem){
-                    // The OBJ's -X arrow direction is transformed to camera -Z.
-                    // Keep the aim axis fixed; draw animation lives in the four meshes.
-                    float power=visualPower(ticks,20);
+                if(stack.getItem() instanceof org.slavicmyths.desert.MirageBowItem || stack.getItem() instanceof org.slavicmyths.badlands.rewards.BadlandsWeapons.Bow){
+                    // OBJ bows use explicit hand transforms: Mirage points along -X,
+                    // Badlands along +X. Both map to camera -Z. Do not apply flat-item yaw
+                    // or depth scaling to the animated meshes; it turns the arrow sideways.
+                    var kind=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
+                    float power=visualPower(ticks,kind==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?50:20);
                     int sign=arm==HumanoidArm.LEFT?-1:1;
                     pose.translate(sign*(.38F-.18F*power),-.34F+.08F*power-equip*.6F,-1.02F+.05F*power);
                     pose.mulPose(Axis.ZP.rotationDegrees(sign*(5F-3F*power)));
                     if(power>.1F)pose.translate(0,Mth.sin((ticks-.1F)*1.3F)*(power-.1F)*.004F,0);
                     return true;
                 }
-                int duration=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack)==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?50:org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack)==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW?20:stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
+                int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
                 float power=stack.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow infernal?infernal.drawPower(Math.max(0,(int)ticks)):visualPower(ticks,duration);
                 drawPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                 return true;

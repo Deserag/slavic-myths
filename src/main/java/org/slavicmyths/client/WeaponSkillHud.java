@@ -102,7 +102,7 @@ public final class WeaponSkillHud {
         List<Skill> skills=new ArrayList<>();
         var badlands=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
         if(badlands!=null){for(int i=0;i<badlands.skills.length;i++)skills.add(new Skill(badlands.icon(i),badlands.keyLabel(i),badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW||badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.CROSSBOW?VANILLA:tag.getLong(badlands.key(i))-now));}
-        switch(id.getPath()) {
+        if(badlands==null) switch(id.getPath()) {
             case "polkan_spear" -> {
                 skills.add(new Skill("winter_captain_throw","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
                 skills.add(new Skill("winter_halberd_sweep","S+L",tag.getLong("SteppeCD_"+id.getPath()+"_"+2)-now));

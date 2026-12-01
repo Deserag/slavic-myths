@@ -68,6 +68,19 @@ for jar in jars:
         for item in (*weapons, *materials[:3], "basilisk_spear_arrow"):
             recipe = read("data/slavicmyths/recipe/" + item + ".json")
             assert recipe["result"]["id"] == "slavicmyths:" + item, item
+        # All four draw stages share the same explicit orientation; +X must map to -Z.
+        for bow in ("badlands_bow", "badlands_great_bow"):
+            for stage in ("", "_pull_0", "_pull_1", "_pull_2"):
+                model = read("assets/slavicmyths/models/item/" + bow + stage + ".json")
+                display = model.get("base", model)["display"]
+                for view in ("firstperson", "thirdperson"):
+                    assert display[view + "_righthand"]["rotation"] == [0, 90, 0], bow + stage
+                    assert display[view + "_lefthand"]["rotation"] == [0, -90, 0], bow + stage
+        for locale in ("ru_ru", "en_us"):
+            translations = read("assets/slavicmyths_badlands_rewards/lang/" + locale + ".json")
+            for item, count in weapons.items():
+                for i in range(count):
+                    assert f"tooltip.slavicmyths.badlands.{item}.{i}" in translations, (locale, item, i)
         fingerprints = set()
         for item, count in weapons.items():
             for i in range(count):
