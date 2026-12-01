@@ -31,19 +31,24 @@ public final class MalachiteKingdomGameTests {
             h.assertTrue(b.state(x+home.width()/2,z,y).is(Blocks.DARK_OAK_DOOR),"functional door");
         }
         h.assertTrue(b.state(50,20,1).is(Blocks.RAIL),"mine railway");
-        var tile=org.slavicmyths.badlands.light.BadlandsLights.MALACHITE_LIGHT_TILE.get();
+        var sun=org.slavicmyths.badlands.light.BadlandsLights.SUN_HEART.get();
+        var coal=org.slavicmyths.badlands.light.BadlandsLights.GLOWING_COAL.get();
         for(int floor:new int[]{54,63,72}){
-            int count=0;for(int x=61;x<=131;x++)for(int z=108;z<=144;z++)if(b.state(x,z,floor-1).is(tile))count++;
+            int count=0;for(int x=61;x<=131;x++)for(int z=108;z<=144;z++)if(b.state(x,z,floor-1).is(sun))count++;
             h.assertTrue(count>=20,"palace floor lighting "+floor);
         }
-        int arena=0;for(int x=66;x<=126;x++)for(int z=90;z<=144;z++)if(b.state(x,z,4).is(tile))arena++;
+        int arena=0;for(int x=66;x<=126;x++)for(int z=90;z<=144;z++)if(b.state(x,z,4).is(sun))arena++;
         h.assertTrue(arena>=25,"arena central floor lighting");
+        int torches=0;
+        for(int x=0;x<MalachitePlan.W;x++)for(int z=0;z<MalachitePlan.D;z++)for(int y=1;y<=MalachitePlan.H-1;y++)
+            if(b.state(x,z,y).is(org.slavicmyths.badlands.light.BadlandsLights.FIRE_TORCH.get())&&b.state(x,z,y-1).is(coal))torches++;
+        h.assertTrue(torches>=5,"existing fire torches on luminous coal pedestals");
         for(int i=1;i<20;i+=4){
-            h.assertTrue(b.state(89,133-i,42-i).is(tile)||b.state(93,133-i,42-i).is(tile),"first descent edge light "+i);
+            h.assertTrue(b.state(89,133-i,42-i).is(coal)||b.state(93,133-i,42-i).is(coal),"first descent edge light "+i);
             h.assertTrue(b.state(91,133-i,42-i).is(Blocks.STONE_BRICK_STAIRS),"first descent central stair");
         }
         for(int i=1;i<17;i+=4){
-            h.assertTrue(b.state(97,112+i,21-i).is(tile)||b.state(101,112+i,21-i).is(tile),"second descent edge light "+i);
+            h.assertTrue(b.state(97,112+i,21-i).is(coal)||b.state(101,112+i,21-i).is(coal),"second descent edge light "+i);
             h.assertTrue(b.state(99,112+i,21-i).is(Blocks.STONE_BRICK_STAIRS),"second descent central stair");
         }
         h.assertTrue(b.state(68,124,60).is(Blocks.LANTERN)&&b.state(68,124,61).is(Blocks.CHAIN),"supported hanging lantern");

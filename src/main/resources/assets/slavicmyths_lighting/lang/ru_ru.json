@@ -2,7 +2,5 @@
   "block.slavicmyths.fire_torch": "Огненный факел",
   "block.slavicmyths.wall_fire_torch": "Огненный факел",
   "block.slavicmyths.glowing_coal_block": "Светящийся угольный блок",
-  "block.slavicmyths.sun_heart": "Сердце солнца",
-  "block.slavicmyths.malachite_lamp": "Малахитовый светильник",
-  "block.slavicmyths.malachite_light_tile": "Светящаяся малахитовая плитка"
+  "block.slavicmyths.sun_heart": "Сердце солнца"
 }

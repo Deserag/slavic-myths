@@ -42,8 +42,8 @@ public final class MalachiteBuild {
     private void furniture(int x,int z,int y,Block b){if(plan.standable(x,z,y))empty(x,z,y,b.defaultBlockState());}
     private void light(int x,int z,int y){
         if(plan.standable(x,z,y)&&plan.id(x,z,y+2)==0){
-            empty(x,z,y,BadlandsLights.MALACHITE_LAMP.get().defaultBlockState());
-            empty(x,z,y+1,Blocks.LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING,false));
+            empty(x,z,y,BadlandsLights.GLOWING_COAL.get().defaultBlockState());
+            empty(x,z,y+1,BadlandsLights.FIRE_TORCH.get().defaultBlockState());
         }
     }
     private void chandelier(int x,int z,int y,int roof){
@@ -176,43 +176,45 @@ public final class MalachiteBuild {
         for(int z=108;z<=124;z+=8)for(int x:new int[]{72,120})light(x,z,5);
     }
     // Flush luminous inlays are solid walking surfaces; never replace furniture or rails.
-    private void floorLight(int x,int z,int feet,int... allowed){
+    private void floorLight(int x,int z,int feet,BlockState source,int... allowed){
         if(!plan.standable(x,z,feet))return;
         int k=key(x,z,feet-1),id=plan.id(x,z,feet-1);
         if(additions.containsKey(k))return;
         for(int v:allowed)if(id==v){
-            replace(x,z,feet-1,BadlandsLights.MALACHITE_LIGHT_TILE.get().defaultBlockState());return;
+            replace(x,z,feet-1,source);return;
         }
     }
-    private void grid(int x0,int x1,int z0,int z1,int feet,int spacing,int... allowed){
-        for(int x=x0;x<=x1;x+=spacing)for(int z=z0;z<=z1;z+=spacing)floorLight(x,z,feet,allowed);
+    private void grid(int x0,int x1,int z0,int z1,int feet,int spacing,BlockState source,int... allowed){
+        for(int x=x0;x<=x1;x+=spacing)for(int z=z0;z<=z1;z+=spacing)floorLight(x,z,feet,source,allowed);
     }
     private void stairEdge(int x,int z,int y){
         if(plan.id(x,z,y)==7&&plan.id(x,z,y+1)==0&&plan.id(x,z,y+2)==0)
-            replace(x,z,y,BadlandsLights.MALACHITE_LIGHT_TILE.get().defaultBlockState());
+            replace(x,z,y,BadlandsLights.GLOWING_COAL.get().defaultBlockState());
     }
     private void lighting(){
-        for(int y:new int[]{54,63,72})grid(61,131,108,144,y,6,7,14,16);
-        grid(77,119,111,141,43,6,7,14,16);
-        // Entire future arena, not just its perimeter.
-        grid(66,126,90,144,5,6,7,9,10,14,19);
+        BlockState sun=BadlandsLights.SUN_HEART.get().defaultBlockState();
+        BlockState coal=BadlandsLights.GLOWING_COAL.get().defaultBlockState();
+        // Strongest existing light for large palace halls and the entire future arena.
+        for(int y:new int[]{54,63,72})grid(61,131,108,144,y,6,sun,7,14,16);
+        grid(77,119,111,141,43,6,coal,7,14,16);
+        grid(66,126,90,144,5,6,sun,7,9,10,14,19);
         // Both long descending flights. The middle three stairs remain intact.
         for(int i=1;i<20;i+=4){stairEdge(89,133-i,42-i);stairEdge(93,133-i,42-i);}
         for(int i=1;i<17;i+=4){stairEdge(97,112+i,21-i);stairEdge(101,112+i,21-i);}
-        grid(88,103,109,134,23,4,7,14,16);
-        grid(88,104,126,138,43,4,7,14,16);
+        grid(88,103,109,134,23,4,coal,7,14,16);
+        grid(88,104,126,138,43,4,coal,7,14,16);
         // Adjacent wall lamps on interior flights, without modifying stair treads.
         for(int[] f:new int[][]{{43,78,116,1,12},{54,72,127,1,10},{63,118,137,-1,10}})
             for(int i=1;i<f[4]-1;i+=3)for(int x:new int[]{f[1]-1,f[1]+3}){
                 int z=f[2]+f[3]*i,y=f[0]+i;
                 int id=plan.id(x,z,y),inner=x<f[1]?x+1:x-1;
                 if((id>=1&&id<=8||id==14||id==16)&&plan.id(inner,z,y)==0&&!additions.containsKey(key(x,z,y)))
-                    replace(x,z,y,BadlandsLights.MALACHITE_LAMP.get().defaultBlockState());
+                    replace(x,z,y,coal);
             }
-        for(int cx:new int[]{50,132})grid(cx-10,cx+10,12,76,1,5,7,8,19);
-        for(Home h:HOMES)grid(h.x()+2,h.x()+h.width()-3,h.z()+2,h.z()+10,h.y()+2,4,7,14,16);
+        for(int cx:new int[]{50,132})grid(cx-10,cx+10,12,76,1,5,coal,7,8,19);
+        for(Home h:HOMES)grid(h.x()+2,h.x()+h.width()-3,h.z()+2,h.z()+10,h.y()+2,4,coal,7,14,16);
         for(int[] a:new int[][]{{30,43,18,17},{51,44,18,15},{150,43,18,14},{31,65,29,15},{108,65,29,15},{131,65,29,15}})
-            grid(a[0]+2,a[0]+a[3]-3,a[1]+2,a[1]+10,a[2]+2,4,7,14,16);
+            grid(a[0]+2,a[0]+a[3]-3,a[1]+2,a[1]+10,a[2]+2,4,coal,7,14,16);
     }
     public BlockState state(int x,int z,int y){
         if(y<0||y>=H)return air;
