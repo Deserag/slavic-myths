@@ -76,12 +76,6 @@ public final class ZnakharRecipes {
         recipe("relic_ghost", 1, "slavicmyths:amber,slavicmyths:nav_essence,slavicmyths:ghost_fungus", "");
         recipe("herbal_powder", 2, "slavicmyths:st_johns_wort,slavicmyths:nettle", "minecraft:shears@DAMAGE");
         recipe("ointment_base", 2, "slavicmyths:animal_fat,slavicmyths:wild_aloe", "minecraft:honey_bottle@CONSUME");
-        recipe("staff_heal", 1, "minecraft:stick*3,slavicmyths:amber,slavicmyths:living_root,slavicmyths:znakhar_healing_extract", "");
-        recipe("staff_cleanse", 1, "minecraft:stick*3,minecraft:amethyst_shard,slavicmyths:znakhar_cleansing_base", "");
-        recipe("staff_vitality", 1, "minecraft:stick*3,slavicmyths:fern_flower,slavicmyths:honey_infusion,slavicmyths:amber", "slavicmyths:leshy_heart");
-        recipe("charge_heal", 3, "slavicmyths:znakhar_healing_extract,minecraft:honey_bottle", "");
-        recipe("charge_cleanse", 3, "slavicmyths:znakhar_cleansing_base,minecraft:amethyst_shard", "");
-        recipe("charge_vitality", 3, "slavicmyths:znakhar_vitality_1_1,minecraft:glowstone_dust", "");
     }
     public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги");
     public static int category(Recipe r){
