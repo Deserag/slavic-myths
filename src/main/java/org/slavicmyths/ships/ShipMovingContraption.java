@@ -142,6 +142,14 @@ public final class ShipMovingContraption {
         return mass;
     }
 
+    /** Read-only cargo mass for validation and shipyard previews. */
+    public static double addedCargoMass(ShipBuildConfiguration config, ListTag cargo) {
+        if (config == null || cargo == null
+                || !ShipModularBlockHull.validPackedCargo(config, cargo)) return 0D;
+        return calculateExtraMass(config, cargo,
+                ShipModularBlockHull.localMotionPalette(config, cargo));
+    }
+
     public static double addedBlockMass(BlockState state) {
         if (state.is(Blocks.IRON_BLOCK) || state.is(Blocks.GOLD_BLOCK)
                 || state.is(Blocks.COPPER_BLOCK)) return 4D;

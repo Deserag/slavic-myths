@@ -243,11 +243,15 @@ public final class ShipIVDamageGameTest {
                 config, new ListTag(), first, Blocks.OAK_TRAPDOOR.defaultBlockState());
         test.assertTrue(cargo != null && cargo.size() == 1,
                 "IV decorative trapdoor cannot be persisted as moving cargo");
+        test.assertTrue(ShipMovingContraption.addedCargoMass(config, cargo) == 1D,
+                "First placed block was not counted as added mass");
         cargo = ShipModularBlockHull.withAddedMovingCargo(test.getLevel(),
                 config, cargo, second, Blocks.LANTERN.defaultBlockState());
         test.assertTrue(cargo != null && cargo.size() == 2
                         && ShipModularBlockHull.rotateCargo(config, cargo, 0, 1) != null,
                 "IV lantern decoration cannot survive pack/rotation");
+        test.assertTrue(ShipMovingContraption.addedCargoMass(config, cargo) == 2D,
+                "Second placed block was not counted as added mass");
         BlockPos stacked = first.above();
         test.assertTrue(ShipModularBlockHull.movingCargoCell(config, stacked),
                 "Second level of IV player-built deck decoration remains blocked");
@@ -255,6 +259,11 @@ public final class ShipIVDamageGameTest {
                 config, cargo, stacked, Blocks.SPRUCE_PLANKS.defaultBlockState());
         test.assertTrue(cargo != null && cargo.size() == 3,
                 "Stacked IV deck decoration cannot survive save/load");
+        var reduced = ShipModularBlockHull.withoutMovingBlock(config, cargo, stacked);
+        test.assertTrue(reduced != null
+                        && ShipMovingContraption.addedCargoMass(config, cargo) == 3D
+                        && ShipMovingContraption.addedCargoMass(config, reduced) == 2D,
+                "Added mass did not fall after removing a moving block");
         test.succeed();
     }
 
