@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  J",
+    " S ",
+    "F  "
+  ],
+  "key": {
+    "J": {
+      "item": "slavicmyths:jasper_steel_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:basilisk_spear_arrow",
+    "count": 8
+  }
+}

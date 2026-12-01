@@ -36,12 +36,12 @@ public final class BowDrawClient {
                     if(power>.1F)pose.translate(0,Mth.sin((ticks-.1F)*1.3F)*(power-.1F)*.004F,0);
                     return true;
                 }
-                int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
+                int duration=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack)==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?50:org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack)==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW?20:stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
                 float power=stack.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow infernal?infernal.drawPower(Math.max(0,(int)ticks)):visualPower(ticks,duration);
                 drawPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                 return true;
             }
-        },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get());
+        },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get(),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW));
     }
 
     public static float visualPower(float ticks,int duration) {

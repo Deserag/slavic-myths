@@ -100,6 +100,8 @@ public final class WeaponSkillHud {
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         long now=mc.level.getGameTime();
         List<Skill> skills=new ArrayList<>();
+        var badlands=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
+        if(badlands!=null){for(int i=0;i<badlands.skills.length;i++)skills.add(new Skill(badlands.icon(i),badlands.keyLabel(i),badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW||badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.CROSSBOW?VANILLA:tag.getLong(badlands.key(i))-now));}
         switch(id.getPath()) {
             case "polkan_spear" -> {
                 skills.add(new Skill("winter_captain_throw","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
@@ -443,6 +445,7 @@ public final class WeaponSkillHud {
     private static final java.util.List<String> WINTER_ICONS=java.util.List.of("winter_captain_throw","winter_captain_crush","winter_captain_vortex","winter_hammer_wave","winter_hammer_crush","winter_silence_wave","winter_silence_seven","winter_silence_execution","winter_blades_throw","winter_blades_behind","winter_claw_dash","winter_claw_flurry","winter_sword_wave","winter_axe_crush","winter_mace_slam","winter_halberd_sweep","winter_halberd_projectile","winter_scythe_harvest","winter_bow_draw","winter_bow_ice","winter_bow_volley","winter_crossbow_load","winter_crossbow_ice","winter_crossbow_shot","winter_queen_switch","winter_queen_dash","winter_queen_sweep","winter_queen_bolt","winter_queen_spikes","winter_queen_golem");
     private static final java.util.List<String> DESERT_ICONS=java.util.List.of("scorpion_double_strike","dagger_throw","sling_shot","glass_dash","hala_beam","hala_burst","dune_wave","dune_smash","mirage_trishot","mirage_pierce","whip_pull","whip_sweep","colony_summon","colony_swarm","colony_command","winds_punch","winds_barrage","winds_crush","lamya_fire","lamya_solar","lamya_vortex","hammer_slam","hammer_quicksand","hammer_pillars","ice_heal_self","ice_heal_area","fire_heal_self","fire_heal_area","mirage_draw");
     private static void icon(GuiGraphics g,String kind,int x,int y){
+        if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,0.0F,0.0F,16,16,16,16);return;}
         int desert=DESERT_ICONS.indexOf(kind);
         if(desert>=0){g.blit(skillTexture("desert_atlas"),x,y,(float)(desert%8*16),(float)(desert/8*16),16,16,128,64);return;}
         int winter=WINTER_ICONS.indexOf(kind);

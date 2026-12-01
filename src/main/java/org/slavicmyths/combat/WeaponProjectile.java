@@ -70,6 +70,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
                     if(desertKnockback){Vec3 d=t.position().subtract(p.position());t.knockback(.7,-d.x,-d.z);}
                 }
             }
+            if(org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this)&&target instanceof LivingEntity living)org.slavicmyths.badlands.rewards.BadlandsCombat.impact(this,hit.getLocation(),living);
             if(desertPierce<=0||desertHits.size()>desertPierce)discard();else {setPos(hit.getLocation().add(getDeltaMovement().normalize().scale(.15)));}
             return;
         }
@@ -89,7 +90,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     }
     @Override protected void onHitBlock(BlockHitResult hit) {
         if(resolved)return;
-        if(desertDamage>0){discard();return;}
+        if(desertDamage>0){if(!level().isClientSide&&org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this))org.slavicmyths.badlands.rewards.BadlandsCombat.impact(this,hit.getLocation(),null);discard();return;}
         if(summonedTarget!=null){discard();return;}
         super.onHitBlock(hit);
         if(!level().isClientSide){if(pairThrow)beginReturn();else if(isKnife()){if(loyalty()>0)beginReturn();else recover(false);}}
@@ -115,7 +116,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     @Override public void tick() {
         if(resolved){discard();return;}
         if(desertDamage>0&&!level().isClientSide){
-            if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.isSpectator()||++flightTicks>40){discard();return;}
+            if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.isSpectator()||++flightTicks>(org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this)?80:40)){discard();return;}
             if(level() instanceof ServerLevel w){if(getPersistentData().getBoolean("SteppeNeedle"))w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45F,.95F,.12F),.8F),getX(),getY(),getZ(),2,.04,.04,.04,0);else w.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,getX(),getY(),getZ(),1,.03,.03,.03,0);}
             super.tick();return;
         }

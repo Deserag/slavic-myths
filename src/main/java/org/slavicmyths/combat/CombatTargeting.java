@@ -41,6 +41,7 @@ public final class CombatTargeting {
     public enum Relation { FORBIDDEN, ALLY, NEUTRAL, ENEMY }
     public enum Intent { PEACEFUL, NEUTRAL, HOSTILE, DEFENDER }
     public static java.util.UUID affiliation(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
         if(e instanceof org.slavicmyths.desert.AntMinionEntity a)return a.ownerId();
         if(e instanceof org.slavicmyths.icequeen.QueenMinion m)return m.ownerId();
         if(e instanceof org.slavicmyths.netherboss.NetherRetainer retainer)return retainer.owner();
@@ -62,6 +63,7 @@ public final class CombatTargeting {
         return org.slavicmyths.kalin.KalinParty.owner(e);
     }
     private static java.util.UUID playerOwner(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
         if(e instanceof org.slavicmyths.desert.AntMinionEntity a&&a.playerBound())return a.ownerId();
         if(e instanceof org.slavicmyths.netherboss.NetherRetainer retainer)return retainer.owner();
         if(e instanceof org.slavicmyths.icequeen.QueenMinion m&&m.playerBound())return m.ownerId();
@@ -123,6 +125,7 @@ public final class CombatTargeting {
         return e instanceof Mob m&&m.getTarget()!=null;
     }
     public static Intent intent(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
         if(e instanceof org.slavicmyths.badlands.kingdom.CopperMistress b)return b.fighting()?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof org.slavicmyths.badlands.kingdom.CopperTrialGolem)return Intent.HOSTILE;
         if(e instanceof org.slavicmyths.icequeen.IceQueen q)return q.active()?Intent.HOSTILE:Intent.NEUTRAL;

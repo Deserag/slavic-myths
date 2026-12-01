@@ -15,8 +15,15 @@ public final class CopperTrialGolem extends IronGolem {
     public static AttributeSupplier.Builder attributes(){return IronGolem.createAttributes().add(Attributes.MAX_HEALTH,40).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.MOVEMENT_SPEED,.32);}
     @Override protected void registerGoals(){}
     public void bind(UUID id,long end){owner=id;expires=end;setHealth(40);}
+    public void bindPlayer(ServerPlayer p){bind(p.getUUID(),p.serverLevel().getGameTime()+600);getPersistentData().putUUID("BadlandsPlayerOwner",owner);}
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w))return;
+        if(getPersistentData().hasUUID("BadlandsPlayerOwner")){
+            if(owner==null||w.getGameTime()>=expires||!(w.getEntity(owner) instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator()||distanceToSqr(p)>1024){discard();return;}
+            var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);
+            if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1.15);if(attack>0)attack--;
+            if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){attack=20;w.broadcastEntityEvent(this,(byte)4);t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("badlands_weapon_skill",p),8);}return;
+        }
         if(owner==null||w.getGameTime()>=expires||!(w.getEntity(owner) instanceof CopperMistress boss)||!boss.fighting()||distanceToSqr(boss)>32*32){discard();return;}
         var p=boss.targets(w).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
         if(p==null){getNavigation().stop();return;}

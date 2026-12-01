@@ -13,15 +13,23 @@ public final class ClayGolemMinion extends Monster {
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,25).add(Attributes.ARMOR,3).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.FOLLOW_RANGE,24);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  public void bind(ClayGolem parent){owner=parent.getUUID();}
+ public void bindPlayer(ServerPlayer p){owner=p.getUUID();life=600;getPersistentData().putUUID("BadlandsPlayerOwner",owner);}
  public boolean belongsTo(UUID id){return id.equals(owner);}
  @Override public void tick(){
   super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;
+  if(getPersistentData().hasUUID("BadlandsPlayerOwner")){
+   if(owner==null||!(w.getEntity(owner) instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator()||--life<=0||distanceToSqr(p)>1024){discard();return;}
+   var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);
+   if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1);if(attack>0)attack--;
+   if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("badlands_weapon_skill",p),8);attack=25;swing(net.minecraft.world.InteractionHand.MAIN_HAND);}return;
+  }
   if(owner==null||!(w.getEntity(owner) instanceof ClayGolem b)||!b.isAlive()||--life<=0||distanceToSqr(b)>4096){discard();return;}
   if(b.phase()==1){if(distanceToSqr(b)<12&&b.patchArmor()){discard();return;}if(distanceToSqr(b)>12){getNavigation().moveTo(b,1);return;}}
   var target=b.getTarget();if(target==null||!CombatTargeting.canAttack(this,target,CombatTargeting.Context.DIRECT)){getNavigation().stop();return;}
   getNavigation().moveTo(target,1);if(attack>0)attack--;
   if(attack==0&&distanceToSqr(target)<4&&hasLineOfSight(target)){target.hurt(damageSources().mobAttack(this),6);attack=25;}
  }
+ @Override protected void dropAllDeathLoot(ServerLevel w,net.minecraft.world.damagesource.DamageSource s){}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID("ClayOwner",owner);n.putInt("ClayLife",life);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("ClayOwner"))owner=n.getUUID("ClayOwner");life=Math.clamp(n.getInt("ClayLife"),1,400);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("ClayOwner"))owner=n.getUUID("ClayOwner");life=Math.clamp(n.getInt("ClayLife"),1,600);}
 }

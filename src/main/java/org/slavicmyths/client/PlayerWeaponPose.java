@@ -27,6 +27,7 @@ public final class PlayerWeaponPose {
   for(String metal:new String[]{"stone","gold","iron","silver","diamond","perunite","netherite"}){add(Shape.KNIFE,metal+"_throwing_knife");add(Shape.SULITSA,metal+"_sulitsa");}
   add(Shape.KNIFE,"shadow_throwing_knife");
   add(Shape.WHIP,"poloz_whip","skarapeya_whip");
+  add(Shape.BLADE,"badlands_sword","badlands_malachite_gauntlets");add(Shape.HEAVY,"badlands_axe","badlands_mace","badlands_gold_tongs");add(Shape.SPEAR,"badlands_spear");add(Shape.POLEAXE,"badlands_berdysh");add(Shape.SICKLE,"badlands_scythe");add(Shape.STAFF,"badlands_wind_horn","badlands_aspid_furnace","badlands_clay_heart","badlands_copper_crown");
   add(Shape.BLADE,"steppe_sword","div_claws","hyena_knuckles","skarapeya_blade");
   add(Shape.KNIFE,"jackal_daggers","skarapeya_needle");
   add(Shape.HEAVY,"steppe_axe","steppe_mace","polkan_axe");
@@ -117,6 +118,6 @@ public final class PlayerWeaponPose {
   }
   arm.zRot+=sign*.025F*sway;
  }
- private static boolean twoHanded(LivingEntity e){var id=BuiltInRegistries.ITEM.getKey(e.getMainHandItem().getItem()).getPath();return java.util.Set.of("buried_hammer","desert_halberd","desert_scythe","lamya_weapon","steppe_halberd","steppe_scythe","polkan_axe","skarapeya_whip").contains(id)||id.equals("skarapeya_blade")&&!org.slavicmyths.savanna.SteppeWeapons.split(e.getMainHandItem());}
+ private static boolean twoHanded(LivingEntity e){var id=BuiltInRegistries.ITEM.getKey(e.getMainHandItem().getItem()).getPath();return java.util.Set.of("badlands_gold_tongs","badlands_berdysh","badlands_scythe","badlands_aspid_furnace","buried_hammer","desert_halberd","desert_scythe","lamya_weapon","steppe_halberd","steppe_scythe","polkan_axe","skarapeya_whip").contains(id)||id.equals("skarapeya_blade")&&!org.slavicmyths.savanna.SteppeWeapons.split(e.getMainHandItem());}
  private PlayerWeaponPose(){}
 }
