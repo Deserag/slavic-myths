@@ -14,6 +14,7 @@ public final class BadlandsRewardGameTests {
             h.assertTrue(BadlandsWeapons.kind(new ItemStack(item))==k,"registered "+k.id);
             h.assertTrue(k.skills.length==(k.rank==2?4:k.rank==1?2:1),"skill count "+k.id);
             h.assertTrue(item.isValidRepairItem(new ItemStack(item),new ItemStack(k.repair())),"repair "+k.id);
+            for(int i=0;i<k.skills.length;i++)h.assertTrue(k.icon(i).equals(k.id+"_"+i),"unique icon "+k.id+" "+i);
             total+=k.skills.length;
         }
         h.assertTrue(Kind.values().length==15&&total==32,"weapon and skill totals");

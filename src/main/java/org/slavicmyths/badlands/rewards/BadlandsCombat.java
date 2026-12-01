@@ -37,7 +37,6 @@ public final class BadlandsCombat {
     private record Pulse(ServerLevel world,Vec3 at,long due,float damage,int kind){}
     private static final class State {final List<Zone> zones=new ArrayList<>();final List<Pulse> pulses=new ArrayList<>();}
     private static final Map<UUID,State> ACTIVE=new HashMap<>();
-    private static final Map<UUID,Long> STONE_IMMUNE=new HashMap<>();
     private static final net.minecraft.resources.ResourceLocation ARMOR=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","badlands_gold_armor");
     public static int cooldown(Kind k,int i){
         return switch(k){case SWORD,AXE,BERDYSH,MACE,SCYTHE->100;case SPEAR->80;case BOW,CROSSBOW->0;case HORN->i==0?160:300;case TONGS->i==0?180:320;
@@ -65,7 +64,7 @@ public final class BadlandsCombat {
     }
     public static boolean shot(ServerPlayer p,ItemStack model,float damage,int mode,float yaw,float speed,boolean gravity){
         var a=new WeaponProjectile(p.serverLevel(),p,model.copyWithCount(1),false,true);
-        a.configureDesert(damage,mode==1?100:0,false,mode==2?4:0);a.setNoGravity(!gravity);
+        a.configureDesert(damage,mode==1?100:0,false,mode==2?4:0);a.setNoGravity(!gravity);a.getPersistentData().putBoolean("BadlandsWeaponShot",true);
         if(mode>=0)a.getPersistentData().putInt(SHOT,mode+1);
         a.shootFromRotation(p,p.getXRot(),p.getYRot()+yaw,0,speed,0);
         return p.serverLevel().addFreshEntity(a);
@@ -133,7 +132,7 @@ public final class BadlandsCombat {
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class,m.getBoundingBox().inflate(12),q->q instanceof Enemy&&enemy(p,q)&&m.hasLineOfSight(q)).stream().min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null);
     }
     private static int heat(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt(HEAT);}
-    private static void heat(ItemStack s,int h){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt(HEAT,Math.clamp(h,0,100));s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
+    private static void heat(ItemStack s,int h){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();int value=Math.clamp(h,0,100);n.putInt(HEAT,value);if(value==100)n.putBoolean(HOT,true);else if(value<=40)n.remove(HOT);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
     public static void use(ServerPlayer p,ItemStack s,Kind k,WeaponInputHandler.Action action){
         int i=k.slot(action);if(i<0||!p.isAlive()||p.isSpectator()||p.getMainHandItem()!=s||p.isShiftKeyDown()!=(action.id()>=2)||!ready(p,k,i)||BasiliskStone.frozen(p))return;
         var ray=org.slavicmyths.desert.DesertWeaponTargeting.trace(p,k.rank==0?7:22);var t=ray.target();
@@ -146,14 +145,14 @@ public final class BadlandsCombat {
             case TONGS -> {if(i==0){if(t==null||t.distanceToSqr(p)>36)return;hit(p,t,40);effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,60,4);push(p,t,p.position(),-.7,.04);armorWear(p,t);fx(p,aim,mineral(1),25,.4);}else for(int n=1;n<=7;n++)pulse(p,p.position().add(dir.scale(n*1.35)),n*5,25,1);}
             case HEART -> {if(i==0)pulse(p,aim,12,38,2);else if(i==1){if(t==null)return;hit(p,t,28);effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,100,5);effect(p,t,MobEffects.WEAKNESS,100,1);fx(p,aim,mineral(2),35,.5);}else if(i==2)ok=summon(p,true);else{p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,240,1));p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,240,1));p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,240,2));fx(p,p.position().add(0,1,0),mineral(2),40,.5);}}
             case FURNACE -> {
-                int h=heat(s);if(h>=100&&i!=3)return;float factor=h>=80?1.3F:h>=40?1.15F:1;
+                int h=heat(s);if((h>=100||s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(HOT))&&i!=3)return;float factor=h>=80?1.3F:h>=40?1.15F:1;
                 if(i==0)ok=shot(p,new ItemStack(Items.FIRE_CHARGE),24*factor,-1,0,1.6F,false);
                 else if(i==1)for(int n=1;n<=8;n++)pulse(p,p.position().add(dir.scale(n)),n*4,12*factor,5);
                 else if(i==2){ok=false;for(int n=-3;n<=3;n++)ok|=shot(p,new ItemStack(Items.COPPER_INGOT),15*factor,-1,n*7,2.2F,false);}
                 else {if(h<20)return;for(var q:area(p,p.position().add(0,1,0),7)){hit(p,q,42+h*.25F);q.setRemainingFireTicks(100);push(p,q,p.position(),1,.3);}ring(p,p.position(),7,ParticleTypes.FLAME);}
                 if(ok)heat(s,i==3?0:h+new int[]{12,26,32,0}[i]);
             }
-            case GAUNTLETS -> {if(i==0){pulse(p,aim,16,25,6);pulse(p,aim,36,25,6);}else if(i==1){for(var q:area(p,p.position().add(0,1,0),6))if(q.position().subtract(p.position()).normalize().dot(dir)>=0)hit(p,q,45);ring(p,p.position(),5,mineral(0));}else if(i==2){for(int n=1;n<=5;n++)pulse(p,p.position().add(dir.scale(n*2)),n*5,16,7);}else for(int n=1;n<=5;n++)pulse(p,aim.add(Math.cos(n*1.26)*2,0,Math.sin(n*1.26)*2),n*4,23,5);}
+            case GAUNTLETS -> {if(i==0){float power=BadlandsWeapons.crownWorn(p)?30:25;pulse(p,aim,16,power,6);pulse(p,aim,36,power,6);}else if(i==1){for(var q:area(p,p.position().add(0,1,0),6))if(q.position().subtract(p.position()).normalize().dot(dir)>=0)hit(p,q,45);ring(p,p.position(),5,mineral(0));}else if(i==2){for(int n=1;n<=5;n++)pulse(p,p.position().add(dir.scale(n*2)),n*5,16,7);}else for(int n=1;n<=5;n++)pulse(p,aim.add(Math.cos(n*1.26)*2,0,Math.sin(n*1.26)*2),n*4,23,5);}
             case CROWN -> {if(i==0){ok=false;for(int n=-2;n<=2;n++)ok|=shot(p,new ItemStack(Items.RAW_COPPER),18,-1,n*5,2.2F,false);}else if(i==1){for(int n=1;n<=5;n++)pulse(p,p.position().add(dir.scale(n*2)),n*6,28,8);}else if(i==2){for(var q:area(p,p.position().add(0,1,0),8)){push(p,q,p.position(),-1,.12);hit(p,q,20);}ring(p,p.position(),8,ParticleTypes.END_ROD);}else ok=summon(p,false);}
             default -> {return;}
         }
@@ -177,7 +176,7 @@ public final class BadlandsCombat {
         if(p.tickCount%200==0&&(k==Kind.CROWN||BadlandsWeapons.crownWorn(p)))p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,40,0));
         if(k==null)return;
         if(k==Kind.HEART&&p.tickCount%240==0&&p.getAbsorptionAmount()<2)p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,0));
-        if(k==Kind.FURNACE&&p.tickCount%10==0&&heat(s)>0)heat(s,heat(s)-(heat(s)==100?3:1));
+        if(k==Kind.FURNACE&&p.tickCount%10==0&&heat(s)>0)heat(s,heat(s)-(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(HOT)?3:1));
         var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();boolean changed=false;
         for(int i=0;i<k.skills.length;i++){long v=PathData.data(p).getLong(k.key(i));if(n.getLong(k.key(i))!=v){n.putLong(k.key(i),v);changed=true;}}
         if(changed)s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));

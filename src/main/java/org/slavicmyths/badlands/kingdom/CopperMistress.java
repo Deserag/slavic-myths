@@ -38,6 +38,7 @@ public final class CopperMistress extends Monster {
     private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.copper_mistress","Хозяйка Медной горы"),BossEvent.BossBarColor.GREEN,BossEvent.BossBarOverlay.PROGRESS);
     private final long[] ready=new long[Skill.values().length];
     private final Set<UUID> participants=new LinkedHashSet<>();
+    private final Set<UUID> rewardClaims=new HashSet<>();
     private final List<UUID> summons=new ArrayList<>();
     private final List<Strike> strikes=new ArrayList<>();
     private final List<Shot> shots=new ArrayList<>();
@@ -265,6 +266,17 @@ public final class CopperMistress extends Monster {
             if(adv!=null)p.getAdvancements().award(adv,"passed");
         }
     }
+    /** Existing trial-success state, not a kill reward: each participant may claim the two crafting seals once. */
+    @Override protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand){
+        if(!passed())return super.mobInteract(player,hand);
+        if(player instanceof ServerPlayer p&&hand==net.minecraft.world.InteractionHand.MAIN_HAND&&participants.contains(p.getUUID())&&rewardClaims.add(p.getUUID())){
+            var reward=new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MALACHITE_SEAL.get(),2);
+            p.getInventory().add(reward);
+            if(!reward.isEmpty())p.drop(reward,false);
+            p.displayClientMessage(Component.translatableWithFallback("message.slavicmyths.copper_mistress.reward","Хозяйка Медной горы вручила вам две малахитовые печати."),false);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+    }
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w))return;
         if(home==null)home=position();
@@ -299,11 +311,13 @@ public final class CopperMistress extends Monster {
         super.addAdditionalSaveData(n);n.putBoolean("CopperPassed",passed());n.putBoolean("CopperActive",fighting());if(home!=null)n.putLong("CopperHome",BlockPos.containing(home).asLong());
         n.putLongArray("CopperReady",ready);
         net.minecraft.nbt.ListTag ids=new net.minecraft.nbt.ListTag();for(UUID id:participants)ids.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));n.put("CopperParticipants",ids);
+        net.minecraft.nbt.ListTag claims=new net.minecraft.nbt.ListTag();for(UUID id:rewardClaims)claims.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));n.put("CopperRewardClaims",claims);
     }
     @Override public void readAdditionalSaveData(CompoundTag n){
         super.readAdditionalSaveData(n);if(n.contains("CopperHome"))home=Vec3.atBottomCenterOf(BlockPos.of(n.getLong("CopperHome")));
         entityData.set(ACTIVE,n.getBoolean("CopperActive"));if(n.getBoolean("CopperPassed")){entityData.set(ACTION,Skill.YIELD.ordinal());entityData.set(PHASE,4);entityData.set(ACTIVE,false);setHealth(FLOOR);}
         long[] old=n.getLongArray("CopperReady");System.arraycopy(old,0,ready,0,Math.min(old.length,ready.length));
         for(var tag:n.getList("CopperParticipants",8))try{participants.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}
+        rewardClaims.clear();for(var tag:n.getList("CopperRewardClaims",8))try{rewardClaims.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}
     }
 }
