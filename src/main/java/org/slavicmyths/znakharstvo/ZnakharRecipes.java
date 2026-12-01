@@ -15,6 +15,9 @@ public final class ZnakharRecipes {
     }
     private static final List<Recipe> RECIPES = new ArrayList<>();
     static {
+        recipe("coating_poison", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:spider_eye", "");
+        recipe("coating_paralysis", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:slime_ball,minecraft:poisonous_potato", "");
+        recipe("coating_weakness", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:red_mushroom,slavicmyths:ground_wormwood", "");
         recipe("herbal_powder", 2, "slavicmyths:chamomile,slavicmyths:yarrow", "");
         recipe("bone_powder", 2, "minecraft:bone", "");
         recipe("healing_extract", 1, "slavicmyths:chamomile,slavicmyths:yarrow,slavicmyths:wild_aloe,minecraft:glass_bottle", "");

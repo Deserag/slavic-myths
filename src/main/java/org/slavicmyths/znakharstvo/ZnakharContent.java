@@ -28,6 +28,9 @@ public final class ZnakharContent {
             .icon(() -> new ItemStack(item("vitality_1_1")))
             .displayItems((params, out) -> { out.accept(TABLE_ITEM.get()); ITEMS.values().forEach(holder -> out.accept(holder.get())); }).build());
     static {
+        ITEMS.put("coating_poison", ModItems.ITEMS.register("znakhar_coating_poison", () -> new ZnakharCoating(ZnakharCoating.Kind.POISON)));
+        ITEMS.put("coating_paralysis", ModItems.ITEMS.register("znakhar_coating_paralysis", () -> new ZnakharCoating(ZnakharCoating.Kind.PARALYSIS)));
+        ITEMS.put("coating_weakness", ModItems.ITEMS.register("znakhar_coating_weakness", () -> new ZnakharCoating(ZnakharCoating.Kind.WEAKNESS)));
         add("herbal_powder", "Травяной порошок", null, 0, 0, false);
         add("bone_powder", "Костный порошок", null, 0, 0, false);
         add("healing_extract", "Лечебный экстракт", null, 0, 0, false);

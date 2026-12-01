@@ -6,7 +6,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -39,8 +38,10 @@ public final class ZnakharItem extends Item {
                 case HEAL -> player.heal(6F);
                 case FOOD -> player.getFoodData().eat(6, .6F);
                 case CLEANSE -> {
-                    for (var active : List.copyOf(player.getActiveEffects()))
-                        if (active.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) player.removeEffect(active.getEffect());
+                    // Do not bypass boss-specific curses or mandatory encounter mechanics.
+                    player.removeEffect(MobEffects.POISON);
+                    player.removeEffect(MobEffects.WEAKNESS);
+                    player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                 }
                 case GUARD -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, bottle?2400:400, 0));
                 case SWIFT -> {
