@@ -669,9 +669,10 @@ public final class Ocean26GameTests {
             BlockPos second = FirstShipBlockHull.world(anchor, 0, 1, 1, 0);
             var secondState = level.getBlockState(second);
             level.setBlock(second, Blocks.AIR.defaultBlockState(), 2);
-            t.assertTrue(org.slavicmyths.ships.ShipModularBlockHull.pack(
-                    level, anchor, 0, config) == null,
-                    "Two missing planks must fail safe rather than create timber");
+            ListTag twoHoles = org.slavicmyths.ships.ShipModularBlockHull.pack(
+                    level, anchor, 0, config);
+            t.assertTrue(twoHoles != null && twoHoles.size() == 2,
+                    "Two missing planks must be retained as damage");
             t.assertTrue(!preparedWithOneHole.detach(level, anchor),
                     "Two missing planks must reject detach");
             level.setBlock(second, secondState, 2);

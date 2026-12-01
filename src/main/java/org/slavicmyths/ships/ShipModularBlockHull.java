@@ -531,6 +531,18 @@ public final class ShipModularBlockHull {
                 found = true;
                 break;
             }
+            if (!found && modular && !keyRecovery) {
+                List<ShipHullVoxelLayout.Cell> damaged =
+                        recoveryDamage(level, anchor, turns, source);
+                if (damaged != null) {
+                    recoveredDamage.addAll(damaged);
+                    source = new LinkedHashMap<>(source);
+                    for (var cell : recoveredDamage)
+                        source.remove(FirstShipBlockHull.world(anchor, turns,
+                                cell.x(), cell.y(), cell.z()));
+                    found = true;
+                }
+            }
             if (!found) {
                 // Also support exactly one damaged hull block in either
                 // historical layout, without treating missing new rails as damage.

@@ -140,8 +140,14 @@ public final class ShipIVDamageGameTest {
                 "Fixture must contain both actual floor cells");
         level.setBlock(aw, Blocks.AIR.defaultBlockState(), 2);
         level.setBlock(bw, Blocks.AIR.defaultBlockState(), 2);
-        test.assertTrue(ShipModularBlockHull.pack(level, anchor, 0, config) == null,
-                "Recovery must not silently relax the conservative sailing gate");
+        var sailingCargo = ShipModularBlockHull.pack(level, anchor, 0, config);
+        test.assertTrue(sailingCargo != null && sailingCargo.size() == 2,
+                "Moving assembly must retain both missing hull cells");
+        var moving = ShipMovingContraption.prepare(level, anchor, 0, config);
+        test.assertTrue(moving != null && moving.detach(level, anchor),
+                "Two missing planks prevented moving assembly or detach");
+        test.assertTrue(ShipModularBlockHull.place(level, anchor, 0, config, sailingCargo),
+                "Damaged hull could not be restored after detach");
         var recovered = ShipModularBlockHull.packForKey(level, anchor, 0, config);
         test.assertTrue(recovered != null && recovered.size() == 2
                         && ShipModularBlockHull.validPackedCargo(config, recovered),
