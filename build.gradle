@@ -984,6 +984,11 @@ if (project.hasProperty('badlandsCheck')) {
     sourceSets.badlandsCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     sourceSets.badlandsCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     tasks.named('compileBadlandsCheckJava') { dependsOn 'classes' }
+    tasks.register('verifyBadlandsBowOrientation', JavaExec) {
+        dependsOn 'badlandsCheckClasses'
+        classpath = sourceSets.badlandsCheck.runtimeClasspath
+        mainClass = 'org.slavicmyths.badlands.BadlandsBowOrientationOffline'
+    }
     neoForge.mods.slavicmyths.sourceSet(sourceSets.badlandsCheck)
     neoForge.runs { badlandsTests {
         type = 'gameTestServer'

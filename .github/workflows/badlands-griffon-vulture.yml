@@ -27,4 +27,6 @@ jobs:
       - run: ./gradlew clean build --no-daemon
 
       - run: python tools/verify_badlands_blocks.py
+      - run: python tools/verify_badlands_reward_assets.py
+      - run: ./gradlew verifyBadlandsBowOrientation -PbadlandsCheck --no-daemon
       - run: ./gradlew runBadlandsTests -PbadlandsCheck --no-daemon
