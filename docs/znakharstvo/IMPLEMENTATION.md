@@ -9,3 +9,7 @@ Known pending: data-driven recipe type and JEI, true cauldron/press/drying integ
 Three craftable tier-I bags: poison, paralysis, weakness. Apply to a weapon in the other hand; one coating, 10 landed melee hits or 180 seconds, persistent per-stack custom data, PvP rules inherited from Abilities.canHit. Coating tooltip and independent fixed RGBA textures. Cleansing no longer indiscriminately removes boss-specific effects. Remaining coating types and levels II–III, build and game tests pending.
 
 Relic slice: six consumable relics and four reusable elite/boss drops; inventory activation, per-player and per-stack persisted cooldowns, death rescue, area attack and control, cleansing, healing and hunger recovery. Pending in-game verification and boss-specific custom encounter death paths. All new relic sprites are single-layer static RGBA.
+
+## Rechargeable staffs
+
+Three craftable staffs (healing, cleansing, vitality), three types of charge, 10 persistent charges each, refill using opposite hand. Self and explicitly allied players within five blocks, no charge spent without a useful target, five-second use cooldown. Six independent fixed-color PNGs. Higher capacity tiers and gameplay tests pending.

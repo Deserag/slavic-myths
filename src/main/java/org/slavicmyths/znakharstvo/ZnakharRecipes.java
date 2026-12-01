@@ -18,6 +18,12 @@ public final class ZnakharRecipes {
         recipe("coating_poison", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:spider_eye", "");
         recipe("coating_paralysis", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:slime_ball,minecraft:poisonous_potato", "");
         recipe("coating_weakness", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:red_mushroom,slavicmyths:ground_wormwood", "");
+        recipe("staff_heal", 1, "minecraft:stick*3,slavicmyths:amber,slavicmyths:znakhar_healing_extract", "");
+        recipe("charge_heal", 2, "slavicmyths:znakhar_healing_extract,minecraft:honey_bottle", "");
+        recipe("staff_cleanse", 1, "minecraft:stick*3,minecraft:amethyst_shard,slavicmyths:znakhar_cleansing_base", "");
+        recipe("charge_cleanse", 2, "slavicmyths:znakhar_cleansing_base,minecraft:amethyst_shard", "");
+        recipe("staff_vital", 1, "minecraft:stick*3,slavicmyths:fern_flower,slavicmyths:honey_infusion", "");
+        recipe("charge_vital", 2, "slavicmyths:znakhar_vitality_1_1,minecraft:glowstone_dust", "");
         recipe("herbal_powder", 2, "slavicmyths:chamomile,slavicmyths:yarrow", "");
         recipe("bone_powder", 2, "minecraft:bone", "");
         recipe("healing_extract", 1, "slavicmyths:chamomile,slavicmyths:yarrow,slavicmyths:wild_aloe,minecraft:glass_bottle", "");

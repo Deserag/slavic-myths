@@ -31,6 +31,12 @@ public final class ZnakharContent {
         ITEMS.put("coating_poison", ModItems.ITEMS.register("znakhar_coating_poison", () -> new ZnakharCoating(ZnakharCoating.Kind.POISON)));
         ITEMS.put("coating_paralysis", ModItems.ITEMS.register("znakhar_coating_paralysis", () -> new ZnakharCoating(ZnakharCoating.Kind.PARALYSIS)));
         ITEMS.put("coating_weakness", ModItems.ITEMS.register("znakhar_coating_weakness", () -> new ZnakharCoating(ZnakharCoating.Kind.WEAKNESS)));
+        ITEMS.put("staff_heal", ModItems.ITEMS.register("znakhar_staff_heal", () -> new ZnakharStaff(ZnakharStaff.Kind.HEAL)));
+        add("charge_heal", "Заряд: исцеления", null, 0, 0, false);
+        ITEMS.put("staff_cleanse", ModItems.ITEMS.register("znakhar_staff_cleanse", () -> new ZnakharStaff(ZnakharStaff.Kind.CLEANSE)));
+        add("charge_cleanse", "Заряд: очищения", null, 0, 0, false);
+        ITEMS.put("staff_vital", ModItems.ITEMS.register("znakhar_staff_vital", () -> new ZnakharStaff(ZnakharStaff.Kind.VITAL)));
+        add("charge_vital", "Заряд: жизненной силы", null, 0, 0, false);
         add("herbal_powder", "Травяной порошок", null, 0, 0, false);
         add("bone_powder", "Костный порошок", null, 0, 0, false);
         add("healing_extract", "Лечебный экстракт", null, 0, 0, false);
