@@ -23,24 +23,33 @@ import org.slavicmyths.rpg.RuneRework;
 @EventBusSubscriber(modid="slavicmyths")
 public final class ZnakharCoating extends Item {
     private static final String KEY = "SlavicZnakharCoating";
-    private static final int HITS = 10;
-    private static final long TICKS = 3600;
+    private static final int[] HITS = {10,25,50};
+    private static final long[] TICKS = {3600,7200,14400};
+    private static final String NECROTIC_UNTIL="SlavicZnakharNecroticUntil";
     enum Kind {
         POISON("poison", "Мешочек обычного яда"),
         PARALYSIS("paralysis", "Мешочек парализующего яда"),
-        WEAKNESS("weakness", "Мешочек ослабляющего яда");
+        WEAKNESS("weakness", "Мешочек ослабляющего яда"),
+        NECROTIC("necrotic", "Некротический яд"),
+        SLEEP("sleep", "Сонный яд"),
+        MOR("mor", "Моровой яд"),
+        BLEED("bleed", "Кровоточащий состав"),
+        EXHAUSTION("exhaustion", "Истощающий яд"),
+        FROST("frost", "Морозный состав");
         final String id, name;
         Kind(String id, String name) { this.id=id; this.name=name; }
         static Kind byId(String id) { for (Kind k:values()) if (k.id.equals(id)) return k; return null; }
     }
     private final Kind kind;
-    ZnakharCoating(Kind kind) { super(new Properties().stacksTo(16)); this.kind=kind; }
+    private final int tier;
+    ZnakharCoating(Kind kind) {this(kind,1);}
+    ZnakharCoating(Kind kind,int tier) { super(new Properties().stacksTo(16)); this.kind=kind; this.tier=Math.clamp(tier,1,3); }
     @Override public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.slavicmyths.znakhar_coating_"+kind.id,kind.name);
+        return Component.translatableWithFallback("item.slavicmyths.znakhar_coating_"+kind.id+(tier==1?"":"_"+tier),kind.name+(tier==1?"":" "+(tier==2?"II":"III")));
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,List<Component> lines,TooltipFlag flags) {
         lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.use","Возьмите оружие в другую руку и нажмите ПКМ."));
-        lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.limits","10 попаданий или 3 мин."));
+        lines.add(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.limits.dynamic","%s попаданий или %s мин.",HITS[tier-1],TICKS[tier-1]/1200));
     }
     private static CompoundTag data(ItemStack stack) { return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag(); }
     private static void write(ItemStack stack,CompoundTag coating) {
@@ -54,7 +63,7 @@ public final class ZnakharCoating extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
         ItemStack bag=player.getItemInHand(hand);
         ItemStack weapon=player.getItemInHand(hand==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);
-        if (!weapon(weapon) || weapon.getCount()!=1 || player.isSpectator()) return InteractionResultHolder.fail(bag);
+        if (!weapon(weapon) || weapon.getCount()!=1 || player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(bag);
         if (!level.isClientSide && player instanceof ServerPlayer p) {
             CompoundTag old=data(weapon).getCompound(KEY);
             long now=p.serverLevel().getGameTime();
@@ -63,7 +72,7 @@ public final class ZnakharCoating extends Item {
                 return InteractionResultHolder.fail(bag);
             }
             CompoundTag coating=new CompoundTag();
-            coating.putString("Kind",kind.id); coating.putInt("Hits",HITS); coating.putLong("Until",now+TICKS);
+            coating.putString("Kind",kind.id); coating.putInt("Hits",HITS[tier-1]); coating.putLong("Until",now+TICKS[tier-1]);
             write(weapon,coating);
             if (!p.getAbilities().instabuild) bag.shrink(1);
             p.getCooldowns().addCooldown(this,20);
@@ -86,14 +95,35 @@ public final class ZnakharCoating extends Item {
         if (kind==null || remaining<=0 || coating.getLong("Until")<=player.serverLevel().getGameTime()) {
             write(weapon,null); return;
         }
-        MobEffectInstance effect=switch(kind) {
-            case POISON -> new MobEffectInstance(MobEffects.POISON,100,0);
-            case PARALYSIS -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1);
-            case WEAKNESS -> new MobEffectInstance(MobEffects.WEAKNESS,120,0);
-        };
-        target.addEffect(effect,player);
+        boolean control=org.slavicmyths.combat.CombatTargeting.canControl(player,target);
+        switch(kind) {
+            case POISON -> target.addEffect(new MobEffectInstance(MobEffects.POISON,100,0),player);
+            case PARALYSIS -> {if(control)target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),player);}
+            case WEAKNESS -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0),player);
+            case NECROTIC -> {
+                target.getPersistentData().putLong(NECROTIC_UNTIL,player.serverLevel().getGameTime()+160);
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER,80,0),player);
+            }
+            case SLEEP -> {if(control){target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,3),player);target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,1),player);}}
+            case MOR -> {
+                target.addEffect(new MobEffectInstance(MobEffects.POISON,120,0),player);
+                for(var nearby:player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,target.getBoundingBox().inflate(3),
+                    t->t!=target&&t.distanceToSqr(target)<=9&&org.slavicmyths.combat.CombatTargeting.isHostileCombatTarget(player,t)&&org.slavicmyths.combat.CombatTargeting.canAttack(player,t,org.slavicmyths.combat.CombatTargeting.Context.AREA)))
+                    nearby.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),player);
+            }
+            case BLEED -> org.slavicmyths.combat.CutEffect.apply(player,target);
+            case EXHAUSTION -> {
+                if(target instanceof Player victim)victim.causeFoodExhaustion(4F);
+                else target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80,0),player);
+            }
+            case FROST -> {if(control){target.setTicksFrozen(Math.max(target.getTicksFrozen(),140));target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,1),player);}}
+        }
         if (--remaining<=0) write(weapon,null);
         else { coating.putInt("Hits",remaining);write(weapon,coating); }
+    }
+    @SubscribeEvent public static void healing(net.neoforged.neoforge.event.entity.living.LivingHealEvent event) {
+        var entity=event.getEntity();
+        if(!entity.level().isClientSide&&entity.getPersistentData().getLong(NECROTIC_UNTIL)>entity.level().getGameTime())event.setAmount(event.getAmount()*.5F);
     }
     @EventBusSubscriber(modid="slavicmyths",value=net.neoforged.api.distmarker.Dist.CLIENT)
     public static final class Tooltip {

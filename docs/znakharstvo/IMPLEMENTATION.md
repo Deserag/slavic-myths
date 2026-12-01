@@ -15,3 +15,7 @@ Relic slice: six consumable relics and four reusable elite/boss drops; inventory
 Three craftable staffs (healing, cleansing, vitality), three types of charge, 10 persistent charges each, refill using opposite hand. Self and explicitly allied players within five blocks, no charge spent without a useful target, five-second use cooldown. Six independent fixed-color PNGs. Higher capacity tiers and gameplay tests pending.
 
 Catalyst and interface slice: retained the concurrently implemented support staves (heal, cleanse, vital; ten charges; self and allied players), removed overlapping registrations and assets. Category navigation in the recipe book. Catalysts support KEEP, CONSUME, DAMAGE with server-side validation; compact 234px UI. Pending staff upgrades, area staff variants, additional effects, cauldron and other station integration, ritual dolls, jewelry, JEI, full localization and game/build verification.
+
+## Coating expansion
+
+Nine coating types, tiers I–III (10/25/50 landed hits, 3/6/12 minutes). Tier III retains Leshy-heart catalyst. Added necrotic healing reduction, sleep debuffs, nearby-hostile Mor poison, native CutEffect, hunger exhaustion, frost control. Area and control respect existing combat policy. Fixed RGBA sprites per coating type; tiers identified by names and tooltips, with shared base sprite for now. Gameplay tests pending.
