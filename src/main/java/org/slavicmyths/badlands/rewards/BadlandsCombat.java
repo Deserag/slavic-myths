@@ -101,7 +101,7 @@ public final class BadlandsCombat {
         int amount=n.getLong("BadlandsStoneLast")+60<time?0:n.getInt("BadlandsStone");
         amount=Math.min(100,amount+gain);n.putLong("BadlandsStoneLast",time);n.putInt("BadlandsStone",amount);
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,amount>=75?3:amount>=50?2:0));
-        if(amount==100){t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,6));t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,50,4));n.putLong("BadlandsStoneImmune",time+140);n.putInt("BadlandsStone",0);}
+        if(amount==100){n.putLong("BadlandsStoneFrozenUntil",time+50);t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,6));t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,50,4));n.putLong("BadlandsStoneImmune",time+140);n.putInt("BadlandsStone",0);}
     }
     public static void armorWear(ServerPlayer p,LivingEntity t){
         if(!legal(p,t))return;var a=t.getAttribute(Attributes.ARMOR);if(a==null)return;
@@ -110,11 +110,43 @@ public final class BadlandsCombat {
         a.removeModifier(ARMOR);a.addTransientModifier(new AttributeModifier(ARMOR,-2.0*stacks,AttributeModifier.Operation.ADD_VALUE));
         n.putLong("BadlandsArmorEnd",now+160);n.putInt("BadlandsArmorStacks",stacks);
     }
+    @SubscribeEvent public static void suppressPetrifiedAttack(LivingIncomingDamageEvent e){
+        if(e.getSource().getEntity() instanceof LivingEntity t&&t.getPersistentData().getLong("BadlandsStoneFrozenUntil")>t.level().getGameTime())e.setCanceled(true);
+    }
     @SubscribeEvent public static void expireArmor(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e){
-        if(!(e.getEntity() instanceof LivingEntity t)||t.level().isClientSide||!t.getPersistentData().contains("BadlandsArmorEnd"))return;
+        if(!(e.getEntity() instanceof LivingEntity t)||t.level().isClientSide)return;
+        long time=t.level().getGameTime();
+        if(t.getPersistentData().getLong("BadlandsStoneFrozenUntil")>time){
+            if(t instanceof Mob m)m.getNavigation().stop();
+            t.setDeltaMovement(0,Math.min(0,t.getDeltaMovement().y),0);t.hurtMarked=true;
+        }
+        if(!t.getPersistentData().contains("BadlandsArmorEnd"))return;
         if(t.level().getGameTime()>=t.getPersistentData().getLong("BadlandsArmorEnd")){
             var a=t.getAttribute(Attributes.ARMOR);if(a!=null)a.removeModifier(ARMOR);t.getPersistentData().remove("BadlandsArmorEnd");t.getPersistentData().remove("BadlandsArmorStacks");
         }
+    }
+    /** A breakable, temporary clay shell. Never overwrite blocks, fluids or occupied cells. */
+    private static boolean burial(ServerPlayer p,LivingEntity t,ItemStack held){
+        if(!control(p,t)||t.getBbWidth()>1.2F||t.getBbHeight()>2.7F)return false;
+        var w=p.serverLevel();
+        var plan=org.slavicmyths.badlands.ClayGolemBurialPlan.at(t.getX(),t.getY(),t.getZ());
+        if(!plan.valid())return false;
+        var shell=plan.shell().stream().map(c->new BlockPos(c.x(),c.y(),c.z())).toList();
+        var block=org.slavicmyths.registry.ModBlocks.CLAY_GOLEM_TEMP.get();
+        for(var b:shell)if(!w.hasChunkAt(b)||b.getY()<=w.getMinBuildHeight()||b.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(b)||!w.getBlockState(b).isAir()||!w.getFluidState(b).isEmpty()||!w.mayInteract(p,b)||!p.mayUseItemAt(b,net.minecraft.core.Direction.UP,held)||!w.getEntities(null,new AABB(b),e->e instanceof LivingEntity&&e.isAlive()).isEmpty())return false;
+        var made=new ArrayList<BlockPos>();
+        for(var b:shell){
+            var snapshot=net.neoforged.neoforge.common.util.BlockSnapshot.create(w.dimension(),w,b);
+            if(!w.setBlock(b,block.defaultBlockState(),3))break;
+            if(net.neoforged.neoforge.event.EventHooks.onBlockPlace(p,snapshot,net.minecraft.core.Direction.UP)){
+                w.removeBlock(b,false);break;
+            }
+            if(!(w.getBlockEntity(b) instanceof org.slavicmyths.badlands.ClayTemporaryTile tile)){w.removeBlock(b,false);break;}
+            tile.bind(p.getUUID(),w.getGameTime()+100);w.scheduleTick(b,block,100);made.add(b);
+        }
+        if(made.size()==shell.size())return true;
+        for(var b:made)if(w.getBlockEntity(b) instanceof org.slavicmyths.badlands.ClayTemporaryTile tile&&tile.belongsTo(p.getUUID()))w.removeBlock(b,false);
+        return false;
     }
     private static boolean summon(ServerPlayer p,boolean clay){
         boolean ok=false;
@@ -143,7 +175,7 @@ public final class BadlandsCombat {
             case SPEAR -> ok=shot(p,s,25,-1,0,2.4F,true);
             case HORN -> {if(i==0){for(var q:area(p,p.position().add(dir.scale(3)).add(0,1,0),6)){hit(p,q,32);push(p,q,p.position(),1.1,.25);}for(int n=1;n<=6;n++)ring(p,p.position().add(dir.scale(n)),n*.4,ParticleTypes.CLOUD);}else for(int n=1;n<=6;n++)pulse(p,p.position().add(dir.scale(n*1.6)),n*8,11,4);}
             case TONGS -> {if(i==0){if(t==null||t.distanceToSqr(p)>36)return;hit(p,t,40);effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,60,4);push(p,t,p.position(),-.7,.04);armorWear(p,t);fx(p,aim,mineral(1),25,.4);}else for(int n=1;n<=7;n++)pulse(p,p.position().add(dir.scale(n*1.35)),n*5,25,1);}
-            case HEART -> {if(i==0)pulse(p,aim,12,38,2);else if(i==1){if(t==null)return;hit(p,t,28);effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,100,5);effect(p,t,MobEffects.WEAKNESS,100,1);fx(p,aim,mineral(2),35,.5);}else if(i==2)ok=summon(p,true);else{p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,240,1));p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,240,1));p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,240,2));fx(p,p.position().add(0,1,0),mineral(2),40,.5);}}
+            case HEART -> {if(i==0)pulse(p,aim,12,38,2);else if(i==1){if(t==null||!legal(p,t))return;boolean trapped=burial(p,t,s);hit(p,t,28);effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,trapped?100:40,5);effect(p,t,MobEffects.WEAKNESS,100,1);fx(p,aim,mineral(2),35,.5);}else if(i==2)ok=summon(p,true);else{p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,240,1));p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,240,1));p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,240,2));fx(p,p.position().add(0,1,0),mineral(2),40,.5);}}
             case FURNACE -> {
                 int h=heat(s);if((h>=100||s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(HOT))&&i!=3)return;float factor=h>=80?1.3F:h>=40?1.15F:1;
                 if(i==0)ok=shot(p,new ItemStack(Items.FIRE_CHARGE),24*factor,-1,0,1.6F,false);

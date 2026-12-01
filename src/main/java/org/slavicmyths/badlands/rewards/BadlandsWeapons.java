@@ -98,6 +98,10 @@ public final class BadlandsWeapons {
     }
     public static final class Crossbow extends CrossbowItem {
         final Kind kind;Crossbow(Kind k){super(props(k));kind=k;}
+        @Override protected void shootProjectile(LivingEntity owner,net.minecraft.world.entity.projectile.Projectile shot,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
+            super.shootProjectile(owner,shot,index,velocity,inaccuracy,angle,target);
+            if(!owner.level().isClientSide&&shot instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+3);
+        }
         @Override public boolean isValidRepairItem(ItemStack s,ItemStack repair){return repair.is(kind.repair());}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> l,TooltipFlag f){tips(kind,s,l);}
     }
