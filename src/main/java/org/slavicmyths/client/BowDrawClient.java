@@ -32,10 +32,7 @@ public final class BowDrawClient {
                     // or depth scaling to the animated meshes; it turns the arrow sideways.
                     var kind=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
                     float power=visualPower(ticks,kind==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?50:20);
-                    int sign=arm==HumanoidArm.LEFT?-1:1;
-                    pose.translate(sign*(.38F-.18F*power),-.34F+.08F*power-equip*.6F,-1.02F+.05F*power);
-                    pose.mulPose(Axis.ZP.rotationDegrees(sign*(5F-3F*power)));
-                    if(power>.1F)pose.translate(0,Mth.sin((ticks-.1F)*1.3F)*(power-.1F)*.004F,0);
+                    drawObjPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                     return true;
                 }
                 int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
@@ -44,6 +41,14 @@ public final class BowDrawClient {
                 return true;
             }
         },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get(),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW));
+    }
+
+    /** Shared OBJ draw transform: keep camera -Z invariant as the mesh changes. */
+    public static void drawObjPose(PoseStack pose,boolean left,float equip,float ticks,float power) {
+        int sign=left?-1:1;
+        pose.translate(sign*(.38F-.18F*power),-.34F+.08F*power-equip*.6F,-1.02F+.05F*power);
+        pose.mulPose(Axis.ZP.rotationDegrees(sign*(5F-3F*power)));
+        if(power>.1F)pose.translate(0,Mth.sin((ticks-.1F)*1.3F)*(power-.1F)*.004F,0);
     }
 
     public static float visualPower(float ticks,int duration) {

@@ -81,6 +81,14 @@ for jar in jars:
             for item, count in weapons.items():
                 for i in range(count):
                     assert f"tooltip.slavicmyths.badlands.{item}.{i}" in translations, (locale, item, i)
+        # Reused instrument events must resolve to real packaged Ogg streams.
+        sounds = read("assets/slavicmyths/sounds.json")
+        for event in ("nightingale_horn", "mor_horn_call"):
+            assert sounds[event]["sounds"], event
+            for entry in sounds[event]["sounds"]:
+                name = entry if isinstance(entry, str) else entry["name"]
+                path = local(name, "sounds/", ".ogg")
+                assert path and z.read(path).startswith(b"OggS"), (event, name)
         fingerprints = set()
         for item, count in weapons.items():
             for i in range(count):
