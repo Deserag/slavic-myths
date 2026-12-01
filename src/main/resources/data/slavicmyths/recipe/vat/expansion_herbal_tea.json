@@ -19,15 +19,18 @@
         "item": "minecraft:water_bucket"
       },
       "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:wooden_mug"
+      },
+      "count": 8
     }
   ],
   "time": 400,
   "result": {
     "id": "slavicmyths:herbal_tea_mug",
-    "count": 1
-  },
-  "catalyst": {
-    "item": "slavicmyths:wooden_mug"
+    "count": 8
   },
   "remainders": [
     {
