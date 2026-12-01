@@ -13,3 +13,5 @@ Relic slice: six consumable relics and four reusable elite/boss drops; inventory
 ## Rechargeable staffs
 
 Three craftable staffs (healing, cleansing, vitality), three types of charge, 10 persistent charges each, refill using opposite hand. Self and explicitly allied players within five blocks, no charge spent without a useful target, five-second use cooldown. Six independent fixed-color PNGs. Higher capacity tiers and gameplay tests pending.
+
+Staff and catalyst slice: healing, cleansing and vitality staves; ten saved charges each, separate charge recipes, recharging via sneak-use with charges in opposite hand, self and target use. Category navigation in the recipe book. Catalysts now support KEEP, CONSUME, DAMAGE and server-side validation; compact 234px UI. Pending staff upgrades, area staff, additional effects, cauldron and other station integration, ritual dolls, jewelry, JEI, full localization and game/build verification.

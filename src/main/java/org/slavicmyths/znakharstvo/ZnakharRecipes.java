@@ -6,7 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 
 public final class ZnakharRecipes {
-    public record Part(String id, int count) {
+    public enum CatalystMode { KEEP, CONSUME, DAMAGE }
+    public record Part(String id, int count, CatalystMode mode) {
         public boolean matches(ItemStack stack) { return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals(id); }
         public ItemStack stack() { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), count); }
     }
@@ -73,13 +74,32 @@ public final class ZnakharRecipes {
         recipe("relic_blood", 1, "slavicmyths:amber,slavicmyths:upyr_fang,slavicmyths:znakhar_blood_base", "");
         recipe("relic_guard", 1, "slavicmyths:amber,slavicmyths:znakhar_bone_powder,minecraft:slime_ball", "");
         recipe("relic_ghost", 1, "slavicmyths:amber,slavicmyths:nav_essence,slavicmyths:ghost_fungus", "");
+        recipe("herbal_powder", 2, "slavicmyths:st_johns_wort,slavicmyths:nettle", "minecraft:shears@DAMAGE");
+        recipe("ointment_base", 2, "slavicmyths:animal_fat,slavicmyths:wild_aloe", "minecraft:honey_bottle@CONSUME");
+        recipe("staff_heal", 1, "minecraft:stick*3,slavicmyths:amber,slavicmyths:living_root,slavicmyths:znakhar_healing_extract", "");
+        recipe("staff_cleanse", 1, "minecraft:stick*3,minecraft:amethyst_shard,slavicmyths:znakhar_cleansing_base", "");
+        recipe("staff_vitality", 1, "minecraft:stick*3,slavicmyths:fern_flower,slavicmyths:honey_infusion,slavicmyths:amber", "slavicmyths:leshy_heart");
+        recipe("charge_heal", 3, "slavicmyths:znakhar_healing_extract,minecraft:honey_bottle", "");
+        recipe("charge_cleanse", 3, "slavicmyths:znakhar_cleansing_base,minecraft:amethyst_shard", "");
+        recipe("charge_vitality", 3, "slavicmyths:znakhar_vitality_1_1,minecraft:glowstone_dust", "");
+    }
+    public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги");
+    public static int category(Recipe r){
+        String id=r.id();
+        if(id.startsWith("vitality_")||id.startsWith("decoction_"))return 1;
+        if(id.startsWith("bandage_"))return 2;
+        if(id.startsWith("coating_"))return 3;
+        if(id.startsWith("staff_")||id.startsWith("charge_"))return 4;
+        if(id.startsWith("relic_"))return 5;
+        return 0;
     }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
     private static List<Part> parts(String value) {
         if (value.isEmpty()) return List.of();
         return Arrays.stream(value.split(",")).map(s -> {
-            String[] split = s.split("\\*");
-            return new Part(split[0], split.length == 1 ? 1 : Integer.parseInt(split[1]));
+            String[] mode = s.split("@");
+            String[] split = mode[0].split("\\*");
+            return new Part(split[0], split.length == 1 ? 1 : Integer.parseInt(split[1]), mode.length == 1 ? CatalystMode.KEEP : CatalystMode.valueOf(mode[1]));
         }).toList();
     }
     private static void recipe(String id, int count, String input, String catalysts) {

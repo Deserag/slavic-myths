@@ -20,8 +20,8 @@ public final class ZnakharMenu extends AbstractContainerMenu {
         for (int i=0;i<9;i++) addSlot(new Slot(inputs,i,80+i%3*18,40+i/3*18));
         for (int i=0;i<4;i++) addSlot(new Slot(inputs,i+9,21+i%2*18,40+i/2*18));
         addSlot(new Slot(result,0,169,58) { @Override public boolean mayPlace(ItemStack s) { return false; } });
-        for (int row=0;row<3;row++) for (int col=0;col<9;col++) addSlot(new Slot(inv,9+row*9+col,43+col*18,167+row*18));
-        for (int col=0;col<9;col++) addSlot(new Slot(inv,col,43+col*18,225));
+        for (int row=0;row<3;row++) for (int col=0;col<9;col++) addSlot(new Slot(inv,9+row*9+col,43+col*18,151+row*18));
+        for (int col=0;col<9;col++) addSlot(new Slot(inv,col,43+col*18,209));
     }
     public ZnakharRecipes.Recipe recipe() { return ZnakharRecipes.all().get(Math.max(0,Math.min(selected,ZnakharRecipes.all().size()-1))); }
     @Override public boolean stillValid(Player player) { return player.isAlive() && player.distanceToSqr(pos.getCenter()) <= 64 && player.level().getBlockState(pos).is(ZnakharContent.TABLE.get()); }
@@ -40,24 +40,59 @@ public final class ZnakharMenu extends AbstractContainerMenu {
     }
     public boolean ready() {
         var r=recipe(); ItemStack made=r.result(), current=result.getItem(0);
-        return matches(r.input(),0,9,true)&&matches(r.catalysts(),9,13,false)&&
+        return matches(r.input(),0,9,true)&&matches(r.catalysts(),9,13,false)&&r.catalysts().stream().allMatch(this::usableCatalyst)&&
             (current.isEmpty()||(ItemStack.isSameItemSameComponents(current,made)&&current.getCount()+made.getCount()<=current.getMaxStackSize()));
+    }
+    private boolean usableCatalyst(ZnakharRecipes.Part part) {
+        if(part.mode()!=ZnakharRecipes.CatalystMode.DAMAGE)return true;
+        for(int i=9;i<13;i++){
+            ItemStack s=inputs.getItem(i);
+            if(part.matches(s)&&s.isDamageableItem()&&s.getMaxDamage()-s.getDamageValue()>=part.count())return true;
+        }
+        return false;
+    }
+    private void spendCatalyst(Player player,ZnakharRecipes.Part part) {
+        if(part.mode()==ZnakharRecipes.CatalystMode.KEEP)return;
+        int remaining=part.count();
+        for(int i=9;i<13&&remaining>0;i++){
+            ItemStack s=inputs.getItem(i);
+            if(!part.matches(s))continue;
+            if(part.mode()==ZnakharRecipes.CatalystMode.DAMAGE){
+                if(!s.isDamageableItem()||s.getMaxDamage()-s.getDamageValue()<remaining)continue;
+                int damage=s.getDamageValue()+remaining;
+                if(damage>=s.getMaxDamage())inputs.setItem(i,ItemStack.EMPTY);else s.setDamageValue(damage);
+                inputs.setChanged();return;
+            }
+            int take=Math.min(remaining,s.getCount());
+            for(int j=0;j<take;j++)giveRemainder(player,s);
+            inputs.removeItem(i,take);remaining-=take;
+        }
+    }
+    private static void giveRemainder(Player player,ItemStack s){
+        ItemStack rem=s.getCraftingRemainingItem();
+        if(!rem.isEmpty()&&!player.getInventory().add(rem))player.drop(rem,false);
     }
     @Override public boolean clickMenuButton(Player player,int action) {
         if (player.level().isClientSide || !stillValid(player)) return false;
         int n=ZnakharRecipes.all().size();
-        if (action==1) selected=(selected+n-1)%n;
-        else if (action==2) selected=(selected+1)%n;
-        else if (action==0) {
+        if (action==1||action==2) {
+            int category=ZnakharRecipes.category(recipe()), step=action==1?-1:1;
+            for(int i=1;i<=n;i++){int candidate=Math.floorMod(selected+i*step,n);if(ZnakharRecipes.category(ZnakharRecipes.all().get(candidate))==category){selected=candidate;break;}}
+        } else if(action==3){
+            int category=(ZnakharRecipes.category(recipe())+1)%ZnakharRecipes.CATEGORIES.size();
+            for(int i=0;i<n;i++)if(ZnakharRecipes.category(ZnakharRecipes.all().get(i))==category){selected=i;break;}
+        } else if (action==0) {
             if (!ready()) return false;
             var r=recipe();
             for (var part:r.input()) {
                 int remaining=part.count();
                 for (int i=0;i<9 && remaining>0;i++) if (part.matches(inputs.getItem(i))) {
                     int take=Math.min(remaining,inputs.getItem(i).getCount());
+                    for(int j=0;j<take;j++)giveRemainder(player,inputs.getItem(i));
                     inputs.removeItem(i,take);remaining-=take;
                 }
             }
+            for(var catalyst:r.catalysts())spendCatalyst(player,catalyst);
             ItemStack made=r.result(), current=result.getItem(0);
             if (current.isEmpty()) result.setItem(0,made); else { current.grow(made.getCount());result.setChanged(); }
         } else return false;
