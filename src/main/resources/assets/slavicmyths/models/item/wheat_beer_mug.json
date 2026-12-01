@@ -1,3 +1,15 @@
 {
-  "parent": "slavicmyths:item/light_beer_mug"
+  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_wheat_beer",
+    "label": "slavicmyths:item/brew_expansion_wheat_beer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "slavicmyths:item/wheat_beer_bottled"
+    }
+  ]
 }
