@@ -31,12 +31,12 @@
 | Группа | Кандидаты | Статус |
 |---|---|---|
 | Обычные травы | крапива, полынь | уже зарегистрированы |
-| Редкие цветы | ромашка, прострел, купальница, цветок папоротника | уже зарегистрированы; проверить добычу |
+| Редкие цветы | ромашка, тысячелистник, прострел, вереск, купальница, пижма, цветок папоротника | уже зарегистрированы; проверить добычу |
 | Ягоды | малина, черника; клюква, брусника | первые две зарегистрированы; оставшиеся проверить |
 | Сырьё чудовищ | ядовитая железа; железа Скоропеи | первая зарегистрирована, вторую проверить |
 | Минеральное/магическое сырьё | громовой порошок; пыль Мора, живой корень | первое зарегистрировано, остальные проверить |
 | Ванильные ресурсы | мёд, вода, уголь, грибы, паучий глаз, слизь, редстоун, светокаменная пыль | кандидаты для игровых рецептов |
-| Новые растения | подорожник, тысячелистник, мята, зверобой, шалфей, валериана, белена, болиголов | предложения, не утверждены; сначала проверить отсутствие аналогов |
+| Новые растения | подорожник, мята, зверобой, шалфей, валериана, белена, болиголов | предложения, не утверждены; сначала проверить отсутствие аналогов |
 | Новые фантастические материалы | лунная роса, ледяной мох, пепел очищения | предложения, не утверждены |
 
 Все свойства и рецепты исключительно игровые, не сведения о реальном лечении или изготовлении ядов. Не переносить реальные рецептуры.
@@ -60,3 +60,25 @@
 Сколько новых растений и где растут; перенос/выращивание редких растений; сколько уровней мастерства и нужны ли они; фиксированные рецепты либо ограниченные варианты; использование травником и другими классами; применение мазей к себе/союзникам, ядов к оружию; число станций, интерфейсы, получение схем, длительность и стоимость.
 
 На данном этапе изменена только документация. Код, registry ID, ресурсы, достижения, боссы и корабли не изменены. Build/GameTests/игровые тесты NOT_RUN (нет изменений реализации).
+
+## 8. Инвентаризация существующего сырья (01.12.2026)
+
+Владелец разрешил использовать ингредиенты ванильного Minecraft и Slavic Myths. Приоритет — переиспользование, а не новые растения. Все ID ниже из namespace slavicmyths, кроме явно ванильной группы. Это каталог кандидатов, не утверждённые рецепты.
+
+| Источник кода/данных | Существующие ингредиенты |
+|---|---|
+| registry/ModItems.java | nettle, wormwood, ground_wormwood, flax, flax_stalk, birch_bark, fern_flower, water_grass, garlic, horseradish, black_radish, onion, mustard_seeds, ground_mustard, grated_horseradish, black_pepper, ground_black_pepper, crimson_pepper, ground_hot_pepper, sernica, coal_plum, venom_gland, desert_chitin, upyr_fang, klyk_volkolaka, nav_essence, solar_crystal, wolverine_frost_fang, gold_lizard_scale, pearl_fragment, ovinnaya_zola |
+| buyan/BuyanFlora.java | chamomile, yarrow, pasque_flower, heather, globeflower, tansy; повторно не регистрировать; доступность Буяна проверить |
+| garden/Gardens.java | raspberry, blueberry, blackcurrant, lingonberry, cranberry; существующие кусты и саженцы |
+| brewing/Brewing.java | hops, malted_barley, fruit_pomace, berry_mash, honey_infusion, forest_herbal_infusion, thunder_crystal_powder |
+| navya/NavyaBlocks.java | navya_roots, navya_hanging_roots, ghost_fungus |
+| losthalls/HallsContent.java | spore_pouch, echo_vial, lightvein_shard |
+| netherores/NetherOres.java | sulfur, raw_livingstone, raw_alatyrite, raw_runnik, raw_infernal_shard |
+| savanna/SteppeWeapons.java + SteppeBossRewards.java | skarapeya_gland, skarapeya_scale, skarapeya_fang, div_eye, div_feather; трофеи, не расходовать в массовых базовых рецептах |
+| marine/MarineRewards.java | pharaohka_tide_pearl, deep_sea_serpent_scale, ocean_zmey_storm_heart, stratim_bird_feather, tsar_pike_fang; редкие трофеи |
+| sanctuary/SanctuaryContent.java | purifying_ash, pure_spring_drop, purified_water_bottle, spring_tear, sacred_ember; уже обладают собственной ролью, не заменять её |
+| существующие loot_table/recipe | heat_berries (добыча с куста), cleansing_powder (существующие рецепты), mor_crystal (добыча блока), salt_crust (строительный блок, не считать пищевой солью автоматически) |
+
+Ванильные кандидаты: dandelion, poppy, blue_orchid, allium, azure_bluet, oxeye_daisy, cornflower, lily_of_the_valley, wither_rose, fern, vine, lily_pad, glow_lichen, moss_block, kelp, seagrass, brown_mushroom, red_mushroom, nether_wart, crimson_fungus, warped_fungus, sweet_berries, glow_berries, apple, carrot, beetroot, pumpkin_seeds, wheat, honey_bottle, honeycomb, milk_bucket, sugar, water potion (minecraft:potion с компонентом воды), glass_bottle, bone_meal, charcoal, clay_ball, amethyst_shard, glowstone_dust, redstone, quartz, spider_eye, fermented_spider_eye, pufferfish, slime_ball, rabbit_foot, phantom_membrane, magma_cream, blaze_powder, ghast_tear, turtle_scute, breeze_rod, dragon_breath, echo_shard. Точные роли только после согласования продукции, с учётом ванильного зельеварения.
+
+Отдельно перепроверить регистрацию и добычу animal_fat, dried_mushrooms, mor_dust, living_root, navya_ash и прочих модельных ресурсов; наличие модели не равно доступному предмету. Все указанные кандидаты должны пройти проверку survival-источников, действующего баланса, локализации и существующих рецептов до реализации. Не изменять трофеи/эффекты или генерацию без согласования. Никаких новых registry ID на этапе инвентаризации.
