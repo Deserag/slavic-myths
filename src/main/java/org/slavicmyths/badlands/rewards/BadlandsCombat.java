@@ -104,7 +104,19 @@ public final class BadlandsCombat {
         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,amount>=75?3:amount>=50?2:0));
         if(amount==100){t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,6));t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,50,4));n.putLong("BadlandsStoneImmune",time+140);n.putInt("BadlandsStone",0);}
     }
-    public static void armorWear(ServerPlayer p,LivingEntity t){if(legal(p,t))t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0));}
+    public static void armorWear(ServerPlayer p,LivingEntity t){
+        if(!legal(p,t))return;var a=t.getAttribute(Attributes.ARMOR);if(a==null)return;
+        var n=t.getPersistentData();long now=t.level().getGameTime();
+        int stacks=n.getLong("BadlandsArmorEnd")>now?Math.min(3,n.getInt("BadlandsArmorStacks")+1):1;
+        a.removeModifier(ARMOR);a.addTransientModifier(new AttributeModifier(ARMOR,-2.0*stacks,AttributeModifier.Operation.ADD_VALUE));
+        n.putLong("BadlandsArmorEnd",now+160);n.putInt("BadlandsArmorStacks",stacks);
+    }
+    @SubscribeEvent public static void expireArmor(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e){
+        if(!(e.getEntity() instanceof LivingEntity t)||t.level().isClientSide||!t.getPersistentData().contains("BadlandsArmorEnd"))return;
+        if(t.level().getGameTime()>=t.getPersistentData().getLong("BadlandsArmorEnd")){
+            var a=t.getAttribute(Attributes.ARMOR);if(a!=null)a.removeModifier(ARMOR);t.getPersistentData().remove("BadlandsArmorEnd");t.getPersistentData().remove("BadlandsArmorStacks");
+        }
+    }
     private static boolean summon(ServerPlayer p,boolean clay){
         boolean ok=false;
         // Two at most per owner and type, with the old constructs removed before replacement.

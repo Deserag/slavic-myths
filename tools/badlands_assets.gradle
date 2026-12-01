@@ -61,8 +61,8 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
                 boolean copper=r>g*1.25&&g>b*1.3&&r>150&&g<180
                 int newRgb
                 if(wood||string)newRgb=argb
-                else if(copper)newRgb=Color.HSBtoRGB(.075f,Math.min(.62f,hsb[1]),hsb[2])
-                else newRgb=Color.HSBtoRGB(.42f,Math.max(.32f,Math.min(.72f,hsb[1]+.14f)),Math.max(.13f,hsb[2]*.94f))
+                else if(copper)newRgb=Color.HSBtoRGB(0.075f,Math.min(0.62f,hsb[1]),hsb[2])
+                else newRgb=Color.HSBtoRGB(0.42f,Math.max(0.32f,Math.min(0.72f,(float)(hsb[1]+0.14f))),Math.max(0.13f,(float)(hsb[2]*0.94f)))
                 image.setRGB(x,y,(alpha<<24)|(newRgb&0xffffff))
             }
             String dest='item/badlands/recolor/'+src.substring('item/'.length()).replace('/','_')
@@ -119,7 +119,7 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
             def arc={int x,int y,int w,int h,int start,int angle,Color col,int width=2->g.color=col;g.stroke=new BasicStroke(width);g.drawArc(x,y,w,h,start,angle)}
             def arrow={int x,int y,int ex,int ey,Color col->
                 line(x,y,ex,ey,col,2);double ang=Math.atan2(ey-y,ex-x)
-                poly([ex,(int)Math.round(ex-6*Math.cos(ang-.55)),(int)Math.round(ex-6*Math.cos(ang+.55))],[ey,(int)Math.round(ey-6*Math.sin(ang-.55)),(int)Math.round(ey-6*Math.sin(ang+.55))],col)
+                poly([ex,(int)Math.round(ex-6*Math.cos(ang-0.55)),(int)Math.round(ex-6*Math.cos(ang+0.55))],[ey,(int)Math.round(ey-6*Math.sin(ang-0.55)),(int)Math.round(ey-6*Math.sin(ang+0.55))],col)
             }
             def golem={int x,int y,int s,Color col->
                 rect(x+2*s,y,5*s,4*s,col);rect(x+s,y+5*s,7*s,6*s,col)

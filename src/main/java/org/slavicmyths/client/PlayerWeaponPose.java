@@ -76,7 +76,7 @@ public final class PlayerWeaponPose {
     part.yRot=0;part.zRot=0;
    }
   }
-  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())){
+  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GAUNTLETS){
    float partial=Mth.clamp(age-entity.tickCount,0,1);
    for(HumanoidArm arm:HumanoidArm.values()){
     InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
