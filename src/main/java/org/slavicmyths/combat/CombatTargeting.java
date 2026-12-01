@@ -88,6 +88,7 @@ public final class CombatTargeting {
     }
     /** Explicit dynamic gates precede static hostile tags. No target selectors are added here. */
     public static boolean sceneProtected(LivingEntity e){
+        if(e instanceof org.slavicmyths.badlands.kingdom.CopperMistress)return true;
         if(e instanceof org.slavicmyths.icequeen.IceQueen q)return !q.active();
         if(e instanceof LandSpiritEntity s&&(s.morState()==1||s.morConcealed()))return true;
         if(e instanceof org.slavicmyths.guardians.GuardianEntity g)return true;
@@ -106,6 +107,7 @@ public final class CombatTargeting {
         return e.getType().is(STORY)||e.getPersistentData().getBoolean("HeroRecalling")||e.getPersistentData().getBoolean("HeroSpent")||org.slavicmyths.kalin.KalinParty.recovering(e);
     }
     public static boolean bossMode(LivingEntity e){
+        if(e instanceof org.slavicmyths.badlands.kingdom.CopperMistress b)return b.fighting();
         if(e instanceof org.slavicmyths.icequeen.IceQueen q)return q.active();
         if(org.slavicmyths.mor.HigherMor.higher(e))return true;
         if(e instanceof org.slavicmyths.morozko.IceDouble)return false;
@@ -121,6 +123,8 @@ public final class CombatTargeting {
         return e instanceof Mob m&&m.getTarget()!=null;
     }
     public static Intent intent(LivingEntity e){
+        if(e instanceof org.slavicmyths.badlands.kingdom.CopperMistress b)return b.fighting()?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.badlands.kingdom.CopperTrialGolem)return Intent.HOSTILE;
         if(e instanceof org.slavicmyths.icequeen.IceQueen q)return q.active()?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof org.slavicmyths.icequeen.QueenMinion m)return m.playerBound()?Intent.DEFENDER:m.trialActive()?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof org.slavicmyths.netherboss.NetherRetainer retainer)return retainer.playerOwned()?Intent.DEFENDER:Intent.HOSTILE;

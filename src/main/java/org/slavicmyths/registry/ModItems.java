@@ -306,6 +306,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> PERSIAN_LEOPARD_SPAWN_EGG=egg("persian_leopard_spawn_egg",ModEntities.PERSIAN_LEOPARD,0xc99543,0x4e3728);
     public static final DeferredHolder<Item, Item> PHEASANT_SPAWN_EGG=egg("pheasant_spawn_egg",ModEntities.PHEASANT,0xa85d32,0x225a50);
     public static final DeferredHolder<Item,Item> ASPID_SPAWN_EGG=egg("aspid_spawn_egg",ModEntities.ASPID,0x98562d,0x63a986);
+    public static final DeferredHolder<Item,Item> COPPER_MISTRESS_SPAWN_EGG=egg("copper_mistress_spawn_egg",ModEntities.COPPER_MISTRESS,0x1d6246,0xc17b48);
     public static final DeferredHolder<Item,Item> BASILISK_SPAWN_EGG=egg("basilisk_spawn_egg",ModEntities.BASILISK,0x526b40,0xb94b32);
     public static final DeferredHolder<Item,Item> BASILISK_ANTIDOTE=ITEMS.register("basilisk_antidote",()->new org.slavicmyths.badlands.BasiliskAntidote(new Item.Properties().stacksTo(16)));
     public static final DeferredHolder<Item,Item> BASILISK_MIRROR_SHIELD=ITEMS.register("basilisk_mirror_shield",()->new ShieldItem(new Item.Properties().durability(672)));

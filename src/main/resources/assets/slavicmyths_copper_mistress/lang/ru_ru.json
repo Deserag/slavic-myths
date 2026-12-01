@@ -1,0 +1,8 @@
+{
+  "entity.slavicmyths.copper_mistress": "Хозяйка Медной горы",
+  "entity.slavicmyths.copper_trial_golem": "Призванный малахитовый голем",
+  "item.slavicmyths.copper_mistress_spawn_egg": "Яйцо призыва Хозяйки Медной горы",
+  "message.slavicmyths.copper_mistress.passed": "Сильны твои руки, путник, да крепок твой дух. Гора признала тебя. Испытание пройдено.",
+  "advancement.slavicmyths.copper_mistress.title": "Достойный богатств Медной горы",
+  "advancement.slavicmyths.copper_mistress.description": "Пройти испытание Хозяйки Медной горы, не убивая её."
+}

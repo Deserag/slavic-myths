@@ -24,6 +24,7 @@ public final class MalachitePopulation extends SavedData {
         var slots=new ArrayList<Slot>();
         for(Home h:HOMES){slots.add(new Slot(h.x()+4,h.y()+2,h.z()+5,0));slots.add(new Slot(h.x()+7,h.y()+2,h.z()+5,0));}
         for(int i=0;i<GUARD_POINTS.length;i++){int[] a=GUARD_POINTS[i];slots.add(new Slot(a[0],a[2],a[1],i<2?1:2));}
+        slots.add(new Slot(96,5,116,3));
         SLOTS=List.copyOf(slots);
     }
     private static final class Site {
@@ -51,11 +52,11 @@ public final class MalachitePopulation extends SavedData {
             long bit=1L<<i;if((site.spawned&bit)!=0)continue;
             Slot slot=SLOTS.get(i);BlockPos at=site.origin.offset(slot.x,slot.y,slot.z);
             ChunkPos chunk=new ChunkPos(at);
-            if(!site.manual&&!site.ready.contains(chunk.toLong())||!w.hasChunk(chunk.x,chunk.z)||p.distanceToSqr(at.getX()+.5,at.getY(),at.getZ()+.5)>72*72)continue;
+            if(!site.manual&&!site.ready.contains(chunk.toLong())&&slot.type!=3||!w.hasChunk(chunk.x,chunk.z)||p.distanceToSqr(at.getX()+.5,at.getY(),at.getZ()+.5)>72*72)continue;
             if(!spawnAir(w,at)||!spawnAir(w,at.above())||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
             UUID uuid=uuid(w,site,i);
             if(w.getEntity(uuid)!=null){site.spawned|=bit;setDirty();continue;}
-            Mob mob=switch(slot.type){case 0->EntityType.VILLAGER.create(w);case 1->EntityType.IRON_GOLEM.create(w);default->MalachiteGuard.TYPE.get().create(w);};
+            Mob mob=switch(slot.type){case 0->EntityType.VILLAGER.create(w);case 1->EntityType.IRON_GOLEM.create(w);case 3->org.slavicmyths.registry.ModEntities.COPPER_MISTRESS.get().create(w);default->MalachiteGuard.TYPE.get().create(w);};
             if(mob==null)continue;
             mob.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);
             mob.setUUID(uuid);mob.setPersistenceRequired();

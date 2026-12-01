@@ -1616,6 +1616,7 @@ skarapeya_fang	resources	steppe
 steppe_needle_projectile	hidden	technical
 basilisk_spawn_egg	mobs	badlands
 aspid_spawn_egg	mobs	badlands
+copper_mistress_spawn_egg	mobs	badlands
 basilisk_antidote	magic	badlands
 basilisk_mirror_shield	armor	badlands
 terracotta_bricks	decor	badlands_stone
