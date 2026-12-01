@@ -172,7 +172,7 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
             badlands_wind_horn:['wind','vortex'],badlands_gold_tongs:['grab','gold_spikes'],badlands_clay_heart:['fist','burial','clay_golems','armor'],badlands_great_bow:['stone_arrow','poison_arrow','pierce','curse'],
             badlands_aspid_furnace:['ember','breath','shrapnel','eruption'],badlands_malachite_gauntlets:['hammers','pick','water','fire'],badlands_copper_crown:['ore','spikes','magnet','golems']]
         groups.each{id,names->names.eachWithIndex{sym,i->
-            def pair=id.contains('horn')?['80b5b7','e6f4e3']:id.contains('tongs')?['b88b42','ffe9a0']:id.contains('heart')?['b96c45','ffc18a']:id.contains('great_bow')?['849874','d9e8a7']:id.contains('furnace')||sym=='fire'?['d96b34','ffd17c']:sym=='water'?['409fc0','c9eff6']:['4c9e74','d0edaf']
+            def pair=id.contains('horn') ? ['80b5b7','e6f4e3']:id.contains('tongs') ? ['b88b42','ffe9a0']:id.contains('heart') ? ['b96c45','ffc18a']:id.contains('great_bow') ? ['849874','d9e8a7']:id.contains('furnace')||sym=='fire' ? ['d96b34','ffd17c']:sym=='water' ? ['409fc0','c9eff6']:['4c9e74','d0edaf']
             drawIcon(id+'_'+i,sym,pair[0],pair[1])
         }}
     }
