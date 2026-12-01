@@ -12,7 +12,8 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import org.slavicmyths.znakharstvo.*;
 
 public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
-    private static final int BOOK_W=192,GAP=4,COLS=4,ROWS=7,PER_PAGE=COLS*ROWS;
+    private static final int ROWS=ZnakharLayout.ROWS,CELL=ZnakharLayout.CELL;
+    private ZnakharLayout layout;
     private static final int INK=0xff33271f,PAPER=0xffe4d1aa,EDGE=0xff594331;
     private static final String[] ICONS={"herbal_powder","vitality_1_1","bandage_heal","coating_poison","staff_heal","relic_guard","doll_blank","template_vitality"};
     private Button craft;
@@ -25,18 +26,17 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     private int snapshotSelected=-1;
     private String query="";
     public ZnakharScreen(ZnakharMenu menu,Inventory inv,Component title){
-        super(menu,inv,title);imageWidth=224;imageHeight=230;inventoryLabelX=32;inventoryLabelY=137;
+        super(menu,inv,title);imageWidth=ZnakharLayout.TABLE_W;imageHeight=ZnakharLayout.TABLE_H;inventoryLabelX=32;inventoryLabelY=137;
     }
     public static void register(RegisterMenuScreensEvent event){event.register(ZnakharContent.MENU.get(),ZnakharScreen::new);}
     private Component tr(String id,String fallback){return Component.translatableWithFallback("screen.slavicmyths.znakhar."+id,fallback);}
-    private boolean wide(){return width>=imageWidth+BOOK_W+GAP+12;}
-    private int bx(){return wide()?leftPos-BOOK_W-GAP:Math.max(0,(width-BOOK_W)/2);}
-    private int by(){return topPos;}
-    public boolean isBookOpen(){return bookOpen;}
+    private int bx(){return layout.bookX();}
+    private int by(){return layout.top();}
+    public boolean isBookOpen(){return bookOpen&&layout!=null;}
     public int bookX(){return bx();}
     public int bookY(){return by();}
-    public int bookWidth(){return BOOK_W;}
-    public int bookHeight(){return imageHeight;}
+    public int bookWidth(){return layout.bookWidth();}
+    public int bookHeight(){return layout.height();}
     @Override protected void init(){
         super.init();
         craft=addRenderableWidget(Button.builder(tr("craft","Приготовить"),b->send(0)).bounds(leftPos+91,topPos+102,119,18).build());
@@ -48,9 +48,10 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     }
     private void send(int action){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);}
     private void relayout(){
-        leftPos=bookOpen&&wide()?(width-imageWidth-BOOK_W-GAP)/2+BOOK_W+GAP:(width-imageWidth)/2;
+        layout=ZnakharLayout.of(width,height,bookOpen);
+        leftPos=layout.tableX();topPos=layout.top();
         craft.setX(leftPos+91);craft.setY(topPos+102);
-        search.setX(bx()+7);search.setY(by()+23);
+        search.setX(bx()+7);search.setY(by()+23);search.setWidth(layout.searchWidth());
     }
     private void toggle(){
         bookOpen=!bookOpen;search.setFocused(false);relayout();
@@ -76,7 +77,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         }
         page=Math.max(0,Math.min(page,pages()-1));
     }
-    private int pages(){return Math.max(1,(shown.size()+PER_PAGE-1)/PER_PAGE);}
+    private int pages(){return Math.max(1,(shown.size()+layout.perPage()-1)/layout.perPage());}
     private boolean inventoryChanged(){
         if(snapshot==null||snapshotSelected!=menu.selected||snapshot.length!=menu.slots.size())return true;
         for(int i=0;i<snapshot.length;i++){
@@ -129,26 +130,31 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         if(!station.isEmpty())name=station+": "+name;
         g.drawString(font,font.plainSubstrByWidth(name,182),leftPos+34,topPos+123,INK,false);
         g.fill(leftPos+8,topPos+134,leftPos+imageWidth-8,topPos+135,0xffb69b74);
+        // Same background pass as the table; vanilla then draws slots and carried items.
+        // The two panels occupy disjoint rectangles, so no artificial Z translation is needed.
+        if(bookOpen)drawBook(g,mouseX,mouseY,partial);
     }
+    private String categoryName(int index){return index<0?"Все рецепты":ZnakharRecipes.CATEGORIES.get(index);}
     private void drawBook(GuiGraphics g,int mx,int my,float delta){
-        int x=bx(),y=by();frame(g,x,y,BOOK_W,imageHeight,0xff3d352e);
-        centered(g,"Книга рецептов",x+BOOK_W/2,y+8,0xfff4e3bf,BOOK_W-40);
-        frame(g,x+BOOK_W-20,y+4,15,15,0xff9a7858);centered(g,"×",x+BOOK_W-12,y+8,0xffffffff,14);
+        int x=bx(),y=by(),bw=layout.bookWidth(),cw=layout.categoryWidth(),cols=layout.columns();
+        frame(g,x,y,bw,imageHeight,0xff3d352e);
+        String heading=bw>=137?"Книга рецептов":"Рецепты";
+        g.drawString(font,font.plainSubstrByWidth(heading,bw-28),x+6,y+8,0xfff4e3bf,false);
+        frame(g,x+layout.closeX(),y+4,15,15,0xff9a7858);centered(g,"×",x+layout.closeX()+8,y+8,0xffffffff,14);
         search.render(g,mx,my,delta);
-        int fx=x+146,fy=y+23;
-        frame(g,fx,fy,39,18,onlyCraftable?0xff416e42:0xff827364);
-        centered(g,onlyCraftable?"✓":"Все",fx+19,fy+5,0xffffffff,36);
+        int fx=x+layout.filterX(),fy=y+23,fw=layout.filterWidth();
+        frame(g,fx,fy,fw,18,onlyCraftable?0xff416e42:0xff827364);
+        centered(g,onlyCraftable?"✓":fw>=30?"Все":"≡",fx+fw/2,fy+5,0xffffffff,fw-3);
         for(int row=0;row<=ZnakharRecipes.CATEGORIES.size();row++){
-            int cy=y+44+row*19,idx=row-1;
-            boolean selected=category==idx,hover=inside(mx,my,x+6,cy,92,18);
-            frame(g,x+6,cy,92,18,selected?0xffd9be86:hover?0xff9c876b:0xff64574a);
-            ItemStack icon=idx<0?new ItemStack(Items.CRAFTING_TABLE):new ItemStack(ZnakharContent.item(ICONS[idx]));
+            int cy=y+ZnakharLayout.CATEGORY_Y+row*ZnakharLayout.CATEGORY_STEP,idx=row-1;
+            boolean selected=category==idx,hover=inside(mx,my,x+6,cy,cw,18);
+            frame(g,x+6,cy,cw,18,selected?0xffd9be86:hover?0xff9c876b:0xff64574a);
+            ItemStack icon=idx<0?new ItemStack(ZnakharContent.TABLE_ITEM.get()):new ItemStack(ZnakharContent.item(ICONS[idx]));
             g.renderItem(icon,x+8,cy+1);
-            String name=idx<0?"Все рецепты":ZnakharRecipes.CATEGORIES.get(idx);
-            g.drawString(font,font.plainSubstrByWidth(name,69),x+27,cy+5,selected?INK:0xfff5e8d2,false);
+            if(!layout.compact())g.drawString(font,font.plainSubstrByWidth(categoryName(idx),cw-23),x+27,cy+5,selected?INK:0xfff5e8d2,false);
         }
-        for(int i=0;i<PER_PAGE;i++){
-            int rx=x+101+(i%COLS)*21,ry=y+45+(i/COLS)*21,at=page*PER_PAGE+i;
+        for(int i=0;i<layout.perPage();i++){
+            int rx=x+layout.gridX()+(i%cols)*CELL,ry=y+ZnakharLayout.GRID_Y+(i/cols)*CELL,at=page*layout.perPage()+i;
             if(at>=shown.size())continue;
             int index=shown.get(at);var r=ZnakharRecipes.all().get(index);
             int color=index==menu.selected?0xffdfbc69:available[index]?0xff527750:0xff7c4944;
@@ -157,24 +163,33 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
             if(inside(mx,my,rx,ry,20,20))g.fill(rx+1,ry+1,rx+19,ry+19,0xffd4bd96);
             var stack=r.result();g.renderItem(stack,rx+2,ry+2);g.renderItemDecorations(font,stack,rx+2,ry+2);
         }
-        if(shown.isEmpty())centered(g,"Нет рецептов",x+144,y+90,0xffe6d5bd,86);
-        frame(g,x+101,y+198,20,18,0xff827364);centered(g,"‹",x+111,y+203,0xffffffff,18);
-        frame(g,x+165,y+198,20,18,0xff827364);centered(g,"›",x+175,y+203,0xffffffff,18);
-        centered(g,(page+1)+"/"+pages(),x+143,y+203,0xfff4e3bf,40);
+        if(shown.isEmpty())centered(g,cols==1?"—":"Нет рецептов",x+layout.pageCenter(),y+90,0xffe6d5bd,layout.gridWidth());
+        int prev=x+layout.previousX(),next=x+layout.nextX();
+        frame(g,prev,y+layout.prevY(),14,14,0xff827364);centered(g,"‹",prev+7,y+layout.prevY()+3,0xffffffff,12);
+        frame(g,next,y+layout.nextY(),14,14,0xff827364);centered(g,"›",next+7,y+layout.nextY()+3,0xffffffff,12);
+        centered(g,(page+1)+"/"+pages(),x+layout.pageCenter(),y+layout.pageLabelY(),0xfff4e3bf,Math.max(1,layout.gridWidth()-(cols==1?0:30)));
+    }
+    private int recipeAt(double x,double y){
+        int rx=(int)Math.floor(x-bx()-layout.gridX()),ry=(int)Math.floor(y-by()-ZnakharLayout.GRID_Y);
+        if(rx<0||ry<0||rx>=layout.gridWidth()||ry>=ROWS*CELL||rx%CELL>=20||ry%CELL>=20)return -1;
+        int at=page*layout.perPage()+(ry/CELL)*layout.columns()+rx/CELL;
+        return at<shown.size()?shown.get(at):-1;
     }
     @Override protected void renderLabels(GuiGraphics g,int x,int y){g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,INK,false);}
     @Override public void render(GuiGraphics g,int x,int y,float t){
         String station=ZnakharRecipes.station(menu.recipe());
-        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready()&&(!bookOpen||wide());
+        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready();
         super.render(g,x,y,t);
-        if(bookOpen){g.pose().pushPose();g.pose().translate(0,0,200);drawBook(g,x,y,t);g.pose().popPose();}
-        if(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight)){
-            int rx=x-bx()-101,ry=y-by()-45;
-            if(rx>=0&&rx<COLS*21&&ry>=0&&ry<ROWS*21){
-                int at=page*PER_PAGE+(ry/21)*COLS+rx/21;
-                if(at<shown.size())recipeTooltip(g,ZnakharRecipes.all().get(shown.get(at)),x,y);
-            }else if(inside(x,y,bx()+146,by()+23,39,18)){
+        if(bookOpen&&layout.containsBook(x,y)){
+            if(!menu.getCarried().isEmpty())return;
+            int index=recipeAt(x,y);
+            if(index>=0)recipeTooltip(g,ZnakharRecipes.all().get(index),x,y);
+            else if(inside(x,y,bx()+layout.filterX(),by()+23,layout.filterWidth(),18)){
                 g.renderTooltip(font,Component.literal(onlyCraftable?"Только доступные для крафта":"Все рецепты"),x,y);
+            }else for(int row=0;row<=ZnakharRecipes.CATEGORIES.size();row++){
+                if(inside(x,y,bx()+6,by()+ZnakharLayout.CATEGORY_Y+row*ZnakharLayout.CATEGORY_STEP,layout.categoryWidth(),18)){
+                    g.renderTooltip(font,Component.literal(categoryName(row-1)),x,y);break;
+                }
             }
             return;
         }
@@ -224,58 +239,48 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     private boolean bookClick(double x,double y,int button){
         int l=bx(),t=by();
         if(button!=0)return true;
-        if(inside(x,y,l+BOOK_W-20,t+4,15,15)){toggle();return true;}
-        if(inside(x,y,l+7,t+23,135,18)){search.setFocused(true);search.mouseClicked(x,y,button);return true;}
+        if(inside(x,y,l+layout.closeX(),t+4,15,15)){toggle();return true;}
+        if(inside(x,y,l+7,t+23,layout.searchWidth(),18)){search.setFocused(true);search.mouseClicked(x,y,button);return true;}
         search.setFocused(false);
-        if(inside(x,y,l+146,t+23,39,18)){onlyCraftable=!onlyCraftable;page=0;refresh();return true;}
-        for(int row=0;row<=ZnakharRecipes.CATEGORIES.size();row++)if(inside(x,y,l+6,t+44+row*19,92,18)){category=row-1;page=0;rebuild();return true;}
-        if(inside(x,y,l+101,t+198,20,18)){page=Math.max(0,page-1);return true;}
-        if(inside(x,y,l+165,t+198,20,18)){page=Math.min(pages()-1,page+1);return true;}
-        int rx=(int)(x-l-101),ry=(int)(y-t-45);
-        if(rx>=0&&rx<COLS*21&&ry>=0&&ry<ROWS*21){
-            int at=page*PER_PAGE+(ry/21)*COLS+rx/21;
-            if(at<shown.size()){
-                send(ZnakharMenu.SELECT_RECIPE+shown.get(at));
-                if(!wide())toggle();
-            }
-        }
+        if(inside(x,y,l+layout.filterX(),t+23,layout.filterWidth(),18)){onlyCraftable=!onlyCraftable;page=0;refresh();return true;}
+        for(int row=0;row<=ZnakharRecipes.CATEGORIES.size();row++)if(inside(x,y,l+6,t+ZnakharLayout.CATEGORY_Y+row*ZnakharLayout.CATEGORY_STEP,layout.categoryWidth(),18)){category=row-1;page=0;rebuild();return true;}
+        if(inside(x,y,l+layout.previousX(),t+layout.prevY(),14,14)){page=Math.max(0,page-1);return true;}
+        if(inside(x,y,l+layout.nextX(),t+layout.nextY(),14,14)){page=Math.min(pages()-1,page+1);return true;}
+        int index=recipeAt(x,y);
+        if(index>=0)send(ZnakharMenu.SELECT_RECIPE+index);
         return true;
     }
     @Override public boolean mouseClicked(double x,double y,int button){
         captured=false;
-        if(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight)){captured=true;return bookClick(x,y,button);}
-        if(bookOpen&&!wide()){captured=true;if(button==0)toggle();return true;}
+        if(bookOpen&&layout.containsBook(x,y)){captured=true;return bookClick(x,y,button);}
         if(inside(x,y,leftPos+8,topPos+113,20,20)){captured=true;if(button==0)toggle();return true;}
         if(bookOpen)search.setFocused(false);
         return super.mouseClicked(x,y,button);
     }
     @Override public boolean mouseReleased(double x,double y,int button){
-        if(captured||bookOpen&&!wide()){captured=false;return true;}
+        if(captured){captured=false;return true;}
         return super.mouseReleased(x,y,button);
     }
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
-        if(captured||bookOpen&&!wide())return true;
+        if(captured)return true;
         return super.mouseDragged(x,y,button,dx,dy);
     }
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
-        if(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight)){
+        if(bookOpen&&layout.containsBook(x,y)){
             if(vertical!=0)page=Math.max(0,Math.min(pages()-1,page+(vertical<0?1:-1)));
             return true;
         }
         return super.mouseScrolled(x,y,horizontal,vertical);
     }
     @Override protected boolean hasClickedOutside(double x,double y,int guiLeft,int guiTop,int button){
-        return !(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight))&&super.hasClickedOutside(x,y,guiLeft,guiTop,button);
+        return !(bookOpen&&layout.containsBook(x,y))&&super.hasClickedOutside(x,y,guiLeft,guiTop,button);
     }
     @Override public boolean keyPressed(int key,int scan,int mods){
         if(bookOpen&&search.isFocused()){
             if(key==256){search.setFocused(false);return true;}
             search.keyPressed(key,scan,mods);return true;
         }
-        if(bookOpen&&!wide()){
-            if(key==256)toggle();
-            return true;
-        }
+        if(bookOpen&&key==256){toggle();return true;}
         return super.keyPressed(key,scan,mods);
     }
     @Override public boolean charTyped(char c,int mods){
