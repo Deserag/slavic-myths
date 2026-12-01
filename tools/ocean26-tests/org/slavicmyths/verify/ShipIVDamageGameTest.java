@@ -264,6 +264,21 @@ public final class ShipIVDamageGameTest {
                         && ShipMovingContraption.addedCargoMass(config, cargo) == 3D
                         && ShipMovingContraption.addedCargoMass(config, reduced) == 2D,
                 "Added mass did not fall after removing a moving block");
+        BlockPos chestCell = first.west();
+        var withChest = ShipModularBlockHull.withAddedMovingCargo(test.getLevel(),
+                config, reduced, chestCell, Blocks.CHEST.defaultBlockState());
+        test.assertTrue(withChest != null && withChest.size() == 3,
+                "Cargo mass fixture could not add a chest");
+        double emptyChestMass = ShipMovingContraption.addedCargoMass(config, withChest);
+        var items = new ListTag();
+        var stack = new net.minecraft.nbt.CompoundTag();
+        stack.putString("id", "minecraft:iron_ingot");
+        stack.putInt("count", 64);
+        items.add(stack);
+        withChest.getCompound(2).getCompound("BlockEntity").put("Items", items);
+        test.assertTrue(ShipMovingContraption.addedCargoMass(config, withChest)
+                        == emptyChestMass + 1D,
+                "Container contents did not increase cached cargo mass");
         test.succeed();
     }
 

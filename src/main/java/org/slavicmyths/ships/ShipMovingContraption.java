@@ -134,10 +134,25 @@ public final class ShipMovingContraption {
             var row = cargo.getCompound(i);
             if (row.getInt("Kind") == 5) continue;
             BlockPos local = new BlockPos(row.getInt("X"), row.getInt("Y"), row.getInt("Z"));
+            BlockState state = palette.get(local);
+            if (state != null && state.hasBlockEntity())
+                mass += storedItemsMass(row.getCompound("BlockEntity"));
             if (!fixture.containsKey(local)) {
-                BlockState state = palette.get(local);
                 if (state != null) mass += addedBlockMass(state);
             }
+        }
+        return mass;
+    }
+
+    private static double storedItemsMass(CompoundTag blockEntity) {
+        if (!blockEntity.contains("Items", Tag.TAG_LIST)) return 0D;
+        ListTag items = blockEntity.getList("Items", Tag.TAG_COMPOUND);
+        double mass = 0D;
+        for (int i = 0; i < Math.min(items.size(), 54); i++) {
+            CompoundTag stack = items.getCompound(i);
+            int count = stack.contains("count", Tag.TAG_ANY_NUMERIC)
+                    ? stack.getInt("count") : stack.getInt("Count");
+            if (count > 0) mass += Math.min(count, 99) / 64D;
         }
         return mass;
     }
@@ -341,6 +356,7 @@ public final class ShipMovingContraption {
         if (!entry.contains("BlockEntity", Tag.TAG_COMPOUND)) return false;
         entry.put("BlockEntity", blockEntity.copy());
         cargo.set(index, entry);
+        if (modular != null) extraMass = calculateExtraMass(modular, cargo, palette);
         return true;
     }
     public Map<BlockPos, BlockState> palette() {
