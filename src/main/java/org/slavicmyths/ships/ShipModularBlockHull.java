@@ -783,8 +783,7 @@ public final class ShipModularBlockHull {
             BlockState supported = fixture.get(local.above());
             if (!fixture.containsKey(local)
                     || fixture.get(local).getBlock() instanceof DoorBlock
-                    || supported != null && supported.getBlock() instanceof DoorBlock
-                    || old.stream().anyMatch(entry -> entry.kind() == MISSING_HULL)) return null;
+                    || supported != null && supported.getBlock() instanceof DoorBlock) return null;
             next.add(new Cargo(local.getX(), local.getY(), local.getZ(),
                     MISSING_HULL, Blocks.AIR.defaultBlockState(), new CompoundTag()));
         }

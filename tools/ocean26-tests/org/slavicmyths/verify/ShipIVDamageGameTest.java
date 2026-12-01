@@ -174,6 +174,12 @@ public final class ShipIVDamageGameTest {
         var damaged = ShipModularBlockHull.localMotionPalette(config, recovered);
         test.assertTrue(!damaged.isEmpty() && !damaged.containsKey(a) && !damaged.containsKey(b),
                 "The saved palette healed or lost a hole");
+        BlockPos third = new BlockPos(0, 1, 2);
+        var thirdDamage = ShipModularBlockHull.withoutMovingBlock(config, recovered, third);
+        test.assertTrue(thirdDamage != null && thirdDamage.size() == 3
+                        && !ShipModularBlockHull.localMotionPalette(config, thirdDamage)
+                                .containsKey(third),
+                "Moving ship rejected another damaged hull cell");
         level.setBlock(aw, Blocks.DIAMOND_BLOCK.defaultBlockState(), 2);
         test.assertTrue(ShipModularBlockHull.packForKey(level, anchor, 0, config) == null
                         && !ShipModularBlockHull.removeForKey(level, anchor, 0, config)
