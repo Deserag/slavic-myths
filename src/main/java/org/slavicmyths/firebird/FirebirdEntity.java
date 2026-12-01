@@ -60,10 +60,24 @@ public final class FirebirdEntity extends PathfinderMob {
     private boolean prepareDrop(ServerLevel w){var p=FirebirdEncounter.surface(w,getBlockX(),getBlockZ());if(p==null)return false;var observer=w.getNearestPlayer(this,48);if(observer==null)return false;double dist=observer.position().distanceToSqr(Vec3.atBottomCenterOf(p));return dist>=64&&dist<=324;}
     private void issue(ServerLevel w,FirebirdEncounter d){int slot=0;while(slot<d.planned&&(d.issued&(1<<slot))!=0)slot++;if(slot>=d.planned)return;final int current=slot;
         var existing=w.getEntitiesOfClass(ItemEntity.class,getBoundingBox().inflate(48),i->{var n=i.getPersistentData();return n.hasUUID("FirebirdVisit")&&n.getUUID("FirebirdVisit").equals(visit)&&n.getInt("FirebirdSlot")==current;});
-        if(!existing.isEmpty()){d.issued|=1<<slot;d.remaining=FirebirdRules.delay(false,random);d.setDirty();return;}
+        if(!existing.isEmpty()){d.issued|=1<<slot;d.remaining=FirebirdRules.delay(false,random);d.setDirty();issueZnakharRelic(w,d);return;}
         if(d.outcomes[slot]<0){d.outcomes[slot]=FirebirdRules.resource(random.nextInt(100));d.setDirty();}
         var direction=Vec3.directionFromRotation(0,getYRot());var drop=new ItemEntity(w,getX()-direction.x*.9,getY()+1.3,getZ()-direction.z*.9,new ItemStack(FirebirdContent.ITEMS.get(d.outcomes[slot]).get()));drop.setDeltaMovement(direction.scale(.025).add(0,-.025,0));drop.setDefaultPickUpDelay();drop.getPersistentData().putUUID("FirebirdVisit",visit);drop.getPersistentData().putInt("FirebirdSlot",slot);
-        if(w.addFreshEntity(drop)){d.issued|=1<<slot;d.remaining=FirebirdRules.delay(false,random);d.setDirty();cue("drop",.5F);w.sendParticles(net.minecraft.core.particles.ParticleTypes.GLOW,drop.getX(),drop.getY(),drop.getZ(),7,.15,.15,.15,.02);}
+        if(w.addFreshEntity(drop)){d.issued|=1<<slot;d.remaining=FirebirdRules.delay(false,random);d.setDirty();issueZnakharRelic(w,d);cue("drop",.5F);w.sendParticles(net.minecraft.core.particles.ParticleTypes.GLOW,drop.getX(),drop.getY(),drop.getZ(),7,.15,.15,.15,.02);}
+    }
+    // The Firebird is deliberately immortal. Issue its znakhary relic through the same
+    // persistent natural-visit ledger instead of a LivingDropsEvent that never fires.
+    private void issueZnakharRelic(ServerLevel w,FirebirdEncounter d){
+        if(!d.owns(this)||d.znakharRelicIssued)return;
+        var existing=w.getEntitiesOfClass(ItemEntity.class,getBoundingBox().inflate(48),i->{
+            var n=i.getPersistentData();return n.hasUUID("FirebirdVisit")&&n.getUUID("FirebirdVisit").equals(visit)&&n.getBoolean("ZnakharVisitRelic");
+        });
+        if(!existing.isEmpty()){d.znakharRelicIssued=true;d.setDirty();return;}
+        var stack=new ItemStack(org.slavicmyths.znakharstvo.ZnakharContent.item("relic_rebirth"));
+        var drop=new ItemEntity(w,getX(),getY()+1.3,getZ(),stack);
+        drop.setDefaultPickUpDelay();drop.getPersistentData().putUUID("FirebirdVisit",visit);
+        drop.getPersistentData().putInt("FirebirdSlot",-1);drop.getPersistentData().putBoolean("ZnakharVisitRelic",true);
+        if(w.addFreshEntity(drop)){d.znakharRelicIssued=true;d.setDirty();}
     }
     @Override public boolean hurt(DamageSource s,float amount){
         if(level().isClientSide||!Float.isFinite(amount)||amount<=0)return false;

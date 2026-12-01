@@ -39,7 +39,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         super.init();
         craft=addRenderableWidget(Button.builder(tr("craft","Приготовить"),b->send(0)).bounds(leftPos+91,topPos+102,119,18).build());
         search=new EditBox(font,0,0,135,18,tr("search","Поиск..."));
-        search.setMaxLength(80);search.setValue(query);
+        search.setMaxLength(80);search.setHint(tr("search","Поиск..."));search.setValue(query);
         search.setResponder(s->{query=s;page=0;rebuild();});
         relayout();
         refresh();
@@ -104,10 +104,8 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         g.fill(leftPos+73,topPos+34,leftPos+74,topPos+108,0xffb69b74);
         g.drawString(font,"→",leftPos+155,topPos+65,EDGE,false);
         var r=menu.recipe();
-        if(ZnakharRecipes.station(r).isEmpty()){
-            for(int i=0;i<r.input().size()&&i<9;i++)ghost(g,i,r.input().get(i));
-            for(int i=0;i<r.catalysts().size()&&i<4;i++)ghost(g,9+i,r.catalysts().get(i));
-        }
+        for(int i=0;i<r.input().size()&&i<9;i++)ghost(g,i,r.input().get(i));
+        for(int i=0;i<r.catalysts().size()&&i<4;i++)ghost(g,9+i,r.catalysts().get(i));
         if(!menu.slots.get(13).hasItem()){
             int x=leftPos+182,y=topPos+61;g.renderItem(r.result(),x,y);g.fill(x,y,x+16,y+16,0x88d7c3a0);
         }
@@ -156,12 +154,12 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         String station=ZnakharRecipes.station(menu.recipe());
         craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready()&&(!bookOpen||wide());
         super.render(g,x,y,t);
-        if(bookOpen)drawBook(g,x,y,t);
+        if(bookOpen){g.pose().pushPose();g.pose().translate(0,0,300);drawBook(g,x,y,t);g.pose().popPose();}
         if(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight)){
             int rx=x-bx()-101,ry=y-by()-45;
             if(rx>=0&&rx<COLS*21&&ry>=0&&ry<ROWS*21){
                 int at=page*PER_PAGE+(ry/21)*COLS+rx/21;
-                if(at<shown.size())g.renderTooltip(font,ZnakharRecipes.all().get(shown.get(at)).result(),x,y);
+                if(at<shown.size())recipeTooltip(g,ZnakharRecipes.all().get(shown.get(at)),x,y);
             }else if(inside(x,y,bx()+146,by()+23,39,18)){
                 g.renderTooltip(font,Component.literal(onlyCraftable?"Только доступные для крафта":"Все рецепты"),x,y);
             }
@@ -170,7 +168,45 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         if(inside(x,y,leftPos+8,topPos+113,20,20)){
             g.renderTooltip(font,Component.literal(bookOpen?"Закрыть книгу":"Открыть книгу рецептов"),x,y);return;
         }
+        var r=menu.recipe();
+        if(inside(x,y,leftPos+34,topPos+121,182,12)||!menu.slots.get(13).hasItem()&&inside(x,y,leftPos+182,topPos+61,16,16)){
+            recipeTooltip(g,r,x,y);return;
+        }
+        for(int i=0;i<r.input().size()&&i<9;i++){
+            var slot=menu.slots.get(i);
+            if(!slot.hasItem()&&inside(x,y,leftPos+slot.x,topPos+slot.y,16,16)){
+                g.renderTooltip(font,r.input().get(i).stack(),x,y);return;
+            }
+        }
+        for(int i=0;i<r.catalysts().size()&&i<4;i++){
+            var slot=menu.slots.get(9+i);
+            if(!slot.hasItem()&&inside(x,y,leftPos+slot.x,topPos+slot.y,16,16)){
+                var p=r.catalysts().get(i);
+                g.renderComponentTooltip(font,List.of(p.stack().getHoverName(),Component.literal(catalystHint(p))),x,y);return;
+            }
+        }
         renderTooltip(g,x,y);
+    }
+    private String catalystHint(ZnakharRecipes.Part p){
+        return switch(p.mode()){
+            case KEEP->"Катализатор сохраняется";
+            case CONSUME->"Катализатор расходуется";
+            case DAMAGE->"Тратится прочность: "+p.count();
+        };
+    }
+    private void recipeTooltip(GuiGraphics g,ZnakharRecipes.Recipe r,int x,int y){
+        List<Component> lines=new ArrayList<>();
+        lines.add(r.result().getHoverName());
+        String station=ZnakharRecipes.station(r);
+        lines.add(Component.literal(station.isEmpty()?"Знахарский стол":station).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if(r.id().equals("berry_extract")){
+            lines.add(Component.literal("Любые 3 ягоды + стеклянная бутылка"));
+        }else for(var p:r.input())lines.add(Component.literal(p.count()+" × "+p.stack().getHoverName().getString()));
+        for(var p:r.catalysts())lines.add(Component.literal(p.stack().getHoverName().getString()+" — "+catalystHint(p)).withStyle(net.minecraft.ChatFormatting.GRAY));
+        if(r.id().equals("doll_bound"))lines.add(Component.literal("Игла должна содержать образец").withStyle(net.minecraft.ChatFormatting.YELLOW));
+        if(!station.isEmpty())lines.add(Component.literal("На столе не готовится").withStyle(net.minecraft.ChatFormatting.GRAY));
+        else lines.add(Component.literal(menu.canFill(r)?"Нажмите для раскладки":"Недостаточно подходящих ингредиентов или места").withStyle(menu.canFill(r)?net.minecraft.ChatFormatting.GREEN:net.minecraft.ChatFormatting.RED));
+        g.renderComponentTooltip(font,lines,x,y);
     }
     private boolean bookClick(double x,double y,int button){
         int l=bx(),t=by();
