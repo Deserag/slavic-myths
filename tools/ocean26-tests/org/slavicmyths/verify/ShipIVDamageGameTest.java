@@ -30,6 +30,56 @@ public final class ShipIVDamageGameTest {
                 ShipSectionPlan.ShipClass.LARGEST, false, true);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 300, batch = "iii_key_recovery")
+    public static void brigantineKeyRecoveryWithSeveralHoles(GameTestHelper test) {
+        var config = ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGE);
+        ServerLevel level = test.getLevel();
+        BlockPos anchor = test.absolutePos(new BlockPos(70, 4, 70));
+        int end = config.length() / 2 + 12, half = config.width() / 2 + 8;
+        level.getChunkSource().addRegionTicket(net.minecraft.server.level.TicketType.FORCED,
+                new ChunkPos(anchor), 5, new ChunkPos(anchor));
+        for (int x = -half; x <= half; x++)
+            for (int z = -end; z <= end; z++) {
+                BlockPos pos = anchor.offset(x, 0, z);
+                level.setBlock(pos.below(), Blocks.WATER.defaultBlockState(), 2);
+                level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+                for (int y = 1; y <= 48; y++)
+                    level.setBlock(pos.above(y), Blocks.AIR.defaultBlockState(), 2);
+            }
+        test.assertTrue(ShipModularBlockHull.place(level, anchor, 0, config, new ListTag()),
+                "Initial brigantine could not be placed");
+        BlockPos a = new BlockPos(0, 1, 0), b = new BlockPos(0, 1, 1);
+        BlockPos aw = FirstShipBlockHull.world(anchor, 0, a.getX(), a.getY(), a.getZ());
+        BlockPos bw = FirstShipBlockHull.world(anchor, 0, b.getX(), b.getY(), b.getZ());
+        var original = ShipModularBlockHull.localPalette(config);
+        test.assertTrue(original.containsKey(a) && original.containsKey(b)
+                        && !level.getBlockState(aw).isAir() && !level.getBlockState(bw).isAir(),
+                "Fixture must contain both actual floor cells");
+        level.setBlock(aw, Blocks.AIR.defaultBlockState(), 2);
+        level.setBlock(bw, Blocks.AIR.defaultBlockState(), 2);
+        test.assertTrue(ShipModularBlockHull.pack(level, anchor, 0, config) == null,
+                "Recovery must not silently relax the conservative sailing gate");
+        var recovered = ShipModularBlockHull.packForKey(level, anchor, 0, config);
+        test.assertTrue(recovered != null && recovered.size() == 2
+                        && ShipModularBlockHull.validPackedCargo(config, recovered),
+                "Recovery did not persist both missing hull cells");
+        var damaged = ShipModularBlockHull.localMotionPalette(config, recovered);
+        test.assertTrue(!damaged.isEmpty() && !damaged.containsKey(a) && !damaged.containsKey(b),
+                "The saved palette healed or lost a hole");
+        level.setBlock(aw, Blocks.DIAMOND_BLOCK.defaultBlockState(), 2);
+        test.assertTrue(ShipModularBlockHull.packForKey(level, anchor, 0, config) == null
+                        && !ShipModularBlockHull.removeForKey(level, anchor, 0, config)
+                        && level.getBlockState(aw).is(Blocks.DIAMOND_BLOCK),
+                "Recovery must refuse and preserve a foreign replacement block");
+        level.setBlock(aw, Blocks.AIR.defaultBlockState(), 2);
+        test.assertTrue(ShipModularBlockHull.removeForKey(level, anchor, 0, config),
+                "Key removal failed on two missing blocks");
+        test.assertTrue(ShipModularBlockHull.place(level, anchor, 0, config, recovered)
+                        && level.getBlockState(aw).isAir() && level.getBlockState(bw).isAir(),
+                "Re-deployed hull healed a hole or failed to place");
+        test.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 250, batch = "iii_full_hull_scan")
     public static void brigantineFullHullScan(GameTestHelper test) {
         scanHull(test, ShipSectionPlan.ShipClass.LARGE);

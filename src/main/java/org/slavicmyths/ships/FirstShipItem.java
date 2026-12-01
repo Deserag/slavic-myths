@@ -54,6 +54,7 @@ public final class FirstShipItem extends Item {
                     + " | Паруса: " + modular.sailTiers()));
             lines.add(Component.literal("ПКМ по штурвалу на корме: W/S — ход, A/D — руль"));
             lines.add(Component.literal("Shift — выйти; улучшения — в корабельной верфи"));
+            lines.add(Component.literal("ПКМ ключом по штурвалу — упаковка судна с грузом"));
             return;
         }
         lines.add(Component.literal("Два этажа: обычные деревянные блоки и сухой трюм"));
@@ -109,7 +110,7 @@ public final class FirstShipItem extends Item {
             if (blueprint == null)
                 FirstShipBlockHull.remove(server, anchor, turns, ship.rigLevel(),
                         ship.fabricQuality(), ship.geometryVersion());
-            else ShipModularBlockHull.remove(server, anchor, turns, blueprint);
+            else ShipModularBlockHull.removeForKey(server, anchor, turns, blueprint);
             return InteractionResultHolder.fail(held);
         }
         // Creative placement must leave the exact blueprint (and its custom data)

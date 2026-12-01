@@ -511,22 +511,25 @@ public final class ShipModularBlockHull {
                 candidates.add(previousIVWorldPalette(config, anchor, turns, true));
             }
             boolean found = false;
-            for (var candidate : candidates) {
+            // Do not mistake a damaged current hull for a smaller historic
+            // palette and restore its missing fixtures for free.
+            if (keyRecovery) {
+                List<ShipHullVoxelLayout.Cell> damaged =
+                        recoveryDamage(level, anchor, turns, source);
+                if (damaged != null) {
+                    recoveredDamage.addAll(damaged);
+                    source = new LinkedHashMap<>(source);
+                    for (var cell : recoveredDamage)
+                        source.remove(FirstShipBlockHull.world(anchor, turns,
+                                cell.x(), cell.y(), cell.z()));
+                    found = true;
+                }
+            }
+            if (!found) for (var candidate : candidates) {
                 if (!matchesPhysicalHull(level, candidate)) continue;
                 source = candidate;
                 found = true;
                 break;
-            }
-            if (!found && keyRecovery) {
-                List<ShipHullVoxelLayout.Cell> damaged =
-                        recoveryDamage(level, anchor, turns, source);
-                if (damaged == null) return null;
-                recoveredDamage.addAll(damaged);
-                source = new LinkedHashMap<>(source);
-                for (var cell : recoveredDamage)
-                    source.remove(FirstShipBlockHull.world(anchor, turns,
-                            cell.x(), cell.y(), cell.z()));
-                found = true;
             }
             if (!found) {
                 // Also support exactly one damaged hull block in either
@@ -964,6 +967,11 @@ public final class ShipModularBlockHull {
     }
 
     /** One-time tolerant packing, separate from ordinary motion/rebuild checks. */
+    /** Item loading must use the same validated damage/cargo limits as packing. */
+    public static boolean validPackedCargo(ShipBuildConfiguration config, ListTag cargo) {
+        return config != null && decode(config, cargo) != null;
+    }
+
     public static ListTag packForKey(ServerLevel level, BlockPos anchor,
             int turns, ShipBuildConfiguration config) {
         Snapshot source = inspect(level, anchor, turns, config, true);
