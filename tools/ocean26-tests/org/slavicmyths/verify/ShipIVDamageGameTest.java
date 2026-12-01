@@ -26,6 +26,13 @@ import java.util.Map;
 public final class ShipIVDamageGameTest {
     @GameTest(template = "empty", timeoutTicks = 100, batch = "damage_speed")
     public static void cachedHullEfficiencyLimitsMotion(GameTestHelper test) {
+        test.assertTrue(ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.KEEL)
+                        > ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.DECK)
+                        && ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.MAST)
+                        > ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.TRIM)
+                        && ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.SAIL)
+                        > ShipMovingContraption.damageWeight(ShipHullVoxelLayout.Part.LANTERN),
+                "Damage categories do not prioritize hull and rig over decoration");
         double[] efficiencies = {1D, .85D, .65D, .40D, .15D, 0D};
         double previous = Double.POSITIVE_INFINITY;
         for (double efficiency : efficiencies) {

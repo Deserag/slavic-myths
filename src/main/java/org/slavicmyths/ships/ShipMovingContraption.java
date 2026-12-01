@@ -69,17 +69,37 @@ public final class ShipMovingContraption {
     }
 
     private static double calculateHullEfficiency(ShipBuildConfiguration modular, ListTag cargo) {
-        int hullBlocks = ShipModularBlockHull.localPalette(modular).size();
-        int missing = 0;
-        for (int i = 0; i < cargo.size(); i++)
-            if (cargo.getCompound(i).getInt("Kind") == 5) missing++;
-        double integrity = hullBlocks == 0 ? 0D
-                : Math.max(0D, 1D - (double) missing / hullBlocks);
+        var layout = ShipHullVoxelLayout.generate(modular.structure());
+        double maximum = 0D, missing = 0D;
+        for (var part : layout.values()) maximum += damageWeight(part);
+        for (int i = 0; i < cargo.size(); i++) {
+            var row = cargo.getCompound(i);
+            if (row.getInt("Kind") != 5) continue;
+            var cell = new ShipHullVoxelLayout.Cell(row.getInt("X"),
+                    row.getInt("Y"), row.getInt("Z"));
+            var part = layout.get(cell);
+            if (part != null) missing += damageWeight(part);
+        }
+        double integrity = maximum == 0D ? 0D
+                : Math.max(0D, 1D - missing / maximum);
         return integrity >= .90D ? 1D
                 : integrity >= .70D ? .85D
                 : integrity >= .50D ? .65D
                 : integrity >= .30D ? .40D
                 : integrity >= .15D ? .15D : 0D;
+    }
+
+    public static double damageWeight(ShipHullVoxelLayout.Part part) {
+        return switch (part) {
+            case KEEL -> 5D;
+            case HULL, FRAME -> 4D;
+            case DECK, BRIDGE -> 2D;
+            case MAST, HELM -> 3D;
+            case SAIL, YARD -> 1.5D;
+            case RAIL, LADDER, STAIR, CABIN_WALL, WINDOW, DOOR,
+                    BOWSPRIT, GUNPORT_SHUTTER -> .5D;
+            case LANTERN, HANGING_LANTERN, TRIM -> .05D;
+        };
     }
 
     /** Include the actual forward knyavdiged tip in the turning sweep radius. */
