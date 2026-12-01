@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMC",
+    "IFI",
+    "CM "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "M": {
+      "item": "slavicmyths:malachite"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "item": "slavicmyths:fire_coal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:malachite_bronze_ingot",
+    "count": 2
+  }
+}

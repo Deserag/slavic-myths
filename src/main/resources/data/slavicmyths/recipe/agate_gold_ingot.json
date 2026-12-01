@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "CFC",
+    " AG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "slavicmyths:agate"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "slavicmyths:fire_coal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:agate_gold_ingot",
+    "count": 2
+  }
+}
