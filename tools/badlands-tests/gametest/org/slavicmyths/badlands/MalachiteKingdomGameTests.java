@@ -1,0 +1,51 @@
+package org.slavicmyths.badlands;
+import java.util.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.*;
+import net.neoforged.neoforge.gametest.*;
+import org.slavicmyths.badlands.kingdom.*;
+
+@GameTestHolder("slavicmyths_accessories278")
+@PrefixGameTestTemplate(false)
+public final class MalachiteKingdomGameTests {
+    @GameTest(template="empty")
+    public static void approvedGeometryAndRegistry(GameTestHelper h){
+        var registry=h.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var structure=registry.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","malachite_kingdom"));
+        h.assertTrue(structure!=null&&structure.type()==MalachiteStructure.TYPE.get(),"registered kingdom");
+        h.assertTrue(structure.biomes().size()==3,"all Badlands biomes");
+        h.assertTrue(MalachiteGuard.TYPE.get()!=null,"guard registered");
+        var p=MalachitePlan.get();var b=new MalachiteBuild();
+        h.assertTrue(MalachitePopulation.residentCount()==20&&MalachitePopulation.guardCount()==4,"initial population");
+        for(int x=58;x<135;x++)for(int z=104;z<148;z++)
+            if(x==58||x==134||z==104||z==147)h.assertTrue(p.id(x,z,52)!=0,"palace foundation");
+        for(var home:MalachitePlan.HOMES){
+            int x=home.x(),y=home.y()+2,z=home.z();
+            for(int bx:new int[]{x+2,x+5}){
+                h.assertTrue(b.state(bx,z+8,y).is(Blocks.GREEN_BED)&&b.state(bx,z+8,y).getValue(BlockStateProperties.BED_PART)==BedPart.FOOT,"real bed foot");
+                h.assertTrue(b.state(bx,z+9,y).is(Blocks.GREEN_BED)&&b.state(bx,z+9,y).getValue(BlockStateProperties.BED_PART)==BedPart.HEAD,"real bed head");
+            }
+            h.assertTrue(b.state(x+home.width()/2,z,y).is(Blocks.DARK_OAK_DOOR),"functional door");
+        }
+        h.assertTrue(b.state(50,20,1).is(Blocks.RAIL),"mine railway");
+        h.assertTrue(b.state(68,124,60).is(Blocks.LANTERN)&&b.state(68,124,61).is(Blocks.CHAIN),"supported hanging lantern");
+        for(int[] a:MalachitePlan.GUARD_POINTS)h.assertTrue(p.standable(a[0],a[1],a[2]),"guard spawn floor");
+        int[][] points={{92,12,9},{100,40,19},{100,64,30},{100,86,41},{96,103,53},{96,117,54},{96,117,63},{96,117,72},{90,125,43},{94,116,5},{50,36,1},{132,36,1}};
+        var visited=new BitSet(MalachitePlan.VOLUME);var queue=new ArrayDeque<Integer>();
+        int start=MalachitePlan.key(92,12,9);visited.set(start);queue.add(start);
+        while(!queue.isEmpty()){
+            int k=queue.removeFirst(),y=k%MalachitePlan.H,z=k/MalachitePlan.H%MalachitePlan.D,x=k/(MalachitePlan.D*MalachitePlan.H);
+            for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1}})for(int ny:new int[]{y,y+1,y-1}){
+                int nx=x+d[0],nz=z+d[1];
+                if(nx<0||nx>=MalachitePlan.W||nz<0||nz>=MalachitePlan.D||!p.standable(nx,nz,ny)
+                    ||ny>y&&p.id(x,z,y+2)!=0||ny<y&&p.id(nx,nz,y+1)!=0)continue;
+                int next=MalachitePlan.key(nx,nz,ny);if(!visited.get(next)){visited.set(next);queue.add(next);}
+            }
+        }
+        for(int[] a:points)h.assertTrue(visited.get(MalachitePlan.key(a[0],a[1],a[2])),"approved route "+Arrays.toString(a));
+        h.succeed();
+    }
+}

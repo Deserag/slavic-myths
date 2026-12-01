@@ -1,0 +1,14 @@
+package org.slavicmyths.badlands.kingdom;
+import net.minecraft.client.model.IronGolemModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.*;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+public final class MalachiteGuardClient {
+    private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/malachite_guard.png");
+    public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MalachiteGuard.TYPE.get(),Renderer::new);}
+    private static final class Renderer extends MobRenderer<MalachiteGuard,IronGolemModel<MalachiteGuard>> {
+        Renderer(EntityRendererProvider.Context c){super(c,new IronGolemModel<>(c.bakeLayer(ModelLayers.IRON_GOLEM)),.7F);}
+        @Override public ResourceLocation getTextureLocation(MalachiteGuard entity){return TEXTURE;}
+    }
+}

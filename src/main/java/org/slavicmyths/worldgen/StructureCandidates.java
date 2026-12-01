@@ -20,7 +20,9 @@ public final class StructureCandidates {
             if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
             for(var entry:set.structures()) {
                 Structure other=entry.structure().value();
-                int radius=margin.applyAsInt(structures.getKey(other));
+                var candidateId=structures.getKey(other);
+                if(candidateId!=null&&candidateId.toString().equals("slavicmyths:malachite_kingdom"))continue;
+                int radius=margin.applyAsInt(candidateId);
                 if(radius<=0)continue;
                 Set<Long> seen=new HashSet<>();
                 for(int dx=-radius;dx<=radius;dx+=radius)for(int dz=-radius;dz<=radius;dz+=radius) {
@@ -48,7 +50,7 @@ public final class StructureCandidates {
                 Structure other=entry.structure().value();var otherId=structures.getKey(other);
                 // The new underground city yields to every existing planner. Keeping it out of
                 // their dependency graph preserves prior placements and prevents recursive plans.
-                if(otherId!=null&&otherId.getNamespace().equals("slavicmyths")&&(otherId.getPath().equals("chud_city")||otherId.getPath().equals("chud_abandoned")||otherId.getPath().equals("serpent_hill")||otherId.getPath().equals("desert_trial_dungeon")||otherId.getPath().equals("badlands_trial_dungeon")||otherId.getPath().equals("badlands_mountain_mine")||otherId.getPath().equals("basilisk_temple")))continue;
+                if(otherId!=null&&otherId.getNamespace().equals("slavicmyths")&&(otherId.getPath().equals("chud_city")||otherId.getPath().equals("chud_abandoned")||otherId.getPath().equals("serpent_hill")||otherId.getPath().equals("desert_trial_dungeon")||otherId.getPath().equals("badlands_trial_dungeon")||otherId.getPath().equals("badlands_mountain_mine")||otherId.getPath().equals("basilisk_temple")||otherId.getPath().equals("malachite_kingdom")))continue;
                 // Both weighted arena variants yield to existing structures (including
                 // Posad). Resolving the zmey variant from Posad would recurse back into
                 // Posad when their candidate footprints overlap.
