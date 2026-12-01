@@ -16,3 +16,6 @@ Only the mandatory gate fights differ: early floors alternate great griffon vult
 
 ## Regional lighting
 Badlands-only existing fire torches on glowing coal pedestals; coal floor inlays in corridors and rooms, sun hearts in trial/boss/double arenas, coal along stair/shaft walls and pool floors. Desert materials, gates, geometry and encounters unchanged. Invisible light nodes are accepted at boss spawn points. Newly generated sites only; runtime brightness and GameTests require verification.
+
+## Encounter activation follow-up
+Badlands arenas retry unspawned fights when visited in creative as well as survival; creative may inspect lower floors without clearing prior gates, but no gates are opened by that bypass. Survival progression remains unchanged. Nearby valid spawn positions are attempted if the initial cell is blocked. Factory encounters now register a persistent Clay Ivanushka after manual construction (the approved ground-floor center has clear 5x5x9 space), and the Basilisk temple permits creative inspection with local chunk checks. Peaceful still disables hostile boss spawning. Existing unregistered manual factories need regeneration. No completed encounter is intentionally respawned. Build and runtime verification remain required.

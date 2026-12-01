@@ -28,7 +28,7 @@ public final class DungeonPiece extends StructurePiece {
         n.putLong("Seed",plan.seed);n.putInt("PlanVersion",plan.version);n.putInt("Floors",plan.floors.size());n.putLong("Origin",origin.asLong());n.putInt("WellY",wellY);n.putBoolean("BadlandsPalette",badlands);n.putBoolean("BadlandsRoster",plan.badlandsRoster);
     }
     @Override public synchronized void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
-        if(!registered){registered=true;var server=w.getLevel();server.getServer().execute(()->DungeonRecords.get(server).registerNatural(origin,plan));}
         DungeonBuild.render(w,origin,plan,wellY,clip,badlands);
+        if(!registered){registered=true;var server=w.getLevel();server.getServer().execute(()->DungeonRecords.get(server).registerNatural(origin,plan));}
     }
 }

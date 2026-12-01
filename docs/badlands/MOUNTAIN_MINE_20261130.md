@@ -19,3 +19,6 @@ Trial-dungeon candidate clearance is 14 chunks. Textures are provisional pending
 
 ## Lighting pass
 Existing sun hearts in the lair, crystal caverns, geodes and natural caves; glowing coal in other chamber floors and entrance shaft walls; fire torches in mine and tunnel floors. Deterministic spacing, ore veins and dripstone bases excluded from floor light substitution. No new registry IDs. Newly generated sites only; in-game brightness and performance require verification.
+
+## Boss integration status
+Aspid remains deliberately unregistered per docs/balance/ASPID_COMBAT_20261130.md: approved V2 client mesh, animated multipart hitboxes and related integration must be completed before spawning. No placeholder entity is spawned in the reserved lair.

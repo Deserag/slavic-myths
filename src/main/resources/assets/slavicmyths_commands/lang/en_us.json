@@ -40,5 +40,7 @@
   "commands.slavicmyths.kingdom.status": "Kingdom placement: %s/%s columns.",
   "commands.slavicmyths.kingdom.cancel": "Placement cancelled; already placed terrain remains. No population activated.",
   "commands.slavicmyths.kingdom.complete": "Malachite Kingdom built. Entrance: %s. Residents activate as you approach.",
-  "commands.slavicmyths.kingdom.error": "Kingdom placement interrupted: %s"
+  "commands.slavicmyths.kingdom.error": "Kingdom placement interrupted: %s",
+  "commands.slavicmyths.workshop.boss_ready": "Clay Ivanushka has spawned in the main hall.",
+  "commands.slavicmyths.workshop.boss_pending": "Clay Ivanushka will spawn when the factory is visited. Difficulty must be above Peaceful."
 }

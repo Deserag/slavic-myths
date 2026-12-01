@@ -71,6 +71,8 @@ public final class IvanWorkshopCommands {
             try{
                 if(!job.step()){
                     it.remove();
+                    boolean spawned=IvanWorkshopRecords.get(job.world).complete(job.world,job.origin);
+                    job.source.sendSuccess(()->spawned?Component.translatableWithFallback("commands.slavicmyths.workshop.boss_ready","Глиняный Иванушка появился в главном зале."):Component.translatableWithFallback("commands.slavicmyths.workshop.boss_pending","Глиняный Иванушка появится при посещении фабрики. Сложность должна быть выше мирной."),false);
                     job.source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.workshop.complete","Гончарная фабрика построена. Вход: %s.",job.origin.offset(22,1,0).toShortString()),true);
                 }
             }catch(RuntimeException e){

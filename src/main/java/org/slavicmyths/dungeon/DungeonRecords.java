@@ -95,7 +95,7 @@ public final class DungeonRecords extends SavedData {
         Fight existing=s.fights.get(f.index());
         if(existing!=null){if(existing.cleared())openGate(w,s,f.index());return 0;}
         if(w.getDifficulty()==Difficulty.PEACEFUL)return 0;
-        if(!manual&&f.index()>0){
+        if(!manual&&!(s.plan.badlandsRoster&&player!=null&&player.isCreative())&&f.index()>0){
             Fight previous=s.fights.get(f.index()-1);
             if(previous==null||!previous.cleared())return 0;
         }
@@ -115,9 +115,22 @@ public final class DungeonRecords extends SavedData {
             boolean main=key<100;
             int dx=count==1?0:i==0?(main?-13:-3):(main?13:3);
             BlockPos at=s.origin.offset(x+dx,y,z+(main?9:0));
-            if(manual)w.getChunk(at.getX()>>4,at.getZ()>>4);
-            if(!w.hasChunkAt(at)||!spawnAir(w,at)||!spawnAir(w,at.above()))return 0;
-            Mob boss=DungeonGuardians.create(w,roster.get(i),at,s.origin,f.index(),group,key,room,roaming);
+            Mob boss=null;
+            // Keep the original position first. Badlands large bosses may need a nearby
+            // clear location if a pillar, a fixture or the player occupies the preferred cell.
+            int[][] offsets=s.plan.badlandsRoster?new int[][]{{0,0},{0,-4},{0,4},{-4,0},{4,0},{-4,-4},{4,-4},{-4,4},{4,4},{0,-8},{0,8}}:new int[][]{{0,0}};
+            for(int[] offset:offsets){
+                BlockPos candidate=at.offset(offset[0],0,offset[1]);
+                int cx=candidate.getX()-s.origin.getX(),cz=candidate.getZ()-s.origin.getZ();
+                if(s.plan.badlandsRoster&&(cx<=arena.x0()+2||cx>=arena.x1()-2||cz<=arena.z0()+2||cz>=arena.z1()-2))continue;
+                if(manual)w.getChunk(candidate.getX()>>4,candidate.getZ()>>4);
+                if(!w.hasChunkAt(candidate)||!spawnAir(w,candidate)||!spawnAir(w,candidate.above()))continue;
+                if(s.plan.badlandsRoster&&!w.getBlockState(candidate.below()).isSolidRender(w,candidate.below()))continue;
+                Mob trial=DungeonGuardians.create(w,roster.get(i),candidate,s.origin,f.index(),group,key,room,roaming);
+                if(trial==null)continue;
+                if(prepared.stream().anyMatch(other->other.getBoundingBox().intersects(trial.getBoundingBox())))continue;
+                boss=trial;break;
+            }
             if(boss==null)return 0;
             prepared.add(boss);
         }
@@ -127,7 +140,7 @@ public final class DungeonRecords extends SavedData {
                 for(Mob other:prepared)if(fight.spawned.contains(other.getUUID()))other.discard();
                 return 0;
             }
-            fight.spawned.add(boss.getUUID());if(player!=null)boss.setTarget(player);
+            fight.spawned.add(boss.getUUID());if(player!=null&&!player.isCreative())boss.setTarget(player);
         }
         s.fights.put(key,fight);setDirty();
         if(player!=null&&key<100)player.displayClientMessage(Component.literal("Хранитель подземелий: победите всех боссов этажа"),true);
@@ -159,7 +172,7 @@ public final class DungeonRecords extends SavedData {
     private void visit(ServerPlayer player){
         BlockPos p=player.blockPosition();
         for(Site s:sites){
-            if(!s.complete)continue;
+            if(!s.complete||player.isCreative()&&!s.plan.badlandsRoster)continue;
             int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
             // A gate may have been outside the loaded chunks when its boss died.
             // Reapply a cleared gate when a player approaches the descent, including after reload.
@@ -179,7 +192,7 @@ public final class DungeonRecords extends SavedData {
         }
     }
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post e){
-        if(e.getEntity() instanceof ServerPlayer p&&!p.isSpectator()&&!p.isCreative()&&p.tickCount%20==0)get(p.serverLevel()).visit(p);
+        if(e.getEntity() instanceof ServerPlayer p&&!p.isSpectator()&&p.tickCount%20==0)get(p.serverLevel()).visit(p);
     }
     @SubscribeEvent public static void breakBlock(BlockEvent.BreakEvent e){
         if(e.getLevel() instanceof ServerLevel w&&!e.getPlayer().isCreative()&&get(w).contains(e.getPos()))e.setCanceled(true);

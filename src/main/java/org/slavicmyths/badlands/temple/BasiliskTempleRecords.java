@@ -35,7 +35,8 @@ public final class BasiliskTempleRecords extends SavedData {
     public static BlockPos center(BlockPos o){return o.offset(0,2,BasiliskTemplePlan.CZ);}
     boolean spawn(ServerLevel w,BlockPos o){
         Site s=sites.get(o);if(s==null||!s.ready||s.dead||s.boss!=null||w.getDifficulty()==Difficulty.PEACEFUL)return false;
-        for(int x=(o.getX()-29)>>4;x<=(o.getX()+30)>>4;x++)for(int z=(o.getZ()-29)>>4;z<=(o.getZ()+30)>>4;z++)if(!w.hasChunk(x,z))return false;
+        BlockPos center=center(o);
+        for(int x=(center.getX()-4)>>4;x<=(center.getX()+4)>>4;x++)for(int z=(center.getZ()-4)>>4;z<=(center.getZ()+4)>>4;z++)if(!w.hasChunk(x,z))return false;
         BlockPos at=center(o);if(!w.getBlockState(at.below()).isSolidRender(w,at.below())||(!w.isEmptyBlock(at)&&!w.getBlockState(at).is(org.slavicmyths.badlands.light.BadlandsLights.NODE.get())))return false;
         Basilisk b=ModEntities.BASILISK.get().create(w);if(b==null)return false;
         b.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);b.setPersistenceRequired();b.getPersistentData().putLong(ORIGIN,o.asLong());
@@ -43,11 +44,11 @@ public final class BasiliskTempleRecords extends SavedData {
         s.boss=b.getUUID();setDirty();return true;
     }
     @SubscribeEvent public static void visit(PlayerTickEvent.Post e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||p.isCreative()||p.tickCount%20!=0)return;
+        if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||p.tickCount%20!=0)return;
         var r=get(p.serverLevel());for(var s:r.sites.values())if(s.ready&&!s.dead&&s.boss==null&&inside(s.origin,p.blockPosition()))r.spawn(p.serverLevel(),s.origin);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent e){
-        if(e.getEntity() instanceof Basilisk b&&b.level() instanceof ServerLevel w&&bound(b)){
+        if(!e.isCanceled()&&e.getEntity() instanceof Basilisk b&&b.level() instanceof ServerLevel w&&bound(b)){
             var r=get(w);var s=r.sites.get(origin(b));if(s!=null&&b.getUUID().equals(s.boss)){s.dead=true;r.setDirty();}
         }
     }
