@@ -92,7 +92,7 @@ public final class MountainMineCommands {
             if(job.world.getServer()!=e.getServer())continue;
             try{
                 if(!job.step()){
-                    it.remove();
+                    it.remove();job.piece.completeManual(job.world);
                     job.source.sendSuccess(()->Component.translatableWithFallback("commands.slavicmyths.mine.complete","Горный рудник построен. Вход: %s.",job.entrance.toShortString()),true);
                 }
             }catch(RuntimeException ex){

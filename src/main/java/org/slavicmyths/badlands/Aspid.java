@@ -27,14 +27,13 @@ import static org.slavicmyths.badlands.AspidRules.*;
 import static org.slavicmyths.badlands.AspidRules.Attack.*;
 
 /**
- * Authoritative server combat implementation. Registry/client integration is deliberately
- * deferred until the approved V2 mesh and multipart transforms can be integrated together.
+ * Server combat and shared V2 centerline. The client reconstruction is provisional.
  */
 public final class Aspid extends Monster {
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT),
         AGE=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT),
         PHASE=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT),
-        COOLING=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT);
+        COOLING=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT),COIL=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> HEAT=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> AIR=SynchedEntityData.defineId(Aspid.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.aspid","Меднобронный Аспид"),BossEvent.BossBarColor.WHITE,BossEvent.BossBarOverlay.PROGRESS);
@@ -47,9 +46,41 @@ public final class Aspid extends Monster {
     private record Blade(Vec3 position,Vec3 velocity,int life){}
     private final List<Blade> blades=new ArrayList<>();
     private boolean forcedLanding,overheatPending,landingShock;
-    public Aspid(EntityType<? extends Aspid> type,Level world){
-        super(type,world);setPersistenceRequired();xpReward=300;setHealth(getMaxHealth());
+    private static final int BODY_PARTS=17;
+    private final Segment[] parts=new Segment[BODY_PARTS+10];
+    public static final class Segment extends net.neoforged.neoforge.entity.PartEntity<Aspid>{
+        private final float width,height;
+        Segment(Aspid parent,float w,float h){super(parent);width=w;height=h;noPhysics=true;refreshDimensions();}
+        @Override protected void defineSynchedData(SynchedEntityData.Builder b){}
+        @Override protected void addAdditionalSaveData(CompoundTag n){}
+        @Override protected void readAdditionalSaveData(CompoundTag n){}
+        @Override public EntityDimensions getDimensions(Pose p){return EntityDimensions.scalable(width,height);}
+        @Override public boolean isPickable(){return true;}
+        @Override public boolean shouldBeSaved(){return false;}
+        @Override public boolean is(Entity e){return e==this||e==getParent();}
+        @Override public boolean hurt(DamageSource source,float amount){return getParent().hurt(source,amount);}
     }
+    @Override public boolean isMultipartEntity(){return true;}
+    @Override public net.neoforged.neoforge.entity.PartEntity<?>[] getParts(){return parts;}
+    @Override public void setId(int id){super.setId(id);if(parts!=null)for(int i=0;i<parts.length;i++)if(parts[i]!=null)parts[i].setId(id+i+1);}
+    public Aspid(EntityType<? extends Aspid> type,Level world){
+        super(type,world);setPersistenceRequired();xpReward=300;setHealth(getMaxHealth());noCulling=true;
+        for(int i=0;i<BODY_PARTS;i++){float r=(float)AspidCombatPose.radius(i/(double)(BODY_PARTS-1));parts[i]=new Segment(this,r*2,r*1.72F);}
+        parts[BODY_PARTS]=new Segment(this,2.1F,1.6F);
+        parts[BODY_PARTS+1]=new Segment(this,.7F,.7F);
+        for(int i=BODY_PARTS+2;i<parts.length;i++)parts[i]=new Segment(this,1.6F,1.1F);
+    }
+    public int coilDirection(){return entityData.get(COIL);}
+    private void updateParts(){
+        var line=AspidCombatPose.line(airborne(),action(),age(),coilDirection());
+        for(int i=0;i<BODY_PARTS;i++)placePart(i,world(AspidCombatPose.at(line,i/(double)(BODY_PARTS-1))));
+        placePart(BODY_PARTS,world(AspidCombatPose.mouth(line,age(),action())));
+        placePart(BODY_PARTS+1,world(AspidCombatPose.tail(line)));
+        int i=BODY_PARTS+2;
+        for(int sign:new int[]{-1,1})for(int j=1;j<=4;j++)placePart(i++,world(AspidCombatPose.wing(line,sign,j*1.65,2.4,.8,airborne(),action(),age())));
+    }
+    private void placePart(int i,Vec3 p){parts[i].setPos(p.x,p.y-parts[i].getBbHeight()*.5,p.z);}
+
     public static AttributeSupplier.Builder attributes(){
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,BASE_HP)
             .add(Attributes.ARMOR,ARMOR).add(Attributes.ARMOR_TOUGHNESS,TOUGHNESS)
@@ -64,7 +95,7 @@ public final class Aspid extends Monster {
     }
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
-        super.defineSynchedData(b);b.define(ACTION,0);b.define(AGE,0);b.define(PHASE,1);b.define(COOLING,0);b.define(HEAT,0F);b.define(AIR,false);
+        super.defineSynchedData(b);b.define(ACTION,0);b.define(AGE,0);b.define(PHASE,1);b.define(COOLING,0);b.define(COIL,1);b.define(HEAT,0F);b.define(AIR,false);
     }
     public Attack action(){return Attack.values()[Math.clamp(entityData.get(ACTION),0,Attack.values().length-1)];}
     public int age(){return entityData.get(AGE);}
@@ -88,6 +119,7 @@ public final class Aspid extends Monster {
     private boolean valid(ServerPlayer p){
         return p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
             &&distanceToSqr(p)<=96*96&&(home==null||p.position().distanceToSqr(home)<=112*112)
+            &&org.slavicmyths.badlands.mine.AspidLairRecords.allows(this,p.position())
             &&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);
     }
     private List<ServerPlayer> players(ServerLevel w){return w.players().stream().filter(this::valid).toList();}
@@ -133,6 +165,7 @@ public final class Aspid extends Monster {
         return true;
     }
     private boolean clear(ServerLevel w,Vec3 d){
+        if(!org.slavicmyths.badlands.mine.AspidLairRecords.allows(this,position().add(d)))return false;
         AABB box=getBoundingBox().expandTowards(d);
         if(!loaded(w,box)||!w.noCollision(this,box))return false;
         for(int i=1;i<=16;i++){double u=i/16.0;Vec3 p=body(u);double r=AspidCombatPose.radius(u)*.85;AABB part=new AABB(p.x-r,p.y-r*.80,p.z-r,p.x+r,p.y+r*.80,p.z+r).expandTowards(d);if(!loaded(w,part)||!w.noCollision(this,part))return false;}
@@ -152,7 +185,9 @@ public final class Aspid extends Monster {
         for(int r:new int[]{0,6,12,20,28})for(int i=0;i<(r==0?1:12);i++){
             double a=i*Math.PI/6;BlockPos at=BlockPos.containing(preferred.x+r*Math.cos(a),getY(),preferred.z+r*Math.sin(a));
             if(!w.hasChunkAt(at))continue;
-            BlockPos surface=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at);
+            BlockPos surface=org.slavicmyths.badlands.mine.AspidLairRecords.bound(this)?null:w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at);
+            if(surface==null)for(int y=(int)Math.floor(home.y)+5;y>=(int)Math.floor(home.y)-5;y--){BlockPos q=new BlockPos(at.getX(),y,at.getZ());if(w.getBlockState(q.below()).isFaceSturdy(w,q.below(),Direction.UP)&&org.slavicmyths.badlands.StructureBossSpawn.air(w,q)&&org.slavicmyths.badlands.StructureBossSpawn.air(w,q.above())){surface=q;break;}}
+            if(surface==null||!org.slavicmyths.badlands.mine.AspidLairRecords.allows(this,Vec3.atBottomCenterOf(surface)))continue;
             if(Math.abs(surface.getY()-home.y)>32||!w.getBlockState(surface.below()).isFaceSturdy(w,surface.below(),Direction.UP)||!w.getFluidState(surface).isEmpty())continue;
             Vec3 v=Vec3.atBottomCenterOf(surface);AABB b=getBoundingBox().move(v.subtract(position()));
             if(loaded(w,b)&&w.noCollision(this,b))return v;
@@ -219,7 +254,7 @@ public final class Aspid extends Monster {
         aim=p.position();launch=position();if(!airborne())face(aim);
         if(a==COILS){Vec3 d=flat(aim.subtract(position()));if(d.lengthSqr()>.01){Vec3 radial=d.normalize();coilSign=1;face(position().add(new Vec3(radial.z,0,-radial.x)));aim=position().add(radial.scale(4.4));}}
         else coilSign=random.nextBoolean()?1:-1;
-        change(a);stop();
+        entityData.set(COIL,coilSign);change(a);stop();
         ready[a.ordinal()]=level().getGameTime()+a.cooldown;warm(a.heat);
         playSound(SoundEvents.IRON_GOLEM_ATTACK,1.6F,.65F);
         if(a==LAND){forcedLanding=true;landingShock=true;landing=null;landAge=0;}
@@ -295,7 +330,10 @@ public final class Aspid extends Monster {
         for(var p:players(w))if(!bar.getPlayers().contains(p))bar.addPlayer(p);
     }
     @Override public void tick(){
-        super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;
+        super.tick();try{combatTick();}finally{updateParts();}
+    }
+    private void combatTick(){
+        if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(home==null)home=position();updateBar(w);
         entityData.set(AGE,age()+1);
         int next=AspidRules.phase(getHealth(),getMaxHealth(),phase());

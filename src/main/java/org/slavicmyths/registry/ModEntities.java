@@ -50,6 +50,7 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> STRIPED_HYENA = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.STRIPED_HYENA, 0.85F, 1.1F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> PERSIAN_LEOPARD = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD, 0.85F, 1.1F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> PHEASANT = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT, 0.45F, 0.65F);
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.Aspid>> ASPID=ENTITIES.register("aspid",()->EntityType.Builder.of(org.slavicmyths.badlands.Aspid::new,MobCategory.MONSTER).sized(2.2F,3.8F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:aspid"));
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.Basilisk>> BASILISK=ENTITIES.register("basilisk",()->EntityType.Builder.of(org.slavicmyths.badlands.Basilisk::new,MobCategory.MONSTER).sized(2.5F,4.6F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:basilisk"));
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.badlands.BasiliskGuard>> BASILISK_GUARD=ENTITIES.register("basilisk_guard",()->EntityType.Builder.of(org.slavicmyths.badlands.BasiliskGuard::new,MobCategory.MONSTER).sized(.9F,1.8F).clientTrackingRange(16).build("slavicmyths:basilisk_guard"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.badlands.GriffonBoss>> GREAT_GRIFFON_VULTURE = ENTITIES.register("great_griffon_vulture",()->EntityType.Builder.of(org.slavicmyths.badlands.GriffonBoss::new,MobCategory.CREATURE).sized(2.2F,4.5F).clientTrackingRange(32).updateInterval(1).build("slavicmyths:great_griffon_vulture"));
@@ -138,6 +139,7 @@ public final class ModEntities {
         event.put(STRIPED_HYENA.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.STRIPED_HYENA).build());
         event.put(PERSIAN_LEOPARD.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD).build());
         event.put(PHEASANT.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.PHEASANT).build());
+        event.put(ASPID.get(),org.slavicmyths.badlands.Aspid.attributes().build());
         event.put(BASILISK.get(),org.slavicmyths.badlands.Basilisk.attributes().build());
         event.put(BASILISK_GUARD.get(),org.slavicmyths.badlands.BasiliskGuard.attributes().build());
         event.put(GREAT_GRIFFON_VULTURE.get(),org.slavicmyths.badlands.GriffonBoss.attributes().build());

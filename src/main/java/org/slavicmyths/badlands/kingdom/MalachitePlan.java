@@ -93,5 +93,5 @@ public final class MalachitePlan {
     public boolean standable(int x,int z,int y){return y>0&&y<H-1&&id(x,z,y-1)!=0&&id(x,z,y)==0&&id(x,z,y+1)==0;}
     public record Home(int x,int z,int y,int width){}
     public static final java.util.List<Home> HOMES=java.util.List.of(new Home(73,43,18,12),new Home(132,43,18,12),new Home(50,65,29,12),new Home(66,65,29,12),new Home(39,87,40,12),new Home(54,87,40,12),new Home(70,87,40,12),new Home(113,87,40,12),new Home(128,87,40,12),new Home(140,87,40,11));
-    public static final int[][] GUARD_POINTS={{100,24,9},{100,44,19},{100,68,30},{100,88,41}};
+    public static final int[][] GUARD_POINTS={{100,24,9},{100,44,19},{41,69,1},{123,69,1}};
 }

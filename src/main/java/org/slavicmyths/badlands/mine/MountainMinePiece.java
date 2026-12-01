@@ -103,7 +103,12 @@ public final class MountainMinePiece extends StructurePiece {
     }
     @Override public void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         render(w,clip);
+        BlockPos center=AspidLairRecords.center(origin,plan);
+        if((center.getX()>>4)==chunk.x&&(center.getZ()>>4)==chunk.z){
+            var level=w.getLevel();level.getServer().execute(()->AspidLairRecords.get(level).register(center));
+        }
     }
+    void completeManual(net.minecraft.server.level.ServerLevel w){AspidLairRecords.get(w).register(AspidLairRecords.center(origin,plan));}
     // Shared with the bounded developer generation command.
     void render(WorldGenLevel w,BoundingBox clip){
         var bounds=getBoundingBox();var p=new BlockPos.MutableBlockPos();
