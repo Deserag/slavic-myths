@@ -18,7 +18,7 @@ public final class PosadResidentModel extends HumanoidModel<PosadResidentEntity>
     private final ModelPart[] wings;
     private final ModelPart apron, armor, posadnikArmor, satchel, ceremonialSash;
     private final ModelPart farmerHat, mushroomHood, herbalistHood, cookCap, collar;
-    private final ModelPart smithGauntletLeft, smithGauntletRight, bandolier, toolPouch, waistcoat, cape;
+    private final ModelPart smithGauntletLeft, smithGauntletRight, sleeveLeft, sleeveRight, bandolier, toolPouch, waistcoat, cape;
 
     public PosadResidentModel() {
         super(createRoot());
@@ -36,6 +36,8 @@ public final class PosadResidentModel extends HumanoidModel<PosadResidentEntity>
         collar = body.getChild("collar");
         smithGauntletLeft = leftArm.getChild("smith_gauntlet");
         smithGauntletRight = rightArm.getChild("smith_gauntlet");
+        sleeveLeft = leftArm.getChild("sleeve");
+        sleeveRight = rightArm.getChild("sleeve");
         bandolier = body.getChild("bandolier");
         toolPouch = body.getChild("tool_pouch");
         waistcoat = body.getChild("waistcoat");
@@ -120,6 +122,10 @@ public final class PosadResidentModel extends HumanoidModel<PosadResidentEntity>
             .addBox(-2.05F, 7.2F, -2.08F, 4.1F, 3.4F, 4.15F), PartPose.ZERO);
         rightArm.addOrReplaceChild("smith_gauntlet", CubeListBuilder.create().texOffs(0, 40)
             .addBox(-2.05F, 7.2F, -2.08F, 4.1F, 3.4F, 4.15F), PartPose.ZERO);
+        leftArm.addOrReplaceChild("sleeve", CubeListBuilder.create().texOffs(20, 20)
+            .addBox(-2.45F, -.5F, -2.45F, 4.9F, 9.4F, 4.9F), PartPose.ZERO);
+        rightArm.addOrReplaceChild("sleeve", CubeListBuilder.create().texOffs(20, 20)
+            .addBox(-2.45F, -.5F, -2.45F, 4.9F, 9.4F, 4.9F), PartPose.ZERO);
         return LayerDefinition.create(mesh, 64, 64).bakeRoot();
     }
     @Override public void setupAnim(PosadResidentEntity entity, float walk, float stride, float age, float yaw, float pitch) {
@@ -158,6 +164,8 @@ public final class PosadResidentModel extends HumanoidModel<PosadResidentEntity>
         collar.visible = leader;
         smithGauntletLeft.visible = role==Role.BLACKSMITH||role==Role.WEAPONSMITH;
         smithGauntletRight.visible = smithGauntletLeft.visible;
+        sleeveLeft.visible = true;
+        sleeveRight.visible = true;
         bandolier.visible = role==Role.SOTNIK||role==Role.WEAPONSMITH;
         toolPouch.visible = !guard && !leader;
         waistcoat.visible = !guard && !leader;

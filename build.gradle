@@ -690,7 +690,7 @@ if (project.hasProperty('posadCheck')) {
  neoForge.mods { slavicmyths_posad { sourceSet sourceSets.posadCheck } }
  neoForge.runs { posadChecks {
   type = 'gameTestServer'
-  gameDirectory = file('run-posad-isolated')
+  gameDirectory = file(project.findProperty('posadCheckDirectory') ?: 'run-posad-isolated')
   systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_posad'
  } }
 }
@@ -942,6 +942,7 @@ apply from: 'gradle/hala-assets.gradle'
 apply from: 'gradle/indrik-assets.gradle'
 apply from: 'gradle/lamya-assets.gradle'
 apply from: 'gradle/lost-oasis-assets.gradle'
+if (project.hasProperty('posadNativeCheck')) apply from: 'tools/posad-native-dedicated.gradle'
 
 
 // Standalone dungeon planner regression: run as JavaExec, not JUnit discovery.

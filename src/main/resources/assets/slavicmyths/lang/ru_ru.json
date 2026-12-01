@@ -7121,7 +7121,7 @@
   "item.slavicmyths.buried_hammer": "Молот погребённых",
   "entity.slavicmyths.griffon_vulture": "Белоголовый сип",
   "item.slavicmyths.griffon_vulture_spawn_egg": "Яйцо призыва белоголового сипа",
-  "entity.slavicmyths.great_griffon_vulture": "Великий белоголовый сип",
+"entity.slavicmyths.great_griffon_vulture": "Великий белоголовый сип",
   "item.slavicmyths.great_griffon_vulture_spawn_egg": "Яйцо призыва Великого сипа"
 ,
   "entity.slavicmyths.gold_lizard": "Золотоносный ящер",
@@ -7189,5 +7189,8 @@
   "block.slavicmyths.ore_rubble": "Рудный отвал",
   "item.slavicmyths.malachite": "Малахит",
   "item.slavicmyths.jasper": "Яшма",
-  "item.slavicmyths.agate": "Агат"
+  "item.slavicmyths.agate": "Агат",
+"subtitles.slavicmyths.posad_resident_idle": "Пекельный житель ворчит",
+  "subtitles.slavicmyths.posad_resident_hurt": "Пекельный житель вскрикивает",
+  "subtitles.slavicmyths.posad_resident_death": "Пекельный житель погибает"
 }

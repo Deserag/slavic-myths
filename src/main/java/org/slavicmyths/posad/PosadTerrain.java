@@ -69,6 +69,18 @@ public final class PosadTerrain {
                 var pos=transform.world(lane,112+length);
                 if(p.get(pos.x(),deck-1,pos.z())!=Material.NATURAL||!p.clear(pos.x(),deck,pos.z(),3)) {bank=false;break;}
             }
+            // The bridge must reach walkable shore, not merely touch one safe
+            // column before a cliff or a wall. Match the eight-cell exterior
+            // approach used by the physical dedicated-server probe.
+            for(int step=1;bank&&step<=8;step++) {
+                var pos=transform.world(56,112+length+step);
+                var floor=p.get(pos.x(),deck,pos.z());
+                if(floor!=Material.NATURAL
+                    ||p.get(pos.x(),deck-1,pos.z())!=Material.NATURAL
+                    ||p.get(pos.x(),deck-2,pos.z())!=Material.NATURAL
+                    ||p.get(pos.x(),deck+1,pos.z())!=Material.AIR
+                    ||p.get(pos.x(),deck+2,pos.z())!=Material.AIR)bank=false;
+            }
             if(!bank)continue;
             var supports=new ArrayList<Support>();
             // Rotate the foundation support coordinates back into this plan's local frame.

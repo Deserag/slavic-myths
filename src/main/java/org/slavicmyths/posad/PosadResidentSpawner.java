@@ -46,7 +46,7 @@ public final class PosadResidentSpawner {
             }
             PosadResidentEntity npc = ModEntities.POSAD_RESIDENT.get().create(world);
             if (npc == null) { blocked++; continue; }
-            BlockPos spot = safe(world, member.worldX(), deckY, member.worldZ(), npc);
+            BlockPos spot = safe(world, member.worldX(), deckY, member.worldZ(), npc, member.member().role() == PosadPopulationPlan.Role.POSADNIK);
             if (spot == null) { blocked++; continue; }
             npc.moveTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, turns * 90F, 0);
             npc.configure(member, settlement, spot);
@@ -83,7 +83,7 @@ public final class PosadResidentSpawner {
             if (world.getEntity(identity) != null) { records.markSpawned(settlement, slot); existing++; continue; }
             PosadResidentEntity npc = ModEntities.POSAD_RESIDENT.get().create(world);
             if (npc == null) { blocked++; continue; }
-            BlockPos spot = safe(world, origin.getX() + dx, origin.getY(), origin.getZ() + dz, npc);
+            BlockPos spot = safe(world, origin.getX() + dx, origin.getY(), origin.getZ() + dz, npc, member.role() == PosadPopulationPlan.Role.POSADNIK);
             if (spot == null) { blocked++; continue; }
             var positioned = new PosadPopulationPlan.WorldMember(identity, member, origin.getX() + dx, origin.getZ() + dz);
             npc.moveTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, 0, 0);
@@ -92,9 +92,10 @@ public final class PosadResidentSpawner {
         }
         return new Result(added, existing, blocked);
     }
-    private static BlockPos safe(ServerLevel world, int x, int deckY, int z, PosadResidentEntity npc) {
+    private static BlockPos safe(ServerLevel world, int x, int deckY, int z, PosadResidentEntity npc, boolean leader) {
         // Look only inside a fixed 5x5 area and four deck levels. Failed candidates stay retryable.
-        for (int radius = 0; radius <= 2; radius++) for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
+        int maxRadius = leader ? 5 : 2;
+        for (int radius = 0; radius <= maxRadius; radius++) for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
             if (radius > 0 && Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
             for (int dy = 1; dy <= 4; dy++) {
                 BlockPos p = new BlockPos(x + dx, deckY + dy, z + dz), below = p.below();

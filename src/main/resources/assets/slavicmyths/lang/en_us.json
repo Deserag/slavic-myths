@@ -7123,7 +7123,7 @@
   "item.slavicmyths.buried_hammer": "Buried Hammer",
   "entity.slavicmyths.griffon_vulture": "Griffon Vulture",
   "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg",
-  "entity.slavicmyths.great_griffon_vulture": "Great Griffon Vulture",
+"entity.slavicmyths.great_griffon_vulture": "Great Griffon Vulture",
   "item.slavicmyths.great_griffon_vulture_spawn_egg": "Great Griffon Vulture Spawn Egg"
 ,
   "entity.slavicmyths.gold_lizard": "Gold-bearing Lizard",
@@ -7191,5 +7191,8 @@
   "block.slavicmyths.ore_rubble": "Ore Rubble",
   "item.slavicmyths.malachite": "Malachite",
   "item.slavicmyths.jasper": "Jasper",
-  "item.slavicmyths.agate": "Agate"
+  "item.slavicmyths.agate": "Agate",
+"subtitles.slavicmyths.posad_resident_idle": "Infernal resident murmurs",
+  "subtitles.slavicmyths.posad_resident_hurt": "Infernal resident hurts",
+  "subtitles.slavicmyths.posad_resident_death": "Infernal resident dies"
 }

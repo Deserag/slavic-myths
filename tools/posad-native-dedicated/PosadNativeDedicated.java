@@ -21,9 +21,11 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @Mod("slavicmyths_posadnative") @EventBusSubscriber(modid="slavicmyths_posadnative")
 public final class PosadNativeDedicated {
  private static int candidate,cursor,ticks;private static PosadPiece piece;private static Structure structure;
+ private static final List<ChunkPos> searchCells=new ArrayList<>();
  private static final List<ChunkPos> chunks=new ArrayList<>();private static boolean finished;
  private static long worstNanos,startedNanos;
  private static int populationPhase=-1,untilTick,popCursor,verifiedBlocks;
+ private static int verifyAfterTick;
  private static ServerPlayer first,second;
  private static void move(ServerLevel world,ServerPlayer player,int x,int z){
   var cell=PosadGeometry.rotate(new PosadGeometry.Cell(x,z),piece.turns());var at=piece.anchor().offset(cell.x(),1,cell.z());
@@ -61,9 +63,21 @@ public final class PosadNativeDedicated {
  private static Path manifest(MinecraftServer server){return server.getWorldPath(LevelResource.ROOT).resolve("posad-native.properties");}
  private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
  @SubscribeEvent public static void started(ServerStartedEvent event)throws Exception{
+  if(Boolean.getBoolean("netherboss.survey")||Boolean.getBoolean("netherboss.census"))return;
   var server=event.getServer();check(server.isDedicatedServer(),"Not a dedicated server");startedNanos=System.nanoTime();
   structure=server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad"));
   check(structure!=null,"Missing native registry ID");
+  if(Boolean.getBoolean("posadnative.radial")){
+   var w=server.getLevel(Level.NETHER);
+   var placement=(RandomSpreadStructurePlacement)server.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
+    .get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad")).placement();
+   for(int gx=-7;gx<=7;gx++)for(int gz=-7;gz<=7;gz++){
+    var cp=placement.getPotentialStructureChunk(w.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+    if(Math.hypot(cp.getMiddleBlockX(),cp.getMiddleBlockZ())<=4800)searchCells.add(cp);
+   }
+   searchCells.sort(Comparator.comparingDouble(cp->Math.hypot(cp.getMiddleBlockX(),cp.getMiddleBlockZ())));
+   System.out.println("POSAD_RADIAL_BUDGET seed="+w.getSeed()+" radius=4800 cells="+searchCells.size());
+  }
   if(System.getProperty("posadnative.stage").equals("reload")){
    var p=new Properties();try(var input=Files.newInputStream(manifest(server))){p.load(input);}
    var w=server.getLevel(Level.NETHER);int cx=Integer.parseInt(p.getProperty("startX")),cz=Integer.parseInt(p.getProperty("startZ"));
@@ -77,13 +91,14 @@ public final class PosadNativeDedicated {
   for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)chunks.add(new ChunkPos(x,z));
  }
  @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+  if(Boolean.getBoolean("netherboss.survey")||Boolean.getBoolean("netherboss.census"))return;
   if(finished||++ticks<5)return;var server=event.getServer();var world=server.getLevel(Level.NETHER);long begin=System.nanoTime();
   try{
    if(piece==null){
-    check(candidate<64,"No accepted native start in 64 placement cells");
+    check(candidate<(searchCells.isEmpty()?64:searchCells.size()),"No accepted native start in bounded search cells");
     var placement=(RandomSpreadStructurePlacement)server.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)
      .get(net.minecraft.resources.ResourceLocation.parse("slavicmyths:nether_posad")).placement();
-    var cp=placement.getPotentialStructureChunk(world.getSeed(),candidate++*placement.spacing(),0);
+    var cp=searchCells.isEmpty()?placement.getPotentialStructureChunk(world.getSeed(),candidate++*placement.spacing(),0):searchCells.get(candidate++);
     var chunk=world.getChunkSource().getChunk(cp.x,cp.z,ChunkStatus.STRUCTURE_STARTS,true);
     var start=chunk.getStartForStructure(structure);
     System.out.println("POSAD_REAL_NATIVE_CANDIDATE seed="+world.getSeed()+" index="+(candidate-1)+" chunk="+cp+" accepted="+(start!=null&&start.isValid())+" nanos="+(System.nanoTime()-begin));
@@ -100,8 +115,10 @@ public final class PosadNativeDedicated {
    }
    if(cursor<chunks.size()){
     var cp=chunks.get(cursor++);world.getChunk(cp.x,cp.z);
+    if(cursor==chunks.size())verifyAfterTick=ticks+40;
     System.out.println("POSAD_REAL_NATIVE_CHUNK seed="+world.getSeed()+" built="+cursor+"/"+chunks.size()+" nanos="+(System.nanoTime()-begin));return;
    }
+   if(ticks<verifyAfterTick)return;
    if(populationPhase>=0){
     if(!population(world))return;
    }else{
@@ -128,17 +145,20 @@ public final class PosadNativeDedicated {
    }
    // Check the actual decorated exterior, rather than only authored city blocks.
    // The last bridge voxel identifies its persisted length without changing production APIs.
-   int bridge=0;while(bridge<PosadTerrain.MAX_BRIDGE&&piece.voxel(56,0,113+bridge)!=null)bridge++;
+   int bridge=piece.bridgeLength();
    int blocked=0;
    for(int step=1;step<=8;step++){
     var transform=new PosadTerrain.Plan(piece.anchor().getX(),piece.anchor().getY(),piece.anchor().getZ(),piece.turns(),bridge,List.of());
-    var cell=transform.world(56,112+bridge+step);
-    var at=new BlockPos(cell.x(),piece.anchor().getY()+1,cell.z());world.getChunk(at);
-    boolean floor=!world.getBlockState(at.below()).getCollisionShape(world,at.below()).isEmpty()
-     ||(world.getBlockState(at.below()).getCollisionShape(world,at.below()).isEmpty()&&!world.getBlockState(at.below(2)).getCollisionShape(world,at.below(2)).isEmpty()&&world.getFluidState(at.below()).isEmpty());
-    boolean free=world.getBlockState(at).getCollisionShape(world,at).isEmpty()&&world.getBlockState(at.above()).getCollisionShape(world,at.above()).isEmpty()&&world.getFluidState(at).isEmpty();
-    if(!floor||!free)blocked++;
-    System.out.println("POSAD_REAL_APPROACH step="+step+" at="+at+" floor="+floor+" free="+free+" block="+world.getBlockState(at));
+    int open=0;
+    for(int lane=55;lane<=57;lane++){
+     var cell=transform.world(lane,112+bridge+step);
+     var at=new BlockPos(cell.x(),piece.anchor().getY()+1,cell.z());world.getChunk(at);
+     boolean floor=!world.getBlockState(at.below()).getCollisionShape(world,at.below()).isEmpty();
+     boolean free=world.getBlockState(at).getCollisionShape(world,at).isEmpty()&&world.getBlockState(at.above()).getCollisionShape(world,at.above()).isEmpty()&&world.getFluidState(at).isEmpty();
+     if(floor&&free)open++;
+     System.out.println("POSAD_REAL_APPROACH step="+step+" lane="+lane+" at="+at+" floor="+floor+" free="+free+" block="+world.getBlockState(at));
+    }
+    if(open==0)blocked++;
    }
    System.out.println("POSAD_REAL_APPROACH_AUDIT blocked="+blocked+" bridge="+bridge+" (straight exterior probe; not a pathfinding proof)");
    check(blocked==0,"Surveyed straight shore has blocked or unsupported cells: "+blocked);
