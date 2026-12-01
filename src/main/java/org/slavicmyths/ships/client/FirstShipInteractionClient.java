@@ -57,9 +57,42 @@ public final class FirstShipInteractionClient {
         if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.screen != null || mc.player.isPassenger()) return;
-        if (useMovingDoor(mc, event)) return;
         boolean key = mc.player.getMainHandItem().is(RaftContent.SHIPYARD_KEY.get())
                 || mc.player.getOffhandItem().is(RaftContent.SHIPYARD_KEY.get());
+        if (key) {
+            // Parked helms use the actual vanilla block click.
+            if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult blockHit
+                    && blockHit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
+                        FirstShipEntity.class, new net.minecraft.world.phys.AABB(
+                                blockHit.getBlockPos()).inflate(96D, 48D, 96D))) {
+                    if (blockHit.getBlockPos().equals(ship.physicalHelmBlock())) return;
+                }
+            }
+            Vec3 eye = mc.player.getEyePosition();
+            Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
+            FirstShipEntity nearestHelm = null;
+            double nearestHelmDistance = Double.POSITIVE_INFINITY;
+            for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
+                    FirstShipEntity.class, mc.player.getBoundingBox().inflate(64D, 50D, 64D))) {
+                if (!ship.isMoving() || ship.isRemoved() || ship.helmBlockLocal() == null) continue;
+                var hit = ShipMovingCargoTarget.hit(ship, eye, end, palette(ship));
+                if (hit == null || !ship.helmBlockLocal().equals(hit.cell())) continue;
+                double distance = mc.player.distanceToSqr(ship);
+                if (distance < nearestHelmDistance) {
+                    nearestHelm = ship;
+                    nearestHelmDistance = distance;
+                }
+            }
+            if (nearestHelm != null) {
+                PacketDistributor.sendToServer(new FirstShipNetwork.Command(
+                        nearestHelm.getId(), FirstShipNetwork.PACK_HELM));
+                event.setSwingHand(false);
+                event.setCanceled(true);
+                return;
+            }
+            if (!mc.player.isShiftKeyDown()) return;
+        } else if (useMovingDoor(mc, event)) return;
         if (mc.player.isShiftKeyDown() && !key) {
             placeOnMovingShip(mc, event);
             return;

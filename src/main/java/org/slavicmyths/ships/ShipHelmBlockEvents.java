@@ -24,11 +24,13 @@ public final class ShipHelmBlockEvents {
     @SubscribeEvent
     public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {
         if (event.getLevel().isClientSide || event.getHand() != InteractionHand.MAIN_HAND
-                || event.getEntity().isSecondaryUseActive()
                 || !(event.getEntity() instanceof ServerPlayer player)
                 || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos hit = event.getPos();
         if (!level.getBlockState(hit).is(Blocks.DARK_OAK_FENCE)) return;
+        boolean key = player.getMainHandItem().is(RaftContent.SHIPYARD_KEY.get())
+                || player.getOffhandItem().is(RaftContent.SHIPYARD_KEY.get());
+        if (!key && player.isSecondaryUseActive()) return;
         for (FirstShipEntity ship : level.getEntitiesOfClass(FirstShipEntity.class,
                 new AABB(hit).inflate(96D, 48D, 96D))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
@@ -44,6 +46,11 @@ public final class ShipHelmBlockEvents {
             BlockPos helm = FirstShipBlockHull.world(
                     ship.blockAnchor(), ship.quarterTurns(), 0, y, z);
             if (!hit.equals(helm)) continue;
+            if (key) {
+                event.setCancellationResult(ship.packFromHelmBlock(player, hit));
+                event.setCanceled(true);
+                return;
+            }
             if (ship.tryHelmFromBlock(player, hit)) {
                 event.setCancellationResult(InteractionResult.CONSUME);
                 event.setCanceled(true);

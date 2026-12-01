@@ -632,7 +632,7 @@ public final class FirstShipEntity extends Boat {
             ListTag cargo = modularConfiguration == null
                     ? FirstShipBlockHull.pack(server, blockAnchor, quarterTurns,
                             rigLevel, fabricQuality, geometryVersion)
-                    : ShipModularBlockHull.pack(server, blockAnchor, quarterTurns,
+                    : ShipModularBlockHull.packForKey(server, blockAnchor, quarterTurns,
                             modularConfiguration);
             if (cargo == null) return ItemStack.EMPTY;
             pack.put("BlockCargo", cargo);
@@ -684,7 +684,9 @@ public final class FirstShipEntity extends Boat {
     }
 
     /** No packing while anybody stands in the hold or on the deck. */
-    private boolean hasWalkers() {
+    private boolean hasWalkers() { return hasWalkers(null); }
+
+    private boolean hasWalkers(Player except) {
         ShipBuildConfiguration config = modularConfiguration();
         double beam = config == null ? 8D : config.width() / 2D + 3D;
         double length = config == null ? 8D : config.length() / 2D + 3D;
@@ -694,7 +696,7 @@ public final class FirstShipEntity extends Boat {
         AABB area = getBoundingBox().inflate(Math.max(beam, length), vertical,
                 Math.max(beam, length));
         for (Player player : level().getEntitiesOfClass(Player.class, area)) {
-            if (player.isPassenger()) continue;
+            if (player == except || player.isPassenger()) continue;
             FirstShipHull.Point local = FirstShipHull.toLocal(
                     player.getX(), player.getZ(), getX(), getZ(), getYRot());
             if (withinShip(local.x(), local.z())
@@ -708,9 +710,60 @@ public final class FirstShipEntity extends Boat {
     }
 
     public InteractionResult packWithKey(Player player) {
+        return packWithKey(player, false);
+    }
+
+    private static boolean holdsShipyardKey(Player player) {
+        return player.getMainHandItem().is(RaftContent.SHIPYARD_KEY.get())
+                || player.getOffhandItem().is(RaftContent.SHIPYARD_KEY.get());
+    }
+
+    /** Physical and detached helm interactions share one hull-local position. */
+    public BlockPos helmBlockLocal() {
+        ShipBuildConfiguration config = modularConfiguration();
+        if (config == null) return null;
+        boolean iv = config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
+                && config.hullRevision() == 4;
+        return new BlockPos(0, (int)helmSeatHeight(),
+                iv ? -config.length() / 2 + 8 : (int)helmWheelZ());
+    }
+
+    public BlockPos physicalHelmBlock() {
+        BlockPos local = helmBlockLocal();
+        return local == null || !isNativeHull() || isMoving() ? null
+                : FirstShipBlockHull.world(blockAnchor(), quarterTurns(),
+                        local.getX(), local.getY(), local.getZ());
+    }
+
+    public InteractionResult packFromHelmBlock(ServerPlayer player, BlockPos clicked) {
+        BlockPos expected = physicalHelmBlock();
+        if (expected == null || !expected.equals(clicked)
+                || player.level() != level() || !holdsShipyardKey(player)
+                || !level().getBlockState(expected).is(Blocks.DARK_OAK_FENCE)
+                || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(expected)) > 36D)
+            return InteractionResult.FAIL;
+        return packWithKey(player, true);
+    }
+
+    public InteractionResult packFromMovingHelm(ServerPlayer player) {
+        BlockPos expected = helmBlockLocal();
+        if (expected == null || !isMoving() || movingBody == null
+                || player.level() != level() || !holdsShipyardKey(player))
+            return InteractionResult.FAIL;
+        Vec3 eye = player.getEyePosition();
+        var hit = ShipMovingCargoTarget.hit(this, eye,
+                eye.add(player.getLookAngle().scale(5D)), movingBody.palette());
+        if (hit == null || !expected.equals(hit.cell())
+                || !visibleMovingCell(player, expected)) return InteractionResult.FAIL;
+        return packWithKey(player, true);
+    }
+
+    private InteractionResult packWithKey(Player player, boolean atHelm) {
         if (level().isClientSide) return InteractionResult.SUCCESS;
-        if (!(player instanceof ServerPlayer) || quarantinedModules != null || packing || isRemoved() || isVehicle()
-                || hasWalkers() || getDeltaMovement().horizontalDistanceSqr() > .0005D
+        if (!(player instanceof ServerPlayer) || !player.isAlive() || player.isSpectator()
+                || player.isPassenger() || !player.getAbilities().mayBuild || !holdsShipyardKey(player)
+                || quarantinedModules != null || packing || isRemoved() || isVehicle()
+                || hasWalkers(atHelm ? player : null) || getDeltaMovement().horizontalDistanceSqr() > .0005D
                 || (movingBody != null && (Math.abs(movingBody.motion().speed()) > .008D
                     || Math.abs(movingBody.motion().angularVelocity()) > .15D))) {
             player.displayClientMessage(Component.literal("Судно должно стоять без экипажа и пассажиров"), true);
@@ -732,13 +785,16 @@ public final class FirstShipEntity extends Boat {
             }
         }
         ItemStack stack = packed();
-        if (stack.isEmpty()) return InteractionResult.FAIL;
+        if (stack.isEmpty()) {
+            player.displayClientMessage(Component.literal("Не удалось упаковать корабль: корпус или груз не прошли проверку"), true);
+            return InteractionResult.FAIL;
+        }
         if (nativeHull && !isMoving()) {
             if (!(level() instanceof net.minecraft.server.level.ServerLevel server)
                     || !(modularConfiguration == null
                         ? FirstShipBlockHull.remove(server, blockAnchor, quarterTurns,
                                 rigLevel, fabricQuality, geometryVersion)
-                        : ShipModularBlockHull.remove(server, blockAnchor,
+                        : ShipModularBlockHull.removeForKey(server, blockAnchor,
                                 quarterTurns, modularConfiguration))) {
                 player.displayClientMessage(Component.literal("Корпус изменён или груз повреждён: упаковка заблокирована"), true);
                 return InteractionResult.FAIL;
@@ -746,7 +802,20 @@ public final class FirstShipEntity extends Boat {
         }
         packing = true;
         discard(); // Remove real blocks and ship before granting an inventory item.
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (atHelm) {
+            // Lower the captain into confirmed open water rather than dropping
+            // them from a tall deck. If no such landing exists, use normal gravity.
+            BlockPos water = BlockPos.containing(player.getX(), getY(), player.getZ());
+            if (level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)) {
+                Vec3 target = new Vec3(player.getX(), water.getY() + 1.02D, player.getZ());
+                if (level().noCollision(player, player.getBoundingBox().move(target.subtract(player.position())))) {
+                    ((ServerPlayer)player).teleportTo(target.x(), target.y(), target.z());
+                    player.setDeltaMovement(Vec3.ZERO);
+                    player.fallDistance = 0F;
+                }
+            }
+            player.drop(stack, false);
+        } else if (!player.getInventory().add(stack)) player.drop(stack, false);
         player.displayClientMessage(Component.literal("Корабль упакован вместе с грузом"), true);
         return InteractionResult.CONSUME;
     }

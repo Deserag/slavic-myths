@@ -435,7 +435,7 @@ public final class ShipModularBlockHull {
             if (!level.hasChunkAt(pos)) return null;
             if (matchesHullBlock(level.getBlockState(pos), e.getValue())) continue;
             if (missing != null || !(level.getBlockState(pos).isAir()
-                    || level.getFluidState(pos).is(FluidTags.WATER))) return null;
+                    || level.getBlockState(pos).is(Blocks.WATER))) return null;
             int wx = pos.getX() - anchor.getX(), wz = pos.getZ() - anchor.getZ();
             int x = switch (Math.floorMod(turns, 4)) {
                 case 0 -> wx;
@@ -454,25 +454,56 @@ public final class ShipModularBlockHull {
         return missing;
     }
 
+    /** Recovery-only scan: no per-motion-tick damage scans. */
+    private static List<ShipHullVoxelLayout.Cell> recoveryDamage(ServerLevel level,
+            BlockPos anchor, int turns, Map<BlockPos, BlockState> expected) {
+        List<ShipHullVoxelLayout.Cell> missing = new ArrayList<>();
+        for (var entry : expected.entrySet()) {
+            BlockPos pos = entry.getKey();
+            if (!level.hasChunkAt(pos)) return null;
+            BlockState actual = level.getBlockState(pos);
+            if (matchesHullBlock(actual, entry.getValue())) continue;
+            if ((!actual.isAir() && !actual.is(Blocks.WATER))
+                    || entry.getValue().getBlock() instanceof DoorBlock) return null;
+            BlockState above = expected.get(pos.above());
+            if (above != null && above.getBlock() instanceof DoorBlock) return null;
+            int wx = pos.getX() - anchor.getX(), wz = pos.getZ() - anchor.getZ();
+            int x = switch (Math.floorMod(turns, 4)) {
+                case 0 -> wx; case 1 -> wz; case 2 -> -wx; default -> -wz;
+            };
+            int z = switch (Math.floorMod(turns, 4)) {
+                case 0 -> wz; case 1 -> -wx; case 2 -> -wz; default -> wx;
+            };
+            missing.add(new ShipHullVoxelLayout.Cell(x, pos.getY() - anchor.getY(), z));
+        }
+        return missing.size() < expected.size() ? missing : null;
+    }
+
     private static Snapshot inspect(ServerLevel level, BlockPos anchor, int turns,
             ShipBuildConfiguration config) {
+        return inspect(level, anchor, turns, config, false);
+    }
+
+    private static Snapshot inspect(ServerLevel level, BlockPos anchor, int turns,
+            ShipBuildConfiguration config, boolean keyRecovery) {
         if (config == null || config.withdrawn()) return null;
         Map<BlockPos, BlockState> source = worldPalette(config, anchor, turns);
         ShipHullVoxelLayout.Cell missingCell = null;
+        Set<ShipHullVoxelLayout.Cell> recoveredDamage = new HashSet<>();
         if (!matchesPhysicalHull(level, source)) {
             boolean frigateIV = config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
                     && config.hullRevision() == 4;
             boolean modular = frigateIV
                     || config.shipClass() == ShipSectionPlan.ShipClass.LARGE
                             && config.hullRevision() == 3;
-            if (!modular) return null;
+            if (!modular && !keyRecovery) return null;
             // Prefer the CURRENT topology before legacy subsets. A pre-rail
             // IV palette can match most of a new physical ship while omitting
             // all of its new stair/railing cells; selecting it first incorrectly
             // classifies those extra fixtures as illegal cargo after one damage.
             List<Map<BlockPos, BlockState>> candidates = new ArrayList<>();
             candidates.add(source);
-            candidates.add(previousLightingWorldPalette(config, anchor, turns));
+            if (modular) candidates.add(previousLightingWorldPalette(config, anchor, turns));
             if (frigateIV) {
                 candidates.add(previousDeckRefitIVWorldPalette(config, anchor, turns));
                 candidates.add(previousRecentIVWorldPalette(config, anchor, turns));
@@ -485,6 +516,17 @@ public final class ShipModularBlockHull {
                 source = candidate;
                 found = true;
                 break;
+            }
+            if (!found && keyRecovery) {
+                List<ShipHullVoxelLayout.Cell> damaged =
+                        recoveryDamage(level, anchor, turns, source);
+                if (damaged == null) return null;
+                recoveredDamage.addAll(damaged);
+                source = new LinkedHashMap<>(source);
+                for (var cell : recoveredDamage)
+                    source.remove(FirstShipBlockHull.world(anchor, turns,
+                            cell.x(), cell.y(), cell.z()));
+                found = true;
             }
             if (!found) {
                 // Also support exactly one damaged hull block in either
@@ -509,8 +551,9 @@ public final class ShipModularBlockHull {
             if (!found) return null;
         }
         List<Cargo> cargo = new ArrayList<>();
-        if (missingCell != null)
-            cargo.add(new Cargo(missingCell.x(), missingCell.y(), missingCell.z(),
+        if (missingCell != null) recoveredDamage.add(missingCell);
+        for (var cell : recoveredDamage)
+            cargo.add(new Cargo(cell.x(), cell.y(), cell.z(),
                     MISSING_HULL, Blocks.AIR.defaultBlockState(), new CompoundTag()));
         ShipSuperstructurePlan structure = config.structure();
         Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> cargoPlan =
@@ -526,11 +569,11 @@ public final class ShipModularBlockHull {
                         continue;
                     BlockPos world = FirstShipBlockHull.world(anchor, turns, x, y, z);
                     if (!level.hasChunkAt(world)) return null;
-                    if (missingCell != null && missingCell.x() == x
-                            && missingCell.y() == y && missingCell.z() == z) continue;
+                    if (!recoveredDamage.isEmpty()
+                            && recoveredDamage.contains(new ShipHullVoxelLayout.Cell(x, y, z))) continue;
                     if (source.containsKey(world)) continue;
                     BlockState state = level.getBlockState(world);
-                    if (state.isAir()) continue;
+                    if (state.isAir() || keyRecovery && state.is(Blocks.WATER)) continue;
                     BlockEntity blockEntity = level.getBlockEntity(world);
                     int type = kind(state, blockEntity);
                     if (type == 0 || !cargoCell(cargoPlan, x, y, z,
@@ -545,25 +588,27 @@ public final class ShipModularBlockHull {
     }
 
     private static List<Cargo> decode(ShipBuildConfiguration config, ListTag entries) {
-        if (entries == null || entries.size() > config.width() * config.length() * config.decks())
-            return null;
+        if (entries == null) return null;
         List<Cargo> result = new ArrayList<>();
         Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> cargoPlan =
                 ShipHullVoxelLayout.generate(config.structure());
+        int maxCargo = config.width() * config.length() * config.decks();
+        if (entries.size() > maxCargo + cargoPlan.size()) return null;
         Set<String> occupied = new HashSet<>();
-        int missing = 0;
+        int cargoCount = 0;
         for (int i = 0; i < entries.size(); i++) {
             CompoundTag entry = entries.getCompound(i);
             int x = entry.getInt("X"), y = entry.getInt("Y"), z = entry.getInt("Z");
             int kind = entry.getInt("Kind");
             boolean damage = kind == MISSING_HULL;
+            var part = cargoPlan.get(new ShipHullVoxelLayout.Cell(x, y, z));
             if (kind < 1 || kind > GENERAL_CARGO
-                    || (damage && config.shipClass() != ShipSectionPlan.ShipClass.LARGE
-                            && config.shipClass() != ShipSectionPlan.ShipClass.LARGEST)
-                    || (damage && (++missing > 1 || !cargoPlan.containsKey(
-                            new ShipHullVoxelLayout.Cell(x, y, z))
-                            || cargoPlan.get(new ShipHullVoxelLayout.Cell(x, y, z))
+                    || (damage && (part == null || part == ShipHullVoxelLayout.Part.DOOR
+                            || part == ShipHullVoxelLayout.Part.SAIL
+                            || part == ShipHullVoxelLayout.Part.GUNPORT_SHUTTER
+                            || cargoPlan.get(new ShipHullVoxelLayout.Cell(x, y + 1, z))
                                     == ShipHullVoxelLayout.Part.DOOR))
+                    || (!damage && ++cargoCount > maxCargo)
                     || (!damage && !cargoCell(cargoPlan, x, y, z,
                             config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
                                     && config.hullRevision() == 4))
@@ -918,10 +963,29 @@ public final class ShipModularBlockHull {
         return source == null ? null : encode(source.cargo());
     }
 
+    /** One-time tolerant packing, separate from ordinary motion/rebuild checks. */
+    public static ListTag packForKey(ServerLevel level, BlockPos anchor,
+            int turns, ShipBuildConfiguration config) {
+        Snapshot source = inspect(level, anchor, turns, config, true);
+        if (source == null) return null;
+        ListTag encoded = encode(source.cargo());
+        return decode(config, encoded) == null ? null : encoded;
+    }
+
+    public static boolean removeForKey(ServerLevel level, BlockPos anchor,
+            int turns, ShipBuildConfiguration config) {
+        return removeSnapshot(level, anchor, turns, config, true);
+    }
+
     public static boolean remove(ServerLevel level, BlockPos anchor,
             int turns, ShipBuildConfiguration config) {
-        Snapshot source = inspect(level, anchor, turns, config);
-        if (source == null) return false;
+        return removeSnapshot(level, anchor, turns, config, false);
+    }
+
+    private static boolean removeSnapshot(ServerLevel level, BlockPos anchor,
+            int turns, ShipBuildConfiguration config, boolean keyRecovery) {
+        Snapshot source = inspect(level, anchor, turns, config, keyRecovery);
+        if (source == null || keyRecovery && decode(config, encode(source.cargo())) == null) return false;
         if (clearBlocks(level, anchor, source.hull(), source.cargo(), turns))
             return true;
         if (!placeBlocks(level, source.hull(), source.cargo(), anchor, turns))

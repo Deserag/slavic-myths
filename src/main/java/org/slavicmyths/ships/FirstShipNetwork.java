@@ -20,7 +20,7 @@ public final class FirstShipNetwork {
     public static final int RIG_CONFIGURE = 10, RIG_REMOVE = 11;
     public static final int FORWARD_LEFT = 12, FORWARD_RIGHT = 13;
     public static final int BACKWARD_LEFT = 14, BACKWARD_RIGHT = 15, HELM_IDLE = 16;
-    public static final int DISMOUNT_ACK = 17;
+    public static final int DISMOUNT_ACK = 17, PACK_HELM = 18;
     public static final int CARGO_BASE = 1000;
 
     public record Command(int shipId, int action) implements CustomPacketPayload {
@@ -193,7 +193,8 @@ public final class FirstShipNetwork {
                         "Оснащение меняется в корабельном верстаке: вкладка «Модификации»"), true);
                 return;
             }
-            if (action == HELM && !player.isShiftKeyDown()) ship.tryHelm(player);
+            if (action == PACK_HELM) ship.packFromMovingHelm(player);
+            else if (action == HELM && !player.isShiftKeyDown()) ship.tryHelm(player);
             else if (action == BOARD && !player.isShiftKeyDown()) ship.tryBoard(player);
             else if (action == PACK && player.isShiftKeyDown()
                     && (player.getItemInHand(InteractionHand.MAIN_HAND).is(RaftContent.SHIPYARD_KEY.get())
