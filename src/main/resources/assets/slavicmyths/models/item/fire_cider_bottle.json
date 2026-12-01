@@ -1,3 +1,7 @@
 {
-  "parent": "slavicmyths:item/mead_bottle"
+  "parent": "slavicmyths:item/brew_expansion_bottle_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_fire_cider",
+    "particle": "slavicmyths:item/brew_expansion_fire_cider"
+  }
 }
