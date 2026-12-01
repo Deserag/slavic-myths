@@ -1,0 +1,32 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "INFUSION",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:juniper_berries"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 400,
+  "result": {
+    "id": "slavicmyths:juniper_infusion_mug",
+    "count": 1
+  },
+  "catalyst": {
+    "item": "slavicmyths:wooden_mug"
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "MUST",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:znakhar_blood_base"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:black_pepper"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:berry_mash"
+      },
+      "count": 3
+    }
+  ],
+  "time": 1800,
+  "result": {
+    "id": "slavicmyths:mead_must",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "berserker_wine"
+      }
+    }
+  },
+  "remainders": []
+}

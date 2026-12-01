@@ -94,6 +94,7 @@ public final class ModItemGroup {
         var key = BuiltInRegistries.ITEM.getKey(item);
         if (!key.getNamespace().equals("slavicmyths")) return -1;
         String path = key.getPath();
+        if (org.slavicmyths.brewing.Brewing.ITEMS.containsKey(path)) return -1; // Dedicated brewing tab.
         if (path.startsWith("znakhar_")) return -1; // Dedicated znakhars tab.
         if (path.equals("wooden_barrel")) return -1; // Registered only for old saves.
         if (path.equals("raft_2511_test") || path.startsWith("raft_") || path.startsWith("ship_") ||

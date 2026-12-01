@@ -1,0 +1,38 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "INFUSION",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:cranberry"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 400,
+  "result": {
+    "id": "slavicmyths:cranberry_mors_mug",
+    "count": 1
+  },
+  "catalyst": {
+    "item": "slavicmyths:wooden_mug"
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}
