@@ -21,6 +21,8 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     private int category=-1,page;
     private final List<Integer> shown=new ArrayList<>();
     private boolean[] available;
+    private ItemStack[] snapshot;
+    private int snapshotSelected=-1;
     private String query="";
     public ZnakharScreen(ZnakharMenu menu,Inventory inv,Component title){
         super(menu,inv,title);imageWidth=224;imageHeight=230;inventoryLabelX=32;inventoryLabelY=137;
@@ -57,6 +59,9 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     private void refresh(){
         var all=ZnakharRecipes.all();available=new boolean[all.size()];
         for(int i=0;i<all.size();i++)available[i]=menu.canFill(all.get(i));
+        snapshot=new ItemStack[menu.slots.size()];
+        for(int i=0;i<snapshot.length;i++)snapshot[i]=menu.slots.get(i).getItem().copy();
+        snapshotSelected=menu.selected;
         rebuild();
     }
     private void rebuild(){
@@ -72,7 +77,15 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         page=Math.max(0,Math.min(page,pages()-1));
     }
     private int pages(){return Math.max(1,(shown.size()+PER_PAGE-1)/PER_PAGE);}
-    @Override protected void containerTick(){super.containerTick();if(bookOpen)refresh();}
+    private boolean inventoryChanged(){
+        if(snapshot==null||snapshotSelected!=menu.selected||snapshot.length!=menu.slots.size())return true;
+        for(int i=0;i<snapshot.length;i++){
+            var now=menu.slots.get(i).getItem();var before=snapshot[i];
+            if(now.getCount()!=before.getCount()||!now.isEmpty()&&!ItemStack.isSameItemSameComponents(now,before))return true;
+        }
+        return false;
+    }
+    @Override protected void containerTick(){super.containerTick();if(bookOpen&&inventoryChanged())refresh();}
     private static boolean inside(double x,double y,int l,int t,int w,int h){return x>=l&&x<l+w&&y>=t&&y<t+h;}
     private void frame(GuiGraphics g,int x,int y,int w,int h,int fill){
         g.fill(x,y,x+w,y+h,EDGE);g.fill(x+1,y+1,x+w-1,y+h-1,0xffbda27c);g.fill(x+3,y+3,x+w-3,y+h-3,fill);
@@ -154,7 +167,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         String station=ZnakharRecipes.station(menu.recipe());
         craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready()&&(!bookOpen||wide());
         super.render(g,x,y,t);
-        if(bookOpen){g.pose().pushPose();g.pose().translate(0,0,300);drawBook(g,x,y,t);g.pose().popPose();}
+        if(bookOpen){g.pose().pushPose();g.pose().translate(0,0,200);drawBook(g,x,y,t);g.pose().popPose();}
         if(bookOpen&&inside(x,y,bx(),by(),BOOK_W,imageHeight)){
             int rx=x-bx()-101,ry=y-by()-45;
             if(rx>=0&&rx<COLS*21&&ry>=0&&ry<ROWS*21){
@@ -205,7 +218,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         for(var p:r.catalysts())lines.add(Component.literal(p.stack().getHoverName().getString()+" — "+catalystHint(p)).withStyle(net.minecraft.ChatFormatting.GRAY));
         if(r.id().equals("doll_bound"))lines.add(Component.literal("Игла должна содержать образец").withStyle(net.minecraft.ChatFormatting.YELLOW));
         if(!station.isEmpty())lines.add(Component.literal("На столе не готовится").withStyle(net.minecraft.ChatFormatting.GRAY));
-        else lines.add(Component.literal(menu.canFill(r)?"Нажмите для раскладки":"Недостаточно подходящих ингредиентов или места").withStyle(menu.canFill(r)?net.minecraft.ChatFormatting.GREEN:net.minecraft.ChatFormatting.RED));
+        else {boolean can=menu.canFill(r);lines.add(Component.literal(can?"Нажмите для раскладки":"Недостаточно подходящих ингредиентов или места").withStyle(can?net.minecraft.ChatFormatting.GREEN:net.minecraft.ChatFormatting.RED));}
         g.renderComponentTooltip(font,lines,x,y);
     }
     private boolean bookClick(double x,double y,int button){
