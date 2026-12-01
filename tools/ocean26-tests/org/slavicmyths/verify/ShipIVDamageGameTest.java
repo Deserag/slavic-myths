@@ -26,6 +26,11 @@ import java.util.Map;
 public final class ShipIVDamageGameTest {
     @GameTest(template = "empty", timeoutTicks = 100, batch = "damage_speed")
     public static void cachedHullEfficiencyLimitsMotion(GameTestHelper test) {
+        test.assertTrue(ShipMovingContraption.addedBlockMass(Blocks.OAK_PLANKS.defaultBlockState())
+                        < ShipMovingContraption.addedBlockMass(Blocks.STONE.defaultBlockState())
+                        && ShipMovingContraption.addedBlockMass(Blocks.STONE.defaultBlockState())
+                        < ShipMovingContraption.addedBlockMass(Blocks.IRON_BLOCK.defaultBlockState()),
+                "Additional wood, stone and metal masses are not distinct");
         var intactRudder = new ShipRigidMotion(new ShipRigidMotion.Pose(0D, 0D, 0D));
         var damagedRudder = new ShipRigidMotion(new ShipRigidMotion.Pose(0D, 0D, 0D));
         for (int tick = 0; tick < 30; tick++) {

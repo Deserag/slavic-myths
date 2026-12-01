@@ -12,6 +12,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
@@ -33,6 +34,7 @@ public final class ShipMovingContraption {
     private double hullEfficiency;
     private double rigEfficiency;
     private double rudderEfficiency;
+    private double extraMass;
     private final Set<BlockPos> openDoors = new HashSet<>();
     private final int waterlineY;
     private final TravelMode mode;
@@ -53,6 +55,7 @@ public final class ShipMovingContraption {
         this.hullEfficiency = 1D;
         this.rigEfficiency = 1D;
         this.rudderEfficiency = 1D;
+        this.extraMass = 0D;
         this.detached = detached;
     }
 
@@ -68,6 +71,7 @@ public final class ShipMovingContraption {
         this.palette = new LinkedHashMap<>(
                 ShipModularBlockHull.localMotionPalette(modular, cargo));
         updateDamageState();
+        this.extraMass = calculateExtraMass(modular, cargo, palette);
         if (this.palette.isEmpty()) throw new IllegalArgumentException("Invalid modular palette");
         this.detached = detached;
     }
@@ -120,6 +124,30 @@ public final class ShipMovingContraption {
                     BOWSPRIT, GUNPORT_SHUTTER -> .5D;
             case LANTERN, HANGING_LANTERN, TRIM -> .05D;
         };
+    }
+
+    private static double calculateExtraMass(ShipBuildConfiguration config,
+            ListTag cargo, Map<BlockPos, BlockState> palette) {
+        var fixture = ShipModularBlockHull.localPalette(config);
+        double mass = 0D;
+        for (int i = 0; i < cargo.size(); i++) {
+            var row = cargo.getCompound(i);
+            if (row.getInt("Kind") == 5) continue;
+            BlockPos local = new BlockPos(row.getInt("X"), row.getInt("Y"), row.getInt("Z"));
+            if (!fixture.containsKey(local)) {
+                BlockState state = palette.get(local);
+                if (state != null) mass += addedBlockMass(state);
+            }
+        }
+        return mass;
+    }
+
+    public static double addedBlockMass(BlockState state) {
+        if (state.is(Blocks.IRON_BLOCK) || state.is(Blocks.GOLD_BLOCK)
+                || state.is(Blocks.COPPER_BLOCK)) return 4D;
+        if (state.is(Blocks.STONE) || state.is(Blocks.COBBLESTONE)
+                || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.DEEPSLATE)) return 2.5D;
+        return 1D;
     }
 
     /** Include the actual forward knyavdiged tip in the turning sweep radius. */
@@ -176,7 +204,8 @@ public final class ShipMovingContraption {
             throw new IllegalStateException("Air travel requires a three-dimensional controller");
         ShipRigidMotion.Frame frame = motion.advance(helm,
                 pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette),
-                hullEfficiency * rigEfficiency, rudderEfficiency);
+                hullEfficiency * rigEfficiency / (1D + extraMass / 1000D),
+                rudderEfficiency);
         if (!frame.blocked() && !frame.before().equals(frame.after()))
             ShipMovingClearance.clearSoftObstacles(world, frame.after(), waterlineY, palette);
         return frame;
@@ -242,6 +271,7 @@ public final class ShipMovingContraption {
         updateDamageState();
         palette.clear();
         palette.putAll(nextPalette);
+        extraMass = calculateExtraMass(modular, cargo, palette);
         for (BlockPos door : openDoors) {
             for (BlockPos half : new BlockPos[]{door, door.above()}) {
                 BlockState piece = palette.get(half);
@@ -280,6 +310,7 @@ public final class ShipMovingContraption {
         updateDamageState();
         palette.clear();
         palette.putAll(nextPalette);
+        extraMass = calculateExtraMass(modular, cargo, palette);
         for (BlockPos door : openDoors) {
             for (BlockPos half : new BlockPos[]{door, door.above()}) {
                 BlockState piece = palette.get(half);
