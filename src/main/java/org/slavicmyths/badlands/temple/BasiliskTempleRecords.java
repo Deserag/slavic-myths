@@ -35,11 +35,9 @@ public final class BasiliskTempleRecords extends SavedData {
     public static BlockPos center(BlockPos o){return o.offset(0,2,BasiliskTemplePlan.CZ);}
     boolean spawn(ServerLevel w,BlockPos o){
         Site s=sites.get(o);if(s==null||!s.ready||s.dead||s.boss!=null||w.getDifficulty()==Difficulty.PEACEFUL)return false;
-        BlockPos center=center(o);
-        for(int x=(center.getX()-4)>>4;x<=(center.getX()+4)>>4;x++)for(int z=(center.getZ()-4)>>4;z<=(center.getZ()+4)>>4;z++)if(!w.hasChunk(x,z))return false;
-        BlockPos at=center(o);if(!w.getBlockState(at.below()).isSolidRender(w,at.below())||(!w.isEmptyBlock(at)&&!w.getBlockState(at).is(org.slavicmyths.badlands.light.BadlandsLights.NODE.get())))return false;
         Basilisk b=ModEntities.BASILISK.get().create(w);if(b==null)return false;
-        b.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);b.setPersistenceRequired();b.getPersistentData().putLong(ORIGIN,o.asLong());
+        if(!org.slavicmyths.badlands.StructureBossSpawn.place(w,b,center(o),6))return false;
+        b.setPersistenceRequired();b.getPersistentData().putLong(ORIGIN,o.asLong());
         if(!w.noCollision(b)||!w.addFreshEntity(b))return false;
         s.boss=b.getUUID();setDirty();return true;
     }

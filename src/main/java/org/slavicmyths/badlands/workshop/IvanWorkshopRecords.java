@@ -42,11 +42,8 @@ public final class IvanWorkshopRecords extends SavedData {
     private boolean spawn(ServerLevel w,Site site){
         if(site.dead||site.boss!=null||w.getDifficulty()==Difficulty.PEACEFUL)return false;
         BlockPos at=center(site.origin);
-        for(int x=(at.getX()-3)>>4;x<=(at.getX()+3)>>4;x++)for(int z=(at.getZ()-3)>>4;z<=(at.getZ()+3)>>4;z++)if(!w.hasChunk(x,z))return false;
-        var state=w.getBlockState(at);
-        if(!w.getBlockState(at.below()).isSolidRender(w,at.below())||(!state.isAir()&&!state.is(BadlandsLights.NODE.get())))return false;
         ClayGolem boss=ModEntities.CLAY_GOLEM.get().create(w);if(boss==null)return false;
-        boss.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,180,0);
+        if(!org.slavicmyths.badlands.StructureBossSpawn.place(w,boss,at,8))return false;
         boss.setPersistenceRequired();boss.setHealth(boss.getMaxHealth());
         boss.getPersistentData().putLong(ORIGIN,site.origin.asLong());
         if(!w.noCollision(boss)||!w.addFreshEntity(boss))return false;

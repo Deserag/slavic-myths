@@ -118,7 +118,7 @@ public final class DungeonRecords extends SavedData {
             Mob boss=null;
             // Keep the original position first. Badlands large bosses may need a nearby
             // clear location if a pillar, a fixture or the player occupies the preferred cell.
-            int[][] offsets=s.plan.badlandsRoster?new int[][]{{0,0},{0,-4},{0,4},{-4,0},{4,0},{-4,-4},{4,-4},{-4,4},{4,4},{0,-8},{0,8}}:new int[][]{{0,0}};
+            int[][] offsets=s.plan.badlandsRoster?new int[][]{{0,0},{0,-4},{0,4},{-4,0},{4,0},{-4,-4},{4,-4},{-4,4},{4,4},{0,-8},{0,8},{-8,0},{8,0},{-8,-8},{8,-8},{-8,8},{8,8},{0,-12},{0,12},{-12,0},{12,0}}:new int[][]{{0,0}};
             for(int[] offset:offsets){
                 BlockPos candidate=at.offset(offset[0],0,offset[1]);
                 int cx=candidate.getX()-s.origin.getX(),cz=candidate.getZ()-s.origin.getZ();
@@ -149,7 +149,11 @@ public final class DungeonRecords extends SavedData {
     int spawnManualGuardians(ServerLevel world,BlockPos origin){
         for(Site s:sites)if(s.origin.equals(origin)&&s.complete){
             int count=0;
-            for(var f:s.plan.floors){
+            if(s.plan.badlandsRoster){
+                for(var f:s.plan.floors)count+=activate(world,null,s,f,true);
+                for(var f:s.plan.floors)for(var encounter:s.plan.encounters(f))
+                    count+=spawn(world,null,s,f,encounter.room(),encounter.key(),encounter.bosses(),true,encounter.roaming());
+            }else for(var f:s.plan.floors){
                 count+=activate(world,null,s,f,true);
                 for(var encounter:s.plan.encounters(f))count+=spawn(world,null,s,f,encounter.room(),encounter.key(),encounter.bosses(),true,encounter.roaming());
             }

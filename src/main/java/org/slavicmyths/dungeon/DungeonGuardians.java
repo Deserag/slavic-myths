@@ -89,7 +89,7 @@ public final class DungeonGuardians {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent e){
         LivingEntity mob=e.getEntity();
-        if(mob.level() instanceof ServerLevel w&&guardian(mob)){
+        if(!e.isCanceled()&&mob.level() instanceof ServerLevel w&&guardian(mob)){
             var tag=mob.getPersistentData();
             DungeonRecords.get(w).defeated(w,BlockPos.of(tag.getLong(ORIGIN)),tag.contains("SlavicDungeonEncounter")?tag.getInt("SlavicDungeonEncounter"):tag.getInt(FLOOR),mob.getUUID());
         }
