@@ -82,18 +82,34 @@ public final class DrinkCatalog {
   String id=BeverageItem.data(s).getString("BrewVariant");if(id.isEmpty())return legacy;
   Drink d=get(id);return d!=null&&d.fermented()&&d.base().equals(key)?id:null;
  }
+ private static Holder<MobEffect> effect(String id){
+  return switch(id){
+   case "saturation"->MobEffects.SATURATION;
+   case "speed"->MobEffects.MOVEMENT_SPEED;
+   case "regeneration"->MobEffects.REGENERATION;
+   case "strength"->MobEffects.DAMAGE_BOOST;
+   case "resistance"->MobEffects.DAMAGE_RESISTANCE;
+   case "haste"->MobEffects.DIG_SPEED;
+   case "absorption"->MobEffects.ABSORPTION;
+   case "night_vision"->MobEffects.NIGHT_VISION;
+   case "invisibility"->MobEffects.INVISIBILITY;
+   case "fire_resistance"->MobEffects.FIRE_RESISTANCE;
+   case "luck"->MobEffects.LUCK;
+   default->null;
+  };
+ }
  public static List<Component> details(Drink d,String q){
   List<Component> lines=new ArrayList<>();
   if(q.equals("spoiled")){lines.add(Component.literal("Испорчено: тошнота, отравление"));return lines;}
-  for(Effect e:d.parsed()){var effect=BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.withDefaultNamespace(e.id()));if(effect!=null)lines.add(Component.translatable(effect.getDescriptionId()).append(" "+(d.level(e,q)==2?"II":"I")+" · "+BrewRules.duration(e.seconds(),q)+" сек."));}
+  for(Effect e:d.parsed()){var effect=effect(e.id());if(effect!=null)lines.add(Component.translatable(effect.value().getDescriptionId()).append(" "+(d.level(e,q)==2?"II":"I")+" · "+BrewRules.duration(e.seconds(),q)+" сек."));}
   String special=DrinkPowers.description(d.special(),q);
   if(!special.isEmpty())lines.add(Component.literal(special));
   return lines;
  }
  public static void apply(Player p,Drink d,String q){
   for(Effect e:d.parsed()){
-   var effect=BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.withDefaultNamespace(e.id()));
-   int sec=BrewRules.duration(e.seconds(),q);if(sec>0&&effect!=null)p.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect),sec*20,d.level(e,q)-1));
+   var effect=effect(e.id());
+   int sec=BrewRules.duration(e.seconds(),q);if(sec>0&&effect!=null)p.addEffect(new MobEffectInstance(effect,sec*20,d.level(e,q)-1));
   }
   if(p instanceof net.minecraft.server.level.ServerPlayer server)DrinkPowers.apply(server,d.special(),q);
  }

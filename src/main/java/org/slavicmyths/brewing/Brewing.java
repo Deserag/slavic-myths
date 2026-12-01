@@ -20,7 +20,7 @@ public final class Brewing {
   .icon(()->new ItemStack(item("light_beer_mug"))).displayItems((p,out)->{
    for(String id:List.of("fruit_press","fermentation_vat","small_keg","wooden_mug","dark_bottle","ceramic_pitcher","malted_barley","malt_sack","hops","hops_cutting","fruit_pomace","berry_mash","honey_infusion","forest_herbal_infusion","thunder_crystal_powder"))out.accept(item(id));
    for(String id:BEERS)out.accept(item(id+"_mug"));
-   for(String id:List.of("kvass_mug","berry_mors_mug","mead_bottle","apple_cider_bottle","apple_juice_bottle","spoiled_brew"))out.accept(item(id));
+   for(String id:List.of("kvass_mug","berry_mors_mug","berry_mors_pitcher","mead_bottle","apple_cider_bottle","apple_juice_bottle","spoiled_brew"))out.accept(item(id));
    DrinkCatalog.ALL.stream().sorted(Comparator.comparing(DrinkCatalog.Drink::kind).thenComparingInt(DrinkCatalog.Drink::rank)).forEach(d->out.accept(item(d.itemId())));
   }).build());
  public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,"slavicmyths");

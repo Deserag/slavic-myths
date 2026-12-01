@@ -19,7 +19,7 @@ public class BeverageItem extends Item {
  public static CompoundTag data(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();}
  public static void data(ItemStack s,CompoundTag n){s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
  public static String beverage(ItemStack s){String k=Brewing.key(s);return (k.equals("filled_pitcher")||k.equals("berry_mors_pitcher"))?data(s).getString("Beverage"):k.replaceFirst("_(mug|bottle)$","");}
- @Override public Component getName(ItemStack s){var d=DrinkCatalog.get(beverage(s));return d==null?super.getName(s):d.name();}
+ @Override public Component getName(ItemStack s){var d=DrinkCatalog.get(beverage(s));return d==null?super.getName(s):id.equals("filled_pitcher")?Component.literal("Кувшин: ").append(d.name()):d.name();}
  public static boolean pitcherAllowed(String id){var d=DrinkCatalog.get(id);if(d!=null)return d.rank()<3;return Set.of("kvass","mead","apple_cider","berry_mors").contains(id);}
  public static boolean mugAllowed(String id){var d=DrinkCatalog.get(id);if(d!=null)return d.mug();return Arrays.asList(Brewing.BEERS).contains(id)||id.equals("kvass")||id.equals("berry_mors");}
  public static int load(String b){var d=DrinkCatalog.get(b);if(d!=null)return d.load();return b.equals("spoiled_brew")?1:b.contains("thunder")||b.contains("veles")||b.contains("witch")?2:Arrays.asList(Brewing.BEERS).contains(b)||b.equals("mead")||b.equals("apple_cider")?1:0;}

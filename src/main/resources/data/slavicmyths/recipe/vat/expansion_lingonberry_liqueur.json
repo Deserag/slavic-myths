@@ -16,6 +16,12 @@
     },
     {
       "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
         "item": "minecraft:water_bucket"
       },
       "count": 1

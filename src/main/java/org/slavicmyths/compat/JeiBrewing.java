@@ -42,6 +42,36 @@ import org.slavicmyths.brewing.*;
                 }
             }
             r.addRecipes(GUIDE,guides);
+            for(var guide:guides){
+                if(!guide.quality().equals("ready"))continue;
+                var recipe=guide.preparation();
+                var lines=new ArrayList<Component>();
+                lines.add(Component.literal("1. Подготовка сырья"));
+                for(var part:recipe.parts()){
+                    var names=Arrays.stream(part.ingredient().getItems()).map(s->s.getHoverName().getString()).distinct().toList();
+                    lines.add(Component.literal("• "+part.count()+" × "+String.join(" / ",names)));
+                    for(var raw:part.ingredient().getItems()){
+                        String id=Brewing.key(raw);
+                        if(id.equals("apple_juice_bottle")||id.equals("berry_mash"))lines.add(Component.literal(id.equals("apple_juice_bottle")?"Пресс: загрузите 4 яблока, трижды нажмите ПКМ пустой рукой, затем заберите сок и жмых.":"Пресс: загрузите 4 одинаковые ягоды, трижды нажмите ПКМ пустой рукой, заберите мезгу и жмых."));
+                        else if(id.startsWith("znakhar_"))lines.add(Component.literal("Знахарский состав: откройте его собственный рецепт в JEI."));
+                        else for(var upstream:vat){
+                            if(upstream==recipe||!upstream.result().is(raw.getItem())||DrinkCatalog.batchBeverage(upstream.result())!=null)continue;
+                            String ingredients=upstream.parts().stream().map(p->p.count()+" × "+Arrays.stream(p.ingredient().getItems()).map(s->s.getHoverName().getString()).distinct().findFirst().orElse("?")).collect(java.util.stream.Collectors.joining(", "));
+                            lines.add(Component.literal("Чан: "+ingredients+" → "+raw.getHoverName().getString()+" ("+upstream.time()/20+" сек.)"));
+                        }
+                    }
+                }
+                if(!recipe.catalyst().isEmpty())lines.add(Component.literal("Катализатор: "+Arrays.stream(recipe.catalyst().getItems()).map(s->s.getHoverName().getString()).collect(java.util.stream.Collectors.joining(" / "))+(recipe.retainCatalyst()?" (сохраняется)":" (расходуется)")));
+                lines.add(Component.literal("2. Чан: сначала загрузите дополнительные ингредиенты, затем жидкость или пустую тару. Обработка начнётся автоматически, когда состав совпадёт. Время: "+recipe.time()/20+" сек."));
+                if(guide.fermented()){
+                    lines.add(Component.literal("3. Заберите сусло из выходного слота; освободите чан. Нажмите суслом ПКМ по пустому чану."));
+                    lines.add(Component.literal("4. Подождите 2 минуты для готового напитка или 7 минут для выдержанного. С 10 минут начинается порча. Время идёт, пока чанк загружен."));
+                    lines.add(Component.literal("5. ПКМ подходящей пустой тарой. Выход: "+DrinkCatalog.servings(guide.beverage())+" порций. Бочонок служит для хранения и розлива, а не для дополнительного повышения качества."));
+                }else lines.add(Component.literal("3. Готовые кружки заберите из выходного слота; брожение не требуется."));
+                lines.add(Component.literal("Очки опьянения: "+BeverageItem.load(guide.beverage())));
+                var result=BeverageItem.filled(guide.beverage(),"ready",BeverageItem.mugAllowed(guide.beverage())?"wooden_mug":"dark_bottle",1);
+                r.addIngredientInfo(result,VanillaTypes.ITEM_STACK,lines.toArray(Component[]::new));
+            }
         }
         var steps=new ArrayList<Process>();
         steps.add(new Process(List.of(new ItemStack(Items.APPLE,4)),List.of(new ItemStack(Brewing.item("apple_juice_bottle")),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
@@ -99,9 +129,9 @@ import org.slavicmyths.brewing.*;
             int next=65;
             if(g.fermented()){
                 graphics.drawString(font,"2. Сусло + тара → напиток",2,61,accent,false);
-                next=line(graphics,font,"Приготовление: "+g.preparation().time()/20+" сек. Заберите сусло, освободите чан и нажмите им ПКМ.",74,ink);
+                next=line(graphics,font,"Сырьё, жидкость последней. "+g.preparation().time()/20+" сек. Заберите сусло, освободите чан, ПКМ суслом.",74,ink);
                 String timing=switch(g.quality()){case "young"->"Молодой: до 2 мин.";case "aged"->"Выдержанный: 7–10 мин.";default->"Готовый: 2–7 мин.";};
-                next=line(graphics,font,timing+" Брожение в загруженном чанe. После 10 мин. порча.",next,ink);
+                next=line(graphics,font,timing+" Брожение в загруженном чане. После 10 мин. порча.",next,ink);
                 next=line(graphics,font,"3. ПКМ пустой тарой. Выход: "+DrinkCatalog.servings(g.beverage())+" порц. Бочонок — хранение.",next,ink);
             }else next=line(graphics,font,"Приготовление: "+g.preparation().time()/20+" сек. Заберите готовый напиток из выходного слота. Брожение не требуется.",47,ink);
             next=line(graphics,font,"Эффекты / опьянение: "+BeverageItem.load(g.beverage())+" оч.",next+2,accent);
