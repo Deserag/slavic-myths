@@ -91,8 +91,8 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
             // The winter OBJ arrows point +X; the vanilla flat bow parent turns
             // that axis sideways. Use explicit handed transforms for every draw stage.
             if(name=='badlands_bow'||name.startsWith('badlands_bow_pull_')){
-                def model=m.base?:m
-                def display=model.display?:[:]
+                def model = m.base ?: m
+                def display = model.display ?: [:]
                 model.display=display
                 display.firstperson_righthand=[rotation:[0,90,0],translation:[0,0,0],scale:[0.64,0.64,0.64]]
                 display.firstperson_lefthand=[rotation:[0,-90,0],translation:[0,0,0],scale:[0.64,0.64,0.64]]
