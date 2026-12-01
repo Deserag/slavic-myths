@@ -33,6 +33,10 @@ public final class MalachiteKingdomGameTests {
         h.assertTrue(b.state(50,20,1).is(Blocks.RAIL),"mine railway");
         h.assertTrue(b.state(68,124,60).is(Blocks.LANTERN)&&b.state(68,124,61).is(Blocks.CHAIN),"supported hanging lantern");
         for(int[] a:MalachitePlan.GUARD_POINTS)h.assertTrue(p.standable(a[0],a[1],a[2]),"guard spawn floor");
+        int supported=0;
+        for(int x=0;x<MalachitePlan.W;x++)for(int z=0;z<MalachitePlan.D;z++)
+            if(p.id(x,z,0)==0&&p.id(x,z,1)!=0){h.assertTrue(b.state(x,z,0).is(Blocks.STONE_BRICKS),"front buttress anchored");supported++;}
+        h.assertTrue(supported==23,"all front supports repaired");
         int[][] points={{92,12,9},{100,40,19},{100,64,30},{100,86,41},{96,103,53},{96,117,54},{96,117,63},{96,117,72},{90,125,43},{94,116,5},{50,36,1},{132,36,1}};
         var visited=new BitSet(MalachitePlan.VOLUME);var queue=new ArrayDeque<Integer>();
         int start=MalachitePlan.key(92,12,9);visited.set(start);queue.add(start);
@@ -40,12 +44,21 @@ public final class MalachiteKingdomGameTests {
             int k=queue.removeFirst(),y=k%MalachitePlan.H,z=k/MalachitePlan.H%MalachitePlan.D,x=k/(MalachitePlan.D*MalachitePlan.H);
             for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1}})for(int ny:new int[]{y,y+1,y-1}){
                 int nx=x+d[0],nz=z+d[1];
-                if(nx<0||nx>=MalachitePlan.W||nz<0||nz>=MalachitePlan.D||!p.standable(nx,nz,ny)
-                    ||ny>y&&p.id(x,z,y+2)!=0||ny<y&&p.id(nx,nz,y+1)!=0)continue;
+                if(nx<0||nx>=MalachitePlan.W||nz<0||nz>=MalachitePlan.D||!standable(b,nx,nz,ny)
+                    ||ny>y&&!passable(b,x,z,y+2)||ny<y&&!passable(b,nx,nz,y+1))continue;
                 int next=MalachitePlan.key(nx,nz,ny);if(!visited.get(next)){visited.set(next);queue.add(next);}
             }
         }
         for(int[] a:points)h.assertTrue(visited.get(MalachitePlan.key(a[0],a[1],a[2])),"approved route "+Arrays.toString(a));
+        for(var home:MalachitePlan.HOMES)for(int x:new int[]{home.x()+4,home.x()+7})
+            h.assertTrue(visited.get(MalachitePlan.key(x,home.z()+5,home.y()+2)),"furnished home reachable");
         h.succeed();
+    }
+    private static boolean passable(MalachiteBuild b,int x,int z,int y){
+        var s=b.state(x,z,y);
+        return s.isAir()||s.is(Blocks.DARK_OAK_DOOR)||s.is(Blocks.RAIL)||s.is(Blocks.GREEN_CARPET);
+    }
+    private static boolean standable(MalachiteBuild b,int x,int z,int y){
+        return y>0&&y<MalachitePlan.H-1&&!passable(b,x,z,y-1)&&passable(b,x,z,y)&&passable(b,x,z,y+1);
     }
 }

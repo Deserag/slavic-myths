@@ -69,6 +69,21 @@ public final class MalachiteBuild {
         }
     }
     private void furnishings(){
+        // The approved array has 23 one-block gaps below the front buttress/pillar bases.
+        // Close just those gaps without changing the approved exterior or excavation geometry.
+        for(int x=0;x<W;x++)for(int z=0;z<D;z++)if(plan.id(x,z,0)==0&&plan.id(x,z,1)!=0)replace(x,z,0,stone);
+        // Convert the solid voxel treads into actual stairs on all interior flights and mine ramps.
+        for(int[] f:new int[][]{{43,78,116,1,12},{54,72,127,1,10},{63,118,137,-1,10}})
+            for(int i=0;i<f[4]-1;i++)for(int x=f[1];x<f[1]+3;x++){
+                int z=f[2]+f[3]*i,y=f[0]+i-1;
+                if(plan.id(x,z,y)==7)replace(x,z,y,stair(f[3]>0?Direction.SOUTH:Direction.NORTH));
+            }
+        for(int i=1;i<20;i++)for(int x=89;x<94;x++)if(plan.id(x,133-i,42-i)==7)replace(x,133-i,42-i,stair(Direction.SOUTH));
+        for(int i=1;i<17;i++)for(int x=97;x<102;x++)if(plan.id(x,112+i,21-i)==7)replace(x,112+i,21-i,stair(Direction.NORTH));
+        for(int cx:new int[]{50,132})for(int i=1;i<8;i++)for(int z=5;z<9;z++){
+            int sign=cx==50?1:-1,x=cx+sign*(12-i),y=8-i;
+            if(plan.id(x,z,y)==7)replace(x,z,y,stair(sign>0?Direction.EAST:Direction.WEST));
+        }
         // All 31 suspended lantern placeholders receive a real chain up to the nearest solid roof.
         for(int x=0;x<W;x++)for(int z=0;z<D;z++)for(int y=1;y<=plan.top(x,z);y++)if(plan.id(x,z,y)==17&&plan.id(x,z,y-1)==0){
             int roof=y+1;while(roof<H&&plan.id(x,z,roof)==0)roof++;
