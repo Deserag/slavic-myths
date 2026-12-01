@@ -9,6 +9,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.*;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.*;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -24,6 +26,20 @@ import org.slavicmyths.brewing.*;
     public record Guide(VatRecipe preparation,String beverage,String quality,boolean fermented){}
     public record Process(List<ItemStack> input,List<ItemStack> output,String equipment,String instruction){}
     public ResourceLocation getPluginUid(){return Brewing.id("brewing_guide");}
+    @Override public void registerItemSubtypes(ISubtypeRegistration r){
+        // Shared intermediate item IDs must not cause all their variants to appear
+        // as the same recipe when the player opens one particular wort/must stack.
+        var bases=new LinkedHashSet<String>();
+        for(var d:DrinkCatalog.ALL)if(d.fermented())bases.add(d.base());
+        for(String base:bases)r.registerSubtypeInterpreter(Brewing.item(base),new ISubtypeInterpreter<ItemStack>(){
+            @Override public Object getSubtypeData(ItemStack stack,UidContext context){
+                String v=DrinkCatalog.batchBeverage(stack);return v==null?"":v;
+            }
+            @Override public String getLegacyStringSubtypeInfo(ItemStack stack,UidContext context){
+                return (String)getSubtypeData(stack,context);
+            }
+        });
+    }
     public void registerCategories(IRecipeCategoryRegistration r){var h=r.getJeiHelpers().getGuiHelper();r.addRecipeCategories(new Vat(h),new Steps(h),new Technology(h));}
     public void registerRecipeCatalysts(IRecipeCatalystRegistration r){r.addRecipeCatalyst(new ItemStack(Brewing.item("fermentation_vat")),VAT);r.addRecipeCatalyst(new ItemStack(Brewing.item("fermentation_vat")),GUIDE);r.addRecipeCatalyst(new ItemStack(Brewing.item("small_keg")),GUIDE);for(String s:List.of("fermentation_vat","fruit_press","small_keg"))r.addRecipeCatalyst(new ItemStack(Brewing.item(s)),PROCESS);r.addRecipeCatalyst(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Brewing.id("wooden_barrel"))),PROCESS);}
     public void registerRecipes(IRecipeRegistration r){
