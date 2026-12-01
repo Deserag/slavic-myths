@@ -71,7 +71,7 @@ public final class BadlandsCombat {
         return p.serverLevel().addFreshEntity(a);
     }
     public static void bowRelease(ServerPlayer p,ItemStack s,int duration){
-        if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||duration<12)return;
+        if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||BasiliskStone.frozen(p)||duration<12)return;
         int mode=BadlandsWeapons.mode(s);if(!ready(p,Kind.GREAT_BOW,mode)||mode!=0&&duration<50)return;
         var ammo=ammo(p,BadlandsWeapons.SPEAR_ARROW.get());if(!p.hasInfiniteMaterials()&&ammo.isEmpty())return;
         float charge=Math.min(1,duration/50F),speed=1.2F+2.0F*charge;

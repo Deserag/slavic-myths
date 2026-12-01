@@ -84,7 +84,7 @@ public final class BadlandsWeapons {
         }
         @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand h){
             if(kind!=Kind.GREAT_BOW)return super.use(w,p,h);
-            var s=p.getItemInHand(h);if(!p.hasInfiniteMaterials()&&BadlandsCombat.ammo(p,SPEAR_ARROW.get()).isEmpty())return InteractionResultHolder.fail(s);
+            var s=p.getItemInHand(h);if(h!=InteractionHand.MAIN_HAND)return InteractionResultHolder.fail(s);if(!p.hasInfiniteMaterials()&&BadlandsCombat.ammo(p,SPEAR_ARROW.get()).isEmpty())return InteractionResultHolder.fail(s);
             p.startUsingItem(h);return InteractionResultHolder.consume(s);
         }
         @Override public void releaseUsing(ItemStack s,Level w,LivingEntity user,int left){
