@@ -59,6 +59,12 @@ public final class ZnakharRecipes {
         recipe("ritual_lift", 1, "minecraft:breeze_rod,slavicmyths:znakhar_mystic_base,minecraft:glass_bottle", "");
         recipe("ritual_heal", 1, "slavicmyths:znakhar_healing_extract,slavicmyths:honey_infusion,minecraft:glass_bottle", "");
         recipe("ritual_death", 1, "slavicmyths:znakhar_coating_mor_3,slavicmyths:znakhar_mystic_base,minecraft:glass_bottle", "slavicmyths:nine_mor_heart");
+        recipe("template_vitality", 1, "minecraft:paper,slavicmyths:amber,slavicmyths:znakhar_vitality_1_1", "");
+        recipe("template_vampirism", 1, "minecraft:paper,slavicmyths:upyr_fang,slavicmyths:znakhar_blood_base", "");
+        recipe("template_cleansing", 1, "minecraft:paper,minecraft:amethyst_shard,slavicmyths:znakhar_cleansing_base", "");
+        recipe("template_healer", 1, "minecraft:paper,slavicmyths:living_root,slavicmyths:znakhar_healing_extract", "");
+        recipe("template_poisoner", 1, "minecraft:paper,minecraft:spider_eye,slavicmyths:znakhar_poison_concentrate", "");
+        recipe("template_last_chance", 1, "minecraft:paper,minecraft:ghast_tear,slavicmyths:znakhar_mystic_base", "");
         recipe("herbal_powder", 2, "slavicmyths:chamomile,slavicmyths:yarrow", "");
         recipe("bone_powder", 2, "minecraft:bone", "");
         recipe("healing_extract", 1, "slavicmyths:chamomile,slavicmyths:yarrow,slavicmyths:wild_aloe,minecraft:glass_bottle", "");
@@ -111,7 +117,7 @@ public final class ZnakharRecipes {
         recipe("herbal_powder", 2, "slavicmyths:st_johns_wort,slavicmyths:nettle", "minecraft:shears@DAMAGE");
         recipe("ointment_base", 2, "slavicmyths:animal_fat,slavicmyths:wild_aloe", "minecraft:honey_bottle@CONSUME");
     }
-    public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги","Обряды");
+    public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги","Обряды","Украшения");
     public static int category(Recipe r){
         String id=r.id();
         if(id.startsWith("vitality_")||id.startsWith("decoction_"))return 1;
@@ -120,6 +126,7 @@ public final class ZnakharRecipes {
         if(id.startsWith("staff_")||id.startsWith("charge_"))return 4;
         if(id.startsWith("relic_"))return 5;
         if(id.startsWith("doll_")||id.startsWith("ritual_"))return 6;
+        if(id.startsWith("template_"))return 7;
         return 0;
     }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }
