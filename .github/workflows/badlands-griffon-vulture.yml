@@ -2,11 +2,19 @@ name: Badlands griffon vulture build
 on:
   push:
     branches: [feature/badlands-biome-20261127]
+  pull_request:
+    branches: [feature/badlands-biome-20261127]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: badlands-launch-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
+    name: Badlands build and GameTests
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -28,5 +36,101 @@ jobs:
 
       - run: python tools/verify_badlands_blocks.py
       - run: python tools/verify_badlands_reward_assets.py
+      - run: python tools/verify_badlands_reward_assets.py
       - run: ./gradlew verifyBadlandsBowOrientation -PbadlandsCheck --no-daemon
       - run: ./gradlew runBadlandsTests -PbadlandsCheck --no-daemon
+
+      - name: Save GameTest evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: badlands-build-evidence
+          path: |
+            build/reports/
+            run-badlands*/logs/
+            run-badlands*/crash-reports/
+          if-no-files-found: warn
+          retention-days: 7
+
+  dedicated-server:
+    name: Badlands dedicated server launch
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/sand_king/requirements.txt Pillow
+      - name: Start normal dedicated server and verify readiness
+        run: |
+          chmod +x gradlew
+          python tools/ci_badlands_runtime.py server
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badlands-dedicated-server-evidence
+          path: |
+            build/ci-badlands/server/
+            run-server/logs/
+            run-server/crash-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  client:
+    name: Badlands Minecraft client launch
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      SLAVICMYTHS_CI_CLIENT_SMOKE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/sand_king/requirements.txt Pillow
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri mesa-utils libopenal1 scrot
+      - name: Start real Minecraft client and require stable title screen
+        run: |
+          chmod +x gradlew
+          xvfb-run -a -s '-screen 0 1366x768x24 -nolisten tcp' python tools/ci_badlands_runtime.py client
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badlands-client-launch-evidence
+          path: |
+            build/ci-badlands/client/
+            run/logs/
+            run/crash-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  launch-gate:
+    name: Badlands launch gate
+    if: always()
+    needs: [build, dedicated-server, client]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks on this exact commit
+        env:
+          BUILD: ${{ needs.build.result }}
+          SERVER: ${{ needs.dedicated-server.result }}
+          CLIENT: ${{ needs.client.result }}
+        run: |
+          printf 'Commit: %s\nBuild/GameTests: %s\nServer: %s\nClient: %s\n' "$GITHUB_SHA" "$BUILD" "$SERVER" "$CLIENT" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$BUILD" = success && test "$SERVER" = success && test "$CLIENT" = success
