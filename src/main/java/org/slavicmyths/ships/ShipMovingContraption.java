@@ -30,6 +30,7 @@ public final class ShipMovingContraption {
     private final int firstTurn;
     private final ListTag cargo;
     private final Map<BlockPos, BlockState> palette;
+    private double hullEfficiency;
     private final Set<BlockPos> openDoors = new HashSet<>();
     private final int waterlineY;
     private final TravelMode mode;
@@ -47,6 +48,7 @@ public final class ShipMovingContraption {
         this.mode = TravelMode.WATER;
         this.motion = motion;
         this.palette = FirstShipBlockHull.localMotionPalette(snapshot);
+        this.hullEfficiency = 1D;
         this.detached = detached;
     }
 
@@ -61,8 +63,23 @@ public final class ShipMovingContraption {
         this.motion = motion;
         this.palette = new LinkedHashMap<>(
                 ShipModularBlockHull.localMotionPalette(modular, cargo));
+        this.hullEfficiency = calculateHullEfficiency(modular, cargo);
         if (this.palette.isEmpty()) throw new IllegalArgumentException("Invalid modular palette");
         this.detached = detached;
+    }
+
+    private static double calculateHullEfficiency(ShipBuildConfiguration modular, ListTag cargo) {
+        int hullBlocks = ShipModularBlockHull.localPalette(modular).size();
+        int missing = 0;
+        for (int i = 0; i < cargo.size(); i++)
+            if (cargo.getCompound(i).getInt("Kind") == 5) missing++;
+        double integrity = hullBlocks == 0 ? 0D
+                : Math.max(0D, 1D - (double) missing / hullBlocks);
+        return integrity >= .90D ? 1D
+                : integrity >= .70D ? .85D
+                : integrity >= .50D ? .65D
+                : integrity >= .30D ? .40D
+                : integrity >= .15D ? .15D : 0D;
     }
 
     /** Include the actual forward knyavdiged tip in the turning sweep radius. */
@@ -118,7 +135,8 @@ public final class ShipMovingContraption {
         if (mode != TravelMode.WATER)
             throw new IllegalStateException("Air travel requires a three-dimensional controller");
         ShipRigidMotion.Frame frame = motion.advance(helm,
-                pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette));
+                pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette),
+                hullEfficiency);
         if (!frame.blocked() && !frame.before().equals(frame.after()))
             ShipMovingClearance.clearSoftObstacles(world, frame.after(), waterlineY, palette);
         return frame;
@@ -181,6 +199,7 @@ public final class ShipMovingContraption {
                 world, motion.pose(), waterlineY, nextPalette)) return false;
         cargo.clear();
         cargo.addAll(next);
+        hullEfficiency = calculateHullEfficiency(modular, cargo);
         palette.clear();
         palette.putAll(nextPalette);
         for (BlockPos door : openDoors) {
@@ -218,6 +237,7 @@ public final class ShipMovingContraption {
         if (nextPalette.isEmpty()) return false;
         cargo.clear();
         cargo.addAll(next);
+        hullEfficiency = calculateHullEfficiency(modular, cargo);
         palette.clear();
         palette.putAll(nextPalette);
         for (BlockPos door : openDoors) {

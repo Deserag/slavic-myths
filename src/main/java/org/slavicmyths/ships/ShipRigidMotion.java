@@ -100,11 +100,19 @@ public final class ShipRigidMotion {
     public double angularVelocity() { return angularVelocity; }
 
     public Frame advance(Control control, HullClearance collision) {
+        return advance(control, collision, 1D);
+    }
+
+    /** Cached hull efficiency supplied by the owning contraption. */
+    public Frame advance(Control control, HullClearance collision, double efficiency) {
         if (collision == null) throw new IllegalArgumentException("Missing full-hull collision");
+        if (!Double.isFinite(efficiency) || efficiency < 0D || efficiency > 1D)
+            throw new IllegalArgumentException("Invalid hull efficiency");
         Pose from = pose;
         previous = from;
         double desiredSpeed = control.throttle >= 0
-                ? control.throttle * forwardLimit : control.throttle * MAX_REVERSE;
+                ? control.throttle * forwardLimit * efficiency
+                : control.throttle * MAX_REVERSE * efficiency;
         // Unrigged rowing hulls still retain some momentum after helm release.
         // Acceleration is distinct from passive coasting drag, so small low-
         // power ships do not stop dead the moment a captain dismounts.

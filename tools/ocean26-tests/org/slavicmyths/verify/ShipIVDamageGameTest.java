@@ -24,6 +24,25 @@ import java.util.Map;
 @GameTestHolder("slavicmyths_ship_iv_damage")
 @PrefixGameTestTemplate(false)
 public final class ShipIVDamageGameTest {
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "damage_speed")
+    public static void cachedHullEfficiencyLimitsMotion(GameTestHelper test) {
+        double[] efficiencies = {1D, .85D, .65D, .40D, .15D, 0D};
+        double previous = Double.POSITIVE_INFINITY;
+        for (double efficiency : efficiencies) {
+            var motion = new ShipRigidMotion(new ShipRigidMotion.Pose(0D, 0D, 0D));
+            for (int tick = 0; tick < 100; tick++)
+                motion.advance(new ShipRigidMotion.Control(1D, 0D), pose -> true,
+                        efficiency);
+            test.assertTrue(motion.speed() <= previous + 1E-8D,
+                    "Hull damage increased maximum speed");
+            if (efficiency == 0D)
+                test.assertTrue(motion.speed() == 0D,
+                        "Critical damage still drives the ship");
+            previous = motion.speed();
+        }
+        test.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 150, batch = "iv_damaged_voyage")
     public static void frigateDamagedVoyage(GameTestHelper test) {
         Ocean26GameTests.modularClassVoyage(test,
