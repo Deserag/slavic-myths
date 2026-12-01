@@ -591,15 +591,20 @@ public final class Ocean26GameTests {
             boolean fullyUpgraded, boolean damaged) {
         ServerLevel level = t.getLevel();
         boolean largest = type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGEST;
-        BlockPos anchor = t.absolutePos(new BlockPos(largest ? 40 : 22, 4,
-                largest ? 40 : 22));
-        level.getChunkSource().addRegionTicket(VOYAGE_TICKET,
-                new ChunkPos(anchor), 3, anchor.asLong());
+        // GameTest batches share a level and adjacent batches are only a few
+        // blocks apart. Give every voyage its own swept-volume fixture.
+        int fixture = (largest || type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE)
+                ? (type.ordinal() * 3
+                + (damaged ? 2 : fullyUpgraded ? 1 : 0) + 1) * 3000 : 22;
+        BlockPos anchor = t.absolutePos(new BlockPos(fixture, 4, fixture));
         boolean largeHull = largest
                 || type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE;
+        int fixtureTicketRadius = largeHull ? 8 : 3;
+        level.getChunkSource().addRegionTicket(VOYAGE_TICKET,
+                new ChunkPos(anchor), fixtureTicketRadius, anchor.asLong());
         for (int x = largeHull ? -25 : -20; x <= (largeHull ? 25 : 20); x++)
-            for (int z = largeHull ? -65 : fullyUpgraded ? -36 : -27;
-                 z <= (largeHull ? 65 : fullyUpgraded ? 36 : 27); z++) {
+            for (int z = largeHull ? -110 : fullyUpgraded ? -36 : -27;
+                 z <= (largeHull ? 110 : fullyUpgraded ? 36 : 27); z++) {
                 BlockPos pos = anchor.offset(x, 0, z);
                 level.setBlock(pos.below(), Blocks.WATER.defaultBlockState(), 2);
                 level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
@@ -885,7 +890,7 @@ public final class Ocean26GameTests {
             }
             captain.discard(); builder.discard(); ship.discard();
             level.getChunkSource().removeRegionTicket(VOYAGE_TICKET,
-                    new ChunkPos(anchor), 3, anchor.asLong());
+                    new ChunkPos(anchor), fixtureTicketRadius, anchor.asLong());
             t.succeed();
         });
     }
