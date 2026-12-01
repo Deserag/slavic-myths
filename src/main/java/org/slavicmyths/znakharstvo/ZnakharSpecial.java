@@ -65,12 +65,12 @@ public final class ZnakharSpecial {
     private static void pulse(ServerPlayer p){
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,40,0,true,false,true));
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,240,0,true,false,true));
-        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,60,0,true,false,true));
+        if(!p.hasEffect(MobEffects.REGENERATION))p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,60,0,true,false,true));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,40,0,true,false,true));
         for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(3),
             e->allowed(p,e)&&p.distanceToSqr(e)<=9)){
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,40,0),p);
-            // 100 ticks lets poison actually tick; short refreshed instances would never tick.
+            // Let poison count down rather than resetting its damage interval every pulse.
             if(!t.hasEffect(MobEffects.POISON))t.addEffect(new MobEffectInstance(MobEffects.POISON,60,0),p);
             if(control(p,t)){
                 t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0),p);
@@ -81,6 +81,10 @@ public final class ZnakharSpecial {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator())return;
         long n=now(p),end=p.getPersistentData().getLong(CIRCLE);
+        if(p.tickCount%20==0){
+            syncCooldown(p,"staff_reflection",persisted(p).getLong(REFLECT_READY),n,REFLECT_COOLDOWN);
+            syncCooldown(p,"powder_protection",persisted(p).getLong(CIRCLE_READY),n,CIRCLE_COOLDOWN);
+        }
         if(end<=n){if(end!=0)p.getPersistentData().remove(CIRCLE);return;}
         if(p.tickCount%10==0)pulse(p);
         if(p.tickCount%5==0){
@@ -90,6 +94,11 @@ public final class ZnakharSpecial {
                     p.getX()+3*Math.cos(a),p.getY()+.12,p.getZ()+3*Math.sin(a),1,0,0,0,0);
             }
         }
+    }
+    private static void syncCooldown(ServerPlayer p,String id,long end,long now,int max){
+        if(end<=now)return;
+        Item item=ZnakharContent.item(id);
+        if(!p.getCooldowns().isOnCooldown(item))p.getCooldowns().addCooldown(item,(int)Math.min(max,end-now));
     }
     public static final class ReflectionStaff extends Item {
         ReflectionStaff(){super(new Properties().stacksTo(1).rarity(Rarity.EPIC));}

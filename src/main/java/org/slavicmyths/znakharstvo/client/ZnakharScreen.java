@@ -119,7 +119,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         g.fill(leftPos+73,topPos+34,leftPos+74,topPos+108,0xffb69b74);
         g.drawString(font,"→",leftPos+155,topPos+65,EDGE,false);
         var r=menu.recipe();
-        boolean preview=category<0||ZnakharRecipes.category(r)==category||!bookOpen;
+        boolean preview=category<0||ZnakharRecipes.category(r)==category;
         if(preview)for(int i=0;i<r.input().size()&&i<9;i++)ghost(g,i,r.input().get(i));
         if(preview)for(int i=0;i<r.catalysts().size()&&i<4;i++)ghost(g,9+i,r.catalysts().get(i));
         if(preview&&!menu.slots.get(13).hasItem()){
@@ -180,7 +180,8 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
     @Override protected void renderLabels(GuiGraphics g,int x,int y){g.drawString(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,INK,false);}
     @Override public void render(GuiGraphics g,int x,int y,float t){
         String station=ZnakharRecipes.station(menu.recipe());
-        craft.setMessage(station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=menu.ready()&&(!bookOpen||category<0||ZnakharRecipes.category(menu.recipe())==category);
+        boolean preview=category<0||ZnakharRecipes.category(menu.recipe())==category;
+        craft.setMessage(!preview?Component.literal("Выберите рецепт"):station.isEmpty()?tr("craft","Приготовить"):Component.literal(station));craft.active=preview&&menu.ready();
         super.render(g,x,y,t);
         if(bookOpen&&layout.containsBook(x,y)){
             if(!menu.getCarried().isEmpty())return;
@@ -199,7 +200,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
             g.renderTooltip(font,Component.literal(bookOpen?"Закрыть книгу":"Открыть книгу рецептов"),x,y);return;
         }
         var r=menu.recipe();
-        if(bookOpen&&category>=0&&ZnakharRecipes.category(r)!=category){renderTooltip(g,x,y);return;}
+        if(category>=0&&ZnakharRecipes.category(r)!=category){renderTooltip(g,x,y);return;}
         if(inside(x,y,leftPos+34,topPos+121,182,12)||!menu.slots.get(13).hasItem()&&inside(x,y,leftPos+182,topPos+61,16,16)){
             recipeTooltip(g,r,x,y);return;
         }
