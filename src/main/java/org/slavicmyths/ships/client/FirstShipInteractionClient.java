@@ -20,6 +20,7 @@ import org.slavicmyths.ships.FirstShipEntity;
 import org.slavicmyths.ships.FirstShipHull;
 import org.slavicmyths.ships.FirstShipNetwork;
 import org.slavicmyths.ships.ShipBuildConfiguration;
+import org.slavicmyths.ships.ShipBoarding;
 import org.slavicmyths.ships.ShipModularBlockHull;
 import org.slavicmyths.ships.ShipMovingCargoTarget;
 import org.slavicmyths.ships.RaftContent;
@@ -106,7 +107,7 @@ public final class FirstShipInteractionClient {
         // Candidate ships are still independently validated by helm reach and
         // the authoritative server before a command can mount the player.
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(42D, 26D, 42D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(64D, 50D, 64D))) {
             if (ship.isRemoved() || (!ship.isNativeHull() && !(mc.player.isShiftKeyDown() && key))) continue;
             FirstShipHull.Point at = FirstShipHull.toLocal(mc.player.getX(), mc.player.getZ(),
                     ship.getX(), ship.getZ(), ship.shipYaw());
@@ -181,6 +182,18 @@ public final class FirstShipInteractionClient {
                 }
             }
             if (action == FirstShipNetwork.HELM) continue;
+            if (ship.modularConfiguration() != null && !ship.isMoving()) {
+                Vec3 landing = ShipBoarding.target(ship, mc.player);
+                if (landing != null) {
+                    double distance = eye.distanceToSqr(landing);
+                    if (distance < nearest) {
+                        selected = ship;
+                        action = FirstShipNetwork.BOARD;
+                        nearest = distance;
+                    }
+                }
+                continue;
+            }
             if (mc.player.getY() >= ship.deckY() - 1.1D) continue;
             double z = FirstShipHull.clamp(at.z(), -4.7D, 4.7D);
             double half = FirstShipHull.halfBeam(z);

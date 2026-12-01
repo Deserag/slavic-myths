@@ -1013,6 +1013,14 @@ public final class FirstShipEntity extends Boat {
      * Once on deck the player is NOT mounted or moved between fake seats.
      */
     public boolean tryBoard(ServerPlayer player) {
+        if (modularConfiguration() != null && !isMoving()) {
+            Vec3 target = ShipBoarding.target(this, player);
+            if (target == null) return false;
+            player.teleportTo(target.x(), target.y(), target.z());
+            player.setDeltaMovement(Vec3.ZERO);
+            player.fallDistance = 0F;
+            return true;
+        }
         if (player.isPassenger() || player.isSpectator()
                 || getDeltaMovement().horizontalDistanceSqr() > .0025D
                 || player.getY() >= deckY() - 1.1D) return false;

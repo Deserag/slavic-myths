@@ -30,6 +30,41 @@ public final class ShipIVDamageGameTest {
                 ShipSectionPlan.ShipClass.LARGEST, false, true);
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "boarding_stations")
+    public static void boardingStationsUseActualDimensions(GameTestHelper test) {
+        for (var type : ShipSectionPlan.ShipClass.values()) {
+            var config = ShipBuildConfiguration.initial(type);
+            if (config.withdrawn()) continue;
+            var layout = ShipHullVoxelLayout.generate(config.structure());
+            for (int side : new int[]{-1, 1}) {
+                int viable = 0;
+                for (int z = -config.length() / 3; z <= config.length() / 3; z++) {
+                    int beam = ShipHullVoxelLayout.halfBeam(config.structure(), z);
+                    double x = side * (beam + 1D);
+                    var candidates = org.slavicmyths.ships.ShipBoarding.landingCells(config, x, z);
+                    if (!candidates.isEmpty()) viable++;
+                    for (BlockPos cell : candidates) {
+                        var part = layout.get(new ShipHullVoxelLayout.Cell(
+                                cell.getX(), cell.getY(), cell.getZ()));
+                        test.assertTrue(part == ShipHullVoxelLayout.Part.DECK
+                                        || part == ShipHullVoxelLayout.Part.BRIDGE,
+                                "Boarding selected a non-deck cell " + type);
+                        test.assertTrue(side * cell.getX() >= 0,
+                                "Boarding crossed the entire hull " + type);
+                    }
+                }
+                test.assertTrue(viable > 0, "No reachable boarding stations for " + type);
+            }
+            test.assertTrue(org.slavicmyths.ships.ShipBoarding.landingCells(
+                    config, config.width() / 2D, config.length() + 10D).isEmpty(),
+                    "Remote station was clamped into a ship");
+            test.assertTrue(org.slavicmyths.ships.ShipBoarding.landingCells(
+                    config, config.width() + 20D, 0D).isEmpty(),
+                    "Remote side incorrectly accepted");
+        }
+        test.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 300, batch = "iii_key_recovery")
     public static void brigantineKeyRecoveryWithSeveralHoles(GameTestHelper test) {
         var config = ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGE);
