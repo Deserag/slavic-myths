@@ -24,6 +24,7 @@ allprojects { afterEvaluate {
   systemProperty 'posadnative.radial',project.findProperty('posadNativeRadial') ?: 'false'
   systemProperty 'netherboss.survey',project.findProperty('netherBossSurvey') ?: 'false'
   systemProperty 'netherboss.census',project.findProperty('netherBossCensus') ?: 'false'
+  systemProperty 'netherboss.censusSize',project.findProperty('netherBossCensusSize') ?: '1000'
  } }
  tasks.named('runPosadNative'){dependsOn tasks.named('jar');doFirst {
   def dir=neoForge.runs.posadNative.gameDirectory.get().asFile;dir.mkdirs()
