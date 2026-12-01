@@ -39,9 +39,19 @@ public final class ZnakharMenu extends AbstractContainerMenu {
         return needed.entrySet().stream().allMatch(e -> have.getOrDefault(e.getKey(),0)>=e.getValue());
     }
     public boolean ready() {
-        var r=recipe(); ItemStack made=r.result(), current=result.getItem(0);
+        var r=recipe(); ItemStack made=preparedResult(r), current=result.getItem(0);
+        if(made.isEmpty())return false;
         return matches(r.input(),0,9,true)&&matches(r.catalysts(),9,13,false)&&r.catalysts().stream().allMatch(this::usableCatalyst)&&
             (current.isEmpty()||(ItemStack.isSameItemSameComponents(current,made)&&current.getCount()+made.getCount()<=current.getMaxStackSize()));
+    }
+    private ItemStack sampledNeedle(){
+        for(int i=9;i<13;i++)if(inputs.getItem(i).is(ZnakharContent.item("ritual_needle"))&&ZnakharDolls.hasSample(inputs.getItem(i)))return inputs.getItem(i);
+        return ItemStack.EMPTY;
+    }
+    private ItemStack preparedResult(ZnakharRecipes.Recipe recipe){
+        if(!recipe.id().equals("doll_bound"))return recipe.result();
+        ItemStack needle=sampledNeedle();
+        return needle.isEmpty()?ItemStack.EMPTY:ZnakharDolls.bound(recipe.result(),needle);
     }
     private boolean usableCatalyst(ZnakharRecipes.Part part) {
         if(part.mode()!=ZnakharRecipes.CatalystMode.DAMAGE)return true;
@@ -84,6 +94,9 @@ public final class ZnakharMenu extends AbstractContainerMenu {
         } else if (action==0) {
             if (!ready()) return false;
             var r=recipe();
+            ItemStack made=preparedResult(r);
+            if(made.isEmpty())return false;
+            if(r.id().equals("doll_bound"))ZnakharDolls.clearSample(sampledNeedle());
             for (var part:r.input()) {
                 int remaining=part.count();
                 for (int i=0;i<9 && remaining>0;i++) if (part.matches(inputs.getItem(i))) {
@@ -93,7 +106,7 @@ public final class ZnakharMenu extends AbstractContainerMenu {
                 }
             }
             for(var catalyst:r.catalysts())spendCatalyst(player,catalyst);
-            ItemStack made=r.result(), current=result.getItem(0);
+            ItemStack current=result.getItem(0);
             if (current.isEmpty()) result.setItem(0,made); else { current.grow(made.getCount());result.setChanged(); }
         } else return false;
         broadcastChanges();return true;

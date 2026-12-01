@@ -36,6 +36,7 @@ public final class SlavicMyths {
         org.slavicmyths.storage.Household.init();
         org.slavicmyths.brewing.Brewing.init(bus);
         org.slavicmyths.znakharstvo.ZnakharContent.init();
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,org.slavicmyths.znakharstvo.ZnakharDolls.CONFIG,"slavicmyths-znakharstvo.toml");
         org.slavicmyths.village.VillageRoles.init(bus);
         org.slavicmyths.village.VillageFoundation.init(bus);
         org.slavicmyths.kitchen.KitchenRecipe.SERIALIZER.getId();

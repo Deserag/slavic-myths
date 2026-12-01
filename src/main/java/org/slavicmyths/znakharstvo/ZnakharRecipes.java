@@ -49,6 +49,16 @@ public final class ZnakharRecipes {
         recipe("coating_frost", 1, "slavicmyths:cloth_bag,slavicmyths:znakhar_poison_concentrate,minecraft:snowball,minecraft:ice", "");
         recipe("coating_frost_2", 1, "slavicmyths:znakhar_coating_frost,slavicmyths:znakhar_poison_concentrate,minecraft:glowstone_dust", "");
         recipe("coating_frost_3", 1, "slavicmyths:znakhar_coating_frost_2,slavicmyths:znakhar_poison_concentrate,slavicmyths:nav_essence", "slavicmyths:leshy_heart");
+        recipe("ritual_needle", 1, "minecraft:iron_ingot,minecraft:copper_ingot", "");
+        recipe("doll_blank", 1, "slavicmyths:linen_cloth*2,slavicmyths:linen_thread*2,minecraft:wheat", "");
+        recipe("doll_bound", 1, "slavicmyths:znakhar_doll_blank", "slavicmyths:znakhar_ritual_needle");
+        recipe("ritual_weakness", 1, "slavicmyths:ground_wormwood,minecraft:rotten_flesh,minecraft:glass_bottle", "");
+        recipe("ritual_immobility", 1, "minecraft:slime_ball,slavicmyths:znakhar_coating_paralysis,minecraft:glass_bottle", "");
+        recipe("ritual_hunger", 1, "slavicmyths:znakhar_coating_exhaustion,minecraft:rotten_flesh,minecraft:glass_bottle", "");
+        recipe("ritual_nightmare", 1, "slavicmyths:ghost_fungus,slavicmyths:nav_essence,minecraft:glass_bottle", "");
+        recipe("ritual_lift", 1, "minecraft:breeze_rod,slavicmyths:znakhar_mystic_base,minecraft:glass_bottle", "");
+        recipe("ritual_heal", 1, "slavicmyths:znakhar_healing_extract,slavicmyths:honey_infusion,minecraft:glass_bottle", "");
+        recipe("ritual_death", 1, "slavicmyths:znakhar_coating_mor_3,slavicmyths:znakhar_mystic_base,minecraft:glass_bottle", "slavicmyths:nine_mor_heart");
         recipe("herbal_powder", 2, "slavicmyths:chamomile,slavicmyths:yarrow", "");
         recipe("bone_powder", 2, "minecraft:bone", "");
         recipe("healing_extract", 1, "slavicmyths:chamomile,slavicmyths:yarrow,slavicmyths:wild_aloe,minecraft:glass_bottle", "");
@@ -101,7 +111,7 @@ public final class ZnakharRecipes {
         recipe("herbal_powder", 2, "slavicmyths:st_johns_wort,slavicmyths:nettle", "minecraft:shears@DAMAGE");
         recipe("ointment_base", 2, "slavicmyths:animal_fat,slavicmyths:wild_aloe", "minecraft:honey_bottle@CONSUME");
     }
-    public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги");
+    public static final List<String> CATEGORIES=List.of("Заготовки","Отвары","Повязки","Яды","Посохи","Обереги","Обряды");
     public static int category(Recipe r){
         String id=r.id();
         if(id.startsWith("vitality_")||id.startsWith("decoction_"))return 1;
@@ -109,6 +119,7 @@ public final class ZnakharRecipes {
         if(id.startsWith("coating_"))return 3;
         if(id.startsWith("staff_")||id.startsWith("charge_"))return 4;
         if(id.startsWith("relic_"))return 5;
+        if(id.startsWith("doll_")||id.startsWith("ritual_"))return 6;
         return 0;
     }
     public static List<Recipe> all() { return Collections.unmodifiableList(RECIPES); }

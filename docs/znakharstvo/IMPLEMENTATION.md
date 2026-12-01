@@ -19,3 +19,7 @@ Catalyst and interface slice: retained the concurrently implemented support stav
 ## Coating expansion
 
 Nine coating types, tiers I–III (10/25/50 landed hits, 3/6/12 minutes). Tier III retains Leshy-heart catalyst. Added necrotic healing reduction, sleep debuffs, nearby-hostile Mor poison, native CutEffect, hunger exhaustion, frost control. Area and control respect existing combat policy. Fixed RGBA sprites per coating type; tiers identified by names and tooltips, with shared base sprite for now. Gameplay tests pending.
+
+## Ritual dolls
+
+Needle captures target UUID on successful player attack (sneak to replace sample); table binds blank doll using retained needle, clearing its sample. Seven craftable single-use compounds applied with opposite hand, persistent doll identity. Rituals target only loaded living entities within 64 blocks in the same dimension, obey combat/control and boss protections. Death threshold 50 HP, 15-minute player cooldown, lethal PvP off by default and configurable with allowRitualPvpExecution. Normal damage path preserves death protection. All assets static RGBA. The altar/cauldron process remains table prototype until station integrations. Build and gameplay validation pending.

@@ -61,6 +61,16 @@ public final class ZnakharContent {
         ITEMS.put("coating_frost", ModItems.ITEMS.register("znakhar_coating_frost", () -> new ZnakharCoating(ZnakharCoating.Kind.FROST, 1)));
         ITEMS.put("coating_frost_2", ModItems.ITEMS.register("znakhar_coating_frost_2", () -> new ZnakharCoating(ZnakharCoating.Kind.FROST, 2)));
         ITEMS.put("coating_frost_3", ModItems.ITEMS.register("znakhar_coating_frost_3", () -> new ZnakharCoating(ZnakharCoating.Kind.FROST, 3)));
+        ITEMS.put("ritual_needle", ModItems.ITEMS.register("znakhar_ritual_needle", ZnakharDolls.Needle::new));
+        ITEMS.put("doll_blank", ModItems.ITEMS.register("znakhar_doll_blank", () -> new ZnakharDolls.Doll(false)));
+        ITEMS.put("doll_bound", ModItems.ITEMS.register("znakhar_doll_bound", () -> new ZnakharDolls.Doll(true)));
+        ITEMS.put("ritual_weakness", ModItems.ITEMS.register("znakhar_ritual_weakness", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.WEAKNESS)));
+        ITEMS.put("ritual_immobility", ModItems.ITEMS.register("znakhar_ritual_immobility", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.IMMOBILITY)));
+        ITEMS.put("ritual_hunger", ModItems.ITEMS.register("znakhar_ritual_hunger", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.HUNGER)));
+        ITEMS.put("ritual_nightmare", ModItems.ITEMS.register("znakhar_ritual_nightmare", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.NIGHTMARE)));
+        ITEMS.put("ritual_lift", ModItems.ITEMS.register("znakhar_ritual_lift", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.LIFT)));
+        ITEMS.put("ritual_heal", ModItems.ITEMS.register("znakhar_ritual_heal", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.HEAL)));
+        ITEMS.put("ritual_death", ModItems.ITEMS.register("znakhar_ritual_death", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.DEATH)));
         add("herbal_powder", "Травяной порошок", null, 0, 0, false);
         add("bone_powder", "Костный порошок", null, 0, 0, false);
         add("healing_extract", "Лечебный экстракт", null, 0, 0, false);
