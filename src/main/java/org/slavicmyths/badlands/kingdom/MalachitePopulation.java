@@ -41,6 +41,10 @@ public final class MalachitePopulation extends SavedData {
     private UUID uuid(ServerLevel w,Site site,int i){
         return UUID.nameUUIDFromBytes(("slavicmyths:malachite:"+w.dimension().location()+":"+w.getSeed()+":"+site.origin.asLong()+":"+i).getBytes(StandardCharsets.UTF_8));
     }
+    private static boolean spawnAir(ServerLevel w,BlockPos pos){
+        var state=w.getBlockState(pos);
+        return (state.isAir()||state.is(org.slavicmyths.badlands.light.BadlandsLights.NODE.get()))&&w.getFluidState(pos).isEmpty();
+    }
     private void populate(ServerPlayer p,Site site){
         ServerLevel w=p.serverLevel();
         for(int i=0;i<SLOTS.size();i++){
@@ -48,7 +52,7 @@ public final class MalachitePopulation extends SavedData {
             Slot slot=SLOTS.get(i);BlockPos at=site.origin.offset(slot.x,slot.y,slot.z);
             ChunkPos chunk=new ChunkPos(at);
             if(!site.manual&&!site.ready.contains(chunk.toLong())||!w.hasChunk(chunk.x,chunk.z)||p.distanceToSqr(at.getX()+.5,at.getY(),at.getZ()+.5)>72*72)continue;
-            if(!w.isEmptyBlock(at)||!w.isEmptyBlock(at.above())||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
+            if(!spawnAir(w,at)||!spawnAir(w,at.above())||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
             UUID uuid=uuid(w,site,i);
             if(w.getEntity(uuid)!=null){site.spawned|=bit;setDirty();continue;}
             Mob mob=switch(slot.type){case 0->EntityType.VILLAGER.create(w);case 1->EntityType.IRON_GOLEM.create(w);default->MalachiteGuard.TYPE.get().create(w);};

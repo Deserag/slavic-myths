@@ -2,5 +2,7 @@
   "block.slavicmyths.fire_torch": "Fire Torch",
   "block.slavicmyths.wall_fire_torch": "Fire Torch",
   "block.slavicmyths.glowing_coal_block": "Glowing Coal Block",
-  "block.slavicmyths.sun_heart": "Heart of the Sun"
+  "block.slavicmyths.sun_heart": "Heart of the Sun",
+  "block.slavicmyths.malachite_lamp": "Malachite Lamp",
+  "block.slavicmyths.malachite_light_tile": "Luminous Malachite Tile"
 }

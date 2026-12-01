@@ -27,7 +27,11 @@ public final class ExtendedLightGameTests {
         h.assertTrue(BadlandsLights.reach(BadlandsLights.WALL_FIRE_TORCH.get().defaultBlockState())==18,"wall torch");
         h.assertTrue(BadlandsLights.reach(BadlandsLights.GLOWING_COAL.get().defaultBlockState())==24,"coal block");
         h.assertTrue(BadlandsLights.reach(BadlandsLights.SUN_HEART.get().defaultBlockState())==32,"sun heart");
-        for(String id:List.of("fire_torch","glowing_coal_block","sun_heart")){
+        h.assertTrue(BadlandsLights.reach(BadlandsLights.MALACHITE_LAMP.get().defaultBlockState())==24,"malachite lamp reach");
+        h.assertTrue(BadlandsLights.reach(BadlandsLights.MALACHITE_LIGHT_TILE.get().defaultBlockState())==18,"malachite tile reach");
+        h.assertTrue(BadlandsLights.MALACHITE_LAMP.get().defaultBlockState().getLightEmission()==15,"lamp emission");
+        h.assertTrue(BadlandsLights.MALACHITE_LIGHT_TILE.get().defaultBlockState().getLightEmission()==15,"tile emission");
+        for(String id:List.of("fire_torch","glowing_coal_block","sun_heart","malachite_lamp","malachite_light_tile")){
             var key=ResourceLocation.fromNamespaceAndPath("slavicmyths",id);
             h.assertTrue(BuiltInRegistries.BLOCK.containsKey(key)&&BuiltInRegistries.ITEM.containsKey(key),"registered "+id);
         }

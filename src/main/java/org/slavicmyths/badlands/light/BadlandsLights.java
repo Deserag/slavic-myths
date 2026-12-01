@@ -17,6 +17,8 @@ public final class BadlandsLights {
     public static final DeferredHolder<Block,Block> WALL_FIRE_TORCH=ModBlocks.BLOCKS.register("wall_fire_torch",()->new FireWallTorch(torchProperties()));
     public static final DeferredHolder<Block,Block> GLOWING_COAL=ModBlocks.BLOCKS.register("glowing_coal_block",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
     public static final DeferredHolder<Block,Block> SUN_HEART=ModBlocks.BLOCKS.register("sun_heart",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(s->15)));
+    public static final DeferredHolder<Block,Block> MALACHITE_LAMP=ModBlocks.BLOCKS.register("malachite_lamp",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(v->15)));
+    public static final DeferredHolder<Block,Block> MALACHITE_LIGHT_TILE=ModBlocks.BLOCKS.register("malachite_light_tile",()->new Source(BlockBehaviour.Properties.of().strength(1.5F,6F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel(v->15)));
     public static final DeferredHolder<Block,Block> NODE=ModBlocks.BLOCKS.register("extended_light_node",()->new Node(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable().pushReaction(PushReaction.DESTROY).lightLevel(s->15)));
     static {
         ModItems.ITEMS.register("fire_torch",()->new StandingAndWallBlockItem(FIRE_TORCH.get(),WALL_FIRE_TORCH.get(),new Item.Properties(),Direction.DOWN){
@@ -24,6 +26,8 @@ public final class BadlandsLights {
         });
         item("glowing_coal_block",GLOWING_COAL,"Светящийся угольный блок");
         item("sun_heart",SUN_HEART,"Сердце солнца");
+        item("malachite_lamp",MALACHITE_LAMP,"Малахитовый светильник");
+        item("malachite_light_tile",MALACHITE_LIGHT_TILE,"Светящаяся малахитовая плитка");
     }
     private static void item(String id,DeferredHolder<Block,Block> block,String name){
         ModItems.ITEMS.register(id,()->new BlockItem(block.get(),new Item.Properties()){
@@ -35,6 +39,8 @@ public final class BadlandsLights {
         if(s.is(FIRE_TORCH.get())||s.is(WALL_FIRE_TORCH.get()))return 18;
         if(s.is(GLOWING_COAL.get()))return 24;
         if(s.is(SUN_HEART.get()))return 32;
+        if(s.is(MALACHITE_LAMP.get()))return 24;
+        if(s.is(MALACHITE_LIGHT_TILE.get()))return 18;
         return 0;
     }
     private static void changed(Level w,BlockPos p,BlockState old,BlockState next){

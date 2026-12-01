@@ -31,6 +31,21 @@ public final class MalachiteKingdomGameTests {
             h.assertTrue(b.state(x+home.width()/2,z,y).is(Blocks.DARK_OAK_DOOR),"functional door");
         }
         h.assertTrue(b.state(50,20,1).is(Blocks.RAIL),"mine railway");
+        var tile=org.slavicmyths.badlands.light.BadlandsLights.MALACHITE_LIGHT_TILE.get();
+        for(int floor:new int[]{54,63,72}){
+            int count=0;for(int x=61;x<=131;x++)for(int z=108;z<=144;z++)if(b.state(x,z,floor-1).is(tile))count++;
+            h.assertTrue(count>=20,"palace floor lighting "+floor);
+        }
+        int arena=0;for(int x=66;x<=126;x++)for(int z=90;z<=144;z++)if(b.state(x,z,4).is(tile))arena++;
+        h.assertTrue(arena>=25,"arena central floor lighting");
+        for(int i=1;i<20;i+=4){
+            h.assertTrue(b.state(89,133-i,42-i).is(tile)||b.state(93,133-i,42-i).is(tile),"first descent edge light "+i);
+            h.assertTrue(b.state(91,133-i,42-i).is(Blocks.STONE_BRICK_STAIRS),"first descent central stair");
+        }
+        for(int i=1;i<17;i+=4){
+            h.assertTrue(b.state(97,112+i,21-i).is(tile)||b.state(101,112+i,21-i).is(tile),"second descent edge light "+i);
+            h.assertTrue(b.state(99,112+i,21-i).is(Blocks.STONE_BRICK_STAIRS),"second descent central stair");
+        }
         h.assertTrue(b.state(68,124,60).is(Blocks.LANTERN)&&b.state(68,124,61).is(Blocks.CHAIN),"supported hanging lantern");
         for(int[] a:MalachitePlan.GUARD_POINTS)h.assertTrue(p.standable(a[0],a[1],a[2]),"guard spawn floor");
         int supported=0;
