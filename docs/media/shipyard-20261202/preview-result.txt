@@ -1,0 +1,1 @@
+PASS actual workbench block and screen rendered

@@ -783,6 +783,12 @@ if (project.hasProperty('ocean26ClientProbe')) {
     tasks.named('compileOcean26ClientProbeJava') { dependsOn 'classes' }
     neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26ClientProbe)
     neoForge.runs {
+        shipyardPreview {
+            client()
+            gameDirectory = file('run-shipyard-preview-20261202')
+            systemProperty 'shipyard.preview', 'true'
+            programArguments.addAll '--quickPlaySingleplayer', 'SHIPYARD_PREVIEW', '--width', '1440', '--height', '960'
+        }
         ocean26ClientProbe {
             client()
             gameDirectory = file('run-ocean26-client')

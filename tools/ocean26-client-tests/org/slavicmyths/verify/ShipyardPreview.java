@@ -1,0 +1,64 @@
+package org.slavicmyths.verify;
+
+import java.nio.file.Files;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.slavicmyths.ships.*;
+
+/** Resource preview in a disposable generated world. No desktop input. */
+@EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
+public final class ShipyardPreview {
+    private static int ticks;
+    private static volatile boolean ready;
+    private static BlockPos table;
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+        if(!Boolean.getBoolean("shipyard.preview")) return;
+        var mc=Minecraft.getInstance();var server=mc.getSingleplayerServer();
+        if(mc.player==null || server==null || mc.level==null) return;
+        if(ticks++==0) {
+            var id=mc.player.getUUID();
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(id);var level=p.serverLevel();
+                table=new BlockPos(p.getBlockX(),90,p.getBlockZ());
+                for(int x=-8;x<=8;x++) for(int z=-8;z<=8;z++) {
+                    level.setBlock(table.offset(x,-1,z),Blocks.SPRUCE_PLANKS.defaultBlockState(),3);
+                    for(int y=0;y<8;y++)level.setBlock(table.offset(x,y,z),Blocks.AIR.defaultBlockState(),3);
+                }
+                level.setDayTime(6000);level.setWeatherParameters(6000,0,false,false);
+                level.setBlock(table,RaftContent.SHIPYARD_BENCH.get().defaultBlockState(),3);
+                p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                p.teleportTo(table.getX()-1.6D,table.getY(),table.getZ()-2D);
+                p.setYRot(-40F);p.setXRot(17F);
+                p.connection.teleport(p.getX(),p.getY(),p.getZ(),-40F,17F);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,net.minecraft.world.item.ItemStack.EMPTY);
+                ready=true;
+            });
+        }
+        if(!ready)return;
+        mc.options.hideGui=ticks<120;
+        if(ticks==90) mc.gui.getChat().clearMessages(true);
+        if(ticks==100) Screenshot.grab(mc.gameDirectory,"shipyard-block.png",mc.getMainRenderTarget(),c->{});
+        if(ticks==125) {
+            var id=mc.player.getUUID();
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(id);
+                p.openMenu(new SimpleMenuProvider((i,inv,viewer)->new ShipyardMenu(i,inv,table),Component.literal("Верстак корабела")),buf->buf.writeBlockPos(table));
+            });
+        }
+        if(ticks==180) Screenshot.grab(mc.gameDirectory,"shipyard-screen.png",mc.getMainRenderTarget(),c->{});
+        if(ticks==210) {
+            try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),
+                mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen ? "PASS actual workbench block and screen rendered" : "FAIL wrong screen");}
+            catch(Exception e){throw new IllegalStateException(e);}
+            mc.stop();
+        }
+    }
+}

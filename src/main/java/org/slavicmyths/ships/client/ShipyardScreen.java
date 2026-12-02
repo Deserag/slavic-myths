@@ -27,9 +27,10 @@ import org.slavicmyths.ships.ShipSectionPlan;
 import org.slavicmyths.ships.ShipHullVoxelLayout;
 
 /**
- * Two-tab workshop:
+ * Shipwright workshop:
  *  0 Создание корабля — choose a blueprint and preview exact inventory costs;
- *  1 Модификации — place a vessel in its slot and select an upgrade.
+ *  1 Оснащение — place a vessel in its slot and select an upgrade.
+ *  2 Оформление — explicit placeholder until appearance transactions exist.
  * Only the server authorizes craft/install transactions; the GUI never consumes
  * materials or invents vessels on the client.
  */
@@ -158,16 +159,20 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private void rebuild() {
         clearWidgets();
-        String[] tabs = {"Создание корабля", "Модификации"};
+        String[] tabs = {"Постройка", "Оснащение", "Оформление"};
         for (int i = 0; i < tabs.length; i++) {
             final int selectedTab = i;
             Button button = Button.builder(Component.literal(tabs[i]),
                     clicked -> switchTab(selectedTab))
-                    .bounds(leftPos + 12 + i * 230, topPos + 9, 222, 22).build();
+                    .bounds(leftPos + 12 + i * 152, topPos + 9, 146, 22).build();
             button.active = tab != i;
             addRenderableWidget(button);
         }
 
+        if (tab == 2) {
+            primary = null;
+            return;
+        }
         if (tab == 0) {
             addRenderableWidget(Button.builder(
                     Component.literal(createRafts ? "Тип: плоты и 7×11" : "Тип: корабли"),
@@ -175,36 +180,33 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
                         selectedLength = 0; selectedWidth = 0; rebuild(); })
                     .bounds(leftPos + 16, topPos + 63, 154, 19).build());
             int maximum = createRafts ? VESSELS.length - 1 : CLASS_NAMES.length - 1;
-            Button previous = Button.builder(Component.literal("◀"),
-                    clicked -> selectClass(chosen - 1))
-                    .bounds(leftPos + 17, topPos + 92, 28, 19).build();
-            previous.active = chosen > 0;
-            addRenderableWidget(previous);
-            Button next = Button.builder(Component.literal("▶"),
-                    clicked -> selectClass(chosen + 1))
-                    .bounds(leftPos + 142, topPos + 92, 28, 19).build();
-            next.active = chosen < maximum;
-            addRenderableWidget(next);
+            for (int i = 0; i <= maximum; i++) {
+                final int entry = i;
+                String label = createRafts ? VESSELS[i] : CLASS_NAMES[i];
+                Button card = Button.builder(Component.literal((chosen == i ? "» " : "") + label),
+                        clicked -> selectClass(entry)).bounds(leftPos+17,topPos+85+i*18,153,17).build();
+                addRenderableWidget(card);
+            }
             if (!createRafts) {
                 ShipSectionPlan.ShipClass kind = ShipSectionPlan.ShipClass.values()[chosen];
                 Button lengthMinus = Button.builder(Component.literal("−"),
                         clicked -> { selectedLength--; rebuild(); })
-                        .bounds(leftPos + 110, topPos + 121, 27, 18).build();
+                        .bounds(leftPos + 110, topPos + 165, 27, 18).build();
                 lengthMinus.active = selectedLength > 0;
                 addRenderableWidget(lengthMinus);
                 Button lengthPlus = Button.builder(Component.literal("+"),
                         clicked -> { selectedLength++; rebuild(); })
-                        .bounds(leftPos + 143, topPos + 121, 27, 18).build();
+                        .bounds(leftPos + 143, topPos + 165, 27, 18).build();
                 lengthPlus.active = selectedLength < kind.maxLength;
                 addRenderableWidget(lengthPlus);
                 Button widthMinus = Button.builder(Component.literal("−"),
                         clicked -> { selectedWidth--; rebuild(); })
-                        .bounds(leftPos + 110, topPos + 147, 27, 18).build();
+                        .bounds(leftPos + 110, topPos + 189, 27, 18).build();
                 widthMinus.active = selectedWidth > 0;
                 addRenderableWidget(widthMinus);
                 Button widthPlus = Button.builder(Component.literal("+"),
                         clicked -> { selectedWidth++; rebuild(); })
-                        .bounds(leftPos + 143, topPos + 147, 27, 18).build();
+                        .bounds(leftPos + 143, topPos + 189, 27, 18).build();
                 widthPlus.active = selectedWidth < kind.maxWidth;
                 addRenderableWidget(widthPlus);
             }
@@ -469,9 +471,17 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partial, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, FRAME);
-        graphics.fill(leftPos + 3, topPos + 3, leftPos + imageWidth - 3,
-                topPos + imageHeight - 3, WOOD);
+        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff171b1b);
+        graphics.fill(leftPos + 2, topPos + 2, leftPos + imageWidth - 2, topPos + imageHeight - 2, FRAME);
+        for (int x = 4; x < imageWidth - 4; x += 16)
+            for (int y = 4; y < imageHeight - 4; y += 16)
+                graphics.blit(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/block/spruce_planks.png"),
+                        leftPos + x, topPos + y, 0F, 0F,
+                        Math.min(16,imageWidth-4-x), Math.min(16,imageHeight-4-y),16,16);
+        for (int x : new int[]{5,imageWidth-13}) for(int y : new int[]{5,imageHeight-13}) {
+            graphics.fill(leftPos+x,topPos+y,leftPos+x+8,topPos+y+8,0xff292e30);
+            graphics.fill(leftPos+x+2,topPos+y+2,leftPos+x+5,topPos+y+5,0xff8c9190);
+        }
         graphics.fill(leftPos + 10, topPos + 39, leftPos + 184, topPos + 274, 0xff694e36);
         graphics.fill(leftPos + 190, topPos + 39, leftPos + 466, topPos + 191, PAPER);
         graphics.fill(leftPos + 192, topPos + 41, leftPos + 464, topPos + 189, 0xfff0e4c4);
@@ -479,43 +489,49 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         graphics.fill(leftPos + 14, topPos + 238, leftPos + 174, topPos + 271, 0xff38281d);
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                graphics.fill(leftPos + 197 + col * 18, topPos + 196 + row * 18,
-                        leftPos + 215 + col * 18, topPos + 214 + row * 18, 0xff231b14);
+                drawSlot(graphics,leftPos+197+col*18,topPos+196+row*18);
         for (int col = 0; col < 9; col++)
-            graphics.fill(leftPos + 197 + col * 18, topPos + 253,
-                    leftPos + 215 + col * 18, topPos + 271, 0xff231b14);
+            drawSlot(graphics,leftPos+197+col*18,topPos+253);
         graphics.fill(leftPos + 150, topPos + 39, leftPos + 174, topPos + 62, 0xffc9a36c);
-        graphics.fill(leftPos + 152, topPos + 41, leftPos + 172, topPos + 61, 0xff241a13);
-        graphics.fill(leftPos + 15, topPos + 233, leftPos + 173, topPos + 234, 0xffa77f4b);
+        graphics.fill(leftPos + 152, topPos + 41, leftPos + 172, topPos + 61, 0xff77746d);
+
+    }
+
+    private static void drawSlot(GuiGraphics graphics,int x,int y) {
+        graphics.fill(x,y,x+18,y+18,0xffeeeeea);
+        graphics.fill(x,y,x+17,y+17,0xff383c3d);
+        graphics.fill(x+1,y+1,x+17,y+17,0xff85867e);
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, "Корабельная верфь", 17, 45, 0xfff8e1b5, false);
+        graphics.drawString(font, "Верстак корабела", 17, 45, 0xfff8e1b5, false);
+        if (tab == 2) {
+            graphics.drawString(font, "ОФОРМЛЕНИЕ СУДНА", 201, 49, DARK, false);
+            graphics.drawWordWrap(font, Component.literal("Здесь будут собраны доступные варианты внешнего вида корабля. Изменения оформления пока не реализованы."), 201, 72, 245, DARK);
+            graphics.drawString(font, "Инвентарь", 198, 182, DARK, false);
+            return;
+        }
         ShipBuildConfiguration current = currentConfig();
         ShipBuildConfiguration shown = tab == 0 && !createRafts ? creationConfig() : current;
         if (tab == 0) {
-            String name = createRafts ? VESSELS[chosen] : CLASS_NAMES[chosen];
-            graphics.drawString(font, font.plainSubstrByWidth(name, 89),
-                    94 - font.width(font.plainSubstrByWidth(name, 89)) / 2, 98,
-                    0xfff8e1b5, false);
             if (!createRafts && shown != null) {
                 ShipSectionPlan.ShipClass type = shown.shipClass();
                 int maximumLength = shown.maximumLength();
                 int maximumWidth = type == ShipSectionPlan.ShipClass.LARGE
                         && shown.hullRevision() == 3 ? 19
                         : ShipBuildConfiguration.hullWidth(type, type.maxWidth);
-                graphics.drawString(font, "Длина", 18, 126, 0xfff2dfbd, false);
+                graphics.drawString(font, "Длина", 18, 170, 0xfff2dfbd, false);
                 graphics.drawString(font, shown.length() + "/" + maximumLength,
-                        61, 126, 0xfff2dfbd, false);
-                graphics.drawString(font, "Ширина", 18, 152, 0xfff2dfbd, false);
+                        61, 170, 0xfff2dfbd, false);
+                graphics.drawString(font, "Ширина", 18, 194, 0xfff2dfbd, false);
                 graphics.drawString(font, shown.width() + "/" + maximumWidth,
-                        61, 152, 0xfff2dfbd, false);
+                        61, 194, 0xfff2dfbd, false);
                 graphics.drawString(font, "Мачты: " + shown.sailTiers().size() + "/" + type.maxMasts
-                        + "  Палубы: 1/" + type.maxDecks, 18, 177, 0xffeacfa2, false);
-                graphics.drawString(font, "Шаг: длина +4, ширина +2", 18, 190, 0xffeacfa2, false);
+                        + "  Палубы: 1/" + type.maxDecks, 18, 217, 0xffeacfa2, false);
+                graphics.drawString(font, "Шаг: длина +4, ширина +2", 18, 231, 0xffeacfa2, false);
             } else if (createRafts) {
-                graphics.drawString(font, "Готовый корпус плота или", 18, 131, 0xfff2dfbd, false);
-                graphics.drawString(font, "старого корабля 7×11", 18, 143, 0xfff2dfbd, false);
+                graphics.drawString(font, "Готовый корпус плота или", 18, 191, 0xfff2dfbd, false);
+                graphics.drawString(font, "старого корабля 7×11", 18, 205, 0xfff2dfbd, false);
             }
         } else if (current != null) {
             graphics.drawString(font, "Размер " + current.width() + "×" + current.length()
@@ -533,8 +549,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
                     ? "Положите судно в ячейку"
                     : "Улучшение старого судна", 17, 65, 0xfff2dfbd, false);
         }
-        graphics.drawString(font, tab == 0 ? "Созданное судно — в слот сверху"
-                : "Судно — в слот сверху", 18, 214, 0xffeacfa2, false);
+        if (tab == 1) graphics.drawString(font, "Судно — в слот сверху", 18, 214, 0xffeacfa2, false);
         if (tab == 1) graphics.drawString(font,
                 "Детали — из инвентаря", 18, 226, 0xffeacfa2, false);
 
@@ -579,7 +594,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
                         x + 18, y + 8, enough ? 0xff22612b : 0xffa13726, false);
             }
         }
-        graphics.drawString(font, "Инвентарь", 198, 182, 0xfff2d9aa, false);
+        graphics.drawString(font, "Инвентарь", 198, 182, DARK, false);
         if (tab == 0 && !menu.inspected().isEmpty())
             graphics.drawString(font, "Заберите готовое судно", 17, 226, 0xffffb18c, false);
     }
