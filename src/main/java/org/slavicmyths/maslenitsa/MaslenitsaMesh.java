@@ -276,12 +276,131 @@ public final class MaslenitsaMesh {
    surface(out,rings,colors,true);
   }
  }
- public static List<Face> frame(int form,double time,int motion){
-  Model m=MODELS[max(1,min(3,form))-1];T[] t=transforms(m,pose(m,time,motion));List<Face> out=new ArrayList<>(4000);
+
+ // Instrument-local frame. The fret hand and strumming hand share these same coordinates.
+ static final V I_ORIGIN=v(5,64,15),I_AXIS=v(-.86,.51,0).unit(),I_SIDE=v(I_AXIS.y,-I_AXIS.x,0),I_FRONT=v(0,0,1);
+ static V ip(double along,double side,double depth){return I_ORIGIN.add(I_AXIS.mul(along)).add(I_SIDE.mul(side)).add(I_FRONT.mul(depth));}
+ static double pluckAmount(int skill,double age){double p=0;for(var note:MaslenitsaScore.cue(MaslenitsaRules.Skill.byId(skill))){double t=age-note.tick();if(t>=0&&t<4)p=max(p,1-t/4);}return p;}
+ static double fretting(int skill,double age){double value=0;for(var note:MaslenitsaScore.cue(MaslenitsaRules.Skill.byId(skill)))if(age>=note.tick())value=note.midi()-64;return value;}
+ static T aligned(V pivot,V rest,V desired,V hint){
+  V ry=rest.unit(),rx=v(0,0,1).cross(ry).unit(),rz=rx.cross(ry).unit();
+  V wy=desired.unit(),wx=hint.cross(wy).unit(),wz=wx.cross(wy).unit();
+  return new T(wx.mul(rx.x).add(wy.mul(ry.x)).add(wz.mul(rz.x)),wx.mul(rx.y).add(wy.mul(ry.y)).add(wz.mul(rz.y)),wx.mul(rx.z).add(wy.mul(ry.z)).add(wz.mul(rz.z)),pivot);
+ }
+ static void solveArm(Model m,T[] t,Map<String,T> overrides,String side,V target,V fingers){
+  int upper=m.ids.get(side+"upper"),elbow=m.ids.get(side+"elbow"),twist=m.ids.get(side+"twist"),hand=m.ids.get(side+"hand");
+  Bone u=m.bones.get(upper),e=m.bones.get(elbow),w=m.bones.get(twist),h=m.bones.get(hand);
+  T parent=t[u.parent];V start=parent.point(u.pivot.sub(m.bones.get(u.parent).pivot));
+  T chest=t[m.ids.get("chest")];
+  V restA=e.pivot.sub(u.pivot),restB=h.pivot.sub(e.pivot);
+  double l1=sqrt(restA.dot(restA)),l2=sqrt(restB.dot(restB));
+  V delta=target.sub(start);double distance=max(.1,min(l1+l2-.05,sqrt(delta.dot(delta))));
+  V dir=delta.unit(),pole=chest.x.mul(side.equals("L")?-1:1).add(chest.y.mul(-.65));
+  pole=pole.sub(dir.mul(pole.dot(dir))).unit();
+  double a=(l1*l1-l2*l2+distance*distance)/(2*distance),b=sqrt(max(0,l1*l1-a*a));
+  V joint=start.add(dir.mul(a)).add(pole.mul(b)),end=start.add(dir.mul(distance));
+  T upperT=aligned(start,restA,joint.sub(start),chest.z),lowerT=aligned(joint,restB,end.sub(joint),chest.z);
+  overrides.put(u.name,upperT);overrides.put(e.name,lowerT);
+  overrides.put(w.name,new T(lowerT.x,lowerT.y,lowerT.z,lowerT.point(w.pivot.sub(e.pivot))));
+  overrides.put(h.name,aligned(end,v(0,-1,0),fingers.sub(end),chest.z));
+ }
+ static T[] musicianTransforms(Model m,Map<String,V> angles,int skill,double age){
+  T[] ts=new T[m.bones.size()];Map<String,T> overrides=new HashMap<>();
+  for(int i=0;i<ts.length;i++){
+   Bone b=m.bones.get(i);
+   if(b.name.equals("Lupper")||b.name.equals("Rupper")){
+    String side=b.name.substring(0,1);boolean left=side.equals("L");
+    double fret=fretting(skill,age),pluck=pluckAmount(skill,age);
+    V palm=left?ip(20+fret*.24,1,3):ip(1,-5+pluck*3.5,4);
+    V finger=left?ip(20+fret*.24,-2.5,1.8):ip(1,2+pluck*2,2);
+    solveArm(m,ts,overrides,side,world(m,ts,"chest",palm),world(m,ts,"chest",finger));
+   }
+   if(overrides.containsKey(b.name)){ts[i]=overrides.get(b.name);continue;}
+   T p=b.parent<0?ID:ts[b.parent];V off=b.parent<0?b.pivot:b.pivot.sub(m.bones.get(b.parent).pivot),a=angles.getOrDefault(b.name,v(0,0,0));
+   ts[i]=new T(p.dir(rotate(ID.x,a)),p.dir(rotate(ID.y,a)),p.dir(rotate(ID.z,a)),p.point(off));
+  }
+  return ts;
+ }
+ static void instQuad(List<Face> out,Model m,T[] t,V a,V b,V c,V d,int color,boolean light){
+  quad(out,world(m,t,"chest",a),world(m,t,"chest",b),world(m,t,"chest",c),world(m,t,"chest",d),color,light);
+ }
+ static void instBox(List<Face> out,Model m,T[] t,double along,double side,double depth,double l,double w,double h,int color,boolean light){
+  V[] q=new V[8];for(int i=0;i<8;i++){V u=UNIT[i];q[i]=ip(along+u.x*l,side+u.y*w,depth+u.z*h);}
+  for(int[] f:FACES)instQuad(out,m,t,q[f[0]],q[f[1]],q[f[2]],q[f[3]],color,light);
+ }
+ static void instrument(List<Face> out,Model m,T[] t,int form,int skill,double age){
+  int wood=form==2?0xb87939:0x49332e,face=form==2?0xd4a15b:0x795044,edge=form==2?0x6a3821:0x261d21,gold=form==2?0xe4b55c:0xed8a38;
+  // Triangular body, rounded corners as short chamfers, separate bridge and fretted neck.
+  double[][] shape={{-9,-7.7},{-10,-6.2},{-10,6.2},{-9,7.7},{5,1.1},{5.4,0},{5,-1.1}};
+  for(int i=0;i<shape.length;i++){
+   var a=shape[i];var b=shape[(i+1)%shape.length];V p=ip(a[0],a[1],1.7),q=ip(b[0],b[1],1.7),r=ip(a[0],a[1],-1.6),s=ip(b[0],b[1],-1.6);
+   // Three quadrants per triangular front cell preserve nondegenerate first three vertices.
+   V center=ip(-3,0,1.7);instQuad(out,m,t,p,q,center,center,face,false);
+   V rear=ip(-3,0,-1.6);instQuad(out,m,t,s,r,rear,rear,wood,false);
+   instQuad(out,m,t,q,p,r,s,edge,false);
+  }
+  instBox(out,m,t,15.2,0,.4,21,2.4,1.55,edge,false);
+  instBox(out,m,t,27,0,.5,4.2,3.8,1.9,wood,false);
+  for(int i=0;i<9;i++)instBox(out,m,t,7+i*2.15,0,1.31,.10,2.3,.12,gold,false);
+  // Sound hole is a recessed-looking dark disk on the soundboard; no coplanar faces.
+  V center=ip(-1,0,1.73);for(int i=0;i<12;i++){
+   double a=i*TAU/12,b=(i+1)*TAU/12;instQuad(out,m,t,ip(-1+1.85*cos(a),1.85*sin(a),1.74),ip(-1+1.85*cos(b),1.85*sin(b),1.74),center,center,0x211c20,false);
+  }
+  instBox(out,m,t,-6.5,0,2,1.1,5.5,.5,edge,false);
+  instBox(out,m,t,25.1,0,1.7,.45,2.6,.38,gold,false);
+  double pulse=pluckAmount(skill,age);
+  for(int i=-1;i<=1;i++){
+   double side=i*.66;
+   V a=ip(-7,side,2.33),b=ip(25,side*.73,2.33);
+   // Vibrating strings share endpoints with the bridge and nut.
+   for(int j=0;j<20;j++){
+    double u=j/20.0,v=(j+1)/20.0;V p=a.mix(b,u).add(I_SIDE.mul(.16*pulse*sin(u*PI)*sin(age*4+i))),q=a.mix(b,v).add(I_SIDE.mul(.16*pulse*sin(v*PI)*sin(age*4+i)));
+    instQuad(out,m,t,p.add(I_SIDE.mul(-.055)),q.add(I_SIDE.mul(-.055)),q.add(I_SIDE.mul(.055)),p.add(I_SIDE.mul(.055)),gold,form==3&&pulse>.15);
+   }
+   instBox(out,m,t,27+i*.95,i%2==0?2.3:-2.3,.5,.75,1.3,1,gold,false);
+  }
+ }
+ static void weaponRibbons(List<Face> out,Model m,T[] t,int skill,double age){
+  var a=MaslenitsaRules.Skill.byId(skill);double p=a.duration==0?0:min(1,age/a.duration),power=a.duration==0?0:pow(sin(PI*p),1.3);
+  for(int side:new int[]{-1,1}){
+   String hand=side<0?"Lhand":"Rhand";T h=t[m.ids.get(hand)];V start=world(m,t,hand,v(side*18,41,0));
+   int rows=30;V[][] ring=new V[rows+1][4];int[][] colors=new int[rows][4];
+   double length=18+power*(skill==2?56:skill==3?43:38);
+   T chest=t[m.ids.get("chest")];
+   for(int j=0;j<=rows;j++){
+    double u=j/(double)rows,arc=side*(.4+power*2.4*u+(skill==3?age*.16:0));
+    V direction=chest.x.mul(sin(arc)).add(chest.z.mul(cos(arc)));
+    V end=start.add(h.y.mul(-length*u*(1-power)*.75)).add(direction.mul(length*u*power)).add(chest.y.mul(-8*u*u+power*5*sin(PI*u))).add(chest.z.mul(1.7*u*sin(u*6-age*.22)));
+    V width=chest.y.mul(.6*(1-u)+.24).add(chest.x.mul(.40*sin(u*8-age*.2)));V thick=chest.z.mul(.11);
+    ring[j][0]=end.sub(width).sub(thick);ring[j][1]=end.add(width).sub(thick);ring[j][2]=end.add(width).add(thick);ring[j][3]=end.sub(width).add(thick);
+    if(j<rows)for(int k=0;k<4;k++)colors[j][k]=k%2==0?0xb52e30:0xe9b94e;
+   }
+   surface(out,ring,colors,true);
+  }
+ }
+ public static List<Face> frame(int form,double time,int motion){return frameInternal(form,time,motion,0,0,false);}
+ public static List<Face> combatFrame(int form,double time,int skill,double age,boolean walking){
+  var s=MaslenitsaRules.Skill.byId(skill);
+  double strike=s.duration==0?time:80*age/s.duration;
+  return frameInternal(form,form==1&&skill!=0?strike:time,form==1&&skill!=0?1:walking?2:0,skill,age,true);
+ }
+ private static List<Face> frameInternal(int form,double time,int motion,int skill,double age,boolean combat){
+  Model m=MODELS[max(1,min(3,form))-1];
+  Map<String,V> angles=pose(m,time,motion);
+  if(combat&&form>1){
+   double note=pluckAmount(skill,age),fret=fretting(skill,age);
+   for(int k=0;k<4;k++){
+    set(angles,"Rfinger"+k,-16-18*note,0,0);set(angles,"Rtip"+k,-15-20*note,0,0);
+    set(angles,"Lfinger"+k,-32-12*sin(fret*.35+k),0,0);set(angles,"Ltip"+k,-40,0,0);set(angles,"Lend"+k,-19,0,0);
+   }
+  }
+  T[] t=combat&&form>1?musicianTransforms(m,angles,skill,age):transforms(m,angles);
+  List<Face> out=new ArrayList<>(6000);
   double ground=Double.POSITIVE_INFINITY;for(Box b:m.boxes)if(m.bones.get(b.bone).name.endsWith("foot"))for(V p:verts(m,t,b))ground=min(ground,p.y);if(!Double.isFinite(ground))ground=0;
   for(Box b:m.boxes){V[] q=verts(m,t,b);for(int[] f:FACES)quad(out,q[f[0]],q[f[1]],q[f[2]],q[f[3]],b.color,form>1&&glow(b.color));}
   scalp(out,m,t,form);locks(out,m,t,form);crown(out,m,t,form);ribbons(out,m,t,form);bodice(out,m,t,form);
   sleeve(out,m,t,form,"L");sleeve(out,m,t,form,"R");skirt(out,m,t,form,time,motion);
+  if(combat){if(form==1)weaponRibbons(out,m,t,skill,age);else instrument(out,m,t,form,skill,age);}
   if(abs(ground)>1e-6){V offset=v(0,-ground,0);for(int i=0;i<out.size();i++){Face f=out.get(i);out.set(i,new Face(f.a.add(offset),f.b.add(offset),f.c.add(offset),f.d.add(offset),f.color,f.luminous));}}
   return out;
  }

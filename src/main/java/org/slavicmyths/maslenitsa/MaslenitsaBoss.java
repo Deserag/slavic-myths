@@ -63,6 +63,7 @@ public final class MaslenitsaBoss extends Monster {
   entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());lastSkill=a.id;marks.clear();ringHits.clear();
   if(a==Skill.DANCE||a==Skill.FINALE){for(Player p:players(30).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList()){marks.add(p.position());if(a==Skill.FINALE)marks.add(p.position().add(aim.scale(3)));}}
   if(!a.musical())playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.3F,.7F);
+  else if(level() instanceof ServerLevel w)playCue(w,a,0);
  }
  private Skill choose(double distance){
   List<Skill> choices=new ArrayList<>();
@@ -131,9 +132,10 @@ public final class MaslenitsaBoss extends Monster {
   if(knock>0){Vec3 d=flat(p.position().subtract(position())).normalize();p.push(d.x*knock,.22,d.z*knock);p.hurtMarked=true;}
   return true;
  }
+ private void playCue(ServerLevel w,Skill a,int t){for(var note:MaslenitsaScore.cue(a))if(note.tick()==t)w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.cue(a),SoundSource.HOSTILE,1.6F*note.strength(),MaslenitsaScore.pitch(note.midi(),64));}
  private void perform(ServerLevel w,Skill a,int t){
   float damage=MaslenitsaRules.damage(a,form());
-  if(a.musical())for(var note:MaslenitsaScore.cue(a))if(note.tick()==t)w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.cue(a),SoundSource.HOSTILE,1.6F*note.strength(),MaslenitsaScore.pitch(note.midi(),64));
+  if(a.musical()&&t>0)playCue(w,a,t);
   if(t<a.impact&&t%4==0){
    switch(a){
     case SWEEP,SPIN,CHORD,RING -> circle(w,origin,a==Skill.SWEEP?6:a==Skill.SPIN?7:a==Skill.CHORD?11:3,false);
