@@ -172,6 +172,7 @@ public final class KupalaBoss extends Monster {
  }
  private void impact(ServerLevel w,Strike s){
   telegraph(w,s);
+  playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,1.35F,s.element()==Element.FIRE?.8F:s.element()==Element.WATER?1.2F:.6F);
   for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(s.reach(),4,s.reach()),this::eligible)){
    if(!vertical(s,p)||!getSensing().hasLineOfSight(p))continue;
    Vec3 offset=flat(p.position().subtract(position()));
@@ -183,6 +184,14 @@ public final class KupalaBoss extends Monster {
   }
  }
  @Override public void die(DamageSource source){if(dead)return;clear();entityData.set(ACTIVE,false);getNavigation().stop();setTarget(null);bar.setProgress(0);bar.removeAllPlayers();super.die(source);}
+ public float deathAge(float partial){return deathTime+partial;}
+ @Override protected void tickDeath(){
+  deathTime++;setDeltaMovement(0,getDeltaMovement().y,0);
+  if(level() instanceof ServerLevel w){
+   if(deathTime>=14&&deathTime%4==0){w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+1.6,getZ(),12,.7,1,.7,.04);w.sendParticles(ParticleTypes.SPLASH,getX(),getY()+.5,getZ(),8,.6,.35,.6,.04);}
+   if(deathTime>=60)remove(RemovalReason.KILLED);
+  }
+ }
  @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("KupalaPhase",form());if(anchor!=null){tag.putDouble("KupalaAnchorX",anchor.x);tag.putDouble("KupalaAnchorY",anchor.y);tag.putDouble("KupalaAnchorZ",anchor.z);}}
  @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(PHASE,Math.clamp(tag.getInt("KupalaPhase"),1,3));if(tag.contains("KupalaAnchorX"))anchor=new Vec3(tag.getDouble("KupalaAnchorX"),tag.getDouble("KupalaAnchorY"),tag.getDouble("KupalaAnchorZ"));clear();}
 }
