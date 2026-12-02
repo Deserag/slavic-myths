@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -18,10 +20,12 @@ import org.slavicmyths.winter.SnowArmor;
 /** Stepped ice crown and individually articulated winter armor plates. */
 public final class SnowArmorModel implements IClientItemExtensions {
     private final Map<EquipmentSlot, HumanoidModel<?>> models = new EnumMap<>(EquipmentSlot.class);
+    private final Map<EquipmentSlot, HumanoidModel<?>> slimModels = new EnumMap<>(EquipmentSlot.class);
 
     private SnowArmorModel() {
         for (var slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            models.put(slot, create(slot));
+            models.put(slot, create(slot, false));
+            slimModels.put(slot, create(slot, true));
         }
     }
 
@@ -30,7 +34,9 @@ public final class SnowArmorModel implements IClientItemExtensions {
         for (var holder : SnowArmor.ITEMS.values()) event.registerItem(extension, holder.get());
     }
 
-    public static HumanoidModel<?> create(EquipmentSlot slot) {
+    public static HumanoidModel<?> create(EquipmentSlot slot) { return create(slot, false); }
+
+    public static HumanoidModel<?> create(EquipmentSlot slot, boolean slim) {
         try (var stream = SnowArmorModel.class.getResourceAsStream("/assets/slavicmyths/snow_armor/rig.json");
              var reader = new InputStreamReader(java.util.Objects.requireNonNull(stream), StandardCharsets.UTF_8)) {
             var data = JsonParser.parseReader(reader).getAsJsonObject();
@@ -41,7 +47,7 @@ public final class SnowArmorModel implements IClientItemExtensions {
             for (String name : new String[]{"head", "hat", "body", "left_arm", "right_arm", "left_leg", "right_leg"}) {
                 float x = name.equals("left_arm") ? 5 : name.equals("right_arm") ? -5 :
                     name.equals("left_leg") ? 1.9F : name.equals("right_leg") ? -1.9F : 0;
-                float y = name.endsWith("arm") ? 2 : name.endsWith("leg") ? 12 : 0;
+                float y = name.endsWith("arm") ? (slim ? 2.5F : 2F) : name.endsWith("leg") ? 12 : 0;
                 root.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.offset(x, y, 0));
             }
             int index = 0;
@@ -52,10 +58,16 @@ public final class SnowArmorModel implements IClientItemExtensions {
                 int tile = 0;
                 while (tile < materials.size() && !materials.get(tile).getAsString().equals(material)) tile++;
                 if (tile == materials.size()) throw new IllegalArgumentException("Unknown snow armor material " + material);
+                float x = p.get(3).getAsFloat(), w = p.get(6).getAsFloat();
+                if (slim && bone.endsWith("arm")) {
+                    float center = bone.equals("left_arm") ? 1F : -1F;
+                    x = (x - center) * .75F + center * .5F;
+                    w *= .75F;
+                }
                 root.getChild(bone).addOrReplaceChild("ice_plate_" + index++,
                     CubeListBuilder.create().texOffs(tile % 4 * 64, tile / 4 * 64)
-                        .addBox(p.get(3).getAsFloat(), p.get(4).getAsFloat(), p.get(5).getAsFloat(),
-                            p.get(6).getAsFloat(), p.get(7).getAsFloat(), p.get(8).getAsFloat()), PartPose.ZERO);
+                        .addBox(x, p.get(4).getAsFloat(), p.get(5).getAsFloat(),
+                            w, p.get(7).getAsFloat(), p.get(8).getAsFloat()), PartPose.ZERO);
             }
             return new HumanoidModel<>(LayerDefinition.create(mesh, atlas.get(0).getAsInt(), atlas.get(1).getAsInt()).bakeRoot());
         } catch (java.io.IOException ex) {
@@ -65,7 +77,8 @@ public final class SnowArmorModel implements IClientItemExtensions {
 
     @Override
     public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
-        var model = models.get(slot);
+        boolean slim = entity instanceof AbstractClientPlayer player && player.getSkin().model() == PlayerSkin.Model.SLIM;
+        var model = (slim ? slimModels : models).get(slot);
         return model == null ? original : ArmorSlotVisibility.apply(model, slot);
     }
 }

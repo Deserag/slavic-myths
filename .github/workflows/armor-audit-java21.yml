@@ -30,10 +30,12 @@ jobs:
         run: python tools/verify_marine_armor_audit.py
       - name: Zhara static resource checks
         run: python tools/verify_zhara_armor_audit.py
+      - name: Snow static resource checks
+        run: python tools/verify_snow_armor.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Native armor geometry and UV checks
-        run: ./gradlew --no-daemon -PmarineArmorAudit -PzharaArmorAudit -I tools/armor-revision-offline.gradle armorRevisionOffline --console=plain
+        run: ./gradlew --no-daemon -PmarineArmorAudit -PzharaArmorAudit -PsnowArmorAudit -I tools/armor-revision-offline.gradle armorRevisionOffline --console=plain
       - name: Restore historical armor GameTest fixture
         run: python tools/prepare_armor287_audit_fixture.py
       - name: Armor server GameTests

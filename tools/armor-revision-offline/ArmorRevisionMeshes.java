@@ -103,6 +103,14 @@ public final class ArmorRevisionMeshes {
                 add(id+"_slim",texture,slot,org.slavicmyths.nethersmithing.client.ZharaArmor.create(slot,true));
             }
         }
+        if (java.util.Arrays.asList(args).contains("snow")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = "snow_" + switch (slot) { case HEAD -> "helmet"; case CHEST -> "chestplate"; case LEGS -> "leggings"; default -> "boots"; };
+                String texture = "textures/models/armor/snow_armor_layer_" + (slot == EquipmentSlot.LEGS ? 2 : 1) + ".png";
+                add(id,texture,slot,SnowArmorModel.create(slot));
+                add(id+"_slim",texture,slot,SnowArmorModel.create(slot,true));
+            }
+        }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());
         Files.writeString(target,new GsonBuilder().setPrettyPrinting().create().toJson(output));
         System.out.println("ARMOR_MESH_PASS checks="+checks+" models="+output.size());
