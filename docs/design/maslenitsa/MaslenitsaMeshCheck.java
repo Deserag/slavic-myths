@@ -45,6 +45,13 @@ public final class MaslenitsaMeshCheck{
     if(j<23){var next=mesh.get(first+(j+1)*48+i);require(a.b().equals(next.a())&&a.c().equals(next.d()),"Open horizontal skirt seam");}
    }
   }
-  System.out.println("PASS: 241 shared bones, 360 frames, "+faces+" quads; closed sleeve and skirt seams, sleeve volume, finite geometry, scale");
+  for(int phase=1;phase<=3;phase++)for(var skill:MaslenitsaRules.Skill.values())if(skill.allowed(phase)){
+   for(int t=0;t<skill.duration;t+=3){
+    var mesh=MaslenitsaMesh.combatFrame(phase,t,skill.id,t,phase>1);
+    require(mesh.size()>2000,"Missing combat model");
+    for(var f:mesh)for(var v:new MaslenitsaMesh.V[]{f.a(),f.b(),f.c(),f.d()})require(Double.isFinite(v.x())&&Double.isFinite(v.y())&&Double.isFinite(v.z()),"Combat geometry nonfinite");
+   }
+  }
+  System.out.println("PASS: 241 shared bones, 360 preview frames, "+faces+" quads; sleeve/skirt seams, combat geometry");
  }
 }

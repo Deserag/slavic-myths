@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -60,11 +61,13 @@ public final class MaslenitsaBoss extends Monster {
  private void clearAttack(){entityData.set(ATTACK,0);marks.clear();ringHits.clear();}
  private void begin(Skill a,Player target){
   origin=position();aim=flat(target.position().subtract(origin)).normalize();if(aim.lengthSqr()<.01)aim=flat(getLookAngle()).normalize();
+  if(aim.lengthSqr()<.01)aim=new Vec3(0,0,1);
   entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());lastSkill=a.id;marks.clear();ringHits.clear();
   if(a==Skill.DANCE||a==Skill.FINALE){for(Player p:players(30).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList()){marks.add(p.position());if(a==Skill.FINALE)marks.add(p.position().add(aim.scale(3)));}}
-  if(!a.musical())playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.3F,.7F);
+  if(!a.musical()){faceAim();playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.3F,.7F);}
   else if(level() instanceof ServerLevel w)playCue(w,a,0);
  }
+ private void faceAim(){float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private Skill choose(double distance){
   List<Skill> choices=new ArrayList<>();
   for(Skill s:Skill.values())if(s.allowed(form())&&distance<=s.reach&&s.id!=lastSkill){
@@ -106,7 +109,7 @@ public final class MaslenitsaBoss extends Monster {
    int t=(int)age(0);
    if(t>=a.duration){clearAttack();cooldown=MaslenitsaRules.cooldown(form());return;}
    if(form()>1&&distance<9&&--moveDelay<=0){retreat(target);moveDelay=6;}
-   else if(form()==1)getNavigation().stop();
+   else if(form()==1){getNavigation().stop();faceAim();}
    perform(w,a,t);return;
   }
   if(cooldown>0)cooldown--;
@@ -125,6 +128,10 @@ public final class MaslenitsaBoss extends Monster {
   int n=Math.min(48,Math.max(12,(int)(radius*5)));
   for(int i=0;i<n;i++){double a=i*Math.PI*2/n;w.sendParticles(ash?ParticleTypes.ASH:ParticleTypes.FLAME,center.x+Math.cos(a)*radius,center.y+.25,center.z+Math.sin(a)*radius,1,.04,.08,.04,0);}
  }
+ private void arc(ServerLevel w,Vec3 center,Vec3 dir,double radius){
+  double heading=Math.atan2(dir.z,dir.x);
+  for(int i=0;i<=24;i++){double a=heading-1.42+2.84*i/24;w.sendParticles(ParticleTypes.FLAME,center.x+Math.cos(a)*radius,center.y+.25,center.z+Math.sin(a)*radius,1,.04,.05,.04,0);}
+ }
  private boolean hit(Player p,float damage,boolean burn,boolean ash,double knock){
   if(!eligible(p)||!getSensing().hasLineOfSight(p)||!p.hurt(damageSources().mobAttack(this),damage))return false;
   if(burn)p.igniteForSeconds(form()==3?5:3);
@@ -138,16 +145,27 @@ public final class MaslenitsaBoss extends Monster {
   if(a.musical()&&t>0)playCue(w,a,t);
   if(t<a.impact&&t%4==0){
    switch(a){
-    case SWEEP,SPIN,CHORD,RING -> circle(w,origin,a==Skill.SWEEP?6:a==Skill.SPIN?7:a==Skill.CHORD?11:3,false);
+    case SWEEP -> arc(w,origin,aim,7);
+    case SPIN,CHORD,RING -> circle(w,origin,a==Skill.SPIN?7:a==Skill.CHORD?11:3,false);
     case RIBBON,FIRE_NOTE,ASH_WAVE -> line(w,origin,aim,a.reach,a==Skill.ASH_WAVE?2.8:1.15,a==Skill.ASH_WAVE);
     case DANCE,FINALE -> {for(Vec3 pos:marks)circle(w,pos,a==Skill.FINALE?3:2.5,true);}
     default -> {}
    }
   }
-  if(a==Skill.RING&&t>=a.impact&&t<a.impact+18){double r=2+(t-a.impact)*.76;circle(w,origin,r,false);for(Player p:players(20))if(MaslenitsaRules.ring(horizontal(origin,p.position()),r)&&!ringHits.contains(p.getUUID())&&hit(p,damage,true,false,.8))ringHits.add(p.getUUID());return;}
+  if(a==Skill.RING&&t>=a.impact&&t<a.impact+18){double r=2+(t-a.impact)*.76;circle(w,origin,r,false);for(Player p:players(20))if(Math.abs(p.getY()-origin.y)<3&&MaslenitsaRules.ring(horizontal(origin,p.position()),r)&&!ringHits.contains(p.getUUID())&&hit(p,damage,true,false,.8))ringHits.add(p.getUUID());return;}
   if(a==Skill.DANCE||a==Skill.FINALE){
    int pulse=a==Skill.FINALE?10:9;
    if(t>=a.impact&&(t-a.impact)%pulse==0){for(Vec3 pos:marks){w.sendParticles(ParticleTypes.FLAME,pos.x,pos.y+1,pos.z,28,.8,1.4,.8,.05);for(Player p:players(35))if(horizontal(pos,p.position())<= (a==Skill.FINALE?3:2.5)&&Math.abs(p.getY()-pos.y)<3&&ringHits.add(p.getUUID()))hit(p,damage,true,a==Skill.FINALE,.45);}ringHits.clear();}return;
+  }
+  if(a==Skill.FIRE_NOTE||a==Skill.ASH_WAVE){
+   if(t<a.impact)return;
+   double width=a==Skill.ASH_WAVE?3.2:1.35,travel=a.reach/(a.duration-a.impact),front=Math.min(a.reach,travel*(t-a.impact+1)),back=Math.max(0,front-travel);
+   Vec3 side=new Vec3(-aim.z,0,aim.x);
+   for(double d=back;d<=front;d+=.65)for(double q=-width;q<=width;q+=Math.max(.5,width/2)){
+    Vec3 p=origin.add(aim.scale(d)).add(side.scale(q));w.sendParticles(a==Skill.ASH_WAVE?ParticleTypes.ASH:ParticleTypes.FLAME,p.x,p.y+(a==Skill.ASH_WAVE?.35:1.15),p.z,1,.06,.12,.06,.025);
+   }
+   for(Player p:players(a.reach+12)){Vec3 delta=flat(p.position().subtract(origin));double along=delta.dot(aim);if(along>=back-.8&&along<=front+.8&&delta.subtract(aim.scale(along)).length()<=width&&Math.abs(p.getY()-origin.y)<4&&!ringHits.contains(p.getUUID())&&hit(p,damage,a==Skill.FIRE_NOTE,a==Skill.ASH_WAVE,.35))ringHits.add(p.getUUID());}
+   return;
   }
   if(t!=a.impact)return;
   for(Player p:players(a.reach+7)){double d=horizontal(origin,p.position());if(Math.abs(p.getY()-origin.y)>7)continue;boolean inside=switch(a){

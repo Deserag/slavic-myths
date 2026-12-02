@@ -10,7 +10,7 @@ D=Path(__file__).resolve().parent
 ROOT=D.parents[2]
 OUT=ROOT/'build'/'maslenitsa-preview'
 OUT.mkdir(parents=True,exist_ok=True)
-subprocess.run(['javac','-d',str(OUT),str(ROOT/'src/main/java/org/slavicmyths/maslenitsa/MaslenitsaMesh.java'),str(D/'Dump.java'),str(D/'MaslenitsaMeshCheck.java')],check=True)
+subprocess.run(['javac','-d',str(OUT),str(ROOT/'src/main/java/org/slavicmyths/maslenitsa/MaslenitsaMesh.java'),str(ROOT/'src/main/java/org/slavicmyths/maslenitsa/MaslenitsaRules.java'),str(ROOT/'src/main/java/org/slavicmyths/maslenitsa/MaslenitsaScore.java'),str(D/'Dump.java'),str(D/'MaslenitsaMeshCheck.java')],check=True)
 subprocess.run(['java','-cp',str(OUT),'org.slavicmyths.maslenitsa.MaslenitsaMeshCheck'],check=True)
 DT=np.dtype([('pos','>f4',(4,3)),('color','>u4')])
 def frame(form,motion,t):

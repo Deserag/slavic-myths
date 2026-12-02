@@ -365,13 +365,19 @@ public final class MaslenitsaMesh {
   for(int side:new int[]{-1,1}){
    String hand=side<0?"Lhand":"Rhand";T h=t[m.ids.get(hand)];V start=world(m,t,hand,v(side*18,41,0));
    int rows=30;V[][] ring=new V[rows+1][4];int[][] colors=new int[rows][4];
-   double length=18+power*(skill==2?56:skill==3?43:38);
+   double length=18+power*(skill==2?112:skill==3?90:80);
    T chest=t[m.ids.get("chest")];
+   V[] centers=new V[rows+1];
    for(int j=0;j<=rows;j++){
     double u=j/(double)rows,arc=side*(.4+power*2.4*u+(skill==3?age*.16:0));
     V direction=chest.x.mul(sin(arc)).add(chest.z.mul(cos(arc)));
-    V end=start.add(h.y.mul(-length*u*(1-power)*.75)).add(direction.mul(length*u*power)).add(chest.y.mul(-8*u*u+power*5*sin(PI*u))).add(chest.z.mul(1.7*u*sin(u*6-age*.22)));
-    V width=chest.y.mul(.6*(1-u)+.24).add(chest.x.mul(.40*sin(u*8-age*.2)));V thick=chest.z.mul(.11);
+    centers[j]=start.add(h.y.mul(-length*u*(1-power)*.75)).add(direction.mul(length*u*power)).add(chest.y.mul(-8*u*u+power*5*sin(PI*u))).add(chest.z.mul(1.7*u*sin(u*6-age*.22)));
+   }
+   for(int j=0;j<=rows;j++){
+    double u=j/(double)rows;V tangent=centers[min(rows,j+1)].sub(centers[max(0,j-1)]).unit();
+    V reference=abs(tangent.dot(chest.x))>.88?chest.y:chest.x;
+    V width=reference.sub(tangent.mul(reference.dot(tangent))).unit().mul(.60*(1-u)+.24);
+    V thick=tangent.cross(width).unit().mul(.11),end=centers[j];
     ring[j][0]=end.sub(width).sub(thick);ring[j][1]=end.add(width).sub(thick);ring[j][2]=end.add(width).add(thick);ring[j][3]=end.sub(width).add(thick);
     if(j<rows)for(int k=0;k<4;k++)colors[j][k]=k%2==0?0xb52e30:0xe9b94e;
    }

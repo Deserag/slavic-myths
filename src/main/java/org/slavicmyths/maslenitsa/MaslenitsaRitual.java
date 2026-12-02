@@ -60,9 +60,9 @@ public final class MaslenitsaRitual extends SavedData{
    if(loaded(w,j)&&intact(w,j)){jobs.put(foot.immutable(),j);setDirty();}
   }
  }
- @SubscribeEvent public static void placed(BlockEvent.EntityPlaceEvent e){if(e.getLevel() instanceof ServerLevel w&&!e.isCanceled())get(w).discover(w,e.getPos());}
+ @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void placed(BlockEvent.EntityPlaceEvent e){if(e.getLevel() instanceof ServerLevel w&&!e.isCanceled()){get(w).discover(w,e.getPos());if(w.getBlockState(e.getPos()).getBlock() instanceof CampfireBlock)get(w).discover(w,e.getPos().above());}}
  @SubscribeEvent public static void interact(PlayerInteractEvent.RightClickBlock e){if(e.getLevel() instanceof ServerLevel w){var data=get(w);data.discover(w,e.getPos());data.discover(w,e.getPos().relative(e.getFace()));data.discover(w,e.getPos().above());}}
- @SubscribeEvent public static void broken(BlockEvent.BreakEvent e){
+ @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void broken(BlockEvent.BreakEvent e){
   if(e.getLevel() instanceof ServerLevel w&&!e.isCanceled()){
    var data=get(w);if(data.jobs.values().removeIf(j->Arrays.stream(SHAPE).anyMatch(c->at(j,c).equals(e.getPos()))))data.setDirty();
   }
@@ -73,7 +73,7 @@ public final class MaslenitsaRitual extends SavedData{
    Job j=it.next();if(!loaded(w,j))continue;
    if(w.getEntity(j.id)!=null){it.remove();setDirty();continue;}
    if(j.burn<0){
-    if(!intact(w,j)){it.remove();setDirty();continue;}
+    if(!intact(w,j)&&!ignition(w,j)){it.remove();setDirty();continue;}
     if(!ignition(w,j)||!usableSpace(w,j))continue;
     j.burn=0;setDirty();
     w.playSound(null,j.foot,SoundEvents.FIRECHARGE_USE,SoundSource.BLOCKS,1,.65F);
