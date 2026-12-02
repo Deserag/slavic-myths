@@ -7189,5 +7189,13 @@
   "block.slavicmyths.ore_rubble": "Рудный отвал",
   "item.slavicmyths.malachite": "Малахит",
   "item.slavicmyths.jasper": "Яшма",
-  "item.slavicmyths.agate": "Агат"
+  "item.slavicmyths.agate": "Агат",
+  "entity.slavicmyths.maslenitsa": "Владычица Пепельного Чучела",
+  "entity.slavicmyths.maslenitsa_preview": "Масленица (проверка модели)",
+  "subtitles.slavicmyths.maslenitsa_fire_note": "Масленица: огненная нота",
+  "subtitles.slavicmyths.maslenitsa_ash_wave": "Масленица: пепельная волна",
+  "subtitles.slavicmyths.maslenitsa_ring": "Масленица: хоровод огня",
+  "subtitles.slavicmyths.maslenitsa_chord": "Масленица: пламенный аккорд",
+  "subtitles.slavicmyths.maslenitsa_dance": "Масленица: огненная пляска",
+  "subtitles.slavicmyths.maslenitsa_finale": "Масленица: последний обряд"
 }

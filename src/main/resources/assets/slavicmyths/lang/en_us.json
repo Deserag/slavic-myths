@@ -7191,5 +7191,13 @@
   "block.slavicmyths.ore_rubble": "Ore Rubble",
   "item.slavicmyths.malachite": "Malachite",
   "item.slavicmyths.jasper": "Jasper",
-  "item.slavicmyths.agate": "Agate"
+  "item.slavicmyths.agate": "Agate",
+  "entity.slavicmyths.maslenitsa": "Mistress of the Ashen Effigy",
+  "entity.slavicmyths.maslenitsa_preview": "Maslenitsa (model preview)",
+  "subtitles.slavicmyths.maslenitsa_fire_note": "Maslenitsa: fire note",
+  "subtitles.slavicmyths.maslenitsa_ash_wave": "Maslenitsa: ash wave",
+  "subtitles.slavicmyths.maslenitsa_ring": "Maslenitsa: fiery round dance",
+  "subtitles.slavicmyths.maslenitsa_chord": "Maslenitsa: flaming chord",
+  "subtitles.slavicmyths.maslenitsa_dance": "Maslenitsa: flame dance",
+  "subtitles.slavicmyths.maslenitsa_finale": "Maslenitsa: final rite"
 }
