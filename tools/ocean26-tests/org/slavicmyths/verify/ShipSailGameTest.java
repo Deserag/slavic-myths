@@ -79,8 +79,8 @@ public final class ShipSailGameTest {
             level.setBlock(anchor.offset(x,0,z),Blocks.WATER.defaultBlockState(),2);level.setBlock(anchor.offset(x,-1,z),Blocks.WATER.defaultBlockState(),2);
             for(int y=1;y<=30;y++)level.setBlock(anchor.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);
         }
-        var old=ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.MEDIUM).withWood("slavicmyths:linden_planks");
-        var next=old.withSail(0,2).withSails(ShipSailAppearance.fromBanner(banner(level),DyeColor.BLUE.getId(),2));
+        var old=new ShipBuildConfiguration(ShipSectionPlan.ShipClass.MEDIUM,0,0,java.util.List.of(1),1,false,false).withWood("slavicmyths:linden_planks");
+        var next=old.withTallRig().withSail(0,2).withSails(ShipSailAppearance.fromBanner(banner(level),DyeColor.BLUE.getId(),2));
         ListTag cargo=null;BlockPos chest=null;
         for(int y=1;y<20&&cargo==null;y++)for(int x=-3;x<=3&&cargo==null;x++)for(int z=-4;z<=4&&cargo==null;z++){
             var candidate=new BlockPos(x,y,z);cargo=ShipModularBlockHull.withAddedMovingCargo(level,old,new ListTag(),candidate,Blocks.CHEST.defaultBlockState());if(cargo!=null)chest=candidate;
@@ -103,6 +103,30 @@ public final class ShipSailGameTest {
         var restored=ShipMovingContraption.load(body.save());t.assertTrue(restored!=null&&restored.modularConfiguration().equals(next)&&restored.park(level),"Sail NBT reload/restore failed");
         t.assertTrue(((Container)level.getBlockEntity(anchor.offset(chest))).getItem(3).getCount()==17,"Sail refit lost cargo");
         actor.discard();p.discard();ShipModularBlockHull.remove(level,anchor,0,next);t.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=80,batch="sail_tall_rig")
+    public static void twoStoreyRigAndLegacyIsolation(GameTestHelper t){
+        var legacy=new ShipBuildConfiguration(ShipSectionPlan.ShipClass.MEDIUM,0,0,java.util.List.of(1),1,false,false);
+        var oldPalette=ShipModularBlockHull.localPalette(legacy);
+        var tall=legacy.withTallRig();var larger=tall.withSail(0,2);
+        t.assertTrue(ShipBuildConfiguration.load(legacy.save()).equals(legacy)&&legacy.hullRevision()==1,"Legacy rig silently migrated");
+        t.assertTrue(ShipModularBlockHull.localPalette(legacy).equals(oldPalette),"Legacy world coordinates changed");
+        t.assertTrue(ShipBuildConfiguration.load(larger.save()).equals(larger)&&ShipBuildConfiguration.fromWire(larger.wire()).equals(larger),"Tall rig lost in serialization");
+        t.assertTrue(ShipyardModular.compatibleUpgrade(legacy,tall)&&!ShipyardModular.compatibleUpgrade(tall,legacy),"Unsafe rig migration direction");
+        var a=ShipSailPresentationGeometry.panels(tall);var b=ShipSailPresentationGeometry.panels(larger);
+        t.assertTrue(a.size()==2&&b.size()==2&&a.get(0).top()<a.get(1).bottom(),"Rig does not have two separated cloth tiers");
+        t.assertTrue(b.get(0).halfWidth()>a.get(0).halfWidth()&&b.get(1).top()>a.get(1).top(),"Size did not extend mast and yards");
+        for(var c:java.util.List.of(tall,larger)){
+            var palette=ShipModularBlockHull.localPalette(c);var panels=ShipSailPresentationGeometry.panels(c);
+            for(var panel:panels){
+                int yard=(int)Math.round(panel.top()+.08D);
+                t.assertTrue(palette.containsKey(new BlockPos(0,yard,0)),"Missing physical supporting yard");
+                var centre=ShipSailPresentationGeometry.point(panel,0,.5,.5,0,0,true);
+                var edge=ShipSailPresentationGeometry.point(panel,0,0,.5,0,0,false);
+                t.assertTrue(centre.z()>edge.z()+.5D,"Cloth has no volume at rest");
+            }
+        }
+        t.succeed();
     }
     @GameTest(template="empty",timeoutTicks=80,batch="sail_shapes")
     public static void geometryAndRealSizePower(GameTestHelper t){

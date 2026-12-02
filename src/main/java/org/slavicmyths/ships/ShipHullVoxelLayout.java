@@ -84,7 +84,15 @@ public final class ShipHullVoxelLayout {
         if (plan.shipClass() == ShipSectionPlan.ShipClass.LARGE
                 && plan.hullRevision() == 3)
             return sailLowerYard(plan) + (tier == 1 ? 5 : tier == 2 ? 8 : 12);
+        if(plan.hullRevision()==5)return sailBottom(plan)+(tier==1?11:17);
         return tier == 1 ? 12 : tier == 2 ? 15 : 19;
+    }
+
+    public static int sailSpan(ShipSuperstructurePlan plan,int tier){
+        return plan.hullRevision()==5 ? (tier==1?4:6) : tier==1?2:tier==2?3:4;
+    }
+    public static int sailMiddleYard(ShipSuperstructurePlan plan,int tier){
+        return sailBottom(plan)+(int)Math.round((sailTop(plan,tier)-sailBottom(plan))*.6D);
     }
 
     public static int sailBottom(ShipSuperstructurePlan plan) {
@@ -1364,16 +1372,18 @@ public final class ShipHullVoxelLayout {
             int z = masts.get(i), tier = plan.sailTiers().get(i);
             int top = sailTop(plan, tier);
             int lowerYard = sailLowerYard(plan);
-            int span = tier == 1 ? 2 : tier == 2 ? 3 : 4;
+            int span = sailSpan(plan,tier);
+            int middle=sailMiddleYard(plan,tier),upperSpan=plan.hullRevision()==5?Math.max(2,span-1):span;
             for (int y = 5; y <= top + 1; y++) put(blocks, 0, y, z, Part.MAST);
             for (int x = -span; x <= span; x++) {
-                put(blocks, x, top + 1, z, Part.YARD);
+                if(Math.abs(x)<=upperSpan)put(blocks, x, top + 1, z, Part.YARD);
+                if(plan.hullRevision()==5)put(blocks,x,middle,z,Part.YARD);
                 put(blocks, x, lowerYard, z, Part.YARD);
             }
             int sailBottom = sailBottom(plan);
             for (int y = sailBottom; y <= top; y++)
                 for (int x = -span; x <= span; x++)
-                    if (x != 0 && !blocks.containsKey(new Cell(x, y, z + 1)))
+                    if (x != 0 && (plan.hullRevision()!=5 || y<middle || y>middle && Math.abs(x)<=upperSpan) && !blocks.containsKey(new Cell(x, y, z + 1)))
                         put(blocks, x, y, z + 1, Part.SAIL);
         }
 

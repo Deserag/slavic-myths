@@ -17,6 +17,11 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
             int decks,boolean bridge,boolean cabin,int revision,boolean corrected,String wood) {
         this(type,length,width,tiers,decks,bridge,cabin,revision,corrected,wood,ShipSailAppearance.DEFAULT);
     }
+    /** Explicit refit only: old saved block coordinates retain revision 1. */
+    public ShipBuildConfiguration withTallRig(){
+        if(hullRevision!=1)return this;
+        return new ShipBuildConfiguration(shipClass,extraLength,extraWidth,sailTiers,decks,bridge,cabin,5,false,wood,sails);
+    }
     public ShipBuildConfiguration withSails(ShipSailAppearance value){
         return new ShipBuildConfiguration(shipClass,extraLength,extraWidth,sailTiers,decks,bridge,cabin,hullRevision,correctedLength,wood,value);
     }
@@ -47,11 +52,12 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
         if(sails==null)throw new IllegalArgumentException("Missing sail presentation");
         if (wood == null || (!wood.equals("original") && !wood.matches("[a-z0-9_.-]+:[a-z0-9_]+_planks")) || wood.length()>100)
             throw new IllegalArgumentException("Invalid ship wood");
-        if (hullRevision < 1 || hullRevision > 4
+        if (hullRevision < 1 || hullRevision > 5
                 || (hullRevision == 2 && shipClass != ShipSectionPlan.ShipClass.LARGE
                         && shipClass != ShipSectionPlan.ShipClass.LARGEST)
                 || (hullRevision == 3 && shipClass != ShipSectionPlan.ShipClass.LARGE)
-                || (hullRevision == 4 && shipClass != ShipSectionPlan.ShipClass.LARGEST))
+                || (hullRevision == 4 && shipClass != ShipSectionPlan.ShipClass.LARGEST)
+                || (hullRevision == 5 && shipClass != ShipSectionPlan.ShipClass.SMALL && shipClass != ShipSectionPlan.ShipClass.MEDIUM))
             throw new IllegalArgumentException("Unsupported hull revision");
         if (correctedLength && hullRevision != 3 && hullRevision != 4)
             throw new IllegalArgumentException("Invalid corrected length profile");
@@ -140,7 +146,7 @@ public record ShipBuildConfiguration(ShipSectionPlan.ShipClass shipClass,
                 type == ShipSectionPlan.ShipClass.LARGEST ? List.of(1, 1, 1, 1)
                         : type == ShipSectionPlan.ShipClass.LARGE ? List.of(1, 1) : List.of(1),
                 1, false, false, type == ShipSectionPlan.ShipClass.LARGEST ? 4
-                        : type == ShipSectionPlan.ShipClass.LARGE ? 3 : 1,
+                        : type == ShipSectionPlan.ShipClass.LARGE ? 3 : 5,
                 type == ShipSectionPlan.ShipClass.LARGE
                         || type == ShipSectionPlan.ShipClass.LARGEST);
     }

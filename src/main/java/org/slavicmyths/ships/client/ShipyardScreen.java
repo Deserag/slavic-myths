@@ -70,7 +70,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         try{
             var current=sailMast<0?c.sails():c.sails().forMast(sailMast);
             var look=copyBanner?org.slavicmyths.ships.ShipSailAppearance.fromBanner(menu.bannerTemplate(),sailColor,sailType):current.withColor(sailColor).withType(sailType);
-            var next=c.withSails(sailMast<0?look:c.sails().withMast(sailMast,look));
+            var next=c.withTallRig().withSails(sailMast<0?look:c.sails().withMast(sailMast,look));
             if(sailSize>0){if(sailMast>=0)next=next.withSail(sailMast,sailSize);else for(int mast=0;mast<c.sailTiers().size();mast++)next=next.withSail(mast,sailSize);}
             return next;
         }catch(IllegalArgumentException ex){return null;}

@@ -92,7 +92,7 @@ public final class ShipyardPreview {
         if(SAIL&&ticks==225&&mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen){
             press(screen,"Паруса");
             press(screen,net.minecraft.world.item.Items.BLUE_DYE.getDescription().getString());
-            press(screen,"Треугольный");press(screen,"Размер: текущий");press(screen,"Размер: 1");press(screen,"Узор со знамени");
+            press(screen,"Прямой");press(screen,"Размер: текущий");press(screen,"Размер: 1");press(screen,"Узор со знамени");
         }
         if(SAIL&&ticks==260)Screenshot.grab(mc.gameDirectory,"shipyard-sails.png",mc.getMainRenderTarget(),c->{});
         if(SAIL&&ticks==270&&mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)press(screen,"Применить");
@@ -100,9 +100,9 @@ public final class ShipyardPreview {
             boolean passed=false;
             if(mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen){
                 var c=ShipyardModular.configuration(screen.getMenu().inspected());
-                passed=c!=null&&c.sails().color()==net.minecraft.world.item.DyeColor.BLUE.getId()&&c.sails().type()==1&&c.sails().marks().size()==2&&c.sailTiers().get(0)==2;
+                passed=c!=null&&c.sails().color()==net.minecraft.world.item.DyeColor.BLUE.getId()&&c.sails().type()==0&&c.hullRevision()==5&&c.sails().marks().size()==2&&c.sailTiers().get(0)==2;
             }
-            try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),passed?"PASS colored triangular tier-II sail with vanilla banner layers applied by server":"FAIL sail refit");}
+            try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),passed?"PASS colored two-storey tier-II rig with vanilla banner layers applied by server":"FAIL sail refit");}
             catch(Exception e){throw new IllegalStateException(e);}
             if(!passed){mc.stop();return;}
             var id=mc.player.getUUID();
@@ -122,12 +122,12 @@ public final class ShipyardPreview {
                 if(config==null||!ShipModularBlockHull.place(level,anchor,0,config,new net.minecraft.nbt.ListTag()))return;
                 var actor=RaftContent.FIRST_SHIP.get().create(level);if(actor==null||!actor.loadPacked(item))return;
                 actor.initializeNativeHull(anchor,0);actor.addTag("shipyard_preview_sail");level.addFreshEntity(actor);
-                p.teleportTo(anchor.getX()+16D,anchor.getY()+7D,anchor.getZ()-16D);
+                p.teleportTo(anchor.getX()+20D,anchor.getY()+10D,anchor.getZ()+24D);
                 p.getAbilities().flying=true;p.onUpdateAbilities();
-                p.connection.teleport(p.getX(),p.getY(),p.getZ(),45F,0F);sailWorldReady=true;
+                p.connection.teleport(p.getX(),p.getY(),p.getZ(),140F,-4F);sailWorldReady=true;
             });
         }
-        if(SAIL&&ticks>320){mc.options.hideGui=true;mc.player.setYRot(45F);mc.player.setXRot(0F);}
+        if(SAIL&&ticks>320){mc.options.hideGui=true;mc.player.setYRot(140F);mc.player.setXRot(-4F);}
         if(SAIL&&sailWorldReady&&ticks>320)sailWorldTicks++;
         if(SAIL&&sailWorldTicks==45)Screenshot.grab(mc.gameDirectory,"ship-sails-world.png",mc.getMainRenderTarget(),c->{});
         if(SAIL&&(sailWorldTicks==75||ticks==800)){

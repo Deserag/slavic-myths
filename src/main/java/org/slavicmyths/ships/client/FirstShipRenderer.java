@@ -548,8 +548,7 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
                 && config.shipClass() == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGEST
                 && config.hullRevision() == 4;
          double height = iv ? 52D : config == null ? 22D : 24D;
-        if (config != null && config.shipClass() == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE
-                && config.hullRevision() == 3)
+        if (config != null)
             for (int tier : config.sailTiers())
                 height = Math.max(height,
                         org.slavicmyths.ships.ShipHullVoxelLayout.sailTop(

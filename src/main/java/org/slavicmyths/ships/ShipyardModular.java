@@ -210,7 +210,7 @@ public final class ShipyardModular {
     public static boolean compatibleUpgrade(ShipBuildConfiguration old,
             ShipBuildConfiguration next) {
         if(old!=null&&next!=null&&old.wood().equals(next.wood())&&old.sailTiers().size()==next.sailTiers().size()){
-            var refit=old.withSails(next.sails());
+            var refit=(next.hullRevision()==5?old.withTallRig():old).withSails(next.sails());
             for(int i=0;i<next.sailTiers().size();i++)refit=refit.withSail(i,next.sailTiers().get(i));
             if(refit.equals(next))return true;
         }

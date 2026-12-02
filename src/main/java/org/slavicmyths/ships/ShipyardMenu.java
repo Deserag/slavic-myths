@@ -108,7 +108,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 var currentLook=mast<0?old.sails():old.sails().forMast(mast);
                 var look=banner?ShipSailAppearance.fromBanner(bannerTemplate(),color,type):currentLook.withColor(color).withType(type);
                 if(!look.valid(player.registryAccess()))return false;
-                var next=old.withSails(mast<0?look:old.sails().withMast(mast,look));
+                var next=old.withTallRig().withSails(mast<0?look:old.sails().withMast(mast,look));
                 if(size>0){if(mast>=0)next=next.withSail(mast,size);else for(int i=0;i<old.sailTiers().size();i++)next=next.withSail(i,size);}
                 if(next.equals(old))return false;
                 if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next))return false;}
