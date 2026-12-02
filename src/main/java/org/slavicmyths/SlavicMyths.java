@@ -135,6 +135,7 @@ public final class SlavicMyths {
         org.slavicmyths.sisters.SistersArmor.init();
         org.slavicmyths.sisters.TremorRune.init();
         org.slavicmyths.sisters.SistersContent.init(bus);
+        org.slavicmyths.maslenitsa.MaslenitsaContent.init();
         org.slavicmyths.marine.PharaohkaContent.init(bus);
         org.slavicmyths.marine.TsarPikeContent.init(bus);
         org.slavicmyths.marine.DeepSeaSerpentContent.init(bus);
