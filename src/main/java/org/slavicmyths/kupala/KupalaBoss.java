@@ -31,11 +31,11 @@ public final class KupalaBoss extends Monster {
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.kupala","Иван Купала"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
  private record Aggro(double score,long tick,long rangedTick){}
  private final Map<UUID,Aggro> aggro=new HashMap<>();
- private Vec3 anchor,aim=new Vec3(0,0,1),launchAim=Vec3.ZERO;
+ private Vec3 anchor,aim=new Vec3(0,0,1);
  private UUID locked;
  private int cooldown=24,transition,moveDelay,thirdIndex,lastSkill,parryCooldown;
  private long lastTargetCheck=-1000;
- private boolean parried,airLaunched;
+ private boolean parried;
  public KupalaBoss(EntityType<? extends KupalaBoss> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());}
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,12).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.FOLLOW_RANGE,TARGET_RANGE).add(Attributes.KNOCKBACK_RESISTANCE,1);}
  @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
@@ -83,18 +83,18 @@ public final class KupalaBoss extends Monster {
   Vec3 d=flat(direction).normalize();if(d.lengthSqr()<.001)return;
   aim=d;float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);
  }
- private void clear(){entityData.set(ATTACK,0);locked=null;airLaunched=false;parried=false;launchAim=Vec3.ZERO;}
+ private void clear(){entityData.set(ATTACK,0);locked=null;parried=false;if(!level().isClientSide)setDeltaMovement(0,getDeltaMovement().y,0);}
  private void begin(Skill a,Player target){
-  face(target.position().subtract(position()));locked=target.getUUID();lastSkill=a.id;parried=false;airLaunched=false;
-  launchAim=target.getBoundingBox().getCenter();getNavigation().stop();entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());
+  face(target.position().subtract(position()));locked=target.getUUID();lastSkill=a.id;parried=false;
+  getNavigation().stop();entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());
   if(a.guard)parryCooldown=100;
  }
  private static final Skill[] THIRD={Skill.WHIRLWIND,Skill.SIX_BLADES,Skill.DUAL_FALL,Skill.UNITY};
  private Skill choose(Player p){
   double dist=distanceTo(p);boolean air=airTarget(p.getY()-getY(),p.isFallFlying()||p.getAbilities().flying);
-  if(air&&dist<=28)return form()==3?Skill.SKY_PURSUIT:Skill.SKY_CUT;
-  if(!air&&rangedRecently(p)&&dist>6&&dist<=22)return Skill.HUNT;
+  if(air&&dist<=TARGET_RANGE)return form()==3?Skill.SKY_PURSUIT:Skill.SKY_CUT;
   if(!air&&rangedRecently(p)&&dist>=8&&dist<=20&&parryCooldown==0&&random.nextFloat()<.24F)return Skill.PARRY;
+  if(!air&&rangedRecently(p)&&dist>6&&dist<=22)return Skill.HUNT;
   if(dist>5.5){
    if(!air&&dist<=12)return form()>=2&&lastSkill!=Skill.DOUBLE_DASH.id?Skill.DOUBLE_DASH:Skill.LUNGE;
    return Skill.NONE;
@@ -123,7 +123,7 @@ public final class KupalaBoss extends Monster {
   long now=w.getGameTime();
   if(current==null||now-lastTargetCheck>=Math.max(20,50-form()*10)){current=select(current);setTarget(current);lastTargetCheck=now;}
   entityData.set(ACTIVE,current!=null);
-  if(current==null){if(position().distanceToSqr(anchor)>16&&tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);return;}
+  if(current==null){if(position().distanceToSqr(anchor)>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
   if(cooldown>0)cooldown--;
   boolean air=airTarget(current.getY()-getY(),current.isFallFlying()||current.getAbilities().flying);
   getLookControl().setLookAt(current,45F,45F);
@@ -139,11 +139,15 @@ public final class KupalaBoss extends Monster {
   int first=a.strikes.isEmpty()?17:a.strikes.getFirst().tick();
   if(t<Math.min(8,first-4))face(p.position().subtract(position()));
   // Bounded physical movement; no teleport and no damage before contact.
-  if(a.aerial&&t>=9&&t<first&&anchor!=null&&position().distanceToSqr(anchor)<ARENA_RANGE*ARENA_RANGE&&getSensing().hasLineOfSight(p)){
+  if(a.aerial&&a!=Skill.DUAL_FALL&&t>=9&&t<(a==Skill.SKY_PURSUIT?42:first)&&anchor!=null&&position().distanceToSqr(anchor)<ARENA_RANGE*ARENA_RANGE&&getSensing().hasLineOfSight(p)){
    Vec3 delta=p.getBoundingBox().getCenter().subtract(getBoundingBox().getCenter());
-   if(delta.length()>3.5){Vec3 velocity=delta.normalize().scale(Math.min(1.25,delta.length()*.22));setDeltaMovement(velocity.x,Math.clamp(velocity.y+.08,-.9,1.15),velocity.z);airLaunched=true;}
+   if(delta.length()>3.5){Vec3 velocity=delta.normalize().scale(Math.min(1.25,delta.length()*.22));setDeltaMovement(velocity.x,Math.clamp(velocity.y+.08,-.9,1.15),velocity.z);}
   }else if(!a.aerial&&a.approach>0&&t>=8&&t<first&&distanceTo(p)>3.4&&getSensing().hasLineOfSight(p)){
    Vec3 d=flat(p.position().subtract(position())).normalize();setDeltaMovement(d.x*.88,getDeltaMovement().y,d.z*.88);
+  }
+  if(a==Skill.DUAL_FALL&&getSensing().hasLineOfSight(p)){
+   if(t==9){Vec3 d=flat(p.position().subtract(position())).normalize();setDeltaMovement(d.x*.48,.86,d.z*.48);}
+   if(t>=21&&t<32&&!onGround()){Vec3 d=flat(p.position().subtract(position()));Vec3 v=d.length()>2?d.normalize().scale(.45):Vec3.ZERO;setDeltaMovement(v.x,-.9,v.z);}
   }
   // Second physical lunge for the double dash, aim frozen shortly before the second hit.
   if(a==Skill.DOUBLE_DASH&&t>=25&&t<34){if(t<29)face(p.position().subtract(position()));if(distanceTo(p)>3.4&&getSensing().hasLineOfSight(p))setDeltaMovement(aim.x*.95,getDeltaMovement().y,aim.z*.95);}
@@ -152,7 +156,7 @@ public final class KupalaBoss extends Monster {
   for(Strike s:a.strikes){
    if(t==s.tick()-5)face(p.position().subtract(position()));
    if(t==s.tick()-4||t==s.tick()-2)telegraph(w,s);
-   if(t==s.tick())impact(w,s);
+   if(t==s.tick()&&(a!=Skill.DUAL_FALL||onGround()))impact(w,s);
   }
   if(a.guard&&guardWindow(a,t)&&t%4==0)w.sendParticles(ParticleTypes.ENCHANT,getX(),getY()+2,getZ(),5,.5,.4,.5,.02);
  }
