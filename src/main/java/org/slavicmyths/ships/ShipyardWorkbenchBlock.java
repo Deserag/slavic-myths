@@ -20,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class ShipyardWorkbenchBlock extends CraftingTableBlock {
     private static final MapCodec<ShipyardWorkbenchBlock> CODEC = simpleCodec(ShipyardWorkbenchBlock::new);
 
-    public ShipyardWorkbenchBlock() { super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE).strength(3F)); }
+    public ShipyardWorkbenchBlock() { super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE).strength(3F).noOcclusion()); }
     private ShipyardWorkbenchBlock(Properties properties) { super(properties); }
     @Override public MapCodec<? extends CraftingTableBlock> codec() { return CODEC; }
 

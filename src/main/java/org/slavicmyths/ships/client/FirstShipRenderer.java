@@ -105,7 +105,9 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
      * partial/interactive blocks from both the candidate and its neighbours.
      */
     private static boolean fullOpaque(BlockState state) {
-        return state.is(Blocks.SPRUCE_PLANKS)
+        return state.is(net.minecraft.tags.BlockTags.PLANKS)
+                || state.is(net.minecraft.tags.BlockTags.LOGS)
+                || state.is(Blocks.SPRUCE_PLANKS)
                 || state.is(Blocks.DARK_OAK_PLANKS)
                 || state.is(Blocks.STRIPPED_SPRUCE_LOG)
                 || state.is(Blocks.STRIPPED_DARK_OAK_LOG)
@@ -200,7 +202,13 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
             PoseStack pose, MultiBufferSource buffers, int light) {
         var plan = ship.modularConfiguration().structure();
         var geometry = ShipSailRigGeometry.forPlan(plan);
-        if (geometry.panels().isEmpty()) return;
+        boolean decorated=!ship.modularConfiguration().sails().equals(org.slavicmyths.ships.ShipSailAppearance.DEFAULT);
+        if (geometry.panels().isEmpty()) {
+            pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving()?yaw:ship.shipYaw())));
+            ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,
+                ship.tickCount+partialTick,ship.isMoving()?Math.min(1D,Math.abs(ship.visualMotionSpeed())/.3D):0D);
+            pose.popPose();return;
+        }
         double cap = ShipSailRigGeometry.isFrigate(plan)
                 ? org.slavicmyths.ships.ShipRigidMotion.MAX_IV_FORWARD
                 : org.slavicmyths.ships.ShipRigidMotion.MAX_FORWARD;
@@ -213,14 +221,15 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
 
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving() ? yaw : ship.shipYaw())));
+        if(decorated)ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,ship.tickCount+partialTick,pressure);
         VertexConsumer cloth = buffers.getBuffer(RenderType.entityCutoutNoCull(SAIL_TEXTURE));
-        for (var panel : geometry.panels()) {
+        if(!decorated)for (var panel : geometry.panels()) {
             pose.pushPose();
             pose.translate(0D, 0D, panel.mastZ());
             renderRigPanel(ship, partialTick, cloth, pose, light, panel, pressure);
             pose.popPose();
         }
-        for (var triangle : geometry.staysails())
+        if(!decorated)for (var triangle : geometry.staysails())
             renderStaysail(cloth, pose, light, triangle, pressure);
         for (var rope : geometry.ropes())
             renderRope(cloth, pose, light, rope.start(), rope.end(), rope.kind());
@@ -534,15 +543,12 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
         if (!ship.isNativeHull())
             return super.shouldRender(ship, frustum, cameraX, cameraY, cameraZ);
         var config = ship.modularConfiguration();
-        double radius = config == null ? 9D : Math.hypot(
-                config.width() / 2D + 1D, config.length() / 2D + 1D) + 2D;
+        double radius = config == null ? 9D : config.physicalRadius() + 2D;
         boolean iv = config != null
                 && config.shipClass() == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGEST
                 && config.hullRevision() == 4;
-        if (iv) radius += 8D; // Long diagonal bowsprit and raised stern.
-        double height = iv ? 52D : config == null ? 22D : 24D;
-        if (config != null && config.shipClass() == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE
-                && config.hullRevision() == 3)
+         double height = iv ? 52D : config == null ? 22D : 24D;
+        if (config != null)
             for (int tier : config.sailTiers())
                 height = Math.max(height,
                         org.slavicmyths.ships.ShipHullVoxelLayout.sailTop(

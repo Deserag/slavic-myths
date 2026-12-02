@@ -299,13 +299,13 @@ def main():
   for length in range(1,17):wall(climate,length)
   for kind in ['druzhinnik_barracks','stable','ambar','klet']:reused(climate,kind)
  v.write('data/slavicmyths/gorodishche/catalog.json',{'version':'1.2.5','families':FAMILIES,'buildings':CAT,'trade_categories':{'food':['slavicmyths:cook','slavicmyths:brewer','minecraft:butcher'],'craft':['minecraft:fletcher','slavicmyths:weaver','minecraft:leatherworker'],'knowledge':['minecraft:cartographer','minecraft:librarian']}})
- v.write('data/slavicmyths/gorodishche/layouts.json',{'size':176,'square':[70,70,35,35],'layouts':['axial','cross_axis'],'spacing_chunks':128,'separation_chunks':96,'terrain_max_delta':16,'local_correction':6})
+ v.write('data/slavicmyths/gorodishche/layouts.json',{'size':176,'square':[70,70,35,35],'layouts':['axial','cross_axis'],'spacing_chunks':64,'separation_chunks':32,'terrain_max_delta':16,'local_correction':6})
  for name,items in {'princely':['book','paper','bread','gold_nugget','slavicmyths:ancient_coin'],'trading':['bread','paper','string','leather','slavicmyths:ancient_coin']}.items():v.write('data/slavicmyths/loot_table/chests/gorodishche/'+name+'.json',{'type':'minecraft:chest','pools':[{'rolls':{'type':'minecraft:uniform','min':2,'max':4},'entries':[{'type':'minecraft:item','name':it if ':' in it else 'minecraft:'+it,'functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':1,'max':3}}]} for it in items]}]})
  from city_furnishing import loot_tables
  loot_tables()
- v.write('data/slavicmyths/tags/worldgen/biome/has_structure/gorodishche.json',{'replace':False,'values':['minecraft:plains','minecraft:sunflower_plains','minecraft:forest','minecraft:birch_forest','minecraft:taiga','minecraft:snowy_taiga','minecraft:snowy_plains','minecraft:savanna']})
+ v.write('data/slavicmyths/tags/worldgen/biome/has_structure/gorodishche.json',{'replace':False,'values':['#minecraft:is_overworld']})
  v.write('data/slavicmyths/worldgen/structure/gorodishche.json',{'type':'slavicmyths:gorodishche','biomes':'#slavicmyths:has_structure/gorodishche','step':'surface_structures','terrain_adaptation':'none','spawn_overrides':{}})
- v.write('data/slavicmyths/worldgen/structure_set/gorodishche.json',{'structures':[{'structure':'slavicmyths:gorodishche','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':128,'separation':96,'salt':125176,'spread_type':'linear','exclusion_zone':{'other_set':'minecraft:villages','chunk_count':12}}})
+ v.write('data/slavicmyths/worldgen/structure_set/gorodishche.json',{'structures':[{'structure':'slavicmyths:gorodishche','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':64,'separation':32,'salt':125176,'spread_type':'linear','exclusion_zone':{'other_set':'minecraft:villages','chunk_count':12}}})
  for lang,text in [('ru_ru','Городище'),('en_us','Gorodishche')]:
   p=R/f'assets/slavicmyths/lang/{lang}.json';data=json.loads(p.read_text(encoding='utf-8'));data['structure.slavicmyths.gorodishche']=text;p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(f'Gorodishche 1.2.5: {len(CAT)} authored templates, three climates, four urban material families')

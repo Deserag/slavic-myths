@@ -10,8 +10,8 @@
     "axial",
     "cross_axis"
   ],
-  "spacing_chunks": 128,
-  "separation_chunks": 96,
+  "spacing_chunks": 64,
+  "separation_chunks": 32,
   "terrain_max_delta": 16,
   "local_correction": 6
 }

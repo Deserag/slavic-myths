@@ -38,7 +38,11 @@ public final class CityPlacement {
   }
  }
  public static List<StructurePiece> pieces(CityPlan.Plan plan,StructureTemplateManager manager,long seed,int minY,int maxY){
+  return pieces(plan,manager,seed,minY,maxY,Integer.MIN_VALUE,0,0);
+ }
+ public static List<StructurePiece> pieces(CityPlan.Plan plan,StructureTemplateManager manager,long seed,int minY,int maxY,int terrace,int groundMin,int surfaceMax){
   var result=new ArrayList<StructurePiece>();
+  if(terrace!=Integer.MIN_VALUE)result.add(new LandFoundationPiece(plan.bounds(),terrace,0,Math.max(minY,Math.min(groundMin,terrace)-1),Math.min(maxY-1,Math.max(surfaceMax+4,plan.bounds().maxY()))));
   for(var p:plan.placements()){var box=p.box();int floor=p.origin().getY()+p.building().surface();result.add(new LandFoundationPiece(box,floor,0,Math.max(minY,floor-6),Math.min(maxY-1,box.maxY())));}
   result.add(new CityRoadPiece(plan,minY));for(var p:plan.placements())result.add(new CityBuildingPiece(manager,p,seed));return result;
  }

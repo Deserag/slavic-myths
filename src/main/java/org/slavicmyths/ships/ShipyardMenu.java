@@ -25,8 +25,9 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                     () -> IMenuTypeExtension.create((id, inv, buf) ->
                             new ShipyardMenu(id, inv, buf.readBlockPos())));
     private final BlockPos pos;
-    private final SimpleContainer input = new SimpleContainer(1);
+    private final SimpleContainer input = new SimpleContainer(2);
     private final Player owner;
+    public boolean bannerVisible=true;
 
     public static void register() {}
 
@@ -34,24 +35,30 @@ public final class ShipyardMenu extends AbstractContainerMenu {
         super(TYPE.get(), id);
         pos = position.immutable();
         owner = inventory.player;
-        addSlot(new Slot(input, 0, 153, 42) {
+        addSlot(new Slot(input, 0, 517, 284) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof FirstShipItem ||
                         (stack.getItem() instanceof RaftItem && !RaftCharacteristics.fromItem(stack).invalid());
             }
             @Override public int getMaxStackSize() { return 1; }
         });
+        addSlot(new Slot(input,1,549,240){
+            @Override public boolean mayPlace(ItemStack stack){return stack.getItem() instanceof net.minecraft.world.item.BannerItem;}
+            @Override public int getMaxStackSize(){return 1;}
+            @Override public boolean isActive(){return bannerVisible;}
+        });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, 9 + row * 9 + col, 198 + col * 18, 197 + row * 18));
+                addSlot(new Slot(inventory, 9 + row * 9 + col, 176 + col * 18, 280 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 198 + col * 18, 254));
+            addSlot(new Slot(inventory, col, 176 + col * 18, 337));
         }
     }
 
     public ItemStack inspected() { return input.getItem(0); }
+    public ItemStack bannerTemplate(){return input.getItem(1);}
     public BlockPos shipyardPosition() { return pos; }
 
     /** Never pick a random second vessel when two ships share a dock. */
@@ -75,12 +82,12 @@ public final class ShipyardMenu extends AbstractContainerMenu {
         Slot source = slots.get(index);
         if (!source.hasItem()) return ItemStack.EMPTY;
         ItemStack held = source.getItem(), original = held.copy();
-        if (index == 0) {
-            if (!moveItemStackTo(held, 1, slots.size(), true)) return ItemStack.EMPTY;
-        } else {
-            if (!(held.getItem() instanceof RaftItem) && !(held.getItem() instanceof FirstShipItem) ||
-                    !moveItemStackTo(held, 0, 1, false))
-                return ItemStack.EMPTY;
+        if (index <= 1) {
+            if(!moveItemStackTo(held,2,slots.size(),true))return ItemStack.EMPTY;
+        }else if(held.getItem() instanceof net.minecraft.world.item.BannerItem){
+            if(!moveItemStackTo(held,1,2,false))return ItemStack.EMPTY;
+        }else{
+            if(!(held.getItem() instanceof RaftItem)&&!(held.getItem() instanceof FirstShipItem)||!moveItemStackTo(held,0,1,false))return ItemStack.EMPTY;
         }
         if (held.isEmpty()) source.set(ItemStack.EMPTY);
         else source.setChanged();
@@ -90,8 +97,45 @@ public final class ShipyardMenu extends AbstractContainerMenu {
 
     @Override public boolean clickMenuButton(Player player, int action) {
         if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
+        if(action>=700&&action<10940){
+            int raw=action-700,mast=raw/2048-1,code=raw%2048,color=code/64,type=(code%64)/16,size=(code%16)/2;
+            boolean banner=(code&1)!=0;
+            if(color>15||type>2||size>3)return false;
+            ItemStack current=input.getItem(0);FirstShipEntity placed=current.isEmpty()?nearbyModular(player):null;
+            var old=placed==null?ShipyardModular.configuration(current):placed.modularConfiguration();
+            if(old==null||old.sailTiers().isEmpty()||mast>=old.sailTiers().size())return false;
+            try{
+                var currentLook=mast<0?old.sails():old.sails().forMast(mast);
+                var look=banner?ShipSailAppearance.fromBanner(bannerTemplate(),color,type):currentLook.withColor(color).withType(type);
+                if(!look.valid(player.registryAccess()))return false;
+                var next=old.withTallRig().withSails(mast<0?look:old.sails().withMast(mast,look));
+                if(size>0){if(mast>=0)next=next.withSail(mast,size);else for(int i=0;i<old.sailTiers().size();i++)next=next.withSail(i,size);}
+                if(next.equals(old))return false;
+                if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next))return false;}
+                else{var changed=ShipyardModular.modify(player,current,next);if(changed.isEmpty())return false;input.setItem(0,changed);}
+                if(banner&&ShipSailAppearance.marksChanged(old,next)&&!player.getAbilities().instabuild)input.removeItem(1,1);
+                broadcastChanges();return true;
+            }catch(IllegalArgumentException ex){return false;}
+        }
+        if(action>=400 && action<600){
+            var woods=ShipWoodTypes.available();int choice=action-400;
+            if(choice>=woods.size())return false;
+            ItemStack current=input.getItem(0);
+            FirstShipEntity placed=current.isEmpty()?nearbyModular(player):null;
+            var config=placed==null?ShipyardModular.configuration(current):placed.modularConfiguration();
+            if(config==null)return false;
+            var next=config.withWood(woods.get(choice));
+            if(next.equals(config))return false;
+            if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next))return false;}
+            else{
+                ItemStack result=ShipyardModular.modify(player,current,next);
+                if(result.isEmpty())return false;
+                input.setItem(0,result);
+            }
+            broadcastChanges();return true;
+        }
         if (action >= 100 && action < 164) {
-            if (!input.isEmpty()) {
+            if (!input.getItem(0).isEmpty()) {
                 player.displayClientMessage(Component.literal("Сначала заберите готовое судно"), true);
                 return false;
             }
@@ -198,7 +242,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
             input.setItem(0, upgraded);
             player.displayClientMessage(Component.literal("Судно улучшено — оборудование и груз сохранены"), true);
         } else if (action == 2) {
-            if (!input.isEmpty()) {
+            if (!input.getItem(0).isEmpty()) {
                 player.displayClientMessage(Component.literal("Сначала освободите ячейку судна"), true);
                 return false;
             }
@@ -210,7 +254,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
             input.setItem(0, created);
             player.displayClientMessage(Component.literal("Малый плот 3×3 готов"), true);
         } else if (action >= 30 && action <= 32) {
-            if (!input.isEmpty()) {
+            if (!input.getItem(0).isEmpty()) {
                 player.displayClientMessage(Component.literal("Сначала заберите готовое судно"), true);
                 return false;
             }
@@ -234,7 +278,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
             input.setItem(0, updated);
             player.displayClientMessage(Component.literal("Оснащение подготовлено — заберите и установите корабль"), true);
         } else if (action == 11) {
-            if (!input.isEmpty()) {
+            if (!input.getItem(0).isEmpty()) {
                 player.displayClientMessage(Component.literal("Заберите судно из ячейки перед постройкой"), true);
                 return false;
             }

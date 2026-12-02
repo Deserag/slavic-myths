@@ -13,9 +13,9 @@ public final class ShipyardKeyItem extends Item {
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,
             java.util.List<Component> text, net.minecraft.world.item.TooltipFlag flag) {
-        text.add(Component.literal("ПКМ по остановленному плоту без пассажиров").withStyle(net.minecraft.ChatFormatting.GRAY));
-        text.add(Component.literal("Упаковывает судно, сундуки и содержимое").withStyle(net.minecraft.ChatFormatting.GRAY));
-        text.add(Component.literal("Средняя кнопка мыши не сохраняет груз!").withStyle(net.minecraft.ChatFormatting.YELLOW));
+        text.add(Component.literal("ПКМ ключом по штурвалу остановленного корабля").withStyle(net.minecraft.ChatFormatting.GRAY));
+        text.add(Component.literal("Сохраняет груз, модификации и повреждения модульного корпуса").withStyle(net.minecraft.ChatFormatting.GRAY));
+        text.add(Component.literal("Другие игроки должны покинуть корабль; закройте грузовые окна").withStyle(net.minecraft.ChatFormatting.YELLOW));
     }
 
     @Override public Component getName(ItemStack stack) {

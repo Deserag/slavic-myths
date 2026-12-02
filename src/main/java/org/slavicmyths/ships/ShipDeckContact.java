@@ -38,7 +38,7 @@ public final class ShipDeckContact {
         return height(floor);
     }
 
-    private static Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> layout(
+    static Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> layout(
             ShipBuildConfiguration config) {
         synchronized (CACHE) {
             return CACHE.computeIfAbsent(config,

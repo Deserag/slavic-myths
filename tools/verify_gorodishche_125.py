@@ -55,7 +55,7 @@ for name in COLORS:
  for variant in ['mug','bottled']:
   path=R/f'assets/slavicmyths/models/item/{name}_{variant}.json';check(path.is_file(),'registered vessel model '+name);model=json.loads(path.read_text());check(len(model.get('elements',[]))>=5,'real beer vessel '+name)
   for e in model['elements']:check(all(-16<=a<b<=32 for a,b in zip(e['from'],e['to'])),'vessel native cuboid')
-settings=json.loads((R/'data/slavicmyths/worldgen/structure_set/gorodishche.json').read_text())['placement'];check(settings['spacing']==128 and settings['separation']==96,'rare native spacing')
+settings=json.loads((R/'data/slavicmyths/worldgen/structure_set/gorodishche.json').read_text())['placement'];check(settings['spacing']==64 and settings['separation']==32,'native spacing')
 before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in R.rglob('*') if p.is_file()};city.main();after={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in R.rglob('*') if p.is_file()};check(before==after,'city resource reproducibility')
 report={'version':version,'catalog_stage':'1.2.5','checks':checks,'templates':240,'climates':3,'mode':'static NBT/catalog/models','performance_measured':False}
 if args.jar:

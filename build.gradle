@@ -690,7 +690,7 @@ if (project.hasProperty('posadCheck')) {
  neoForge.mods { slavicmyths_posad { sourceSet sourceSets.posadCheck } }
  neoForge.runs { posadChecks {
   type = 'gameTestServer'
-  gameDirectory = file('run-posad-isolated')
+  gameDirectory = file(project.findProperty('posadCheckDirectory') ?: 'run-posad-isolated')
   systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_posad'
  } }
 }
@@ -761,9 +761,12 @@ if (project.hasProperty('ocean26Check')) {
     neoForge.runs {
         ocean26Checks {
             type = 'gameTestServer'
-            gameDirectory = file('run-ocean26-20261108')
+            gameDirectory = file(project.hasProperty('shipFlightCheck') ? 'run-ship-flight-20261202' : 'run-ocean26-20261108')
             systemProperty 'neoforge.enabledGameTestNamespaces',
-                    project.hasProperty('shipPersistenceStage')
+                    project.hasProperty('shipSailCheck') ? 'slavicmyths_ship_sail'
+                            : project.hasProperty('shipWoodCheck') ? 'slavicmyths_ship_wood'
+                            : project.hasProperty('shipFlightCheck') ? 'slavicmyths_ship_flight'
+                            : project.hasProperty('shipPersistenceStage')
                             ? 'slavicmyths_ship_persist'
                             : project.hasProperty('shipIVDamageCheck')
                             ? 'slavicmyths_ship_iv_damage' : 'slavicmyths_ocean26'
@@ -782,6 +785,14 @@ if (project.hasProperty('ocean26ClientProbe')) {
     tasks.named('compileOcean26ClientProbeJava') { dependsOn 'classes' }
     neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26ClientProbe)
     neoForge.runs {
+        shipyardPreview {
+            client()
+            gameDirectory = file('run-shipyard-preview-20261202')
+            systemProperty 'shipyard.preview', 'true'
+            systemProperty 'shipyard.woodPreview', project.hasProperty('shipWoodPreview') ? 'true' : 'false'
+            systemProperty 'shipyard.sailPreview', project.hasProperty('shipSailPreview') ? 'true' : 'false'
+            programArguments.addAll '--quickPlaySingleplayer', 'SHIPYARD_PREVIEW', '--width', '1440', '--height', '960'
+        }
         ocean26ClientProbe {
             client()
             gameDirectory = file('run-ocean26-client')
@@ -796,6 +807,14 @@ if (project.hasProperty('ocean26ClientProbe')) {
             systemProperty 'ocean26.longForward', project.hasProperty('ocean26LongForwardProbe') ? 'true' : 'false'
             programArgument '--quickPlaySingleplayer'
             programArgument (project.findProperty('ocean26ProbeWorld') ?: 'OCEAN26_WORLD_REQUIRED')
+        }
+    }
+    tasks.named('runShipyardPreview') {
+        def marker = file('run-shipyard-preview-20261202/shipyard-preview-result.txt')
+        doFirst { marker.delete() }
+        doLast {
+            if (!marker.isFile() || !marker.text.startsWith('PASS '))
+                throw new GradleException('Shipyard client probe failed; inspect shipyard-preview-result.txt and log')
         }
     }
     tasks.named('runOcean26ClientProbe') {
@@ -942,6 +961,7 @@ apply from: 'gradle/hala-assets.gradle'
 apply from: 'gradle/indrik-assets.gradle'
 apply from: 'gradle/lamya-assets.gradle'
 apply from: 'gradle/lost-oasis-assets.gradle'
+if (project.hasProperty('posadNativeCheck')) apply from: 'tools/posad-native-dedicated.gradle'
 
 
 // Standalone dungeon planner regression: run as JavaExec, not JUnit discovery.

@@ -224,7 +224,7 @@ public final class Ocean26GameTests {
         @Override public void send(Packet<?> packet, PacketSendListener listener) {}
     }
 
-    private static ServerPlayer player(ServerLevel level, String name, Vec3 position) {
+    static ServerPlayer player(ServerLevel level, String name, Vec3 position) {
         ServerPlayer p = new ServerPlayer(level.getServer(), level,
                 new GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault());
         p.connection = new SilentListener(p);
@@ -591,15 +591,20 @@ public final class Ocean26GameTests {
             boolean fullyUpgraded, boolean damaged) {
         ServerLevel level = t.getLevel();
         boolean largest = type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGEST;
-        BlockPos anchor = t.absolutePos(new BlockPos(largest ? 40 : 22, 4,
-                largest ? 40 : 22));
-        level.getChunkSource().addRegionTicket(VOYAGE_TICKET,
-                new ChunkPos(anchor), 3, anchor.asLong());
+        // GameTest batches share a level and adjacent batches are only a few
+        // blocks apart. Give every voyage its own swept-volume fixture.
+        int fixture = (largest || type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE)
+                ? (type.ordinal() * 3
+                + (damaged ? 2 : fullyUpgraded ? 1 : 0) + 1) * 3000 : 22;
+        BlockPos anchor = t.absolutePos(new BlockPos(fixture, 4, fixture));
         boolean largeHull = largest
                 || type == org.slavicmyths.ships.ShipSectionPlan.ShipClass.LARGE;
+        int fixtureTicketRadius = largeHull ? 8 : 3;
+        level.getChunkSource().addRegionTicket(VOYAGE_TICKET,
+                new ChunkPos(anchor), fixtureTicketRadius, anchor.asLong());
         for (int x = largeHull ? -25 : -20; x <= (largeHull ? 25 : 20); x++)
-            for (int z = largeHull ? -65 : fullyUpgraded ? -36 : -27;
-                 z <= (largeHull ? 65 : fullyUpgraded ? 36 : 27); z++) {
+            for (int z = largeHull ? -110 : fullyUpgraded ? -36 : -27;
+                 z <= (largeHull ? 110 : fullyUpgraded ? 36 : 27); z++) {
                 BlockPos pos = anchor.offset(x, 0, z);
                 level.setBlock(pos.below(), Blocks.WATER.defaultBlockState(), 2);
                 level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
@@ -664,9 +669,10 @@ public final class Ocean26GameTests {
             BlockPos second = FirstShipBlockHull.world(anchor, 0, 1, 1, 0);
             var secondState = level.getBlockState(second);
             level.setBlock(second, Blocks.AIR.defaultBlockState(), 2);
-            t.assertTrue(org.slavicmyths.ships.ShipModularBlockHull.pack(
-                    level, anchor, 0, config) == null,
-                    "Two missing planks must fail safe rather than create timber");
+            ListTag twoHoles = org.slavicmyths.ships.ShipModularBlockHull.pack(
+                    level, anchor, 0, config);
+            t.assertTrue(twoHoles != null && twoHoles.size() == 2,
+                    "Two missing planks must be retained as damage");
             t.assertTrue(!preparedWithOneHole.detach(level, anchor),
                     "Two missing planks must reject detach");
             level.setBlock(second, secondState, 2);
@@ -885,7 +891,7 @@ public final class Ocean26GameTests {
             }
             captain.discard(); builder.discard(); ship.discard();
             level.getChunkSource().removeRegionTicket(VOYAGE_TICKET,
-                    new ChunkPos(anchor), 3, anchor.asLong());
+                    new ChunkPos(anchor), fixtureTicketRadius, anchor.asLong());
             t.succeed();
         });
     }
@@ -1224,6 +1230,8 @@ public final class Ocean26GameTests {
             captain.stopRiding();
             captain.setPos(ship.getX() + 12D, ship.deckY(), ship.getZ());
             walker.setPos(ship.getX() + 12D, ship.deckY(), ship.getZ() + 2D);
+            captain.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new ItemStack(RaftContent.SHIPYARD_KEY.get()));
             t.assertTrue(ship.packWithKey(captain) == InteractionResult.CONSUME,
                     "Stationary unoccupied ship cannot be safely packed");
             ItemStack packed = ItemStack.EMPTY;
@@ -2598,6 +2606,8 @@ public final class Ocean26GameTests {
                         && org.slavicmyths.ships.ShipCargoPlacementGuard.forbidden(
                                 Blocks.WHEAT.defaultBlockState()),
                 type + " farm placement guard does not reject the expected states");
+        builder.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                new ItemStack(RaftContent.SHIPYARD_KEY.get()));
         t.assertTrue(vessel.packWithKey(builder) == InteractionResult.CONSUME,
                 type + " ship wrench cannot pick up attached real cargo");
 

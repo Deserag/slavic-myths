@@ -23,11 +23,12 @@ public record ShipSuperstructurePlan(ShipSectionPlan.ShipClass shipClass,
     public static final double[] SAIL_THRUST = {0D, 1D, 1.7D, 2.5D};
 
     public ShipSuperstructurePlan {
-        if (hullRevision < 1 || hullRevision > 4
+        if (hullRevision < 1 || hullRevision > 5
                 || (hullRevision == 2 && shipClass != ShipSectionPlan.ShipClass.LARGE
                         && shipClass != ShipSectionPlan.ShipClass.LARGEST)
                 || (hullRevision == 3 && shipClass != ShipSectionPlan.ShipClass.LARGE)
-                || (hullRevision == 4 && shipClass != ShipSectionPlan.ShipClass.LARGEST))
+                || (hullRevision == 4 && shipClass != ShipSectionPlan.ShipClass.LARGEST)
+                || (hullRevision == 5 && shipClass != ShipSectionPlan.ShipClass.SMALL && shipClass != ShipSectionPlan.ShipClass.MEDIUM))
             throw new IllegalArgumentException("Unsupported hull revision");
         if (shipClass == null || sailTiers == null || hullWidth < 7 || hullLength < 11
                 || hullWidth % 2 == 0 || hullLength % 2 == 0)

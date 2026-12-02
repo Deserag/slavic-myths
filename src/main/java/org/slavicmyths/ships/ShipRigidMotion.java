@@ -69,7 +69,10 @@ public final class ShipRigidMotion {
     private Pose pose;
     private Pose previous;
     private final double hullRadius;
-    private final double forwardLimit;
+    private double forwardLimit;
+    private final double waterForwardLimit;
+    public void disableFlightSpeed() { forwardLimit = waterForwardLimit; speed = Math.min(speed, forwardLimit); }
+    public void enableFlightSpeed() { forwardLimit = .90D; }
     private final double angularLimit;
     private double speed;
     private double angularVelocity;
@@ -91,6 +94,7 @@ public final class ShipRigidMotion {
         previous = start;
         this.hullRadius = hullRadius;
         this.forwardLimit = forwardLimit;
+        this.waterForwardLimit = forwardLimit;
         this.angularLimit = forwardLimit > MAX_FORWARD ? .85D : MAX_ANGULAR;
     }
 
@@ -100,11 +104,27 @@ public final class ShipRigidMotion {
     public double angularVelocity() { return angularVelocity; }
 
     public Frame advance(Control control, HullClearance collision) {
+        return advance(control, collision, 1D);
+    }
+
+    /** Cached hull efficiency supplied by the owning contraption. */
+    public Frame advance(Control control, HullClearance collision, double efficiency) {
+        return advance(control, collision, efficiency, 1D);
+    }
+
+    public Frame advance(Control control, HullClearance collision,
+            double efficiency, double rudderEfficiency) {
         if (collision == null) throw new IllegalArgumentException("Missing full-hull collision");
+        if (!Double.isFinite(efficiency) || efficiency < 0D || efficiency > 1D)
+            throw new IllegalArgumentException("Invalid hull efficiency");
+        if (!Double.isFinite(rudderEfficiency) || rudderEfficiency < 0D
+                || rudderEfficiency > 1D)
+            throw new IllegalArgumentException("Invalid rudder efficiency");
         Pose from = pose;
         previous = from;
         double desiredSpeed = control.throttle >= 0
-                ? control.throttle * forwardLimit : control.throttle * MAX_REVERSE;
+                ? control.throttle * forwardLimit * efficiency
+                : control.throttle * MAX_REVERSE * efficiency;
         // Unrigged rowing hulls still retain some momentum after helm release.
         // Acceleration is distinct from passive coasting drag, so small low-
         // power ships do not stop dead the moment a captain dismounts.
@@ -113,7 +133,7 @@ public final class ShipRigidMotion {
         speed *= LINEAR_DRAG;
         if (Math.abs(speed) < 1E-5D) speed = 0D;
         // A ship may rotate nearly on the spot, but does so with rudder inertia.
-        double desiredAngular = control.rudder * angularLimit;
+        double desiredAngular = control.rudder * angularLimit * rudderEfficiency;
         angularVelocity = approach(angularVelocity, desiredAngular, ANGULAR_ACCELERATION);
         angularVelocity *= control.rudder == 0D ? ANGULAR_DRAG : 0.96D;
         if (Math.abs(angularVelocity) < 1E-5D) angularVelocity = 0D;

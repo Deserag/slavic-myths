@@ -27,9 +27,10 @@ import org.slavicmyths.ships.ShipSectionPlan;
 import org.slavicmyths.ships.ShipHullVoxelLayout;
 
 /**
- * Two-tab workshop:
+ * Shipwright workshop:
  *  0 Создание корабля — choose a blueprint and preview exact inventory costs;
- *  1 Модификации — place a vessel in its slot and select an upgrade.
+ *  1 Оснащение — place a vessel in its slot and select an upgrade.
+ *  2 Оформление — explicit placeholder until appearance transactions exist.
  * Only the server authorizes craft/install transactions; the GUI never consumes
  * materials or invents vessels on the client.
  */
@@ -60,6 +61,24 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     private record Cost(String title, ItemStack icon, int need, int have) {}
 
     private int tab;
+    private int woodChoice,woodPage;
+    private int appearanceSection,sailColor,sailType,sailSize,sailMast=-1;
+    private boolean copyBanner;
+    private String lastBanner="";
+    private ShipBuildConfiguration sailPreview(){
+        var c=currentConfig();if(c==null||c.withdrawn())return null;
+        try{
+            var current=sailMast<0?c.sails():c.sails().forMast(sailMast);
+            var look=copyBanner?org.slavicmyths.ships.ShipSailAppearance.fromBanner(menu.bannerTemplate(),sailColor,sailType):current.withColor(sailColor).withType(sailType);
+            var next=c.withTallRig().withSails(sailMast<0?look:c.sails().withMast(sailMast,look));
+            if(sailSize>0){if(sailMast>=0)next=next.withSail(sailMast,sailSize);else for(int mast=0;mast<c.sailTiers().size();mast++)next=next.withSail(mast,sailSize);}
+            return next;
+        }catch(IllegalArgumentException ex){return null;}
+    }
+    private List<String> woods=List.of();
+    private ShipBuildConfiguration woodPreview(){
+        var c=currentConfig();return c==null||c.withdrawn()||woods.isEmpty()?null:c.withWood(woods.get(Math.min(woodChoice,woods.size()-1)));
+    }
     private int chosen;
     private int modCategory;
     private boolean createRafts;
@@ -71,8 +90,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     public ShipyardScreen(ShipyardMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 476;
-        imageHeight = 282;
+        imageWidth = 600;
+        imageHeight = 360;
         inventoryLabelX = 198;
         inventoryLabelY = 180;
     }
@@ -136,6 +155,9 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         tab = id;
         chosen = 0;
         modCategory = 0;
+        if(id==2){woods=org.slavicmyths.ships.ShipWoodTypes.available();var c=currentConfig();
+            woodChoice=c==null?0:Math.max(0,woods.indexOf(c.wood()));woodPage=woodChoice/8;
+            if(c!=null){sailColor=c.sails().color();sailType=c.sails().type();}sailSize=0;copyBanner=false;sailMast=-1;}
         rebuild();
     }
 
@@ -157,117 +179,114 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     }
 
     private void rebuild() {
-        clearWidgets();
-        String[] tabs = {"Создание корабля", "Модификации"};
-        for (int i = 0; i < tabs.length; i++) {
-            final int selectedTab = i;
-            Button button = Button.builder(Component.literal(tabs[i]),
-                    clicked -> switchTab(selectedTab))
-                    .bounds(leftPos + 12 + i * 230, topPos + 9, 222, 22).build();
-            button.active = tab != i;
-            addRenderableWidget(button);
+        clearWidgets(); primary=null;
+        menu.bannerVisible=tab==2&&appearanceSection==1;
+        String[] tabs={"Постройка","Оснащение","Оформление"};
+        for(int i=0;i<3;i++) {
+            final int id=i;
+            addRenderableWidget(ShipyardWidgets.builder(Component.literal(tabs[i]),b->switchTab(id))
+                .bounds(leftPos+16+i*190,topPos+22,184,24).style(20+i).selected(tab==i).build());
         }
-
-        if (tab == 0) {
-            addRenderableWidget(Button.builder(
-                    Component.literal(createRafts ? "Тип: плоты и 7×11" : "Тип: корабли"),
-                    clicked -> { createRafts = !createRafts; chosen = 0;
-                        selectedLength = 0; selectedWidth = 0; rebuild(); })
-                    .bounds(leftPos + 16, topPos + 63, 154, 19).build());
-            int maximum = createRafts ? VESSELS.length - 1 : CLASS_NAMES.length - 1;
-            Button previous = Button.builder(Component.literal("◀"),
-                    clicked -> selectClass(chosen - 1))
-                    .bounds(leftPos + 17, topPos + 92, 28, 19).build();
-            previous.active = chosen > 0;
-            addRenderableWidget(previous);
-            Button next = Button.builder(Component.literal("▶"),
-                    clicked -> selectClass(chosen + 1))
-                    .bounds(leftPos + 142, topPos + 92, 28, 19).build();
-            next.active = chosen < maximum;
-            addRenderableWidget(next);
-            if (!createRafts) {
-                ShipSectionPlan.ShipClass kind = ShipSectionPlan.ShipClass.values()[chosen];
-                Button lengthMinus = Button.builder(Component.literal("−"),
-                        clicked -> { selectedLength--; rebuild(); })
-                        .bounds(leftPos + 110, topPos + 121, 27, 18).build();
-                lengthMinus.active = selectedLength > 0;
-                addRenderableWidget(lengthMinus);
-                Button lengthPlus = Button.builder(Component.literal("+"),
-                        clicked -> { selectedLength++; rebuild(); })
-                        .bounds(leftPos + 143, topPos + 121, 27, 18).build();
-                lengthPlus.active = selectedLength < kind.maxLength;
-                addRenderableWidget(lengthPlus);
-                Button widthMinus = Button.builder(Component.literal("−"),
-                        clicked -> { selectedWidth--; rebuild(); })
-                        .bounds(leftPos + 110, topPos + 147, 27, 18).build();
-                widthMinus.active = selectedWidth > 0;
-                addRenderableWidget(widthMinus);
-                Button widthPlus = Button.builder(Component.literal("+"),
-                        clicked -> { selectedWidth++; rebuild(); })
-                        .bounds(leftPos + 143, topPos + 147, 27, 18).build();
-                widthPlus.active = selectedWidth < kind.maxWidth;
-                addRenderableWidget(widthPlus);
+        if(tab==2){
+            addRenderableWidget(ShipyardWidgets.builder(Component.literal("Дерево"),b->{appearanceSection=0;rebuild();}).bounds(leftPos+18,topPos+80,63,18).selected(appearanceSection==0).build());
+            addRenderableWidget(ShipyardWidgets.builder(Component.literal("Паруса"),b->{appearanceSection=1;rebuild();}).bounds(leftPos+87,topPos+80,63,18).selected(appearanceSection==1).build());
+            if(appearanceSection==1){
+                addRenderableWidget(ShipyardWidgets.builder(Component.literal(sailMast<0?"Все паруса":"Мачта "+(sailMast+1)),b->{
+                    var config=currentConfig();int count=config==null?1:config.sailTiers().size();sailMast=(sailMast+2)%(count+1)-1;
+                    if(config!=null){var look=sailMast<0?config.sails():config.sails().forMast(sailMast);sailColor=look.color();sailType=look.type();}
+                    sailSize=0;copyBanner=false;rebuild();}).bounds(leftPos+18,topPos+102,132,18).build());
+                for(var color:net.minecraft.world.item.DyeColor.values()){
+                    final int id=color.getId();var item=net.minecraft.world.item.DyeItem.byColor(color);
+                    addRenderableWidget(ShipyardWidgets.builder(item.getDescription(),b->{sailColor=id;rebuild();})
+                        .bounds(leftPos+18+(id%4)*33,topPos+124+(id/4)*24,30,22).style(7).icon(new ItemStack(item)).selected(sailColor==id).build());
+                }
+                for(int i=0;i<org.slavicmyths.ships.ShipSailAppearance.TYPES.length;i++){
+                    final int id=i;
+                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(org.slavicmyths.ships.ShipSailAppearance.TYPES[i]),b->{sailType=id;rebuild();})
+                        .bounds(leftPos+18,topPos+224+i*23,132,20).selected(sailType==i).build());
+                }
+                var c=currentConfig();int max=c==null?1:c.shipClass().maxSailTier;
+                Button size=ShipyardWidgets.builder(Component.literal(max==1?"Размер: I":"Размер: "+(sailSize==0?"текущий":sailSize)),b->{sailSize=(sailSize+1)%(max+1);rebuild();})
+                    .bounds(leftPos+18,topPos+307,132,22).build();
+                size.active=c!=null&&max>1;size.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Предел размера для этого класса: "+max+". Размер влияет на тягу.")));addRenderableWidget(size);
+                Button banner=ShipyardWidgets.builder(Component.literal(copyBanner?"Узор: со знамени":"Узор со знамени"),b->{copyBanner=!copyBanner;rebuild();})
+                    .bounds(leftPos+472,topPos+204,110,20).selected(copyBanner).build();
+                banner.active=menu.bannerTemplate().getItem() instanceof net.minecraft.world.item.BannerItem;
+                banner.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Новый узор расходует одно знамя в выживании. Цвет и размер выбираются отдельно.")));
+                addRenderableWidget(banner);
+                primary=ShipyardWidgets.builder(Component.literal("Применить"),b->execute()).bounds(leftPos+472,topPos+319,110,24).style(3).build();
+                addRenderableWidget(primary);updateButton();return;
             }
-        } else {
-            ShipBuildConfiguration current = currentConfig();
-            if (current != null) {
-                modCategory = Math.max(0, Math.min(modCategory, MODULAR_CATEGORIES.length - 1));
-                for (int i = 0; i < MODULAR_CATEGORIES.length; i++) {
-                    final int category = i;
-                    int x = 16 + (i % 2) * 80, y = 63 + (i / 2) * 24;
-                    String title = switch (i) {
-                        case 0 -> "Корпус";
-                        case 1 -> "Мачты";
-                        case 2 -> "Палубы";
-                        default -> "Помещения";
-                    };
-                    Button button = Button.builder(Component.literal(modCategory == i ? "» " + title : title),
-                            clicked -> selectModificationCategory(category))
-                            .bounds(leftPos + x, topPos + y, 75, 20).build();
-                    button.active = true;
-                    addRenderableWidget(button);
+            woods=org.slavicmyths.ships.ShipWoodTypes.available();
+            for(int i=woodPage*8;i<Math.min(woods.size(),woodPage*8+8);i++){
+                final int id=i;
+                addRenderableWidget(ShipyardWidgets.builder(Component.literal(org.slavicmyths.ships.ShipWoodTypes.label(woods.get(i))),b->{woodChoice=id;rebuild();})
+                    .bounds(leftPos+18,topPos+104+(i-woodPage*8)*25,132,22).style(6).icon(new ItemStack(org.slavicmyths.ships.ShipWoodTypes.planks(woods.get(i)))).selected(woodChoice==i).build());
+            }
+            Button prev=ShipyardWidgets.builder(Component.literal("‹"),b->{woodPage--;rebuild();}).bounds(leftPos+18,topPos+313,30,22).build();
+            prev.active=woodPage>0;addRenderableWidget(prev);
+            Button next=ShipyardWidgets.builder(Component.literal("›"),b->{woodPage++;rebuild();}).bounds(leftPos+120,topPos+313,30,22).build();
+            next.active=(woodPage+1)*8<woods.size();addRenderableWidget(next);
+            primary=ShipyardWidgets.builder(Component.literal("Применить"),b->execute()).bounds(leftPos+472,topPos+319,110,24).style(3).build();
+            addRenderableWidget(primary);updateButton();return;
+        }
+        if(tab==0) {
+            addRenderableWidget(ShipyardWidgets.builder(Component.literal(createRafts?"Плот":"Корабль"),
+                b->{createRafts=!createRafts;chosen=0;selectedLength=0;selectedWidth=0;rebuild();})
+                .bounds(leftPos+18,topPos+79,132,18).style(5).build());
+            int maximum=createRafts?VESSELS.length:CLASS_NAMES.length;
+            for(int i=0;i<maximum;i++) {
+                final int id=i;
+                addRenderableWidget(ShipyardWidgets.builder(Component.literal(createRafts?VESSELS[i]:CLASS_NAMES[i]),b->selectClass(id))
+                    .bounds(leftPos+18,topPos+102+i*38,132,34).style(10+i).selected(chosen==i).build());
+            }
+            if(!createRafts) {
+                var kind=ShipSectionPlan.ShipClass.values()[chosen];
+                Button lm=ShipyardWidgets.builder(Component.literal("‹"),b->{selectedLength--;rebuild();}).bounds(leftPos+190,topPos+233,18,18).build();
+                lm.active=selectedLength>0;addRenderableWidget(lm);
+                Button lp=ShipyardWidgets.builder(Component.literal("›"),b->{selectedLength++;rebuild();}).bounds(leftPos+293,topPos+233,18,18).build();
+                lp.active=selectedLength<kind.maxLength;addRenderableWidget(lp);
+                Button wm=ShipyardWidgets.builder(Component.literal("‹"),b->{selectedWidth--;rebuild();}).bounds(leftPos+326,topPos+233,18,18).build();
+                wm.active=selectedWidth>0;addRenderableWidget(wm);
+                Button wp=ShipyardWidgets.builder(Component.literal("›"),b->{selectedWidth++;rebuild();}).bounds(leftPos+429,topPos+233,18,18).build();
+                wp.active=selectedWidth<kind.maxWidth;addRenderableWidget(wp);
+            }
+        }else{
+            var current=currentConfig();
+            if(current!=null){
+                for(int i=0;i<MODULAR_CATEGORIES.length;i++){
+                    final int id=i;
+                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(MODULAR_CATEGORIES[i]),b->selectModificationCategory(id))
+                        .bounds(leftPos+18,topPos+82+i*24,132,21).selected(modCategory==i).build());
                 }
-                int[] options = MODULAR_GROUPS[modCategory];
-                boolean found = false;
-                for (int option : options) if (option == chosen) found = true;
-                if (!found) chosen = options[0];
-                for (int index = 0; index < options.length; index++) {
-                    final int option = options[index];
-                    int x = 16 + (index % 2) * 80, y = 118 + (index / 2) * 23;
-                    Button button = Button.builder(Component.literal(chosen == option ? "» " + MODULAR_OPTIONS[option] : MODULAR_OPTIONS[option]),
-                            clicked -> { chosen = option; rebuild(); })
-                            .bounds(leftPos + x, topPos + y, 75, 20).build();
-                    button.active = true;
-                    addRenderableWidget(button);
+                int[] options=MODULAR_GROUPS[modCategory];boolean found=false;
+                for(int id:options)if(id==chosen)found=true;
+                if(!found)chosen=options[0];
+                for(int i=0;i<options.length;i++){
+                    final int id=options[i];
+                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(MODULAR_OPTIONS[id]),b->{chosen=id;rebuild();})
+                        .bounds(leftPos+18,topPos+186+i*23,132,20).selected(chosen==id).build());
                 }
-            } else {
-                String[] options = vesselKind() == 2 ? SHIP_OPTIONS
-                        : vesselKind() == 1 ? RAFT_OPTIONS : new String[0];
-                chosen = Math.max(0, Math.min(chosen, Math.max(0, options.length - 1)));
-                for (int i = 0; i < options.length; i++) {
-                    final int selected = i;
-                    int x = 16 + (i % 2) * 80, y = 93 + (i / 2) * 22;
-                    Button button = Button.builder(Component.literal(options[i]),
-                            clicked -> { chosen = selected; rebuild(); })
-                            .bounds(leftPos + x, topPos + y, 75, 19).build();
-                    button.active = chosen != i;
-                    addRenderableWidget(button);
+            }else{
+                String[] options=vesselKind()==2?SHIP_OPTIONS:vesselKind()==1?RAFT_OPTIONS:new String[0];
+                chosen=Math.min(chosen,Math.max(0,options.length-1));
+                for(int i=0;i<options.length;i++){
+                    final int id=i;
+                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(options[i]),b->{chosen=id;rebuild();})
+                        .bounds(leftPos+18,topPos+84+i*24,132,21).selected(chosen==id).build());
                 }
             }
         }
-        primary = Button.builder(Component.literal(tab == 0
-                ? createRafts && chosen < 4 ? "Создать плот" : "Создать корабль"
-                : "Применить улучшение"),
-                clicked -> execute())
-                .bounds(leftPos + 17, topPos + 245, 153, 22).build();
-        addRenderableWidget(primary);
-        updateButton();
+        primary=ShipyardWidgets.builder(Component.literal(tab==0?"Построить":"Установить"),b->execute())
+            .bounds(leftPos+472,topPos+319,110,24).style(3).build();
+        addRenderableWidget(primary);updateButton();
     }
 
     private void execute() {
         if (minecraft == null || minecraft.gameMode == null || !allowed()) return;
         int action;
-        if (tab == 0) {
+        if (tab == 2) action=appearanceSection==0?400+woodChoice:700+(sailMast+1)*2048+sailColor*64+sailType*16+sailSize*2+(copyBanner?1:0);
+        else if (tab == 0) {
             if (createRafts) action = CRAFT_ACTIONS[chosen];
             else action = 100 + chosen * 16 + selectedLength * 4 + selectedWidth;
         } else {
@@ -321,6 +340,22 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private List<Cost> costs() {
         List<Cost> list = new ArrayList<>();
+        if(tab==2){
+            var old=currentConfig();var next=appearanceSection==0?woodPreview():sailPreview();
+            if(appearanceSection==1){
+                if(old!=null&&next!=null){
+                    addModularCosts(list,ShipyardModular.costs(old,next));
+                    int dyes=org.slavicmyths.ships.ShipSailAppearance.dyeCost(old,next),cloth=org.slavicmyths.ships.ShipSailAppearance.clothCost(old,next);
+                    if(dyes>0)list.add(itemCost("Краситель",net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.byId(sailColor)),dyes));
+                    if(cloth>0)list.add(itemCost("Полотно",Items.WHITE_WOOL,cloth));
+                    if(copyBanner&&org.slavicmyths.ships.ShipSailAppearance.marksChanged(old,next))list.add(new Cost("Знамя",menu.bannerTemplate().copyWithCount(1),1,menu.bannerTemplate().getCount()));
+                }
+                return list;
+            }
+            if(old!=null&&next!=null){int need=org.slavicmyths.ships.ShipWoodTypes.cost(old,next);
+                if(need>0)list.add(itemCost("Дерево",org.slavicmyths.ships.ShipWoodTypes.planks(next.wood()),need));}
+            return list;
+        }
         ShipBuildConfiguration built = currentConfig();
         if (tab == 0 && !createRafts) {
             ShipBuildConfiguration selected = creationConfig();
@@ -411,6 +446,11 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private boolean allowed() {
         if (minecraft == null || minecraft.player == null) return false;
+        if(tab==2){var old=currentConfig();var next=appearanceSection==0?woodPreview():sailPreview();
+            return old!=null&&next!=null&&!old.equals(next)&&!old.sailTiers().isEmpty()
+                &&org.slavicmyths.ships.ShipWoodTypes.canPay(minecraft.player,old,next)
+                &&org.slavicmyths.ships.ShipSailAppearance.canPay(minecraft.player,old,next)
+                &&ShipyardModular.canPay(minecraft.player,ShipyardModular.costs(old,next));}
         if (tab == 0 && !menu.inspected().isEmpty()) return false;
         if (tab == 1 && vesselKind() == 0 && currentConfig() == null) return false;
         if (!minecraft.player.getAbilities().instabuild)
@@ -463,252 +503,137 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             lastKind = kind;
             lastSelectedShip = key;
             chosen = 0;
+            if(tab==2&&shown!=null){
+                if(sailMast>=shown.sailTiers().size())sailMast=-1;
+                var look=sailMast<0?shown.sails():shown.sails().forMast(sailMast);sailColor=look.color();sailType=look.type();sailSize=0;copyBanner=false;
+                woods=org.slavicmyths.ships.ShipWoodTypes.available();woodChoice=Math.max(0,woods.indexOf(shown.wood()));woodPage=woodChoice/8;
+            }
             rebuild();
         }
+        String bannerKey=menu.bannerTemplate().toString()+menu.bannerTemplate().getComponents().hashCode();
+        if(!bannerKey.equals(lastBanner)){lastBanner=bannerKey;
+            if(!(menu.bannerTemplate().getItem() instanceof net.minecraft.world.item.BannerItem))copyBanner=false;
+            rebuild();}
         updateButton();
     }
 
-    @Override protected void renderBg(GuiGraphics graphics, float partial, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, FRAME);
-        graphics.fill(leftPos + 3, topPos + 3, leftPos + imageWidth - 3,
-                topPos + imageHeight - 3, WOOD);
-        graphics.fill(leftPos + 10, topPos + 39, leftPos + 184, topPos + 274, 0xff694e36);
-        graphics.fill(leftPos + 190, topPos + 39, leftPos + 466, topPos + 191, PAPER);
-        graphics.fill(leftPos + 192, topPos + 41, leftPos + 464, topPos + 189, 0xfff0e4c4);
-        graphics.fill(leftPos + 190, topPos + 193, leftPos + 466, topPos + 274, 0xff745335);
-        graphics.fill(leftPos + 14, topPos + 238, leftPos + 174, topPos + 271, 0xff38281d);
-        for (int row = 0; row < 3; row++)
-            for (int col = 0; col < 9; col++)
-                graphics.fill(leftPos + 197 + col * 18, topPos + 196 + row * 18,
-                        leftPos + 215 + col * 18, topPos + 214 + row * 18, 0xff231b14);
-        for (int col = 0; col < 9; col++)
-            graphics.fill(leftPos + 197 + col * 18, topPos + 253,
-                    leftPos + 215 + col * 18, topPos + 271, 0xff231b14);
-        graphics.fill(leftPos + 150, topPos + 39, leftPos + 174, topPos + 62, 0xffc9a36c);
-        graphics.fill(leftPos + 152, topPos + 41, leftPos + 172, topPos + 61, 0xff241a13);
-        graphics.fill(leftPos + 15, topPos + 233, leftPos + 173, topPos + 234, 0xffa77f4b);
+    @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY) {
+        g.fill(leftPos,topPos,leftPos+600,topPos+360,0xff242b2b);
+        g.fill(leftPos+2,topPos+2,leftPos+598,topPos+358,0xff8a6743);
+        for(int x=5;x<595;x+=16)for(int y=5;y<355;y+=16)
+            g.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/block/shipyard_wood.png"),
+                leftPos+x,topPos+y,0F,0F,Math.min(16,595-x),Math.min(16,355-y),16,16);
+        panel(g,12,54,144,294,0xffdfceaa);
+        panel(g,164,54,292,210,0xffeee0bd);
+        panel(g,464,54,124,210,0xffe7d6af);
+        panel(g,164,272,292,84,0xff715739);
+        for(int row=0;row<3;row++)for(int col=0;col<9;col++)drawSlot(g,leftPos+175+col*18,topPos+279+row*18);
+        for(int col=0;col<9;col++)drawSlot(g,leftPos+175+col*18,topPos+336);
+        drawSlot(g,leftPos+516,topPos+283);
+        if(menu.bannerVisible)drawSlot(g,leftPos+548,topPos+239);
+        for(int x:new int[]{5,587})for(int y:new int[]{5,347}){
+            g.fill(leftPos+x,topPos+y,leftPos+x+8,topPos+y+8,0xff343b3c);
+            g.fill(leftPos+x+2,topPos+y+2,leftPos+x+5,topPos+y+5,0xff99978a);
+        }
     }
-
-    @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, "Корабельная верфь", 17, 45, 0xfff8e1b5, false);
-        ShipBuildConfiguration current = currentConfig();
-        ShipBuildConfiguration shown = tab == 0 && !createRafts ? creationConfig() : current;
-        if (tab == 0) {
-            String name = createRafts ? VESSELS[chosen] : CLASS_NAMES[chosen];
-            graphics.drawString(font, font.plainSubstrByWidth(name, 89),
-                    94 - font.width(font.plainSubstrByWidth(name, 89)) / 2, 98,
-                    0xfff8e1b5, false);
-            if (!createRafts && shown != null) {
-                ShipSectionPlan.ShipClass type = shown.shipClass();
-                int maximumLength = ShipBuildConfiguration.hullLength(type, type.maxLength);
-                int maximumWidth = type == ShipSectionPlan.ShipClass.LARGE
-                        && shown.hullRevision() == 3 ? 19
-                        : ShipBuildConfiguration.hullWidth(type, type.maxWidth);
-                graphics.drawString(font, "Длина", 18, 126, 0xfff2dfbd, false);
-                graphics.drawString(font, shown.length() + "/" + maximumLength,
-                        61, 126, 0xfff2dfbd, false);
-                graphics.drawString(font, "Ширина", 18, 152, 0xfff2dfbd, false);
-                graphics.drawString(font, shown.width() + "/" + maximumWidth,
-                        61, 152, 0xfff2dfbd, false);
-                graphics.drawString(font, "Мачты: " + shown.sailTiers().size() + "/" + type.maxMasts
-                        + "  Палубы: 1/" + type.maxDecks, 18, 177, 0xffeacfa2, false);
-                graphics.drawString(font, "Шаг: длина +4, ширина +2", 18, 190, 0xffeacfa2, false);
-            } else if (createRafts) {
-                graphics.drawString(font, "Готовый корпус плота или", 18, 131, 0xfff2dfbd, false);
-                graphics.drawString(font, "старого корабля 7×11", 18, 143, 0xfff2dfbd, false);
-            }
-        } else if (current != null) {
-            graphics.drawString(font, "Размер " + current.width() + "×" + current.length()
-                    + " | мачт " + current.sailTiers().size(), 17, 200, 0xfff2dfbd, false);
-            ShipBuildConfiguration next = nextConfig();
-            if (next == null || next.equals(current))
-                graphics.drawString(font, font.plainSubstrByWidth(
-                        unavailableReason(current), 159), 17, 188, 0xffffb18c, false);
-            else
-                graphics.drawString(font, font.plainSubstrByWidth(
-                                "Раздел: " + MODULAR_CATEGORIES[modCategory], 160),
-                        17, 188, 0xffeacfa2, false);
-        } else {
-            graphics.drawString(font, vesselKind() == 0
-                    ? "Положите судно в ячейку"
-                    : "Улучшение старого судна", 17, 65, 0xfff2dfbd, false);
-        }
-        graphics.drawString(font, tab == 0 ? "Созданное судно — в слот сверху"
-                : "Судно — в слот сверху", 18, 214, 0xffeacfa2, false);
-        if (tab == 1) graphics.drawString(font,
-                "Детали — из инвентаря", 18, 226, 0xffeacfa2, false);
-
-        String heading = tab == 0
-                ? createRafts ? VESSELS[chosen] : "Проект: " + CLASS_NAMES[chosen]
-                : current != null ? "Изменение: " + MODULAR_OPTIONS[chosen]
-                : vesselKind() == 0 ? "Нет судна для модификации"
-                : vesselKind() == 2 ? SHIP_OPTIONS[chosen] : RAFT_OPTIONS[chosen];
-        graphics.drawString(font, font.plainSubstrByWidth(heading, 254),
-                200, 46, DARK, false);
-        if (tab == 0 || current != null || vesselKind() != 0) drawBlueprint(graphics);
-        if (tab == 1 && current == null && vesselKind() == 2) {
-            int rig = ShipyardUpgrades.shipRigLevel(menu.inspected());
-            int cloth = ShipyardUpgrades.shipFabric(menu.inspected());
-            graphics.drawString(font, "Оснастка: " + rig + "/4   Ткань: " + cloth + "/3",
-                    201, 103, DARK, false);
-        }
-        graphics.drawString(font, "Материалы", 200, 114, DARK, false);
-        if (minecraft != null && minecraft.player != null
-                && minecraft.player.getAbilities().instabuild)
-            graphics.drawString(font, "Креатив: бесплатно", 351, 114, 0xff27663c, false);
-        List<Cost> requirements = costs();
-        if (requirements.isEmpty()) {
-            graphics.drawString(font, tab == 0 ? "Выберите чертёж" :
-                    current != null && nextConfig() == null ? unavailableReason(current) :
-                    "Дополнительные ресурсы не нужны", 201, 133,
-                    tab == 1 && current != null && nextConfig() == null
-                            ? 0xffad3838 : DARK, false);
-        } else {
-            for (int i = 0; i < Math.min(12, requirements.size()); i++) {
-                Cost cost = requirements.get(i);
-                int column = i % 3, row = i / 3, x = 200 + column * 89, y = 123 + row * 17;
-                graphics.renderItem(cost.icon(), x, y);
-                graphics.drawString(font, font.plainSubstrByWidth(cost.title(), 69),
-                        x + 18, y, DARK, false);
-                boolean enough = cost.have() >= cost.need()
-                        || minecraft != null && minecraft.player != null
-                        && minecraft.player.getAbilities().instabuild;
-                graphics.drawString(font, minecraft != null && minecraft.player != null
-                        && minecraft.player.getAbilities().instabuild
-                        ? "×" + cost.need() : cost.have() + "/" + cost.need(),
-                        x + 18, y + 8, enough ? 0xff22612b : 0xffa13726, false);
-            }
-        }
-        graphics.drawString(font, "Инвентарь", 198, 182, 0xfff2d9aa, false);
-        if (tab == 0 && !menu.inspected().isEmpty())
-            graphics.drawString(font, "Заберите готовое судно", 17, 226, 0xffffb18c, false);
+    private void panel(GuiGraphics g,int x,int y,int w,int h,int fill){
+        g.fill(leftPos+x,topPos+y,leftPos+x+w,topPos+y+h,0xff493c2b);
+        g.fill(leftPos+x+1,topPos+y+1,leftPos+x+w-1,topPos+y+h-1,0xffbaa079);
+        g.fill(leftPos+x+3,topPos+y+3,leftPos+x+w-3,topPos+y+h-3,fill);
     }
-
-    /**
-     * Orthographic technical views of the existing real voxel footprint.
-     * These are intentionally not decorative models: each colored cell is a
-     * distinct physical block column of the current buildable blueprint.
-     */
-    /**
-     * Compact schematic with ONE consistent scale per view.
-     *
-     * Never stretch the 25x45 deck into a 68x29 rectangle: the previous
-     * independent X/Z scales turned every keel into a barcode. Existing blocks
-     * use wooden colors; changed sections are outlined green.
-     */
-    private void drawBlueprint(GuiGraphics graphics) {
-        ShipBuildConfiguration original = tab == 1 ? currentConfig() : null;
-        ShipBuildConfiguration candidate = tab == 0 ? creationConfig() : nextConfig();
-        ShipBuildConfiguration design = candidate != null ? candidate : original;
-        final int timber = 0xff98653d, deck = 0xffc79861;
-        final int rail = 0xff68452b, highlight = 0xff2c9957;
-        final int sail = 0xffded2b6, ink = 0xff40301e;
-        graphics.drawString(font, "ПЛАН", 221, 58, ink, false);
-        graphics.drawString(font, "ПРОФИЛЬ", 304, 58, ink, false);
-        graphics.drawString(font, "НОС", 416, 58, ink, false);
-
-        if (design == null) {
-            boolean legacyShip = tab == 1 && vesselKind() == 2;
-            RaftItem inspectedRaft = tab == 1 && menu.inspected().getItem() instanceof RaftItem raft
-                    ? raft : null;
-            int width = legacyShip || tab == 0 && chosen == 4 ? FirstShipHull.WIDTH
-                    : inspectedRaft != null ? inspectedRaft.size().width
-                    : chosen == 0 || chosen == 1 ? 3 : 5;
-            int length = legacyShip || tab == 0 && chosen == 4 ? FirstShipHull.LENGTH
-                    : inspectedRaft != null ? inspectedRaft.size().length
-                    : chosen == 0 || chosen == 2 ? 3 : chosen == 1 ? 5 : 7;
-            int x = 246 - width * 2, y = 83 - length * 2;
-            graphics.fill(x, y, x + width * 4, y + length * 4, deck);
-            graphics.fill(x, y, x + width * 4, y + 1, rail);
-            graphics.fill(304, 91, 350, 99, timber);
-            graphics.fill(414, 92, 444, 101, timber);
-            if (tab == 0)
-                graphics.drawString(font, width + "×" + length, 204, 104, ink, false);
+    private static void drawSlot(GuiGraphics g,int x,int y){
+        g.fill(x,y,x+18,y+18,0xffe2d9bf);g.fill(x,y,x+17,y+17,0xff3d4140);g.fill(x+1,y+1,x+17,y+17,0xff85867e);
+    }
+    private void centered(GuiGraphics g,String text,int x,int y,int color){
+        g.drawString(font,text,x-font.width(text)/2,y,color,false);
+    }
+    @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
+        centered(g,"Верстак корабела",300,8,0xffefdfbb);
+        g.drawString(font,tab==0?"Каталог проектов":tab==1?"Оборудование":"Оформление",20,64,DARK,false);
+        g.drawString(font,"Инвентарь",352,261,0xffebd8af,false);
+        centered(g,"Судно",525,308,0xffebd8af);
+        var design=tab==2?(appearanceSection==0?woodPreview():sailPreview()):tab==0?creationConfig():nextConfig();
+        if(design==null)design=currentConfig();
+        if(design!=null&&design.withdrawn())design=null;
+        String heading=tab==2?(design==null?"Поместите корабль в ячейку":(appearanceSection==0?org.slavicmyths.ships.ShipWoodTypes.label(design.wood()):org.slavicmyths.ships.ShipSailAppearance.TYPES[sailType]+" парус")):tab==0?(createRafts?VESSELS[chosen]:CLASS_NAMES[chosen]):currentConfig()!=null?MODULAR_OPTIONS[chosen]:"Выберите судно";
+        centered(g,heading,310,65,DARK);
+        drawBlueprint(g,design);
+        if(tab==2){
+            g.drawWordWrap(font,Component.literal(design==null?"Выберите упакованный корабль или оставьте один свободный корабль рядом с верстаком.":(appearanceSection==0?"Меняется дерево конструкции. Груз и оснастка сохраняются.":"Размеры: "+design.sailTiers()+". Слоёв узора: "+(sailMast<0?design.sails():design.sails().forMast(sailMast)).marks().size())),184,228,252,DARK);
+        }else if(design!=null){
+            centered(g,"Длина: "+design.length(),251,239,DARK);
+            centered(g,"Ширина: "+design.width(),386,239,DARK);
+            centered(g,design.sailTiers().size()+" мачт · "+design.decks()+" пал.",310,218,0xff6d614b);
+        }
+        if(menu.bannerVisible)g.drawString(font,"Знамя",475,243,DARK,false);
+        g.drawString(font,"Материалы",475,65,DARK,false);
+        var requirements=costs();
+        boolean creative=minecraft!=null&&minecraft.player!=null&&minecraft.player.getAbilities().instabuild;
+        for(int i=0;i<requirements.size();i++){
+            var cost=requirements.get(i);int y=83+i*17;
+            g.renderItem(cost.icon(),474,y);
+            g.drawString(font,font.plainSubstrByWidth(cost.title(),69),493,y,DARK,false);
+            g.drawString(font,creative?"×"+cost.need():cost.have()+"/"+cost.need(),493,y+8,
+                creative||cost.have()>=cost.need()?0xff426044:0xffa04934,false);
+        }
+        if(requirements.isEmpty())g.drawWordWrap(font,Component.literal(tab==1&&currentConfig()==null?"Поместите судно в ячейку справа":"Дополнительные ресурсы не нужны"),474,86,104,DARK);
+        if(tab==1&&currentConfig()!=null&&nextConfig()==null)
+            g.drawWordWrap(font,Component.literal(unavailableReason(currentConfig())),20,310,125,0xff934d36);
+    }
+    private ShipBuildConfiguration renderedDesign;
+    private java.util.Map<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState> previewBlocks=java.util.Map.of();
+    private int previewHeight;
+    private void drawBlueprint(GuiGraphics g,ShipBuildConfiguration design){
+        if(design==null){
+            ItemStack icon=menu.inspected();
+            if(tab==0&&createRafts){
+                icon=chosen==4?new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()):
+                    new ItemStack(RaftContent.raftItem(switch(chosen){case 0->RaftSize.SMALL;case 1->RaftSize.LONG;case 2->RaftSize.WIDE;default->RaftSize.CARGO;}));
+            }
+            if(!icon.isEmpty()){
+                g.pose().pushPose();g.pose().translate(278,116,0);g.pose().scale(4F,4F,1F);
+                g.renderItem(icon,0,0);g.pose().popPose();
+            }
             return;
         }
-
-        int width = design.width(), length = design.length(), halfLength = length / 2;
-        double topScale = Math.min(43D / width, 38D / length);
-        int cx = 246, topY = 67;
-        for (int z = -halfLength; z <= halfLength; z++) {
-            int beam = ShipHullVoxelLayout.halfBeam(design.structure(), z);
-            int oldBeam = original == null || Math.abs(z) > original.length() / 2
-                    ? -1 : ShipHullVoxelLayout.halfBeam(original.structure(), z);
-            int top = topY + (int)Math.floor((z + halfLength) * topScale);
-            int bottom = topY + (int)Math.ceil((z + halfLength + 1) * topScale);
-            int left = cx - (int)Math.ceil((beam + .5D) * topScale);
-            int right = cx + (int)Math.ceil((beam + .5D) * topScale);
-            graphics.fill(left, top, right + 1, Math.max(top + 1, bottom), deck);
-            graphics.fill(left, top, left + 1, Math.max(top + 1, bottom), rail);
-            graphics.fill(right, top, right + 1, Math.max(top + 1, bottom), rail);
-            if (original != null && (oldBeam < 0 || beam > oldBeam)) {
-                graphics.fill(left, top, left + 1, Math.max(top + 1, bottom), highlight);
-                graphics.fill(right, top, right + 1, Math.max(top + 1, bottom), highlight);
+        if(renderedDesign==null||!design.structure().equals(renderedDesign.structure())||!design.wood().equals(renderedDesign.wood())){
+            renderedDesign=design;
+            var all=org.slavicmyths.ships.ShipModularBlockHull.localPalette(design);
+            var surface=new java.util.LinkedHashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            previewHeight=1;
+            for(var entry:all.entrySet()){
+                var p=entry.getKey();previewHeight=Math.max(previewHeight,p.getY());
+                boolean exposed=false;
+                for(var direction:net.minecraft.core.Direction.values()) if(!all.containsKey(p.relative(direction))) {exposed=true;break;}
+                if(exposed)surface.put(p,entry.getValue());
             }
+            previewBlocks=surface;
         }
-        for (int mast = 0; mast < design.sailTiers().size(); mast++) {
-            int z = design.structure().mastPositions().get(mast);
-            int y = topY + (int)Math.round((z + halfLength + .5D) * topScale);
-            int color = original == null || mast < original.sailTiers().size()
-                    && original.sailTiers().get(mast).equals(design.sailTiers().get(mast))
-                    ? ink : highlight;
-            graphics.fill(cx - 3, y, cx + 4, y + 2, color);
+        float scale=(float)Math.min(250D/(design.length()*.87D+design.width()*.5D+4D),
+                119D/(previewHeight+design.length()*.23D+design.width()*.15D));
+        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
+        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        var pose=g.pose();pose.pushPose();pose.translate(310D,149D,150D);
+        pose.scale(scale,-scale,scale);
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(20F));
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-60F));
+        pose.translate(0D,-previewHeight*.5D,0D);
+        var buffers=minecraft.renderBuffers().bufferSource();
+        for(var entry:previewBlocks.entrySet()){
+            var p=entry.getKey();pose.pushPose();pose.translate(p.getX()-.5D,p.getY(),p.getZ()-.5D);
+            minecraft.getBlockRenderer().renderSingleBlock(entry.getValue(),pose,buffers,
+                net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            pose.popPose();
         }
-
-        // Profile: a shaped timber hull with elevated bow/stern and
-        // independently sized masts; not a repeated column barcode.
-        int sideX = 300, bottomY = 101;
-        for (int z = -halfLength; z <= halfLength; z++) {
-            int x = sideX + (int)Math.floor((z + halfLength) * 85D / length);
-            int nextX = sideX + (int)Math.ceil((z + halfLength + 1) * 85D / length);
-            int end = Math.abs(z) - (halfLength - 4);
-            int lift = end > 0 ? Math.min(4, end) : 0;
-            int top = 94 - lift, bottom = bottomY - lift / 2;
-            graphics.fill(x, top, Math.max(x + 1, nextX), bottom, timber);
-            graphics.fill(x, top, Math.max(x + 1, nextX), top + 1, rail);
-            if (original != null && Math.abs(z) > original.length() / 2)
-                graphics.fill(x, top, Math.max(x + 1, nextX), top + 1, highlight);
-            for (int floor = 2; floor <= design.decks(); floor++) {
-                int level = top - 4 * (floor - 1);
-                graphics.fill(x, level, Math.max(x + 1, nextX), level + 1,
-                        original != null && original.decks() >= floor ? rail : highlight);
-            }
-        }
-        for (int mast = 0; mast < design.sailTiers().size(); mast++) {
-            int z = design.structure().mastPositions().get(mast);
-            int x = sideX + (int)Math.round((z + halfLength) * 85D / length);
-            int tier = design.sailTiers().get(mast);
-            int top = tier == 1 ? 79 : tier == 2 ? 74 : 69;
-            boolean changed = original != null
-                    && (mast >= original.sailTiers().size()
-                        || !original.sailTiers().get(mast).equals(tier));
-            int tone = changed ? highlight : rail;
-            graphics.fill(x, top - 2, x + 2, 94, tone);
-            graphics.fill(x - 5, top, x + 7, top + 2, tone);
-            for (int y = top + 2; y < 89; y++)
-                graphics.fill(x + 2, y, x + 5, y + 1, sail);
-        }
-        if (design.cabin()) graphics.fill(307, 82, 326, 94,
-                original != null && original.cabin() ? timber : highlight);
-        if (design.bridge()) graphics.fill(306, 79, 327, 81,
-                original != null && original.bridge() ? rail : highlight);
-
-        // Head-on bow shape, centered, with real width proportion.
-        int frontCenter = 428, frontHalf = (int)Math.round(Math.min(23D, width * 23D / 29D));
-        graphics.fill(frontCenter - frontHalf, 94, frontCenter + frontHalf + 1, 97, timber);
-        graphics.fill(frontCenter - frontHalf + 3, 97, frontCenter + frontHalf - 2, 100, timber);
-        graphics.fill(frontCenter - Math.max(2, frontHalf / 2), 100,
-                frontCenter + Math.max(2, frontHalf / 2) + 1, 102, rail);
-        graphics.fill(frontCenter - frontHalf, 91,
-                frontCenter - frontHalf + 2, 95, rail);
-        graphics.fill(frontCenter + frontHalf - 1, 91,
-                frontCenter + frontHalf + 1, 95, rail);
-        graphics.drawString(font, width + "×" + length + " | "
-                + design.sailTiers().size() + " мачт. | "
-                + design.decks() + " пал.", 202, 105, ink, false);
+        ShipSailRenderer.render(design,minecraft.level.registryAccess(),pose,buffers,net.minecraft.client.renderer.LightTexture.FULL_BRIGHT,0D,.12D);
+        buffers.endBatch();pose.popPose();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F,1F,1F,1F);
+        com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
+        g.fill(184,207,436,208,0xff9b9275);g.fill(184,204,185,211,0xff9b9275);g.fill(435,204,436,211,0xff9b9275);
     }
 
-    /** Preserve all 476x282 slot coordinates, but fit the workbench to the
+    /** Fit the complete workshop to the
      * actual viewport even at the player's maximum Minecraft GUI scale.
      * Every pointer event uses the inverse of the render transform.
      */

@@ -10119,56 +10119,26 @@
       }
     ]
   },
-  "maslenitsa_pluck": {
+  "posad_resident_idle": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_idle",
     "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/string"
-      }
+      "slavicmyths:posad/resident_idle"
     ]
   },
-  "maslenitsa_bass": {
+  "posad_resident_hurt": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_hurt",
     "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/bass"
-      }
+      "slavicmyths:posad/resident_hurt"
     ]
   },
-  "maslenitsa_drum": {
+  "posad_resident_death": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_death",
     "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/drum"
-      }
-    ]
-  },
-  "maslenitsa_cue_fire_note": {
-    "subtitle": "subtitles.slavicmyths.maslenitsa_fire_note",
-    "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/string",
-        "attenuation_distance": 48
-      }
+      "slavicmyths:posad/resident_death"
     ]
   },
   "maslenitsa_cue_ash_wave": {
     "subtitle": "subtitles.slavicmyths.maslenitsa_ash_wave",
-    "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/string",
-        "attenuation_distance": 48
-      }
-    ]
-  },
-  "maslenitsa_cue_ring": {
-    "subtitle": "subtitles.slavicmyths.maslenitsa_ring",
-    "sounds": [
-      {
-        "name": "slavicmyths:maslenitsa/string",
-        "attenuation_distance": 48
-      }
-    ]
-  },
-  "maslenitsa_cue_chord": {
-    "subtitle": "subtitles.slavicmyths.maslenitsa_chord",
     "sounds": [
       {
         "name": "slavicmyths:maslenitsa/string",
@@ -10185,8 +10155,26 @@
       }
     ]
   },
+  "maslenitsa_cue_ring": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ring",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
   "maslenitsa_cue_finale": {
     "subtitle": "subtitles.slavicmyths.maslenitsa_finale",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_chord": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_chord",
     "sounds": [
       {
         "name": "slavicmyths:maslenitsa/string",
@@ -10203,8 +10191,31 @@
       }
     ]
   },
-  "maslenitsa_cue_ash_lance": {
-    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_lance",
+  "maslenitsa_bass": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/bass"
+      }
+    ]
+  },
+  "maslenitsa_cue_fire_note": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_fire_note",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_drum": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/drum"
+      }
+    ]
+  },
+  "maslenitsa_cue_echo_storm": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_echo_storm",
     "sounds": [
       {
         "name": "slavicmyths:maslenitsa/string",
@@ -10221,12 +10232,19 @@
       }
     ]
   },
-  "maslenitsa_cue_echo_storm": {
-    "subtitle": "subtitles.slavicmyths.maslenitsa_echo_storm",
+  "maslenitsa_cue_ash_lance": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_lance",
     "sounds": [
       {
         "name": "slavicmyths:maslenitsa/string",
         "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_pluck": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string"
       }
     ]
   }

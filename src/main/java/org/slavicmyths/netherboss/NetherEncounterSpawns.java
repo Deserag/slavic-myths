@@ -19,9 +19,17 @@ import org.slavicmyths.worldgen.ManualStructureRecords;
 /** Sparse, deterministic Nether encounters; only loaded terrain is inspected or modified. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class NetherEncounterSpawns {
-    private static final int REGION=2048, ACTIVATE=112, MIN_DISTANCE=800;
+    private static final int REGION=512, ACTIVATE=112, MIN_DISTANCE=192;
     private record Definition(String key,String[] ids,Set<String> biomes) {}
-    private static final List<Definition> WILDERNESS=List.of();
+    private static final Set<String> WILD_BIOMES=Set.of("minecraft:nether_wastes","minecraft:soul_sand_valley",
+        "minecraft:crimson_forest","minecraft:warped_forest","minecraft:basalt_deltas",
+        "slavicmyths:navya_grove","slavicmyths:black_cinder","slavicmyths:lost_halls","slavicmyths:burning_islands");
+    private static final List<Definition> WILDERNESS=List.of(
+        new Definition("gneteya_tryaseya",new String[]{"slavicmyths:gneteya","slavicmyths:tryaseya"},WILD_BIOMES),
+        new Definition("agneya_ledeya",new String[]{"slavicmyths:agneya","slavicmyths:ledeya"},WILD_BIOMES),
+        new Definition("viy",new String[]{"slavicmyths:viy"},WILD_BIOMES),
+        new Definition("neveya",new String[]{"slavicmyths:neveya"},WILD_BIOMES),
+        new Definition("lomeya",new String[]{"slavicmyths:lomeya"},WILD_BIOMES));
     private static final List<Definition> POSAD_BOSSES=List.of(
         new Definition("bauk",new String[]{"slavicmyths:bauk"},Set.of("minecraft:crimson_forest","minecraft:warped_forest","minecraft:nether_wastes")),
         new Definition("cursed_mytar",new String[]{"slavicmyths:cursed_mytar"},Set.of("minecraft:nether_wastes","minecraft:soul_sand_valley","minecraft:basalt_deltas"))
@@ -55,6 +63,11 @@ public final class NetherEncounterSpawns {
             entity.getPersistentData().putString("SlavicNetherEncounter",encounter.key);
             if(!w.addFreshEntity(entity)){created.forEach(Entity::discard);return false;}
             created.add(entity);
+        }
+        if(created.size()==2&&created.get(0) instanceof org.slavicmyths.sisters.SisterBoss a
+            &&created.get(1) instanceof org.slavicmyths.sisters.SisterBoss b){
+            UUID pair=UUID.nameUUIDFromBytes(encounter.key.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            a.link(pair,b.getUUID());b.link(pair,a.getUUID());
         }
         records.markSpawned(encounter);
         return true;
@@ -97,12 +110,11 @@ public final class NetherEncounterSpawns {
         for(int x=rx-1;x<=rx+1;x++)for(int z=rz-1;z<=rz+1;z++){
             if(WILDERNESS.isEmpty())continue;
             long roll=hash(w.getSeed(),x,z,101);
-            if(Math.floorMod(roll,3)!=0)continue;
             Definition d=WILDERNESS.get((int)Math.floorMod(roll>>>8,WILDERNESS.size()));
             if(!supported(d))continue;
-            String key="wild:"+x+":"+z;
-            int cx=x*REGION+256+(int)Math.floorMod(roll>>>16,REGION-512);
-            int cz=z*REGION+256+(int)Math.floorMod(roll>>>36,REGION-512);
+            String key="wild512:"+x+":"+z;
+            int cx=x*REGION+96+(int)Math.floorMod(roll>>>16,REGION-192);
+            int cz=z*REGION+96+(int)Math.floorMod(roll>>>36,REGION-192);
             BlockPos candidate=new BlockPos(cx,64,cz);
             if(player.blockPosition().distSqr(candidate)>256*256)continue;
             var encounter=records.reserve(key,d.key,candidate);

@@ -91,6 +91,8 @@ public final class FirstShipEntity extends Boat {
     private boolean smoothEnabled;
     private ShipMovingContraption movingBody;
     private ShipRigidMotion.Control helmControl = ShipRigidMotion.Control.IDLE;
+    private int flightLift;
+    private long flightLiftTick = -100L;
     private long helmControlTick = -100L;
     private record PendingDismount(double localX, double localZ,
                                    double deckOffsetY, long expires) {}
@@ -555,6 +557,7 @@ public final class FirstShipEntity extends Boat {
             try { loadedModular = ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY)); }
             catch (RuntimeException invalid) { return false; }
         }
+        if (loadedModular != null && (!ShipWoodTypes.supported(loadedModular.wood()) || !loadedModular.sails().valid(registryAccess()))) return false;
         if ((loadedGeometry == 9) != (loadedModular != null)) return false;
         int loadedRig = packVersion == 1 ? 1 : pack.getInt("RigLevel");
         int loadedFabric = packVersion == 1 ? 1 : pack.getInt("FabricQuality");
@@ -601,7 +604,8 @@ public final class FirstShipEntity extends Boat {
         } catch (RuntimeException malformed) { return false; }
         if (pack.contains("BlockCargo", Tag.TAG_LIST)) {
             pendingBlockCargo = pack.getList("BlockCargo", Tag.TAG_COMPOUND).copy();
-            if (pendingBlockCargo.size() > (loadedModular == null ? CELLS * 2 : loadedModular.width() * loadedModular.length() * loadedModular.decks())) return false;
+            if (loadedModular == null ? pendingBlockCargo.size() > CELLS * 2
+                    : !ShipModularBlockHull.validPackedCargo(loadedModular, pendingBlockCargo)) return false;
         } else pendingBlockCargo = new ListTag();
         quarantinedModules = null;
         setRigging(loadedRig, loadedFabric);
@@ -632,7 +636,7 @@ public final class FirstShipEntity extends Boat {
             ListTag cargo = modularConfiguration == null
                     ? FirstShipBlockHull.pack(server, blockAnchor, quarterTurns,
                             rigLevel, fabricQuality, geometryVersion)
-                    : ShipModularBlockHull.pack(server, blockAnchor, quarterTurns,
+                    : ShipModularBlockHull.packForKey(server, blockAnchor, quarterTurns,
                             modularConfiguration);
             if (cargo == null) return ItemStack.EMPTY;
             pack.put("BlockCargo", cargo);
@@ -666,8 +670,12 @@ public final class FirstShipEntity extends Boat {
                     "Нельзя перестроить корабль, пока на палубах или внутри находятся игроки"), true);
             return false;
         }
+        if (hasOpenShipMenus(server,customer)) {
+            customer.displayClientMessage(Component.literal("Закройте грузовые окна перед заменой конструкции"),true);
+            return false;
+        }
         ShipyardModular.Materials bill = ShipyardModular.costs(modularConfiguration, next);
-        if (!ShipyardModular.canPay(customer, bill)) {
+        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next) || !ShipSailAppearance.canPay(customer,modularConfiguration,next)) {
             customer.displayClientMessage(Component.literal(
                     "Недостаточно материалов для модификации корабля"), true);
             return false;
@@ -678,39 +686,91 @@ public final class FirstShipEntity extends Boat {
                     "Перестройка отклонена: корпус не совпадает с сохранённой схемой или место занято"), true);
             return false;
         }
+        ShipWoodTypes.pay(customer,modularConfiguration,next);
+        ShipSailAppearance.pay(customer,modularConfiguration,next);
         setModularConfiguration(next);
         ShipyardModular.pay(customer, bill);
         return true;
     }
 
     /** No packing while anybody stands in the hold or on the deck. */
-    private boolean hasWalkers() {
+    private boolean hasWalkers() { return hasWalkers(null); }
+
+    private boolean hasWalkers(Player except) {
         ShipBuildConfiguration config = modularConfiguration();
-        double beam = config == null ? 8D : config.width() / 2D + 3D;
-        double length = config == null ? 8D : config.length() / 2D + 3D;
-        double vertical = config != null
-                && config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
-                && config.hullRevision() == 4 ? 50D : 18D;
-        AABB area = getBoundingBox().inflate(Math.max(beam, length), vertical,
-                Math.max(beam, length));
+        double reach = config == null ? 8D : config.physicalRadius() + 3D;
+        double vertical = config == null ? 18D : 50D;
+        AABB area = getBoundingBox().inflate(reach, vertical, reach);
         for (Player player : level().getEntitiesOfClass(Player.class, area)) {
-            if (player.isPassenger()) continue;
+            if (player == except || player.isPassenger()) continue;
             FirstShipHull.Point local = FirstShipHull.toLocal(
                     player.getX(), player.getZ(), getX(), getZ(), getYRot());
             if (withinShip(local.x(), local.z())
                     && player.getY() >= holdY() - .55D
                     && player.getY() <= getY() + (config == null ? 7.2D
-                            : config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
-                                    && config.hullRevision() == 4 ? 28.2D : 16.2D))
+                            : config.hullRevision() == 4 ? 48.2D
+                            : config.hullRevision() == 3 ? 40.2D : 22.2D))
                 return true;
         }
         return false;
     }
 
     public InteractionResult packWithKey(Player player) {
+        return packWithKey(player, false);
+    }
+
+    private static boolean holdsShipyardKey(Player player) {
+        return player.getMainHandItem().is(RaftContent.SHIPYARD_KEY.get())
+                || player.getOffhandItem().is(RaftContent.SHIPYARD_KEY.get());
+    }
+
+    /** Physical and detached helm interactions share one hull-local position. */
+    public BlockPos helmBlockLocal() {
+        ShipBuildConfiguration config = modularConfiguration();
+        if (config == null) return null;
+        boolean iv = config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
+                && config.hullRevision() == 4;
+        return new BlockPos(0, (int)helmSeatHeight(),
+                iv ? -config.length() / 2 + 8 : (int)helmWheelZ());
+    }
+
+    public BlockPos physicalHelmBlock() {
+        BlockPos local = helmBlockLocal();
+        return local == null || !isNativeHull() || isMoving() ? null
+                : FirstShipBlockHull.world(blockAnchor(), quarterTurns(),
+                        local.getX(), local.getY(), local.getZ());
+    }
+
+    public InteractionResult packFromHelmBlock(ServerPlayer player, BlockPos clicked) {
+        BlockPos expected = physicalHelmBlock();
+        if (expected == null || !expected.equals(clicked)
+                || player.level() != level() || !holdsShipyardKey(player)
+                || !level().getBlockState(expected).is(Blocks.DARK_OAK_FENCE)
+                || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(expected)) > 36D)
+            return InteractionResult.FAIL;
+        return packWithKey(player, true);
+    }
+
+    public InteractionResult packFromMovingHelm(ServerPlayer player) {
+        BlockPos expected = helmBlockLocal();
+        if (expected == null || !isMoving() || movingBody == null
+                || player.level() != level() || !holdsShipyardKey(player))
+            return InteractionResult.FAIL;
+        Vec3 eye = player.getEyePosition();
+        var hit = ShipMovingCargoTarget.hit(this, eye,
+                eye.add(player.getLookAngle().scale(5D)), movingBody.palette());
+        if (hit == null || !expected.equals(hit.cell())
+                || !visibleMovingCell(player, expected)) return InteractionResult.FAIL;
+        return packWithKey(player, true);
+    }
+
+    private InteractionResult packWithKey(Player player, boolean atHelm) {
         if (level().isClientSide) return InteractionResult.SUCCESS;
-        if (!(player instanceof ServerPlayer) || quarantinedModules != null || packing || isRemoved() || isVehicle()
-                || hasWalkers() || getDeltaMovement().horizontalDistanceSqr() > .0005D
+        if (!(player instanceof ServerPlayer) || !player.isAlive() || player.isSpectator()
+                || player.isPassenger() || !player.getAbilities().mayBuild || !holdsShipyardKey(player)
+                || (movingBody != null && movingBody.mode() == ShipMovingContraption.TravelMode.AIR)
+                || quarantinedModules != null || packing || isRemoved() || isVehicle()
+                || hasWalkers(atHelm ? player : null) || getDeltaMovement().horizontalDistanceSqr() > .0005D
                 || (movingBody != null && (Math.abs(movingBody.motion().speed()) > .008D
                     || Math.abs(movingBody.motion().angularVelocity()) > .15D))) {
             player.displayClientMessage(Component.literal("Судно должно стоять без экипажа и пассажиров"), true);
@@ -732,13 +792,16 @@ public final class FirstShipEntity extends Boat {
             }
         }
         ItemStack stack = packed();
-        if (stack.isEmpty()) return InteractionResult.FAIL;
+        if (stack.isEmpty()) {
+            player.displayClientMessage(Component.literal("Не удалось упаковать корабль: корпус или груз не прошли проверку"), true);
+            return InteractionResult.FAIL;
+        }
         if (nativeHull && !isMoving()) {
             if (!(level() instanceof net.minecraft.server.level.ServerLevel server)
                     || !(modularConfiguration == null
                         ? FirstShipBlockHull.remove(server, blockAnchor, quarterTurns,
                                 rigLevel, fabricQuality, geometryVersion)
-                        : ShipModularBlockHull.remove(server, blockAnchor,
+                        : ShipModularBlockHull.removeForKey(server, blockAnchor,
                                 quarterTurns, modularConfiguration))) {
                 player.displayClientMessage(Component.literal("Корпус изменён или груз повреждён: упаковка заблокирована"), true);
                 return InteractionResult.FAIL;
@@ -746,7 +809,20 @@ public final class FirstShipEntity extends Boat {
         }
         packing = true;
         discard(); // Remove real blocks and ship before granting an inventory item.
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (atHelm) {
+            // Lower the captain into confirmed open water rather than dropping
+            // them from a tall deck. If no such landing exists, use normal gravity.
+            BlockPos water = BlockPos.containing(player.getX(), getY(), player.getZ());
+            if (level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)) {
+                Vec3 target = new Vec3(player.getX(), water.getY() + 1.02D, player.getZ());
+                if (level().noCollision(player, player.getBoundingBox().move(target.subtract(player.position())))) {
+                    ((ServerPlayer)player).teleportTo(target.x(), target.y(), target.z());
+                    player.setDeltaMovement(Vec3.ZERO);
+                    player.fallDistance = 0F;
+                }
+            }
+            player.drop(stack, false);
+        } else if (!player.getInventory().add(stack)) player.drop(stack, false);
         player.displayClientMessage(Component.literal("Корабль упакован вместе с грузом"), true);
         return InteractionResult.CONSUME;
     }
@@ -783,7 +859,7 @@ public final class FirstShipEntity extends Boat {
         if (!player.startRiding(this)) return false;
         positionRider(player);
         player.displayClientMessage(Component.literal(
-                "Штурвал захвачен: W/S — ход, A/D — поворот, Shift — сойти"), true);
+                "Штурвал захвачен: W/S — ход, A/D — поворот; Space — взлёт, спринт — снижение; Shift — сойти"), true);
         return true;
     }
 
@@ -809,7 +885,7 @@ public final class FirstShipEntity extends Boat {
         if (mounted) {
             positionRider(player);
             player.displayClientMessage(Component.literal(
-                    "Штурвал захвачен: W/S — ход, A/D — поворот, Shift — сойти"), true);
+                    "Штурвал захвачен: W/S — ход, A/D — поворот; Space — взлёт, спринт — снижение; Shift — сойти"), true);
         }
         return mounted;
     }
@@ -943,6 +1019,14 @@ public final class FirstShipEntity extends Boat {
      * Once on deck the player is NOT mounted or moved between fake seats.
      */
     public boolean tryBoard(ServerPlayer player) {
+        if (modularConfiguration() != null && !isMoving()) {
+            Vec3 target = ShipBoarding.target(this, player);
+            if (target == null) return false;
+            player.teleportTo(target.x(), target.y(), target.z());
+            player.setDeltaMovement(Vec3.ZERO);
+            player.fallDistance = 0F;
+            return true;
+        }
         if (player.isPassenger() || player.isSpectator()
                 || getDeltaMovement().horizontalDistanceSqr() > .0025D
                 || player.getY() >= deckY() - 1.1D) return false;
@@ -1179,6 +1263,8 @@ public final class FirstShipEntity extends Boat {
         CompoundTag entry = movingBody.cargoEntry(index);
         if (entry == null) return false;
         int type = entry.getInt("Kind");
+        boolean infernal = "slavicmyths:infernal_furnace".equals(entry.getString("BlockId"));
+        if (infernal) type = 4;
         if (type < 1 || type > 4) return false;
         if (!aboardMovingShip(player)) return false;
         int x = entry.getInt("X"), y = entry.getInt("Y"), z = entry.getInt("Z");
@@ -1202,7 +1288,8 @@ public final class FirstShipEntity extends Boat {
                     }, label));
         } else if (type == 4) {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
-                    new FurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity)), label));
+                    infernal ? new org.slavicmyths.infernalfurnace.InfernalFurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity))
+                            : new FurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity)), label));
         } else {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
                     ChestMenu.threeRows(id, inv, slots), label));
@@ -1303,7 +1390,7 @@ public final class FirstShipEntity extends Boat {
     private SimpleContainer movingCargoSlots(int index, int type, CompoundTag initial) {
         SimpleContainer existing = movingCargoSlots.get(index);
         if (existing != null) return existing;
-        SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : 27) {
+        SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : type == 8 ? 5 : 27) {
             @Override public boolean stillValid(Player viewer) {
                 return movingBody != null && !FirstShipEntity.this.isRemoved()
                         && aboardMovingShip(viewer);
@@ -1602,7 +1689,8 @@ public final class FirstShipEntity extends Boat {
                 setPos(getX() + dx, clientMotionY, getZ() + dz);
                 setYRot(getYRot() + (float)yawStep);
                 setYHeadRot(getYRot());
-                if (Math.abs(getX() - clientPreviousX) > 1E-6D
+                if (Math.abs(getY() - yo) > 1E-6D
+                        || Math.abs(getX() - clientPreviousX) > 1E-6D
                         || Math.abs(getZ() - clientPreviousZ) > 1E-6D
                         || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - clientPreviousYaw)) > 1E-5D)
                     clientPoseFrame++;
@@ -1617,14 +1705,19 @@ public final class FirstShipEntity extends Boat {
                 }
                 ShipRigidMotion.Control control = level().getGameTime() - helmControlTick <= 10L
                         ? helmControl : ShipRigidMotion.Control.IDLE;
-                double oldX = getX(), oldZ = getZ();
+                double oldX = getX(), oldY = getY(), oldZ = getZ();
                 float oldYaw = getYRot();
                 ShipRigidMotion.Control propulsion = modularConfiguration == null
                         ? ShipSailMotion.apply(control, rigLevel, fabricQuality)
                         : new ShipRigidMotion.Control(control.throttle() *
                                 Math.max(.16D, modularConfiguration.structure().propulsionFactor()),
                                 control.rudder());
-                ShipRigidMotion.Frame frame = movingBody.tick(server, propulsion);
+                feedFlightFurnaces();
+                tickFlightFuel();
+                movingBody.advanceFlight(server, level().getGameTime() - flightLiftTick <= 10L ? flightLift : 0,
+                        Math.abs(movingBody.motion().speed()) > .01D);
+                ShipRigidMotion.Frame frame = movingBody.tick(server,
+                        movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
                 ShipRigidMotion.Pose next = movingBody.pose();
                 if (frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
                     BlockPos restored = BlockPos.containing(next.x(), movingBody.waterlineY(), next.z());
@@ -1639,13 +1732,14 @@ public final class FirstShipEntity extends Boat {
                         driver.displayClientMessage(Component.literal(
                                 "Корабль остановлен и восстановлен: впереди препятствие или мелководье"), true);
                 } else {
-                    setPos(next.x(), movingBody.waterlineY(), next.z());
+                    setPos(next.x(), movingBody.height(), next.z());
                     setYRot((float)next.yaw());
                     setYHeadRot((float)next.yaw());
-                    if (Math.abs(getX() - oldX) > 1E-6D
+                    if (Math.abs(getY() - oldY) > 1E-6D
+                            || Math.abs(getX() - oldX) > 1E-6D
                             || Math.abs(getZ() - oldZ) > 1E-6D
                             || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
-                        FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldZ, oldYaw);
+                        FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
                     }
                     FirstShipNetwork.sendMotionPose(this);
                     if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver
@@ -1715,6 +1809,9 @@ public final class FirstShipEntity extends Boat {
     }
 
     private boolean hasOpenShipMenus(net.minecraft.server.level.ServerLevel server) {
+        return hasOpenShipMenus(server,null);
+    }
+    private boolean hasOpenShipMenus(net.minecraft.server.level.ServerLevel server,ServerPlayer operator) {
         double radius = modularConfiguration == null ? 10D
                 : Math.hypot(modularConfiguration.width() / 2D,
                         modularConfiguration.length() / 2D) + 5D;
@@ -1723,7 +1820,8 @@ public final class FirstShipEntity extends Boat {
                 && modularConfiguration.hullRevision() == 4 ? 50D : 18D;
         for (ServerPlayer player : server.getEntitiesOfClass(ServerPlayer.class,
                 getBoundingBox().inflate(radius, vertical, radius)))
-            if (player.containerMenu != player.inventoryMenu) return true;
+            if (player.containerMenu != player.inventoryMenu
+                    && !(player==operator && player.containerMenu instanceof ShipyardMenu)) return true;
         return false;
     }
 
@@ -1777,6 +1875,72 @@ public final class FirstShipEntity extends Boat {
             helmControl = ShipRigidMotion.Control.IDLE;
         }
         return true;
+    }
+
+    public boolean flightHelm(ServerPlayer driver, int action) {
+        if (driver.getVehicle() != this || getFirstPassenger() != driver
+                || !(level() instanceof net.minecraft.server.level.ServerLevel server)) return false;
+        if (action == FirstShipNetwork.LIFT_UP) {
+            if (movingBody == null && !beginContinuousMotion(server)) return false;
+            if (!movingBody.startFlight()) return false;
+        }
+        if (movingBody == null || movingBody.mode() != ShipMovingContraption.TravelMode.AIR) return false;
+        flightLift = action == FirstShipNetwork.LIFT_UP ? 1 : action == FirstShipNetwork.LIFT_DOWN ? -1 : 0;
+        flightLiftTick = level().getGameTime();
+        return true;
+    }
+
+    private void feedFlightFurnaces() {
+        if (movingBody == null || level().getGameTime() % 8L != 0L) return;
+        for (int index = 0; index < movingBody.cargoCount(); index++) {
+            CompoundTag furnace = movingBody.cargoEntry(index);
+            if (!"slavicmyths:infernal_furnace".equals(furnace.getString("BlockId"))) continue;
+            int hopper = -1, storage = -1;
+            for (int other = 0; other < movingBody.cargoCount(); other++) {
+                CompoundTag row = movingBody.cargoEntry(other);
+                if (row.getInt("X") != furnace.getInt("X") || row.getInt("Z") != furnace.getInt("Z")) continue;
+                if (row.getInt("Y") == furnace.getInt("Y") + 1
+                        && "minecraft:hopper".equals(row.getString("BlockId"))
+                        && "down".equals(row.getCompound("State").getString("facing"))
+                        && !"false".equals(row.getCompound("State").getString("enabled"))) hopper = other;
+                if (row.getInt("Y") == furnace.getInt("Y") + 2
+                        && (row.getInt("Kind") == 1 || row.getInt("Kind") == 2)) storage = other;
+            }
+            if (hopper < 0) continue;
+            SimpleContainer buffer = movingCargoSlots(hopper, 8, movingBody.cargoEntry(hopper).getCompound("BlockEntity"));
+            SimpleContainer fuel = movingCargoSlots(index, 4, furnace.getCompound("BlockEntity"));
+            transferFlightCoal(buffer, fuel, true);
+            if (storage >= 0) transferFlightCoal(movingCargoSlots(storage,
+                    movingBody.cargoEntry(storage).getInt("Kind"), movingBody.cargoEntry(storage).getCompound("BlockEntity")), buffer, false);
+        }
+    }
+
+    private static void transferFlightCoal(SimpleContainer from, SimpleContainer to, boolean furnace) {
+        for (int i = 0; i < from.getContainerSize(); i++) {
+            ItemStack source = from.getItem(i);
+            if (!org.slavicmyths.infernalfurnace.InfernalFurnace.fuel(source)) continue;
+            for (int j = furnace ? 1 : 0; j < (furnace ? 2 : to.getContainerSize()); j++) {
+                ItemStack target = to.getItem(j);
+                if (!target.isEmpty() && (!ItemStack.isSameItemSameComponents(source, target)
+                        || target.getCount() >= target.getMaxStackSize())) continue;
+                if (target.isEmpty()) to.setItem(j, source.copyWithCount(1)); else target.grow(1);
+                source.shrink(1); from.setChanged(); to.setChanged(); return;
+            }
+        }
+    }
+
+    private void tickFlightFuel() {
+        if (movingBody == null || movingBody.mode() != ShipMovingContraption.TravelMode.AIR || !movingBody.needsCoal()) return;
+        for (int index = 0; index < movingBody.cargoCount(); index++) {
+            CompoundTag row = movingBody.cargoEntry(index);
+            BlockPos local = new BlockPos(row.getInt("X"), row.getInt("Y"), row.getInt("Z"));
+            var state = movingBody.palette().get(local);
+            if (state == null || !state.is(org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get())) continue;
+            SimpleContainer slots = movingCargoSlots(index, 4, row.getCompound("BlockEntity"));
+            ItemStack coal = slots.getItem(1);
+            if (!org.slavicmyths.infernalfurnace.InfernalFurnace.fuel(coal)) continue;
+            coal.shrink(1); slots.setChanged(); movingBody.addFlightCoal(); return;
+        }
     }
 
     private boolean continuousHelm(ServerPlayer driver, int action) {
@@ -1936,7 +2100,7 @@ public final class FirstShipEntity extends Boat {
                 entityData.set(MOVING, true);
                 syncMovingCargo();
                 ShipRigidMotion.Pose p = movingBody.pose();
-                setPos(p.x(), movingBody.waterlineY(), p.z());
+                setPos(p.x(), movingBody.height(), p.z());
                 setYRot((float)p.yaw());
                 setYHeadRot((float)p.yaw());
                 smoothEnabled = true;

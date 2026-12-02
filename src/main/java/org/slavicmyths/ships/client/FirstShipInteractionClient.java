@@ -20,6 +20,7 @@ import org.slavicmyths.ships.FirstShipEntity;
 import org.slavicmyths.ships.FirstShipHull;
 import org.slavicmyths.ships.FirstShipNetwork;
 import org.slavicmyths.ships.ShipBuildConfiguration;
+import org.slavicmyths.ships.ShipBoarding;
 import org.slavicmyths.ships.ShipModularBlockHull;
 import org.slavicmyths.ships.ShipMovingCargoTarget;
 import org.slavicmyths.ships.RaftContent;
@@ -57,9 +58,43 @@ public final class FirstShipInteractionClient {
         if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.screen != null || mc.player.isPassenger()) return;
-        if (useMovingDoor(mc, event)) return;
         boolean key = mc.player.getMainHandItem().is(RaftContent.SHIPYARD_KEY.get())
                 || mc.player.getOffhandItem().is(RaftContent.SHIPYARD_KEY.get());
+        if (key) {
+            // Parked helms use the actual vanilla block click.
+            if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult blockHit
+                    && blockHit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
+                        FirstShipEntity.class, new net.minecraft.world.phys.AABB(
+                                blockHit.getBlockPos()).inflate(96D, 48D, 96D))) {
+                    if (blockHit.getBlockPos().equals(ship.physicalHelmBlock())) return;
+                }
+            }
+            Vec3 eye = mc.player.getEyePosition();
+            Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
+            FirstShipEntity nearestHelm = null;
+            double nearestHelmDistance = Double.POSITIVE_INFINITY;
+            for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
+                    FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
+                if (!ship.isMoving() || ship.isRemoved() || ship.helmBlockLocal() == null) continue;
+                var hit = ShipMovingCargoTarget.hit(ship, eye, end, palette(ship));
+                if (hit == null || !ship.helmBlockLocal().equals(hit.cell())) continue;
+                double distance = mc.player.distanceToSqr(ship);
+                if (distance < nearestHelmDistance) {
+                    nearestHelm = ship;
+                    nearestHelmDistance = distance;
+                }
+            }
+            if (nearestHelm != null) {
+                PacketDistributor.sendToServer(new FirstShipNetwork.Command(
+                        nearestHelm.getId(), FirstShipNetwork.PACK_HELM));
+                event.setSwingHand(false);
+                event.setCanceled(true);
+                return;
+            }
+            if (!mc.player.isShiftKeyDown()) return;
+        } else if (useMovingDoor(mc, event)) return;
         if (mc.player.isShiftKeyDown() && !key) {
             placeOnMovingShip(mc, event);
             return;
@@ -73,7 +108,8 @@ public final class FirstShipInteractionClient {
         // Candidate ships are still independently validated by helm reach and
         // the authoritative server before a command can mount the player.
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(42D, 26D, 42D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             if (ship.isRemoved() || (!ship.isNativeHull() && !(mc.player.isShiftKeyDown() && key))) continue;
             FirstShipHull.Point at = FirstShipHull.toLocal(mc.player.getX(), mc.player.getZ(),
                     ship.getX(), ship.getZ(), ship.shipYaw());
@@ -111,7 +147,7 @@ public final class FirstShipInteractionClient {
                         int cargoKind = Integer.parseInt(fields[3]);
                         // Only the four built-in portable menus are implemented.
                         // Generic saved storage still travels with the hull.
-                        if (cargoKind < 1 || cargoKind > 4) continue;
+                        if ((cargoKind < 1 || cargoKind > 4) && !(fields.length >= 5 && fields[4].equals("slavicmyths:infernal_furnace"))) continue;
                         var hit = new net.minecraft.world.phys.AABB(x - .5D, y, z - .5D,
                                 x + .5D, y + 1D, z + .5D).clip(localEye, localEnd);
                         if (hit.isPresent()) {
@@ -148,6 +184,18 @@ public final class FirstShipInteractionClient {
                 }
             }
             if (action == FirstShipNetwork.HELM) continue;
+            if (ship.modularConfiguration() != null && !ship.isMoving()) {
+                Vec3 landing = ShipBoarding.target(ship, mc.player);
+                if (landing != null) {
+                    double distance = eye.distanceToSqr(landing);
+                    if (distance < nearest) {
+                        selected = ship;
+                        action = FirstShipNetwork.BOARD;
+                        nearest = distance;
+                    }
+                }
+                continue;
+            }
             if (mc.player.getY() >= ship.deckY() - 1.1D) continue;
             double z = FirstShipHull.clamp(at.z(), -4.7D, 4.7D);
             double half = FirstShipHull.halfBeam(z);
@@ -190,7 +238,8 @@ public final class FirstShipInteractionClient {
         Vec3 eye = mc.player.getEyePosition();
         Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
@@ -211,7 +260,8 @@ public final class FirstShipInteractionClient {
         Vec3 eye = mc.player.getEyePosition();
         Vec3 end = eye.add(mc.player.getLookAngle().scale(5D));
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
@@ -247,7 +297,8 @@ public final class FirstShipInteractionClient {
         BlockPos selectedCell = null;
         double nearestDistance = Double.POSITIVE_INFINITY;
         for (FirstShipEntity ship : mc.level.getEntitiesOfClass(
-                FirstShipEntity.class, mc.player.getBoundingBox().inflate(46D, 50D, 46D))) {
+                FirstShipEntity.class, mc.player.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
             ShipBuildConfiguration config = ship.modularConfiguration();
             if (ship.isRemoved() || !ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
