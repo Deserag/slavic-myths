@@ -123,7 +123,7 @@ public final class FirstShipEntity extends Boat {
         clientMotionZ = z;
         clientMotionYaw = yaw;
         clientMotionSpeed = Math.max(-ShipRigidMotion.MAX_REVERSE,
-                Math.min(ShipRigidMotion.MAX_IV_FORWARD, speed));
+                Math.min(ShipRigidMotion.MAX_AIR_FORWARD, speed));
         clientMotionTurn = Math.max(-ShipRigidMotion.MAX_ANGULAR,
                 Math.min(ShipRigidMotion.MAX_ANGULAR, turn));
         // Tracking may pause when the rider dismounts or the camera moves far
@@ -768,13 +768,20 @@ public final class FirstShipEntity extends Boat {
         if (level().isClientSide) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer) || !player.isAlive() || player.isSpectator()
                 || player.isPassenger() || !player.getAbilities().mayBuild || !holdsShipyardKey(player)
-                || (movingBody != null && movingBody.mode() == ShipMovingContraption.TravelMode.AIR)
                 || quarantinedModules != null || packing || isRemoved() || isVehicle()
                 || hasWalkers(atHelm ? player : null) || getDeltaMovement().horizontalDistanceSqr() > .0005D
                 || (movingBody != null && (Math.abs(movingBody.motion().speed()) > .008D
                     || Math.abs(movingBody.motion().angularVelocity()) > .15D))) {
             player.displayClientMessage(Component.literal("Судно должно стоять без экипажа и пассажиров"), true);
             return InteractionResult.FAIL;
+        }
+        if (movingBody != null && movingBody.mode() == ShipMovingContraption.TravelMode.AIR) {
+            if (!(level() instanceof net.minecraft.server.level.ServerLevel landingWorld)
+                    || !movingBody.tryWaterLandingAtRest(landingWorld)) {
+                player.displayClientMessage(Component.literal(
+                        "Сначала посадите корабль на воду (Ctrl), затем остановите его и используйте ключ"), true);
+                return InteractionResult.FAIL;
+            }
         }
         if (level() instanceof net.minecraft.server.level.ServerLevel server) {
             for (ServerPlayer nearby : server.getEntitiesOfClass(ServerPlayer.class,
@@ -1210,7 +1217,15 @@ public final class FirstShipEntity extends Boat {
                     other -> other.isAlive() && !other.isSpectator()).isEmpty())
                 return false;
         }
-        if (!movingBody.placeMovingCargo(world, local, state)) return false;
+        if (movingBody.mode() == ShipMovingContraption.TravelMode.AIR) {
+            player.displayClientMessage(Component.literal("Сначала посадите корабль на воду"), true);
+            return false;
+        }
+        // Repairing a missing hull entry can shift the cargo indices. Do not
+        // invalidate active menus or retain cached slots with the old indices.
+        if (hasOpenShipMenus(world)) return false;
+        if (!movingBody.placeMovingCargo(world, local, state, !player.isShiftKeyDown())) return false;
+        clearMovingCargoCache();
         if (!player.getAbilities().instabuild) stack.shrink(1);
         syncMovingCargo();
         return true;
@@ -1265,18 +1280,29 @@ public final class FirstShipEntity extends Boat {
         int type = entry.getInt("Kind");
         boolean infernal = "slavicmyths:infernal_furnace".equals(entry.getString("BlockId"));
         if (infernal) type = 4;
-        if (type < 1 || type > 4) return false;
+        boolean hopper = "minecraft:hopper".equals(entry.getString("BlockId"));
+        if (hopper) type = 8;
+        if ((type < 1 || type > 4) && !hopper) return false;
         if (!aboardMovingShip(player)) return false;
         int x = entry.getInt("X"), y = entry.getInt("Y"), z = entry.getInt("Z");
         FirstShipHull.Point point = FirstShipHull.toWorld(x, z,
                 getX(), getZ(), getYRot());
         if (player.distanceToSqr(point.x(), getY() + y + .5D, point.z()) > 36D)
             return false;
-        if (!visibleMovingCell(player, new BlockPos(x, y, z))) return false;
+        BlockPos cell = new BlockPos(x, y, z);
+        if (!visibleMovingCell(player, cell)) return false;
+        if (modularConfiguration != null) {
+            Vec3 eye = player.getEyePosition();
+            var hit = ShipMovingCargoTarget.hit(this, eye,
+                    eye.add(player.getLookAngle().scale(5.5D)), movingBody.palette());
+            if (hit == null || (!cell.equals(hit.cell())
+                    && !movingCellWithinPoseLag(player, cell, hit.cell()))) return false;
+        }
         CompoundTag blockEntity = entry.getCompound("BlockEntity").copy();
         SimpleContainer slots = movingCargoSlots(index, type, blockEntity);
         Component label = Component.literal(type == 1 ? "Корабельный сундук"
-                : type == 2 ? "Корабельная бочка" : type == 3 ? "Верстак" : "Корабельная печь");
+                : type == 2 ? "Корабельная бочка" : type == 3 ? "Верстак"
+                : hopper ? "Корабельная воронка" : infernal ? "Адская печь" : "Корабельная печь");
         if (type == 3) {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
                     new net.minecraft.world.inventory.CraftingMenu(id, inv,
@@ -1290,11 +1316,48 @@ public final class FirstShipEntity extends Boat {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
                     infernal ? new org.slavicmyths.infernalfurnace.InfernalFurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity))
                             : new FurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity)), label));
-        } else {
+        } else if (hopper) {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
-                    ChestMenu.threeRows(id, inv, slots), label));
+                    new net.minecraft.world.inventory.HopperMenu(id, inv, slots), label));
+        } else {
+            net.minecraft.world.Container combined = type == 1
+                    ? movingDoubleChest(cell, index, slots) : null;
+            if (combined != null) {
+                player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
+                        ChestMenu.sixRows(id, inv, combined), label));
+            } else {
+                player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
+                        ChestMenu.threeRows(id, inv, slots), label));
+            }
         }
         return true;
+    }
+
+    /** Respect a saved double-chest pair without mixing or copying its inventories. */
+    private net.minecraft.world.Container movingDoubleChest(BlockPos cell, int index, SimpleContainer slots) {
+        var state = movingBody.palette().get(cell);
+        if (state == null || !state.is(Blocks.CHEST)) return null;
+        var type = state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE);
+        if (type == net.minecraft.world.level.block.state.properties.ChestType.SINGLE) return null;
+        var facing = state.getValue(net.minecraft.world.level.block.ChestBlock.FACING);
+        boolean left = type == net.minecraft.world.level.block.state.properties.ChestType.LEFT;
+        BlockPos partner = cell.relative(left ? facing.getClockWise() : facing.getCounterClockWise());
+        var other = movingBody.palette().get(partner);
+        if (other == null || !other.is(Blocks.CHEST)
+                || other.getValue(net.minecraft.world.level.block.ChestBlock.FACING) != facing
+                || other.getValue(net.minecraft.world.level.block.ChestBlock.TYPE)
+                    != (left ? net.minecraft.world.level.block.state.properties.ChestType.RIGHT
+                             : net.minecraft.world.level.block.state.properties.ChestType.LEFT)) return null;
+        for (int i = 0; i < movingBody.cargoCount(); i++) {
+            if (i == index) continue;
+            CompoundTag row = movingBody.cargoEntry(i);
+            if (row.getInt("Kind") != 1 || row.getInt("X") != partner.getX()
+                    || row.getInt("Y") != partner.getY() || row.getInt("Z") != partner.getZ()) continue;
+            SimpleContainer otherSlots = movingCargoSlots(i, 1, row.getCompound("BlockEntity"));
+            return left ? new net.minecraft.world.CompoundContainer(otherSlots, slots)
+                        : new net.minecraft.world.CompoundContainer(slots, otherSlots);
+        }
+        return null;
     }
 
     public boolean useMovingDoor(ServerPlayer player, BlockPos local) {
@@ -1363,7 +1426,9 @@ public final class FirstShipEntity extends Boat {
                     getX(), getZ(), getYRot());
             BlockPos drop = BlockPos.containing(point.x(), getY() + local.getY(), point.z());
             boolean looseInventory = state.is(Blocks.CHEST)
-                    || state.is(Blocks.BARREL) || state.is(Blocks.FURNACE);
+                    || state.is(Blocks.BARREL) || state.is(Blocks.FURNACE)
+                    || state.is(Blocks.HOPPER)
+                    || state.is(org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get());
             if (looseInventory && cargoData != null
                     && cargoData.contains("Items", Tag.TAG_LIST)) {
                 var contents = net.minecraft.core.NonNullList.withSize(256, ItemStack.EMPTY);
@@ -1377,7 +1442,11 @@ public final class FirstShipEntity extends Boat {
             if (cargoData != null && state.hasBlockEntity())
                 savedBlockEntity = net.minecraft.world.level.block.entity.BlockEntity
                         .loadStatic(drop, state, cargoData, registryAccess());
-            if (!player.getAbilities().instabuild || state.hasBlockEntity() && !looseInventory)
+            if (state.getBlock() instanceof net.minecraft.world.level.block.BedBlock) {
+                // Both palette halves were removed atomically; one bed item only.
+                if (!player.getAbilities().instabuild)
+                    net.minecraft.world.level.block.Block.popResource(world, drop, new ItemStack(state.getBlock()));
+            } else if (!player.getAbilities().instabuild || state.hasBlockEntity() && !looseInventory)
                 for (ItemStack item : net.minecraft.world.level.block.Block.getDrops(
                         state, world, drop, savedBlockEntity, player,
                         player.getMainHandItem()))
@@ -1436,7 +1505,9 @@ public final class FirstShipEntity extends Boat {
 
 
     /** Same conservative, three-slot smelting semantics as the existing rafts. */
-    private static int fuelTicks(ItemStack fuel) {
+    private static int fuelTicks(ItemStack fuel, boolean infernal) {
+        if (infernal) return org.slavicmyths.infernalfurnace.InfernalFurnace.fuel(fuel)
+                ? org.slavicmyths.infernalfurnace.InfernalFurnace.FUEL_INTERNAL_TICKS : 0;
         if (fuel.is(Items.COAL) || fuel.is(Items.CHARCOAL)) return 1600;
         if (fuel.is(Items.BLAZE_ROD)) return 2400;
         if (fuel.is(net.minecraft.tags.ItemTags.LOGS)
@@ -1449,18 +1520,20 @@ public final class FirstShipEntity extends Boat {
         for (var entry : furnaces.entrySet()) {
             SimpleContainer slots = inventory.get(entry.getKey());
             if (slots == null || slots.getContainerSize() != 3) continue;
-            tickFurnace(slots, entry.getValue());
+            tickFurnace(slots, entry.getValue(), false);
         }
         if (movingBody == null) return;
         for (int index = 0; index < movingBody.cargoCount(); index++) {
             CompoundTag entry = movingBody.cargoEntry(index);
-            if (entry.getInt("Kind") != 4) continue;
+            boolean infernal = "slavicmyths:infernal_furnace".equals(entry.getString("BlockId"));
+            if (entry.getInt("Kind") != 4 && !infernal) continue;
             CompoundTag be = entry.getCompound("BlockEntity").copy();
             SimpleContainer slots = movingCargoSlots(index, 4, be);
             SimpleContainerData heat = movingCargoHeat(index, be);
             if (slots.getItem(0).isEmpty() && heat.get(0) == 0 && heat.get(2) == 0)
                 continue;
-            tickFurnace(slots, heat);
+            tickFurnace(slots, heat, infernal);
+            if (infernal) tickFurnace(slots, heat, true);
             writeMovingItems(be, slots);
             be.putIntArray("FirstShipHeat", new int[]{heat.get(0), heat.get(1),
                     heat.get(2), heat.get(3)});
@@ -1471,7 +1544,7 @@ public final class FirstShipEntity extends Boat {
         }
     }
 
-    private void tickFurnace(SimpleContainer slots, SimpleContainerData heat) {
+    private void tickFurnace(SimpleContainer slots, SimpleContainerData heat, boolean infernal) {
             int lit = Math.max(0, heat.get(0) - 1);
             heat.set(0, lit);
             ItemStack source = slots.getItem(0), fuel = slots.getItem(1), output = slots.getItem(2);
@@ -1490,7 +1563,7 @@ public final class FirstShipEntity extends Boat {
                 return;
             }
             if (lit == 0 && !fuel.isEmpty()) {
-                int burn = fuelTicks(fuel);
+                int burn = fuelTicks(fuel, infernal);
                 if (burn > 0) {
                     fuel.shrink(1);
                     heat.set(0, burn);
@@ -1686,8 +1759,13 @@ public final class FirstShipEntity extends Boat {
                 double yawError = ShipRigidMotion.wrapDegrees(clientMotionYaw - getYRot());
                 if (Math.abs(yawError) > 4D)
                     yawStep += Math.max(-.05D, Math.min(.05D, yawError * .02D));
-                setPos(getX() + dx, clientMotionY, getZ() + dz);
-                setYRot(getYRot() + (float)yawStep);
+                // Once the server has actually stopped, do not keep a stale
+                // horizontal offset: all virtual cargo/helm hit tests use this pose.
+                boolean settled = clientThrottleDirection == 0
+                        && Math.abs(clientMotionSpeed) <= .006D && Math.abs(clientMotionTurn) <= .12D;
+                setPos(settled ? clientMotionX : getX() + dx, clientMotionY,
+                        settled ? clientMotionZ : getZ() + dz);
+                setYRot(settled ? clientMotionYaw : getYRot() + (float)yawStep);
                 setYHeadRot(getYRot());
                 if (Math.abs(getY() - yo) > 1E-6D
                         || Math.abs(getX() - clientPreviousX) > 1E-6D

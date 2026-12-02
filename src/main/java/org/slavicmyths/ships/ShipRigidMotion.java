@@ -19,6 +19,7 @@ public final class ShipRigidMotion {
     // 0.30 blocks/tick is six blocks/second before water drag.
     public static final double MAX_FORWARD = 0.30D, MAX_REVERSE = 0.10D;
     public static final double MAX_IV_FORWARD = 0.72D;
+    public static final double MAX_AIR_FORWARD = 0.90D;
     public static final double ACCELERATION = 0.018D, COAST_DECELERATION = 0.003D, LINEAR_DRAG = 0.985D;
     public static final double MAX_ANGULAR = 2.2D, ANGULAR_ACCELERATION = 0.20D;
     public static final double ANGULAR_DRAG = 0.80D;
@@ -72,7 +73,7 @@ public final class ShipRigidMotion {
     private double forwardLimit;
     private final double waterForwardLimit;
     public void disableFlightSpeed() { forwardLimit = waterForwardLimit; speed = Math.min(speed, forwardLimit); }
-    public void enableFlightSpeed() { forwardLimit = .90D; }
+    public void enableFlightSpeed() { forwardLimit = MAX_AIR_FORWARD; }
     private final double angularLimit;
     private double speed;
     private double angularVelocity;
