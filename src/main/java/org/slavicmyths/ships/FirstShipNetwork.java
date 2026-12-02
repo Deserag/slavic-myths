@@ -21,6 +21,7 @@ public final class FirstShipNetwork {
     public static final int FORWARD_LEFT = 12, FORWARD_RIGHT = 13;
     public static final int BACKWARD_LEFT = 14, BACKWARD_RIGHT = 15, HELM_IDLE = 16;
     public static final int DISMOUNT_ACK = 17, PACK_HELM = 18;
+    public static final int LIFT_UP = 19, LIFT_DOWN = 20, LIFT_IDLE = 21;
     public static final int CARGO_BASE = 1000;
 
     public record Command(int shipId, int action) implements CustomPacketPayload {
@@ -177,6 +178,9 @@ public final class FirstShipNetwork {
                     && action >= CARGO_BASE)
                 System.out.println("SHIP_COMMAND_SERVER action=" + action
                         + " ship=" + ship.getId() + " player=" + player.position());
+            if (action >= LIFT_UP && action <= LIFT_IDLE) {
+                ship.flightHelm(player, action); return;
+            }
             if (action == DISMOUNT_ACK) {
                 ship.confirmDismount(player);
                 return;

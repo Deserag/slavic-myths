@@ -69,7 +69,10 @@ public final class ShipRigidMotion {
     private Pose pose;
     private Pose previous;
     private final double hullRadius;
-    private final double forwardLimit;
+    private double forwardLimit;
+    private final double waterForwardLimit;
+    public void disableFlightSpeed() { forwardLimit = waterForwardLimit; speed = Math.min(speed, forwardLimit); }
+    public void enableFlightSpeed() { forwardLimit = .90D; }
     private final double angularLimit;
     private double speed;
     private double angularVelocity;
@@ -91,6 +94,7 @@ public final class ShipRigidMotion {
         previous = start;
         this.hullRadius = hullRadius;
         this.forwardLimit = forwardLimit;
+        this.waterForwardLimit = forwardLimit;
         this.angularLimit = forwardLimit > MAX_FORWARD ? .85D : MAX_ANGULAR;
     }
 

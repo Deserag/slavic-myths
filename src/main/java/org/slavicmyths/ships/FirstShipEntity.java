@@ -91,6 +91,8 @@ public final class FirstShipEntity extends Boat {
     private boolean smoothEnabled;
     private ShipMovingContraption movingBody;
     private ShipRigidMotion.Control helmControl = ShipRigidMotion.Control.IDLE;
+    private int flightLift;
+    private long flightLiftTick = -100L;
     private long helmControlTick = -100L;
     private record PendingDismount(double localX, double localZ,
                                    double deckOffsetY, long expires) {}
@@ -759,6 +761,7 @@ public final class FirstShipEntity extends Boat {
         if (level().isClientSide) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer) || !player.isAlive() || player.isSpectator()
                 || player.isPassenger() || !player.getAbilities().mayBuild || !holdsShipyardKey(player)
+                || (movingBody != null && movingBody.mode() == ShipMovingContraption.TravelMode.AIR)
                 || quarantinedModules != null || packing || isRemoved() || isVehicle()
                 || hasWalkers(atHelm ? player : null) || getDeltaMovement().horizontalDistanceSqr() > .0005D
                 || (movingBody != null && (Math.abs(movingBody.motion().speed()) > .008D
@@ -849,7 +852,7 @@ public final class FirstShipEntity extends Boat {
         if (!player.startRiding(this)) return false;
         positionRider(player);
         player.displayClientMessage(Component.literal(
-                "Штурвал захвачен: W/S — ход, A/D — поворот, Shift — сойти"), true);
+                "Штурвал захвачен: W/S — ход, A/D — поворот; Space — взлёт, спринт — снижение; Shift — сойти"), true);
         return true;
     }
 
@@ -875,7 +878,7 @@ public final class FirstShipEntity extends Boat {
         if (mounted) {
             positionRider(player);
             player.displayClientMessage(Component.literal(
-                    "Штурвал захвачен: W/S — ход, A/D — поворот, Shift — сойти"), true);
+                    "Штурвал захвачен: W/S — ход, A/D — поворот; Space — взлёт, спринт — снижение; Shift — сойти"), true);
         }
         return mounted;
     }
@@ -1253,6 +1256,8 @@ public final class FirstShipEntity extends Boat {
         CompoundTag entry = movingBody.cargoEntry(index);
         if (entry == null) return false;
         int type = entry.getInt("Kind");
+        boolean infernal = "slavicmyths:infernal_furnace".equals(entry.getString("BlockId"));
+        if (infernal) type = 4;
         if (type < 1 || type > 4) return false;
         if (!aboardMovingShip(player)) return false;
         int x = entry.getInt("X"), y = entry.getInt("Y"), z = entry.getInt("Z");
@@ -1276,7 +1281,8 @@ public final class FirstShipEntity extends Boat {
                     }, label));
         } else if (type == 4) {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
-                    new FurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity)), label));
+                    infernal ? new org.slavicmyths.infernalfurnace.InfernalFurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity))
+                            : new FurnaceMenu(id, inv, slots, movingCargoHeat(index, blockEntity)), label));
         } else {
             player.openMenu(new SimpleMenuProvider((id, inv, viewer) ->
                     ChestMenu.threeRows(id, inv, slots), label));
@@ -1377,7 +1383,7 @@ public final class FirstShipEntity extends Boat {
     private SimpleContainer movingCargoSlots(int index, int type, CompoundTag initial) {
         SimpleContainer existing = movingCargoSlots.get(index);
         if (existing != null) return existing;
-        SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : 27) {
+        SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : type == 8 ? 5 : 27) {
             @Override public boolean stillValid(Player viewer) {
                 return movingBody != null && !FirstShipEntity.this.isRemoved()
                         && aboardMovingShip(viewer);
@@ -1676,7 +1682,8 @@ public final class FirstShipEntity extends Boat {
                 setPos(getX() + dx, clientMotionY, getZ() + dz);
                 setYRot(getYRot() + (float)yawStep);
                 setYHeadRot(getYRot());
-                if (Math.abs(getX() - clientPreviousX) > 1E-6D
+                if (Math.abs(getY() - yo) > 1E-6D
+                        || Math.abs(getX() - clientPreviousX) > 1E-6D
                         || Math.abs(getZ() - clientPreviousZ) > 1E-6D
                         || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - clientPreviousYaw)) > 1E-5D)
                     clientPoseFrame++;
@@ -1691,14 +1698,19 @@ public final class FirstShipEntity extends Boat {
                 }
                 ShipRigidMotion.Control control = level().getGameTime() - helmControlTick <= 10L
                         ? helmControl : ShipRigidMotion.Control.IDLE;
-                double oldX = getX(), oldZ = getZ();
+                double oldX = getX(), oldY = getY(), oldZ = getZ();
                 float oldYaw = getYRot();
                 ShipRigidMotion.Control propulsion = modularConfiguration == null
                         ? ShipSailMotion.apply(control, rigLevel, fabricQuality)
                         : new ShipRigidMotion.Control(control.throttle() *
                                 Math.max(.16D, modularConfiguration.structure().propulsionFactor()),
                                 control.rudder());
-                ShipRigidMotion.Frame frame = movingBody.tick(server, propulsion);
+                feedFlightFurnaces();
+                tickFlightFuel();
+                movingBody.advanceFlight(server, level().getGameTime() - flightLiftTick <= 10L ? flightLift : 0,
+                        Math.abs(movingBody.motion().speed()) > .01D);
+                ShipRigidMotion.Frame frame = movingBody.tick(server,
+                        movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
                 ShipRigidMotion.Pose next = movingBody.pose();
                 if (frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
                     BlockPos restored = BlockPos.containing(next.x(), movingBody.waterlineY(), next.z());
@@ -1713,13 +1725,14 @@ public final class FirstShipEntity extends Boat {
                         driver.displayClientMessage(Component.literal(
                                 "Корабль остановлен и восстановлен: впереди препятствие или мелководье"), true);
                 } else {
-                    setPos(next.x(), movingBody.waterlineY(), next.z());
+                    setPos(next.x(), movingBody.height(), next.z());
                     setYRot((float)next.yaw());
                     setYHeadRot((float)next.yaw());
-                    if (Math.abs(getX() - oldX) > 1E-6D
+                    if (Math.abs(getY() - oldY) > 1E-6D
+                            || Math.abs(getX() - oldX) > 1E-6D
                             || Math.abs(getZ() - oldZ) > 1E-6D
                             || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
-                        FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldZ, oldYaw);
+                        FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
                     }
                     FirstShipNetwork.sendMotionPose(this);
                     if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver
@@ -1851,6 +1864,72 @@ public final class FirstShipEntity extends Boat {
             helmControl = ShipRigidMotion.Control.IDLE;
         }
         return true;
+    }
+
+    public boolean flightHelm(ServerPlayer driver, int action) {
+        if (driver.getVehicle() != this || getFirstPassenger() != driver
+                || !(level() instanceof net.minecraft.server.level.ServerLevel server)) return false;
+        if (action == FirstShipNetwork.LIFT_UP) {
+            if (movingBody == null && !beginContinuousMotion(server)) return false;
+            if (!movingBody.startFlight()) return false;
+        }
+        if (movingBody == null || movingBody.mode() != ShipMovingContraption.TravelMode.AIR) return false;
+        flightLift = action == FirstShipNetwork.LIFT_UP ? 1 : action == FirstShipNetwork.LIFT_DOWN ? -1 : 0;
+        flightLiftTick = level().getGameTime();
+        return true;
+    }
+
+    private void feedFlightFurnaces() {
+        if (movingBody == null || level().getGameTime() % 8L != 0L) return;
+        for (int index = 0; index < movingBody.cargoCount(); index++) {
+            CompoundTag furnace = movingBody.cargoEntry(index);
+            if (!"slavicmyths:infernal_furnace".equals(furnace.getString("BlockId"))) continue;
+            int hopper = -1, storage = -1;
+            for (int other = 0; other < movingBody.cargoCount(); other++) {
+                CompoundTag row = movingBody.cargoEntry(other);
+                if (row.getInt("X") != furnace.getInt("X") || row.getInt("Z") != furnace.getInt("Z")) continue;
+                if (row.getInt("Y") == furnace.getInt("Y") + 1
+                        && "minecraft:hopper".equals(row.getString("BlockId"))
+                        && "down".equals(row.getCompound("State").getString("facing"))
+                        && !"false".equals(row.getCompound("State").getString("enabled"))) hopper = other;
+                if (row.getInt("Y") == furnace.getInt("Y") + 2
+                        && (row.getInt("Kind") == 1 || row.getInt("Kind") == 2)) storage = other;
+            }
+            if (hopper < 0) continue;
+            SimpleContainer buffer = movingCargoSlots(hopper, 8, movingBody.cargoEntry(hopper).getCompound("BlockEntity"));
+            SimpleContainer fuel = movingCargoSlots(index, 4, furnace.getCompound("BlockEntity"));
+            transferFlightCoal(buffer, fuel, true);
+            if (storage >= 0) transferFlightCoal(movingCargoSlots(storage,
+                    movingBody.cargoEntry(storage).getInt("Kind"), movingBody.cargoEntry(storage).getCompound("BlockEntity")), buffer, false);
+        }
+    }
+
+    private static void transferFlightCoal(SimpleContainer from, SimpleContainer to, boolean furnace) {
+        for (int i = 0; i < from.getContainerSize(); i++) {
+            ItemStack source = from.getItem(i);
+            if (!org.slavicmyths.infernalfurnace.InfernalFurnace.fuel(source)) continue;
+            for (int j = furnace ? 1 : 0; j < (furnace ? 2 : to.getContainerSize()); j++) {
+                ItemStack target = to.getItem(j);
+                if (!target.isEmpty() && (!ItemStack.isSameItemSameComponents(source, target)
+                        || target.getCount() >= target.getMaxStackSize())) continue;
+                if (target.isEmpty()) to.setItem(j, source.copyWithCount(1)); else target.grow(1);
+                source.shrink(1); from.setChanged(); to.setChanged(); return;
+            }
+        }
+    }
+
+    private void tickFlightFuel() {
+        if (movingBody == null || movingBody.mode() != ShipMovingContraption.TravelMode.AIR || !movingBody.needsCoal()) return;
+        for (int index = 0; index < movingBody.cargoCount(); index++) {
+            CompoundTag row = movingBody.cargoEntry(index);
+            BlockPos local = new BlockPos(row.getInt("X"), row.getInt("Y"), row.getInt("Z"));
+            var state = movingBody.palette().get(local);
+            if (state == null || !state.is(org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get())) continue;
+            SimpleContainer slots = movingCargoSlots(index, 4, row.getCompound("BlockEntity"));
+            ItemStack coal = slots.getItem(1);
+            if (!org.slavicmyths.infernalfurnace.InfernalFurnace.fuel(coal)) continue;
+            coal.shrink(1); slots.setChanged(); movingBody.addFlightCoal(); return;
+        }
     }
 
     private boolean continuousHelm(ServerPlayer driver, int action) {
@@ -2010,7 +2089,7 @@ public final class FirstShipEntity extends Boat {
                 entityData.set(MOVING, true);
                 syncMovingCargo();
                 ShipRigidMotion.Pose p = movingBody.pose();
-                setPos(p.x(), movingBody.waterlineY(), p.z());
+                setPos(p.x(), movingBody.height(), p.z());
                 setYRot((float)p.yaw());
                 setYHeadRot((float)p.yaw());
                 smoothEnabled = true;

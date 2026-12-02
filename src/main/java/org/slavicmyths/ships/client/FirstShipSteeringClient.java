@@ -72,7 +72,7 @@ public final class FirstShipSteeringClient {
             else if (turn < 0) action = FirstShipNetwork.LEFT;
             else if (turn > 0) action = FirstShipNetwork.RIGHT;
             else action = FirstShipNetwork.HELM_IDLE;
-            if (action == FirstShipNetwork.HELM_IDLE && !ship.isMoving()) return;
+            if (action == FirstShipNetwork.HELM_IDLE && !ship.isMoving() && !mc.options.keyJump.isDown()) return;
         } else {
             if (left != right) action = left ? FirstShipNetwork.LEFT : FirstShipNetwork.RIGHT;
             else if (forward != reverse)
@@ -80,6 +80,10 @@ public final class FirstShipSteeringClient {
             if (action == 0) return;
         }
         PacketDistributor.sendToServer(new FirstShipNetwork.Command(ship.getId(), action));
+        // Space rises, sprint key (Ctrl by default) descends; Shift keeps dismount.
+        int lift = mc.options.keyJump.isDown() ? FirstShipNetwork.LIFT_UP
+                : mc.options.keySprint.isDown() ? FirstShipNetwork.LIFT_DOWN : FirstShipNetwork.LIFT_IDLE;
+        PacketDistributor.sendToServer(new FirstShipNetwork.Command(ship.getId(), lift));
         lastSent = now;
     }
 

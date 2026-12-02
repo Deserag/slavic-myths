@@ -147,7 +147,7 @@ public final class FirstShipInteractionClient {
                         int cargoKind = Integer.parseInt(fields[3]);
                         // Only the four built-in portable menus are implemented.
                         // Generic saved storage still travels with the hull.
-                        if (cargoKind < 1 || cargoKind > 4) continue;
+                        if ((cargoKind < 1 || cargoKind > 4) && !(fields.length >= 5 && fields[4].equals("slavicmyths:infernal_furnace"))) continue;
                         var hit = new net.minecraft.world.phys.AABB(x - .5D, y, z - .5D,
                                 x + .5D, y + 1D, z + .5D).clip(localEye, localEnd);
                         if (hit.isPresent()) {

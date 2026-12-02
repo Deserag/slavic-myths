@@ -761,9 +761,10 @@ if (project.hasProperty('ocean26Check')) {
     neoForge.runs {
         ocean26Checks {
             type = 'gameTestServer'
-            gameDirectory = file('run-ocean26-20261108')
+            gameDirectory = file(project.hasProperty('shipFlightCheck') ? 'run-ship-flight-20261202' : 'run-ocean26-20261108')
             systemProperty 'neoforge.enabledGameTestNamespaces',
-                    project.hasProperty('shipPersistenceStage')
+                    project.hasProperty('shipFlightCheck') ? 'slavicmyths_ship_flight'
+                            : project.hasProperty('shipPersistenceStage')
                             ? 'slavicmyths_ship_persist'
                             : project.hasProperty('shipIVDamageCheck')
                             ? 'slavicmyths_ship_iv_damage' : 'slavicmyths_ocean26'

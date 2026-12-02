@@ -23,6 +23,60 @@ import net.minecraft.world.level.block.state.BlockState;
  * optimization should cache section collision shapes, never skip sweep steps.
  */
 public final class ShipMovingClearance {
+    /** Conservative swept prism includes cabin interiors and crew headroom.
+     * Checking the continuous prism covers fractional heights and rotation
+     * corners without relying on sparse voxel corner samples. */
+    public static boolean clearAirSweep(ServerLevel level,
+            ShipRigidMotion.SpatialPose from, ShipRigidMotion.SpatialPose to,
+            Map<BlockPos, BlockState> palette) {
+        if (palette == null || palette.isEmpty()) return false;
+        var box = airBounds(from,palette).minmax(airBounds(to,palette));
+        double radius=0D;
+        for (BlockPos cell:palette.keySet()) radius=Math.max(radius,
+                Math.hypot(Math.abs(cell.getX())+.5D,Math.abs(cell.getZ())+.5D));
+        // Bound all intermediate rotation poses, including extrema between endpoints.
+        double arc=Math.toRadians(Math.abs(ShipRigidMotion.wrapDegrees(to.yaw()-from.yaw())))*radius;
+        box=box.inflate(arc,0D,arc);
+        if (box.minY < level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()
+                || !level.getWorldBorder().isWithinBounds(box)) return false;
+        for (int x = net.minecraft.util.Mth.floor(box.minX) >> 4;
+                x <= net.minecraft.util.Mth.floor(box.maxX) >> 4; x++)
+            for (int z = net.minecraft.util.Mth.floor(box.minZ) >> 4;
+                    z <= net.minecraft.util.Mth.floor(box.maxZ) >> 4; z++)
+                if (!level.hasChunk(x, z)) return false;
+        return !level.getBlockCollisions(null, box).iterator().hasNext();
+    }
+
+    /** Highest solid/fluid surface under the conservative full hull footprint.
+     * Missing chunks freeze descent. Heightmaps avoid scanning world columns. */
+    public static double airContactHeight(ServerLevel level, ShipRigidMotion.SpatialPose pose,
+            Map<BlockPos, BlockState> palette) {
+        var bounds=airBounds(pose,palette);
+        double highest = level.getMinBuildHeight();
+        for (int x = (int)Math.floor(bounds.minX); x <= (int)Math.floor(bounds.maxX); x++)
+            for (int z = (int)Math.floor(bounds.minZ); z <= (int)Math.floor(bounds.maxZ); z++) {
+                if (!level.hasChunk(x >> 4, z >> 4)) return pose.y();
+                highest = Math.max(highest, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z));
+            }
+        return highest - (bounds.minY-pose.y());
+    }
+
+    private static net.minecraft.world.phys.AABB airBounds(ShipRigidMotion.SpatialPose pose,
+            Map<BlockPos,BlockState> palette) {
+        double minX=Double.POSITIVE_INFINITY,minZ=minX,maxX=Double.NEGATIVE_INFINITY,maxZ=maxX;
+        int bottom=Integer.MAX_VALUE,top=Integer.MIN_VALUE;
+        double angle=Math.toRadians(pose.yaw()),cos=Math.cos(angle),sin=Math.sin(angle);
+        double extent=(Math.abs(cos)+Math.abs(sin))*.5D;
+        for(BlockPos cell:palette.keySet()) {
+            double x=cell.getX()*cos-cell.getZ()*sin,z=cell.getX()*sin+cell.getZ()*cos;
+            minX=Math.min(minX,x-extent);maxX=Math.max(maxX,x+extent);
+            minZ=Math.min(minZ,z-extent);maxZ=Math.max(maxZ,z+extent);
+            bottom=Math.min(bottom,cell.getY());top=Math.max(top,cell.getY()+3);
+        }
+        return new net.minecraft.world.phys.AABB(pose.x()+minX,pose.y()+bottom,pose.z()+minZ,
+                pose.x()+maxX,pose.y()+top,pose.z()+maxZ);
+    }
+
     private static final double[] SAMPLES = {-0.42D, 0.42D};
 
     private static boolean walkingFloor(BlockPos pos, BlockState state) {

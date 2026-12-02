@@ -224,7 +224,7 @@ public final class Ocean26GameTests {
         @Override public void send(Packet<?> packet, PacketSendListener listener) {}
     }
 
-    private static ServerPlayer player(ServerLevel level, String name, Vec3 position) {
+    static ServerPlayer player(ServerLevel level, String name, Vec3 position) {
         ServerPlayer p = new ServerPlayer(level.getServer(), level,
                 new GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault());
         p.connection = new SilentListener(p);

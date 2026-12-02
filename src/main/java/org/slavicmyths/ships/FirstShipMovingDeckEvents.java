@@ -99,14 +99,14 @@ public final class FirstShipMovingDeckEvents {
      * Re-evaluate each player's own current position in the OLD ship frame,
      * so normal walking input remains part of the resulting local position.
      */
-    public static void carryServerCrew(FirstShipEntity ship, double oldX, double oldZ,
+    public static void carryServerCrew(FirstShipEntity ship, double oldX, double oldY, double oldZ,
                                        float oldYaw) {
         if (!(ship.level() instanceof net.minecraft.server.level.ServerLevel server)) return;
         var config = ship.modularConfiguration();
         double reach = config == null ? 30D : config.physicalRadius() + 3D;
         for (Player player : server.getEntitiesOfClass(Player.class,
-                new net.minecraft.world.phys.AABB(oldX - reach, ship.getY() - 1D, oldZ - reach,
-                        oldX + reach, ship.getY() + 30D, oldZ + reach))) {
+                new net.minecraft.world.phys.AABB(oldX - reach, oldY - 1D, oldZ - reach,
+                        oldX + reach, oldY + 30D, oldZ + reach))) {
             if (!player.isAlive() || player.isPassenger() || player.isSpectator()
                     || player.getAbilities().flying || player.isFallFlying()) continue;
             Vec3 feet = player.position();
@@ -120,7 +120,7 @@ public final class FirstShipMovingDeckEvents {
                 floor = contact.floor();
             if (floor < 0) {
                 for (int candidate = 4; candidate >= 0; candidate--) {
-                    double candidateY = ship.getY() + ShipDeckContact.height(ship.modularConfiguration(), candidate);
+                    double candidateY = oldY + ShipDeckContact.height(ship.modularConfiguration(), candidate);
                     if (feet.y >= candidateY - .56D && feet.y <= candidateY + 2.6D
                             && ShipDeckContact.supports(ship, local.x(), local.z(), candidate)) {
                         floor = candidate;
@@ -130,16 +130,16 @@ public final class FirstShipMovingDeckEvents {
             }
             double stairY = ShipDeckContact.stairSurfaceHeight(
                     ship.modularConfiguration(), local.x(), local.z(),
-                    feet.y - ship.getY());
+                    feet.y - oldY);
             if (floor < 0 && Double.isFinite(stairY)) floor = 5;
             if (floor < 0) continue;
             FirstShipHull.Point moved = FirstShipHull.toWorld(local.x(), local.z(),
                     ship.getX(), ship.getZ(), ship.getYRot());
             double surface = ship.getY() + (floor == 5
                     ? stairY : ShipDeckContact.height(ship.modularConfiguration(), floor));
-            boolean grounded = feet.y <= surface + .19D
+            boolean grounded = feet.y <= surface - (ship.getY() - oldY) + .19D
                     && player.getDeltaMovement().y <= .09D;
-            double targetY = grounded ? surface + .02D : feet.y;
+            double targetY = grounded ? surface + .02D : feet.y + ship.getY() - oldY;
             double dx = moved.x() - feet.x, dz = moved.z() - feet.z;
             if (Math.abs(dx) > 1E-4D || Math.abs(dz) > 1E-4D)
                 ShipDynamicCollision.carryWithWorldCollision(player, ship,

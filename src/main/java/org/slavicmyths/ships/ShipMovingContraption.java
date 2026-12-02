@@ -37,7 +37,39 @@ public final class ShipMovingContraption {
     private double extraMass;
     private final Set<BlockPos> openDoors = new HashSet<>();
     private final int waterlineY;
-    private final TravelMode mode;
+    private TravelMode mode;
+    private double airY, verticalSpeed, fuelReserve;
+    private double flightSize = 1D, sailHelp;
+    public double height() { return mode == TravelMode.AIR ? airY : waterlineY; }
+    public boolean startFlight() {
+        if (modular == null || !detached || parked) return false;
+        if (mode == TravelMode.AIR) return true;
+        if (palette.values().stream().noneMatch(s -> s.is(org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get()))) return false;
+        if (mode != TravelMode.AIR) { configureFlight(); airY = waterlineY; mode = TravelMode.AIR; motion.enableFlightSpeed(); }
+        return true;
+    }
+    public boolean needsCoal() { return fuelReserve <= 0D; }
+    public void addFlightCoal() { fuelReserve += 1D; }
+    public boolean flightPowered() { return fuelReserve > 0D; }
+    public void advanceFlight(ServerLevel world, int lift, boolean cruising) {
+        if (mode != TravelMode.AIR) return;
+        boolean powered = flightPowered();
+        double floor = powered ? world.getMinBuildHeight()
+                : ShipMovingClearance.airContactHeight(world, spatialPose(), palette);
+        var step = ShipAirMotion.advance(airY, verticalSpeed, lift, powered, floor,
+            (from, to) -> from == to || ShipMovingClearance.clearAirSweep(world,
+                new ShipRigidMotion.SpatialPose(pose().x(), from, pose().z(), pose().yaw(), 0, 0),
+                new ShipRigidMotion.SpatialPose(pose().x(), to, pose().z(), pose().yaw(), 0, 0), palette));
+        double previousY = airY;
+        airY = step.y(); verticalSpeed = step.velocity();
+        if (powered && lift < 0 && airY <= waterlineY + .08D && previousY >= waterlineY
+                && ShipMovingClearance.clearPose(world, pose(), waterlineY, palette)) {
+            mode = TravelMode.WATER; airY = waterlineY; verticalSpeed = 0D;
+            motion.disableFlightSpeed();
+        }
+        if (powered) fuelReserve = Math.max(0D, fuelReserve -
+            ShipAirMotion.fuelPerTick(flightSize, sailHelp, cruising, lift > 0));
+    }
     private final ShipRigidMotion motion;
     private boolean detached;
     private boolean parked;
@@ -72,8 +104,24 @@ public final class ShipMovingContraption {
                 ShipModularBlockHull.localMotionPalette(modular, cargo));
         updateDamageState();
         this.extraMass = calculateExtraMass(modular, cargo, palette);
+        configureFlight();
         if (this.palette.isEmpty()) throw new IllegalArgumentException("Invalid modular palette");
         this.detached = detached;
+    }
+
+    private void configureFlight() {
+        double fittings = 0D;
+        for (int i=0; i<cargo.size(); i++) {
+            var row=cargo.getCompound(i);
+            if (row.getInt("Kind")==5) continue;
+            var state=palette.get(new BlockPos(row.getInt("X"),row.getInt("Y"),row.getInt("Z")));
+            if (state!=null) fittings+=addedBlockMass(state);
+        }
+        flightSize = Math.max(1D, Math.sqrt(modular.width()*modular.length()/77D))
+                * (1D + .15D*(modular.decks()-1) + (modular.cabin()?.1D:0D)
+                    + (modular.bridge()?.1D:0D)) + fittings/100D;
+        sailHelp = Math.min(.35D, modular.sailTiers().stream().mapToInt(Integer::intValue).sum()*.035D)
+                * rigEfficiency;
     }
 
     private void updateDamageState() {
@@ -223,8 +271,13 @@ public final class ShipMovingContraption {
 
     public ShipRigidMotion.Frame tick(ServerLevel world, ShipRigidMotion.Control helm) {
         if (!detached || parked) throw new IllegalStateException("Cannot move an attached hull");
-        if (mode != TravelMode.WATER)
-            throw new IllegalStateException("Air travel requires a three-dimensional controller");
+        if (mode == TravelMode.AIR) {
+            ShipRigidMotion.Control airControl = flightPowered() ? helm : ShipRigidMotion.Control.IDLE;
+            if (!flightPowered()) motion.restore(motion.pose(), 0D, 0D);
+            return motion.advance(airControl, candidate -> ShipMovingClearance.clearAirSweep(world,
+                spatialPose(), new ShipRigidMotion.SpatialPose(candidate.x(), airY, candidate.z(), candidate.yaw(), 0, 0), palette),
+                hullEfficiency, rudderEfficiency);
+        }
         ShipRigidMotion.Frame frame = motion.advance(helm,
                 pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette),
                 hullEfficiency * rigEfficiency / (1D + extraMass / 1000D),
@@ -240,7 +293,7 @@ public final class ShipMovingContraption {
      * it is never silently rounded ninety degrees while underway.
      */
     public boolean park(ServerLevel world) {
-        if (!detached || parked || Math.abs(motion.speed()) > .006D
+        if (mode == TravelMode.AIR || !detached || parked || Math.abs(motion.speed()) > .006D
                 || Math.abs(motion.angularVelocity()) > .12D) return false;
         ShipRigidMotion.Pose pose = motion.pose();
         int turn = Math.floorMod((int)Math.round(pose.yaw() / 90D), 4);
@@ -265,7 +318,7 @@ public final class ShipMovingContraption {
     public TravelMode mode() { return mode; }
     public ShipRigidMotion.SpatialPose spatialPose() {
         ShipRigidMotion.Pose current = motion.pose();
-        return new ShipRigidMotion.SpatialPose(current.x(), waterlineY,
+        return new ShipRigidMotion.SpatialPose(current.x(), height(),
                 current.z(), current.yaw(), 0D, 0D);
     }
     public ShipRigidMotion motion() { return motion; }
@@ -280,15 +333,16 @@ public final class ShipMovingContraption {
      * swept-volume validation, and persist in the normal ship save payload.
      */
     public boolean placeMovingCargo(ServerLevel world, BlockPos local, BlockState state) {
-        if (modular == null || world == null || !detached || parked
+        if (mode == TravelMode.AIR || modular == null || world == null || !detached || parked
                 || local == null || state == null) return false;
         ListTag next = ShipModularBlockHull.withAddedMovingCargo(
                 world, modular, cargo, local, state);
         if (next == null) return false;
         Map<BlockPos, BlockState> nextPalette =
                 ShipModularBlockHull.localMotionPalette(modular, next);
-        if (nextPalette.isEmpty() || !ShipMovingClearance.clearPose(
-                world, motion.pose(), waterlineY, nextPalette)) return false;
+        if (nextPalette.isEmpty()) return false;
+        if (mode == TravelMode.AIR ? !ShipMovingClearance.clearAirSweep(world, spatialPose(), spatialPose(), nextPalette)
+                : !ShipMovingClearance.clearPose(world, motion.pose(), waterlineY, nextPalette)) return false;
         cargo.clear();
         cargo.addAll(next);
         updateDamageState();
@@ -322,7 +376,7 @@ public final class ShipMovingContraption {
     }
 
     public boolean removeMovingBlock(BlockPos local) {
-        if (modular == null || !detached || parked || local == null) return false;
+        if (mode == TravelMode.AIR || modular == null || !detached || parked || local == null) return false;
         ListTag next = ShipModularBlockHull.withoutMovingBlock(modular, cargo, local);
         if (next == null) return false;
         Map<BlockPos, BlockState> nextPalette =
@@ -376,6 +430,9 @@ public final class ShipMovingContraption {
         tag.putInt("Version", 1);
         tag.putString("TravelMode", mode().name());
         tag.putInt("Waterline", waterlineY);
+        tag.putDouble("AirY", airY); tag.putDouble("VerticalSpeed", verticalSpeed);
+        tag.putDouble("FlightFuel", fuelReserve);
+        tag.putDouble("FlightSize", flightSize); tag.putDouble("SailHelp", sailHelp);
         tag.putInt("Geometry", snapshot == null ? 9 : snapshot.geometry());
         tag.putInt("Rig", snapshot == null ? 0 : snapshot.rig());
         tag.putInt("Fabric", snapshot == null ? 0 : snapshot.fabric());
@@ -404,6 +461,7 @@ public final class ShipMovingContraption {
         if (tag == null || tag.getInt("Version") != 1
                 || tag.contains("TravelMode", Tag.TAG_STRING)
                     && !TravelMode.WATER.name().equals(tag.getString("TravelMode"))
+                    && !TravelMode.AIR.name().equals(tag.getString("TravelMode"))
                 || !tag.contains("Cargo", Tag.TAG_LIST)
                 || !tag.contains("X", Tag.TAG_DOUBLE)
                 || !tag.contains("Z", Tag.TAG_DOUBLE)
@@ -424,6 +482,26 @@ public final class ShipMovingContraption {
                 ShipMovingContraption body = new ShipMovingContraption(config,
                         tag.getList("Cargo", Tag.TAG_COMPOUND), tag.getInt("OriginalTurn"),
                         tag.getInt("Waterline"), modularMotion, detached);
+                if (TravelMode.AIR.name().equals(tag.getString("TravelMode"))) {
+                    if (!tag.contains("AirY",Tag.TAG_DOUBLE) || !tag.contains("VerticalSpeed",Tag.TAG_DOUBLE)
+                            || !tag.contains("FlightFuel",Tag.TAG_DOUBLE) || !tag.contains("FlightSize",Tag.TAG_DOUBLE)
+                            || !tag.contains("SailHelp",Tag.TAG_DOUBLE)) return null;
+                    body.mode = TravelMode.AIR;
+                    body.motion.enableFlightSpeed();
+                    body.motion.restore(pose, tag.getDouble("Speed"), tag.getDouble("TurnSpeed"));
+                    body.airY = tag.getDouble("AirY");
+                    body.verticalSpeed = tag.getDouble("VerticalSpeed");
+                    body.fuelReserve = tag.getDouble("FlightFuel");
+                    body.flightSize = tag.getDouble("FlightSize"); body.sailHelp = tag.getDouble("SailHelp");
+                    if (!Double.isFinite(body.airY) || !Double.isFinite(body.verticalSpeed)
+                        || !Double.isFinite(body.fuelReserve) || body.fuelReserve < 0D || body.fuelReserve > 1D
+                        || !Double.isFinite(body.flightSize) || body.flightSize < 1D
+                        || !Double.isFinite(body.sailHelp) || body.sailHelp < 0D || body.sailHelp > .35D) return null;
+                }
+                if (body.mode == TravelMode.WATER && tag.contains("FlightFuel", Tag.TAG_DOUBLE)) {
+                    body.fuelReserve = tag.getDouble("FlightFuel");
+                    if (!Double.isFinite(body.fuelReserve) || body.fuelReserve < 0D || body.fuelReserve > 1D) return null;
+                }
                 int[] doors = tag.getIntArray("OpenDoors");
                 if (doors.length % 3 != 0 || doors.length > 192) return null;
                 for (int i = 0; i < doors.length; i += 3)
