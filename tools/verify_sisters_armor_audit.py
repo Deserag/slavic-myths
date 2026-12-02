@@ -15,6 +15,9 @@ for slot, bones in slots.items():
     assert {p[1] for p in rig["parts"] if p[0] == slot} == bones
     assert {"bone", "cyan"}.issubset({p[2] for p in rig["parts"] if p[0] == slot})
 for name in ("ledeya_helmet", "gneteya_chestplate", "agneya_leggings", "tryaseya_boots"):
+    model = json.loads((root / f"models/item/{name}.json").read_text())
+    assert model.get("parent") == "minecraft:item/generated" and not model.get("elements")
+    assert model["textures"]["layer0"] == f"slavicmyths:item/{name}"
     icon = Image.open(root / f"textures/item/{name}.png").convert("RGBA")
     assert icon.size == (32, 32) and icon.getchannel("A").getextrema() == (0, 255)
     assert icon.getpixel((0, 0))[3] == 0
