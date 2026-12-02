@@ -7124,8 +7124,7 @@
   "entity.slavicmyths.griffon_vulture": "Griffon Vulture",
   "item.slavicmyths.griffon_vulture_spawn_egg": "Griffon Vulture Spawn Egg",
   "entity.slavicmyths.great_griffon_vulture": "Great Griffon Vulture",
-  "item.slavicmyths.great_griffon_vulture_spawn_egg": "Great Griffon Vulture Spawn Egg"
-,
+  "item.slavicmyths.great_griffon_vulture_spawn_egg": "Great Griffon Vulture Spawn Egg",
   "entity.slavicmyths.gold_lizard": "Gold-bearing Lizard",
   "item.slavicmyths.gold_lizard_spawn_egg": "Gold-bearing Lizard Spawn Egg",
   "entity.slavicmyths.clay_ivanushka": "Clay Ivanushka",
@@ -7137,8 +7136,7 @@
   "item.slavicmyths.basilisk_spawn_egg": "Basilisk Spawn Egg",
   "item.slavicmyths.basilisk_antidote": "Petrification Antidote",
   "item.slavicmyths.basilisk_mirror_shield": "Mirror Shield",
-  "hud.slavicmyths.basilisk_stone": "Petrification: %s%%"
-,
+  "hud.slavicmyths.basilisk_stone": "Petrification: %s%%",
   "effect.slavicmyths.basilisk_stone": "Basilisk Petrification",
   "subtitles.slavicmyths.basilisk_growl": "Basilisk growls",
   "subtitles.slavicmyths.basilisk_venom": "Basilisk hisses",
@@ -7199,5 +7197,13 @@
   "subtitles.slavicmyths.maslenitsa_ring": "Maslenitsa: fiery round dance",
   "subtitles.slavicmyths.maslenitsa_chord": "Maslenitsa: flaming chord",
   "subtitles.slavicmyths.maslenitsa_dance": "Maslenitsa: flame dance",
-  "subtitles.slavicmyths.maslenitsa_finale": "Maslenitsa: final rite"
+  "subtitles.slavicmyths.maslenitsa_finale": "Maslenitsa: final rite",
+  "maslenitsa.phase.1": "Phase 1",
+  "maslenitsa.phase.2": "Phase 2",
+  "maslenitsa.phase.3": "Phase 3",
+  "maslenitsa.music.muted": "Maslenitsa music is muted: raise the Music volume in sound settings.",
+  "subtitles.slavicmyths.maslenitsa_sky_note": "Sky arpeggio",
+  "subtitles.slavicmyths.maslenitsa_ash_lance": "Ash lance",
+  "subtitles.slavicmyths.maslenitsa_ash_cage": "Ash cage",
+  "subtitles.slavicmyths.maslenitsa_echo_storm": "Echo storm"
 }

@@ -35,7 +35,10 @@ public final class MaslenitsaBoss extends Monster {
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.maslenitsa","Владычица Пепельного Чучела"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
  private final Set<UUID> ringHits=new HashSet<>();
  private final List<Vec3> marks=new ArrayList<>();
- private Vec3 anchor,origin,aim=new Vec3(0,0,1);
+ private Vec3 anchor,origin,aim=new Vec3(0,0,1),skyOrigin,skyAim;
+ private UUID aerialTarget;
+ private int thirdIndex;
+ private static final double MAX_TARGET_RANGE=52;
  private int cooldown=24,transition=0,moveDelay=0,lastSkill=0;
  public MaslenitsaBoss(EntityType<? extends MaslenitsaBoss> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());}
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MaslenitsaRules.MAX_HP).add(Attributes.MOVEMENT_SPEED,.32).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,8).add(Attributes.FOLLOW_RANGE,42).add(Attributes.KNOCKBACK_RESISTANCE,.85);}
@@ -54,27 +57,36 @@ public final class MaslenitsaBoss extends Monster {
   targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Player.class,10,true,false,p->p instanceof Player player&&!player.isCreative()&&!player.isSpectator()));
  }
  private boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
- private List<Player> players(double r){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(r,9,r),p->eligible(p)&&horizontal(position(),p.position())<=r);}
+ private List<Player> players(double r){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(r,48,r),p->eligible(p)&&horizontal(position(),p.position())<=r&&distanceToSqr(p)<=MAX_TARGET_RANGE*MAX_TARGET_RANGE);}
  private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
  private static Vec3 flat(Vec3 v){return new Vec3(v.x,0,v.z);}
  private static double segment(Vec3 p,Vec3 a,Vec3 d,double length){Vec3 v=flat(p.subtract(a));double along=v.dot(d);return along<0||along>length?Double.POSITIVE_INFINITY:v.subtract(d.scale(along)).length();}
- private void clearAttack(){entityData.set(ATTACK,0);marks.clear();ringHits.clear();}
+ private void clearAttack(){entityData.set(ATTACK,0);marks.clear();ringHits.clear();aerialTarget=null;skyOrigin=null;skyAim=null;}
  private void begin(Skill a,Player target){
   origin=position();aim=flat(target.position().subtract(origin)).normalize();if(aim.lengthSqr()<.01)aim=flat(getLookAngle()).normalize();
   if(aim.lengthSqr()<.01)aim=new Vec3(0,0,1);
   entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());lastSkill=a.id;marks.clear();ringHits.clear();
-  if(a==Skill.DANCE||a==Skill.FINALE){for(Player p:players(30).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList()){marks.add(p.position());if(a==Skill.FINALE)marks.add(p.position().add(aim.scale(3)));}}
+  aerialTarget=target.getUUID();skyOrigin=position().add(0,3.8,0);skyAim=target.getBoundingBox().getCenter().subtract(skyOrigin).normalize();if(skyAim.lengthSqr()<.01)skyAim=aim;
+  if(a==Skill.DANCE||a==Skill.FINALE||a==Skill.ASH_CAGE||a==Skill.ECHO_STORM){for(Player p:players(a==Skill.DANCE?30:48).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList()){Vec3 center=a==Skill.DANCE?p.position():p.getBoundingBox().getCenter();marks.add(center);if(a==Skill.FINALE)marks.add(center.add(aim.scale(3)));}}
   if(!a.musical()){faceAim();playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.3F,.7F);}
   else if(level() instanceof ServerLevel w)playCue(w,a,0);
  }
  private void faceAim(){float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
- private Skill choose(double distance){
+ private Skill choose(Player target){
+  double distance=horizontal(position(),target.position()),vertical=target.getY()-getY(),range=position().add(0,3.8,0).distanceTo(target.getBoundingBox().getCenter());
+  boolean air=MaslenitsaRules.airTarget(vertical,target.isFallFlying()||target.getAbilities().flying);
+  if(form()==3&&range<=48){
+   // Deterministic exclusive cycle: phase III cannot silently repeat phase II.
+   for(int k=0;k<4;k++){Skill s=MaslenitsaRules.thirdSkill(thirdIndex++);if(range<=s.reach)return s;}
+  }
+  if(air){Skill s=form()==1?Skill.SKY_RIBBON:Skill.SKY_NOTE;return range<=s.reach?s:Skill.NONE;}
   List<Skill> choices=new ArrayList<>();
-  for(Skill s:Skill.values())if(s.allowed(form())&&distance<=s.reach&&s.id!=lastSkill){
+  for(Skill s:Skill.values())if(s.allowed(form())&&!s.aerial()&&distance<=s.reach&&s.id!=lastSkill){
    if(s==Skill.CHORD&&distance>10||s==Skill.RING&&distance>16)continue;
    choices.add(s);
   }
-  if(choices.isEmpty())for(Skill s:Skill.values())if(s.allowed(form())&&distance<=s.reach)choices.add(s);
+  if(choices.isEmpty())for(Skill s:Skill.values())if(s.allowed(form())&&!s.aerial()&&distance<=s.reach)choices.add(s);
+  if(choices.isEmpty()&&range<=48&&form()>1)return Skill.SKY_NOTE;
   return choices.isEmpty()?Skill.NONE:choices.get(random.nextInt(choices.size()));
  }
  private void retreat(Player target){
@@ -93,11 +105,11 @@ public final class MaslenitsaBoss extends Monster {
   super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
   if(anchor==null)anchor=position();
   int p=Math.max(form(),MaslenitsaRules.phase(getHealth()));
-  if(p!=form()){entityData.set(PHASE,p);clearAttack();transition=24;cooldown=10;playSound(SoundEvents.FIRECHARGE_USE,2,.65F);}
+  if(p!=form()){entityData.set(PHASE,p);clearAttack();thirdIndex=0;transition=18;cooldown=4;playSound(SoundEvents.FIRECHARGE_USE,2,.65F);}
   bar.setProgress(Math.clamp(getHealth()/Math.max(1,getMaxHealth()),0F,1F));
-  bar.setName(Component.translatableWithFallback("entity.slavicmyths.maslenitsa","Владычица Пепельного Чучела").append(" • "+form()+"/3"));
-  LivingEntity current=getTarget();Player target=current instanceof Player q&&eligible(q)&&horizontal(q.position(),anchor)<=45?q:null;
-  if(target==null){target=players(40).stream().filter(q->horizontal(q.position(),anchor)<=45).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(target);}
+  bar.setName(CreatureBossBar.healthLabel(getTypeName(),getHealth(),getMaxHealth()).copy().append(" • ").append(Component.translatableWithFallback("maslenitsa.phase."+form(),"Фаза "+form())));
+  LivingEntity current=getTarget();Player target=current instanceof Player q&&eligible(q)&&horizontal(q.position(),anchor)<=45&&distanceToSqr(q)<=MAX_TARGET_RANGE*MAX_TARGET_RANGE?q:null;
+  if(target==null){target=players(48).stream().filter(q->horizontal(q.position(),anchor)<=45).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(target);}
   entityData.set(ACTIVE,target!=null);
   if(target==null){clearAttack();if(horizontal(anchor,position())>4){if(tickCount%20==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
   getLookControl().setLookAt(target,40F,30F);
@@ -113,9 +125,9 @@ public final class MaslenitsaBoss extends Monster {
    perform(w,a,t);return;
   }
   if(cooldown>0)cooldown--;
-  if(--moveDelay<=0){moveDelay=7;if(MaslenitsaRules.retreat(form(),distance))retreat(target);else if(distance>(form()==1?5:MaslenitsaRules.preferred(form())))getNavigation().moveTo(target,form()==1?1.2:1.05);else getNavigation().stop();}
+  if(--moveDelay<=0){moveDelay=7;if(MaslenitsaRules.retreat(form(),distance))retreat(target);else if(distance>(form()==1?5:MaslenitsaRules.preferred(form()))){if(MaslenitsaRules.airTarget(target.getY()-getY(),target.isFallFlying()||target.getAbilities().flying))getNavigation().moveTo(target.getX(),getY(),target.getZ(),form()==1?1.2:1.05);else getNavigation().moveTo(target,form()==1?1.2:1.05);}else getNavigation().stop();}
   if(cooldown==0&&getSensing().hasLineOfSight(target)){
-   Skill s=choose(distance);if(s!=Skill.NONE)begin(s,target);
+   Skill s=choose(target);if(s!=Skill.NONE)begin(s,target);
   }
  }
  private void line(ServerLevel w,Vec3 start,Vec3 dir,double range,double width,boolean ash){
@@ -139,10 +151,19 @@ public final class MaslenitsaBoss extends Monster {
   if(knock>0){Vec3 d=flat(p.position().subtract(position())).normalize();p.push(d.x*knock,.22,d.z*knock);p.hurtMarked=true;}
   return true;
  }
- private void playCue(ServerLevel w,Skill a,int t){for(var note:MaslenitsaScore.cue(a))if(note.tick()==t)w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.cue(a),SoundSource.HOSTILE,1.6F*note.strength(),MaslenitsaScore.pitch(note.midi(),64));}
+ private void playCue(ServerLevel w,Skill a,int t){
+  boolean played=false;
+  for(var note:MaslenitsaScore.cue(a))if(note.tick()==t){played=true;w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.cue(a),SoundSource.HOSTILE,2.4F*note.strength(),MaslenitsaScore.pitch(note.midi(),64));}
+  // Different motifs also have different audible low-string/percussive accents.
+  if(played&&(a==Skill.ASH_WAVE||a==Skill.ASH_CAGE||a==Skill.FINALE||a==Skill.CHORD))
+   w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.BASS.get(),SoundSource.HOSTILE,1.1F,a==Skill.ASH_CAGE?.72F:a==Skill.CHORD?1.2F:.9F);
+  if(played&&(a==Skill.RING||a==Skill.ECHO_STORM||a==Skill.DANCE||a==Skill.FINALE)&&t%2==0)
+   w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.DRUM.get(),SoundSource.HOSTILE,.82F,a==Skill.ECHO_STORM?.72F:1F);
+ }
  private void perform(ServerLevel w,Skill a,int t){
   float damage=MaslenitsaRules.damage(a,form());
   if(a.musical()&&t>0)playCue(w,a,t);
+  if(a.aerial()){performAerial(w,a,t,damage);return;}
   if(t<a.impact&&t%4==0){
    switch(a){
     case SWEEP -> arc(w,origin,aim,7);
@@ -178,6 +199,65 @@ public final class MaslenitsaBoss extends Monster {
   }
   w.sendParticles(a==Skill.ASH_WAVE?ParticleTypes.ASH:ParticleTypes.FLAME,origin.x,origin.y+2,origin.z,22,1.2,1,1.2,.08);
  }
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("MaslenitsaPhase",form());if(anchor!=null){n.putDouble("RitualX",anchor.x);n.putDouble("RitualY",anchor.y);n.putDouble("RitualZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(MaslenitsaRules.phase(getHealth()),Math.clamp(n.getInt("MaslenitsaPhase"),1,3)));clearAttack();cooldown=30;if(n.contains("RitualX"))anchor=new Vec3(n.getDouble("RitualX"),n.getDouble("RitualY"),n.getDouble("RitualZ"));}
+ // True three-dimensional telegraphs/hit volumes. No forced landing and no fire/armour bypass.
+ private void beam(ServerLevel w,Vec3 start,Vec3 d,double from,double to,double radius,boolean ash){
+  Vec3 side=d.cross(new Vec3(0,1,0));if(side.lengthSqr()<.01)side=new Vec3(1,0,0);else side=side.normalize();
+  Vec3 up=d.cross(side).normalize();
+  for(double along=from;along<=to+.01;along+=Math.max(.7,(to-from)/35)){
+   Vec3 p=start.add(d.scale(along));
+   w.sendParticles(ash?ParticleTypes.ASH:ParticleTypes.CRIT,p.x,p.y,p.z,2,.10,.10,.10,.01);
+   if(radius>.1)for(Vec3 off:new Vec3[]{side.scale(radius),side.scale(-radius),up.scale(radius),up.scale(-radius)}){
+    Vec3 q=p.add(off);w.sendParticles(ash?ParticleTypes.ASH:ParticleTypes.FLAME,q.x,q.y,q.z,1,.04,.04,.04,0);
+   }
+  }
+ }
+ private void sphere(ServerLevel w,Vec3 p,double radius,boolean burst){
+  for(int ring=0;ring<3;ring++)for(int i=0;i<20;i++){double a=i*Math.PI/10,x=Math.cos(a)*radius,y=Math.sin(a)*radius;Vec3 q=p.add(ring==0?x:ring==1?x:0,ring==0?0:ring==1?y:x,ring==0?y:ring==1?0:y);
+   w.sendParticles(burst?ParticleTypes.SOUL_FIRE_FLAME:ParticleTypes.ASH,q.x,q.y,q.z,1,.04,.04,.04,0);
+  }
+ }
+ private void performAerial(ServerLevel w,Skill a,int t,float damage){
+  if(a==Skill.ASH_CAGE||a==Skill.ECHO_STORM||a==Skill.FINALE){
+   int step=a==Skill.ASH_CAGE?100:a==Skill.ECHO_STORM?14:12;
+   int count=a==Skill.ASH_CAGE?1:a==Skill.ECHO_STORM?3:3;
+   double radius=a==Skill.ASH_CAGE?4.6:a==Skill.ECHO_STORM?3.5:4.2;
+   // Each storm pulse has its own new marked position and full 12-tick visual warning.
+   for(int pulse=0;pulse<count;pulse++){
+    int impact=a.impact+pulse*step;
+    if(pulse>0&&t==impact-12){
+     marks.clear();for(Player p:players(48).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList())marks.add(p.getBoundingBox().getCenter().add(p.getDeltaMovement().scale(3)));
+    }
+    if(t>= (pulse==0?0:impact-12)&&t<impact&&t%4==0)for(Vec3 p:marks)sphere(w,p,radius,false);
+    if(t==impact){ringHits.clear();for(Vec3 center:marks){sphere(w,center,radius,true);w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,center.x,center.y,center.z,22,.65,.65,.65,.06);for(Player p:players(48))if(p.getBoundingBox().getCenter().distanceToSqr(center)<=radius*radius&&ringHits.add(p.getUUID()))hit(p,damage,false,true,.65);}ringHits.clear();}
+   }
+   return;
+  }
+  if(skyOrigin==null||skyAim==null)return;
+  // Aim follows during the first third of wind-up, then locks; beam is dodgeable.
+  if(t<a.impact/3&&aerialTarget!=null&&w.getEntity(aerialTarget) instanceof Player p&&eligible(p)&&getSensing().hasLineOfSight(p)){
+   Vec3 lead=p.getBoundingBox().getCenter().add(p.getDeltaMovement().scale(3));
+   Vec3 d=lead.subtract(skyOrigin);if(d.lengthSqr()>.01)skyAim=d.normalize();
+  }
+  double radius=a==Skill.ASH_LANCE?2.15:a==Skill.SKY_RIBBON?1.75:1.45;
+  if(t<a.impact){if(t%4==0)beam(w,skyOrigin,skyAim,1,a.reach,radius,a==Skill.ASH_LANCE);return;}
+  double travel=a.reach/(a.duration-a.impact),front=Math.min(a.reach,travel*(t-a.impact+1)),back=Math.max(0,front-travel);
+  beam(w,skyOrigin,skyAim,back,front,radius,a==Skill.ASH_LANCE);
+  for(Player p:players(48)){
+   Vec3 delta=p.getBoundingBox().getCenter().subtract(skyOrigin);double along=delta.dot(skyAim);
+   if(along>=back-1&&along<=front+1&&delta.subtract(skyAim.scale(along)).lengthSqr()<=radius*radius&&!ringHits.contains(p.getUUID())&&hit(p,damage,false,a==Skill.ASH_LANCE,.75))ringHits.add(p.getUUID());
+  }
+ }
+ @Override public void die(net.minecraft.world.damagesource.DamageSource source){
+  if(dead)return;clearAttack();entityData.set(ACTIVE,false);getNavigation().stop();setTarget(null);bar.setProgress(0);bar.setName(CreatureBossBar.healthLabel(getTypeName(),0,getMaxHealth()));bar.removeAllPlayers();playSound(net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,2,.55F);super.die(source);
+ }
+ public float deathAge(float partial){return deathTime+partial;}
+ @Override protected void tickDeath(){
+  deathTime++;setDeltaMovement(0,getDeltaMovement().y,0);
+  if(level() instanceof ServerLevel w){
+   if(deathTime>=14&&deathTime%3==0){double spread=deathTime/84.0;w.sendParticles(ParticleTypes.ASH,getX(),getY()+3*(1-spread)+.5,getZ(),20,1.2,1.0,1.2,.06);if(deathTime>48)w.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,getX(),getY()+.8,getZ(),8,1,.45,1,.035);}
+   if(deathTime>=MaslenitsaRules.DEATH_TICKS)remove(RemovalReason.KILLED);
+  }
+ }
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("MaslenitsaPhase",form());n.putInt("ThirdIndex",thirdIndex);if(anchor!=null){n.putDouble("RitualX",anchor.x);n.putDouble("RitualY",anchor.y);n.putDouble("RitualZ",anchor.z);}}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(MaslenitsaRules.phase(getHealth()),Math.clamp(n.getInt("MaslenitsaPhase"),1,3)));clearAttack();cooldown=30;thirdIndex=Math.floorMod(n.getInt("ThirdIndex"),4);if(n.contains("RitualX"))anchor=new Vec3(n.getDouble("RitualX"),n.getDouble("RitualY"),n.getDouble("RitualZ"));}
 }

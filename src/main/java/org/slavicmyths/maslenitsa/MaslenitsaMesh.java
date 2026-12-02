@@ -384,15 +384,24 @@ public final class MaslenitsaMesh {
    surface(out,ring,colors,true);
   }
  }
- public static List<Face> frame(int form,double time,int motion){return frameInternal(form,time,motion,0,0,false);}
+ public static List<Face> frame(int form,double time,int motion){return frameInternal(form,time,motion,0,0,false,-1);}
  public static List<Face> combatFrame(int form,double time,int skill,double age,boolean walking){
   var s=MaslenitsaRules.Skill.byId(skill);
   double strike=s.duration==0?time:80*age/s.duration;
-  return frameInternal(form,form==1&&skill!=0?strike:time,form==1&&skill!=0?1:walking?2:0,skill,age,true);
+  return frameInternal(form,form==1&&skill!=0?strike:time,form==1&&skill!=0?1:walking?2:0,skill,age,true,-1);
  }
- private static List<Face> frameInternal(int form,double time,int motion,int skill,double age,boolean combat){
+ public static List<Face> deathFrame(int form,double ticks){return frameInternal(form,0,0,0,0,true,max(0,ticks));}
+ private static Map<String,V> deathPose(Model m,double time){
+  Map<String,V> p=pose(m,0,0);double stagger=sin(PI*smooth(time/18)),kneel=smooth((time-10)/32),fall=smooth((time-34)/26);
+  set(p,"pelvis",12*kneel+18*fall,0,-6*stagger);
+  set(p,"spine",11*kneel+19*fall,0,0);set(p,"spine_mid",9*kneel+18*fall,0,0);set(p,"chest",11*kneel+24*fall,0,4*fall);set(p,"neck",10*kneel+18*fall,0,0);set(p,"head",12*kneel+20*fall,0,-6*fall);
+  for(int s:new int[]{-1,1}){String n=s<0?"L":"R";set(p,n+"thigh",-76*kneel,0,s*5*kneel);set(p,n+"knee",132*kneel,0,0);set(p,n+"foot",-50*kneel,0,0);set(p,n+"upper",-12-48*fall,0,s*(7+18*stagger));set(p,n+"elbow",-15-25*kneel,0,0);set(p,n+"hand",-8*fall,0,0);}
+  for(Bone b:m.bones)if(b.name.startsWith("hair")||b.name.startsWith("ribbon")){int j=Integer.parseInt(b.name.substring(b.name.lastIndexOf('_')+1));set(p,b.name,8*fall*(1+j*.2)+3*stagger,0,2*stagger);}
+  return p;
+ }
+ private static List<Face> frameInternal(int form,double time,int motion,int skill,double age,boolean combat,double death){
   Model m=MODELS[max(1,min(3,form))-1];
-  Map<String,V> angles=pose(m,time,motion);
+  Map<String,V> angles=death>=0?deathPose(m,death):pose(m,time,motion);
   if(combat&&form>1){
    double note=pluckAmount(skill,age),fret=fretting(skill,age);
    for(int k=0;k<4;k++){
@@ -408,6 +417,12 @@ public final class MaslenitsaMesh {
   sleeve(out,m,t,form,"L");sleeve(out,m,t,form,"R");skirt(out,m,t,form,time,motion);
   if(combat){if(form==1)weaponRibbons(out,m,t,skill,age);else instrument(out,m,t,form,skill,age);}
   if(abs(ground)>1e-6){V offset=v(0,-ground,0);for(int i=0;i<out.size();i++){Face f=out.get(i);out.set(i,new Face(f.a.add(offset),f.b.add(offset),f.c.add(offset),f.d.add(offset),f.color,f.luminous));}}
+  if(death>=48){
+   double fade=smooth((death-48)/(MaslenitsaRules.DEATH_TICKS-48.0));
+   // Stable spatially scattered disappearance, never flickering random faces per frame.
+   for(int k=out.size()-1;k>=0;k--){long h=(k*0x9E3779B9L+0x85EBCA6BL)&0xffffffffL;h^=h>>>16;double threshold=(h&0xffffL)/65535.0;
+    if(threshold<fade)out.remove(k);else{Face f=out.get(k);int c=shade(f.color,.55+.45*(1-fade));out.set(k,new Face(f.a,f.b,f.c,f.d,0xff000000|c,false));}}
+  }
   return out;
  }
  public static int boneCount(){return MODELS[0].bones.size();}

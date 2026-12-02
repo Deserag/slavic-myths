@@ -37,7 +37,7 @@ public final class MaslenitsaClient {
    if(e.isInvisible())return;
    pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
    VertexConsumer vc=buffers.getBuffer(RenderType.entityCutoutNoCull(Renderer.WHITE));var matrix=pose.last();
-   for(var f:MaslenitsaMesh.combatFrame(e.form(),e.tickCount+partial,e.skill().id,e.age(partial),e.walkAnimation.speed(partial)>.04F)){
+   for(var f:(e.isDeadOrDying()?MaslenitsaMesh.deathFrame(e.form(),e.deathAge(partial)):MaslenitsaMesh.combatFrame(e.form(),e.tickCount+partial,e.skill().id,e.age(partial),e.walkAnimation.speed(partial)>.04F))){
     var n=f.b().sub(f.a()).cross(f.c().sub(f.a())).unit();int l=f.luminous()?0xF000F0:light;
     Renderer.vertex(vc,matrix,f.a(),n,0,0,f.color(),l);Renderer.vertex(vc,matrix,f.b(),n,0,1,f.color(),l);Renderer.vertex(vc,matrix,f.c(),n,1,1,f.color(),l);Renderer.vertex(vc,matrix,f.d(),n,1,0,f.color(),l);
    }
