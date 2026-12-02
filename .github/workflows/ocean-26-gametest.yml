@@ -2,7 +2,7 @@ name: Ocean 2.6 - isolated real-world GameTest
 on:
   workflow_dispatch:
   push:
-    branches: ["fix/2.6-ocean-crew-sails-20261108", "fix/2.6-small-ship-gameplay-visuals-20261109", "fix/ships-key-recovery-20261201", "fix/ships-boarding-20261201", "fix/ships-modular-length-20261201"]
+    branches: ["fix/2.6-ocean-crew-sails-20261108", "fix/2.6-small-ship-gameplay-visuals-20261109", "fix/ships-key-recovery-20261201", "fix/ships-boarding-20261201", "fix/ships-modular-length-20261201", "fix/ships-post-flight-interactions"]
     paths:
       - "src/main/java/org/slavicmyths/ships/**"
       - "gradle/wrapper/**"
@@ -36,8 +36,12 @@ jobs:
       - name: Execute headless GameTest server with two players and real block cargo
         run: ./gradlew -Pocean26Check --no-daemon runOcean26Checks --console=plain
 
+      - name: Post-flight landing and cargo regression
+        if: github.ref_name == 'fix/ships-post-flight-interactions'
+        run: ./gradlew -Pocean26Check -PshipFlightCheck --no-daemon runOcean26Checks --console=plain
+
   ship-key-recovery:
-    if: github.ref_name == 'fix/ships-key-recovery-20261201' || github.ref_name == 'fix/ships-boarding-20261201' || github.ref_name == 'fix/ships-modular-length-20261201'
+    if: github.ref_name == 'fix/ships-key-recovery-20261201' || github.ref_name == 'fix/ships-boarding-20261201' || github.ref_name == 'fix/ships-modular-length-20261201' || github.ref_name == 'fix/ships-post-flight-interactions'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
