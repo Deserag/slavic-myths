@@ -16,10 +16,12 @@ for slot, bone, mat, x, y, z, w, h, depth in rig["parts"]:
     assert min(w, h, depth) > 0
     assert 2 * (w + depth) <= 64 and h + depth <= 64, (slot, bone)
     counts[slot] += 1
+    # Standard humanoid leg is four units wide. A fitted shell needs to cover it;
+    # limit inner protrusion instead of narrowing armor inside the player skin.
     if bone == "left_leg":
-        assert x >= -1.65
+        assert x >= -2.18
     if bone == "right_leg":
-        assert x + w <= 1.651
+        assert x + w <= 2.181
 assert all(counts[s] > 5 for s in valid)
 assert min(p[4] for p in rig["parts"] if p[0] == "head") < -13
 def check_png(path, expected):
