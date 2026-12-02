@@ -9,6 +9,7 @@ gradle.projectsEvaluated {
   dependsOn c,p.tasks.named('processResources');classpath=p.sourceSets.main.compileClasspath+p.sourceSets.main.output+p.files(p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))
   mainClass.set('org.slavicmyths.client.ArmorRevisionMeshes');args p.file('work/armor-revision/meshes-after.json').absolutePath
   if(p.hasProperty('marineArmorAudit')) args 'marine'
+  if(p.hasProperty('zharaArmorAudit')) args 'zhara'
  }
  p.tasks.register('armorRevisionBeforeOffline',JavaExec){
   dependsOn c;classpath=p.files(p.file('work/armor-revision/baseline-production.jar'))+p.sourceSets.main.compileClasspath+p.files(p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))

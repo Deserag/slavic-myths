@@ -95,6 +95,14 @@ public final class ArmorRevisionMeshes {
             }
             require(output.size()==30,"marine standard and slim coverage");
         }
+        if (java.util.Arrays.asList(args).contains("zhara")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = "zhara_" + switch (slot) { case HEAD -> "helmet"; case CHEST -> "chestplate"; case LEGS -> "leggings"; default -> "boots"; };
+                String texture = "textures/armor/nether/" + id + ".png";
+                add(id,texture,slot,org.slavicmyths.nethersmithing.client.ZharaArmor.create(slot));
+                add(id+"_slim",texture,slot,org.slavicmyths.nethersmithing.client.ZharaArmor.create(slot,true));
+            }
+        }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());
         Files.writeString(target,new GsonBuilder().setPrettyPrinting().create().toJson(output));
         System.out.println("ARMOR_MESH_PASS checks="+checks+" models="+output.size());

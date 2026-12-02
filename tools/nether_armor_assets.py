@@ -56,6 +56,9 @@ def model():
   f=A/f'textures/armor/nether/{name}.png';f.parent.mkdir(parents=True,exist_ok=True);image.save(f);glow.save(f.with_name(name+'_glow.png'))
  manifest=R/'docs/implementation/2026-10-29-hell-remaining/armor_model_parts.tsv';manifest.write_text('part\tparent\tslot\tpivot\tsize\tmaterial\tuv\n'+'\n'.join('\t'.join(str(p[k]) for k in ['name','parent','slot','pivot','size','material','uv']) for p in parts)+'\n',encoding='utf-8')
 def textures():
+ if (A/'zhara_armor/rig.json').is_file():
+  print('Preserving authored Zhara armor textures')
+  return
  jar=Path.home()/'.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar'
  with zipfile.ZipFile(jar) as z:
   import io
@@ -69,6 +72,7 @@ def textures():
    folder=A/'textures/armor/nether';folder.mkdir(parents=True,exist_ok=True);im.save(folder/(name+'.png'));glow=Image.new('RGBA',im.size);glow.putdata([c if c[0]>180 and c[1]>60 else (0,0,0,0) for c in im.getdata()]);glow.save(folder/(name+'_glow.png'))
 def icons():
  for i,name in enumerate(IDS):
+  if i<4 and (A/'zhara_armor/rig.json').is_file():continue
   im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im);base='#302725';gold='#b17a2c' if i>=4 else '#ee8120';ruby='#f1411b';slot=i%4
   if slot==0:
    d.polygon([(2,5),(4,3),(11,3),(13,5),(13,12),(10,12),(10,8),(5,8),(5,12),(2,12)],fill=base);d.line((3,6,12,6),fill=gold,width=2)

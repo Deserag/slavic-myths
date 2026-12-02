@@ -10,7 +10,7 @@ public final class NetherArmorGlow {
  private static final class Glow extends RenderLayer<LivingEntity,HumanoidModel<LivingEntity>> {
   Glow(RenderLayerParent<LivingEntity,HumanoidModel<LivingEntity>> parent){super(parent);}
   @Override public void render(com.mojang.blaze3d.vertex.PoseStack pose,MultiBufferSource buffers,int light,LivingEntity e,float a,float b,float partial,float age,float yaw,float pitch){if(e.isInvisible())return;for(var slot:new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET}){var stack=e.getItemBySlot(slot);if(!(stack.getItem() instanceof NetherArmor.Piece p))continue;HumanoidModel<LivingEntity> model;
-   if(p.king){var custom=NetherArmorClient.model(slot,NetherArmorClient.slim(e));custom.animate(e);model=custom;}else model=standard(slot);getParentModel().copyPropertiesTo(model);visible(model,slot);model.renderToBuffer(pose,buffers.getBuffer(RenderType.eyes(texture(p,true))),LightTexture.FULL_BRIGHT,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,0xffffffff);
+   if(p.king){var custom=NetherArmorClient.model(slot,NetherArmorClient.slim(e));custom.animate(e);model=custom;}else model=NetherArmorClient.zhara(slot,e);getParentModel().copyPropertiesTo(model);visible(model,slot);model.renderToBuffer(pose,buffers.getBuffer(RenderType.eyes(texture(p,true))),LightTexture.FULL_BRIGHT,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,0xffffffff);
   }}
  }
  private NetherArmorGlow(){}
