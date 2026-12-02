@@ -1,42 +1,88 @@
 package org.slavicmyths.client;
+
+import com.google.gson.JsonParser;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.world.entity.*;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.extensions.common.*;
 import org.slavicmyths.marine.MarineArmor;
+
+/** Streamlined marine armor: closed diving mask, compact shell plates and symmetric long flippers. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class MarineArmorModel implements IClientItemExtensions {
- private final java.util.Map<EquipmentSlot,HumanoidModel<?>> models=new java.util.EnumMap<>(EquipmentSlot.class);
- public MarineArmorModel(){for(var s:new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET})models.put(s,create(s));}
- static HumanoidModel<?> create(EquipmentSlot slot){
-  var mesh=HumanoidModel.createMesh(new CubeDeformation(slot==EquipmentSlot.LEGS?.5F:1F),0);var root=mesh.getRoot();
-  root.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
-  if(slot==EquipmentSlot.HEAD){
-   root.getChild("head").addOrReplaceChild("sea_mask",CubeListBuilder.create().texOffs(32,0)
-    .addBox(-4.6F,-3.4F,-5.2F,9.2F,3.8F,1F)
-    .addBox(-4.6F,-6.5F,-5.2F,1.7F,3.1F,1F).addBox(2.9F,-6.5F,-5.2F,1.7F,3.1F,1F)
-    .addBox(-.6F,-6.5F,-5.4F,1.2F,4.2F,1.2F),PartPose.ZERO);
-   for(int sign:new int[]{-1,1})root.getChild("head").addOrReplaceChild("gills"+sign,CubeListBuilder.create().texOffs(32,0).addBox(sign<0?-6:4.5F,-6,0,1.5F,1,4).addBox(sign<0?-6:4.5F,-3,1,1.5F,1,3),PartPose.ZERO);
-  }
-  if(slot==EquipmentSlot.HEAD)root.getChild("head").addOrReplaceChild("bronze_mask",CubeListBuilder.create().texOffs(48,8).addBox(-4.6F,-6.8F,-5.5F,4.6F,1,1).addBox(0,-6.8F,-5.5F,4.6F,1,1).addBox(-.5F,-6,-5.7F,1,4,1),PartPose.ZERO);
-  if(slot==EquipmentSlot.CHEST){
-   root.getChild("body").addOrReplaceChild("shell",CubeListBuilder.create().texOffs(32,0).addBox(-2,-7+12,-3.4F,4,3,1),PartPose.ZERO);
-   for(String name:new String[]{"left_arm","right_arm"}){
-    float x=name.equals("left_arm")?3:-5;
-    root.getChild(name).addOrReplaceChild("fins",CubeListBuilder.create().texOffs(32,0).addBox(x,-2,-1,2,2,4).addBox(x,0,0,2,2,3),PartPose.ZERO);
-   }
-  }
-  for(String name:new String[]{"left_leg","right_leg"}){
-   if(slot==EquipmentSlot.LEGS)root.getChild(name).addOrReplaceChild("shell_knee",CubeListBuilder.create().texOffs(32,0).addBox(-2,5,-3,4,3,1),PartPose.ZERO);
-   if(slot==EquipmentSlot.FEET)root.getChild(name).addOrReplaceChild("flipper",CubeListBuilder.create().texOffs(32,0).addBox(-2.6F,10,-7,5.2F,2,6).addBox(-3,11,-8,6,1,3),PartPose.ZERO);
-  }
-  return new HumanoidModel<>(LayerDefinition.create(mesh,64,32).bakeRoot());
- }
- @Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){return ArmorSlotVisibility.apply(models.getOrDefault(slot,original),slot);}
- @SubscribeEvent public static void register(RegisterClientExtensionsEvent e){e.registerItem(new MarineArmorModel(),MarineArmor.HELMET.get(),MarineArmor.CHESTPLATE.get(),MarineArmor.LEGGINGS.get(),MarineArmor.BOOTS.get());}
+    private final Map<EquipmentSlot, HumanoidModel<?>> models = new EnumMap<>(EquipmentSlot.class);
+    private final Map<EquipmentSlot, HumanoidModel<?>> slimModels = new EnumMap<>(EquipmentSlot.class);
+
+    public MarineArmorModel() {
+        for (var slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            models.put(slot, create(slot, false));
+            slimModels.put(slot, create(slot, true));
+        }
+    }
+
+    public static HumanoidModel<?> create(EquipmentSlot slot) { return create(slot, false); }
+
+    public static HumanoidModel<?> create(EquipmentSlot slot, boolean slim) {
+        try (var stream = MarineArmorModel.class.getResourceAsStream("/assets/slavicmyths/marine_armor/rig.json");
+             var reader = new InputStreamReader(Objects.requireNonNull(stream), StandardCharsets.UTF_8)) {
+            var data = JsonParser.parseReader(reader).getAsJsonObject();
+            var atlas = data.getAsJsonArray("atlas");
+            var materials = data.getAsJsonArray("materials");
+            var mesh = new MeshDefinition();
+            var root = mesh.getRoot();
+            for (String name : new String[]{"head", "hat", "body", "left_arm", "right_arm", "left_leg", "right_leg"}) {
+                float x = name.equals("left_arm") ? 5 : name.equals("right_arm") ? -5 :
+                        name.equals("left_leg") ? 1.9F : name.equals("right_leg") ? -1.9F : 0;
+                float y = name.endsWith("arm") ? (slim ? 2.5F : 2F) : name.endsWith("leg") ? 12F : 0;
+                root.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.offset(x, y, 0));
+            }
+            int index = 0;
+            for (var raw : data.getAsJsonArray("parts")) {
+                var p = raw.getAsJsonArray();
+                if (!p.get(0).getAsString().equals(slot.getName())) continue;
+                String bone = p.get(1).getAsString(), material = p.get(2).getAsString();
+                int tile = 0;
+                while (tile < materials.size() && !materials.get(tile).getAsString().equals(material)) tile++;
+                if (tile == materials.size()) throw new IllegalArgumentException("Unknown marine armor material " + material);
+                float x = p.get(3).getAsFloat(), w = p.get(6).getAsFloat();
+                if (slim && bone.endsWith("arm")) {
+                    float center = bone.equals("left_arm") ? 1F : -1F;
+                    x = (x - center) * .75F + center * .5F;
+                    w *= .75F;
+                }
+                root.getChild(bone).addOrReplaceChild("scale_" + index++,
+                        CubeListBuilder.create().texOffs(tile % 4 * 64, tile / 4 * 64)
+                                .addBox(x, p.get(4).getAsFloat(), p.get(5).getAsFloat(),
+                                        w, p.get(7).getAsFloat(), p.get(8).getAsFloat()), PartPose.ZERO);
+            }
+            return new HumanoidModel<>(LayerDefinition.create(mesh, atlas.get(0).getAsInt(), atlas.get(1).getAsInt()).bakeRoot());
+        } catch (java.io.IOException ex) {
+            throw new IllegalStateException("Cannot read marine armor geometry", ex);
+        }
+    }
+
+    @Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity e, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+        boolean slim = e instanceof AbstractClientPlayer p && p.getSkin().model() == PlayerSkin.Model.SLIM;
+        var model = (slim ? slimModels : models).get(slot);
+        if (model == null) return original;
+        return ArmorSlotVisibility.apply(model, slot);
+    }
+
+    @SubscribeEvent public static void register(RegisterClientExtensionsEvent e) {
+        e.registerItem(new MarineArmorModel(), MarineArmor.HELMET.get(), MarineArmor.CHESTPLATE.get(), MarineArmor.LEGGINGS.get(), MarineArmor.BOOTS.get());
+    }
 }

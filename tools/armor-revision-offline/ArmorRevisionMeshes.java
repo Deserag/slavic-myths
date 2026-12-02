@@ -85,7 +85,16 @@ public final class ArmorRevisionMeshes {
                 boots?"textures/armor/seven_league.png":"textures/models/armor/"+id+"_layer_1.png",
                 boots?EquipmentSlot.FEET:EquipmentSlot.CHEST,model);
         }
-        require(output.size()==22,"all armor covered");
+        require(output.size()==22,"all historical armor covered");
+        if (args.length > 1 && args[1].equals("marine")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = switch (slot) { case HEAD -> "tide_helmet"; case CHEST -> "abyss_chestplate"; case LEGS -> "storm_leggings"; default -> "waterwalk_boots"; };
+                String texture = "textures/armor/marine/marine_armor_layer_" + (slot == EquipmentSlot.LEGS ? 2 : 1) + ".png";
+                add(id, texture, slot, MarineArmorModel.create(slot));
+                add(id+"_slim", texture, slot, MarineArmorModel.create(slot, true));
+            }
+            require(output.size()==30,"marine standard and slim coverage");
+        }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());
         Files.writeString(target,new GsonBuilder().setPrettyPrinting().create().toJson(output));
         System.out.println("ARMOR_MESH_PASS checks="+checks+" models="+output.size());
