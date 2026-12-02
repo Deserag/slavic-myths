@@ -52,6 +52,18 @@ public final class MaslenitsaMeshCheck{
     for(var f:mesh)for(var v:new MaslenitsaMesh.V[]{f.a(),f.b(),f.c(),f.d()})require(Double.isFinite(v.x())&&Double.isFinite(v.y())&&Double.isFinite(v.z()),"Combat geometry nonfinite");
    }
   }
-  System.out.println("PASS: 241 shared bones, 360 preview frames, "+faces+" quads; sleeve/skirt seams, combat geometry");
+  for(int phase=1;phase<=3;phase++){
+   int previous=Integer.MAX_VALUE;
+   for(int tick=0;tick<=MaslenitsaRules.DEATH_TICKS;tick+=3){
+    var mesh=MaslenitsaMesh.deathFrame(phase,tick);
+    if(tick<48)require(mesh.size()>1800,"Death geometry missing before dissolve");
+    else if(tick>48)require(mesh.size()<=previous,"Death dissolve reverses");
+    for(var face:mesh)for(var v:new MaslenitsaMesh.V[]{face.a(),face.b(),face.c(),face.d()})
+     require(Double.isFinite(v.x())&&Double.isFinite(v.y())&&Double.isFinite(v.z()),"Death geometry nonfinite");
+    previous=mesh.size();
+   }
+   require(MaslenitsaMesh.deathFrame(phase,MaslenitsaRules.DEATH_TICKS).isEmpty(),"Death did not finish");
+  }
+  System.out.println("PASS: 241 shared bones, 360 preview frames, "+faces+" quads; sleeve/skirt seams, combat and death geometry");
  }
 }

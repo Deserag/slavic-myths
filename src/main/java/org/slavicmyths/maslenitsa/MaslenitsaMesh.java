@@ -390,7 +390,7 @@ public final class MaslenitsaMesh {
   double strike=s.duration==0?time:80*age/s.duration;
   return frameInternal(form,form==1&&skill!=0?strike:time,form==1&&skill!=0?1:walking?2:0,skill,age,true,-1);
  }
- public static List<Face> deathFrame(int form,double ticks){return frameInternal(form,0,0,0,0,true,max(0,ticks));}
+ public static List<Face> deathFrame(int form,double ticks){if(ticks>=MaslenitsaRules.DEATH_TICKS)return List.of();return frameInternal(form,0,0,0,0,true,max(0,ticks));}
  private static Map<String,V> deathPose(Model m,double time){
   Map<String,V> p=pose(m,0,0);double stagger=sin(PI*smooth(time/18)),kneel=smooth((time-10)/32),fall=smooth((time-34)/26);
   set(p,"pelvis",12*kneel+18*fall,0,-6*stagger);
@@ -402,20 +402,20 @@ public final class MaslenitsaMesh {
  private static List<Face> frameInternal(int form,double time,int motion,int skill,double age,boolean combat,double death){
   Model m=MODELS[max(1,min(3,form))-1];
   Map<String,V> angles=death>=0?deathPose(m,death):pose(m,time,motion);
-  if(combat&&form>1){
+  if(combat&&form>1&&death<0){
    double note=pluckAmount(skill,age),fret=fretting(skill,age);
    for(int k=0;k<4;k++){
     set(angles,"Rfinger"+k,-16-18*note,0,0);set(angles,"Rtip"+k,-15-20*note,0,0);
     set(angles,"Lfinger"+k,-32-12*sin(fret*.35+k),0,0);set(angles,"Ltip"+k,-40,0,0);set(angles,"Lend"+k,-19,0,0);
    }
   }
-  T[] t=combat&&form>1?musicianTransforms(m,angles,skill,age):transforms(m,angles);
+  T[] t=combat&&form>1&&death<0?musicianTransforms(m,angles,skill,age):transforms(m,angles);
   List<Face> out=new ArrayList<>(6000);
   double ground=Double.POSITIVE_INFINITY;for(Box b:m.boxes)if(m.bones.get(b.bone).name.endsWith("foot"))for(V p:verts(m,t,b))ground=min(ground,p.y);if(!Double.isFinite(ground))ground=0;
   for(Box b:m.boxes){V[] q=verts(m,t,b);for(int[] f:FACES)quad(out,q[f[0]],q[f[1]],q[f[2]],q[f[3]],b.color,form>1&&glow(b.color));}
   scalp(out,m,t,form);locks(out,m,t,form);crown(out,m,t,form);ribbons(out,m,t,form);bodice(out,m,t,form);
   sleeve(out,m,t,form,"L");sleeve(out,m,t,form,"R");skirt(out,m,t,form,time,motion);
-  if(combat){if(form==1)weaponRibbons(out,m,t,skill,age);else instrument(out,m,t,form,skill,age);}
+  if(combat&&death<0){if(form==1)weaponRibbons(out,m,t,skill,age);else instrument(out,m,t,form,skill,age);}
   if(abs(ground)>1e-6){V offset=v(0,-ground,0);for(int i=0;i<out.size();i++){Face f=out.get(i);out.set(i,new Face(f.a.add(offset),f.b.add(offset),f.c.add(offset),f.d.add(offset),f.color,f.luminous));}}
   if(death>=48){
    double fade=smooth((death-48)/(MaslenitsaRules.DEATH_TICKS-48.0));
