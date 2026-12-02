@@ -36,7 +36,9 @@ final class ShipyardWidgets {
             g.fill(x+2,y+2,x+w-2,y+3,selected?0xffffedc6:0xffeadbbd);
             if(selected) { g.fill(x+2,y+3,x+4,y+h-3,0xff9b733b); }
             var font=Minecraft.getInstance().font;
-            if(style==6){
+            if(style==7){
+                g.renderItem(icon,x+7,y+3);
+            }else if(style==6){
                 g.renderItem(icon,x+5,y+4);
                 g.drawString(font,font.plainSubstrByWidth(getMessage().getString(),w-31),x+27,y+(h-8)/2,0xff493b2c,false);
             }else if(style>=10 && style<20){

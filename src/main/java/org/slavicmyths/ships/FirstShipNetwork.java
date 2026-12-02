@@ -119,7 +119,7 @@ public final class FirstShipNetwork {
 
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2.6.4");
+        var registrar = event.registrar("2.6.5");
         registrar.playToClient(MotionPose.TYPE, MotionPose.CODEC, (pose, context) -> {
             context.enqueueWork(() -> {
                 if (context.player().level().getEntity(pose.shipId()) instanceof FirstShipEntity ship)

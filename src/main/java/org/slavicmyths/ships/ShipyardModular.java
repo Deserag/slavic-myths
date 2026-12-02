@@ -23,8 +23,8 @@ public final class ShipyardModular {
     // UI cost previews can request the same large voxel diff every tick.
     // Bounded LRU retains only 48 computed pairs, including initial builds.
     // No inventory mutation or player data is stored in this cache.
-    private record CostKey(ShipBuildConfiguration original,
-            ShipBuildConfiguration next) {}
+    private record CostKey(ShipSuperstructurePlan original,
+            ShipSuperstructurePlan next) {}
     private static final int COST_CACHE_LIMIT = 48;
     private static final java.util.Map<CostKey, Materials> COST_CACHE =
             java.util.Collections.synchronizedMap(
@@ -48,7 +48,7 @@ public final class ShipyardModular {
             ShipBuildConfiguration next) {
         if (next == null || next.withdrawn() || original != null && original.withdrawn())
             throw new IllegalArgumentException("Ship hull design has been withdrawn");
-        CostKey key = new CostKey(original, next);
+        CostKey key = new CostKey(original==null?null:original.structure(), next.structure());
         Materials cached = COST_CACHE.get(key);
         if (cached != null) return cached;
         Materials computed = computeCosts(original, next);
@@ -58,6 +58,7 @@ public final class ShipyardModular {
 
     private static Materials computeCosts(ShipBuildConfiguration original,
             ShipBuildConfiguration next) {
+        if(original!=null&&original.structure().equals(next.structure()))return new Materials(0,0,0,0,0,0,0,0,0,0);
         Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> before = original == null
                 ? Map.of() : ShipHullVoxelLayout.generate(original.structure());
         Map<ShipHullVoxelLayout.Cell, ShipHullVoxelLayout.Part> after =
@@ -208,6 +209,11 @@ public final class ShipyardModular {
 
     public static boolean compatibleUpgrade(ShipBuildConfiguration old,
             ShipBuildConfiguration next) {
+        if(old!=null&&next!=null&&old.wood().equals(next.wood())&&old.sailTiers().size()==next.sailTiers().size()){
+            var refit=old.withSails(next.sails());
+            for(int i=0;i<next.sailTiers().size();i++)refit=refit.withSail(i,next.sailTiers().get(i));
+            if(refit.equals(next))return true;
+        }
         if (old != null && next != null && !old.wood().equals(next.wood()))
             return ShipWoodTypes.supported(next.wood()) && old.withWood(next.wood()).equals(next);
         if (old == null || next == null || old.shipClass() != next.shipClass()
@@ -245,9 +251,10 @@ public final class ShipyardModular {
         if (ShipModularBlockHull.localMotionPalette(next, cargo).isEmpty())
             return ItemStack.EMPTY;
         Materials price = costs(old, next);
-        if (!canPay(player, price) || !ShipWoodTypes.canPay(player,old,next)) return ItemStack.EMPTY;
+        if (!canPay(player, price) || !ShipWoodTypes.canPay(player,old,next) || !ShipSailAppearance.canPay(player,old,next)) return ItemStack.EMPTY;
         pay(player, price);
         ShipWoodTypes.pay(player,old,next);
+        ShipSailAppearance.pay(player,old,next);
         return result;
     }
 

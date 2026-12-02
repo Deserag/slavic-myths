@@ -557,7 +557,7 @@ public final class FirstShipEntity extends Boat {
             try { loadedModular = ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY)); }
             catch (RuntimeException invalid) { return false; }
         }
-        if (loadedModular != null && !ShipWoodTypes.supported(loadedModular.wood())) return false;
+        if (loadedModular != null && (!ShipWoodTypes.supported(loadedModular.wood()) || !loadedModular.sails().valid(registryAccess()))) return false;
         if ((loadedGeometry == 9) != (loadedModular != null)) return false;
         int loadedRig = packVersion == 1 ? 1 : pack.getInt("RigLevel");
         int loadedFabric = packVersion == 1 ? 1 : pack.getInt("FabricQuality");
@@ -675,7 +675,7 @@ public final class FirstShipEntity extends Boat {
             return false;
         }
         ShipyardModular.Materials bill = ShipyardModular.costs(modularConfiguration, next);
-        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next)) {
+        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next) || !ShipSailAppearance.canPay(customer,modularConfiguration,next)) {
             customer.displayClientMessage(Component.literal(
                     "Недостаточно материалов для модификации корабля"), true);
             return false;
@@ -687,6 +687,7 @@ public final class FirstShipEntity extends Boat {
             return false;
         }
         ShipWoodTypes.pay(customer,modularConfiguration,next);
+        ShipSailAppearance.pay(customer,modularConfiguration,next);
         setModularConfiguration(next);
         ShipyardModular.pay(customer, bill);
         return true;

@@ -202,7 +202,13 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
             PoseStack pose, MultiBufferSource buffers, int light) {
         var plan = ship.modularConfiguration().structure();
         var geometry = ShipSailRigGeometry.forPlan(plan);
-        if (geometry.panels().isEmpty()) return;
+        boolean decorated=!ship.modularConfiguration().sails().equals(org.slavicmyths.ships.ShipSailAppearance.DEFAULT);
+        if (geometry.panels().isEmpty()) {
+            pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving()?yaw:ship.shipYaw())));
+            ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,
+                ship.tickCount+partialTick,ship.isMoving()?Math.min(1D,Math.abs(ship.visualMotionSpeed())/.3D):0D);
+            pose.popPose();return;
+        }
         double cap = ShipSailRigGeometry.isFrigate(plan)
                 ? org.slavicmyths.ships.ShipRigidMotion.MAX_IV_FORWARD
                 : org.slavicmyths.ships.ShipRigidMotion.MAX_FORWARD;
@@ -215,14 +221,15 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
 
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving() ? yaw : ship.shipYaw())));
+        if(decorated)ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,ship.tickCount+partialTick,pressure);
         VertexConsumer cloth = buffers.getBuffer(RenderType.entityCutoutNoCull(SAIL_TEXTURE));
-        for (var panel : geometry.panels()) {
+        if(!decorated)for (var panel : geometry.panels()) {
             pose.pushPose();
             pose.translate(0D, 0D, panel.mastZ());
             renderRigPanel(ship, partialTick, cloth, pose, light, panel, pressure);
             pose.popPose();
         }
-        for (var triangle : geometry.staysails())
+        if(!decorated)for (var triangle : geometry.staysails())
             renderStaysail(cloth, pose, light, triangle, pressure);
         for (var rope : geometry.ropes())
             renderRope(cloth, pose, light, rope.start(), rope.end(), rope.kind());
