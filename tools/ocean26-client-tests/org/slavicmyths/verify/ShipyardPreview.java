@@ -55,22 +55,39 @@ public final class ShipyardPreview {
             });
         }
         if(ticks==150 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
-            ((net.minecraft.client.gui.components.Button)screen.children().get(5)).onPress();
+            press(screen,"Торговый струг II");
         if(ticks==180) Screenshot.grab(mc.gameDirectory,"shipyard-screen.png",mc.getMainRenderTarget(),c->{});
         if(ticks==190 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
-            ((net.minecraft.client.gui.components.Button)screen.children().get(screen.children().size()-1)).onPress();
+            press(screen,"Построить");
+        if(ticks==200 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen) {
+            System.out.println("SHIPYARD_PREVIEW_CLIENT_RESULT " + screen.getMenu().inspected());
+            var id=mc.player.getUUID();
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(id);
+                System.out.println("SHIPYARD_PREVIEW_SERVER_RESULT " + p.containerMenu.getClass().getName()
+                    + " " + (p.containerMenu instanceof ShipyardMenu m?m.inspected():"wrong menu"));
+            });
+        }
         if(ticks==210 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
-            ((net.minecraft.client.gui.components.Button)screen.children().get(3)).onPress();
+            press(screen,"Корабль");
         if(ticks==230) Screenshot.grab(mc.gameDirectory,"shipyard-screen-raft.png",mc.getMainRenderTarget(),c->{});
         if(ticks==240) {
             try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),
                 mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen
                     && ShipyardModular.configuration(screen.getMenu().inspected()) != null
                     && ShipyardModular.configuration(screen.getMenu().inspected()).shipClass() == ShipSectionPlan.ShipClass.MEDIUM
-                    && ((net.minecraft.client.gui.components.Button)screen.children().get(3)).getMessage().getString().equals("Плот")
+                    && screen.children().stream().anyMatch(c->c instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Плот"))
                     ? "PASS actual block, custom catalogue, 3D preview and server-crafted MEDIUM vessel and singular raft selector" : "FAIL preview or craft transaction");}
             catch(Exception e){throw new IllegalStateException(e);}
             mc.stop();
         }
     }
+    private static void press(org.slavicmyths.ships.client.ShipyardScreen screen,String label) {
+        screen.children().stream().filter(c->c instanceof net.minecraft.client.gui.components.Button b
+                && b.getMessage().getString().equals(label))
+            .map(c->(net.minecraft.client.gui.components.Button)c).findFirst()
+            .orElseThrow(()->new IllegalStateException("Missing workshop control: "+label)).onPress();
+        System.out.println("SHIPYARD_PREVIEW_PRESS " + label);
+    }
+
 }

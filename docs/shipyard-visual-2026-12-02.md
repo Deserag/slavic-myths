@@ -77,6 +77,16 @@ passes the corrected model. Removed shadow from all centered workshop text and
 reset shader color after the 3D preview. The category selector is teal and shows
 only Корабль (default) or Плот. No transaction IDs or ship mechanics changed.
 
-Full build PASS; real client and server craft PASS; raft selector text checked
-in the client fixture. Actual screenshots and marker are in
+Full build PASS; visual screenshots recorded. The revision-3 combined craft
+probe returned FAIL; its initial marker is retained. The probe selected controls
+by child index, which is not reliable with injected widgets. Follow-up uses
+semantic control labels and will record a separate result. Actual screenshots and initial marker are in
 `docs/media/shipyard-20261202-v3/`. Owner approved the current appearance in chat.
+
+
+Follow-up verification PASS: label-based controls selected the MEDIUM project,
+both client and server reported the built vessel, and the selector switched to
+Плот. `preview-result-verified.txt` records the successful run; the first failed
+marker remains as evidence of the fixture defect. Gradle now rejects a missing
+or FAIL marker instead of reporting only process exit status. Production visuals
+were unchanged during this verification fix.

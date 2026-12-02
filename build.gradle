@@ -805,6 +805,14 @@ if (project.hasProperty('ocean26ClientProbe')) {
             programArgument (project.findProperty('ocean26ProbeWorld') ?: 'OCEAN26_WORLD_REQUIRED')
         }
     }
+    tasks.named('runShipyardPreview') {
+        def marker = file('run-shipyard-preview-20261202/shipyard-preview-result.txt')
+        doFirst { marker.delete() }
+        doLast {
+            if (!marker.isFile() || !marker.text.startsWith('PASS '))
+                throw new GradleException('Shipyard client probe failed; inspect shipyard-preview-result.txt and log')
+        }
+    }
     tasks.named('runOcean26ClientProbe') {
         def marker = file('run-ocean26-client/ocean26-probe-result.txt')
         doFirst {
