@@ -9879,5 +9879,80 @@
   "basilisk_growl": {"subtitle":"subtitles.slavicmyths.basilisk_growl","sounds":[{"name":"slavicmyths:basilisk/growl","volume":0.85}]},
   "basilisk_venom": {"subtitle":"subtitles.slavicmyths.basilisk_venom","sounds":[{"name":"slavicmyths:basilisk/venom","volume":0.85}]},
   "basilisk_scream": {"subtitle":"subtitles.slavicmyths.basilisk_scream","sounds":[{"name":"slavicmyths:basilisk/scream","volume":0.85}]},
-  "basilisk_collapse": {"subtitle":"subtitles.slavicmyths.basilisk_collapse","sounds":[{"name":"slavicmyths:basilisk/collapse","volume":0.85}]}
+  "basilisk_collapse": {"subtitle":"subtitles.slavicmyths.basilisk_collapse","sounds":[{"name":"slavicmyths:basilisk/collapse","volume":0.85}]},
+  "maslenitsa_pluck": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string"
+      }
+    ]
+  },
+  "maslenitsa_bass": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/bass"
+      }
+    ]
+  },
+  "maslenitsa_drum": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/drum"
+      }
+    ]
+  },
+  "maslenitsa_cue_fire_note": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_fire_note",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_ash_wave": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_wave",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_ring": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ring",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_chord": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_chord",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_dance": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_dance",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_finale": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_finale",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  }
 }
