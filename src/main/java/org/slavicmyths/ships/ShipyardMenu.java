@@ -90,6 +90,23 @@ public final class ShipyardMenu extends AbstractContainerMenu {
 
     @Override public boolean clickMenuButton(Player player, int action) {
         if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
+        if(action>=400 && action<600){
+            var woods=ShipWoodTypes.available();int choice=action-400;
+            if(choice>=woods.size())return false;
+            ItemStack current=input.getItem(0);
+            FirstShipEntity placed=current.isEmpty()?nearbyModular(player):null;
+            var config=placed==null?ShipyardModular.configuration(current):placed.modularConfiguration();
+            if(config==null)return false;
+            var next=config.withWood(woods.get(choice));
+            if(next.equals(config))return false;
+            if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next))return false;}
+            else{
+                ItemStack result=ShipyardModular.modify(player,current,next);
+                if(result.isEmpty())return false;
+                input.setItem(0,result);
+            }
+            broadcastChanges();return true;
+        }
         if (action >= 100 && action < 164) {
             if (!input.isEmpty()) {
                 player.displayClientMessage(Component.literal("Сначала заберите готовое судно"), true);

@@ -105,7 +105,9 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
      * partial/interactive blocks from both the candidate and its neighbours.
      */
     private static boolean fullOpaque(BlockState state) {
-        return state.is(Blocks.SPRUCE_PLANKS)
+        return state.is(net.minecraft.tags.BlockTags.PLANKS)
+                || state.is(net.minecraft.tags.BlockTags.LOGS)
+                || state.is(Blocks.SPRUCE_PLANKS)
                 || state.is(Blocks.DARK_OAK_PLANKS)
                 || state.is(Blocks.STRIPPED_SPRUCE_LOG)
                 || state.is(Blocks.STRIPPED_DARK_OAK_LOG)

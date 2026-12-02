@@ -49,6 +49,7 @@ public final class FirstShipItem extends Item {
             java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         ShipBuildConfiguration modular = ShipyardModular.configuration(stack);
         if (modular != null) {
+            lines.add(Component.literal("Дерево: " + ShipWoodTypes.label(modular.wood())));
             lines.add(Component.literal("Палубы: " + modular.decks()
                     + " | Мачты: " + modular.sailTiers().size()
                     + " | Паруса: " + modular.sailTiers()));

@@ -178,7 +178,10 @@ public final class ShipyardModular {
         if (!root.contains("FirstShipPack", Tag.TAG_COMPOUND)) return null;
         CompoundTag pack = root.getCompound("FirstShipPack");
         if (!pack.contains(ShipBuildConfiguration.NBT_KEY, Tag.TAG_COMPOUND)) return null;
-        try { return ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY)); }
+        try {
+            var config=ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY));
+            return ShipWoodTypes.supported(config.wood())?config:null;
+        }
         catch (RuntimeException invalid) { return null; }
     }
 
@@ -205,6 +208,8 @@ public final class ShipyardModular {
 
     public static boolean compatibleUpgrade(ShipBuildConfiguration old,
             ShipBuildConfiguration next) {
+        if (old != null && next != null && !old.wood().equals(next.wood()))
+            return ShipWoodTypes.supported(next.wood()) && old.withWood(next.wood()).equals(next);
         if (old == null || next == null || old.shipClass() != next.shipClass()
                 || old.hullRevision() != next.hullRevision()
                 || old.correctedLength() && !next.correctedLength()
@@ -240,8 +245,9 @@ public final class ShipyardModular {
         if (ShipModularBlockHull.localMotionPalette(next, cargo).isEmpty())
             return ItemStack.EMPTY;
         Materials price = costs(old, next);
-        if (!canPay(player, price)) return ItemStack.EMPTY;
+        if (!canPay(player, price) || !ShipWoodTypes.canPay(player,old,next)) return ItemStack.EMPTY;
         pay(player, price);
+        ShipWoodTypes.pay(player,old,next);
         return result;
     }
 

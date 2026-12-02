@@ -53,7 +53,7 @@ public final class ShipModularBlockHull {
 
     private static BlockState state(ShipHullVoxelLayout.Part part,
             int turns, int y, int x, ShipBuildConfiguration config) {
-        return switch (part) {
+        return ShipWoodTypes.apply(switch (part) {
             case KEEL -> Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(
                     RotatedPillarBlock.AXIS, turns % 2 == 0 ? Direction.Axis.Z : Direction.Axis.X);
             case HULL, DECK -> Blocks.SPRUCE_PLANKS.defaultBlockState();
@@ -105,7 +105,7 @@ public final class ShipModularBlockHull {
             case GUNPORT_SHUTTER -> Blocks.AIR.defaultBlockState();
             case BOWSPRIT -> Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(
                     RotatedPillarBlock.AXIS, turns % 2 == 0 ? Direction.Axis.Z : Direction.Axis.X);
-        };
+        },part==ShipHullVoxelLayout.Part.RAIL?"original":config.wood());
     }
 
     public static Map<BlockPos, BlockState> localPalette(ShipBuildConfiguration config) {
@@ -119,6 +119,7 @@ public final class ShipModularBlockHull {
                     state(entry.getValue(), 0, c.y(), c.x(), config));
         }
         connectFenceRails(blocks);
+        blocks.replaceAll((p,s)->s.is(Blocks.SPRUCE_FENCE)?ShipWoodTypes.apply(s,config.wood()):s);
         return java.util.Collections.unmodifiableMap(blocks);
     }
 
@@ -241,6 +242,7 @@ public final class ShipModularBlockHull {
         }
         if (blocks.size() > MAX_BLOCKS) throw new IllegalArgumentException("Oversized ship hull");
         connectFenceRails(blocks);
+        blocks.replaceAll((p,s)->s.is(Blocks.SPRUCE_FENCE)?ShipWoodTypes.apply(s,config.wood()):s);
         return blocks;
     }
 
@@ -269,17 +271,17 @@ public final class ShipModularBlockHull {
 
     private static void connectFenceRails(Map<BlockPos, BlockState> blocks) {
         for (var entry : blocks.entrySet()) {
-            if (!entry.getValue().is(Blocks.SPRUCE_FENCE)) continue;
+            if (!(entry.getValue().getBlock() instanceof FenceBlock) || entry.getValue().is(Blocks.DARK_OAK_FENCE)) continue;
             BlockPos p = entry.getKey();
             BlockState state = entry.getValue()
                     .setValue(net.minecraft.world.level.block.FenceBlock.NORTH,
-                            blocks.containsKey(p.north()) && blocks.get(p.north()).is(Blocks.SPRUCE_FENCE))
+                            blocks.containsKey(p.north()) && blocks.get(p.north()).getBlock()==entry.getValue().getBlock())
                     .setValue(net.minecraft.world.level.block.FenceBlock.SOUTH,
-                            blocks.containsKey(p.south()) && blocks.get(p.south()).is(Blocks.SPRUCE_FENCE))
+                            blocks.containsKey(p.south()) && blocks.get(p.south()).getBlock()==entry.getValue().getBlock())
                     .setValue(net.minecraft.world.level.block.FenceBlock.EAST,
-                            blocks.containsKey(p.east()) && blocks.get(p.east()).is(Blocks.SPRUCE_FENCE))
+                            blocks.containsKey(p.east()) && blocks.get(p.east()).getBlock()==entry.getValue().getBlock())
                     .setValue(net.minecraft.world.level.block.FenceBlock.WEST,
-                            blocks.containsKey(p.west()) && blocks.get(p.west()).is(Blocks.SPRUCE_FENCE));
+                            blocks.containsKey(p.west()) && blocks.get(p.west()).getBlock()==entry.getValue().getBlock());
             entry.setValue(state);
         }
     }

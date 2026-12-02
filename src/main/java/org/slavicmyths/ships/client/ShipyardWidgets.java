@@ -11,16 +11,19 @@ final class ShipyardWidgets {
     static final class Builder {
         final Component label; final Button.OnPress press;
         int x,y,w,h,style; boolean selected;
+        net.minecraft.world.item.ItemStack icon=net.minecraft.world.item.ItemStack.EMPTY;
         Builder(Component label,Button.OnPress press){this.label=label;this.press=press;}
         Builder bounds(int x,int y,int w,int h){this.x=x;this.y=y;this.w=w;this.h=h;return this;}
         Builder style(int style){this.style=style;return this;}
         Builder selected(boolean selected){this.selected=selected;return this;}
-        Button build(){return new Control(x,y,w,h,label,press,style,selected);}
+        Builder icon(net.minecraft.world.item.ItemStack icon){this.icon=icon;return this;}
+        Button build(){return new Control(x,y,w,h,label,press,style,selected,icon);}
     }
     private static final class Control extends Button {
-        final int style; final boolean selected;
-        Control(int x,int y,int w,int h,Component text,OnPress press,int style,boolean selected){
-            super(x,y,w,h,text,press,DEFAULT_NARRATION);this.style=style;this.selected=selected;
+        final int style; final boolean selected; final net.minecraft.world.item.ItemStack icon;
+        Control(int x,int y,int w,int h,Component text,OnPress press,int style,boolean selected,net.minecraft.world.item.ItemStack icon){
+            super(x,y,w,h,text,press,DEFAULT_NARRATION);this.style=style;this.selected=selected;this.icon=icon;
+            setTooltip(net.minecraft.client.gui.components.Tooltip.create(text));
         }
         @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partial){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
@@ -33,7 +36,10 @@ final class ShipyardWidgets {
             g.fill(x+2,y+2,x+w-2,y+3,selected?0xffffedc6:0xffeadbbd);
             if(selected) { g.fill(x+2,y+3,x+4,y+h-3,0xff9b733b); }
             var font=Minecraft.getInstance().font;
-            if(style>=10 && style<20){
+            if(style==6){
+                g.renderItem(icon,x+5,y+4);
+                g.drawString(font,font.plainSubstrByWidth(getMessage().getString(),w-31),x+27,y+(h-8)/2,0xff493b2c,false);
+            }else if(style>=10 && style<20){
                 // A compact blueprint silhouette instead of a text-only button.
                 int ox=x+8,oy=y+h/2;
                 g.fill(ox,oy+3,ox+29,oy+5,0xff52676a);

@@ -557,6 +557,7 @@ public final class FirstShipEntity extends Boat {
             try { loadedModular = ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY)); }
             catch (RuntimeException invalid) { return false; }
         }
+        if (loadedModular != null && !ShipWoodTypes.supported(loadedModular.wood())) return false;
         if ((loadedGeometry == 9) != (loadedModular != null)) return false;
         int loadedRig = packVersion == 1 ? 1 : pack.getInt("RigLevel");
         int loadedFabric = packVersion == 1 ? 1 : pack.getInt("FabricQuality");
@@ -669,8 +670,12 @@ public final class FirstShipEntity extends Boat {
                     "Нельзя перестроить корабль, пока на палубах или внутри находятся игроки"), true);
             return false;
         }
+        if (hasOpenShipMenus(server,customer)) {
+            customer.displayClientMessage(Component.literal("Закройте грузовые окна перед заменой конструкции"),true);
+            return false;
+        }
         ShipyardModular.Materials bill = ShipyardModular.costs(modularConfiguration, next);
-        if (!ShipyardModular.canPay(customer, bill)) {
+        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next)) {
             customer.displayClientMessage(Component.literal(
                     "Недостаточно материалов для модификации корабля"), true);
             return false;
@@ -681,6 +686,7 @@ public final class FirstShipEntity extends Boat {
                     "Перестройка отклонена: корпус не совпадает с сохранённой схемой или место занято"), true);
             return false;
         }
+        ShipWoodTypes.pay(customer,modularConfiguration,next);
         setModularConfiguration(next);
         ShipyardModular.pay(customer, bill);
         return true;
@@ -1802,6 +1808,9 @@ public final class FirstShipEntity extends Boat {
     }
 
     private boolean hasOpenShipMenus(net.minecraft.server.level.ServerLevel server) {
+        return hasOpenShipMenus(server,null);
+    }
+    private boolean hasOpenShipMenus(net.minecraft.server.level.ServerLevel server,ServerPlayer operator) {
         double radius = modularConfiguration == null ? 10D
                 : Math.hypot(modularConfiguration.width() / 2D,
                         modularConfiguration.length() / 2D) + 5D;
@@ -1810,7 +1819,8 @@ public final class FirstShipEntity extends Boat {
                 && modularConfiguration.hullRevision() == 4 ? 50D : 18D;
         for (ServerPlayer player : server.getEntitiesOfClass(ServerPlayer.class,
                 getBoundingBox().inflate(radius, vertical, radius)))
-            if (player.containerMenu != player.inventoryMenu) return true;
+            if (player.containerMenu != player.inventoryMenu
+                    && !(player==operator && player.containerMenu instanceof ShipyardMenu)) return true;
         return false;
     }
 

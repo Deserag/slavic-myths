@@ -61,6 +61,11 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     private record Cost(String title, ItemStack icon, int need, int have) {}
 
     private int tab;
+    private int woodChoice,woodPage;
+    private List<String> woods=List.of();
+    private ShipBuildConfiguration woodPreview(){
+        var c=currentConfig();return c==null||woods.isEmpty()?null:c.withWood(woods.get(Math.min(woodChoice,woods.size()-1)));
+    }
     private int chosen;
     private int modCategory;
     private boolean createRafts;
@@ -137,6 +142,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         tab = id;
         chosen = 0;
         modCategory = 0;
+        if(id==2){woods=org.slavicmyths.ships.ShipWoodTypes.available();var c=currentConfig();
+            woodChoice=c==null?0:Math.max(0,woods.indexOf(c.wood()));woodPage=woodChoice/8;}
         rebuild();
     }
 
@@ -165,7 +172,20 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             addRenderableWidget(ShipyardWidgets.builder(Component.literal(tabs[i]),b->switchTab(id))
                 .bounds(leftPos+16+i*190,topPos+22,184,24).style(20+i).selected(tab==i).build());
         }
-        if(tab==2)return;
+        if(tab==2){
+            woods=org.slavicmyths.ships.ShipWoodTypes.available();
+            for(int i=woodPage*8;i<Math.min(woods.size(),woodPage*8+8);i++){
+                final int id=i;
+                addRenderableWidget(ShipyardWidgets.builder(Component.literal(org.slavicmyths.ships.ShipWoodTypes.label(woods.get(i))),b->{woodChoice=id;rebuild();})
+                    .bounds(leftPos+18,topPos+82+(i-woodPage*8)*27,132,24).style(6).icon(new ItemStack(org.slavicmyths.ships.ShipWoodTypes.planks(woods.get(i)))).selected(woodChoice==i).build());
+            }
+            Button prev=ShipyardWidgets.builder(Component.literal("‹"),b->{woodPage--;rebuild();}).bounds(leftPos+18,topPos+313,30,22).build();
+            prev.active=woodPage>0;addRenderableWidget(prev);
+            Button next=ShipyardWidgets.builder(Component.literal("›"),b->{woodPage++;rebuild();}).bounds(leftPos+120,topPos+313,30,22).build();
+            next.active=(woodPage+1)*8<woods.size();addRenderableWidget(next);
+            primary=ShipyardWidgets.builder(Component.literal("Применить"),b->execute()).bounds(leftPos+472,topPos+319,110,24).style(3).build();
+            addRenderableWidget(primary);updateButton();return;
+        }
         if(tab==0) {
             addRenderableWidget(ShipyardWidgets.builder(Component.literal(createRafts?"Плот":"Корабль"),
                 b->{createRafts=!createRafts;chosen=0;selectedLength=0;selectedWidth=0;rebuild();})
@@ -221,7 +241,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     private void execute() {
         if (minecraft == null || minecraft.gameMode == null || !allowed()) return;
         int action;
-        if (tab == 0) {
+        if (tab == 2) action=400+woodChoice;
+        else if (tab == 0) {
             if (createRafts) action = CRAFT_ACTIONS[chosen];
             else action = 100 + chosen * 16 + selectedLength * 4 + selectedWidth;
         } else {
@@ -275,6 +296,12 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private List<Cost> costs() {
         List<Cost> list = new ArrayList<>();
+        if(tab==2){
+            var old=currentConfig();var next=woodPreview();
+            if(old!=null&&next!=null){int need=org.slavicmyths.ships.ShipWoodTypes.cost(old,next);
+                if(need>0)list.add(itemCost("Дерево",org.slavicmyths.ships.ShipWoodTypes.planks(next.wood()),need));}
+            return list;
+        }
         ShipBuildConfiguration built = currentConfig();
         if (tab == 0 && !createRafts) {
             ShipBuildConfiguration selected = creationConfig();
@@ -365,6 +392,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private boolean allowed() {
         if (minecraft == null || minecraft.player == null) return false;
+        if(tab==2){var old=currentConfig();var next=woodPreview();return old!=null&&next!=null&&!old.equals(next)
+            &&org.slavicmyths.ships.ShipWoodTypes.canPay(minecraft.player,old,next);}
         if (tab == 0 && !menu.inspected().isEmpty()) return false;
         if (tab == 1 && vesselKind() == 0 && currentConfig() == null) return false;
         if (!minecraft.player.getAbilities().instabuild)
@@ -453,19 +482,17 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     }
     @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
         centered(g,"Верстак корабела",300,8,0xffefdfbb);
-        g.drawString(font,tab==0?"Каталог проектов":tab==1?"Оборудование":"Оформление",20,64,DARK,false);
+        g.drawString(font,tab==0?"Каталог проектов":tab==1?"Оборудование":"Порода дерева",20,64,DARK,false);
         g.drawString(font,"Инвентарь",352,261,0xffebd8af,false);
         centered(g,"Судно",525,308,0xffebd8af);
-        if(tab==2){
-            g.drawString(font,"Оформление корабля",180,66,DARK,false);
-            g.drawWordWrap(font,Component.literal("Изменения оформления пока не реализованы."),180,94,250,DARK);return;
-        }
-        var design=tab==0?creationConfig():nextConfig();
+        var design=tab==2?woodPreview():tab==0?creationConfig():nextConfig();
         if(design==null)design=currentConfig();
-        String heading=tab==0?(createRafts?VESSELS[chosen]:CLASS_NAMES[chosen]):currentConfig()!=null?MODULAR_OPTIONS[chosen]:"Выберите судно";
+        String heading=tab==2?(design==null?"Поместите корабль в ячейку":org.slavicmyths.ships.ShipWoodTypes.label(design.wood())):tab==0?(createRafts?VESSELS[chosen]:CLASS_NAMES[chosen]):currentConfig()!=null?MODULAR_OPTIONS[chosen]:"Выберите судно";
         centered(g,heading,310,65,DARK);
         drawBlueprint(g,design);
-        if(design!=null){
+        if(tab==2){
+            g.drawWordWrap(font,Component.literal(design==null?"Выберите упакованный корабль или оставьте один свободный корабль рядом с верстаком.":"Меняется дерево конструкции. Груз и оснастка сохраняются."),184,228,252,DARK);
+        }else if(design!=null){
             centered(g,"Длина: "+design.length(),251,239,DARK);
             centered(g,"Ширина: "+design.width(),386,239,DARK);
             centered(g,design.sailTiers().size()+" мачт · "+design.decks()+" пал.",310,218,0xff6d614b);

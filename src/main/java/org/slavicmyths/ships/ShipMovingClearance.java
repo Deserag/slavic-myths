@@ -81,7 +81,7 @@ public final class ShipMovingClearance {
 
     private static boolean walkingFloor(BlockPos pos, BlockState state) {
         return pos.getY() >= 5 && pos.getY() <= 26
-                && (state.is(Blocks.SPRUCE_PLANKS) || state.is(Blocks.DARK_OAK_PLANKS));
+                && (state.is(net.minecraft.tags.BlockTags.PLANKS) || net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().endsWith("_planks"));
     }
 
     private static boolean harmless(ServerLevel level, BlockPos pos, BlockState state) {

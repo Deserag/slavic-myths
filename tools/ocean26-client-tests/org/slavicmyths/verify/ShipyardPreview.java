@@ -17,6 +17,7 @@ import org.slavicmyths.ships.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class ShipyardPreview {
     private static int ticks;
+    private static final boolean WOOD=Boolean.getBoolean("shipyard.woodPreview");
     private static volatile boolean ready;
     private static BlockPos table;
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
@@ -69,9 +70,23 @@ public final class ShipyardPreview {
             });
         }
         if(ticks==210 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
-            press(screen,"Корабль");
-        if(ticks==230) Screenshot.grab(mc.gameDirectory,"shipyard-screen-raft.png",mc.getMainRenderTarget(),c->{});
-        if(ticks==240) {
+            press(screen,WOOD?"Оформление":"Корабль");
+        if(WOOD&&ticks==230&&mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen){
+            int page=ShipWoodTypes.available().indexOf("slavicmyths:linden_planks")/8;
+            for(int i=0;i<page;i++)press(screen,"›");
+            press(screen,ShipWoodTypes.label("slavicmyths:linden_planks"));
+        }
+        if(WOOD&&ticks==260)Screenshot.grab(mc.gameDirectory,"shipyard-wood.png",mc.getMainRenderTarget(),c->{});
+        if(WOOD&&ticks==270&&mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)press(screen,"Применить");
+        if(WOOD&&ticks==310){
+            boolean passed=mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen
+                &&ShipyardModular.configuration(screen.getMenu().inspected())!=null
+                &&ShipyardModular.configuration(screen.getMenu().inspected()).wood().equals("slavicmyths:linden_planks");
+            try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),passed?"PASS actual wood catalogue, linden preview and server-applied refit":"FAIL wood refit");}
+            catch(Exception e){throw new IllegalStateException(e);}mc.stop();
+        }
+        if(!WOOD&&ticks==230) Screenshot.grab(mc.gameDirectory,"shipyard-screen-raft.png",mc.getMainRenderTarget(),c->{});
+        if(!WOOD&&ticks==240) {
             try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),
                 mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen
                     && ShipyardModular.configuration(screen.getMenu().inspected()) != null

@@ -763,7 +763,8 @@ if (project.hasProperty('ocean26Check')) {
             type = 'gameTestServer'
             gameDirectory = file(project.hasProperty('shipFlightCheck') ? 'run-ship-flight-20261202' : 'run-ocean26-20261108')
             systemProperty 'neoforge.enabledGameTestNamespaces',
-                    project.hasProperty('shipFlightCheck') ? 'slavicmyths_ship_flight'
+                    project.hasProperty('shipWoodCheck') ? 'slavicmyths_ship_wood'
+                            : project.hasProperty('shipFlightCheck') ? 'slavicmyths_ship_flight'
                             : project.hasProperty('shipPersistenceStage')
                             ? 'slavicmyths_ship_persist'
                             : project.hasProperty('shipIVDamageCheck')
@@ -787,6 +788,7 @@ if (project.hasProperty('ocean26ClientProbe')) {
             client()
             gameDirectory = file('run-shipyard-preview-20261202')
             systemProperty 'shipyard.preview', 'true'
+            systemProperty 'shipyard.woodPreview', project.hasProperty('shipWoodPreview') ? 'true' : 'false'
             programArguments.addAll '--quickPlaySingleplayer', 'SHIPYARD_PREVIEW', '--width', '1440', '--height', '960'
         }
         ocean26ClientProbe {
