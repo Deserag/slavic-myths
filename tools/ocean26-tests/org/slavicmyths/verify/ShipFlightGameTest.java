@@ -83,9 +83,77 @@ public final class ShipFlightGameTest {
         landingBody.advanceFlight(level,-1,false);
         t.assertTrue(landingBody.mode()==ShipMovingContraption.TravelMode.WATER
             && landingBody.height()==origin.getY(),"Fractional descent skipped safe water landing");
+        // A flight can arrive at a lake above the original departure waterline.
+        for(int x=-10;x<=10;x++) for(int z=-10;z<=10;z++) {
+            level.setBlock(origin.offset(x,5,z),Blocks.WATER.defaultBlockState(),2);
+            level.setBlock(origin.offset(x,4,z),Blocks.WATER.defaultBlockState(),2);
+        }
+        var higher=landing.copy(); higher.putDouble("AirY",origin.getY()+5.01D);
+        var higherBody=ShipMovingContraption.load(higher);
+        higherBody.advanceFlight(level,-1,false);
+        t.assertTrue(higherBody.mode()==ShipMovingContraption.TravelMode.WATER
+                && higherBody.waterlineY()==origin.getY()+5
+                && higherBody.cargo().equals(landingBody.cargo()),"Higher water landing lost mode or cargo");
         var malformed=saved.copy();malformed.remove("AirY");
         t.assertTrue(ShipMovingContraption.load(malformed)==null,"Malformed air height accepted");
 
+        t.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=60, batch="flight_cargo")
+    public static void furnitureAndBelowDeckFurnace(GameTestHelper t) {
+        var world=t.getLevel();
+        for (var type : ShipSectionPlan.ShipClass.values()) {
+            var config=ShipBuildConfiguration.initial(type);
+            int deck=type==ShipSectionPlan.ShipClass.LARGEST ? 12
+                    : type==ShipSectionPlan.ShipClass.LARGE ? 11 : (int)FirstShipHull.MAIN_DECK;
+            net.minecraft.nbt.ListTag engine=null;
+            for(int y=1;y<deck && engine==null;y++)
+                for(int x=-config.width()/2;x<=config.width()/2 && engine==null;x++)
+                    for(int z=-config.length()/2;z<=config.length()/2 && engine==null;z++) {
+                        BlockPos cell=new BlockPos(x,y,z);
+                        if (!ShipModularBlockHull.movingCargoCell(config,cell)) continue;
+                        engine=ShipModularBlockHull.withAddedMovingCargo(world,config,
+                                new net.minecraft.nbt.ListTag(),cell,
+                                org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get().defaultBlockState());
+                    }
+            t.assertTrue(engine!=null,"No valid below-deck engine placement for "+type);
+        }
+        var config=ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.SMALL);
+        BlockPos first=null;
+        for(int y=1;y<15 && first==null;y++)
+            for(int x=-3;x<=3 && first==null;x++)
+                for(int z=-5;z<=5 && first==null;z++) {
+                    var p=new BlockPos(x,y,z);
+                    if (ShipModularBlockHull.movingCargoCell(config,p)
+                            && ShipModularBlockHull.movingCargoCell(config,p.east())) first=p;
+                }
+        t.assertTrue(first!=null,"No adjacent furniture cells");
+        var facing=net.minecraft.core.Direction.NORTH;
+        var chest=Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING,facing);
+        var one=ShipModularBlockHull.withAddedMovingCargo(world,config,new net.minecraft.nbt.ListTag(),first,chest);
+        var pair=ShipModularBlockHull.withAddedMovingCargo(world,config,one,first.east(),chest,true);
+        t.assertTrue(pair!=null && pair.size()==2,"Double chest placement lost cargo");
+        var palette=ShipModularBlockHull.localMotionPalette(config,pair);
+        var property=net.minecraft.world.level.block.ChestBlock.TYPE;
+        var single=net.minecraft.world.level.block.state.properties.ChestType.SINGLE;
+        t.assertTrue(palette.get(first).getValue(property)!=single && palette.get(first.east()).getValue(property)!=single,
+                "Double chest was not joined");
+        var reduced=ShipModularBlockHull.withoutMovingBlock(config,pair,first);
+        t.assertTrue(reduced!=null && reduced.size()==1
+                && ShipModularBlockHull.localMotionPalette(config,reduced).get(first.east()).getValue(property)==single,
+                "Remaining chest did not become single");
+        var bed=Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING,
+                net.minecraft.core.Direction.EAST);
+        var beds=ShipModularBlockHull.withAddedMovingCargo(world,config,new net.minecraft.nbt.ListTag(),first,bed);
+        t.assertTrue(beds!=null && beds.size()==2,"A bed must have exactly two cells");
+        var bedPalette=ShipModularBlockHull.localMotionPalette(config,beds);
+        t.assertTrue(bedPalette.get(first).getValue(net.minecraft.world.level.block.BedBlock.PART)
+                        ==net.minecraft.world.level.block.state.properties.BedPart.FOOT
+                && bedPalette.get(first.east()).getValue(net.minecraft.world.level.block.BedBlock.PART)
+                        ==net.minecraft.world.level.block.state.properties.BedPart.HEAD,"Invalid bed parts");
+        t.assertTrue(ShipModularBlockHull.withoutMovingBlock(config,beds,first.east()).isEmpty(),
+                "Bed breaking left a second bed");
         t.succeed();
     }
 
@@ -147,6 +215,14 @@ public final class ShipFlightGameTest {
         level.setBlock(origin.offset(2,0,0),Blocks.AIR.defaultBlockState(),2);
         level.setBlock(origin.above(3),Blocks.STONE.defaultBlockState(),2);
         t.assertTrue(!ShipMovingClearance.clearAirSweep(level,from,to,palette),"Crew headroom ignored");
+        level.setBlock(origin.above(3),Blocks.AIR.defaultBlockState(),2);
+        level.setBlock(origin.offset(-2,-1,0),Blocks.STONE.defaultBlockState(),2);
+        level.setBlock(origin.offset(2,-1,0),Blocks.STONE.defaultBlockState(),2);
+        var landed=new ShipRigidMotion.SpatialPose(from.x(),origin.getY()+.02D,from.z(),0,0,0);
+        t.assertTrue(ShipMovingClearance.groundedForPacking(level,landed,palette),"Supported dry landing not packable");
+        t.assertTrue(!ShipMovingClearance.groundedForPacking(level,from,palette),"Hover incorrectly accepted as landing");
+        level.setBlock(origin.offset(-2,-1,0),Blocks.AIR.defaultBlockState(),2);
+        t.assertTrue(!ShipMovingClearance.groundedForPacking(level,landed,palette),"Unsupported hull accepted as landed");
         t.succeed();
     }
 }

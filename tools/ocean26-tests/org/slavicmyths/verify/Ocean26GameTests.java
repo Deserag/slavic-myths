@@ -766,6 +766,11 @@ public final class Ocean26GameTests {
                             berth.x(), ship.getY() + 7D, berth.z()));
                     ServerPlayer crewB = player(level, "IVCargoCrewB", new Vec3(
                             berth.x() + .3D, ship.getY() + 7D, berth.z()));
+                    var cargoAim = FirstShipHull.toWorld(2D, 0D,
+                            ship.getX(), ship.getZ(), ship.getYRot());
+                    Vec3 cargoTarget = new Vec3(cargoAim.x(), ship.getY() + 7.5D, cargoAim.z());
+                    crewA.lookAt(EntityAnchorArgument.Anchor.EYES, cargoTarget);
+                    crewB.lookAt(EntityAnchorArgument.Anchor.EYES, cargoTarget);
                     t.assertTrue(ship.openMovingCargo(crewA, 0)
                                     && ship.openMovingCargo(crewB, 0)
                                     && crewA.containerMenu != crewA.inventoryMenu

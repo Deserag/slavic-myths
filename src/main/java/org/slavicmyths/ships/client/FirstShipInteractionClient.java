@@ -94,7 +94,7 @@ public final class FirstShipInteractionClient {
                 return;
             }
             if (!mc.player.isShiftKeyDown()) return;
-        } else if (useMovingDoor(mc, event)) return;
+        } else if (!mc.player.isShiftKeyDown() && useMovingDoor(mc, event)) return;
         if (mc.player.isShiftKeyDown() && !key) {
             placeOnMovingShip(mc, event);
             return;
@@ -272,8 +272,11 @@ public final class FirstShipInteractionClient {
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
             var hit = ShipMovingCargoTarget.hit(ship, eye, end, blocks);
-            if (hit == null || !(blocks.get(hit.cell()).getBlock()
-                    instanceof net.minecraft.world.level.block.DoorBlock)) continue;
+            if (hit == null) continue;
+            var block = blocks.get(hit.cell()).getBlock();
+            if (!(block instanceof net.minecraft.world.level.block.DoorBlock)
+                    && !(block instanceof net.minecraft.world.level.block.TrapDoorBlock)
+                    && !(block instanceof net.minecraft.world.level.block.BedBlock)) continue;
             PacketDistributor.sendToServer(new FirstShipNetwork.UseMovingDoor(
                     ship.getId(), hit.cell().getX(), hit.cell().getY(), hit.cell().getZ()));
             event.setSwingHand(false);

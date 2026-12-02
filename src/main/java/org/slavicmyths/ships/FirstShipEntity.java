@@ -775,12 +775,33 @@ public final class FirstShipEntity extends Boat {
             player.displayClientMessage(Component.literal("Судно должно стоять без экипажа и пассажиров"), true);
             return InteractionResult.FAIL;
         }
+        Vec3 groundedExit = null;
         if (movingBody != null && movingBody.mode() == ShipMovingContraption.TravelMode.AIR) {
-            if (!(level() instanceof net.minecraft.server.level.ServerLevel landingWorld)
-                    || !movingBody.tryWaterLandingAtRest(landingWorld)) {
-                player.displayClientMessage(Component.literal(
-                        "Сначала посадите корабль на воду (Ctrl), затем остановите его и используйте ключ"), true);
+            if (!(level() instanceof net.minecraft.server.level.ServerLevel landingWorld))
                 return InteractionResult.FAIL;
+            if (!movingBody.tryWaterLandingAtRest(landingWorld)) {
+                if (!atHelm || !movingBody.canPackGrounded(landingWorld)) {
+                    player.displayClientMessage(Component.literal(
+                            "Сначала посадите корабль на воду или на ровную твёрдую поверхность (Ctrl)"), true);
+                    return InteractionResult.FAIL;
+                }
+                // Validate a real, safe place for the captain BEFORE discarding the
+                // detached hull. Never drop them from a tall deck onto terrain.
+                int x = net.minecraft.util.Mth.floor(player.getX());
+                int z = net.minecraft.util.Mth.floor(player.getZ());
+                int y = landingWorld.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+                        x, z);
+                BlockPos floor = new BlockPos(x, y - 1, z);
+                Vec3 exit = new Vec3(player.getX(), y + .02D, player.getZ());
+                if (!landingWorld.hasChunkAt(floor)
+                        || !landingWorld.getBlockState(floor).getFluidState().isEmpty()
+                        || !landingWorld.getBlockState(floor).isFaceSturdy(landingWorld, floor,
+                                net.minecraft.core.Direction.UP)
+                        || !landingWorld.noCollision(player, player.getBoundingBox().move(exit.subtract(player.position())))) {
+                    player.displayClientMessage(Component.literal("Нет безопасного места для схода с корабля"), true);
+                    return InteractionResult.FAIL;
+                }
+                groundedExit = exit;
             }
         }
         if (level() instanceof net.minecraft.server.level.ServerLevel server) {
@@ -820,7 +841,11 @@ public final class FirstShipEntity extends Boat {
             // Lower the captain into confirmed open water rather than dropping
             // them from a tall deck. If no such landing exists, use normal gravity.
             BlockPos water = BlockPos.containing(player.getX(), getY(), player.getZ());
-            if (level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)) {
+            if (groundedExit != null) {
+                ((ServerPlayer)player).teleportTo(groundedExit.x(), groundedExit.y(), groundedExit.z());
+                player.setDeltaMovement(Vec3.ZERO);
+                player.fallDistance = 0F;
+            } else if (level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)) {
                 Vec3 target = new Vec3(player.getX(), water.getY() + 1.02D, player.getZ());
                 if (level().noCollision(player, player.getBoundingBox().move(target.subtract(player.position())))) {
                     ((ServerPlayer)player).teleportTo(target.x(), target.y(), target.z());
@@ -1368,8 +1393,37 @@ public final class FirstShipEntity extends Boat {
                 eye.add(player.getLookAngle().scale(5D)), movingBody.palette());
         if (hit == null || (!local.equals(hit.cell())
                 && !movingCellWithinPoseLag(player, local, hit.cell()))
-                || !visibleMovingCell(player, local)
-                || !movingBody.toggleDoor(local)) return false;
+                || !visibleMovingCell(player, local)) return false;
+        var state = movingBody.palette().get(local);
+        if (state == null) return false;
+        if (state.getBlock() instanceof net.minecraft.world.level.block.BedBlock) {
+            if (!aboardMovingShip(player) || isVehicle()
+                    || movingBody.mode() != ShipMovingContraption.TravelMode.WATER
+                    || !(level() instanceof net.minecraft.server.level.ServerLevel server)) {
+                player.displayClientMessage(Component.literal("Для сна посадите и остановите корабль"), true);
+                return false;
+            }
+            if (hasOpenShipMenus(server)) return false;
+            var pose = movingBody.pose();
+            // The existing park transaction validates the whole physical hull
+            // and its cargo. Do not invent a world bed in empty air.
+            if (!movingBody.park(server)) {
+                player.displayClientMessage(Component.literal(
+                        "Для сна пришвартуйте корабль на воде: остановите и выровняйте его по стороне света"), true);
+                return false;
+            }
+            BlockPos restored = BlockPos.containing(pose.x(), movingBody.waterlineY(), pose.z());
+            int turns = Math.floorMod((int)Math.round(pose.yaw() / 90D), 4);
+            initializeNativeHull(restored, turns);
+            movingBody = null;
+            clearMovingCargoCache();
+            entityData.set(MOVING, false);
+            syncMovingCargo();
+            helmControl = ShipRigidMotion.Control.IDLE;
+            player.displayClientMessage(Component.literal("Корабль пришвартован. Нажмите на кровать ещё раз"), true);
+            return true;
+        }
+        if (!movingBody.toggleDoor(local) && !movingBody.toggleTrapdoor(local)) return false;
         syncMovingCargo();
         return true;
     }

@@ -90,6 +90,14 @@ public final class ShipMovingContraption {
         return Math.abs(verticalSpeed) <= .02D && tryWaterLanding(world);
     }
 
+    public boolean canPackGrounded(ServerLevel world) {
+        return mode == TravelMode.AIR && detached && !parked
+                && Math.abs(verticalSpeed) <= .02D
+                && Math.abs(motion.speed()) <= .006D
+                && Math.abs(motion.angularVelocity()) <= .12D
+                && ShipMovingClearance.groundedForPacking(world, spatialPose(), palette);
+    }
+
     private final ShipRigidMotion motion;
     private boolean detached;
     private boolean parked;
@@ -382,6 +390,27 @@ public final class ShipMovingContraption {
             }
         }
         return true;
+    }
+
+    public boolean toggleTrapdoor(BlockPos local) {
+        if (modular == null || !detached || parked || local == null) return false;
+        BlockState state = palette.get(local);
+        if (state == null || !(state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock)
+                || state.is(net.minecraft.world.level.block.Blocks.IRON_TRAPDOOR)) return false;
+        var property = net.minecraft.world.level.block.TrapDoorBlock.OPEN;
+        BlockState changed = state.setValue(property, !state.getValue(property));
+        for (int i = 0; i < cargo.size(); i++) {
+            CompoundTag row = cargo.getCompound(i).copy();
+            if (row.getInt("Kind") != 6 || row.getInt("X") != local.getX()
+                    || row.getInt("Y") != local.getY() || row.getInt("Z") != local.getZ()) continue;
+            CompoundTag properties = row.getCompound("State");
+            properties.putString("open", Boolean.toString(changed.getValue(property)));
+            row.put("State", properties);
+            cargo.set(i, row);
+            palette.put(local, changed);
+            return true;
+        }
+        return false;
     }
 
     public boolean toggleDoor(BlockPos local) {
