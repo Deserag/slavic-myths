@@ -22,6 +22,14 @@ Sources: [VS fork](https://www.curseforge.com/minecraft/mc-mods/valkyrien-skies-
 - FAIL: Sable logs `Failed to apply tag physics properties. Unknown block: create:flywheel` in each dimension without Create installed. This did not stop server startup, but the configuration failure must be resolved or explained before adoption.
 - NOT_RUN: client rendering, assembling a moving sub-level, boarding, block placement/removal, save/reload, collisions, mass/buoyancy, flight, multiplayer, and measured performance. A successful dedicated server boot does not establish these behaviors.
 
+## Follow-up with Create 6.0.10
+
+- Added `create-1.21.1-6.0.10.jar` only to the same isolated `run-server/mods` profile. The file's SHA-512 matched the [Modrinth 6.0.10 release](https://modrinth.com/mod/create/version/UjX6dr61): `11CC8FC049D2F67F6548C7ABFADA6B82A3ADB5C7CA410A742DE04BBCA76E03862C518721B88D806F6E6D768A4D68531FDB903A85859B25D1484D550CC7BAFD4B`.
+- Bound this test server to `127.0.0.1:25575` and reused only its isolated world.
+- PASS: The mod list contains Create 6.0.10, bundled Flywheel 1.0.6 and Ponder 1.0.82, Sable 2.0.6, and Slavic Myths. Create and Sable initialized; Rapier scenes initialized in all three dimensions; server reported `Done (4.343s)!`.
+- PASS: The new `latest.log` has no `Failed to apply tag physics properties` or `Unknown block: create:flywheel` entry. The previous tag error is resolved by loading Create in this profile.
+- NOT_RUN: moving ship behavior and client compatibility. The test server was stopped after log inspection.
+
 ## Decision gate
 
-Keep the native ship implementation. A usable adapter needs a stable ship-to-sub-level mapping that preserves existing models, shipyard, templates, recipes, upgrades and saves. Compare equivalent native and candidate scenarios for movement, crew, damage, cargo, collision and MSPT before changing production dependencies. Resolve the Sable tag error and test a client/server pair first. Do not copy candidate source while artifact licensing is unsettled.
+Keep the native ship implementation. A usable adapter needs a stable ship-to-sub-level mapping that preserves existing models, shipyard, templates, recipes, upgrades and saves. Compare equivalent native and candidate scenarios for movement, crew, damage, cargo, collision and MSPT before changing production dependencies. Test a client/server pair and an actual moving ship first. Do not copy candidate source while artifact licensing is unsettled.
