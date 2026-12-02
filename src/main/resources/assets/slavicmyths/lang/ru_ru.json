@@ -7213,5 +7213,16 @@
   "kupala.phase.2": "Фаза II",
   "kupala.phase.3": "Фаза III",
   "kupala.ritual.night": "Купальский обряд доступен только ночью.",
-  "kupala.ritual.blocked": "Обряд невозможен: рядом уже есть Купала или над водой недостаточно места."
+  "kupala.ritual.blocked": "Обряд невозможен: рядом уже есть Купала или над водой недостаточно места.",
+  "entity.slavicmyths.dozhinnik": "Дожинник — Хранитель последнего снопа",
+  "dozhinnik.phase.1": "Малый жнец",
+  "dozhinnik.phase.2": "Колосс жатвы",
+  "dozhinnik.phase.3": "Ярость земли",
+  "effect.slavicmyths.dozhinnik_root": "Захват лозами",
+  "dozhinnik.ritual.sunset": "Обряд Дожинника доступен на закате.",
+  "death.attack.dozhinnik_strike": "%1$s пал от жатвы %2$s",
+  "block.slavicmyths.dozhinnik_log": "Призванное бревно",
+  "block.slavicmyths.dozhinnik_stone": "Призванный камень",
+  "block.slavicmyths.dozhinnik_earth": "Призванная земля",
+  "block.slavicmyths.dozhinnik_vine": "Лозы Дожинника"
 }

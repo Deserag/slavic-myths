@@ -7215,5 +7215,16 @@
   "kupala.phase.2": "Phase II",
   "kupala.phase.3": "Phase III",
   "kupala.ritual.night": "The Kupala rite is only possible at night.",
-  "kupala.ritual.blocked": "The rite is blocked: Kupala is nearby or there is not enough space above the pool."
+  "kupala.ritual.blocked": "The rite is blocked: Kupala is nearby or there is not enough space above the pool.",
+  "entity.slavicmyths.dozhinnik": "Dozhinnik — Keeper of the Last Sheaf",
+  "dozhinnik.phase.1": "Dwarf Reaper",
+  "dozhinnik.phase.2": "Harvest Colossus",
+  "dozhinnik.phase.3": "Wrath of Earth",
+  "effect.slavicmyths.dozhinnik_root": "Entangled",
+  "dozhinnik.ritual.sunset": "The harvest rite is only possible at sunset.",
+  "death.attack.dozhinnik_strike": "%1$s was reaped by %2$s",
+  "block.slavicmyths.dozhinnik_log": "Summoned log",
+  "block.slavicmyths.dozhinnik_stone": "Summoned stone",
+  "block.slavicmyths.dozhinnik_earth": "Summoned earth",
+  "block.slavicmyths.dozhinnik_vine": "Harvest vines"
 }
