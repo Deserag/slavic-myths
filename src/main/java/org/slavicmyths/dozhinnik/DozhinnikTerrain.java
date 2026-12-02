@@ -31,7 +31,10 @@ public final class DozhinnikTerrain extends SavedData {
   BlockPos start=BlockPos.containing(x,Math.min(w.getMaxBuildHeight()-2,yHint),z);
   for(int d=0;d<=scan;d++){BlockPos p=start.below(d);if(p.getY()<=w.getMinBuildHeight()||!w.hasChunkAt(p))return null;
    BlockState s=w.getBlockState(p),below=w.getBlockState(p.below());
-   if(original(s)>=0&&below.isFaceSturdy(w,p.below(),Direction.UP)&&!DozhinnikContent.temporary(below.getBlock())&&w.getBlockEntity(p.below())==null&&below.getFluidState().isEmpty())return p;
+   // A crop is never replaced. Permit a temporary column in the air immediately above
+   // a crop on farmland, so the ritual field remains a usable combat arena.
+   boolean cropSupport=below.getBlock() instanceof net.minecraft.world.level.block.CropBlock&&w.getBlockState(p.below(2)).is(Blocks.FARMLAND);
+   if(original(s)>=0&&(below.isFaceSturdy(w,p.below(),Direction.UP)||cropSupport)&&!DozhinnikContent.temporary(below.getBlock())&&w.getBlockEntity(p.below())==null&&below.getFluidState().isEmpty())return p;
   }return null;
  }
  public boolean place(ServerLevel w,DozhinnikBoss boss,BlockPos p,Material type){
@@ -40,8 +43,8 @@ public final class DozhinnikTerrain extends SavedData {
   int old=original(w.getBlockState(p));if(old<0||w.getBlockEntity(p)!=null)return false;
   // Never occupy a living entity's collision box with a solid summoned block.
   if(type!=Material.VINE&&!w.getEntitiesOfClass(LivingEntity.class,new AABB(p).inflate(.12),LivingEntity::isAlive).isEmpty())return false;
-  // Avoid direct contact with mechanisms, fluid, and crops. No edits to adjacent cells.
-  for(Direction d:Direction.values()){BlockPos q=p.relative(d);if(!w.hasChunkAt(q)||w.getBlockEntity(q)!=null||!w.getFluidState(q).isEmpty()||w.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.CropBlock)return false;}
+  // Avoid direct contact with mechanisms and fluid. Crops may remain underneath a temporary column; no edits to adjacent cells.
+  for(Direction d:Direction.values()){BlockPos q=p.relative(d);if(!w.hasChunkAt(q)||w.getBlockEntity(q)!=null||!w.getFluidState(q).isEmpty())return false;}
   Lease l=new Lease(boss.getUUID(),p.immutable(),type,old,w.getGameTime()+lifetime(type));leases.put(l.pos,l);setDirty();
   if(!w.setBlock(p,DozhinnikContent.block(type).defaultBlockState(),2)){leases.remove(p);setDirty();return false;}
   w.sendParticles(ParticleTypes.POOF,p.getX()+.5,p.getY()+.5,p.getZ()+.5,3,.3,.3,.3,.02);return true;

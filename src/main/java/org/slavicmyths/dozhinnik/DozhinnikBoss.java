@@ -156,8 +156,15 @@ public final class DozhinnikBoss extends Monster {
  }
  private void roots(ServerLevel w,Vec3 center,int radius,int duration,float damage){
   BlockPos g=ground(w,center);if(g==null)return;var data=DozhinnikTerrain.get(w);Vec3 pos=Vec3.atBottomCenterOf(g);
-  for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++)if(x*x+z*z<=radius*radius){BlockPos q=ground(w,pos.add(x,0,z));if(q!=null&&data.place(w,this,q,Material.VINE))data.place(w,this,q.above(),Material.VINE);}
-  for(Player p:players())if(flat(p.position().subtract(pos)).length()<=radius+.6&&Math.abs(p.getY()-pos.y)<=2.4&&getSensing().hasLineOfSight(p)){
+  var created=new ArrayList<AABB>();
+  for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++)if(x*x+z*z<=radius*radius){
+   BlockPos q=ground(w,pos.add(x,0,z));if(q!=null&&data.place(w,this,q,Material.VINE)){
+    created.add(new AABB(q).inflate(.12));if(data.place(w,this,q.above(),Material.VINE))created.add(new AABB(q.above()).inflate(.12));
+   }
+  }
+  // Existing vines are handled by the terrain contact tick. A failed placement cannot
+  // produce an invisible root attack, even if the global lease budget is exhausted.
+  for(Player p:players())if(created.stream().anyMatch(a->a.intersects(p.getBoundingBox()))&&getSensing().hasLineOfSight(p)){
    if(damage>0)hit(p,damage,false);DozhinnikRoot.apply(this,p,duration);
   }
  }
@@ -187,9 +194,9 @@ public final class DozhinnikBoss extends Monster {
   else{double r=a==Skill.EARTH_RIFT?12:a==Skill.QUAKE?14:form()==1?3:9;double heading=Math.atan2(aim.z,aim.x);for(int i=0;i<12;i++){double d=heading-1.3+i*2.6/11;w.sendParticles(ParticleTypes.POOF,origin.x+Math.cos(d)*r,origin.y+.2,origin.z+Math.sin(d)*r,1,.05,.05,.05,0);}}
  }
  private void perform(ServerLevel w,Skill a,int t){
-  Player p=resolve(locked);if(t<a.first)warning(w,a,t);getNavigation().stop();
+  Player p=resolve(locked);if(t<a.first)warning(w,a,t);if(a!=Skill.WOOD_AMBUSH||t<20||t>=36)getNavigation().stop();
   if(a==Skill.LEAP&&p!=null&&t>=9&&t<24&&getSensing().hasLineOfSight(p)){Vec3 v=flat(p.position().subtract(position())).normalize();if(t==9)setDeltaMovement(v.x*.75,.52,v.z*.75);else if(distanceTo(p)>2.1)setDeltaMovement(v.x*.73,getDeltaMovement().y,v.z*.73);}
-  if(a==Skill.WOOD_AMBUSH&&p!=null&&t>=20&&t<36){Vec3 side=new Vec3(-aim.z,0,aim.x);Vec3 dest=p.position().add(side.scale(2));getNavigation().moveTo(dest.x,dest.y,dest.z,1.25);if(t==31)face(p.position().subtract(position()));}
+  if(a==Skill.WOOD_AMBUSH&&p!=null&&t>=20&&t<36){if(t%5==0){Vec3 side=new Vec3(-aim.z,0,aim.x);Vec3 dest=p.position().add(side.scale(2));getNavigation().moveTo(dest.x,dest.y,dest.z,1.25);}if(t==31)face(p.position().subtract(position()));}
   if(a==Skill.EARTH_CONSUME&&t>=22&&t<44&&t%4==0)for(Player q:players())if(flat(q.position().subtract(origin)).length()<=18&&getSensing().hasLineOfSight(q)){Vec3 v=flat(position().subtract(q.position())).normalize();q.push(v.x*.23,.02,v.z*.23);q.hurtMarked=true;}
   if(!a.impacts.contains(t))return;int i=a.impacts.indexOf(t);
   switch(a){
