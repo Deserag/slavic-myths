@@ -167,9 +167,9 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         }
         if(tab==2)return;
         if(tab==0) {
-            addRenderableWidget(ShipyardWidgets.builder(Component.literal(createRafts?"Плоты / корабли":"Корабли / плоты"),
+            addRenderableWidget(ShipyardWidgets.builder(Component.literal(createRafts?"Плот":"Корабль"),
                 b->{createRafts=!createRafts;chosen=0;selectedLength=0;selectedWidth=0;rebuild();})
-                .bounds(leftPos+18,topPos+79,132,18).build());
+                .bounds(leftPos+18,topPos+79,132,18).style(5).build());
             int maximum=createRafts?VESSELS.length:CLASS_NAMES.length;
             for(int i=0;i<maximum;i++) {
                 final int id=i;
@@ -448,11 +448,14 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     private static void drawSlot(GuiGraphics g,int x,int y){
         g.fill(x,y,x+18,y+18,0xffe2d9bf);g.fill(x,y,x+17,y+17,0xff3d4140);g.fill(x+1,y+1,x+17,y+17,0xff85867e);
     }
+    private void centered(GuiGraphics g,String text,int x,int y,int color){
+        g.drawString(font,text,x-font.width(text)/2,y,color,false);
+    }
     @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
-        g.drawCenteredString(font,"Верстак корабела",300,8,0xffefdfbb);
+        centered(g,"Верстак корабела",300,8,0xffefdfbb);
         g.drawString(font,tab==0?"Каталог проектов":tab==1?"Оборудование":"Оформление",20,64,DARK,false);
         g.drawString(font,"Инвентарь",352,261,0xffebd8af,false);
-        g.drawCenteredString(font,"Судно",525,308,0xffebd8af);
+        centered(g,"Судно",525,308,0xffebd8af);
         if(tab==2){
             g.drawString(font,"Оформление корабля",180,66,DARK,false);
             g.drawWordWrap(font,Component.literal("Изменения оформления пока не реализованы."),180,94,250,DARK);return;
@@ -460,12 +463,12 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         var design=tab==0?creationConfig():nextConfig();
         if(design==null)design=currentConfig();
         String heading=tab==0?(createRafts?VESSELS[chosen]:CLASS_NAMES[chosen]):currentConfig()!=null?MODULAR_OPTIONS[chosen]:"Выберите судно";
-        g.drawCenteredString(font,heading,310,65,DARK);
+        centered(g,heading,310,65,DARK);
         drawBlueprint(g,design);
         if(design!=null){
-            g.drawCenteredString(font,"Длина: "+design.length(),251,239,DARK);
-            g.drawCenteredString(font,"Ширина: "+design.width(),386,239,DARK);
-            g.drawCenteredString(font,design.sailTiers().size()+" мачт · "+design.decks()+" пал.",310,218,0xff6d614b);
+            centered(g,"Длина: "+design.length(),251,239,DARK);
+            centered(g,"Ширина: "+design.width(),386,239,DARK);
+            centered(g,design.sailTiers().size()+" мачт · "+design.decks()+" пал.",310,218,0xff6d614b);
         }
         g.drawString(font,"Материалы",475,65,DARK,false);
         var requirements=costs();
@@ -528,6 +531,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             pose.popPose();
         }
         buffers.endBatch();pose.popPose();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F,1F,1F,1F);
         com.mojang.blaze3d.systems.RenderSystem.disableDepthTest();
         g.fill(184,207,436,208,0xff9b9275);g.fill(184,204,185,211,0xff9b9275);g.fill(435,204,436,211,0xff9b9275);
     }

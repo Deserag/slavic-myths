@@ -65,3 +65,18 @@ Screenshots: docs/media/shipyard-20261202-v2/shipyard-block.png and
 shipyard-screen.png; marker: preview-result.txt in the same directory.
 The preview renders the physical palette; decorative fabric rendered outside
 that palette is not synthesized. No production ship geometry was changed.
+
+
+## Revision 3: corner flicker, typography and selector
+
+Root cause of the corner shimmer was coplanar faces shared by timber, shelf,
+aprons and metal straps, rather than animated color. Recessed overlapping wood
+surfaces and removed all same-facing coplanar intersections. The standalone
+`python tools/shipyard_model_check.py` reproduces the failure on revision 2 and
+passes the corrected model. Removed shadow from all centered workshop text and
+reset shader color after the 3D preview. The category selector is teal and shows
+only Корабль (default) or Плот. No transaction IDs or ship mechanics changed.
+
+Full build PASS; real client and server craft PASS; raft selector text checked
+in the client fixture. Actual screenshots and marker are in
+`docs/media/shipyard-20261202-v3/`. Owner approved the current appearance in chat.

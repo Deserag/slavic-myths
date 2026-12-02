@@ -27,7 +27,7 @@ final class ShipyardWidgets {
             boolean hover=isHoveredOrFocused();
             int border=selected?0xffbd9251:0xff7c6447;
             int fill=selected?0xffefdfb9:hover&&active?0xffe6d3aa:0xffd5c29d;
-            if(style==3){fill=active?0xff38545a:0xff706b5b;border=0xff20363a;}
+            if(style==3||style==5){fill=active?(hover?0xff476970:0xff38545a):0xff706b5b;border=0xff20363a;}
             if(!active && !selected)fill=0xffc7bea9;
             g.fill(x,y,x+w,y+h,border);g.fill(x+1,y+1,x+w-1,y+h-1,fill);
             g.fill(x+2,y+2,x+w-2,y+3,selected?0xffffedc6:0xffeadbbd);
@@ -63,7 +63,7 @@ final class ShipyardWidgets {
                 }
                 String text=font.plainSubstrByWidth(getMessage().getString(),w-10);
                 g.drawString(font,text,x+(w-font.width(text))/2,y+(h-8)/2,
-                    style==3?0xfff0e2c6:active||selected?0xff493b2c:0xff817764,false);
+                    style==3||style==5?0xfff0e2c6:active||selected?0xff493b2c:0xff817764,false);
             }
         }
     }

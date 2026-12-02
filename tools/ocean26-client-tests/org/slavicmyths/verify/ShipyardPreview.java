@@ -59,12 +59,16 @@ public final class ShipyardPreview {
         if(ticks==180) Screenshot.grab(mc.gameDirectory,"shipyard-screen.png",mc.getMainRenderTarget(),c->{});
         if(ticks==190 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
             ((net.minecraft.client.gui.components.Button)screen.children().get(screen.children().size()-1)).onPress();
-        if(ticks==210) {
+        if(ticks==210 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
+            ((net.minecraft.client.gui.components.Button)screen.children().get(3)).onPress();
+        if(ticks==230) Screenshot.grab(mc.gameDirectory,"shipyard-screen-raft.png",mc.getMainRenderTarget(),c->{});
+        if(ticks==240) {
             try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),
                 mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen
                     && ShipyardModular.configuration(screen.getMenu().inspected()) != null
                     && ShipyardModular.configuration(screen.getMenu().inspected()).shipClass() == ShipSectionPlan.ShipClass.MEDIUM
-                    ? "PASS actual block, custom catalogue, 3D preview and server-crafted MEDIUM vessel" : "FAIL preview or craft transaction");}
+                    && ((net.minecraft.client.gui.components.Button)screen.children().get(3)).getMessage().getString().equals("Плот")
+                    ? "PASS actual block, custom catalogue, 3D preview and server-crafted MEDIUM vessel and singular raft selector" : "FAIL preview or craft transaction");}
             catch(Exception e){throw new IllegalStateException(e);}
             mc.stop();
         }
