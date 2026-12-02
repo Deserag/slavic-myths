@@ -7211,5 +7211,7 @@
   "death.attack.kupala_steam": "%1$s обварен паром %2$s",
   "kupala.phase.1": "Фаза I",
   "kupala.phase.2": "Фаза II",
-  "kupala.phase.3": "Фаза III"
+  "kupala.phase.3": "Фаза III",
+  "kupala.ritual.night": "Купальский обряд доступен только ночью.",
+  "kupala.ritual.blocked": "Обряд невозможен: рядом уже есть Купала или над водой недостаточно места."
 }

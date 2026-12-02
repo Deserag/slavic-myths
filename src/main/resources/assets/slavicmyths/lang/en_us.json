@@ -7213,5 +7213,7 @@
   "death.attack.kupala_steam": "%1$s was scalded by %2$s",
   "kupala.phase.1": "Phase I",
   "kupala.phase.2": "Phase II",
-  "kupala.phase.3": "Phase III"
+  "kupala.phase.3": "Phase III",
+  "kupala.ritual.night": "The Kupala rite is only possible at night.",
+  "kupala.ritual.blocked": "The rite is blocked: Kupala is nearby or there is not enough space above the pool."
 }
