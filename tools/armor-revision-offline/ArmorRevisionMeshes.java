@@ -111,6 +111,14 @@ public final class ArmorRevisionMeshes {
                 add(id+"_slim",texture,slot,SnowArmorModel.create(slot,true));
             }
         }
+        if (java.util.Arrays.asList(args).contains("sisters")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = switch (slot) { case HEAD -> "ledeya_helmet"; case CHEST -> "gneteya_chestplate"; case LEGS -> "agneya_leggings"; default -> "tryaseya_boots"; };
+                String texture = "textures/armor/sisters/" + id + ".png";
+                add(id,texture,slot,org.slavicmyths.sisters.client.SistersArmorClient.create(slot,false));
+                add(id+"_slim",texture,slot,org.slavicmyths.sisters.client.SistersArmorClient.create(slot,true));
+            }
+        }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());
         Files.writeString(target,new GsonBuilder().setPrettyPrinting().create().toJson(output));
         System.out.println("ARMOR_MESH_PASS checks="+checks+" models="+output.size());

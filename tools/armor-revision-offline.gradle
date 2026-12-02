@@ -11,6 +11,7 @@ gradle.projectsEvaluated {
   if(p.hasProperty('marineArmorAudit')) args 'marine'
   if(p.hasProperty('zharaArmorAudit')) args 'zhara'
   if(p.hasProperty('snowArmorAudit')) args 'snow'
+  if(p.hasProperty('sistersArmorAudit')) args 'sisters'
  }
  p.tasks.register('armorRevisionBeforeOffline',JavaExec){
   dependsOn c;classpath=p.files(p.file('work/armor-revision/baseline-production.jar'))+p.sourceSets.main.compileClasspath+p.files(p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))
