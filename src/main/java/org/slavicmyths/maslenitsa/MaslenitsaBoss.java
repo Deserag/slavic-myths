@@ -1,0 +1,163 @@
+package org.slavicmyths.maslenitsa;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.slavicmyths.combat.CombatTargeting;
+import org.slavicmyths.combat.CreatureBossBar;
+import org.slavicmyths.combat.CreatureHealthBalance;
+import static org.slavicmyths.maslenitsa.MaslenitsaRules.Skill;
+
+/** Summon-only, server-authoritative phase and telegraph state. */
+public final class MaslenitsaBoss extends Monster {
+ private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(MaslenitsaBoss.class,EntityDataSerializers.INT);
+ private static final EntityDataAccessor<Integer> ATTACK=SynchedEntityData.defineId(MaslenitsaBoss.class,EntityDataSerializers.INT);
+ private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(MaslenitsaBoss.class,EntityDataSerializers.LONG);
+ private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(MaslenitsaBoss.class,EntityDataSerializers.BOOLEAN);
+ private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.maslenitsa","Владычица Пепельного Чучела"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
+ private final Set<UUID> ringHits=new HashSet<>();
+ private final List<Vec3> marks=new ArrayList<>();
+ private Vec3 anchor,origin,aim=new Vec3(0,0,1);
+ private int cooldown=24,transition=0,moveDelay=0,lastSkill=0;
+ public MaslenitsaBoss(EntityType<? extends MaslenitsaBoss> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MaslenitsaRules.MAX_HP).add(Attributes.MOVEMENT_SPEED,.32).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,8).add(Attributes.FOLLOW_RANGE,42).add(Attributes.KNOCKBACK_RESISTANCE,.85);}
+ @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MaslenitsaRules.MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
+ @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ATTACK,0);b.define(START,0L);b.define(ACTIVE,false);}
+ public int form(){return entityData.get(PHASE);}
+ public Skill skill(){return Skill.byId(entityData.get(ATTACK));}
+ public boolean active(){return entityData.get(ACTIVE);}
+ public double age(float partial){return Math.max(0,level().getGameTime()-entityData.get(START)+partial);}
+ @Override protected Component getTypeName(){return Component.translatableWithFallback("entity.slavicmyths.maslenitsa","Владычица Пепельного Чучела");}
+ @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
+ @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
+ @Override public void onRemovedFromLevel(){bar.removeAllPlayers();super.onRemovedFromLevel();}
+ @Override protected void registerGoals(){
+  goalSelector.addGoal(0,new FloatGoal(this));
+  targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Player.class,10,true,false,p->p instanceof Player player&&!player.isCreative()&&!player.isSpectator()));
+ }
+ private boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
+ private List<Player> players(double r){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(r,9,r),p->eligible(p)&&horizontal(position(),p.position())<=r);}
+ private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
+ private static Vec3 flat(Vec3 v){return new Vec3(v.x,0,v.z);}
+ private static double segment(Vec3 p,Vec3 a,Vec3 d,double length){Vec3 v=flat(p.subtract(a));double along=v.dot(d);return along<0||along>length?Double.POSITIVE_INFINITY:v.subtract(d.scale(along)).length();}
+ private void clearAttack(){entityData.set(ATTACK,0);marks.clear();ringHits.clear();}
+ private void begin(Skill a,Player target){
+  origin=position();aim=flat(target.position().subtract(origin)).normalize();if(aim.lengthSqr()<.01)aim=flat(getLookAngle()).normalize();
+  entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());lastSkill=a.id;marks.clear();ringHits.clear();
+  if(a==Skill.DANCE||a==Skill.FINALE){for(Player p:players(30).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList()){marks.add(p.position());if(a==Skill.FINALE)marks.add(p.position().add(aim.scale(3)));}}
+  if(!a.musical())playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.3F,.7F);
+ }
+ private Skill choose(double distance){
+  List<Skill> choices=new ArrayList<>();
+  for(Skill s:Skill.values())if(s.allowed(form())&&distance<=s.reach&&s.id!=lastSkill){
+   if(s==Skill.CHORD&&distance>10||s==Skill.RING&&distance>16)continue;
+   choices.add(s);
+  }
+  if(choices.isEmpty())for(Skill s:Skill.values())if(s.allowed(form())&&distance<=s.reach)choices.add(s);
+  return choices.isEmpty()?Skill.NONE:choices.get(random.nextInt(choices.size()));
+ }
+ private void retreat(Player target){
+  Vec3 away=flat(position().subtract(target.position())).normalize();if(away.lengthSqr()<.01)away=new Vec3(1,0,0);
+  for(int i=0;i<5;i++){
+   double a=(i==0?0:((i%2==0?1:-1)*((i+1)/2)*.65));
+   Vec3 v=new Vec3(away.x*Math.cos(a)-away.z*Math.sin(a),0,away.x*Math.sin(a)+away.z*Math.cos(a));
+   Vec3 p=position().add(v.scale(7));if(anchor!=null&&horizontal(anchor,p)>35)continue;
+   var path=getNavigation().createPath(BlockPos.containing(p),0);
+   if(path!=null&&path.canReach()){getNavigation().moveTo(path,form()==3?1.55:1.35);return;}
+  }
+  // No teleport through walls: if trapped, keep the player-facing cast instead.
+  getNavigation().stop();
+ }
+ @Override public void aiStep(){
+  super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
+  if(anchor==null)anchor=position();
+  int p=Math.max(form(),MaslenitsaRules.phase(getHealth()));
+  if(p!=form()){entityData.set(PHASE,p);clearAttack();transition=24;cooldown=10;playSound(SoundEvents.FIRECHARGE_USE,2,.65F);}
+  bar.setProgress(Math.clamp(getHealth()/Math.max(1,getMaxHealth()),0F,1F));
+  bar.setName(Component.translatableWithFallback("entity.slavicmyths.maslenitsa","Владычица Пепельного Чучела").append(" • "+form()+"/3"));
+  LivingEntity current=getTarget();Player target=current instanceof Player q&&eligible(q)&&horizontal(q.position(),anchor)<=45?q:null;
+  if(target==null){target=players(40).stream().filter(q->horizontal(q.position(),anchor)<=45).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(target);}
+  entityData.set(ACTIVE,target!=null);
+  if(target==null){clearAttack();if(horizontal(anchor,position())>4&&tickCount%20==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);return;}
+  getLookControl().setLookAt(target,40F,30F);
+  setYBodyRot(getYRot());
+  double distance=horizontal(position(),target.position());
+  if(transition>0){transition--;getNavigation().stop();w.sendParticles(ParticleTypes.FLAME,getX(),getY()+3,getZ(),8,1.2,2,1.2,.03);return;}
+  Skill a=skill();
+  if(a!=Skill.NONE){
+   int t=(int)age(0);
+   if(t>=a.duration){clearAttack();cooldown=MaslenitsaRules.cooldown(form());return;}
+   if(form()>1&&distance<9&&--moveDelay<=0){retreat(target);moveDelay=6;}
+   else if(form()==1)getNavigation().stop();
+   perform(w,a,t);return;
+  }
+  if(cooldown>0)cooldown--;
+  if(--moveDelay<=0){moveDelay=7;if(MaslenitsaRules.retreat(form(),distance))retreat(target);else if(distance>(form()==1?5:MaslenitsaRules.preferred(form())))getNavigation().moveTo(target,form()==1?1.2:1.05);else getNavigation().stop();}
+  if(cooldown==0&&getSensing().hasLineOfSight(target)){
+   Skill s=choose(distance);if(s!=Skill.NONE)begin(s,target);
+  }
+ }
+ private void line(ServerLevel w,Vec3 start,Vec3 dir,double range,double width,boolean ash){
+  Vec3 perpendicular=new Vec3(-dir.z,0,dir.x);
+  for(double x=1;x<=range;x+=2)for(double side:new double[]{-width,0,width}){
+   Vec3 p=start.add(dir.scale(x)).add(perpendicular.scale(side));w.sendParticles(ash?ParticleTypes.ASH:ParticleTypes.FLAME,p.x,p.y+.25,p.z,1,.04,.05,.04,0);
+  }
+ }
+ private void circle(ServerLevel w,Vec3 center,double radius,boolean ash){
+  int n=Math.min(48,Math.max(12,(int)(radius*5)));
+  for(int i=0;i<n;i++){double a=i*Math.PI*2/n;w.sendParticles(ash?ParticleTypes.ASH:ParticleTypes.FLAME,center.x+Math.cos(a)*radius,center.y+.25,center.z+Math.sin(a)*radius,1,.04,.08,.04,0);}
+ }
+ private boolean hit(Player p,float damage,boolean burn,boolean ash,double knock){
+  if(!eligible(p)||!getSensing().hasLineOfSight(p)||!p.hurt(damageSources().mobAttack(this),damage))return false;
+  if(burn)p.igniteForSeconds(form()==3?5:3);
+  if(ash){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),this);p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0),this);}
+  if(knock>0){Vec3 d=flat(p.position().subtract(position())).normalize();p.push(d.x*knock,.22,d.z*knock);p.hurtMarked=true;}
+  return true;
+ }
+ private void perform(ServerLevel w,Skill a,int t){
+  float damage=MaslenitsaRules.damage(a,form());
+  if(a.musical())for(var note:MaslenitsaScore.cue(a))if(note.tick()==t)w.playSound(null,getX(),getY()+3,getZ(),MaslenitsaSounds.cue(a),SoundSource.HOSTILE,1.6F*note.strength(),MaslenitsaScore.pitch(note.midi(),64));
+  if(t<a.impact&&t%4==0){
+   switch(a){
+    case SWEEP,SPIN,CHORD,RING -> circle(w,origin,a==Skill.SWEEP?6:a==Skill.SPIN?7:a==Skill.CHORD?11:3,false);
+    case RIBBON,FIRE_NOTE,ASH_WAVE -> line(w,origin,aim,a.reach,a==Skill.ASH_WAVE?2.8:1.15,a==Skill.ASH_WAVE);
+    case DANCE,FINALE -> {for(Vec3 pos:marks)circle(w,pos,a==Skill.FINALE?3:2.5,true);}
+    default -> {}
+   }
+  }
+  if(a==Skill.RING&&t>=a.impact&&t<a.impact+18){double r=2+(t-a.impact)*.76;circle(w,origin,r,false);for(Player p:players(20))if(MaslenitsaRules.ring(horizontal(origin,p.position()),r)&&!ringHits.contains(p.getUUID())&&hit(p,damage,true,false,.8))ringHits.add(p.getUUID());return;}
+  if(a==Skill.DANCE||a==Skill.FINALE){
+   int pulse=a==Skill.FINALE?10:9;
+   if(t>=a.impact&&(t-a.impact)%pulse==0){for(Vec3 pos:marks){w.sendParticles(ParticleTypes.FLAME,pos.x,pos.y+1,pos.z,28,.8,1.4,.8,.05);for(Player p:players(35))if(horizontal(pos,p.position())<= (a==Skill.FINALE?3:2.5)&&Math.abs(p.getY()-pos.y)<3&&ringHits.add(p.getUUID()))hit(p,damage,true,a==Skill.FINALE,.45);}ringHits.clear();}return;
+  }
+  if(t!=a.impact)return;
+  for(Player p:players(a.reach+7)){double d=horizontal(origin,p.position());if(Math.abs(p.getY()-origin.y)>7)continue;boolean inside=switch(a){
+   case SWEEP -> d<=a.reach&&(d<2||flat(p.position().subtract(origin)).normalize().dot(aim)>.15);
+   case RIBBON,FIRE_NOTE -> segment(p.position(),origin,aim,a.reach)<=1.35;
+   case ASH_WAVE -> segment(p.position(),origin,aim,a.reach)<=3.2;
+   case SPIN,CHORD -> d<=a.reach;
+   default -> false;};
+   if(inside)hit(p,damage,a!=Skill.ASH_WAVE,a==Skill.ASH_WAVE,a==Skill.CHORD?1.65:a==Skill.SPIN?.85:.35);
+  }
+  w.sendParticles(a==Skill.ASH_WAVE?ParticleTypes.ASH:ParticleTypes.FLAME,origin.x,origin.y+2,origin.z,22,1.2,1,1.2,.08);
+ }
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("MaslenitsaPhase",form());if(anchor!=null){n.putDouble("RitualX",anchor.x);n.putDouble("RitualY",anchor.y);n.putDouble("RitualZ",anchor.z);}}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(MaslenitsaRules.phase(getHealth()),Math.clamp(n.getInt("MaslenitsaPhase"),1,3)));clearAttack();cooldown=30;if(n.contains("RitualX"))anchor=new Vec3(n.getDouble("RitualX"),n.getDouble("RitualY"),n.getDouble("RitualZ"));}
+}
