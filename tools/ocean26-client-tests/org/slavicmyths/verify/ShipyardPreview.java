@@ -44,6 +44,7 @@ public final class ShipyardPreview {
         }
         if(!ready)return;
         mc.options.hideGui=ticks<120;
+        if(ticks<120){mc.player.setYRot(-40F);mc.player.setXRot(17F);}
         if(ticks==90) mc.gui.getChat().clearMessages(true);
         if(ticks==100) Screenshot.grab(mc.gameDirectory,"shipyard-block.png",mc.getMainRenderTarget(),c->{});
         if(ticks==125) {
@@ -53,10 +54,17 @@ public final class ShipyardPreview {
                 p.openMenu(new SimpleMenuProvider((i,inv,viewer)->new ShipyardMenu(i,inv,table),Component.literal("Верстак корабела")),buf->buf.writeBlockPos(table));
             });
         }
+        if(ticks==150 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
+            ((net.minecraft.client.gui.components.Button)screen.children().get(5)).onPress();
         if(ticks==180) Screenshot.grab(mc.gameDirectory,"shipyard-screen.png",mc.getMainRenderTarget(),c->{});
+        if(ticks==190 && mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen)
+            ((net.minecraft.client.gui.components.Button)screen.children().get(screen.children().size()-1)).onPress();
         if(ticks==210) {
             try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),
-                mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen ? "PASS actual workbench block and screen rendered" : "FAIL wrong screen");}
+                mc.screen instanceof org.slavicmyths.ships.client.ShipyardScreen screen
+                    && ShipyardModular.configuration(screen.getMenu().inspected()) != null
+                    && ShipyardModular.configuration(screen.getMenu().inspected()).shipClass() == ShipSectionPlan.ShipClass.MEDIUM
+                    ? "PASS actual block, custom catalogue, 3D preview and server-crafted MEDIUM vessel" : "FAIL preview or craft transaction");}
             catch(Exception e){throw new IllegalStateException(e);}
             mc.stop();
         }

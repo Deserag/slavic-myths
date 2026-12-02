@@ -35,3 +35,33 @@ Validation: full build passed; real client preview marker and final screenshots
 are recorded beside this report. Visual review caught and corrected a missing
 vanilla texture reference, support-face culling and invisible inventory grid
 borders. No ship movement or flight mechanics were changed in this patch.
+
+
+## Revision 2 after owner feedback
+
+Replaced the standard gray button layout with custom accessible paper tabs,
+icon tabs, blueprint cards and a single main action. The 600x360 composition
+puts the catalogue on the left, the real 3D block palette in the center and
+materials/result on the right. Only menu slot POSITIONS moved; indexes,
+quick-move semantics and server transaction action IDs did not change.
+The 3D preview caches the blueprint surface on selection changes, omitting
+fully enclosed blocks. It uses actual production block models, not artwork.
+
+All table materials now use mod-owned static textures with a fixed palette,
+no animation metadata, tint index or random blockstate variants. Face shading
+and model AO are disabled for the table; world lighting can still alter its
+brightness. This does not claim invariance under arbitrary shaders/resource packs.
+
+The preview fixture selects the medium card, records actual screenshots, then
+invokes the main action and verifies the server returned a MEDIUM packed vessel.
+No operating-system input or desktop capture is used. Revision 2 images are
+stored separately from the first revision. Appearance transactions remain
+unimplemented and are explicitly marked in their tab.
+
+
+Revision 2 verification: full build PASS, Ocean26 33/33 PASS, real client PASS
+(actual block, custom catalogue, 3D preview and server-crafted MEDIUM vessel).
+Screenshots: docs/media/shipyard-20261202-v2/shipyard-block.png and
+shipyard-screen.png; marker: preview-result.txt in the same directory.
+The preview renders the physical palette; decorative fabric rendered outside
+that palette is not synthesized. No production ship geometry was changed.

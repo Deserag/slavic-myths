@@ -1,15 +1,15 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "wood": "minecraft:block/spruce_planks",
-    "edge": "minecraft:block/stripped_spruce_log",
-    "metal": "minecraft:block/anvil",
+    "wood": "slavicmyths:block/shipyard_wood",
+    "edge": "slavicmyths:block/shipyard_edge",
+    "metal": "slavicmyths:block/shipyard_metal",
     "paper": "slavicmyths:block/shipyard_blueprint",
-    "ink": "minecraft:block/cyan_terracotta",
-    "cloth": "minecraft:block/blue_wool",
-    "blade": "minecraft:block/iron_block",
-    "carving": "minecraft:block/sandstone_top",
-    "particle": "minecraft:block/spruce_planks"
+    "ink": "slavicmyths:block/shipyard_ink",
+    "cloth": "slavicmyths:block/shipyard_cloth",
+    "blade": "slavicmyths:block/shipyard_blade",
+    "carving": "slavicmyths:block/shipyard_carving",
+    "particle": "slavicmyths:block/shipyard_wood"
   },
   "elements": [
     {
@@ -42,7 +42,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -74,7 +75,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -106,7 +108,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -138,7 +141,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -170,7 +174,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -202,7 +207,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -234,7 +240,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -266,7 +273,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -298,7 +306,8 @@
         "west": {
           "texture": "#wood"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -330,7 +339,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -362,7 +372,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -394,7 +405,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -426,7 +438,8 @@
         "west": {
           "texture": "#wood"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -458,7 +471,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -490,7 +504,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -522,7 +537,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -554,7 +570,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -586,7 +603,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -618,7 +636,8 @@
         "west": {
           "texture": "#metal"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -686,7 +705,8 @@
             16
           ]
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -718,7 +738,8 @@
         "west": {
           "texture": "#cloth"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -750,7 +771,8 @@
         "west": {
           "texture": "#cloth"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -782,7 +804,8 @@
         "west": {
           "texture": "#edge"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -814,7 +837,8 @@
         "west": {
           "texture": "#wood"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -846,7 +870,8 @@
         "west": {
           "texture": "#blade"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -878,7 +903,8 @@
         "west": {
           "texture": "#carving"
         }
-      }
+      },
+      "shade": false
     },
     {
       "from": [
@@ -910,7 +936,9 @@
         "west": {
           "texture": "#carving"
         }
-      }
+      },
+      "shade": false
     }
-  ]
+  ],
+  "ambientocclusion": false
 }
