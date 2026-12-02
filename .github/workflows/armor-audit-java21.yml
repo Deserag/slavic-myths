@@ -19,11 +19,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow numpy matplotlib
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - name: Perunite static resource checks
         run: python tools/verify_perunite_armor_audit.py
       - name: Serpent static resource checks
         run: python tools/verify_serpent_armor_audit.py
+      - name: Poloz static resource checks
+        run: python tools/verify_poloz_armor_audit.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Native armor geometry and UV checks
