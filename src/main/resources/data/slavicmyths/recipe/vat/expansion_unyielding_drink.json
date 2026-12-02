@@ -1,0 +1,41 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "MUST",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:znakhar_mystic_base"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:znakhar_bone_powder"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:znakhar_cleansing_base"
+      },
+      "count": 2
+    }
+  ],
+  "time": 2000,
+  "result": {
+    "id": "slavicmyths:mead_must",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "unyielding_drink"
+      }
+    }
+  },
+  "remainders": []
+}

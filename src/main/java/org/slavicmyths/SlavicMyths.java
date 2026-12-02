@@ -35,6 +35,8 @@ public final class SlavicMyths {
         org.slavicmyths.kitchen.KitchenII.init(bus);
         org.slavicmyths.storage.Household.init();
         org.slavicmyths.brewing.Brewing.init(bus);
+        org.slavicmyths.znakharstvo.ZnakharContent.init();
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,org.slavicmyths.znakharstvo.ZnakharDolls.CONFIG,"slavicmyths-znakharstvo.toml");
         org.slavicmyths.village.VillageRoles.init(bus);
         org.slavicmyths.village.VillageFoundation.init(bus);
         org.slavicmyths.kitchen.KitchenRecipe.SERIALIZER.getId();
@@ -45,6 +47,7 @@ public final class SlavicMyths {
         org.slavicmyths.nethersmithing.NetherArmor.init();
         org.slavicmyths.winter.SnowArmor.init();
         org.slavicmyths.savanna.SteppeArmor.init();
+        org.slavicmyths.regionalarmor.RegionalArmor.init();
         org.slavicmyths.savanna.SteppeWeapons.init();
         org.slavicmyths.savanna.SteppeResources.init();
         org.slavicmyths.savanna.SteppeCloak.init();
@@ -133,6 +136,9 @@ public final class SlavicMyths {
         org.slavicmyths.sisters.SistersArmor.init();
         org.slavicmyths.sisters.TremorRune.init();
         org.slavicmyths.sisters.SistersContent.init(bus);
+        org.slavicmyths.maslenitsa.MaslenitsaContent.init();
+        org.slavicmyths.kupala.KupalaContent.init();
+        org.slavicmyths.dozhinnik.DozhinnikContent.init();
         org.slavicmyths.marine.PharaohkaContent.init(bus);
         org.slavicmyths.marine.TsarPikeContent.init(bus);
         org.slavicmyths.marine.DeepSeaSerpentContent.init(bus);

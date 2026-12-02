@@ -1,0 +1,40 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "MUST",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:bread"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 1200,
+  "result": {
+    "id": "slavicmyths:kvass_wort",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "honey_kvass"
+      }
+    }
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

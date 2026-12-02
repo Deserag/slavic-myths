@@ -5,7 +5,9 @@ import org.slavicmyths.nethersmithing.*;
 
 public final class NetherArmorClient {
  private static final Map<String,Model> MODELS=new HashMap<>();
- @SubscribeEvent public static void register(RegisterClientExtensionsEvent event){for(var entry:NetherArmor.ITEMS.entrySet())event.registerItem(new IClientItemExtensions(){@Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){if(!(stack.getItem() instanceof NetherArmor.Piece p)||!p.king)return original;var model=model(slot,slim(entity));model.animate(entity);return model;}},entry.getValue().get());}
+ private static final class ZharaHolder { static final ZharaArmor MODEL = new ZharaArmor(); }
+ public static HumanoidModel<LivingEntity> zhara(EquipmentSlot slot,LivingEntity entity){return ZharaHolder.MODEL.model(entity,slot);}
+ @SubscribeEvent public static void register(RegisterClientExtensionsEvent event){for(var entry:NetherArmor.ITEMS.entrySet())event.registerItem(new IClientItemExtensions(){@Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){if(!(stack.getItem() instanceof NetherArmor.Piece p))return original;if(!p.king)return zhara(slot,entity);var model=model(slot,slim(entity));model.animate(entity);return model;}},entry.getValue().get());}
  public static boolean slim(LivingEntity e){return e instanceof AbstractClientPlayer p&&p.getSkin().model()==PlayerSkin.Model.SLIM;}
  public static Model model(EquipmentSlot slot,boolean slim){return MODELS.computeIfAbsent(slot.getName()+slim,key->create(slot,slim));}
  public static Model create(EquipmentSlot slot,boolean slim){try(var in=NetherArmorClient.class.getResourceAsStream("/assets/slavicmyths/nether_armor_rigs/infernal_king.json")){var data=JsonParser.parseReader(new java.io.InputStreamReader(java.util.Objects.requireNonNull(in),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();var mesh=new MeshDefinition();var root=mesh.getRoot();Map<String,PartDefinition> defs=new LinkedHashMap<>();defs.put("root",root);

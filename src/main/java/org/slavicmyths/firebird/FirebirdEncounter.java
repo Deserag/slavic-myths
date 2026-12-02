@@ -17,13 +17,14 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 public final class FirebirdEncounter extends SavedData {
     public long observed=-1,eligible=-1,processed=-1,startDay,lastSeen;
     public UUID event,bird;public BlockPos anchor=BlockPos.ZERO;
+    public boolean znakharRelicIssued;
     public int planned,issued,remaining;public int[] outcomes={-1,-1,-1};
     public static FirebirdEncounter get(ServerLevel w){return w.getServer().overworld().getDataStorage().computeIfAbsent(new Factory<>(FirebirdEncounter::new,FirebirdEncounter::load),"slavicmyths_firebird");}
     public boolean owns(FirebirdEntity b){return event!=null&&event.equals(b.visit)&&b.getUUID().equals(bird);}
     public static FirebirdEncounter load(CompoundTag n,HolderLookup.Provider p){var d=new FirebirdEncounter();d.observed=Math.max(-1,n.getLong("Observed"));d.eligible=n.contains("Eligible")?n.getLong("Eligible"):-1;d.processed=n.contains("Processed")?n.getLong("Processed"):-1;
-        if(n.hasUUID("Event")&&n.hasUUID("Bird")){d.event=n.getUUID("Event");d.bird=n.getUUID("Bird");d.anchor=BlockPos.of(n.getLong("Anchor"));d.startDay=n.getLong("StartDay");d.lastSeen=n.getLong("LastSeen");d.planned=Math.clamp(n.getInt("Planned"),2,3);d.issued=n.getInt("Issued")&7;d.remaining=Math.clamp(n.getInt("Remaining"),0,2000);var a=n.getIntArray("Outcomes");for(int i=0;i<Math.min(3,a.length);i++)d.outcomes[i]=a[i]>=0&&a[i]<3?a[i]:-1;}
+        if(n.hasUUID("Event")&&n.hasUUID("Bird")){d.event=n.getUUID("Event");d.bird=n.getUUID("Bird");d.anchor=BlockPos.of(n.getLong("Anchor"));d.startDay=n.getLong("StartDay");d.lastSeen=n.getLong("LastSeen");d.planned=Math.clamp(n.getInt("Planned"),2,3);d.issued=n.getInt("Issued")&7;d.znakharRelicIssued=n.getBoolean("ZnakharRelicIssued");d.remaining=Math.clamp(n.getInt("Remaining"),0,2000);var a=n.getIntArray("Outcomes");for(int i=0;i<Math.min(3,a.length);i++)d.outcomes[i]=a[i]>=0&&a[i]<3?a[i]:-1;}
         return d;}
-    @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider p){n.putInt("Version",1);n.putLong("Observed",observed);n.putLong("Eligible",eligible);n.putLong("Processed",processed);if(event!=null){n.putUUID("Event",event);n.putUUID("Bird",bird);n.putLong("Anchor",anchor.asLong());n.putLong("StartDay",startDay);n.putLong("LastSeen",lastSeen);n.putInt("Planned",planned);n.putInt("Issued",issued);n.putInt("Remaining",remaining);n.putIntArray("Outcomes",outcomes);}return n;}
+    @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider p){n.putInt("Version",1);n.putLong("Observed",observed);n.putLong("Eligible",eligible);n.putLong("Processed",processed);if(event!=null){n.putUUID("Event",event);n.putUUID("Bird",bird);n.putLong("Anchor",anchor.asLong());n.putLong("StartDay",startDay);n.putLong("LastSeen",lastSeen);n.putInt("Planned",planned);n.putInt("Issued",issued);n.putBoolean("ZnakharRelicIssued",znakharRelicIssued);n.putInt("Remaining",remaining);n.putIntArray("Outcomes",outcomes);}return n;}
     public void close(ServerLevel w){if(event==null)return;event=null;bird=null;eligible=FirebirdRules.nextNight(Math.max(observed,Math.floorDiv(w.getDayTime(),24000)),w.random);setDirty();}
     public static BlockPos surface(ServerLevel w,int x,int z){
         if(!w.hasChunk(x>>4,z>>4))return null;
@@ -46,7 +47,7 @@ public final class FirebirdEncounter extends SavedData {
         var players=w.players().stream().filter(p->p.isAlive()&&!p.isSpectator()&&!p.isCreative()).toList();if(players.isEmpty())return;var observer=players.get(w.random.nextInt(players.size()));
         for(int i=0;i<16;i++){double a=w.random.nextDouble()*Math.PI*2,r=32+w.random.nextDouble()*32;var p=surface(w,(int)Math.floor(observer.getX()+Math.cos(a)*r),(int)Math.floor(observer.getZ()+Math.sin(a)*r));if(p==null)continue;
             var b=FirebirdContent.ENTITY.get().create(w);if(b==null)return;b.moveTo(p.getX()+.5,p.getY()+10+w.random.nextInt(15),p.getZ()+.5,w.random.nextFloat()*360,0);if(!org.slavicmyths.world.EncounterPlacement.clear(w,b.getBoundingBox())||!observer.hasLineOfSight(b))continue;
-            d.event=UUID.randomUUID();d.bird=b.getUUID();d.anchor=p;d.startDay=day;d.lastSeen=w.getGameTime();d.planned=2+w.random.nextInt(2);d.issued=0;d.remaining=FirebirdRules.delay(true,w.random);Arrays.fill(d.outcomes,-1);b.visit=d.event;b.anchor=p;d.setDirty();
+            d.event=UUID.randomUUID();d.bird=b.getUUID();d.anchor=p;d.startDay=day;d.lastSeen=w.getGameTime();d.planned=2+w.random.nextInt(2);d.issued=0;d.znakharRelicIssued=false;d.remaining=FirebirdRules.delay(true,w.random);Arrays.fill(d.outcomes,-1);b.visit=d.event;b.anchor=p;d.setDirty();
             if(w.addFreshEntity(b)){d.processed=day;d.setDirty();}else{d.event=null;d.bird=null;d.setDirty();}return;}
     }
 }

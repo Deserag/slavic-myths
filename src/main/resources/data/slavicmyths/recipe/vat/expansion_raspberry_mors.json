@@ -1,0 +1,41 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "INFUSION",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:raspberry"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:wooden_mug"
+      },
+      "count": 8
+    }
+  ],
+  "time": 400,
+  "result": {
+    "id": "slavicmyths:raspberry_mors_mug",
+    "count": 8
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

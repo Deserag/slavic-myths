@@ -1,0 +1,46 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "WORT",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:malted_barley"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:rye_grain"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 1600,
+  "result": {
+    "id": "slavicmyths:light_beer_wort",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "bogatyr_beer"
+      }
+    }
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

@@ -45,7 +45,7 @@ public final class Runes {
   if(s.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow.Empowered)return 3;
  if(s.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff)return 3;
  if(s.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece)return 3;
-   if(s.getItem() instanceof org.slavicmyths.marine.MarineArmor.Piece)return 2;
+   if(s.getItem() instanceof org.slavicmyths.marine.MarineArmor.Piece)return 3;
   if(org.slavicmyths.nethersmithing.NetherWeapons.owns(s))return 2;
   if(s.getItem() instanceof org.slavicmyths.nethersmithing.NetherArmor.Piece p)return org.slavicmyths.nethersmithing.NetherArmorRules.sockets(p.king,p.getType());
   if(org.slavicmyths.industry.ChudTools.multi(s)||s.is(org.slavicmyths.industry.ChudTools.PICKAXE.get()))return 2;
@@ -58,9 +58,10 @@ public final class Runes {
  public static int max(ItemStack s){return Math.max(capacity(s),org.slavicmyths.item.ItemState.runes(s).slots());}
  /** Explicit material progression; unknown/decorative materials never gain sockets implicitly. */
  public static int armorCapacity(ResourceLocation material){return switch(material.toString()){
-  case "minecraft:chainmail","minecraft:gold","minecraft:iron","minecraft:turtle","slavicmyths:gambeson","slavicmyths:plate"->1;
-  case "minecraft:diamond","minecraft:netherite"->2;
-  case "slavicmyths:perunite","slavicmyths:dragon","slavicmyths:snow_armor"->3;
+  case "minecraft:chainmail","minecraft:gold","minecraft:iron","minecraft:turtle","slavicmyths:gambeson","slavicmyths:plate","slavicmyths:steppe_armor"->1;
+  case "minecraft:diamond","minecraft:netherite","slavicmyths:poloz_armor"->2;
+  case "slavicmyths:perunite","slavicmyths:dragon","slavicmyths:snow_armor","slavicmyths:desert_armor","slavicmyths:malachite_armor","slavicmyths:rogue_armor","slavicmyths:vedun_armor"->3;
+  case "slavicmyths:earth_world_armor"->4;
   default->0;
  };}
  public static boolean compatible(ItemStack equipment,String id){if(org.slavicmyths.marine.MarineRunes.marine(id))return capacity(equipment)>0&&org.slavicmyths.marine.MarineRunes.supports(equipment,id);if(org.slavicmyths.netherboss.NetherBossRunes.rune(id))return capacity(equipment)>0&&org.slavicmyths.netherboss.NetherBossRunes.supports(equipment,id);if(id.equals("shadow_face"))return equipment.getItem() instanceof ArmorItem a&&a.getType()==ArmorItem.Type.CHESTPLATE&&capacity(equipment)>0;if(org.slavicmyths.burningislands.MagmaRunes.rune(id))return org.slavicmyths.burningislands.MagmaRunes.supports(equipment)&&capacity(equipment)>0;if(id.equals("ash_mantle"))return armor(equipment)&&capacity(equipment)>0;var rune=RuneDefinition.ALL.get(id);return rune!=null&&capacity(equipment)>0&&(org.slavicmyths.rpg.tools.ToolRuneRules.tool(id)?org.slavicmyths.rpg.tools.ToolRuneContent.supports(equipment,id):AdvancedRunes.newRune(id)?AdvancedRunes.supports(equipment,id):(org.slavicmyths.gorynych.GorynychContent.RUNES.contains(id)?org.slavicmyths.gorynych.GorynychEquipment.supports(equipment,id):id.equals("frost_resistance")?armor(equipment):(id.equals("frost")||id.equals("waning"))?Set.of("sword","dagger","spear","heavy","staff","bow","whip").contains(category(equipment)):org.slavicmyths.rewards.RewardContent.RUNES.contains(id)?org.slavicmyths.rewards.RewardRunes.supports(equipment,id):id.equals("earth_heart_iii")?armor(equipment):org.slavicmyths.industry.MiningRunes.mining(id)?equipment.getItem() instanceof PickaxeItem:RareRunes.rare(id)?RareRunes.supports(equipment,id):RuneBalance.modern(id)?RuneRework.supports(equipment,id):(id.equals("earth_lord_iv")?rune.categories().contains(category(equipment)):(id.equals("ominous_aura")&&armor(equipment)||rune.categories().contains(category(equipment))))));}

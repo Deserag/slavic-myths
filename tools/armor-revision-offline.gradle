@@ -6,8 +6,12 @@ gradle.projectsEvaluated {
   destinationDirectory.set(p.file('work/armor-revision/offline-classes'));options.release.set(21);options.encoding='UTF-8'
  }
  p.tasks.register('armorRevisionOffline',JavaExec){
-  dependsOn c;classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs,p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))
+  dependsOn c,p.tasks.named('processResources');classpath=p.sourceSets.main.compileClasspath+p.sourceSets.main.output+p.files(p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))
   mainClass.set('org.slavicmyths.client.ArmorRevisionMeshes');args p.file('work/armor-revision/meshes-after.json').absolutePath
+  if(p.hasProperty('marineArmorAudit')) args 'marine'
+  if(p.hasProperty('zharaArmorAudit')) args 'zhara'
+  if(p.hasProperty('snowArmorAudit')) args 'snow'
+  if(p.hasProperty('sistersArmorAudit')) args 'sisters'
  }
  p.tasks.register('armorRevisionBeforeOffline',JavaExec){
   dependsOn c;classpath=p.files(p.file('work/armor-revision/baseline-production.jar'))+p.sourceSets.main.compileClasspath+p.files(p.file('work/armor-revision/offline-classes'),p.file('tools/kuzya-test-resources'))

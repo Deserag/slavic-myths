@@ -15,6 +15,7 @@ import org.slavicmyths.item.ModGear;
 import org.slavicmyths.registry.ModItems;
 
 public final class SnowArmor {
+    public static final DeferredHolder<Item,Item> TEMPERED_INGOT=ModItems.ITEMS.register("winter_armor_ingot",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL=ModGear.ARMOR_MATERIALS.register("snow_armor",()->new ArmorMaterial(
         Map.of(ArmorItem.Type.HELMET,4,ArmorItem.Type.CHESTPLATE,9,ArmorItem.Type.LEGGINGS,7,ArmorItem.Type.BOOTS,4),
         18,SoundEvents.ARMOR_EQUIP_NETHERITE,()->Ingredient.of(ModItems.WINTER_STEEL_INGOT.get()),

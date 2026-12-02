@@ -1,0 +1,41 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "WORT",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:malted_barley"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:hops"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:st_johns_wort"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 2
+    }
+  ],
+  "time": 1600,
+  "result": {
+    "id": "slavicmyths:light_beer_wort",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "miner_beer"
+      }
+    }
+  },
+  "remainders": []
+}

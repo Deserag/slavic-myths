@@ -27,6 +27,6 @@ import org.slavicmyths.registry.ModItems;
  private static final class Category implements IRecipeCategory<KitchenRecipe>{private final IDrawable icon;Category(IGuiHelper h){icon=h.createDrawableIngredient(VanillaTypes.ITEM_STACK,new ItemStack(ModItems.KITCHEN_TABLE.get()));}
  public RecipeType<KitchenRecipe> getRecipeType(){return TYPE;}public Component getTitle(){return ModItems.KITCHEN_TABLE.get().getDescription();}public int getWidth(){return 160;}public int getHeight(){return 62;}public IDrawable getIcon(){return icon;}
  public void setRecipe(IRecipeLayoutBuilder layout,KitchenRecipe r,IFocusGroup focus){for(int i=0;i<r.parts().size();i++){var part=r.parts().get(i);layout.addSlot(RecipeIngredientRole.INPUT,i%2*20,i/2*20).addItemStacks(Arrays.stream(part.ingredient().getItems()).map(s->s.copyWithCount(part.count())).toList());}layout.addSlot(RecipeIngredientRole.INPUT,64,12).addIngredients(r.tool());layout.addSlot(RecipeIngredientRole.OUTPUT,132,12).addItemStack(r.result());}
- public void draw(KitchenRecipe r,IRecipeSlotsView slots,GuiGraphics g,double x,double y){if(r.pot())g.drawString(Minecraft.getInstance().font,Component.translatable("kitchen.slavicmyths.servings",r.servings(),r.servings()),48,47,0xff333333,false);}
+ public void draw(KitchenRecipe r,IRecipeSlotsView slots,GuiGraphics g,double x,double y){if(r.servings()>0)g.drawString(Minecraft.getInstance().font,Component.translatable("kitchen.slavicmyths.servings",r.servings(),r.servings()),48,47,0xff333333,false);}
  }
 }

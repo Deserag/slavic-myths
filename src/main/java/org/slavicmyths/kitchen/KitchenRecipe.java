@@ -16,10 +16,10 @@ public record KitchenRecipe(String mode,List<Part> parts,Ingredient tool,int tim
  public static final DeferredHolder<RecipeType<?>,RecipeType<KitchenRecipe>> TYPE=ArmorerRecipe.TYPES.register("kitchen",()->new RecipeType<>(){public String toString(){return "slavicmyths:kitchen";}});
  public static final DeferredHolder<RecipeSerializer<?>,Serializer> SERIALIZER=ArmorerRecipe.SERIALIZERS.register("kitchen",Serializer::new);
  public KitchenRecipe {
-  if(!List.of("ROLLING","POT").contains(mode)||parts.isEmpty()||parts.size()>4||time<1||result.isEmpty()||result.getCount()>result.getMaxStackSize()||servings<0||servings>64||mode.equals("POT")&&servings==0||mode.equals("ROLLING")&&servings!=0||remainders.size()>2)throw new IllegalArgumentException("Invalid kitchen recipe");
+  if(!List.of("ROLLING","POT","ALCHEMY").contains(mode)||parts.isEmpty()||parts.size()>4||time<1||result.isEmpty()||result.getCount()>result.getMaxStackSize()||servings<0||servings>64||mode.equals("POT")&&servings==0||!mode.equals("POT")&&servings!=0||remainders.size()>2)throw new IllegalArgumentException("Invalid kitchen recipe");
   parts=List.copyOf(parts);result=result.copy();remainders=remainders.stream().map(ItemStack::copy).toList();
  }
- public boolean pot(){return mode.equals("POT");}
+ public boolean pot(){return mode.equals("POT")||mode.equals("ALCHEMY");}
  /** Allocate counted demands across all four slots, including overlapping tags. Extra unrelated stacks reject. */
  public int[] allocation(KitchenInput input){return allocation(parts,input);}
  public static int[] allocation(List<Part> parts,KitchenInput input){

@@ -25,11 +25,11 @@ public final class MarineArmorGameTests {
         t.assertTrue(MarineArmor.BOOTS.get() instanceof ArmorItem, "Boots are not vanilla armor");
         var stats = MarineArmor.MATERIAL.get().defense();
         t.assertTrue(stats.get(ArmorItem.Type.HELMET) == 3
-            && stats.get(ArmorItem.Type.CHESTPLATE) == 8
-            && stats.get(ArmorItem.Type.LEGGINGS) == 6
-            && stats.get(ArmorItem.Type.BOOTS) == 3, "Armor points not 20");
-        t.assertTrue(Runes.capacity(new ItemStack(MarineArmor.HELMET.get())) == 2,
-            "Expected two ordinary rune slots");
+            && stats.get(ArmorItem.Type.CHESTPLATE) == 9
+            && stats.get(ArmorItem.Type.LEGGINGS) == 7
+            && stats.get(ArmorItem.Type.BOOTS) == 3, "Armor points not 22");
+        t.assertTrue(Runes.capacity(new ItemStack(MarineArmor.HELMET.get())) == 3,
+            "Expected three ordinary rune slots");
         stand.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MarineArmor.HELMET.get()));
         stand.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MarineArmor.CHESTPLATE.get()));
         stand.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MarineArmor.LEGGINGS.get()));

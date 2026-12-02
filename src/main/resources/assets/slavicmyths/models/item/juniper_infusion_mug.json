@@ -1,0 +1,16 @@
+{
+  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_juniper_infusion",
+    "label": "slavicmyths:item/brew_expansion_juniper_infusion",
+    "foam": "slavicmyths:item/brew_expansion_juniper_infusion"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "slavicmyths:item/juniper_infusion_bottled"
+    }
+  ]
+}

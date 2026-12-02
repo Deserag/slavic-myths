@@ -1,0 +1,40 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:gorynych_scale"
+    },
+    {
+      "item": "slavicmyths:gorynych_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_scale"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:earth_world_leggings",
+    "count": 1
+  },
+  "copy_components": false
+}

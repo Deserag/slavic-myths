@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACA",
+    "PLP",
+    "P P"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:clay_ball"
+    },
+    "C": {
+      "item": "minecraft:bowl"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "L": {
+      "item": "slavicmyths:linen_cloth"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:znakhar_table",
+    "count": 1
+  }
+}

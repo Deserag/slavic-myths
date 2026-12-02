@@ -16,10 +16,12 @@ for slot, bone, mat, x, y, z, w, h, depth in rig["parts"]:
     assert min(w, h, depth) > 0
     assert 2 * (w + depth) <= 64 and h + depth <= 64, (slot, bone)
     counts[slot] += 1
+    # Standard humanoid leg is four units wide. A fitted shell needs to cover it;
+    # limit inner protrusion instead of narrowing armor inside the player skin.
     if bone == "left_leg":
-        assert x >= -1.65
+        assert x >= -2.18
     if bone == "right_leg":
-        assert x + w <= 1.651
+        assert x + w <= 2.181
 assert all(counts[s] > 5 for s in valid)
 assert min(p[4] for p in rig["parts"] if p[0] == "head") < -13
 def check_png(path, expected):
@@ -41,5 +43,19 @@ def check_png(path, expected):
 for i in (1, 2):
     check_png(assets / f"textures/models/armor/snow_armor_layer_{i}.png", (256, 128))
 for piece in ("helmet", "chestplate", "leggings", "boots"):
-    check_png(assets / f"textures/item/snow_{piece}.png", (16,16))
+    check_png(assets / f"textures/item/snow_{piece}.png", (32,32))
+from PIL import Image
+for slot in ("chest", "legs", "feet"):
+    for left_bone, right_bone in (("left_arm", "right_arm"), ("left_leg", "right_leg")):
+        left = [p for p in rig["parts"] if p[:2] == [slot, left_bone]]
+        right = [p for p in rig["parts"] if p[:2] == [slot, right_bone]]
+        assert len(left) == len(right)
+        for l, r in zip(left, right):
+            assert l[2] == r[2] and l[4:] == r[4:]
+            assert abs(l[3] + l[6] + r[3]) < .021
+for piece in ("helmet", "chestplate", "leggings", "boots"):
+    icon = Image.open(assets / f"textures/item/snow_{piece}.png").convert("RGBA")
+    assert icon.getchannel("A").getextrema() == (0, 255)
+boot = Image.open(assets / "textures/item/snow_boots.png").convert("RGBA")
+assert boot.crop((0,0,16,32)).tobytes() == boot.crop((16,0,32,32)).transpose(Image.Transpose.FLIP_LEFT_RIGHT).tobytes()
 print("Snow armor geometry and 6 PNGs verified:", dict(counts))

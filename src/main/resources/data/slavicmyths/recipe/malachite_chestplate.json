@@ -1,0 +1,34 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:agate_gold_ingot"
+    },
+    {
+      "item": "slavicmyths:jasper_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:griffon_trophy_feather"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:malachite_chestplate",
+    "count": 1
+  },
+  "copy_components": false
+}

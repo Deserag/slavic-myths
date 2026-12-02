@@ -82,6 +82,9 @@ public final class ModEntities {
 
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event) {
+        event.put(org.slavicmyths.maslenitsa.MaslenitsaContent.BOSS.get(),org.slavicmyths.maslenitsa.MaslenitsaBoss.attributes().build());
+        event.put(org.slavicmyths.kupala.KupalaContent.BOSS.get(),org.slavicmyths.kupala.KupalaBoss.attributes().build());
+        event.put(org.slavicmyths.dozhinnik.DozhinnikContent.BOSS.get(),org.slavicmyths.dozhinnik.DozhinnikBoss.attributes().build());
         event.put(POSAD_RESIDENT.get(), org.slavicmyths.posad.PosadResidentEntity.attributes().build());
         event.put(CURSED_MYTAR.get(), org.slavicmyths.posad.boss.PosadBoss.attributes(org.slavicmyths.posad.boss.PosadBoss.Kind.MYTAR).build());
         event.put(BAUK.get(), org.slavicmyths.posad.boss.PosadBoss.attributes(org.slavicmyths.posad.boss.PosadBoss.Kind.BAUK).build());

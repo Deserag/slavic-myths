@@ -1,0 +1,16 @@
+{
+  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_honey_kvass",
+    "label": "slavicmyths:item/brew_expansion_honey_kvass",
+    "foam": "slavicmyths:item/brew_expansion_honey_kvass"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "slavicmyths:item/honey_kvass_bottled"
+    }
+  ]
+}
