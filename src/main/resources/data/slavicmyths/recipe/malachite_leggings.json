@@ -1,0 +1,28 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    {
+      "item": "slavicmyths:agate_gold_ingot"
+    },
+    {
+      "item": "slavicmyths:jasper_steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:malachite_leggings",
+    "count": 1
+  },
+  "copy_components": false
+}

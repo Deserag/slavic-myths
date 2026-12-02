@@ -1,0 +1,28 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_gold_ingot"
+    },
+    {
+      "item": "slavicmyths:desert_chitin"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:desert_leggings",
+    "count": 1
+  },
+  "copy_components": false
+}

@@ -1,0 +1,28 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_iron_ingot"
+    },
+    {
+      "item": "slavicmyths:fiery_gold_ingot"
+    },
+    {
+      "item": "slavicmyths:desert_chitin"
+    },
+    {
+      "item": "slavicmyths:solar_crystal"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:desert_helmet",
+    "count": 1
+  },
+  "copy_components": false
+}
