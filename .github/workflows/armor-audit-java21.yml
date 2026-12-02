@@ -20,6 +20,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Four-direction armor and active inventory model audit
+        run: python tools/verify_armor360.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: armor-360-diagnostic
+          path: work/armor-revision/armor360.png
       - name: Perunite static resource checks
         run: python tools/verify_perunite_armor_audit.py
       - name: Serpent static resource checks
