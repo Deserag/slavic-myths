@@ -45,7 +45,7 @@ public final class Runes {
   if(s.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow.Empowered)return 3;
  if(s.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff)return 3;
  if(s.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece)return 3;
-   if(s.getItem() instanceof org.slavicmyths.marine.MarineArmor.Piece)return 2;
+   if(s.getItem() instanceof org.slavicmyths.marine.MarineArmor.Piece)return 3;
   if(org.slavicmyths.nethersmithing.NetherWeapons.owns(s))return 2;
   if(s.getItem() instanceof org.slavicmyths.nethersmithing.NetherArmor.Piece p)return org.slavicmyths.nethersmithing.NetherArmorRules.sockets(p.king,p.getType());
   if(org.slavicmyths.industry.ChudTools.multi(s)||s.is(org.slavicmyths.industry.ChudTools.PICKAXE.get()))return 2;
@@ -58,8 +58,8 @@ public final class Runes {
  public static int max(ItemStack s){return Math.max(capacity(s),org.slavicmyths.item.ItemState.runes(s).slots());}
  /** Explicit material progression; unknown/decorative materials never gain sockets implicitly. */
  public static int armorCapacity(ResourceLocation material){return switch(material.toString()){
-  case "minecraft:chainmail","minecraft:gold","minecraft:iron","minecraft:turtle","slavicmyths:gambeson","slavicmyths:plate"->1;
-  case "minecraft:diamond","minecraft:netherite"->2;
+  case "minecraft:chainmail","minecraft:gold","minecraft:iron","minecraft:turtle","slavicmyths:gambeson","slavicmyths:plate","slavicmyths:steppe_armor"->1;
+  case "minecraft:diamond","minecraft:netherite","slavicmyths:poloz_armor"->2;
   case "slavicmyths:perunite","slavicmyths:dragon","slavicmyths:snow_armor","slavicmyths:desert_armor","slavicmyths:malachite_armor","slavicmyths:rogue_armor","slavicmyths:vedun_armor"->3;
   case "slavicmyths:earth_world_armor"->4;
   default->0;

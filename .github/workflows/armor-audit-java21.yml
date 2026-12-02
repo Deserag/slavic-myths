@@ -40,6 +40,8 @@ jobs:
         run: python tools/verify_snow_armor.py
       - name: Sisters static resource checks
         run: python tools/verify_sisters_armor_audit.py
+      - name: Armor progression recipe budgets
+        run: python tools/verify_armor_progression_balance.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Native armor geometry and UV checks

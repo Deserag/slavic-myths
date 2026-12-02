@@ -6,7 +6,7 @@ public final class NetherArmor {
  public static final net.neoforged.neoforge.registries.DeferredHolder<ArmorMaterial,ArmorMaterial> ZHARA=material(false),KING=material(true);
  private static net.neoforged.neoforge.registries.DeferredHolder<ArmorMaterial,ArmorMaterial> material(boolean king){
   return ModGear.ARMOR_MATERIALS.register(king?"infernal_king":"zhara",()->new ArmorMaterial(
-   Map.of(ArmorItem.Type.HELMET,king?4:3,ArmorItem.Type.CHESTPLATE,king?10:8,ArmorItem.Type.LEGGINGS,king?8:6,ArmorItem.Type.BOOTS,king?4:3),18,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
+   Map.of(ArmorItem.Type.HELMET,king?4:3,ArmorItem.Type.CHESTPLATE,king?10:9,ArmorItem.Type.LEGGINGS,king?8:7,ArmorItem.Type.BOOTS,king?4:3),18,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
    ()->Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","alatyr_ingot"))),
    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths",king?"infernal_king":"zhara"))),king?4:3,king?0:.05F));
  }

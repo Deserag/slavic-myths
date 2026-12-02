@@ -10,11 +10,15 @@ import org.slavicmyths.registry.ModItems;
 
 /** Final boss rewards; the existing core ID remains the heart for saved worlds. */
 public final class PolozRewards {
+ public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL=org.slavicmyths.item.ModGear.ARMOR_MATERIALS.register("poloz_armor",()->new ArmorMaterial(
+  Map.of(ArmorItem.Type.HELMET,4,ArmorItem.Type.CHESTPLATE,9,ArmorItem.Type.LEGGINGS,7,ArmorItem.Type.BOOTS,4),
+  15,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,()->net.minecraft.world.item.crafting.Ingredient.of(Items.NETHERITE_INGOT),
+  List.of(new ArmorMaterial.Layer(PolozContent.id("poloz_armor"))),3.5F,.10F));
  public static final Map<EquipmentSlot,DeferredHolder<Item,Item>> ARMOR=new EnumMap<>(EquipmentSlot.class);
  public static final DeferredHolder<Item,Item> RUNE=ModItems.ITEMS.register("rune_earth_lord_iv",()->new PolozRelic("rune_earth_lord_iv",new Item.Properties().rarity(Rarity.EPIC)));
  public static final DeferredHolder<Item,Item> WHIP=ModItems.ITEMS.register("poloz_whip",PolozWhip::new);
  static {for(var type:new ArmorItem.Type[]{ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS}){
-  ARMOR.put(type.getSlot(),ModItems.ITEMS.register("poloz_"+type.getName(),()->new ArmorItem(ArmorMaterials.NETHERITE,type,new Item.Properties().durability(type.getDurability(37)).fireResistant().rarity(Rarity.EPIC)){
+  ARMOR.put(type.getSlot(),ModItems.ITEMS.register("poloz_"+type.getName(),()->new ArmorItem(MATERIAL,type,new Item.Properties().durability(type.getDurability(37)).fireResistant().rarity(Rarity.EPIC)){
    @Override public ResourceLocation getArmorTexture(ItemStack s,Entity e,EquipmentSlot slot,ArmorMaterial.Layer layer,boolean inner){return PolozContent.id("textures/models/armor/poloz.png");}
    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,List<Component> l,TooltipFlag f){l.add(Component.translatable(getDescriptionId()+".desc"));l.add(Component.translatable("poloz.full_set"));}
   }));

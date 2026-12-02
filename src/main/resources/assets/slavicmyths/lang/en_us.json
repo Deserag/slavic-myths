@@ -4689,7 +4689,7 @@
   "item.slavicmyths.poloz_chestplate.desc": "+20% knockback resistance; −8% incoming damage. Sneak-use a smithing table with the netherite piece in hand and two scales in inventory.",
   "item.slavicmyths.poloz_leggings.desc": "+15% knockback resistance; −6% incoming damage. Sneak-use a smithing table with the netherite piece in hand and two scales in inventory.",
   "item.slavicmyths.poloz_boots.desc": "+10% knockback resistance; −4% incoming damage. Sneak-use a smithing table with the netherite piece in hand and two scales in inventory.",
-  "poloz.full_set": "Full set: +14 HP and immunity to infected ground.",
+  "poloz.full_set": "Full set: +18 HP and immunity to infected ground.",
   "poloz.upgrade_need": "Two Great Poloz Scales required.",
   "item.slavicmyths.poloz_whip.desc": "18 melee damage; 6-block reach; cleaves adjacent targets. RMB — Spikes: 20 damage, 18 s cooldown. Shift + RMB — Fissure: 22 damage, up to 5 targets within 8 blocks, Slowness II for 3 s; 12 s cooldown. Each skill recharges independently.",
   "poloz.rune_earth_lord_iv": "Tier IV: every fourth successful hit causes a fissure (6 damage, up to four targets within 2 blocks); 20 s cooldown. Poloz drop chance: 5%.",
@@ -5732,7 +5732,7 @@
   "message.slavicmyths.hero.returning": "Hero is returning. Next summon in %s s.",
   "message.slavicmyths.hero.remaining": "%s s; recoveries: %s",
   "message.slavicmyths.hero.hud_returning": "Returning",
-  "armor_set_health.perunite": "Full set: +5 max health (2.5 hearts)",
+  "armor_set_health.perunite": "Full set: +8 max health (4 hearts)",
   "armor_set_health.dragon": "Full set: +20 max health (10 hearts)",
   "block.slavicmyths.tugarin_head": "Tugarin Serpent Head",
   "block.slavicmyths.skim_head": "Skim Beast Head",
@@ -7283,5 +7283,6 @@
   "armor.slavicmyths.vedun_boots": "Received healing +25%.",
   "armor.slavicmyths.vedun.set": "Veil of Ancient Spirits: 20s, radius 6, magic damage +30%, allies heal 2 HP / 2s and take −20% damage, enemy debuffs, vedun class cooldowns −25%.",
   "armor.slavicmyths.vedun.active": "Veil of Ancient Spirits!",
-  "armor.slavicmyths.vedun.activation": "Full set: sneak + right-click a block with empty hands; 90s cooldown."
+  "armor.slavicmyths.vedun.activation": "Full set: sneak + right-click a block with empty hands; 90s cooldown.",
+  "item.slavicmyths.winter_armor_ingot": "Tempered Winter Ingot"
 }

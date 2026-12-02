@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:gluheya_frost_shard"
+    },
+    {
+      "item": "slavicmyths:wolverine_frost_fang"
+    },
+    {
+      "item": "slavicmyths:auka_frost_core"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:winter_armor_ingot",
+    "count": 4
+  }
+}

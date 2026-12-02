@@ -16,7 +16,7 @@ import org.slavicmyths.registry.ModItems;
 public final class RegionalArmor {
     public enum SetKind {
         DESERT("desert",new int[]{5,9,7,4},new int[]{3,6,5,2},2.5F,0F),
-        MALACHITE("malachite",new int[]{5,10,8,5},new int[]{4,6,5,3},3.5F,.125F),
+        MALACHITE("malachite",new int[]{4,9,8,4},new int[]{4,6,5,3},3.5F,.125F),
         EARTH_WORLD("earth_world",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F),
         ROGUE("rogue",new int[]{4,7,6,3},new int[]{2,4,4,2},2F,.025F),
         VEDUN("vedun",new int[]{3,7,5,3},new int[]{3,5,4,2},1.5F,.05F);
