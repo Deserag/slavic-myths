@@ -28,7 +28,14 @@ Sources: [VS fork](https://www.curseforge.com/minecraft/mc-mods/valkyrien-skies-
 - Bound this test server to `127.0.0.1:25575` and reused only its isolated world.
 - PASS: The mod list contains Create 6.0.10, bundled Flywheel 1.0.6 and Ponder 1.0.82, Sable 2.0.6, and Slavic Myths. Create and Sable initialized; Rapier scenes initialized in all three dimensions; server reported `Done (4.343s)!`.
 - PASS: The new `latest.log` has no `Failed to apply tag physics properties` or `Unknown block: create:flywheel` entry. The previous tag error is resolved by loading Create in this profile.
-- NOT_RUN: moving ship behavior and client compatibility. The test server was stopped after log inspection.
+- NOT_RUN at this boot stage: moving ship behavior and client compatibility. The test server was stopped after log inspection; native ship GameTests followed separately below.
+
+## Native ship regression under Create + Sable
+
+- Copied the same two verified JARs to the isolated worktree's `run-ocean26-20261108/mods`; no production dependency changed.
+- PASS: `gradlew.bat runOcean26Checks -Pocean26Check --no-daemon` completed all 33 required Ocean 2.6 GameTests. This includes native movement, steering, crew, cargo, docking, damage and modular voyage cases. The run exited successfully and saved the test world.
+- PASS: `gradlew.bat runOcean26Checks -Pocean26Check -PshipIVDamageCheck --no-daemon` completed all 9 required tier III/IV damage and length GameTests, including damaged voyage. The run exited successfully.
+- These results establish server-side coexistence of the existing native ships with Create and Sable. The tests do not assemble ships as Sable sub-levels and do not measure performance or client rendering.
 
 ## Decision gate
 
