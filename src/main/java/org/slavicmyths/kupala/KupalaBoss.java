@@ -66,6 +66,7 @@ public final class KupalaBoss extends Monster {
   if(!(level() instanceof ServerLevel)||!isAlive())return super.hurt(source,amount);
   Player attacker=source.getEntity() instanceof Player p?p:null;
   boolean ranged=source.is(DamageTypeTags.IS_PROJECTILE)||attacker!=null&&distanceTo(attacker)>9;
+  if(source.is(net.minecraft.world.damagesource.DamageTypes.FALL))return false;
   if(attacker!=null&&eligible(attacker)&&!parried&&guardWindow(skill(),(int)age(0))&&source.getDirectEntity() instanceof AbstractArrow arrow){
    Vec3 toward=flat(arrow.position().subtract(position())).normalize();
    if(toward.dot(aim)>.25){parried=true;arrow.discard();recordThreat(attacker,2,true);return false;}
@@ -88,6 +89,8 @@ public final class KupalaBoss extends Monster {
   face(target.position().subtract(position()));locked=target.getUUID();lastSkill=a.id;parried=false;
   getNavigation().stop();entityData.set(ATTACK,a.id);entityData.set(START,level().getGameTime());
   if(a.guard)parryCooldown=100;
+  if(a.aerial)playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK,1F,.7F);
+  else if(a.guard)playSound(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK,1F,.85F);
  }
  private static final Skill[] THIRD={Skill.WHIRLWIND,Skill.SIX_BLADES,Skill.DUAL_FALL,Skill.UNITY};
  private Skill choose(Player p){
@@ -156,6 +159,7 @@ public final class KupalaBoss extends Monster {
   for(Strike s:a.strikes){
    if(t==s.tick()-5)face(p.position().subtract(position()));
    if(t==s.tick()-4||t==s.tick()-2)telegraph(w,s);
+   if(t==s.tick()-4)playSound(s.element()==Element.FIRE?net.minecraft.sounds.SoundEvents.FIRECHARGE_USE:s.element()==Element.WATER?net.minecraft.sounds.SoundEvents.PLAYER_SPLASH:net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,.85F,s.element()==Element.BOTH?.6F:1.1F);
    if(t==s.tick()&&(a!=Skill.DUAL_FALL||onGround()))impact(w,s);
   }
   if(a.guard&&guardWindow(a,t)&&t%4==0)w.sendParticles(ParticleTypes.ENCHANT,getX(),getY()+2,getZ(),5,.5,.4,.5,.02);

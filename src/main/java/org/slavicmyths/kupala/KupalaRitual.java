@@ -31,6 +31,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 @EventBusSubscriber(modid="slavicmyths")
 public final class KupalaRitual extends SavedData{
  private static final int LIMIT=64,WAIT=200;
+ private static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> FLOWER_TAG=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","kupala_flowers"));
  private static final List<BlockPos> RING=ring();
  private static List<BlockPos> ring(){var a=new ArrayList<BlockPos>();for(int x=0;x<4;x++)for(int z=0;z<4;z++)if(x==0||x==3||z==0||z==3)a.add(new BlockPos(x,0,z));return List.copyOf(a);}
  private static final class Job {
@@ -41,7 +42,7 @@ public final class KupalaRitual extends SavedData{
  private static KupalaRitual get(ServerLevel w){return w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(KupalaRitual::new,(n,r)->{var d=new KupalaRitual();d.load(n);return d;}),"slavicmyths_kupala_ritual");}
  private static boolean night(ServerLevel w){long day=Math.floorMod(w.getDayTime(),24000L);return w.dimension().equals(Level.OVERWORLD)&&day>=13000&&day<23000;}
  private static boolean loaded(ServerLevel w,BlockPos c){for(int x=0;x<4;x++)for(int z=0;z<4;z++)if(!w.hasChunkAt(c.offset(x,0,z)))return false;return true;}
- private static boolean flower(BlockState s){return s.is(BlockTags.FLOWERS)&&(!s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)||s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER);}
+ private static boolean flower(BlockState s){return (s.is(BlockTags.FLOWERS)||s.is(FLOWER_TAG))&&(!s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)||s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER);}
  private static BlockPos baseFlower(ServerLevel w,BlockPos p){var s=w.getBlockState(p);return s.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)&&s.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER?p.below():p;}
  private static boolean intact(ServerLevel w,BlockPos c){
   if(!loaded(w,c))return false;

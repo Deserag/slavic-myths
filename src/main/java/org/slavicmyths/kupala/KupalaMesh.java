@@ -151,6 +151,8 @@ public final class KupalaMesh {
   if(skill.guard){p=base(false);double a=smooth(age/5)*(1-smooth((age-16)/8));for(String n:new String[]{"L","R"}){int s=n.equals("L")?-1:1;set(p,n+"upper",-35,0,s*8);set(p,n+"elbow",-78);set(p,n+"sword",-72,0,-s*35*a);}if(skill.strikes.isEmpty())return p;}
   if(!skill.strikes.isEmpty()){
    for(Strike h:skill.strikes){double delta=age-h.tick();if(delta>=-8&&delta<=7){var wind=swordPose(h,false);var hit=swordPose(h,true);if(delta<-3)p=mix(p,wind,(delta+8)/5);else if(delta<=0)p=mix(wind,hit,(delta+3)/3);else p=mix(hit,p,delta/7);}}
+   if(skill==Skill.FIRE_WHEEL||skill==Skill.WHIRLWIND){double turns=skill==Skill.FIRE_WHEEL?1:4;double end=skill==Skill.FIRE_WHEEL?25:49;set(p,"root",0,360*turns*smooth((age-7)/(end-7)),0);}
+   if(skill.approach>0&&!skill.aerial&&age>7&&age<skill.strikes.getFirst().tick()-5){double stride=sin(age*.85);set(p,"Lthigh",30*stride);set(p,"Rthigh",-30*stride);set(p,"Lknee",max(0,-32*stride));set(p,"Rknee",max(0,32*stride));}
    if(skill.aerial&&age>8&&age<skill.duration-5){set(p,"Lthigh",-33);set(p,"Lknee",55);set(p,"Lankle",-12);set(p,"Rthigh",15);set(p,"Rknee",45);set(p,"Rankle",-28);}
   }else if(walking&&!skill.guard){double a=sin(clock*.42);for(String n:new String[]{"L","R"}){int s=n.equals("L")?-1:1;set(p,n+"thigh",s*32*a);set(p,n+"knee",max(0,-s*30*a));set(p,n+"ankle",-s*12*a);set(p,n+"upper",-18-s*16*a,0,s*15);set(p,n+"elbow",-40);}}
   for(int i=0;i<9;i++)for(int j=0;j<4;j++)set(p,"hair"+i+"_"+j,(walking?5:1.6)*sin(clock*.2+i*.5-j*.45),0,1.5*sin(clock*.15+i));
