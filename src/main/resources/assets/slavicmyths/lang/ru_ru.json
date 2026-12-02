@@ -7203,5 +7203,13 @@
   "subtitles.slavicmyths.maslenitsa_sky_note": "Небесный перебор",
   "subtitles.slavicmyths.maslenitsa_ash_lance": "Пепельное копьё",
   "subtitles.slavicmyths.maslenitsa_ash_cage": "Пепельная клетка",
-  "subtitles.slavicmyths.maslenitsa_echo_storm": "Буря отголосков"
+  "subtitles.slavicmyths.maslenitsa_echo_storm": "Буря отголосков",
+  "entity.slavicmyths.kupala": "Иван Купала — Владыка купальской ночи",
+  "effect.slavicmyths.kupala_fire": "Купальское горение",
+  "effect.slavicmyths.kupala_water": "Купальская вода",
+  "death.attack.kupala_blade": "%1$s пал от клинков %2$s",
+  "death.attack.kupala_steam": "%1$s обварен паром %2$s",
+  "kupala.phase.1": "Фаза I",
+  "kupala.phase.2": "Фаза II",
+  "kupala.phase.3": "Фаза III"
 }

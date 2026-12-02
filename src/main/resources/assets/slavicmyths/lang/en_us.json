@@ -7205,5 +7205,13 @@
   "subtitles.slavicmyths.maslenitsa_sky_note": "Sky arpeggio",
   "subtitles.slavicmyths.maslenitsa_ash_lance": "Ash lance",
   "subtitles.slavicmyths.maslenitsa_ash_cage": "Ash cage",
-  "subtitles.slavicmyths.maslenitsa_echo_storm": "Echo storm"
+  "subtitles.slavicmyths.maslenitsa_echo_storm": "Echo storm",
+  "entity.slavicmyths.kupala": "Ivan Kupala — Lord of Midsummer Night",
+  "effect.slavicmyths.kupala_fire": "Kupala flame",
+  "effect.slavicmyths.kupala_water": "Kupala water",
+  "death.attack.kupala_blade": "%1$s fell to %2$s's blades",
+  "death.attack.kupala_steam": "%1$s was scalded by %2$s",
+  "kupala.phase.1": "Phase I",
+  "kupala.phase.2": "Phase II",
+  "kupala.phase.3": "Phase III"
 }
