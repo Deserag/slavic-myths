@@ -7249,5 +7249,18 @@
   "armor.slavicmyths.malachite.active": "Heart of the Mountain!",
   "armor.slavicmyths.regional.activation": "Full set: sneak + right-click a block with empty hands; 60s cooldown.",
   "armor.slavicmyths.regional.cooldown": "Cooldown: %s s.",
-  "armor.slavicmyths.regional.sockets": "Rune sockets: %s / 3."
+  "armor.slavicmyths.regional.sockets": "Rune sockets: %s / 3.",
+  "item.slavicmyths.earth_world_helmet": "Earth World Helm",
+  "armor.slavicmyths.earth_world_helmet": "Poison immunity, harmful effect duration −35%, magic damage −15%.",
+  "item.slavicmyths.earth_world_chestplate": "Earth World Cuirass",
+  "armor.slavicmyths.earth_world_chestplate": "Incoming damage −20%.",
+  "item.slavicmyths.earth_world_leggings": "Earth World Leggings",
+  "armor.slavicmyths.earth_world_leggings": "Outgoing combat damage +20%.",
+  "item.slavicmyths.earth_world_boots": "Earth World Boots",
+  "armor.slavicmyths.earth_world_boots": "Speed +25%, fall damage −80%, sneak in air to glide.",
+  "item.slavicmyths.indrik_venom_gland": "Indrik's Venom Gland",
+  "armor.slavicmyths.earth_world.set": "Primordial Serpent Awakening: 20s flight, +35% damage and +4 elemental damage, ignition, −25% incoming damage, 35 damage burst.",
+  "armor.slavicmyths.earth_world.activation": "Full set: sneak + right-click a block with empty hands; 90s cooldown.",
+  "armor.slavicmyths.earth_world.sockets": "Rune sockets: %s / 4.",
+  "armor.slavicmyths.earth_world.active": "Primordial Serpent Awakening!"
 }

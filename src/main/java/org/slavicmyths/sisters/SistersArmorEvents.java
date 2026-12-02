@@ -37,7 +37,7 @@ public final class SistersArmorEvents {
             if(granted) {
                 player.getPersistentData().remove(GRANTED);
                 if(!player.isCreative()&&!player.isSpectator()) {
-                    player.getAbilities().mayfly=runeFlight(player);if(!player.getAbilities().mayfly)player.getAbilities().flying=false;
+                    player.getAbilities().mayfly=runeFlight(player)||org.slavicmyths.regionalarmor.EarthWorldArmorEvents.active(player);if(!player.getAbilities().mayfly)player.getAbilities().flying=false;
                     player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,100,0,false,false,true));
                     player.onUpdateAbilities();
                 }

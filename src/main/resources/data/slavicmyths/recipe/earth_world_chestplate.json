@@ -1,0 +1,31 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:poloz_core"
+    },
+    {
+      "item": "slavicmyths:aspid_heart"
+    },
+    {
+      "item": "slavicmyths:aspid_heart"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:earth_world_chestplate",
+    "count": 1
+  },
+  "copy_components": false
+}

@@ -65,6 +65,21 @@
           ]
         }
       ]
+    },
+    {
+      "name": "indrik_unique_venom_gland",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "slavicmyths:indrik_venom_gland"
+        }
+      ]
     }
   ]
 }

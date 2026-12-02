@@ -1,0 +1,31 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:ocean_zmey_storm_heart"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    },
+    {
+      "item": "slavicmyths:poloz_scale"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:earth_world_boots",
+    "count": 1
+  },
+  "copy_components": false
+}

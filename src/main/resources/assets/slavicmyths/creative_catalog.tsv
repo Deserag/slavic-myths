@@ -1743,3 +1743,8 @@ malachite_helmet	armor	malachite_set
 malachite_chestplate	armor	malachite_set
 malachite_leggings	armor	malachite_set
 malachite_boots	armor	malachite_set
+earth_world_helmet	armor	earth_world
+earth_world_chestplate	armor	earth_world
+earth_world_leggings	armor	earth_world
+earth_world_boots	armor	earth_world
+indrik_venom_gland	resources	desert

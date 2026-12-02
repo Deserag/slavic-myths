@@ -7247,5 +7247,18 @@
   "armor.slavicmyths.malachite.active": "Сердце горы!",
   "armor.slavicmyths.regional.activation": "Полный комплект: Shift + ПКМ по блоку с пустыми руками; КД 60 с.",
   "armor.slavicmyths.regional.cooldown": "Перезарядка: %s с.",
-  "armor.slavicmyths.regional.sockets": "Рунные гнёзда: %s / 3."
+  "armor.slavicmyths.regional.sockets": "Рунные гнёзда: %s / 3.",
+  "item.slavicmyths.earth_world_helmet": "Шлем земного мира",
+  "armor.slavicmyths.earth_world_helmet": "Иммунитет к яду, вредные эффекты −35% длительности, магический урон −15%.",
+  "item.slavicmyths.earth_world_chestplate": "Нагрудник земного мира",
+  "armor.slavicmyths.earth_world_chestplate": "Входящий урон −20%.",
+  "item.slavicmyths.earth_world_leggings": "Поножи земного мира",
+  "armor.slavicmyths.earth_world_leggings": "Наносимый боевой урон +20%.",
+  "item.slavicmyths.earth_world_boots": "Сапоги земного мира",
+  "armor.slavicmyths.earth_world_boots": "Скорость +25%, урон от падения −80%, Shift в воздухе: планирование.",
+  "item.slavicmyths.indrik_venom_gland": "Ядовитая железа Индрика",
+  "armor.slavicmyths.earth_world.set": "Пробуждение первородного змея: 20 с полёта, урон +35% и +4 стихийного урона, поджог, входящий урон −25%, круговой удар 35.",
+  "armor.slavicmyths.earth_world.activation": "Полный комплект: Shift + ПКМ по блоку с пустыми руками; КД 90 с.",
+  "armor.slavicmyths.earth_world.sockets": "Рунные гнёзда: %s / 4.",
+  "armor.slavicmyths.earth_world.active": "Пробуждение первородного змея!"
 }
