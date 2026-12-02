@@ -116,8 +116,12 @@ public final class DozhinnikMesh {
   Map<String,T> pose(boolean walking,double clock,Skill skill,double age,double death){
    var p=new HashMap<String,T>();boolean attack=skill!=Skill.NONE;double ph=clock*(big?.19:.36),u=0,sw=0;
    // For every impact, use a distinct wind-up, contact and recovery window, with the original safe IK range.
-   int hit=-1;for(int impact:skill.impacts)if(age>=impact-12&&age<=impact+10){hit=impact;break;}
-   if(hit>=0){double d=age-hit;u=d< -5?smooth((d+12)/7):d<=3?1:1-smooth((d-3)/7);sw=(2*smooth((d+5)/5)-1)*u;}
+   if(!skill.impacts.isEmpty()){
+    int first=skill.impacts.getFirst(),last=skill.impacts.getLast();
+    if(age<=first){double d=age-first;u=smooth((d+12)/7);sw=(2*smooth((d+5)/5)-1)*u;}
+    else if(age>=last){u=1-smooth((age-last-3)/7);sw=(skill.impacts.size()%2==1?1:-1)*u;}
+    else for(int i=1;i<skill.impacts.size();i++){int next=skill.impacts.get(i),prev=skill.impacts.get(i-1);if(age<=next){u=1;double window=min(5,next-prev),q=smooth((age-next+window)/window);sw=(i%2==1?1:-1)*(1-2*q);break;}}
+   }
    double bob=walking&&!attack?.65*(1-cos(ph*2)):.35*sin(ph),crouch=(big?3:2)*u,yaw=walking&&!attack?10*sin(ph):29*sw;
    if(death>=0){u=0;sw=0;yaw=0;bob=0;crouch=big?3:2;walking=false;}
    V pelvis=v(0,hips+bob-crouch,0);M pr=rot(0,yaw*.35,0);p.put("pelvis",new T(pelvis,pr));V chest=v(0,ch+bob-crouch,0);M cr=rot(walking&&!attack?4:6*u,yaw,0);
@@ -134,7 +138,7 @@ public final class DozhinnikMesh {
    for(int s:new int[]{-1,1}){
     String n=s<0?"L":"R";V shoulder=chest.add(cr.at(v(s*sh,big?8:5,0))),hand;M grip;
     if(big){hand=wc.add(wr.at(v(0,-s*12,0)));grip=wr;}
-    else{double reach=walking&&!attack?sin(ph)*s:sw*(s==1?1:-.82);hand=chest.add(cr.at(v(s*(29-5*u),-20+(s==1?12*u:0),12+8*reach)));grip=cr.times(rot(20+55*reach,0,-s*(28+35*reach)));}
+    else{double reach=walking&&!attack?sin(ph)*s:sw*(s==1?1:-.82);hand=chest.add(cr.at(v(s*(29-5*u),-20+12*u*(1+s*sw)*.5,12+8*reach)));grip=cr.times(rot(20+55*reach,0,-s*(28+35*reach)));}
     V elbow=ik(shoulder,hand,a,b,v(s,.12,-.55));p.put(n+"upper",new T(shoulder,orient(elbow.sub(shoulder))));p.put(n+"fore",new T(elbow,orient(hand.sub(elbow))));p.put(n+"hand",new T(hand,grip));
     double h=big?8.2:6.4;for(int i=0;i<4;i++)p.put(n+"finger"+i,new T(hand.add(grip.at(v(0,(i-1.5)*h*.215,h*.31))),grip));p.put(n+"thumb",new T(hand,grip));if(!big)p.put(n+"weapon",new T(hand,grip));
     for(int i=0;i<sN;i++){double sp=i-(sN-1)/2.0;p.put(n+"shoulder"+i,new T(shoulder.add(cr.at(v(s*(2+abs(sp)),6,-sp*2))),cr.times(rot(sp*7,0,-s*(105+abs(sp)*3)+3*sin(ph+i)))));}
@@ -157,7 +161,7 @@ public final class DozhinnikMesh {
  public static List<Face> frame(int phase,double clock,boolean walking,Skill skill,double age,int growth,double death){
   if(death>=60)return List.of();
   boolean big=phase>1;Guardian g=big?BIG:SMALL;
-  // A clear, three-second visual change; silhouette of the collision form is unchanged until the server grows.
+  // The growing colossus follows the same easing as the server collision dimensions.
   if(phase==1&&growth>20){g=BIG;skill=Skill.NONE;walking=false;}
   double scale=g.scale;
   if(phase==1&&growth>20)scale*=.20+.80*smooth((growth-20.0)/40);

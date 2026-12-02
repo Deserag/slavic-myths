@@ -47,12 +47,12 @@ public final class DozhinnikBoss extends Monster {
  public double age(float partial){return Math.max(0,level().getGameTime()-entityData.get(START)+partial);}
  public float deathAge(float partial){return deathTime+partial;}
  public Vec3 arenaCenter(){return anchor==null?position():anchor;}
- @Override protected EntityDimensions getDefaultDimensions(Pose p){return form()==1?EntityDimensions.scalable(1.05F,1.5F):EntityDimensions.scalable(4.3F,7.5F);}
- @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(PHASE))refreshDimensions();}
+ @Override protected EntityDimensions getDefaultDimensions(Pose p){if(form()>1)return EntityDimensions.scalable(4.3F,7.5F).withEyeHeight(6.6F);float t=Math.clamp((growth()-20)/40F,0,1);t=t*t*(3-2*t);return EntityDimensions.scalable(1.05F+3.25F*t,1.5F+6F*t).withEyeHeight(1.23F+5.37F*t);}
+ @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(PHASE)||key.equals(GROW))refreshDimensions();}
  @Override protected Component getTypeName(){return Component.translatableWithFallback("entity.slavicmyths.dozhinnik","Дожинник — Хранитель последнего снопа");}
  @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
  @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
- @Override public void onRemovedFromLevel(){bar.removeAllPlayers();super.onRemovedFromLevel();}
+ @Override public void onRemovedFromLevel(){if(level() instanceof ServerLevel w)DozhinnikTerrain.get(w).end(w,getUUID());bar.removeAllPlayers();super.onRemovedFromLevel();}
  public boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&p.position().distanceToSqr(arenaCenter())<=ARENA_RANGE*ARENA_RANGE;}
  private List<Player> players(){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(TARGET_RANGE),this::eligible);}
  private Player resolve(UUID id){return id!=null&&level() instanceof ServerLevel w&&w.getEntity(id) instanceof Player p&&eligible(p)?p:null;}
@@ -63,20 +63,32 @@ public final class DozhinnikBoss extends Monster {
  private boolean fullSizeSpace(ServerLevel w,Vec3 p){
   if(p.y+7.5>=w.getMaxBuildHeight())return false;
   AABB box=new AABB(p.x-2.15,p.y,p.z-2.15,p.x+2.15,p.y+7.5,p.z+2.15);
-  for(double x:new double[]{box.minX,box.maxX})for(double z:new double[]{box.minZ,box.maxZ})if(!w.hasChunkAt(BlockPos.containing(x,p.y,z)))return false;
-  return w.noCollision(this,box)&&w.getWorldBorder().isWithinBounds(BlockPos.containing(p));
+  for(double x:new double[]{box.minX,box.maxX})for(double z:new double[]{box.minZ,box.maxZ}){
+   BlockPos cell=BlockPos.containing(x,p.y,z);if(!w.hasChunkAt(cell)||!w.getWorldBorder().isWithinBounds(cell))return false;
+  }
+  return w.noCollision(this,box)&&w.getEntitiesOfClass(LivingEntity.class,box,e->e!=this&&e.isAlive()&&!e.isSpectator()).isEmpty();
+ }
+ private boolean seekClearance(ServerLevel w){
+  for(int radius=2;radius<=12;radius+=2)for(int i=0;i<8;i++){
+   double a=i*Math.PI/4;BlockPos ground=DozhinnikTerrain.ground(w,getX()+Math.cos(a)*radius,getZ()+Math.sin(a)*radius,getY()+2,5);
+   if(ground==null)continue;Vec3 p=Vec3.atBottomCenterOf(ground);
+   if(p.distanceToSqr(arenaCenter())>ARENA_RANGE*ARENA_RANGE||!fullSizeSpace(w,p))continue;
+   var path=getNavigation().createPath(ground,0);if(path!=null&&path.canReach()){getNavigation().moveTo(path,1.15);return true;}
+  }return false;
  }
  private void transform(ServerLevel w){
-  getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);
-  int g=growth();if(g==0){clear();DozhinnikTerrain.get(w).end(w,getUUID());entityData.set(GROW,1);return;}
-  if(g<TRANSFORM){entityData.set(GROW,g+1);if(g%5==0){w.sendParticles(ParticleTypes.POOF,getX(),getY()+g*.08,getZ(),24,1.2,1.1,1.2,.055);if(g%15==0)playSound(SoundEvents.WOOD_BREAK,1.4F,.7F);}return;}
+  int g=growth();
+  if(g==0&&skill()!=Skill.NONE)clear();
   if(!fullSizeSpace(w,position())){
-   // A small clearance search is local and loaded-only. Never destroy walls or teleport through them.
-   if(tickCount%10==0)for(int radius=2;radius<=8;radius+=2)for(int i=0;i<8;i++){double a=i*Math.PI/4;BlockPos ground=DozhinnikTerrain.ground(w,getX()+Math.cos(a)*radius,getZ()+Math.sin(a)*radius,getY()+2,5);if(ground==null)continue;Vec3 p=Vec3.atBottomCenterOf(ground);if(fullSizeSpace(w,p)){var path=getNavigation().createPath(ground,0);if(path!=null&&path.canReach()){getNavigation().moveTo(path,1.1);return;}}}
-   // Stay vulnerable; no invulnerability lock if the player forces the encounter into a cave.
+   if(g>0){entityData.set(GROW,0);DozhinnikTerrain.get(w).end(w,getUUID());}
+   // Do not stop a previously accepted path each tick. No wall destruction or forced teleport.
+   if(tickCount%10==0)seekClearance(w);
    return;
   }
-  entityData.set(PHASE,Math.max(2,DozhinnikRules.phase(getHealth())));entityData.set(GROW,0);stats();phaseCursor=0;cooldown=28;playSound(SoundEvents.STONE_BREAK,2.4F,.5F);
+  getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);
+  if(g==0){clear();DozhinnikTerrain.get(w).end(w,getUUID());entityData.set(GROW,1);return;}
+  if(g<TRANSFORM){entityData.set(GROW,g+1);if(g%5==0){w.sendParticles(ParticleTypes.POOF,getX(),getY()+g*.08,getZ(),24,1.2,1.1,1.2,.055);if(g%15==0)playSound(SoundEvents.WOOD_BREAK,1.4F,.7F);}return;}
+  entityData.set(PHASE,2);entityData.set(GROW,0);stats();phaseCursor=0;cooldown=28;playSound(SoundEvents.STONE_BREAK,2.4F,.5F);
   w.sendParticles(ParticleTypes.POOF,getX(),getY()+3,getZ(),70,2,2.3,2,.07);
  }
  private Skill choose(Player p){
@@ -107,13 +119,13 @@ public final class DozhinnikBoss extends Monster {
   if(current==null){current=players().stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(current);}
   entityData.set(ACTIVE,current!=null);
   if(current==null){
-   if(noTargetTicks++==0){clear();DozhinnikTerrain.get(w).end(w,getUUID());}
-   if(position().distanceToSqr(arenaCenter())>16&&tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);
+   if(noTargetTicks++==0){clear();entityData.set(GROW,0);DozhinnikTerrain.get(w).end(w,getUUID());}
+   if(position().distanceToSqr(arenaCenter())>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();
    return;
   }
   noTargetTicks=0;
   if(form()==1&&DozhinnikRules.phase(getHealth())>1){transform(w);return;}
-  if(form()==2&&DozhinnikRules.phase(getHealth())==3){clear();entityData.set(PHASE,3);stats();phaseCursor=0;cooldown=24;}
+  if(form()==2&&DozhinnikRules.phase(getHealth())==3&&cooldown<=0){clear();entityData.set(PHASE,3);stats();phaseCursor=0;cooldown=24;}
   Skill a=skill();
   if(a!=Skill.NONE){
    int t=(int)age(0);if(t>=a.duration){clear();cooldown=DozhinnikRules.cooldown(form());return;}
@@ -195,7 +207,7 @@ public final class DozhinnikBoss extends Monster {
    case QUAKE -> quake(w,i,22);
    case WOOD_MAZE -> {for(Vec3 mark:marks){wall(w,mark.add(aim.scale(3)),3,4,true);Vec3 keep=aim;aim=new Vec3(-aim.z,0,aim.x);wall(w,mark.add(keep.scale(-3)),2,3,true);aim=keep;}}
    case EARTH_CONSUME -> {if(i==0)for(Vec3 mark:marks)roots(w,mark,1,60,0);else slash(48,9,360,false);}
-   case RISE -> {for(Vec3 mark:marks){BlockPos g=ground(w,mark);if(g==null)continue;for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)column(w,Vec3.atBottomCenterOf(g).add(x,0,z),Material.EARTH,1+(2-Math.max(Math.abs(x),Math.abs(z))));for(Player q:players())if(flat(q.position().subtract(Vec3.atBottomCenterOf(g))).length()<3.2&&Math.abs(q.getY()-g.getY())<3&&waveHits.add(q.getUUID())&&hit(q,30,false)){q.push(0,.65,0);q.hurtMarked=true;}}}
+   case RISE -> {for(Vec3 mark:marks){BlockPos g=ground(w,mark);if(g==null)continue;for(Player q:players())if(flat(q.position().subtract(Vec3.atBottomCenterOf(g))).length()<3.2&&Math.abs(q.getY()-g.getY())<3&&waveHits.add(q.getUUID())&&hit(q,30,false)){q.push(0,.65,0);q.hurtMarked=true;}for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)column(w,Vec3.atBottomCenterOf(g).add(x,0,z),Material.EARTH,1+(2-Math.max(Math.abs(x),Math.abs(z))));}}
    case SKY_HARVEST -> {for(Vec3 mark:marks)sky(w,mark,60,34);}
    case FINAL_REAP -> {if(i==0){rift(w,1,28);for(Vec3 mark:marks)roots(w,mark,1,60,0);}else slash(28,9,220,false);}
    default -> {}
