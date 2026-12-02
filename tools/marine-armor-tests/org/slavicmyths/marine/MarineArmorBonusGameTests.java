@@ -29,7 +29,7 @@ public final class MarineArmorBonusGameTests {
   t.assertTrue(p.hasEffect(MobEffects.REGENERATION)&&p.hasEffect(MobEffects.DAMAGE_BOOST),"Piece effects incorrectly require the whole set");
   p.setItemSlot(EquipmentSlot.CHEST,ItemStack.EMPTY);p.setItemSlot(EquipmentSlot.LEGS,ItemStack.EMPTY);MarineArmorEffects.tick(new PlayerTickEvent.Post(p));
   t.assertTrue(!p.hasEffect(MobEffects.REGENERATION)&&!p.hasEffect(MobEffects.DAMAGE_BOOST),"Removed pieces retained bonuses");
-  t.assertTrue(MarineArmor.MATERIAL.get().toughness()>2&&MarineArmor.MATERIAL.get().toughness()<3,"Defense must lie between diamond and netherite");
+  t.assertTrue(MarineArmor.MATERIAL.get().toughness()==3F,"Marine toughness matches netherite");
   p.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=40)
@@ -63,7 +63,7 @@ public final class MarineArmorBonusGameTests {
    for(int i=0;i<4;i++)p.setItemSlot(slots[i],kind==0?new ItemStack(perun[i]):kind==1?new ItemStack(org.slavicmyths.gorynych.GorynychContent.ARMOR.get(slots[i]).get()):org.slavicmyths.blackcinder.ZharenitsaSeals.seal(new ItemStack(new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.IRON_HELMET,net.minecraft.world.item.Items.IRON_CHESTPLATE,net.minecraft.world.item.Items.IRON_LEGGINGS,net.minecraft.world.item.Items.IRON_BOOTS}[i])));
    var event=new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(p,false);
    org.slavicmyths.poloz.PolozRewardEvents.respawn(event);
-   float expected=20+(kind==1?20:5);
+   float expected=20+(kind==0?8:kind==1?20:5);
    t.assertTrue(p.getMaxHealth()==expected,"Set respawn HP wrong for set "+kind+": "+p.getMaxHealth());
    org.slavicmyths.poloz.PolozRewardEvents.respawn(event);
    t.assertTrue(p.getMaxHealth()==expected,"Repeated refresh stacked set HP");

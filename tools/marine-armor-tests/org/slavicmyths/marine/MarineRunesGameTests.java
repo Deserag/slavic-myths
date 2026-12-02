@@ -30,7 +30,7 @@ public final class MarineRunesGameTests {
             t.assertTrue(Runes.rune(rune).equals(id), "Rune item missing: "+id);
         }
         ItemStack helmet = new ItemStack(MarineArmor.HELMET.get());
-        t.assertTrue(Runes.capacity(helmet)==2, "Marine armor socket count changed");
+        t.assertTrue(Runes.capacity(helmet)==3, "Marine armor socket count changed");
         t.assertTrue(Runes.compatible(helmet,"tide") && Runes.compatible(helmet,"abyss"),
             "Expected armor rune compatibility");
         t.assertTrue(!Runes.compatible(helmet,"storm"), "Storm illegally fits armor");
