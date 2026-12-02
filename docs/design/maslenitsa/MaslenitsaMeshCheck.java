@@ -22,6 +22,21 @@ public final class MaslenitsaMeshCheck{
      var opposite=mesh.get(start+j*20+(i+10)%20).a();var diameter=a.a().sub(opposite);require(diameter.dot(diameter)>20.25,"Collapsed sleeve diameter");
     }
    }
+   // Bodice and skirt are one garment with exactly identical waist coordinates.
+   int sleeveFaces=form==1?2*(18*20+40):form==2?2*(12*20+40):0;
+   int bodiceStart=mesh.size()-24*48-sleeveFaces-48-24*48;
+   int skirtStart=mesh.size()-24*48;
+   for(int i=0;i<48;i++){
+    var upper=mesh.get(bodiceStart+i);var lower=mesh.get(skirtStart+i);
+    require(upper.a().equals(lower.a())&&upper.b().equals(lower.d()),"Waist seam");
+   }
+   // The old coplanar overlay boxes are not allowed in the clothing bone groups.
+   var model=MaslenitsaMesh.MODELS[form-1];
+   for(var box:model.boxes()){
+    String name=model.bones().get(box.bone()).name();
+    require(!Set.of("pelvis","spine","spine_mid").contains(name),"Rigid clothing overlap");
+    if(form==1)require(!Set.of("Lupper","Rupper","Lelbow","Relbow","Ltwist","Rtwist").contains(name),"Sleeve internal geometry");
+   }
    // Verify every adjacent pair of skirt cells has byte-identical shared vertices after grounding.
    int first=mesh.size()-24*48;
    for(int j=0;j<24;j++)for(int i=0;i<48;i++){

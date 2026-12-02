@@ -59,7 +59,7 @@ public final class MaslenitsaMesh {
    for(int j=0;j<5;j++){double y=100-j*8.6;p=b.bone("hair"+i+"_"+j,p,x*(1+.14*j),y+3,z-(i==0||i==8?0:j*.85));}
   }
   if(f==3)for(int i=0;i<8;i++){double a=i*TAU/8;b.box("head",sin(a)*8,108,cos(a)*5,1.5,3,1.5,gold);}
-  for(int s:new int[]{-1,1}){String p="head";for(int j=0;j<4;j++){double x=s*(7.4+j*.35),y=103-j*6;p=b.bone("ribbon"+s+"_"+j,p,x,y+3,-1);if(f==1||f==2&&j<2)b.box(p,x,y,-1,1.6,6.5,1.1,j%2==0?gold:red);}}
+  for(int s:new int[]{-1,1}){String p="head";for(int j=0;j<4;j++){double x=s*(7.4+j*.35),y=103-j*6;p=b.bone("ribbon"+s+"_"+j,p,x,y+3,-1);/* Ribbon geometry emitted as a continuous strip. */}}
   return b.finish();
  }
  static final Model[] MODELS={build(1),build(2),build(3)};
@@ -119,7 +119,7 @@ public final class MaslenitsaMesh {
   }
   surface(out,rings,colors,true);
   // Close the cuff/shoulder annulus with the inner arm radius, no hollow end.
-  for(int j:new int[]{0,rows}){V center=v(0,0,0);for(V p:rings[j])center=center.add(p);center=center.mul(1.0/n);for(int i=0;i<n;i++){int k=(i+1)%n;V a=rings[j][i],b=rings[j][k];quad(out,a,b,b.mix(center,.42),a.mix(center,.42),form==1?0xa72c2e:0x5b382e,false);}}
+  for(int j:new int[]{0,rows}){V center=v(0,0,0);for(V p:rings[j])center=center.add(p);center=center.mul(1.0/n);for(int i=0;i<n;i++){int k=(i+1)%n;V a=rings[j][i],b=rings[j][k];quad(out,a,b,center,center,form==1?0xa72c2e:0x5b382e,false);}}
  }
  static V local(Model m,T[] t,String bone,V w){T a=t[m.ids.get(bone)];V d=w.sub(a.p);return m.bones.get(m.ids.get(bone)).pivot.add(v(d.dot(a.x),d.dot(a.y),d.dot(a.z)));}
  static void skirt(List<Face> out,Model m,T[] t,int form,double time,int motion){
@@ -162,7 +162,7 @@ public final class MaslenitsaMesh {
   surface(out,rings,colors,false);
  }
  // Single garment surface: one color per quad, no stacked decorative overlays.
- static double superCoord(double a){return copySign(pow(abs(a),.68),a);}
+ static double superCoord(double a){return copySign(pow(abs(a),.43),a);}
  static int fabric(int f){return pick(f,0xa72c2e,0x692529,0x4a3339);}
  static int trim(int f){return pick(f,0xdab153,0x9a5431,0x795044);}
  static V waist(Model m,T[] t,double a){double fold=.3*cos(a*12);return world(m,t,"spine",v((8.1+fold)*sin(a),61,(6+.65*fold)*cos(a)));}
@@ -190,25 +190,29 @@ public final class MaslenitsaMesh {
   }
   // Rings rise from waist to neck, hence reversed winding relative to descending skirt.
   surface(out,rings,colors,true);
+  for(int i=0;i<n;i++){int k=(i+1)%n;V a=rings[rows][i],b=rings[rows][k];double x0=i*TAU/n,x1=k*TAU/n;V innerA=world(m,t,"chest",v(2.6*sin(x0),85.8,2.65*cos(x0))),innerB=world(m,t,"chest",v(2.6*sin(x1),85.8,2.65*cos(x1)));quad(out,a,b,innerB,innerA,pick(f,0xe8dbc1,0xa18c72,0x645b56),false);}
  }
  // Continuous fitted hair shell: top, temples and occiput. Front hairline stays above eyes.
  static void scalp(List<Face> out,Model m,T[] t,int f){
-  int rows=10,n=48;V[][] rings=new V[rows+1][n];int[][] colors=new int[rows][n];
+  int rows=12,n=48;V[][] rings=new V[rows+1][n];int[][] colors=new int[rows][n];
   int base=pick(f,0xbd8b46,0x7d492e,0x39343e);
   for(int j=0;j<=rows;j++){double u=j/(double)rows;
    for(int i=0;i<n;i++){
     double a=i*TAU/n,front=max(0,cos(a)),back=max(0,-cos(a));
     double hairline=94.4+7.0*pow(front,3)-2.5*back;
-    double y=106.4+(hairline-106.4)*u,rx=.38+7.05*sin(PI*.5*min(1,u*2.7)),rz=.38+6.35*sin(PI*.5*min(1,u*2.7));
-    // Broad square-oval cap encloses the 12.5x11 head without skin-colored side gaps.
-    if(y<100&&front>.7)y=100+1.4*front;
+    double dome=min(1,j/3.0),fall=max(0,(j-3.0)/(rows-3.0));
+    double y=j<=3?107-2.45*dome:104.55+(hairline-104.55)*fall;
+    double rx=.38+7.17*sin(PI*.5*dome),rz=.38+6.72*sin(PI*.5*dome);
+    // The full-width cap starts ABOVE the highest head cube (104.1). The
+    // superellipse covers its square corners, not merely the circular radius.
+    // Front hairline is kept clear of the eyes. 
     V p=v(rx*superCoord(sin(a)),y,rz*superCoord(cos(a))-.35);
     rings[j][i]=world(m,t,"head",p);
     if(j<rows)colors[j][i]=shade(base,.88+.12*(.5+.5*cos(a*13)));
    }
   }
   surface(out,rings,colors,false);
-  V top=world(m,t,"head",v(0,106.45,-.35));for(int i=0;i<n;i++){V a=rings[0][i],b=rings[0][(i+1)%n];quad(out,a,b,b.mix(top,.999),a.mix(top,.999),base,false);}
+  V top=world(m,t,"head",v(0,107.03,-.35));for(int i=0;i<n;i++){V a=rings[0][i],b=rings[0][(i+1)%n];quad(out,a,b,b.mix(top,.999),a.mix(top,.999),base,false);}
  }
  // Nine independent tapered solid locks, with shared ring vertices instead of stacked strips.
  static void locks(List<Face> out,Model m,T[] t,int f){
@@ -253,11 +257,30 @@ public final class MaslenitsaMesh {
    if(i==from)quad(out,ba,a,g,bg,gold,false);if(i==to-1)quad(out,b,bb,be,e,gold,false);
   }
  }
+ static void ribbons(List<Face> out,Model m,T[] t,int f){
+  if(f==3)return;
+  int rows=f==1?16:8;
+  for(int s:new int[]{-1,1}){
+   V[][] rings=new V[rows+1][4];int[][] colors=new int[rows][4];
+   for(int j=0;j<=rows;j++){
+    double u=j/(double)rows,y=106-(f==1?26:14)*u,x=s*(7.4+1.15*u),z=3.0-.9*u;
+    double ix=min(3,max(0,(106-y)/6)),q=smooth(ix-floor(ix));int a=(int)floor(ix),b=min(3,a+1);
+    String a0="ribbon"+s+"_"+a,b0="ribbon"+s+"_"+b;
+    double w=.9-.25*u;
+    for(int k=0;k<4;k++){
+     V p=v(x+(k==0||k==3?-w:w),y,z+(k<2?-.20:.20));
+     rings[j][k]=world(m,t,a0,p).mix(world(m,t,b0,p),q);
+     if(j<rows)colors[j][k]=j%4==0?trim(f):fabric(f);
+    }
+   }
+   surface(out,rings,colors,true);
+  }
+ }
  public static List<Face> frame(int form,double time,int motion){
   Model m=MODELS[max(1,min(3,form))-1];T[] t=transforms(m,pose(m,time,motion));List<Face> out=new ArrayList<>(4000);
   double ground=Double.POSITIVE_INFINITY;for(Box b:m.boxes)if(m.bones.get(b.bone).name.endsWith("foot"))for(V p:verts(m,t,b))ground=min(ground,p.y);if(!Double.isFinite(ground))ground=0;
   for(Box b:m.boxes){V[] q=verts(m,t,b);for(int[] f:FACES)quad(out,q[f[0]],q[f[1]],q[f[2]],q[f[3]],b.color,form>1&&glow(b.color));}
-  scalp(out,m,t,form);locks(out,m,t,form);crown(out,m,t,form);bodice(out,m,t,form);
+  scalp(out,m,t,form);locks(out,m,t,form);crown(out,m,t,form);ribbons(out,m,t,form);bodice(out,m,t,form);
   sleeve(out,m,t,form,"L");sleeve(out,m,t,form,"R");skirt(out,m,t,form,time,motion);
   if(abs(ground)>1e-6){V offset=v(0,-ground,0);for(int i=0;i<out.size();i++){Face f=out.get(i);out.set(i,new Face(f.a.add(offset),f.b.add(offset),f.c.add(offset),f.d.add(offset),f.color,f.luminous));}}
   return out;
