@@ -81,7 +81,7 @@ public final class MaslenitsaRitual extends SavedData{
    // Natural fire may consume a member; manual break cancels via BreakEvent.
    boolean valid=true;for(int[] c:SHAPE){BlockState s=w.getBlockState(at(j,c));if(!matches(s,c[2])&&!s.isAir()&&!fire(s)){valid=false;break;}}
    if(!valid){it.remove();setDirty();continue;}
-   j.burn+=5;setDirty();
+   j.burn=Math.min(BURN,j.burn+5);setDirty();
    if(j.burn%10==0)for(int[] c:SHAPE){
     BlockPos p=at(j,c);if(!w.getBlockState(p).isAir()){
      w.sendParticles(ParticleTypes.FLAME,p.getX()+.5,p.getY()+.5,p.getZ()+.5,3,.42,.48,.42,.025);
@@ -94,13 +94,14 @@ public final class MaslenitsaRitual extends SavedData{
    }
    if(j.burn<BURN)continue;
    if(!usableSpace(w,j)){j.burn=BURN;continue;}
-   // Clear only the eight recognized blocks (never surrounding terrain).
-   for(int[] c:SHAPE){BlockPos p=at(j,c);BlockState s=w.getBlockState(p);if(matches(s,c[2])||fire(s))w.setBlock(p,Blocks.AIR.defaultBlockState(),3);}
    var boss=MaslenitsaContent.BOSS.get().create(w);
-   if(boss==null){it.remove();setDirty();continue;}
+   if(boss==null){j.burn=BURN;continue;}
+   // Clear only the recognized blocks; restore remaining members if insertion fails.
+   Map<BlockPos,BlockState> removed=new LinkedHashMap<>();
+   for(int[] c:SHAPE){BlockPos p=at(j,c);BlockState state=w.getBlockState(p);if(matches(state,c[2])||fire(state)){removed.put(p,state);w.setBlock(p,Blocks.AIR.defaultBlockState(),3);}}
    boss.setUUID(j.id);boss.moveTo(j.foot.getX()+.5,j.foot.getY(),j.foot.getZ()+.5,j.z?90:0,0);
-   if(!w.noCollision(boss)){it.remove();setDirty();continue;}
-   if(w.addFreshEntity(boss)){w.sendParticles(ParticleTypes.ASH,boss.getX(),boss.getY()+3,boss.getZ(),90,1.3,2.4,1.3,.04);w.playSound(null,j.foot,SoundEvents.FIRECHARGE_USE,SoundSource.HOSTILE,2,.55F);}
+   if(!w.noCollision(boss)||!w.addFreshEntity(boss)){for(var entry:removed.entrySet())if(w.getBlockState(entry.getKey()).isAir())w.setBlock(entry.getKey(),entry.getValue(),3);j.burn=BURN;setDirty();continue;}
+   {w.sendParticles(ParticleTypes.ASH,boss.getX(),boss.getY()+3,boss.getZ(),90,1.3,2.4,1.3,.04);w.playSound(null,j.foot,SoundEvents.FIRECHARGE_USE,SoundSource.HOSTILE,2,.55F);}
    it.remove();setDirty();
   }
  }

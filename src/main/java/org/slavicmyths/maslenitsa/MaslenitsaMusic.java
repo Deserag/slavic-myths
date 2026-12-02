@@ -34,7 +34,7 @@ public final class MaslenitsaMusic {
     if(i%4==2){tone(mc,MaslenitsaSounds.BASS.get(),52+i/4%3,48,.27F,this);tone(mc,MaslenitsaSounds.DRUM.get(),48,48,.15F,this);}
     next+=step;
    }
-   if(phase==2&&age>=next-step*.5-1&&age<next-step*.5){int i=(index-1+MaslenitsaScore.THEME.length)%MaslenitsaScore.THEME.length;tone(mc,MaslenitsaSounds.PLUCK.get(),MaslenitsaScore.melody(phase,i),64,.20F,this);}
+   if(phase==2&&index>0&&age>=next-step*.5-1&&age<next-step*.5){int i=(index-1+MaslenitsaScore.THEME.length)%MaslenitsaScore.THEME.length;tone(mc,MaslenitsaSounds.PLUCK.get(),MaslenitsaScore.melody(phase,i),64,.20F,this);}
    age++;
   }
  }
@@ -61,7 +61,7 @@ public final class MaslenitsaMusic {
   }
   if(mc.isPaused())return;
   if(++clock%8==1||boss==null||!boss.isAlive()||boss.isRemoved()||!boss.active()){
-   boss=mc.player.isAlive()?mc.level.getEntitiesOfClass(MaslenitsaBoss.class,mc.player.getBoundingBox().inflate(48),b->b.isAlive()&&!b.isRemoved()&&b.active()&&b.distanceToSqr(mc.player)<48*48).stream().min(Comparator.comparingDouble(b->b.distanceToSqr(mc.player))).orElse(null):null;
+   boss=mc.player.isAlive()&&!mc.player.isSpectator()?mc.level.getEntitiesOfClass(MaslenitsaBoss.class,mc.player.getBoundingBox().inflate(48),b->b.isAlive()&&!b.isRemoved()&&b.active()&&b.distanceToSqr(mc.player)<48*48).stream().min(Comparator.comparingDouble(b->b.distanceToSqr(mc.player))).orElse(null):null;
   }
   if(boss==null){for(Track t:tracks)t.fading=true;}
   else{

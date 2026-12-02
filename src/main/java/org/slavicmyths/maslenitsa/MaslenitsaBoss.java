@@ -99,7 +99,7 @@ public final class MaslenitsaBoss extends Monster {
   LivingEntity current=getTarget();Player target=current instanceof Player q&&eligible(q)&&horizontal(q.position(),anchor)<=45?q:null;
   if(target==null){target=players(40).stream().filter(q->horizontal(q.position(),anchor)<=45).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(target);}
   entityData.set(ACTIVE,target!=null);
-  if(target==null){clearAttack();if(horizontal(anchor,position())>4&&tickCount%20==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);return;}
+  if(target==null){clearAttack();if(horizontal(anchor,position())>4){if(tickCount%20==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
   getLookControl().setLookAt(target,40F,30F);
   setYBodyRot(getYRot());
   double distance=horizontal(position(),target.position());
@@ -108,8 +108,8 @@ public final class MaslenitsaBoss extends Monster {
   if(a!=Skill.NONE){
    int t=(int)age(0);
    if(t>=a.duration){clearAttack();cooldown=MaslenitsaRules.cooldown(form());return;}
-   if(form()>1&&distance<9&&--moveDelay<=0){retreat(target);moveDelay=6;}
-   else if(form()==1){getNavigation().stop();faceAim();}
+   if(form()>1){if(distance<9){if(--moveDelay<=0){retreat(target);moveDelay=6;}}else getNavigation().stop();}
+   else {getNavigation().stop();faceAim();}
    perform(w,a,t);return;
   }
   if(cooldown>0)cooldown--;
@@ -147,7 +147,7 @@ public final class MaslenitsaBoss extends Monster {
    switch(a){
     case SWEEP -> arc(w,origin,aim,7);
     case SPIN,CHORD,RING -> circle(w,origin,a==Skill.SPIN?7:a==Skill.CHORD?11:3,false);
-    case RIBBON,FIRE_NOTE,ASH_WAVE -> line(w,origin,aim,a.reach,a==Skill.ASH_WAVE?2.8:1.15,a==Skill.ASH_WAVE);
+    case RIBBON,FIRE_NOTE,ASH_WAVE -> line(w,origin,aim,a.reach,a==Skill.ASH_WAVE?3.2:1.35,a==Skill.ASH_WAVE);
     case DANCE,FINALE -> {for(Vec3 pos:marks)circle(w,pos,a==Skill.FINALE?3:2.5,true);}
     default -> {}
    }
@@ -168,7 +168,7 @@ public final class MaslenitsaBoss extends Monster {
    return;
   }
   if(t!=a.impact)return;
-  for(Player p:players(a.reach+7)){double d=horizontal(origin,p.position());if(Math.abs(p.getY()-origin.y)>7)continue;boolean inside=switch(a){
+  for(Player p:players(a.reach+7)){double d=horizontal(origin,p.position());if(Math.abs(p.getY()-origin.y)>3)continue;boolean inside=switch(a){
    case SWEEP -> d<=a.reach&&(d<2||flat(p.position().subtract(origin)).normalize().dot(aim)>.15);
    case RIBBON,FIRE_NOTE -> segment(p.position(),origin,aim,a.reach)<=1.35;
    case ASH_WAVE -> segment(p.position(),origin,aim,a.reach)<=3.2;
