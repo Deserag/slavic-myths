@@ -28,6 +28,11 @@ public final class PeruniteArmor implements IClientItemExtensions {
         }
     }
 
+    // Keep the existing native mesh audit entry point available.
+    public static HumanoidModel<?> create(EquipmentSlot slot) {
+        return create(slot, false);
+    }
+
     public static HumanoidModel<?> create(EquipmentSlot slot, boolean slim) {
         try (var stream = PeruniteArmor.class.getResourceAsStream("/assets/slavicmyths/perunite_armor/rig.json");
              var reader = new InputStreamReader(Objects.requireNonNull(stream), StandardCharsets.UTF_8)) {
