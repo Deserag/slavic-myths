@@ -17,7 +17,9 @@ public final class RegionalArmor {
     public enum SetKind {
         DESERT("desert",new int[]{5,9,7,4},new int[]{3,6,5,2},2.5F,0F),
         MALACHITE("malachite",new int[]{5,10,8,5},new int[]{4,6,5,3},3.5F,.125F),
-        EARTH_WORLD("earth_world",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F);
+        EARTH_WORLD("earth_world",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F),
+        ROGUE("rogue",new int[]{4,7,6,3},new int[]{2,4,4,2},2F,.025F),
+        VEDUN("vedun",new int[]{3,7,5,3},new int[]{3,5,4,2},1.5F,.05F);
         public final String key;
         final int[] armor,hp;
         final float toughness,knockback;
@@ -35,7 +37,7 @@ public final class RegionalArmor {
             MATERIALS.put(kind,ModGear.ARMOR_MATERIALS.register(kind.key+"_armor",()->new ArmorMaterial(
                 Map.of(TYPES[0],kind.armor[0],TYPES[1],kind.armor[1],TYPES[2],kind.armor[2],TYPES[3],kind.armor[3]),
                 18,SoundEvents.ARMOR_EQUIP_NETHERITE,
-                ()->Ingredient.of(switch(kind){case DESERT->ModItems.FIERY_IRON_INGOT.get();case MALACHITE->ModItems.MALACHITE_BRONZE_INGOT.get();case EARTH_WORLD->org.slavicmyths.poloz.PolozContent.SCALE.get();}),
+                ()->Ingredient.of(switch(kind){case DESERT->ModItems.FIERY_IRON_INGOT.get();case MALACHITE->ModItems.MALACHITE_BRONZE_INGOT.get();case EARTH_WORLD->org.slavicmyths.poloz.PolozContent.SCALE.get();case ROGUE->Items.LEATHER;case VEDUN->ModItems.LINEN_CLOTH.get();}),
                 List.of(new ArmorMaterial.Layer(id(kind.key+"_armor"))),kind.toughness,kind.knockback)));
             Map<ArmorItem.Type,DeferredHolder<Item,Item>> items=new EnumMap<>(ArmorItem.Type.class);
             ITEMS.put(kind,items);
@@ -67,7 +69,7 @@ public final class RegionalArmor {
                 new AttributeModifier(id(key+"_hp"),kind.hp[index(getType())],AttributeModifier.Operation.ADD_VALUE),slot);
             if(kind==SetKind.DESERT)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,
                 new AttributeModifier(id(key+"_speed"),new double[]{.03,.04,.04,.04}[index(getType())],AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
-            if(kind==SetKind.EARTH_WORLD&&getType()==Type.BOOTS)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,
+            if((kind==SetKind.EARTH_WORLD||kind==SetKind.ROGUE)&&getType()==Type.BOOTS)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,
                 new AttributeModifier(id(key+"_speed"),.25,AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
             return mods;
         }
@@ -78,7 +80,7 @@ public final class RegionalArmor {
             super.appendHoverText(s,c,lines,f);
             lines.add(Component.translatable("armor.slavicmyths."+itemId(kind,getType())).withStyle(ChatFormatting.GOLD));
             lines.add(Component.translatable("armor.slavicmyths."+kind.key+".set").withStyle(ChatFormatting.AQUA));
-            lines.add(Component.translatable(kind==SetKind.EARTH_WORLD?"armor.slavicmyths.earth_world.activation":"armor.slavicmyths.regional.activation").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(kind==SetKind.EARTH_WORLD?"armor.slavicmyths.earth_world.activation":kind==SetKind.VEDUN?"armor.slavicmyths.vedun.activation":"armor.slavicmyths.regional.activation").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(kind==SetKind.EARTH_WORLD?"armor.slavicmyths.earth_world.sockets":"armor.slavicmyths.regional.sockets",org.slavicmyths.rpg.Runes.slots(s)).withStyle(ChatFormatting.GRAY));
         }
     }

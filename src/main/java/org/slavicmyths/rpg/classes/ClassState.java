@@ -35,7 +35,7 @@ public final class ClassState {
     public static int passiveRank(CompoundTag d,String id){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.kind()==ClassDefinitions.Kind.PASSIVE&&s.base().equals(d.getString("Base"))&&(d.getString("Passive").equals(id)||secondPassive(d)&&d.getString("Passive2").equals(id))?Math.clamp(d.getCompound("Ranks").getInt(id),0,s.maxRank()):0;}
     public static int passive(Player p,String id){return passiveRank(data(p),id);}
     public static long remaining(Player p,String id){return Math.max(0,data(p).getCompound("Cooldowns").getLong(id)-now(p));}
-    public static void cooldown(Player p,String id,int ticks){data(p).getCompound("Cooldowns").putLong(id,now(p)+Math.max(0,ticks));}
+    public static void cooldown(Player p,String id,int ticks){data(p).getCompound("Cooldowns").putLong(id,now(p)+Math.max(0,org.slavicmyths.regionalarmor.ClassArmorEvents.cooldown(p,ticks)));}
     public static double branchMultiplier(Player p,String skill){var d=data(p);double result=1;for(String key:List.of("First","Second")){var b=ClassDefinitions.BRANCHES.get(d.getString(key));if(b!=null&&b.enhancedSkill().equals(skill))result*=b.multiplier();}return result;}
     public static boolean branch(Player p,String id){var d=data(p);return d.getString("First").equals(id)||d.getString("Second").equals(id);}
     public static String blocker(CompoundTag d,String id){

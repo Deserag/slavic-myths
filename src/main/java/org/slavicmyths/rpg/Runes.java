@@ -60,7 +60,7 @@ public final class Runes {
  public static int armorCapacity(ResourceLocation material){return switch(material.toString()){
   case "minecraft:chainmail","minecraft:gold","minecraft:iron","minecraft:turtle","slavicmyths:gambeson","slavicmyths:plate"->1;
   case "minecraft:diamond","minecraft:netherite"->2;
-  case "slavicmyths:perunite","slavicmyths:dragon","slavicmyths:snow_armor","slavicmyths:desert_armor","slavicmyths:malachite_armor"->3;
+  case "slavicmyths:perunite","slavicmyths:dragon","slavicmyths:snow_armor","slavicmyths:desert_armor","slavicmyths:malachite_armor","slavicmyths:rogue_armor","slavicmyths:vedun_armor"->3;
   case "slavicmyths:earth_world_armor"->4;
   default->0;
  };}

@@ -1,0 +1,28 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_chestplate"
+    },
+    {
+      "item": "slavicmyths:linen_cloth"
+    },
+    {
+      "item": "slavicmyths:linen_cloth"
+    },
+    {
+      "item": "slavicmyths:forest_charm"
+    },
+    {
+      "item": "slavicmyths:ancient_sign"
+    },
+    {
+      "item": "slavicmyths:silver_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:vedun_chestplate",
+    "count": 1
+  },
+  "copy_components": true
+}

@@ -1,0 +1,22 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "slavicmyths:linen_cloth"
+    },
+    {
+      "item": "slavicmyths:amber"
+    },
+    {
+      "item": "slavicmyths:forest_charm"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:vedun_boots",
+    "count": 1
+  },
+  "copy_components": true
+}

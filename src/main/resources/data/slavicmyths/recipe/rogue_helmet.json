@@ -1,0 +1,22 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_helmet"
+    },
+    {
+      "item": "slavicmyths:bauk_hide"
+    },
+    {
+      "item": "slavicmyths:linen_cloth"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:rogue_helmet",
+    "count": 1
+  },
+  "copy_components": true
+}
