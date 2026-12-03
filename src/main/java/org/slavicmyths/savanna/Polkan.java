@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.combat.CreatureHealthBalance;
 import org.slavicmyths.registry.ModEntities;
 public final class Polkan extends PathfinderMob {
-    public static final int HERD_SIZE=8,MAX_HP=1400;
+    public static final int HERD_SIZE=8,MAX_HP=1200;
     public static final int IDLE=0,THRUST=1,SWEEP=2,CHARGE=3,BOW=4,VOLLEY=5,RUNE_BOW=6,THROW=7,STOMP=8,KICK=9,COMMAND=10,GUARD=11;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),PHASE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RUN=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN),SPEAR_OUT=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN);
@@ -80,7 +80,7 @@ public final class Polkan extends PathfinderMob {
         if(!herdCreated){if(PolkanHerd.get(w).exists(getUUID()))herdCreated=true;else if(!spawnHerd(w,null)){discard();return;}}
         bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
         if(tickCount%20==0){Set<ServerPlayer> viewers=new HashSet<>();for(ServerPlayer p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=48*48)viewers.add(p);for(ServerPlayer p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(ServerPlayer p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);}
-        int phase=getHealth()<=490||PolkanHerd.get(w).losses(getUUID())>=6?3:getHealth()<=980?2:1;entityData.set(PHASE,phase);
+        int phase=getHealth()<=getMaxHealth()*.35F||PolkanHerd.get(w).losses(getUUID())>=6?3:getHealth()<=getMaxHealth()*.7F?2:1;entityData.set(PHASE,phase);
         if(globalDelay>0)globalDelay--;
         List<LivingEntity> xs=candidates(w);LivingEntity target=getTarget();if(!xs.contains(target)){target=xs.isEmpty()?null:xs.get(0);setTarget(target);}
         if(action()!=IDLE){LivingEntity locked=actionTarget!=null&&w.getEntity(actionTarget) instanceof LivingEntity l&&hostileTo(l)?l:target;advance(w,locked,xs);return;}
@@ -126,11 +126,11 @@ public final class Polkan extends PathfinderMob {
         int a=action(),n=actionAge()+1;entityData.set(AGE,n);if(t==null&&a!=THROW){end();return;}
         if(t!=null&&a!=CHARGE&&a!=KICK){face(t);getLookControl().setLookAt(t,45,30);}
         switch(a){
-            case THRUST->{if(n==12&&distanceTo(t)<=5)hit(t,26,0,0,.7);if(n>=24)end();}
-            case SWEEP->{if(n==16)area(xs,5,0,32,0,0,1.5);if(n>=30)end();}
-            case STOMP->{if(n==23){area(xs,5,-1,30,0,100,1);w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+.2,getZ(),45,2,.15,2,.04);}if(n>=36)end();}
+            case THRUST->{if(n==12&&distanceTo(t)<=5)hit(t,20,0,0,.7);if(n>=24)end();}
+            case SWEEP->{if(n==16)area(xs,5,0,24,0,0,1.5);if(n>=30)end();}
+            case STOMP->{if(n==23){area(xs,5,-1,22,0,100,1);w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+.2,getZ(),45,2,.15,2,.04);}if(n>=36)end();}
             case KICK->{if(n==12)for(LivingEntity x:xs)if(distanceToSqr(x)<=16&&forward().dot(flat(x.position().subtract(position())))<-.25)hit(x,24,0,0,1.7);if(n>=25)end();}
-            case CHARGE->{if(n>=12&&n<=35){if(horizontalCollision||!onGround()){end();return;}setDeltaMovement(chargeDirection.x*.76,getDeltaMovement().y,chargeDirection.z*.76);for(LivingEntity x:xs)if(distanceToSqr(x)<16&&chargeDirection.dot(flat(x.position().subtract(position())))>-.1&&chargeHits.add(x.getUUID()))hit(x,40,60,0,1.7);}if(n>=43)end();}
+            case CHARGE->{if(n>=12&&n<=35){if(horizontalCollision||!onGround()){end();return;}setDeltaMovement(chargeDirection.x*.76,getDeltaMovement().y,chargeDirection.z*.76);for(LivingEntity x:xs)if(distanceToSqr(x)<16&&chargeDirection.dot(flat(x.position().subtract(position())))>-.1&&chargeHits.add(x.getUUID()))hit(x,26,60,0,1.7);}if(n>=43)end();}
             case BOW,VOLLEY,RUNE_BOW->{if(phase()>=2&&n%5==1&&distanceTo(t)<18){Vec3 away=flat(position().subtract(t.position()));Vec3 side=new Vec3(-away.z,0,away.x);getNavigation().moveTo(getX()+away.x*5+side.x*3,getY(),getZ()+away.z*5+side.z*3,1.45);entityData.set(RUN,true);}if(n==22||(a==VOLLEY&&(n==39||n==56)))launch(w,t,a==RUNE_BOW?24:16,false);if(n>=(a==VOLLEY?68:34))end();}
             case THROW->{if(spearId!=null){if(w.getEntity(spearId) instanceof PolkanMissile m&&m.isAlive()){if(++spearWait>90){m.discard();spearReturned();}return;}if(++spearWait>90)spearReturned();else return;}
                 if(throwsDone>=3||t==null){if(n>=12)end();return;}if(n>=16){LivingEntity next=xs.isEmpty()?t:xs.get(throwsDone%xs.size());if(distanceTo(next)<=48&&hasLineOfSight(next)&&launch(w,next,34,true)){throwsDone++;spearWait=0;entityData.set(AGE,0);}else end();}}
@@ -163,5 +163,5 @@ public final class Polkan extends PathfinderMob {
     @Override public void die(DamageSource s){super.die(s);if(level() instanceof ServerLevel w){PolkanHerd.get(w).finish(getUUID());for(SavannaAnimal g:guards(w)){Vec3 away=flat(g.position().subtract(position()));g.releasePolkan();g.getNavigation().moveTo(g.getX()+away.x*10,g.getY(),g.getZ()+away.z*10,1.4);}}bar.removeAllPlayers();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();if(level() instanceof ServerLevel w&&r.shouldDestroy())PolkanHerd.get(w).finish(getUUID());super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putBoolean("HerdCreated",herdCreated);n.putLongArray("PolkanReady",ready);CreatureHealthBalance.mark(n);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);herdCreated=n.getBoolean("HerdCreated");long[] a=n.getLongArray("PolkanReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));entityData.set(ACTION,0);entityData.set(AGE,0);entityData.set(SPEAR_OUT,false);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}herdCreated=n.getBoolean("HerdCreated");long[] a=n.getLongArray("PolkanReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));entityData.set(ACTION,0);entityData.set(AGE,0);entityData.set(SPEAR_OUT,false);}
 }
