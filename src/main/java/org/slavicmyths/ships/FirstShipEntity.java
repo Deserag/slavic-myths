@@ -654,6 +654,9 @@ public final class FirstShipEntity extends Boat {
      */
     public boolean upgradeModularInWorld(ServerPlayer customer,
             ShipBuildConfiguration next) {
+        return upgradeModularInWorld(customer,next,false);
+    }
+    public boolean upgradeModularInWorld(ServerPlayer customer,ShipBuildConfiguration next,boolean imported) {
         if (customer == null || !(level() instanceof net.minecraft.server.level.ServerLevel server)
                 || modularConfiguration == null || next == null
                 || !ShipyardModular.compatibleUpgrade(modularConfiguration, next)
@@ -675,7 +678,7 @@ public final class FirstShipEntity extends Boat {
             return false;
         }
         ShipyardModular.Materials bill = ShipyardModular.costs(modularConfiguration, next);
-        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next) || !ShipSailAppearance.canPay(customer,modularConfiguration,next)) {
+        if (!ShipyardModular.canPay(customer, bill) || !ShipWoodTypes.canPay(customer,modularConfiguration,next) || !ShipSailAppearance.canPay(customer,modularConfiguration,next,imported)) {
             customer.displayClientMessage(Component.literal(
                     "Недостаточно материалов для модификации корабля"), true);
             return false;
@@ -687,7 +690,7 @@ public final class FirstShipEntity extends Boat {
             return false;
         }
         ShipWoodTypes.pay(customer,modularConfiguration,next);
-        ShipSailAppearance.pay(customer,modularConfiguration,next);
+        ShipSailAppearance.pay(customer,modularConfiguration,next,imported);
         setModularConfiguration(next);
         ShipyardModular.pay(customer, bill);
         return true;

@@ -791,6 +791,7 @@ if (project.hasProperty('ocean26ClientProbe')) {
             systemProperty 'shipyard.preview', 'true'
             systemProperty 'shipyard.woodPreview', project.hasProperty('shipWoodPreview') ? 'true' : 'false'
             systemProperty 'shipyard.sailPreview', project.hasProperty('shipSailPreview') ? 'true' : 'false'
+            systemProperty 'shipyard.patternPreview', project.hasProperty('shipPatternPreview') ? 'true' : 'false'
             programArguments.addAll '--quickPlaySingleplayer', 'SHIPYARD_PREVIEW', '--width', '1440', '--height', '960'
         }
         ocean26ClientProbe {

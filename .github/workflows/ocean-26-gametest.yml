@@ -40,6 +40,10 @@ jobs:
         if: github.ref_name == 'fix/ships-post-flight-interactions'
         run: ./gradlew -Pocean26Check -PshipFlightCheck --no-daemon runOcean26Checks --console=plain
 
+      - name: Sail catalogue, layered editor and authoritative payment regression
+        if: github.ref_name == 'fix/ships-post-flight-interactions'
+        run: ./gradlew -Pocean26Check -PshipSailCheck --no-daemon runOcean26Checks --console=plain
+
   ship-key-recovery:
     if: github.ref_name == 'fix/ships-key-recovery-20261201' || github.ref_name == 'fix/ships-boarding-20261201' || github.ref_name == 'fix/ships-modular-length-20261201' || github.ref_name == 'fix/ships-post-flight-interactions'
     runs-on: ubuntu-latest

@@ -329,10 +329,11 @@ public final class ShipModularBlockHull {
         boolean supported = below == ShipHullVoxelLayout.Part.DECK
                 || below == ShipHullVoxelLayout.Part.BRIDGE
                 || below == ShipHullVoxelLayout.Part.HULL;
-        if (iv && !supported) {
-            // A buildable IV deck must permit stacked player decoration.
-            // The blueprint identifies the load-bearing floor; vanilla
-            // placement itself checks the actual support block below.
+        if (!supported) {
+            // Engine rooms need a furnace, downward hopper and fuel chest
+            // stacked above the same load-bearing floor on every hull.
+            // Occupied hull cells and stair/door approaches remain excluded.
+            // Vanilla placement still checks the actual support block below.
             for (int depth = 2; depth <= 5 && !supported; depth++) {
                 var floor = plan.get(new ShipHullVoxelLayout.Cell(x, y - depth, z));
                 supported = floor == ShipHullVoxelLayout.Part.DECK

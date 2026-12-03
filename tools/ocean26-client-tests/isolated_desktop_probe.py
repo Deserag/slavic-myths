@@ -54,7 +54,8 @@ allowed = {"main": "", "modular": "-Pocean26ModularVisualProbe",
            "nativelongforward": "-Pocean26LongForwardProbe",
            "save": "-Pocean26SaveMovingProbe", "reload": "-Pocean26ReloadProbe",
            "modularsave": "-Pocean26ModularVisualProbe -Pocean26SaveMovingProbe",
-           "hold": "-Pocean26HoldProbe", "reverse": "-Pocean26ReverseProbe"}
+           "hold": "-Pocean26HoldProbe", "reverse": "-Pocean26ReverseProbe",
+           "saileditor": "-PshipSailPreview -PshipPatternPreview"}
 mode = sys.argv[2] if len(sys.argv) > 2 else "main"
 if mode not in allowed:
     raise ValueError("Unknown probe mode")
@@ -65,6 +66,10 @@ command = ('cmd.exe /d /s /c "gradlew.bat runOcean26ClientProbe '
            f'-Pocean26ClientProbe {allowed[mode]} -Pocean26ProbeWorld={world} '
            f'-Pocean26ShipClass={ship_class} '
            '--offline > run-ocean26-client\\isolated-probe.log 2>&1"')
+if mode == "saileditor":
+    command = ('cmd.exe /d /s /c "gradlew.bat runShipyardPreview '
+               '-Pocean26ClientProbe -PshipSailPreview -PshipPatternPreview -PwithoutJei '
+               '--no-daemon --offline > run-shipyard-preview-20261202\\isolated-probe.log 2>&1"')
 buffer = ctypes.create_unicode_buffer(command)
 if not kernel32.CreateProcessW(None, buffer, None, None, False, 0,
                               None, os.getcwd(), ctypes.byref(startup),
@@ -74,8 +79,13 @@ print(f"private_desktop=SlavicMythsShipQA pid={process.dwProcessId}", flush=True
 kernel32.WaitForSingleObject(process.hProcess, 0xFFFFFFFF)
 exit_code = wintypes.DWORD()
 kernel32.GetExitCodeProcess(process.hProcess, ctypes.byref(exit_code))
+kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+user32.CloseDesktop.argtypes = [wintypes.HANDLE]
+kernel32.CloseHandle(process.hThread)
+kernel32.CloseHandle(process.hProcess)
+user32.CloseDesktop(desktop)
 print(f"probe_exit={exit_code.value}", flush=True)
-marker = os.path.join(os.getcwd(), "run-ocean26-client", "ocean26-probe-result.txt")
+marker = os.path.join(os.getcwd(), "run-shipyard-preview-20261202", "shipyard-preview-result.txt") if mode == "saileditor" else os.path.join(os.getcwd(), "run-ocean26-client", "ocean26-probe-result.txt")
 result = open(marker, encoding="utf-8").read().strip() if os.path.isfile(marker) else "MISSING"
 print(f"probe_result={result}", flush=True)
 sys.exit(exit_code.value if exit_code.value else (0 if result.startswith("PASS ") else 1))

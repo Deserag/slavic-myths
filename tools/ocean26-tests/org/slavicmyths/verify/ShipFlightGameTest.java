@@ -12,6 +12,44 @@ import org.slavicmyths.ships.*;
 @GameTestHolder("slavicmyths_ship_flight")
 @PrefixGameTestTemplate(false)
 public final class ShipFlightGameTest {
+    @GameTest(template="empty",timeoutTicks=120,batch="flight_engine_stack")
+    public static void belowDeckHopperFuelConservation(GameTestHelper t){
+        var level=t.getLevel();long originalTime=level.getGameTime();
+        try{
+            for(var kind:new ShipSectionPlan.ShipClass[]{ShipSectionPlan.ShipClass.LARGE,ShipSectionPlan.ShipClass.LARGEST}){
+                var config=ShipBuildConfiguration.initial(kind);net.minecraft.nbt.ListTag cargo=null;BlockPos engine=null;
+                for(int y=1;y<8&&cargo==null;y++)for(int x=-config.width()/2;x<=config.width()/2&&cargo==null;x++)for(int z=-config.length()/2;z<=config.length()/2&&cargo==null;z++){
+                    var cell=new BlockPos(x,y,z);
+                    var furnace=ShipModularBlockHull.withAddedMovingCargo(level,config,new net.minecraft.nbt.ListTag(),cell,org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get().defaultBlockState());
+                    if(furnace==null)continue;
+                    var hopper=ShipModularBlockHull.withAddedMovingCargo(level,config,furnace,cell.above(),Blocks.HOPPER.defaultBlockState());if(hopper==null)continue;
+                    cargo=ShipModularBlockHull.withAddedMovingCargo(level,config,hopper,cell.above(2),Blocks.CHEST.defaultBlockState());if(cargo!=null)engine=cell;
+                }
+                t.assertTrue(cargo!=null&&engine!=null,"No under-deck furnace/hopper/chest stack on "+kind);
+                var items=net.minecraft.core.NonNullList.withSize(27,net.minecraft.world.item.ItemStack.EMPTY);
+                items.set(0,new net.minecraft.world.item.ItemStack(org.slavicmyths.infernalfurnace.InfernalFurnace.COAL.get(),10));
+                net.minecraft.world.ContainerHelper.saveAllItems(cargo.getCompound(2).getCompound("BlockEntity"),items,level.registryAccess());
+                var anchor=t.absolutePos(new BlockPos(25,150,25));var body=new net.minecraft.nbt.CompoundTag();
+                body.putInt("Version",1);body.putString("TravelMode","WATER");body.putInt("Waterline",anchor.getY());body.putBoolean("Detached",true);body.put("Cargo",cargo);body.put(ShipBuildConfiguration.NBT_KEY,config.save());
+                body.putDouble("X",anchor.getX()+.5D);body.putDouble("Z",anchor.getZ()+.5D);body.putDouble("Yaw",0);
+                var moving=ShipMovingContraption.load(body);t.assertTrue(moving!=null&&moving.startFlight(),"Engine room flight setup failed");
+                var actor=RaftContent.FIRST_SHIP.get().create(level);actor.initializeNativeHull(anchor,0);var tag=new net.minecraft.nbt.CompoundTag();actor.saveWithoutId(tag);
+                tag.put("FirstShipMovingBody",moving.save());tag.put(ShipBuildConfiguration.NBT_KEY,config.save());tag.putInt("FirstShipGeometryVersion",9);actor.load(tag);level.addFreshEntity(actor);
+                for(int tick=0;tick<18;tick++){level.getServer().getWorldData().overworldData().setGameTime((originalTime/8+tick+1)*8);actor.tick();}
+                var saved=new net.minecraft.nbt.CompoundTag();actor.saveWithoutId(saved);var after=saved.getCompound("FirstShipMovingBody");
+                int remaining=0;var rows=after.getList("Cargo",10);
+                for(int i=0;i<rows.size();i++){
+                    var contents=net.minecraft.core.NonNullList.withSize(27,net.minecraft.world.item.ItemStack.EMPTY);
+                    net.minecraft.world.ContainerHelper.loadAllItems(rows.getCompound(i).getCompound("BlockEntity"),contents,level.registryAccess());
+                    for(var stack:contents)if(stack.is(org.slavicmyths.infernalfurnace.InfernalFurnace.COAL.get()))remaining+=stack.getCount();
+                }
+                t.assertTrue(after.getDouble("FlightFuel")>0&&remaining==9,"Hopper engine lost/duplicated fuel on "+kind+": remaining="+remaining);
+                actor.discard();
+            }
+        }finally{level.getServer().getWorldData().overworldData().setGameTime(originalTime);}
+        t.succeed();
+    }
+
     @GameTest(template="empty", timeoutTicks=60, batch="flight_body")
     public static void flyingBodyReloadAndStop(GameTestHelper t) {
         var level=t.getLevel(); var origin=t.absolutePos(new BlockPos(10,100,10));

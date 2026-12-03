@@ -98,20 +98,32 @@ public record ShipSailAppearance(int color,int type,List<Mark> marks,Map<Integer
         return false;
     }
     /** Shared quote for the server transaction and the preview, grouped by actual dye. */
-    public static Map<Item,Integer> dyeCosts(ShipBuildConfiguration old,ShipBuildConfiguration next){
+    public static Map<Item,Integer> dyeCosts(ShipBuildConfiguration old,ShipBuildConfiguration next){return dyeCosts(old,next,false);}
+    public static Map<Item,Integer> dyeCosts(ShipBuildConfiguration old,ShipBuildConfiguration next,boolean imported){
         var result=new LinkedHashMap<Item,Integer>();
-        for(int i=0;i<next.sailTiers().size();i++)
-            if((i<old.sailTiers().size()?old.sails().forMast(i).color():0)!=next.sails().forMast(i).color())
-                result.merge(DyeItem.byColor(DyeColor.byId(next.sails().forMast(i).color())),next.sailTiers().get(i),Math::addExact);
+        for(int i=0;i<next.sailTiers().size();i++){
+            var before=i<old.sailTiers().size()?old.sails().forMast(i):DEFAULT;
+            var after=next.sails().forMast(i);int units=next.sailTiers().get(i);
+            if(before.color()!=after.color())result.merge(DyeItem.byColor(DyeColor.byId(after.color())),units,Math::addExact);
+            if(!imported){
+                // Match each existing occurrence once: reordering/removal is free,
+                // duplicate new layers and replacement colors are charged exactly once.
+                var remaining=new ArrayList<>(before.marks());
+                for(var mark:after.marks())if(!remaining.remove(mark))
+                    result.merge(DyeItem.byColor(DyeColor.byId(mark.color())),units,Math::addExact);
+            }
+        }
         return Collections.unmodifiableMap(result);
     }
-    public static boolean canPay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){
-        return p.getAbilities().instabuild || dyeCosts(old,next).entrySet().stream().allMatch(e->p.getInventory().countItem(e.getKey())>=e.getValue())&&p.getInventory().countItem(Items.WHITE_WOOL)>=clothCost(old,next);
+    public static boolean canPay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){return canPay(p,old,next,false);}
+    public static boolean canPay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next,boolean imported){
+        return p.getAbilities().instabuild || dyeCosts(old,next,imported).entrySet().stream().allMatch(e->p.getInventory().countItem(e.getKey())>=e.getValue())&&p.getInventory().countItem(Items.WHITE_WOOL)>=clothCost(old,next);
     }
-    public static void pay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){
+    public static void pay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){pay(p,old,next,false);}
+    public static void pay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next,boolean imported){
         if(p.getAbilities().instabuild)return;
-        if(!canPay(p,old,next))throw new IllegalStateException("Insufficient sail materials");
-        dyeCosts(old,next).forEach((item,n)->take(p,item,n));take(p,Items.WHITE_WOOL,clothCost(old,next));
+        if(!canPay(p,old,next,imported))throw new IllegalStateException("Insufficient sail materials");
+        dyeCosts(old,next,imported).forEach((item,n)->take(p,item,n));take(p,Items.WHITE_WOOL,clothCost(old,next));
     }
     private static void take(net.minecraft.world.entity.player.Player p,Item item,int count){
         for(int i=0;i<p.getInventory().getContainerSize()&&count>0;i++){var stack=p.getInventory().getItem(i);if(stack.is(item)){int n=Math.min(count,stack.getCount());stack.shrink(n);count-=n;}}

@@ -1,0 +1,2 @@
+PASS six custom catalogue layers applied by server; four below-deck engine rooms captured, III/IV include hopper and fuel chest
+SHIP_SAIL_RESTART_PASS existing custom layers=6

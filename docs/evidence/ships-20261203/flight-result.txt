@@ -1,0 +1,2 @@
+[08:44:45] [Server thread/INFO] [minecraft/GameTestServer]: All 6 required tests passed :)
+BUILD SUCCESSFUL in 40s

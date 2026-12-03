@@ -31,6 +31,51 @@ public final class ShipSailGameTest {
         give(p,RaftContent.DECK_SECTION.get(),c.deckSections());give(p,RaftContent.RAIL_MODULE.get(),c.railKits());give(p,RaftContent.HELM_MODULE.get(),c.helms());
         give(p,RaftContent.SAIL_MODULE.get(),c.basicSails());give(p,RaftContent.SAIL_LINEN_MODULE.get(),c.linenSails());give(p,RaftContent.SAIL_REINFORCED_MODULE.get(),c.reinforcedSails());
     }
+    @GameTest(template="empty",timeoutTicks=120,batch="sail_editor")
+    public static void catalogueLayerCostsAndAtomicConfirmation(GameTestHelper t){
+        var level=t.getLevel();var station=t.absolutePos(new BlockPos(3,2,3));level.setBlock(station,RaftContent.SHIPYARD_BENCH.get().defaultBlockState(),2);
+        var p=Ocean26GameTests.player(level,"SailEditor",net.minecraft.world.phys.Vec3.atCenterOf(station.above()));
+        var catalogue=ShipSailPatterns.catalogue(level.registryAccess(),0);
+        t.assertTrue(catalogue.size()>=40&&ShipSailPatterns.catalogue(level.registryAccess(),1).size()>=20,"Missing registered catalogue patterns");
+        var sun=new ShipSailAppearance.Mark("slavicmyths:sail_sun",DyeColor.RED.getId());
+        var moon=new ShipSailAppearance.Mark("slavicmyths:sail_moon",DyeColor.BLUE.getId());
+        for(var kind:ShipSectionPlan.ShipClass.values()){
+            var old=ShipBuildConfiguration.initial(kind);int units=old.sailTiers().stream().mapToInt(Integer::intValue).sum();
+            for(int count:new int[]{1,2,6,16}){
+                var marks=new ArrayList<ShipSailAppearance.Mark>();for(int i=0;i<count;i++)marks.add(i%2==0?sun:moon);
+                var next=old.withSails(new ShipSailAppearance(0,0,marks));
+                t.assertTrue(ShipSailAppearance.dyeCost(old,next)==count*units,"Layer price wrong for "+kind+" / "+count);
+                t.assertTrue(next.equals(ShipBuildConfiguration.load(next.save()))&&next.equals(ShipBuildConfiguration.fromWire(next.wire())),"Sixteen-layer persistence failed");
+                var reversed=new ArrayList<>(marks);Collections.reverse(reversed);
+                var reordered=next.withSails(new ShipSailAppearance(0,0,reversed));
+                t.assertTrue(ShipSailAppearance.dyeCost(next,reordered)==0&&ShipSailAppearance.dyeCost(next,old)==0,"Reordering/removal charged dye");
+            }
+        }
+        p.getAbilities().instabuild=true;var old=ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGEST).withSail(1,2).withSail(2,3).withSail(3,3);
+        var item=ShipyardModular.build(p,old);
+        p.openMenu(new SimpleMenuProvider((id,inv,viewer)->new ShipyardMenu(id,inv,station),Component.literal("Shipyard")),b->b.writeBlockPos(station));
+        var menu=(ShipyardMenu)p.containerMenu;menu.getSlot(0).set(item);p.getAbilities().instabuild=false;p.getInventory().clearContent();
+        var next=old.withSails(new ShipSailAppearance(0,0,List.of(sun,moon)));
+        give(p,Items.RED_DYE,9);
+        t.assertTrue(!menu.applySails(p,menu.containerId,old.wire(),next.wire(),false)&&p.getInventory().countItem(Items.RED_DYE)==9&&ShipyardModular.configuration(menu.inspected()).equals(old),"Failed editor confirmation consumed resources");
+        give(p,Items.BLUE_DYE,9);
+        t.assertTrue(!menu.applySails(p,menu.containerId+1,old.wire(),next.wire(),false),"Wrong menu accepted");
+        t.assertTrue(!menu.applySails(p,menu.containerId,old.wire(),next.withWood("minecraft:birch_planks").wire(),false),"Sail packet changed hull material");
+        t.assertTrue(!menu.applySails(p,menu.containerId,old.wire(),next.wire(),true),"Forged banner import bypassed payment");
+        t.assertTrue(menu.applySails(p,menu.containerId,old.wire(),next.wire(),false)&&p.getInventory().countItem(Items.RED_DYE)==0&&p.getInventory().countItem(Items.BLUE_DYE)==0,"Layer confirmation price mismatch");
+        t.assertTrue(!menu.applySails(p,menu.containerId,old.wire(),next.wire(),false),"Stale confirmation accepted");
+        var reordered=next.withSails(new ShipSailAppearance(0,0,List.of(moon,sun)));
+        t.assertTrue(menu.applySails(p,menu.containerId,next.wire(),reordered.wire(),false),"Free layer reordering refused");
+        var replacement=reordered.withSails(new ShipSailAppearance(0,0,List.of(moon,moon)));
+        give(p,Items.BLUE_DYE,9);
+        t.assertTrue(menu.applySails(p,menu.containerId,reordered.wire(),replacement.wire(),false)&&p.getInventory().countItem(Items.BLUE_DYE)==0,"Duplicate replacement was free or double charged");
+        t.assertTrue(menu.applySails(p,menu.containerId,replacement.wire(),old.wire(),false),"Free clearing refused");
+        menu.getSlot(1).set(banner(level));var imported=old.withSails(ShipSailAppearance.fromBanner(menu.bannerTemplate(),0,0));
+        t.assertTrue(menu.applySails(p,menu.containerId,old.wire(),imported.wire(),true)&&menu.bannerTemplate().isEmpty(),"Single-banner alternative charged layer dyes");
+        System.out.println("SHIP_SAIL_EDITOR_PASS catalogue="+catalogue.size()+" original="+ShipSailPatterns.catalogue(level.registryAccess(),1).size()+" classes=4 layers=1,2,6,16 payment=true stale=true import=true");
+        p.closeContainer();p.discard();t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=80,batch="sail_payment")
     public static void tierWeightedAppearanceQuote(GameTestHelper t){
         var old=ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGEST)
