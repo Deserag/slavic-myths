@@ -27,7 +27,7 @@ public final class NavyaRoots extends Entity {
         if(age==20) {
             playSound(NavyaSounds.get("roots_rise"),.6F,1);
             for(LivingEntity target:server.getEntitiesOfClass(LivingEntity.class,getBoundingBox(),entity->mob.canAttack(entity) && !mob.isAlliedTo(entity))) {
-                if(mob.hasLineOfSight(target) && target.hurt(damageSources().mobAttack(mob),mob.kind==NavyaContent.Kind.GUARDIAN?10:6))
+                if(mob.hasLineOfSight(target) && target.hurt(damageSources().mobAttack(mob),mob.kind==NavyaContent.Kind.GUARDIAN?12:6))
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,45,0),mob);
             }
         }
