@@ -18,6 +18,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Install asset generator dependencies
         run: python3 -m pip install numpy scipy soundfile pillow matplotlib
+      - name: Verify legendary skill assets and routing
+        run: python3 tools/legendary_weapon_skill_check.py
       - name: Build production JAR
         run: chmod +x gradlew && ./gradlew clean build --no-daemon --console=plain
       - name: Isolated boss reward GameTests
