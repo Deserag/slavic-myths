@@ -2,7 +2,7 @@ package org.slavicmyths.badlands;
 
 /** Local Aspid combat contract. All durations are game ticks, damage is raw HP. */
 public final class AspidRules {
-    public static final int BASE_HP=1400, EXTRA_HP=300, MAX_PLAYERS=6, LEVEL=9;
+    public static final int BASE_HP=2200, EXTRA_HP=200, MAX_PLAYERS=6, LEVEL=9;
     public static final int ARMOR=20, TOUGHNESS=8, BASE_DAMAGE=32, OVERHEAT_TICKS=240;
     public static final double MAX_HEAT=100, CRITICAL_HEAT=75, RESET_HEAT=25;
     public enum Attack {
@@ -10,17 +10,17 @@ public final class AspidRules {
         BITE(1,80,32,32,32,0,true,false),
         TAIL(1,180,56,42,42,0,true,false),
         BODY_WAVE(1,240,60,36,36,0,true,false),
-        COILS(1,560,120,12,48,0,true,false),
-        SLAM(1,360,70,48,48,0,true,false),
+        COILS(1,560,120,9,36,0,true,false),
+        SLAM(1,360,70,32,32,0,true,false),
         TAKEOFF(1,300,50,18,18,10,true,false),
-        DIVE(1,320,80,55,55,20,false,true),
+        DIVE(1,320,80,36,36,20,false,true),
         WING_PASS(2,280,60,38,38,0,false,true),
-        SKY_WHIP(2,260,60,44,44,0,false,true),
+        SKY_WHIP(2,260,60,30,30,0,false,true),
         LAND(1,400,60,34,34,0,false,true),
         COPPER_DUST(1,400,90,7,42,15,true,true),
         BLADE_RAIN(2,360,64,16,48,12,false,true),
         VORTEX(2,600,120,8,48,15,false,true),
-        ULTIMATE(3,1300,280,0,80,0,false,true),
+        ULTIMATE(3,1300,280,0,55,0,false,true),
         TRANSITION(1,0,50,0,0,0,false,false),
         DEATH(1,0,80,0,0,0,false,false);
         public final int minPhase,cooldown,duration,damage,cap,heat;
