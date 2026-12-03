@@ -48,7 +48,7 @@ public final class NavyaShot extends Projectile {
     @Override protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         if(level().isClientSide || !(result.getEntity() instanceof LivingEntity target))return;
-        if(target.hurt(damageSources().thrown(this,getOwner()),mode()==2?18:mode()==1?9:7)) {
+        if(target.hurt(damageSources().thrown(this,getOwner()),mode()==2?22:mode()==1?9:7)) {
             if(mode()==0)target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),getOwner());
             if(mode()==2) {Vec3 velocity=getDeltaMovement();target.knockback(1,-velocity.x,-velocity.z);}
         }
