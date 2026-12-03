@@ -92,7 +92,7 @@ public final class SavannaAnimal extends PathfinderMob {
     public boolean charging(){return entityData.get(CHARGE);}
     public float encounterScale(){return packBoss?1.5F:hyenaRole==HyenaRole.LEADER?2.5F:hyenaRole==HyenaRole.GUARD?2F:1F;}
     public static AttributeSupplier.Builder hyenaAttributes(HyenaRole role){
-        return attributes(Kind.STRIPED_HYENA).add(Attributes.MAX_HEALTH,role==HyenaRole.LEADER?400:role==HyenaRole.GUARD?150:29)
+        return attributes(Kind.STRIPED_HYENA).add(Attributes.MAX_HEALTH,role==HyenaRole.LEADER?HyenaPacks.LEADER_HP:role==HyenaRole.GUARD?HyenaPacks.GUARD_HP:HyenaPacks.RETINUE_HP)
             .add(Attributes.ATTACK_DAMAGE,role==HyenaRole.LEADER?18:role==HyenaRole.GUARD?12:5)
             .add(Attributes.ARMOR,role==HyenaRole.LEADER?8:role==HyenaRole.GUARD?4:0).add(Attributes.FOLLOW_RANGE,36);
     }
@@ -363,5 +363,5 @@ public final class SavannaAnimal extends PathfinderMob {
         public void stop(){leader=null;getNavigation().stop();}
     }
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(polkanGuard()){if(polkanOwner!=null)n.putUUID("PolkanOwner",polkanOwner);n.putInt("PolkanSlot",polkanSlot);n.putBoolean("PolkanReleased",polkanReleased);}if(groupId!=null)n.putUUID("SavannaGroup",groupId);if(packBoss&&packId!=null){n.putUUID("JackalPack",packId);n.putInt("JackalSlot",packSlot);}if(isHyenaPack()&&packId!=null){n.putUUID("HyenaPack",packId);n.putInt("HyenaSlot",packSlot);}}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(polkanGuard()){polkanOwner=n.hasUUID("PolkanOwner")?n.getUUID("PolkanOwner"):null;polkanSlot=n.getInt("PolkanSlot");polkanReleased=n.getBoolean("PolkanReleased");}groupId=n.hasUUID("SavannaGroup")?n.getUUID("SavannaGroup"):null;entityData.set(STRIKE,0);if(packBoss&&n.hasUUID("JackalPack")){packId=n.getUUID("JackalPack");packSlot=n.getInt("JackalSlot");}if(isHyenaPack()&&n.hasUUID("HyenaPack")){packId=n.getUUID("HyenaPack");packSlot=n.getInt("HyenaSlot");}entityData.set(ROAR,0);entityData.set(CHARGE,false);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(hyenaRole==HyenaRole.LEADER){var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(468D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}}if(polkanGuard()){polkanOwner=n.hasUUID("PolkanOwner")?n.getUUID("PolkanOwner"):null;polkanSlot=n.getInt("PolkanSlot");polkanReleased=n.getBoolean("PolkanReleased");}groupId=n.hasUUID("SavannaGroup")?n.getUUID("SavannaGroup"):null;entityData.set(STRIKE,0);if(packBoss&&n.hasUUID("JackalPack")){packId=n.getUUID("JackalPack");packSlot=n.getInt("JackalSlot");}if(isHyenaPack()&&n.hasUUID("HyenaPack")){packId=n.getUUID("HyenaPack");packSlot=n.getInt("HyenaSlot");}entityData.set(ROAR,0);entityData.set(CHARGE,false);}
 }
