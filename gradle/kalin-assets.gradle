@@ -39,7 +39,7 @@ elite:[[2,160,9,29,'leather'],[12,160,29,9,'steel'],[42,160,11,13,'steel'],[54,1
                 for(int yy=0;yy<h;yy++) for(int xx=0;xx<w;xx++){
                     int grain=((xx*13+yy*7)%7)-3
                     boolean edge=xx==0||yy==0||xx==w-1||yy==h-1
-                    def rgb=rect[4]=='steel'?[98,106,119]:rect[4]=='cloth'?[37,20,29]:[52,34,32]
+                    def rgb = rect[4] == 'steel' ? [98,106,119] : (rect[4] == 'cloth' ? [37,20,29] : [52,34,32])
                     int shade=grain+(edge?20:0)
                     image.setRGB(u+xx,v+yy,pack(255,clamp(rgb[0]+shade),clamp(rgb[1]+shade),clamp(rgb[2]+shade)))
                 }
