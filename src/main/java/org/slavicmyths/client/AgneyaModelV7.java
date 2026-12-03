@@ -165,6 +165,7 @@ public final class AgneyaModelV7 extends EntityModel<AgneyaBoss> {
                 torso.yRot -= .24F * (1F - t);
             }
         }
+        if(entity.shieldStrike()&&attackTicks>=0F&&attackTicks<26F){float wind=ease(Math.min(1F,attackTicks/9F));float thrust=ease(Math.max(0F,Math.min(1F,(attackTicks-9F)/5F)));float recover=1F-ease(Math.max(0F,Math.min(1F,(attackTicks-14F)/12F)));leftArm.xRot=(-1.0F*wind+.65F*thrust)*recover;leftArm.yRot=-.25F*wind*recover;leftForearm.xRot=(-.9F*wind+.65F*thrust)*recover;leftArm.z-=3F*thrust*recover;shield.yRot=-.35F*wind*recover;rightArm.xRot=-.35F*wind*recover;rightForearm.xRot=-.1F;torso.yRot=.25F*thrust*recover;}
         mace.xRot = 1.20F; // weapon remains gripped throughout the complete swing
         leftLeg.xRot = .28F * step;
         rightLeg.xRot = -.28F * step;
