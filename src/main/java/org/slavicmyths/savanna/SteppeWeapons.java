@@ -20,11 +20,11 @@ public final class SteppeWeapons {
   SKARAPEYA_GUSLI("skarapeya_gusli","Гусли Скарапеи",8F,1.4F,1400,"ЛКМ: волна; ПКМ: мелодия; Shift+ЛКМ: зона; Shift+ПКМ: яд."),
   JACKAL_DAGGERS("jackal_daggers","Кинжалы степного охотника",10F,2.3F,800,"ПКМ: рывок; Shift+ЛКМ: серия. +5 п.п. к критическому шансу."),
   HYENA_KNUCKLES("hyena_knuckles","Кастеты чёрной гиены",12F,2F,1000,"ПКМ: удар по раненым; Shift+ЛКМ: серия с кровотечением."),
-  POLKAN_AXE("polkan_axe","Секира степного князя",23F,0.95F,1400,"ПКМ: рывок; Shift+ЛКМ: размах."),
+  POLKAN_AXE("polkan_axe","Секира степного князя",23F,0.95F,1400,"ПКМ: рывок; Shift+ЛКМ: размах; Shift+ПКМ: приказ князя."),
   DIV_STAFF("div_staff","Посох четырёх проклятий",9F,1.3F,1200,"ПКМ: метка; Shift+ЛКМ: веер; Shift+ПКМ: взрыв четырёх меток."),
   DIV_BOW("div_bow","Лук проклятых перьев",0F,0F,1050,"Shift+ЛКМ: веер; Shift+ПКМ: пробивающее перо."),
   SKARAPEYA_WHIP("skarapeya_whip","Кнут семи змей",18F,1.4F,1600,"ПКМ: хлёсткий удар; Shift+ЛКМ: круговой удар; Shift+ПКМ: яд."),
-  SKARAPEYA_NEEDLE("skarapeya_needle","Игла Скарапеи",3F,1F,640,"ЛКМ: выстрел; Shift+ЛКМ: три иглы; Shift+ПКМ: яд. Расходуется прочность, не боеприпасы."),
+  SKARAPEYA_NEEDLE("skarapeya_needle","Игла Скарапеи",3F,1F,640,"ЛКМ: выстрел; ПКМ: ядовитая нить; Shift+ЛКМ: три иглы; Shift+ПКМ: яд. Расходуется прочность, не боеприпасы."),
   STEPPE_SWORD("steppe_sword","Степной меч",12F,1.6F,1100,"ПКМ: специальный удар."),
   STEPPE_AXE("steppe_axe","Степной топор",16F,1F,1100,"ПКМ: специальный удар."),
   STEPPE_MACE("steppe_mace","Степная булава",18F,0.85F,1100,"ПКМ: специальный удар."),
@@ -84,7 +84,7 @@ public final class SteppeWeapons {
    if(kind==Kind.SKARAPEYA_NEEDLE)return true;
    if(a==Action.RIGHT_CLICK)return true;
    if(a==Action.SHIFT_LEFT_CLICK)return !kind.standard()||kind==Kind.STEPPE_HALBERD;
-   return a==Action.SHIFT_RIGHT_CLICK&&(kind==Kind.POLKAN_SPEAR||kind==Kind.DIV_CLAWS||kind==Kind.SKARAPEYA_BLADE||kind==Kind.DIV_STAFF||kind==Kind.SKARAPEYA_WHIP||kind==Kind.STEPPE_HALBERD);
+   return a==Action.SHIFT_RIGHT_CLICK&&(kind==Kind.POLKAN_SPEAR||kind==Kind.DIV_CLAWS||kind==Kind.SKARAPEYA_BLADE||kind==Kind.DIV_STAFF||kind==Kind.SKARAPEYA_WHIP||kind==Kind.POLKAN_AXE||kind==Kind.STEPPE_HALBERD);
   }
   @Override public void onWeaponAction(net.minecraft.server.level.ServerPlayer p,ItemStack s,Action a){SteppeWeaponSkills.use(p,s,kind,a);}
  }
@@ -119,6 +119,8 @@ public final class SteppeWeapons {
    case STEPPE_CROSSBOW -> new String[]{"ПКМ — Зарядка и выстрел: удерживайте для зарядки."};
   };
   for(String skill:descriptions)lines.add(Component.literal(skill));
+  if(kind==Kind.POLKAN_AXE)lines.add(Component.translatable("tooltip.slavicmyths.legendary.polkan_axe_command"));
+  if(kind==Kind.SKARAPEYA_NEEDLE)lines.add(Component.translatable("tooltip.slavicmyths.legendary.skarapeya_needle_venom_thread"));
  }
  private SteppeWeapons(){}
 }

@@ -42,6 +42,27 @@ public final class LegendaryExtraSkillGameTests {
         t.succeed();
     }
     @GameTest(template="empty")
+    public static void steppeAddedSlots(GameTestHelper t){
+        var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"SteppeLegendary"));
+        var axe=new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","polkan_axe")));
+        p.setItemInHand(InteractionHand.MAIN_HAND,axe);
+        var handler=(org.slavicmyths.combat.WeaponInputHandler)p.getMainHandItem().getItem();
+        t.assertTrue(handler.intercepts(Action.SHIFT_RIGHT_CLICK),"Axe missing fourth action");
+        p.setShiftKeyDown(false);handler.onWeaponAction(p,p.getMainHandItem(),Action.SHIFT_RIGHT_CLICK);
+        t.assertTrue(p.getPersistentData().getLong("SteppeCD_polkan_axe_3")==0,"Wrong Shift state accepted");
+        p.setShiftKeyDown(true);handler.onWeaponAction(p,p.getMainHandItem(),Action.SHIFT_RIGHT_CLICK);
+        t.assertTrue(p.hasEffect(MobEffects.DAMAGE_RESISTANCE),"Axe command failed");
+        t.assertTrue(p.getPersistentData().getLong("SteppeCD_polkan_axe_3")==p.server.overworld().getGameTime()+240,"Wrong axe deadline");
+        var needle=new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","skarapeya_needle")));
+        p.setItemInHand(InteractionHand.MAIN_HAND,needle);p.setShiftKeyDown(false);
+        var needleHandler=(org.slavicmyths.combat.WeaponInputHandler)p.getMainHandItem().getItem();
+        needleHandler.onWeaponAction(p,p.getMainHandItem(),Action.RIGHT_CLICK);
+        t.assertTrue(p.getPersistentData().getLong("SteppeCD_skarapeya_needle_1")==p.server.overworld().getGameTime()+100,"Needle did not activate");
+        t.assertTrue(p.getPersistentData().getLong("SteppeCD_skarapeya_needle_0")==0,"Needle primary timer changed");
+        p.removeAllEffects();p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        t.succeed();
+    }
+    @GameTest(template="empty")
     public static void serverShiftAndCooldownMirror(GameTestHelper t){
         var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"LegendaryAudit"));
         p.setItemInHand(InteractionHand.MAIN_HAND,stack(Skill.AXE));

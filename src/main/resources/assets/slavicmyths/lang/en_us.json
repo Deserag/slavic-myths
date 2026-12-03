@@ -1,4 +1,6 @@
 {
+  "tooltip.slavicmyths.legendary.polkan_axe_command": "Shift + RMB — Prince's command: Resistance I for 3 seconds, Weakness II to eligible enemies within 5 blocks for 4 seconds; 12 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.skarapeya_needle_venom_thread": "RMB — Venom thread: 16 damage and selected venom to up to 3 targets in a line within 12 blocks; 2 durability, 5 seconds cooldown.",
   "tooltip.slavicmyths.legendary.lomeya_cross_strike": "Shift+LMB — Crossed strike: 32 damage to up to 4 targets, knockback, 10 seconds cooldown.",
   "tooltip.slavicmyths.legendary.neveya_mark_rupture": "Shift+LMB — Mark rupture: 20 damage (40 on your own mark), range 6 blocks, 9 seconds cooldown.",
   "tooltip.slavicmyths.legendary.nine_mor_spear_pierce": "Shift+LMB — Piercing thrust: 28 damage to up to 3 targets in a line, range 8 blocks, 8 seconds cooldown.",

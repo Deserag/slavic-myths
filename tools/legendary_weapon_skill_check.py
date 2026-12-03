@@ -26,7 +26,8 @@ required = {("lomeya_hammer", "SHIFT_LEFT_CLICK"), ("neveya_scythe", "SHIFT_LEFT
     ("tugarin_sword", "SHIFT_LEFT_CLICK"), ("tugarin_sword", "SHIFT_RIGHT_CLICK")}
 assert required <= {(w,a) for _,w,_,a,_,_ in skills}
 icon_names = {i for _,_,i,_,_,_ in skills} | {"kalin_summoned_blades", "kalin_thrust",
-    "pharaohka_trident_throw", "storm_anchor_cast", "storm_harpoon_throw"}
+    "pharaohka_trident_throw", "storm_anchor_cast", "storm_harpoon_throw",
+    "polkan_axe_command", "skarapeya_needle_venom_thread"}
 hashes = set()
 for icon in sorted(icon_names):
     assert f'Map.entry("{icon}", skillTexture("{icon}"))' in hud, f"No HUD texture mapping: {icon}"

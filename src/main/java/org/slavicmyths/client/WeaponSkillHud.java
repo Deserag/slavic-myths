@@ -88,6 +88,8 @@ public final class WeaponSkillHud {
         Map.entry("tugarin_cross_slash", skillTexture("tugarin_cross_slash")),
         Map.entry("tugarin_serpent_thrust", skillTexture("tugarin_serpent_thrust")),
         Map.entry("tugarin_fire_ring", skillTexture("tugarin_fire_ring")),
+        Map.entry("polkan_axe_command", skillTexture("polkan_axe_command")),
+        Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
         Map.entry("pharaohka_trident_throw", skillTexture("pharaohka_trident_throw")),
         Map.entry("storm_anchor_cast", skillTexture("storm_anchor_cast")),
         Map.entry("storm_harpoon_throw", skillTexture("storm_harpoon_throw")),
@@ -155,6 +157,7 @@ public final class WeaponSkillHud {
             case "polkan_axe" -> {
                 skills.add(new Skill("glass_dash","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
                 skills.add(new Skill("winter_halberd_sweep","S+L",tag.getLong("SteppeCD_"+id.getPath()+"_"+2)-now));
+                skills.add(new Skill("polkan_axe_command","S+R",tag.getLong("SteppeCD_"+id.getPath()+"_"+3)-now));
             }
             case "div_staff" -> {
                 skills.add(new Skill("hala_beam","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
@@ -173,6 +176,7 @@ public final class WeaponSkillHud {
             }
             case "skarapeya_needle" -> {
                 skills.add(new Skill("shot","L",tag.getLong("SteppeCD_"+id.getPath()+"_"+0)-now));
+                skills.add(new Skill("skarapeya_needle_venom_thread","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
                 skills.add(new Skill("mirage_trishot","S+L",tag.getLong("SteppeCD_"+id.getPath()+"_"+2)-now));
                 skills.add(new Skill("mode","S+R",tag.getLong("SteppeCD_"+id.getPath()+"_"+3)-now));
             }

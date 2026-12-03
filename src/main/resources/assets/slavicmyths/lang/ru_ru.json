@@ -1,4 +1,6 @@
 {
+  "tooltip.slavicmyths.legendary.polkan_axe_command": "Shift + ПКМ — Приказ князя: Сопротивление I на 3 с.; Слабость II врагам в 5 блоках на 4 с.; откат 12 с.",
+  "tooltip.slavicmyths.legendary.skarapeya_needle_venom_thread": "ПКМ — Ядовитая нить: 16 урона и выбранный яд по 3 целям на линии до 12 блоков; 2 прочности, откат 5 с.",
   "tooltip.slavicmyths.legendary.lomeya_cross_strike": "Shift+ЛКМ — Скрещённый удар: до 4 целей, 32 урона, отталкивание, откат 10 с.",
   "tooltip.slavicmyths.legendary.neveya_mark_rupture": "Shift+ЛКМ — Разрыв метки: 20 урона (40 по своей метке), дальность 6 блоков, откат 9 с.",
   "tooltip.slavicmyths.legendary.nine_mor_spear_pierce": "Shift+ЛКМ — Пронзающий выпад: до 3 целей на линии, 28 урона, дальность 8 блоков, откат 8 с.",
