@@ -126,7 +126,7 @@ public final class ModItemGroup {
         return BuiltInRegistries.ITEM.stream()
                 .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("slavicmyths"))
                 .filter(item -> category(item) == category)
-                .sorted(Comparator.<Item>comparingInt(item -> category == 8 ? MobEggOrder.rank(BuiltInRegistries.ITEM.getKey(item).getPath()) : 0)
+                .sorted(Comparator.<Item>comparingInt(item -> category == 8 ? MobEggOrder.rank(BuiltInRegistries.ITEM.getKey(item).getPath()) : category == 9 ? WeaponPresentation.rank(BuiltInRegistries.ITEM.getKey(item).getPath(), item.components().getOrDefault(net.minecraft.core.component.DataComponents.RARITY, Rarity.COMMON)) : 0)
                         .thenComparingInt(item -> CreativeCatalog.order(BuiltInRegistries.ITEM.getKey(item).getPath()))
                         .thenComparing(item -> BuiltInRegistries.ITEM.getKey(item).getPath()))
                 .toList();

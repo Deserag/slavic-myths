@@ -13,7 +13,7 @@ public final class FieldBowClient {
     public static void properties() {
         for(String id:new String[]{"short_bow","heavy_bow","infernal_bow","empowered_infernal_bow"}) {
             var bow=(FieldBowItem)net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));
-            ItemProperties.register(bow,ResourceLocation.withDefaultNamespace("pull"),(stack,level,user,seed)->user==null||user.getUseItem()!=stack?0:bow.drawPower(stack.getUseDuration(user)-user.getUseItemRemainingTicks()));
+            ItemProperties.register(bow,ResourceLocation.withDefaultNamespace("pull"),(stack,level,user,seed)->user==null||!user.isUsingItem()||user.getUseItem()!=stack?0:bow.drawPower(stack.getUseDuration(user)-user.getUseItemRemainingTicks()));
             ItemProperties.register(bow,ResourceLocation.withDefaultNamespace("pulling"),(stack,level,user,seed)->user!=null&&user.isUsingItem()&&user.getUseItem()==stack?1:0);
         }
     }
