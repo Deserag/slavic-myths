@@ -74,6 +74,15 @@ public final class WeaponSkillHud {
         Map.entry("trophy_kalin_sabre_sweeping_strike", skillTexture("trophy_kalin_sabre_sweeping_strike")),
         Map.entry("kalin_summoned_blades", skillTexture("kalin_summoned_blades")),
         Map.entry("kalin_thrust", skillTexture("kalin_thrust")),
+        Map.entry("lomeya_cross_strike", skillTexture("lomeya_cross_strike")),
+        Map.entry("neveya_mark_rupture", skillTexture("neveya_mark_rupture")),
+        Map.entry("nine_mor_spear_pierce", skillTexture("nine_mor_spear_pierce")),
+        Map.entry("nine_mor_axe_bone_guard", skillTexture("nine_mor_axe_bone_guard")),
+        Map.entry("poloz_serpent_grasp", skillTexture("poloz_serpent_grasp")),
+        Map.entry("karachun_shadow_step", skillTexture("karachun_shadow_step")),
+        Map.entry("pharaohka_water_lance", skillTexture("pharaohka_water_lance")),
+        Map.entry("storm_anchor_brace", skillTexture("storm_anchor_brace")),
+        Map.entry("storm_harpoon_pierce", skillTexture("storm_harpoon_pierce")),
         Map.entry("nightingale_dagger_wind_gust", skillTexture("nightingale_dagger_wind_gust")),
         Map.entry("pool_spear_underwater_dash", skillTexture("pool_spear_underwater_dash")),
         Map.entry("mytar_shackled_sickle_throw", skillTexture("mytar_shackled_sickle_throw")),
@@ -311,7 +320,10 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("chain","R",tag.getLong("MarineWeapon_anchor")-now));
                 skills.add(new Skill("storm_anchor_slam","S+R",tag.getLong("MarineWeapon_slam")-now));
             }
-            case "pharaohka_trident" -> skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong("MarineWeapon_wave")-now));
+            case "pharaohka_trident" -> {
+                skills.add(new Skill("shot","R",VANILLA));
+                skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong("MarineWeapon_wave")-now));
+            }
             case "storm_harpoon" -> {
                 skills.add(new Skill("shot","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"storm_harpoon",false,now)));
                 skills.add(new Skill("storm_harpoon_tether","S+R",Math.max(tag.getLong("MarineHarpoonReady")-now,org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"storm_harpoon",true,now))));
@@ -343,7 +355,7 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("neveya_scythe_reap","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,org.slavicmyths.combat.IndependentWeaponCooldowns.NEVEYA,false,now)));skills.add(new Skill("neveya_scythe_slash","S+R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,org.slavicmyths.combat.IndependentWeaponCooldowns.NEVEYA,true,now)));
             }
             case "lomeya_hammer", "lomeya_hammer_offhand" -> {
-                boolean dual = stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get());
+                boolean dual = stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get()) && mc.player.getOffhandItem().isEmpty();
                 skills.add(new Skill(dual ? "lomeya_dual_wave" : "lomeya_single_wave", "R", org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,org.slavicmyths.combat.IndependentWeaponCooldowns.LOMEYA,false,now)));
                 if (dual) skills.add(new Skill("lomeya_dual_fracture", "S+R", org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,org.slavicmyths.combat.IndependentWeaponCooldowns.LOMEYA,true,now)));
             }
@@ -423,6 +435,10 @@ public final class WeaponSkillHud {
                 if(!chargedWeapon&&!mc.player.getCooldowns().isOnCooldown(stack.getItem()))return;
                 skills.add(new Skill("shot","",VANILLA));
             }
+        }
+        for(var extra:org.slavicmyths.combat.LegendaryExtraSkills.skills(stack)){
+            if(extra==org.slavicmyths.combat.LegendaryExtraSkills.Skill.LOMEYA&&!mc.player.getOffhandItem().isEmpty())continue;
+            skills.add(new Skill(extra.icon,extra.label(),org.slavicmyths.combat.LegendaryExtraSkills.remaining(tag,extra,now)));
         }
         var g=event.getGuiGraphics();
         // Keep the panel against the left edge, above the hotbar/offhand even on narrow GUI sizes.

@@ -65,6 +65,7 @@ public final class BossRewardWeapons {
                         player.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME,target.getX(),target.getY()+1,target.getZ(),9,.35,.5,.35,.02);
                     }
                     target.getPersistentData().putLong(MARK,now+100);
+                    target.getPersistentData().putUUID("SlavicNeveyaMarkOwner",player.getUUID());
                 }
             }
             return super.hurtEnemy(stack,target,attacker);
@@ -119,7 +120,10 @@ public final class BossRewardWeapons {
                     if(scythe&&alternate&&difference.lengthSqr()>1&&look.dot(difference.normalize())<.62)continue;
                     if(target.hurt(world.damageSources().playerAttack(user),damage)){
                         debuff(target);
-                        if(scythe)target.getPersistentData().putLong(MARK,world.getGameTime()+140);
+                        if(scythe){
+                            target.getPersistentData().putLong(MARK,world.getGameTime()+140);
+                            target.getPersistentData().putUUID("SlavicNeveyaMarkOwner",user.getUUID());
+                        }
                         if(!scythe){
                             if(org.slavicmyths.combat.CombatTargeting.canControl(user,target))
                                 target.knockback(dual?1.4:.85,user.getX()-target.getX(),user.getZ()-target.getZ());

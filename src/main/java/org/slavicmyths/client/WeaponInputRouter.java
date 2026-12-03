@@ -9,6 +9,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.slavicmyths.combat.WeaponInputHandler;
+import org.slavicmyths.combat.LegendaryExtraSkills;
 import org.slavicmyths.combat.WeaponInputNetwork;
 
 /**
@@ -25,7 +26,7 @@ public final class WeaponInputRouter {
         if (!event.isAttack() && !event.isUseItem()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.screen != null
-                || !(mc.player.getMainHandItem().getItem() instanceof WeaponInputHandler handler)) return;
+                || !mc.player.isAlive() || mc.player.isSpectator()) return;
 
         boolean shift = mc.player.isShiftKeyDown();
         WeaponInputHandler.Action action = event.isAttack()
@@ -35,8 +36,11 @@ public final class WeaponInputRouter {
                          : WeaponInputHandler.Action.RIGHT_CLICK);
         // A weapon can preserve ordinary melee or held right-click by opting out
         // of interception for that individual action only.
-        if (!handler.intercepts(mc.player.getMainHandItem(), action, mc.hitResult == null
-                ? net.minecraft.world.phys.HitResult.Type.MISS : mc.hitResult.getType())) return;
+        var held = mc.player.getMainHandItem();
+        if (!LegendaryExtraSkills.supports(held, action)
+                && (!(held.getItem() instanceof WeaponInputHandler handler)
+                    || !handler.intercepts(held, action, mc.hitResult == null
+                        ? net.minecraft.world.phys.HitResult.Type.MISS : mc.hitResult.getType()))) return;
         // NeoForge calls right-click once per hand even when the other call
         // was cancelled. Never let the offhand handle the same click.
         event.setCanceled(true);
@@ -55,8 +59,7 @@ public final class WeaponInputRouter {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null
-                || !(mc.player.getMainHandItem().getItem() instanceof WeaponInputHandler)) {
+        if (mc.player == null || mc.screen != null) {
             attackHeld = false;
             useHeld = false;
             return;

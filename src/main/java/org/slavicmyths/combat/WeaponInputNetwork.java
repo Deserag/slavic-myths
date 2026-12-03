@@ -32,7 +32,13 @@ public final class WeaponInputNetwork {
                             WeaponInputHandler.Action.fromId(payload.action());
                     if (action == null) return;
                     ItemStack held = player.getMainHandItem();
-                    if (held.isEmpty() || !(held.getItem() instanceof WeaponInputHandler handler)) return;
+                    if (held.isEmpty()) return;
+                    if (LegendaryExtraSkills.supports(held, action)) {
+                        if (org.slavicmyths.rpg.PathData.ready(player, "weapon_input_request_"+action.id(), 2))
+                            LegendaryExtraSkills.cast(player, held, action);
+                        return;
+                    }
+                    if (!(held.getItem() instanceof WeaponInputHandler handler)) return;
                     // The client router is not a security boundary. A forged packet
                     // must not activate a slot that this weapon never intercepts.
                     // Context-sensitive weapons (e.g. a staff bolt only in air)

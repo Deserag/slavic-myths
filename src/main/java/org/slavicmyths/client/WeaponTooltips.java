@@ -72,6 +72,9 @@ public final class WeaponTooltips {
                 event.getToolTip().set(i, styledDescription(original));
         }
 
+        for(var skill:org.slavicmyths.combat.LegendaryExtraSkills.skills(stack))
+            event.getToolTip().add(styledDescription(skill.tooltip()));
+
         String key = "tooltip.slavicmyths.weapon." + id;
         if (!id.equals("storm_staff") && I18n.exists(key)) {
             Component generic = Component.translatable(key).withStyle(s -> s.withColor(TextColor.fromRgb(MUTED)));

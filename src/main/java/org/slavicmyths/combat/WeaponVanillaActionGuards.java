@@ -15,21 +15,23 @@ public final class WeaponVanillaActionGuards {
     @SubscribeEvent
     public static void attackEntity(AttackEntityEvent event) {
         var player = event.getEntity();
-        if (!(player.getMainHandItem().getItem() instanceof WeaponInputHandler handler)) return;
         WeaponInputHandler.Action action = player.isShiftKeyDown()
                 ? WeaponInputHandler.Action.SHIFT_LEFT_CLICK
                 : WeaponInputHandler.Action.LEFT_CLICK;
-        if (handler.intercepts(player.getMainHandItem(), action, HitResult.Type.ENTITY)) event.setCanceled(true);
+        var held=player.getMainHandItem();
+        if (LegendaryExtraSkills.supports(held,action)
+                || held.getItem() instanceof WeaponInputHandler handler && handler.intercepts(held, action, HitResult.Type.ENTITY)) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void attackBlock(PlayerInteractEvent.LeftClickBlock event) {
         var player = event.getEntity();
-        if (!(player.getMainHandItem().getItem() instanceof WeaponInputHandler handler)) return;
         WeaponInputHandler.Action action = player.isShiftKeyDown()
                 ? WeaponInputHandler.Action.SHIFT_LEFT_CLICK
                 : WeaponInputHandler.Action.LEFT_CLICK;
-        if (handler.intercepts(player.getMainHandItem(), action, HitResult.Type.BLOCK)) event.setCanceled(true);
+        var held=player.getMainHandItem();
+        if (LegendaryExtraSkills.supports(held,action)
+                || held.getItem() instanceof WeaponInputHandler handler && handler.intercepts(held, action, HitResult.Type.BLOCK)) event.setCanceled(true);
     }
 
     private WeaponVanillaActionGuards() {}
