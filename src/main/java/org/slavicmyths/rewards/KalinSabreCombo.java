@@ -75,6 +75,14 @@ public final class KalinSabreCombo {
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;
+        if(held(p)){
+            var stack=p.getMainHandItem();var state=PathData.data(p);
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();boolean dirty=false;
+            for(String key:new String[]{"KalinWaveReady","KalinSummonReady","KalinThrustReady"}){
+                long deadline=state.getLong(key);if(tag.getLong(key)!=deadline){tag.putLong(key,deadline);dirty=true;}
+            }
+            if(dirty)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+        }
         var n=p.getPersistentData();if(!n.hasUUID(TARGET))return;
         long now=p.serverLevel().getGameTime();
         if(!p.isAlive()||p.isSpectator()||!held(p)||!(p.serverLevel().getEntity(n.getUUID(TARGET)) instanceof LivingEntity t)||!legal(p,t)){n.remove(TARGET);n.remove(LEFT);n.remove(NEXT);return;}

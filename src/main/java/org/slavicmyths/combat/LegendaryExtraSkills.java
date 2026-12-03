@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -50,7 +52,17 @@ public final class LegendaryExtraSkills {
         ANCHOR("storm_anchor","storm_anchor_brace",Action.SHIFT_LEFT_CLICK,240,2,
             "Якорная стойка: Сопротивление II и Замедление I на 3 с., откат 12 с."),
         HARPOON("storm_harpoon","storm_harpoon_pierce",Action.SHIFT_LEFT_CLICK,140,0,
-            "Пробивающий выпад: до 2 целей на линии, 12 урона, 5 блоков, откат 7 с.");
+            "Пробивающий выпад: до 2 целей на линии, 12 урона, 5 блоков, откат 7 с."),
+        ASHEN_ARC("ashen_greatsword","ashen_ash_arc",Action.RIGHT_CLICK,160,2,
+            "Пепельная дуга: до 3 целей, 22 урона и огонь на 2 с., откат 8 с."),
+        ASHEN_CUT("ashen_greatsword","ashen_coal_cut",Action.SHIFT_LEFT_CLICK,200,2,
+            "Угольный разрез: 28 урона и огонь на 4 с., дальность 6 блоков, откат 10 с."),
+        TUGARIN_CROSS("tugarin_sword","tugarin_cross_slash",Action.RIGHT_CLICK,140,2,
+            "Перекрёстный удар: до 3 целей, 16 урона и кровотечение, откат 7 с."),
+        TUGARIN_THRUST("tugarin_sword","tugarin_serpent_thrust",Action.SHIFT_LEFT_CLICK,160,2,
+            "Змеиный выпад: 22 урона и замедление на 2 с., дальность 5 блоков, откат 8 с."),
+        TUGARIN_RING("tugarin_sword","tugarin_fire_ring",Action.SHIFT_RIGHT_CLICK,240,2,
+            "Огненный круг: до 5 целей, 14 урона и огонь на 3 с., радиус 4 блока, откат 12 с.");
 
         public final String weapon, icon, description;
         public final Action action;
@@ -64,11 +76,13 @@ public final class LegendaryExtraSkills {
         public Component tooltip(){String input=switch(action){case RIGHT_CLICK->"ПКМ";case SHIFT_LEFT_CLICK->"Shift+ЛКМ";case SHIFT_RIGHT_CLICK->"Shift+ПКМ";default->"ЛКМ";};
             return Component.translatableWithFallback("tooltip.slavicmyths.legendary."+icon,input+" — "+description);}
     }
+    private static final Map<String,List<Skill>> BY_WEAPON=Arrays.stream(Skill.values()).collect(
+        Collectors.groupingBy(s->s.weapon,Collectors.toUnmodifiableList()));
     public static List<Skill> skills(ItemStack stack){
         if(stack.isEmpty())return List.of();
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!"slavicmyths".equals(id.getNamespace()))return List.of();
-        return Arrays.stream(Skill.values()).filter(s->s.weapon.equals(id.getPath())).toList();
+        return BY_WEAPON.getOrDefault(id.getPath(),List.of());
     }
     public static Skill skill(ItemStack stack,Action action){
         for(Skill s:skills(stack))if(s.action==action)return s;
@@ -111,6 +125,15 @@ public final class LegendaryExtraSkills {
         p.serverLevel().sendParticles(particle,t.getX(),t.getY()+t.getBbHeight()*.5,t.getZ(),16,.3,.4,.3,.03);
         return true;
     }
+    private static void ignite(LivingEntity t,int ticks){
+        if(!t.fireImmune()&&!t.hasEffect(MobEffects.FIRE_RESISTANCE))
+            t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(),ticks));
+    }
+    private static List<LivingEntity> ring(ServerPlayer p,double radius,int limit){
+        return p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(radius),
+            t->legal(p,t)&&p.distanceToSqr(t)<=radius*radius).stream()
+            .sorted(Comparator.comparingDouble(t->p.distanceToSqr(t))).limit(limit).toList();
+    }
     private static void effect(ServerPlayer p,SimpleParticleType particle){
         p.serverLevel().sendParticles(particle,p.getX(),p.getY()+1,p.getZ(),28,.6,.55,.6,.035);
     }
@@ -119,7 +142,8 @@ public final class LegendaryExtraSkills {
         if(s==null||held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()
                 ||p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
         if((action==Action.SHIFT_LEFT_CLICK||action==Action.SHIFT_RIGHT_CLICK)!=p.isShiftKeyDown())return;
-        if(s==Skill.LOMEYA&&!p.getOffhandItem().isEmpty())return;
+        boolean paired=s.weapon.equals("lomeya_hammer")||s.weapon.equals("tugarin_sword");
+        if((paired||s.weapon.equals("ashen_greatsword"))&&!p.getOffhandItem().isEmpty())return;
         if(s==Skill.KARACHUN&&p.getPersistentData().contains(org.slavicmyths.karachun.NightCombat.KEY))return;
         var state=PathData.data(p);
         long now=p.level().getGameTime();
@@ -128,8 +152,15 @@ public final class LegendaryExtraSkills {
         state.putLong(s.key(),now+s.cooldown);
         sync(p,held);
         p.swing(InteractionHand.MAIN_HAND,true);
-        if(s==Skill.LOMEYA)p.swing(InteractionHand.OFF_HAND,true);
-        p.playSound(SoundEvents.PLAYER_ATTACK_SWEEP,.8F,s==Skill.LOMEYA?.6F:1F);
+        if(paired)p.swing(InteractionHand.OFF_HAND,true);
+        var sound=switch(s){
+            case LOMEYA,AXE -> SoundEvents.ANVIL_LAND;
+            case NEVEYA,KARACHUN -> SoundEvents.WITHER_SHOOT;
+            case PHARAOHKA,HARPOON -> SoundEvents.TRIDENT_THROW.value();
+            case ANCHOR,POLOZ -> SoundEvents.CHAIN_HIT;
+            default -> SoundEvents.PLAYER_ATTACK_SWEEP;
+        };
+        p.playSound(sound,.7F,s==Skill.LOMEYA?.6F:1F);
         if(s.wear>0&&held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(s.wear,p,EquipmentSlot.MAINHAND);
     }
     private static boolean apply(ServerPlayer p,Skill s,long now){
@@ -185,6 +216,44 @@ public final class LegendaryExtraSkills {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,0));
                 effect(p,ParticleTypes.SPLASH);return true;
             }
+            case ASHEN_ARC -> {
+                boolean success=false;
+                for(var t:cone(p,4.5,.4,3))if(hit(p,t,22,ParticleTypes.FLAME)){
+                    ignite(t,40);success=true;
+                }
+                if(success)effect(p,ParticleTypes.ASH);
+                return success;
+            }
+            case ASHEN_CUT -> {
+                var targets=line(p,6,1);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,28,ParticleTypes.FLAME))return false;
+                ignite(t,80);return true;
+            }
+            case TUGARIN_CROSS -> {
+                boolean success=false;
+                for(var t:cone(p,4,.35,3))if(hit(p,t,16,ParticleTypes.SWEEP_ATTACK)){
+                    if(t.isAlive())RareBleedEffect.apply(p,t);
+                    success=true;
+                }
+                return success;
+            }
+            case TUGARIN_THRUST -> {
+                var targets=line(p,5,1);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,22,ParticleTypes.CRIT))return false;
+                if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
+                return true;
+            }
+            case TUGARIN_RING -> {
+                boolean success=false;
+                for(var t:ring(p,4,5))if(hit(p,t,14,ParticleTypes.FLAME)){
+                    ignite(t,60);success=true;
+                }
+                if(success)for(int i=0;i<32;i++){
+                    double a=i*Math.PI/16;
+                    p.serverLevel().sendParticles(ParticleTypes.FLAME,p.getX()+Math.cos(a)*3.5,p.getY()+.25,p.getZ()+Math.sin(a)*3.5,1,0,0,0,0);
+                }
+                return success;
+            }
         }
         return false;
     }
@@ -195,8 +264,9 @@ public final class LegendaryExtraSkills {
         for(var s:list){long deadline=saved.getLong(s.key());if(data.getLong(s.key())!=deadline){data.putLong(s.key(),deadline);changed=true;}}
         if(changed)held.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
     }
+    public static void syncHeld(ServerPlayer p){sync(p,p.getMainHandItem());}
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
-        if(event.getEntity() instanceof ServerPlayer p)sync(p,p.getMainHandItem());
+        if(event.getEntity() instanceof ServerPlayer p)syncHeld(p);
     }
     private LegendaryExtraSkills(){}
 }

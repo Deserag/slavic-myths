@@ -83,6 +83,14 @@ public final class WeaponSkillHud {
         Map.entry("pharaohka_water_lance", skillTexture("pharaohka_water_lance")),
         Map.entry("storm_anchor_brace", skillTexture("storm_anchor_brace")),
         Map.entry("storm_harpoon_pierce", skillTexture("storm_harpoon_pierce")),
+        Map.entry("ashen_ash_arc", skillTexture("ashen_ash_arc")),
+        Map.entry("ashen_coal_cut", skillTexture("ashen_coal_cut")),
+        Map.entry("tugarin_cross_slash", skillTexture("tugarin_cross_slash")),
+        Map.entry("tugarin_serpent_thrust", skillTexture("tugarin_serpent_thrust")),
+        Map.entry("tugarin_fire_ring", skillTexture("tugarin_fire_ring")),
+        Map.entry("pharaohka_trident_throw", skillTexture("pharaohka_trident_throw")),
+        Map.entry("storm_anchor_cast", skillTexture("storm_anchor_cast")),
+        Map.entry("storm_harpoon_throw", skillTexture("storm_harpoon_throw")),
         Map.entry("nightingale_dagger_wind_gust", skillTexture("nightingale_dagger_wind_gust")),
         Map.entry("pool_spear_underwater_dash", skillTexture("pool_spear_underwater_dash")),
         Map.entry("mytar_shackled_sickle_throw", skillTexture("mytar_shackled_sickle_throw")),
@@ -317,15 +325,15 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("abyss_staff_vortex","S+R",tag.getLong("MarineWeapon_vortex")-now));
             }
             case "storm_anchor" -> {
-                skills.add(new Skill("chain","R",tag.getLong("MarineWeapon_anchor")-now));
+                skills.add(new Skill("storm_anchor_cast","R",tag.getLong("MarineWeapon_anchor")-now));
                 skills.add(new Skill("storm_anchor_slam","S+R",tag.getLong("MarineWeapon_slam")-now));
             }
             case "pharaohka_trident" -> {
-                skills.add(new Skill("shot","R",VANILLA));
+                skills.add(new Skill("pharaohka_trident_throw","R",VANILLA));
                 skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong("MarineWeapon_wave")-now));
             }
             case "storm_harpoon" -> {
-                skills.add(new Skill("shot","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"storm_harpoon",false,now)));
+                skills.add(new Skill("storm_harpoon_throw","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"storm_harpoon",false,now)));
                 skills.add(new Skill("storm_harpoon_tether","S+R",Math.max(tag.getLong("MarineHarpoonReady")-now,org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"storm_harpoon",true,now))));
             }
             case "morozko_staff" -> {
@@ -399,6 +407,7 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("kalin_thrust","S+L",tag.getLong("KalinThrustReady")-now));
                 skills.add(new Skill("crit","",0));
             }
+            case "tugarin_sword" -> {} // All three active slots are supplied by LegendaryExtraSkills.
             case "nightingale_dagger" ->
                 skills.add(new Skill("nightingale_dagger_wind_gust", "R",VANILLA));
             case "pool_spear" ->
