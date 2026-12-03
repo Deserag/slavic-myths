@@ -50,9 +50,9 @@ public final class SkimBeastEntity extends SkimActor {
   step(w);if(action().ticks>0&&age()>=action().ticks)finish();if(action()!=SkimAction.IDLE)return;
   if(tickCount%20==0)stamina=Math.min(100,stamina+(getNavigation().isDone()?2:1));if(tickCount%10!=0)return;var t=getTarget();if(!valid(t))return;face(t);double d=edge(t);
   if(phase>=2&&d<2.5&&ready("grip")&&now>=majorAt){attack(SkimAction.GRIP,"grip",260);return;}
-  if(phase>=2&&ready("whistle")&&now>=majorAt&&d<18&&hasLineOfSight(t)){attack(SkimAction.WHISTLE,"whistle",210);return;}
+  if((phase>=2||d>10)&&ready("whistle")&&now>=majorAt&&d<18&&hasLineOfSight(t)){attack(SkimAction.WHISTLE,"whistle",210);return;}
   if(phase>=2&&ready("roar")&&now>=majorAt&&d<7){attack(SkimAction.ROAR,"roar",190);return;}
-  if(ready("leap")&&now>=majorAt&&d>=4&&d<=14){attack(SkimAction.LEAP,"leap",150);return;}
+  if(ready("leap")&&now>=majorAt&&d>=4&&d<=16){attack(SkimAction.LEAP,"leap",150);return;}
   if(phase>=2&&ready("flank")&&now>=majorAt&&d>=4&&d<=9){attack(SkimAction.FLANK,"flank",165);flank=heading().scale(.34).add(new Vec3(heading().z,0,-heading().x).scale(random.nextBoolean()?.28:-.28));return;}
   if(d<=3.3&&ready("claws")){attack(SkimAction.CLAWS,"claws",84);return;}getNavigation().moveTo(t,phase==3?1.32:1.18);
   if(tickCount%14==0&&getDeltaMovement().horizontalDistanceSqr()>.001)cue("skim.step_"+(tickCount%28==0?1:2));if(ready("ambient")){cooldown("ambient",180+random.nextInt(141));cue("skim.ambient_"+(random.nextBoolean()?1:2));}
@@ -81,7 +81,7 @@ public final class SkimBeastEntity extends SkimActor {
  public LivingEntity held(){if(victim==null||!(level() instanceof ServerLevel w))return null;var e=w.getEntity(victim);if(e instanceof LivingEntity l&&valid(l)&&distanceToSqr(l)<36)return l;release();return null;}
  public void release(){victim=null;rescue=0;}
  public void rescue(float amount){if(held()==null)return;rescue+=amount;if(rescue>=16){var e=held();release();if(e!=null){e.setDeltaMovement(heading().scale(.3).add(0,.1,0));e.hurtMarked=true;}begin(SkimAction.RECOVER);cooldown("stagger",80);}}
- public void registeredHit(DamageSource s,float raw,float actual){if(actual<=0)return;if(s.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()&&valid(p)){contributors.add(p.getUUID());addThreat(p,s.getDirectEntity()==p?8:5);}else if(s.getEntity() instanceof AlyoshaEntity a)addThreat(a,s.getDirectEntity()==a?6:4);var direct=s.getDirectEntity();if(held()!=null&&direct!=null&&direct.getY()>=getY()&&direct.position().distanceToSqr(position().add(heading().scale(2.5)).add(0,1.4,0))<16)rescue(raw);}
+ public void registeredHit(DamageSource s,float raw,float actual){if(actual<=0)return;if(s.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()&&valid(p)){contributors.add(p.getUUID());addThreat(p,s.getDirectEntity()==p?8:12);}else if(s.getEntity() instanceof AlyoshaEntity a)addThreat(a,s.getDirectEntity()==a?6:4);var direct=s.getDirectEntity();if(held()!=null&&direct!=null&&direct.getY()>=getY()&&direct.position().distanceToSqr(position().add(heading().scale(2.5)).add(0,1.4,0))<16)rescue(raw);}
  @Override public boolean hurt(DamageSource s,float amount){boolean hit=super.hurt(s,amount);if(hit&&ready("hurt")){cooldown("hurt",14);cue("skim.hurt_"+(random.nextBoolean()?1:2));}return hit;
  }
  @Override public void die(DamageSource s){boolean advancementWasDead=dead;org.slavicmyths.progression.AdvancementMilestones.beginDeath(this);if(!recorded&&level() instanceof ServerLevel w){recorded=true;release();if(s.getEntity() instanceof ServerPlayer hitter&&!hitter.isCreative()&&!hitter.isSpectator()&&valid(hitter))contributors.add(hitter.getUUID());if(active()&&!s.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)&&((s.getEntity() instanceof ServerPlayer p&&!p.isCreative())||(s.getEntity() instanceof AlyoshaEntity a&&owner!=null&&owner.equals(a.owner))))SkimValley.win(w,valley(),this);else if(active())SkimValley.abort(w,valley());bar.removeAllPlayers();begin(SkimAction.DEATH);cue("skim.death");}super.die(s);org.slavicmyths.progression.AdvancementMilestones.endDeath(this,!advancementWasDead&&dead,s);}
