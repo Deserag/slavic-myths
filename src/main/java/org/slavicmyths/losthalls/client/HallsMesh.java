@@ -18,7 +18,7 @@ public final class HallsMesh {
   for(var e:parts.entrySet()){String n=e.getKey();var p=e.getValue();
    if(n.startsWith("leg"))p.xRot+=(float)Math.cos(walk*.7+(n.endsWith("0")||n.endsWith("3")?0:Math.PI))*amount*.6F;
    if(n.startsWith("ribbon")||n.startsWith("hair"))p.zRot+=(float)Math.sin(age*.045+n.hashCode())*.08F;
-   if(n.startsWith("arm")){float wind=Math.min(1,cast/16);p.xRot-=wind*1.2F;p.zRot+=(float)Math.sin(age*.04+n.hashCode())*.06F;if(parts.containsKey("mask_ring")){int mode=Math.floorMod(Math.round(mask),4);boolean left=n.endsWith("0");p.zRot+=mode==0?(left?-1:1)*wind*.7F:mode==2?(left?-.25F:.25F)*wind:0;p.xRot=mode==1?(left?-.3F:-1.5F)*wind:mode==2?.45F*wind:-wind*1.3F;}}
+   if(n.startsWith("arm")){int modeIndex=Math.floorMod(Math.round(mask),4);float releaseTick=modeIndex==0?24:modeIndex==1?20:28;float wind=parts.containsKey("mask_ring")?(cast<=releaseTick?Math.min(1,cast/releaseTick):Math.max(0,1-(cast-releaseTick)/20F)):Math.min(1,cast/16);wind=wind*wind*(3-2*wind);p.xRot-=wind*1.2F;p.zRot+=(float)Math.sin(age*.04+n.hashCode())*.06F;if(parts.containsKey("mask_ring")){int mode=Math.floorMod(Math.round(mask),4);boolean left=n.endsWith("0");p.zRot+=mode==0?(left?-1:1)*wind*.7F:mode==2?(left?-.25F:.25F)*wind:0;p.xRot=mode==1?(left?-.3F:-1.5F)*wind:mode==2?.45F*wind:-wind*1.3F;}}
    if(n.startsWith("wing")){float side=n.contains("left")?1:-1;p.zRot+=side*(float)Math.sin(age*.5)*(n.contains("tip")?.7F:.45F);}
    if(n.equals("mask_ring"))p.yRot=mask*(float)Math.PI/2;
    if(n.equals("body")&&parts.containsKey("hood"))p.y+=(float)Math.sin(age*.07)*.7F;
