@@ -11,8 +11,8 @@ public final class BogatyrRules {
         BREATH_WINDUP, BREATH_ACTIVE, CHARGE_WINDUP, CHARGE_RUNNING, CONTEST,
         STUNNED, RAGE_TRANSITION, DEATH
     }
-    public static final int HERO_HP=280, BOSS_HP=900, RECOVERY_TICKS=1100;
-    public static boolean rage(float hp){return hp<=315;}
+    public static final int HERO_HP=280, BOSS_HP=1200, RECOVERY_TICKS=1100;
+    public static boolean rage(float hp){return hp<=BOSS_HP*.35F;}
     public static boolean retreat(float hp){return hp<=42;}
     public static boolean unyielding(float hp){return hp<=84;}
     // Calibrated against vanilla CombatRules: 20 armor / 8 toughness. Ordinary mitigation remains.
