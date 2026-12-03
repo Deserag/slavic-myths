@@ -157,9 +157,9 @@ public final class NeveyaBoss extends Monster {
             world.sendParticles(ParticleTypes.SOUL,getX(),getY()+2.4,getZ(),5,.35,.35,.35,.025);
         }
         switch(act){
-            case COMBO->{if(f==16||f==29||f==40)arc(world,f==40?26F:16.9F,4.5,3,false,false);}
+            case COMBO->{if(f==16||f==29||f==40)arc(world,f==40?23F:15F,4.5,3,false,false);}
             case SWEEP->{if(f==29)arc(world,18.2F,5.8,1,false,false);}
-            case MARK->{if(f==19)telegraph(world,markedCenter,2.8);if(f==29){
+            case MARK->{if(f==19)telegraph(world,markedCenter,5.0);if(f==29){
                 for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(17,5,17),this::targetable))
                     if(p.distanceToSqr(markedCenter)<25&&getSensing().hasLineOfSight(p))
                         p.addEffect(new MobEffectInstance(ModEffects.DEATH_MARK,600,0,false,true,true));
@@ -176,7 +176,7 @@ public final class NeveyaBoss extends Monster {
             case CIRCLES->{if(f==15||f==25||f==35)telegraph(world,markedCenter.add(f==25?3:f==35?-3:0,0,f==25?2:f==35?-2:0),2.9);
                 if(f==29||f==39||f==49)circle(world,markedCenter.add(f==39?3:f==49?-3:0,0,f==39?2:f==49?-2:0),2.9,18.2F,2);}
             case DASH->{if(f==32||f==36)arc(world,29.9F,4.8,1,false,false);}
-            case DIVE->{if(f==43)circle(world,position(),5.0,35.1F,1);}
+            case DIVE->{if(f==43)circle(world,position(),5.0,30F,1);}
             case VERDICT->{
                 if(f==20)telegraph(world,markedCenter,16.0);
                 if(f==26||f==42||f==58){
@@ -187,7 +187,7 @@ public final class NeveyaBoss extends Monster {
                     int wave=(f-50)/16;
                     for(int i=0;i<9;i++)circle(world,minorCircle(wave,i),2.2,18.2F,2);
                 }
-                if(f==95){telegraph(world,markedCenter,4.4);circle(world,markedCenter,4.4,39F,3);}
+                if(f==74||f==86)telegraph(world,markedCenter,4.4);if(f==95)circle(world,markedCenter,4.4,32F,3);
             }
             default->{}
         }
@@ -209,6 +209,7 @@ public final class NeveyaBoss extends Monster {
         if(transition){transition=false;return;}
         if(cooldown>0){cooldown--;return;}
         double distance=distanceToSqr(p);
+        if(!getSensing().hasLineOfSight(p)){getNavigation().moveTo(p,1.2);return;}
         if(phaseTwo()&&verdictCooldown==0&&distance<650){
             start(VERDICT,p);verdictCooldown=600;return;
         }
