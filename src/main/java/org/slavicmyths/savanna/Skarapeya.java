@@ -88,13 +88,13 @@ public final class Skarapeya extends Monster {
   double d=horizontal(position(),t.position());if(tickCount%8==0){if(phase()==1)getNavigation().moveTo(t,1.3);else if(d<(phase()==3?25:18))retreat(t,phase()==3?1.65:1.3);else if(d>(phase()==3?40:30))getNavigation().moveTo(t,1);else getNavigation().stop();}
  }
  private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){int a=action(),n=age()+1;entityData.set(AGE,n);if(a==TRANSFORM){if(n%8==0)ring(w,position(),4,0);if(n>=LENGTH[a])finish();return;}if(t==null){finish();return;}if(n<=12){aim=t.position();face(aim);}int p=phase()==1?0:first(),q=phase()==1?-1:second();if(phase()==3&&a!=ULTIMATE&&n%8==0)retreat(t,1.65);switch(a){
- case BITE->{if(n==18)area(xs,7,.2,30,0,-1,.3);}
- case GRAB,COIL->{if(n==22&&near(t,position(),7)&&hasLineOfSight(t)){grabbed=t.getUUID();escapeDamage=0;}if(grabbed!=null){var x=lookup(w,grabbed);if(x==null||!near(x,position(),9)){grabbed=null;break;}Vec3 at=position().add(front().scale(3));if(w.noCollision(x,x.getBoundingBox().move(at.subtract(x.position())))){x.teleportTo(at.x,at.y,at.z);x.setDeltaMovement(Vec3.ZERO);x.fallDistance=0;}else grabbed=null;if(grabbed!=null&&a==COIL&&n>=25&&n<=85&&(n-25)%20==0)hit(x,12,0,-1,0);if(grabbed!=null&&a==GRAB&&n==45){hit(x,42,0,-1,1.8);grabbed=null;}if(n==85)grabbed=null;}}
- case TAIL->{if(n==22)area(xs,10,-1,36,0,-1,1.8);}
- case CHARGE->{if(n>=16&&n<=32)getNavigation().moveTo(aim.x,aim.y,aim.z,1.8);if(n==33)area(xs,8,-.4,40,0,-1,1.3);}
- case RING->{if(n==10)ring(w,aim,9,0);if(n==55)for(var x:xs)if(near(x,aim,9)&&front().dot(flat(x.position().subtract(aim)))<.75)hit(x,44,0,-1,1);}
+ case BITE->{if(n==18)area(xs,7,.2,24,0,-1,.3);}
+ case GRAB,COIL->{if(n==22&&near(t,position(),7)&&hasLineOfSight(t)){grabbed=t.getUUID();escapeDamage=0;}if(grabbed!=null){var x=lookup(w,grabbed);if(x==null||!near(x,position(),9)){grabbed=null;break;}Vec3 at=position().add(front().scale(3));if(w.noCollision(x,x.getBoundingBox().move(at.subtract(x.position())))){x.teleportTo(at.x,at.y,at.z);x.setDeltaMovement(Vec3.ZERO);x.fallDistance=0;}else grabbed=null;if(grabbed!=null&&a==COIL&&n>=25&&n<=85&&(n-25)%20==0)hit(x,8,0,-1,0);if(grabbed!=null&&a==GRAB&&n==45){hit(x,28,0,-1,1.8);grabbed=null;}if(n==85)grabbed=null;}}
+ case TAIL->{if(n==22)area(xs,10,-1,26,0,-1,1.8);}
+ case CHARGE->{if(n>=16&&n<=32)getNavigation().moveTo(aim.x,aim.y,aim.z,1.8);if(n==33)area(xs,8,-.4,28,0,-1,1.3);}
+ case RING->{if(n==10)ring(w,aim,9,0);if(n==55)for(var x:xs)if(near(x,aim,9)&&front().dot(flat(x.position().subtract(aim)))<.75)hit(x,30,0,-1,1);}
  case SPIT->{if(n==28){Vec3 from=position().add(front().scale(2)).add(0,4.5,0);for(int i=-2;i<=2;i++)bolt(from,aim.add(i*1.5,1,0),0,-1,22);}}
- case SLASH->{if(n==24)area(xs,8,.1,34,p,q,1.1);}
+ case SLASH->{if(n==24)area(xs,8,.1,26,p,q,1.1);}
  case SPIN->{if(n==24||n==44)area(xs,10,-1,24,p,q,1.2);}
  case BLADE_WAVE->{if(n==30)wave(position(),front(),42,p,q,35,false);}
  case DUAL->{if(n==22)area(xs,8,0,23,p,-1,.3);if(n==38)area(xs,8,0,23,q<0?p:q,-1,.5);}
@@ -112,5 +112,5 @@ public final class Skarapeya extends Monster {
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();zones.clear();waves.clear();bolts.clear();grabbed=null;}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putLongArray("SkarapeyaReady",ready);if(home!=null){n.putDouble("SkarapeyaHomeX",home.x);n.putDouble("SkarapeyaHomeY",home.y);n.putDouble("SkarapeyaHomeZ",home.z);}n.putInt("SkarapeyaPhase",phase());n.putInt("SkarapeyaFirst",first());n.putInt("SkarapeyaSecond",second());}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);long[] a=n.getLongArray("SkarapeyaReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));if(n.contains("SkarapeyaHomeX"))home=new Vec3(n.getDouble("SkarapeyaHomeX"),n.getDouble("SkarapeyaHomeY"),n.getDouble("SkarapeyaHomeZ"));entityData.set(PHASE,Math.max(SkarapeyaRules.phase(getHealth()),Math.clamp(n.getInt("SkarapeyaPhase"),1,3)));entityData.set(FIRST,Math.clamp(n.getInt("SkarapeyaFirst"),0,6));entityData.set(SECOND,n.contains("SkarapeyaSecond")?Math.clamp(n.getInt("SkarapeyaSecond"),-1,6):-1);finish();}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==2400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(2200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}long[] a=n.getLongArray("SkarapeyaReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));if(n.contains("SkarapeyaHomeX"))home=new Vec3(n.getDouble("SkarapeyaHomeX"),n.getDouble("SkarapeyaHomeY"),n.getDouble("SkarapeyaHomeZ"));entityData.set(PHASE,Math.max(SkarapeyaRules.phase(getHealth()),Math.clamp(n.getInt("SkarapeyaPhase"),1,3)));entityData.set(FIRST,Math.clamp(n.getInt("SkarapeyaFirst"),0,6));entityData.set(SECOND,n.contains("SkarapeyaSecond")?Math.clamp(n.getInt("SkarapeyaSecond"),-1,6):-1);finish();}
 }
