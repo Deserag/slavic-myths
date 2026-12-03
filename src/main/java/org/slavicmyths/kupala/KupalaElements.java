@@ -42,7 +42,7 @@ public final class KupalaElements {
     if(victim.isAlive()){
      SolarBurnEffect.apply(victim,KupalaRules.STEAM_HEAT);
      // A bounded impulse rather than stacking vertical velocity across combos.
-     var v=victim.getDeltaMovement();victim.setDeltaMovement(v.x,Math.max(v.y,.43),v.z);victim.hurtMarked=true;
+     if(org.slavicmyths.combat.CombatTargeting.canControl(boss,victim)){var v=victim.getDeltaMovement();victim.setDeltaMovement(v.x,Math.max(v.y,.43),v.z);victim.hurtMarked=true;}
     }
     victim.playSound(net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,1.4F,.85F);
     w.sendParticles(ParticleTypes.CLOUD,victim.getX(),victim.getY()+victim.getBbHeight()*.5,victim.getZ(),28,.45,.5,.45,.07);
