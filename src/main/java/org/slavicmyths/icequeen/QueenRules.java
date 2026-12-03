@@ -1,6 +1,6 @@
 package org.slavicmyths.icequeen;
 public final class QueenRules {
- public static final float HP=3000, PHASE_TWO=1500, VICTORY=100;
+ public static final float HP=1800, PHASE_TWO=900, VICTORY=100;
  public static final int DANGER_LEVEL=9;
  public static final long COOLDOWN_MS=3_600_000L;
  public static final int SUMMON_INTERVAL=200, MAX_MINIONS=10, MAX_COPIES=3, SHIELDS=5;
