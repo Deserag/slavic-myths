@@ -53,7 +53,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   @Override public boolean hurt(DamageSource source,float amount){return getParent().hurtPart(source,amount,GEO.multiplier(index));}
  }
  public SandKingEntity(EntityType<? extends SandKingEntity> type,Level level){super(type,level);xpReward=180;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,20).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.27);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.27);}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(PHASE,1);b.define(MIRROR,false);b.define(LANDED,false);}
  @Override public boolean isMultipartEntity(){return true;}
@@ -108,7 +108,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
  }
  @Override public boolean hurt(DamageSource s,float amount){return hurtPart(s,amount,1);}
  private boolean hurtPart(DamageSource s,float amount,float multiplier){
-  return super.hurt(s,amount*multiplier*(s.is(DamageTypeTags.IS_PROJECTILE)?.6F:1F));
+  return super.hurt(s,amount*multiplier*(s.is(DamageTypeTags.IS_PROJECTILE)?.8F:1F));
  }
  @Override public void tick(){
   super.tick();if(!isAlive())return;
@@ -150,7 +150,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   if(a!=JUMP&&a!=COMBO)setDeltaMovement(0,getDeltaMovement().y,0);
   if(a==STING){if(t>=7&&t<=22&&!stingHit)sting(w);else previousTip=tip();}
   if(a==CLAW&&t==12)claw(w,mirrored()?-1:1,12,1.0);
-  if(a==COMBO){if(t<48&&onGround())setDeltaMovement(forward().scale(.08).add(0,getDeltaMovement().y,0));for(int i=0;i<COMBO_TICKS.length;i++)if(t==COMBO_TICKS[i])claw(w,i%2==0?1:-1,i==5?10:5,i==5?1.15:.12);}
+  if(a==COMBO){if(t<48&&onGround())setDeltaMovement(forward().scale(.08).add(0,getDeltaMovement().y,0));for(int i=0;i<COMBO_TICKS.length;i++)if(t==COMBO_TICKS[i])claw(w,i%2==0?1:-1,i==5?8:4,i==5?1.15:.12);}
   if(a==JUMP){jump(w,t);if(landingTick>=0&&t>=landingTick+14){finish();return;}if(t>=90){finish();return;}return;}
   if(a==SLAM&&t>=50){if(shockCenter==null){shockCenter=position();playSound(SandKingSounds.SLAM.get(),2.5F,.9F);w.sendParticles(ParticleTypes.EXPLOSION,getX(),getY()+.3,getZ(),1,0,0,0,0);}shockwave(w,Math.min(12,(t-49)*.6));}
   if(t>=duration(a))finish();
@@ -161,7 +161,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   Vec3 end=tip(),start=previousTip==null?end:previousTip;previousTip=end;BlockHitResult block=w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
   double best=block.getType()==HitResult.Type.MISS?Double.POSITIVE_INFINITY:start.distanceToSqr(block.getLocation());LivingEntity victim=null;
   for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),this::attackable)){var box=e.getBoundingBox().inflate(.2);var hit=box.clip(start,end);double distance=box.contains(start)?0:hit.map(start::distanceToSqr).orElse(Double.POSITIVE_INFINITY);if(distance<best){best=distance;victim=e;}}
-  if(victim!=null){if(victim.hurt(damageSources().mobAttack(this),16))victim.addEffect(new MobEffectInstance(MobEffects.POISON,120,1),this);stingHit=true;playSound(SandKingSounds.CLAW.get(),1,1.3F);}
+  if(victim!=null){if(victim.hurt(damageSources().mobAttack(this),16))victim.addEffect(new MobEffectInstance(MobEffects.POISON,80,0),this);stingHit=true;playSound(SandKingSounds.CLAW.get(),1,1.3F);}
   else if(block.getType()!=HitResult.Type.MISS){poisonAt(w,block.getLocation());stingHit=true;}
  }
  private void poisonAt(ServerLevel w,Vec3 pos){if(poison.size()>=12)poison.removeFirst();poison.add(new PoisonPatch(pos,w.getGameTime()+160));playSound(SandKingSounds.POISON.get(),1.2F,1);}
@@ -174,13 +174,13 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   if(t<10){setDeltaMovement(0,getDeltaMovement().y,0);return;}
   if(t==10){Vec3 diff=lockedPoint.subtract(position()).multiply(1,0,1);jumpDirection=diff.lengthSqr()<.01?forward():diff.normalize();double speed=Math.min(16,diff.length())/21;flightStart=t;setDeltaMovement(jumpDirection.scale(speed).add(0,.93,0));hasImpulse=true;return;}
   if(flightStart<0||landingTick>=0)return;
-  if(onGround()&&t>flightStart+3){landingTick=t;entityData.set(LANDED,true);setDeltaMovement(0,0,0);playSound(SandKingSounds.LAND.get(),2,1);SandKingQuicksand.create(w,position());area(w,position(),4,20,1.0,.35);dust(w,position(),4,65);return;}
+  if(onGround()&&t>flightStart+3){landingTick=t;entityData.set(LANDED,true);setDeltaMovement(0,0,0);playSound(SandKingSounds.LAND.get(),2,1);SandKingQuicksand.create(w,position());area(w,position(),4,16,1.0,.35);dust(w,position(),4,65);return;}
   double remaining=lockedPoint.subtract(position()).dot(jumpDirection);Vec3 motion=getDeltaMovement();double horizontal=horizontalCollision?0:Math.min(Math.max(0,remaining),.8);setDeltaMovement(jumpDirection.scale(horizontal).add(0,motion.y,0));
  }
  private void area(ServerLevel w,Vec3 center,double radius,float amount,double knock,double lift){for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(radius,3,radius),this::attackable))if(e.position().subtract(center).horizontalDistanceSqr()<=radius*radius&&hasLineOfSight(e))damage(e,amount,knock,center,lift,false);}
- private void shockwave(ServerLevel w,double radius){if(shockCenter==null)return;for(int i=0;i<32;i++){double a=i*Math.PI/16;Vec3 p=shockCenter.add(Math.cos(a)*radius,.22,Math.sin(a)*radius);w.sendParticles(ParticleTypes.POOF,p.x,p.y,p.z,1,.15,.16,.15,.03);}for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(shockCenter,shockCenter).inflate(radius,3,radius),this::attackable))if(e.position().subtract(shockCenter).horizontalDistanceSqr()<=radius*radius&&hasLineOfSight(e)&&shockHits.add(e.getUUID()))damage(e,28,1.6,shockCenter,.8,false);}
+ private void shockwave(ServerLevel w,double radius){if(shockCenter==null)return;for(int i=0;i<32;i++){double a=i*Math.PI/16;Vec3 p=shockCenter.add(Math.cos(a)*radius,.22,Math.sin(a)*radius);w.sendParticles(ParticleTypes.POOF,p.x,p.y,p.z,1,.15,.16,.15,.03);}for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(shockCenter,shockCenter).inflate(radius,3,radius),this::attackable))if(e.position().subtract(shockCenter).horizontalDistanceSqr()<=radius*radius&&hasLineOfSight(e)&&shockHits.add(e.getUUID()))damage(e,22,1.6,shockCenter,.8,false);}
  private void damage(LivingEntity e,float amount,double knock,Vec3 from,double lift,boolean rapid){DamageSource source=rapid?SandKingDamage.combo(this):damageSources().mobAttack(this);if(!e.hurt(source,amount))return;Vec3 d=e.position().subtract(from).multiply(1,0,1);if(d.lengthSqr()<.001)d=forward();e.knockback(knock,-d.x,-d.z);if(lift>0){e.push(0,lift,0);e.hurtMarked=true;}}
  private void dust(ServerLevel w,Vec3 center,double radius,int n){w.sendParticles(ParticleTypes.POOF,center.x,center.y+.3,center.z,n,radius*.55,.5,radius*.55,.04);}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}n.putIntArray("SandKingCooldowns",cooldowns);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));int[] saved=n.getIntArray("SandKingCooldowns");for(int i=0;i<Math.min(saved.length,cooldowns.length);i++)cooldowns[i]=Math.max(0,saved[i]);entityData.set(ACTION,IDLE);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==20D)armor.setBaseValue(14D);if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));int[] saved=n.getIntArray("SandKingCooldowns");for(int i=0;i<Math.min(saved.length,cooldowns.length);i++)cooldowns[i]=Math.max(0,saved[i]);entityData.set(ACTION,IDLE);}
 }
