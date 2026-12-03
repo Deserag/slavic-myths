@@ -3,7 +3,7 @@ package org.slavicmyths.badlands;
 /** Server-independent contract for the approved basilisk encounter. Time units are game ticks. */
 public final class BasiliskRules {
     private BasiliskRules() {}
-    public static final int HP=1200, LEVEL=9, ARMOR=16, TOUGHNESS=4, BASE_DAMAGE=20;
+    public static final int HP=1400, LEVEL=9, ARMOR=16, TOUGHNESS=4, BASE_DAMAGE=20;
     public static final double SPEED_I=.29, SPEED_II=.35, KNOCKBACK_RESISTANCE=1, FOLLOW_RANGE=48;
     public static final int STATUE_TICKS=80, IMMUNITY_TICKS=160, DECAY_DELAY=60, ALLY_RESCUE_TICKS=40;
     public static final int MAX_GUARDS=4, GUARD_HP=60, DEATH_TICKS=80;
@@ -23,10 +23,10 @@ public final class BasiliskRules {
         public boolean allowed(int phase){return phase>=minPhase;}
         public boolean contact(int age){for(int t:contacts)if(t==age)return true;return false;}
     }
-    public static int healthForPlayers(int count){return HP+360*(Math.max(1,Math.min(6,count))-1);}
+    public static int healthForPlayers(int count){return HP+240*(Math.max(1,Math.min(6,count))-1);}
     public static int phase(double hp,double maximum){return hp<=maximum*.5?2:1;}
-    public static double gazePerTick(int phase){return phase==2?1:.5;}
-    public static final double ULTIMATE_PER_TICK=1.5, SPIT_STONE=10, SCREAM_STONE=20;
+    public static double gazePerTick(int phase){return phase==2?.75:.4;}
+    public static final double ULTIMATE_PER_TICK=1.0, SPIT_STONE=8, SCREAM_STONE=15;
     public static double speedFactor(double stone){return stone>=100?0:stone>=75?.4:stone>=50?.7:stone>=25?.9:1;}
     public static double attackFactor(double stone){return stone>=100?0:stone>=75?.5:stone>=50?.8:1;}
     public static boolean canJump(double stone){return stone<75;}
