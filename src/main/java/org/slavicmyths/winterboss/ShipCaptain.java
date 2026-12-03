@@ -26,8 +26,8 @@ import org.slavicmyths.registry.ModSounds;
 import org.slavicmyths.wolf.WolfBleeding;
 
 public final class ShipCaptain extends Monster {
-    public static final float MAX_HP=1100F, AXE_DAMAGE=24F, DOUBLE_DAMAGE=40F, THROW_DAMAGE=30F,
-        SPIN_DAMAGE=12F, SLAM_DAMAGE=36F, VOLLEY_DAMAGE=14F, DASH_DAMAGE=28F;
+    public static final float MAX_HP=1100F, AXE_DAMAGE=18F, DOUBLE_DAMAGE=26F, THROW_DAMAGE=20F,
+        SPIN_DAMAGE=8F, SLAM_DAMAGE=24F, VOLLEY_DAMAGE=9F, DASH_DAMAGE=18F;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FRAME=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> AXES=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
@@ -115,12 +115,12 @@ public final class ShipCaptain extends Monster {
     }
     private boolean hit(ServerPlayer p,float damage,boolean bleed,boolean fracture){
         if(!eligible(p)||!p.hurt(damageSources().mobAttack(this),damage))return false;
-        if(bleed&&random.nextFloat()<.60F)WolfBleeding.apply(this,p);
+        if(bleed&&random.nextFloat()<.35F)WolfBleeding.apply(this,p);
         if(fracture&&random.nextFloat()<.65F)p.addEffect(new MobEffectInstance(ModEffects.FRACTURE,160,0),this);
         return true;
     }
     boolean projectileHit(ShipCaptainAxe axe,ServerPlayer p,boolean volley){
-        boolean ok=eligible(p)&&p.hurt(damageSources().thrown(axe,this),volley?VOLLEY_DAMAGE:THROW_DAMAGE);if(ok){if(random.nextFloat()<.60F)WolfBleeding.apply(this,p);cue("throw_hit");}return ok;
+        boolean ok=eligible(p)&&p.hurt(damageSources().thrown(axe,this),volley?VOLLEY_DAMAGE:THROW_DAMAGE);if(ok){if(random.nextFloat()<.35F)WolfBleeding.apply(this,p);cue("throw_hit");}return ok;
     }
     private void ring(ServerLevel w,double radius,double y,int count){
         for(int i=0;i<count;i++){double a=2*Math.PI*i/count;w.sendParticles(ParticleTypes.SNOWFLAKE,getX()+Math.cos(a)*radius,getY()+y,getZ()+Math.sin(a)*radius,1,0,0,0,0);}
@@ -132,7 +132,7 @@ public final class ShipCaptain extends Monster {
             case DOUBLE_MELEE -> {boolean landed=false;for(var p:players(w,3.5,true))landed|=hit(p,DOUBLE_DAMAGE,false,true);if(landed)cue(event.soundKey());}
             case THROW -> {int slot=(axes()&1)!=0?0:1;if((axes()&(1<<slot))!=0)launch(w,slot,direction,false);cue(event.soundKey());}
             case SPIN_HIT -> {cue(event.soundKey());for(var p:players(w,5,false))hit(p,SPIN_DAMAGE,true,false);ring(w,4.5,1.1,36);}
-            case SLAM -> {cue(event.soundKey());for(var p:players(w,7,false))if(hit(p,SLAM_DAMAGE,false,true)){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),this);p.push(0,.35,0);p.hurtMarked=true;}for(int i=2;i<=6;i+=2)ring(w,i,.2,28);}
+            case SLAM -> {cue(event.soundKey());for(var p:players(w,7,false))if(hit(p,SLAM_DAMAGE,false,true)){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,0),this);p.push(0,.35,0);p.hurtMarked=true;}for(int i=2;i<=6;i+=2)ring(w,i,.2,28);}
             case VOLLEY -> {cue(event.soundKey());for(int i=-2;i<=2;i++)launch(w,-1,direction.yRot((float)(i*Math.PI/8)),true);}
             case GRASP -> {cue(event.soundKey());for(var p:players(w,12,true)){Vec3 v=position().subtract(p.position()).multiply(1,0,1).normalize();p.push(v.x*1.35,.15,v.z*1.35);p.hurtMarked=true;p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,0),this);}}
             case DASH_START -> {cue(event.soundKey());dashing=true;dashHits.clear();}
