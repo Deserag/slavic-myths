@@ -31,6 +31,24 @@ public final class ShipSailGameTest {
         give(p,RaftContent.DECK_SECTION.get(),c.deckSections());give(p,RaftContent.RAIL_MODULE.get(),c.railKits());give(p,RaftContent.HELM_MODULE.get(),c.helms());
         give(p,RaftContent.SAIL_MODULE.get(),c.basicSails());give(p,RaftContent.SAIL_LINEN_MODULE.get(),c.linenSails());give(p,RaftContent.SAIL_REINFORCED_MODULE.get(),c.reinforcedSails());
     }
+    @GameTest(template="empty",timeoutTicks=80,batch="sail_payment")
+    public static void tierWeightedAppearanceQuote(GameTestHelper t){
+        var old=ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGEST)
+            .withSail(1,2).withSail(2,3).withSail(3,3);
+        var next=old.withSails(old.sails().withColor(DyeColor.BLUE.getId()).withType(1));
+        t.assertTrue(ShipSailAppearance.dyeCost(old,next)==9
+            &&ShipSailAppearance.clothCost(old,next)==9,"Mixed tiers must cost nine units");
+        var split=old.withSails(old.sails().withMast(1,new ShipSailAppearance(DyeColor.RED.getId(),0,List.of()))
+            .withMast(2,new ShipSailAppearance(DyeColor.BLUE.getId(),0,List.of())));
+        var quote=ShipSailAppearance.dyeCosts(old,split);
+        t.assertTrue(quote.get(Items.RED_DYE)==2&&quote.get(Items.BLUE_DYE)==3&&quote.size()==2,"Dyes must be grouped by actual color and tier");
+        t.assertTrue(ShipSailAppearance.dyeCost(split,split)==0&&ShipSailAppearance.clothCost(split,split)==0,"Unchanged appearance charged twice");
+        var player=Ocean26GameTests.player(t.getLevel(),"TierQuote",net.minecraft.world.phys.Vec3.ZERO);
+        player.getAbilities().instabuild=false;player.getInventory().clearContent();give(player,Items.RED_DYE,2);
+        boolean refused=false;try{ShipSailAppearance.pay(player,old,split);}catch(IllegalStateException expected){refused=true;}
+        t.assertTrue(refused&&player.getInventory().countItem(Items.RED_DYE)==2,"Partial payment on missing dye");
+        player.discard();t.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=80,batch="sail_data")
     public static void dataAndMastIsolation(GameTestHelper t){
         var look=ShipSailAppearance.fromBanner(banner(t.getLevel()),DyeColor.BLUE.getId(),1);
@@ -58,14 +76,14 @@ public final class ShipSailGameTest {
         int apply=action(-1,DyeColor.BLUE.getId(),1,2,true);
         t.assertTrue(!menu.clickMenuButton(p,apply)&&menu.bannerTemplate().getCount()==1&&ShipyardModular.configuration(menu.inspected()).equals(old),"Unpaid sail mutation");
         var look=ShipSailAppearance.fromBanner(banner(level),DyeColor.BLUE.getId(),1);var next=old.withSails(look).withSail(0,2);
-        fund(p,ShipyardModular.costs(old,next));give(p,Items.BLUE_DYE,1);give(p,Items.WHITE_WOOL,1);
+        fund(p,ShipyardModular.costs(old,next));give(p,Items.BLUE_DYE,2);give(p,Items.WHITE_WOOL,2);
         t.assertTrue(!menu.clickMenuButton(p,action(3,DyeColor.BLUE.getId(),1,2,true)),"Unknown mast accepted");
-        t.assertTrue(!menu.clickMenuButton(p,action(-1,DyeColor.BLUE.getId(),1,3,true))&&p.getInventory().countItem(Items.BLUE_DYE)==1,"Oversized sail spent dye");
+        t.assertTrue(!menu.clickMenuButton(p,action(-1,DyeColor.BLUE.getId(),1,3,true))&&p.getInventory().countItem(Items.BLUE_DYE)==2,"Oversized sail spent dye");
         t.assertTrue(menu.clickMenuButton(p,apply)&&ShipyardModular.configuration(menu.inspected()).equals(next),"Valid sail application failed");
         t.assertTrue(menu.bannerTemplate().isEmpty()&&p.getInventory().countItem(Items.BLUE_DYE)==0&&p.getInventory().countItem(Items.WHITE_WOOL)==0,"Wrong sail payment or banner duplication");
         var before=ShipyardModular.configuration(menu.inspected());
         t.assertTrue(!menu.clickMenuButton(p,action(-1,DyeColor.RED.getId(),1,0,true))&&ShipyardModular.configuration(menu.inspected()).equals(before),"Symbol copied without real banner");
-        give(p,Items.RED_DYE,1);
+        give(p,Items.RED_DYE,2);
         t.assertTrue(menu.clickMenuButton(p,action(-1,DyeColor.RED.getId(),1,0,false)),"Recolor failed");
         var recolored=ShipyardModular.configuration(menu.inspected());t.assertTrue(recolored.sails().marks().equals(look.marks()),"Recolor erased the banner pattern");
         menu.getSlot(1).set(ItemStack.EMPTY);p.getInventory().setItem(9,banner(level));menu.quickMoveStack(p,2);

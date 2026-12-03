@@ -81,16 +81,37 @@ public record ShipSailAppearance(int color,int type,List<Mark> marks,Map<Integer
         var marks=new ArrayList<Mark>();if(!parts[2].isEmpty())for(String row:parts[2].split(";",-1)){var pair=row.split("=",-1);if(pair.length!=2)throw new IllegalArgumentException("Invalid sail mark");marks.add(new Mark(pair[0],Integer.parseInt(pair[1])));}
         return new ShipSailAppearance(Integer.parseInt(parts[0]),Integer.parseInt(parts[1]),marks,overrides);
     }
-    public static int dyeCost(ShipBuildConfiguration old,ShipBuildConfiguration next){int n=0;for(int i=0;i<next.sailTiers().size();i++)if((i<old.sailTiers().size()?old.sails().forMast(i).color():0)!=next.sails().forMast(i).color())n++;return n;}
-    public static int clothCost(ShipBuildConfiguration old,ShipBuildConfiguration next){int n=0;for(int i=0;i<next.sailTiers().size();i++)if((i<old.sailTiers().size()?old.sails().forMast(i).type():0)!=next.sails().forMast(i).type())n++;return n;}
-    public static boolean marksChanged(ShipBuildConfiguration old,ShipBuildConfiguration next){for(int i=0;i<old.sailTiers().size();i++)if(!old.sails().forMast(i).marks().equals(next.sails().forMast(i).marks()))return true;return false;}
-    private static Map<Item,Integer> dyes(ShipBuildConfiguration old,ShipBuildConfiguration next){var result=new HashMap<Item,Integer>();for(int i=0;i<next.sailTiers().size();i++)if((i<old.sailTiers().size()?old.sails().forMast(i).color():0)!=next.sails().forMast(i).color())result.merge(DyeItem.byColor(DyeColor.byId(next.sails().forMast(i).color())),1,Integer::sum);return result;}
+    /** Tier I/II/III use one/two/three units per changed mast. */
+    public static int dyeCost(ShipBuildConfiguration old,ShipBuildConfiguration next){
+        return dyeCosts(old,next).values().stream().mapToInt(Integer::intValue).sum();
+    }
+    public static int clothCost(ShipBuildConfiguration old,ShipBuildConfiguration next){
+        int total=0;
+        for(int i=0;i<next.sailTiers().size();i++)
+            if((i<old.sailTiers().size()?old.sails().forMast(i).type():0)!=next.sails().forMast(i).type())
+                total=Math.addExact(total,next.sailTiers().get(i));
+        return total;
+    }
+    public static boolean marksChanged(ShipBuildConfiguration old,ShipBuildConfiguration next){
+        for(int i=0;i<next.sailTiers().size();i++)
+            if(!(i<old.sailTiers().size()?old.sails().forMast(i).marks():List.of()).equals(next.sails().forMast(i).marks()))return true;
+        return false;
+    }
+    /** Shared quote for the server transaction and the preview, grouped by actual dye. */
+    public static Map<Item,Integer> dyeCosts(ShipBuildConfiguration old,ShipBuildConfiguration next){
+        var result=new LinkedHashMap<Item,Integer>();
+        for(int i=0;i<next.sailTiers().size();i++)
+            if((i<old.sailTiers().size()?old.sails().forMast(i).color():0)!=next.sails().forMast(i).color())
+                result.merge(DyeItem.byColor(DyeColor.byId(next.sails().forMast(i).color())),next.sailTiers().get(i),Math::addExact);
+        return Collections.unmodifiableMap(result);
+    }
     public static boolean canPay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){
-        return p.getAbilities().instabuild || dyes(old,next).entrySet().stream().allMatch(e->p.getInventory().countItem(e.getKey())>=e.getValue())&&p.getInventory().countItem(Items.WHITE_WOOL)>=clothCost(old,next);
+        return p.getAbilities().instabuild || dyeCosts(old,next).entrySet().stream().allMatch(e->p.getInventory().countItem(e.getKey())>=e.getValue())&&p.getInventory().countItem(Items.WHITE_WOOL)>=clothCost(old,next);
     }
     public static void pay(net.minecraft.world.entity.player.Player p,ShipBuildConfiguration old,ShipBuildConfiguration next){
         if(p.getAbilities().instabuild)return;
-        dyes(old,next).forEach((item,n)->take(p,item,n));take(p,Items.WHITE_WOOL,clothCost(old,next));
+        if(!canPay(p,old,next))throw new IllegalStateException("Insufficient sail materials");
+        dyeCosts(old,next).forEach((item,n)->take(p,item,n));take(p,Items.WHITE_WOOL,clothCost(old,next));
     }
     private static void take(net.minecraft.world.entity.player.Player p,Item item,int count){
         for(int i=0;i<p.getInventory().getContainerSize()&&count>0;i++){var stack=p.getInventory().getItem(i);if(stack.is(item)){int n=Math.min(count,stack.getCount());stack.shrink(n);count-=n;}}

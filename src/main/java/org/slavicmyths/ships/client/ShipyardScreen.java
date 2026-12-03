@@ -345,8 +345,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             if(appearanceSection==1){
                 if(old!=null&&next!=null){
                     addModularCosts(list,ShipyardModular.costs(old,next));
-                    int dyes=org.slavicmyths.ships.ShipSailAppearance.dyeCost(old,next),cloth=org.slavicmyths.ships.ShipSailAppearance.clothCost(old,next);
-                    if(dyes>0)list.add(itemCost("Краситель",net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.byId(sailColor)),dyes));
+                    int cloth=org.slavicmyths.ships.ShipSailAppearance.clothCost(old,next);
+                    org.slavicmyths.ships.ShipSailAppearance.dyeCosts(old,next).forEach((item,count)->list.add(itemCost(item.getDescription().getString(),item,count)));
                     if(cloth>0)list.add(itemCost("Полотно",Items.WHITE_WOOL,cloth));
                     if(copyBanner&&org.slavicmyths.ships.ShipSailAppearance.marksChanged(old,next))list.add(new Cost("Знамя",menu.bannerTemplate().copyWithCount(1),1,menu.bannerTemplate().getCount()));
                 }
