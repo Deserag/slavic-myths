@@ -30,7 +30,7 @@ public final class PostenMob extends PathfinderMob {
  private UUID arena,body,lastPlayer;private BlockPos home;private int clone=-1,cooldown=50,castAge,sequence,ending;private boolean registered,manual,modeChecked;private Vec3 transit,castAim=Vec3.ZERO,poisonCenter=Vec3.ZERO;private long poisonUntil;
  private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,Component.translatable("entity.slavicmyths.posten"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
  public PostenMob(EntityType<? extends PostenMob> t,Level w){super(t,w);xpReward=0;}
- public static void init(net.neoforged.bus.api.IEventBus bus){ModItems.ITEMS.register("posten_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(TYPE,0x242032,0x6ac2cf,new Item.Properties()));bus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e)->e.put(TYPE.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,PostenEncounters.MAX_HEALTH).add(Attributes.MOVEMENT_SPEED,.22).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.8).build()));}
+ public static void init(net.neoforged.bus.api.IEventBus bus){ModItems.ITEMS.register("posten_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(TYPE,0x242032,0x6ac2cf,new Item.Properties()));bus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e)->e.put(TYPE.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,PostenEncounters.MAX_HEALTH).add(Attributes.ARMOR,6).add(Attributes.MOVEMENT_SPEED,.22).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.8).build()));}
  @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  public boolean controller(){return clone<0;}public int mask(){return entityData.get(MASK);}public int stage(){return entityData.get(STAGE);}public int cast(){return entityData.get(CAST);}public float castTime(float partial){return Math.max(0,level().getGameTime()-entityData.get(START)+partial);}
  public void bind(UUID id,BlockPos at){arena=id;body=getUUID();home=at.immutable();manual=false;modeChecked=true;setPersistenceRequired();}
@@ -51,7 +51,7 @@ public final class PostenMob extends PathfinderMob {
  @Override protected void actuallyHurt(DamageSource source,float amount){
   if(!(level() instanceof ServerLevel s)||arena==null||controller()&&stage()!=0||!controller()&&stage()!=1)return;
   var journal=journal(s);var before=journal.snapshot(arena).orElse(null);if(before==null)return;
-  float hp=getHealth();super.actuallyHurt(source,controller()?Math.min(amount,Math.max(0,hp-PostenEncounters.SPLIT_HEALTH)):amount);float damage=Math.max(0,hp-getHealth());
+  float hp=getHealth();super.actuallyHurt(source,amount);float damage=Math.max(0,hp-getHealth());
   var applied=controller()?journal.damageBody(arena,getUUID(),damage):journal.damageCopy(arena,getUUID(),damage);
   if(source.getEntity() instanceof ServerPlayer player){lastPlayer=player.getUUID();if(body!=null&&s.getEntity(body) instanceof PostenMob owner)owner.lastPlayer=lastPlayer;}
   var state=journal.snapshot(arena).orElseThrow();
@@ -84,23 +84,23 @@ public final class PostenMob extends PathfinderMob {
   getLookControl().setLookAt(target,25,25);
   if(home!=null&&distanceToSqr(Vec3.atCenterOf(home))>32*32){navigation.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,1);return;}
   if(cast()!=0){navigation.stop();castAge++;int release=mask()==0?24:mask()==1?20:28;
-   if(cast()==5){if(castAge==16&&transit!=null&&safe(s,transit)){setPos(transit);transit=null;}if(castAge>=32){entityData.set(CAST,0);cooldown=60;}return;}
+   if(cast()==5){if(castAge==16&&transit!=null&&safe(s,transit)){setPos(transit);transit=null;}if(castAge>=32){entityData.set(CAST,0);cooldown=40;}return;}
    if(castAge==release&&hasLineOfSight(target)&&distanceToSqr(target)<24*24)attack(s,target);
-   if(castAge>=release+20){entityData.set(CAST,0);cooldown=50;}return;
+   if(castAge>=release+20){entityData.set(CAST,0);cooldown=controller()?32:40;}return;
   }
-  if(cooldown==0&&hasLineOfSight(target)){
+  if(cooldown==0&&hasLineOfSight(target)&&distanceToSqr(target)<24*24){
    if(controller()&&++sequence%4==0){transit=findWall(s);if(transit!=null){begin(5);return;}}
    if(controller())entityData.set(MASK,(mask()+1)%4);begin(mask()+1);
-  }else if(tickCount%10==0&&distanceToSqr(target)>18*18)navigation.moveTo(target,.8);
+  }else if(tickCount%10==0&&(distanceToSqr(target)>18*18||!hasLineOfSight(target)))navigation.moveTo(target,.8);
  }
  private void begin(int action){if(!level().isClientSide&&action>=1&&action<=4)playSound(switch(action){case 1->net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE;case 2->net.minecraft.sounds.SoundEvents.FIRECHARGE_USE;case 3->net.minecraft.sounds.SoundEvents.SCULK_BLOCK_SPREAD;default->net.minecraft.sounds.SoundEvents.DEEPSLATE_BREAK;},.65F,action==1?.65F:action==4?.55F:1F);if(getTarget()!=null)castAim=getTarget().position();entityData.set(CAST,action);entityData.set(START,level().getGameTime());castAge=0;}
  private void attack(ServerLevel s,LivingEntity t){
   if(mask()==2){poisonCenter=castAim;poisonUntil=s.getGameTime()+40;return;}
   if(mask()==1){for(int i=-1;i<=1;i++){var b=HallsBolt.TYPE.get().create(s);if(b==null)continue;b.setOwner(this);b.mode(6);b.setPos(getX(),getY()+2.5,getZ());var d=t.getEyePosition().subtract(b.position()).normalize();b.setDeltaMovement(d.x*.45+i*.05,d.y*.45,d.z*.45-i*.05);s.addFreshEntity(b);}return;}
   for(var e:s.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(mask()==2?5:10,3,mask()==2?5:10),e->e!=this&&canAttack(e)&&!isAlliedTo(e)&&hasLineOfSight(e))){
-   if(mask()==0)e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),this);
+   if(mask()==0&&e.distanceToSqr(this)<=64){e.hurt(damageSources().indirectMagic(this,this),5);e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),this);}
    if(mask()==2&&e.distanceToSqr(t)<9)e.addEffect(new MobEffectInstance(MobEffects.POISON,60,0),this);
-   if(mask()==3&&e.position().subtract(position()).normalize().dot(getLookAngle())>.8&&e.hurt(damageSources().indirectMagic(this,this),6))e.addEffect(new MobEffectInstance(MobEffects.WITHER,40,0),this);
+   if(mask()==3&&e.position().subtract(position()).normalize().dot(getLookAngle())>.8&&e.hurt(damageSources().indirectMagic(this,this),7.8F))e.addEffect(new MobEffectInstance(MobEffects.WITHER,40,0),this);
   }
   s.sendParticles(mask()==2?net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR:net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,t.getX(),t.getY()+1,t.getZ(),12,1,.4,1,.01);
  }
@@ -117,5 +117,5 @@ public final class PostenMob extends PathfinderMob {
   if(journal.claimRewards(arena,getUUID())){var player=s.getServer().getPlayerList().getPlayer(pin.recipient());if(player!=null)BossRewardInbox.reconcile(player);}discard();
  }
  @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);t.putBoolean("PostenManual",manual);if(arena!=null)t.putUUID("PostenArena",arena);if(body!=null)t.putUUID("PostenBody",body);if(home!=null)t.putLong("PostenHome",home.asLong());if(lastPlayer!=null)t.putUUID("PostenWinner",lastPlayer);t.putInt("PostenClone",clone);t.putInt("PostenMask",mask());t.putInt("PostenEnding",ending);}
- @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);manual=t.getBoolean("PostenManual");modeChecked=false;arena=t.hasUUID("PostenArena")?t.getUUID("PostenArena"):null;body=t.hasUUID("PostenBody")?t.getUUID("PostenBody"):null;home=t.contains("PostenHome")?BlockPos.of(t.getLong("PostenHome")):null;lastPlayer=t.hasUUID("PostenWinner")?t.getUUID("PostenWinner"):null;clone=t.contains("PostenClone")?Math.clamp(t.getInt("PostenClone"),-1,3):-1;getAttribute(Attributes.MAX_HEALTH).setBaseValue(clone>=0?PostenEncounters.COPY_HEALTH:PostenEncounters.MAX_HEALTH);entityData.set(MASK,Math.clamp(t.getInt("PostenMask"),0,3));entityData.set(STAGE,controller()?0:1);ending=Math.clamp(t.getInt("PostenEnding"),0,80);registered=false;}
+ @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);manual=t.getBoolean("PostenManual");modeChecked=false;arena=t.hasUUID("PostenArena")?t.getUUID("PostenArena"):null;body=t.hasUUID("PostenBody")?t.getUUID("PostenBody"):null;home=t.contains("PostenHome")?BlockPos.of(t.getLong("PostenHome")):null;lastPlayer=t.hasUUID("PostenWinner")?t.getUUID("PostenWinner"):null;clone=t.contains("PostenClone")?Math.clamp(t.getInt("PostenClone"),-1,3):-1;getAttribute(Attributes.MAX_HEALTH).setBaseValue(clone>=0?PostenEncounters.COPY_HEALTH:PostenEncounters.MAX_HEALTH);entityData.set(MASK,Math.clamp(t.getInt("PostenMask"),0,3));entityData.set(STAGE,controller()?0:1);ending=Math.clamp(t.getInt("PostenEnding"),0,80);registered=false;}
 }
