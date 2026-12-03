@@ -18,7 +18,7 @@ import org.slavicmyths.registry.ModEntities;
 
 /** Persistent encounter membership and health; runtime viewers and attacker history are not saved. */
 public final class HyenaPacks extends SavedData {
-    public static final int SIZE=11, LEADER_HP=400, GUARD_HP=150, RETINUE_HP=29;
+    public static final int SIZE=11, LEADER_HP=468, GUARD_HP=150, RETINUE_HP=29;
     static int hp(int slot){return slot==0?LEADER_HP:slot<=2?GUARD_HP:RETINUE_HP;}
     private static final int ALL=(1<<SIZE)-1;
     private final Map<UUID,Pack> packs=new HashMap<>();
@@ -47,7 +47,7 @@ public final class HyenaPacks extends SavedData {
                 for(int i=0;i<SIZE;i++){
                     if(!row.hasUUID("Id"+i)){valid=false;break;}
                     p.ids[i]=row.getUUID("Id"+i);
-                    p.hp[i]=(p.dead&(1<<i))!=0?0:Math.max(0,Math.min(hp(i),row.getFloat("Hp"+i)));
+                    p.hp[i]=(p.dead&(1<<i))!=0?0:Math.max(0,Math.min(hp(i),row.getFloat("Hp"+i)*(i==0&&!row.getBoolean("AuditHealth")?468F/400F:1F)));
                 }
                 if(valid)data.packs.put(id,p);
             }catch(IllegalArgumentException ignored){}
@@ -57,7 +57,7 @@ public final class HyenaPacks extends SavedData {
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider lookup){
         CompoundTag rows=new CompoundTag();
         packs.forEach((id,p)->{
-            CompoundTag row=new CompoundTag();row.putInt("Dead",p.dead);row.putLong("RoarUntil",p.roarUntil);row.putLong("NextRoar",p.nextRoar);
+            CompoundTag row=new CompoundTag();row.putBoolean("AuditHealth",true);row.putInt("Dead",p.dead);row.putLong("RoarUntil",p.roarUntil);row.putLong("NextRoar",p.nextRoar);
             for(int i=0;i<SIZE;i++){row.putUUID("Id"+i,p.ids[i]);row.putFloat("Hp"+i,p.hp[i]);}
             rows.put(id.toString(),row);
         });
