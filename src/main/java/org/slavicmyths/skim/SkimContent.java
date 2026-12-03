@@ -25,7 +25,7 @@ public final class SkimContent {
  public static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}public static SoundEvent sound(String k){return SOUNDS.get(k).get();}public static void init(){}
  @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
  e.put(ALYOSHA.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,175).add(Attributes.ARMOR,6).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.FOLLOW_RANGE,28).add(Attributes.KNOCKBACK_RESISTANCE,.12).build());
- e.put(SKIM.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,750).add(Attributes.ARMOR,8).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,.85).build());
+ e.put(SKIM.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1100).add(Attributes.ARMOR,8).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,.85).build());
  }
  private SkimContent(){}
 }
