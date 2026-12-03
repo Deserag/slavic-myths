@@ -90,6 +90,10 @@ public final class WeaponSkillHud {
         Map.entry("tugarin_fire_ring", skillTexture("tugarin_fire_ring")),
         Map.entry("polkan_axe_command", skillTexture("polkan_axe_command")),
         Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
+        Map.entry("skarapeya_gusli_wave", skillTexture("skarapeya_gusli_wave")),
+        Map.entry("skarapeya_gusli_melody", skillTexture("skarapeya_gusli_melody")),
+        Map.entry("skarapeya_gusli_venom_zone", skillTexture("skarapeya_gusli_venom_zone")),
+        Map.entry("skarapeya_gusli_poison_mode", skillTexture("skarapeya_gusli_poison_mode")),
         Map.entry("pharaohka_trident_throw", skillTexture("pharaohka_trident_throw")),
         Map.entry("storm_anchor_cast", skillTexture("storm_anchor_cast")),
         Map.entry("storm_harpoon_throw", skillTexture("storm_harpoon_throw")),
@@ -140,10 +144,10 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("winds_crush","S+R",tag.getLong("SteppeCD_"+id.getPath()+"_"+3)-now));
             }
             case "skarapeya_gusli" -> {
-                skills.add(new Skill("wave","L",tag.getLong("SteppeCD_"+id.getPath()+"_"+0)-now));
-                skills.add(new Skill("vortex","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
-                skills.add(new Skill("winter_queen_spikes","S+L",tag.getLong("SteppeCD_"+id.getPath()+"_"+2)-now));
-                skills.add(new Skill("mode","S+R",tag.getLong("SteppeCD_"+id.getPath()+"_"+3)-now));
+                skills.add(new Skill("skarapeya_gusli_wave","L",tag.getLong("SteppeCD_"+id.getPath()+"_"+0)-now));
+                skills.add(new Skill("skarapeya_gusli_melody","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
+                skills.add(new Skill("skarapeya_gusli_venom_zone","S+L",tag.getLong("SteppeCD_"+id.getPath()+"_"+2)-now));
+                skills.add(new Skill("skarapeya_gusli_poison_mode","S+R",tag.getLong("SteppeCD_"+id.getPath()+"_"+3)-now));
             }
             case "jackal_daggers" -> {
                 skills.add(new Skill("winter_claw_dash","R",tag.getLong("SteppeCD_"+id.getPath()+"_"+1)-now));
@@ -453,6 +457,10 @@ public final class WeaponSkillHud {
             if(extra==org.slavicmyths.combat.LegendaryExtraSkills.Skill.LOMEYA&&!mc.player.getOffhandItem().isEmpty())continue;
             skills.add(new Skill(extra.icon,extra.label(),org.slavicmyths.combat.LegendaryExtraSkills.remaining(tag,extra,now)));
         }
+        // Keep all action slots in input order; passive indicators follow active abilities.
+        skills.sort(java.util.Comparator.comparingInt(skill -> switch(skill.key()) {
+            case "L" -> 0; case "R" -> 1; case "S+L" -> 2; case "S+R" -> 3; default -> 4;
+        }));
         var g=event.getGuiGraphics();
         // Keep the panel against the left edge, above the hotbar/offhand even on narrow GUI sizes.
         int x=6,y=g.guiHeight()-44;

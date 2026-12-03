@@ -90,6 +90,7 @@ public final class SteppeWeaponSkills {
   if(a==Action.SHIFT_RIGHT_CLICK&&(k==Kind.SKARAPEYA_GUSLI||k==Kind.SKARAPEYA_WHIP||k==Kind.SKARAPEYA_NEEDLE)){SteppeWeapons.poison(s,venom+1);p.displayClientMessage(Component.literal(poisonName(venom+1)),true);commit(p,s,k,a,8,0);return;}
   if(k==Kind.SKARAPEYA_BLADE&&a==Action.SHIFT_RIGHT_CLICK){if(!WeaponProjectile.pairedInFlight(p).isEmpty())return;SteppeWeapons.mode(s,!SteppeWeapons.split(s));commit(p,s,k,a,10,0);return;}
   if(k==Kind.SKARAPEYA_NEEDLE&&a==Action.RIGHT_CLICK){
+   if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
    if(!p.hasInfiniteMaterials()&&s.getMaxDamage()-s.getDamageValue()<2)return;
    wave(p,12,16,venom,false,false,3);
    commit(p,s,k,a,100,2);
@@ -111,6 +112,7 @@ public final class SteppeWeaponSkills {
    else if(a==Action.SHIFT_RIGHT_CLICK){if(!p.onGround())return;commit(p,s,k,a,220,2);p.setDeltaMovement(p.getDeltaMovement().add(0,.65,0));p.hurtMarked=true;schedule(p,s,14,x->{if(dash(x,t,6)){area(x,t.position(),3,180,24,-1,true);x.fallDistance=0;}});}
    else if(dash(p,t,5)){hit(p,t,k==Kind.HYENA_KNUCKLES&&t.getHealth()<t.getMaxHealth()*.5?24:18,-1,k==Kind.DIV_CLAWS,true);if(k==Kind.HYENA_KNUCKLES)bleed(p,t);commit(p,s,k,a,100,1);}return;}
   if(k==Kind.POLKAN_AXE&&a==Action.SHIFT_RIGHT_CLICK){
+   if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,60,0));
    for(var target:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(5),t->legal(p,t,true)&&p.distanceToSqr(t)<=25)){
     if(CombatTargeting.canControl(p,target)&&!CombatTargeting.controlResistant(target))
