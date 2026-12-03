@@ -22,7 +22,7 @@ public final class LeshyEntity extends LandSpiritEntity {
  private final java.util.Map<java.util.UUID,Integer> disturbances=new java.util.LinkedHashMap<>();
  public LeshyEntity(EntityType<? extends LeshyEntity> type,Level world){super(type,world);}
  public Behavior behavior(){return behavior;}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,100).add(Attributes.ARMOR,8).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,8).add(Attributes.KNOCKBACK_RESISTANCE,.25);}
+ public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,200).add(Attributes.ARMOR,8).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,8).add(Attributes.KNOCKBACK_RESISTANCE,.25);}
  @Override protected boolean meleeReady(){return false;}
  @Override protected AttackTimeline attackTimeline(){return attack;}
  @Override public boolean hurt(DamageSource source,float amount){
