@@ -82,7 +82,7 @@ public final class GluheyaBoss extends Monster {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1200)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1400)
             .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.MOVEMENT_SPEED,.28)
             .add(Attributes.ARMOR,8).add(Attributes.FOLLOW_RANGE,50)
             .add(Attributes.KNOCKBACK_RESISTANCE,.50);
@@ -391,7 +391,7 @@ public final class GluheyaBoss extends Monster {
         tag.putInt("GluheyaHuntCooldown",huntCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
-        super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&balanceHp.getBaseValue()==1600D){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(1200);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
+        super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&(balanceHp.getBaseValue()==1600D||balanceHp.getBaseValue()==1200D)){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(1400);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
         boolean second=tag.getBoolean("GluheyaSecond");
         entityData.set(SECOND,second);
         var armor=getAttribute(Attributes.ARMOR);
