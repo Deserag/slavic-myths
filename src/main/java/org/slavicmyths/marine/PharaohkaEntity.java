@@ -169,7 +169,7 @@ public final class PharaohkaEntity extends Monster {
             if (target!=null) followTarget(target);
             --strikeTicks;
             if (strikeTicks==3 && target!=null && hasLineOfSight(target)
-                    && inMeleeRange(target,leader()?1.45:0.8))
+                    && inMeleeRange(target,leader()?1.75:0.95))
                 doHurtTarget(target);
             if (strikeTicks==0) animate(IDLE);
             return;
@@ -206,17 +206,17 @@ public final class PharaohkaEntity extends Monster {
         followTarget(target);
         double distance=distanceToSqr(target);
         // Direct combat always takes priority over summons and area control.
-        if (meleeCooldown==0 && inMeleeRange(target,leader()?1.45:0.8)
+        if (meleeCooldown==0 && inMeleeRange(target,leader()?1.75:0.95)
                 && hasLineOfSight(target)) {
             animate(STRIKE);
-            meleeCooldown=leader()?18:22;
+            meleeCooldown=leader()?12:18;
             strikeTicks=10;
             return;
         }
         if (leader() && shieldCooldown==0 && inMeleeRange(target,1.7)
                 && hasLineOfSight(target)) {
             shieldTicks=12;
-            shieldCooldown=80+random.nextInt(30);
+            shieldCooldown=50+random.nextInt(15);
             animate(BASH);
             playSound(SoundEvents.SHIELD_BLOCK,.85F,.65F);
             return;
@@ -232,7 +232,7 @@ public final class PharaohkaEntity extends Monster {
         }
         if (leader() && currentCooldown==0 && distance<144) {
             currentTicks=20;
-            currentCooldown=125;
+            currentCooldown=85;
             animate(CURRENT);
             playSound(SoundEvents.CONDUIT_ATTACK_TARGET,1.1F,.75F);
         } else if ((action()==SUMMON || action()==BLOCK || action()==CURRENT)
@@ -257,7 +257,7 @@ public final class PharaohkaEntity extends Monster {
         getLookControl().setLookAt(target,35,35);
         boolean underwaterTarget=isTargetInWater(target);
         if (underwaterTarget && (tickCount%8==0 || getNavigation().isDone())) {
-            getNavigation().moveTo(target,leader()?1.4:1.2);
+            getNavigation().moveTo(target,leader()?1.65:1.3);
         } else if (!underwaterTarget && !getNavigation().isDone()) {
             // Follow from water at the shoreline, not onto the dry dock.
             getNavigation().stop();
@@ -266,15 +266,15 @@ public final class PharaohkaEntity extends Monster {
             ? Mth.clamp(target.getY()+target.getBbHeight()*.45,getY()-1.7,getY()+1.7)
             : Mth.clamp(target.getY()-1.0,getY()-1.2,getY()+1.15);
         getMoveControl().setWantedPosition(target.getX(),targetY,target.getZ(),
-            leader()?1.4:1.2);
+            leader()?1.65:1.3);
         // Water pathfinding alone can stall at the surface or next to a dock.
         // Apply bounded, collision-aware steering when there is a visible route.
         if (isInWater() && hasLineOfSight(target) && !inMeleeRange(target,0.55)) {
             Vec3 toward=new Vec3(target.getX()-getX(),targetY-getY(),target.getZ()-getZ());
             if (toward.lengthSqr()>.04) {
                 Vec3 velocity=getDeltaMovement().scale(.78)
-                    .add(toward.normalize().scale(leader()?.07:.055));
-                double max=leader()?.35:.28;
+                    .add(toward.normalize().scale(leader()?.095:.065));
+                double max=leader()?.44:.32;
                 if (velocity.lengthSqr()>max*max) velocity=velocity.normalize().scale(max);
                 BlockPos next=BlockPos.containing(getX()+velocity.x*2.0,
                     getY()+velocity.y*2.0,getZ()+velocity.z*2.0);
@@ -295,7 +295,7 @@ public final class PharaohkaEntity extends Monster {
     private void beginDash(LivingEntity target) {
         // A visible windup (7 ticks) precedes the fast swimming charge.
         dashTicks=24;
-        dashCooldown=65+random.nextInt(20);
+        dashCooldown=42+random.nextInt(12);
         dashHit=false;
         animate(DASH);
         playSound(SoundEvents.TRIDENT_RIPTIDE_1.value(),1.0F,.85F);
@@ -331,7 +331,7 @@ public final class PharaohkaEntity extends Monster {
         if (!(level() instanceof ServerLevel world)) return;
         List<PharaohkaEntity> allies=world.getEntitiesOfClass(PharaohkaEntity.class,
             getBoundingBox().inflate(36), entity->!entity.leader() && getUUID().equals(entity.summoner) && entity.isAlive());
-        summonCooldown=195+random.nextInt(45);
+        summonCooldown=150+random.nextInt(30);
         if (allies.size()>=4) return;
         animate(SUMMON);
         playSound(SoundEvents.CONDUIT_ACTIVATE,.95F,.8F);
