@@ -7287,5 +7287,8 @@
   "subtitles.slavicmyths.maslenitsa_ash_cage": "Ash cage",
   "subtitles.slavicmyths.maslenitsa_echo_storm": "Echo storm",
   "armor.slavicmyths.rogue_helmet": "Bow and crossbow damage +15%.",
-  "armor.slavicmyths.rogue.active": "Hunt from Shadows!"
+  "armor.slavicmyths.rogue.active": "Hunt from Shadows!",
+  "entity.slavicmyths.kalin_archer": "Dark Archer",
+  "entity.slavicmyths.kalin_spearman": "Dark Spearman",
+  "entity.slavicmyths.kalin_shield_bearer": "Dark Shieldbearer"
 }
