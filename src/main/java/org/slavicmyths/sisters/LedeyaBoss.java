@@ -200,7 +200,7 @@ public final class LedeyaBoss extends Monster {
         } else if (isAlive() && onGround() && canShoot(target)) {
             if (attack == Attack.SHOT && tick == 16) fireAt(target, false);
             if (attack == Attack.RAPID && tick >= 10 && tick <= 34 && (tick - 10) % 6 == 0
-                && distanceToSqr(target) >= 8 * 8 && distanceToSqr(target) <= 18 * 18) {
+                && distanceToSqr(target) >= 6 * 6 && distanceToSqr(target) <= 20 * 20) {
                 fireAt(target, true);
             }
         }
@@ -219,7 +219,7 @@ public final class LedeyaBoss extends Monster {
         clearSignals();
         entityData.set(ATTACK_STARTED, -1);
         rainCenter = null;
-        cooldown = 32;
+        cooldown = 24;
     }
 
     @Override protected SoundEvent getHurtSound(DamageSource damage) { return SoundEvents.GLASS_HIT; }
@@ -244,12 +244,12 @@ public final class LedeyaBoss extends Monster {
             if (attackTicks(0) >= 0) {
                 getNavigation().stop();
             } else if (canShoot(target)) {
-                getNavigation().stop();
+                if(distanceToSqr(target)<49&&cooldown>0){Vec3 away=position().subtract(target.position()).multiply(1,0,1).normalize();if(away.lengthSqr()>.01){Vec3 step=position().add(away.scale(4));if(level().hasChunkAt(BlockPos.containing(step))&&level().noCollision(LedeyaBoss.this,getBoundingBox().move(step.subtract(position()))))getNavigation().moveTo(step.x,step.y,step.z,1.3);else getNavigation().stop();}}else getNavigation().stop();
                 if (cooldown == 0 && onGround()) {
                     Attack next = Attack.SHOT;
                     double rangeSq = distanceToSqr(target);
                     Vec3 floor = target.position().add(0, .15, 0);
-                    if (++turns % 4 == 0 && rangeSq >= 8 * 8 && rangeSq <= 18 * 18) next = Attack.RAPID;
+                    if (++turns % 4 == 0 && rangeSq >= 6 * 6 && rangeSq <= 20 * 20) next = Attack.RAPID;
                     if (turns % 4 == 2 && rangeSq >= 6 * 6 && clearColumn(floor, floor.add(0, 8, 0))) {
                         next = Attack.RAIN;
                         rainCenter = floor;
