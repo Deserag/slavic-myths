@@ -94,7 +94,7 @@ public final class IslandsMob extends PathfinderMob {
  private void begin(Action a){if(boss()){
    String cue=a==Action.PHASE?"phase":a==Action.WAKE||a==Action.WARN?"wake":a==Action.IDLE?null:a.name().toLowerCase(java.util.Locale.ROOT)+"_charge";
    if(cue!=null)playSound(IslandsSounds.get(cue),.65F,a==Action.PHASE?.8F:1F);
-  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();origin=position();castReach=getTarget()==null?18:Math.clamp(distanceTo(getTarget()),18,48);forward=getTarget()==null?getLookAngle().multiply(1,0,1).normalize():getTarget().position().subtract(origin).multiply(1,0,1).normalize();navigation.stop();}
+  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();origin=position();castReach=getTarget()==null?18:Math.clamp(distanceTo(getTarget()),18,128);forward=getTarget()==null?getLookAngle().multiply(1,0,1).normalize():getTarget().position().subtract(origin).multiply(1,0,1).normalize();navigation.stop();}
  @Override public void tick(){
   // Run before super.tick(): no goal, cast, phase, encounter registration or death loot in Peaceful.
   if(!level().isClientSide&&peacefulBoss()){discard();return;}
@@ -109,7 +109,7 @@ public final class IslandsMob extends PathfinderMob {
    if(!second()&&getHealth()<=getMaxHealth()*.5F&&isAlive()){entityData.set(SECOND,true);begin(Action.PHASE);}
   }
   if(anger>0)anger--;
-  if(boss()&&anger>0&&getTarget()!=null&&getTarget().isAlive()&&canAttack(getTarget())&&distanceToSqr(getTarget())<=48*48&&loadedSight(getTarget()))anger=Math.max(anger,100);
+  if(boss()&&anger>0&&getTarget()!=null&&getTarget().isAlive()&&canAttack(getTarget())&&distanceToSqr(getTarget())<=128*128&&loadedSight(getTarget()))anger=Math.max(anger,100);
   if(anger==0){setTarget(null);provoker=null;participants.clear();}
   if(getTarget()==null&&anger>0&&provoker!=null&&level() instanceof ServerLevel s&&s.getEntity(provoker) instanceof LivingEntity a&&a.isAlive()&&distanceToSqr(a)<=(boss()?128*128:32*32)&&canAttack(a))setTarget(a);
   var target=getTarget();
@@ -130,7 +130,7 @@ public final class IslandsMob extends PathfinderMob {
   if(boss()&&distanceToSqr(target)>32*32)navigation.stop();
   if(cooldown>0||!loadedSight(target))return;
   double distance=distanceTo(target);
-  if(boss()&&distance<=48)begin(MagmaCombat.choose(sequence++,second(),distance));
+  if(boss()&&distance<=128)begin(MagmaCombat.choose(sequence++,second(),distance));
   else if(!boss()&&distance<=getBbWidth()+target.getBbWidth()+1)begin(Action.CLAWS);
  }
  @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return boss()?IslandsSounds.get("idle"):null;}
