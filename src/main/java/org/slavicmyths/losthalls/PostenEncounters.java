@@ -20,10 +20,10 @@ import net.minecraft.world.level.saveddata.SavedData;
 /** Server-thread encounter accounting. Entity spawning, attacks and item delivery
  * are separate consumers; this journal never loads a chunk or ticks a world. */
 public final class PostenEncounters extends SavedData {
-    public static final int VERSION = 2;
-    public static final float MAX_HEALTH = 1600;
-    public static final float SPLIT_HEALTH = 640;
-    public static final float COPY_HEALTH = 160;
+    public static final int VERSION = 3;
+    public static final float MAX_HEALTH = 1800;
+    public static final float SPLIT_HEALTH = 720;
+    public static final float COPY_HEALTH = 180;
 
     public enum Phase { BODY, COPIES, DEFEATED }
     public enum Mask { SORROW, ANGER, DECAY, SILENCE }
@@ -201,10 +201,10 @@ public final class PostenEncounters extends SavedData {
         try {
             require(root.contains("Version", Tag.TAG_INT));
             int version = root.getInt("Version");
-            require(version == 1 || version == VERSION);
-            float savedMax = version == 1 ? 650F : MAX_HEALTH;
-            float savedSplit = version == 1 ? 260F : SPLIT_HEALTH;
-            float savedCopy = version == 1 ? 65F : COPY_HEALTH;
+            require(version == 1 || version == 2 || version == VERSION);
+            float savedMax = version == 1 ? 650F : version == 2 ? 1600F : MAX_HEALTH;
+            float savedSplit = version == 1 ? 260F : version == 2 ? 640F : SPLIT_HEALTH;
+            float savedCopy = version == 1 ? 65F : version == 2 ? 160F : COPY_HEALTH;
             require(root.contains("Encounters", Tag.TAG_LIST));
             ListTag list = root.getList("Encounters", Tag.TAG_COMPOUND);
             require(list.size() == ((ListTag) root.get("Encounters")).size());
@@ -241,7 +241,7 @@ public final class PostenEncounters extends SavedData {
                     require(e.bodyHealth == savedSplit);
                     require(e.phase == Phase.DEFEATED ? e.health() == 0 : e.health() > 0 && !e.rewardsClaimed);
                 }
-                if (version == 1) {
+                if (version < VERSION) {
                     e.bodyHealth = e.bodyHealth * MAX_HEALTH / savedMax;
                     for (int i = 0; i < e.copyHealth.length; i++) {
                         e.copyHealth[i] = e.copyHealth[i] * COPY_HEALTH / savedCopy;
@@ -249,7 +249,7 @@ public final class PostenEncounters extends SavedData {
                 }
                 data.encounters.put(e.arena, e);
             }
-            if (version == 1) data.setDirty();
+            if (version < VERSION) data.setDirty();
         } catch (IllegalArgumentException | ClassCastException invalid) {
             data.encounters.clear();
             data.entityIds.clear();
