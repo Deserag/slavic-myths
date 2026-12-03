@@ -126,7 +126,7 @@ public final class KupalaBoss extends Monster {
   long now=w.getGameTime();
   if(current==null||now-lastTargetCheck>=Math.max(20,50-form()*10)){current=select(current);setTarget(current);lastTargetCheck=now;}
   entityData.set(ACTIVE,current!=null);
-  if(current==null){if(position().distanceToSqr(anchor)>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
+  if(current==null){if(skill()!=Skill.NONE)clear();if(position().distanceToSqr(anchor)>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
   if(cooldown>0)cooldown--;
   boolean air=airTarget(current.getY()-getY(),current.isFallFlying()||current.getAbilities().flying);
   getLookControl().setLookAt(current,45F,45F);
@@ -197,5 +197,5 @@ public final class KupalaBoss extends Monster {
   }
  }
  @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("KupalaPhase",form());if(anchor!=null){tag.putDouble("KupalaAnchorX",anchor.x);tag.putDouble("KupalaAnchorY",anchor.y);tag.putDouble("KupalaAnchorZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(PHASE,Math.clamp(tag.getInt("KupalaPhase"),1,3));if(tag.contains("KupalaAnchorX"))anchor=new Vec3(tag.getDouble("KupalaAnchorX"),tag.getDouble("KupalaAnchorY"),tag.getDouble("KupalaAnchorZ"));clear();}
+ @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(PHASE,Math.max(KupalaRules.phase(getHealth()),Math.clamp(tag.getInt("KupalaPhase"),1,3)));if(tag.contains("KupalaAnchorX"))anchor=new Vec3(tag.getDouble("KupalaAnchorX"),tag.getDouble("KupalaAnchorY"),tag.getDouble("KupalaAnchorZ"));clear();}
 }
