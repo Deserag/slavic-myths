@@ -3,9 +3,9 @@ package org.slavicmyths.burningislands;
 /** Shared authoritative timeline and geometry. No world access; renderer uses the same frames. */
 public final class MagmaCombat {
  public enum Action {
-  IDLE(0,0,0), WARN(20,30,0), WAKE(35,45,0), CLAWS(23,40,14),
-  FRACTURE(27,45,18), PULL(27,52,0), HANDS(25,46,16),
-  ERUPTION(31,67,18), RING(37,68,20), PHASE(55,70,0);
+  IDLE(0,0,0), WARN(20,30,0), WAKE(35,45,0), CLAWS(23,40,17.5F),
+  FRACTURE(27,45,22.5F), PULL(27,52,0), HANDS(25,46,20),
+  ERUPTION(31,67,22.5F), RING(37,68,25), PHASE(55,70,0);
   public final int release,duration; public final float damage;
   Action(int release,int duration,float damage){this.release=release;this.duration=duration;this.damage=damage;}
   public boolean heavy(){return this==FRACTURE||this==ERUPTION||this==RING;}
