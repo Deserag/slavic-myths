@@ -101,16 +101,21 @@ public final class LegendaryExtraSkillGameTests {
         t.assertTrue(PathData.data(p).getLong(Skill.SHADOW_VEIL.key())==t.getLevel().getGameTime()+280,"Shadow cooldown failed");
         t.assertTrue(PathData.data(p).getLong(Skill.OSTROGA_SWEEP.key())==0,"Other weapon cooldown changed");
         p.removeAllEffects();
-        var bow=stack(Skill.INFERNAL_QUICK);p.setItemInHand(InteractionHand.MAIN_HAND,bow);
-        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
-        t.assertTrue(PathData.data(p).getLong(Skill.INFERNAL_QUICK.key())==0,"Ammo-less bow triggered quick-shot cooldown");
-        p.getInventory().setItem(1,new ItemStack(Items.ARROW,2));
-        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
-        t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Quick shot did not consume one arrow");
-        t.assertTrue(PathData.data(p).getLong(Skill.INFERNAL_QUICK.key())==t.getLevel().getGameTime()+120,"Quick shot cooldown failed");
-        t.assertTrue(org.slavicmyths.nethersmithing.NetherSkills.ready(p,bow,"infernal_bow"),"Quick shot consumed the native charged-skill timer");
-        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
-        t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Cooldown allowed a second shot");
+        for(var skill:new Skill[]{Skill.INFERNAL_QUICK,Skill.EMPOWERED_QUICK}){
+            p.getInventory().clearContent();
+            var bow=stack(skill);p.setItemInHand(InteractionHand.MAIN_HAND,bow);
+            t.assertTrue(!LegendaryExtraSkills.supports(bow,Action.RIGHT_CLICK),"Native draw was intercepted");
+            t.assertTrue(!LegendaryExtraSkills.supports(bow,Action.SHIFT_RIGHT_CLICK),"Charged shot was intercepted");
+            LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+            t.assertTrue(PathData.data(p).getLong(skill.key())==0,"Ammo-less bow triggered quick-shot cooldown: "+skill);
+            p.getInventory().setItem(1,new ItemStack(Items.ARROW,2));
+            LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+            t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Quick shot did not consume one arrow: "+skill);
+            t.assertTrue(PathData.data(p).getLong(skill.key())==t.getLevel().getGameTime()+skill.cooldown,"Quick shot cooldown failed: "+skill);
+            t.assertTrue(org.slavicmyths.nethersmithing.NetherSkills.ready(p,bow,skill.weapon),"Quick shot consumed the native charged-skill timer: "+skill);
+            LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+            t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Cooldown allowed a second shot: "+skill);
+        }
         for(var a:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class,
             p.getBoundingBox().inflate(8),a->a.getOwner()==p))a.discard();
         p.getInventory().clearContent();p.setShiftKeyDown(false);

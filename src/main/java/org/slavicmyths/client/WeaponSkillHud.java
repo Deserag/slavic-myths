@@ -409,10 +409,14 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("shot","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"shadow_throwing_knife",false,now)));
                 skills.add(new Skill("shadow_throwing_knife_curse", "S+R",Math.max(Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_shadow_throwing_knife"))-now,org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"shadow_throwing_knife",true,now))));
             }
-            case "infernal_bow" ->
+            case "infernal_bow" -> {
+                skills.add(new Skill("native_bow_draw","R",VANILLA));
                 skills.add(new Skill("infernal_bow_flame_arrow", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_infernal_bow"))-now));
-            case "empowered_infernal_bow" ->
+            }
+            case "empowered_infernal_bow" -> {
+                skills.add(new Skill("native_bow_draw","R",VANILLA));
                 skills.add(new Skill("empowered_infernal_bow_chainfire", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_empowered_infernal_bow"))-now));
+            }
             case "storm_staff" ->
                 skills.add(new Skill("storm_staff_thunder_pulse", "R",VANILLA));
             case "veles_staff" ->
@@ -488,7 +492,7 @@ public final class WeaponSkillHud {
     }
     private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,net.minecraft.world.item.ItemStack stack,int x,int y,float shared){
         g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
-        if(PENDING_INDIVIDUAL_ART.contains(skill.icon))g.renderItem(stack,x,y);
+        if(skill.icon.equals("native_bow_draw")||PENDING_INDIVIDUAL_ART.contains(skill.icon))g.renderItem(stack,x,y);
         else icon(g,skill.icon,x,y);
         if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
         if(skill.remaining>0){

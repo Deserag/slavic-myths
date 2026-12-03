@@ -14,7 +14,7 @@ public final class NetherWeapons {
  public static class Ostroga extends SwordItem {
   public Ostroga(){super(TIER,props("navya_ostroga").attributes(org.slavicmyths.combat.MaceItem.attributes(13,1.15F)));}
   @Override public int getUseDuration(ItemStack s,LivingEntity e){return 72000;}@Override public UseAnim getUseAnimation(ItemStack s){return UseAnim.SPEAR;}
-  @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand hand){return begin(w,p,hand,"navya_ostroga",false);}
+  @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand hand){return p.isShiftKeyDown()?InteractionResultHolder.fail(p.getItemInHand(hand)):begin(w,p,hand,"navya_ostroga",false);}
   @Override public void releaseUsing(ItemStack s,Level w,LivingEntity e,int remaining){if(e instanceof ServerPlayer p)NetherSkills.release(p,s,"navya_ostroga",getUseDuration(s,e)-remaining);}
   @Override public boolean hurtEnemy(ItemStack s,LivingEntity target,LivingEntity user){if(user instanceof ServerPlayer p&&NetherSkills.legal(p,target)){long now=NetherSkills.now(p);var d=target.getPersistentData();if(d.getLong("OstrogaProc")<=now&&p.getRandom().nextFloat()<.2){d.putLong("OstrogaProc",now+80);target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,40),p);}}return super.hurtEnemy(s,target,user);}
  }
