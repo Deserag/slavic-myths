@@ -70,6 +70,8 @@ public final class NavyaPose {
                 }
             }
             case GUARDIAN -> {
+                // Finish the forward swing on the authoritative impact frame, not afterwards.
+                float contact=smooth((time-windup+7)/7F)*(1-recovery);
                 p.get("jaw").xRot=.045F+(float)Math.sin(age*.06F)*.025F+(action==Action.PHASE?.18F*prepare:0);
                 for(String n:new String[]{"twig_left","twig_right"})p.get(n).zRot+=(float)Math.sin(age*.035F+n.hashCode())*.06F;
 
@@ -78,9 +80,9 @@ public final class NavyaPose {
                     for(int i=0;i<2;i++)p.get((side==0?"leg_left":"leg_right")+i).xRot=step*(side==i?.15F:-.15F);
                     var arm=p.get(ARMS[side]);var forearm=p.get(FOREARMS[side]);
                     arm.xRot=step*(side==0?-.18F:.18F);forearm.xRot=-.08F;
-                    if(action==Action.MELEE){arm.yRot=(side==0?1:-1)*(.6F*reach-strike*.9F);arm.xRot=-.5F*reach;body.yRot=-.2F*reach+strike*.3F;}
+                    if(action==Action.MELEE){arm.yRot=(side==0?1:-1)*(.6F*reach-contact*.9F);arm.xRot=-.5F*reach+contact*.35F;body.yRot=-.2F*reach+contact*.3F;}
                     if(action==Action.ROOTS || action==Action.SUMMON){arm.xRot=-1.1F*reach+strike*.6F;forearm.xRot=-.25F*reach;}
-                    if(action==Action.THROW){arm.xRot=-1.15F*reach;arm.zRot=(side==0?-.18F:.18F)*reach;forearm.xRot=-.4F*reach;}
+                    if(action==Action.THROW){arm.xRot=-1.15F*reach+contact*.85F;arm.zRot=(side==0?-.18F:.18F)*reach;forearm.xRot=-.4F*reach+contact*.3F;}
                     if(action==Action.PHASE){arm.zRot=(side==0?-.22F:.22F)*prepare;body.xRot=-.08F*(float)Math.sin(prepare*Math.PI);}
                 }
                 var trunk=p.get("held_trunk");trunk.visible=action==Action.THROW && time<windup;
