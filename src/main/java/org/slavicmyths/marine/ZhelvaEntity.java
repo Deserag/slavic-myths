@@ -406,7 +406,7 @@ public final class ZhelvaEntity extends Monster {
             execute(state, actionTicks());
             if (--remainingAction <= 0) {
                 begin(IDLE, 0, null);
-                recovery = phase == 3 ? 15 : phase == 2 ? 23 : 33;
+                recovery = phase == 3 ? 10 : phase == 2 ? 15 : 21;
             }
             return;
         }
@@ -468,7 +468,7 @@ public final class ZhelvaEntity extends Monster {
             }
         }
         if (horizontal > 5 * 5 && heightDifference <= 6 && horizontal < 34 * 34)
-            swimToward(target.position(), phase == 3 ? .20 : .16);
+            swimToward(target.position(), phase == 3 ? .25 : .20);
         else setDeltaMovement(getDeltaMovement().scale(.80));
         if (state != SWIM) begin(SWIM, 0, null);
     }
@@ -491,7 +491,7 @@ public final class ZhelvaEntity extends Monster {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        recovery = Mth.clamp(tag.getInt("Recovery"), 0, 180);
+        recovery = Mth.clamp(tag.getInt("Recovery"), 0, 21);
         selection = Math.max(0, tag.getInt("AttackSelection"));
         if (tag.contains("HomeX"))
             home = new Vec3(tag.getDouble("HomeX"), tag.getDouble("HomeY"), tag.getDouble("HomeZ"));
