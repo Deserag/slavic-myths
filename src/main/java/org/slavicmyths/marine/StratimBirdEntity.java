@@ -274,16 +274,16 @@ public final class StratimBirdEntity extends Monster {
         if(phaseTicks>0){tickAction(target);return;}
         if(target!=null){
             double dist=distanceToSqr(target);
-            fly(target.position().add(0,dist>256?11:4,0),dist>300?.65:.42);
+            fly(target.position().add(0,dist>256?11:2.5,0),dist>300?.65:.42);
             if(dist<18*18 && stormCd==0){
-                stormCd=600;begin(STORM,82);return;
+                stormCd=420;begin(STORM,82);return;
             }
-            if(dist<15*15 && gustCd==0){gustCd=240;begin(GUST,32);return;}
+            if(dist<15*15 && gustCd==0){gustCd=160;begin(GUST,32);return;}
             if(dist>9*9 && dist<27*27 && diveCd==0){
-                diveCd=300;begin(DIVE,39);return;
+                diveCd=210;begin(DIVE,39);return;
             }
-            if(dist<6*6 && talonsCd==0){talonsCd=140;begin(TALONS,25);return;}
-            if(dist<5*5 && beakCd==0){beakCd=50;begin(BEAK,20);return;}
+            if(dist<6*6 && talonsCd==0){talonsCd=90;begin(TALONS,25);return;}
+            if(dist<5*5 && beakCd==0){beakCd=30;begin(BEAK,20);return;}
             if(action()!=CHASE)begin(CHASE,0);
         }else{
             if(++patrolTicks%180==0 || action()!=PATROL){
