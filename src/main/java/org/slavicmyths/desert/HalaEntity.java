@@ -41,7 +41,7 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
  private boolean landed;
  private static final class Shot {Vec3 pos,velocity;final double radius;final float damage;final int heat;int life;Shot(Vec3 p,Vec3 v,double r,float d,int h,int l){pos=p;velocity=v;radius=r;damage=d;heat=h;life=l;}}
  public HalaEntity(EntityType<? extends HalaEntity> type,Level world){super(type,world);xpReward=180;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.ARMOR,16).add(Attributes.ARMOR_TOUGHNESS,5).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.23);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,5).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.23);}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);}
  public int action(){return entityData.get(ACTION);}
@@ -164,17 +164,17 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
   if(a==FLASH&&t<release&&t%4==0)ring(w,position(),12);
   if(reached(release)){playSound(HalaSounds.get(switch(a){case BEAM->"beam";case VOLLEY->"volley";case ORB->"orb";case PILLARS->"pillars";case FLASH->"flash";case DIVE->"dive";case CLAW->"claw";default->"ultimate";}),1.7F,1);
    switch(a){
-    case ORB->launch(w,staff(),lockedPoint.add(0,1,0),.32,6,22,34,100);
+    case ORB->launch(w,staff(),lockedPoint.add(0,1,0),.32,6,17,26,100);
     case PILLARS->{for(Vec3 p:marks())pillar(w,p);}
     case CLAW->{updateParts();for(Part p:parts)if(GEO.groups[p.index].equals("arm_L"))for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(.6),this::hostile))if(hasLineOfSight(e)&&waveHits.add(e.getUUID())&&e.hurt(damageSources().mobAttack(this),16))SolarBurnEffect.apply(e,10);}
     case DIVE->{if(onGround()){flightStart=t;Vec3 d=lockedPoint.subtract(position()).multiply(1,0,1);Vec3 dir=d.lengthSqr()<.01?forward():d.normalize();setDeltaMovement(dir.scale(Math.min(.65,d.length()/18)).add(0,.78,0));hasImpulse=true;}else{landed=true;land(w);}}
-    case ULTIMATE->{Vec3 p=ultimateOrigin(w);launch(w,p,lockedPoint,.55,8,32,42,60);}
+    case ULTIMATE->{Vec3 p=ultimateOrigin(w);launch(w,p,lockedPoint,.55,8,24,32,60);}
     default->{}
    }
   }
   if(a==BEAM&&t>=release&&t<=release+45&&t%10==release%10){Vec3 p=staff();ray(w,p,p.add(lockedDirection.scale(40)),true);}
-  if(a==VOLLEY)for(int i=0;i<5;i++){int when=release+i*5;if(reached(when)){Vec3 p=staff(),side=new Vec3(-lockedDirection.z,0,lockedDirection.x).normalize();Vec3 dir=lockedDirection.add(side.scale((i-2)*.075)).normalize();launch(w,p,p.add(dir.scale(32)),.7,2.1,12,12,55);}}
-  if(a==FLASH&&t>=release&&t<=release+22){double radius=Math.min(12,(t-release+1)*.6);ring(w,position(),radius);area(w,position(),radius,16,24,1.4,true);}
+  if(a==VOLLEY)for(int i=0;i<5;i++){int when=release+i*5;if(reached(when)){Vec3 p=staff(),side=new Vec3(-lockedDirection.z,0,lockedDirection.x).normalize();Vec3 dir=lockedDirection.add(side.scale((i-2)*.075)).normalize();launch(w,p,p.add(dir.scale(32)),.7,2.1,9,10,55);}}
+  if(a==FLASH&&t>=release&&t<=release+22){double radius=Math.min(12,(t-release+1)*.6);ring(w,position(),radius);area(w,position(),radius,12,18,1.4,true);}
   if(a==DIVE&&flightStart>=0&&!landed&&t>flightStart+3){
    if(onGround()||t>flightStart+35){landed=true;land(w);}
    else{Vec3 d=lockedPoint.subtract(position()).multiply(1,0,1);Vec3 v=getDeltaMovement();double speed=horizontalCollision?0:Math.min(.65,d.length());setDeltaMovement(d.normalize().scale(speed).add(0,v.y,0));}
@@ -187,7 +187,7 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
  private void ray(ServerLevel w,Vec3 a,Vec3 b,boolean hit){
   var block=w.clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 end=block.getType()==HitResult.Type.MISS?b:block.getLocation();Vec3 delta=end.subtract(a);int steps=Math.max(1,(int)(delta.length()*(hit?2:1)));
   for(int i=0;i<=steps;i++){Vec3 p=a.add(delta.scale((double)i/steps));w.sendParticles(hit?ParticleTypes.FLAME:ParticleTypes.END_ROD,p.x,p.y,p.z,hit?2:1,hit?.10:0,hit?.10:0,hit?.10:0,0);}
-  if(hit)for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(a,end).inflate(.7),this::hostile)){AABB box=e.getBoundingBox().inflate(.45);if(box.contains(a)||box.clip(a,end).isPresent())solar(e,10,14);}
+  if(hit)for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(a,end).inflate(.7),this::hostile)){AABB box=e.getBoundingBox().inflate(.45);if(box.contains(a)||box.clip(a,end).isPresent())solar(e,7,10);}
  }
  private void launch(ServerLevel w,Vec3 start,Vec3 point,double speed,double radius,float damage,int heat,int life){
   Vec3 d=point.subtract(start);if(d.lengthSqr()<.001)d=forward();if(shots.size()>=16)shots.removeFirst();shots.add(new Shot(start,d.normalize().scale(speed),radius,damage,heat,life));
@@ -215,11 +215,11 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
   if(hit.getType()!=HitResult.Type.MISS)top=hit.getLocation();
   for(double y=ground.y;y<=top.y;y+=.5)w.sendParticles(ParticleTypes.END_ROD,p.x,y,p.z,4,.55,.2,.55,.01);
   for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(ground,top).inflate(3,.1,3),this::hostile)){
-   Vec3 c=e.getBoundingBox().getCenter();if(c.y>=ground.y-.5&&c.y<=top.y&&c.subtract(p).horizontalDistanceSqr()<=9&&visible(w,new Vec3(p.x,c.y,p.z),c))solar(e,18,22);
+   Vec3 c=e.getBoundingBox().getCenter();if(c.y>=ground.y-.5&&c.y<=top.y&&c.subtract(p).horizontalDistanceSqr()<=9&&visible(w,new Vec3(p.x,c.y,p.z),c))solar(e,14,16);
   }
  }
  private void land(ServerLevel w){
-  ring(w,position(),5);area(w,position(),5,24,32,1.4,false);
+  ring(w,position(),5);area(w,position(),5,18,24,1.4,false);
   if(patches.size()>=3)patches.removeFirst();patches.add(new HeatPatch(position(),w.getGameTime()+100));
  }
  private void updatePatches(ServerLevel w){
@@ -238,10 +238,10 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
   Set<UUID> near=new HashSet<>();for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(AURA_RADIUS),this::hostile)){
    if(distanceToSqr(e)>AURA_RADIUS*AURA_RADIUS||!hasLineOfSight(e))continue;UUID id=e.getUUID();near.add(id);int t=exposure.compute(id,(key,old)->old==null?0:Math.min(1000000,old+5));
    if(t>=100&&t%20==0)w.sendParticles(ParticleTypes.FLAME,e.getX(),e.getY()+1,e.getZ(),5,.25,.35,.25,.01);
-   if(HalaRules.auraPulse(t))solar(e,2+battlePhase(),6+battlePhase()*2);
+   if(HalaRules.auraPulse(t))solar(e,1+battlePhase(),4+battlePhase());
   }exposure.keySet().retainAll(near);
  }
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shots.clear();exposure.clear();patches.clear();}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("HalaCooldowns",cd);n.putInt("HalaSequence",sequence);if(home!=null){n.putDouble("HalaHomeX",home.x);n.putDouble("HalaHomeY",home.y);n.putDouble("HalaHomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);int[] old=n.getIntArray("HalaCooldowns");for(int i=0;i<Math.min(old.length,cd.length);i++)cd[i]=Math.max(0,old[i]);sequence=n.getInt("HalaSequence");if(n.contains("HalaHomeX"))home=new Vec3(n.getDouble("HalaHomeX"),n.getDouble("HalaHomeY"),n.getDouble("HalaHomeZ"));action(IDLE);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==16D)armor.setBaseValue(14D);int[] old=n.getIntArray("HalaCooldowns");for(int i=0;i<Math.min(old.length,cd.length);i++)cd[i]=Math.max(0,old[i]);sequence=n.getInt("HalaSequence");if(n.contains("HalaHomeX"))home=new Vec3(n.getDouble("HalaHomeX"),n.getDouble("HalaHomeY"),n.getDouble("HalaHomeZ"));action(IDLE);}
 }
