@@ -169,8 +169,8 @@ public final class GluheyaBoss extends Monster {
         if(projected<0||projected>reach||delta.subtract(forward.scale(projected)).length()>width)return;
         if(damage(p,amount)){
             if(strong){
-                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,200,0));
-                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,200,0));
+                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));
+                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,120,0));
                 debuff(p,100,false);
             }else nausea(p);
         }
@@ -205,7 +205,7 @@ public final class GluheyaBoss extends Monster {
             world.sendParticles(ParticleTypes.SONIC_BOOM,center.x,center.y+1.5,center.z,1,0,0,0,0);
             for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(3,3,3))){
                 if(!valid(p)||p.position().distanceToSqr(center)>9)continue;
-                if(damage(p,9)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}
+                if(damage(p,6)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}
             }
         }
     }
@@ -273,8 +273,8 @@ public final class GluheyaBoss extends Monster {
         switch(act){
             case FAST_WAVE->{if(f==17)wave(world,p,8,1.8,25,false);}
             case LONG_BELL->{if(f==1)playSound(SoundEvents.BELL_BLOCK,1.4F,.55F);
-                if(f==40)wave(world,p,20,2.1,28,true);}
-            case SILENCE_RING->{if(f==24)ring(world,position(),10,14);}
+                if(f==40)wave(world,p,14,2.1,28,true);}
+            case SILENCE_RING->{if(f==24)ring(world,position(),10,10);}
             case SILENCE_FIELD->{if(f==24){fieldCenter=position();fieldTicks=240;summonedField=true;}}
             case BELL_STORM->{storm(world,f);if(f==1){setInvisible(true);}if(f==210)setInvisible(false);}
             case SHIFT->{if(f==1){entityData.set(SECOND,true);var a=getAttribute(Attributes.ARMOR);
@@ -282,13 +282,13 @@ public final class GluheyaBoss extends Monster {
                 if(speed!=null)speed.setBaseValue(.37);}
                 if(f==30)playSound(SoundEvents.WITHER_SPAWN,1.4F,1.2F);}
             case COMBO->{if(f==16||f==26||f==38){
-                if(p!=null&&distanceToSqr(p)<16&&hasLineOfSight(p)&&damage(p,f==38?9:5))comboHits++;
+                if(p!=null&&distanceToSqr(p)<16&&hasLineOfSight(p)&&damage(p,f==38?7:4))comboHits++;
                 if(f==38&&comboHits==3&&p!=null){p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));
                     p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,120,0));}
             }}
             case DAGGER_THROW->{if(f==16||f==25)launchBlade(world,p);}
             case BACKSTAB->{if(f==16)teleportNear(world,p,true);
-                if(f==31&&p!=null&&distanceToSqr(p)<21&&hasLineOfSight(p))damage(p,14);}
+                if(f==31&&p!=null&&distanceToSqr(p)<21&&hasLineOfSight(p))damage(p,10);}
             case HUNT->{if(f>=20&&(f-20)%30==0&&f<=200&&p!=null){
                     launchBlade(world,p);entityData.set(ORBIT,Math.max(0,7-(f-20)/30-1));}}
             case PULL->{if(f==22&&pulledPlayer!=null){
@@ -301,7 +301,7 @@ public final class GluheyaBoss extends Monster {
                 if(f==36&&pulledPlayer!=null){
                     var victim=world.getEntity(pulledPlayer);
                     if(victim instanceof LivingEntity v&&valid(v)&&distanceToSqr(v)<36){
-                        damage(v,32);
+                        damage(v,18);
                         lodged.remove(v.getUUID());
                         world.sendParticles(ParticleTypes.SONIC_BOOM,v.getX(),v.getY()+1,v.getZ(),1,0,0,0,0);
                     }}}
