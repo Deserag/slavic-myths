@@ -3,7 +3,7 @@ package org.slavicmyths.earth;
 /** Encounter-local balance. HP are half-hearts; time is server ticks at 20 TPS.
  * Raw damage is calibrated against diamond (20 armour, 8 toughness); servants retain iron calibration. No armour bypass. */
 public final class EarthRules {
-    public static double HEALTH=800, HEIGHT=6.5, SERVANT_HEALTH=18, SPEED=.18, SERVANT_SPEED=.24;
+    public static double HEALTH=1800, HEIGHT=6.5, SERVANT_HEALTH=18, SPEED=.18, SERVANT_SPEED=.24;
     public static int WAVE=3, CAP=6, INTERVAL=800, DORMANT_AFTER=2400, PRESSURE=100;
     public static int PILLARS=5, VOLLEY_MIN=4, VOLLEY_MAX=6, SHOT_INTERVAL=8;
     public static double PHASE_II=.70, PHASE_III=.30, RUNE_HP=2, RUNE_DAMAGE=.025, RUNE_KB=.15;
