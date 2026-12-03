@@ -366,7 +366,7 @@ public final class Aspid extends Monster {
     }
     @Override public void readAdditionalSaveData(CompoundTag n){
         super.readAdditionalSaveData(n);participants.clear();for(var v:n.getList("AspidPlayers",10)){CompoundTag t=(CompoundTag)v;if(t.hasUUID("Id")&&participants.size()<MAX_PLAYERS)participants.add(t.getUUID("Id"));}
-        float hp=getHealth();getAttribute(Attributes.MAX_HEALTH).setBaseValue(maximum(participants.size()));setHealth(Math.min(hp,getMaxHealth()));
+        float hp=getHealth(),oldMax=getMaxHealth();getAttribute(Attributes.MAX_HEALTH).setBaseValue(maximum(participants.size()));setHealth(CreatureHealthBalance.proportional(hp,oldMax,getMaxHealth()));
         entityData.set(PHASE,AspidRules.phase(getHealth(),getMaxHealth(),n.getInt("AspidPhase")));
         entityData.set(HEAT,(float)AspidRules.heat(n.getFloat("AspidHeat"),0));entityData.set(COOLING,Math.clamp(n.getInt("AspidCooling"),0,OVERHEAT_TICKS));overheatPending=n.getBoolean("AspidOverheat");
         airTicks=Math.clamp(n.getInt("AspidAirTicks"),0,600);groundTicks=Math.clamp(n.getInt("AspidGroundTicks"),0,600);
