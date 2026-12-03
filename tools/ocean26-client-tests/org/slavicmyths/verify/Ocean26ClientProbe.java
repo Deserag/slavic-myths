@@ -154,7 +154,7 @@ public final class Ocean26ClientProbe {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (Boolean.getBoolean("shipyard.preview") || phase < 0) return;
+        if (Boolean.getBoolean("shipqa.visual") || Boolean.getBoolean("shipyard.preview") || !System.getProperty("shipqa.role", "").isEmpty() || phase < 0) return;
         Minecraft mc = Minecraft.getInstance();
         MinecraftServer server = mc.getSingleplayerServer();
         if (mc.player == null || mc.level == null || server == null) return;
