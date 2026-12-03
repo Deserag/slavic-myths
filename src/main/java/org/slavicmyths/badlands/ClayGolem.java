@@ -296,7 +296,7 @@ public final class ClayGolem extends Monster {
   ListTag ts=new ListTag();for(Trap t:traps){CompoundTag q=new CompoundTag();q.putIntArray("Plan",new int[]{t.plan().minX(),t.plan().maxX(),t.plan().minZ(),t.plan().maxZ(),t.plan().y()});q.putLong("Until",t.expires());q.putInt("Phase",t.phase());ts.add(q);}n.put("ClayTraps",ts);
  }
  @Override public void readAdditionalSaveData(CompoundTag n){
-  super.readAdditionalSaveData(n);armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
+  super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1500D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1800D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
   entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
   long[] cd=n.getLongArray("ClayReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));
   ListTag ds=n.getList("ClayDamage",5);for(int i=0;i<Math.min(7,ds.size());i++)partDamage[i]=((FloatTag)ds.get(i)).getAsFloat();
