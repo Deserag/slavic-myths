@@ -30,7 +30,9 @@ public final class AgneyaBoss extends Monster {
     public static final int MACE_ATTACK_TICKS = 26;
     private static final EntityDataAccessor<Integer> ATTACK_STARTED = SynchedEntityData.defineId(AgneyaBoss.class, EntityDataSerializers.INT);
     private int swingTick = -1;
-    private int cooldown;
+    private int cooldown, attackNumber;
+    private static final EntityDataAccessor<Boolean> SHIELD_STRIKE=SynchedEntityData.defineId(AgneyaBoss.class,EntityDataSerializers.BOOLEAN);
+    public boolean shieldStrike(){return entityData.get(SHIELD_STRIKE);}
     private final ServerBossEvent bossBar = new org.slavicmyths.combat.CreatureBossBar(this,Component.translatable("entity.slavicmyths.agneya"),
         org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),BossEvent.BossBarOverlay.PROGRESS);
     @Override public void startSeenByPlayer(ServerPlayer player){super.startSeenByPlayer(player);bossBar.addPlayer(player);}
@@ -52,6 +54,7 @@ public final class AgneyaBoss extends Monster {
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ATTACK_STARTED, -100000);
+        builder.define(SHIELD_STRIKE,false);
     }
 
     /** Elapsed ticks since the server started a real mace wind-up, interpolated for rendering. */
@@ -78,6 +81,7 @@ public final class AgneyaBoss extends Monster {
     private void startMaceAttack() {
         if (swingTick >= 0 || cooldown > 0 || level().isClientSide) return;
         swingTick = 0;
+        entityData.set(SHIELD_STRIKE,++attackNumber%3==0);
         playSound(SoundEvents.ARMOR_EQUIP_IRON.value(), .65F, .8F);
         entityData.set(ATTACK_STARTED, (int)level().getGameTime());
         getNavigation().stop();
@@ -91,15 +95,18 @@ public final class AgneyaBoss extends Monster {
         if (swingTick >= 0) {
             if (swingTick == 14) {
                 playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, .7F);
-                LivingEntity target = getTarget();
-                if (target != null && target.isAlive() && distanceToSqr(target) <= reachSq(target)
-                    && getSensing().hasLineOfSight(target) && doHurtTarget(target)) {
-                    playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1F, .8F);
+                if(level() instanceof net.minecraft.server.level.ServerLevel world){
+                    var front=net.minecraft.world.phys.Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
+                    for(var target:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(3,1.5,3),p->org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.AREA))){
+                        var delta=target.position().subtract(position()).multiply(1,0,1);if(distanceToSqr(target)>reachSq(target)||delta.lengthSqr()<.001||delta.normalize().dot(front)<(shieldStrike()?.65:.25)||!getSensing().hasLineOfSight(target))continue;
+                        if(target.hurt(damageSources().mobAttack(this),shieldStrike()?10F:(float)getAttributeValue(Attributes.ATTACK_DAMAGE))){if(shieldStrike()&&org.slavicmyths.combat.CombatTargeting.canControl(this,target))target.knockback(1.0,getX()-target.getX(),getZ()-target.getZ());playSound(shieldStrike()?SoundEvents.SHIELD_BLOCK:SoundEvents.PLAYER_ATTACK_STRONG,1F,.8F);}
+                    }
                 }
             }
             if (++swingTick >= MACE_ATTACK_TICKS) {
                 swingTick = -1;
                 cooldown = 15;
+                entityData.set(SHIELD_STRIKE,false);
             }
         }
     }
@@ -121,11 +128,11 @@ public final class AgneyaBoss extends Monster {
         @Override public void stop() { getNavigation().stop(); }
         @Override public void tick() {
             LivingEntity target = getTarget();
-            if (target == null || !target.isAlive()) return;
+            if (target == null || !target.isAlive() || !org.slavicmyths.combat.CombatTargeting.canAttack(AgneyaBoss.this,target,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE)) return;
             getLookControl().setLookAt(target, 30F, 30F);
             if (swingTick >= 0) {
                 getNavigation().stop();
-            } else if (distanceToSqr(target) > reachSq(target)) {
+            } else if (distanceToSqr(target) > reachSq(target)||!getSensing().hasLineOfSight(target)) {
                 getNavigation().moveTo(target, 1.05D);
             } else {
                 getNavigation().stop();
