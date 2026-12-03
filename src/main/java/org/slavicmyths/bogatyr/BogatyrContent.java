@@ -23,7 +23,7 @@ public final class BogatyrContent {
     public static void init(){}
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
         e.put(ILYA.get(),net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH,280).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.FOLLOW_RANGE,48).add(Attributes.KNOCKBACK_RESISTANCE,.5).build());
-        e.put(IDOL.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,900).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
+        e.put(IDOL.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,BogatyrRules.BOSS_HP).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
     }
     private BogatyrContent(){}
 }
