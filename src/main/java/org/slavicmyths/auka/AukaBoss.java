@@ -205,14 +205,14 @@ public final class AukaBoss extends Monster {
         }
         if(!hitDone) switch(action) {
             case STAFF -> {if(tick>=14){strike(form()==Form.HUT_SPIRIT?10:12,3.4,.2,.35);hitDone=true;}}
-            case SWEEP -> {if(tick>=20){strike(14,4.4,-.3,.7);hitDone=true;}}
-            case CHARGE -> {if(tick>=12&&tick<=25&&strike(16,2.7,-1,1)){hitDone=true;}}
+            case SWEEP -> {if(tick>=20){strike(12,4.4,-.3,.7);hitDone=true;}}
+            case CHARGE -> {if(tick>=12&&tick<=25&&strike(14,2.7,-1,1)){hitDone=true;}}
             case STOMP -> {if(tick>=18){strike(10,4.0,-1,.65);hitDone=true;}}
             case FROST_BREATH -> {if(tick>=21){if(strike(2,5.8,.3,0))applyCold(false);hitDone=true;}}
-            case SIDE_LUNGE -> {if(tick>=16){strike(14,3.8,.1,.4);hitDone=true;}}
+            case SIDE_LUNGE -> {if(tick>=16){strike(12,3.8,.1,.4);hitDone=true;}}
             case CLAW -> {if(tick>=15){strike(12,3.3,.1,.5);hitDone=true;}}
             case WOLF_BITE -> {if(tick>=13){if(strike(10,3.1,.15,.25))applyCold(true);hitDone=true;}}
-            case WOLF_LEAP -> {if(tick>=24){if(strike(14,3.3,-1,.65))applyCold(true);hitDone=true;}}
+            case WOLF_LEAP -> {if(tick>=24){if(strike(12,3.3,-1,.65))applyCold(true);hitDone=true;}}
             case WOLF_RAM -> {if(tick>=15&&tick<=27&&strike(12,3.0,-1,.8)){hitDone=true;}}
             case BEAR_CALL -> {if(tick>=25){summon(AukaMinion.Kind.BEAR);bearWaves++;nextBears=level().getGameTime()+380;hitDone=true;}}
             case PACK_CALL -> {if(tick>=27){summon(AukaMinion.Kind.WOLF);hitDone=true;}}
