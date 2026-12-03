@@ -11,6 +11,6 @@ All original melee, draw/release, throw and charged abilities are preserved. Six
 - `empowered_infernal_bow` / `SHIFT_LEFT_CLICK`: Ash shot: quick shot without drawing, 12 base damage and the upgraded bow's Slowness; standard arrow consumption; 6 seconds cooldown.
 
 Both bow quick shots use the native ammo/draw/shoot pipeline and do not consume the existing charged skill timer. No new terrain editing is introduced.
-The six new ability art files are **pending**: generated sheets returned unrelated status posters, not usable standalone sprites. The HUD uses the real held item's icon as an explicit temporary preview for those six slots. Do not mark visual acceptance complete until each gets a unique transparent 32×32 generated PNG and the pending entry is removed. Existing individual icons are still strictly verified.
+All six additional skills now have distinct generated pixel-art sprites, cropped from the generated sheet into transparent 32×32 PNGs. They are mapped in the HUD; the temporary item-preview exceptions have been removed from the asset checks. Native bow draw continues to use the held item preview. Client-side visual acceptance still requires in-game inspection.
 
 Automated tests: see GitHub Actions for the exact commit. No client-side gameplay or visual acceptance is claimed here.

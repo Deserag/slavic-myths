@@ -35,17 +35,9 @@ icon_names = {i for _,_,i,_,_,_ in skills} | {"kalin_summoned_blades", "kalin_th
     "pharaohka_trident_throw", "storm_anchor_cast", "storm_harpoon_throw",
     "polkan_axe_command", "skarapeya_needle_venom_thread",
     "skarapeya_gusli_wave", "skarapeya_gusli_melody", "skarapeya_gusli_venom_zone", "skarapeya_gusli_poison_mode"}
-# These are explicitly tracked temporary item previews, not completed individual icons.
-# Never weaken the existing PNG checks for any previously integrated art.
-allowed_pending = {"navya_ostroga_spectral_sweep", "navya_ostroga_grave_seal", "shadow_knife_veil", "volcanic_heart_lash", "infernal_bow_ember_shot", "empowered_infernal_bow_ash_shot"}
-match = re.search(r'PENDING_INDIVIDUAL_ART\s*=\s*Set\.of\((.*?)\);', hud, re.S)
-pending = set(re.findall(r'"([^"]+)"', match.group(1))) if match else set()
-assert pending <= allowed_pending and pending <= icon_names, "Unexpected pending artwork"
-for icon in pending:
-    assert not (assets / "textures/gui/weapon_skills" / (icon + ".png")).exists(), f"Remove pending flag for {icon}"
-assert "PENDING_INDIVIDUAL_ART.contains(skill.icon)" in hud, "Missing item-preview fallback"
+assert "PENDING_INDIVIDUAL_ART" not in hud, "Temporary HUD item previews must not replace individual skill artwork"
 hashes = set()
-for icon in sorted(icon_names - pending):
+for icon in sorted(icon_names):
     assert f'Map.entry("{icon}", skillTexture("{icon}"))' in hud, f"No HUD texture mapping: {icon}"
     p = assets / "textures/gui/weapon_skills" / (icon + ".png")
     with Image.open(p) as im:
@@ -62,6 +54,4 @@ for lang in ("ru_ru", "en_us"):
         assert data["tooltip.slavicmyths.legendary." + icon], f"Missing {lang} {icon}"
 for p in ("client/WeaponInputRouter.java", "combat/WeaponInputNetwork.java", "combat/WeaponVanillaActionGuards.java"):
     assert "LegendaryExtraSkills.supports(" in (java / p).read_text(encoding="utf-8"), f"Missing routing: {p}"
-print(f"Verified {len(skills)} new action slots, {len(icon_names - pending)} unique transparent PNGs and RU/EN localization")
-if pending:
-    print("VISUAL ACCEPTANCE INCOMPLETE: individual textures still pending: " + ", ".join(sorted(pending)))
+print(f"Verified {len(skills)} new action slots, {len(icon_names)} unique transparent PNGs and RU/EN localization")

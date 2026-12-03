@@ -16,9 +16,6 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
 public final class WeaponSkillHud {
     private static final long VANILLA=Long.MIN_VALUE;
-    // Explicit temporary item previews: not individual finished skill textures.
-    // Remove an entry when its approved PNG and normal texture mapping are added.
-    private static final Set<String> PENDING_INDIVIDUAL_ART = Set.of("navya_ostroga_spectral_sweep", "navya_ostroga_grave_seal", "shadow_knife_veil", "volcanic_heart_lash", "infernal_bow_ember_shot", "empowered_infernal_bow_ash_shot");
     private record Skill(String icon, String key, long remaining) {}
     // Approved 2026-11-23 marine-skill art; transparent 32px PNGs rendered at 16 GUI pixels.
     private static final Map<String, ResourceLocation> MARINE_ICONS = Map.of(
@@ -113,7 +110,13 @@ public final class WeaponSkillHud {
         Map.entry("thunder_axe_passive_lightning", skillTexture("thunder_axe_passive_lightning")),
         Map.entry("thunder_spear_passive_discharge", skillTexture("thunder_spear_passive_discharge")),
         Map.entry("zhelva_shield_perfect_guard", skillTexture("zhelva_shield_perfect_guard")),
-        Map.entry("serpent_crossbow_serpent_bolt", skillTexture("serpent_crossbow_serpent_bolt"))
+        Map.entry("serpent_crossbow_serpent_bolt", skillTexture("serpent_crossbow_serpent_bolt")),
+        Map.entry("empowered_infernal_bow_ash_shot", skillTexture("empowered_infernal_bow_ash_shot")),
+        Map.entry("infernal_bow_ember_shot", skillTexture("infernal_bow_ember_shot")),
+        Map.entry("navya_ostroga_grave_seal", skillTexture("navya_ostroga_grave_seal")),
+        Map.entry("navya_ostroga_spectral_sweep", skillTexture("navya_ostroga_spectral_sweep")),
+        Map.entry("shadow_knife_veil", skillTexture("shadow_knife_veil")),
+        Map.entry("volcanic_heart_lash", skillTexture("volcanic_heart_lash"))
     );
     private static ResourceLocation skillTexture(String name) {
         return ResourceLocation.fromNamespaceAndPath("slavicmyths", "textures/gui/weapon_skills/" + name + ".png");
@@ -492,7 +495,7 @@ public final class WeaponSkillHud {
     }
     private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,net.minecraft.world.item.ItemStack stack,int x,int y,float shared){
         g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
-        if(skill.icon.equals("native_bow_draw")||PENDING_INDIVIDUAL_ART.contains(skill.icon))g.renderItem(stack,x,y);
+        if(skill.icon.equals("native_bow_draw"))g.renderItem(stack,x,y);
         else icon(g,skill.icon,x,y);
         if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
         if(skill.remaining>0){

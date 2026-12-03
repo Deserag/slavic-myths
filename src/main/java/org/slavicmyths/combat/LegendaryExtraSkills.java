@@ -171,7 +171,7 @@ public final class LegendaryExtraSkills {
             case NEVEYA,KARACHUN -> SoundEvents.WITHER_SHOOT;
             case PHARAOHKA,HARPOON -> SoundEvents.TRIDENT_THROW.value();
             case ANCHOR,POLOZ,VOLCANIC_LASH -> SoundEvents.CHAIN_HIT;
-            case OSTROGA_SWEEP,OSTROGA_SEAL -> SoundEvents.SOUL_ESCAPE;
+            case OSTROGA_SWEEP,OSTROGA_SEAL -> SoundEvents.SOUL_ESCAPE.value();
             case SHADOW_VEIL -> SoundEvents.ENDERMAN_TELEPORT;
             case INFERNAL_QUICK,EMPOWERED_QUICK -> SoundEvents.ARROW_SHOOT;
             default -> SoundEvents.PLAYER_ATTACK_SWEEP;
