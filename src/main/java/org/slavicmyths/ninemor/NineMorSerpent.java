@@ -34,11 +34,11 @@ import org.slavicmyths.gorynych.GorynychContent;
 /**
  * Summoned nine-headed plague serpent.
  * Raw damage is scaled against vanilla's 1024 max-health attribute ceiling:
- * the effective unarmored boss health is 3000, shown by the boss bar.
+ * the effective unarmored boss health is 3500, shown by the boss bar.
  * Independently scheduled heads never exceed three simultaneous attacks.
  */
 public final class NineMorSerpent extends Monster {
-    public static final float EFFECTIVE_MAX_HEALTH = 3000F;
+    public static final float EFFECTIVE_MAX_HEALTH = 3500F;
     private static final float INTERNAL_MAX_HEALTH = 1024F;
     public static final int GRAB = 1, PROJECTILE = 2, BEAM = 3, AREA = 4;
     public static final int[] COLORS = {
@@ -409,7 +409,7 @@ public final class NineMorSerpent extends Monster {
         for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, area,
                 candidate -> validVictim(candidate))) {
             if (e.distanceToSqr(center) <= radius * radius
-                    && e.hurt(damageSources().mobAttack(this), damage)) applyElement(e, head);
+                    && hasLineOfSight(e) && e.hurt(damageSources().mobAttack(this), damage)) applyElement(e, head);
         }
     }
 
