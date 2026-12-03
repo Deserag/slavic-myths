@@ -96,18 +96,18 @@ public final class Div extends PathfinderMob {
         getLookControl().setLookAt(t,30,30);if(tickCount%8==0)getNavigation().moveTo(t,1.35);
     }
     private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){int a=action(),n=actionAge()+1;entityData.set(AGE,n);if(t==null){finish();return;}if(n<=8&&a!=TAIL&&a!=FATE){aim=t.position();face(aim);}switch(a){
-        case CLAW->{if(n==13)area(xs,7,.2,1,32,false,.8);}
-        case DOUBLE->{if(n==13||n==26)area(xs,7,.1,1,22,false,.4);}
+        case CLAW->{if(n==13)area(xs,7,.2,1,24,false,.8);}
+        case DOUBLE->{if(n==13||n==26)area(xs,7,.1,1,16,false,.4);}
         case WING->{if(n==18)area(xs,10,-.3,1,28,false,2);}
         case TAIL->{if(n==15)area(xs,9,-1,-.15,30,false,1.5);}
-        case CURSED_CLAW->{if(n==15)area(xs,7,.1,1,36,true,1);}
+        case CURSED_CLAW->{if(n==15)area(xs,7,.1,1,26,true,1);}
         case FEATHER->{if(n==15&&hasLineOfSight(t))shoot(t,1,20,true);}
         case FAN->{if(n==19&&hasLineOfSight(t))shoot(t,7,14,false);}
-        case SCREAM->{if(n>=18&&n<=32&&n%4==2)ring(w,position().add(0,2,0),(n-14)*1.25);if(n==24)area(xs,24,.25,1,34,true,1);}
-        case GAZE->{if(n>=12&&n<28&&n%4==0)particleLine(w,mouth(),aim.add(0,1,0));if(n==28){Vec3 origin=mouth(),end=aim.add(0,1,0);HitResult block=w.clip(new ClipContext(origin,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 limit=block.getType()==HitResult.Type.MISS?end:block.getLocation();particleLine(w,origin,limit);for(LivingEntity x:xs)if(inRange(x,42)&&x.getBoundingBox().inflate(.6).clip(origin,limit).isPresent())hit(x,40,false,0);}}
+        case SCREAM->{if(n>=18&&n<=32&&n%4==2)ring(w,position().add(0,2,0),(n-14)*1.25);if(n==24)area(xs,24,.25,1,24,true,1);}
+        case GAZE->{if(n>=12&&n<28&&n%4==0)particleLine(w,mouth(),aim.add(0,1,0));if(n==28){Vec3 origin=mouth(),end=aim.add(0,1,0);HitResult block=w.clip(new ClipContext(origin,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 limit=block.getType()==HitResult.Type.MISS?end:block.getLocation();particleLine(w,origin,limit);for(LivingEntity x:xs)if(inRange(x,42)&&x.getBoundingBox().inflate(.6).clip(origin,limit).isPresent())hit(x,28,false,0);}}
         case GROUND->{if(n==18){zones.add(new Zone(aim,w.getGameTime()+20,w.getGameTime()+180));ring(w,aim,4);}}
-        case GRAB->{if(n==20&&inRange(t,6)&&hasLineOfSight(t))grabbed=t.getUUID();if(grabbed!=null&&n>=20&&n<48){fly(flightOrigin.add(0,3,0),.35);Vec3 p=position().add(front().scale(2.4)).add(0,3.8,0);if(w.noCollision(t,t.getBoundingBox().move(p.subtract(t.position())))){t.teleportTo(p.x,p.y,p.z);t.setDeltaMovement(Vec3.ZERO);t.fallDistance=0;}else grabbed=null;}if(n==48&&grabbed!=null){hit(t,48,false,0);t.setDeltaMovement(front().scale(1.15).add(0,.35,0));t.hurtMarked=true;grabbed=null;}if(n>=48)fly(flightOrigin,.45);}
-        case DIVE->{if(n<=28)fly(flightOrigin.add(0,7,0),.55);if(n==28){aim=t.position();face(aim);}if(n>=29&&n<=55){fly(aim,.95);if(n==55||position().distanceToSqr(aim)<2.25){area(xs,8,-1,1,50,false,1.5);ring(w,position(),5);entityData.set(AGE,56);}}if(n>=56){BlockPos p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition());fly(Vec3.atBottomCenterOf(p),.5);}}
+        case GRAB->{if(n==20&&inRange(t,6)&&hasLineOfSight(t))grabbed=t.getUUID();if(grabbed!=null&&n>=20&&n<48){fly(flightOrigin.add(0,3,0),.35);Vec3 p=position().add(front().scale(2.4)).add(0,3.8,0);if(w.noCollision(t,t.getBoundingBox().move(p.subtract(t.position())))){t.teleportTo(p.x,p.y,p.z);t.setDeltaMovement(Vec3.ZERO);t.fallDistance=0;}else grabbed=null;}if(n==48&&grabbed!=null){hit(t,28,false,0);t.setDeltaMovement(front().scale(1.15).add(0,.35,0));t.hurtMarked=true;grabbed=null;}if(n>=48)fly(flightOrigin,.45);}
+        case DIVE->{if(n<=28)fly(flightOrigin.add(0,7,0),.55);if(n==28){aim=t.position();face(aim);}if(n>=29&&n<=55){fly(aim,.95);if(n==55||position().distanceToSqr(aim)<2.25){area(xs,8,-1,1,32,false,1.5);ring(w,position(),5);entityData.set(AGE,56);}}if(n>=56){BlockPos p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition());fly(Vec3.atBottomCenterOf(p),.5);}}
         default->{}
     }if(n>=duration(a))finish();}
     @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shots.clear();zones.clear();doomed.clear();grabbed=null;}
