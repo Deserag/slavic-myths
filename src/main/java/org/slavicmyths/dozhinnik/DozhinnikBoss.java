@@ -144,7 +144,7 @@ public final class DozhinnikBoss extends Monster {
   for(Player p:players()){
    Vec3 v=flat(p.position().subtract(position()));double dy=p.getBoundingBox().getCenter().y-getY();
    if(dy<-.8||dy>(form()==1?(low?1.8:3.1):(low?3:7.8))||!arc(v.length(),v.normalize().dot(aim),reach,angle))continue;
-   if(hit(p,damage,true)){Vec3 n=v.normalize();p.push(n.x*.25,.14,n.z*.25);p.hurtMarked=true;}
+   if(hit(p,damage,true)&&CombatTargeting.canControl(this,p)){Vec3 n=v.normalize();p.push(n.x*.25,.14,n.z*.25);p.hurtMarked=true;}
   }playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.5F,form()==1?1.1F:.58F);
  }
  private BlockPos ground(ServerLevel w,Vec3 v){return DozhinnikTerrain.ground(w,v.x,v.z,Math.min(v.y+2,arenaCenter().y+8),18);}
@@ -165,7 +165,7 @@ public final class DozhinnikBoss extends Monster {
   // Existing vines are handled by the terrain contact tick. A failed placement cannot
   // produce an invisible root attack, even if the global lease budget is exhausted.
   for(Player p:players())if(created.stream().anyMatch(a->a.intersects(p.getBoundingBox()))&&getSensing().hasLineOfSight(p)){
-   if(damage>0)hit(p,damage,false);DozhinnikRoot.apply(this,p,duration);
+   if(damage<=0||hit(p,damage,false))DozhinnikRoot.apply(this,p,duration);
   }
  }
  private void spike(ServerLevel w,Vec3 at,int h,float damage){
@@ -197,7 +197,7 @@ public final class DozhinnikBoss extends Monster {
   Player p=resolve(locked);if(t<a.first)warning(w,a,t);if(a!=Skill.WOOD_AMBUSH||t<20||t>=36)getNavigation().stop();
   if(a==Skill.LEAP&&p!=null&&t>=9&&t<24&&getSensing().hasLineOfSight(p)){Vec3 v=flat(p.position().subtract(position())).normalize();if(t==9)setDeltaMovement(v.x*.75,.52,v.z*.75);else if(distanceTo(p)>2.1)setDeltaMovement(v.x*.73,getDeltaMovement().y,v.z*.73);}
   if(a==Skill.WOOD_AMBUSH&&p!=null&&t>=20&&t<36){if(t%5==0){Vec3 side=new Vec3(-aim.z,0,aim.x);Vec3 dest=p.position().add(side.scale(2));getNavigation().moveTo(dest.x,dest.y,dest.z,1.25);}if(t==31)face(p.position().subtract(position()));}
-  if(a==Skill.EARTH_CONSUME&&t>=22&&t<44&&t%4==0)for(Player q:players())if(flat(q.position().subtract(origin)).length()<=18&&getSensing().hasLineOfSight(q)){Vec3 v=flat(position().subtract(q.position())).normalize();q.push(v.x*.23,.02,v.z*.23);q.hurtMarked=true;}
+  if(a==Skill.EARTH_CONSUME&&t>=22&&t<44&&t%4==0)for(Player q:players())if(flat(q.position().subtract(origin)).length()<=18&&Math.abs(q.getY()-origin.y)<=7&&getSensing().hasLineOfSight(q)&&CombatTargeting.canControl(this,q)){Vec3 v=flat(position().subtract(q.position())).normalize();q.push(v.x*.23,.02,v.z*.23);q.hurtMarked=true;}
   if(!a.impacts.contains(t))return;int i=a.impacts.indexOf(t);
   switch(a){
    case DOUBLE_REAP -> slash(14,3,120,false);
@@ -206,14 +206,14 @@ public final class DozhinnikBoss extends Monster {
    case STRAW_SPIN -> slash(10,3.6,360,false);
    case ROOT_TRAP -> {if(marks.getFirst().y-arenaCenter().y>3.5)sky(w,marks.getFirst(),40,8);else roots(w,marks.getFirst(),1,40,8);}
    case WOOD_AMBUSH -> {if(i==0){wall(w,origin.add(aim.scale(3)),1,2,true);}else slash(24,3.4,110,false);}
-   case GREAT_REAP -> slash(40,9,150,false);
+   case GREAT_REAP -> slash(Skill.GREAT_REAP.damage,9,150,false);
    case EARTH_RIFT -> rift(w,i,32);
    case LOG_WALL -> wall(w,marks.getFirst().subtract(aim.scale(3)),3,5,true);
    case ROOT_DOMINION -> {for(Vec3 mark:marks)roots(w,mark,1,60,8);}
    case SKY_GRAB -> sky(w,marks.getFirst(),60,24);
    case QUAKE -> quake(w,i,22);
    case WOOD_MAZE -> {for(Vec3 mark:marks){wall(w,mark.add(aim.scale(3)),3,4,true);Vec3 keep=aim;aim=new Vec3(-aim.z,0,aim.x);wall(w,mark.add(keep.scale(-3)),2,3,true);aim=keep;}}
-   case EARTH_CONSUME -> {if(i==0)for(Vec3 mark:marks)roots(w,mark,1,60,0);else slash(48,9,360,false);}
+   case EARTH_CONSUME -> {if(i==0)for(Vec3 mark:marks)roots(w,mark,1,60,0);else slash(Skill.EARTH_CONSUME.damage,9,360,false);}
    case RISE -> {for(Vec3 mark:marks){BlockPos g=ground(w,mark);if(g==null)continue;for(Player q:players())if(flat(q.position().subtract(Vec3.atBottomCenterOf(g))).length()<3.2&&Math.abs(q.getY()-g.getY())<3&&waveHits.add(q.getUUID())&&hit(q,30,false)){q.push(0,.65,0);q.hurtMarked=true;}for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)column(w,Vec3.atBottomCenterOf(g).add(x,0,z),Material.EARTH,1+(2-Math.max(Math.abs(x),Math.abs(z))));}}
    case SKY_HARVEST -> {for(Vec3 mark:marks)sky(w,mark,60,34);}
    case FINAL_REAP -> {if(i==0){rift(w,1,28);for(Vec3 mark:marks)roots(w,mark,1,60,0);}else slash(28,9,220,false);}
