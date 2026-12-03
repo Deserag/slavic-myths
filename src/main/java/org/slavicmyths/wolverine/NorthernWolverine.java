@@ -48,7 +48,7 @@ public final class NorthernWolverine extends Monster {
         xpReward=100;
     }
     public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,900)
             .add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,10).add(Attributes.ARMOR_TOUGHNESS,4)
             .add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.FOLLOW_RANGE,48)
             .add(Attributes.KNOCKBACK_RESISTANCE,.85).add(Attributes.STEP_HEIGHT,1.1);
@@ -109,9 +109,9 @@ public final class NorthernWolverine extends Monster {
     private void animateCombat(){
         int age=actionTicks(),a=action();
         if(a==IDLE)return;
-        if(a==CLAWS){if(age==11||age==21)strike(9,3.7,.1F,.15F);}
-        if(a==BITE&&age==16)strike(14,3.3,.65F,.7F);
-        if(a==SWEEP&&age==17)strike(10,4.2,-.3F,.9F);
+        if(a==CLAWS){if(age==11||age==21)strike(10,3.7,.1F,.15F);}
+        if(a==BITE&&age==16)strike(15,3.3,.65F,.7F);
+        if(a==SWEEP&&age==17)strike(11,4.2,-.3F,.9F);
         if(a==SPIKES&&age==22)strike(14,3.8,-.6F,.85F);
         if(a==GRIP&&age==20)strike(18,2.9,.45F,1.25F);
         if(a==ROAR&&age==30)roar();
@@ -145,7 +145,7 @@ public final class NorthernWolverine extends Monster {
         setBoundingBox(makeBoundingBox());
         if(level().isClientSide||!isAlive())return;
         bar.setProgress(getHealth()/getMaxHealth());
-        if(!phaseTwo()&&getHealth()<=400){entityData.set(PHASE_TWO,true);attackCooldown=35;playSound(SoundEvents.POLAR_BEAR_WARNING,2F,.6F);}
+        if(!phaseTwo()&&getHealth()<=getMaxHealth()*.5F){entityData.set(PHASE_TWO,true);attackCooldown=35;playSound(SoundEvents.POLAR_BEAR_WARNING,2F,.6F);}
         if(buffTicks>0)buffTicks--;
         if(roarCooldown>0)roarCooldown--;
         if(attackCooldown>0)attackCooldown--;
@@ -170,5 +170,5 @@ public final class NorthernWolverine extends Monster {
         bar.removeAllPlayers();
     }
     @Override public void addAdditionalSaveData(CompoundTag data){super.addAdditionalSaveData(data);data.putInt("WolverineRoar",roarCooldown);data.putInt("WolverineBuff",buffTicks);data.putInt("WolverineAttack",attackCooldown);data.putBoolean("WolverinePhaseTwo",phaseTwo());}
-    @Override public void readAdditionalSaveData(CompoundTag data){super.readAdditionalSaveData(data);roarCooldown=Math.max(0,data.getInt("WolverineRoar"));buffTicks=Math.max(0,data.getInt("WolverineBuff"));attackCooldown=Math.max(0,data.getInt("WolverineAttack"));entityData.set(PHASE_TWO,data.getBoolean("WolverinePhaseTwo")||getHealth()<=400);entityData.set(ACTION,IDLE);}
+    @Override public void readAdditionalSaveData(CompoundTag data){super.readAdditionalSaveData(data);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==800D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(900);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}roarCooldown=Math.max(0,data.getInt("WolverineRoar"));buffTicks=Math.max(0,data.getInt("WolverineBuff"));attackCooldown=Math.max(0,data.getInt("WolverineAttack"));entityData.set(PHASE_TWO,data.getBoolean("WolverinePhaseTwo")||getHealth()<=getMaxHealth()*.5F);entityData.set(ACTION,IDLE);}
 }
