@@ -12,7 +12,7 @@ public final class KikimoraEntity extends LandSpiritEntity {
     private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.IDLE;private boolean firstStrike,secondStrike;
     public Behavior behavior(){return behavior;}
     public KikimoraEntity(EntityType<? extends KikimoraEntity> t,Level w){super(t,w);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,36).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.ARMOR,2).add(Attributes.FOLLOW_RANGE,28);}
+    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,75).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.ARMOR,2).add(Attributes.FOLLOW_RANGE,28);}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return attack;}
     @Override protected void abilityTick(){
