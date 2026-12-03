@@ -1019,3 +1019,6 @@ if (project.hasProperty('badlandsCheck')) {
 
 // Badlands weapon resource layer; deterministic recolors and skill art.
 apply from: 'tools/badlands_assets.gradle'
+
+// Kalin boss audit: deterministic army texture variants.
+apply from: 'gradle/kalin-assets.gradle'
