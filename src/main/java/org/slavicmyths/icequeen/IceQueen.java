@@ -33,7 +33,7 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
  private Vec3 anchor; private int absent;
  private boolean inTrial;
  public IceQueen(EntityType<? extends IceQueen> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());bar.setColor(BossEvent.BossBarColor.WHITE);xpReward=0;}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,QueenRules.HP).add(Attributes.ATTACK_DAMAGE,36).add(Attributes.ARMOR,10).add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.KNOCKBACK_RESISTANCE,.8).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,64);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,QueenRules.HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,10).add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.KNOCKBACK_RESISTANCE,.8).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,64);}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ACTION,IDLE);b.define(FRAME,0);b.define(SHIELD,0);b.define(REACTIVE,0);b.define(ACTIVE,false);b.define(IMPACT_YAW,0F);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
@@ -99,7 +99,7 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
  private void updateStorm(ServerLevel w,long now){
   if(stormUntil<=now||phase()!=1||anchor==null){if(!stormViewers.isEmpty())restoreStorm(w);return;}
   if(tickCount%5!=0)return;var present=new HashSet<UUID>();
-  for(ServerPlayer v:w.getPlayers(p->p.position().distanceToSqr(anchor)<=QueenRules.ARENA_RADIUS*QueenRules.ARENA_RADIUS)){present.add(v.getUUID());v.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTimePacket(now,18000,false));if(tickCount%10==0){w.sendParticles(v,ParticleTypes.SNOWFLAKE,false,v.getX(),v.getY()+3,v.getZ(),60,7,4,7,.1);if(participant(v))FrostCold.add(v,1.5);}}
+  for(ServerPlayer v:w.getPlayers(p->p.position().distanceToSqr(anchor)<=QueenRules.ARENA_RADIUS*QueenRules.ARENA_RADIUS)){present.add(v.getUUID());v.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTimePacket(now,18000,false));if(tickCount%10==0){w.sendParticles(v,ParticleTypes.SNOWFLAKE,false,v.getX(),v.getY()+3,v.getZ(),60,7,4,7,.1);if(participant(v))FrostCold.add(v,1.0);}}
   for(UUID id:stormViewers)if(!present.contains(id)){var p=w.getServer().getPlayerList().getPlayer(id);if(p!=null)restoreTime(p);}stormViewers.clear();stormViewers.addAll(present);
   if(tickCount%80==0)QueenSounds.play(this,Cue.STORM_LOOP);
  }
@@ -108,10 +108,10 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
  private void face(Player p){getLookControl().setLookAt(p,45,45);Vec3 d=p.position().subtract(position());float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private void launch(Player p,int count){Vec3 aim=p.getEyePosition();Vec3 side=p.position().subtract(position()).multiply(1,0,1).normalize().yRot((float)Math.PI/2);
   float scale=phase()==2?1.48F:1F;Vec3 forward=p.position().subtract(position()).multiply(1,0,1).normalize();Vec3 origin=position().add(0,1.47F*scale,0).add(forward.scale(1.05F*scale)).add(side.scale(.36F*scale));
-  for(int i=0;i<count;i++)FrostShard.launchAt(this,origin,aim.add(side.scale((i-(count-1)/2F)*1.8)),count==1?(phase()==1?14:20):(phase()==1?10:14),phase()==1?8:12);
+  for(int i=0;i<count;i++)FrostShard.launchAt(this,origin,aim.add(side.scale((i-(count-1)/2F)*1.8)),count==1?(phase()==1?10:14):(phase()==1?7:9),phase()==1?6:8);
   QueenSounds.play(this,Cue.MAGIC_CAST);FrostVisuals.burst((ServerLevel)level(),getEyePosition(),12);
  }
- private void melee(ServerLevel w,float damage,double reach,double angle){boolean hit=false;for(ServerPlayer p:players(w)){if(FrostWorld.cone(this,p,reach,angle)&&p.hurt(damageSources().mobAttack(this),damage)){FrostCold.add(p,12);hit=true;}}if(hit)QueenSounds.play(this,Cue.ATTACK_HIT);else playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.0F,.85F);FrostVisuals.ring(w,position(),reach,.7,18);}
+ private void melee(ServerLevel w,float damage,double reach,double angle){boolean hit=false;for(ServerPlayer p:players(w)){if(FrostWorld.cone(this,p,reach,angle)&&p.hurt(damageSources().mobAttack(this),damage)){FrostCold.add(p,8);hit=true;}}if(hit)QueenSounds.play(this,Cue.ATTACK_HIT);else playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.0F,.85F);FrostVisuals.ring(w,position(),reach,.7,18);}
  private void summon(ServerLevel w,boolean copies){
   children.removeIf(id->!(w.getEntity(id) instanceof QueenMinion m)||!m.isAlive());
   int cap=copies?QueenRules.MAX_COPIES:QueenRules.MAX_MINIONS;
@@ -133,8 +133,8 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
   updateStorm(w,now);
   if(action()!=IDLE){
    int f=frame()+1;entityData.set(FRAME,f);int a=action();
-   if(f==12){switch(a){case SHOT->launch(p,1);case VOLLEY->launch(p,phase()==1?5:7);case SUMMON->summon(w,phase()==2);case STORM->{stormUntil=now+1000;FrostVisuals.ring(w,position(),6,.1,32);}case GUARD->{entityData.set(SHIELD,QueenRules.SHIELDS);}case THRUST->melee(w,36,5,30);case SWEEP->melee(w,30,5.5,95);case SPIN->melee(w,32,5.5,180);case COMBO->melee(w,22,5,45);}}
-   if(a==COMBO&&(f==22||f==32))melee(w,22,5,45);
+   if(f==12){switch(a){case SHOT->launch(p,1);case VOLLEY->launch(p,phase()==1?5:7);case SUMMON->summon(w,phase()==2);case STORM->{stormUntil=now+1000;FrostVisuals.ring(w,position(),6,.1,32);}case GUARD->{entityData.set(SHIELD,QueenRules.SHIELDS);}case THRUST->melee(w,24,5,30);case SWEEP->melee(w,20,5.5,95);case SPIN->melee(w,22,5.5,180);case COMBO->melee(w,12,5,45);}}
+   if(a==COMBO&&(f==22||f==32))melee(w,12,5,45);
    if(a==TRANSFORM&&f%5==0)FrostVisuals.burst(w,getEyePosition(),20);
    if(f>=(a==TRANSFORM?55:a==COMBO?40:25))begin(IDLE);
    return;
