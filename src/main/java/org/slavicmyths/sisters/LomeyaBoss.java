@@ -104,7 +104,7 @@ public final class LomeyaBoss extends Monster {
     }
     private void area(ServerLevel world,float amount,double radius) {
         for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius+3,3,radius+3),this::canHit))
-            if (p.position().multiply(1,0,1).distanceToSqr(lockedPosition.multiply(1,0,1))<=radius*radius)
+            if (Math.abs(p.getY()-lockedPosition.y)<2.5&&p.position().multiply(1,0,1).distanceToSqr(lockedPosition.multiply(1,0,1))<=radius*radius)
                 damage(p,amount,true);
     }
     private void updateMove(ServerLevel world,LivingEntity target) {
@@ -113,22 +113,22 @@ public final class LomeyaBoss extends Monster {
         if (frame%5==0 && frame<duration(action)-8) {
             world.sendParticles(ParticleTypes.CRIT,getX(),getY()+2.6,getZ(),4,.45,.25,.45,.02);
             if (action==SLAM || action==GIANT_STRIKE)
-                world.sendParticles(ParticleTypes.CLOUD,lockedPosition.x,lockedPosition.y+.15,lockedPosition.z,8,1.5,.05,1.5,.01);
+                for(int i=0;i<20;i++){double a=i*Math.PI/10,r=action==GIANT_STRIKE?5:3.5;world.sendParticles(ParticleTypes.CLOUD,lockedPosition.x+Math.cos(a)*r,lockedPosition.y+.15,lockedPosition.z+Math.sin(a)*r,1,0,.02,0,0);}
         }
         switch(action) {
             case COMBO -> {
                 // Four timed hits, but only one Fracture increase per combo.
-                if(frame==12 || frame==21 || frame==29 || frame==37) sweep(world,16.9F,3.8);
+                if(frame==12 || frame==21 || frame==29 || frame==37) sweep(world,13F,3.8);
             }
             case GRAB -> {
-                if(frame==22 && canHit(target) && forward(target,3.6)) {
+                if(frame==22 && canHit(target) && Math.abs(target.getY()-getY())<2.5 && getSensing().hasLineOfSight(target) && forward(target,3.6)) {
                     Vec3 pull=position().subtract(target.position()).multiply(1,0,1).normalize().scale(.65);
-                    target.push(pull.x,.18,pull.z);
+                    if(!target.isBlocking()&&org.slavicmyths.combat.CombatTargeting.canControl(this,target))target.push(pull.x,.18,pull.z);
                     damage(target,18.2F,true);
                 }
             }
             case SLAM -> { if(frame==27) area(world,18.2F,3.5); }
-            case GIANT_STRIKE -> { if(frame==36) { area(world,35.1F,5); world.sendParticles(ParticleTypes.POOF,lockedPosition.x,lockedPosition.y+.2,lockedPosition.z,30,2,.2,2,.15); } }
+            case GIANT_STRIKE -> { if(frame==36) { area(world,30F,5); world.sendParticles(ParticleTypes.POOF,lockedPosition.x,lockedPosition.y+.2,lockedPosition.z,30,2,.2,2,.15); } }
             default -> {}
         }
         if(frame>=duration(action)) {
@@ -154,7 +154,7 @@ public final class LomeyaBoss extends Monster {
         if(cooldown>0) {cooldown--;return;}
         if(distanceToSqr(target)>50) {getNavigation().moveTo(target,phaseTwo()?1.02:1.1);return;}
         int choice=cycle++%3;
-        begin(phaseTwo()?(choice==2?GRAB:GIANT_STRIKE):(choice==0?COMBO:choice==1?GRAB:SLAM),target);
+        double reach=distanceToSqr(target);if(Math.abs(target.getY()-getY())>3||!getSensing().hasLineOfSight(target)){getNavigation().moveTo(target,1.1);return;}if(reach>25&&!phaseTwo()){getNavigation().moveTo(target,1.1);return;}begin(phaseTwo()?(choice==2&&reach<=12.96?GRAB:GIANT_STRIKE):(choice==0&&reach<=14.44?COMBO:choice==1&&reach<=12.96?GRAB:SLAM),target);
     }
     private final class HuntGoal extends Goal {
         HuntGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
