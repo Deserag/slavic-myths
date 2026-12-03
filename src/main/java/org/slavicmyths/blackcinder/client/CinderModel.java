@@ -56,6 +56,20 @@ public final class CinderModel extends HierarchicalModel<CinderMob> {
   }
   if(kind==CinderContent.Kind.ASH_SPIRIT){nodes.get("whorl").yRot+=age*.045F;nodes.get("face").zRot=(float)Math.sin(age*.035)*.08F;}
   if(kind==CinderContent.Kind.SPARKLING){float pulse=1+(float)Math.sin(age*.19)*.08F+(float)Math.sin(age*.47)*.035F;nodes.get("gold_core").xScale=nodes.get("gold_core").yScale=nodes.get("gold_core").zScale=pulse;root.x=(float)Math.sin(age*.043)*.9F;root.z=(float)Math.sin(age*.073)*.65F;}
+  if(kind==CinderContent.Kind.ZHARENITSA&&action!=CinderMob.Action.IDLE){
+   float prep=charge*charge*(3-2*charge);float tail=Math.max(0,Math.min(1,(time-wind)/18F));float recover=1-tail*tail*(3-2*tail);float contact=Math.max(0,Math.min(1,(time-wind+6)/6F))*recover;float hold=prep*recover;
+   for(int i=0;i<2;i++){var arm=nodes.get("arm"+i);var forearm=nodes.get("forearm"+i);int side=i==0?1:-1;
+    switch(action){
+     case RING->{arm.xRot=-.8F*hold+contact*.45F;arm.zRot=side*(.35F*hold+.8F*contact);forearm.xRot=-.4F*hold;}
+     case SPIKES->{arm.xRot=-1.8F*hold+1.4F*contact;arm.zRot=side*.18F*hold;forearm.xRot=-.55F*hold+.4F*contact;}
+     case COAL->{arm.xRot=i==0?-1.5F*hold+.45F*contact:-.45F*hold;arm.zRot=side*.16F*hold;forearm.xRot=i==0?-.65F*hold+.5F*contact:-.3F*hold;}
+     case VORTEX->{float spread=prep*(1-Math.max(0,Math.min(1,(time-wind-52)/18F)));arm.zRot=side*1.15F*spread;arm.xRot=-.4F*spread;forearm.xRot=-.25F*spread;}
+     case SHIFT->{arm.xRot=-.55F*hold;arm.zRot=side*.65F*hold;forearm.xRot=-.35F*hold;}
+     case PHASE->{arm.zRot=side*.9F*hold;arm.xRot=-.5F*hold;forearm.xRot=-.35F*hold;}
+     default->{}
+    }
+   }
+  }
   if(flying)root.y=(float)Math.sin(age*.06)*(kind==CinderContent.Kind.SPARKLING?1.5F:1);
   if(action==CinderMob.Action.BITE)root.xRot=active?-.12F:charge*.12F;
   if(action==CinderMob.Action.PHASE)root.yRot=(float)Math.sin(time*.13)*.1F;
