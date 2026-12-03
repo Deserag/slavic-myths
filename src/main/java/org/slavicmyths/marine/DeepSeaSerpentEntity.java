@@ -46,8 +46,8 @@ public final class DeepSeaSerpentEntity extends Monster {
     private static final EntityDataAccessor<Float> JAW=
         SynchedEntityData.defineId(DeepSeaSerpentEntity.class,EntityDataSerializers.FLOAT);
     private static final int MAX_HOLD=80;
-    private static final int GRAB_COOLDOWN=300;
-    private static final int VORTEX_COOLDOWN=400;
+    private static final int GRAB_COOLDOWN=210;
+    private static final int VORTEX_COOLDOWN=270;
 
     private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.deep_sea_serpent","Морской змей"),
@@ -145,10 +145,12 @@ public final class DeepSeaSerpentEntity extends Monster {
         segments[MODEL_SEGMENTS+1]=new Segment(this,1.55F,.7F);
         updateSegmentPositions();
     }
-    public static AttributeSupplier.Builder attributes() {
+    @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+ @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
+ public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1000)
-            .add(Attributes.MOVEMENT_SPEED,.46)
+            .add(Attributes.MAX_HEALTH,1400)
+            .add(Attributes.MOVEMENT_SPEED,.54)
             .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE)
             .add(Attributes.ARMOR,9)
             .add(Attributes.ARMOR_TOUGHNESS,2)
@@ -293,7 +295,7 @@ public final class DeepSeaSerpentEntity extends Monster {
         Vec3 to=target.getEyePosition().subtract(center());
         double d=distanceToSqr(target);
         if(water && tickCount%10==0)getNavigation().moveTo(target,1.3);
-        if(d>12)steer(to,d>90?.26:.17);
+        if(d>12)steer(to,d>90?.34:.24);
         if(vortexCooldown==0 && d<16*16 && d>7*7 && hasLineOfSight(target)){
             vortexCooldown=VORTEX_COOLDOWN;
             vortexHit.clear();
@@ -307,7 +309,7 @@ public final class DeepSeaSerpentEntity extends Monster {
             begin(GRAB,26);getNavigation().stop();bubbles(16);return;
         }
         if(biteCooldown==0 && d<5.5*5.5 && hasLineOfSight(target)){
-            biteCooldown=50;begin(BITE,16);return;
+            biteCooldown=27;begin(BITE,16);return;
         }
         if(action()!=FAST && action()!=SWIM)begin(d>36?FAST:SWIM,0);
     }
@@ -368,7 +370,7 @@ public final class DeepSeaSerpentEntity extends Monster {
             e.hurtMarked=true;
         }
         victimId=null;holdTicks=0;
-        grabCooldown=Math.max(grabCooldown,150);
+        grabCooldown=Math.max(grabCooldown,110);
         begin(RELEASE,12);
         entityData.set(JAW,.55F);
     }
@@ -460,6 +462,7 @@ public final class DeepSeaSerpentEntity extends Monster {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
+        var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1000D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1400D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}
         biteCooldown=Math.max(0,tag.getInt("BiteCd"));
         grabCooldown=Math.max(0,tag.getInt("GrabCd"));
         vortexCooldown=Math.max(0,tag.getInt("VortexCd"));
