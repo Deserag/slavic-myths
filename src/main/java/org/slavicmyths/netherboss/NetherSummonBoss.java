@@ -57,6 +57,7 @@ public final class NetherSummonBoss extends Monster {
         this.xpReward=kind==MOROVA?200:300;setHealth(getMaxHealth());
     }
     @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+    @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
     @Override public boolean canChangeDimensions(Level from,Level to){return false;}
     @Override public boolean removeWhenFarAway(double distance){return false;}
     public void retainerDied(java.util.UUID id){combat.release(id);}
@@ -64,10 +65,10 @@ public final class NetherSummonBoss extends Monster {
     public int phase(){return entityData.get(PHASE);}
     public int action(){return entityData.get(ACTION);}
     public static AttributeSupplier.Builder attributes(boolean morova){
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH,morova?1350:1800)
+        return createMonsterAttributes().add(Attributes.MAX_HEALTH,morova?1600:2200)
             .add(Attributes.MOVEMENT_SPEED,morova?0.28:0.235)
-            .add(Attributes.ATTACK_DAMAGE,morova?6:12)
-            .add(Attributes.ARMOR,morova?8:17)
+            .add(Attributes.ATTACK_DAMAGE,morova?7:15)
+            .add(Attributes.ARMOR,morova?10:18)
             .add(Attributes.KNOCKBACK_RESISTANCE,morova?0.45:0.8)
             .add(Attributes.FOLLOW_RANGE,36);
     }
@@ -118,6 +119,7 @@ public final class NetherSummonBoss extends Monster {
             if(level() instanceof ServerLevel world)world.sendParticles(isMorova()?plagueParticle():ParticleTypes.FLAME,getX(),getY()+1,getZ(),32,.8,.7,.8,.03);
         }
         entityData.set(PHASE,next);
+        if(transitionTicks()>0&&actionTicks==0){getNavigation().stop();return;}
         if(actionTicks>0){
             getNavigation().stop();
             actionTicks--;entityData.set(FRAME,entityData.get(FRAME)+1);
@@ -127,12 +129,13 @@ public final class NetherSummonBoss extends Monster {
         }
         if(actionCooldown>0){actionCooldown--;if(getTarget()!=null&&action()==0)getNavigation().moveTo(getTarget(),1.0);return;}
         LivingEntity victim=getTarget();
-        if(victim==null||!victim.isAlive()||distanceToSqr(victim)>144){actionCooldown=25;return;}
+        if(victim==null||!victim.isAlive()||!canAttack(victim)){setTarget(null);actionCooldown=15;return;}
+        if(distanceToSqr(victim)>144||!hasLineOfSight(victim)){getNavigation().moveTo(victim,1.15);actionCooldown=10;return;}
         getNavigation().stop();
         getLookControl().setLookAt(victim,30,30);
         entityData.set(ACTION,combat.choose());entityData.set(FRAME,0);
         attackAim=victim.position().subtract(position()).multiply(1,0,1).normalize();entityData.set(AIM,(float)Math.atan2(attackAim.z,attackAim.x));
-        actionResolved=false;actionTicks=action()==NetherBossCombat.SPLIT?48:42;actionCooldown=next==3?70:next==2?100:130;
+        actionResolved=false;actionTicks=action()==NetherBossCombat.SPLIT?48:42;actionCooldown=next==3?44:next==2?60:80;
         playSound(NetherBossSounds.cue(isMorova(),"windup"),1.3F,1F);
     }
     private void resolveAction(){combat.resolve(action(),attackAim);}
@@ -154,10 +157,10 @@ public final class NetherSummonBoss extends Monster {
         tag.putDouble("AttackAimX",attackAim.x);tag.putDouble("AttackAimZ",attackAim.z);combat.save(tag);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
-        super.readAdditionalSaveData(tag);entityData.set(PHASE,Math.max(1,Math.min(3,tag.getInt("NetherBossPhase"))));
+        super.readAdditionalSaveData(tag);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==(isMorova()?1350D:1800D)){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(isMorova()?1600D:2200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var ar=getAttribute(Attributes.ARMOR);if(ar!=null&&ar.getBaseValue()==(isMorova()?8D:17D))ar.setBaseValue(isMorova()?10D:18D);var dmg=getAttribute(Attributes.ATTACK_DAMAGE);if(dmg!=null&&dmg.getBaseValue()==(isMorova()?6D:12D))dmg.setBaseValue(isMorova()?7D:15D);entityData.set(PHASE,Math.max(1,Math.min(3,tag.getInt("NetherBossPhase"))));
         entityData.set(TRANSITION,Math.clamp(tag.getInt("BossTransition"),0,40));
         actionTicks=Math.clamp(tag.getInt("NetherBossActionTicks"),0,48);
-        actionCooldown=Math.clamp(tag.getInt("NetherBossCooldown"),0,130);actionResolved=tag.getBoolean("NetherBossResolved");
+        actionCooldown=Math.clamp(tag.getInt("NetherBossCooldown"),0,80);actionResolved=tag.getBoolean("NetherBossResolved");
         entityData.set(ACTION,actionTicks>0?Math.clamp(tag.getInt("NetherBossAction"),0,12):0);
         entityData.set(COPIES,Math.clamp(tag.getInt("BossCopies"),0,120));entityData.set(FRAME,Math.clamp(tag.getInt("BossFrame"),0,48));
         attackAim=new net.minecraft.world.phys.Vec3(tag.getDouble("AttackAimX"),0,tag.getDouble("AttackAimZ")).normalize();entityData.set(AIM,(float)Math.atan2(attackAim.z,attackAim.x));combat.load(tag);
