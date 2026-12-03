@@ -69,7 +69,7 @@ public final class SteppeWeaponSkills {
   }
   var fired=weapon.copyWithCount(1);
   if(pierce>0)fired.enchant(p.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.PIERCING),pierce);
-  var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),fired);float speed=SteppeWeapons.kind(s).bow()?3.2F:2.5F;arrow.setBaseDamage(damage/speed);arrow.pickup=AbstractArrow.Pickup.DISALLOWED;
+  var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),fired);float speed=SteppeWeapons.kind(weapon).bow()?3.2F:2.5F;arrow.setBaseDamage(damage/speed);arrow.pickup=AbstractArrow.Pickup.DISALLOWED;
   arrow.getPersistentData().putBoolean("SteppeProjectile",true);arrow.getPersistentData().putInt(POISON,venom);arrow.getPersistentData().putBoolean(CURSE,mark);arrow.shootFromRotation(p,p.getXRot(),p.getYRot()+yaw,0,speed,0);
   if(!p.serverLevel().addFreshEntity(arrow))return false;if(!free&&!p.hasInfiniteMaterials())ammo.shrink(1);return true;
  }
