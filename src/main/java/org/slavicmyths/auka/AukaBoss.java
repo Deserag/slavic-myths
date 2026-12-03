@@ -60,7 +60,7 @@ public final class AukaBoss extends Monster {
     }
     public static AttributeSupplier.Builder attributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,900)
+            .add(Attributes.MAX_HEALTH,1000)
             .add(Attributes.ATTACK_DAMAGE,12)
             .add(Attributes.ARMOR,10)
             .add(Attributes.ARMOR_TOUGHNESS,4)
@@ -204,14 +204,14 @@ public final class AukaBoss extends Monster {
             setDeltaMovement(d.scale(.95).add(0,.48,0));hasImpulse=true;
         }
         if(!hitDone) switch(action) {
-            case STAFF -> {if(tick>=14){strike(form()==Form.HUT_SPIRIT?10:12,3.4,.2,.35);hitDone=true;}}
-            case SWEEP -> {if(tick>=20){strike(12,4.4,-.3,.7);hitDone=true;}}
-            case CHARGE -> {if(tick>=12&&tick<=25&&strike(14,2.7,-1,1)){hitDone=true;}}
+            case STAFF -> {if(tick>=14){strike(form()==Form.HUT_SPIRIT?11:13,3.4,.2,.35);hitDone=true;}}
+            case SWEEP -> {if(tick>=20){strike(13,4.4,-.3,.7);hitDone=true;}}
+            case CHARGE -> {if(tick>=12&&tick<=25&&strike(15,2.7,-1,1)){hitDone=true;}}
             case STOMP -> {if(tick>=18){strike(10,4.0,-1,.65);hitDone=true;}}
             case FROST_BREATH -> {if(tick>=21){if(strike(2,5.8,.3,0))applyCold(false);hitDone=true;}}
             case SIDE_LUNGE -> {if(tick>=16){strike(12,3.8,.1,.4);hitDone=true;}}
             case CLAW -> {if(tick>=15){strike(12,3.3,.1,.5);hitDone=true;}}
-            case WOLF_BITE -> {if(tick>=13){if(strike(10,3.1,.15,.25))applyCold(true);hitDone=true;}}
+            case WOLF_BITE -> {if(tick>=13){if(strike(11,3.1,.15,.25))applyCold(true);hitDone=true;}}
             case WOLF_LEAP -> {if(tick>=24){if(strike(12,3.3,-1,.65))applyCold(true);hitDone=true;}}
             case WOLF_RAM -> {if(tick>=15&&tick<=27&&strike(12,3.0,-1,.8)){hitDone=true;}}
             case BEAR_CALL -> {if(tick>=25){summon(AukaMinion.Kind.BEAR);bearWaves++;nextBears=level().getGameTime()+380;hitDone=true;}}
@@ -347,7 +347,7 @@ public final class AukaBoss extends Monster {
         tag.putInt("AukaBearReady",(int)Math.max(0,nextBears-level().getGameTime()));
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&balanceHp.getBaseValue()==1300D){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(900);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
+        super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&(balanceHp.getBaseValue()==1300D||balanceHp.getBaseValue()==900D)){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(1000);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
         battle=tag.getBoolean("AukaBattle")&&tag.hasUUID("AukaChallenger");
         challenger=battle?tag.getUUID("AukaChallenger"):null;
         invited=invitationToken=null;companions.clear();
