@@ -2,7 +2,7 @@ package org.slavicmyths.morovoy;
 
 /** Pure deterministic gate rules; safe to exercise with Java 21 without loading Minecraft. */
 public final class MorovoyZmeyRules {
- public static final float EFFECTIVE_HP=2200f;
+ public static final float EFFECTIVE_HP=2600f;
  public static final double WAKE_RADIUS=9.25; // approx seven blocks beyond the visible body
  public static boolean shouldWake(double distanceSquared){return Double.isFinite(distanceSquared)&&distanceSquared<=WAKE_RADIUS*WAKE_RADIUS;}
  public static boolean secondPhase(float health,float max){return max>0&&health>0&&health<=max*.5f;}
