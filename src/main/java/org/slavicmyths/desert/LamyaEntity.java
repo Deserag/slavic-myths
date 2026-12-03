@@ -38,7 +38,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
  private Vec3 home,aim=Vec3.ZERO;private UUID locked;private float lockedYaw;
  private int recovery,sequence,lastTick=-1,seenPhase=1;
  public LamyaEntity(EntityType<? extends LamyaEntity> type,Level w){super(type,w);xpReward=350;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.ARMOR,28).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.29);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.ARMOR,20).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.29);}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(STAGGER,0);b.define(PREVIOUS,IDLE);b.define(PREVIOUS_PROGRESS,0F);}
  public int action(){return entityData.get(ACTION);}
@@ -171,7 +171,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
     updateParts();int[] ids=a==CLAW?new int[]{2,3,7,8}:a==STING?new int[]{19}:new int[]{14,15,16,17,18,19};
     for(int id:ids)for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,parts[id].getBoundingBox().inflate(.15),this::validThreatTarget)){
      if(!clear(parts[id].getBoundingBox().getCenter(),e.getBoundingBox().getCenter())||!hits.add(e.getUUID()))continue;
-     if(e.hurt(damageSources().mobAttack(this),a==STING?38:30)&&CombatTargeting.canControl(this,e)){
+     if(e.hurt(damageSources().mobAttack(this),a==STING?28:22)&&CombatTargeting.canControl(this,e)){
       playSound(LamyaSounds.get("impact"),1.3F,.8F);
       Vec3 d=e.position().subtract(position()).normalize();e.setDeltaMovement(e.getDeltaMovement().add(d.scale(.65)).add(0,.35,0));e.hasImpulse=true;e.hurtMarked=true;
      }
@@ -180,7 +180,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
      Vec3 tip=parts[19].getBoundingBox().getCenter(),floor=ground(w,tip);
      if(tip.distanceTo(floor)<1.4){ring(w,floor,2.3,ParticleTypes.CLOUD);for(LivingEntity v:w.getEntitiesOfClass(LivingEntity.class,new AABB(floor,floor).inflate(2.3,1.4,2.3),this::validThreatTarget)){
       if(v.position().subtract(floor).horizontalDistanceSqr()>5.29||!v.onGround()||!clear(floor.add(0,.3,0),v.getBoundingBox().getCenter())||!hits.add(v.getUUID()))continue;
-      v.hurt(damageSources().mobAttack(this),20);
+      v.hurt(damageSources().mobAttack(this),15);
      }}
     }
    }else if(elapsed%8==0){
@@ -198,7 +198,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
      for(int k=0;k<14;k++){double angle=k*Math.PI/7+elapsed*.15;w.sendParticles(a==SUN_WIND?ParticleTypes.CLOUD:ParticleTypes.FLAME,center.x+r*.65*Math.cos(angle),center.y+(k%5)*.65,center.z+r*.65*Math.sin(angle),2,.1,.2,.1,.025);}
      for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(r,3,r),this::validThreatTarget)){
       if(e.position().subtract(center).horizontalDistanceSqr()>r*r||!clear(center.add(0,1,0),e.getBoundingBox().getCenter())||!hasLineOfSight(e))continue;
-      e.hurt(damageSources().mobAttack(this),(a==ULTIMATE?20:14)*(a==SUN_WIND?1:LamyaDroughtEffect.fireMultiplier(e)));if(a!=SUN_WIND)e.igniteForSeconds(3);
+      e.hurt(damageSources().mobAttack(this),(a==ULTIMATE?15:11)*(a==SUN_WIND?1:LamyaDroughtEffect.fireMultiplier(e)));if(a!=SUN_WIND)e.igniteForSeconds(3);
       if(CombatTargeting.canControl(this,e)){Vec3 d=center.subtract(e.position()).multiply(1,0,1).normalize().scale(.38);e.setDeltaMovement(e.getDeltaMovement().add(d).add(0,.14,0));e.hasImpulse=true;e.hurtMarked=true;}
      }
     }
@@ -224,12 +224,12 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
   for(Zone z:zones){Vec3 p=z.p();double r=z.kind()==DROUGHT?5:2.5;ring(w,p,r,z.kind()==DROUGHT?ParticleTypes.SMOKE:ParticleTypes.FLAME);
    for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(p,p).inflate(r,1.8,r),this::validThreatTarget)){
     if(e.position().subtract(p).horizontalDistanceSqr()>r*r||!clear(p.add(0,.5,0),e.getBoundingBox().getCenter()))continue;
-    if(z.kind()==DROUGHT){LamyaDroughtEffect.apply(e);}else{e.hurt(damageSources().mobAttack(this),6*LamyaDroughtEffect.fireMultiplier(e));e.igniteForSeconds(2);}
+    if(z.kind()==DROUGHT){LamyaDroughtEffect.apply(e);}else{e.hurt(damageSources().mobAttack(this),4*LamyaDroughtEffect.fireMultiplier(e));e.igniteForSeconds(2);}
    }
   }
  }
  private void ring(ServerLevel w,Vec3 p,double r,SimpleParticleType type){for(int i=0;i<20;i++){double a=i*Math.PI/10;w.sendParticles(type,p.x+r*Math.cos(a),p.y+.12,p.z+r*Math.sin(a),1,.02,.04,.02,0);}}
  @Override public void die(DamageSource s){zones.clear();super.die(s);bar.removeAllPlayers();}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("LamyaCooldown",cooldown);n.putIntArray("LamyaStun",stun);n.putInt("LamyaSequence",sequence);n.putInt("LamyaPhase",seenPhase);if(home!=null){n.putDouble("LamyaX",home.x);n.putDouble("LamyaY",home.y);n.putDouble("LamyaZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);int[] a=n.getIntArray("LamyaCooldown"),b=n.getIntArray("LamyaStun");for(int i=0;i<Math.min(a.length,cooldown.length);i++)cooldown[i]=Math.max(0,a[i]);for(int i=0;i<Math.min(b.length,3);i++)stun[i]=Math.clamp(b[i],0,100);sequence=Math.max(0,n.getInt("LamyaSequence"));seenPhase=Math.clamp(n.getInt("LamyaPhase"),1,3);if(n.contains("LamyaX"))home=new Vec3(n.getDouble("LamyaX"),n.getDouble("LamyaY"),n.getDouble("LamyaZ"));zones.clear();locked=null;change(IDLE);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==28D)armor.setBaseValue(20D);int[] a=n.getIntArray("LamyaCooldown"),b=n.getIntArray("LamyaStun");for(int i=0;i<Math.min(a.length,cooldown.length);i++)cooldown[i]=Math.max(0,a[i]);for(int i=0;i<Math.min(b.length,3);i++)stun[i]=Math.clamp(b[i],0,100);sequence=Math.max(0,n.getInt("LamyaSequence"));seenPhase=Math.clamp(n.getInt("LamyaPhase"),1,3);if(n.contains("LamyaX"))home=new Vec3(n.getDouble("LamyaX"),n.getDouble("LamyaY"),n.getDouble("LamyaZ"));zones.clear();locked=null;change(IDLE);}
 }
