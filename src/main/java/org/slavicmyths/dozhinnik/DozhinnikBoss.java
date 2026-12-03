@@ -93,11 +93,12 @@ public final class DozhinnikBoss extends Monster {
  }
  private Skill choose(Player p){
   boolean airborne=air(p.getY()-getY(),p.isFallFlying()||p.getAbilities().flying);
-  if(airborne&&form()>1)return form()==2?Skill.SKY_GRAB:Skill.SKY_HARVEST;
-  if(form()==1&&airborne)return Skill.ROOT_TRAP;
+  if(airborne&&form()>1){Skill sky=form()==2?Skill.SKY_GRAB:Skill.SKY_HARVEST;return distanceTo(p)<=sky.reach?sky:Skill.NONE;}
+  if(form()==1&&airborne)return distanceTo(p)<=Skill.ROOT_TRAP.reach?Skill.ROOT_TRAP:Skill.NONE;
   double d=flat(p.position().subtract(position())).length();
   var options=new ArrayList<Skill>();
   for(Skill s:Skill.values())if(s.available(form())&&!s.aerial()&&s.id!=lastSkill&&d<=s.reach)options.add(s);
+  if(options.isEmpty())for(Skill s:Skill.values())if(s.available(form())&&!s.aerial()&&d<=s.reach)options.add(s);
   if(options.isEmpty())return Skill.NONE;
   if(form()==3)return options.get(Math.floorMod(phaseCursor++,options.size()));
   return options.get(random.nextInt(options.size()));
@@ -125,7 +126,7 @@ public final class DozhinnikBoss extends Monster {
   }
   noTargetTicks=0;
   if(form()==1&&DozhinnikRules.phase(getHealth())>1){transform(w);return;}
-  if(form()==2&&DozhinnikRules.phase(getHealth())==3&&cooldown<=0){clear();entityData.set(PHASE,3);stats();phaseCursor=0;cooldown=24;}
+  if(form()==2&&DozhinnikRules.phase(getHealth())==3&&skill()==Skill.NONE&&cooldown<=0){clear();entityData.set(PHASE,3);stats();phaseCursor=0;cooldown=24;}
   Skill a=skill();
   if(a!=Skill.NONE){
    int t=(int)age(0);if(t>=a.duration){clear();cooldown=DozhinnikRules.cooldown(form());return;}
