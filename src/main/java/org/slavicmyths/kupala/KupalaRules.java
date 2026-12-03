@@ -6,7 +6,7 @@ import java.util.List;
 public final class KupalaRules {
  public static final float MAX_HP=1800F;
  public static final int FIRE_TICKS=160,WATER_TICKS=120;
- public static final float STEAM_DAMAGE=16F;
+ public static final float STEAM_DAMAGE=12F;
  public static final int STEAM_HEAT=30;
  public static final double REACH=5.0, TARGET_RANGE=48.0, ARENA_RANGE=54.0;
  public enum Element { FIRE,WATER,BOTH }
@@ -25,10 +25,10 @@ public final class KupalaRules {
   WATER_COUNTER(7,2,31,0,false,true,s(19,Element.WATER,Arc.HORIZONTAL,26,5,130)),
   SKY_CUT(8,1,46,22,true,false,s(30,Element.WATER,Arc.UPPER,30,5,130)),
   DOUBLE_DASH(9,2,46,12,false,false,s(18,Element.FIRE,Arc.THRUST,20,5,85),s(34,Element.WATER,Arc.THRUST,20,5,85)),
-  WHIRLWIND(10,3,56,5,false,false,s(13,Element.FIRE,Arc.SPIN,16,5.5,360),s(23,Element.WATER,Arc.SPIN,16,5.5,360),s(33,Element.FIRE,Arc.SPIN,16,5.5,360),s(43,Element.WATER,Arc.SPIN,16,5.5,360)),
+  WHIRLWIND(10,3,56,5,false,false,s(13,Element.FIRE,Arc.SPIN,12,5.5,360),s(23,Element.WATER,Arc.SPIN,12,5.5,360),s(33,Element.FIRE,Arc.SPIN,12,5.5,360),s(43,Element.WATER,Arc.SPIN,12,5.5,360)),
   SIX_BLADES(11,3,65,0,false,false,s(12,Element.FIRE,Arc.HORIZONTAL,10,5,120),s(20,Element.WATER,Arc.LOW,10,5,120),s(28,Element.FIRE,Arc.DIAGONAL,10,5,120),s(36,Element.WATER,Arc.OVERHEAD,10,5,100),s(44,Element.FIRE,Arc.THRUST,10,5,80),s(52,Element.WATER,Arc.DIAGONAL,10,5,120)),
-  DUAL_FALL(12,3,46,13,true,false,s(32,Element.BOTH,Arc.SLAM,42,5,360)),
-  UNITY(13,3,65,8,false,false,s(18,Element.FIRE,Arc.DIAGONAL,16,5,110),s(29,Element.WATER,Arc.HORIZONTAL,16,5,120),s(40,Element.FIRE,Arc.OVERHEAD,16,5,100),s(52,Element.BOTH,Arc.SLAM,34,5,360)),
+  DUAL_FALL(12,3,46,13,true,false,s(32,Element.BOTH,Arc.SLAM,32,5,360)),
+  UNITY(13,3,65,8,false,false,s(18,Element.FIRE,Arc.DIAGONAL,16,5,110),s(29,Element.WATER,Arc.HORIZONTAL,16,5,120),s(40,Element.FIRE,Arc.OVERHEAD,16,5,100),s(52,Element.BOTH,Arc.SLAM,28,5,360)),
   HUNT(14,1,43,22,false,false,s(25,Element.FIRE,Arc.THRUST,14,5,100),s(34,Element.WATER,Arc.DIAGONAL,14,5,110)),
   PARRY(15,1,23,0,false,true),
   SKY_PURSUIT(16,3,53,28,true,false,s(31,Element.FIRE,Arc.UPPER,19,5,130),s(42,Element.WATER,Arc.UPPER,19,5,130));
