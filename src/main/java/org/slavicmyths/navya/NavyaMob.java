@@ -41,11 +41,11 @@ public final class NavyaMob extends PathfinderMob {
         if(flying()) { setNoGravity(true);moveControl=new FlyingMoveControl(this,20,true);navigation=new FlyingPathNavigation(this,world); }
     }
     public static AttributeSupplier.Builder attributes(Kind kind) {
-        double hp=switch(kind){case NAVKA->80;case ROOTLING->120;case CRAWLER->150;case WISP->20;case GUARDIAN->700;};
-        double damage=switch(kind){case NAVKA->6;case ROOTLING->9;case CRAWLER->10;case WISP->0;case GUARDIAN->14;};
+        double hp=switch(kind){case NAVKA->80;case ROOTLING->120;case CRAWLER->150;case WISP->20;case GUARDIAN->1000;};
+        double damage=switch(kind){case NAVKA->6;case ROOTLING->9;case CRAWLER->10;case WISP->0;case GUARDIAN->17;};
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,hp).add(Attributes.ATTACK_DAMAGE,damage)
                 .add(Attributes.MOVEMENT_SPEED,kind==Kind.GUARDIAN?.20:kind==Kind.CRAWLER?.29:.25)
-                .add(Attributes.FLYING_SPEED,.3).add(Attributes.FOLLOW_RANGE,32)
+                .add(Attributes.ARMOR,kind==Kind.GUARDIAN?8:0).add(Attributes.FLYING_SPEED,.3).add(Attributes.FOLLOW_RANGE,kind==Kind.GUARDIAN?40:32)
                 .add(Attributes.KNOCKBACK_RESISTANCE,kind==Kind.GUARDIAN?.9:kind==Kind.ROOTLING?.4:0);
     }
     public boolean flying() { return kind==Kind.NAVKA || kind==Kind.WISP; }
@@ -73,7 +73,7 @@ public final class NavyaMob extends PathfinderMob {
     public int duration(Action action) { return NavyaTiming.duration(kind,action); }
     private void begin(Action action) {
         entityData.set(ACTION,action.ordinal());entityData.set(START,level().getGameTime());actionAge=0;
-        if(getTarget()!=null)aim=getTarget().position();
+        if(getTarget()!=null)aim=action==Action.THROW?getTarget().getEyePosition():getTarget().position();
         getNavigation().stop();
         playSound(NavyaSounds.get(action==Action.PHASE?"phase":action==Action.THROW?"trunk_lift":action==Action.SUMMON?"summon":NavyaContent.NAMES.get(kind)+".warn"),.6F,1);
     }
@@ -87,8 +87,8 @@ public final class NavyaMob extends PathfinderMob {
         if(recovery>0) recovery--;if(rootsCooldown>0)rootsCooldown--;if(shotCooldown>0)shotCooldown--;if(dashCooldown>0)dashCooldown--;if(throwCooldown>0)throwCooldown--;if(summonCooldown>0)summonCooldown--;
         if(kind==Kind.GUARDIAN) {
             bossbar.setProgress(getHealth()/getMaxHealth());
-            if(!secondPhase() && getHealth()<=350 && isAlive()) { entityData.set(SECOND,true);begin(Action.PHASE); }
-            if(tickCount%40==0 && isAlive()) for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(6),p->!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=36))
+            if(!secondPhase() && getHealth()<=getMaxHealth()*.5F && isAlive()) { entityData.set(SECOND,true);begin(Action.PHASE); }
+            if(tickCount%40==0 && isAlive()) for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(6),p->canAttack(p)&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=36&&hasLineOfSight(p)))
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0));
         }
         if(summoner!=null && tickCount%100==0 && level() instanceof ServerLevel server) {
@@ -99,7 +99,7 @@ public final class NavyaMob extends PathfinderMob {
         if(action()!=Action.IDLE) {
             Action action=action();actionAge++;
             if(actionAge==windup(action))impact(action);
-            if(actionAge>=duration(action)) {entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=secondPhase()?18:26;}
+            if(actionAge>=duration(action)) {entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=kind==Kind.GUARDIAN?(secondPhase()?14:20):26;}
         }
     }
     private void impact(Action action) {
@@ -119,7 +119,7 @@ public final class NavyaMob extends PathfinderMob {
                     var shot=new NavyaShot(NavyaContent.SHOT.get(),server);shot.setOwner(this);
                     shot.mode(action==Action.THROW?2:kind==Kind.NAVKA?0:1);
                     shot.setPos(getX(),getY()+(action==Action.THROW?3:getEyeHeight()*.8),getZ());
-                    Vec3 direction=getTarget().getEyePosition().subtract(shot.position());
+                    Vec3 direction=(action==Action.THROW?aim:getTarget().getEyePosition()).subtract(shot.position());
                     shot.shoot(direction.x,direction.y,direction.z,action==Action.THROW?.8F:1.1F,1F);
                     server.addFreshEntity(shot);playSound(NavyaSounds.get(action==Action.THROW?"trunk_throw":NavyaContent.NAMES.get(kind)+".strike"),.7F,1);
                 }
@@ -189,7 +189,7 @@ public final class NavyaMob extends PathfinderMob {
         if(home!=null)tag.putLong("NavyaHome",home.asLong());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);entityData.set(SECOND,tag.getBoolean("NavyaPhase2"));
+        super.readAdditionalSaveData(tag);if(kind==Kind.GUARDIAN){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==700D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1000D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(8D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17D);}entityData.set(SECOND,tag.getBoolean("NavyaPhase2")||kind==Kind.GUARDIAN&&getHealth()<=getMaxHealth()*.5F);
         summoner=tag.hasUUID("NavyaSummoner")?tag.getUUID("NavyaSummoner"):null;
         helpers.clear();for(var n:tag.getList("NavyaHelpers",11))if(helpers.size()<2)helpers.add(net.minecraft.nbt.NbtUtils.loadUUID(n));
         int[] cooldowns=tag.getIntArray("NavyaCooldowns");if(cooldowns.length==6){recovery=clamp(cooldowns[0]);rootsCooldown=clamp(cooldowns[1]);shotCooldown=clamp(cooldowns[2]);dashCooldown=clamp(cooldowns[3]);throwCooldown=clamp(cooldowns[4]);summonCooldown=clamp(cooldowns[5]);}
@@ -216,9 +216,9 @@ public final class NavyaMob extends PathfinderMob {
             double distance=distanceTo(target);
             if(home!=null && distanceToSqr(Vec3.atCenterOf(home))>32*32){getNavigation().moveTo(home.getX(),home.getY(),home.getZ(),1);return;}
             if(recovery>0 || !hasLineOfSight(target)) {getNavigation().moveTo(target,.9);return;}
-            if(kind==Kind.GUARDIAN && summonCooldown==0) {begin(Action.SUMMON);summonCooldown=500;return;}
-            if(kind==Kind.GUARDIAN && throwCooldown==0 && distance>7 && distance<28) {begin(Action.THROW);throwCooldown=220;return;}
-            if((kind==Kind.GUARDIAN || kind==Kind.ROOTLING) && rootsCooldown==0 && distance<16) {begin(Action.ROOTS);rootsCooldown=180;return;}
+            if(kind==Kind.GUARDIAN && throwCooldown==0 && (distance>7||target.getY()>getY()+3) && distance<36) {begin(Action.THROW);throwCooldown=secondPhase()?140:180;return;}
+            if(kind==Kind.GUARDIAN && summonCooldown==0 && helpers.size()<2 && distance<16) {begin(Action.SUMMON);summonCooldown=500;return;}
+            if((kind==Kind.GUARDIAN || kind==Kind.ROOTLING) && rootsCooldown==0 && distance<16) {begin(Action.ROOTS);rootsCooldown=kind==Kind.GUARDIAN?(secondPhase()?120:150):180;return;}
             if((kind==Kind.NAVKA || kind==Kind.CRAWLER) && shotCooldown==0 && distance>4 && distance<26) {begin(Action.SHOT);shotCooldown=kind==Kind.NAVKA?70:110;return;}
             if(kind==Kind.CRAWLER && dashCooldown==0 && distance>4 && distance<10) {begin(Action.DASH);dashCooldown=160;return;}
             if(distance<(kind==Kind.GUARDIAN?6:kind==Kind.CRAWLER?3.2:2.8)) {begin(Action.MELEE);return;}
