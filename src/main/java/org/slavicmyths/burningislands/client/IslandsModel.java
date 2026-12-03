@@ -38,8 +38,8 @@ public final class IslandsModel extends HierarchicalModel<IslandsMob> {
   root.getAllParts().forEach(ModelPart::resetPose);
   boolean boss=kind==IslandsContent.Kind.MAGMA_LORD;
   if(!boss){ordinaryPose(kind,action,time,walk,amount,age,yaw,pitch,hurt,death);return;}
-  float charge=action.release==0?0:Math.min(1,time/action.release);
-  float release=time<action.release?0:Math.max(0,1-(time-action.release)/Math.max(1,action.duration-action.release));
+  float charge=action.release==0?0:Math.min(1,time/action.release);charge=charge*charge*(3-2*charge);
+  float release=time<action.release?0:Math.max(0,1-(time-action.release)/Math.max(1,action.duration-action.release));release=release*release*(3-2*release);
   for(var entry:nodes.entrySet()){
    String n=entry.getKey();var p=entry.getValue();
    if(n.equals("head")){p.yRot=yaw*.0174533F;p.xRot=pitch*.0174533F;}
@@ -58,7 +58,7 @@ public final class IslandsModel extends HierarchicalModel<IslandsMob> {
      case PULL->{p.xRot=-charge*1.3F;p.zRot=side*(time<27?.55F:release*.15F);}
      case HANDS->{if(n.startsWith("backarm")){p.xRot=time<25?-charge*1.6F:-release*.9F;p.yRot=side*charge*.2F;}}
      case ERUPTION->{p.zRot=side*charge*.9F;p.xRot=-charge*.6F;if(time>=31)p.y+=(float)Math.sin((time-31)*Math.PI/8)*2;}
-     case RING->{p.zRot=side*charge*1.25F;p.xRot=-charge*.4F;}
+     case RING->{float spread=time<action.release?charge:release;p.zRot=side*spread*1.25F;p.xRot=-spread*.4F;}
      case PHASE,WAKE->{p.zRot=side*charge*.8F;}
      case WARN->{p.zRot=side*charge*.25F;}
      default->{if(!boss)p.xRot=(float)Math.cos(walk*.7)*amount*.25F;}
