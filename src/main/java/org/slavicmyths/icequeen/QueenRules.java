@@ -3,8 +3,8 @@ public final class QueenRules {
  public static final float HP=1800, PHASE_TWO=900, VICTORY=100;
  public static final int DANGER_LEVEL=9;
  public static final long COOLDOWN_MS=3_600_000L;
- public static final int SUMMON_INTERVAL=200, MAX_MINIONS=10, MAX_COPIES=3, SHIELDS=5;
- public static final double PROJECTILE_BLOCK=.30, ARENA_RADIUS=50;
+ public static final int SUMMON_INTERVAL=200, MAX_MINIONS=6, MAX_COPIES=2, SHIELDS=5;
+ public static final double PROJECTILE_BLOCK=.20, ARENA_RADIUS=50;
  public static float health(float requested){return Math.clamp(requested,VICTORY,HP);}
  public static boolean ready(long now,long until){return now>=until;}
  public static long nextTrial(long now){return now+COOLDOWN_MS;}
