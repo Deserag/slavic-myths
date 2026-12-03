@@ -27,51 +27,51 @@ public final class NetherBossCombat {
  public int choose(){
   int[] pool=boss.isMorova()?(boss.phase()==1?new int[]{BREATH,VEIL,PLAGUE_ZONES}:boss.phase()==2?new int[]{BREATH,VEIL,PLAGUE_ZONES,SHADOWS,COPIES}:new int[]{BREATH,VEIL,SHADOWS,TRIPLE_WAVE})
    :(boss.phase()==1?new int[]{STRIKE,SPLIT,DASH}:boss.phase()==2?new int[]{STRIKE,SPLIT,DRUZHINA,FIRE}:new int[]{STRIKE,DASH,DRUZHINA,FIRE,RING});
-  return pool[Math.floorMod(sequence++,pool.length)];
+  double d=boss.getTarget()==null?0:boss.distanceTo(boss.getTarget());for(int i=0;i<pool.length;i++){int a=pool[Math.floorMod(sequence++,pool.length)];if(a==BREATH&&d>6||a==STRIKE&&d>4||a==DASH&&d<3||a==SHADOWS&&retainers.size()>=4||a==DRUZHINA&&retainers.size()>=4||a==COPIES&&retainers.size()>=4)continue;return a;}return boss.isMorova()?VEIL:SPLIT;
  }
  private List<LivingEntity> targets(double radius){
   return boss.level().getEntitiesOfClass(LivingEntity.class,boss.getBoundingBox().inflate(radius,3,radius),e->e!=boss&&e.isAlive()
    &&!(e instanceof NetherRetainer r&&boss.getUUID().equals(r.owner()))&&!e.isAlliedTo(boss)
-   &&(e==boss.getTarget()||e instanceof Player p&&!p.isCreative()&&!p.isSpectator()));
+   &&boss.canAttack(e)&&!e.getType().is(org.slavicmyths.combat.CombatTargeting.PROTECTED)&&!org.slavicmyths.combat.CombatTargeting.sceneProtected(e)&&!(e instanceof Player p&&(p.isCreative()||p.isSpectator()))&&(e==boss.getTarget()||e instanceof Player));
  }
  private boolean hit(LivingEntity target,float damage){return boss.hasLineOfSight(target)&&target.hurt(boss.damageSources().mobAttack(boss),damage);}
  public void resolve(int action,Vec3 aim){
   if(!(boss.level() instanceof ServerLevel world))return;
   boss.playSound(NetherBossSounds.cue(boss.isMorova(),switch(action){case PLAGUE_ZONES,FIRE->"zone";case SHADOWS,COPIES,DRUZHINA->"summon";case TRIPLE_WAVE,RING->"wave";default->"impact";}),1F,1F);
   switch(action){
-   case BREATH -> {for(var t:targets(6))if(t.distanceToSqr(boss)<=36&&hit(t,8))t.addEffect(new MobEffectInstance(ModEffects.MOROVA_PLAGUE,200,boss.phase()-1),boss);}
-   case STRIKE -> {for(var t:targets(4))if(t.distanceToSqr(boss)<=16)hit(t,16);}
+   case BREATH -> {for(var t:targets(6))if(t.distanceToSqr(boss)<=36&&hit(t,9.2F))t.addEffect(new MobEffectInstance(ModEffects.MOROVA_PLAGUE,200,boss.phase()-1),boss);}
+   case STRIKE -> {for(var t:targets(4))if(t.distanceToSqr(boss)<=16)hit(t,20);}
    case VEIL -> {for(var t:targets(12)){
     Vec3 offset=t.position().subtract(boss.position());double distance=offset.horizontalDistance();
-    if(distance<=12&&offset.normalize().dot(aim)>=.707&&hit(t,12))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,0),boss);
+    if(distance<=12&&offset.normalize().dot(aim)>=.707&&hit(t,13.8F))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,0),boss);
    }}
    case PLAGUE_ZONES,FIRE -> {
     zones.clear();var target=boss.getTarget();Vec3 center=target==null?boss.position():target.position();
     for(int i=0;i<3;i++){double angle=i*Math.PI*2/3;zones.add(new Zone(center.add(Math.cos(angle)*2,0,Math.sin(angle)*2),100));}
    }
-   case SHADOWS -> summon(2+boss.getRandom().nextInt(3),4,30,5);
-   case DRUZHINA -> summon(2,4,50,7);
-   case COPIES -> boss.showCopies();
-   case TRIPLE_WAVE -> {for(int delay:new int[]{0,16,32})waves.add(new Wave(boss.position(),delay,10));}
-   case RING -> waves.add(new Wave(boss.position(),0,18));
+   case SHADOWS -> summon(2+boss.getRandom().nextInt(3),4,30,5.75F);
+   case DRUZHINA -> summon(2,4,50,8.75F);
+   case COPIES -> {boss.showCopies();summon(2,4,25,5.75F);}
+   case TRIPLE_WAVE -> {for(int delay:new int[]{0,16,32})waves.add(new Wave(boss.position(),delay,11.5F));}
+   case RING -> waves.add(new Wave(boss.position(),0,22.5F));
    case SPLIT -> {for(var t:targets(12)){
     Vec3 delta=t.position().subtract(boss.position());double along=delta.dot(aim);
-    if(along>=0&&along<=12&&delta.subtract(aim.scale(along)).horizontalDistance()<=1)hit(t,22);
+    if(along>=0&&along<=12&&delta.subtract(aim.scale(along)).horizontalDistance()<=1)hit(t,27.5F);
    }}
    case DASH -> {
     // Native collision resolution; no teleport, chunk request or movement through a wall.
     Vec3 start=boss.position();boss.move(MoverType.SELF,aim.scale(6));Vec3 travel=boss.position().subtract(start);double squared=travel.lengthSqr();
     for(var t:targets(8)){
      double fraction=squared==0?0:Math.clamp(t.position().subtract(start).dot(travel)/squared,0,1);
-     if(t.position().distanceToSqr(start.add(travel.scale(fraction)))<=2.25)hit(t,14);
+     if(t.position().distanceToSqr(start.add(travel.scale(fraction)))<=2.25)hit(t,17.5F);
     }
    }
   }
  }
  private void summon(int number,int cap,float hp,float damage){
   ServerLevel world=(ServerLevel)boss.level();retainers.removeIf(id->world.getEntity(id) instanceof NetherRetainer e&&!e.isAlive());
-  int wanted=Math.min(number,cap-retainers.size());if(wanted<2)return;
-  var planned=NetherRetainer.prepare(boss,wanted,hp,damage);if(planned.size()<2)return;
+  int wanted=Math.min(number,cap-retainers.size());if(wanted<1)return;
+  var planned=NetherRetainer.prepare(boss,wanted,hp,damage);if(planned.isEmpty())return;
   for(var minion:planned){minion.setTarget(boss.getTarget());if(world.addFreshEntity(minion))retainers.add(minion.getUUID());}
 
  }
@@ -83,7 +83,7 @@ public final class NetherBossCombat {
   }
   if(boss.tickCount%20==0&&!zones.isEmpty())for(var t:targets(20)){
    boolean inside=zones.stream().anyMatch(z->Math.abs(t.getY()-z.center.y)<3&&t.position().subtract(z.center).horizontalDistance()<=2);
-   if(inside&&boss.hasLineOfSight(t))t.hurt(boss.isMorova()?boss.damageSources().magic():boss.damageSources().inFire(),boss.isMorova()?3:4);
+   if(inside&&boss.hasLineOfSight(t))t.hurt(boss.isMorova()?boss.damageSources().magic():boss.damageSources().inFire(),boss.isMorova()?3.45F:5F);
   }
   for(int i=waves.size()-1;i>=0;i--){var wave=waves.get(i);if(wave.delay-->0)continue;
    double radius=++wave.age*.4;if(radius>12){waves.remove(i);continue;}
