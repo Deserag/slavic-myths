@@ -69,8 +69,8 @@ public final class SteppeWeaponSkills {
   }
   var fired=weapon.copyWithCount(1);
   if(pierce>0)fired.enchant(p.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.PIERCING),pierce);
-  var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),fired);arrow.setBaseDamage(damage/2.5F);arrow.pickup=AbstractArrow.Pickup.DISALLOWED;
-  arrow.getPersistentData().putBoolean("SteppeProjectile",true);arrow.getPersistentData().putInt(POISON,venom);arrow.getPersistentData().putBoolean(CURSE,mark);arrow.shootFromRotation(p,p.getXRot(),p.getYRot()+yaw,0,2.5F,0);
+  var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),fired);float speed=SteppeWeapons.kind(s).bow()?3.2F:2.5F;arrow.setBaseDamage(damage/speed);arrow.pickup=AbstractArrow.Pickup.DISALLOWED;
+  arrow.getPersistentData().putBoolean("SteppeProjectile",true);arrow.getPersistentData().putInt(POISON,venom);arrow.getPersistentData().putBoolean(CURSE,mark);arrow.shootFromRotation(p,p.getXRot(),p.getYRot()+yaw,0,speed,0);
   if(!p.serverLevel().addFreshEntity(arrow))return false;if(!free&&!p.hasInfiniteMaterials())ammo.shrink(1);return true;
  }
  @SubscribeEvent public static void preventFlightMelee(net.neoforged.neoforge.event.entity.player.AttackEntityEvent e){if(e.getEntity() instanceof ServerPlayer p){Kind k=SteppeWeapons.kind(p.getMainHandItem());if((k==Kind.POLKAN_SPEAR||k==Kind.STEPPE_SPEAR||k==Kind.SKARAPEYA_BLADE&&SteppeWeapons.split(p.getMainHandItem()))&&!WeaponProjectile.pairedInFlight(p).isEmpty())e.setCanceled(true);}}

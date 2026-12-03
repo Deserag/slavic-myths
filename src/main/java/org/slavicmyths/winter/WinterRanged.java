@@ -42,7 +42,7 @@ public final class WinterRanged {
     private static boolean arrow(ServerPlayer p,ItemStack weapon,float raw,float yawOffset){
         var ammunition=ammo(p);if(!p.hasInfiniteMaterials()&&ammunition.isEmpty())return false;
         var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),weapon.copyWithCount(1));
-        float speed=2.25F;arrow.setBaseDamage(raw/speed);
+        float speed=3.0F;arrow.setBaseDamage(raw/speed);
         arrow.pickup=p.hasInfiniteMaterials()?AbstractArrow.Pickup.CREATIVE_ONLY:AbstractArrow.Pickup.ALLOWED;
         arrow.getPersistentData().putBoolean(SHOT,true);
         arrow.shootFromRotation(p,p.getXRot(),p.getYRot()+yawOffset,0,speed,0);

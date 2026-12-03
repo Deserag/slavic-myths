@@ -105,10 +105,10 @@ public final class RewardEvents {
     level.sendParticles(gold,p.getX()+step.x,p.getY()+1.1+ring*.04,p.getZ()+step.z,2,.08,.12,.08,.01);
    }
    int hits=0;
-   for(var victim:level.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(5.5),e->e!=p&&!e.isAlliedTo(p)&&e instanceof net.minecraft.world.entity.monster.Enemy&&e.distanceToSqr(p)<=30.25&&p.hasLineOfSight(e))){
+   for(var victim:level.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(5.5),e->e instanceof net.minecraft.world.entity.monster.Enemy&&org.slavicmyths.combat.CombatTargeting.canAttack(p,e)&&e.distanceToSqr(p)<=30.25&&p.hasLineOfSight(e))){
     Vec3 toward=victim.position().subtract(p.position()).multiply(1,0,1).normalize();
     if(toward.lengthSqr()<.01||toward.dot(forward)<.35)continue;
-    if(victim.hurt(org.slavicmyths.combat.MythDamageSources.periodic("reward_sweep",p),27F)){
+    if(victim.hurt(org.slavicmyths.combat.MythDamageSources.periodic("reward_sweep",p),35F)){
      level.sendParticles(ParticleTypes.CRIT,victim.getX(),victim.getY()+victim.getBbHeight()*.5,victim.getZ(),6,.25,.25,.25,.08);
      level.sendParticles(ParticleTypes.SWEEP_ATTACK,victim.getX(),victim.getY()+victim.getBbHeight()*.5,victim.getZ(),3,.35,.2,.35,0);
      if(++hits>=6)break;

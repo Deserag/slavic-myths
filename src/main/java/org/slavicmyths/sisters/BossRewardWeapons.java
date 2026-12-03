@@ -38,7 +38,7 @@ public final class BossRewardWeapons {
         private final boolean scythe;
         public Weapon(boolean isScythe){
             super(Tiers.NETHERITE,new Item.Properties().stacksTo(1).durability(isScythe?1900:1650).rarity(Rarity.EPIC)
-                .attributes(SwordItem.createAttributes(Tiers.NETHERITE,isScythe?14:12,isScythe?-2.8F:-2.6F)));
+                .attributes(SwordItem.createAttributes(Tiers.NETHERITE,isScythe?23:17,isScythe?-2.8F:-2.6F)));
             scythe=isScythe;
         }
         private static boolean valid(Player owner,LivingEntity target){
@@ -61,7 +61,7 @@ public final class BossRewardWeapons {
                 if(scythe&&attacker instanceof ServerPlayer player){
                     long now=player.serverLevel().getGameTime();
                     if(target.getPersistentData().getLong(MARK)>now){
-                        target.hurt(player.damageSources().magic(),5F);
+                        target.hurt(player.damageSources().magic(),8F);
                         player.serverLevel().sendParticles(ParticleTypes.SOUL_FIRE_FLAME,target.getX(),target.getY()+1,target.getZ(),9,.35,.5,.35,.02);
                     }
                     target.getPersistentData().putLong(MARK,now+100);
@@ -106,7 +106,7 @@ public final class BossRewardWeapons {
             boolean dual=!scythe&&user.getMainHandItem().is(SistersContent.LOMEYA_HAMMER.get())&&user.getOffhandItem().isEmpty();
             if(!scythe&&alternate&&!dual)return;
             double radius=scythe?(alternate?7.0:5.4):(dual?5.6:4.0);
-            float damage=scythe?(alternate?36F:26F):(dual?(alternate?36F:28F):22F);
+            float damage=scythe?(alternate?60F:40F):(dual?(alternate?54F:40F):30F);
             Vec3 center=user.position().add(0,.7,0);
             Vec3 look=user.getLookAngle().multiply(1,0,1).normalize();
             int hits=0;

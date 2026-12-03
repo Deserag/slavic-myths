@@ -49,7 +49,7 @@ public final class GneteyaGreatHammer extends SwordItem {
 
     public GneteyaGreatHammer() {
         super(Tiers.NETHERITE, new Properties().durability(1800).rarity(Rarity.EPIC)
-            .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 14, -3.2F)));
+            .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 18, -3.2F)));
     }
 
     private static boolean ready(ServerPlayer player, String key) {
@@ -154,7 +154,7 @@ public final class GneteyaGreatHammer extends SwordItem {
         for (LivingEntity target : player.serverLevel().getEntitiesOfClass(
                 LivingEntity.class, player.getBoundingBox().inflate(5.0D, 3.0D, 5.0D),
                 target -> valid(player, target) && player.distanceToSqr(target) <= 25.0D)) {
-            if (!target.hurt(player.damageSources().playerAttack(player), 34.0F)) continue;
+            if (!target.hurt(player.damageSources().playerAttack(player), 40.0F)) continue;
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
             target.getPersistentData().putLong(HAMMER_DEBUFF, now + 60);
             if (org.slavicmyths.combat.CombatTargeting.canControl(player, target)) {
@@ -180,7 +180,7 @@ public final class GneteyaGreatHammer extends SwordItem {
         player.swing(InteractionHand.MAIN_HAND, true);
     }
 
-    /** Shift + RMB: retained original 26 HP area impact with its own 12 s cooldown. */
+    /** Shift + RMB: retained 32 HP area impact with its own 12 s cooldown. */
     private static void crushingBlow(ServerPlayer player, ItemStack stack) {
         long now = player.serverLevel().getGameTime();
         PathData.data(player).putLong(SLAM_READY, now + SLAM_COOLDOWN);
@@ -188,7 +188,7 @@ public final class GneteyaGreatHammer extends SwordItem {
         for (LivingEntity target : player.serverLevel().getEntitiesOfClass(
                 LivingEntity.class, player.getBoundingBox().inflate(4.0D),
                 target -> valid(player, target) && player.distanceToSqr(target) <= 16.0D)) {
-            if (!target.hurt(player.damageSources().playerAttack(player), 26.0F)) continue;
+            if (!target.hurt(player.damageSources().playerAttack(player), 32.0F)) continue;
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), player);
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
             target.getPersistentData().putLong(HAMMER_DEBUFF, now + 80);
@@ -223,7 +223,7 @@ public final class GneteyaGreatHammer extends SwordItem {
                 && (closest.hasEffect(MobEffects.WEAKNESS)
                     || closest.hasEffect(MobEffects.MOVEMENT_SLOWDOWN));
             if (closest.hurt(player.damageSources().playerAttack(player),
-                    weakenedByHammer ? 40.0F : 34.0F)) {
+                    weakenedByHammer ? 48.0F : 40.0F)) {
                 for (int i = 0; i < 20; i++) {
                     double angle = 2.0D * Math.PI * i / 20.0D;
                     player.serverLevel().sendParticles(
@@ -247,7 +247,7 @@ public final class GneteyaGreatHammer extends SwordItem {
             List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.slavicmyths.gneteya_great_hammer.two_handed"));
         lines.add(Component.translatable("tooltip.slavicmyths.gneteya_great_hammer.skill"));
-        lines.add(Component.literal("Shift+ЛКМ — Костяной перелом: 34 HP, круг 5 блоков, 14 с."));
-        lines.add(Component.literal("ПКМ (удержание 0,7 с) — Приговор Гнетеи: 34–40 HP, 18 с."));
+        lines.add(Component.literal("Shift+ЛКМ — Костяной перелом: 40 HP, круг 5 блоков, 14 с."));
+        lines.add(Component.literal("ПКМ (удержание 0,7 с) — Приговор Гнетеи: 40–48 HP, 18 с."));
     }
 }

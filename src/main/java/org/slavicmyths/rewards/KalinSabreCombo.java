@@ -40,10 +40,11 @@ public final class KalinSabreCombo {
     }
     public static final class Sabre extends SwordItem implements WeaponInputHandler {
         public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,10,6F)).rarity(Rarity.RARE));}
-        @Override public boolean intercepts(Action a){return a==Action.RIGHT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
+        @Override public boolean intercepts(Action a){return a==Action.RIGHT_CLICK||a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK;}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
-            if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK)!=p.isShiftKeyDown())return;
-            String key=a==Action.RIGHT_CLICK?"KalinWaveReady":"KalinSummonReady";
+            if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK)!=p.isShiftKeyDown())return;
+            String key=switch(a){case RIGHT_CLICK->"KalinWaveReady";case SHIFT_RIGHT_CLICK->"KalinSummonReady";case SHIFT_LEFT_CLICK->"KalinThrustReady";default->"";};
+            if(key.isEmpty())return;
             var state=PathData.data(p);long now=p.serverLevel().getGameTime();
             if(state.getLong(key)>now)return;
             if(a==Action.RIGHT_CLICK){RewardEvents.sabreWave(p);state.putLong(key,now+140);}
@@ -52,14 +53,23 @@ public final class KalinSabreCombo {
                 if(!n.hasUUID(LAST)||!(p.serverLevel().getEntity(n.getUUID(LAST)) instanceof LivingEntity t)||!legal(p,t))return;
                 n.putUUID(TARGET,t.getUUID());n.putInt(LEFT,3);n.putLong(NEXT,now);
                 state.putLong(key,now+240);
+            }else if(a==Action.SHIFT_LEFT_CLICK){
+                var eye=p.getEyePosition();var end=eye.add(p.getLookAngle().scale(7));
+                var target=p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().expandTowards(p.getLookAngle().scale(7)).inflate(1),t->legal(p,t)&&t.getBoundingBox().inflate(.3).clip(eye,end).isPresent()).stream()
+                    .min(java.util.Comparator.comparingDouble(t->t.getBoundingBox().getCenter().distanceToSqr(eye))).orElse(null);
+                if(target==null)return;
+                if(!target.hurt(MythDamageSources.caused("reward_sweep",p),44F))return;
+                state.putLong(key,now+160);
+                p.serverLevel().sendParticles(ParticleTypes.CRIT,target.getX(),target.getY()+target.getBbHeight()*.5,target.getZ(),16,.3,.3,.3,.08);
             }else return;
             CustomData.update(DataComponents.CUSTOM_DATA,s,n->n.putLong(key,state.getLong(key)));
             p.swing(InteractionHand.MAIN_HAND,true);
             if(!p.hasInfiniteMaterials())s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         }
         @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,java.util.List<net.minecraft.network.chat.Component> l,TooltipFlag f){
-            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_wave","ПКМ — Разящий взмах: 27 урона, 5.5 блока, откат 7 с."));
-            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_summon","Shift+ПКМ — Призыв трёх сабель: по 18 урона, откат 12 с.; последняя цель в 16 блоках."));
+            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_wave","ПКМ — Разящий взмах: 35 урона, 5.5 блока, откат 7 с."));
+            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_summon","Shift+ПКМ — Призыв трёх сабель: по 24 урона, откат 12 с.; последняя цель в 16 блоках."));
+            l.add(net.minecraft.network.chat.Component.translatable("tooltip.slavicmyths.kalin.thrust"));
             l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_crit","Пассивный навык — все удары критические (×1.5). Скорость атаки: 10."));
         }
     }
@@ -72,7 +82,7 @@ public final class KalinSabreCombo {
         int left=n.getInt(LEFT);double angle=left*2.094;
         Vec3 start=t.position().add(Math.cos(angle)*3,1.1,Math.sin(angle)*3);
         var blade=new WeaponProjectile(p.serverLevel(),p,p.getMainHandItem().copyWithCount(1),false,true);
-        blade.configureSummonedSabre(t.getUUID(),18F);
+        blade.configureSummonedSabre(t.getUUID(),24F);
         blade.setPos(start.x,start.y,start.z);
         Vec3 v=t.position().add(0,t.getBbHeight()*.5,0).subtract(start).normalize();
         blade.shoot(v.x,v.y,v.z,.75F,0);
