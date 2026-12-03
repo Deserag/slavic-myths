@@ -67,7 +67,7 @@ public final class TsarPikeEntity extends Monster {
     public static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes()
             .add(Attributes.MAX_HEALTH,600)
-            .add(Attributes.MOVEMENT_SPEED,.46)
+            .add(Attributes.MOVEMENT_SPEED,.54)
             .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE)
             .add(Attributes.ARMOR,6)
             .add(Attributes.FOLLOW_RANGE,32)
@@ -208,24 +208,24 @@ public final class TsarPikeEntity extends Monster {
             }
         }
         if(wet && tailCooldown==0 && rearOrSideTarget(target) && distance<27){
-            tailCooldown=180;action(TAIL_SWEEP,19);swept.clear();
+            tailCooldown=110;action(TAIL_SWEEP,19);swept.clear();
             playSound(SoundEvents.GENERIC_SPLASH,1.1F,.7F);return;
         }
         if(wet && grabCooldown==0 && distance>6 && distance<144
             && target.getBbWidth()<1.7F && target.getBbHeight()<2.4F
             && !coolingDown(target) && hasLineOfSight(target)){
-            grabCooldown=280;
+            grabCooldown=190;
             action(GRAB,26);splash(12);return;
         }
         if(wet && leapCooldown==0 && distance<80 && nearSurface()
             && target.getY()>=getY()-1 && target.getY()<getY()+4
             && random.nextInt(5)==0 && hasLineOfSight(target)
             && level().getBlockState(blockPosition().above(2)).isAir()){
-            leapCooldown=160;
+            leapCooldown=110;
             action(LEAP,24);splash(16);return;
         }
         if(wet && biteCooldown==0 && distance<36 && hasLineOfSight(target)){
-            biteCooldown=40+random.nextInt(12);
+            biteCooldown=24+random.nextInt(8);
             action(BITE,12);return;
         }
         // Fast pursuit changes the articulated body cadence without introducing extra damage.
@@ -363,7 +363,7 @@ public final class TsarPikeEntity extends Monster {
             Vec3 away=forward().scale(1.2);
             v.push(away.x,.25,away.z);v.hurtMarked=true;
         }
-        victimId=null;holdTicks=0;grabCooldown=Math.max(grabCooldown,140);
+        victimId=null;holdTicks=0;grabCooldown=Math.max(grabCooldown,95);
         action(RELEASE,12);entityData.set(OPEN,.8F);
     }
     @Override public boolean hurt(DamageSource source,float damage){
