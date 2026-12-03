@@ -232,7 +232,7 @@ public final class NightingaleEntity extends PathfinderMob implements net.minecr
         }
     }
     @Override public boolean hurt(DamageSource source,float amount){
-        if(phase()==Phase.TRANSFORMING)amount*=.25F;
+        if(phase()==Phase.TRANSFORMING)amount*=.70F;
         boolean hit=super.hurt(source,amount);
         if(hit&&!level().isClientSide){entityData.set(IMPACT,Math.min(1,amount/12));
             if(isAlive()&&source.getEntity() instanceof LivingEntity attacker&&valid(attacker)){
