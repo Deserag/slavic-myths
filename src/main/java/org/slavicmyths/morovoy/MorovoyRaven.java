@@ -60,9 +60,10 @@ public final class MorovoyRaven extends PathfinderMob {
         moveControl = new FlyingMoveControl(this, 24, true);
         xpReward = 0; // Rewards remain deliberately unbalanced/unimplemented (#392).
     }
+    @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     public boolean minion() { return getType() == MorovoyRavenContent.MINION.get(); }
     public static AttributeSupplier.Builder attributes(boolean minion) {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, minion ? 28 : 1600).add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.FLYING_SPEED, minion ? .65 : .5).add(Attributes.FOLLOW_RANGE, minion ? 28 : 68).add(Attributes.ATTACK_DAMAGE, minion ? 4 : 13).add(Attributes.KNOCKBACK_RESISTANCE, minion ? .1 : .8);
+        return createMobAttributes().add(Attributes.MAX_HEALTH, minion ? 28 : 2000).add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.FLYING_SPEED, minion ? .65 : .5).add(Attributes.FOLLOW_RANGE, minion ? 28 : 68).add(Attributes.ATTACK_DAMAGE, minion ? 4 : 13).add(Attributes.KNOCKBACK_RESISTANCE, minion ? .1 : .8);
     }
     @Override protected PathNavigation createNavigation(Level world) {
         FlyingPathNavigation path = new FlyingPathNavigation(this, world);
@@ -110,7 +111,7 @@ public final class MorovoyRaven extends PathfinderMob {
         strikeDone = false;
     }
     private boolean valid(LivingEntity target) {
-        return target instanceof Player p && p.isAlive() && !p.isSpectator() && !p.isCreative() && !isAlliedTo(p);
+        return target instanceof Player p && p.isAlive() && !p.isSpectator() && !p.isCreative() && !isAlliedTo(p)&&org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE);
     }
     @Override public boolean isAlliedTo(Entity other) {
         if(staffOwner!=null&&(staffOwner.equals(other.getUUID())||other instanceof MorovoyRaven bird&&staffOwner.equals(bird.staffOwner)))return true;
@@ -210,11 +211,11 @@ public final class MorovoyRaven extends PathfinderMob {
         } else if (pose() == PROJECTILE) {
             brake();
             if (phaseTicks == 12 || phaseTicks == 24 || phaseTicks == 36) shoot(world, target);
-            if (phaseTicks >= 48) finishAttack(world, 65);
+            if (phaseTicks >= 48) finishAttack(world, 48);
         } else if (pose() == SUMMON) {
             brake();
             if (phaseTicks == 24) { playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.6F, .8F); summon(world); }
-            if (phaseTicks >= 55) finishAttack(world, 80);
+            if (phaseTicks >= 55) finishAttack(world, 60);
         } else if (pose() == DIVE) {
             if (phaseTicks < 15) { brake(); waypoint = target.position().add(0, .9, 0); }
             else {
@@ -231,12 +232,12 @@ public final class MorovoyRaven extends PathfinderMob {
         } else if (pose() == CLAWS) {
             brake();
             if (phaseTicks == 14) hitCone(target, 3.7, .35, 15, .7F);
-            if (phaseTicks >= 27) finishAttack(world, 70);
+            if (phaseTicks >= 27) finishAttack(world, 52);
         } else if (pose() == WING) {
             brake();
             if (phaseTicks >= 11 && phaseTicks <= 19 && phaseTicks % 2 == 1) wingTelegraph(world);
             if (phaseTicks == 19) { playSound(SoundEvents.PHANTOM_FLAP, 3.4F, .66F); wingSweep(world); }
-            if (phaseTicks >= 36) finishAttack(world, 72);
+            if (phaseTicks >= 36) finishAttack(world, 54);
         } else if (pose() == RECOVER) {
             Vec3 center = home == null ? position() : Vec3.atCenterOf(home).add(0, 14, 0);
             steer(world, center, .35);
@@ -343,7 +344,7 @@ public final class MorovoyRaven extends PathfinderMob {
         if (!valid(victim) || !hasLineOfSight(victim)) return;
         if (victim.hurt(damageSources().mobAttack(this), damage)) {
             victim.addEffect(new MobEffectInstance(MobEffects.POISON, 70, 0));
-            victim.knockback(knockback, victim.getX() - getX(), victim.getZ() - getZ());
+            if(org.slavicmyths.combat.CombatTargeting.canControl(this,victim))victim.knockback(knockback, getX()-victim.getX(), getZ()-victim.getZ());
         }
     }
     private void hitCone(LivingEntity target, double reach, double dotMinimum, float damage, float knockback) {
@@ -431,6 +432,7 @@ public final class MorovoyRaven extends PathfinderMob {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if(!minion()){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1600D){float old=getHealth();hp.setBaseValue(2000D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,1024D,getMaxHealth()));}}
         home = tag.getBoolean("HasHome") ? new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ")) : null;
         parent = tag.hasUUID("Parent") ? tag.getUUID("Parent") : null;
         staffOwner=tag.hasUUID("StaffOwner")?tag.getUUID("StaffOwner"):null;
