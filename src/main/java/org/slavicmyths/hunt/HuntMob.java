@@ -49,7 +49,7 @@ public abstract class HuntMob extends LandSpiritEntity {
  protected boolean miniBoss(){return true;}
  protected boolean showsHuntBar(){return true;}
  public HuntTarget huntTarget(){return oven()?HuntTarget.OVINNIK:HuntTarget.VOLKOLAK;}
- public static AttributeSupplier.Builder attributes(boolean o){return createMobAttributes().add(Attributes.MAX_HEALTH,o?175:165).add(Attributes.ATTACK_DAMAGE,o?10:9).add(Attributes.MOVEMENT_SPEED,o?.245:.335).add(Attributes.ARMOR,o?10:7).add(Attributes.ARMOR_TOUGHNESS,o?2:0).add(Attributes.KNOCKBACK_RESISTANCE,o?.55:.25).add(Attributes.FOLLOW_RANGE,o?32:36);}
+ public static AttributeSupplier.Builder attributes(boolean o){return createMobAttributes().add(Attributes.MAX_HEALTH,o?250:300).add(Attributes.ATTACK_DAMAGE,o?10:9).add(Attributes.MOVEMENT_SPEED,o?.245:.335).add(Attributes.ARMOR,o?10:7).add(Attributes.ARMOR_TOUGHNESS,o?2:0).add(Attributes.KNOCKBACK_RESISTANCE,o?.55:.25).add(Attributes.FOLLOW_RANGE,o?32:36);}
  @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(ACTION,0);builder.define(START,0);builder.define(RAGE,false);}
  public Move action(){return Move.values()[entityData.get(ACTION)];}public boolean rage(){return entityData.get(RAGE);}public float elapsed(float partial){return Math.max(0,(int)level().getGameTime()-entityData.get(START)+partial);}
  @Override protected boolean usesSpiritSchedule(){return false;}
@@ -132,6 +132,6 @@ public abstract class HuntMob extends LandSpiritEntity {
  @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);owner=n.hasUUID("HuntOwner")?n.getUUID("HuntOwner"):null;entityData.set(RAGE,n.getBoolean("HuntRage")||n.getBoolean("Enraged"));CompoundTag cd=n.getCompound("HuntTimers");for(Move m:Move.values())timers.put(m,Math.max(0,Math.min(m.cooldown,cd.getInt(m.name()))));entityData.set(ACTION,0);
   if(!miniBoss())return;
   // Saved 0.8.x attributes must not silently retain the old 140-HP Ovinnik profile.
-  getAttribute(Attributes.MAX_HEALTH).setBaseValue(oven()?175:165);getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(oven()?10:9);getAttribute(Attributes.ARMOR).setBaseValue(oven()?10:7);getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(oven()?2:0);getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(oven()?.55:.25);getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(oven()?32:36);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(HuntRules.nightSpeed(oven(),rage(),!level().isDay(),level().getMoonPhase()==0,false));
+  getAttribute(Attributes.MAX_HEALTH).setBaseValue(oven()?250:300);getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(oven()?10:9);getAttribute(Attributes.ARMOR).setBaseValue(oven()?10:7);getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(oven()?2:0);getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(oven()?.55:.25);getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(oven()?32:36);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(HuntRules.nightSpeed(oven(),rage(),!level().isDay(),level().getMoonPhase()==0,false));
  }
 }
