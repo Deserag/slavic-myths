@@ -46,6 +46,7 @@ public final class Ocean26ClientProbe {
     private static final boolean HOLD = Boolean.getBoolean("ocean26.hold");
     private static final boolean VISUAL = Boolean.getBoolean("ocean26.visual");
     private static final boolean MODULAR_VISUAL = Boolean.getBoolean("ocean26.modularVisual");
+    private static final boolean CAMERA_CHECKS = Boolean.getBoolean("ocean26.cameraChecks");
     private static final boolean LONG_FORWARD = Boolean.getBoolean("ocean26.longForward");
     private static volatile boolean modularSetupRequested, modularReady;
     private static int phase;
@@ -77,9 +78,9 @@ public final class Ocean26ClientProbe {
         if (phase != 2 || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES)
             return;
         boolean forwardWindow = LONG_FORWARD && elapsed >= 32 && elapsed <= 95;
-        boolean turnWindow = !LONG_FORWARD && !MODULAR_VISUAL
+        boolean turnWindow = !LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)
                 && elapsed >= 20 && elapsed <= 40;
-        boolean dismountWindow = !LONG_FORWARD && !MODULAR_VISUAL
+        boolean dismountWindow = !LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)
                 && elapsed >= 54 && elapsed <= 88;
         if (!forwardWindow && !dismountWindow && !turnWindow) return;
         Minecraft mc = Minecraft.getInstance();
@@ -212,7 +213,10 @@ public final class Ocean26ClientProbe {
                     }
                     System.out.println("OCEAN26_SPAWN_RAILS class=" + shipClass
                             + " joined=" + joinedRails);
-                    if (joinedRails == 0) return;
+                    // Accepted modular hulls deliberately omit deck fences.
+                    // Validate connected rails only if this blueprint contains them.
+                    boolean expectsRails=ShipModularBlockHull.localPalette(config).values().stream().anyMatch(state->state.is(Blocks.SPRUCE_FENCE));
+                    if (expectsRails && joinedRails == 0) return;
                     if (SAVE_MOVING) {
                         BlockPos chestPos = org.slavicmyths.ships.FirstShipBlockHull.world(
                                 ship.blockAnchor(), ship.quarterTurns(), 2, 5, 0);
@@ -399,7 +403,7 @@ public final class Ocean26ClientProbe {
                         + " mostNegativeForwardStep=" + mostNegativeForwardStep
                         + " maxStep=" + largestMotionStep
                         + " maxYawStep=" + largestYawStep);
-                if (!LONG_FORWARD && !MODULAR_VISUAL) {
+                if (!LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)) {
                     System.out.println("OCEAN26_TURN_SEAT frames=" + turnFrames
                             + " maxError=" + maximumTurnSeatError);
                     if (turnFrames < 10 || maximumTurnSeatError > .04D) {
@@ -424,7 +428,7 @@ public final class Ocean26ClientProbe {
             if (mc.player.getVehicle() instanceof FirstShipEntity body)
                 mc.player.setYRot(body.getYRot());
         }
-        if (elapsed == 50 && !LONG_FORWARD && !MODULAR_VISUAL)
+        if (elapsed == 50 && !LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS))
             mc.options.setCameraType(CameraType.FIRST_PERSON);
         if (elapsed == 20 || elapsed == 65)
             Screenshot.grab(mc.gameDirectory, mc.getMainRenderTarget(),
@@ -511,7 +515,7 @@ public final class Ocean26ClientProbe {
             });
         }
         if (elapsed == 100) {
-            if (!LONG_FORWARD && !MODULAR_VISUAL) {
+            if (!LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)) {
                 System.out.println("OCEAN26_DISMOUNT_CAMERA frames=" + dismountCameraFrames
                         + " maxLocalStep=" + maximumDismountCameraStep);
                 if (dismountCameraFrames < 20 || maximumDismountCameraStep > .12D) {

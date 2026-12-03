@@ -17,7 +17,9 @@ import org.slavicmyths.ships.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class ShipyardPreview {
     private static int ticks,sailWorldTicks,engineClass=-1,engineTicks;
-    private static volatile boolean engineReady;
+    private static volatile boolean engineReady,shutdownSaveReady;
+    private static int shutdownAt=-1;
+    private static boolean shutdownSaveRequested;
     private static final boolean PATTERNS=Boolean.getBoolean("shipyard.patternPreview");
     private static final boolean SAIL=Boolean.getBoolean("shipyard.sailPreview");
     private static final boolean WOOD=Boolean.getBoolean("shipyard.woodPreview");
@@ -56,6 +58,16 @@ public final class ShipyardPreview {
             });
         }
         if(!ready)return;
+        if(shutdownAt>=0){
+            // Let the generation requested by the last long-distance fixture
+            // teleport settle while the integrated server is still ticking.
+            if(ticks>=shutdownAt&&!shutdownSaveRequested){
+                shutdownSaveRequested=true;
+                server.execute(()->{server.saveEverything(true,false,true);System.out.println("SHIPYARD_PREVIEW_SAVE_COMPLETE");shutdownSaveReady=true;});
+            }
+            if(shutdownSaveReady)mc.stop();
+            return;
+        }
         mc.options.hideGui=ticks<120;
         if(ticks<120){mc.player.setYRot(-40F);mc.player.setXRot(17F);}
         if(ticks==90) mc.gui.getChat().clearMessages(true);
@@ -154,7 +166,7 @@ public final class ShipyardPreview {
             engineTicks++;
             if(engineTicks==25)Screenshot.grab(mc.gameDirectory,"ship-engine-"+ShipSectionPlan.ShipClass.values()[engineClass]+".png",mc.getMainRenderTarget(),c->{});
             if(engineTicks==45){engineReady=false;engineTicks=0;if(++engineClass<4)setupEngine(mc,server,engineClass);else{
-                try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),"PASS six custom catalogue layers applied by server; four below-deck engine rooms captured, III/IV include hopper and fuel chest");}catch(Exception e){throw new IllegalStateException(e);}mc.stop();}}
+                try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),"PASS six custom catalogue layers applied by server; four below-deck engine rooms captured, III/IV include hopper and fuel chest");}catch(Exception e){throw new IllegalStateException(e);}shutdownAt=ticks+200;}}
         }
         if(SAIL&&(!PATTERNS&&sailWorldTicks==75||ticks==1200)){
             if(!sailWorldReady)try{Files.writeString(mc.gameDirectory.toPath().resolve("shipyard-preview-result.txt"),"FAIL decorated world ship placement");}catch(Exception e){throw new IllegalStateException(e);}

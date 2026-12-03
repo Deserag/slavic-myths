@@ -12,6 +12,111 @@ import org.slavicmyths.ships.*;
 @GameTestHolder("slavicmyths_ship_flight")
 @PrefixGameTestTemplate(false)
 public final class ShipFlightGameTest {
+    /** Actual physical hull -> detached body -> higher lake -> key -> restored hull. */
+    @GameTest(template="empty",timeoutTicks=200,batch="flight_four_class_lifecycle")
+    public static void fourClassCargoFlightPackingLifecycle(GameTestHelper t){
+        var level=t.getLevel();int number=0;
+        for(var kind:ShipSectionPlan.ShipClass.values()){
+            var marks=new java.util.ArrayList<ShipSailAppearance.Mark>();
+            for(int i=0;i<16;i++)marks.add(new ShipSailAppearance.Mark(i%2==0?"slavicmyths:sail_sun":"slavicmyths:sail_moon",i%16));
+            var config=ShipBuildConfiguration.initial(kind).withWood("slavicmyths:linden_planks").withSails(new ShipSailAppearance(11,0,marks));
+            var anchor=t.absolutePos(new BlockPos(25+number++*180,100,25));
+            net.minecraft.nbt.ListTag cargo=new net.minecraft.nbt.ListTag();boolean chestPair=false;
+            for(var state:new net.minecraft.world.level.block.state.BlockState[]{
+                    org.slavicmyths.infernalfurnace.InfernalFurnace.BLOCK.get().defaultBlockState(),
+                    Blocks.CHEST.defaultBlockState(),Blocks.CHEST.defaultBlockState(),Blocks.BARREL.defaultBlockState(),Blocks.RED_BED.defaultBlockState()}){
+                if(state.is(Blocks.CHEST)&&chestPair)continue;
+                net.minecraft.nbt.ListTag added=null;
+                for(int y=1;y<16&&added==null;y++)for(int x=-config.width()/2;x<=config.width()/2&&added==null;x++)for(int z=-config.length()/2;z<=config.length()/2&&added==null;z++){
+                    var cell=new BlockPos(x,y,z);var candidate=ShipModularBlockHull.withAddedMovingCargo(level,config,cargo,cell,state);
+                    if(candidate==null)continue;
+                    if(state.is(Blocks.CHEST)){
+                        candidate=ShipModularBlockHull.withAddedMovingCargo(level,config,candidate,cell.east(),state);
+                        if(candidate==null)continue;chestPair=true;
+                    }
+                    added=candidate;
+                }
+                t.assertTrue(added!=null,"Cannot furnish "+kind+" with "+state);cargo=added;
+            }
+            // Every storage has a distinguishable inventory; furnace fuel is preserved too.
+            int expectedDiamonds=0;
+            for(int i=0;i<cargo.size();i++){
+                var row=cargo.getCompound(i);String id=row.getString("BlockId");
+                if(row.getInt("Kind")==1||row.getInt("Kind")==2){
+                    var contents=net.minecraft.core.NonNullList.withSize(27,net.minecraft.world.item.ItemStack.EMPTY);
+                    contents.set(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,i+3));expectedDiamonds+=i+3;
+                    net.minecraft.world.ContainerHelper.saveAllItems(row.getCompound("BlockEntity"),contents,level.registryAccess());
+                }else if(id.equals("slavicmyths:infernal_furnace")){
+                    var contents=net.minecraft.core.NonNullList.withSize(3,net.minecraft.world.item.ItemStack.EMPTY);
+                    contents.set(1,new net.minecraft.world.item.ItemStack(org.slavicmyths.infernalfurnace.InfernalFurnace.COAL.get(),8));
+                    net.minecraft.world.ContainerHelper.saveAllItems(row.getCompound("BlockEntity"),contents,level.registryAccess());
+                }
+            }
+            t.assertTrue(expectedDiamonds>0,"Storage fixture has no valuables "+kind);
+            var palette=ShipModularBlockHull.localMotionPalette(config,cargo);
+            int minX=palette.keySet().stream().mapToInt(BlockPos::getX).min().orElseThrow()-4,maxX=palette.keySet().stream().mapToInt(BlockPos::getX).max().orElseThrow()+4;
+            int minZ=palette.keySet().stream().mapToInt(BlockPos::getZ).min().orElseThrow()-4,maxZ=palette.keySet().stream().mapToInt(BlockPos::getZ).max().orElseThrow()+4;
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)for(int y=-1;y<=0;y++)level.setBlock(anchor.offset(x,y,z),Blocks.WATER.defaultBlockState(),2);
+            t.assertTrue(ShipModularBlockHull.place(level,anchor,0,config,cargo),"Initial hull placement failed "+kind);
+            var body=ShipMovingContraption.prepare(level,anchor,0,config);
+            t.assertTrue(body!=null&&body.detach(level,anchor),"Cannot detach furnished hull "+kind);
+            body.tick(level,new ShipRigidMotion.Control(1,0));
+            for(int tick=0;tick<100;tick++)body.tick(level,ShipRigidMotion.Control.IDLE);
+            t.assertTrue(body.startFlight(),"Cannot launch "+kind);body.addFlightCoal();
+            for(int tick=0;tick<100&&body.height()<anchor.getY()+9;tick++)body.advanceFlight(level,1,false);
+            t.assertTrue(body.height()>anchor.getY()+6,"Cannot climb above destination lake "+kind);
+            var airborne=ShipMovingContraption.load(body.save());
+            t.assertTrue(airborne!=null&&airborne.modularConfiguration().equals(config)&&!airborne.park(level),"Airborne reload/packing guard failed "+kind);
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)for(int y=4;y<=5;y++)level.setBlock(anchor.offset(x,y,z),Blocks.WATER.defaultBlockState(),2);
+            for(int tick=0;tick<240&&airborne.mode()==ShipMovingContraption.TravelMode.AIR;tick++)airborne.advanceFlight(level,-1,false);
+            t.assertTrue(airborne.mode()==ShipMovingContraption.TravelMode.WATER&&airborne.waterlineY()==anchor.getY()+5,"Higher lake landing failed "+kind);
+            t.assertTrue(airborne.park(level),"Cannot moor after flight "+kind);
+            var moored=BlockPos.containing(airborne.pose().x(),airborne.waterlineY(),airborne.pose().z());
+            var owner=Ocean26GameTests.player(level,"Lifecycle"+kind,new net.minecraft.world.phys.Vec3(moored.getX()+config.width()+16,moored.getY()+3,moored.getZ()));owner.getAbilities().instabuild=true;
+            for(int i=0;i<cargo.size();i++)if(cargo.getCompound(i).getInt("Kind")==1){
+                var row=cargo.getCompound(i);var chestPos=moored.offset(row.getInt("X"),row.getInt("Y"),row.getInt("Z"));
+                owner.openMenu(level.getBlockState(chestPos).getMenuProvider(level,chestPos));
+                t.assertTrue(owner.containerMenu instanceof net.minecraft.world.inventory.ChestMenu menu&&menu.getContainer().getContainerSize()==54,"Double chest menu lost after flight "+kind);
+                owner.closeContainer();break;
+            }
+            long priorDay=level.getDayTime();level.setDayTime(18000L);level.updateSkyBrightness();
+            for(int i=0;i<cargo.size();i++){
+                var row=cargo.getCompound(i);if(!row.getCompound("State").contains("part"))continue;
+                var bedPos=moored.offset(row.getInt("X"),row.getInt("Y"),row.getInt("Z"));
+                owner.teleportTo(bedPos.getX()+.5D,bedPos.getY()+.1D,bedPos.getZ()+.5D);
+                var sleep=owner.startSleepInBed(bedPos);
+                t.assertTrue(sleep.right().isPresent()&&owner.isSleeping(),"Cannot sleep on moored hull "+kind+": "+sleep);
+                var respawn=owner.getRespawnPosition();
+                t.assertTrue(respawn!=null&&level.getBlockState(respawn).getBlock() instanceof net.minecraft.world.level.block.BedBlock,"Bed created an absent-hull respawn "+kind);
+                owner.stopSleepInBed(true,true);break;
+            }
+            level.setDayTime(priorDay);level.updateSkyBrightness();
+            owner.teleportTo(moored.getX()+config.width()+16,moored.getY()+3,moored.getZ());
+            var kit=ShipyardModular.build(owner,config);var ship=RaftContent.FIRST_SHIP.get().create(level);ship.initializeNativeHull(moored,0);
+            t.assertTrue(ship.loadPacked(kit)&&level.addFreshEntity(ship),"Cannot initialize landed vessel "+kind);
+            owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(RaftContent.SHIPYARD_KEY.get()));
+            t.assertTrue(ship.packWithKey(owner)==net.minecraft.world.InteractionResult.CONSUME,"Key cannot pack after flight "+kind);
+            var absentBed=owner.findRespawnPositionAndUseSpawnBlock(false,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING);
+            t.assertTrue(absentBed.missingRespawnBlock(),"Packed-away bed was accepted as an airborne respawn "+kind);
+            net.minecraft.world.item.ItemStack packed=net.minecraft.world.item.ItemStack.EMPTY;int vessels=0;
+            for(int slot=0;slot<owner.getInventory().getContainerSize();slot++)if(owner.getInventory().getItem(slot).is(RaftContent.FIRST_SHIP_ITEM.get())){packed=owner.getInventory().getItem(slot);vessels+=packed.getCount();}
+            t.assertTrue(vessels==1&&ShipyardModular.configuration(packed).equals(config),"Packed vessel duplicated or appearance lost "+kind);
+            var restored=RaftContent.FIRST_SHIP.get().create(level);
+            t.assertTrue(restored.loadPacked(packed)&&ShipModularBlockHull.place(level,moored,0,config,restored.pendingBlockCargo()),"Cannot re-place packed vessel "+kind);
+            int actualDiamonds=0,actualCoal=0,bedParts=0;
+            for(var local:ShipModularBlockHull.localMotionPalette(config,restored.pendingBlockCargo()).keySet()){
+                var pos=moored.offset(local);if(level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.BedBlock)bedParts++;
+                if(level.getBlockEntity(pos) instanceof net.minecraft.world.Container storage)for(int slot=0;slot<storage.getContainerSize();slot++){
+                    var item=storage.getItem(slot);if(item.is(net.minecraft.world.item.Items.DIAMOND))actualDiamonds+=item.getCount();if(item.is(org.slavicmyths.infernalfurnace.InfernalFurnace.COAL.get()))actualCoal+=item.getCount();
+                }
+            }
+            t.assertTrue(actualDiamonds==expectedDiamonds&&actualCoal==8&&bedParts==2,"Cargo/fuel/bed changed across full voyage "+kind);
+            System.out.println("SHIP_FLIGHT_LIFECYCLE_PASS class="+kind+" layers=16 diamonds="+actualDiamonds+" furnaceCoal="+actualCoal+" beds="+bedParts+" vessels="+vessels+" mooredSleep=true absentBedFallback=true");
+            owner.discard();
+        }
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=120,batch="flight_engine_stack")
     public static void belowDeckHopperFuelConservation(GameTestHelper t){
         var level=t.getLevel();long originalTime=level.getGameTime();

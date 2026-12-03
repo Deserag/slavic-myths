@@ -126,15 +126,9 @@ public final class FirstShipEntity extends Boat {
                 Math.min(ShipRigidMotion.MAX_AIR_FORWARD, speed));
         clientMotionTurn = Math.max(-ShipRigidMotion.MAX_ANGULAR,
                 Math.min(ShipRigidMotion.MAX_ANGULAR, turn));
-        // Tracking may pause when the rider dismounts or the camera moves far
-        // from the hull. A stale velocity must never carry the client copy
-        // away from the server copy and make all block interactions miss.
-        if (position().distanceToSqr(x, y, z) > 9D) {
-            setPos(x, y, z);
-            xo = x; yo = y; zo = z;
-            setYRot(yaw);
-            yRotO = yaw;
-        }
+        // A tracking packet updates the target, never the displayed pose.
+        // Snapping at three blocks bypassed the tick's motion bounds and
+        // produced visible multi-block jumps while sailing or turning.
         clientMotionSteps = 3;
     }
 
@@ -1820,9 +1814,20 @@ public final class FirstShipEntity extends Boat {
                 // horizontal offset: all virtual cargo/helm hit tests use this pose.
                 boolean settled = clientThrottleDirection == 0
                         && Math.abs(clientMotionSpeed) <= .006D && Math.abs(clientMotionTurn) <= .12D;
-                setPos(settled ? clientMotionX : getX() + dx, clientMotionY,
-                        settled ? clientMotionZ : getZ() + dz);
-                setYRot(settled ? clientMotionYaw : getYRot() + (float)yawStep);
+                if (settled) {
+                    // Finish reconciliation at rest without a second teleport
+                    // at dismount. Cargo hit tests eventually use the exact
+                    // authoritative pose, including when velocity is zero.
+                    double distance = Math.hypot(errorX, errorZ);
+                    double fraction = distance <= ShipRigidMotion.MAX_FORWARD
+                            ? 1D : ShipRigidMotion.MAX_FORWARD / distance;
+                    dx = errorX * fraction;
+                    dz = errorZ * fraction;
+                    yawStep = Math.max(-ShipRigidMotion.MAX_ANGULAR,
+                            Math.min(ShipRigidMotion.MAX_ANGULAR, yawError));
+                }
+                setPos(getX() + dx, clientMotionY, getZ() + dz);
+                setYRot(getYRot() + (float)yawStep);
                 setYHeadRot(getYRot());
                 if (Math.abs(getY() - yo) > 1E-6D
                         || Math.abs(getX() - clientPreviousX) > 1E-6D
