@@ -1,4 +1,10 @@
 {
+  "tooltip.slavicmyths.legendary.navya_ostroga_spectral_sweep": "Shift + LMB — Spectral sweep: 15 damage to up to 3 targets in front, 4.5-block range, knockback; 8 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.navya_ostroga_grave_seal": "Shift + RMB — Grave seal: 18 damage within 7 blocks; Slowness for 2 seconds, or Wither for 3 seconds against an already slowed target; 12 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.shadow_knife_veil": "Shift + LMB — Shadow veil: Invisibility and Speed I for 3 seconds; 14 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.volcanic_heart_lash": "Shift + LMB — Molten lash: 16 damage within 6 blocks, fire for 3 seconds and knockback; 9 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.infernal_bow_ember_shot": "Shift + LMB — Ember shot: quick shot without drawing, 9 base damage; standard arrow consumption; 6 seconds cooldown.",
+  "tooltip.slavicmyths.legendary.empowered_infernal_bow_ash_shot": "Shift + LMB — Ash shot: quick shot without drawing, 12 base damage and the upgraded bow's Slowness; standard arrow consumption; 6 seconds cooldown.",
   "tooltip.slavicmyths.legendary.polkan_axe_command": "Shift + RMB — Prince's command: Resistance I for 3 seconds, Weakness II to eligible enemies within 5 blocks for 4 seconds; 12 seconds cooldown.",
   "tooltip.slavicmyths.legendary.skarapeya_needle_venom_thread": "RMB — Venom thread: 16 damage and selected venom to up to 3 targets in a line within 12 blocks; 2 durability, 5 seconds cooldown.",
   "tooltip.slavicmyths.legendary.lomeya_cross_strike": "Shift+LMB — Crossed strike: 32 damage to up to 4 targets, knockback, 10 seconds cooldown.",

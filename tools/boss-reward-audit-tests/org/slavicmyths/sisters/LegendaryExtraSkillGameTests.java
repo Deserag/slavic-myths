@@ -91,6 +91,32 @@ public final class LegendaryExtraSkillGameTests {
         t.succeed();
     }
     @GameTest(template="empty")
+    public static void netherExtraSlotsAndAmmo(GameTestHelper t){
+        var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"NetherLegendary"));
+        p.getInventory().clearContent();
+        p.setShiftKeyDown(true);
+        var knife=stack(Skill.SHADOW_VEIL);p.setItemInHand(InteractionHand.MAIN_HAND,knife);
+        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+        t.assertTrue(p.hasEffect(MobEffects.INVISIBILITY)&&p.hasEffect(MobEffects.MOVEMENT_SPEED),"Shadow veil failed");
+        t.assertTrue(PathData.data(p).getLong(Skill.SHADOW_VEIL.key())==t.getLevel().getGameTime()+280,"Shadow cooldown failed");
+        t.assertTrue(PathData.data(p).getLong(Skill.OSTROGA_SWEEP.key())==0,"Other weapon cooldown changed");
+        p.removeAllEffects();
+        var bow=stack(Skill.INFERNAL_QUICK);p.setItemInHand(InteractionHand.MAIN_HAND,bow);
+        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+        t.assertTrue(PathData.data(p).getLong(Skill.INFERNAL_QUICK.key())==0,"Ammo-less bow triggered quick-shot cooldown");
+        p.getInventory().setItem(1,new ItemStack(Items.ARROW,2));
+        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+        t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Quick shot did not consume one arrow");
+        t.assertTrue(PathData.data(p).getLong(Skill.INFERNAL_QUICK.key())==t.getLevel().getGameTime()+120,"Quick shot cooldown failed");
+        t.assertTrue(org.slavicmyths.nethersmithing.NetherSkills.ready(p,bow,"infernal_bow"),"Quick shot consumed the native charged-skill timer");
+        LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
+        t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Cooldown allowed a second shot");
+        for(var a:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class,
+            p.getBoundingBox().inflate(8),a->a.getOwner()==p))a.discard();
+        p.getInventory().clearContent();p.setShiftKeyDown(false);
+        t.succeed();
+    }
+    @GameTest(template="empty")
     public static void serverShiftAndCooldownMirror(GameTestHelper t){
         var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"LegendaryAudit"));
         p.setItemInHand(InteractionHand.MAIN_HAND,stack(Skill.AXE));

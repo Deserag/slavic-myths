@@ -1,4 +1,10 @@
 {
+  "tooltip.slavicmyths.legendary.navya_ostroga_spectral_sweep": "Shift + ЛКМ — Призрачный размах: 15 урона до 3 целей, радиус 4,5 блока, отталкивание; откат 8 с.",
+  "tooltip.slavicmyths.legendary.navya_ostroga_grave_seal": "Shift + ПКМ — Печать Нави: 18 урона на расстоянии до 7 блоков; замедление на 2 с., а по уже замедленной цели — иссушение на 3 с.; откат 12 с.",
+  "tooltip.slavicmyths.legendary.shadow_knife_veil": "Shift + ЛКМ — Завеса теней: Невидимость и Скорость I на 3 с.; откат 14 с.",
+  "tooltip.slavicmyths.legendary.volcanic_heart_lash": "Shift + ЛКМ — Раскалённая цепь: 16 урона до 6 блоков, огонь на 3 с. и отталкивание; откат 9 с.",
+  "tooltip.slavicmyths.legendary.infernal_bow_ember_shot": "Shift + ЛКМ — Угольная стрела: быстрый выстрел без натяжения, 9 базового урона; расходует стрелу по обычным правилам; откат 6 с.",
+  "tooltip.slavicmyths.legendary.empowered_infernal_bow_ash_shot": "Shift + ЛКМ — Пепельная стрела: быстрый выстрел без натяжения, 12 базового урона и замедление усиленного лука; расходует стрелу по обычным правилам; откат 6 с.",
   "tooltip.slavicmyths.legendary.polkan_axe_command": "Shift + ПКМ — Приказ князя: Сопротивление I на 3 с.; Слабость II врагам в 5 блоках на 4 с.; откат 12 с.",
   "tooltip.slavicmyths.legendary.skarapeya_needle_venom_thread": "ПКМ — Ядовитая нить: 16 урона и выбранный яд по 3 целям на линии до 12 блоков; 2 прочности, откат 5 с.",
   "tooltip.slavicmyths.legendary.lomeya_cross_strike": "Shift+ЛКМ — Скрещённый удар: до 4 целей, 32 урона, отталкивание, откат 10 с.",

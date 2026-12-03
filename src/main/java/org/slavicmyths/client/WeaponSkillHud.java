@@ -16,6 +16,9 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
 public final class WeaponSkillHud {
     private static final long VANILLA=Long.MIN_VALUE;
+    // Explicit temporary item previews: not individual finished skill textures.
+    // Remove an entry when its approved PNG and normal texture mapping are added.
+    private static final Set<String> PENDING_INDIVIDUAL_ART = Set.of("navya_ostroga_spectral_sweep", "navya_ostroga_grave_seal", "shadow_knife_veil", "volcanic_heart_lash", "infernal_bow_ember_shot", "empowered_infernal_bow_ash_shot");
     private record Skill(String icon, String key, long remaining) {}
     // Approved 2026-11-23 marine-skill art; transparent 32px PNGs rendered at 16 GUI pixels.
     private static final Map<String, ResourceLocation> MARINE_ICONS = Map.of(
@@ -129,7 +132,7 @@ public final class WeaponSkillHud {
             var g=event.getGuiGraphics();
             int x=6,y=g.guiHeight()-70;
             drawSlot(g,mc,new Skill("zhelva_shield_perfect_guard","",
-                    shieldTag.getLong("MarineGuardReady")-mc.level.getGameTime()),x,y,0);
+                    shieldTag.getLong("MarineGuardReady")-mc.level.getGameTime()),offhand,x,y,0);
         }
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getNamespace().equals("slavicmyths"))return;
@@ -477,15 +480,16 @@ public final class WeaponSkillHud {
         int x=6,y=g.guiHeight()-44;
         for(var skill:skills){
             float shared=skill.remaining==VANILLA?mc.player.getCooldowns().getCooldownPercent(stack.getItem(),0):0;
-            drawSlot(g,mc,skill,x,y,shared);
+            drawSlot(g,mc,skill,stack,x,y,shared);
             if(id.getPath().equals("storm_harpoon"))for(int i=0;i<4;i++)
                 g.fill(x+i*4,y+16,x+i*4+3,y+18,i<tag.getInt("MarineHarpoonHits")?0xFF89E1F2:0xFF454955);
             x+=22;
         }
     }
-    private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,int x,int y,float shared){
+    private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,net.minecraft.world.item.ItemStack stack,int x,int y,float shared){
         g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
-        icon(g,skill.icon,x,y);
+        if(PENDING_INDIVIDUAL_ART.contains(skill.icon))g.renderItem(stack,x,y);
+        else icon(g,skill.icon,x,y);
         if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
         if(skill.remaining>0){
             g.fill(x,y,x+16,y+16,0xA0000000);

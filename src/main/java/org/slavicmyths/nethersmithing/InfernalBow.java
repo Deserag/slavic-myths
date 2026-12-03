@@ -18,10 +18,13 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
     private static final class Shot {
         final ServerPlayer owner;
         final ItemStack stack;
-        final boolean requested;
+        final boolean requested, quick;
         boolean committed, special;
         Shot(ServerPlayer player, ItemStack held, boolean skill) {
-            owner=player;stack=held;requested=skill;
+            this(player,held,skill,false);
+        }
+        Shot(ServerPlayer player, ItemStack held, boolean skill, boolean quickShot) {
+            owner=player;stack=held;requested=skill;quick=quickShot;
         }
     }
     private static final ThreadLocal<Shot> SHOT=new ThreadLocal<>();
@@ -55,6 +58,29 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
         finally { if(prior==null)SHOT.remove();else SHOT.set(prior); }
     }
 
+    /** Independent Shift+LMB action: uses the same ammunition and projectile pipeline as the native bow. */
+    public boolean quickShot(ServerPlayer player,ItemStack stack) {
+        if(stack!=player.getMainHandItem()||!player.isAlive()||player.isSpectator()||player.isUsingItem())return false;
+        ItemStack ammo=player.getProjectile(stack);
+        boolean creative=player.hasInfiniteMaterials();
+        if(ammo.isEmpty()&&!creative)return false;
+        int held=net.neoforged.neoforge.event.EventHooks.onArrowLoose(stack,player.serverLevel(),player,8,!ammo.isEmpty()||creative);
+        if(held<0)return false;
+        if(ammo.isEmpty())ammo=new ItemStack(net.minecraft.world.item.Items.ARROW);
+        var list=draw(stack,ammo,player);
+        if(list.isEmpty())return false;
+        Shot prior=SHOT.get(),quick=new Shot(player,stack,false,true);
+        SHOT.set(quick);
+        try {
+            shoot(player.serverLevel(),player,InteractionHand.MAIN_HAND,stack,list,empowered?3.2F:2.8F,.9F,false,null);
+        } finally {if(prior==null)SHOT.remove();else SHOT.set(prior);}
+        if(!quick.committed)return false;
+        player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
+        player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME,
+            player.getX(),player.getEyeY(),player.getZ(),8,.15,.15,.15,.02);
+        return true;
+    }
+
     @Override protected void shoot(ServerLevel server,LivingEntity owner,InteractionHand hand,ItemStack weapon,List<ItemStack> ammo,float velocity,float inaccuracy,boolean critical,LivingEntity target) {
         if(ammo.isEmpty())return;
         super.shoot(server,owner,hand,weapon,List.of(ammo.getFirst()),velocity,inaccuracy,critical,target);
@@ -69,13 +95,15 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
         super.shootProjectile(owner,projectile,index,velocity,inaccuracy,angle,target);
         if(!(projectile instanceof AbstractArrow arrow))return;
         Shot shot=SHOT.get();
+        boolean quick=shot!=null&&shot.owner==owner&&shot.quick;
         boolean special=shot!=null&&shot.owner==owner&&shot.requested&&velocity>=3.599F;
-        float raw=(special?(empowered?17F:14F):(empowered?14F:11.5F)*Math.min(1F,velocity/3.6F));
+        float raw=quick?(empowered?12F:9F):(special?(empowered?17F:14F):(empowered?14F:11.5F)*Math.min(1F,velocity/3.6F));
         arrow.getPersistentData().putFloat("InfernalRaw",raw);
         arrow.getPersistentData().putBoolean("InfernalSkill",special);
         arrow.getPersistentData().putBoolean("InfernalEmpowered",empowered);
         arrow.setBaseDamage(NetherWeaponRules.bowBase(raw,arrow.getDeltaMovement().length()));
         arrow.igniteForSeconds(6);
+        if(quick)shot.committed=true;
         if(special&&!shot.committed){
             shot.special=true;shot.committed=true;
             NetherSkills.consume(shot.owner,shot.stack,skillId());
