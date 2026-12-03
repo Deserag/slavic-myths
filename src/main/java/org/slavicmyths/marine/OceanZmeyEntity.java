@@ -93,8 +93,8 @@ public final class OceanZmeyEntity extends Monster {
     public OceanZmeyEntity(EntityType<? extends OceanZmeyEntity> type,Level level){
         super(type,level);xpReward=170;
         if(getAttribute(Attributes.MAX_HEALTH)!=null){
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024);
-            setHealth(1024);
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(1800);
+            setHealth(1800);
         }
         if(getAttribute(Attributes.ATTACK_DAMAGE)!=null)
             getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(26);
@@ -103,9 +103,11 @@ public final class OceanZmeyEntity extends Monster {
             parts[i]=new Segment(this,Math.max(.55F,r*2),Math.max(.55F,r*1.65F));
         }
     }
-    public static AttributeSupplier.Builder attributes(){
+    @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+ @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
+ public static AttributeSupplier.Builder attributes(){
         return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1024).add(Attributes.MOVEMENT_SPEED,.38)
+            .add(Attributes.MAX_HEALTH,1800).add(Attributes.MOVEMENT_SPEED,.46)
             .add(Attributes.ATTACK_DAMAGE,26).add(Attributes.ARMOR,13)
             .add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.FOLLOW_RANGE,64)
             .add(Attributes.KNOCKBACK_RESISTANCE,.95);
@@ -380,13 +382,13 @@ public final class OceanZmeyEntity extends Monster {
             flightCd=450;airborneTicks=190;entityData.set(AIRBORNE,true);
             begin(TAKEOFF,28);return;
         }
-        if(biteCd==0&&distance<9*9){biteCd=55;begin(BITE,32);return;}
-        if(grabCd==0&&distance<7*7){grabCd=175;begin(GRAB,55);return;}
-        if(tailCd==0&&distance<11*11){tailCd=130;begin(TAIL,42);return;}
-        if(stormCd==0&&distance<23*23){stormCd=270;begin(STORM,105);return;}
-        if(distance<8*8){setDeltaMovement(getDeltaMovement().scale(.58));return;}
+        if(biteCd==0&&distance<9*9){biteCd=38;begin(BITE,32);return;}
+        if(grabCd==0&&distance<7*7){grabCd=125;begin(GRAB,55);return;}
+        if(tailCd==0&&distance<11*11){tailCd=90;begin(TAIL,42);return;}
+        if(stormCd==0&&distance<23*23){stormCd=200;begin(STORM,105);return;}
+        if(distance<4*4){setDeltaMovement(getDeltaMovement().scale(.58));return;}
         if(!airborne()&&action()!=SWIM)begin(SWIM,0);
-        if(!airborne())moveToward(target.position().add(0,target.getBbHeight()*.4,0),.29);
+        if(!airborne())moveToward(target.position().add(0,target.getBbHeight()*.4,0),.36);
     }
     @Override public void startSeenByPlayer(ServerPlayer player){
         super.startSeenByPlayer(player);bar.addPlayer(player);
@@ -409,6 +411,7 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.readAdditionalSaveData(tag);
+        var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1800);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
         biteCd=tag.getInt("BiteCooldown");tailCd=tag.getInt("TailCooldown");
         grabCd=tag.getInt("GrabCooldown");stormCd=tag.getInt("StormCooldown");
         flightCd=tag.getInt("FlightCooldown");
