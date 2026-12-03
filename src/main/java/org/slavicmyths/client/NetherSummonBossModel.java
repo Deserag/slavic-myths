@@ -224,8 +224,11 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
         leftHand.xRot=rightHand.xRot=morova?.06F*Mth.sin(age*.13F):0;
         if(leftShin!=null){leftShin.xRot=Math.max(0,-leftLeg.xRot)*.35F;rightShin.xRot=Math.max(0,-rightLeg.xRot)*.35F;}
         if(e.action()!=0){
-            float progress=Mth.clamp(e.actionFrame()/30F,0,1);
+            float progress=Mth.clamp(e.actionFrame()/(e.action()==8?36F:30F),0,1);progress=progress*progress*(3-2*progress);
             switch(e.action()){
+                case 1 -> {leftArm.xRot=-1.25F*progress;rightArm.xRot=-1.25F*progress;head.xRot-=.35F*progress;}
+                case 2 -> {rightArm.xRot=-2.6F*progress;leftArm.xRot=-.55F*progress;body.yRot=.35F*progress;}
+                case 4,11 -> {leftArm.xRot=-1.8F*progress;rightArm.xRot=-1.8F*progress;leftArm.zRot=-.55F*progress;rightArm.zRot=.55F*progress;}
                 case 3 -> {leftArm.xRot=-.4F;leftArm.zRot=-1.4F*progress;rightArm.xRot=-1.1F;}
                 case 5,6,10 -> {leftArm.xRot=-2.6F*progress;rightArm.xRot=-2.6F*progress;}
                 case 8 -> {rightArm.xRot=-2.8F*progress;leftArm.xRot=-1.3F*progress;body.xRot=.18F*progress;}
@@ -236,7 +239,8 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
         }
         int contact=e.action()==8?36:30;
         if(e.action()!=0&&e.actionFrame()>=contact){
-            float recovery=1-Mth.clamp((e.actionFrame()-contact)/12F,0,1);
+            float recovery=1-Mth.clamp((e.actionFrame()-contact)/12F,0,1);recovery=recovery*recovery*(3-2*recovery);
+            leftArm.xRot*=recovery;rightArm.xRot*=recovery;leftArm.zRot*=recovery;rightArm.zRot*=recovery;leftForearm.xRot*=recovery;rightForearm.xRot*=recovery;body.yRot*=recovery;
             if(e.action()==2||e.action()==8){rightForearm.xRot=.25F*recovery;rightArm.xRot=.85F*recovery;leftArm.xRot=-.3F*recovery;body.xRot=.25F*recovery;}
             else if(e.action()==1||e.action()==3){rightArm.xRot=-.9F*recovery;leftArm.xRot=-.9F*recovery;leftArm.zRot=-.8F*recovery;}
         }
