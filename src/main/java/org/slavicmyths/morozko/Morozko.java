@@ -53,11 +53,11 @@ public class Morozko extends PathfinderMob implements Enemy {
  long now=w.getGameTime();children.removeIf(id->!(w.getEntity(id) instanceof IceDouble c)||!c.isAlive());
  if(battleTicks>=400&&children.size()<3&&now>=ready[7]){action(7);ready[7]=now+(next==1?700:560)+40;}
  else if(battleTicks>=240&&stormTicks==0&&now>=ready[3]){action(3);ready[3]=now+50+240+560;}
- else if(battleTicks>=160&&now>=ready[4]){action(4);ready[4]=now+(next>=2?221:260)+23;}
- else if(battleTicks>=100&&now>=ready[5]){action(5);ready[5]=now+(next>=2?306:360)+63;}
- else if(battleTicks>=200&&now>=ready[6]){action(6);ready[6]=now+440+42;}
- else if(distanceToSqr(t)<16&&now>=ready[1]){action(1);ready[1]=now+40;}
- else if(distanceToSqr(t)>=16&&distanceToSqr(t)<=400&&now>=ready[2]){action(2);ready[2]=now+50;}
+ else if(battleTicks>=160&&now>=ready[4]){action(4);ready[4]=now+(next>=2?168:200)+23;}
+ else if(battleTicks>=100&&now>=ready[5]){action(5);ready[5]=now+(next>=2?240:290)+63;}
+ else if(battleTicks>=200&&now>=ready[6]){action(6);ready[6]=now+350+42;}
+ else if(distanceToSqr(t)<16&&now>=ready[1]){action(1);ready[1]=now+28;}
+ else if(distanceToSqr(t)>=16&&distanceToSqr(t)<=400&&now>=ready[2]){action(2);ready[2]=now+34;}
  else if(distanceToSqr(t)>9&&position().distanceToSqr(anchor)<35*35)getNavigation().moveTo(t,1);
  if(tickCount%220==0)FrostContent.sound(this,"ambient");}
  protected void castTick(){var w=(ServerLevel)level();int a=action(),age=age();var t=getTarget();if(a==1&&age==10){FrostContent.sound(this,"staff_hit");for(var e:targets())if(FrostWorld.cone(this,e,3.5,55))hit(e,FrostRules.MELEE,8);}
@@ -81,5 +81,5 @@ public class Morozko extends PathfinderMob implements Enemy {
  @Override public void die(DamageSource s){if(this instanceof IceDouble){FrostContent.sound(this,"clone_break");super.die(s);}else if(level() instanceof ServerLevel)yieldTrial();}
  @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(!(this instanceof IceDouble))org.slavicmyths.combat.CreatureHealthBalance.mark(n);if(session!=null)n.putUUID("FrostSession",session);if(owner!=null)n.putUUID("FrostOwner",owner);n.putLong("FrostAnchor",net.minecraft.core.BlockPos.containing(anchor).asLong());}
- @Override public void readAdditionalSaveData(CompoundTag n){if(!(this instanceof IceDouble)){double oldBase=org.slavicmyths.combat.CreatureHealthBalance.savedBase(n,1000);n=org.slavicmyths.combat.CreatureHealthBalance.prepare(n,oldBase==1000?FrostRules.BOSS_HP:oldBase,1000,true);}super.readAdditionalSaveData(n);if(n.hasUUID("FrostSession"))session=n.getUUID("FrostSession");if(n.hasUUID("FrostOwner"))owner=n.getUUID("FrostOwner");anchor=Vec3.atBottomCenterOf(net.minecraft.core.BlockPos.of(n.getLong("FrostAnchor")));if(level() instanceof ServerLevel w&&session!=null){FrostLedger.get(w).session(session).putBoolean("Cancelled",true);FrostLedger.get(w).setDirty();}}
+ @Override public void readAdditionalSaveData(CompoundTag n){if(!(this instanceof IceDouble)){double oldBase=org.slavicmyths.combat.CreatureHealthBalance.savedBase(n,1000);n=org.slavicmyths.combat.CreatureHealthBalance.prepare(n,oldBase==1000?FrostRules.BOSS_HP:oldBase,1000,true);}super.readAdditionalSaveData(n);if(!(this instanceof IceDouble)){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1400D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(FrostRules.BOSS_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}}if(n.hasUUID("FrostSession"))session=n.getUUID("FrostSession");if(n.hasUUID("FrostOwner"))owner=n.getUUID("FrostOwner");anchor=Vec3.atBottomCenterOf(net.minecraft.core.BlockPos.of(n.getLong("FrostAnchor")));if(level() instanceof ServerLevel w&&session!=null){FrostLedger.get(w).session(session).putBoolean("Cancelled",true);FrostLedger.get(w).setDirty();}}
 }
