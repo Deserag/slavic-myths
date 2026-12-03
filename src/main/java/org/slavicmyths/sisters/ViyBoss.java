@@ -116,21 +116,21 @@ public final class ViyBoss extends Monster {
         var previous=p.getEffect(ModEffects.VIY_GAZE);
         int oldStage=previous==null?0:previous.getAmplifier()+1,stage=Math.min(5,oldStage+1);
         p.addEffect(new MobEffectInstance(ModEffects.VIY_GAZE,GAZE_MEMORY,stage-1,false,true,true));
-        if(stage==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,600,1));
+        if(stage==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,1));
         if(stage==2){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,600,2));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,600,1));
-            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,600,1));
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,2));
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,1));
+            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,240,1));
         }
         if(stage==3){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,600,3));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,600,2));
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,3));
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,2));
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,160,0));
             p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0));
         }
         if(stage==4){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,600,4));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,600,3));
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,4));
+            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,3));
             p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,240,0));
             p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));
         }
@@ -183,11 +183,11 @@ public final class ViyBoss extends Monster {
     }
     private void sweep(ServerLevel world,float amount,double radius){
         for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,2.8,radius),this::valid))
-            if(facing(p,radius))p.hurt(damageSources().mobAttack(this),amount);
+            if(Math.abs(p.getY()-getY())<3&&facing(p,radius)&&getSensing().hasLineOfSight(p))p.hurt(damageSources().mobAttack(this),amount);
     }
     private void area(ServerLevel world,Vec3 center,float radius,float amount){
         for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(21,5,21),this::valid))
-            if(Math.abs(p.getY()-center.y)<3&&p.position().multiply(1,0,1).distanceToSqr(center.multiply(1,0,1))<=radius*radius)
+            if(getSensing().hasLineOfSight(p)&&Math.abs(p.getY()-center.y)<3&&p.position().multiply(1,0,1).distanceToSqr(center.multiply(1,0,1))<=radius*radius)
                 p.hurt(damageSources().mobAttack(this),amount);
     }
     private void warning(ServerLevel world,Vec3 center,double radius){
@@ -199,7 +199,7 @@ public final class ViyBoss extends Monster {
     private void reachAndHold(ServerLevel world){
         if(heldPlayer!=null)return;
         for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(5,3,5),this::valid)){
-            if(!facing(p,5)||!getSensing().hasLineOfSight(p))continue;
+            if(!facing(p,5)||p.isBlocking()||!getSensing().hasLineOfSight(p)||!org.slavicmyths.combat.CombatTargeting.canControl(this,p))continue;
             heldPlayer=p.getUUID();
             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,76,6,false,false,false));
             break;
@@ -218,6 +218,7 @@ public final class ViyBoss extends Monster {
         Vec3 toEye=faceCenter().subtract(place.add(0,p.getEyeHeight(),0));
         float yaw=(float)(-Math.toDegrees(Math.atan2(toEye.x,toEye.z)));
         float pitch=(float)(-Math.toDegrees(Math.atan2(toEye.y,Math.sqrt(toEye.x*toEye.x+toEye.z*toEye.z))));
+        if(!world.hasChunkAt(net.minecraft.core.BlockPos.containing(place))||!world.noCollision(p,p.getBoundingBox().move(place.subtract(p.position())))||!getSensing().hasLineOfSight(p)){heldPlayer=null;return;}
         if(frame%5==0)p.connection.teleport(place.x,place.y,place.z,yaw,pitch);
         p.setDeltaMovement(Vec3.ZERO);
         if(frame==64)curse(p);
@@ -294,7 +295,7 @@ public final class ViyBoss extends Monster {
                         area(world,center,2.7F,29);
                     }
                 }
-                if(frame==106)area(world,lockedTarget,5,43);
+                if(frame==86||frame==96)warning(world,lockedTarget,5);if(frame==106)area(world,lockedTarget,5,32);
             }
             default->{}
         }
@@ -324,7 +325,8 @@ public final class ViyBoss extends Monster {
         if(phaseTwo()&&verdictCooldown<=0&&range<576){start(VERDICT,target);verdictCooldown=760;return;}
         if(phaseTwo()&&summonCooldown<=0&&range<576){start(SUMMON,target);summonCooldown=900;return;}
         if(phaseTwo()&&range>100){start(attackIndex++%2==0?FINGER:EYE_WAVE,target);return;}
-        if(range>49){start(phaseTwo()?RIFT:STOMP,target);return;}
+        if(!getSensing().hasLineOfSight(target)||range>24*24){getNavigation().moveTo(target,1.15);return;}
+        if(range>49){start(RIFT,target);return;}
         int option=attackIndex++%(phaseTwo()?7:4);
         int attack=phaseTwo()?switch(option){
             case 0->FIST;case 1->STOMP;case 2->IRON_HAND;case 3->RIFT;
