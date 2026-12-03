@@ -30,7 +30,7 @@ public final class WeaponInputNetwork {
                             || !player.isAlive() || player.isSpectator()) return;
                     WeaponInputHandler.Action action =
                             WeaponInputHandler.Action.fromId(payload.action());
-                    if (action == null) return;
+                    if (!validInputState(player, action)) return;
                     ItemStack held = player.getMainHandItem();
                     if (held.isEmpty()) return;
                     if (LegendaryExtraSkills.supports(held, action)) {
@@ -51,6 +51,15 @@ public final class WeaponInputNetwork {
                     if (!org.slavicmyths.rpg.PathData.ready(player, "weapon_input_request_"+action.id(), 2)) return;
                     handler.onWeaponAction(player, held, action);
                 }));
+    }
+
+    /** The server, not the client packet, decides whether the modifier and menu are valid. */
+    public static boolean validInputState(ServerPlayer player, WeaponInputHandler.Action action) {
+        if (action == null || !player.isAlive() || player.isSpectator()
+                || player.containerMenu != player.inventoryMenu) return false;
+        boolean shifted = action == WeaponInputHandler.Action.SHIFT_LEFT_CLICK
+                || action == WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
+        return shifted == player.isShiftKeyDown();
     }
 
     private WeaponInputNetwork() {}

@@ -63,6 +63,34 @@ public final class LegendaryExtraSkillGameTests {
         t.succeed();
     }
     @GameTest(template="empty")
+    public static void packetModifierAndOffhandShields(GameTestHelper t){
+        var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"ShieldLegendAudit"));
+        p.setShiftKeyDown(false);
+        t.assertTrue(org.slavicmyths.combat.WeaponInputNetwork.validInputState(p,Action.RIGHT_CLICK),"Ordinary input rejected");
+        t.assertTrue(!org.slavicmyths.combat.WeaponInputNetwork.validInputState(p,Action.SHIFT_RIGHT_CLICK),"Forged Shift accepted");
+        t.assertTrue(!org.slavicmyths.combat.WeaponInputNetwork.validInputState(p,null),"Unknown action accepted");
+        p.setShiftKeyDown(true);
+        t.assertTrue(org.slavicmyths.combat.WeaponInputNetwork.validInputState(p,Action.SHIFT_LEFT_CLICK),"Shift input rejected");
+        t.assertTrue(!org.slavicmyths.combat.WeaponInputNetwork.validInputState(p,Action.LEFT_CLICK),"Forged unmodified input accepted");
+        var shield=new ItemStack(org.slavicmyths.ninemor.NineMorContent.SHIELD.get());
+        p.setItemInHand(InteractionHand.OFF_HAND,shield);
+        // Offhand must retain vanilla blocking, even with Shift held.
+        shield.getItem().use(t.getLevel(),p,InteractionHand.OFF_HAND);
+        t.assertTrue(p.isUsingItem()&&p.getUsedItemHand()==InteractionHand.OFF_HAND,"Offhand Nine Mor shield failed to block");
+        t.assertTrue(p.getPersistentData().getLong("SlavicNineMorDomeReady")==0,"Offhand triggered main-hand dome");
+        p.stopUsingItem();
+        p.setShiftKeyDown(false);
+        var shell=new ItemStack(org.slavicmyths.marine.ZhelvaShield.ITEM.get());
+        p.setItemInHand(InteractionHand.OFF_HAND,shell);
+        long now=t.getLevel().getGameTime();
+        p.getPersistentData().putLong("MarineWeapon_perfectBlock",now+240);
+        shell.getItem().inventoryTick(shell,t.getLevel(),p,40,false);
+        t.assertTrue(!org.slavicmyths.marine.ZhelvaShield.ready(shell,now),"Offhand shell lost guard cooldown");
+        t.assertTrue(org.slavicmyths.marine.ZhelvaShield.ready(shell,now+240),"Shell guard did not become ready");
+        p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+        t.succeed();
+    }
+    @GameTest(template="empty")
     public static void serverShiftAndCooldownMirror(GameTestHelper t){
         var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"LegendaryAudit"));
         p.setItemInHand(InteractionHand.MAIN_HAND,stack(Skill.AXE));

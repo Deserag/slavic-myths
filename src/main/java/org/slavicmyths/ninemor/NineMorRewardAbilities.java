@@ -122,8 +122,8 @@ public final class NineMorRewardAbilities {
 
  public static InteractionResultHolder<ItemStack> shield(Level world,Player player,InteractionHand hand){
   ItemStack stack=player.getItemInHand(hand);
-  if(hand!=InteractionHand.MAIN_HAND)return InteractionResultHolder.pass(stack);
-  if(!player.isShiftKeyDown())return null;
+  // Only the main hand owns the active dome; let ShieldItem handle offhand blocking.
+  if(hand!=InteractionHand.MAIN_HAND||!player.isShiftKeyDown())return null;
   if(!(player instanceof ServerPlayer server))return InteractionResultHolder.consume(stack);
   long now=server.serverLevel().getGameTime();
   if(now<server.getPersistentData().getLong(DOME))return InteractionResultHolder.fail(stack);

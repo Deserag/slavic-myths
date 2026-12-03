@@ -120,6 +120,17 @@ public final class WeaponSkillHud {
         if(mc.player==null||mc.level==null||mc.screen!=null||mc.options.hideGui
                 ||mc.player.isSpectator()||mc.getCameraEntity()!=mc.player)return;
         var stack=mc.player.getMainHandItem();
+        // The offhand shield keeps its own passive cooldown even if the main hand
+        // is empty, vanilla, or has a different custom skill bar.
+        var offhand=mc.player.getOffhandItem();
+        if(offhand.is(org.slavicmyths.marine.ZhelvaShield.ITEM.get())
+                && !stack.is(org.slavicmyths.marine.ZhelvaShield.ITEM.get())){
+            var shieldTag=offhand.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            var g=event.getGuiGraphics();
+            int x=6,y=g.guiHeight()-70;
+            drawSlot(g,mc,new Skill("zhelva_shield_perfect_guard","",
+                    shieldTag.getLong("MarineGuardReady")-mc.level.getGameTime()),x,y,0);
+        }
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getNamespace().equals("slavicmyths"))return;
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
@@ -444,7 +455,7 @@ public final class WeaponSkillHud {
             case "thunder_spear" ->
                 skills.add(new Skill("thunder_spear_passive_discharge", "",VANILLA));
             case "zhelva_shield" ->
-                skills.add(new Skill("zhelva_shield_perfect_guard", "R",tag.getLong("MarineWeapon_perfectBlock")-now));
+                skills.add(new Skill("zhelva_shield_perfect_guard", "R",tag.getLong("MarineGuardReady")-now));
             default -> {
                 if(!WeaponTooltips.isWeapon(id.getPath()))return;
                 boolean chargedWeapon=stack.getItem() instanceof org.slavicmyths.combat.FlailItem
@@ -465,22 +476,23 @@ public final class WeaponSkillHud {
         // Keep the panel against the left edge, above the hotbar/offhand even on narrow GUI sizes.
         int x=6,y=g.guiHeight()-44;
         for(var skill:skills){
-            g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
-            icon(g,skill.icon,x,y);
             float shared=skill.remaining==VANILLA?mc.player.getCooldowns().getCooldownPercent(stack.getItem(),0):0;
-            if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
-            if(skill.remaining>0){
-                g.fill(x,y,x+16,y+16,0xA0000000);
-                String seconds=Long.toString((skill.remaining+19)/20);
-                g.drawCenteredString(mc.font,seconds,x+8,y+4,0xFFFFFF);
-            }
+            drawSlot(g,mc,skill,x,y,shared);
             if(id.getPath().equals("storm_harpoon"))for(int i=0;i<4;i++)
                 g.fill(x+i*4,y+16,x+i*4+3,y+18,i<tag.getInt("MarineHarpoonHits")?0xFF89E1F2:0xFF454955);
-            if(!skill.key.isEmpty()){
-                g.drawCenteredString(mc.font,skill.key,x+8,y-9,0xFFE4F7FF);
-            }
             x+=22;
         }
+    }
+    private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,int x,int y,float shared){
+        g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
+        icon(g,skill.icon,x,y);
+        if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
+        if(skill.remaining>0){
+            g.fill(x,y,x+16,y+16,0xA0000000);
+            String seconds=Long.toString((skill.remaining+19)/20);
+            g.drawCenteredString(mc.font,seconds,x+8,y+4,0xFFFFFF);
+        }
+        if(!skill.key.isEmpty())g.drawCenteredString(mc.font,skill.key,x+8,y-9,0xFFE4F7FF);
     }
     private static final java.util.List<String> WINTER_ICONS=java.util.List.of("winter_captain_throw","winter_captain_crush","winter_captain_vortex","winter_hammer_wave","winter_hammer_crush","winter_silence_wave","winter_silence_seven","winter_silence_execution","winter_blades_throw","winter_blades_behind","winter_claw_dash","winter_claw_flurry","winter_sword_wave","winter_axe_crush","winter_mace_slam","winter_halberd_sweep","winter_halberd_projectile","winter_scythe_harvest","winter_bow_draw","winter_bow_ice","winter_bow_volley","winter_crossbow_load","winter_crossbow_ice","winter_crossbow_shot","winter_queen_switch","winter_queen_dash","winter_queen_sweep","winter_queen_bolt","winter_queen_spikes","winter_queen_golem");
     private static final java.util.List<String> DESERT_ICONS=java.util.List.of("scorpion_double_strike","dagger_throw","sling_shot","glass_dash","hala_beam","hala_burst","dune_wave","dune_smash","mirage_trishot","mirage_pierce","whip_pull","whip_sweep","colony_summon","colony_swarm","colony_command","winds_punch","winds_barrage","winds_crush","lamya_fire","lamya_solar","lamya_vortex","hammer_slam","hammer_quicksand","hammer_pillars","ice_heal_self","ice_heal_area","fire_heal_self","fire_heal_area","mirage_draw");
