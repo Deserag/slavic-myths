@@ -2,15 +2,15 @@ package org.slavicmyths.badlands;
 
 /** Server and renderer share the same tick clock; no global attribute limits are changed. */
 public final class ClayGolemRules {
- public static final float HP=1500, HALF=750;
+ public static final float HP=1800, HALF=900;
  public static final int IDLE=0, SLAM=1, SWEEP=2, SPIKES=3, THROW=4, GRAB=5, QUAKE=6, MINIONS=7, REBUILD=8, WALL=9, BURST=10, BURIAL=11, TRANSITION=12, DEATH=13;
  public static final int HEAD=0,CHEST=1,CORE=2,HEAVY=3,LIGHT=4,LEFT_LEG=5,RIGHT_LEG=6;
  public static final int ALL=(1<<7)-1-(1<<CORE), MAX_REBUILDS=3;
  private static final int[] LENGTH={40,112,54,76,60,62,110,70,120,72,100,72,55,40};
  private static final int[] HIT={0,67,28,40,34,34,18,45,120,40,60,40,0,0};
  private static final int[] COOLDOWN={0,140,80,180,120,240,360,600,900,360,700,500,0,0};
- private static final float[] DAMAGE={0,40,28,24,30,10,12,0,0,12,0,12,0,0};
- private static final float[] DAMAGE2={0,48,34,28,36,12,15,0,0,12,55,16,0,0};
+ private static final float[] DAMAGE={0,30,22,18,24,8,10,0,0,10,0,10,0,0};
+ private static final float[] DAMAGE2={0,36,26,22,28,10,12,0,0,10,36,12,0,0};
  public static int phase(float health){return health>HALF?1:2;}
  public static boolean intact(int mask,int part){return (mask&(1<<part))!=0;}
  public static int broken(int mask){return Integer.bitCount(ALL&~mask);}
