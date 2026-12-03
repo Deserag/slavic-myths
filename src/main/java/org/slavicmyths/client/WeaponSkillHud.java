@@ -72,6 +72,8 @@ public final class WeaponSkillHud {
         Map.entry("poloz_whip_spikes", skillTexture("poloz_whip_spikes")),
         Map.entry("poloz_whip_earth_rift", skillTexture("poloz_whip_earth_rift")),
         Map.entry("trophy_kalin_sabre_sweeping_strike", skillTexture("trophy_kalin_sabre_sweeping_strike")),
+        Map.entry("kalin_summoned_blades", skillTexture("kalin_summoned_blades")),
+        Map.entry("kalin_thrust", skillTexture("kalin_thrust")),
         Map.entry("nightingale_dagger_wind_gust", skillTexture("nightingale_dagger_wind_gust")),
         Map.entry("pool_spear_underwater_dash", skillTexture("pool_spear_underwater_dash")),
         Map.entry("mytar_shackled_sickle_throw", skillTexture("mytar_shackled_sickle_throw")),
