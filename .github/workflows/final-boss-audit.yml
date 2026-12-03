@@ -1,0 +1,36 @@
+name: Final boss audit - build and rewards
+on:
+  push:
+    branches: ['feature/boss-audit']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-rewards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build production JAR
+        run: chmod +x gradlew && ./gradlew clean build --no-daemon --console=plain
+      - name: Isolated boss reward GameTests
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew -PbossRewardAuditCheck runBossRewardAuditTests --no-daemon --console=plain 2>&1 | tee /tmp/boss-reward-audit.log
+          grep -Eq 'All [0-9]+ required tests passed' /tmp/boss-reward-audit.log
+      - name: Preserve logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boss-reward-audit
+          path: |
+            /tmp/boss-reward-audit.log
+            run-boss-reward-audit/logs/
+            build/reports/
+          if-no-files-found: warn
