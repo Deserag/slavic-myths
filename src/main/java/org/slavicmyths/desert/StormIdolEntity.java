@@ -32,7 +32,7 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  private final Vec3[] previous=new Vec3[FISTS];
  private Vec3 home; private UUID locked; private float lockedYaw; private int recovery,sequence,lastTick=-1;
  public StormIdolEntity(EntityType<? extends StormIdolEntity> type,Level w){super(type,w);xpReward=260;setPersistenceRequired();setNoGravity(true);for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);for(int i=0;i<FISTS;i++)hits.add(new HashSet<>());}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,24).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.28);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.28);}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(TX,0F);b.define(TY,0F);b.define(TZ,0F);}
  public int action(){return entityData.get(ACTION);}
@@ -152,13 +152,13 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
     AABB box=e.getBoundingBox().inflate(.36);
     if(!box.contains(prev)&&!box.contains(end)&&box.clip(prev,end).isEmpty())continue;
     if(!hasLineOfSight(e)||!hits.get(i).add(e.getUUID()))continue;
-    if(e.hurt(damageSources().mobAttack(this),a==LAUNCH?32:a==SLAM?35:a==STORM?20:22)){
+    if(e.hurt(damageSources().mobAttack(this),a==LAUNCH?22:a==SLAM?25:a==STORM?12:14)){
      e.knockback(1.1,getX()-e.getX(),getZ()-e.getZ());playSound(StormIdolSounds.get("impact"),1.5F,.8F);
     }
    }
    if(n%2==0)w.sendParticles(ParticleTypes.CLOUD,p.x,p.y,p.z,3,.19,.19,.19,.03);
   }
-  if(a==SLAM&&lastTick<40&&n>=40){ring(w,target,3);for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(target,target).inflate(3,1.7,3),this::hostile)){if(e.position().subtract(target).horizontalDistanceSqr()>9||!e.onGround()||!hasLineOfSight(e)||hits.stream().anyMatch(h->h.contains(e.getUUID())))continue;e.hurt(damageSources().mobAttack(this),18);e.knockback(.9,target.x-e.getX(),target.z-e.getZ());}playSound(StormIdolSounds.get("impact"),1.7F,.7F);}
+  if(a==SLAM&&lastTick<40&&n>=40){ring(w,target,3);for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(target,target).inflate(3,1.7,3),this::hostile)){if(e.position().subtract(target).horizontalDistanceSqr()>9||!e.onGround()||!hasLineOfSight(e)||hits.stream().anyMatch(h->h.contains(e.getUUID())))continue;e.hurt(damageSources().mobAttack(this),14);e.knockback(.9,target.x-e.getX(),target.z-e.getZ());}playSound(StormIdolSounds.get("impact"),1.7F,.7F);}
   if(a==STORM&&n>=22&&n<=96&&n%5==0){
    ring(w,position().add(0,.3,0),5);
    for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5,1,5),this::hostile)){
@@ -173,5 +173,5 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  private void ring(ServerLevel w,Vec3 p,double r){for(int i=0;i<16;i++){double a=i*Math.PI/8;w.sendParticles(ParticleTypes.CLOUD,p.x+r*Math.cos(a),p.y-.45,p.z+r*Math.sin(a),1,.05,.1,.05,.015);}}
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("StormCooldown",cooldown);n.putInt("StormSequence",sequence);if(home!=null){n.putDouble("StormX",home.x);n.putDouble("StormY",home.y);n.putDouble("StormZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);int[] saved=n.getIntArray("StormCooldown");for(int i=0;i<Math.min(saved.length,cooldown.length);i++)cooldown[i]=Math.max(0,saved[i]);sequence=n.getInt("StormSequence");if(n.contains("StormX"))home=new Vec3(n.getDouble("StormX"),n.getDouble("StormY"),n.getDouble("StormZ"));change(IDLE);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==24D)armor.setBaseValue(18D);int[] saved=n.getIntArray("StormCooldown");for(int i=0;i<Math.min(saved.length,cooldown.length);i++)cooldown[i]=Math.max(0,saved[i]);sequence=n.getInt("StormSequence");if(n.contains("StormX"))home=new Vec3(n.getDouble("StormX"),n.getDouble("StormY"),n.getDouble("StormZ"));change(IDLE);}
 }
