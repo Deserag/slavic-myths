@@ -494,8 +494,8 @@ public final class WeaponSkillHud {
         String[] rows=switch(kind){
             case "healing_cross" -> new String[]{"        ","   ##   ","   ##   "," ###### "," ###### ","   ##   ","   ##   ","        "};
             case "healing_area" -> new String[]{"  ####  "," ##  ## ","#  ##  #","# #### #","# #### #","#  ##  #"," ##  ## ","  ####  "};
-            case "kalin_summoned_blades" -> new String[]{" # # #  "," # # #  "," # # #  ","### ### "," # # #  ","   #    ","  ###   ","        "};
-            case "kalin_thrust" -> new String[]{"      ##","     ###","    ##  ","   ##   ","# ##    "," ###    "," ##     ","#       "};
+
+
             case "summon" -> new String[]{" #   #  "," ##  ## ","  # #   ","   #    ","  # #   "," #   #  ","#     # ","        "};
             case "crit" -> new String[]{"   ##   ","   ##   ","#  ##  #"," ###### ","  ####  "," ###### ","#  ##  #","   ##   "};
             case "shot" -> new String[]{"   ##   ","  ####  ","   ##   ","   ##   ","   ##   "," # ## # ","  ####  ","   ##   "};
@@ -512,7 +512,7 @@ public final class WeaponSkillHud {
             case "breath" -> new String[]{"##      "," ### ## ","   ##  #","###     ","   #### ","##     #","  ##### ","        "};
             default -> new String[]{"   ##   ","   ##   ","#  ##  #"," # ## # ","  ####  ","   ##   ","########"," # ## # "};
         };
-        int color=switch(kind){case "kalin_summoned_blades","kalin_thrust","fire","slam"->0xFFFFAE55;case "raven","harvest","breath"->0xFFC298ED;default->0xFF89E1F2;};
+        int color=switch(kind){case "fire","slam"->0xFFFFAE55;case "raven","harvest","breath"->0xFFC298ED;default->0xFF89E1F2;};
         for(int row=0;row<8;row++)for(int col=0;col<8;col++)if(rows[row].charAt(col)=='#')
             g.fill(x+col*2,y+row*2,x+col*2+2,y+row*2+2,color);
     }
