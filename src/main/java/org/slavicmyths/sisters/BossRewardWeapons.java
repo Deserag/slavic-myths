@@ -77,6 +77,7 @@ public final class BossRewardWeapons {
         @Override public void onWeaponAction(ServerPlayer player, ItemStack held, Action action) {
             if (scythe || held != player.getMainHandItem() || !player.isAlive()
                     || player.isSpectator()) return;
+            if ((action == Action.SHIFT_RIGHT_CLICK) != player.isShiftKeyDown()) return;
             if (action == Action.RIGHT_CLICK || action == Action.SHIFT_RIGHT_CLICK) {
                 if(!player.getMainHandItem().is(SistersContent.LOMEYA_HAMMER.get())||!player.getOffhandItem().isEmpty())return;
                 cast(player.serverLevel(), player, held, action == Action.SHIFT_RIGHT_CLICK);
