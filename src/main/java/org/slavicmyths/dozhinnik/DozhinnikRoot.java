@@ -12,7 +12,7 @@ import org.slavicmyths.combat.CombatTargeting;
 public final class DozhinnikRoot extends MobEffect {
  public DozhinnikRoot(){super(MobEffectCategory.HARMFUL,0x597c32);addAttributeModifier(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath("slavicmyths","dozhinnik_root_speed"),-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);}
  public static boolean apply(DozhinnikBoss boss,Player p,int duration){
-  if(!(p.level() instanceof ServerLevel w)||!boss.eligible(p)||!CombatTargeting.canAttack(boss,p,CombatTargeting.Context.CONTROL)||p.hasEffect(ModEffects.DOZHINNIK_ROOT))return false;
+  if(!(p.level() instanceof ServerLevel w)||!boss.eligible(p)||!CombatTargeting.canControl(boss,p)||p.hasEffect(ModEffects.DOZHINNIK_ROOT))return false;
   long now=w.getGameTime();if(p.getPersistentData().getLong("DozhinnikRootReady")>now)return false;
   if(!p.addEffect(new MobEffectInstance(ModEffects.DOZHINNIK_ROOT,duration,0,false,true,true),boss))return false;
   p.getPersistentData().putLong("DozhinnikRootReady",now+duration+40);if(p.isFallFlying())p.stopFallFlying();return true;
