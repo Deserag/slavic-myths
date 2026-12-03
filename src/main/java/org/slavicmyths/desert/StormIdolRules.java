@@ -8,7 +8,7 @@ public final class StormIdolRules {
  public static final int IDLE=0,COMBO=1,LAUNCH=2,SLAM=3,UPDRAFT=4,STORM=5;
  public static final int[] LENGTH={1,76,72,66,64,120};
  public static final int[] COOLDOWN={0,70,105,180,120,360};
- public static final float HP=1500, INTERNAL_HP=1024, SCALE=.075F;
+ public static final float HP=1400, INTERNAL_HP=1024, SCALE=.075F;
  public static final int FISTS=4;
  public static int phase(float f){return f>.70F?1:f>.35F?2:3;}
  public static double smooth(double t){t=Mth.clamp(t,0,1);return t*t*(3-2*t);}
