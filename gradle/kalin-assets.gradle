@@ -26,12 +26,12 @@ elite:[[2,160,9,29,'leather'],[12,160,29,9,'steel'],[42,160,11,13,'steel'],[54,1
             for(int y=0;y<256;y++) for(int x=0;x<256;x++){
                 int c=original.getRGB(x,y), a=(c>>>24)&255, r=(c>>>16)&255, g=(c>>>8)&255, b=c&255
                 if(a==0) continue
-                double l=.2126*r+.7152*g+.0722*b
+                double l=0.2126*r+0.7152*g+0.0722*b
                 int rr,gg,bb
-                if(r>g*1.35 && r>b*1.35 && r>100 && g<80){rr=clamp(r*1.1);gg=clamp(g*.55);bb=clamp(b*.65)}
-                else if(r>g*1.18 && r>b*1.2 && g>b*1.08 && r>90 && cfg[3]){rr=clamp(l*1.13+25);gg=clamp(l*.81+12);bb=clamp(l*.32+8)}
-                else if(r>g*1.2 && r>b*1.1){rr=clamp(l*.65+25);gg=clamp(l*.22+7);bb=clamp(l*.35+12)}
-                else {double n=l*cfg[2]*.74;rr=clamp(n*.93+7);gg=clamp(n*.96+9);bb=clamp(n+14)}
+                if(r>g*1.35 && r>b*1.35 && r>100 && g<80){rr=clamp(r*1.1);gg=clamp(g*0.55);bb=clamp(b*0.65)}
+                else if(r>g*1.18 && r>b*1.2 && g>b*1.08 && r>90 && cfg[3]){rr=clamp(l*1.13+25);gg=clamp(l*0.81+12);bb=clamp(l*0.32+8)}
+                else if(r>g*1.2 && r>b*1.1){rr=clamp(l*0.65+25);gg=clamp(l*0.22+7);bb=clamp(l*0.35+12)}
+                else {double n=l*cfg[2]*0.74;rr=clamp(n*0.93+7);gg=clamp(n*0.96+9);bb=clamp(n+14)}
                 image.setRGB(x,y,pack(a,rr,gg,bb))
             }
             (islands[cfg[1]]?:[]).each { rect ->

@@ -157,8 +157,10 @@ public final class GneteyaGreatHammer extends SwordItem {
             if (!target.hurt(player.damageSources().playerAttack(player), 34.0F)) continue;
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
             target.getPersistentData().putLong(HAMMER_DEBUFF, now + 60);
-            target.push(0.0D, 0.46D, 0.0D);
-            target.hurtMarked = true;
+            if (org.slavicmyths.combat.CombatTargeting.canControl(player, target)) {
+                target.push(0.0D, 0.46D, 0.0D);
+                target.hurtMarked = true;
+            }
             if (++hits >= 6) break;
         }
         for (int ring = 0; ring < 3; ring++) {

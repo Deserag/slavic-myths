@@ -34,7 +34,7 @@ public final class ViyRewardAbilities {
     private static final String PETRIFIED="SlavicViyPetrifiedUntil",PREVIOUS_AI="SlavicViyPetrifiedPreviousNoAi",APPLIED_AI="SlavicViyPetrifiedAppliedAi";
     public static final int COOLDOWN=2400;
     private static boolean valid(ServerPlayer owner,LivingEntity target) {
-        if(target==owner||!target.isAlive()||target.level()!=owner.level()||owner.isAlliedTo(target)||target.isAlliedTo(owner))return false;
+        if(!org.slavicmyths.combat.CombatTargeting.canAttack(owner,target)||target==owner||!target.isAlive()||target.level()!=owner.level()||owner.isAlliedTo(target)||target.isAlliedTo(owner))return false;
         if(target.getPersistentData().hasUUID(OWNER))return false;
         if(target instanceof Player p && (p.isCreative()||p.isSpectator()||!owner.canHarmPlayer(p)))return false;
         return true;
@@ -101,7 +101,9 @@ public final class ViyRewardAbilities {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,35,1,true,true));
         if(p.tickCount%120==0)target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,30,0,true,true));
         long now=p.serverLevel().getGameTime();
-        if(p.getPersistentData().getLong(EYE_READY)>now||!petrifiable(target)||target.getPersistentData().getLong(PETRIFIED)>now)return;
+        if(p.getPersistentData().getLong(EYE_READY)>now||!petrifiable(target)
+                ||!org.slavicmyths.combat.CombatTargeting.canControl(p,target)
+                ||target.getPersistentData().getLong(PETRIFIED)>now)return;
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,254,true,true));
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,40,254,true,true));
         CompoundTag state=target.getPersistentData();
@@ -153,7 +155,7 @@ public final class ViyRewardAbilities {
         if(!(event.getEntity() instanceof LivingEntity target)||!(target.level() instanceof ServerLevel world))return;
         CompoundTag state=target.getPersistentData();
         if(!state.contains(PETRIFIED))return;
-        if(world.getGameTime()>=state.getLong(PETRIFIED)){
+        if(world.getGameTime()>=state.getLong(PETRIFIED)||target.getType().is(org.slavicmyths.combat.CombatTargeting.CONTROL_IMMUNE)){
             if(target instanceof Mob mob&&state.getBoolean(APPLIED_AI))mob.setNoAi(state.getBoolean(PREVIOUS_AI));
             state.remove(PETRIFIED);
             state.remove(PREVIOUS_AI);

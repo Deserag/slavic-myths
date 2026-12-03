@@ -42,7 +42,7 @@ public final class BossRewardWeapons {
             scythe=isScythe;
         }
         private static boolean valid(Player owner,LivingEntity target){
-            if(target==owner||!target.isAlive()||owner.isAlliedTo(target)||target.isAlliedTo(owner)
+            if(!org.slavicmyths.combat.CombatTargeting.canAttack(owner,target)||target==owner||!target.isAlive()||owner.isAlliedTo(target)||target.isAlliedTo(owner)
                 ||target.getPersistentData().getBoolean("SlavicViySummoned"))return false;
             return !(target instanceof Player p&&(p.isCreative()||p.isSpectator()||!owner.canHarmPlayer(p)));
         }
@@ -120,7 +120,8 @@ public final class BossRewardWeapons {
                         debuff(target);
                         if(scythe)target.getPersistentData().putLong(MARK,world.getGameTime()+140);
                         if(!scythe){
-                            target.knockback(dual?1.4:.85,user.getX()-target.getX(),user.getZ()-target.getZ());
+                            if(org.slavicmyths.combat.CombatTargeting.canControl(user,target))
+                                target.knockback(dual?1.4:.85,user.getX()-target.getX(),user.getZ()-target.getZ());
                             if(dual&&alternate)target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,110,1));
                         }else if(alternate)target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,70,2));
                         hits++;
