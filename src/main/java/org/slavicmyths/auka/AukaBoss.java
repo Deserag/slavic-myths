@@ -60,7 +60,7 @@ public final class AukaBoss extends Monster {
     }
     public static AttributeSupplier.Builder attributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1300)
+            .add(Attributes.MAX_HEALTH,900)
             .add(Attributes.ATTACK_DAMAGE,12)
             .add(Attributes.ARMOR,10)
             .add(Attributes.ARMOR_TOUGHNESS,4)
@@ -275,7 +275,7 @@ public final class AukaBoss extends Monster {
         dismiss();bar.removeAllPlayers();bar.setVisible(false);
         battle=false;challenger=invited=invitationToken=null;
         setTarget(null);getNavigation().stop();form(Form.HUT_SPIRIT);
-        finishMove();setHealth(getMaxHealth());
+        finishMove();
     }
     @Override public void tick() {
         super.tick();
@@ -347,7 +347,7 @@ public final class AukaBoss extends Monster {
         tag.putInt("AukaBearReady",(int)Math.max(0,nextBears-level().getGameTime()));
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+        super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&balanceHp.getBaseValue()==1300D){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(900);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
         battle=tag.getBoolean("AukaBattle")&&tag.hasUUID("AukaChallenger");
         challenger=battle?tag.getUUID("AukaChallenger"):null;
         invited=invitationToken=null;companions.clear();
