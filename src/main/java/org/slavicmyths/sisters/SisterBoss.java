@@ -117,6 +117,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         bar.setProgress(Math.clamp(getHealth()/Math.max(1,getMaxHealth()),0,1));
         SisterBoss ally=loadedPartner(world);
         LivingEntity victim=valid(getTarget())?getTarget():null;
+        if(victim==null&&ally!=null&&valid(ally.getTarget())){victim=ally.getTarget();setTarget(victim);}
         if (victim==null) { if (action()!=IDLE) resetAttack();return; }
         if (ally!=null && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<distanceToSqr(victim)) victim=ally.getTarget();
         if (action()!=IDLE) {
@@ -144,13 +145,16 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
             // MeleeAttackGoal handles charging and melee hits.
             if (ally!=null && ally.isTryaseya() && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<900 && !(getLastHurtByMob()==victim)) setTarget(ally.getTarget());
         }
-        if (cooldown-->0 || d>900 || !getSensing().hasLineOfSight(victim)) return;
+        if (cooldown>0) {cooldown--;return;}
+        if (d>900 || !getSensing().hasLineOfSight(victim)) return;
         int next = isTryaseya()?new int[]{FEVER,SPIRITS,FLASH,ZONE,EVADE}[attackNumber++%5]:new int[]{HEAVY,WALL,SLAM,PULL,SPIKES}[attackNumber++%5];
         if (isTryaseya() && ally!=null && ally.action()==WALL) next=FEVER;
         if (!isTryaseya() && ally!=null && ally.action()==SPIRITS) next=HEAVY;
-        if (!isTryaseya() && next==PULL && ally!=null && ally.action()==FLASH) next=PULL;
+        if(isTryaseya()){if(next==EVADE&&ally==null)next=d<64?FLASH:ZONE;else if(next==FLASH&&d>36)next=FEVER;}
+        else if((next==HEAVY||next==SLAM)&&d>36)next=d<=100?PULL:SPIKES;else if(next==PULL&&d>100)next=SPIKES;
         begin(next,victim);
     }
+    @Override public boolean doHurtTarget(net.minecraft.world.entity.Entity target){return action()==IDLE&&target instanceof LivingEntity living&&valid(living)&&super.doHurtTarget(target);}
     @Override public void performRangedAttack(LivingEntity target,float distanceFactor) {
         if (!isTryaseya() || !(level() instanceof ServerLevel world) || !target.isAlive() || action()!=IDLE || !clearSight(target)) return;
         SisterBolt bolt=SistersContent.BOLT.get().create(world);
@@ -181,7 +185,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         if (action()==WALL || action()==SPIKES || action()==ZONE) world.sendParticles(new DustParticleOptions(hue,1.1F),lockedTarget.x,lockedTarget.y+.07,lockedTarget.z,7,1.3,.02,1.3,.01);
     }
     private boolean clearSight(LivingEntity target) {return getSensing().hasLineOfSight(target) && level().clip(new ClipContext(getEyePosition(),target.getEyePosition(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
-    private boolean valid(LivingEntity p) {return p!=null && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
+    private boolean valid(LivingEntity p) {return p!=null && p!=this && !(p instanceof SisterBoss) && !(p instanceof FeverSpirit) && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
     private void resolve(ServerLevel world,LivingEntity target,SisterBoss ally) {
         float power=enraged()?1.22F:1F;
         switch (action()) {
