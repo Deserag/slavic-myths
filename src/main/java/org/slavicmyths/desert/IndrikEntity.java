@@ -38,7 +38,7 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  private final List<Shard> shards=new ArrayList<>();
  private record Shard(Vec3 pos,Vec3 vel,int ttl){}
  public IndrikEntity(EntityType<? extends IndrikEntity> type,Level w){super(type,w);xpReward=220;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.25);}
+ public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.ARMOR,16).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.25);}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);}
  public int action(){return entityData.get(ACTION);}
@@ -60,7 +60,7 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  @Override protected SoundEvent getHurtSound(DamageSource s){return SoundEvents.RAVAGER_HURT;}
  @Override protected SoundEvent getDeathSound(){return SoundEvents.RAVAGER_DEATH;}
  @Override protected void playStepSound(BlockPos p,BlockState s){playSound(SoundEvents.RAVAGER_STEP,.9F,.7F);}
- @Override public boolean hurt(DamageSource s,float amount){return super.hurt(s,internalDamage(isUnderground()?amount*.35F:amount,getMaxHealth()));}
+ @Override public boolean hurt(DamageSource s,float amount){return super.hurt(s,internalDamage(isUnderground()?amount*.6F:amount,getMaxHealth()));}
  public static final class Part extends PartEntity<IndrikEntity>{
   final int index;boolean active;Part(IndrikEntity p,int i){super(p);index=i;noPhysics=true;refreshDimensions();}
   @Override protected void defineSynchedData(SynchedEntityData.Builder b){}
@@ -104,14 +104,14 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
   if(a==BURROW&&isUnderground()){
    turn(target.position());lockedYaw=getYRot();if(tickCount%5==0)getNavigation().moveTo(target,1.8);if(t%20==0)hits.clear();if(t%4==0){updateParts();for(Part p:parts)if(p.active)hitBox(w,p.getBoundingBox().inflate(.2),12,1.0);dust(w,position(),2.5);}
   }else{
-   getNavigation().stop();holdYaw();if(a==CHARGE&&t>=15&&t<=32){if(!horizontalCollision){setDeltaMovement(lockedDirection.scale(.74).add(0,getDeltaMovement().y,0));hasImpulse=true;}updateParts();for(Part p:parts)if(p.active)hitBox(w,p.getBoundingBox().inflate(.2),28,1.5);}
+   getNavigation().stop();holdYaw();if(a==CHARGE&&t>=15&&t<=32){if(!horizontalCollision){setDeltaMovement(lockedDirection.scale(.74).add(0,getDeltaMovement().y,0));hasImpulse=true;}updateParts();for(Part p:parts)if(p.active)hitBox(w,p.getBoundingBox().inflate(.2),20,1.5);}
    else setDeltaMovement(0,getDeltaMovement().y,0);
   }
   if(t<RELEASE[a]&&t%5==0&&(a==QUAKE||a==BURROW||a==CHARGE))dust(w,position(),a==QUAKE?7:3);
-  if(a==CLAW&&t>=17&&t<=24){updateParts();for(Part p:parts)if(p.active&&GEO.groups[p.index].startsWith("FR"))hitBox(w,p.getBoundingBox().inflate(.2),22,1.1);}
-  if(a==TAIL&&t>=18&&t<=34){updateParts();for(Part p:parts)if(p.active&&GEO.groups[p.index].startsWith("tail"))hitBox(w,p.getBoundingBox().inflate(.3),24,1.5);}
-  if(a==QUAKE&&t>=37&&t<=56){double radius=1+(t-37)*.55;area(w,position(),radius,30,1.4,true);if(t%3==1)dust(w,position(),radius);}
-  if(a==BURROW&&reached(RELEASE[BURROW])){hits.clear();area(w,position(),5,30,1.6,false);dust(w,position(),5);playSound(SoundEvents.RAVAGER_ATTACK,1.8F,.6F);}
+  if(a==CLAW&&t>=17&&t<=24){updateParts();for(Part p:parts)if(p.active&&GEO.groups[p.index].startsWith("FR"))hitBox(w,p.getBoundingBox().inflate(.2),18,1.1);}
+  if(a==TAIL&&t>=18&&t<=34){updateParts();for(Part p:parts)if(p.active&&GEO.groups[p.index].startsWith("tail"))hitBox(w,p.getBoundingBox().inflate(.3),19,1.5);}
+  if(a==QUAKE&&t>=37&&t<=56){double radius=1+(t-37)*.55;area(w,position(),radius,22,1.4,true);if(t%3==1)dust(w,position(),radius);}
+  if(a==BURROW&&reached(RELEASE[BURROW])){hits.clear();area(w,position(),5,22,1.6,false);dust(w,position(),5);playSound(SoundEvents.RAVAGER_ATTACK,1.8F,.6F);}
   if(a==MINERAL&&reached(RELEASE[MINERAL])){Vec3 start=position().add(0,3.5,0).add(lockedDirection.scale(3));for(int i=-2;i<=2;i++){Vec3 dir=target.getEyePosition().subtract(start).normalize().yRot(i*.14F);if(shards.size()>=24)shards.removeFirst();shards.add(new Shard(start,dir.scale(.6),40));}}
   if(a==ROAR&&reached(RELEASE[ROAR])){area(w,position(),10,10,1.0,true);playSound(SoundEvents.RAVAGER_ROAR,2,.55F);}
   if(reached(RELEASE[a])&&a!=BURROW)playSound(SoundEvents.RAVAGER_ATTACK,1.5F,.7F);
@@ -126,5 +126,5 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  private void updateShards(ServerLevel w){for(var it=shards.listIterator();it.hasNext();){Shard shard=it.next();Vec3 start=shard.pos(),end=start.add(shard.vel());if(shard.ttl()<=0||!w.isLoaded(BlockPos.containing(end))){it.remove();continue;}var block=w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));double best=block.getType()==HitResult.Type.MISS?Double.POSITIVE_INFINITY:start.distanceToSqr(block.getLocation());LivingEntity struck=null;for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),this::hostile)){var box=e.getBoundingBox().inflate(.25);double d=box.contains(start)?0:box.clip(start,end).map(start::distanceToSqr).orElse(Double.POSITIVE_INFINITY);if(d<best){best=d;struck=e;}}if(struck!=null){struck.hurt(damageSources().mobAttack(this),14);it.remove();continue;}if(block.getType()!=HitResult.Type.MISS){it.remove();continue;}w.sendParticles(ParticleTypes.END_ROD,end.x,end.y,end.z,3,.06,.06,.06,0);it.set(new Shard(end,shard.vel(),shard.ttl()-1));}}
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shards.clear();}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("IndrikCooldowns",cd);n.putInt("IndrikSequence",sequence);if(home!=null){n.putDouble("IndrikHomeX",home.x);n.putDouble("IndrikHomeY",home.y);n.putDouble("IndrikHomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);int[] saved=n.getIntArray("IndrikCooldowns");for(int i=0;i<Math.min(saved.length,cd.length);i++)cd[i]=Math.max(0,saved[i]);sequence=n.getInt("IndrikSequence");if(n.contains("IndrikHomeX"))home=new Vec3(n.getDouble("IndrikHomeX"),n.getDouble("IndrikHomeY"),n.getDouble("IndrikHomeZ"));action(IDLE);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==18D)armor.setBaseValue(16D);int[] saved=n.getIntArray("IndrikCooldowns");for(int i=0;i<Math.min(saved.length,cd.length);i++)cd[i]=Math.max(0,saved[i]);sequence=n.getInt("IndrikSequence");if(n.contains("IndrikHomeX"))home=new Vec3(n.getDouble("IndrikHomeX"),n.getDouble("IndrikHomeY"),n.getDouble("IndrikHomeZ"));action(IDLE);}
 }
