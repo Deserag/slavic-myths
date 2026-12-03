@@ -20,7 +20,7 @@ import net.minecraft.world.phys.*;
 import org.slavicmyths.combat.*;
 
 public final class CopperMistress extends Monster {
-    public static final float HP=1400, FLOOR=139;
+    public static final float HP=1600, FLOOR=159;
     public enum Skill {
         IDLE(0,0,1), HAMMERS(200,480,1), PICK(48,320,1), WATER(90,400,2),
         FIRE(100,440,2), ORE(100,160,1), RISE(90,240,1), FALL(90,280,2),
@@ -82,10 +82,10 @@ public final class CopperMistress extends Monster {
     @Override public boolean hurt(DamageSource s,float amount){
         if(passed()||!Float.isFinite(amount)||amount<=0||!(level() instanceof ServerLevel w))return false;
         if(!(s.getEntity() instanceof ServerPlayer p)||!valid(p))return false;
-        boolean hit=super.hurt(s,amount*(skill()==Skill.BARRIER?.30F:1F));
+        boolean hit=super.hurt(s,amount*(skill()==Skill.BARRIER?.50F:1F));
         if(hit){
             participants.add(p.getUUID());entityData.set(ACTIVE,true);setTarget(p);
-            if(getHealth()<140)finish(w);
+            if(getHealth()<=FLOOR)finish(w);
         }
         return hit;
     }
@@ -281,7 +281,7 @@ public final class CopperMistress extends Monster {
         super.aiStep();if(!(level() instanceof ServerLevel w))return;
         if(home==null)home=position();
         if(passed()){stop();return;}
-        if(getHealth()<140){finish(w);return;}
+        if(getHealth()<=FLOOR){finish(w);return;}
         if(!fighting())return;
         var ps=targets(w);
         if(ps.isEmpty()){
@@ -291,7 +291,7 @@ public final class CopperMistress extends Monster {
         }
         idleTicks=0;bar.setProgress(getHealth()/getMaxHealth());
         if(tickCount%20==0){for(var old:List.copyOf(bar.getPlayers()))if(!ps.contains(old))bar.removePlayer(old);for(var q:ps)bar.addPlayer(q);}
-        int phase=getHealth()>980?1:getHealth()>490?2:3;entityData.set(PHASE,phase);
+        int phase=getHealth()>getMaxHealth()*.7F?1:getHealth()>getMaxHealth()*.35F?2:3;entityData.set(PHASE,phase);
         ServerPlayer p=ps.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow();setTarget(p);
         if(tickCount%20==0)summons.removeIf(id->!(w.getEntity(id) instanceof CopperTrialGolem g)||!g.isAlive());
         strikeTick(w);shotTick(w);
@@ -314,7 +314,7 @@ public final class CopperMistress extends Monster {
         net.minecraft.nbt.ListTag claims=new net.minecraft.nbt.ListTag();for(UUID id:rewardClaims)claims.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));n.put("CopperRewardClaims",claims);
     }
     @Override public void readAdditionalSaveData(CompoundTag n){
-        super.readAdditionalSaveData(n);if(n.contains("CopperHome"))home=Vec3.atBottomCenterOf(BlockPos.of(n.getLong("CopperHome")));
+        super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1600D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}if(n.contains("CopperHome"))home=Vec3.atBottomCenterOf(BlockPos.of(n.getLong("CopperHome")));
         entityData.set(ACTIVE,n.getBoolean("CopperActive"));if(n.getBoolean("CopperPassed")){entityData.set(ACTION,Skill.YIELD.ordinal());entityData.set(PHASE,4);entityData.set(ACTIVE,false);setHealth(FLOOR);}
         long[] old=n.getLongArray("CopperReady");System.arraycopy(old,0,ready,0,Math.min(old.length,ready.length));
         for(var tag:n.getList("CopperParticipants",8))try{participants.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}
