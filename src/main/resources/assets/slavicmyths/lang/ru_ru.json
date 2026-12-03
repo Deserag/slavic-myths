@@ -7285,5 +7285,8 @@
   "subtitles.slavicmyths.maslenitsa_ash_cage": "Пепельная клетка",
   "subtitles.slavicmyths.maslenitsa_echo_storm": "Буря отголосков",
   "armor.slavicmyths.rogue_helmet": "Урон из луков и арбалетов +15%.",
-  "armor.slavicmyths.rogue.active": "Охота из тени!"
+  "armor.slavicmyths.rogue.active": "Охота из тени!",
+  "entity.slavicmyths.kalin_archer": "Тёмный лучник",
+  "entity.slavicmyths.kalin_spearman": "Тёмный копейщик",
+  "entity.slavicmyths.kalin_shield_bearer": "Тёмный щитоносец"
 }
