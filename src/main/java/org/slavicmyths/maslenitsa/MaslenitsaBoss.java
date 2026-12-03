@@ -148,7 +148,7 @@ public final class MaslenitsaBoss extends Monster {
   if(!eligible(p)||!getSensing().hasLineOfSight(p)||!p.hurt(damageSources().mobAttack(this),damage))return false;
   if(burn)p.igniteForSeconds(form()==3?5:3);
   if(ash){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1),this);p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0),this);}
-  if(knock>0){Vec3 d=flat(p.position().subtract(position())).normalize();p.push(d.x*knock,.22,d.z*knock);p.hurtMarked=true;}
+  if(knock>0&&CombatTargeting.canControl(this,p)){Vec3 d=flat(p.position().subtract(position())).normalize();p.push(d.x*knock,.22,d.z*knock);p.hurtMarked=true;}
   return true;
  }
  private void playCue(ServerLevel w,Skill a,int t){
@@ -227,7 +227,7 @@ public final class MaslenitsaBoss extends Monster {
     if(pulse>0&&t==impact-12){
      marks.clear();for(Player p:players(48).stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(6).toList())marks.add(p.getBoundingBox().getCenter().add(p.getDeltaMovement().scale(3)));
     }
-    if(t>= (pulse==0?0:impact-12)&&t<impact&&t%4==0)for(Vec3 p:marks)sphere(w,p,radius,false);
+    if(t>= (pulse==0?0:impact-12)&&t<impact&&(t==impact-12||t%4==0))for(Vec3 p:marks)sphere(w,p,radius,false);
     if(t==impact){ringHits.clear();for(Vec3 center:marks){sphere(w,center,radius,true);w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,center.x,center.y,center.z,22,.65,.65,.65,.06);for(Player p:players(48))if(p.getBoundingBox().getCenter().distanceToSqr(center)<=radius*radius&&ringHits.add(p.getUUID()))hit(p,damage,false,true,.65);}ringHits.clear();}
    }
    return;
