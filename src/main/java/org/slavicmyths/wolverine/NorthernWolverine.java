@@ -98,9 +98,9 @@ public final class NorthernWolverine extends Monster {
         for(Player p:world.getEntitiesOfClass(Player.class,getBoundingBox().inflate(12),e->!e.isCreative()&&!e.isSpectator())){
             double distance=Math.sqrt(distanceToSqr(p));
             if(distance>12||!getSensing().hasLineOfSight(p))continue;
-            float damage=distance<=3?16:distance<=6?10:distance<=9?6:3;
+            float damage=distance<=3?12:distance<=6?8:distance<=9?5:3;
             p.hurt(damageSources().mobAttack(this),damage);
-            if(distance<=6)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,distance<=3?100:80,distance<=3?2:1),this);
+            if(distance<=6)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,distance<=3?70:60,1),this);
             else p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,distance<=9?80:40,0),this);
         }
         buffTicks=200;
@@ -110,10 +110,10 @@ public final class NorthernWolverine extends Monster {
         int age=actionTicks(),a=action();
         if(a==IDLE)return;
         if(a==CLAWS){if(age==11||age==21)strike(9,3.7,.1F,.15F);}
-        if(a==BITE&&age==16)strike(16,3.3,.65F,.7F);
+        if(a==BITE&&age==16)strike(14,3.3,.65F,.7F);
         if(a==SWEEP&&age==17)strike(10,4.2,-.3F,.9F);
         if(a==SPIKES&&age==22)strike(14,3.8,-.6F,.85F);
-        if(a==GRIP&&age==20)strike(22,2.9,.45F,1.25F);
+        if(a==GRIP&&age==20)strike(18,2.9,.45F,1.25F);
         if(a==ROAR&&age==30)roar();
         if(a==BURROW){
             if(age==15&&getTarget()!=null)burrowDestination=getTarget().position();
@@ -132,7 +132,7 @@ public final class NorthernWolverine extends Monster {
                     break;
                 }
             }
-            if(age==30)strike(17,3.6,-.2F,.8F);
+            if(age==30)strike(15,3.6,-.2F,.8F);
         }
         int duration=switch(a){case CLAWS->36;case BITE->32;case SWEEP->34;case SPIKES->38;case GRIP->40;case BURROW->46;case ROAR->52;default->20;};
         if(age>=duration){
