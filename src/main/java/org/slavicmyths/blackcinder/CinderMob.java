@@ -41,7 +41,9 @@ public final class CinderMob extends PathfinderMob {
   getAttribute(Attributes.MAX_HEALTH).setBaseValue(CinderConfig.health(kind));setHealth(getMaxHealth());
   if(flying()){setNoGravity(true);moveControl=new FlyingMoveControl(this,15,true);navigation=new FlyingPathNavigation(this,level);}
  }
- public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,CinderConfig.health(k)).add(Attributes.ATTACK_DAMAGE,switch(k){case COAL_CRAWLER->9;case ASH_SPIRIT->6;case PEKELNIK->11;case SPARKLING->0;case ZHARENITSA->14;}).add(Attributes.MOVEMENT_SPEED,.25).add(Attributes.FLYING_SPEED,.3).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.ZHARENITSA?.8:.2);}
+ public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,CinderConfig.health(k)).add(Attributes.ATTACK_DAMAGE,switch(k){case COAL_CRAWLER->9;case ASH_SPIRIT->6;case PEKELNIK->11;case SPARKLING->0;case ZHARENITSA->17.5;}).add(Attributes.ARMOR,k==Kind.ZHARENITSA?6:0).add(Attributes.MOVEMENT_SPEED,.25).add(Attributes.FLYING_SPEED,k==Kind.ZHARENITSA?.38:.3).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.ZHARENITSA?.8:.2);}
+ @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+ @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
  public boolean flying(){return kind==Kind.ASH_SPIRIT||kind==Kind.SPARKLING||kind==Kind.ZHARENITSA;}
  public boolean second(){return entityData.get(PHASE);}
  public Action action(){return Action.values()[Math.clamp(entityData.get(ACTION),0,Action.values().length-1)];}
@@ -64,7 +66,7 @@ public final class CinderMob extends PathfinderMob {
  @Override public boolean hurt(DamageSource source,float amount){boolean result=super.hurt(source,amount);if(result&&!level().isClientSide&&kind==Kind.ASH_SPIRIT&&source.getEntity() instanceof LivingEntity attacker&&canAttack(attacker)){anger=400;provoker=attacker.getUUID();setTarget(attacker);}return result;}
  public static int windup(Action a){return switch(a){case RING,SPIKES,VORTEX->36;case PHASE->40;case BITE->22;case CLAW,COAL->26;case SHIFT,SMOKE->16;case PULSE->24;default->0;};}
  private int duration(Action a){return windup(a)+switch(a){case RING->34;case VORTEX->70;case BITE->15;default->18;};}
- private void begin(Action a){entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();setDeltaMovement(Vec3.ZERO);smokeVelocity=Vec3.ZERO;aim=getTarget()==null?position():getTarget().position();navigation.stop();playSound(CinderSounds.get(switch(a){case RING->"ring";case SPIKES->"spikes";case VORTEX->"vortex";case SHIFT,SMOKE->"shift";case PHASE->"phase";default->kind==Kind.COAL_CRAWLER?"crawler_warn":kind==Kind.ASH_SPIRIT?"spirit_warn":"pekelnik_warn";}),.65F,1);}
+ private void begin(Action a){entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();setDeltaMovement(Vec3.ZERO);smokeVelocity=Vec3.ZERO;aim=getTarget()==null?position():kind==Kind.ZHARENITSA&&a==Action.COAL?getTarget().getEyePosition():getTarget().position();navigation.stop();playSound(CinderSounds.get(switch(a){case RING->"ring";case SPIKES->"spikes";case VORTEX->"vortex";case SHIFT,SMOKE->"shift";case PHASE->"phase";default->kind==Kind.COAL_CRAWLER?"crawler_warn":kind==Kind.ASH_SPIRIT?"spirit_warn":"pekelnik_warn";}),.65F,1);}
  @Override public void tick(){
   super.tick();if(level().isClientSide){if(kind==Kind.SPARKLING&&tickCount%6==0)level().addParticle(ParticleTypes.SMALL_FLAME,getX()+(random.nextDouble()-.5)*.5,getY()+.3,getZ()+(random.nextDouble()-.5)*.5,0,.015,0);return;}
   if(kind==Kind.ZHARENITSA&&home!=null&&!journalRegistered&&level() instanceof ServerLevel server){journalRegistered=true;if(!CinderEncounters.get(server).register(home.asLong(),getUUID())){discard();return;}}
@@ -78,7 +80,7 @@ public final class CinderMob extends PathfinderMob {
    // A boss remains close to the arena floor rather than drifting out of reach.
    if(kind==Kind.ZHARENITSA&&home!=null&&getY()>home.getY()+3)setDeltaMovement(getDeltaMovement().add(0,-.08,0));
   }
-  if(kind==Kind.ZHARENITSA){bar.setProgress(getHealth()/750F);if(!second()&&getHealth()<=375&&isAlive()){entityData.set(PHASE,true);begin(Action.PHASE);}if(home!=null&&distanceToSqr(Vec3.atCenterOf(home))>48*48){setTarget(null);navigation.moveTo(home.getX()+.5,home.getY()+1,home.getZ()+.5,1);}}
+  if(kind==Kind.ZHARENITSA){bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));if(!second()&&getHealth()<=getMaxHealth()*.5F&&isAlive()){entityData.set(PHASE,true);begin(Action.PHASE);}if(home!=null&&distanceToSqr(Vec3.atCenterOf(home))>48*48){setTarget(null);navigation.moveTo(home.getX()+.5,home.getY()+1,home.getZ()+.5,1);}}
   if(cooldown>0)cooldown--;
   if(action()!=Action.IDLE){
    navigation.stop();age++;telegraph();
@@ -87,7 +89,7 @@ public final class CinderMob extends PathfinderMob {
    if(action()==Action.VORTEX&&age>=windup(action())&&age%10==0)vortex();
    if(action()==Action.BITE&&age>windup(action())&&age<windup(action())+8){if(horizontalCollision||!safe(position().add(getDeltaMovement()),true))setDeltaMovement(Vec3.ZERO);else bite();}
    if(action()==Action.SMOKE&&age>windup(action())){if(age<windup(action())+8&&safe(position().add(smokeVelocity),false)){setDeltaMovement(smokeVelocity);hurtMarked=true;}else setDeltaMovement(Vec3.ZERO);}
-   if(age>=duration(action())){entityData.set(ACTION,0);cooldown=second()?24:40;}
+   if(age>=duration(action())){entityData.set(ACTION,0);cooldown=kind==Kind.ZHARENITSA?(second()?18:28):40;}
    return;
   }
   var target=getTarget();if(target==null||!target.isAlive()||!canAttack(target)){setTarget(null);return;}
@@ -99,12 +101,12 @@ public final class CinderMob extends PathfinderMob {
    case COAL_CRAWLER->{if(d<100)begin(Action.BITE);}
    case ASH_SPIRIT->begin(sequence++%2==0?Action.SMOKE:Action.PULSE);
    case PEKELNIK->begin(d<12?Action.CLAW:Action.COAL);
-   case ZHARENITSA->{Action[] cycle=second()?new Action[]{Action.RING,Action.SPIKES,Action.SHIFT,Action.VORTEX}:new Action[]{Action.RING,Action.SPIKES,Action.SHIFT};begin(cycle[Math.floorMod(sequence++,cycle.length)]);}
+   case ZHARENITSA->{if(d>15*15||target.getY()>floorY()+3){begin(Action.COAL);break;}Action[] cycle=second()?new Action[]{Action.RING,Action.SPIKES,Action.COAL,Action.VORTEX,Action.SHIFT}:new Action[]{Action.RING,Action.SPIKES,Action.COAL,Action.SHIFT};Action chosen=cycle[Math.floorMod(sequence++,cycle.length)];if(chosen==Action.VORTEX&&d>8*8)chosen=Action.COAL;if(chosen==Action.SHIFT&&d>6*6)chosen=Action.SPIKES;begin(chosen);}
    default->{}
   }
  }
  private void telegraph(){if(!(level() instanceof ServerLevel s)||age%4!=0||age>windup(action()))return;
-  if(action()==Action.SPIKES)for(int i=0;i<5;i++){double a=i*Math.PI*2/5;s.sendParticles(ParticleTypes.ASH,aim.x+Math.cos(a)*3,aim.y+.15,aim.z+Math.sin(a)*3,5,.25,.05,.25,.01);}
+  if(action()==Action.SPIKES)for(int i=0;i<6;i++){Vec3 p=spikePoint(i);s.sendParticles(ParticleTypes.ASH,p.x,p.y+.15,p.z,5,.25,.05,.25,.01);}
   else if(action()==Action.RING)for(int i=0;i<24;i++){double a=i*Math.PI/12;s.sendParticles(ParticleTypes.SMALL_FLAME,getX()+Math.cos(a)*2,floorY()+.1,getZ()+Math.sin(a)*2,1,0,0,0,0);}
   else s.sendParticles(ParticleTypes.ASH,getX(),getY()+1,getZ(),5,.5,.5,.5,.02);
  }
@@ -112,20 +114,21 @@ public final class CinderMob extends PathfinderMob {
  private double floorY(){var base=blockPosition();for(int d=0;d<12;d++){var q=base.below(d);if(level().getBlockState(q.below()).isFaceSturdy(level(),q.below(),Direction.UP))return q.getY();}return home!=null?home.getY():getY();}
  private boolean pathClear(Vec3 p){for(int step=1;step<=10;step++)if(!safe(position().lerp(p,step/10.0),false))return false;return true;}
  private void shift(){for(int i=0;i<8;i++){var p=position().add(random.nextInt(11)-5,0,random.nextInt(11)-5);if(kind==Kind.ZHARENITSA){var b=BlockPos.containing(p);if(!level().hasChunkAt(b))continue;for(int d=0;d<7;d++)if(level().getBlockState(b.below(d+1)).isFaceSturdy(level(),b.below(d+1),Direction.UP)){p=new Vec3(p.x,b.getY()-d,p.z);break;}}if((home==null||p.distanceToSqr(Vec3.atCenterOf(home))<24*24)&&safe(p,kind==Kind.ZHARENITSA)&&pathClear(p)){if(action()==Action.SMOKE){smokeVelocity=p.subtract(position()).normalize().scale(.65);setDeltaMovement(smokeVelocity);hurtMarked=true;}else teleportTo(p.x,p.y,p.z);return;}}}
+ private Vec3 spikePoint(int i){if(i==0)return aim;double a=(i-1)*Math.PI*2/5;return aim.add(Math.cos(a)*3,0,Math.sin(a)*3);}
  private void impact(){switch(action()){
   case BITE->{var direction=aim.subtract(position()).multiply(1,0,1).normalize().scale(.85);if(safe(position().add(direction),true))setDeltaMovement(direction.add(0,.08,0));bite();}
   case CLAW->area(position(),3.2,11,true);
   case PULSE->{area(position(),3.5,6,false);playSound(CinderSounds.get("spirit_pulse"),.6F,1);}
   case SMOKE,SHIFT->shift();
-  case COAL->{if(getTarget()!=null&&hasLineOfSight(getTarget())&&level() instanceof ServerLevel s){var shot=new CinderCoal(CinderWorldgen.COAL.get(),s);shot.setOwner(this);shot.setPos(getX(),getEyeY()-.2,getZ());var d=getTarget().getEyePosition().subtract(shot.position());shot.shoot(d.x,d.y,d.z,.85F,0);s.addFreshEntity(shot);playSound(CinderSounds.get("pekelnik_throw"),.7F,1);}}
-  case SPIKES->{if(level() instanceof ServerLevel s)for(int i=0;i<5;i++){double a=i*Math.PI*2/5;var p=aim.add(Math.cos(a)*3,0,Math.sin(a)*3);var b=BlockPos.containing(p);if(!s.hasChunkAt(b))continue;for(int dy=2;dy>=-3;dy--){var q=b.above(dy);if(s.isEmptyBlock(q)&&s.getBlockState(q.below()).isFaceSturdy(s,q.below(),Direction.UP)){var spike=new CinderSpike(CinderWorldgen.SPIKE.get(),s);spike.owner=getUUID();spike.setPos(q.getX()+.5,q.getY(),q.getZ()+.5);s.addFreshEntity(spike);break;}}}}
+  case COAL->{if(getTarget()!=null&&hasLineOfSight(getTarget())&&level() instanceof ServerLevel s){var shot=new CinderCoal(CinderWorldgen.COAL.get(),s);shot.setOwner(this);shot.setPos(getX(),getEyeY()-.2,getZ());var d=(kind==Kind.ZHARENITSA?aim:getTarget().getEyePosition()).subtract(shot.position());shot.shoot(d.x,d.y,d.z,.85F,0);s.addFreshEntity(shot);playSound(CinderSounds.get("pekelnik_throw"),.7F,1);}}
+  case SPIKES->{if(level() instanceof ServerLevel s)for(int i=0;i<6;i++){var p=spikePoint(i);var b=BlockPos.containing(p);if(!s.hasChunkAt(b))continue;for(int dy=2;dy>=-3;dy--){var q=b.above(dy);if(s.isEmptyBlock(q)&&s.getBlockState(q.below()).isFaceSturdy(s,q.below(),Direction.UP)){var spike=new CinderSpike(CinderWorldgen.SPIKE.get(),s);spike.owner=getUUID();spike.setPos(q.getX()+.5,q.getY(),q.getZ()+.5);s.addFreshEntity(spike);break;}}}}
   default->{}
  }}
  private void bite(){if(age==windup(Action.BITE))playSound(CinderSounds.get("crawler_hit"),.55F,1);area(position().add(getLookAngle().multiply(1,0,1).normalize().scale(1.1)),1.8,9,true);}
  private void area(Vec3 center,double radius,float damage,boolean front){for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(radius,1,radius),this::validVictim)){var d=e.position().subtract(position());if(e.position().distanceToSqr(center)>radius*radius||front&&getLookAngle().multiply(1,0,1).normalize().dot(d.multiply(1,0,1).normalize())<.1)continue;if(struck.add(e.getUUID())&&e.hurt(damageSources().mobAttack(this),damage))e.knockback(.5,-d.x,-d.z);}}
  private boolean validVictim(LivingEntity e){return e!=this&&canAttack(e)&&!isAlliedTo(e)&&hasLineOfSight(e)&&!(e instanceof Player p&&(p.isCreative()||p.isSpectator()));}
- private void ring(){double radius=2+(age-windup(Action.RING))*.42;if(level() instanceof ServerLevel s){for(int i=0;i<40;i++){double a=i*Math.PI/20;s.sendParticles(ParticleTypes.FLAME,getX()+Math.cos(a)*radius,floorY()+.15,getZ()+Math.sin(a)*radius,1,0,0,0,0);}for(LivingEntity e:s.getEntitiesOfClass(LivingEntity.class,new AABB(getX()-17,floorY()-1,getZ()-17,getX()+17,floorY()+2,getZ()+17),this::validVictim)){double d=e.position().subtract(position()).horizontalDistance();if(Math.abs(d-radius)<.7&&Math.abs(e.getY()-floorY())<.65&&struck.add(e.getUUID()))e.hurt(CinderDamage.heat(this,this),12);}}}
- private void vortex(){if(!(level() instanceof ServerLevel s)||!second())return;for(int i=0;i<24;i++){double a=i*.8+age*.2;double r=2+i*.25;s.sendParticles(ParticleTypes.ASH,getX()+Math.cos(a)*r,getY()+i*.12,getZ()+Math.sin(a)*r,1,0,0,0,0);}for(LivingEntity e:s.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(8,3,8),this::validVictim)){var d=position().subtract(e.position());if(d.lengthSqr()>64)continue;e.push(d.normalize().x*.06,0,d.normalize().z*.06);e.hurt(CinderDamage.heat(this,this),3);}}
+ private void ring(){double radius=2+(age-windup(Action.RING))*.42;if(level() instanceof ServerLevel s){for(int i=0;i<40;i++){double a=i*Math.PI/20;s.sendParticles(ParticleTypes.FLAME,getX()+Math.cos(a)*radius,floorY()+.15,getZ()+Math.sin(a)*radius,1,0,0,0,0);}for(LivingEntity e:s.getEntitiesOfClass(LivingEntity.class,new AABB(getX()-17,floorY()-1,getZ()-17,getX()+17,floorY()+2,getZ()+17),this::validVictim)){double d=e.position().subtract(position()).horizontalDistance();if(Math.abs(d-radius)<.7&&Math.abs(e.getY()-floorY())<.65&&struck.add(e.getUUID()))e.hurt(CinderDamage.heat(this,this),15);}}}
+ private void vortex(){if(!(level() instanceof ServerLevel s)||!second())return;for(int i=0;i<24;i++){double a=i*.8+age*.2;double r=2+i*.25;s.sendParticles(ParticleTypes.ASH,getX()+Math.cos(a)*r,getY()+i*.12,getZ()+Math.sin(a)*r,1,0,0,0,0);}for(LivingEntity e:s.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(8,3,8),this::validVictim)){var d=position().subtract(e.position());if(d.lengthSqr()>64)continue;e.push(d.normalize().x*.06,0,d.normalize().z*.06);e.hurt(CinderDamage.heat(this,this),3.75F);}}
  @Override public boolean doHurtTarget(Entity entity){return false;}
  @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);if(kind==Kind.ZHARENITSA)bar.addPlayer(p);}
  @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
@@ -144,5 +147,5 @@ public final class CinderMob extends PathfinderMob {
   }
  }
  @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);t.putBoolean("CinderSecond",second());t.putBoolean("CinderRewarded",rewarded);t.putInt("CinderSequence",sequence);t.putInt("CinderAnger",anger);if(provoker!=null)t.putUUID("CinderProvoker",provoker);if(home!=null)t.putLong("CinderHome",home.asLong());}
- @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);entityData.set(PHASE,t.getBoolean("CinderSecond"));rewarded=t.getBoolean("CinderRewarded");sequence=Math.max(0,t.getInt("CinderSequence"));anger=Math.clamp(t.getInt("CinderAnger"),0,400);provoker=t.hasUUID("CinderProvoker")?t.getUUID("CinderProvoker"):null;if(t.contains("CinderHome"))home=BlockPos.of(t.getLong("CinderHome"));entityData.set(ACTION,0);setDeltaMovement(Vec3.ZERO);smokeVelocity=Vec3.ZERO;cooldown=40;}
+ @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);if(kind==Kind.ZHARENITSA){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==750D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17.5D);}entityData.set(PHASE,t.getBoolean("CinderSecond")||kind==Kind.ZHARENITSA&&getHealth()<=getMaxHealth()*.5F);rewarded=t.getBoolean("CinderRewarded");sequence=Math.max(0,t.getInt("CinderSequence"));anger=Math.clamp(t.getInt("CinderAnger"),0,400);provoker=t.hasUUID("CinderProvoker")?t.getUUID("CinderProvoker"):null;if(t.contains("CinderHome"))home=BlockPos.of(t.getLong("CinderHome"));entityData.set(ACTION,0);setDeltaMovement(Vec3.ZERO);smokeVelocity=Vec3.ZERO;cooldown=40;}
 }
