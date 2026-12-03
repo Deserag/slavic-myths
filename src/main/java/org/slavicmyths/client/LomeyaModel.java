@@ -190,7 +190,7 @@ public final class LomeyaModel extends EntityModel<LomeyaBoss> {
                 boolean useLeft=(swing&1)==0;
                 float start=swing==0?0:swing==1?17:swing==2?25:33;
                 float length=swing==0?17:swing==3?13:8;
-                float t=Mth.sin(Mth.clamp((f-start)/length,0F,1F)*Mth.PI);
+                float contact=swing==0?12:swing==1?21:swing==2?29:37;float t=f<=contact?Mth.clamp((f-start)/Math.max(1,contact-start),0F,1F):1-Mth.clamp((f-contact)/Math.max(1,start+length-contact),0F,1F);t=t*t*(3-2*t);
                 if(useLeft) {eL=interpolate(eL,new float[]{-12,73,-6},t);wL=interpolate(wL,new float[]{-13,68,-26},t);}
                 else {eR=interpolate(eR,new float[]{12,73,-6},t);wR=interpolate(wR,new float[]{13,68,-26},t);}
             }
@@ -207,6 +207,7 @@ public final class LomeyaModel extends EntityModel<LomeyaBoss> {
             }
         } else {
             float angle=0;
+            if(boss.action()==LomeyaBoss.GRAB)angle=.35F*Mth.sin(Mth.clamp(f/38F,0,1)*Mth.PI);
             if(boss.action()==LomeyaBoss.GIANT_WINDUP) angle=-.32F*Mth.sin(Mth.clamp(f/40F,0,1)*Mth.PI);
             if(boss.action()==LomeyaBoss.GIANT_STRIKE) {
                 if(f<15) angle=-.25F*f/15F;
