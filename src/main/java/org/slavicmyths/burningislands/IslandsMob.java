@@ -35,7 +35,7 @@ public final class IslandsMob extends PathfinderMob {
  public void bindNatural(net.minecraft.core.BlockPos at){home=at.immutable();setPersistenceRequired();}
  private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,net.minecraft.network.chat.Component.translatable("entity.slavicmyths.magma_lord"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public IslandsMob(EntityType<? extends IslandsMob> type,Level level,Kind kind){super(type,level);this.kind=kind;xpReward=kind==Kind.MAGMA_LORD?60:kind==Kind.VENT_GOLEM?15:5;}
- public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,k==Kind.MAGMA_LORD?850:k==Kind.VENT_GOLEM?150:55).add(Attributes.ATTACK_DAMAGE,switch(k){case HEAT_SALAMANDER->6;case SLAG_CRAB->7;case VENT_GOLEM->12;case MAGMA_LORD->14;}).add(Attributes.MOVEMENT_SPEED,switch(k){case HEAT_SALAMANDER->.24;case SLAG_CRAB->.20;case VENT_GOLEM->.18;case MAGMA_LORD->.23;}).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.MAGMA_LORD?.85:k==Kind.VENT_GOLEM?.65:.15);}
+ public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,k==Kind.MAGMA_LORD?1400:k==Kind.VENT_GOLEM?150:55).add(Attributes.ATTACK_DAMAGE,switch(k){case HEAT_SALAMANDER->6;case SLAG_CRAB->7;case VENT_GOLEM->12;case MAGMA_LORD->17.5;}).add(Attributes.MOVEMENT_SPEED,switch(k){case HEAT_SALAMANDER->.24;case SLAG_CRAB->.20;case VENT_GOLEM->.18;case MAGMA_LORD->.23;}).add(Attributes.ARMOR,k==Kind.MAGMA_LORD?14:0).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.MAGMA_LORD?.85:k==Kind.VENT_GOLEM?.65:.15);}
  public boolean boss(){return kind==Kind.MAGMA_LORD;}
  @Override protected boolean shouldDespawnInPeaceful(){return boss();}
  /** Category alone does not remove a PathfinderMob. Keep ordinary neutral island fauna. */
@@ -45,6 +45,8 @@ public final class IslandsMob extends PathfinderMob {
   if(!level().isClientSide)bar.removeAllPlayers();
   super.remove(reason);
  }
+ @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+ @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
  public boolean second(){return entityData.get(SECOND);}
  public boolean exposed(){return entityData.get(EXPOSED)>0;}
  public Action action(){return Action.values()[Math.clamp(entityData.get(ACTION),0,Action.values().length-1)];}
@@ -92,7 +94,7 @@ public final class IslandsMob extends PathfinderMob {
  private void begin(Action a){if(boss()){
    String cue=a==Action.PHASE?"phase":a==Action.WAKE||a==Action.WARN?"wake":a==Action.IDLE?null:a.name().toLowerCase(java.util.Locale.ROOT)+"_charge";
    if(cue!=null)playSound(IslandsSounds.get(cue),.65F,a==Action.PHASE?.8F:1F);
-  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();origin=position();castReach=getTarget()==null?18:Math.clamp(distanceTo(getTarget()),18,128);forward=getTarget()==null?getLookAngle().multiply(1,0,1).normalize():getTarget().position().subtract(origin).multiply(1,0,1).normalize();navigation.stop();}
+  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();origin=position();castReach=getTarget()==null?18:Math.clamp(distanceTo(getTarget()),18,48);forward=getTarget()==null?getLookAngle().multiply(1,0,1).normalize():getTarget().position().subtract(origin).multiply(1,0,1).normalize();navigation.stop();}
  @Override public void tick(){
   // Run before super.tick(): no goal, cast, phase, encounter registration or death loot in Peaceful.
   if(!level().isClientSide&&peacefulBoss()){discard();return;}
@@ -102,11 +104,12 @@ public final class IslandsMob extends PathfinderMob {
   if(boss()){
    // A spawned debug entity has a stable spawn anchor; this does not create or claim a natural arena.
    if(home==null)bindArena(blockPosition());
-   bar.setProgress(Math.clamp(getHealth()/850F,0,1));
+   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
    if(home!=null&&!journalChecked&&level() instanceof ServerLevel s){journalChecked=true;if(!MagmaEncounters.get(s).register(home.asLong(),getUUID())){discard();return;}}
-   if(!second()&&getHealth()<=425&&isAlive()){entityData.set(SECOND,true);begin(Action.PHASE);}
+   if(!second()&&getHealth()<=getMaxHealth()*.5F&&isAlive()){entityData.set(SECOND,true);begin(Action.PHASE);}
   }
   if(anger>0)anger--;
+  if(boss()&&anger>0&&getTarget()!=null&&getTarget().isAlive()&&canAttack(getTarget())&&distanceToSqr(getTarget())<=48*48&&loadedSight(getTarget()))anger=Math.max(anger,100);
   if(anger==0){setTarget(null);provoker=null;participants.clear();}
   if(getTarget()==null&&anger>0&&provoker!=null&&level() instanceof ServerLevel s&&s.getEntity(provoker) instanceof LivingEntity a&&a.isAlive()&&distanceToSqr(a)<=(boss()?128*128:32*32)&&canAttack(a))setTarget(a);
   var target=getTarget();
@@ -119,7 +122,7 @@ public final class IslandsMob extends PathfinderMob {
    if(target==null&&action()!=Action.PHASE&&action()!=Action.WARN){cancelCast();return;}
    if(boss()&&age==action().release&&action()!=Action.PHASE&&action()!=Action.WARN&&action()!=Action.WAKE&&action()!=Action.IDLE)playSound(IslandsSounds.get(action().name().toLowerCase(java.util.Locale.ROOT)+"_release"),.75F,1);
    perform();
-   if(age>=action().duration){boolean heavy=action().heavy();cancelCast();cooldown=boss()?40:30;if(boss()&&second()&&heavy)entityData.set(EXPOSED,60);}
+   if(age>=action().duration){boolean heavy=action().heavy();cancelCast();cooldown=boss()?(second()?24:30):30;if(boss()&&second()&&heavy)entityData.set(EXPOSED,60);}
    return;
   }
   if(target==null)return;
@@ -127,7 +130,7 @@ public final class IslandsMob extends PathfinderMob {
   if(boss()&&distanceToSqr(target)>32*32)navigation.stop();
   if(cooldown>0||!loadedSight(target))return;
   double distance=distanceTo(target);
-  if(boss()&&distance<=128)begin(MagmaCombat.choose(sequence++,second(),distance));
+  if(boss()&&distance<=48)begin(MagmaCombat.choose(sequence++,second(),distance));
   else if(!boss()&&distance<=getBbWidth()+target.getBbWidth()+1)begin(Action.CLAWS);
  }
  @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return boss()?IslandsSounds.get("idle"):null;}
@@ -215,5 +218,5 @@ public final class IslandsMob extends PathfinderMob {
   var player=s.getServer().getPlayerList().getPlayer(winner);if(player!=null)MagmaRewards.expect(player);
  }
  @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);t.putBoolean("MagmaSecond",second());t.putBoolean("MagmaRewarded",rewarded);t.putInt("MagmaAnger",anger);t.putInt("MagmaAlarm",alarmCooldown);t.putInt("MagmaSequence",sequence);t.putInt("MagmaCooldown",cooldown);if(provoker!=null)t.putUUID("MagmaProvoker",provoker);if(lastPlayer!=null)t.putUUID("MagmaLastPlayer",lastPlayer);if(home!=null)t.putLong("MagmaHome",home.asLong());}
- @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);entityData.set(SECOND,t.getBoolean("MagmaSecond")||boss()&&getHealth()<=425);rewarded=t.getBoolean("MagmaRewarded");anger=Math.clamp(t.getInt("MagmaAnger"),0,600);alarmCooldown=Math.clamp(t.getInt("MagmaAlarm"),0,200);sequence=Math.max(0,t.getInt("MagmaSequence"));cooldown=Math.max(40,Math.clamp(t.getInt("MagmaCooldown"),0,200));lastPlayer=t.hasUUID("MagmaLastPlayer")?t.getUUID("MagmaLastPlayer"):null;provoker=t.hasUUID("MagmaProvoker")?t.getUUID("MagmaProvoker"):null;if(provoker!=null)participants.add(provoker);home=t.contains("MagmaHome")?BlockPos.of(t.getLong("MagmaHome")):null;cancelCast();entityData.set(EXPOSED,0);journalChecked=false;}
+ @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);if(boss()){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==850D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1400D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var ar=getAttribute(Attributes.ARMOR);if(ar!=null&&ar.getBaseValue()==0D)ar.setBaseValue(14D);var dmg=getAttribute(Attributes.ATTACK_DAMAGE);if(dmg!=null&&dmg.getBaseValue()==14D)dmg.setBaseValue(17.5D);}entityData.set(SECOND,t.getBoolean("MagmaSecond")||boss()&&getHealth()<=getMaxHealth()*.5F);rewarded=t.getBoolean("MagmaRewarded");anger=Math.clamp(t.getInt("MagmaAnger"),0,600);alarmCooldown=Math.clamp(t.getInt("MagmaAlarm"),0,200);sequence=Math.max(0,t.getInt("MagmaSequence"));cooldown=Math.max(40,Math.clamp(t.getInt("MagmaCooldown"),0,200));lastPlayer=t.hasUUID("MagmaLastPlayer")?t.getUUID("MagmaLastPlayer"):null;provoker=t.hasUUID("MagmaProvoker")?t.getUUID("MagmaProvoker"):null;if(provoker!=null)participants.add(provoker);home=t.contains("MagmaHome")?BlockPos.of(t.getLong("MagmaHome")):null;cancelCast();entityData.set(EXPOSED,0);journalChecked=false;}
 }
