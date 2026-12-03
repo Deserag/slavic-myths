@@ -90,7 +90,7 @@
     {
       "predicate": {
         "pulling": 1,
-        "pull": 1.0
+        "pull": 0.9
       },
       "model": "slavicmyths:item/steppe_crossbow_pull_2"
     },
