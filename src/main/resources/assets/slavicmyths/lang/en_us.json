@@ -7525,4 +7525,13 @@
 ,
   "item.slavicmyths.eternal_winter_necklace": "Eternal Winter Necklace",
   "item.slavicmyths.eternal_winter_necklace.effect": "+35% ice skill damage, +25% radius and ice projectile range."
+,
+  "item.slavicmyths.trial_key": "Trial Key",
+  "item.slavicmyths.trial_key.desc": "Tier I trial casket"
+,
+  "item.slavicmyths.uncommon_trial_key": "Uncommon Trial Key",
+  "item.slavicmyths.uncommon_trial_key.desc": "Tier II trial casket"
+,
+  "item.slavicmyths.legendary_trial_key": "Legendary Trial Key",
+  "item.slavicmyths.legendary_trial_key.desc": "Tier III trial casket"
 }

@@ -66,6 +66,26 @@ public final class DungeonRecords extends SavedData {
             for(var b:s.plan.boxes)if(b.contains(x,y,z))return true;
         }return false;
     }
+    public TrialRewardRules.Enemy keyEnemy(net.minecraft.world.entity.LivingEntity mob){
+        var tag=mob.getPersistentData();
+        if(DungeonGuardians.guardian(mob)){
+            for(Site s:sites)if(s.complete&&s.origin.equals(BlockPos.of(tag.getLong(DungeonGuardians.ORIGIN)))){
+                int floor=tag.getInt(DungeonGuardians.FLOOR),encounter=tag.getInt("SlavicDungeonEncounter");
+                Fight fight=s.fights.get(encounter);
+                if(fight==null||!fight.spawned.contains(mob.getUUID())||floor<0||floor>=s.floors)return null;
+                if(encounter>=100)return tag.getBoolean("SlavicDungeonRoaming")?TrialRewardRules.Enemy.ROAMING:TrialRewardRules.Enemy.ROOM;
+                return floor==s.floors-1?TrialRewardRules.Enemy.FINAL:TrialRewardRules.Enemy.FLOOR;
+            }
+            return null;
+        }
+        if(!(mob instanceof net.minecraft.world.entity.monster.Enemy)||org.slavicmyths.combat.CombatTargeting.affiliation(mob)!=null)return null;
+        BlockPos at=mob.blockPosition();
+        for(Site s:sites)if(s.complete){
+            int x=at.getX()-s.origin.getX(),y=at.getY()-s.origin.getY(),z=at.getZ()-s.origin.getZ();
+            if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return TrialRewardRules.Enemy.NORMAL;
+        }
+        return null;
+    }
     private void openGate(ServerLevel w,Site s,int floor){
         if(floor+1>=s.floors)return;
         for(var b:s.plan.boxes)if(b.kind()==DungeonPlan.Kind.STAIR_DESCENT&&b.floor()==floor+1){

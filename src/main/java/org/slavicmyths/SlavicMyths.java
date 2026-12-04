@@ -95,6 +95,7 @@ public final class SlavicMyths {
         org.slavicmyths.kurgan.BurialCoffinMenu.register();
         org.slavicmyths.kurgan.KurganStructures.register();
         org.slavicmyths.dungeon.DungeonStructure.init();
+        org.slavicmyths.dungeon.TrialKeys.init();
         org.slavicmyths.badlands.mine.MountainMineStructure.init();
         org.slavicmyths.badlands.kingdom.MalachiteStructure.init();
         org.slavicmyths.badlands.kingdom.MalachiteGuard.init(bus);

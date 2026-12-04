@@ -7541,4 +7541,13 @@
 ,
   "item.slavicmyths.eternal_winter_necklace": "Ожерелье вечной зимы",
   "item.slavicmyths.eternal_winter_necklace.effect": "+35% урона ледяных навыков, +25% радиуса и дальности ледяных снарядов."
+,
+  "item.slavicmyths.trial_key": "Обычный ключ испытаний",
+  "item.slavicmyths.trial_key.desc": "Ларец I ранга"
+,
+  "item.slavicmyths.uncommon_trial_key": "Необычный ключ испытаний",
+  "item.slavicmyths.uncommon_trial_key.desc": "Ларец II ранга"
+,
+  "item.slavicmyths.legendary_trial_key": "Легендарный ключ испытаний",
+  "item.slavicmyths.legendary_trial_key.desc": "Ларец III ранга"
 }
