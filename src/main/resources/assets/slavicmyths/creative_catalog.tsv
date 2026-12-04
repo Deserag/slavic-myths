@@ -1757,3 +1757,17 @@ vedun_chestplate	armor	vedun_set
 vedun_leggings	armor	vedun_set
 vedun_boots	armor	vedun_set
 winter_armor_ingot	resources	winter_materials
+copper_ring	accessories	ring
+iron_ring	accessories	ring
+silver_ring	accessories	ring
+archer_ring	accessories	ring
+bronze_torc	accessories	necklace
+amber_beads	accessories	necklace
+druzhinnik_belt	accessories	belt
+bandit_belt	accessories	belt
+fortitude_charm	accessories	charm
+copper_headband	accessories	head
+leather_headband	accessories	head
+blood_sacrifice_ring	accessories	ring
+seer_headband	accessories	head
+ratnik_belt	accessories	belt

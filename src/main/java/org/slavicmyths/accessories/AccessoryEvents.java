@@ -87,7 +87,7 @@ public final class AccessoryEvents {
     @SubscribeEvent public static void forestSpeed(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p))return;
         var biome=p.level().getBiome(p.blockPosition());
-        boolean forest=biome.is(BiomeTags.IS_FOREST)||biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_FOREST)||biome.is(BiomeTags.IS_TAIGA);
+        boolean forest=biome.is(BiomeTags.IS_FOREST)||biome.is(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft","taiga")))||biome.is(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft","snowy_taiga")))||biome.is(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft","old_growth_pine_taiga")))||biome.is(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft","old_growth_spruce_taiga")));
         double value=AccessoryRules.forestSpeed(p.isAlive()&&!p.isSpectator()&&Accessories.wears(p,"leshy_necklace"),forest);
         var speed=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
         if(speed==null)return;

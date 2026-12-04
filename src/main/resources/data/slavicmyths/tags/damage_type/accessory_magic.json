@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:dragon_breath",
+    "minecraft:wither",
+    "minecraft:sonic_boom",
+    "slavicmyths:solar_magic",
+    "slavicmyths:morozko_frost",
+    "slavicmyths:morozko_aura",
+    "slavicmyths:morozko_stream",
+    "slavicmyths:morozko_mirror",
+    "slavicmyths:morozko_icicle_damage",
+    "slavicmyths:kartaus_eye",
+    "slavicmyths:marinka_lure",
+    "slavicmyths:marinka_trace",
+    "slavicmyths:winter_frostbite",
+    "slavicmyths:kupala_steam",
+    "slavicmyths:gorynych_mor",
+    "slavicmyths:serpent_hill_mor"
+  ]
+}

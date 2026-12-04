@@ -37,6 +37,15 @@ public final class Accessories278GameTests {
     private static void near(GameTestHelper t,double actual,double expected,String label){t.assertTrue(Math.abs(actual-expected)<.002,label+" actual="+actual+" expected="+expected);}
     private static void legacyTalent(ServerPlayer p){var d=org.slavicmyths.rpg.PathData.data(p);d.remove("Class2");var skills=new net.minecraft.nbt.CompoundTag();skills.putInt("charm_power",1);d.put("Skills",skills);}
 
+    @GameTest(template="empty") public static void earlyJewelryAttributes(GameTestHelper t){
+        var p=player(t);var attr=net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
+        double base=p.getAttributeValue(attr);var ring=org.slavicmyths.accessories.EarlyAccessories.item("copper_ring");
+        equip(p,"ring",0,new ItemStack(ring));near(t,p.getAttributeValue(attr),base+2,"copper health");
+        equip(p,"ring",1,new ItemStack(ring));near(t,p.getAttributeValue(attr),base+2,"duplicate does not stack");
+        equip(p,"ring",1,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("blood_sacrifice_ring")));near(t,p.getAttributeValue(attr),base-2,"blood penalty");
+        equip(p,"head",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("copper_headband")));near(t,p.getAttributeValue(attr),base,"head health");
+        equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);near(t,p.getAttributeValue(attr),base,"removed all effects");t.succeed();
+    }
     @GameTest(template="empty") public static void allNativeSlotValidatorsAndCapacity(GameTestHelper t)throws Exception{
         var p=player(t);int count=0,physical=0;
         for(String slot:List.of("head","necklace","ring","belt","charm")){
@@ -50,7 +59,7 @@ public final class Accessories278GameTests {
                 equip(p,slot,0,ItemStack.EMPTY);count++;
             }
         }
-        t.assertTrue(count>=58&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
+        t.assertTrue(count>=72&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
     }
     @GameTest(template="empty") public static void amberActualDamageShieldDuplicateAndUnequip(GameTestHelper t){
         var p=player(t);p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.SHIELD));
