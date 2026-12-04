@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install asset generator dependencies
+        run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - name: Accessory assets and loot integrity
         run: python tools/verify_early_accessories.py
       - name: Clean production build
