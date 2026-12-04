@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [
-    "CGC",
+    "CFC",
     "BSB",
     "CGC"
   ],
@@ -18,6 +18,9 @@
     },
     "S": {
       "item": "slavicmyths:scorching_sand_charm"
+    },
+    "F": {
+      "item": "slavicmyths:fiery_gold_ingot"
     }
   },
   "result": {

@@ -4,7 +4,7 @@
   "pattern": [
     "VDI",
     "GRG",
-    "IDI"
+    " F "
   ],
   "key": {
     "V": {
@@ -21,6 +21,9 @@
     },
     "R": {
       "item": "slavicmyths:venom_blood_ring"
+    },
+    "F": {
+      "item": "slavicmyths:fiery_gold_ingot"
     }
   },
   "result": {

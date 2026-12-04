@@ -52,7 +52,7 @@ public final class RegionalDesertAccessories {
  private static final Set<String> VENOM=Set.of("poison","indrik_poison","skarapeya_poison","skarapeya_black_blood","desert_poison");
  private static final Set<String> EXTRA=Set.of("desert_infected_wound","desert_sun_burn","desert_sand_vortex");
  private static final Set<String> FIRE_SKILL=Set.of("solar_magic","lamya_fire","fire_serpent","fire_wave","kupala_fire","mor_fire","ember_projectile","nether_fire");
- private static final Map<String,List<String>> TROPHIES=Map.of("scorpion",List.of("scorpion_sting_ring"),"indrik_zmey",List.of("serpent_venom_necklace"),"ant_queen",List.of("ant_queen_charm","royal_swarm_charm"),"sand_king",List.of("sand_king_diadem"));
+ private static final Map<String,List<String>> TROPHIES=Map.of("indrik_zmey",List.of("serpent_venom_necklace"),"ant_queen",List.of("ant_queen_charm","royal_swarm_charm"),"sand_king",List.of("scorpion_sting_ring","sand_king_diadem"));
  public static void init(){for(var spec:SPECS)ITEMS.put(spec.id(),ModItems.ITEMS.register(spec.id(),()->new FolkAccessoryItem(new Item.Properties().rarity(spec.rarity()),spec.slot())));}
  public static Item item(String id){return ITEMS.get(id).get();}
  public static boolean wears(LivingEntity e,String id){return e!=null&&e.isAlive()&&!e.isSpectator()&&!FolkAccessoryItem.equipped(e,item(id)).isEmpty();}
@@ -72,7 +72,7 @@ public final class RegionalDesertAccessories {
  private static void track(LivingEntity t,String key,ServerPlayer p,long duration){var n=t.getPersistentData();n.putUUID(key,p.getUUID());n.putLong(key+"Until",now(t)+duration);}
  private static ServerPlayer owner(LivingEntity t,String key){
   var n=t.getPersistentData();if(!(t.level() instanceof ServerLevel w)||!n.hasUUID(key)||now(t)>=n.getLong(key+"Until"))return null;
-  var p=w.getServer().getPlayerList().getPlayer(n.getUUID(key));return valid(p,t)?p:null;
+  var p=w.getServer().getPlayerList().getPlayer(n.getUUID(key));if(p==null&&w.getEntity(n.getUUID(key)) instanceof ServerPlayer local)p=local;return valid(p,t)?p:null;
  }
  public static float poisonMultiplier(ServerPlayer p,LivingEntity t){float factor=1;
   if(wears(p,"venom_blood_ring"))factor*=1.3F;
@@ -103,10 +103,11 @@ public final class RegionalDesertAccessories {
   return s.is(net.minecraft.tags.BlockTags.SAND)||s.is(Blocks.SOUL_SAND)||s.is(Blocks.SOUL_SOIL)||name.contains("sandstone")||id.getNamespace().equals("slavicmyths")&&(name.contains("sand")&&!name.contains("stairs")&&!name.contains("slab"));
  }
  private static void speed(ServerPlayer p,double amount){var a=p.getAttribute(Attributes.MOVEMENT_SPEED);if(a==null)return;var k=ResourceLocation.fromNamespaceAndPath("slavicmyths","dune_belt_speed");var old=a.getModifier(k);if(old!=null&&old.amount()==amount)return;a.removeModifier(k);if(amount!=0)a.addTransientModifier(new AttributeModifier(k,amount,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
+ private static boolean fireAccessory(ServerPlayer p){return wears(p,"scorching_sand_charm")||wears(p,"solar_burn_necklace")||wears(p,"scorching_sun_necklace");}
  public static void ignite(ServerPlayer p,LivingEntity t,int ticks){
   if(!valid(p,t)||t.fireImmune()||t.hasEffect(MobEffects.FIRE_RESISTANCE))return;
-  boolean already=t.isOnFire();int duration=(int)Math.ceil(ticks*(wears(p,"solar_burn_necklace")?1.5:1)*(wears(p,"scorching_sun_necklace")?1.5:1));
-  t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(),duration));track(t,FIRE,p,t.getRemainingFireTicks());
+  boolean already=t.isOnFire()&&owner(t,FIRE)!=null;int duration=(int)Math.ceil(ticks*(wears(p,"solar_burn_necklace")?1.5:1)*(wears(p,"scorching_sun_necklace")?1.5:1));
+  t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(),duration));if(!fireAccessory(p))return;track(t,FIRE,p,t.getRemainingFireTicks());
   if(already&&wears(p,"scorching_sun_necklace")&&ready(p,"SunBurn")){cd(p,"SunBurn",300);track(t,BURN,p,101);t.getPersistentData().putLong(BURN+"Next",now(t)+20);}
  }
  @SubscribeEvent public static void incoming(LivingIncomingDamageEvent e){
@@ -122,7 +123,7 @@ public final class RegionalDesertAccessories {
   if(s.getEntity() instanceof ServerPlayer p&&valid(p,t)&&direct(s)){
    if(wears(p,"solar_burn_necklace")&&t.isOnFire())n*=1.15F;
    if(FIRE_SKILL.contains(type(s)))n=solarSkill(p,n);
-   else if(wears(p,"solar_eye_headband")&&p.level().isDay()&&p.level().canSeeSky(p.blockPosition())&&org.slavicmyths.accessories.EarlyAccessories.magic(s))n*=1.25F;
+   else if(!(p.getMainHandItem().getItem() instanceof HalaSolarStaffItem)&&wears(p,"solar_eye_headband")&&p.level().isDay()&&p.level().canSeeSky(p.blockPosition())&&org.slavicmyths.accessories.EarlyAccessories.magic(s))n*=1.25F;
   }
   e.setAmount(n);
  }
@@ -131,6 +132,13 @@ public final class RegionalDesertAccessories {
  @SubscribeEvent public static void hit(LivingDamageEvent.Post e){
   var t=e.getEntity();var s=e.getSource();if(e.getNewDamage()<=0||t.level().isClientSide||!direct(s))return;
   if(s.getEntity() instanceof ServerPlayer p&&valid(p,t)){
+   if(fireAccessory(p)&&!t.fireImmune()&&!t.hasEffect(MobEffects.FIRE_RESISTANCE)){
+    if(s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow&&arrow.isOnFire())ignite(p,t,100);
+    else if(s.getDirectEntity()==p&&s.is(DamageTypes.PLAYER_ATTACK)){
+     var enchant=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT);
+     int level=net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(enchant,p.getMainHandItem());if(level>0)ignite(p,t,80*level);
+    }
+   }
    if(wears(p,"infected_wound_ring")&&poisoned(t)&&bleeding(t)&&ready(p,"Wound")){cd(p,"Wound",400);track(t,WOUND,p,101);t.getPersistentData().putLong(WOUND+"Next",now(t)+20);}
    if(wears(p,"sand_king_diadem")&&ready(p,"Vortex")){var n=PathData.data(p);int count=n.getInt(P+"Hits")+1;n.putInt(P+"Hits",count%5);if(count>=5){cd(p,"Vortex",500);VORTICES.put(p.getUUID(),new Vortex(p.serverLevel(),p.getUUID(),t.position(),now(p)+81,now(p)+20));}}
   }
@@ -159,7 +167,7 @@ public final class RegionalDesertAccessories {
  }
  public static void royalSwarm(ServerPlayer p){if(eligible(p)&&wears(p,"royal_swarm_charm")&&ready(p,"Swarm")&&summon(p,true,DesertWeaponTargeting.trace(p,24).target())>0)cd(p,"Swarm",3600);}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void kill(LivingDeathEvent e){
-  if(e.isCanceled()||!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!CombatTargeting.isHostileTo(p,e.getEntity())||!wears(p,"ant_queen_charm")||!ready(p,"Ants")||p.getRandom().nextFloat()>=.3F)return;
+  if(e.isCanceled()||!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||(!(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)&&!CombatTargeting.isHostileTo(p,e.getEntity()))||CombatTargeting.affiliation(e.getEntity())!=null||CombatTargeting.sceneProtected(e.getEntity())||!wears(p,"ant_queen_charm")||!ready(p,"Ants")||p.getRandom().nextFloat()>=.3F)return;
   if(summon(p,false,null)>0)cd(p,"Ants",900);
  }
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
