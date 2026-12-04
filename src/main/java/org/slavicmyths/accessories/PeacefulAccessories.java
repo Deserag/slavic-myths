@@ -99,10 +99,10 @@ public final class PeacefulAccessories {
         for(var drop:e.getDrops())if(loot(drop.getItem())){var s=drop.getItem().copy();extra.add(new ItemEntity(drop.level(),drop.getX(),drop.getY(),drop.getZ(),s));}
         e.getDrops().addAll(extra);
     }
-    @SubscribeEvent public static void cooked(PlayerEvent.ItemSmeltedEvent e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||!eligible(p)||!wears(p,"cook_charm"))return;
-        var s=e.getSmelting();if(s.isEmpty()||!s.has(DataComponents.FOOD))return;
-        int n=0;for(int i=0;i<s.getCount();i++)if(p.getRandom().nextFloat()<.15F)n++;
+    public static void cooked(Player player,ItemStack s,int portions){
+        if(!(player instanceof ServerPlayer p)||!eligible(p)||!wears(p,"cook_charm"))return;
+        if(portions<=0||s.isEmpty()||!s.has(DataComponents.FOOD))return;
+        int n=0;for(int i=0;i<portions;i++)if(p.getRandom().nextFloat()<.15F)n++;
         if(n>0){var extra=s.copyWithCount(n);if(!p.getInventory().add(extra))p.drop(extra,false);}
     }
     public static int discount(ServerPlayer p){return !eligible(p)?0:wears(p,"defender_amulet")?25:wears(p,"merchant_charm")?10:0;}

@@ -9,7 +9,8 @@
     "AccessoryFishingMixin",
     "AccessoryGuardMixin",
     "AccessoryMenuInputMixin",
-    "AccessoryBrewingMixin"
+    "AccessoryBrewingMixin",
+    "AccessoryFurnaceResultMixin"
   ],
   "injectors": {
     "defaultRequire": 1

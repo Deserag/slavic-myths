@@ -37,6 +37,23 @@ public final class Accessories278GameTests {
     private static void near(GameTestHelper t,double actual,double expected,String label){t.assertTrue(Math.abs(actual-expected)<.002,label+" actual="+actual+" expected="+expected);}
     private static void legacyTalent(ServerPlayer p){var d=org.slavicmyths.rpg.PathData.data(p);d.remove("Class2");var skills=new net.minecraft.nbt.CompoundTag();skills.putInt("charm_power",1);d.put("Skills",skills);}
 
+    @GameTest(template="empty") public static void cookRequiresActualExtraction(GameTestHelper t){
+        var p=player(t);equip(p,"charm",0,new ItemStack(item("cook_charm")));
+        p.getRandom().setSeed(555);
+        var contents=new net.minecraft.world.SimpleContainer(3);
+        contents.setItem(2,new ItemStack(Items.COOKED_BEEF,64));
+        var slot=new net.minecraft.world.inventory.FurnaceResultSlot(p,contents,2,0,0);
+        slot.onTake(p,contents.getItem(2).copy());
+        t.assertTrue(p.getInventory().countItem(Items.COOKED_BEEF)==0,"no portions extracted: no bonus");
+        p.getRandom().setSeed(555);
+        var rng=net.minecraft.util.RandomSource.create(555);int expected=0;
+        for(int i=0;i<64;i++)if(rng.nextFloat()<.15F)expected++;
+        var taken=slot.remove(64);slot.onTake(p,taken);
+        t.assertTrue(expected>0&&p.getInventory().countItem(Items.COOKED_BEEF)==expected,"one roll per extracted portion");
+        slot.onTake(p,taken);
+        t.assertTrue(p.getInventory().countItem(Items.COOKED_BEEF)==expected,"no repeated reward");
+        t.succeed();
+    }
     @GameTest(template="empty") public static void accessoryCreativeOrder(GameTestHelper t){
         var items=org.slavicmyths.registry.ModItemGroup.items(10);
         int rank=-1,active=-1,slot=-1;
