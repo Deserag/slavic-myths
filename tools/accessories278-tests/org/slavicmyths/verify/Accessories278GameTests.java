@@ -37,7 +37,7 @@ public final class Accessories278GameTests {
     private static void near(GameTestHelper t,double actual,double expected,String label){t.assertTrue(Math.abs(actual-expected)<.002,label+" actual="+actual+" expected="+expected);}
     private static void legacyTalent(ServerPlayer p){var d=org.slavicmyths.rpg.PathData.data(p);d.remove("Class2");var skills=new net.minecraft.nbt.CompoundTag();skills.putInt("charm_power",1);d.put("Skills",skills);}
 
-    @GameTest(template="empty") public static void all37NativeSlotValidatorsAndCapacity(GameTestHelper t)throws Exception{
+    @GameTest(template="empty") public static void allNativeSlotValidatorsAndCapacity(GameTestHelper t)throws Exception{
         var p=player(t);int count=0,physical=0;
         for(String slot:List.of("head","necklace","ring","belt","charm")){
             var handler=CuriosApi.getCuriosInventory(p).orElseThrow().getStacksHandler(slot).orElseThrow();physical+=handler.getSlots();
@@ -50,7 +50,7 @@ public final class Accessories278GameTests {
                 equip(p,slot,0,ItemStack.EMPTY);count++;
             }
         }
-        t.assertTrue(count==37&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
+        t.assertTrue(count>=58&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
     }
     @GameTest(template="empty") public static void amberActualDamageShieldDuplicateAndUnequip(GameTestHelper t){
         var p=player(t);p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.SHIELD));

@@ -77,18 +77,22 @@ public final class AccessoryEvents {
             var n=fallen.getPersistentData();if(n.contains("Accessory148FallProc")&&n.getLong("Accessory148FallProc")==now(fallen)&&event.getNewDamage()>0)cooldown(fallen,"podvey",AccessoryRules.PODVEY_CD);n.remove("Accessory148FallProc");
         }
         if(event.getNewDamage()<=0)return;
-        if(event.getEntity() instanceof ServerPlayer p&&player(p)&&Accessories.wears(p,"leshy_necklace")&&ready(p,"leshy")
-                &&event.getSource().getEntity() instanceof LivingEntity attacker
-                &&AccessoryRules.forest(event.getNewDamage(),p.level().getBiome(p.blockPosition()).is(BiomeTags.IS_FOREST)
-                    ||p.level().getBiome(p.blockPosition()).is(net.neoforged.neoforge.common.Tags.Biomes.IS_FOREST)
-                    ||p.level().getBiome(p.blockPosition()).is(BiomeTags.IS_TAIGA),hostile(attacker,p))){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80,0));cooldown(p,"leshy",AccessoryRules.LESHY_CD);
-        }
         if(event.getSource().getEntity() instanceof ServerPlayer p&&player(p)&&Accessories.wears(p,"spark_ring")&&ready(p,"spark")
                 &&AccessoryRules.spark(event.getSource().getDirectEntity()==p&&event.getSource().is(DamageTypes.PLAYER_ATTACK),
                     hostile(event.getEntity(),p),event.getEntity().fireImmune(),p.getRandom().nextFloat())){
             event.getEntity().igniteForSeconds(3);cooldown(p,"spark",AccessoryRules.SPARK_CD);
         }
+    }
+    private static final net.minecraft.resources.ResourceLocation LESHY_SPEED=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","leshy_forest_speed");
+    @SubscribeEvent public static void forestSpeed(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event){
+        if(!(event.getEntity() instanceof ServerPlayer p))return;
+        var biome=p.level().getBiome(p.blockPosition());
+        boolean forest=biome.is(BiomeTags.IS_FOREST)||biome.is(net.neoforged.neoforge.common.Tags.Biomes.IS_FOREST)||biome.is(BiomeTags.IS_TAIGA);
+        double value=AccessoryRules.forestSpeed(p.isAlive()&&!p.isSpectator()&&Accessories.wears(p,"leshy_necklace"),forest);
+        var speed=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if(speed==null)return;
+        if(value==0)speed.removeModifier(LESHY_SPEED);
+        else if(speed.getModifier(LESHY_SPEED)==null)speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(LESHY_SPEED,value,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
     /** Shared by actual block drops and successful manual sickle harvesting. */
     public static ItemStack harvest(ServerPlayer p,BlockState block,ItemStack tool,List<ItemStack> drops){

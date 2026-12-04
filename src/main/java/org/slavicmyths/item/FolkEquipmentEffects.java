@@ -44,7 +44,7 @@ public final class FolkEquipmentEffects {
     long now=attacker.level().getGameTime();CompoundTag d=attacker.getPersistentData();
     if(now>=d.getLong("SlavicPerunReady")){event.setAmount(event.getAmount()+2);d.putLong("SlavicPerunReady",now+60);((ServerLevel)victim.level()).sendParticles(ParticleTypes.CRIT,victim.getX(),victim.getY()+1,victim.getZ(),6,.2,.3,.2,.1);}
    }
-   if(event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)&&victim instanceof org.slavicmyths.entity.WildlifeEntity&&wears(attacker,ModItems.HUNTER_BELT.get()))event.setAmount(event.getAmount()*1.15F);
+   if((event.getSource().getDirectEntity()==source||event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))&&isHuntAnimal(victim)&&wears(attacker,ModItems.HUNTER_BELT.get()))event.setAmount(event.getAmount()*1.15F);
    attacker.getPersistentData().putLong("SlavicCapBroken",attacker.level().getGameTime()+100);
   }
   victim.getPersistentData().putLong("SlavicCapBroken",victim.level().getGameTime()+100);
@@ -67,6 +67,11 @@ public final class FolkEquipmentEffects {
    for(int i=1;i<=6;i++){double f=i/7.0;world.sendParticles(red,e.getX()+delta.x*f,e.getY()+1+delta.y*f,e.getZ()+delta.z*f,1,.025,.025,.025,0);}
   }
   org.slavicmyths.progression.Knowledge.award((Player)e,"not_today");
+ }
+ private static boolean isHuntAnimal(LivingEntity victim){
+  if(victim instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isTame())return false;
+  if(victim instanceof org.slavicmyths.entity.WildlifeEntity)return !victim.getPersistentData().getBoolean("GreyPackAlly")&&!victim.getPersistentData().getBoolean("summonedByGreyWolf");
+  return victim instanceof net.minecraft.world.entity.animal.Animal||victim instanceof net.minecraft.world.entity.animal.WaterAnimal;
  }
  private FolkEquipmentEffects(){}
 }

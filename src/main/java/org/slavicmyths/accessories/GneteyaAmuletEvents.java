@@ -15,9 +15,13 @@ public final class GneteyaAmuletEvents {
         if(!(event.getEntity() instanceof ServerPlayer player)||event.getNewDamage()<player.getHealth()
                 ||!player.isAlive()||player.isCreative()||player.isSpectator()
                 ||!Accessories.wears(player,"gneteya_amulet"))return;
-        long now=player.serverLevel().getGameTime(),until=player.getPersistentData().getLong("GneteyaAmuletReadyAt");
+        long now=player.serverLevel().getServer().overworld().getGameTime();
+        var state=org.slavicmyths.rpg.PathData.data(player);
+        long until=Math.max(state.getLong("GneteyaAmuletReadyAt"),player.getPersistentData().getLong("GneteyaAmuletReadyAt"));
+        if(until>0)state.putLong("GneteyaAmuletReadyAt",until);
+        player.getPersistentData().remove("GneteyaAmuletReadyAt");
         if(now<until)return;
-        player.getPersistentData().putLong("GneteyaAmuletReadyAt",now+1800);
+        state.putLong("GneteyaAmuletReadyAt",now+AccessoryRules.GNETEYA_CD);
         event.setNewDamage(Math.max(0F,player.getHealth()-1F));
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,2),player);
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,100,1),player);

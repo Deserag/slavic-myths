@@ -51,7 +51,7 @@ public final class Accessories {
                 text.add(Component.literal("✦ ПОСЛЕДНИЙ ОБЕРЕГ").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
                 text.add(Component.literal("Спасает от смертельного удара • оставляет 1 HP").withStyle(net.minecraft.ChatFormatting.AQUA));
                 text.add(Component.literal("Поглощение III — 8 с • Сопротивление II — 5 с").withStyle(net.minecraft.ChatFormatting.GRAY));
-                text.add(Component.literal("Восстановление: 90 секунд • слот: ожерелье").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                text.add(Component.literal("Восстановление: 10 минут • слот: ожерелье").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
             } else text.add(Component.translatable(getDescriptionId()+".effect").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }

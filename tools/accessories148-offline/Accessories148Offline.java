@@ -24,13 +24,14 @@ public final class Accessories148Offline {
   check(AccessoryRules.bathDuration(100,true,true)==100,"story/boss excluded");check(AccessoryRules.bathDuration(100,false,false)==100,"other effects excluded");
   check(AccessoryRules.fall(10,12,true)==3,"threshold 12, -70%");check(AccessoryRules.fall(10,11.99F,true)==10,"below 12");check(AccessoryRules.fall(0,20,true)==0,"no damage no proc");check(AccessoryRules.fall(10,20,false)==10,"cooldown");
   check(Math.abs(AccessoryRules.fall(10*.75F,12,true)-2.25F)<.0001,"stone path composes multiplicatively");
-  check(AccessoryRules.forest(6,true,true),"6 HP forest hostile");check(!AccessoryRules.forest(5.99F,true,true),"below 6");check(!AccessoryRules.forest(6,false,true),"outside forest");check(!AccessoryRules.forest(6,true,false),"friendly/self/environment");
+  check(AccessoryRules.forestSpeed(true,true)==.15,"forest speed");check(AccessoryRules.forestSpeed(true,false)==0,"outside forest");check(AccessoryRules.forestSpeed(false,true)==0,"unequipped");
+  check(AccessoryRules.SPARK_CD==80,"spark four seconds");check(AccessoryRules.GNETEYA_CD==12000,"Gneteya ten minutes");
   for(boolean manual:new boolean[]{false,true})for(boolean mature:new boolean[]{false,true})for(boolean edible:new boolean[]{false,true})for(boolean rune:new boolean[]{false,true})
    check(AccessoryRules.harvest(manual,mature,edible,rune,0)==(manual&&mature&&edible&&!rune),"harvest eligibility truth table");
   check(AccessoryRules.harvest(true,true,true,false,.09999F),"10% below boundary");check(!AccessoryRules.harvest(true,true,true,false,.1F),"strict 10% chance");
   for(boolean melee:new boolean[]{false,true})for(boolean hostile:new boolean[]{false,true})for(boolean immune:new boolean[]{false,true})check(AccessoryRules.spark(melee,hostile,immune,0)==(melee&&hostile&&!immune),"spark truth table");
   check(AccessoryRules.spark(true,true,false,.24999F),"25% boundary below");check(!AccessoryRules.spark(true,true,false,.25F),"strict 25%");
-  for(int cd:new int[]{AccessoryRules.BATH_CD,AccessoryRules.HARVEST_CD,AccessoryRules.PODVEY_CD,AccessoryRules.LESHY_CD,AccessoryRules.SPARK_CD}){
+  for(int cd:new int[]{AccessoryRules.BATH_CD,AccessoryRules.HARVEST_CD,AccessoryRules.PODVEY_CD,AccessoryRules.GNETEYA_CD,AccessoryRules.SPARK_CD}){
    long saved=1000+cd;check(!AccessoryRules.ready(saved-1,saved),"persisted cooldown before expiry");check(AccessoryRules.ready(saved,saved),"cooldown exact expiry");
   }
  }

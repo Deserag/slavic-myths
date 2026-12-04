@@ -141,10 +141,11 @@ public final class WildlifeEntity extends PathfinderMob {
  private void inspect(){
   Player player=level().getNearestPlayer(this,isMother()?21:kind==Kind.BEAR?7:kind==Kind.BOAR?5:14);
   if(!valid(player))player=null;
+  boolean veles=player!=null&&org.slavicmyths.item.FolkEquipmentEffects.wears(player,org.slavicmyths.registry.ModItems.VELES_AMULET.get());
   if((kind==Kind.CUB||isFawn())&&getTarget()==null&&fleeTicks==0){
    WildlifeEntity adult=parentId!=null&&level() instanceof ServerLevel w&&w.getEntity(parentId) instanceof WildlifeEntity a?a:null;
    if(adult!=null&&distanceToSqr(adult)>9)getNavigation().moveTo(adult,1.05);
-   if(player!=null&&distanceToSqr(player)<49){danger=player;fleeTicks=100;}
+   if(player!=null&&distanceToSqr(player)<49*(veles?.55*.55:1)){danger=player;fleeTicks=100;}
    return;
   }
   if((kind==Kind.STAG||kind==Kind.DOE)&&herdId!=null&&player==null&&fleeTicks==0&&getTarget()==null){
@@ -160,6 +161,7 @@ public final class WildlifeEntity extends PathfinderMob {
   }
   if(player==null||getTarget()!=null||fleeTicks>0)return;
   if(kind==Kind.DOE||kind==Kind.STAG){
+   if(veles&&distanceToSqr(player)>=14*14*.55*.55)return;
    org.slavicmyths.item.FolkAccessoryItem.award(player,"wildlife_encounter");
    danger=player;alertTicks=20;fleeTicks=140;herdEscape=position().subtract(player.position()).multiply(1,0,1).normalize();
    for(var ally:level().getEntitiesOfClass(WildlifeEntity.class,getBoundingBox().inflate(12),a->a!=this&&(a.kind==Kind.STAG||a.kind==Kind.DOE))){ally.danger=player;ally.herdEscape=herdEscape;ally.alertTicks=5+ally.getId()%12;ally.fleeTicks=140;}
@@ -170,7 +172,7 @@ public final class WildlifeEntity extends PathfinderMob {
    var cubs=isMother()?level().getEntitiesOfClass(WildlifeEntity.class,getBoundingBox().inflate(14),a->a.kind==Kind.CUB&&getUUID().equals(a.parentId)):List.<WildlifeEntity>of();
    Player intruder=player;boolean cub=isMother()&&cubs.stream().anyMatch(a->a.distanceToSqr(intruder)<49);
    if(cub)threshold=14;
-   if(!cub&&org.slavicmyths.item.FolkEquipmentEffects.wears(player,org.slavicmyths.registry.ModItems.VELES_AMULET.get()))threshold*=.55;
+   if(!cub&&veles)threshold*=.55;
    if(cub||distanceToSqr(player)<threshold*threshold){setTarget(player);angerUntil=level().getGameTime()+220;action(kind==Kind.BEAR?STAND:WINDUP,kind==Kind.BEAR?25:12);voice(kind==Kind.BEAR?"roar":"alert",.65F);}
   }
  }
