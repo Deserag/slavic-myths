@@ -27,7 +27,7 @@ public final class Abilities {
   if((i==3||i==20||i==23)&&target==null){PathData.message(p,"no_target");return;}
   int cooldown=i==3||i==15?200:i==20?100:i==23?500:700;
   if((i==20||i==23)&&((Runes.has(main,"midday")&&RuneEffects.day(p))||(Runes.has(main,"shadow")&&RuneEffects.dark(p))))cooldown=(int)(cooldown*RuneDefinition.n(Runes.has(main,"midday")&&RuneEffects.day(p)?"midday":"shadow","staff_cooldown"));
-  PathData.ready(p,"ability_"+skill,cooldown);
+  PathData.ready(p,"ability_"+skill,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"legacy_"+skill,i==20||i==23,cooldown));
   if(i==3){target.hurt(org.slavicmyths.combat.MythDamageSources.caused("slavic_path",p),2);target.knockback(.8F,p.getX()-target.getX(),p.getZ()-target.getZ());}
   if(i==4){p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,100,0));p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,0));PathData.data(p).putLong("Stance",now+100);}
   if(i==5)PathData.data(p).putLong("Sweep",now+100);

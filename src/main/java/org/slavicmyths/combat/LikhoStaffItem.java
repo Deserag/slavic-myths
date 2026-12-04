@@ -36,12 +36,13 @@ public final class LikhoStaffItem extends SwordItem {
         if(target==null){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.no_target"),true);return InteractionResultHolder.fail(stack);}
         if(!CombatTargeting.canControl(player,target)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.morok_immune"),true);return InteractionResultHolder.fail(stack);}
         if(PathData.data(player).getLong("CD_rare_likho")>RareCombat.now(player)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.cooldown",(PathData.data(player).getLong("CD_rare_likho")-RareCombat.now(player)+19)/20),true);return InteractionResultHolder.fail(stack);}
-        PathData.data(player).putLong("CD_rare_likho",RareCombat.now(player)+COOLDOWN);
+        int duration=player instanceof ServerPlayer p?org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"weapon_likho_staff",true,COOLDOWN):COOLDOWN;
+        PathData.data(player).putLong("CD_rare_likho",RareCombat.now(player)+duration);
         var data=target.getPersistentData();data.putUUID("RareMorokOwner",player.getUUID());data.putLong("RareStunUntil",RareCombat.now(player)+(CombatTargeting.controlResistant(target)?0:STUN));
         if(CombatTargeting.controlResistant(target)){target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,MOROK,1,false,true,true),player);target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,MOROK,1,false,true,true),player);}
         else target.addEffect(new MobEffectInstance(ModEffects.DISORIENTATION,STUN+MOROK,0,false,true,true),player);
         if(target instanceof Player)target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION,145,0,false,true));
-        RuneEffects.staff(player,stack,target);player.getCooldowns().addCooldown(this,COOLDOWN);
+        RuneEffects.staff(player,stack,target);player.getCooldowns().addCooldown(this,duration);
         RareCombat.feedback(target,net.minecraft.core.particles.ParticleTypes.WITCH);world.playSound(null,target.blockPosition(),net.minecraft.sounds.SoundEvents.EVOKER_CAST_SPELL,net.minecraft.sounds.SoundSource.PLAYERS,.35F,1.4F);player.displayClientMessage(net.minecraft.network.chat.Component.translatable(CombatTargeting.controlResistant(target)?"combat.slavicmyths.morok_resisted":"combat.slavicmyths.morok_hit"),true);
         stack.hurtAndBreak(1,player,hand==InteractionHand.MAIN_HAND?EquipmentSlot.MAINHAND:EquipmentSlot.OFFHAND);
         player.swing(hand,true);
