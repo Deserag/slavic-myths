@@ -7705,4 +7705,14 @@
   "effect.slavicmyths.rune_fracture": "Рунический перелом",
   "effect.slavicmyths.rune_silence": "Безмолвие",
   "effect.slavicmyths.rune_harvest": "Метка жатвы"
+,
+  "item.slavicmyths.rune_eternal_flame": "Руна вечного пламени",
+  "item.slavicmyths.rune_eternal_flame.desc": "Поджог на 4 с; +30% урона по горящей цели.",
+  "item.slavicmyths.rune_eternal_flame.compatible": "Оружие ближнего боя",
+  "item.slavicmyths.rune_elemental_union": "Руна единства стихий",
+  "item.slavicmyths.rune_elemental_union.desc": "Первый удар: огонь; второй по той же цели в течение 4 с: +8 HP урона, замедление и паровой выброс. Откат 8 с.",
+  "item.slavicmyths.rune_elemental_union.compatible": "Оружие ближнего боя",
+  "item.slavicmyths.rune_unyielding": "Руна несокрушимости",
+  "item.slavicmyths.rune_unyielding.desc": "+40% максимального здоровья, +8 брони, −15% скорости передвижения.",
+  "item.slavicmyths.rune_unyielding.compatible": "Нагрудник"
 }

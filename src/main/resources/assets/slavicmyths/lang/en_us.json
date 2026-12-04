@@ -7689,4 +7689,14 @@
   "effect.slavicmyths.rune_fracture": "Runic Fracture",
   "effect.slavicmyths.rune_silence": "Silence",
   "effect.slavicmyths.rune_harvest": "Harvest Mark"
+,
+  "item.slavicmyths.rune_eternal_flame": "Rune of Eternal Flame",
+  "item.slavicmyths.rune_eternal_flame.desc": "Ignites for 4 s; +30% damage to burning targets.",
+  "item.slavicmyths.rune_eternal_flame.compatible": "Melee weapons",
+  "item.slavicmyths.rune_elemental_union": "Rune of Elemental Unity",
+  "item.slavicmyths.rune_elemental_union.desc": "First hit ignites; second hit on the same target within 4 s deals +8 HP, slows and launches with steam. 8 s cooldown.",
+  "item.slavicmyths.rune_elemental_union.compatible": "Melee weapons",
+  "item.slavicmyths.rune_unyielding": "Rune of Unyielding",
+  "item.slavicmyths.rune_unyielding.desc": "+40% maximum health, +8 armor, −15% movement speed.",
+  "item.slavicmyths.rune_unyielding.compatible": "Chestplate"
 }
