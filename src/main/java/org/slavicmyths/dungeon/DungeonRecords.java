@@ -28,6 +28,8 @@ public final class DungeonRecords extends SavedData {
     }
     private record Site(BlockPos origin,long seed,int floors,DungeonPlan plan,boolean complete,Map<Integer,Fight> fights){}
     private final List<Site> sites=new ArrayList<>();
+    private final Map<Long,Integer> caskets=new HashMap<>();
+    private final Set<Long> claimedCaskets=new HashSet<>();
     public static DungeonRecords get(ServerLevel w){
         return w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(DungeonRecords::new,(n,r)->load(n)),"slavicmyths_trial_dungeons");
     }
@@ -193,10 +195,42 @@ public final class DungeonRecords extends SavedData {
         }
         return false;
     }
+    private void placeCaskets(ServerLevel w,Site s){
+        String region=s.plan.badlandsRoster?"badlands":"desert";
+        if(!TrialRegionalLoot.ready(region))return;
+        for(var f:s.plan.floors){
+            Random rng=new Random(s.seed^0x4341534B4554L^f.index());
+            List<DungeonPlan.Box> rooms=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.SECRET||b.kind()==DungeonPlan.Kind.SHRINE||b.kind()==DungeonPlan.Kind.HALL).toList());
+            Collections.shuffle(rooms,rng);
+            int count=Math.min(rooms.size(),2+rng.nextInt(2));
+            for(int i=0;i<count;i++){
+                var b=rooms.get(i);
+                int tier=i==0&&f.index()==s.floors-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;
+                // Fixed independent room anchor; never reroll on a later visit or after opening.
+                BlockPos at=s.origin.offset(b.x0()+2,b.y0()+1,b.z0()+2);long pos=at.asLong();
+                if(caskets.containsKey(pos)||claimedCaskets.contains(pos)||!w.hasChunkAt(at)||!w.isEmptyBlock(at)||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
+                if(w.setBlock(at,TrialCaskets.block(TrialRewardRules.Key.values()[tier]).defaultBlockState(),Block.UPDATE_CLIENTS)){caskets.put(pos,tier);setDirty();}
+            }
+        }
+    }
+    public String casketRegion(BlockPos pos,TrialRewardRules.Key tier){
+        if(claimedCaskets.contains(pos.asLong())||!Objects.equals(caskets.get(pos.asLong()),tier.ordinal()))return null;
+        for(Site s:sites)if(s.complete){
+            int x=pos.getX()-s.origin.getX(),y=pos.getY()-s.origin.getY(),z=pos.getZ()-s.origin.getZ();
+            if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return s.plan.badlandsRoster?"badlands":"desert";
+        }
+        return null;
+    }
+    public boolean consumeCasket(ServerLevel w,BlockPos pos,TrialRewardRules.Key tier){
+        if(casketRegion(pos,tier)==null||w.getBlockState(pos).getBlock()!=TrialCaskets.block(tier))return false;
+        if(!w.removeBlock(pos,false))return false;
+        claimedCaskets.add(pos.asLong());setDirty();return true;
+    }
     private void visit(ServerPlayer player){
         BlockPos p=player.blockPosition();
         for(Site s:sites){
             if(!s.complete||player.isCreative()&&!s.plan.badlandsRoster)continue;
+            if(Math.abs(p.getX()-s.origin.getX())<=128&&Math.abs(p.getZ()-s.origin.getZ())<=128)placeCaskets(player.serverLevel(),s);
             int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
             // A gate may have been outside the loaded chunks when its boss died.
             // Reapply a cleared gate when a player approaches the descent, including after reload.
@@ -236,7 +270,8 @@ public final class DungeonRecords extends SavedData {
                 fights.put(f.getInt("Floor"),fight);
             }
             d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1,s.getBoolean("BadlandsRoster")),s.getBoolean("Complete"),fights));
-        }return d;
+        }
+        var c=n.getCompound("TrialCaskets");for(String key:c.getAllKeys())d.caskets.put(Long.parseLong(key),c.getInt(key));for(long pos:n.getLongArray("ClaimedTrialCaskets"))d.claimedCaskets.add(pos);return d;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
         ListTag list=new ListTag();
@@ -251,6 +286,6 @@ public final class DungeonRecords extends SavedData {
             }
             t.put("Fights",fights);list.add(t);
         }
-        n.put("Sites",list);return n;
+        n.put("Sites",list);var c=new CompoundTag();caskets.forEach((pos,tier)->c.putInt(Long.toString(pos),tier));n.put("TrialCaskets",c);n.putLongArray("ClaimedTrialCaskets",claimedCaskets.stream().mapToLong(Long::longValue).toArray());return n;
     }
 }

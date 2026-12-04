@@ -7550,4 +7550,13 @@
 ,
   "item.slavicmyths.legendary_trial_key": "Легендарный ключ испытаний",
   "item.slavicmyths.legendary_trial_key.desc": "Ларец III ранга"
+,
+  "block.slavicmyths.trial_casket_1": "Ларец испытаний I ранга"
+,
+  "block.slavicmyths.trial_casket_2": "Ларец испытаний II ранга"
+,
+  "block.slavicmyths.trial_casket_3": "Ларец испытаний III ранга"
+,
+  "trial.casket.key": "Нужен ключ соответствующего ранга.",
+  "trial.casket.unavailable": "Ларец не готов или уже открыт."
 }

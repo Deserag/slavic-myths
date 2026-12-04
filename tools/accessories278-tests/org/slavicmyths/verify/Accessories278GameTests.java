@@ -565,4 +565,17 @@ public final class Accessories278GameTests {
         near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDuration(p,120),120,"duration after unequip");near(t,org.slavicmyths.winter.RegionalWinterAccessories.scaleRadius(p,8),8,"radius after unequip");
         t.succeed();
     }
+    @GameTest(template="empty") public static void trialKeyAndCasketRules(GameTestHelper t){
+        var rng=new Random(731);var E=org.slavicmyths.dungeon.TrialRewardRules.Enemy.FINAL;var L=org.slavicmyths.dungeon.TrialRewardRules.Key.LEGENDARY;
+        int doubles=0;
+        for(int i=0;i<10000;i++){var keys=org.slavicmyths.dungeon.TrialRewardRules.keys(E,0,0,rng);long count=keys.stream().filter(k->k==L).count();t.assertTrue(count>=1&&count<=2,"one or two legendary final keys");if(count==2)doubles++;}
+        t.assertTrue(doubles>400&&doubles<600,"5 percent bonus legendary: "+doubles);
+        near(t,org.slavicmyths.dungeon.TrialRewardRules.chance(org.slavicmyths.dungeon.TrialRewardRules.Enemy.NORMAL,org.slavicmyths.dungeon.TrialRewardRules.Key.NORMAL,3,0),.0875,"Looting III relative bonus");
+        for(var tier:org.slavicmyths.dungeon.TrialRewardRules.Key.values())for(int i=0;i<500;i++){
+            var items=org.slavicmyths.dungeon.TrialRewardRules.casket(tier,org.slavicmyths.dungeon.TrialRegionalLoot.DESERT,5,rng);
+            t.assertTrue(items.size()>=1&&items.size()<=3,"1 to 3 accessories");t.assertTrue(items.stream().map(x->x.id()).distinct().count()==items.size(),"no duplicates");
+            t.assertTrue(items.stream().filter(x->x.rank()==org.slavicmyths.dungeon.TrialRewardRules.Rank.LEGENDARY).count()<=1,"one legendary maximum");
+        }
+        t.succeed();
+    }
 }

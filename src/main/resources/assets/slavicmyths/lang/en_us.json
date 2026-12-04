@@ -7534,4 +7534,13 @@
 ,
   "item.slavicmyths.legendary_trial_key": "Legendary Trial Key",
   "item.slavicmyths.legendary_trial_key.desc": "Tier III trial casket"
+,
+  "block.slavicmyths.trial_casket_1": "Tier I Trial Casket"
+,
+  "block.slavicmyths.trial_casket_2": "Tier II Trial Casket"
+,
+  "block.slavicmyths.trial_casket_3": "Tier III Trial Casket"
+,
+  "trial.casket.key": "A matching trial key is required.",
+  "trial.casket.unavailable": "This casket is not ready or has already been opened."
 }

@@ -16,7 +16,7 @@ import org.slavicmyths.registry.ModItems;
 public final class TrialKeys {
  private static final Map<TrialRewardRules.Key,DeferredHolder<Item,Item>> ITEMS=new EnumMap<>(TrialRewardRules.Key.class);
  private static final String PAID="SlavicTrialKeyRollPaid";
- public static void init(){register(TrialRewardRules.Key.NORMAL,"trial_key",Rarity.COMMON);register(TrialRewardRules.Key.UNCOMMON,"uncommon_trial_key",Rarity.UNCOMMON);register(TrialRewardRules.Key.LEGENDARY,"legendary_trial_key",Rarity.EPIC);}
+ public static void init(){register(TrialRewardRules.Key.NORMAL,"trial_key",Rarity.COMMON);register(TrialRewardRules.Key.UNCOMMON,"uncommon_trial_key",Rarity.UNCOMMON);register(TrialRewardRules.Key.LEGENDARY,"legendary_trial_key",Rarity.EPIC);TrialCaskets.init();}
  private static void register(TrialRewardRules.Key key,String id,Rarity rank){
   ITEMS.put(key,ModItems.ITEMS.register(id,()->new Item(new Item.Properties().rarity(rank)){
    @Override public void appendHoverText(ItemStack s,TooltipContext c,List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.translatable(getDescriptionId()+".desc"));}
