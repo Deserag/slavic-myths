@@ -132,3 +132,27 @@ for item,slot,rank in winter_specs:
 assert len(pixels)==12
 png(assets/"textures/entity/winter_accessories_new.png",(128,128))
 print("PASS: twelve new winter accessories, sprites, ranks, slots, translations and wearable atlas.")
+
+desert_src=pathlib.Path("src/main/java/org/slavicmyths/desert/RegionalDesertAccessories.java").read_text(encoding="utf-8")
+desert_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',desert_src)
+assert len(desert_specs)==16 and len({item for item,_,_ in desert_specs})==16
+assert Counter(slot for _,slot,_ in desert_specs)=={"head":4,"ring":3,"necklace":4,"belt":2,"charm":3}
+assert Counter(rank for _,_,rank in desert_specs)=={"UNCOMMON":5,"RARE":6,"EPIC":5}
+pixels=set()
+for item,slot,rank in desert_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        assert ("slavicmyths:"+item in read(root/f"data/curios/tags/item/{candidate}.json")["values"])==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item
+    png(assets/f"textures/item/{item}.png",(32,32))
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getbbox() is not None,item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==16
+png(assets/"textures/entity/desert_accessories.png",(128,128))
+for item in ("dune_belt","chitin_necklace","scorching_sand_charm","venom_blood_ring","infected_wound_ring","scorching_sun_necklace"):
+    assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
+print("PASS: sixteen desert accessories and six crafting recipes.")

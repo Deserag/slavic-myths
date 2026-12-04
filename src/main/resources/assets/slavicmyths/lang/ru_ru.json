@@ -7559,4 +7559,54 @@
 ,
   "trial.casket.key": "Нужен ключ соответствующего ранга.",
   "trial.casket.unavailable": "Ларец не готов или уже открыт."
+,
+  "item.slavicmyths.desert_traveler_headband": "Очелье пустынного странника",
+  "item.slavicmyths.desert_traveler_headband.effect": "Иммунитет к обычному замедлению."
+,
+  "item.slavicmyths.dune_belt": "Пояс барханов",
+  "item.slavicmyths.dune_belt.effect": "+30% скорости на песке, песчанике, песке и почве душ. Сочетается со Скоростью души."
+,
+  "item.slavicmyths.chitin_necklace": "Хитиновое ожерелье",
+  "item.slavicmyths.chitin_necklace.effect": "−30% урона и длительности отравления."
+,
+  "item.slavicmyths.scorching_sand_charm": "Оберег раскалённого песка",
+  "item.slavicmyths.scorching_sand_charm.effect": "+25% урона от наложенного владельцем горения."
+,
+  "item.slavicmyths.venom_blood_ring": "Перстень ядовитой крови",
+  "item.slavicmyths.venom_blood_ring.effect": "+30% периодического урона от яда."
+,
+  "item.slavicmyths.scorpion_sting_ring": "Перстень скорпионьего жала",
+  "item.slavicmyths.scorpion_sting_ring.effect": "+25% урона яда и кровотечения; ещё +30% при сочетании."
+,
+  "item.slavicmyths.serpent_venom_necklace": "Ожерелье змеиного яда",
+  "item.slavicmyths.serpent_venom_necklace.effect": "+50% длительности и +35% урона яда. Сильный яд не заменяется слабым."
+,
+  "item.slavicmyths.solar_eye_headband": "Очелье солнечного ока",
+  "item.slavicmyths.solar_eye_headband.effect": "Днём под открытым небом +25% магического урона."
+,
+  "item.slavicmyths.ant_queen_charm": "Оберег муравьиной королевы",
+  "item.slavicmyths.ant_queen_charm.effect": "30% шанс при убийстве врага призвать 2 ядовитых муравьёв (30 HP, 8 урона, 25 с). Откат 45 с."
+,
+  "item.slavicmyths.sandstorm_belt": "Пояс песчаной бури",
+  "item.slavicmyths.sandstorm_belt.effect": "20% шанс при получении удара ослепить и замедлить врагов в радиусе 4 на 5 с. Откат 25 с."
+,
+  "item.slavicmyths.solar_burn_necklace": "Ожерелье солнечного ожога",
+  "item.slavicmyths.solar_burn_necklace.effect": "+40% урона и +50% длительности горения; +15% прямого урона по горящим."
+,
+  "item.slavicmyths.venom_lord_crown": "Венец ядовитого владыки",
+  "item.slavicmyths.venom_lord_crown.effect": "Каждое успешное отравление: +15% урона яда за уровень токсичности (до 5, 10 с)."
+,
+  "item.slavicmyths.infected_wound_ring": "Перстень заражённой раны",
+  "item.slavicmyths.infected_wound_ring.effect": "Удар по отравленной кровоточащей цели: 8 HP/с на 5 с, −50% лечения. Откат 20 с."
+,
+  "item.slavicmyths.scorching_sun_necklace": "Ожерелье испепеляющего солнца",
+  "item.slavicmyths.scorching_sun_necklace.effect": "+35% огненных/солнечных навыков, +30% радиуса, +50% горения. Повторный поджог: 5 HP/с на 5 с; откат 15 с."
+,
+  "item.slavicmyths.sand_king_diadem": "Диадема Царя песков",
+  "item.slavicmyths.sand_king_diadem.effect": "Каждый 5-й удар: воронка 5 блоков, 6 HP/с, 4 с; притяжение. Откат 25 с."
+,
+  "item.slavicmyths.royal_swarm_charm": "Оберег королевского роя",
+  "item.slavicmyths.royal_swarm_charm.effect": "Клавиша призыва: 4 наземных, 2 летающих и защитник. Ядовитые атаки, 40 с; откат 180 с."
+,
+  "key.slavicmyths.royal_swarm": "Призвать королевский рой"
 }

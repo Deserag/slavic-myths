@@ -578,4 +578,31 @@ public final class Accessories278GameTests {
         }
         t.succeed();
     }
+    @GameTest(template="empty") public static void regionalDesertRegistryAndResistance(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.desert.RegionalDesertAccessories.SPECS;var ids=new HashSet<String>();
+        t.assertTrue(specs.size()==16,"all desert accessories");
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique desert item "+spec.id());var stack=new ItemStack(org.slavicmyths.desert.RegionalDesertAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.desert.RegionalDesertAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.desert.RegionalDesertAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("desert"),"all desert catalog IDs registered");
+        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("desert"),"caskets remain disabled");
+        equip(p,"head",0,new ItemStack(item("desert_traveler_headband")));
+        var slow=new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,100);
+        t.assertTrue(!p.addEffect(slow),"slowness rejected");equip(p,"head",0,ItemStack.EMPTY);
+        t.assertTrue(p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,100)),"slow works after unequip");
+        p.removeEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        equip(p,"necklace",0,new ItemStack(item("chitin_necklace")));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,100));
+        t.assertTrue(p.getEffect(net.minecraft.world.effect.MobEffects.POISON).getDuration()==70,"30% poison duration");
+        p.removeEffect(net.minecraft.world.effect.MobEffects.POISON);equip(p,"necklace",0,ItemStack.EMPTY);
+        equip(p,"necklace",0,new ItemStack(item("scorching_sun_necklace")));
+        near(t,org.slavicmyths.desert.RegionalDesertAccessories.solarRadius(p,5),6.5,"solar radius");
+        near(t,org.slavicmyths.desert.RegionalDesertAccessories.solarSkill(p,10),13.5,"solar skill");
+        t.succeed();
+    }
 }

@@ -7543,4 +7543,54 @@
 ,
   "trial.casket.key": "A matching trial key is required.",
   "trial.casket.unavailable": "This casket is not ready or has already been opened."
+,
+  "item.slavicmyths.desert_traveler_headband": "Desert Traveler Headband",
+  "item.slavicmyths.desert_traveler_headband.effect": "Immune to ordinary slowness."
+,
+  "item.slavicmyths.dune_belt": "Dune Belt",
+  "item.slavicmyths.dune_belt.effect": "+30% speed on sand, sandstone, soul sand and soul soil; stacks with Soul Speed."
+,
+  "item.slavicmyths.chitin_necklace": "Chitin Necklace",
+  "item.slavicmyths.chitin_necklace.effect": "−30% poison damage and duration."
+,
+  "item.slavicmyths.scorching_sand_charm": "Scorching Sand Charm",
+  "item.slavicmyths.scorching_sand_charm.effect": "+25% damage from owner-applied burning."
+,
+  "item.slavicmyths.venom_blood_ring": "Venom Blood Ring",
+  "item.slavicmyths.venom_blood_ring.effect": "+30% poison damage over time."
+,
+  "item.slavicmyths.scorpion_sting_ring": "Scorpion Sting Ring",
+  "item.slavicmyths.scorpion_sting_ring.effect": "+25% poison and bleed damage; another +30% when combined."
+,
+  "item.slavicmyths.serpent_venom_necklace": "Serpent Venom Necklace",
+  "item.slavicmyths.serpent_venom_necklace.effect": "+50% poison duration and +35% damage. Weak poison cannot replace stronger poison."
+,
+  "item.slavicmyths.solar_eye_headband": "Solar Eye Headband",
+  "item.slavicmyths.solar_eye_headband.effect": "+25% magic damage in daylight under open sky."
+,
+  "item.slavicmyths.ant_queen_charm": "Ant Queen Charm",
+  "item.slavicmyths.ant_queen_charm.effect": "30% on hostile kill: 2 poisonous ants (30 HP, 8 damage, 25s). 45s cooldown."
+,
+  "item.slavicmyths.sandstorm_belt": "Sandstorm Belt",
+  "item.slavicmyths.sandstorm_belt.effect": "20% when hit: blind and slow enemies within 4 blocks for 5s. 25s cooldown."
+,
+  "item.slavicmyths.solar_burn_necklace": "Solar Burn Necklace",
+  "item.slavicmyths.solar_burn_necklace.effect": "+40% burn damage and +50% duration; +15% direct damage against burning targets."
+,
+  "item.slavicmyths.venom_lord_crown": "Venom Lord Crown",
+  "item.slavicmyths.venom_lord_crown.effect": "Each successful poison application: +15% poison damage per toxicity stack (max 5, 10s)."
+,
+  "item.slavicmyths.infected_wound_ring": "Infected Wound Ring",
+  "item.slavicmyths.infected_wound_ring.effect": "Hit a poisoned bleeding target: 8 HP/s for 5s, −50% healing. 20s cooldown."
+,
+  "item.slavicmyths.scorching_sun_necklace": "Scorching Sun Necklace",
+  "item.slavicmyths.scorching_sun_necklace.effect": "+35% fire/solar skill damage, +30% radius, +50% burn duration. Reignite: 5 HP/s for 5s; 15s cooldown."
+,
+  "item.slavicmyths.sand_king_diadem": "Sand King Diadem",
+  "item.slavicmyths.sand_king_diadem.effect": "Every fifth hit: 5-block vortex, 6 HP/s for 4s and pull. 25s cooldown."
+,
+  "item.slavicmyths.royal_swarm_charm": "Royal Swarm Charm",
+  "item.slavicmyths.royal_swarm_charm.effect": "Summon key: 4 workers, 2 flying ants, 1 defender. Poison attacks, 40s; 180s cooldown."
+,
+  "key.slavicmyths.royal_swarm": "Summon royal swarm"
 }

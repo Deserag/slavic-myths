@@ -66,7 +66,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
                 boolean needle=getPersistentData().getBoolean("SteppeNeedle");
                 if(t.hurt(MythDamageSources.caused(needle?"steppe_weapon_skill":getPersistentData().getBoolean("BadlandsWeaponShot")?"badlands_weapon_skill":"desert_weapon_skill",p),desertDamage)&&CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t)){
                     if(needle)org.slavicmyths.savanna.SteppeWeaponSkills.needleHit(p,t,getPersistentData().getInt("SteppeProjectilePoison"));
-                    if(desertPoison>0)t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,desertPoison));
+                    if(desertPoison>0)t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,desertPoison),p);
                     if(desertKnockback){Vec3 d=t.position().subtract(p.position());t.knockback(.7,-d.x,-d.z);}
                 }
             }

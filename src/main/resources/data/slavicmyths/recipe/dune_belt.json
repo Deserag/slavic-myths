@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SLS",
+    "GCG",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "minecraft:soul_sand"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:dune_belt",
+    "count": 1
+  }
+}

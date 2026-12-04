@@ -41,17 +41,17 @@ public final class HalaSolarStaffItem extends TieredItem implements WeaponInputH
         IndependentWeaponCooldowns.start(p,held,SPEC.id,burst,SPEC.cooldownTicks(burst,false));
         if(burst){
             Vec3 center=ray.target()==null?ray.end().subtract(p.getLookAngle().scale(.25)):ray.target().getBoundingBox().getCenter();
-            var targets=new LinkedHashSet<>(DesertWeaponTargeting.area(p,center,4));
+            var targets=new LinkedHashSet<>(DesertWeaponTargeting.area(p,center,RegionalDesertAccessories.solarRadius(p,4)));
             if(DesertWeaponTargeting.legal(p,ray.target()))targets.add(ray.target());
             for(var target:targets){
-                if(target.hurt(p.damageSources().playerAttack(p),SPEC.shiftRightDamage)
+                if(target.hurt(p.damageSources().playerAttack(p),RegionalDesertAccessories.solarSkill(p,SPEC.shiftRightDamage))
                     &&CombatTargeting.canControl(p,target)&&!CombatTargeting.controlResistant(target))
                     target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,80));
             }
             p.serverLevel().sendParticles(ParticleTypes.FLASH,center.x,center.y,center.z,1,0,0,0,0);
             p.serverLevel().sendParticles(ParticleTypes.FLAME,center.x,center.y,center.z,64,1.8,1,1.8,.06);
         }else{
-            if(ray.target()!=null)ray.target().hurt(p.damageSources().playerAttack(p),SPEC.rightDamage);
+            if(ray.target()!=null)ray.target().hurt(p.damageSources().playerAttack(p),RegionalDesertAccessories.solarSkill(p,SPEC.rightDamage));
             Vec3 end=ray.end();
             // Impact only until a real client crystal anchor is available; no fake beam from hand or eyes.
             p.serverLevel().sendParticles(ParticleTypes.FLAME,end.x,end.y,end.z,18,.2,.2,.2,.04);
