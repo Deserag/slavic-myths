@@ -123,8 +123,14 @@ public final class PeacefulAccessories {
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         return VANILLA_LOOT.contains(stack.getItem())||id.getNamespace().equals("slavicmyths")&&(MATERIALS.contains(id.getPath())||Set.of("raw_goose","cooked_goose","raw_duck","cooked_duck","raw_goat","cooked_goat").contains(id.getPath()));
     }
+    /** Native environmental damage can retain a recent player's right to loot; another mob's kill cannot. */
+    public static ServerPlayer lootOwner(LivingEntity victim,net.minecraft.world.damagesource.DamageSource source,boolean recentlyHit){
+        if(source.getEntity() instanceof ServerPlayer player)return player;
+        return source.getEntity()==null&&recentlyHit&&victim.getKillCredit() instanceof ServerPlayer player?player:null;
+    }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
-        if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!wears(p,"butcher_amulet")||!animal(e.getEntity()))return;
+        var p=lootOwner(e.getEntity(),e.getSource(),e.isRecentlyHit());
+        if(p==null||!eligible(p)||!wears(p,"butcher_amulet")||!animal(e.getEntity()))return;
         List<ItemEntity> extra=new ArrayList<>();
         for(var drop:e.getDrops())if(loot(drop.getItem())){var s=drop.getItem().copy();extra.add(new ItemEntity(drop.level(),drop.getX(),drop.getY(),drop.getZ(),s));}
         e.getDrops().addAll(extra);
