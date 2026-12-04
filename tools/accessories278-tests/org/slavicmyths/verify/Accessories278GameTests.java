@@ -234,4 +234,84 @@ public final class Accessories278GameTests {
         }
         t.assertTrue(!CuriosApi.isStackValid(new SlotContext("charm",p,0,false,true),new ItemStack(item("hunter_charm"))),"active hunter accepted as passive");t.succeed();
     }
+    @GameTest(template="empty") public static void exchangeCatalogAndNativeSlots(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.accessories.ExchangeAccessories.SPECS;
+        var catalog=org.slavicmyths.accessories.ExchangeAccessoryMenu.CATALOG;
+        t.assertTrue(specs.size()==16&&catalog.size()==4,"sixteen accessories and four vendors");
+        t.assertTrue(catalog.stream().map(List::size).toList().equals(List.of(4,4,5,3)),"approved vendor distribution");
+        var ids=new HashSet<String>();int epic=0;
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique spec "+spec.id());
+            var stack=new ItemStack(org.slavicmyths.accessories.ExchangeAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            if(spec.rarity()==Rarity.EPIC)epic++;else t.assertTrue(spec.rarity()==Rarity.RARE,"rare "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);
+            t.assertTrue(org.slavicmyths.accessories.ExchangeAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);
+            t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var offers=new HashSet<String>();
+        for(var vendor:catalog)for(var offer:vendor){
+            t.assertTrue(offers.add(offer.id()),"unique exchange "+offer.id());
+            t.assertTrue(offer.output().is(item(offer.id()))&&offer.needs().length>0,"exchange output and price "+offer.id());
+            t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessoryMenu.canBuyMaterials(p,offer),"empty inventory cannot purchase "+offer.id());
+        }
+        t.assertTrue(epic==2&&offers.equals(ids),"exact catalog and rarity coverage");t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeHealthAndHealing(GameTestHelper t){
+        var p=player(t);var health=net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
+        double base=p.getAttributeValue(health);p.setHealth(10);
+        equip(p,"belt",0,new ItemStack(item("vitality_belt")));
+        near(t,p.getAttributeValue(health),base*1.30,"vitality maximum health");
+        near(t,p.getHealth(),10,"vitality does not heal on equip");
+        p.setHealth(p.getMaxHealth());equip(p,"belt",0,ItemStack.EMPTY);
+        near(t,p.getAttributeValue(health),base,"vitality removed");near(t,p.getHealth(),base,"health clamped after removal");
+        equip(p,"necklace",0,new ItemStack(item("longevity_necklace")));
+        p.setHealth(10);p.heal(4);near(t,p.getHealth(),16,"longevity healing multiplier");
+        equip(p,"necklace",0,ItemStack.EMPTY);p.setHealth(10);p.heal(4);near(t,p.getHealth(),14,"longevity removed");
+        p.setHealth(10);equip(p,"ring",0,new ItemStack(item("vital_regen_ring")));
+        near(t,p.getHealth(),11,"regeneration one health");
+        p.tick();p.doTick();near(t,p.getHealth(),11,"regeneration cannot repeat immediately");
+        equip(p,"ring",0,ItemStack.EMPTY);p.tick();p.doTick();near(t,p.getHealth(),11,"regeneration removed");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeAttributesAndFallDamage(GameTestHelper t){
+        var p=player(t);
+        var speed=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED;
+        var resistance=net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE;
+        double base=p.getAttributeValue(speed),kb=p.getAttributeValue(resistance);
+        equip(p,"ring",0,new ItemStack(item("weapon_master_ring")));
+        equip(p,"ring",1,new ItemStack(item("weapon_master_ring")));
+        near(t,p.getAttributeValue(speed),base*1.25,"weapon master no duplicate stacking");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
+        near(t,p.getAttributeValue(speed),base,"weapon master removed");
+        equip(p,"belt",0,new ItemStack(item("heavyweight_belt")));
+        near(t,p.getAttributeValue(resistance),kb+.50,"heavyweight resistance");
+        equip(p,"belt",0,new ItemStack(item("catstep_belt")));
+        near(t,p.getAttributeValue(resistance),kb,"heavyweight removed");
+        near(t,damage(p,p.damageSources().fall()),5,"catstep fall damage");
+        equip(p,"belt",0,ItemStack.EMPTY);near(t,damage(p,p.damageSources().fall()),10,"catstep removed");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeSkillCooldownAndRetry(GameTestHelper t){
+        var p=player(t);
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"probe",true,100),100,"base cooldown");
+        equip(p,"head",0,new ItemStack(item("spellcaster_headband")));
+        equip(p,"ring",0,new ItemStack(item("weapon_master_ring")));
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"magic",true,100),75,"spellcaster active cooldown");
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"physical",false,100),85,"weapon master active cooldown");
+        equip(p,"ring",1,new ItemStack(item("timeless_ring")));
+        long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.20F)seed++;
+        p.getRandom().setSeed(seed);
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),0,"timeless grants immediate retry");
+        p.getRandom().setSeed(seed);
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),75,"retry cannot recursively reset itself");
+        p.getRandom().setSeed(seed);
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"different",true,100),0,"retry scoped by skill");
+        equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
+        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"unequipped",true,100),100,"no unequipped bonus");
+        t.succeed();
+    }
+
 }
