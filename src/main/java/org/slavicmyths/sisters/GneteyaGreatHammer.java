@@ -49,7 +49,7 @@ public final class GneteyaGreatHammer extends SwordItem {
 
     public GneteyaGreatHammer() {
         super(Tiers.NETHERITE, new Properties().durability(1800).rarity(Rarity.EPIC)
-            .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 18, -3.2F)));
+            .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 29, -3.0F)));
     }
 
     private static boolean ready(ServerPlayer player, String key) {
@@ -154,7 +154,7 @@ public final class GneteyaGreatHammer extends SwordItem {
         for (LivingEntity target : player.serverLevel().getEntitiesOfClass(
                 LivingEntity.class, player.getBoundingBox().inflate(5.0D, 3.0D, 5.0D),
                 target -> valid(player, target) && player.distanceToSqr(target) <= 25.0D)) {
-            if (!target.hurt(player.damageSources().playerAttack(player), 40.0F)) continue;
+            if (!target.hurt(player.damageSources().playerAttack(player), 46.0F)) continue;
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
             target.getPersistentData().putLong(HAMMER_DEBUFF, now + 60);
             if (org.slavicmyths.combat.CombatTargeting.canControl(player, target)) {
@@ -188,7 +188,7 @@ public final class GneteyaGreatHammer extends SwordItem {
         for (LivingEntity target : player.serverLevel().getEntitiesOfClass(
                 LivingEntity.class, player.getBoundingBox().inflate(4.0D),
                 target -> valid(player, target) && player.distanceToSqr(target) <= 16.0D)) {
-            if (!target.hurt(player.damageSources().playerAttack(player), 32.0F)) continue;
+            if (!target.hurt(player.damageSources().playerAttack(player), 44.0F)) continue;
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), player);
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), player);
             target.getPersistentData().putLong(HAMMER_DEBUFF, now + 80);
@@ -223,7 +223,7 @@ public final class GneteyaGreatHammer extends SwordItem {
                 && (closest.hasEffect(MobEffects.WEAKNESS)
                     || closest.hasEffect(MobEffects.MOVEMENT_SLOWDOWN));
             if (closest.hurt(player.damageSources().playerAttack(player),
-                    weakenedByHammer ? 48.0F : 40.0F)) {
+                    weakenedByHammer ? 54.0F : 46.0F)) {
                 for (int i = 0; i < 20; i++) {
                     double angle = 2.0D * Math.PI * i / 20.0D;
                     player.serverLevel().sendParticles(

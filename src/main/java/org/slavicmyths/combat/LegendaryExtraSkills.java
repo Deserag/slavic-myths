@@ -183,7 +183,7 @@ public final class LegendaryExtraSkills {
         switch(s){
             case LOMEYA -> {
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,4))if(hit(p,t,32,ParticleTypes.SOUL)){
+                for(var t:cone(p,4.5,.4,4))if(hit(p,t,42,ParticleTypes.SOUL)){
                     if(control(p,t))t.knockback(1.1,p.getX()-t.getX(),p.getZ()-t.getZ());
                     success=true;
                 }
@@ -195,7 +195,7 @@ public final class LegendaryExtraSkills {
                 var t=targets.get(0);var n=t.getPersistentData();
                 boolean marked=n.getLong("SlavicNeveyaMarkedUntil")>now&&n.hasUUID("SlavicNeveyaMarkOwner")
                     &&n.getUUID("SlavicNeveyaMarkOwner").equals(p.getUUID());
-                if(!hit(p,t,marked?40:20,ParticleTypes.SOUL_FIRE_FLAME))return false;
+                if(!hit(p,t,marked?50:30,ParticleTypes.SOUL_FIRE_FLAME))return false;
                 if(marked){n.remove("SlavicNeveyaMarkedUntil");n.remove("SlavicNeveyaMarkOwner");}
                 return true;
             }
