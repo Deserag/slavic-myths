@@ -69,13 +69,19 @@ public final class EarlyAccessories {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){if(event.getEntity() instanceof ServerPlayer p)refresh(p);}
     public static boolean melee(DamageSource s,ServerPlayer p){
         if(s.getEntity()!=p||s.getDirectEntity()!=p||!s.is(DamageTypes.PLAYER_ATTACK))return false;
-        var held=p.getMainHandItem();if(held.isEmpty()||held.is(STAFF)||held.getItem() instanceof ProjectileWeaponItem)return false;
+        var held=p.getMainHandItem();if(held.isEmpty()||staff(held)||held.getItem() instanceof ProjectileWeaponItem)return false;
         var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
-        if(id.contains("staff")||id.contains("scepter")||id.contains("sceptre")||id.contains("wand")||id.contains("bow"))return false;
+        if(id.contains("bow"))return false;
         return held.is(MELEE)||held.getItem() instanceof SwordItem||held.getItem() instanceof AxeItem||held.is(Items.MACE)||org.slavicmyths.registry.ModItemGroup.category(held.getItem())==9;
     }
-    private static boolean arrow(DamageSource s){return s.is(DamageTypeTags.IS_PROJECTILE)&&s.getDirectEntity() instanceof AbstractArrow&&!(s.getDirectEntity() instanceof ThrownTrident);}
-    public static boolean magic(DamageSource s){return s.is(MAGIC);}
+    private static boolean staff(ItemStack held){
+        if(held.isEmpty())return false;
+        if(held.is(STAFF)||held.getItem() instanceof org.slavicmyths.combat.CombatStaffItem)return true;
+        var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(held.getItem()).getPath();
+        return id.contains("staff")||id.contains("scepter")||id.contains("sceptre")||id.contains("wand");
+    }
+    private static boolean arrow(DamageSource s){return s.is(DamageTypeTags.IS_PROJECTILE)&&s.getDirectEntity() instanceof AbstractArrow&&!(s.getDirectEntity() instanceof ThrownTrident)&&!(s.getDirectEntity() instanceof org.slavicmyths.combat.WeaponProjectile);}
+    public static boolean magic(DamageSource s){return s.is(MAGIC)||s.getEntity() instanceof ServerPlayer p&&s.getDirectEntity()==p&&s.is(DamageTypes.PLAYER_ATTACK)&&staff(p.getMainHandItem());}
     @SubscribeEvent(priority=EventPriority.NORMAL) public static void damage(LivingIncomingDamageEvent e){
         if(e.getEntity().level().isClientSide||e.getAmount()<=0||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
         var s=e.getSource();float n=e.getAmount();

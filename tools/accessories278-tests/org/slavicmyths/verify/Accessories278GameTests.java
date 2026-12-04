@@ -37,6 +37,36 @@ public final class Accessories278GameTests {
     private static void near(GameTestHelper t,double actual,double expected,String label){t.assertTrue(Math.abs(actual-expected)<.002,label+" actual="+actual+" expected="+expected);}
     private static void legacyTalent(ServerPlayer p){var d=org.slavicmyths.rpg.PathData.data(p);d.remove("Class2");var skills=new net.minecraft.nbt.CompoundTag();skills.putInt("charm_power",1);d.put("Skills",skills);}
 
+    @GameTest(template="empty") public static void earlyKurganRewards(GameTestHelper t){
+        for(int tier=0;tier<3;tier++)for(int seed=0;seed<6;seed++){
+            var plan=org.slavicmyths.kurgan.KurganPlan.create(tier,seed);
+            var selected=org.slavicmyths.kurgan.EarlyKurganLoot.selected(plan);
+            t.assertTrue(selected.size()==(tier==0?2:3)&&new HashSet<>(selected).size()==selected.size(),"distinct jewelry containers");
+            int found=0;
+            for(var room:plan.rooms)for(int i=0;i<org.slavicmyths.kurgan.KurganLayout.rewards(room);i++){
+                String table=org.slavicmyths.kurgan.EarlyKurganLoot.table(plan,room,i);
+                if(table.startsWith("early_accessories/")){found++;t.assertTrue(selected.contains(room.id*16+i),"selected marker");}
+            }
+            t.assertTrue(found==selected.size(),"all selected containers mapped");
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void earlyJewelryDamageAndHealing(GameTestHelper t){
+        var p=player(t);var cow=EntityType.COW.create(t.getLevel());t.assertTrue(cow!=null,"cow");
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_SWORD));
+        t.assertTrue(org.slavicmyths.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"melee sword");
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.BOW));
+        t.assertTrue(!org.slavicmyths.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"bow excluded");
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_SWORD));
+        float old=cow.getHealth();cow.hurt(p.damageSources().playerAttack(p),4);float base=old-cow.getHealth();
+        cow.setHealth(old);cow.invulnerableTime=0;
+        equip(p,"ring",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("iron_ring")));
+        cow.hurt(p.damageSources().playerAttack(p),4);near(t,old-cow.getHealth(),base+1,"iron ring actual damage");
+        equip(p,"necklace",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("amber_beads")));
+        p.setHealth(10);p.heal(5);near(t,p.getHealth(),16,"amber heal");
+        equip(p,"necklace",0,ItemStack.EMPTY);p.setHealth(10);p.heal(5);near(t,p.getHealth(),15,"heal unequip");
+        t.succeed();
+    }
     @GameTest(template="empty") public static void earlyJewelryAttributes(GameTestHelper t){
         var p=player(t);var attr=net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
         double base=p.getAttributeValue(attr);var ring=org.slavicmyths.accessories.EarlyAccessories.item("copper_ring");

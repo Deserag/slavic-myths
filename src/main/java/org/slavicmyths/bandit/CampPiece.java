@@ -57,7 +57,7 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
     private String earlyLoot(BlockPos pos){
         String base=org.slavicmyths.loot.StructureRewards276.camp(total>=7,name);
         if(!base.endsWith("_main"))return base;
-        var first=template.filterBlocks(templatePosition,placeSettings,Blocks.STRUCTURE_BLOCK).stream().filter(i->i.nbt()!=null&&i.nbt().getString("metadata").startsWith("loot:")).map(StructureTemplate.StructureBlockInfo::pos).min(java.util.Comparator.comparingLong(BlockPos::asLong));
+        var first=template.filterBlocks(templatePosition,placeSettings,Blocks.STRUCTURE_BLOCK,false).stream().filter(i->i.nbt()!=null&&i.nbt().getString("metadata").startsWith("loot:")).map(StructureTemplate.StructureBlockInfo::pos).min(java.util.Comparator.comparingLong(BlockPos::asLong));
         return first.isPresent()&&first.get().equals(pos)?"early_accessories/camp_"+(total>=7?2:1):base;
     }
     protected void handleDataMarker(String marker,BlockPos pos,ServerLevelAccessor world,RandomSource random,BoundingBox clip){
