@@ -1,0 +1,174 @@
+id	name	group	recipe	base_melee	speed	nominal_melee_dps	primary	rmb	shift_lmb	shift_rmb	notes
+bone_knife	Костяной нож	knives	bone_knife.json	3	2.5	7.5	обычный удар	—	—	—	
+silver_dagger	Серебряный кинжал	knives	silver_dagger.json	4	2.5	10	обычный удар	—	—	—	
+nightingale_dagger	Кинжал Соловья	knives		10	2	20	обычный удар	7 (волна; укрытие уменьшает)	—	—	Кровотечение, контроль
+ancient_carolingian_sword	Древний каролингский меч	swords		4	1.6	6.4	обычный удар	—	—	—	
+restored_carolingian_sword	Восстановленный каролингский меч	swords		6	1.6	9.6	обычный удар	—	—	—	
+silver_sword	Серебряный меч	swords	silver_sword.json	6	1.6	9.6	обычный удар	—	—	—	
+perunite_sword	Перунитовый меч	swords	perunite_sword.json	8.5	1.6	13.6	обычный удар	—	—	—	
+tugarin_sword	Парные клинки Тугарина	swords		18	1.8	—	25.2 при парном полном ударе	24 + кровотечение	28	24 + огонь	Вторая рука пустая для парной механики; DPS ниже сильных поздних трофеев
+trophy_kalin_sabre	Сабля Воеводы	swords	trophy_kalin_sabre.json	20	2	—	30 (автокрит ×1.5)	35 (7 с)	44	3×24 (12 с)	Снижена скорость 10→2, повышен урон за удар
+club	Дубина	maces	club.json	5	0.9	4.5	обычный удар	—	—	—	
+wooden_mace	Деревянная булава	maces	wooden_mace.json	5	1.05	5.25	обычный удар	—	—	—	
+stone_mace	Каменная булава	maces	stone_mace.json	7	0.85	5.95	обычный удар	—	—	—	
+mace	Железная булава	maces	mace.json	8	0.9	7.2	обычный удар	—	—	—	
+silver_mace	Серебряная булава	maces	silver_mace.json	7	1	7	обычный удар	—	—	—	
+perunite_mace	Перунитовая булава	maces		11.5	0.8	9.2	обычный удар	—	—	—	
+ancient_chekan	Древний чекан	maces		5	1.2	6	обычный удар	—	—	—	
+chekan	Чекан	maces	chekan.json	6	1.3	7.8	обычный удар	—	—	—	
+battle_axe	Боевой топор	axes	battle_axe.json	11	0.7	7.7	обычный удар	—	—	—	
+thunder_axe	Громовой топор	axes		11.5	0.9	10.35	обычный удар	—	—	—	20% шанс +2, внутренний откат 3 с
+stone_flail	Каменный кистень	flails		7	0.7	4.9	обычный удар	8 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+gold_flail	Золотой кистень	flails		6	0.7	4.2	обычный удар	7 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+flail	Железный кистень	flails	flail.json	8	0.7	5.6	обычный удар	9 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+silver_flail	Серебряный кистень	flails		8	0.7	5.6	обычный удар	9 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+diamond_flail	Алмазный кистень	flails		10.35	0.7	7.24	обычный удар	11.5 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+perunite_flail	Перунитовый кистень	flails		11.48	0.7	8.04	обычный удар	12.83 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+netherite_flail	Незеритовый кистень	flails		13	0.7	9.1	обычный удар	14.3 (заряд)	—	—	Давление на броню; заряд — отдельная механика
+ataman_flail	Кистень атамана	flails		14	0.7	—	14; усиленный четвёртый удар ×1.35	заряд (формула кистеня)	—	—	Точный урон заряда зависит от Tier; требуется повторная сверка
+ancient_spear	Древнее копьё	spears		4	1.2	4.8	обычный удар	—	—	—	
+restored_spear	Восстановленное копьё	spears		6	1.2	7.2	обычный удар	—	—	—	
+spear	Копьё	spears	spear.json	5	1.2	6	обычный удар	—	—	—	
+gold_spear	Золотое копьё	spears		4	1.2	4.8	обычный удар	—	—	—	Колющий удар; не метательный тип
+iron_spear	Железное копьё	spears		6	1.2	7.2	обычный удар	—	—	—	Колющий удар; не метательный тип
+silver_spear	Серебряное копьё	spears	silver_spear.json	6	1.2	7.2	обычный удар	—	—	—	Колющий удар; не метательный тип
+diamond_spear	Алмазное копьё	spears		7	1.2	8.4	обычный удар	—	—	—	Колющий удар; не метательный тип
+perunite_spear	Перунитовое копьё	spears		8.5	1.2	10.2	обычный удар	—	—	—	Колющий удар; не метательный тип
+netherite_spear	Незеритовое копьё	spears		10	1.2	12	обычный удар	—	—	—	Колющий удар; не метательный тип
+pool_spear	Копьё омута	spears	pool_spear.json	11	1.2	13.2	обычный удар	22 (рывок в воде, 6 с)	—	—	Без обязательного удержания; не метательное копьё
+thunder_spear	Громовое копьё	spears		9.5	1.1	10.45	обычный удар	—	—	—	+2 при срабатывании, откат 6 с
+victor_spear	Копьё победителя	spears		12	1.2	14.4	обычный удар	—	—	—	Второй удар по отмеченной цели; точное дополнительное значение требует проверки
+berdysh	Бердыш	polearms	berdysh.json	11	0.7	7.7	обычный удар	—	—	—	
+noon_sickle	Серп Полудницы	polearms		6	1.5	9	обычный удар	—	—	—	
+karachun_scythe	Коса Карачуна	polearms		30	1	—	30	скорость II / сопротивление I (12 с)	42 (дыхание, ×1.4)	33 (жатва, 1 попадание на цель)	Зависит от NightConfig и атрибутов игрока; против нежити +25%
+poloz_whip	Плеть Полоза	polearms		27	1	27	обычный удар	36 (18 с)	32 (10 с)	40 (12 с)	Полный ЛКМ также 27 по соседним целям; дальность 6
+stone_throwing_knife	Каменный метательный нож	throwing_knives		3	2.3	6.9	обычный удар	2.35 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+gold_throwing_knife	Золотой метательный нож	throwing_knives		2	2.3	4.6	обычный удар	2 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+iron_throwing_knife	Железный метательный нож	throwing_knives		4	2.3	9.2	обычный удар	2.7 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+silver_throwing_knife	Серебряный метательный нож	throwing_knives		4	2.3	9.2	обычный удар	2.7 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+diamond_throwing_knife	Алмазный метательный нож	throwing_knives		5	2.3	11.5	обычный удар	3.05 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+perunite_throwing_knife	Перунитовый метательный нож	throwing_knives		4.5	2.3	10.35	обычный удар	2.88 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+netherite_throwing_knife	Незеритовый метательный нож	throwing_knives		6	2.3	13.8	обычный удар	3.4 (бросок)	—	—	Мгновенный бросок; откат 0.4 с
+stone_sulitsa	Каменная сулица	sulitsas		4	1.5	6	обычный удар	6 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+gold_sulitsa	Золотая сулица	sulitsas		3	1.5	4.5	обычный удар	5 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+iron_sulitsa	Железная сулица	sulitsas		5	1.5	7.5	обычный удар	7 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+silver_sulitsa	Серебряная сулица	sulitsas		5	1.5	7.5	обычный удар	7 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+diamond_sulitsa	Алмазная сулица	sulitsas		6	1.5	9	обычный удар	8 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+perunite_sulitsa	Перунитовая сулица	sulitsas		5.5	1.5	8.25	обычный удар	7.5 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+netherite_sulitsa	Незеритовая сулица	sulitsas		7	1.5	10.5	обычный удар	9 (бросок)	—	—	Короткое отпускание ПКМ; скорость 1.9–2.5; откат 0.8 с
+short_bow	Короткий лук	bows		1	4	—	выстрел ~3.84	~3.84 (12 тиков)	—	—	До округления, крита, падения скорости и защиты
+heavy_bow	Тяжёлый лук	bows		1	4	—	выстрел ~11.16	~11.16 (26 тиков)	—	—	До округления, крита, падения скорости и защиты
+finist_bow	Лук Финиста	bows		1	4	—	выстрел ~24.12	~24.12 (30 тиков)	—	—	Магическая стрела/обычная стрела; самонаведение при колчане
+bone_arrow	Костяная стрела	bows	bone_arrow.json	1	4	—	боеприпас	—	—	—	Урон определяется оружием/снарядом
+serpent_crossbow	Змеиный арбалет	bows		1	4	—	выстрел ≥32	≥32 на попадание	—	—	Порог до брони, не обычный удар рукой
+three_breath_crossbow	Арбалет трёх дыханий	bows		1	4	—	залп до 72+	3×≥24	—	—	Три снаряда; общий урон зависит от попаданий
+carved_staff	Резной посох	staves	carved_staff.json	3	1.2	3.6	обычный удар	—	—	—	
+storm_staff	Грозовой посох	staves		6	1.2	7.2	обычный удар	11 (32 тика)	—	—	Руны усиливают импульс
+veles_staff	Посох Велеса	staves		4	1.2	4.8	обычный удар	призыв	—	—	Поддержка; урон призванного существа не равен удару посохом
+likho_staff	Посох Лихо	staves		10	1.2	12	обычный удар	контроль, не прямой урон	—	—	Лечение и проклятие
+morozko_staff	Посох Морозко	staves		22	1.2	—	ЛКМ 26 снаряд / 22 ближний удар	до 6×12 (поток)	5×24 (сосульки)	38 (волна)	0.8 с для снаряда; поток 0.5 с между импульсами; не суммировать гарантированно
+zhara_sword	Жаровой меч	nether_smithing	zhara_sword.json	8.05	1.6	12.88	обычный удар	—	—	—	
+zhara_axe	Жаровой топор	nether_smithing	zhara_axe.json	10.35	1	10.35	обычный удар	—	—	—	
+zhara_spear	Жаровое копьё	nether_smithing	zhara_spear.json	8.05	1.2	9.66	обычный удар	—	—	—	
+zhara_sulitsa	Жаровая сулица	nether_smithing	zhara_sulitsa.json	6.9	1.5	10.35	обычный удар	9.2 (бросок)	—	—	
+zhara_throwing_knife	Жаровой метательный нож	nether_smithing	zhara_throwing_knife.json	5.75	2.3	13.22	обычный удар	3.51 (бросок)	—	—	
+zhara_flail	Жаровой кистень	nether_smithing	zhara_flail.json	12.6	0.7	8.82	обычный удар	15.5 (заряд)	—	—	
+navya_ostroga	Навья острога	nether_special	navya_ostroga.json	24	1.15	27.6	обычный удар	30 (заряд 0.5 с)	28	34	Легендарный кузнечный трофей; замедление
+ashen_greatsword	Пепельный двуручный меч	nether_special	ashen_greatsword.json	32	0.9	28.8	обычный удар	38	42	44 (заряд 0.8 с)	Для навыков нужна пустая вторая рука
+shadow_throwing_knife	Теневой метательный нож	nether_special	shadow_throwing_knife.json	18	2	36	обычный удар	22	невидимость + скорость	32	Бросок, ослабление брони
+volcanic_heart_flail	Кистень вулканического сердца	nether_special	volcanic_heart_flail.json	29	0.9	26.1	обычный удар	~32.22 (заряд)	36	40	Огонь и отбрасывание
+infernal_bow	Пекельный лук	nether_special	infernal_bow.json	1	4	—	выстрел 24	24 (16 тиков)	20 (быстрый выстрел)	34 (особая стрела)	Номинальный урон при вылете; огонь
+empowered_infernal_bow	Улучшенный адский лук	nether_special	empowered_infernal_bow.json	1	4	—	выстрел 30	30 (14 тиков)	26 (быстрый выстрел)	42 (особая стрела)	Номинальный урон при вылете; огонь, замедление, пробитие
+morovoy_staff	Посох Мора	boss_loot	morovoy_staff.json	7	1.6	—	ЛКМ 32/36 (магия, 0.6 с)	смена стихии	3 ворона, 8 за удар каждого	48 (область)	Атрибут 7 не описывает перехваченный ЛКМ
+nine_mor_spear	Копьё Девяти Пастей	boss_loot		32	1.4	—	48 (крит ×1.5)	4×32 (призрачные копья)	42 (до 3 целей)	44 (область)	Прицеливание до 36 блоков без обязательного предварительного удара; залп не гарантирует 128
+nine_mor_axe	Секира Погибели	boss_loot		41	1	41	обычный удар	48 (разлом)	8 поглощения	40–100 (казнь)	Условная казнь по максимальному здоровью цели
+nine_mor_shield	Щит Девяти Чешуй	boss_loot		1	4	—	защита	блок	—	купол	Не сравнивается по наступательному DPS
+pharaohka_trident	Трезубец Фараонки	legendary_ocean	pharaohka_trident.json	28	1.35	37.8	обычный удар	34 (бросок; отдельно волна 22 по другим целям)	30	32	Короткое отпускание ПКМ; кровотечение II
+zhelva_shield	Щит Желвы	legendary_ocean	zhelva_shield.json	1	4	—	защита	блок	—	—	Идеальный блок, не наступательное оружие
+storm_anchor	Штормовой якорь	legendary_ocean	storm_anchor.json	30	0.9	27	обычный удар	34 (зацеп, 4 с)	сопротивление II	36 (удар, 12 с)	До 12 блоков, тяжёлый ближний удар
+abyss_staff	Посох Бездны	legendary_ocean	abyss_staff.json	22	1.3	28.6	обычный удар	26 (2 с)	пузырь	8 за импульс вихря (0.5 с)	Вихрь зависит от наличия воды и цели
+storm_harpoon	Образец гарпуна Бурь	legendary_ocean	storm_harpoon.json	26	1.4	36.4	обычный удар	32/35 в воде (бросок)	34	привязка после 4 попаданий; 32/35 при попадании	Расходует гарпун; мокрый ближний удар +3
+storm_harpoon_ammo	Метательный гарпун Бурь	legendary_ocean	storm_harpoon_ammo.json			—	совместимость	см. storm_harpoon	—	—	Старый ID/рецепт: в MarineHarpoons.AMMO используется storm_harpoon
+mytar_sickle	Серп Мытаря	mytar		9	1.6	14.4	обычный удар	—	—	—	
+mytar_shackled_sickle	Оковный серп	mytar	mytar_shackled_sickle.json	21	1.3	27.3	обычный удар	24 (бросок)	—	36 (разрыв цепи), доп. 14	Подтягивание/контроль; точное распределение попаданий не гарантировано
+gneteya_great_hammer	Двуручный молот Гнетеи	boss_material_weapon	gneteya_great_hammer.json	23	0.8	18.4	обычный удар	40/48 (приговор)	40 (перелом костей)	32 (сокрушение)	Тяжёлое оружие, пустая вторая рука
+ice_captain_axes	Парные топоры ледяного капитана	winter_weapons		22	1.5	33	обычный удар	30 (возвратный бросок)	36	6×10 (вихрь)	Парное оружие; одна цель может не получить все импульсы
+snow_wanderer_hammers	Парные молоты снежного странника	winter_weapons	snow_wanderer_hammers.json	20	1.05	21	обычный удар	28 (область)	30	—	Парное оружие
+ice_queen_spear_staff	Копьё-посох вечной зимы	winter_weapons		32	1.2	—	копьё 32 / посох 24	смена формы	48/42 (рывок/шипы)	44/голем 24 за удар	Разные формы; призыв не прямой урон
+absolute_silence_sword	Меч абсолютного безмолвия	winter_weapons		34	1.5	51	обычный удар	36	7×11	72 (метка)	Условная казнь
+silence_blades	Клинки безмолвия	winter_weapons	silence_blades.json	9	2	18	обычный удар	14 (бросок)	—	24 (за спиной)	Возвратный клинок, позиционная механика
+northern_beast_claws	Когти северного зверя	winter_weapons	northern_beast_claws.json	8	2.5	20	обычный удар	15	3×7	—	Рывок и быстрые удары
+ice_sword	Ледяной меч	winter_weapons	ice_sword.json	12	1.6	19.2	обычный удар	14	—	—	
+ice_axe	Ледяной топор	winter_weapons	ice_axe.json	16	1	16	обычный удар	22	—	—	
+ice_mace	Ледяная булава	winter_weapons	ice_mace.json	18	0.85	15.3	обычный удар	16	—	—	
+ice_halberd	Ледяная алебарда	winter_weapons	ice_halberd.json	14	1.15	16.1	обычный удар	18	—	20	
+ice_scythe	Ледяная коса	winter_weapons	ice_scythe.json	13	1.25	16.25	обычный удар	17	—	—	
+winter_hunt_bow	Лук зимней охоты	winter_weapons	winter_hunt_bow.json	1	4	—	выстрел ~18	~18	30 (ледяной выстрел)	5×12	Стрелы расходуются
+ice_crossbow	Ледяной арбалет	winter_weapons	ice_crossbow.json	1	4	—	выстрел ~18–19	~18–19	30 (ледяной болт)	заряд ледяного болта	Обычный ванильный цикл зарядки
+lomeya_hammer	Молот Ломеи	boss_material_weapon		22	1.4	—	31 при парном ударе +9	30/40	32	54	Парный режим и пустая вторая рука
+ice_healing_staff	Ледяной посох исцеления	healing_staffs	ice_healing_staff.json	1	4	—	поддержка	лечение 8	—	лечение/защита области	Не оружие прямого урона
+fire_healing_staff	Огненный посох исцеления	healing_staffs	fire_healing_staff.json	1	4	—	поддержка	лечение 6	—	лечение/защита области	Не оружие прямого урона
+hala_solar_staff	Солнечный посох Халы	desert		24	1.2	28.8	обычный удар	36	—	46	
+scorpion_double_sting	Двужало скорпиона	desert		18	2.2	39.6	обычный удар	2×13 + яд	—	—	
+stinger_dagger	Кинжал-жало	desert		16	2.2	35.2	обычный удар	24 + яд	—	—	
+sand_sling	Песчаная праща	desert		16	1.4	—	ЛКМ камень 16	28	—	—	
+desert_glass_blade	Стеклянный клинок	desert		20	1.4	28	обычный удар	22 + 3×2 кровотечение	—	—	
+dune_mace	Булава барханов	desert		28	0.85	23.8	обычный удар	38	—	48	
+mirage_bow	Лук миражей	desert		1	4	—	выстрел 26	26	3×12	44	
+quicksand_whip	Плеть зыбучих песков	desert		22	1.4	30.8	обычный удар	30	—	42	
+colony_scepter	Скипетр колонии	desert		32	1.4	44.8	обычный удар	4 муравья по 12 за удар	72	60	
+four_winds_fists	Кулаки четырёх ветров	desert		34	2.2	74.8	обычный удар	48	72	4×15	
+lamya_weapon	Оружие Лами	desert		34	1.4	47.6	обычный удар	48	72	60	
+buried_hammer	Молот погребённых	desert		36	0.85	30.6	обычный удар	48	72	4×15	
+desert_sword	Пустынный меч	desert	desert_sword.json	12	1.6	19.2	обычный удар	—	—	—	
+desert_axe	Пустынный топор	desert	desert_axe.json	16	1	16	обычный удар	—	—	—	
+desert_mace	Пустынная булава	desert	desert_mace.json	18	0.85	15.3	обычный удар	—	—	—	
+desert_halberd	Пустынная алебарда	desert	desert_halberd.json	14	1.15	16.1	обычный удар	—	—	—	
+desert_scythe	Пустынная коса	desert	desert_scythe.json	13	1.25	16.25	обычный удар	—	—	—	
+steppe_veles_staff	steppe_veles_staff	staves	steppe_veles_staff.json	6	1.2	7.2	обычный удар	призыв	—	степной призыв	Поддержка, отдельные сущности
+polkan_spear	polkan_spear	steppe_trophies		22	1.35	29.7	обычный удар	34 (4 с)	25 (5 с)	3×34 (20 с)	Бросок без натяжения; возврат
+polkan_bow	polkan_bow	steppe_trophies		1	4	—	выстрел ~22.5	~22.5	3×20	34	Полный натяг без критов
+div_claws	div_claws	steppe_trophies		22	2.1	46.2	обычный удар	28	4×18	24	Накладывает проклятия; взрыв меток 36
+skarapeya_blade	skarapeya_blade	steppe_trophies		32	1.25	—	32 или 24 в двойном режиме	36 / 2×23 (двойной режим)	34 / 3×19	смена формы	Яды
+skarapeya_gusli	skarapeya_gusli	steppe_trophies		8	1.4	—	ЛКМ 27 (0.6 с)	5×24 (11 с)	5×16 (13 с)	смена яда	Атрибут 8 не применяется к перехваченному ЛКМ
+jackal_daggers	jackal_daggers	steppe_trophies	jackal_daggers.json	10	2.3	23	обычный удар	18	3×9	—	+5 п.п. крит. шанс
+hyena_knuckles	hyena_knuckles	steppe_trophies	hyena_knuckles.json	12	2	24	обычный удар	18/24 по раненым	3×9 + кровотечение	—	Множитель 1.2 по раненым; кровотечение 4×2
+polkan_axe	polkan_axe	steppe_trophies	polkan_axe.json	23	0.95	21.85	обычный удар	32	25	сопротивление I/слабость II	Тяжёлое оружие
+div_staff	div_staff	steppe_trophies	div_staff.json	20	1.3	26	обычный удар	26	26	36 (4 метки)	Четыре проклятия
+div_bow	div_bow	steppe_trophies	div_bow.json	1	4	—	выстрел ~27	~27	3×23	38	Обычная стрела также накладывает проклятие
+skarapeya_whip	skarapeya_whip	steppe_trophies	skarapeya_whip.json	27	1.4	37.8	обычный удар	34	28	смена яда	Дальность и яды
+skarapeya_needle	skarapeya_needle	steppe_trophies	skarapeya_needle.json	3	1	—	ЛКМ 24 (0.4 с)	30	3×24	смена яда	Расход прочности, не боеприпасов; атрибут 3 не применяется к ЛКМ
+steppe_sword	steppe_sword	steppe	steppe_sword.json	12	1.6	19.2	обычный удар	14	—	—	
+steppe_axe	steppe_axe	steppe	steppe_axe.json	16	1	16	обычный удар	22	—	—	
+steppe_mace	steppe_mace	steppe	steppe_mace.json	18	0.85	15.3	обычный удар	20	—	—	
+steppe_halberd	steppe_halberd	steppe	steppe_halberd.json	14	1.15	16.1	обычный удар	16	16	18	
+steppe_scythe	steppe_scythe	steppe	steppe_scythe.json	13	1.25	16.25	обычный удар	15	—	—	
+steppe_spear	steppe_spear	steppe	steppe_spear.json	12	1.5	18	обычный удар	20	—	—	
+steppe_bow	steppe_bow	steppe	steppe_bow.json	1	4	—	выстрел ~15	~15	—	—	До критов
+steppe_crossbow	steppe_crossbow	steppe	steppe_crossbow.json	1	4	—	выстрел ~15–16	~15–16	—	—	
+badlands_sword	badlands_sword	badlands	badlands_sword.json	16	1.6	25.6	обычный удар	21	—	—	
+badlands_axe	badlands_axe	badlands	badlands_axe.json	22	1	22	обычный удар	27	—	—	
+badlands_spear	badlands_spear	badlands	badlands_spear.json	17	1.3	22.1	обычный удар	25	—	—	
+badlands_berdysh	badlands_berdysh	badlands	badlands_berdysh.json	20	1.05	21	обычный удар	25	—	—	
+badlands_mace	badlands_mace	badlands	badlands_mace.json	23	0.85	19.55	обычный удар	28	—	—	
+badlands_scythe	badlands_scythe	badlands	badlands_scythe.json	18	1.25	22.5	обычный удар	23	—	—	
+badlands_bow	badlands_bow	badlands	badlands_bow.json	1	4	—	выстрел ~15	~15	—	—	Обычный выстрел
+badlands_crossbow	badlands_crossbow	badlands	badlands_crossbow.json	1	4	—	выстрел ~15–16	~15–16	—	—	
+badlands_wind_horn	badlands_wind_horn	badlands	badlands_wind_horn.json	9	1.2	10.8	обычный удар	32	6×11	—	Область и контроль
+badlands_gold_tongs	badlands_gold_tongs	badlands	badlands_gold_tongs.json	24	1.05	25.2	обычный удар	40	7×25	—	Импульсы по разным точкам, не гарантированная сумма
+badlands_clay_heart	badlands_clay_heart	badlands	badlands_clay_heart.json	0	1	—	ЛКМ 38	28	2 голема	усиление/сопротивление/поглощение	Магический ЛКМ
+badlands_great_bow	badlands_great_bow	badlands	badlands_great_bow.json	1	4	—	выстрел 38/42/48/22	до 38	48 (режим)	22 (режим)	Режимы выстрела; точная частота/количество зависят от заряда и боеприпаса
+badlands_aspid_furnace	badlands_aspid_furnace	badlands	badlands_aspid_furnace.json	0	1	—	ЛКМ 24×1/1.15/1.3	8×12 × нагрев	7×15 × нагрев	42+0.25×нагрев	Перегрев ограничивает применение
+badlands_malachite_gauntlets	badlands_malachite_gauntlets	badlands	badlands_malachite_gauntlets.json	0	1	—	ЛКМ 2×25 / 2×30 с венцом	45	5×16	5×23	Отложенные импульсы
+badlands_copper_crown	badlands_copper_crown	badlands	badlands_copper_crown.json	0	1	—	ЛКМ 5×18	5×28	20 + притягивание	2 голема	Многоснарядный залп
+basilisk_spear_arrow	basilisk_spear_arrow	badlands	basilisk_spear_arrow.json	1	4	—	боеприпас	—	—	—	Урон определяется оружием/снарядом
+neveya_scythe	Двулезвийная коса Невеи	вне вкладки оружия		28	1.2	33.6	обычный удар	40	20/40 (разрыв метки)	60	Доп. 8 при пассивном эффекте; трофей сестры
+lomeya_hammer_offhand	Второй молот Ломеи	вне вкладки оружия		22	1.4	—	вспомогательный ID	см. lomeya_hammer	—	—	Скрытый прежний предмет
+retainer_shield	Щит дружинника	вне вкладки оружия	retainer_shield.json	1	4	—	защита	блок	—	—	Не наступательное оружие
+gift_ilya_shield	Щит «Богатырский оплот»	вне вкладки оружия		1	4	—	защита	блок	—	—	Не наступательное оружие
+perunite_shield	Перунитовый щит	вне вкладки оружия	perunite_shield.json	1	4	—	защита	блок	—	—	Не наступательное оружие
+ward_shield	Щит-оберег	вне вкладки оружия		1	4	—	защита	блок	—	—	Не наступательное оружие
+ritual_knife	Обрядовый нож	вне вкладки оружия	ritual_knife.json	4	2.3	9.2	обычный удар	—	—	—	
+perunite_axe	Перунитовый топор	вне вкладки оружия	perunite_axe.json	8.5	0.9	7.65	обычный удар	—	—	—	Инструмент, не трофейное оружие; атрибут из старого каталога, требуется реестр
+butchering_knife	Разделочный нож	вне вкладки оружия	butchering_knife.json	3	1.8	5.4	обычный удар	—	—	—	Инструмент, не трофейное оружие; атрибут из старого каталога, требуется реестр
+chud_multitool_axe	Мультиинструмент Чуди: топор	вне вкладки оружия		10	1	10	обычный удар	—	—	—	Инструмент, не трофейное оружие; атрибут из старого каталога, требуется реестр
