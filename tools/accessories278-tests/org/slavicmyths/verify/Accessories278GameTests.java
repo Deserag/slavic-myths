@@ -53,6 +53,55 @@ public final class Accessories278GameTests {
         t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.slotOrder("amber_charm")==2,"passive charm slot");
         t.succeed();
     }
+    @GameTest(template="empty") public static void peacefulAccessoriesRegistry(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.accessories.PeacefulAccessories.SPECS;
+        t.assertTrue(specs.size()==13,"all peaceful accessories");
+        for(var spec:specs){
+            var s=new ItemStack(org.slavicmyths.accessories.PeacefulAccessories.item(spec.id()));
+            t.assertTrue(s.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),s),"slot "+spec.id());
+            equip(p,spec.slot(),0,s);
+            t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.wears(p,spec.id()),"wearing "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);
+            t.assertTrue(!org.slavicmyths.accessories.PeacefulAccessories.wears(p,spec.id()),"removed "+spec.id());
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void peacefulMerchantAndRaidRewards(GameTestHelper t){
+        var p=player(t);var v=EntityType.VILLAGER.create(t.getLevel());
+        t.assertTrue(v!=null,"merchant");
+        var offer=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD,20),new ItemStack(Items.BREAD),5,1,.05F);
+        var sell=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.WHEAT,20),new ItemStack(Items.EMERALD),5,1,.05F);
+        v.getOffers().clear();v.getOffers().add(offer);v.getOffers().add(sell);
+        org.slavicmyths.accessories.PeacefulAccessories.raidVictory(p);
+        org.slavicmyths.accessories.PeacefulAccessories.raidVictory(p);
+        t.assertTrue(p.getInventory().countItem(item("defender_amulet"))==1,"one raid reward");
+        equip(p,"charm",0,new ItemStack(item("merchant_charm")));
+        v.setTradingPlayer(p);
+        var menu=new net.minecraft.world.inventory.MerchantMenu(11,p.getInventory(),v);
+        near(t,offer.getCostA().getCount(),18,"merchant ten percent");
+        menu.removed(p);near(t,offer.getCostA().getCount(),20,"merchant reset");
+        equip(p,"ring",0,new ItemStack(item("defender_amulet")));
+        v.setTradingPlayer(p);menu=new net.minecraft.world.inventory.MerchantMenu(12,p.getInventory(),v);
+        near(t,offer.getCostA().getCount(),15,"defender twenty five percent no stacking");
+        near(t,sell.getCostA().getCount(),20,"sell offer untouched");
+        menu.removed(p);near(t,offer.getCostA().getCount(),20,"defender reset");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"charm",0,ItemStack.EMPTY);
+        near(t,org.slavicmyths.accessories.PeacefulAccessories.discount(p),0,"unequipped discount");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void peacefulMilitiaRewardsAndMaterials(GameTestHelper t){
+        var p=player(t);
+        org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
+        t.assertTrue(p.getInventory().countItem(item("voivode_belt"))==0,"requires earlier reward");
+        for(int i=0;i<2;i++)org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"bandit_threat");
+        for(int i=0;i<2;i++)org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
+        t.assertTrue(p.getInventory().countItem(item("loyal_companion_belt"))==1&&p.getInventory().countItem(item("voivode_belt"))==1,"one of each quest reward");
+        t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(Items.BEEF)),"food");
+        t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(item("black_hyena_fang"))),"repeatable trophy");
+        t.assertTrue(!org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(Items.DIAMOND_SWORD)),"no weapon duplicate");
+        t.succeed();
+    }
     @GameTest(template="empty") public static void earlyKurganRewards(GameTestHelper t){
         for(int tier=0;tier<3;tier++)for(int seed=0;seed<6;seed++){
             var plan=org.slavicmyths.kurgan.KurganPlan.create(tier,seed);
@@ -111,7 +160,7 @@ public final class Accessories278GameTests {
             var stack=new ItemStack(item(id));
             t.assertTrue(stack.is(tag)&&CuriosApi.isStackValid(new SlotContext(expected,p,0,false,true),stack),"restored slot "+id);
         }
-        t.assertTrue(count>=79&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
+        t.assertTrue(count>=92&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
     }
     @GameTest(template="empty") public static void amberActualDamageShieldDuplicateAndUnequip(GameTestHelper t){
         var p=player(t);p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.SHIELD));

@@ -123,6 +123,7 @@ public final class PeacefulAccessories {
     private static VillagerTrades.ItemListing sale(String id,int price){return (entity,random)->new MerchantOffer(new ItemCost(Items.EMERALD,price),new ItemStack(item(id)),1,10,.05F);}
     @SubscribeEvent public static void trades(VillagerTradesEvent e){
         String profession=BuiltInRegistries.VILLAGER_PROFESSION.getKey(e.getType()).toString();
+        if(!Set.of("minecraft:librarian","minecraft:toolsmith","minecraft:armorer","minecraft:cleric","minecraft:mason","minecraft:fisherman","minecraft:shepherd","slavicmyths:herder","minecraft:butcher","slavicmyths:cook").contains(profession))return;
         List<VillagerTrades.ItemListing> pool=e.getTrades().computeIfAbsent(3,k->new ArrayList<>());
         switch(profession){
             case "minecraft:librarian" -> pool.add(sale("wisdom_ring",24));

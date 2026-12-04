@@ -113,6 +113,13 @@ public final class MilitiaAccessories {
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void experience(LivingExperienceDropEvent e){if(summoned(e.getEntity()))e.setDroppedExperience(0);}
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract e){if(summoned(e.getTarget())){e.setCancellationResult(InteractionResult.FAIL);e.setCanceled(true);}}
     @SubscribeEvent public static void interactSpecific(PlayerInteractEvent.EntityInteractSpecific e){if(summoned(e.getTarget())){e.setCancellationResult(InteractionResult.FAIL);e.setCanceled(true);}}
+    public static void previewReward(ServerPlayer p,net.minecraft.nbt.CompoundTag view){
+        if(view.getBoolean("Claimed")||view.getBoolean("Abandoned"))return;
+        var state=MilitaryQuests.state(p);String id=view.getString("Id"),reward=null;
+        if(id.equals("bandit_threat")&&!state.getBoolean("LoyalCompanionAwarded"))reward="loyal_companion_belt";
+        if(id.equals("defend_settlement")&&state.getBoolean("LoyalCompanionAwarded")&&!state.getBoolean("VoivodeAwarded"))reward="voivode_belt";
+        if(reward!=null){var list=view.getList("Rewards",10);list.add(new ItemStack(PeacefulAccessories.item(reward)).save(p.registryAccess()));view.put("Rewards",list);}
+    }
     public static void questReward(ServerPlayer p,String id){
         var state=MilitaryQuests.state(p);String reward=null;
         if(id.equals("bandit_threat")&&!state.getBoolean("LoyalCompanionAwarded")){state.putBoolean("LoyalCompanionAwarded",true);reward="loyal_companion_belt";}
