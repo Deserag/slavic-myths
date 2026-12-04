@@ -20,7 +20,7 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
     private static final String SPIN="WinterCaptainSpinUntil", NEXT="WinterCaptainSpinNext";
     private final boolean captain;
     public WinterPairItem(boolean captain){
-        super(Tiers.DIAMOND,captain?22:20,captain?1.5F:1.05F,0,captain?.15F:.35F,
+        super(Tiers.DIAMOND,captain?28:25,captain?1.5F:1.05F,0,captain?.15F:.35F,
                 new Item.Properties().rarity(captain?Rarity.EPIC:Rarity.RARE));
         this.captain=captain;
     }
@@ -68,7 +68,7 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             if(!flying.isEmpty()){for(var axe:flying)axe.recallPair();return;}
             if(!ready(p,action))return;
             var axe=new WeaponProjectile(p.serverLevel(),p,held.copyWithCount(1),true,true);
-            axe.configurePairThrow(30);
+            axe.configurePairThrow(36);
             axe.shootFromRotation(p,p.getXRot(),p.getYRot(),0,1.9F,0);
             if(p.serverLevel().addFreshEntity(axe))charge(p,held,action,80);
             return;
@@ -79,7 +79,7 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             var target=Abilities.target(p,captain?4.5:4);
             if(target==null||!legal(p,target))return;
             charge(p,held,action,captain?240:200);
-            strike(p,target,captain?36:30);
+            strike(p,target,captain?44:38);
             p.swing(InteractionHand.OFF_HAND,true);
         }else if(action==Action.SHIFT_RIGHT_CLICK&&captain){
             charge(p,held,action,500);
@@ -87,7 +87,7 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             p.getPersistentData().putLong(NEXT,now(p)+20);
         }else if(action==Action.RIGHT_CLICK&&!captain){
             charge(p,held,action,120);
-            burst(p,4,28,false);
+            burst(p,4,34,false);
         }
     }
     @SubscribeEvent public static void spin(PlayerTickEvent.Post event){
@@ -99,7 +99,7 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             n.remove(SPIN);n.remove(NEXT);return;
         }
         if(time>=n.getLong(NEXT)){
-            burst(p,5,10,true);
+            burst(p,5,12,true);
             n.putLong(NEXT,time+20);
         }
         if(time>=until){n.remove(SPIN);n.remove(NEXT);}

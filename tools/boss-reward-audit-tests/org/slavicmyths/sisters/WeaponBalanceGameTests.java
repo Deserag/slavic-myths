@@ -43,8 +43,10 @@ public final class WeaponBalanceGameTests {
             if(s.isEmpty()){System.out.println("WEAPON_AUDIT_MISSING\t"+id);continue;}
             System.out.printf(java.util.Locale.ROOT,"WEAPON_AUDIT_ROW\t%s\t%.3f\t%.3f\t%s%n",id,attr(s,true),attr(s,false),s.getItem().getClass().getName());
         }
-        var expected=Map.of("storm_anchor",30D,"storm_harpoon",26D,"pharaohka_trident",28D,"abyss_staff",22D,"nine_mor_spear",32D,"nine_mor_axe",41D,"karachun_scythe",30D,"poloz_whip",27D,"tugarin_sword",18D,"four_winds_fists",28D);
+        var expected=Map.of("storm_anchor",30D,"storm_harpoon",26D,"pharaohka_trident",28D,"abyss_staff",22D,"nine_mor_spear",32D,"nine_mor_axe",41D,"karachun_scythe",30D,"poloz_whip",27D,"tugarin_sword",10D,"four_winds_fists",28D);
         expected.forEach((id,damage)->t.assertTrue(Math.abs(attr(stack(id),true)-damage)<.001,id+" melee attribute expected "+damage+", got "+attr(stack(id),true)));
+        Map.of("mytar_sickle",20D,"mytar_shackled_sickle",25D,"nightingale_dagger",14D,"ice_captain_axes",28D,"snow_wanderer_hammers",25D,"silence_blades",24D,"northern_beast_claws",19D,"badlands_wind_horn",22D).forEach((id,damage)->t.assertTrue(Math.abs(attr(stack(id),true)-damage)<.001,id+" melee damage"));
+        t.assertTrue(!org.slavicmyths.combat.LegendaryExtraSkills.supports(stack("tugarin_sword"),org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK),"Tugarin must not have a Shift+RMB skill");
         t.assertTrue(Math.abs(attr(stack("four_winds_fists"),false)-1.7)<.001,"Four Winds attack speed must be 1.7");
         t.assertTrue(attr(stack("four_winds_fists"),true)*attr(stack("four_winds_fists"),false)<50,"Four Winds sustained melee budget must stay below 50 nominal HP/s");
         t.succeed();

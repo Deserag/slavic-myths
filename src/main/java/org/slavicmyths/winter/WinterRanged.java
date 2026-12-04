@@ -68,7 +68,7 @@ public final class WinterRanged {
     public static final class Bow extends BowItem implements WeaponInputHandler {
         public Bow(){super(new Item.Properties().durability(680).rarity(Rarity.RARE));}
         @Override protected void shootProjectile(LivingEntity shooter,Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
-            if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+4);
+            if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+6);
             super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
         }
         @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
@@ -76,9 +76,9 @@ public final class WinterRanged {
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
             if(!valid(p,held,a)||held.getItem()!=this)return;
             String key="bow_"+a.id();if(!ready(p,key))return;
-            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,30)){cd(p,key,100);wear(p,held);}
+            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,36)){cd(p,key,100);wear(p,held);}
             else if(a==Action.SHIFT_RIGHT_CLICK){
-                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,12,i*5))shots++;
+                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,16,i*5))shots++;
                 if(shots>0){cd(p,key,240);wear(p,held);}
             }
         }

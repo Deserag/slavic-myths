@@ -1,12 +1,12 @@
 id	name	group	recipe	base_melee	speed	nominal_melee_dps	primary	rmb	shift_lmb	shift_rmb	notes
 bone_knife	Костяной нож	knives	bone_knife.json	3	2.5	7.5	обычный удар	—	—	—	
 silver_dagger	Серебряный кинжал	knives	silver_dagger.json	4	2.5	10	обычный удар	—	—	—	
-nightingale_dagger	Кинжал Соловья	knives		10	2	20	обычный удар	7 (волна; укрытие уменьшает)	—	—	Кровотечение, контроль
+nightingale_dagger	Кинжал Соловья	knives		14	2	28	обычный удар, отталкивание	12, мгновенное отталкивание (5 с)	—	—	Волна 8 блоков, укрытие снижает урон
 ancient_carolingian_sword	Древний каролингский меч	swords		4	1.6	6.4	обычный удар	—	—	—	
 restored_carolingian_sword	Восстановленный каролингский меч	swords		6	1.6	9.6	обычный удар	—	—	—	
 silver_sword	Серебряный меч	swords	silver_sword.json	6	1.6	9.6	обычный удар	—	—	—	
 perunite_sword	Перунитовый меч	swords	perunite_sword.json	8.5	1.6	13.6	обычный удар	—	—	—	
-tugarin_sword	Парные клинки Тугарина	swords		18	1.8	—	25.2 при парном полном ударе	24 + кровотечение	28	24 + огонь	Вторая рука пустая для парной механики; DPS ниже сильных поздних трофеев
+tugarin_sword	Парные клинки Тугарина	swords		10	1.8	18	10 + кровотечение II	12 + кровотечение II	16 + кровотечение II	—	Парный визуал сохранён; бонус ×1,4 удалён
 trophy_kalin_sabre	Сабля Воеводы	swords	trophy_kalin_sabre.json	20	2	—	30 (автокрит ×1.5)	35 (7 с)	44	3×24 (12 с)	Снижена скорость 10→2, повышен урон за удар
 club	Дубина	maces	club.json	5	0.9	4.5	обычный удар	—	—	—	
 wooden_mace	Деревянная булава	maces	wooden_mace.json	5	1.05	5.25	обычный удар	—	—	—	
@@ -89,21 +89,21 @@ storm_anchor	Штормовой якорь	legendary_ocean	storm_anchor.json	30	
 abyss_staff	Посох Бездны	legendary_ocean	abyss_staff.json	22	1.3	28.6	обычный удар	26 (2 с)	пузырь	8 за импульс вихря (0.5 с)	Вихрь зависит от наличия воды и цели
 storm_harpoon	Образец гарпуна Бурь	legendary_ocean	storm_harpoon.json	26	1.4	36.4	обычный удар	32/35 в воде (бросок)	34	привязка после 4 попаданий; 32/35 при попадании	Расходует гарпун; мокрый ближний удар +3
 storm_harpoon_ammo	Метательный гарпун Бурь	legendary_ocean	storm_harpoon_ammo.json			—	совместимость	см. storm_harpoon	—	—	Старый ID/рецепт: в MarineHarpoons.AMMO используется storm_harpoon
-mytar_sickle	Серп Мытаря	mytar		9	1.6	14.4	обычный удар	—	—	—	
-mytar_shackled_sickle	Оковный серп	mytar	mytar_shackled_sickle.json	21	1.3	27.3	обычный удар	24 (бросок)	—	36 (разрыв цепи), доп. 14	Подтягивание/контроль; точное распределение попаданий не гарантировано
+mytar_sickle	Серп Мытаря	mytar		20	1.6	32	обычный удар	—	—	—	
+mytar_shackled_sickle	Оковный серп	mytar	mytar_shackled_sickle.json	25	1.3	32.5	обычный удар	24 (бросок)	—	36 (разрыв цепи), доп. 14	Подтягивание/контроль; точное распределение попаданий не гарантировано
 gneteya_great_hammer	Двуручный молот Гнетеи	boss_material_weapon	gneteya_great_hammer.json	34	1	34	обычный удар	46/54 (приговор)	46 (перелом костей)	44 (сокрушение)	Тяжёлое оружие, пустая вторая рука
-ice_captain_axes	Парные топоры ледяного капитана	winter_weapons		22	1.5	33	обычный удар	30 (возвратный бросок)	36	6×10 (вихрь)	Парное оружие; одна цель может не получить все импульсы
-snow_wanderer_hammers	Парные молоты снежного странника	winter_weapons	snow_wanderer_hammers.json	20	1.05	21	обычный удар	28 (область)	30	—	Парное оружие
+ice_captain_axes	Парные топоры ледяного капитана	winter_weapons		28	1.5	42	обычный удар	36 (бросок)	44	6×12	Парное оружие; одна цель может не получить все импульсы
+snow_wanderer_hammers	Парные молоты снежного странника	winter_weapons	snow_wanderer_hammers.json	25	1.05	26.25	обычный удар	34	38	—	Парное оружие
 ice_queen_spear_staff	Копьё-посох вечной зимы	winter_weapons		32	1.2	—	копьё 32 / посох 24	смена формы	48/42 (рывок/шипы)	44/голем 24 за удар	Разные формы; призыв не прямой урон
 absolute_silence_sword	Меч абсолютного безмолвия	winter_weapons		34	1.5	51	обычный удар	36	7×11	72 (метка)	Условная казнь
-silence_blades	Клинки безмолвия	winter_weapons	silence_blades.json	18	2	36	обычный удар	26 (бросок с возвратом)	—	34 (удар со спины)	Возвратный клинок, позиционная механика
-northern_beast_claws	Когти северного зверя	winter_weapons	northern_beast_claws.json	14	2.5	35	обычный удар	24 (прыжок)	3×12 (серия)	—	Рывок и быстрые удары
+silence_blades	Клинки безмолвия	winter_weapons	silence_blades.json	24	2	48	обычный удар	32	—	42	Возвратный клинок, позиционная механика
+northern_beast_claws	Когти северного зверя	winter_weapons	northern_beast_claws.json	19	2.5	47.5	обычный удар	30	3×16	—	Рывок и быстрые удары
 ice_sword	Ледяной меч	winter_weapons	ice_sword.json	12	1.6	19.2	обычный удар	14	—	—	
 ice_axe	Ледяной топор	winter_weapons	ice_axe.json	16	1	16	обычный удар	22	—	—	
 ice_mace	Ледяная булава	winter_weapons	ice_mace.json	18	0.85	15.3	обычный удар	16	—	—	
 ice_halberd	Ледяная алебарда	winter_weapons	ice_halberd.json	14	1.15	16.1	обычный удар	18	—	20	
 ice_scythe	Ледяная коса	winter_weapons	ice_scythe.json	13	1.25	16.25	обычный удар	17	—	—	
-winter_hunt_bow	Лук зимней охоты	winter_weapons	winter_hunt_bow.json	1	4	—	выстрел ~18	~18	30 (ледяной выстрел)	5×12	Стрелы расходуются
+winter_hunt_bow	Лук зимней охоты	winter_weapons	winter_hunt_bow.json	1	4	—	выстрел ~24	~24	36	5×16	Стрелы расходуются
 ice_crossbow	Ледяной арбалет	winter_weapons	ice_crossbow.json	1	4	—	выстрел ~18–19	~18–19	30 (ледяной болт)	заряд ледяного болта	Обычный ванильный цикл зарядки
 lomeya_hammer	Молот Ломеи	boss_material_weapon		28	1.4	—	37 при парном ударе +9	36/48	42	60	Парный режим и пустая вторая рука
 ice_healing_staff	Ледяной посох исцеления	healing_staffs	ice_healing_staff.json	1	4	—	поддержка	лечение 8	—	лечение/защита области	Не оружие прямого урона
@@ -154,7 +154,7 @@ badlands_mace	badlands_mace	badlands	badlands_mace.json	23	0.85	19.55	обычн
 badlands_scythe	badlands_scythe	badlands	badlands_scythe.json	18	1.25	22.5	обычный удар	23	—	—	
 badlands_bow	badlands_bow	badlands	badlands_bow.json	1	4	—	выстрел ~15	~15	—	—	Обычный выстрел
 badlands_crossbow	badlands_crossbow	badlands	badlands_crossbow.json	1	4	—	выстрел ~15–16	~15–16	—	—	
-badlands_wind_horn	badlands_wind_horn	badlands	badlands_wind_horn.json	9	1.2	10.8	обычный удар	32	6×11	—	Область и контроль
+badlands_wind_horn	badlands_wind_horn	badlands	badlands_wind_horn.json	22	1.2	26.4	обычный удар	32	6×11	—	Область и контроль
 badlands_gold_tongs	badlands_gold_tongs	badlands	badlands_gold_tongs.json	24	1.05	25.2	обычный удар	40	7×25	—	Импульсы по разным точкам, не гарантированная сумма
 badlands_clay_heart	badlands_clay_heart	badlands	badlands_clay_heart.json	0	1	—	ЛКМ 38	28	2 голема	усиление/сопротивление/поглощение	Магический ЛКМ
 badlands_great_bow	Великий лук гиблой земли	badlands	badlands_great_bow.json	1	4	—	выстрел 50/54/60/5×28	до 50 (обычный выстрел)	режим 60	режим 5×28	ЛКМ выбирает режим 54; Shift+ЛКМ — 60; Shift+ПКМ — 5×28. Выстрел ПКМ, полный заряд 30 тиков; попадание всех стрел не гарантировано.

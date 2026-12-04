@@ -24,7 +24,7 @@ import org.slavicmyths.rpg.PathData;
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterMeleeItem extends TieredItem implements WeaponInputHandler {
     public enum Kind {
-        BLADES(18,2.0F,0), CLAWS(14,2.5F,0),
+        BLADES(24,2.0F,0), CLAWS(19,2.5F,0),
         SWORD(12,1.6F,0), AXE(16,1.0F,0), MACE(18,.85F,0), HALBERD(14,1.15F,1.25F), SCYTHE(13,1.25F,.75F);
         final float damage,speed,reach;
         Kind(float damage,float speed,float reach){this.damage=damage;this.speed=speed;this.reach=reach;}
@@ -95,7 +95,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
             if(!flying.isEmpty()){for(var blade:flying)blade.recallPair();return;}
             if(!ready(p,a))return;
             var blade=new WeaponProjectile(p.serverLevel(),p,held.copyWithCount(1),true,true);
-            blade.configurePairThrow(26);blade.shootFromRotation(p,p.getXRot(),p.getYRot(),0,2.2F,0);
+            blade.configurePairThrow(32);blade.shootFromRotation(p,p.getXRot(),p.getYRot(),0,2.2F,0);
             if(p.serverLevel().addFreshEntity(blade))cast(p,held,a,100);return;
         }
         if(!ready(p,a))return;
@@ -104,7 +104,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
             var target=aim(p,8);if(target==null)return;
             var behind=target.position().subtract(target.getLookAngle().multiply(1,0,1).normalize().scale(1.5));
             if(!moveTo(p,behind)||!legal(p,target)||target.distanceToSqr(p)>16)return;
-            cast(p,held,a,240);hit(p,target,34,0);return;
+            cast(p,held,a,240);hit(p,target,42,0);return;
         }
         if(kind==Kind.CLAWS&&a==Action.SHIFT_LEFT_CLICK){
             var target=aim(p,4);if(target==null)return;
@@ -120,7 +120,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
             case CLAWS -> {
                 var t=aim(p,5.5);if(t==null)return;
                 if(t.distanceToSqr(p)>9){var d=t.position().subtract(p.position()).multiply(1,0,1);if(!moveTo(p,t.position().subtract(d.normalize().scale(1.5))))return;}
-                cast(p,held,a,120);hit(p,t,24,.25F);
+                cast(p,held,a,120);hit(p,t,30,.25F);
             }
             case SWORD -> {cast(p,held,a,100);area(p,6,35,14,.25F);}
             case AXE -> {var t=aim(p,4.5);if(t==null)return;cast(p,held,a,140);hit(p,t,22,.5F);}
@@ -137,7 +137,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
         if(!p.isAlive()||p.isSpectator()||!(p.getMainHandItem().getItem() instanceof WinterMeleeItem item)||item.kind!=Kind.CLAWS){clearFlurry(p);return;}
         if(!(p.serverLevel().getEntity(n.getUUID(TARGET)) instanceof LivingEntity target)||!legal(p,target)||p.distanceToSqr(target)>20.25){clearFlurry(p);return;}
         if(now(p)<n.getLong(NEXT))return;
-        hit(p,target,12,0);p.swing(n.getInt(LEFT)%2==0?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND,true);
+        hit(p,target,16,0);p.swing(n.getInt(LEFT)%2==0?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND,true);
         int left=n.getInt(LEFT)-1;if(left<=0)clearFlurry(p);else{n.putInt(LEFT,left);n.putLong(NEXT,now(p)+12);}
     }
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<net.minecraft.network.chat.Component> lines,TooltipFlag flag){
