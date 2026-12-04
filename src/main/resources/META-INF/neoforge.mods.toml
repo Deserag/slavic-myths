@@ -62,3 +62,6 @@ config="slavicmyths.winter_flat.mixins.json"
 
 [[mixins]]
 config="slavicmyths.peaceful_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.boss_accessories.mixins.json"

@@ -28,7 +28,14 @@ public final class YagaServices {
   new Entry("veles_oath_iv",0,"rune_veles_oath_iv",1,n("gorynych_scale",4),n("perunite_dust",8),n("empowered_soul",2),n("ancient_sign",1)),
   new Entry("flying_broom",2,"flying_broom",1,n("svyazka_trav_yagi",8),n("vihrevaya_nit",4),n("ognennoe_pero",2)),
   new Entry("flying_mortar",3,"flying_mortar",1,n("svyazka_trav_yagi",16),n("tugarinova_kozha",4),n("minecraft:iron_ingot",16)),
-  new Entry("pestle",3,"pestle",1,n("svyazka_trav_yagi",4),n("uzel_podveya",2),n("minecraft:iron_ingot",8))};
+  new Entry("pestle",3,"pestle",1,n("svyazka_trav_yagi",4),n("uzel_podveya",2),n("minecraft:iron_ingot",8)),
+  new Entry("boss_commander_belt",3,"commander_belt",1,n("mat_royal_iron",5)),
+  new Entry("boss_mor_blood_ring",3,"mor_blood_ring",1,n("mor_dust",8),n("eye_of_mor",2),n("ashen_heart",1)),
+  new Entry("boss_corruption_necklace",3,"corruption_necklace",1,n("mor_dust",12),n("eye_of_mor",1),n("ashen_heart",2)),
+  new Entry("boss_morok_cloak",3,"morok_cloak",1,n("mat_mirror_shards",4)),
+  new Entry("boss_firebird_amulet",3,"firebird_amulet",1,n("firebird_feather",1),n("smoldering_feather",2),n("firebird_down",3)),
+  new Entry("boss_three_elements_headband",3,"three_elements_headband",1,n("gorynych_scale",6),n("gorynych_flame_breath_bottle",1),n("gorynych_mor_breath_bottle",1),n("gorynych_storm_breath_bottle",1)),
+  new Entry("boss_great_poloz_belt",3,"great_poloz_belt",1,n("poloz_scale",8))};
  public static final Entry[] BREWS={
   new Entry("otvar_ochishcheniya",2,"otvar_ochishcheniya",1,n("svyazka_trav_yagi",1),n("wormwood",2),n("st_johns_wort",2),n("minecraft:glass_bottle",1)),
   new Entry("letuchaya_maz",2,"letuchaya_maz",1,n("uzel_podveya",1),n("minecraft:honey_bottle",1),n("flax",2),n("minecraft:bowl",1)),
