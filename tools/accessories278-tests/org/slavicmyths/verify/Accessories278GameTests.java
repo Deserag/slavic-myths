@@ -481,4 +481,36 @@ public final class Accessories278GameTests {
         t.succeed();
     }
 
+    @GameTest(template="empty") public static void netherAccessoryRegistryAndRewards(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.accessories.NetherAccessories.SPECS;var ids=new HashSet<String>();
+        t.assertTrue(specs.size()==13,"all Nether accessories");
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique Nether item "+spec.id());
+            var stack=new ItemStack(org.slavicmyths.accessories.NetherAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.accessories.NetherAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.accessories.NetherAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var groups=org.slavicmyths.registry.ModItemGroup.items(10);
+        for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
+        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("posten")==item("four_faces_accessory_crown"),"Posten reward");
+        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("magma")==item("volcanic_heart_ring"),"Magma reward");
+        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("guardian_head")==item("living_roots_belt"),"Guardian reward");
+        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("zharenitsa_head")==item("absorbed_flame_necklace"),"Zharenitsa reward");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void salamanderActualEnvironmentalDamage(GameTestHelper t){
+        var p=player(t);var sources=p.damageSources();
+        float lava=damage(p,sources.lava()),floor=damage(p,sources.hotFloor()),fire=damage(p,sources.inFire());
+        t.assertTrue(lava>0&&floor>0&&fire>0,"environmental baseline");
+        equip(p,"belt",0,new ItemStack(item("salamander_belt")));
+        near(t,damage(p,sources.lava()),0,"lava immunity");
+        near(t,damage(p,sources.hotFloor()),0,"magma block immunity");
+        near(t,damage(p,sources.inFire()),fire,"ordinary fire remains");
+        equip(p,"belt",0,ItemStack.EMPTY);
+        near(t,damage(p,sources.lava()),lava,"lava after unequip");
+        near(t,damage(p,sources.hotFloor()),floor,"hot floor after unequip");
+        t.succeed();
+    }
 }

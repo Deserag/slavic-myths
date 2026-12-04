@@ -83,3 +83,30 @@ for lang in (ru,en):
         if gate: assert lang["exchange_accessories.gate."+gate],gate
     assert lang["exchange_accessories.retry"] and lang["exchange_accessories.buy"]
 print("PASS: 16 exchange items, unique offers, rarity counts, exclusive slots, PNGs, models, RU/EN effects and gate labels.")
+
+# Nether catalogue integrity and distinct inventory art.
+nether_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/NetherAccessories.java").read_text(encoding="utf-8")
+nether_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',nether_src)
+assert len(nether_specs)==13 and len({item for item,_,_ in nether_specs})==13
+from collections import Counter
+assert Counter(slot for _,slot,_ in nether_specs)=={"head":4,"ring":2,"necklace":3,"belt":2,"charm":2}
+assert Counter(rank for _,_,rank in nether_specs)=={"UNCOMMON":6,"RARE":3,"EPIC":4}
+pixels=set()
+for item,slot,rank in nether_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        values=read(root/f"data/curios/tags/item/{candidate}.json")["values"]
+        assert ("slavicmyths:"+item in values)==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item
+    png(assets/f"textures/item/{item}.png",(32,32))
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getbbox() is not None,item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==13
+with Image.open(assets/"textures/entity/nether_accessories.png") as atlas:
+    assert atlas.size==(128,128)
+    atlas.verify()
+print("PASS: thirteen Nether item sprites, models, slots, ranks, localizations and wearable atlas.")
