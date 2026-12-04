@@ -513,4 +513,33 @@ public final class Accessories278GameTests {
         near(t,damage(p,sources.hotFloor()),floor,"hot floor after unequip");
         t.succeed();
     }
+    @GameTest(template="empty") public static void iceCrownFriendlyProjectilesAndDamage(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();level.addNewPlayer(p);
+        var a=org.slavicmyths.morozko.FrostContent.MIRROR_ENTITY.get().create(level);
+        var b=org.slavicmyths.morozko.FrostContent.MIRROR_ENTITY.get().create(level);
+        var enemy=EntityType.ZOMBIE.create(level);
+        t.assertTrue(a!=null&&b!=null&&enemy!=null,"ice copies and enemy");
+        try{
+            p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.BOW));
+            a.configure(p);a.crownSide(1);b.configure(p);b.crownSide(-1);
+            var shot=new net.minecraft.world.entity.projectile.Arrow(level,p,new ItemStack(Items.ARROW),p.getMainHandItem());
+            var ca=new net.minecraft.world.entity.projectile.Arrow(level,a,new ItemStack(Items.ARROW),a.getMainHandItem());
+            var cb=new net.minecraft.world.entity.projectile.Arrow(level,b,new ItemStack(Items.ARROW),b.getMainHandItem());
+            t.assertTrue(!org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(shot,a)&&!org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(shot,b),"owner arrow skips both copies");
+            t.assertTrue(!org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(ca,b)&&!org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(cb,a)&&!org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(ca,p),"copies skip each other and owner");
+            t.assertTrue(org.slavicmyths.morozko.FrostMirrorProjectiles.canCollide(ca,enemy),"enemy remains hittable");
+            var base=enemy.getHealth();
+            t.assertTrue(enemy.hurt(enemy.damageSources().arrow(shot,p),4),"player arrow damage");
+            float after=enemy.getHealth();int window=enemy.invulnerableTime;
+            t.assertTrue(after<base,"owner hit recorded");
+            t.assertTrue(org.slavicmyths.morozko.FrostMirrorProjectiles.hurt(ca,enemy,enemy.damageSources().arrow(ca,a),4),"copy one hits during owner cooldown");
+            float second=enemy.getHealth();
+            t.assertTrue(second<after&&enemy.invulnerableTime==window,"first clone damage without altering native cooldown");
+            t.assertTrue(org.slavicmyths.morozko.FrostMirrorProjectiles.hurt(cb,enemy,enemy.damageSources().arrow(cb,b),4),"copy two hits during owner cooldown");
+            t.assertTrue(enemy.getHealth()<second&&enemy.invulnerableTime==window,"second clone damage without altering native cooldown");
+            t.assertTrue(!enemy.hurt(enemy.damageSources().arrow(shot,p),4),"ordinary duplicate still respects native cooldown");
+            t.assertTrue(org.slavicmyths.morozko.FrostMirrorProjectiles.aim(Vec3.ZERO,new Vec3(32,0,0),3).y>0,"long range arrow uses ballistic compensation");
+        }finally{a.discard();b.discard();enemy.discard();p.discard();}
+        t.succeed();
+    }
 }
