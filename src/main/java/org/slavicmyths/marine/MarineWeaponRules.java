@@ -34,6 +34,9 @@ public final class MarineWeaponRules {
   if(event.getItemStack().is(MarineHarpoons.AMMO.get()))event.getToolTip().add(net.minecraft.network.chat.Component.translatable("item.slavicmyths.storm_harpoon_ammo.desc").withStyle(net.minecraft.ChatFormatting.AQUA));
   event.getToolTip().add(net.minecraft.network.chat.Component.translatable("item.slavicmyths.marine_fire_advantage").withStyle(net.minecraft.ChatFormatting.AQUA));
  }
+ @SubscribeEvent public static void tridentDamage(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event){
+  if(event.getSource().getDirectEntity() instanceof ThrownTrident trident && trident.getWeaponItem()!=null && trident.getWeaponItem().is(PharaohkaTrident.ITEM.get()))event.setAmount(event.getAmount()+26F);
+ }
  @SubscribeEvent public static void damage(LivingDamageEvent.Pre event){
   var stack=source(event.getSource());
   if(stack!=null&&weapon(stack)&&!event.getEntity().level().isClientSide)event.setNewDamage(event.getNewDamage()*multiplier(event.getEntity()));

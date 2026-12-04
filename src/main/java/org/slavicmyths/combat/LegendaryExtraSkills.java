@@ -36,45 +36,43 @@ import org.slavicmyths.combat.WeaponInputHandler.Action;
 public final class LegendaryExtraSkills {
     public enum Skill {
         LOMEYA("lomeya_hammer","lomeya_cross_strike",Action.SHIFT_LEFT_CLICK,200,2,
-            "Скрещённый удар: до 4 целей, 32 урона, отталкивание, откат 10 с."),
+            "Скрещённый удар: до 4 целей, 42 урона, отталкивание, откат 10 с."),
         NEVEYA("neveya_scythe","neveya_mark_rupture",Action.SHIFT_LEFT_CLICK,180,2,
-            "Разрыв метки: 20 урона (40 по своей метке), дальность 6 блоков, откат 9 с."),
+            "Разрыв метки: 30 урона (50 по своей метке), дальность 6 блоков, откат 9 с."),
         SPEAR("nine_mor_spear","nine_mor_spear_pierce",Action.SHIFT_LEFT_CLICK,160,2,
-            "Пронзающий выпад: до 3 целей на линии, 28 урона, дальность 8 блоков, откат 8 с."),
+            "Пронзающий выпад: до 3 целей на линии, 42 урона, дальность 8 блоков, откат 8 с."),
         AXE("nine_mor_axe","nine_mor_axe_bone_guard",Action.SHIFT_LEFT_CLICK,280,2,
             "Костяной заслон: 8 ед. поглощения на 6 с., откат 14 с."),
         POLOZ("poloz_whip","poloz_serpent_grasp",Action.SHIFT_LEFT_CLICK,200,1,
-            "Змеиный захват: 20 урона и притягивание доступной цели, 8 блоков, откат 10 с."),
+            "Змеиный захват: 32 урона и притягивание доступной цели, 8 блоков, откат 10 с."),
         KARACHUN("karachun_scythe","karachun_shadow_step",Action.RIGHT_CLICK,240,2,
             "Сумрачный шаг: Скорость II на 4 с. и Сопротивление I на 2 с., откат 12 с."),
         PHARAOHKA("pharaohka_trident","pharaohka_water_lance",Action.SHIFT_LEFT_CLICK,160,2,
-            "Водяное копьё: 12 урона и замедление на 2 с., дальность 8 блоков, откат 8 с."),
+            "Водяное копьё: 30 урона и замедление на 2 с., дальность 8 блоков, откат 8 с."),
         ANCHOR("storm_anchor","storm_anchor_brace",Action.SHIFT_LEFT_CLICK,240,2,
             "Якорная стойка: Сопротивление II и Замедление I на 3 с., откат 12 с."),
         HARPOON("storm_harpoon","storm_harpoon_pierce",Action.SHIFT_LEFT_CLICK,140,0,
-            "Пробивающий выпад: до 2 целей на линии, 12 урона, 5 блоков, откат 7 с."),
+            "Пробивающий выпад: до 2 целей на линии, 34 урона, 5 блоков, откат 7 с."),
         ASHEN_ARC("ashen_greatsword","ashen_ash_arc",Action.RIGHT_CLICK,160,2,
-            "Пепельная дуга: до 3 целей, 22 урона и огонь на 2 с., откат 8 с."),
+            "Пепельная дуга: до 3 целей, 38 урона и огонь на 2 с., откат 8 с."),
         ASHEN_CUT("ashen_greatsword","ashen_coal_cut",Action.SHIFT_LEFT_CLICK,200,2,
-            "Угольный разрез: 28 урона и огонь на 4 с., дальность 6 блоков, откат 10 с."),
+            "Угольный разрез: 42 урона и огонь на 4 с., дальность 6 блоков, откат 10 с."),
         TUGARIN_CROSS("tugarin_sword","tugarin_cross_slash",Action.RIGHT_CLICK,140,2,
-            "Перекрёстный удар: до 3 целей, 16 урона и кровотечение, откат 7 с."),
+            "Перекрёстный удар: до 3 целей, 12 урона и кровотечение II, откат 7 с."),
         TUGARIN_THRUST("tugarin_sword","tugarin_serpent_thrust",Action.SHIFT_LEFT_CLICK,160,2,
-            "Змеиный выпад: 22 урона и замедление на 2 с., дальность 5 блоков, откат 8 с."),
-        TUGARIN_RING("tugarin_sword","tugarin_fire_ring",Action.SHIFT_RIGHT_CLICK,240,2,
-            "Огненный круг: до 5 целей, 14 урона и огонь на 3 с., радиус 4 блока, откат 12 с."),
+            "Змеиный выпад: 16 урона, кровотечение II и замедление на 2 с., дальность 5 блоков, откат 8 с."),
         OSTROGA_SWEEP("navya_ostroga","navya_ostroga_spectral_sweep",Action.SHIFT_LEFT_CLICK,160,2,
-            "Призрачный размах: 15 урона до 3 целей, радиус 4,5 блока, отталкивание; откат 8 с."),
+            "Призрачный размах: 28 урона до 3 целей, радиус 4,5 блока, отталкивание; откат 8 с."),
         OSTROGA_SEAL("navya_ostroga","navya_ostroga_grave_seal",Action.SHIFT_RIGHT_CLICK,240,2,
-            "Печать Нави: 18 урона на расстоянии до 7 блоков; замедление на 2 с., а по уже замедленной цели — иссушение на 3 с.; откат 12 с."),
+            "Печать Нави: 34 урона на расстоянии до 7 блоков; замедление на 2 с., а по уже замедленной цели — иссушение на 3 с.; откат 12 с."),
         SHADOW_VEIL("shadow_throwing_knife","shadow_knife_veil",Action.SHIFT_LEFT_CLICK,280,2,
             "Завеса теней: Невидимость и Скорость I на 3 с.; откат 14 с."),
         VOLCANIC_LASH("volcanic_heart_flail","volcanic_heart_lash",Action.SHIFT_LEFT_CLICK,180,2,
-            "Раскалённая цепь: 16 урона до 6 блоков, огонь на 3 с. и отталкивание; откат 9 с."),
+            "Раскалённая цепь: 36 урона до 6 блоков, огонь на 3 с. и отталкивание; откат 9 с."),
         INFERNAL_QUICK("infernal_bow","infernal_bow_ember_shot",Action.SHIFT_LEFT_CLICK,120,0,
-            "Угольная стрела: быстрый выстрел без натяжения, 9 базового урона; расходует стрелу по обычным правилам; откат 6 с."),
+            "Угольная стрела: быстрый выстрел без натяжения, 20 базового урона; расходует стрелу по обычным правилам; откат 6 с."),
         EMPOWERED_QUICK("empowered_infernal_bow","empowered_infernal_bow_ash_shot",Action.SHIFT_LEFT_CLICK,120,0,
-            "Пепельная стрела: быстрый выстрел без натяжения, 12 базового урона и замедление усиленного лука; расходует стрелу по обычным правилам; откат 6 с.");
+            "Пепельная стрела: быстрый выстрел без натяжения, 26 базового урона и замедление усиленного лука; расходует стрелу по обычным правилам; откат 6 с.");
 
         public final String weapon, icon, description;
         public final Action action;
@@ -183,7 +181,7 @@ public final class LegendaryExtraSkills {
         switch(s){
             case LOMEYA -> {
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,4))if(hit(p,t,32,ParticleTypes.SOUL)){
+                for(var t:cone(p,4.5,.4,4))if(hit(p,t,42,ParticleTypes.SOUL)){
                     if(control(p,t))t.knockback(1.1,p.getX()-t.getX(),p.getZ()-t.getZ());
                     success=true;
                 }
@@ -195,14 +193,14 @@ public final class LegendaryExtraSkills {
                 var t=targets.get(0);var n=t.getPersistentData();
                 boolean marked=n.getLong("SlavicNeveyaMarkedUntil")>now&&n.hasUUID("SlavicNeveyaMarkOwner")
                     &&n.getUUID("SlavicNeveyaMarkOwner").equals(p.getUUID());
-                if(!hit(p,t,marked?40:20,ParticleTypes.SOUL_FIRE_FLAME))return false;
+                if(!hit(p,t,marked?50:30,ParticleTypes.SOUL_FIRE_FLAME))return false;
                 if(marked){n.remove("SlavicNeveyaMarkedUntil");n.remove("SlavicNeveyaMarkOwner");}
                 return true;
             }
             case SPEAR, HARPOON -> {
                 boolean success=false;
                 for(var t:line(p,s==Skill.SPEAR?8:5,s==Skill.SPEAR?3:2))
-                    success|=hit(p,t,s==Skill.SPEAR?28:12,s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
+                    success|=hit(p,t,s==Skill.SPEAR?42:34,s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
                 return success;
             }
             case AXE -> {
@@ -211,7 +209,7 @@ public final class LegendaryExtraSkills {
             }
             case POLOZ -> {
                 var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,20,ParticleTypes.CRIT))return false;
+                var t=targets.get(0);if(!hit(p,t,32,ParticleTypes.CRIT))return false;
                 if(control(p,t)){Vec3 delta=p.position().subtract(t.position()).multiply(1,0,1).normalize();
                     t.push(delta.x*.9,.12,delta.z*.9);}
                 return true;
@@ -223,7 +221,7 @@ public final class LegendaryExtraSkills {
             }
             case PHARAOHKA -> {
                 var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,12,ParticleTypes.SPLASH))return false;
+                var t=targets.get(0);if(!hit(p,t,30,ParticleTypes.SPLASH))return false;
                 if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,1),p);
                 return true;
             }
@@ -234,7 +232,7 @@ public final class LegendaryExtraSkills {
             }
             case ASHEN_ARC -> {
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,3))if(hit(p,t,22,ParticleTypes.FLAME)){
+                for(var t:cone(p,4.5,.4,3))if(hit(p,t,38,ParticleTypes.FLAME)){
                     ignite(t,40);success=true;
                 }
                 if(success)effect(p,ParticleTypes.ASH);
@@ -242,26 +240,27 @@ public final class LegendaryExtraSkills {
             }
             case ASHEN_CUT -> {
                 var targets=line(p,6,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,28,ParticleTypes.FLAME))return false;
+                var t=targets.get(0);if(!hit(p,t,42,ParticleTypes.FLAME))return false;
                 ignite(t,80);return true;
             }
             case TUGARIN_CROSS -> {
                 boolean success=false;
-                for(var t:cone(p,4,.35,3))if(hit(p,t,16,ParticleTypes.SWEEP_ATTACK)){
-                    if(t.isAlive())RareBleedEffect.apply(p,t);
+                for(var t:cone(p,4,.35,3))if(hit(p,t,12,ParticleTypes.SWEEP_ATTACK)){
+                    if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
                     success=true;
                 }
                 return success;
             }
             case TUGARIN_THRUST -> {
                 var targets=line(p,5,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,22,ParticleTypes.CRIT))return false;
+                var t=targets.get(0);if(!hit(p,t,16,ParticleTypes.CRIT))return false;
+                 if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
                 if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
                 return true;
             }
             case OSTROGA_SWEEP -> {
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,3))if(hit(p,t,15,ParticleTypes.SOUL)){
+                for(var t:cone(p,4.5,.4,3))if(hit(p,t,28,ParticleTypes.SOUL)){
                     if(control(p,t))t.knockback(.65,p.getX()-t.getX(),p.getZ()-t.getZ());
                     success=true;
                 }
@@ -272,7 +271,7 @@ public final class LegendaryExtraSkills {
                 var targets=line(p,7,1);if(targets.isEmpty())return false;
                 var t=targets.getFirst();
                 boolean slowed=t.hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                if(!hit(p,t,18,ParticleTypes.SOUL_FIRE_FLAME))return false;
+                if(!hit(p,t,34,ParticleTypes.SOUL_FIRE_FLAME))return false;
                 if(t.isAlive()&&control(p,t))t.addEffect(slowed
                     ?new MobEffectInstance(MobEffects.WITHER,60,0)
                     :new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
@@ -285,7 +284,7 @@ public final class LegendaryExtraSkills {
             }
             case VOLCANIC_LASH -> {
                 var targets=line(p,6,1);if(targets.isEmpty())return false;
-                var t=targets.getFirst();if(!hit(p,t,16,ParticleTypes.FLAME))return false;
+                var t=targets.getFirst();if(!hit(p,t,36,ParticleTypes.FLAME))return false;
                 ignite(t,60);
                 if(control(p,t))t.knockback(.8,p.getX()-t.getX(),p.getZ()-t.getZ());
                 return true;
@@ -293,17 +292,6 @@ public final class LegendaryExtraSkills {
             case INFERNAL_QUICK,EMPOWERED_QUICK -> {
                 return held.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow bow
                     && bow.quickShot(p,held);
-            }
-            case TUGARIN_RING -> {
-                boolean success=false;
-                for(var t:ring(p,4,5))if(hit(p,t,14,ParticleTypes.FLAME)){
-                    ignite(t,60);success=true;
-                }
-                if(success)for(int i=0;i<32;i++){
-                    double a=i*Math.PI/16;
-                    p.serverLevel().sendParticles(ParticleTypes.FLAME,p.getX()+Math.cos(a)*3.5,p.getY()+.25,p.getZ()+Math.sin(a)*3.5,1,0,0,0,0);
-                }
-                return success;
             }
         }
         return false;

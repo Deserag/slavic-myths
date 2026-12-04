@@ -44,7 +44,7 @@ public final class MarineWeapons {
     }
 
     private static final class Anchor extends FishingRodItem {
-        private Anchor() { super(new Item.Properties().durability(400).rarity(Rarity.RARE)); }
+        private Anchor() { super(new Item.Properties().durability(1200).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(30F,0.9F))); }
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
@@ -73,7 +73,7 @@ public final class MarineWeapons {
     }
 
     private static final class Staff extends Item implements WeaponInputHandler {
-        private Staff() { super(new Item.Properties().durability(320).rarity(Rarity.RARE)); }
+        private Staff() { super(new Item.Properties().durability(1000).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(22F,1.3F))); }
         // Keep vanilla left-click melee; only the other three combinations
         // are routed as marine staff abilities.
         @Override public boolean intercepts(Action action) {
@@ -121,7 +121,7 @@ public final class MarineWeapons {
         } else return;
         LivingEntity target = event.getEntity();
         if (!Abilities.canHit(owner, target)) return;
-        if (target.isInWaterOrBubble()) event.setNewDamage(event.getNewDamage() + 3F);
+        if (direct instanceof ServerPlayer && target.isInWaterOrBubble()) event.setNewDamage(event.getNewDamage() + 3F);
         long now = owner.serverLevel().getGameTime();
         if (now >= owner.getPersistentData().getLong(HARPOON_READY)) {
             owner.getPersistentData().putLong(HARPOON_READY, now + 200);

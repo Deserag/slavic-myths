@@ -31,7 +31,7 @@ public final class BowDrawClient {
                     // Badlands along +X. Both map to camera -Z. Do not apply flat-item yaw
                     // or depth scaling to the animated meshes; it turns the arrow sideways.
                     var kind=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
-                    float power=visualPower(ticks,kind==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?50:20);
+                    float power=visualPower(ticks,kind==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?30:20);
                     drawObjPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                     return true;
                 }

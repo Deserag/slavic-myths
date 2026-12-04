@@ -45,7 +45,7 @@ public final class NineMorShot extends ThrowableItemProjectile {
     public void summonBehind(LivingEntity target,int index) {
         if(level().isClientSide||index<0||index>=4)return;
         markedTarget=target.getUUID();
-        hoveringTicks=16+index*7;
+        hoveringTicks=8+index*12;
         entityData.set(FORMATION,index+1);
         entityData.set(LAUNCHED,false);
         setNoGravity(true);
@@ -80,7 +80,7 @@ public final class NineMorShot extends ThrowableItemProjectile {
                 ||living instanceof Player other&&(other.isCreative()||other.isSpectator()||!p.canHarmPlayer(other))))) {
             LivingEntity attacker=getOwner() instanceof LivingEntity other?other:null;
             boolean landed=living.hurt(attacker instanceof Player player?damageSources().playerAttack(player)
-                :attacker!=null?damageSources().mobAttack(attacker):damageSources().magic(),isSummonedSpear()?14F:8F);
+                :attacker!=null?damageSources().mobAttack(attacker):damageSources().magic(),isSummonedSpear()?32F:8F);
             if(landed){
                 NineMorSerpent.applyElement(living,type());
                 if(isSummonedSpear()){

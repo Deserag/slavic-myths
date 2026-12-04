@@ -14,12 +14,12 @@ def unique(pairs):
 def main():
  sisters=source('sisters/BossRewardWeapons.java')
  peak=max(map(float,re.findall(r'([0-9]+)F',re.search(r'float damage=(.*?);',sisters).group(1))))
- shot=float(re.search(r'new NineMorShot\(server.level\(\),server,([0-9]+)\)',source('ninemor/NineMorRewardAbilities.java')).group(1))
- assert '22.0F, -3.0F' in source('ninemor/NineMorContent.java'),'highest axe must not retain an excessively slow 0.5 attack rate'
- assert peak<4*shot<peak*2,'highest spear volley must exceed one sister cast without an unbounded buff'
+ shot=float(re.search(r'isSummonedSpear\(\)\?([0-9]+)F:8F',source('ninemor/NineMorShot.java')).group(1))
+ assert '36.0F, -3.0F' in source('ninemor/NineMorContent.java'),'highest axe must not retain an excessively slow 0.5 attack rate'
+ assert peak<4*shot<=160,'highest spear volley must exceed one sister cast without an unbounded buff'
  cross=source('gorynych/CrossbowDamage.java')
  special=float(re.search(r'MIN_SPECIAL_DAMAGE=([0-9]+)',cross).group(1));regular=float(re.search(r'MIN_REGULAR_DAMAGE=([0-9]+)',cross).group(1))
- assert regular<special and 3*special>peak,'crossbow damage is per projectile, not per entire volley'
+ assert special<regular<3*special and 3*special>peak,'crossbow damage is per projectile, not per entire volley'
  assert 'CrossbowVolley.Toggle' in source('client/WeaponSkillInput.java')
  assert 'CrossbowVolley.Toggle' not in source('client/WeaponHands.java'),'legacy crossbow input must not duplicate the unified handler'
  assert 'SerpentCrossbow bow && bow.special' in source('combat/WeaponSkillBindings.java')

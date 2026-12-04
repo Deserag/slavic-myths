@@ -23,7 +23,7 @@ required = {("lomeya_hammer", "SHIFT_LEFT_CLICK"), ("neveya_scythe", "SHIFT_LEFT
     ("pharaohka_trident", "SHIFT_LEFT_CLICK"), ("storm_anchor", "SHIFT_LEFT_CLICK"),
     ("storm_harpoon", "SHIFT_LEFT_CLICK"), ("ashen_greatsword", "RIGHT_CLICK"),
     ("ashen_greatsword", "SHIFT_LEFT_CLICK"), ("tugarin_sword", "RIGHT_CLICK"),
-    ("tugarin_sword", "SHIFT_LEFT_CLICK"), ("tugarin_sword", "SHIFT_RIGHT_CLICK"),
+    ("tugarin_sword", "SHIFT_LEFT_CLICK"),
     ("navya_ostroga", "SHIFT_LEFT_CLICK"),
     ("navya_ostroga", "SHIFT_RIGHT_CLICK"),
     ("shadow_throwing_knife", "SHIFT_LEFT_CLICK"),

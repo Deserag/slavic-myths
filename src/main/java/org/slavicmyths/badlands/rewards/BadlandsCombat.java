@@ -71,13 +71,13 @@ public final class BadlandsCombat {
     }
     public static void bowRelease(ServerPlayer p,ItemStack s,int duration){
         if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||BasiliskStone.frozen(p)||duration<12)return;
-        int mode=BadlandsWeapons.mode(s);if(!ready(p,Kind.GREAT_BOW,mode)||mode!=0&&duration<50)return;
+        int mode=BadlandsWeapons.mode(s);if(!ready(p,Kind.GREAT_BOW,mode)||mode!=0&&duration<30)return;
         var ammo=ammo(p,BadlandsWeapons.SPEAR_ARROW.get());if(!p.hasInfiniteMaterials()&&ammo.isEmpty())return;
-        float charge=Math.min(1,duration/50F),speed=1.2F+2.0F*charge;
+        float charge=Math.min(1,duration/30F),speed=1.2F+2.0F*charge;
         int count=mode==3?5:1;boolean fired=false;
         for(int i=0;i<count;i++){
             if(!p.hasInfiniteMaterials()&&ammo.isEmpty()){ammo=ammo(p,BadlandsWeapons.SPEAR_ARROW.get());if(ammo.isEmpty())break;}
-            float damage=mode==0?38*charge:mode==1?42:mode==2?48:22;
+            float damage=mode==0?50*charge:mode==1?54:mode==2?60:28;
             if(shot(p,new ItemStack(BadlandsWeapons.SPEAR_ARROW.get()),damage,mode,(i-(count-1)/2F)*5,speed,true)){fired=true;if(!p.hasInfiniteMaterials())ammo.shrink(1);}
         }
         if(fired){BadlandsWeapons.mode(s,0);commit(p,s,Kind.GREAT_BOW,mode,1);p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,1,.65F);}

@@ -28,7 +28,8 @@ public final class DesertWeaponItem extends TieredItem implements WeaponInputHan
         super(Tiers.DIAMOND,new Item.Properties().rarity(switch(spec.rank){
             case COMMON->Rarity.COMMON;case RARE->Rarity.RARE;case LEGENDARY->Rarity.EPIC;
         }).attributes(org.slavicmyths.combat.MaceItem.attributes(spec.baseDamage,switch(spec){
-            case SCORPION_DOUBLE,STINGER_DAGGER,FOUR_WINDS->2.2F;
+            case SCORPION_DOUBLE,STINGER_DAGGER->2.2F;
+            case FOUR_WINDS->1.7F;
             case DUNE_MACE,BURIED_HAMMER->.85F;default->1.4F;
         })));this.spec=spec;
     }
@@ -66,7 +67,7 @@ public final class DesertWeaponItem extends TieredItem implements WeaponInputHan
             case LAMYA_WEAPON->new String[]{"Огненная волна","Солнечный луч","Песчаный вихрь"};
             case BURIED_HAMMER->new String[]{"Удар по земле","Зыбучие пески","Песчаные столбы"};
         };
-        for(int i=0;i<labels.length;i++){if(spec==DesertWeaponSpec.COLONY_SCEPTER&&i==0){lines.add(Component.literal("ПКМ — Призыв 4 муравьёв на 30 сек.; урон каждого: 12 HP, откат 10 сек.").withStyle(ChatFormatting.GOLD));continue;}int hp=i==0?spec.rightDamage:i==1?spec.shiftRightDamage:spec.shiftLeftDamage;lines.add(Component.literal(new String[]{"ПКМ","Shift + ПКМ","Shift + ЛКМ"}[i]+" — "+labels[i]+": "+hp+" HP, "+spec.cooldownTicks(i==1,i==2)/20+" сек.").withStyle(ChatFormatting.GOLD));}
+        for(int i=0;i<labels.length;i++){if(spec==DesertWeaponSpec.COLONY_SCEPTER&&i==0){lines.add(Component.literal("ПКМ — Призыв 4 муравьёв на 30 сек.; урон каждого: 12 HP, откат 10 сек.").withStyle(ChatFormatting.GOLD));continue;}int hp=i==0?spec.rightDamage:i==1?spec.shiftRightDamage:spec.shiftLeftDamage;String damage=spec==DesertWeaponSpec.SCORPION_DOUBLE?"2 × 13":spec==DesertWeaponSpec.GLASS_BLADE?"22 + 3 × 2":i==1&&(spec==DesertWeaponSpec.FOUR_WINDS||spec==DesertWeaponSpec.BURIED_HAMMER)?"4 × 15":Integer.toString(hp);lines.add(Component.literal(new String[]{"ПКМ","Shift + ПКМ","Shift + ЛКМ"}[i]+" — "+labels[i]+": "+damage+" HP, "+spec.cooldownTicks(i==1,i==2)/20+" сек.").withStyle(ChatFormatting.GOLD));}
     }
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     private static boolean legal(ServerPlayer p,LivingEntity t){return DesertWeaponTargeting.legal(p,t);}
