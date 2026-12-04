@@ -78,11 +78,20 @@ public final class ExchangeAccessoryMenu extends AbstractContainerMenu {
     @Override public boolean stillValid(Player p){return p==owner&&(p.level().isClientSide||p instanceof ServerPlayer server&&valid(server,npc(),vendor));}
     @Override public void broadcastChanges(){update();super.broadcastChanges();}
     @Override public ItemStack quickMoveStack(Player p,int index){return ItemStack.EMPTY;}
+    private static net.minecraft.world.SimpleContainer payment(Player p,Offer offer){
+        var copy=new net.minecraft.world.SimpleContainer(36);
+        for(int i=0;i<36;i++)copy.setItem(i,p.getInventory().getItem(i).copy());
+        if(!YagaServices.has(copy,offer.needs()))return null;
+        YagaServices.consume(copy,offer.needs());
+        return copy.addItem(offer.output()).isEmpty()?copy:null;
+    }
+    public static boolean canBuyMaterials(Player p,Offer offer){return payment(p,offer)!=null;}
     @Override public boolean clickMenuButton(Player p,int index){
         if(!(p instanceof ServerPlayer server)||!stillValid(p)||index<0||index>=offers().size())return false;
-        var offer=offers().get(index);if(!gate(server,offer,npc())||!YagaServices.has(p.getInventory(),offer.needs()))return false;
+        var offer=offers().get(index);if(!gate(server,offer,npc()))return false;
+        var copy=payment(p,offer);if(copy==null)return false;
         long time=p.level().getGameTime();var data=p.getPersistentData();if(data.getLong("ExchangeAccessoryBuyUntil")>time)return false;
-        data.putLong("ExchangeAccessoryBuyUntil",time+8);YagaServices.consume(p.getInventory(),offer.needs());YagaServices.give(server,offer.output());broadcastChanges();return true;
+        data.putLong("ExchangeAccessoryBuyUntil",time+8);for(int i=0;i<36;i++)p.getInventory().setItem(i,copy.getItem(i));p.getInventory().setChanged();broadcastChanges();return true;
     }
     /** Optional specialist exchange, leaving ordinary villager trading untouched. */
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract e){

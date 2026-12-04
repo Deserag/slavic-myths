@@ -62,7 +62,7 @@ public final class ExchangeAccessories {
     private static boolean ready(ServerPlayer p,String id){return now(p)>=state(p).getLong(P+id);}
     private static void cooldown(ServerPlayer p,String id,int ticks){state(p).putLong(P+id,now(p)+ticks);}
     private static String type(DamageSource s){return s.typeHolder().unwrapKey().map(k->k.location().getPath()).orElse(s.getMsgId());}
-    private static boolean primary(DamageSource s){return s.getEntity()!=null&&s.getDirectEntity()!=null&&!SECONDARY.contains(type(s))&&!s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&!s.is(DamageTypes.GENERIC_KILL);}
+    private static boolean primary(DamageSource s){return s.getEntity()!=null&&s.getDirectEntity()!=null&&!(s.getDirectEntity() instanceof Projectile pr&&reflected(pr))&&!SECONDARY.contains(type(s))&&!s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&!s.is(DamageTypes.GENERIC_KILL);}
     private static boolean physical(DamageSource s,ServerPlayer p){
         return primary(s)&&!EarlyAccessories.magic(s)&&!s.is(DamageTypeTags.IS_FIRE)&&(s.is(DamageTypes.PLAYER_ATTACK)||s.is(DamageTypes.ARROW)||s.is(DamageTypes.TRIDENT)||type(s).equals("mace_smash")||EarlyAccessories.melee(s,p)||s.getDirectEntity() instanceof org.slavicmyths.combat.WeaponProjectile);
     }
@@ -101,6 +101,7 @@ public final class ExchangeAccessories {
     @SubscribeEvent(priority=EventPriority.NORMAL) public static void incoming(LivingIncomingDamageEvent e){
         if(e.getEntity().level().isClientSide||e.getAmount()<=0||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
         var s=e.getSource();float amount=e.getAmount();
+        if(s.getEntity() instanceof Mob mob&&asleep(mob)&&s.getDirectEntity()==mob){e.setCanceled(true);return;}
         if(s.getEntity() instanceof LivingEntity a&&now(a)<a.getPersistentData().getLong(P+"Exhaustion"))amount*=.85F;
         if(s.getEntity() instanceof ServerPlayer p&&valid(p,e.getEntity())&&wears(p,"heavyweight_belt")&&physical(s,p))amount*=1.3F;
         if(wears(e.getEntity(),"catstep_belt")&&s.is(DamageTypes.FALL))amount*=.5F;
