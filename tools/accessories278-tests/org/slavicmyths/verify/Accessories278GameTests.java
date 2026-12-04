@@ -542,4 +542,27 @@ public final class Accessories278GameTests {
         }finally{a.discard();b.discard();enemy.discard();p.discard();}
         t.succeed();
     }
+    @GameTest(template="empty") public static void winterRegionalAccessoriesRegistry(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.winter.RegionalWinterAccessories.SPECS;var ids=new HashSet<String>();
+        t.assertTrue(specs.size()==12,"all twelve regional winter items");
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique winter item "+spec.id());var stack=new ItemStack(org.slavicmyths.winter.RegionalWinterAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.winter.RegionalWinterAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.winter.RegionalWinterAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void winterRegionalColdAndFrostbite(GameTestHelper t){
+        var p=player(t);float base=damage(p,p.damageSources().freeze());
+        equip(p,"necklace",0,new ItemStack(item("ice_crystal_necklace")));near(t,damage(p,p.damageSources().freeze()),base*.7,"cold resistance");
+        equip(p,"head",0,new ItemStack(item("northern_traveler_headband")));near(t,damage(p,p.damageSources().freeze()),0,"freeze immunity");
+        equip(p,"head",0,new ItemStack(item("auka_crown")));near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDuration(p,120),180,"frost duration");near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDamage(p,10),13.5,"frost damage");
+        equip(p,"necklace",0,new ItemStack(item("eternal_winter_necklace")));near(t,org.slavicmyths.winter.RegionalWinterAccessories.scaleRadius(p,8),10,"ice radius");t.assertTrue(org.slavicmyths.winter.RegionalWinterAccessories.longShot(p),"ice range");
+        equip(p,"head",0,ItemStack.EMPTY);equip(p,"necklace",0,ItemStack.EMPTY);
+        near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDuration(p,120),120,"duration after unequip");near(t,org.slavicmyths.winter.RegionalWinterAccessories.scaleRadius(p,8),8,"radius after unequip");
+        t.succeed();
+    }
 }

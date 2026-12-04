@@ -7489,4 +7489,40 @@
 ,
   "item.slavicmyths.unyielding_crown": "Unyielding Crown",
   "item.slavicmyths.unyielding_crown.effect": "Below 25% HP: −40% incoming damage and slow immunity for 8 s. 90 s cooldown."
+,
+  "item.slavicmyths.northern_traveler_headband": "Northern Traveler Headband",
+  "item.slavicmyths.northern_traveler_headband.effect": "Freeze immunity and walking on powder snow."
+,
+  "item.slavicmyths.snow_tracker_belt": "Snow Tracker Belt",
+  "item.slavicmyths.snow_tracker_belt.effect": "+25% speed on snow and ice; reduces sliding."
+,
+  "item.slavicmyths.winter_hunter_charm": "Winter Hunter Charm",
+  "item.slavicmyths.winter_hunter_charm.effect": "+25% damage against winter creatures."
+,
+  "item.slavicmyths.ice_crystal_necklace": "Ice Crystal Necklace",
+  "item.slavicmyths.ice_crystal_necklace.effect": "−30% incoming cold damage."
+,
+  "item.slavicmyths.auka_crown": "Auka Crown",
+  "item.slavicmyths.auka_crown.effect": "+35% frostbite periodic damage and +50% duration."
+,
+  "item.slavicmyths.gluheya_charm": "Gluheya Charm",
+  "item.slavicmyths.gluheya_charm.effect": "20% chance to silence for 4s on attack. 20s cooldown."
+,
+  "item.slavicmyths.northern_beast_ring": "Northern Beast Ring",
+  "item.slavicmyths.northern_beast_ring.effect": "+30% claw and paired weapon damage; +20% sprint speed."
+,
+  "item.slavicmyths.polar_vision_headband": "Polar Vision Headband",
+  "item.slavicmyths.polar_vision_headband.effect": "Night vision; blindness and darkness immunity except protected effects."
+,
+  "item.slavicmyths.ice_captain_charm": "Ice Captain Charm",
+  "item.slavicmyths.ice_captain_charm.effect": "+30% axe damage; +25% shield disable duration."
+,
+  "item.slavicmyths.absolute_zero_belt": "Absolute Zero Belt",
+  "item.slavicmyths.absolute_zero_belt.effect": "20% chance on hostile damage: 10 HP frost wave, 3 frostbite stacks, radius 5. 30s cooldown."
+,
+  "item.slavicmyths.ice_shatter_ring": "Ice Shatter Ring",
+  "item.slavicmyths.ice_shatter_ring.effect": "Hit a target with frostbite V: 20 HP burst, radius 3, consumes frostbite. 15s cooldown."
+,
+  "item.slavicmyths.eternal_winter_necklace": "Eternal Winter Necklace",
+  "item.slavicmyths.eternal_winter_necklace.effect": "+35% ice skill damage, +25% radius and ice projectile range."
 }

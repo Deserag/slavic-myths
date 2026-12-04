@@ -76,12 +76,19 @@ public final class WinterAccessories {
  }
  public static void apply(ServerPlayer p,LivingEntity t,int duration){
   if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.morozko.PlayerDouble)return;
+  duration=RegionalWinterAccessories.frostDuration(p,duration);
   long now=t.level().getGameTime();var n=t.getPersistentData().getCompound(COLD);int count=stacks(t);
   if(count==0||now>=n.getLong("AddAt")){count=Math.min(5,count+1);n.putLong("AddAt",now+10);}
   n.putInt("Stacks",count);n.putLong("Until",now+duration);n.putUUID("Owner",p.getUUID());
   if(!n.contains("Next")||n.getLong("Next")<now)n.putLong("Next",now+20);
   t.getPersistentData().put(COLD,n);
  }
+ public static void addStacks(ServerPlayer p,LivingEntity t,int duration,int amount){
+  if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.morozko.PlayerDouble)return;
+  long now=t.level().getGameTime();int count=Math.min(5,stacks(t)+amount);var n=t.getPersistentData().getCompound(COLD);
+  n.putInt("Stacks",count);n.putLong("Until",now+RegionalWinterAccessories.frostDuration(p,duration));n.putLong("AddAt",now+10);n.putUUID("Owner",p.getUUID());if(n.getLong("Next")<now)n.putLong("Next",now+20);t.getPersistentData().put(COLD,n);
+ }
+ public static void clearStacks(LivingEntity t){t.getPersistentData().remove(COLD);mod(t,Attributes.MOVEMENT_SPEED,"winter_frostbite_slow",0,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);}
  @SubscribeEvent public static void coldTick(EntityTickEvent.Post e){
   if(!(e.getEntity() instanceof LivingEntity t)||!(t.level() instanceof ServerLevel w)||!t.getPersistentData().contains(COLD))return;
   int count=SnowArmor.full(t)?0:stacks(t);var n=t.getPersistentData().getCompound(COLD);
@@ -90,7 +97,7 @@ public final class WinterAccessories {
   if(count==0){t.getPersistentData().remove(COLD);return;}
   long now=w.getGameTime();if(count>=3&&now>=n.getLong("Next")){
    n.putLong("Next",now+20);var p=n.hasUUID("Owner")?w.getServer().getPlayerList().getPlayer(n.getUUID("Owner")):null;
-   if(p!=null&&p.level()==w&&CombatTargeting.canAttack(p,t))t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("winter_frostbite",p),(count-2)*(t.getType().is(FIRE)?.8f:1f));
+   if(p!=null&&p.level()==w&&CombatTargeting.canAttack(p,t))t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("winter_frostbite",p),RegionalWinterAccessories.frostDamage(p,(count-2)*(t.getType().is(FIRE)?.8f:1f)));
   }
  }
  public static void queenVictory(ServerPlayer p){
@@ -98,6 +105,7 @@ public final class WinterAccessories {
   if(!data.getBoolean("WinterQueenAccessories")){
    data.putBoolean("WinterQueenAccessories",true);ledger.enqueue(p,new ItemStack(ModItems.SNOW_QUEEN_HEART.get()));ledger.enqueue(p,new ItemStack(ModItems.ICE_CROWN.get()));changed=true;
   }
+  if(!data.getBoolean("RegionalWinterQueenBelt")){data.putBoolean("RegionalWinterQueenBelt",true);ledger.enqueue(p,new ItemStack(RegionalWinterAccessories.item("absolute_zero_belt")));changed=true;}
   if(!data.getBoolean("WinterQueenWeapon")){
    data.putBoolean("WinterQueenWeapon",true);ledger.enqueue(p,new ItemStack(ModItems.ICE_QUEEN_SPEAR_STAFF.get()));changed=true;
   }

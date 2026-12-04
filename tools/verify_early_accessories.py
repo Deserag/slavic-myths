@@ -110,3 +110,25 @@ with Image.open(assets/"textures/entity/nether_accessories.png") as atlas:
     assert atlas.size==(128,128)
     atlas.verify()
 print("PASS: thirteen Nether item sprites, models, slots, ranks, localizations and wearable atlas.")
+
+winter_src=pathlib.Path("src/main/java/org/slavicmyths/winter/RegionalWinterAccessories.java").read_text(encoding="utf-8")
+winter_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',winter_src)
+assert len(winter_specs)==12 and len({item for item,_,_ in winter_specs})==12
+assert Counter(slot for _,slot,_ in winter_specs)=={"head":3,"ring":2,"necklace":2,"belt":2,"charm":3}
+assert Counter(rank for _,_,rank in winter_specs)=={"UNCOMMON":4,"RARE":5,"EPIC":3}
+pixels=set()
+for item,slot,rank in winter_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        assert ("slavicmyths:"+item in read(root/f"data/curios/tags/item/{candidate}.json")["values"])==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item
+    png(assets/f"textures/item/{item}.png",(32,32))
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getbbox() is not None,item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==12
+png(assets/"textures/entity/winter_accessories_new.png",(128,128))
+print("PASS: twelve new winter accessories, sprites, ranks, slots, translations and wearable atlas.")

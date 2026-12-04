@@ -7505,4 +7505,40 @@
 ,
   "item.slavicmyths.unyielding_crown": "Венец неукротимости",
   "item.slavicmyths.unyielding_crown.effect": "При HP ниже 25%: −40% входящего урона и иммунитет к замедлению на 8 с. Откат 90 с."
+,
+  "item.slavicmyths.northern_traveler_headband": "Очелье северного путника",
+  "item.slavicmyths.northern_traveler_headband.effect": "Иммунитет к замерзанию; позволяет ходить по рыхлому снегу."
+,
+  "item.slavicmyths.snow_tracker_belt": "Пояс снежного следопыта",
+  "item.slavicmyths.snow_tracker_belt.effect": "+25% скорости на снегу и льду; уменьшает скольжение."
+,
+  "item.slavicmyths.winter_hunter_charm": "Оберег зимнего охотника",
+  "item.slavicmyths.winter_hunter_charm.effect": "+25% урона по зимним существам."
+,
+  "item.slavicmyths.ice_crystal_necklace": "Ожерелье ледяных кристаллов",
+  "item.slavicmyths.ice_crystal_necklace.effect": "−30% входящего урона от холода."
+,
+  "item.slavicmyths.auka_crown": "Венец Ауки",
+  "item.slavicmyths.auka_crown.effect": "+35% периодического урона и +50% длительности обморожения."
+,
+  "item.slavicmyths.gluheya_charm": "Оберег Глухеи",
+  "item.slavicmyths.gluheya_charm.effect": "20% шанс безмолвия на 4 с при атаке. Откат 20 с."
+,
+  "item.slavicmyths.northern_beast_ring": "Перстень северного зверя",
+  "item.slavicmyths.northern_beast_ring.effect": "+30% урона когтями и парным оружием; +20% скорости при спринте."
+,
+  "item.slavicmyths.polar_vision_headband": "Очелье полярного зрения",
+  "item.slavicmyths.polar_vision_headband.effect": "Ночное зрение; защита от слепоты и темноты, кроме защищённых эффектов."
+,
+  "item.slavicmyths.ice_captain_charm": "Оберег ледяного капитана",
+  "item.slavicmyths.ice_captain_charm.effect": "+30% урона топорами; +25% длительности отключения щита."
+,
+  "item.slavicmyths.absolute_zero_belt": "Пояс абсолютного нуля",
+  "item.slavicmyths.absolute_zero_belt.effect": "20% шанс ледяной волны при получении урона: 10 HP, обморожение III, радиус 5. Откат 30 с."
+,
+  "item.slavicmyths.ice_shatter_ring": "Перстень ледяного раскола",
+  "item.slavicmyths.ice_shatter_ring.effect": "Удар по цели с обморожением V: взрыв 20 HP, радиус 3, сброс обморожения. Откат 15 с."
+,
+  "item.slavicmyths.eternal_winter_necklace": "Ожерелье вечной зимы",
+  "item.slavicmyths.eternal_winter_necklace.effect": "+35% урона ледяных навыков, +25% радиуса и дальности ледяных снарядов."
 }

@@ -59,7 +59,8 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
     private static void damage(ServerPlayer p,LivingEntity t,float amount){
         if(legal(p,t))t.hurt(MythDamageSources.caused("winter_weapon_skill",p),amount);
     }
-    private static void area(ServerPlayer p,double radius,double angle,float amount){
+    private static void area(ServerPlayer p,double baseRadius,double angle,float amount){
+        double radius=RegionalWinterAccessories.scaleRadius(p,baseRadius);
         for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(radius),
                 e->legal(p,e)&&e.distanceToSqr(p)<=radius*radius&&(angle>=180||FrostWorld.cone(p,e,radius,angle))
                 &&(CombatTargeting.isEnemy(p,e,CombatTargeting.Context.ACQUIRE)||e==p.getLastHurtMob()))){
