@@ -11,7 +11,7 @@ public enum DesertWeaponSpec {
     MIRAGE_BOW("mirage_bow",Rank.RARE,26,36,44,0),
     QUICKSAND_WHIP("quicksand_whip",Rank.RARE,22,30,42,0),
     COLONY_SCEPTER("colony_scepter",Rank.LEGENDARY,32,12,60,72),
-    FOUR_WINDS("four_winds_fists",Rank.LEGENDARY,34,48,60,72),
+    FOUR_WINDS("four_winds_fists",Rank.LEGENDARY,28,48,60,72),
     LAMYA_WEAPON("lamya_weapon",Rank.LEGENDARY,34,48,60,72),
     BURIED_HAMMER("buried_hammer",Rank.LEGENDARY,36,48,60,72);
     public enum Rank { COMMON, RARE, LEGENDARY }
