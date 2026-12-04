@@ -45,8 +45,9 @@ public final class VelesStaffItem extends org.slavicmyths.combat.CombatStaffItem
    if(!placed)return false;pending.add(mob);
   }
   List<Mob> spawned=new ArrayList<>();for(Mob mob:pending){if(!w.addFreshEntity(mob)){spawned.forEach(Entity::discard);return false;}spawned.add(mob);}
-  data.putLong("SlavicGuardianReady",time+2400);data.putUUID("SlavicGuardian",spawned.getFirst().getUUID());p.getPersistentData().put(Player.PERSISTED_NBT_TAG,data);
-  p.getCooldowns().addCooldown(this,2400);s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
+  int cooldown=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"veles_staff_"+(savanna?"steppe":"forest"),true,2400);
+  data.putLong("SlavicGuardianReady",time+cooldown);data.putUUID("SlavicGuardian",spawned.getFirst().getUUID());p.getPersistentData().put(Player.PERSISTED_NBT_TAG,data);
+  p.getCooldowns().addCooldown(this,cooldown);s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
   for(Mob mob:spawned)w.sendParticles(enhanced?ParticleTypes.ENCHANT:ParticleTypes.HAPPY_VILLAGER,mob.getX(),mob.getY()+1,mob.getZ(),enhanced?25:10,.4,.5,.4,.02);
   if(enhanced)p.displayClientMessage(Component.literal("Усиленный призыв!"),true);
   w.playSound(null,p.blockPosition(),SoundEvents.WOLF_AMBIENT,SoundSource.NEUTRAL,.5F,.65F);if(!savanna)org.slavicmyths.progression.Knowledge.award(p,"forest_guardian");p.swing(InteractionHand.MAIN_HAND,true);return true;

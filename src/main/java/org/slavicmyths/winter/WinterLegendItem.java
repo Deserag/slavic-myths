@@ -43,6 +43,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
     private String key(Action action,boolean staff){return "CD_winter_"+(queen?(staff?"staff_":"spear_"):"silence_")+action.id();}
     private boolean ready(ServerPlayer p,Action action,boolean staff){return PathData.data(p).getLong(key(action,staff))<=now(p);}
     private void charge(ServerPlayer p,ItemStack stack,Action action,boolean staff,int ticks){
+        ticks=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,key(action,staff),staff,ticks);
         PathData.data(p).putLong(key(action,staff),now(p)+ticks);
         if(!p.hasInfiniteMaterials())stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         p.swing(InteractionHand.MAIN_HAND,true);

@@ -69,8 +69,9 @@ public final class MorovoyStaff {
             String key="MorStaff25_"+id;
             long now=player.serverLevel().getGameTime(),until=player.getPersistentData().getLong(key);
             if(now<until){player.displayClientMessage(Component.literal("Посох: перезарядка "+((until-now+19)/20)+" сек."),true);return false;}
-            player.getPersistentData().putLong(key,now+duration);
-            CustomData.update(DataComponents.CUSTOM_DATA,player.getMainHandItem(),n->n.putLong(key,now+duration));return true;
+            long adjusted=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(player,"morovoy_staff_"+id,true,(int)duration);
+            player.getPersistentData().putLong(key,now+adjusted);
+            CustomData.update(DataComponents.CUSTOM_DATA,player.getMainHandItem(),n->n.putLong(key,now+adjusted));return true;
         }
         private static boolean legal(ServerPlayer player,LivingEntity target){
             return target!=player&&target.isAlive()&&!player.isAlliedTo(target)&&org.slavicmyths.rpg.Abilities.canHit(player,target);
