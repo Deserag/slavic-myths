@@ -85,6 +85,7 @@ public final class SlavicMyths {
         org.slavicmyths.accessories.PeacefulAccessories.init();
         org.slavicmyths.accessories.BossAccessories.init();
         org.slavicmyths.accessories.ExchangeAccessories.init();
+        org.slavicmyths.accessories.NetherAccessories.init();
         org.slavicmyths.kurgan.DarkenedWood.init();
         org.slavicmyths.kurgan.KurganBlocks.init();
         org.slavicmyths.hunt.BossEffects.init();

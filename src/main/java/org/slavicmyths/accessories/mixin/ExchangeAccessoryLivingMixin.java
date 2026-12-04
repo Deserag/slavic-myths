@@ -14,5 +14,5 @@ public abstract class ExchangeAccessoryLivingMixin {
     @Inject(method="heal",at=@At("RETURN"))
     private void slavicmyths$afterHeal(float amount,CallbackInfo ci){if(!slavicmyths$healBefore.isEmpty())ExchangeAccessories.healed((LivingEntity)(Object)this,slavicmyths$healBefore.pop());}
     @Inject(method="getVisibilityPercent",at=@At("RETURN"),cancellable=true)
-    private void slavicmyths$catstep(Entity observer,CallbackInfoReturnable<Double> ci){if(ExchangeAccessories.wears((LivingEntity)(Object)this,"catstep_belt"))ci.setReturnValue(ci.getReturnValue()*.65);}
+    private void slavicmyths$catstep(Entity observer,CallbackInfoReturnable<Double> ci){if(ExchangeAccessories.wears((LivingEntity)(Object)this,"catstep_belt"))ci.setReturnValue(ci.getReturnValue()*.65);if(observer instanceof LivingEntity mob&&org.slavicmyths.accessories.NetherAccessories.wears((LivingEntity)(Object)this,"whisper_necklace")&&org.slavicmyths.combat.CombatTargeting.isHostileTo((LivingEntity)(Object)this,mob))ci.setReturnValue(ci.getReturnValue()*.65);}
 }

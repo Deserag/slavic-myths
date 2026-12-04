@@ -18,13 +18,14 @@ public final class BossRewardInbox {
  public static BossRewardAuthority.Entry find(MinecraftServer server,String key){return authority(server).find(key);}
  public static BossRewardAuthority.Entry prepare(MinecraftServer server,String key,String kind,UUID recipient,int cores,long readyAt){try{var entry=authority(server).pin(new BossRewardAuthority.Entry(key,kind,recipient,cores,readyAt));var player=server.getPlayerList().getPlayer(entry.recipient());if(player!=null)player.getPersistentData().putBoolean(ACTIVE,true);return entry;}catch(java.io.IOException|IllegalArgumentException failure){System.getLogger("slavicmyths.rewards").log(System.Logger.Level.ERROR,"Boss reward preserved/blocked: "+failure.getMessage());return null;}}
  private static ItemStack head(TrophyHeads.Kind kind){return new ItemStack(TrophyHeads.ITEMS.get(kind).get());}
- private static List<ItemStack> batch(BossRewardAuthority.Entry e){return switch(e.kind()){
+ private static List<ItemStack> batch(BossRewardAuthority.Entry e){List<ItemStack> original=switch(e.kind()){
   case "guardian_head"->List.of(head(TrophyHeads.Kind.GROVE_GUARDIAN));case "zharenitsa_head"->List.of(head(TrophyHeads.Kind.ZHARENITSA));
   case "posten"->List.of(head(TrophyHeads.Kind.POSTEN),new ItemStack(HallsContent.item("posten_heart")),new ItemStack(ShadowFace.RUNE.get()),new ItemStack(org.slavicmyths.rpg.RuneFoundation.item("soul")));
   case "morova_21x","trizna_21x"->org.slavicmyths.netherboss.NetherBossRewards.batch(e.kind().equals("morova_21x"),e.cores());
   case "posad_test_pair_half"->List.of();
   case "posad_test_proof","posad_test_exchange"->List.of(org.slavicmyths.posad.PosadTestProofs.token(e,e.kind().equals("posad_test_exchange")));
-  case "magma"->org.slavicmyths.burningislands.MagmaRewards.batch(e.cores());default->throw new IllegalArgumentException("Unknown reward kind");};}
+  case "magma"->org.slavicmyths.burningislands.MagmaRewards.batch(e.cores());default->throw new IllegalArgumentException("Unknown reward kind");};
+  var reward=org.slavicmyths.accessories.NetherAccessories.bossReward(e.kind());if(reward==null)return original;var result=new ArrayList<ItemStack>(original);result.add(new ItemStack(reward));return result;}
  public static boolean hasReceipt(CompoundTag data,String key){return data.getCompound(RECEIPTS).getBoolean(key);}
  public static void receipt(CompoundTag data,String key){var tags=data.getCompound(RECEIPTS);tags.putBoolean(key,true);data.put(RECEIPTS,tags);}
  public static void reconcile(ServerPlayer p){var a=authority(p.getServer());if(a.isReadOnly())return;boolean pending=false,changed=false;int budget=16;long now=p.getServer().overworld().getGameTime();

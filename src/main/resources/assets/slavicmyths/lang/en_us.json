@@ -7450,4 +7450,43 @@
   "item.slavicmyths.steppe_prince_cloak.effect.0": "+10% damage and speed; +5% critical chance",
   "item.slavicmyths.steppe_prince_cloak.effect.1": "−15% detection; +15% summoned creature damage",
   "item.slavicmyths.nine_mor_amulet.effect": "Curios: necklace. Prevents a lethal hit once every 5 minutes."
+,
+  "item.slavicmyths.bone_spike_necklace": "Bone Spike Necklace",
+  "item.slavicmyths.bone_spike_necklace.effect": "Returns 15% of actual direct damage received."
+,
+  "item.slavicmyths.ash_headband": "Ash Headband",
+  "item.slavicmyths.ash_headband.effect": "−30% harmful effect duration."
+,
+  "item.slavicmyths.pekelnik_headband": "Pekelnik Headband",
+  "item.slavicmyths.pekelnik_headband.effect": "+20% damage against burning enemies."
+,
+  "item.slavicmyths.salamander_belt": "Salamander Belt",
+  "item.slavicmyths.salamander_belt.effect": "Immune to lava and hot-floor damage."
+,
+  "item.slavicmyths.whisper_necklace": "Whisper Necklace",
+  "item.slavicmyths.whisper_necklace.effect": "−35% hostile detection range."
+,
+  "item.slavicmyths.spore_charm": "Spore Charm",
+  "item.slavicmyths.spore_charm.effect": "+30% duration of beneficial potion effects."
+,
+  "item.slavicmyths.living_roots_belt": "Living Roots Belt",
+  "item.slavicmyths.living_roots_belt.effect": "20% chance on damage to root the attacker for 3 s and heal 2 HP. 15 s cooldown."
+,
+  "item.slavicmyths.absorbed_flame_necklace": "Absorbed Flame Necklace",
+  "item.slavicmyths.absorbed_flame_necklace.effect": "Absorbs 30% fire damage as healing, up to 4 HP. 5 s cooldown."
+,
+  "item.slavicmyths.volcanic_heart_ring": "Volcanic Heart Ring",
+  "item.slavicmyths.volcanic_heart_ring.effect": "Every fifth direct hit: 8 HP blast in a 3-block radius."
+,
+  "item.slavicmyths.four_faces_accessory_crown": "Crown of Four Faces",
+  "item.slavicmyths.four_faces_accessory_crown.effect": "15% chance to negate a hostile hit and summon 3 decoys for 10 s. 60 s cooldown."
+,
+  "item.slavicmyths.soul_eater_ring": "Soul Eater Ring",
+  "item.slavicmyths.soul_eater_ring.effect": "Hostile kill: +4% damage for 20 s, up to 5 stacks."
+,
+  "item.slavicmyths.devastation_charm": "Devastation Charm",
+  "item.slavicmyths.devastation_charm.effect": "+40% damage to enemies below 20% health."
+,
+  "item.slavicmyths.unyielding_crown": "Unyielding Crown",
+  "item.slavicmyths.unyielding_crown.effect": "Below 25% HP: −40% incoming damage and slow immunity for 8 s. 90 s cooldown."
 }
