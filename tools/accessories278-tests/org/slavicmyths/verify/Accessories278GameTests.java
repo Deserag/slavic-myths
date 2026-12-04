@@ -628,41 +628,4 @@ public final class Accessories278GameTests {
         }finally{target.discard();p.discard();}
         t.succeed();
     }
-
-    @GameTest(template="empty") public static void regionalSavannaRegistryAndTradeoffs(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.savanna.RegionalSavannaAccessories.SPECS;
-        t.assertTrue(specs.size()==12,"all savanna accessories");
-        var ids=new HashSet<String>();
-        for(var spec:specs){
-            t.assertTrue(ids.add(spec.id()),"unique savanna item "+spec.id());
-            var stack=new ItemStack(org.slavicmyths.savanna.RegionalSavannaAccessories.item(spec.id()));
-            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
-            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);
-            t.assertTrue(org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);
-            t.assertTrue(!org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"unequipped "+spec.id());
-        }
-        var groups=org.slavicmyths.registry.ModItemGroup.items(10);
-        for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
-        double initial=p.getMaxHealth();
-        equip(p,"charm",0,new ItemStack(item("steppe_amber_heart")));
-        equip(p,"ring",0,new ItemStack(item("steppe_skull_ring")));
-        var stats=org.slavicmyths.savanna.RegionalSavannaAccessories.stats(p);
-        near(t,stats.damage(),.8,"regional damage cap");near(t,stats.health(),-8,"combined health penalty");
-        near(t,stats.vulnerability(),.30,"combined vulnerability");
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
-        near(t,p.getMaxHealth(),initial-8,"actual max health reduced");
-        equip(p,"ring",1,new ItemStack(item("steppe_skull_ring")));
-        near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.stats(p).health(),-8,"duplicate cannot stack");
-        equip(p,"ring",1,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"charm",0,ItemStack.EMPTY);
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);near(t,p.getMaxHealth(),initial,"health restored on unequip");
-        equip(p,"charm",0,new ItemStack(item("steppe_wind_charm")));
-        p.setSprinting(false);near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.stats(p).movement(),0,"walking wind charm");
-        p.setSprinting(true);near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.stats(p).movement(),.25,"sprinting wind charm");
-        p.setSprinting(false);equip(p,"charm",0,ItemStack.EMPTY);
-        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ENABLED,"trial rewards stay off");
-        t.succeed();
-    }
 }

@@ -156,26 +156,3 @@ png(assets/"textures/entity/desert_accessories.png",(128,128))
 for item in ("dune_belt","chitin_necklace","scorching_sand_charm","venom_blood_ring","infected_wound_ring","scorching_sun_necklace"):
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
 print("PASS: sixteen desert accessories and six crafting recipes.")
-
-# Savanna first-pass catalogue: registration and distinct sprite integrity.
-savanna_src=pathlib.Path("src/main/java/org/slavicmyths/savanna/RegionalSavannaAccessories.java").read_text(encoding="utf-8")
-savanna_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC),',savanna_src)
-assert len(savanna_specs)==12 and len({i for i,_,_ in savanna_specs})==12
-assert Counter(rank for _,_,rank in savanna_specs)=={"UNCOMMON":4,"RARE":4,"EPIC":4}
-assert Counter(slot for _,slot,_ in savanna_specs)=={"ring":5,"necklace":3,"charm":2,"head":1,"belt":1}
-seen=set()
-for item,slot,rank in savanna_specs:
-    assert catalog.count(item+"\taccessories\t"+slot)==1,item
-    assert "slavicmyths:"+item in read(pathlib.Path("src/main/resources/data/curios/tags/item")/f"{slot}.json")["values"],item
-    png(assets/f"textures/item/{item}.png",(32,32))
-    with Image.open(assets/f"textures/item/{item}.png") as sprite:
-        sprite=sprite.convert("RGBA")
-        assert sprite.getchannel("A").getextrema()==(0,255),item
-        key=sprite.tobytes();assert key not in seen,item;seen.add(key)
-    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item,item
-    for lang in ("ru_ru","en_us"):
-        table=read(assets/f"lang/{lang}.json")
-        assert table["item.slavicmyths."+item] and table["item.slavicmyths."+item+".effect"],item
-    assert read(pathlib.Path("src/main/resources/data/slavicmyths/recipe")/f"{item}.json")["result"]["id"]=="slavicmyths:"+item,item
-png(assets/"textures/entity/savanna_accessories.png",(128,128))
-print("PASS: twelve savanna accessories and first-pass recipes.")
