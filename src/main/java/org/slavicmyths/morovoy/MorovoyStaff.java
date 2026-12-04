@@ -119,7 +119,7 @@ public final class MorovoyStaff {
         }
 
         private void bolt(ServerPlayer player,ItemStack held) {
-            if(!cooldown(player,"bolt",8))return;
+            if(!cooldown(player,"bolt",12))return;
             ServerLevel world=player.serverLevel();
             int element=mode(held);
             Vec3 eye=player.getEyePosition(),end=eye.add(player.getLookAngle().scale(25));

@@ -273,7 +273,7 @@ public final class MorovoyRaven extends PathfinderMob {
             Vec3 at=chased.position().add(Math.sin(theta)*2.2,1.8+Math.sin(theta*.5)*.4,Math.cos(theta)*2.2);
             steer(world,at,.58);
             if(distanceToSqr(chased)<12.25&&world.getGameTime()>=nextAttack&&hasLineOfSight(chased)){
-                if(chased.hurt(player.damageSources().playerAttack(player),3.5F))
+                if(chased.hurt(player.damageSources().playerAttack(player),8F))
                     chased.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,45,0),player);
                 nextAttack=world.getGameTime()+35;
             }

@@ -39,7 +39,7 @@ public final class KalinSabreCombo {
         }
     }
     public static final class Sabre extends SwordItem implements WeaponInputHandler {
-        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,10,6F)).rarity(Rarity.RARE));}
+        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.RARE));}
         @Override public boolean intercepts(Action a){return a==Action.RIGHT_CLICK||a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK;}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
             if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK)!=p.isShiftKeyDown())return;
@@ -70,7 +70,7 @@ public final class KalinSabreCombo {
             l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_wave","ПКМ — Разящий взмах: 35 урона, 5.5 блока, откат 7 с."));
             l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_summon","Shift+ПКМ — Призыв трёх сабель: по 24 урона, откат 12 с.; последняя цель в 16 блоках."));
             l.add(net.minecraft.network.chat.Component.translatable("tooltip.slavicmyths.kalin.thrust"));
-            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_crit","Пассивный навык — все удары критические (×1.5). Скорость атаки: 10."));
+            l.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.kalin.new_crit","Пассивный навык — все удары критические (×1.5). Скорость атаки: 2."));
         }
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){

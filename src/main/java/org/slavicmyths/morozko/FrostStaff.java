@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import org.slavicmyths.combat.WeaponInputHandler;
 public final class FrostStaff extends org.slavicmyths.combat.CombatStaffItem implements WeaponInputHandler {
- public FrostStaff(){super(new Properties().stacksTo(1).rarity(Rarity.EPIC),8,18);}
+ public FrostStaff(){super(new Properties().stacksTo(1).rarity(Rarity.EPIC),22,18);}
  // Preserve the existing melee hit on an entity, block mining and held RMB stream.
  // A bolt replaces only the old left-click-in-air behavior.
  @Override public boolean intercepts(Action action, HitResult.Type hit) {
