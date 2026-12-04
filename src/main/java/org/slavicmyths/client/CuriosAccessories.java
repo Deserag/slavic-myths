@@ -19,6 +19,7 @@ import top.theillusivec4.curios.api.client.ICurioRenderer;
 public final class CuriosAccessories implements ICurioRenderer {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            for(int i=0;i<org.slavicmyths.accessories.EarlyAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.accessories.EarlyAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.accessories.EarlyAccessories.item(spec.id()),()->new EarlyAccessoryRenderer(spec,index));}
             CuriosRendererRegistry.register(org.slavicmyths.finist.FinistItems.QUIVER.get(), FinistQuiverRenderer::new);
             CuriosRendererRegistry.register(org.slavicmyths.savanna.SteppeCloak.ITEM.get(), SteppeCloakRenderer::new);
             CuriosRendererRegistry.register(org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.CROWN), BadlandsCrownRenderer::new);
