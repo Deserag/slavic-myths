@@ -80,7 +80,7 @@ public final class NineMorShot extends ThrowableItemProjectile {
                 ||living instanceof Player other&&(other.isCreative()||other.isSpectator()||!p.canHarmPlayer(other))))) {
             LivingEntity attacker=getOwner() instanceof LivingEntity other?other:null;
             boolean landed=living.hurt(attacker instanceof Player player?damageSources().playerAttack(player)
-                :attacker!=null?damageSources().mobAttack(attacker):damageSources().magic(),isSummonedSpear()?14F:8F);
+                :attacker!=null?damageSources().mobAttack(attacker):damageSources().magic(),isSummonedSpear()?32F:8F);
             if(landed){
                 NineMorSerpent.applyElement(living,type());
                 if(isSummonedSpear()){

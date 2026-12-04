@@ -16,14 +16,14 @@ public final class SteppeWeapons {
   POLKAN_SPEAR("polkan_spear","Копьё Полкана",22F,1.35F,1700,"ПКМ: возвратное копьё; Shift+ЛКМ: размах; Shift+ПКМ: три броска."),
   POLKAN_BOW("polkan_bow","Лук Полкана",0F,0F,1200,"Shift+ЛКМ: тройной залп; Shift+ПКМ: руническая стрела."),
   DIV_CLAWS("div_claws","Когти Дива",15F,2.1F,1500,"ПКМ: рывок; Shift+ЛКМ: четыре удара; Shift+ПКМ: пикирование."),
-  SKARAPEYA_BLADE("skarapeya_blade","Змеиный клинок Скарапеи",25F,1.25F,2200,"ПКМ: волна или бросок; Shift+ЛКМ: круговой удар или серия; Shift+ПКМ: разделение."),
+  SKARAPEYA_BLADE("skarapeya_blade","Змеиный клинок Скарапеи",32F,1.25F,2200,"ПКМ: волна или бросок; Shift+ЛКМ: круговой удар или серия; Shift+ПКМ: разделение."),
   SKARAPEYA_GUSLI("skarapeya_gusli","Гусли Скарапеи",8F,1.4F,1400,"ЛКМ: волна; ПКМ: мелодия; Shift+ЛКМ: зона; Shift+ПКМ: яд."),
   JACKAL_DAGGERS("jackal_daggers","Кинжалы степного охотника",10F,2.3F,800,"ПКМ: рывок; Shift+ЛКМ: серия. +5 п.п. к критическому шансу."),
   HYENA_KNUCKLES("hyena_knuckles","Кастеты чёрной гиены",12F,2F,1000,"ПКМ: удар по раненым; Shift+ЛКМ: серия с кровотечением."),
   POLKAN_AXE("polkan_axe","Секира степного князя",23F,0.95F,1400,"ПКМ: рывок; Shift+ЛКМ: размах; Shift+ПКМ: приказ князя."),
   DIV_STAFF("div_staff","Посох четырёх проклятий",9F,1.3F,1200,"ПКМ: метка; Shift+ЛКМ: веер; Shift+ПКМ: взрыв четырёх меток."),
   DIV_BOW("div_bow","Лук проклятых перьев",0F,0F,1050,"Shift+ЛКМ: веер; Shift+ПКМ: пробивающее перо."),
-  SKARAPEYA_WHIP("skarapeya_whip","Кнут семи змей",18F,1.4F,1600,"ПКМ: хлёсткий удар; Shift+ЛКМ: круговой удар; Shift+ПКМ: яд."),
+  SKARAPEYA_WHIP("skarapeya_whip","Кнут семи змей",27F,1.4F,1600,"ПКМ: хлёсткий удар; Shift+ЛКМ: круговой удар; Shift+ПКМ: яд."),
   SKARAPEYA_NEEDLE("skarapeya_needle","Игла Скарапеи",3F,1F,640,"ЛКМ: выстрел; ПКМ: ядовитая нить; Shift+ЛКМ: три иглы; Shift+ПКМ: яд. Расходуется прочность, не боеприпасы."),
   STEPPE_SWORD("steppe_sword","Степной меч",12F,1.6F,1100,"ПКМ: специальный удар."),
   STEPPE_AXE("steppe_axe","Степной топор",16F,1F,1100,"ПКМ: специальный удар."),
@@ -66,7 +66,7 @@ public final class SteppeWeapons {
  static void mode(ItemStack s,boolean split){var n=state(s);n.putBoolean("SteppeSplit",split);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));var current=s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,attrs(Kind.SKARAPEYA_BLADE,!split));var base=attrs(Kind.SKARAPEYA_BLADE,split);for(var e:current.modifiers())if(!e.modifier().id().equals(Item.BASE_ATTACK_DAMAGE_ID)&&!e.modifier().id().equals(Item.BASE_ATTACK_SPEED_ID)&&!e.modifier().id().equals(id("skarapeya_blade_reach")))base=base.withModifierAdded(e.attribute(),e.modifier(),e.slot());s.set(DataComponents.ATTRIBUTE_MODIFIERS,base);}
  static void poison(ItemStack s,int p){var n=state(s);n.putInt("SteppePoison",Math.floorMod(p,7));s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
  public static boolean visualPair(ItemStack s){Kind k=kind(s);return k!=null&&(k.pair()||split(s));}
- static ItemAttributeModifiers attrs(Kind k,boolean split){var a=org.slavicmyths.combat.MaceItem.attributes(split?17:k.damage,split?2.0F:k.speed);if(k.reach()>0&&!split)a=a.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(id(k.id+"_reach"),k.reach(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);return a;}
+ static ItemAttributeModifiers attrs(Kind k,boolean split){var a=org.slavicmyths.combat.MaceItem.attributes(split?24:k.damage,split?2.0F:k.speed);if(k.reach()>0&&!split)a=a.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(id(k.id+"_reach"),k.reach(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);return a;}
  public static boolean isStandard(ItemStack s){var k=kind(s);return k!=null&&k.standard();}
  public static final class Weapon extends Item implements WeaponInputHandler {
   public final Kind kind;
@@ -90,6 +90,10 @@ public final class SteppeWeapons {
  }
  public static final class Bow extends BowItem implements WeaponInputHandler{
   final Kind kind;Bow(Kind k){super(properties(k));kind=k;}
+  @Override protected void shootProjectile(LivingEntity shooter,net.minecraft.world.entity.projectile.Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
+   if(!shooter.level().isClientSide&&projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow&&kind!=Kind.STEPPE_BOW){arrow.setBaseDamage(arrow.getBaseDamage()+(kind==Kind.DIV_BOW?7.0:5.5));arrow.getPersistentData().putBoolean("SteppeProjectile",true);arrow.getPersistentData().putInt("SteppeProjectilePoison",-1);arrow.getPersistentData().putBoolean("SteppeProjectileCurse",kind==Kind.DIV_BOW);}
+   super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
+  }
   @Override public Component getName(ItemStack s){return label(kind,s);}
   @Override public boolean intercepts(Action a){return kind!=Kind.STEPPE_BOW&&(a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK);}
   @Override public void onWeaponAction(net.minecraft.server.level.ServerPlayer p,ItemStack s,Action a){SteppeWeaponSkills.use(p,s,kind,a);}
@@ -98,17 +102,17 @@ public final class SteppeWeapons {
  private static void appendSkillLines(Kind kind,List<Component> lines){
   String[] descriptions=switch(kind){
    case POLKAN_SPEAR -> new String[]{"ПКМ — Возвратное копьё: 30 урона; перезарядка 4 сек.","Shift + ЛКМ — Размах: 25 урона, радиус 5 блоков; перезарядка 5 сек.","Shift + ПКМ — Три броска: 30 урона за попадание; перезарядка 40 сек."};
-   case POLKAN_BOW -> new String[]{"ПКМ — Выстрел: удерживайте и отпустите.","Shift + ЛКМ — Тройной залп: до трёх стрел; перезарядка 5 сек.","Shift + ПКМ — Руническая стрела: пробивающий выстрел; перезарядка 8 сек."};
+   case POLKAN_BOW -> new String[]{"ПКМ — Выстрел: удерживайте и отпустите.","Shift + ЛКМ — Тройной залп: до трёх стрел по 20 урона; перезарядка 5 сек.","Shift + ПКМ — Руническая стрела: пробивающий выстрел, 34 урона; перезарядка 8 сек."};
    case DIV_CLAWS -> new String[]{"ПКМ — Рывок: 18 урона; перезарядка 5 сек.","Shift + ЛКМ — Серия когтей: до четырёх ударов по 12 урона; перезарядка 9 сек.","Shift + ПКМ — Пикирование: 24 урона по области; перезарядка 11 сек.","Пассивная способность: накладывает проклятия Дива."};
-   case SKARAPEYA_BLADE -> new String[]{"ПКМ — Змеиная волна: 30 урона, дальность 18 блоков; в разделённом режиме — бросок двух клинков.","Shift + ЛКМ — Круговой удар: 25 урона; в разделённом режиме — серия из трёх ударов.","Shift + ПКМ — Разделение: переключение формы клинка.","Пассивная способность: ядовитые удары."};
-   case SKARAPEYA_GUSLI -> new String[]{"ЛКМ — Звуковая волна: 12 урона; дальность 16 блоков.","ПКМ — Мелодия: пять волн по 13 урона; перезарядка 11 сек.","Shift + ЛКМ — Ядовитая зона: пять импульсов по 8 урона; радиус 4 блока.","Shift + ПКМ — Смена яда: семь видов."};
+   case SKARAPEYA_BLADE -> new String[]{"ПКМ — Змеиная волна: 36 урона, дальность 18 блоков; в разделённом режиме — бросок двух клинков.","Shift + ЛКМ — Круговой удар: 34 урона; в разделённом режиме — серия из трёх ударов.","Shift + ПКМ — Разделение: переключение формы клинка.","Пассивная способность: ядовитые удары."};
+   case SKARAPEYA_GUSLI -> new String[]{"ЛКМ — Звуковая волна: 27 урона; дальность 16 блоков.","ПКМ — Мелодия: пять волн по 24 урона; перезарядка 11 сек.","Shift + ЛКМ — Ядовитая зона: пять импульсов по 16 урона; радиус 4 блока.","Shift + ПКМ — Смена яда: семь видов."};
    case JACKAL_DAGGERS -> new String[]{"ПКМ — Рывок: 18 урона; перезарядка 5 сек.","Shift + ЛКМ — Серия: до трёх ударов по 9 урона; перезарядка 9 сек.","Пассивная способность: +5 п.п. к критическому шансу."};
    case HYENA_KNUCKLES -> new String[]{"ПКМ — Удар хищника: 18 урона или 24 урона по цели с менее чем половиной здоровья.","Shift + ЛКМ — Серия: до трёх ударов по 9 урона; перезарядка 9 сек.","Пассивная способность: кровотечение и +20% обычного урона по раненым целям."};
    case POLKAN_AXE -> new String[]{"ПКМ — Рывок князя: 32 урона; перезарядка 7 сек.","Shift + ЛКМ — Размах: 25 урона; перезарядка 5 сек."};
    case DIV_STAFF -> new String[]{"ПКМ — Проклятая метка: 14 урона; дальность 24 блока.","Shift + ЛКМ — Веер проклятий: 13 урона; радиус 7 блоков.","Shift + ПКМ — Взрыв меток: требует четыре метки; перезарядка 6 сек."};
-   case DIV_BOW -> new String[]{"ПКМ — Выстрел: удерживайте и отпустите.","Shift + ЛКМ — Веер перьев: до трёх стрел с проклятием; перезарядка 5 сек.","Shift + ПКМ — Пробивающее перо: выстрел с проклятием; перезарядка 8 сек."};
-   case SKARAPEYA_WHIP -> new String[]{"ПКМ — Хлёсткий удар: 22 урона; дальность 12 блоков.","Shift + ЛКМ — Круговой удар: 18 урона; радиус 5 блоков.","Shift + ПКМ — Смена яда: семь видов."};
-   case SKARAPEYA_NEEDLE -> new String[]{"ЛКМ — Ядовитая игла: 12 урона, перезарядка 0,4 сек.","Shift + ЛКМ — Тройной выстрел: до трёх игл; перезарядка 3 сек.","Shift + ПКМ — Смена яда: семь видов.","Ограничение: расходует 1 прочность за иглу, не требует боеприпасов."};
+   case DIV_BOW -> new String[]{"ПКМ — Выстрел: удерживайте и отпустите.","Shift + ЛКМ — Веер перьев: до трёх стрел по 23 урона с проклятием; перезарядка 5 сек.","Shift + ПКМ — Пробивающее перо: 38 урона с проклятием; перезарядка 8 сек."};
+   case SKARAPEYA_WHIP -> new String[]{"ПКМ — Хлёсткий удар: 34 урона; дальность 12 блоков.","Shift + ЛКМ — Круговой удар: 28 урона; радиус 5 блоков.","Shift + ПКМ — Смена яда: семь видов."};
+   case SKARAPEYA_NEEDLE -> new String[]{"ЛКМ — Ядовитая игла: 24 урона, перезарядка 0,4 сек.","Shift + ЛКМ — Тройной выстрел: до трёх игл; перезарядка 3 сек.","Shift + ПКМ — Смена яда: семь видов.","Ограничение: расходует 1 прочность за иглу, не требует боеприпасов."};
    case STEPPE_SWORD -> new String[]{"ПКМ — Размашистый удар: 14 урона; перезарядка 5 сек."};
    case STEPPE_AXE -> new String[]{"ПКМ — Тяжёлый удар: 22 урона; перезарядка 5 сек."};
    case STEPPE_MACE -> new String[]{"ПКМ — Удар булавы: 20 урона по области; перезарядка 5 сек."};

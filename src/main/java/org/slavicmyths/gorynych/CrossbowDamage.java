@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 /** A follow-up can bypass only the damage cooldown of its own successful volley. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class CrossbowDamage {
-    public static final float MIN_SPECIAL_DAMAGE=16, MIN_REGULAR_DAMAGE=12;
+    public static final float MIN_SPECIAL_DAMAGE=24, MIN_REGULAR_DAMAGE=32;
     public static float impactDamage(AbstractArrow arrow,float vanilla) {
         var weapon=arrow.getWeaponItem();
         if(weapon==null||!(weapon.getItem() instanceof SerpentCrossbow crossbow))return vanilla;

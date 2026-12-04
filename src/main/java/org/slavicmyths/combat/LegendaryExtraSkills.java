@@ -40,7 +40,7 @@ public final class LegendaryExtraSkills {
         NEVEYA("neveya_scythe","neveya_mark_rupture",Action.SHIFT_LEFT_CLICK,180,2,
             "Разрыв метки: 20 урона (40 по своей метке), дальность 6 блоков, откат 9 с."),
         SPEAR("nine_mor_spear","nine_mor_spear_pierce",Action.SHIFT_LEFT_CLICK,160,2,
-            "Пронзающий выпад: до 3 целей на линии, 28 урона, дальность 8 блоков, откат 8 с."),
+            "Пронзающий выпад: до 3 целей на линии, 42 урона, дальность 8 блоков, откат 8 с."),
         AXE("nine_mor_axe","nine_mor_axe_bone_guard",Action.SHIFT_LEFT_CLICK,280,2,
             "Костяной заслон: 8 ед. поглощения на 6 с., откат 14 с."),
         POLOZ("poloz_whip","poloz_serpent_grasp",Action.SHIFT_LEFT_CLICK,200,1,
@@ -48,11 +48,11 @@ public final class LegendaryExtraSkills {
         KARACHUN("karachun_scythe","karachun_shadow_step",Action.RIGHT_CLICK,240,2,
             "Сумрачный шаг: Скорость II на 4 с. и Сопротивление I на 2 с., откат 12 с."),
         PHARAOHKA("pharaohka_trident","pharaohka_water_lance",Action.SHIFT_LEFT_CLICK,160,2,
-            "Водяное копьё: 12 урона и замедление на 2 с., дальность 8 блоков, откат 8 с."),
+            "Водяное копьё: 30 урона и замедление на 2 с., дальность 8 блоков, откат 8 с."),
         ANCHOR("storm_anchor","storm_anchor_brace",Action.SHIFT_LEFT_CLICK,240,2,
             "Якорная стойка: Сопротивление II и Замедление I на 3 с., откат 12 с."),
         HARPOON("storm_harpoon","storm_harpoon_pierce",Action.SHIFT_LEFT_CLICK,140,0,
-            "Пробивающий выпад: до 2 целей на линии, 12 урона, 5 блоков, откат 7 с."),
+            "Пробивающий выпад: до 2 целей на линии, 34 урона, 5 блоков, откат 7 с."),
         ASHEN_ARC("ashen_greatsword","ashen_ash_arc",Action.RIGHT_CLICK,160,2,
             "Пепельная дуга: до 3 целей, 22 урона и огонь на 2 с., откат 8 с."),
         ASHEN_CUT("ashen_greatsword","ashen_coal_cut",Action.SHIFT_LEFT_CLICK,200,2,
@@ -202,7 +202,7 @@ public final class LegendaryExtraSkills {
             case SPEAR, HARPOON -> {
                 boolean success=false;
                 for(var t:line(p,s==Skill.SPEAR?8:5,s==Skill.SPEAR?3:2))
-                    success|=hit(p,t,s==Skill.SPEAR?28:12,s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
+                    success|=hit(p,t,s==Skill.SPEAR?42:34,s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
                 return success;
             }
             case AXE -> {
@@ -223,7 +223,7 @@ public final class LegendaryExtraSkills {
             }
             case PHARAOHKA -> {
                 var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,12,ParticleTypes.SPLASH))return false;
+                var t=targets.get(0);if(!hit(p,t,30,ParticleTypes.SPLASH))return false;
                 if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,1),p);
                 return true;
             }

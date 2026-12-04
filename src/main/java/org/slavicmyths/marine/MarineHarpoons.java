@@ -22,7 +22,7 @@ public final class MarineHarpoons {
  public static final DeferredHolder<Item,Item> AMMO=MarineWeapons.HARPOON;
  public static void init(){}
  public static class Ammo extends TridentItem {
-  public Ammo(){super(new Properties().stacksTo(32).rarity(Rarity.EPIC).attributes(TridentItem.createAttributes()));}
+  public Ammo(){super(new Properties().stacksTo(32).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(26F,1.4F)));}
   @Override public boolean hasCraftingRemainingItem(ItemStack stack){return true;}
   @Override public ItemStack getCraftingRemainingItem(ItemStack stack){return stack.copyWithCount(1);}
   @Override public int getUseDuration(ItemStack stack,LivingEntity user){return 72000;}
@@ -40,7 +40,7 @@ public final class MarineHarpoons {
    }
    player.startUsingItem(hand);return InteractionResultHolder.consume(player.getItemInHand(hand));}
   @Override public void releaseUsing(ItemStack stack,Level world,LivingEntity user,int remaining){
-   if(!(user instanceof ServerPlayer player)||getUseDuration(stack,user)-remaining<10)return;
+   if(!(user instanceof ServerPlayer player)||getUseDuration(stack,user)-remaining<0)return;
    var data=player.getPersistentData();boolean alternate=data.getBoolean("MarineHarpoonCastTether");data.remove("MarineHarpoonCastTether");
    if(!IndependentWeaponCooldowns.ready(player,IndependentWeaponCooldowns.HARPOON,alternate))return;
    if(alternate&&(data.getInt(HITS)<4||!data.hasUUID(LAST)||player.serverLevel().getGameTime()<data.getLong("MarineHarpoonReady")))return;
@@ -56,7 +56,7 @@ public final class MarineHarpoons {
   if(!(event.getProjectile() instanceof ThrownTrident shot)||!(shot.getOwner() instanceof ServerPlayer player)||shot.getWeaponItem()==null||!shot.getWeaponItem().is(AMMO.get()))return;
   var metadata=shot.getPersistentData();if(metadata.getBoolean("MarineImpactSpent"))return;metadata.putBoolean("MarineImpactSpent",true);var hit=event.getRayTraceResult();
   if(metadata.hasUUID(TETHER)){
-   if(hit instanceof EntityHitResult impact&&impact.getEntity() instanceof LivingEntity victim&&Abilities.canHit(player,victim))victim.hurt(player.damageSources().trident(shot,player),victim.isInWaterOrBubble()?11:8);
+   if(hit instanceof EntityHitResult impact&&impact.getEntity() instanceof LivingEntity victim&&Abilities.canHit(player,victim))victim.hurt(player.damageSources().trident(shot,player),victim.isInWaterOrBubble()?35:32);
    var target=player.serverLevel().getEntity(metadata.getUUID(TETHER));
    if(player.getPersistentData().getInt(HITS)>=4&&target instanceof LivingEntity living&&living.isAlive()&&Abilities.canHit(player,living)&&living.position().distanceToSqr(hit.getLocation())<=100&&player.hasLineOfSight(living)&&MarineWeaponAbilities.ready(player,"harpoonTether",500)){
     Vec3 at=hit.getLocation();var state=living.getPersistentData();state.putLong(TETHER+"Until",player.serverLevel().getGameTime()+140);state.putDouble(TETHER+"X",at.x);state.putDouble(TETHER+"Y",at.y);state.putDouble(TETHER+"Z",at.z);state.putUUID(TETHER+"Owner",player.getUUID());
@@ -65,7 +65,7 @@ public final class MarineHarpoons {
    shot.discard();event.setCanceled(true);return;
   }
   if(hit instanceof EntityHitResult result&&result.getEntity() instanceof LivingEntity target){
-   if(Abilities.canHit(player,target)&&target.hurt(player.damageSources().trident(shot,player),target.isInWaterOrBubble()?11:8)){
+   if(Abilities.canHit(player,target)&&target.hurt(player.damageSources().trident(shot,player),target.isInWaterOrBubble()?35:32)){
     var state=player.getPersistentData();state.putInt(HITS,Math.min(4,state.getInt(HITS)+1));state.putUUID(LAST,target.getUUID());
     player.displayClientMessage(net.minecraft.network.chat.Component.translatable("item.slavicmyths.storm_harpoon_ammo.charge",state.getInt(HITS)),true);
    }

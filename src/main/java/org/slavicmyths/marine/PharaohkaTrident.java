@@ -34,7 +34,7 @@ public final class PharaohkaTrident extends TridentItem {
 
     private PharaohkaTrident() {
         super(new Item.Properties().durability(900).rarity(Rarity.EPIC).fireResistant()
-            .attributes(TridentItem.createAttributes()));
+            .attributes(org.slavicmyths.combat.MaceItem.attributes(28F,1.35F)));
     }
     public static void init() {}
 
@@ -60,7 +60,7 @@ public final class PharaohkaTrident extends TridentItem {
                 entity -> entity != direct && entity != owner && entity.isAlive()
                     && entity.distanceToSqr(center) <= RADIUS * RADIUS
                     && Abilities.canHit(owner, entity))) {
-            target.hurt(owner.damageSources().trident(null, owner), 8.0F);
+            target.hurt(owner.damageSources().trident(null, owner), 22.0F);
             if (++affected >= 5) break;
         }
         level.sendParticles(ParticleTypes.SPLASH, center.x, center.y + .4, center.z,

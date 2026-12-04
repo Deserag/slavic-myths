@@ -130,7 +130,7 @@ public final class MorovoyStaff {
                 var impact=target.getBoundingBox().inflate(.35).clip(eye,end);
                 if(impact.isPresent()&&eye.distanceToSqr(impact.get())<nearest){nearest=eye.distanceToSqr(impact.get());chosen=target;}
             }
-            if(chosen!=null&&chosen.hurt(player.damageSources().indirectMagic(player,player),element==0?11F:14F)){
+            if(chosen!=null&&chosen.hurt(player.damageSources().indirectMagic(player,player),element==0?32F:36F)){
                 player.setLastHurtMob(chosen);
                 if(element==0){
                     chosen.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,80,0),player);
@@ -172,7 +172,7 @@ public final class MorovoyStaff {
             var targets=world.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(5),
                 target->legal(player,target)&&target.distanceToSqr(center)<=25);
             targets.sort(Comparator.comparingDouble(t->t.distanceToSqr(center)));
-            for(LivingEntity target:targets.stream().limit(12).toList())if(target.hurt(player.damageSources().indirectMagic(player,player),20F)){
+            for(LivingEntity target:targets.stream().limit(12).toList())if(target.hurt(player.damageSources().indirectMagic(player,player),48F)){
                 target.igniteForSeconds(5);
                 target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER,100,0),player);
                 target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,60,0),player);

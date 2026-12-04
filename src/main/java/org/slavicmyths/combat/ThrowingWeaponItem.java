@@ -40,9 +40,9 @@ public class ThrowingWeaponItem extends TieredItem {
     @Override public void releaseUsing(ItemStack stack,Level level,LivingEntity user,int remaining) {
         if(knife||!(user instanceof Player player))return;
         int held=getUseDuration(stack,user)-remaining;
-        if(held<6||throwCoolingDown(player,stack)||stack.getDamageValue()>=stack.getMaxDamage()-1)return;
+        if(held<0||throwCoolingDown(player,stack)||stack.getDamageValue()>=stack.getMaxDamage()-1)return;
         if(level.isClientSide)player.swing(player.getUsedItemHand());
-        throwOne(level,player,player.getUsedItemHand(),stack,1.3F+Math.min(held,20)/20F*1.2F);
+        throwOne(level,player,player.getUsedItemHand(),stack,1.9F+Math.min(held,10)/10F*.6F);
     }
     protected void throwOne(Level level,Player player,InteractionHand hand,ItemStack stack,float velocity) {
         if(level.isClientSide)return;
