@@ -75,6 +75,11 @@ public final class BossLootV25 {
             } else {
                 add(event, world, SistersContent.NETHER_SOUL_IV.get(), 1);
             }
+            if (type == SistersContent.GNETEYA.get()) add(event, world, SisterRunes.item(SisterRunes.PRESSURE), 1);
+            if (type == SistersContent.LEDEYA.get()) add(event, world, SisterRunes.item(SisterRunes.ICE), 1);
+            if (type == SistersContent.AGNEYA.get()) add(event, world, SisterRunes.item(SisterRunes.FIRE), 1);
+            if (type == SistersContent.LOMEYA.get()) add(event, world, SisterRunes.item(SisterRunes.FRACTURE), 1);
+            if (type == SistersContent.NEVEYA.get()) add(event, world, SisterRunes.item(SisterRunes.HARVEST), 1);
             if (type == SistersContent.TRYASEYA.get() && random.nextFloat() < .30F)
                 add(event, world, TremorRune.ITEM.get(), 1);
             if (type == SistersContent.NEVEYA.get())
@@ -84,7 +89,10 @@ public final class BossLootV25 {
                 add(event, world, SistersContent.LOMEYA_HAMMER_OFFHAND.get(), 1);
                 add(event, world, SistersContent.HUNTER_BOW_CORE.get(), 1);
             }
+        } else if (type == SistersContent.GLUHEYA.get()) {
+            add(event, world, SisterRunes.item(SisterRunes.SILENCE), 1);
         } else if (type == ViyContent.VIY.get()) {
+            add(event, world, SisterRunes.item(SisterRunes.GAZE), 1);
             add(event, world, ViyContent.VIY_EYE.get(), 1);
             add(event, world, ViyContent.VIY_SHARD.get(), 1);
             add(event, world, ViyContent.VIY_RING.get(), 1);

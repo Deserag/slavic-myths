@@ -257,3 +257,32 @@ for rune in rune_ids:
         pixels.add(sprite.tobytes())
 assert len(pixels)==3
 print("PASS: three approved Nether rune sprites, localization and installation IDs.")
+
+# Sisters and Viy: seven new rune registrations plus the approved replacement Tremor sprite.
+sister_ids=("crushing_pressure","icy_fever","fiery_retribution","silence","fracture","deadly_harvest","cursed_gaze")
+rune_source=pathlib.Path("src/main/java/org/slavicmyths/rpg/Runes.java").read_text(encoding="utf-8")
+definition=pathlib.Path("src/main/java/org/slavicmyths/rpg/RuneDefinition.java").read_text(encoding="utf-8")
+pixels=set()
+for rune in (*sister_ids,"tremor_iii"):
+    item="rune_"+rune
+    assert '"'+rune+'"' in rune_source and '"'+rune+'"' in definition,rune
+    assert catalog.count(item+"\tmagic\tsisters")==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item,item
+    if rune!="tremor_iii":
+        for lang in (ru,en):
+            for suffix in ("",".desc",".compatible"):
+                assert lang["item.slavicmyths."+item+suffix],item
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.size==(32,32),item
+        sprite.verify()
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getextrema()==(0,255),item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==8
+for effect in ("rune_pressure","rune_fracture","rune_silence","rune_harvest"):
+    with Image.open(assets/f"textures/mob_effect/{effect}.png") as sprite:
+        sprite.verify()
+    for lang in (ru,en):
+        assert lang["effect.slavicmyths."+effect]
+print("PASS: seven Sisters/Viy runes, eight approved inventory sprites, effect assets and localization.")

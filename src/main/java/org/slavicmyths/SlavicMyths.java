@@ -146,6 +146,7 @@ public final class SlavicMyths {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.sisters.SisterArtifactCommands::register);
         org.slavicmyths.sisters.SistersArmor.init();
         org.slavicmyths.sisters.TremorRune.init();
+        org.slavicmyths.sisters.SisterRunes.init();
         org.slavicmyths.sisters.SistersContent.init(bus);
         org.slavicmyths.maslenitsa.MaslenitsaContent.init();
         org.slavicmyths.kupala.KupalaContent.init();

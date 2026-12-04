@@ -1334,4 +1334,32 @@ public final class Accessories278GameTests {
         near(t,.70*(1+org.slavicmyths.netherboss.NetherProgressionRunes.slowCorrection(1)),.85,"half slowness II");
         t.succeed();
     }
+
+    @GameTest(template="empty") public static void sisterRuneContracts(GameTestHelper t){
+        var sword=new ItemStack(Items.DIAMOND_SWORD);var axe=new ItemStack(Items.DIAMOND_AXE);var bow=new ItemStack(Items.BOW);
+        var crossbow=new ItemStack(Items.CROSSBOW);var shield=new ItemStack(Items.SHIELD);var helmet=new ItemStack(Items.DIAMOND_HELMET);
+        var boots=new ItemStack(Items.DIAMOND_BOOTS);
+        var ids=org.slavicmyths.sisters.SisterRunes.IDS;
+        t.assertTrue(ids.size()==7&&new HashSet<>(ids).size()==7,"seven new runes");
+        for(String id:ids){
+            var rune=new ItemStack(org.slavicmyths.sisters.SisterRunes.item(id));
+            t.assertTrue(org.slavicmyths.rpg.Runes.rune(rune).equals(id),"registered "+id);
+            t.assertTrue(org.slavicmyths.rpg.RuneDefinition.ALL.containsKey(id),"definition "+id);
+            t.assertTrue(rune.getRarity()==(Set.of("crushing_pressure","icy_fever","fiery_retribution").contains(id)?Rarity.RARE:Rarity.EPIC),"rarity "+id);
+            for(var stack:List.of(sword,axe,bow,crossbow,shield,helmet,boots)){
+                boolean supported=org.slavicmyths.sisters.SisterRunes.supports(stack,id);
+                t.assertTrue(org.slavicmyths.rpg.Runes.compatible(stack,id)==(supported&&org.slavicmyths.rpg.Runes.capacity(stack)>0),"compatibility "+id);
+            }
+            t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
+        }
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(axe,"fracture"),"axe fracture");
+        t.assertTrue(!org.slavicmyths.sisters.SisterRunes.supports(sword,"fracture"),"not sword fracture");
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(bow,"icy_fever")&&org.slavicmyths.sisters.SisterRunes.supports(crossbow,"icy_fever"),"ranged fever");
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(shield,"fiery_retribution"),"shield wave");
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(helmet,"cursed_gaze")&&!org.slavicmyths.sisters.SisterRunes.supports(boots,"cursed_gaze"),"helmet gaze");
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.nextFracture(-1)==0&&org.slavicmyths.sisters.SisterRunes.nextFracture(0)==1&&org.slavicmyths.sisters.SisterRunes.nextFracture(1)==2&&org.slavicmyths.sisters.SisterRunes.nextFracture(2)==2,"fracture tiers");
+        t.assertTrue(org.slavicmyths.sisters.SisterRunes.belowHarvestThreshold(7,100)&&!org.slavicmyths.sisters.SisterRunes.belowHarvestThreshold(8,100),"strict eight percent threshold");
+        t.assertTrue(org.slavicmyths.sisters.TremorRune.ITEM.get().getDefaultInstance().getRarity()==Rarity.EPIC,"original tremor rarity retained");
+        t.succeed();
+    }
 }
