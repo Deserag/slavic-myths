@@ -2,6 +2,7 @@ package org.slavicmyths.registry;
 
 import net.minecraft.world.item.Rarity;
 import java.util.Map;
+import java.util.Set;
 
 /** Four presentation ranks shared by the accessory tab and tooltip. */
 public final class AccessoryPresentation {
@@ -18,6 +19,10 @@ public final class AccessoryPresentation {
         Map.entry("snow_queen_heart","necklace"), Map.entry("silence_ring","ring"), Map.entry("ice_crown","head"),
         Map.entry("steppe_prince_cloak","charm"), Map.entry("badlands_copper_crown","charm"),
         Map.entry("nether_aura_amulet","necklace"));
+    // Manual activation (including key-bound equipped items), not automatic reactive effects.
+    private static final Set<String> ACTIVE = Set.of("hunter_charm", "obereg_ohotnika",
+        "amulet_two_winters", "badlands_copper_crown", "tailwind_feather");
+    public static boolean isActive(String id) { return ACTIVE.contains(id); }
     public static boolean isAccessory(String id) {
         var entry = CreativeCatalog.entry(id);
         return entry != null && entry.tab().equals("accessories");
@@ -39,6 +44,7 @@ public final class AccessoryPresentation {
     public static int slotOrder(String id) {
         var entry = CreativeCatalog.entry(id);
         String slot = SLOT_OVERRIDES.getOrDefault(id, entry == null ? "" : entry.group());
+        if (slot.equals("offhand")) slot = "charm";
         return switch (slot) {
             case "ring" -> 0;
             case "necklace" -> 1;
