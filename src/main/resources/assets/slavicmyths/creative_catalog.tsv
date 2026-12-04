@@ -1693,7 +1693,7 @@ badlands_clay_heart	weapons	badlands
 badlands_great_bow	weapons	badlands
 badlands_aspid_furnace	weapons	badlands
 badlands_malachite_gauntlets	weapons	badlands
-badlands_copper_crown	weapons	badlands
+badlands_copper_crown	accessories	charm
 basilisk_spear_arrow	weapons	badlands
 rye_beer_mug	hidden	brewing_dedicated
 wheat_beer_mug	hidden	brewing_dedicated
@@ -1771,3 +1771,4 @@ leather_headband	accessories	head
 blood_sacrifice_ring	accessories	ring
 seer_headband	accessories	head
 ratnik_belt	accessories	belt
+gneteya_amulet	accessories	necklace

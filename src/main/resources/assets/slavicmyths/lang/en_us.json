@@ -7342,5 +7342,7 @@
   "item.slavicmyths.seer_headband": "Seer's Headband",
   "item.slavicmyths.seer_headband.effect": "Slot: head. +15% magic damage, −10% incoming magic damage",
   "item.slavicmyths.ratnik_belt": "Ratnik Belt",
-  "item.slavicmyths.ratnik_belt.effect": "Slot: belt. After a shield block: +30% next melee weapon hit within 4s; 8s cooldown."
+  "item.slavicmyths.ratnik_belt.effect": "Slot: belt. After a shield block: +30% next melee weapon hit within 4s; 8s cooldown.",
+  "item.slavicmyths.gneteya_amulet": "Gneteya's Amulet",
+  "item.slavicmyths.badlands_copper_crown": "Copper Crown"
 }

@@ -31,7 +31,6 @@ public final class Accessories {
     public static final class Accessory extends Item implements ICurioItem {
         private final String id,slot;
         Accessory(String id,String slot){super(new Properties().stacksTo(1).rarity(Rarity.UNCOMMON));this.id=id;this.slot=slot;}
-        @Override public Component getName(ItemStack s){return id.equals("gneteya_amulet")?Component.literal("Оберег Гнетеи"):super.getName(s);}
         @Override public boolean canEquip(SlotContext c,ItemStack s){return c.identifier().equals(slot);}
         @Override public void onEquip(SlotContext c,ItemStack old,ItemStack s){
             if(!c.entity().level().isClientSide)org.slavicmyths.item.FolkAccessoryItem.award(c.entity(),"first_accessory");

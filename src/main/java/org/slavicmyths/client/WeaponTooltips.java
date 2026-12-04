@@ -42,10 +42,17 @@ public final class WeaponTooltips {
         ItemStack stack = event.getItemStack();
         ResourceLocation location = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (location == null || !SlavicMyths.MOD_ID.equals(location.getNamespace())
-                || !isWeapon(location.getPath()) || event.getToolTip().isEmpty()) return;
+                || event.getToolTip().isEmpty()) return;
 
         String id = location.getPath();
-        if (!stack.has(DataComponents.CUSTOM_NAME)) {
+        boolean accessory = org.slavicmyths.registry.AccessoryPresentation.isAccessory(id);
+        if (accessory && !stack.has(DataComponents.CUSTOM_NAME)) {
+            int color = org.slavicmyths.registry.AccessoryPresentation.color(stack.getItem().components().getOrDefault(DataComponents.RARITY, Rarity.COMMON));
+            Component title = event.getToolTip().get(0);
+            event.getToolTip().set(0, title.copy().withStyle(s -> s.withColor(TextColor.fromRgb(color))));
+        }
+        if (!isWeapon(id)) return;
+        if (!accessory && !stack.has(DataComponents.CUSTOM_NAME)) {
             int color = org.slavicmyths.registry.WeaponPresentation.color(id, stack.getItem().components().getOrDefault(DataComponents.RARITY, Rarity.COMMON));
             Component title = event.getToolTip().get(0);
             event.getToolTip().set(0, title.copy().withStyle(s -> s.withColor(TextColor.fromRgb(color))));
