@@ -214,3 +214,23 @@ for item in ("malachite_signet","jasper_necklace","stone_step_belt","mountain_wa
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
 assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
 print("PASS: sixteen badlands accessories, six recipes and approved sprite assets.")
+
+# Marine audit only replaces the six existing inventory textures.
+marine_src=pathlib.Path("src/main/java/org/slavicmyths/marine/MarineAccessories.java").read_text(encoding="utf-8")
+marine_specs={"tide_ring":"ring","abyss_necklace":"necklace","storm_bracelet":"charm","tailwind_feather":"charm","tsar_pike_belt":"belt","zhelva_amulet":"charm"}
+assert set(re.findall(r'register\("([^"]+)"\)',marine_src))==set(marine_specs)
+pixels=set()
+for item,slot in marine_specs.items():
+    assert f'"{item}", "{slot}"' in marine_src,item
+    assert catalog.count(item+"\taccessories\tmarine_accessories")==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/ocean/"+item,item
+    with Image.open(assets/f"textures/item/ocean/{item}.png") as sprite:
+        assert sprite.size==(32,32),item
+        sprite.verify()
+    with Image.open(assets/f"textures/item/ocean/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getextrema()==(0,255),item
+        assert sprite.getchannel("A").getbbox(),item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==6
+print("PASS: six redesigned marine inventory icons and original model references.")
