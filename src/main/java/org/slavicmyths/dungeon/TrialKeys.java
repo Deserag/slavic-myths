@@ -24,6 +24,7 @@ public final class TrialKeys {
  }
  public static Item item(TrialRewardRules.Key key){return ITEMS.get(key).get();}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
+  if(!TrialRegionalLoot.ENABLED)return;
   if(e.isCanceled()||!(e.getEntity().level() instanceof ServerLevel w)||!w.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
   if(!(e.getSource().getEntity() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||p.level()!=w)return;
   var mob=e.getEntity();var tag=mob.getPersistentData();if(tag.getBoolean(PAID))return;
