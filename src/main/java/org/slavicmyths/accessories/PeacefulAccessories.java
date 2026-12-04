@@ -39,7 +39,10 @@ public final class PeacefulAccessories {
         new Spec("butcher_amulet","necklace",Rarity.UNCOMMON),
         new Spec("merchant_charm","charm",Rarity.UNCOMMON),
         new Spec("cook_charm","charm",Rarity.UNCOMMON),
-        new Spec("defender_amulet","ring",Rarity.RARE));
+        new Spec("defender_amulet","ring",Rarity.RARE),
+        new Spec("alchemist_headband","head",Rarity.UNCOMMON),
+        new Spec("loyal_companion_belt","belt",Rarity.UNCOMMON),
+        new Spec("voivode_belt","belt",Rarity.RARE));
     public static final Map<String,DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
     private static final ResourceLocation BUILD_RANGE=ResourceLocation.fromNamespaceAndPath("slavicmyths","builder_accessory_range");
     private static final String BRED="PeacefulBreedBonus";
@@ -125,6 +128,7 @@ public final class PeacefulAccessories {
             case "minecraft:librarian" -> pool.add(sale("wisdom_ring",24));
             case "minecraft:toolsmith" -> pool.add(sale("worker_ring",20));
             case "minecraft:armorer" -> pool.add(sale("craftsman_belt",20));
+            case "minecraft:cleric" -> pool.add(sale("alchemist_headband",20));
             case "minecraft:mason" -> pool.add(sale("builder_belt",16));
             case "minecraft:fisherman" -> pool.add(sale("fisher_necklace",16));
             case "minecraft:shepherd","slavicmyths:herder" -> pool.add(sale("herder_necklace",16));

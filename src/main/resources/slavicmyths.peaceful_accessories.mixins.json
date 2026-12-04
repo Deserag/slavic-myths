@@ -6,7 +6,10 @@
   "mixins": [
     "AccessoryMerchantMenuMixin",
     "AccessoryToolMixin",
-    "AccessoryFishingMixin"
+    "AccessoryFishingMixin",
+    "AccessoryGuardMixin",
+    "AccessoryMenuInputMixin",
+    "AccessoryBrewingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

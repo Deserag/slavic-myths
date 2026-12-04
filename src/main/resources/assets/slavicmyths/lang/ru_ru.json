@@ -7380,5 +7380,11 @@
   "item.slavicmyths.cook_charm": "Оберег повара",
   "item.slavicmyths.cook_charm.effect": "15% шанс дополнительной порции при ручном получении готовой пищи из печи.",
   "item.slavicmyths.defender_amulet": "Амулет защитника",
-  "item.slavicmyths.defender_amulet.effect": "−25% цены товаров у торговцев, пока украшение надето. Награда за победу в рейде."
+  "item.slavicmyths.defender_amulet.effect": "−25% цены товаров у торговцев, пока украшение надето. Награда за победу в рейде.",
+  "item.slavicmyths.alchemist_headband": "Очелье алхимика",
+  "item.slavicmyths.alchemist_headband.effect": "15% шанс сохранить ингредиент при завершении вручную загруженной партии зелий.",
+  "item.slavicmyths.loyal_companion_belt": "Пояс верного соратника",
+  "item.slavicmyths.loyal_companion_belt.effect": "При получении враждебного урона: 20% шанс призвать двух дружинников на 30 с. Общий откат поясов 120 с.",
+  "item.slavicmyths.voivode_belt": "Пояс воеводы",
+  "item.slavicmyths.voivode_belt.effect": "При получении враждебного урона: 25% шанс призвать трёх дружинников и железного голема на 45 с. Общий откат поясов 120 с."
 }

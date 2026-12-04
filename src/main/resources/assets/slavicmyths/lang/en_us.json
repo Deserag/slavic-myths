@@ -7364,5 +7364,11 @@
   "item.slavicmyths.cook_charm": "Cook's Charm",
   "item.slavicmyths.cook_charm.effect": "15% chance of extra food when manually collecting cooked food from a furnace.",
   "item.slavicmyths.defender_amulet": "Defender's Amulet",
-  "item.slavicmyths.defender_amulet.effect": "25% off merchant goods while equipped. Reward for winning a raid."
+  "item.slavicmyths.defender_amulet.effect": "25% off merchant goods while equipped. Reward for winning a raid.",
+  "item.slavicmyths.alchemist_headband": "Alchemist's Headband",
+  "item.slavicmyths.alchemist_headband.effect": "15% chance to save the ingredient of a manually loaded brewing batch.",
+  "item.slavicmyths.loyal_companion_belt": "Loyal Companion's Belt",
+  "item.slavicmyths.loyal_companion_belt.effect": "On hostile damage: 20% chance to summon two guards for 30 s. Shared belt cooldown 120 s.",
+  "item.slavicmyths.voivode_belt": "Voivode's Belt",
+  "item.slavicmyths.voivode_belt.effect": "On hostile damage: 25% chance to summon three guards and an iron golem for 45 s. Shared belt cooldown 120 s."
 }
