@@ -36,9 +36,9 @@ import org.slavicmyths.combat.WeaponInputHandler.Action;
 public final class LegendaryExtraSkills {
     public enum Skill {
         LOMEYA("lomeya_hammer","lomeya_cross_strike",Action.SHIFT_LEFT_CLICK,200,2,
-            "Скрещённый удар: до 4 целей, 32 урона, отталкивание, откат 10 с."),
+            "Скрещённый удар: до 4 целей, 42 урона, отталкивание, откат 10 с."),
         NEVEYA("neveya_scythe","neveya_mark_rupture",Action.SHIFT_LEFT_CLICK,180,2,
-            "Разрыв метки: 20 урона (40 по своей метке), дальность 6 блоков, откат 9 с."),
+            "Разрыв метки: 30 урона (50 по своей метке), дальность 6 блоков, откат 9 с."),
         SPEAR("nine_mor_spear","nine_mor_spear_pierce",Action.SHIFT_LEFT_CLICK,160,2,
             "Пронзающий выпад: до 3 целей на линии, 42 урона, дальность 8 блоков, откат 8 с."),
         AXE("nine_mor_axe","nine_mor_axe_bone_guard",Action.SHIFT_LEFT_CLICK,280,2,
