@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:steppe_ingot"
+    },
+    "B": {
+      "item": "slavicmyths:steppe_ruby_ring"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:steppe_twin_shard_ring",
+    "count": 1
+  }
+}

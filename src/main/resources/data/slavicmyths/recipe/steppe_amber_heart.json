@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " A ",
+    "ABA",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:veteran_hyena_fang"
+    },
+    "B": {
+      "item": "slavicmyths:steppe_wind_charm"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:steppe_amber_heart",
+    "count": 1
+  }
+}
