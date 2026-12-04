@@ -65,7 +65,7 @@ public final class NineMorNamedItems {
         public Amulet(Properties properties) { super(properties); }
         @Override public Component getName(ItemStack stack) { return Component.translatableWithFallback(getDescriptionId(), "Оберег Девятой Жизни"); }
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
-            lines.add(Component.literal("Curios: ожерелье. Спасение от смертельного удара раз в 5 минут."));
+            lines.add(Component.translatable("item.slavicmyths.nine_mor_amulet.effect"));
         }
         @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext context, ItemStack stack) { return "necklace".equals(context.identifier()); }
     }

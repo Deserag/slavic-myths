@@ -7439,5 +7439,15 @@
   "exchange_accessories.gate.kalin": "Requires victory over Tsar Kalin",
   "exchange_accessories.gate.idol": "Requires victory over Idolishche",
   "yaga.accessories": "Accessories",
-  "bayun.dialogue.accessories": "Exchange accessories"
+  "bayun.dialogue.accessories": "Exchange accessories",
+  "item.slavicmyths.gneteya_amulet.tip.0": "✦ LAST WARD",
+  "item.slavicmyths.gneteya_amulet.tip.1": "Prevents a lethal hit • leaves 1 HP",
+  "item.slavicmyths.gneteya_amulet.tip.2": "Absorption III — 8 s • Resistance II — 5 s",
+  "item.slavicmyths.gneteya_amulet.tip.3": "Cooldown: 10 minutes • necklace slot",
+  "message.slavicmyths.gneteya_saved": "Gneteya’s Amulet saved you from a lethal hit!",
+  "item.slavicmyths.nine_mor_amulet": "Ward of the Ninth Life",
+  "item.slavicmyths.steppe_prince_cloak": "Cloak of the Land Prince",
+  "item.slavicmyths.steppe_prince_cloak.effect.0": "+10% damage and speed; +5% critical chance",
+  "item.slavicmyths.steppe_prince_cloak.effect.1": "−15% detection; +15% summoned creature damage",
+  "item.slavicmyths.nine_mor_amulet.effect": "Curios: necklace. Prevents a lethal hit once every 5 minutes."
 }

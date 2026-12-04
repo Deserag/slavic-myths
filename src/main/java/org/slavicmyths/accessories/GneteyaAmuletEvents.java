@@ -25,7 +25,7 @@ public final class GneteyaAmuletEvents {
         event.setNewDamage(Math.max(0F,player.getHealth()-1F));
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,2),player);
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,100,1),player);
-        player.displayClientMessage(Component.literal("Оберег Гнетеи спас от смертельного удара!"),true);
+        player.displayClientMessage(Component.translatable("message.slavicmyths.gneteya_saved"),true);
         player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT,player.getX(),player.getY()+1,player.getZ(),45,.65,1,.65,.1);
     }
     private GneteyaAmuletEvents(){}

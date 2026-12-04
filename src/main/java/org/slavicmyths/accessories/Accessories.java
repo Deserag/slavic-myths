@@ -47,10 +47,10 @@ public final class Accessories {
         }
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> text,TooltipFlag flags){
             if(id.equals("gneteya_amulet")) {
-                text.add(Component.literal("✦ ПОСЛЕДНИЙ ОБЕРЕГ").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-                text.add(Component.literal("Спасает от смертельного удара • оставляет 1 HP").withStyle(net.minecraft.ChatFormatting.AQUA));
-                text.add(Component.literal("Поглощение III — 8 с • Сопротивление II — 5 с").withStyle(net.minecraft.ChatFormatting.GRAY));
-                text.add(Component.literal("Восстановление: 10 минут • слот: ожерелье").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                text.add(Component.translatable("item.slavicmyths.gneteya_amulet.tip.0").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+                text.add(Component.translatable("item.slavicmyths.gneteya_amulet.tip.1").withStyle(net.minecraft.ChatFormatting.AQUA));
+                text.add(Component.translatable("item.slavicmyths.gneteya_amulet.tip.2").withStyle(net.minecraft.ChatFormatting.GRAY));
+                text.add(Component.translatable("item.slavicmyths.gneteya_amulet.tip.3").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
             } else text.add(Component.translatable(getDescriptionId()+".effect").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }

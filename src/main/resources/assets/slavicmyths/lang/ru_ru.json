@@ -7455,5 +7455,15 @@
   "exchange_accessories.gate.kalin": "Требуется победа над Калин-царём",
   "exchange_accessories.gate.idol": "Требуется победа над Идолищем",
   "yaga.accessories": "Украшения",
-  "bayun.dialogue.accessories": "Обмен украшений"
+  "bayun.dialogue.accessories": "Обмен украшений",
+  "item.slavicmyths.gneteya_amulet.tip.0": "✦ ПОСЛЕДНИЙ ОБЕРЕГ",
+  "item.slavicmyths.gneteya_amulet.tip.1": "Спасает от смертельного удара • оставляет 1 HP",
+  "item.slavicmyths.gneteya_amulet.tip.2": "Поглощение III — 8 с • Сопротивление II — 5 с",
+  "item.slavicmyths.gneteya_amulet.tip.3": "Восстановление: 10 минут • слот: ожерелье",
+  "message.slavicmyths.gneteya_saved": "Оберег Гнетеи спас от смертельного удара!",
+  "item.slavicmyths.nine_mor_amulet": "Оберег Девятой Жизни",
+  "item.slavicmyths.steppe_prince_cloak": "Плащ князя земель",
+  "item.slavicmyths.steppe_prince_cloak.effect.0": "+10% урона и скорости; +5% шанс крита",
+  "item.slavicmyths.steppe_prince_cloak.effect.1": "−15% обнаружения; +15% урона призванных существ",
+  "item.slavicmyths.nine_mor_amulet.effect": "Curios: ожерелье. Спасение от смертельного удара раз в 5 минут."
 }
