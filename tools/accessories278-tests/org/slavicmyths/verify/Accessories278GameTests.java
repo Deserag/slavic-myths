@@ -605,4 +605,27 @@ public final class Accessories278GameTests {
         near(t,org.slavicmyths.desert.RegionalDesertAccessories.solarSkill(p,10),13.5,"solar skill");
         t.succeed();
     }
+    @GameTest(template="empty") public static void regionalDesertPoisonAttribution(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();level.addNewPlayer(p);
+        var target=EntityType.CREEPER.create(level);
+        t.assertTrue(target!=null,"poison test target");
+        try{
+            target.setPos(p.getX()+3,p.getY(),p.getZ());target.setNoAi(true);level.addFreshEntity(target);
+            equip(p,"head",0,new ItemStack(item("venom_lord_crown")));
+            equip(p,"ring",0,new ItemStack(item("venom_blood_ring")));
+            equip(p,"necklace",0,new ItemStack(item("serpent_venom_necklace")));
+            var poison=net.minecraft.world.effect.MobEffects.POISON;
+            t.assertTrue(target.addEffect(new net.minecraft.world.effect.MobEffectInstance(poison,100),p),"player poison application");
+            t.assertTrue(target.getEffect(poison).getDuration()==150,"player poison duration bonus");
+            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.15,"one toxicity level");
+            for(int i=1;i<=5;i++)target.addEffect(new net.minecraft.world.effect.MobEffectInstance(poison,100+i*20),p);
+            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.75,"toxicity cap");
+            target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
+            t.assertTrue(target.hurt(target.damageSources().magic(),1),"native poison damage");
+            t.assertTrue(target.getMaxHealth()-target.getHealth()>2,"native poison receives source-tracked bonus");
+            equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"necklace",0,ItemStack.EMPTY);
+            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1,"poison bonus removed");
+        }finally{target.discard();p.discard();}
+        t.succeed();
+    }
 }
