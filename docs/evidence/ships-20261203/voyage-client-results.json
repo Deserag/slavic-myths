@@ -1,0 +1,80 @@
+{
+  "run": "20261203-223130",
+  "roles": {
+    "host": {
+      "exit": 0,
+      "scenario": "PASS four-class voyage I-IV; two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+    },
+    "guest": {
+      "exit": 0,
+      "scenario": "PASS four-class voyage I-IV; two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+    }
+  },
+  "cases": [
+    {
+      "class": "SMALL",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "207",
+      "maximumCrewHeightError": "0.22000000000001307"
+    },
+    {
+      "class": "MEDIUM",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "205",
+      "maximumCrewHeightError": "0.3400000000000176"
+    },
+    {
+      "class": "LARGE",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "207",
+      "maximumCrewHeightError": "0.22000000000001307"
+    },
+    {
+      "class": "LARGEST",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "200",
+      "maximumCrewHeightError": "0.2599999999999909"
+    }
+  ],
+  "scope": "Two actual TCP clients; native guest menus and normal helm/flight actions; packing and item replacement through game server APIs with test position preparation."
+}

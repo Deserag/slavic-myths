@@ -1801,15 +1801,37 @@ public final class FirstShipEntity extends Boat {
                 double correction = Math.abs(longitudinal) > .45D
                         ? Math.max(-.01D, Math.min(.01D, longitudinal * .02D)) : 0D;
                 if (clientThrottleDirection > 0) correction = Math.max(0D, correction);
-                double dx = forwardX * (clientMotionSpeed + correction)
+                // A slow server may deliver several client ticks without a new
+                // pose. Never invent travel beyond one authoritative step:
+                // otherwise dismount teleports land outside the displayed deck.
+                double travel = clientMotionSpeed + correction;
+                if (travel > 0D) travel = Math.min(travel, Math.max(0D, longitudinal + Math.abs(clientMotionSpeed)));
+                else if (travel < 0D) travel = Math.max(travel, Math.min(0D, longitudinal - Math.abs(clientMotionSpeed)));
+                double dx = forwardX * travel
                         + (Math.abs(lateralX) > .45D
                             ? Math.max(-.01D, Math.min(.01D, lateralX * .02D)) : 0D);
-                double dz = forwardZ * (clientMotionSpeed + correction)
+                double dz = forwardZ * travel
                         + (Math.abs(lateralZ) > .45D
                             ? Math.max(-.01D, Math.min(.01D, lateralZ * .02D)) : 0D);
                 double yawError = ShipRigidMotion.wrapDegrees(clientMotionYaw - getYRot());
-                if (Math.abs(yawError) > 4D)
-                    yawStep += Math.max(-.05D, Math.min(.05D, yawError * .02D));
+                ShipBuildConfiguration clientConfig = modularConfiguration();
+                boolean revisionFour = clientConfig != null
+                        && clientConfig.shipClass() == ShipSectionPlan.ShipClass.LARGEST
+                        && clientConfig.hullRevision() == 4;
+                double angularLimit = revisionFour ? .85D : ShipRigidMotion.MAX_ANGULAR;
+                if (Math.abs(yawError) > .25D)
+                    yawStep = Math.max(-angularLimit, Math.min(angularLimit,
+                            yawStep + Math.max(-angularLimit, Math.min(angularLimit, yawError * .25D))));
+                if (yawStep > 0D) yawStep = Math.min(yawStep, Math.max(0D, yawError + Math.abs(clientMotionTurn)));
+                else if (yawStep < 0D) yawStep = Math.max(yawStep, Math.min(0D, yawError - Math.abs(clientMotionTurn)));
+                double waterLimit = revisionFour
+                        ? ShipRigidMotion.MAX_IV_FORWARD : ShipRigidMotion.MAX_FORWARD;
+                double stepLimit = Math.max(waterLimit, Math.abs(clientMotionSpeed));
+                double stepLength = Math.hypot(dx, dz);
+                if (stepLength > stepLimit) {
+                    dx *= stepLimit / stepLength;
+                    dz *= stepLimit / stepLength;
+                }
                 // Once the server has actually stopped, do not keep a stale
                 // horizontal offset: all virtual cargo/helm hit tests use this pose.
                 boolean settled = clientThrottleDirection == 0
@@ -1823,8 +1845,7 @@ public final class FirstShipEntity extends Boat {
                             ? 1D : ShipRigidMotion.MAX_FORWARD / distance;
                     dx = errorX * fraction;
                     dz = errorZ * fraction;
-                    yawStep = Math.max(-ShipRigidMotion.MAX_ANGULAR,
-                            Math.min(ShipRigidMotion.MAX_ANGULAR, yawError));
+                    yawStep = Math.max(-angularLimit, Math.min(angularLimit, yawError));
                 }
                 setPos(getX() + dx, clientMotionY, getZ() + dz);
                 setYRot(getYRot() + (float)yawStep);

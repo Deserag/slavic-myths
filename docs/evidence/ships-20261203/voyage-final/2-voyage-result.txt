@@ -1,0 +1,1 @@
+PASS class=LARGE actualClients=2 lift=true landing=true nativePostflightChest=true packing=true replacement=true emeralds=7 guestDiamonds=15 beds=2 layers=16 furnaceCoal=7 crewSamples=205 maximumCrewHeightError=0.26000000000146883

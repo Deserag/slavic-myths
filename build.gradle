@@ -784,6 +784,14 @@ if (project.hasProperty('ocean26ClientProbe')) {
     sourceSets.ocean26ClientProbe.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     tasks.named('compileOcean26ClientProbeJava') { dependsOn 'classes' }
     neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26ClientProbe)
+    // Separate development-only mod: visible automated clients never grab the OS cursor.
+    sourceSets { shipClientSafety {
+        java.srcDir 'tools/ship-client-safety/java'
+        resources.srcDir 'tools/ship-client-safety/resources'
+    } }
+    sourceSets.shipClientSafety.compileClasspath += sourceSets.main.compileClasspath
+    sourceSets.shipClientSafety.runtimeClasspath += sourceSets.main.runtimeClasspath
+    neoForge.mods.create('ship_client_safety').sourceSet(sourceSets.shipClientSafety)
     neoForge.runs {
         shipyardPreview {
             client()
@@ -807,6 +815,7 @@ if (project.hasProperty('ocean26ClientProbe')) {
             systemProperty 'ocean26.shipClass', project.findProperty('ocean26ShipClass') ?: 'MEDIUM'
             systemProperty 'ocean26.longForward', project.hasProperty('ocean26LongForwardProbe') ? 'true' : 'false'
             systemProperty 'ocean26.cameraChecks', project.hasProperty('ocean26CameraProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.cameraMatrix', project.hasProperty('ocean26CameraMatrixProbe') ? 'true' : 'false'
             programArgument '--quickPlaySingleplayer'
             programArgument (project.findProperty('ocean26ProbeWorld') ?: 'OCEAN26_WORLD_REQUIRED')
         }

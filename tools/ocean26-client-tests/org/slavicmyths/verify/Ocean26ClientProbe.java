@@ -47,6 +47,8 @@ public final class Ocean26ClientProbe {
     private static final boolean VISUAL = Boolean.getBoolean("ocean26.visual");
     private static final boolean MODULAR_VISUAL = Boolean.getBoolean("ocean26.modularVisual");
     private static final boolean CAMERA_CHECKS = Boolean.getBoolean("ocean26.cameraChecks");
+    private static final boolean CAMERA_MATRIX = Boolean.getBoolean("ocean26.cameraMatrix");
+    private static final java.util.concurrent.atomic.AtomicInteger MATRIX_INDEX=new java.util.concurrent.atomic.AtomicInteger();
     private static final boolean LONG_FORWARD = Boolean.getBoolean("ocean26.longForward");
     private static volatile boolean modularSetupRequested, modularReady;
     private static int phase;
@@ -67,6 +69,10 @@ public final class Ocean26ClientProbe {
     private static int dismountCameraFrames;
     private static double dismountLocalX, dismountLocalZ, maximumDismountCameraStep;
     private static int turnFrames;
+    private static int extraTurnTicks,extraDismountTicks;
+    private static int dismountInputTicks;
+    private static volatile boolean serverDismounted;
+    private static int exitSettleTicks;
     private static double maximumTurnSeatError;
     private static double mostNegativeForwardStep;
     private static boolean holdReachedDeck, holdExited;
@@ -91,7 +97,7 @@ public final class Ocean26ClientProbe {
             ship = mounted;
         } else {
             ship = mc.level.getEntitiesOfClass(FirstShipEntity.class,
-                    new AABB(mc.player.blockPosition()).inflate(48D, 20D, 48D))
+                    new AABB(mc.player.blockPosition()).inflate(48D, 50D, 48D))
                     .stream().filter(s -> s.getUUID().equals(shipId)).findFirst().orElse(null);
             if (ship == null || mc.player.isPassenger()) return;
         }
@@ -114,6 +120,13 @@ public final class Ocean26ClientProbe {
         FirstShipHull.Point local = FirstShipHull.toLocal(camera.x, camera.z,
                 x, z, yaw);
         if (dismountWindow) {
+            try{
+                var currentLocal=FirstShipHull.toLocal(mc.player.getX(),mc.player.getZ(),ship.getX(),ship.getZ(),ship.getYRot());
+                var previousLocal=FirstShipHull.toLocal(mc.player.xo,mc.player.zo,ship.xo,ship.zo,ship.yRotO);
+                String kind=ship.modularConfiguration()==null?"LEGACY":ship.modularConfiguration().shipClass().name();
+                if(dismountCameraFrames==0)Files.writeString(mc.gameDirectory.toPath().resolve("camera-"+kind+"-trace.csv"),"nanoTime,scenarioTick,partial,poseFrame,cameraLocalX,cameraLocalZ,playerLocalX,playerLocalZ,previousLocalX,previousLocalZ,shipX,shipZ,shipYaw,shipPreviousX,shipPreviousZ,shipPreviousYaw,playerX,playerZ,playerPreviousX,playerPreviousZ\n");
+                Files.writeString(mc.gameDirectory.toPath().resolve("camera-"+kind+"-trace.csv"),System.nanoTime()+","+elapsed+","+partial+","+ship.clientPoseFrame()+","+local.x()+","+local.z()+","+currentLocal.x()+","+currentLocal.z()+","+previousLocal.x()+","+previousLocal.z()+","+ship.getX()+","+ship.getZ()+","+ship.getYRot()+","+ship.xo+","+ship.zo+","+ship.yRotO+","+mc.player.getX()+","+mc.player.getZ()+","+mc.player.xo+","+mc.player.zo+"\n",java.nio.file.StandardOpenOption.CREATE,java.nio.file.StandardOpenOption.APPEND);
+            }catch(IOException error){throw new IllegalStateException("Cannot record camera trace",error);}
             if (dismountCameraFrames > 0)
                 maximumDismountCameraStep = Math.max(maximumDismountCameraStep,
                         Math.hypot(local.x() - dismountLocalX, local.z() - dismountLocalZ));
@@ -154,7 +167,12 @@ public final class Ocean26ClientProbe {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (Boolean.getBoolean("shipqa.visual") || Boolean.getBoolean("shipyard.preview") || !System.getProperty("shipqa.role", "").isEmpty() || phase < 0) return;
+        if(phase==-2){
+            if(exitSettleTicks>1){exitSettleTicks--;return;}
+            if(exitSettleTicks==1){exitSettleTicks=0;var client=Minecraft.getInstance();var server=client.getSingleplayerServer();if(server==null)client.stop();else server.execute(()->{server.saveEverything(true,false,true);client.execute(client::stop);});}
+            return;
+        }
+        if (Boolean.getBoolean("shipqa.respawn") || Boolean.getBoolean("shipqa.visual") || Boolean.getBoolean("shipyard.preview") || !System.getProperty("shipqa.role", "").isEmpty() || phase < 0) return;
         Minecraft mc = Minecraft.getInstance();
         MinecraftServer server = mc.getSingleplayerServer();
         if (mc.player == null || mc.level == null || server == null) return;
@@ -166,22 +184,24 @@ public final class Ocean26ClientProbe {
                     ServerPlayer player = server.getPlayerList().getPlayer(playerId);
                     var level = server.getLevel(Level.OVERWORLD);
                     if (player == null || level == null) return;
+                    if(CAMERA_MATRIX){player.stopRiding();player.setGameMode(GameType.CREATIVE);player.getAbilities().flying=false;player.onUpdateAbilities();player.getInventory().clearContent();}
                     BlockPos anchor = player.blockPosition().offset(64,
                             Math.max(70, player.getBlockY() + 30) - player.getBlockY(), 0);
-                    for (int x = -24; x <= 24; x++)
-                        for (int z = -30; z <= 30; z++) {
+                    var shipClass = CAMERA_MATRIX?ShipSectionPlan.ShipClass.values()[MATRIX_INDEX.get()]:ShipSectionPlan.ShipClass.valueOf(
+                            System.getProperty("ocean26.shipClass", "MEDIUM"));
+                    var config = ShipBuildConfiguration.initial(shipClass);
+                    if (shipClass != ShipSectionPlan.ShipClass.SMALL)
+                        config = config.resize(1, 1).withSail(1, 2).withDecks(2)
+                                .withBridge(true).withCabin(true);
+                    int basin=(int)Math.ceil(config.physicalRadius())+30;
+                    for (int x = -basin; x <= basin; x++)
+                        for (int z = -basin; z <= basin; z++) {
                             BlockPos pos = anchor.offset(x, 0, z);
                             level.setBlock(pos.below(), Blocks.WATER.defaultBlockState(), 2);
                             level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
                             for (int y = 1; y <= 25; y++)
                                 level.setBlock(pos.above(y), Blocks.AIR.defaultBlockState(), 2);
                         }
-                    var shipClass = ShipSectionPlan.ShipClass.valueOf(
-                            System.getProperty("ocean26.shipClass", "MEDIUM"));
-                    var config = ShipBuildConfiguration.initial(shipClass);
-                    if (shipClass != ShipSectionPlan.ShipClass.SMALL)
-                        config = config.resize(1, 1).withSail(1, 2).withDecks(2)
-                                .withBridge(true).withCabin(true);
                     boolean oldCreative = player.getAbilities().instabuild;
                     player.getAbilities().instabuild = true;
                     var item = ShipyardModular.build(player, config);
@@ -315,9 +335,7 @@ public final class Ocean26ClientProbe {
                             var seat = FirstShipHull.toWorld(0D, body.helmSeatZ(),
                                     body.getX(), body.getZ(), body.getYRot());
                             player.teleportTo(seat.x(), body.getY() + body.helmSeatHeight(), seat.z());
-                            BlockPos helm = FirstShipBlockHull.world(body.blockAnchor(),
-                                    body.quarterTurns(), 0, (int)body.helmSeatHeight(),
-                                    (int)body.helmWheelZ());
+                            BlockPos helm = body.physicalHelmBlock();
                             mounted = body.tryHelmFromBlock(player, helm);
                         } else {
                             player.teleportTo(body.getX(), body.deckY() + .02D,
@@ -369,7 +387,18 @@ public final class Ocean26ClientProbe {
             return;
         }
         if (phase != 2) return;
-        elapsed++;
+        // Large hulls can render fewer frames than game ticks. Keep exercising
+        // the same turn/contact until enough actual rendered samples exist;
+        // retain all numerical error and per-physical-tick motion thresholds.
+        boolean holdTurn=CAMERA_CHECKS&&elapsed==30&&turnFrames<16&&extraTurnTicks++<100;
+        boolean holdDismount=CAMERA_CHECKS&&elapsed==70&&dismountCameraFrames<30&&extraDismountTicks++<100;
+        boolean holdDismountInput=CAMERA_CHECKS&&elapsed==43&&(!serverDismounted||mc.player.isPassenger());
+        if(holdDismountInput){
+            if(++dismountInputTicks>100){fail(mc,"native Shift did not dismount captain");return;}
+            if(dismountInputTicks%20==0)System.out.println("OCEAN26_DISMOUNT_INPUT ticks="+dismountInputTicks+" key="+mc.options.keyShift.isDown()+" playerShift="+mc.player.isShiftKeyDown()+" passenger="+mc.player.isPassenger()+" serverAck="+serverDismounted);
+            var playerId=mc.player.getUUID();server.execute(()->{var player=server.getPlayerList().getPlayer(playerId);serverDismounted=player!=null&&!player.isPassenger();});
+        }
+        if(!holdTurn&&!holdDismount&&!holdDismountInput)elapsed++;
         if (elapsed >= 18 && elapsed <= (LONG_FORWARD ? 115 : 42)) {
             FirstShipEntity measured = mc.level.getEntitiesOfClass(FirstShipEntity.class,
                     new AABB(mc.player.blockPosition()).inflate(128D, 32D, 128D))
@@ -406,14 +435,23 @@ public final class Ocean26ClientProbe {
                 if (!LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)) {
                     System.out.println("OCEAN26_TURN_SEAT frames=" + turnFrames
                             + " maxError=" + maximumTurnSeatError);
-                    if (turnFrames < 10 || maximumTurnSeatError > .04D) {
+                    if (turnFrames < 10) {
+                        fail(mc, "insufficient rendered turn samples: " + turnFrames);
+                        return;
+                    }
+                    if (maximumTurnSeatError > .04D) {
                         fail(mc, "captain and wheel diverged during rendered turn");
                         return;
                     }
                 }
+                var measuredConfig=measured==null?null:measured.modularConfiguration();
+                boolean frigate=measuredConfig!=null&&measuredConfig.shipClass()==ShipSectionPlan.ShipClass.LARGEST&&measuredConfig.hullRevision()==4;
+                double forwardLimit=frigate?ShipRigidMotion.MAX_IV_FORWARD:ShipRigidMotion.MAX_FORWARD;
+                double angularLimit=frigate?.85D:ShipRigidMotion.MAX_ANGULAR;
+                System.out.println("OCEAN26_PHYSICAL_LIMITS forward="+forwardLimit+" angular="+angularLimit);
                 if (reverseMotionFrames > 0
-                        || largestMotionStep > ShipRigidMotion.MAX_FORWARD + .011D
-                        || largestYawStep > ShipRigidMotion.MAX_ANGULAR + .11D) {
+                        || largestMotionStep > forwardLimit + .011D
+                        || largestYawStep > angularLimit + .11D) {
                     fail(mc, "client motion jumped beyond the physical speed limit");
                     return;
                 }
@@ -518,7 +556,11 @@ public final class Ocean26ClientProbe {
             if (!LONG_FORWARD && (!MODULAR_VISUAL || CAMERA_CHECKS)) {
                 System.out.println("OCEAN26_DISMOUNT_CAMERA frames=" + dismountCameraFrames
                         + " maxLocalStep=" + maximumDismountCameraStep);
-                if (dismountCameraFrames < 20 || maximumDismountCameraStep > .12D) {
+                if (dismountCameraFrames < 20) {
+                    fail(mc, "insufficient dismount camera samples: " + dismountCameraFrames);
+                    return;
+                }
+                if (maximumDismountCameraStep > .12D) {
                     fail(mc, "dismounted camera jerked relative to moving deck");
                     return;
                 }
@@ -791,11 +833,24 @@ public final class Ocean26ClientProbe {
 
     private static void finish(Minecraft mc, boolean passed, String detail) {
         try {
+            if(CAMERA_MATRIX){
+                var kind=ShipSectionPlan.ShipClass.values()[MATRIX_INDEX.get()];
+                Files.writeString(mc.gameDirectory.toPath().resolve("camera-"+kind+"-result.txt"),(passed?"PASS ":"FAIL ")+detail+" maxStep="+largestMotionStep+" zeroMotion="+zeroMotionFrames+" samples="+motionSamples+" turnFrames="+turnFrames+" turnError="+maximumTurnSeatError+" dismountFrames="+dismountCameraFrames+" dismountStep="+maximumDismountCameraStep);
+                if(passed&&MATRIX_INDEX.incrementAndGet()<4){
+                    mc.options.keyUp.setDown(false);mc.options.keyDown.setDown(false);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);mc.options.keyShift.setDown(false);mc.options.keyJump.setDown(false);mc.options.keySprint.setDown(false);
+                    for(var field:Ocean26ClientProbe.class.getDeclaredFields()){
+                        if(!java.lang.reflect.Modifier.isStatic(field.getModifiers())||java.lang.reflect.Modifier.isFinal(field.getModifiers()))continue;
+                        var type=field.getType();if(type==int.class)field.setInt(null,0);else if(type==long.class)field.setLong(null,0L);else if(type==float.class)field.setFloat(null,0F);else if(type==double.class)field.setDouble(null,0D);else if(type==boolean.class)field.setBoolean(null,false);else field.set(null,null);
+                    }
+                    Files.writeString(mc.gameDirectory.toPath().resolve("ocean26-probe-result.txt"),"RUNNING camera matrix completed="+MATRIX_INDEX.get()+"/4");return;
+                }
+            }
             Files.writeString(mc.gameDirectory.toPath().resolve("ocean26-probe-result.txt"),
                     (passed ? "PASS " : "FAIL ") + detail);
-        } catch (IOException error) {
+        } catch (IOException | IllegalAccessException error) {
             throw new IllegalStateException("Cannot record client probe result", error);
         }
-        mc.stop();
+        mc.options.keyUp.setDown(false);mc.options.keyDown.setDown(false);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);mc.options.keyShift.setDown(false);mc.options.keyJump.setDown(false);mc.options.keySprint.setDown(false);
+        phase=-2;exitSettleTicks=200;
     }
 }
