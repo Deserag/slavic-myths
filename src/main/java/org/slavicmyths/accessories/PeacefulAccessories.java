@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.animal.Animal;
@@ -65,6 +66,26 @@ public final class PeacefulAccessories {
         if(!p.isCreative()&&wears(p,"worker_ring")&&workingTool(tool)&&tool.getDestroySpeed(e.getState())>1F)e.setNewSpeed(e.getNewSpeed()*1.25F);
     }
     public static boolean savesTool(ServerPlayer p){return eligible(p)&&wears(p,"craftsman_belt")&&p.getRandom().nextFloat()<.2F;}
+    /** Ask vanilla for reach with only this accessory removed, preserving other modifiers. */
+    private static boolean ordinaryReach(Player p,net.minecraft.core.BlockPos pos){
+        var attribute=p.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        var bonus=attribute==null?null:attribute.getModifier(BUILD_RANGE);
+        if(bonus==null)return true;
+        attribute.removeModifier(BUILD_RANGE);
+        try{return p.canInteractWithBlock(pos,0);}finally{attribute.addTransientModifier(bonus);}
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void placementOnly(PlayerInteractEvent.RightClickBlock e){
+        if(ordinaryReach(e.getEntity(),e.getPos()))return;
+        // Outside normal reach the additional block ray is exclusively a placement action.
+        e.setUseBlock(net.neoforged.neoforge.common.util.TriState.FALSE);
+        if(!(e.getItemStack().getItem() instanceof BlockItem))e.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void noRemoteDig(PlayerInteractEvent.LeftClickBlock e){
+        if(!ordinaryReach(e.getEntity(),e.getPos()))e.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void noRemoteBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e){
+        if(!ordinaryReach(e.getPlayer(),e.getPos()))e.setCanceled(true);
+    }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;
         var a=p.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
@@ -74,13 +95,19 @@ public final class PeacefulAccessories {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void breed(BabyEntitySpawnEvent e){
         if(e.getChild()!=null&&e.getCausedByPlayer() instanceof ServerPlayer p&&eligible(p)&&wears(p,"herder_necklace")&&e.getParentA() instanceof Animal&&e.getParentB() instanceof Animal){
-            long t=p.level().getGameTime()+5;e.getParentA().getPersistentData().putLong(BRED,t);e.getParentB().getPersistentData().putLong(BRED,t);
+            long until=p.level().getGameTime()+5;
+            for(var parent:List.of(e.getParentA(),e.getParentB())){
+                parent.getPersistentData().putLong(BRED,until);
+                parent.getPersistentData().putUUID(BRED+"Child",e.getChild().getUUID());
+            }
         }
     }
     @SubscribeEvent public static void animalTick(EntityTickEvent.Post e){
         if(e.getEntity() instanceof Animal a&&!a.level().isClientSide&&a.getPersistentData().contains(BRED)){
-            if(a.getAge()>0){a.setAge((int)Math.floor(a.getAge()*.7));a.getPersistentData().remove(BRED);}
-            else if(a.level().getGameTime()>a.getPersistentData().getLong(BRED))a.getPersistentData().remove(BRED);
+            var data=a.getPersistentData();
+            boolean spawned=data.hasUUID(BRED+"Child")&&((ServerLevel)a.level()).getEntity(data.getUUID(BRED+"Child")) instanceof Animal;
+            if(a.getAge()>0&&spawned){a.setAge((int)Math.floor(a.getAge()*.7));data.remove(BRED);data.remove(BRED+"Child");}
+            else if(a.level().getGameTime()>data.getLong(BRED)){data.remove(BRED);data.remove(BRED+"Child");}
         }
     }
     public static boolean animal(LivingEntity e){
@@ -119,9 +146,6 @@ public final class PeacefulAccessories {
         if(state.getBoolean("DefenderAccessoryGranted"))return;
         state.putBoolean("DefenderAccessoryGranted",true);
         var reward=new ItemStack(item("defender_amulet"));if(!p.getInventory().add(reward))p.drop(reward,false);
-    }
-    @SubscribeEvent public static void raid(AdvancementEvent.AdvancementEarnEvent e){
-        if(e.getEntity() instanceof ServerPlayer p&&e.getAdvancement().id().equals(ResourceLocation.parse("minecraft:adventure/hero_of_the_village")))raidVictory(p);
     }
     private static VillagerTrades.ItemListing sale(String id,int price){return (entity,random)->new MerchantOffer(new ItemCost(Items.EMERALD,price),new ItemStack(item(id)),1,10,.05F);}
     @SubscribeEvent public static void trades(VillagerTradesEvent e){

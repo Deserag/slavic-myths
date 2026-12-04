@@ -20,8 +20,8 @@ public abstract class AccessoryToolMixin {
         if(entity instanceof ServerPlayer&&PeacefulAccessories.workingTool(stack)&&stack.getDestroySpeed(state)>1F)slavicmyths$mining.set(stack);
         try{return item.mineBlock(stack,level,state,pos,entity);}finally{if(old==null)slavicmyths$mining.remove();else slavicmyths$mining.set(old);}
     }
-    @Inject(method="hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V",at=@At("HEAD"),cancellable=true)
-    private void slavicmyths$durability(int amount,ServerLevel level,ServerPlayer p,Consumer<Item> broken,CallbackInfo ci){
-        if(amount>0&&p!=null&&slavicmyths$mining.get()==(Object)this&&PeacefulAccessories.savesTool(p))ci.cancel();
+    @Inject(method="hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",at=@At("HEAD"),cancellable=true)
+    private void slavicmyths$durability(int amount,ServerLevel level,LivingEntity entity,Consumer<Item> broken,CallbackInfo ci){
+        if(amount>0&&entity instanceof ServerPlayer p&&slavicmyths$mining.get()==(Object)this&&PeacefulAccessories.savesTool(p))ci.cancel();
     }
 }
