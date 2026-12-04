@@ -82,6 +82,7 @@ public final class SlavicMyths {
         org.slavicmyths.trophy.TrophyHeads.init();
         org.slavicmyths.accessories.Accessories.init();
         org.slavicmyths.accessories.EarlyAccessories.init();
+        org.slavicmyths.accessories.PeacefulAccessories.init();
         org.slavicmyths.kurgan.DarkenedWood.init();
         org.slavicmyths.kurgan.KurganBlocks.init();
         org.slavicmyths.hunt.BossEffects.init();
