@@ -66,14 +66,18 @@ public final class WinterRanged {
     }
     public static final class Bow extends BowItem implements WeaponInputHandler {
         public Bow(){super(new Item.Properties().durability(680).rarity(Rarity.RARE));}
+        @Override protected void shootProjectile(LivingEntity shooter,Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
+            if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+4);
+            super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
+        }
         @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand h){return super.use(level,p,h);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
             if(!valid(p,held,a)||held.getItem()!=this)return;
             String key="bow_"+a.id();if(!ready(p,key))return;
-            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,16)){cd(p,key,100);wear(p,held);}
+            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,30)){cd(p,key,100);wear(p,held);}
             else if(a==Action.SHIFT_RIGHT_CLICK){
-                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,6,i*5))shots++;
+                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,12,i*5))shots++;
                 if(shots>0){cd(p,key,240);wear(p,held);}
             }
         }
@@ -81,6 +85,10 @@ public final class WinterRanged {
     }
     public static final class Crossbow extends CrossbowItem implements WeaponInputHandler {
         public Crossbow(){super(new Item.Properties().durability(720).rarity(Rarity.UNCOMMON));}
+        @Override protected void shootProjectile(LivingEntity shooter,Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
+            if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+4);
+            super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
+        }
         @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand h){return super.use(level,p,h);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
@@ -93,7 +101,7 @@ public final class WinterRanged {
             if(a!=Action.SHIFT_LEFT_CLICK||!ready(p,"crossbow_fire")||!charged(held))return;
             boolean special=charged(held);
             if(special&&held.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getLong(READY)>now(p))return;
-            if(special?shard(p,20):arrow(p,held,13,0)){
+            if(special?shard(p,30):arrow(p,held,13,0)){
                 if(special)charge(held,false,0);cd(p,"crossbow_fire",25);wear(p,held);
             }
         }

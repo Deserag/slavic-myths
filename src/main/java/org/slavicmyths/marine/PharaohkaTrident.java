@@ -37,6 +37,9 @@ public final class PharaohkaTrident extends TridentItem {
             .attributes(org.slavicmyths.combat.MaceItem.attributes(28F,1.35F)));
     }
     public static void init() {}
+    @Override public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, LivingEntity user, int remaining) {
+        super.releaseUsing(stack,level,user,Math.min(remaining,getUseDuration(stack,user)-10));
+    }
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,
             List<Component> lines, TooltipFlag flags) {

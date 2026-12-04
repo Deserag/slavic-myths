@@ -121,7 +121,7 @@ public final class MarineWeapons {
         } else return;
         LivingEntity target = event.getEntity();
         if (!Abilities.canHit(owner, target)) return;
-        if (target.isInWaterOrBubble()) event.setNewDamage(event.getNewDamage() + 3F);
+        if (direct instanceof ServerPlayer && target.isInWaterOrBubble()) event.setNewDamage(event.getNewDamage() + 3F);
         long now = owner.serverLevel().getGameTime();
         if (now >= owner.getPersistentData().getLong(HARPOON_READY)) {
             owner.getPersistentData().putLong(HARPOON_READY, now + 200);

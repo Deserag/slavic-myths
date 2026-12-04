@@ -44,7 +44,7 @@ public final class LegendaryExtraSkills {
         AXE("nine_mor_axe","nine_mor_axe_bone_guard",Action.SHIFT_LEFT_CLICK,280,2,
             "Костяной заслон: 8 ед. поглощения на 6 с., откат 14 с."),
         POLOZ("poloz_whip","poloz_serpent_grasp",Action.SHIFT_LEFT_CLICK,200,1,
-            "Змеиный захват: 20 урона и притягивание доступной цели, 8 блоков, откат 10 с."),
+            "Змеиный захват: 32 урона и притягивание доступной цели, 8 блоков, откат 10 с."),
         KARACHUN("karachun_scythe","karachun_shadow_step",Action.RIGHT_CLICK,240,2,
             "Сумрачный шаг: Скорость II на 4 с. и Сопротивление I на 2 с., откат 12 с."),
         PHARAOHKA("pharaohka_trident","pharaohka_water_lance",Action.SHIFT_LEFT_CLICK,160,2,
@@ -211,7 +211,7 @@ public final class LegendaryExtraSkills {
             }
             case POLOZ -> {
                 var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,20,ParticleTypes.CRIT))return false;
+                var t=targets.get(0);if(!hit(p,t,32,ParticleTypes.CRIT))return false;
                 if(control(p,t)){Vec3 delta=p.position().subtract(t.position()).multiply(1,0,1).normalize();
                     t.push(delta.x*.9,.12,delta.z*.9);}
                 return true;
