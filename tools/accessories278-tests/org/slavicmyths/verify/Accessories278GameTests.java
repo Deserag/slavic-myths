@@ -690,4 +690,26 @@ public final class Accessories278GameTests {
         t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("badlands"),"caskets remain disabled");
         p.discard();t.succeed();
     }
+
+    @GameTest(template="empty") public static void netherProgressionRuneContracts(GameTestHelper t){
+        var boots=new ItemStack(Items.DIAMOND_BOOTS);var sword=new ItemStack(Items.DIAMOND_SWORD);var bow=new ItemStack(Items.BOW);
+        for(String id:org.slavicmyths.netherboss.NetherProgressionRunes.IDS){
+            var rune=new ItemStack(org.slavicmyths.netherboss.NetherProgressionRunes.item(id));
+            t.assertTrue(org.slavicmyths.rpg.Runes.rune(rune).equals(id),"registered "+id);
+            t.assertTrue(org.slavicmyths.rpg.RuneDefinition.ALL.containsKey(id),"definition "+id);
+            t.assertTrue(rune.getRarity()==(id.equals("navya_roots")?Rarity.RARE:Rarity.EPIC),"rarity "+id);
+            t.assertTrue(org.slavicmyths.rpg.Runes.compatible(boots,id)==id.equals("navya_roots"),"boots "+id);
+            t.assertTrue(org.slavicmyths.rpg.Runes.compatible(sword,id)!=id.equals("navya_roots"),"melee "+id);
+            t.assertTrue(!org.slavicmyths.rpg.Runes.compatible(bow,id),"not bow "+id);
+            t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
+        }
+        for(int marks=0;marks<=5;marks++)near(t,org.slavicmyths.netherboss.NetherProgressionRunes.debtBonus(marks),.08*marks,"debt "+marks);
+        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(20,15,20),2,"normal hunger");
+        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(100,15,20),4,"normal cap");
+        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(20,5,20),4,"low health hunger");
+        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(100,5,20),6,"low health cap");
+        near(t,.85*(1+org.slavicmyths.netherboss.NetherProgressionRunes.slowCorrection(0)),.925,"half slowness I");
+        near(t,.70*(1+org.slavicmyths.netherboss.NetherProgressionRunes.slowCorrection(1)),.85,"half slowness II");
+        t.succeed();
+    }
 }

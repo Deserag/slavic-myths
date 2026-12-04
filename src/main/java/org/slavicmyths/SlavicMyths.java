@@ -25,6 +25,7 @@ public final class SlavicMyths {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,org.slavicmyths.earth.EarthConfig.SPEC,"slavicmyths-earth-spirit.toml");
         org.slavicmyths.item.ItemState.COMPONENTS.register(bus);
         org.slavicmyths.netherboss.NetherBossItems.init();
+        org.slavicmyths.netherboss.NetherProgressionRunes.init();
         org.slavicmyths.posad.PosadBeds.init();
          org.slavicmyths.posad.boss.ShackledSickleContent.init();
         org.slavicmyths.posad.PosadTestProofs.init();

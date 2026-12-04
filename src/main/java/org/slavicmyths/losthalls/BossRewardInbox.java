@@ -19,7 +19,7 @@ public final class BossRewardInbox {
  public static BossRewardAuthority.Entry prepare(MinecraftServer server,String key,String kind,UUID recipient,int cores,long readyAt){try{var entry=authority(server).pin(new BossRewardAuthority.Entry(key,kind,recipient,cores,readyAt));var player=server.getPlayerList().getPlayer(entry.recipient());if(player!=null)player.getPersistentData().putBoolean(ACTIVE,true);return entry;}catch(java.io.IOException|IllegalArgumentException failure){System.getLogger("slavicmyths.rewards").log(System.Logger.Level.ERROR,"Boss reward preserved/blocked: "+failure.getMessage());return null;}}
  private static ItemStack head(TrophyHeads.Kind kind){return new ItemStack(TrophyHeads.ITEMS.get(kind).get());}
  private static List<ItemStack> batch(BossRewardAuthority.Entry e){List<ItemStack> original=switch(e.kind()){
-  case "guardian_head"->List.of(head(TrophyHeads.Kind.GROVE_GUARDIAN));case "zharenitsa_head"->List.of(head(TrophyHeads.Kind.ZHARENITSA));
+  case "guardian_head"->List.of(head(TrophyHeads.Kind.GROVE_GUARDIAN),new ItemStack(org.slavicmyths.netherboss.NetherProgressionRunes.item("navya_roots")));case "zharenitsa_head"->List.of(head(TrophyHeads.Kind.ZHARENITSA));
   case "posten"->List.of(head(TrophyHeads.Kind.POSTEN),new ItemStack(HallsContent.item("posten_heart")),new ItemStack(ShadowFace.RUNE.get()),new ItemStack(org.slavicmyths.rpg.RuneFoundation.item("soul")));
   case "morova_21x","trizna_21x"->org.slavicmyths.netherboss.NetherBossRewards.batch(e.kind().equals("morova_21x"),e.cores());
   case "posad_test_pair_half"->List.of();

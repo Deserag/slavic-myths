@@ -7670,5 +7670,14 @@
   "item.slavicmyths.petrification_crown.effect": "Иммунитет к обычному обездвиживанию; +30% пробития; каждый 6-й удар окаменяет на 3 с, по боссу +50% урона; откат 20 с",
   "item.slavicmyths.unbreakable_mountain_heart": "Сердце несокрушимой горы",
   "item.slavicmyths.unbreakable_mountain_heart.effect": "Активация: 10 с −60% входящего урона, иммунитет к обычному контролю, +50% урона ближнего боя, −40% скорости; затем 5 с +25% входящего урона; откат 90 с",
-  "key.slavicmyths.unbreakable_mountain_heart": "Сердце несокрушимой горы"
+  "key.slavicmyths.unbreakable_mountain_heart": "Сердце несокрушимой горы",
+  "item.slavicmyths.rune_navya_roots": "Руна Навьих корней",
+  "item.slavicmyths.rune_navya_roots.desc": "−50% силы обычного замедления. После трёх вражеских попаданий обездвиживает обычных противников в радиусе 4 блоков на 3 с. Перезарядка 25 с.",
+  "item.slavicmyths.rune_navya_roots.compatible": "Ботинки",
+  "item.slavicmyths.rune_unpaid_debt": "Руна неоплаченного долга",
+  "item.slavicmyths.rune_unpaid_debt.desc": "Успешные удары по одной цели дают метки: +8% урона следующего удара за метку, до 5. Шестой удар +40% и снимает метки. Перезарядка 8 с.",
+  "item.slavicmyths.rune_unpaid_debt.compatible": "Оружие ближнего боя",
+  "item.slavicmyths.rune_beast_hunger": "Руна звериного голода",
+  "item.slavicmyths.rune_beast_hunger.desc": "Вампиризм 10% фактически нанесённого прямого урона, максимум 4 HP; при здоровье ниже 30% — 20%, максимум 6 HP. Перезарядка 5 с. Периодический урон исключён.",
+  "item.slavicmyths.rune_beast_hunger.compatible": "Оружие ближнего боя"
 }

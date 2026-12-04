@@ -234,3 +234,26 @@ for item,slot in marine_specs.items():
         pixels.add(sprite.tobytes())
 assert len(pixels)==6
 print("PASS: six redesigned marine inventory icons and original model references.")
+
+# Three approved Nether boss rune inventory assets and installation definitions.
+rune_ids=("navya_roots","unpaid_debt","beast_hunger")
+rune_source=pathlib.Path("src/main/java/org/slavicmyths/rpg/Runes.java").read_text(encoding="utf-8")
+definition=pathlib.Path("src/main/java/org/slavicmyths/rpg/RuneDefinition.java").read_text(encoding="utf-8")
+pixels=set()
+for rune in rune_ids:
+    item="rune_"+rune
+    assert '"'+rune+'"' in rune_source and '"'+rune+'"' in definition
+    assert catalog.count(item+"\tmagic\tbosses_21x")==1
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item
+    for lang in (ru,en):
+        for suffix in ("",".desc",".compatible"):
+            assert lang["item.slavicmyths."+item+suffix]
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.size==(32,32)
+        sprite.verify()
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getextrema()==(0,255)
+        pixels.add(sprite.tobytes())
+assert len(pixels)==3
+print("PASS: three approved Nether rune sprites, localization and installation IDs.")

@@ -7654,5 +7654,14 @@
   "item.slavicmyths.petrification_crown.effect": "Ordinary root immunity; +30% penetration; sixth hit petrifies for 3 s or +50% damage against bosses; 20 s cooldown",
   "item.slavicmyths.unbreakable_mountain_heart": "Unbreakable Mountain Heart",
   "item.slavicmyths.unbreakable_mountain_heart.effect": "Active 10 s: −60% incoming damage, ordinary control immunity, +50% melee damage, −40% movement; then 5 s +25% damage taken; 90 s cooldown",
-  "key.slavicmyths.unbreakable_mountain_heart": "Unbreakable Mountain Heart"
+  "key.slavicmyths.unbreakable_mountain_heart": "Unbreakable Mountain Heart",
+  "item.slavicmyths.rune_navya_roots": "Rune of Navya Roots",
+  "item.slavicmyths.rune_navya_roots.desc": "−50% ordinary slowness strength. Three hostile hits root ordinary nearby enemies within 4 blocks for 3 s. Cooldown 25 s.",
+  "item.slavicmyths.rune_navya_roots.compatible": "Boots",
+  "item.slavicmyths.rune_unpaid_debt": "Rune of Unpaid Debt",
+  "item.slavicmyths.rune_unpaid_debt.desc": "Successful hits on one target build marks: +8% next-hit damage per mark, up to 5. Sixth hit deals +40% and consumes marks. Cooldown 8 s.",
+  "item.slavicmyths.rune_unpaid_debt.compatible": "Melee weapons",
+  "item.slavicmyths.rune_beast_hunger": "Rune of Beast Hunger",
+  "item.slavicmyths.rune_beast_hunger.desc": "Heals 10% of actual direct damage, up to 4 HP; below 30% health, 20%, up to 6 HP. Cooldown 5 s. Damage over time excluded.",
+  "item.slavicmyths.rune_beast_hunger.compatible": "Melee weapons"
 }
