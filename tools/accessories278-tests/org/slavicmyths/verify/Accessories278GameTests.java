@@ -49,7 +49,7 @@ public final class Accessories278GameTests {
             rank=r;active=a;slot=s;
         }
         t.assertTrue(items.contains(item("badlands_copper_crown"))&&items.contains(item("gneteya_amulet")),"catalog entries");
-        t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.isActive("tailwind_feather"),"manual dash");
+        for(String id:List.of("tailwind_feather","viy_ring","ring_of_grey_pack","badlands_copper_crown","hunter_charm","obereg_ohotnika","amulet_two_winters"))t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.isActive(id),"manual ability "+id);
         t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.slotOrder("amber_charm")==2,"passive charm slot");
         t.succeed();
     }
@@ -105,7 +105,13 @@ public final class Accessories278GameTests {
                 equip(p,slot,0,ItemStack.EMPTY);count++;
             }
         }
-        t.assertTrue(count>=72&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
+        for(var id:List.of("tide_ring","abyss_necklace","storm_bracelet","tailwind_feather","tsar_pike_belt","zhelva_amulet","bauk_cloak")){
+            var expected=List.of("ring","necklace","charm","belt","head").get(org.slavicmyths.registry.AccessoryPresentation.slotOrder(id));
+            var tag=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,ResourceLocation.fromNamespaceAndPath("curios",expected));
+            var stack=new ItemStack(item(id));
+            t.assertTrue(stack.is(tag)&&CuriosApi.isStackValid(new SlotContext(expected,p,0,false,true),stack),"restored slot "+id);
+        }
+        t.assertTrue(count>=79&&physical==6,"registry/capacity count="+count+" places="+physical);t.succeed();
     }
     @GameTest(template="empty") public static void amberActualDamageShieldDuplicateAndUnequip(GameTestHelper t){
         var p=player(t);p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.SHIELD));
