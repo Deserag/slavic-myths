@@ -21,7 +21,8 @@ public final class AccessoryPresentation {
         Map.entry("nether_aura_amulet","necklace"));
     // Manual activation (including key-bound equipped items), not automatic reactive effects.
     private static final Set<String> ACTIVE = Set.of("hunter_charm", "obereg_ohotnika",
-        "amulet_two_winters", "badlands_copper_crown", "tailwind_feather");
+        "amulet_two_winters", "badlands_copper_crown", "tailwind_feather",
+        "viy_ring", "ring_of_grey_pack");
     public static boolean isActive(String id) { return ACTIVE.contains(id); }
     public static boolean isAccessory(String id) {
         var entry = CreativeCatalog.entry(id);
