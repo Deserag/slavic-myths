@@ -49,3 +49,37 @@ for tier in range(1,4):
     elif tier==2: assert p[1]["rolls"]==1 and p[2]["conditions"][0]["chance"]==.6
     else: assert p[1]["rolls"]==3
 print("PASS: 14 item models/textures, wearable atlas, Curios tags, RU/EN names, creative tab, and all early loot references.")
+
+# The approved exchange catalogue must stay complete across code, item resources,
+# native Curios tags, creative inventory and both supported languages.
+exchange_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/ExchangeAccessories.java").read_text(encoding="utf-8")
+exchange_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(RARE|EPIC)\)',exchange_src)
+assert len(exchange_specs)==16 and sum(rank=="EPIC" for _,_,rank in exchange_specs)==2
+exchange_ids={item for item,_,_ in exchange_specs}
+assert len(exchange_ids)==16
+menu_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/ExchangeAccessoryMenu.java").read_text(encoding="utf-8")
+offers=re.findall(r'offer\("([^"]+)","([^"]*)"',menu_src)
+assert len(offers)==16 and {item for item,_ in offers}==exchange_ids
+for item,slot,rank in exchange_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        values=read(root/f"data/curios/tags/item/{candidate}.json")["values"]
+        assert ("slavicmyths:"+item in values)==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    model=read(assets/f"models/item/{item}.json")
+    assert model["textures"]["layer0"]=="slavicmyths:item/"+item,item
+    # Pillow is installed by the accessory audit workflow; verify the entire PNG
+    # independently of palette/RGBA encoding and reject fully transparent sprites.
+    from PIL import Image
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.format=="PNG" and sprite.size==(32,32),item
+        sprite.verify()
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.convert("RGBA").getchannel("A").getbbox() is not None,item
+for lang in (ru,en):
+    for i in range(4): assert lang[f"exchange_accessories.title.{i}"]
+    for _,gate in offers:
+        if gate: assert lang["exchange_accessories.gate."+gate],gate
+    assert lang["exchange_accessories.retry"] and lang["exchange_accessories.buy"]
+print("PASS: 16 exchange items, unique offers, rarity counts, exclusive slots, PNGs, models, RU/EN effects and gate labels.")
