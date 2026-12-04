@@ -32,11 +32,27 @@ public final class Accessories278GameTests {
         for(int i=0;i<61;i++)p.tick();return p;
     }
     private static Item item(String id){return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));}
-    private static void equip(ServerPlayer p,String slot,int index,ItemStack s){CuriosApi.getCuriosInventory(p).orElseThrow().setEquippedCurio(slot,index,s);p.tick();}
+    private static void equip(ServerPlayer p,String slot,int index,ItemStack s){CuriosApi.getCuriosInventory(p).orElseThrow().setEquippedCurio(slot,index,s);p.tick();p.doTick();}
     private static float damage(ServerPlayer p,net.minecraft.world.damagesource.DamageSource source){p.setHealth(20);p.invulnerableTime=0;p.hurt(source,10);return 20-p.getHealth();}
     private static void near(GameTestHelper t,double actual,double expected,String label){t.assertTrue(Math.abs(actual-expected)<.002,label+" actual="+actual+" expected="+expected);}
     private static void legacyTalent(ServerPlayer p){var d=org.slavicmyths.rpg.PathData.data(p);d.remove("Class2");var skills=new net.minecraft.nbt.CompoundTag();skills.putInt("charm_power",1);d.put("Skills",skills);}
 
+    @GameTest(template="empty") public static void accessoryCreativeOrder(GameTestHelper t){
+        var items=org.slavicmyths.registry.ModItemGroup.items(10);
+        int rank=-1,active=-1,slot=-1;
+        for(var item:items){
+            String id=BuiltInRegistries.ITEM.getKey(item).getPath();
+            int r=org.slavicmyths.registry.AccessoryPresentation.rank(item.components().getOrDefault(net.minecraft.core.component.DataComponents.RARITY,Rarity.COMMON));
+            int a=org.slavicmyths.registry.AccessoryPresentation.isActive(id)?1:0;
+            int s=org.slavicmyths.registry.AccessoryPresentation.slotOrder(id);
+            t.assertTrue(r>rank||r==rank&&(a>active||a==active&&s>=slot),"accessory order "+id);
+            rank=r;active=a;slot=s;
+        }
+        t.assertTrue(items.contains(item("badlands_copper_crown"))&&items.contains(item("gneteya_amulet")),"catalog entries");
+        t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.isActive("tailwind_feather"),"manual dash");
+        t.assertTrue(org.slavicmyths.registry.AccessoryPresentation.slotOrder("amber_charm")==2,"passive charm slot");
+        t.succeed();
+    }
     @GameTest(template="empty") public static void earlyKurganRewards(GameTestHelper t){
         for(int tier=0;tier<3;tier++)for(int seed=0;seed<6;seed++){
             var plan=org.slavicmyths.kurgan.KurganPlan.create(tier,seed);
