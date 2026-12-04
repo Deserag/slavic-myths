@@ -36,6 +36,7 @@ public final class TrialCaskets {
   if(rewards.isEmpty()||!records.consumeCasket(w,e.getPos(),tier))return;
   e.getItemStack().shrink(1);
   for(var r:rewards)Block.popResource(w,e.getPos(),new ItemStack(TrialRegionalLoot.item(r.id())));
+  for(var item:org.slavicmyths.rpg.TrialRunes.rewards(tier,luck,random))Block.popResource(w,e.getPos(),item);
   for(var item:extras(region,tier,luck,random))Block.popResource(w,e.getPos(),item);
  }
  /** Independent small-loot pool; runes will have a separate roll rather than replacing accessories. */
