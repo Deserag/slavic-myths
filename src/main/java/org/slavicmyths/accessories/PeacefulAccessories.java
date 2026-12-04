@@ -126,7 +126,7 @@ public final class PeacefulAccessories {
     /** Native environmental damage can retain a recent player's right to loot; another mob's kill cannot. */
     public static ServerPlayer lootOwner(LivingEntity victim,net.minecraft.world.damagesource.DamageSource source,boolean recentlyHit){
         if(source.getEntity() instanceof ServerPlayer player)return player;
-        return source.getEntity()==null&&recentlyHit&&victim.getKillCredit() instanceof ServerPlayer player?player:null;
+        return !(source.getEntity() instanceof LivingEntity)&&recentlyHit&&victim.getKillCredit() instanceof ServerPlayer player?player:null;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
         var p=lootOwner(e.getEntity(),e.getSource(),e.isRecentlyHit());

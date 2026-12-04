@@ -444,6 +444,17 @@ public final class Accessories278GameTests {
         for(var criterion:advancement.value().criteria().keySet())p.getAdvancements().award(advancement,criterion);
         near(t,p.getInventory().countItem(item("defender_amulet")),0,"advancement grant without actual raid victory must not award defender");t.succeed();
     }
+    @GameTest(template="empty") public static void defenderActualRaidFullInventoryAndRepeat(GameTestHelper t){
+        var p=player(t);t.getLevel().addNewPlayer(p);for(int slot=0;slot<36;slot++)p.getInventory().setItem(slot,new ItemStack(Items.DIRT,64));t.assertTrue(!p.hasPermissions(2),"raid reward recipient has no operator permissions");var center=p.blockPosition();var poi=t.getLevel().getPoiManager();var home=t.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.POINT_OF_INTEREST_TYPE).getHolderOrThrow(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME);poi.add(center,home);poi.take(h->h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME),(h,pos)->pos.equals(center),center,1);
+        var saved=new net.minecraft.nbt.CompoundTag();saved.putInt("Id",23456);saved.putBoolean("Started",true);saved.putBoolean("Active",true);saved.putInt("GroupsSpawned",1);saved.putInt("NumGroups",1);saved.putInt("PostRaidTicks",40);saved.putInt("CX",center.getX());saved.putInt("CY",center.getY());saved.putInt("CZ",center.getZ());saved.putString("Status","ongoing");var raid=new net.minecraft.world.entity.raid.Raid(t.getLevel(),saved);var raider=EntityType.PILLAGER.create(t.getLevel());raid.joinRaid(1,raider,center.offset(3,0,0),false);raider.hurt(p.damageSources().playerAttack(p),1000);
+        t.runAfterDelay(2,()->{
+            var gifts=new ArrayList<net.minecraft.world.entity.item.ItemEntity>();java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> observe=event->{if(event.getLevel()==t.getLevel()&&event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity item&&item.getItem().is(item("defender_amulet")))gifts.add(item);};net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,observe);
+            try{
+                raid.tick();t.assertTrue(raid.isVictory(),"native full-inventory raid reaches victory");near(t,p.getInventory().countItem(item("defender_amulet")),0,"full native inventory retains no hidden reward copy");t.assertTrue(gifts.size()==1&&!gifts.get(0).isRemoved()&&gifts.get(0).getItem().getCount()==1,"native victory drops exactly one real reward for full inventory");t.assertTrue(org.slavicmyths.military.MilitaryQuests.state(p).getBoolean("DefenderAccessoryGranted"),"full inventory still records one-time reward delivery");
+                saved.putInt("Id",23457);var repeat=new net.minecraft.world.entity.raid.Raid(t.getLevel(),saved);try{var next=EntityType.PILLAGER.create(t.getLevel());repeat.joinRaid(1,next,center.offset(4,0,0),false);next.hurt(p.damageSources().playerAttack(p),1000);repeat.tick();t.assertTrue(repeat.isVictory(),"second actual native raid also wins");t.assertTrue(gifts.size()==1,"repeat native victory cannot duplicate full-inventory reward");}finally{repeat.stop();}t.succeed();
+            }finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observe);raid.stop();poi.remove(center);t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
+        });
+    }
     @GameTest(template="empty") public static void defenderActualRaidVictoryAfterPriorAdvancement(GameTestHelper t){
         var p=player(t);t.getLevel().addNewPlayer(p);var advancement=p.getServer().getAdvancements().get(ResourceLocation.parse("minecraft:adventure/hero_of_the_village"));
         for(var criterion:advancement.value().criteria().keySet())p.getAdvancements().award(advancement,criterion);
@@ -1060,6 +1071,16 @@ public final class Accessories278GameTests {
         t.assertTrue(!menu.clickMenuButton(p,99),"invalid offer rejected");
         var forged=new org.slavicmyths.accessories.ExchangeAccessoryMenu(18,p.getInventory(),v.getId(),3);
         t.assertTrue(!forged.clickMenuButton(p,0),"wrong vendor packet rejected");t.succeed();
+    }
+    @GameTest(template="empty") public static void butcherActualAnvilKillCredit(GameTestHelper t){
+        var p=player(t);var counts=new ArrayList<Map<Item,Integer>>();
+        for(int pass=0;pass<2;pass++){
+            equip(p,"necklace",0,pass==0?ItemStack.EMPTY:new ItemStack(item("butcher_amulet")));var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.position().add(2,0,0));cow.setNoAi(true);cow.setNoGravity(true);t.getLevel().addFreshEntity(cow);cow.hurt(p.damageSources().playerAttack(p),1);cow.invulnerableTime=0;
+            var high=cow.blockPosition().above(3);t.getLevel().setBlockAndUpdate(high,net.minecraft.world.level.block.Blocks.ANVIL.defaultBlockState());var anvil=net.minecraft.world.entity.item.FallingBlockEntity.fall(t.getLevel(),high,net.minecraft.world.level.block.Blocks.ANVIL.defaultBlockState());anvil.moveTo(cow.position());anvil.setHurtsEntities(2,40);anvil.causeFallDamage(20,1,t.getLevel().damageSources().fall());
+            t.assertTrue(!cow.isAlive()&&cow.getLastDamageSource()!=null&&cow.getLastDamageSource().is(net.minecraft.world.damagesource.DamageTypes.FALLING_ANVIL),"native falling-anvil damage kills animal");t.assertTrue(cow.getKillCredit()==p,"native anvil death retains recent player loot credit");anvil.discard();
+            var carcasses=t.getLevel().getEntitiesOfClass(org.slavicmyths.textile.Carcass.class,cow.getBoundingBox().inflate(2));t.assertTrue(carcasses.size()==1,"native credited environmental death creates carcass");var carcass=carcasses.get(0);carcass.getRandom().setSeed(555);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item("butchering_knife")));carcass.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);var map=new HashMap<Item,Integer>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,cow.getBoundingBox().inflate(3))){map.merge(drop.getItem().getItem(),drop.getItem().getCount(),Integer::sum);drop.discard();}counts.add(map);cow.discard();
+        }
+        t.assertTrue(counts.get(0).getOrDefault(Items.BEEF,0)>0,"native anvil carcass yields meat");near(t,counts.get(1).getOrDefault(Items.BEEF,0),counts.get(0).get(Items.BEEF)*2,"butcher doubles native nonliving-entity environmental kill credit");t.succeed();
     }
     @GameTest(template="empty") public static void butcherActualOtherMobFinisher(GameTestHelper t){
         var p=player(t);var zombie=EntityType.ZOMBIE.create(t.getLevel());zombie.moveTo(p.position());var counts=new ArrayList<Map<Item,Integer>>();
