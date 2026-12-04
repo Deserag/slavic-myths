@@ -22,6 +22,7 @@ public final class TextileEvents {
         Carcass.Kind kind=a instanceof YardAnimal y?switch(y.kind){case 0->Carcass.Kind.GOOSE;case 1->Carcass.Kind.DUCK;default->Carcass.Kind.DOMESTIC_GOAT;}:a instanceof Cow?Carcass.Kind.COW:a instanceof Pig?Carcass.Kind.PIG:a instanceof Sheep?Carcass.Kind.SHEEP:a instanceof Rabbit?Carcass.Kind.RABBIT:null;
         if(kind==null)return;
         Carcass carcass=Textiles.CARCASS.get().create(level);if(carcass==null)return;carcass.setup(kind,a.isOnFire());carcass.moveTo(a.getX(),a.getY(),a.getZ(),a.getYRot(),0);
+        if(e.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer player)org.slavicmyths.accessories.PeacefulAccessories.markCarcass(player,a,carcass);
         if(level.addFreshEntity(carcass))e.getDrops().removeIf(drop->standardLoot(kind,drop.getItem())); // XP remains on its separate vanilla path.
     }
     private static boolean standardLoot(Carcass.Kind kind,net.minecraft.world.item.ItemStack s){

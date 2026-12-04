@@ -86,12 +86,15 @@ public final class PeacefulAccessories {
     public static boolean animal(LivingEntity e){
         if(e instanceof TamableAnimal pet&&pet.isTame()||org.slavicmyths.combat.CombatTargeting.affiliation(e)!=null)return false;
         String id=BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
-        return CreatureProperties.nature(e)==CreatureProperties.Nature.ANIMAL||e instanceof org.slavicmyths.entity.WildlifeEntity||e instanceof org.slavicmyths.savanna.SavannaAnimal||Set.of("black_hyena","veteran_hyena","steppe_pack_jackal","great_griffon_vulture","tsar_pike","northern_wolverine","mother_bear").contains(id);
+        return e instanceof org.slavicmyths.husbandry.YardAnimal||CreatureProperties.nature(e)==CreatureProperties.Nature.ANIMAL||e instanceof org.slavicmyths.entity.WildlifeEntity||e instanceof org.slavicmyths.savanna.SavannaAnimal||Set.of("black_hyena","veteran_hyena","steppe_pack_jackal","great_griffon_vulture","tsar_pike","northern_wolverine","mother_bear").contains(id);
+    }
+    public static void markCarcass(ServerPlayer p,LivingEntity animal,org.slavicmyths.textile.Carcass carcass){
+        if(eligible(p)&&wears(p,"butcher_amulet")&&animal(animal))carcass.getPersistentData().putBoolean("ButcherAccessoryBonus",true);
     }
     public static boolean loot(ItemStack stack){
         if(stack.isEmpty())return false;
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return VANILLA_LOOT.contains(stack.getItem())||id.getNamespace().equals("slavicmyths")&&MATERIALS.contains(id.getPath());
+        return VANILLA_LOOT.contains(stack.getItem())||id.getNamespace().equals("slavicmyths")&&(MATERIALS.contains(id.getPath())||Set.of("raw_goose","cooked_goose","raw_duck","cooked_duck","raw_goat","cooked_goat").contains(id.getPath()));
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!wears(p,"butcher_amulet")||!animal(e.getEntity()))return;

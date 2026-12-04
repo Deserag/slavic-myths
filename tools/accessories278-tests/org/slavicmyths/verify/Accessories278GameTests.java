@@ -234,6 +234,173 @@ public final class Accessories278GameTests {
         }
         t.assertTrue(!CuriosApi.isStackValid(new SlotContext("charm",p,0,false,true),new ItemStack(item("hunter_charm"))),"active hunter accepted as passive");t.succeed();
     }
+    @GameTest(template="empty") public static void crusherActualArmorAndBeastThreshold(GameTestHelper t){
+        var p=player(t);var cow=EntityType.COW.create(t.getLevel());
+        cow.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(20);
+        float full=cow.getMaxHealth();cow.setHealth(full);cow.hurt(p.damageSources().playerAttack(p),8);
+        near(t,full-cow.getHealth(),2.88,"vanilla twenty armor actual damage");
+        equip(p,"ring",0,new ItemStack(item("crusher_ring")));
+        cow.setHealth(full);cow.invulnerableTime=0;cow.hurt(p.damageSources().playerAttack(p),8);
+        near(t,full-cow.getHealth(),4.48,"crusher ignores twenty five percent actual armor points");
+        equip(p,"ring",0,ItemStack.EMPTY);
+        cow.setHealth(full);cow.invulnerableTime=0;cow.hurt(p.damageSources().playerAttack(p),8);
+        near(t,full-cow.getHealth(),2.88,"crusher removed");
+        var speed=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED;double base=p.getAttributeValue(speed);
+        p.setHealth(p.getMaxHealth()*.39F);equip(p,"ring",0,new ItemStack(item("beast_essence_ring")));
+        near(t,p.getAttributeValue(speed),base*1.3,"beast low health attack speed");
+        p.setHealth(p.getMaxHealth()*.4F);p.tick();p.doTick();near(t,p.getAttributeValue(speed),base,"beast strict forty percent boundary");t.succeed();
+    }
+    @GameTest(template="empty") public static void healerSharesActualRestoredHealth(GameTestHelper t){
+        var p=player(t);var wolf=EntityType.WOLF.create(t.getLevel());wolf.setTame(true,true);wolf.setOwnerUUID(p.getUUID());wolf.moveTo(p.position());wolf.setHealth(5);t.getLevel().addFreshEntity(wolf);
+        equip(p,"charm",0,new ItemStack(item("healer_charm")));
+        p.setHealth(p.getMaxHealth()-1);p.heal(10);
+        near(t,wolf.getHealth(),5.25,"only one actual restored HP shares one quarter HP");
+        p.heal(10);near(t,wolf.getHealth(),5.25,"overhealing does not share");
+        equip(p,"charm",0,ItemStack.EMPTY);p.setHealth(p.getMaxHealth()-1);p.heal(1);
+        near(t,wolf.getHealth(),5.25,"removed healer does not share");wolf.discard();t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeActualSleepAndExhaustion(GameTestHelper t){
+        var p=player(t);var zombie=EntityType.ZOMBIE.create(t.getLevel());zombie.moveTo(p.position());
+        equip(p,"ring",0,new ItemStack(item("exhaustion_ring")));
+        zombie.hurt(p.damageSources().indirectMagic(p,p),2);
+        t.assertTrue(zombie.getPersistentData().getLong("ExchangeAccessoryExhaustion")>t.getLevel().getGameTime(),"magical hit applies exhaustion");
+        near(t,damage(p,p.damageSources().mobAttack(zombie)),8.5,"exhausted enemy actual damage");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"necklace",0,new ItemStack(item("dream_necklace")));
+        long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.25F)seed++;
+        zombie.invulnerableTime=0;p.getRandom().setSeed(seed);zombie.hurt(p.damageSources().playerAttack(p),1);
+        t.assertTrue(org.slavicmyths.accessories.ExchangeAccessories.asleep(zombie),"successful actual hit sleeps hostile mob");
+        zombie.invulnerableTime=0;zombie.hurt(p.damageSources().playerAttack(p),1);
+        t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessories.asleep(zombie),"next hit wakes without reapplying sleep");t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeActualPaymentAndDuplicateRequest(GameTestHelper t){
+        var p=player(t);var v=EntityType.VILLAGER.create(t.getLevel());v.moveTo(p.position());
+        v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.CLERIC).setLevel(3));
+        t.getLevel().addFreshEntity(v);
+        var menu=new org.slavicmyths.accessories.ExchangeAccessoryMenu(17,p.getInventory(),v.getId(),2);
+        p.getInventory().setItem(0,new ItemStack(item("ovinnaya_zola"),8));
+        t.assertTrue(menu.clickMenuButton(p,0),"valid exchange succeeds");
+        near(t,p.getInventory().countItem(item("ovinnaya_zola")),4,"actual resources consumed");
+        near(t,p.getInventory().countItem(item("longevity_necklace")),1,"actual accessory received");
+        t.assertTrue(!menu.clickMenuButton(p,0),"duplicate immediate request rejected");
+        near(t,p.getInventory().countItem(item("ovinnaya_zola")),4,"duplicate does not consume resources");
+        t.assertTrue(!menu.clickMenuButton(p,99),"invalid offer rejected");
+        var forged=new org.slavicmyths.accessories.ExchangeAccessoryMenu(18,p.getInventory(),v.getId(),3);
+        t.assertTrue(!forged.clickMenuButton(p,0),"wrong vendor packet rejected");t.succeed();
+    }
+    @GameTest(template="empty") public static void butcherActualGooseDrops(GameTestHelper t){
+        var p=player(t);int[] counts=new int[2];
+        var boxes=new java.util.ArrayList<net.minecraft.world.phys.AABB>();
+        t.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT).set(true,t.getLevel().getServer());
+        for(int pass=0;pass<2;pass++){
+            if(pass==1)equip(p,"necklace",0,new ItemStack(item("butcher_amulet")));
+            var goose=(LivingEntity)BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("slavicmyths:goose")).create(t.getLevel());
+            t.assertTrue(goose.isAlive(),"new goose alive");
+            goose.moveTo(p.position().add(pass*8,0,0));goose.getRandom().setSeed(555);t.getLevel().addFreshEntity(goose);
+            boxes.add(goose.getBoundingBox().inflate(3));goose.hurt(p.damageSources().playerAttack(p),1000);
+            t.assertTrue(!goose.isAlive(),"goose killed through damage");
+        }
+        t.runAfterDelay(2,()->{
+            p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item("butchering_knife")));
+            for(int pass=0;pass<2;pass++){
+                var carcasses=t.getLevel().getEntitiesOfClass(org.slavicmyths.textile.Carcass.class,boxes.get(pass));
+                t.assertTrue(carcasses.size()==1,"one real carcass per kill");
+                var carcass=carcasses.get(0);carcass.getRandom().setSeed(555);
+                t.assertTrue(carcass.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND).consumesAction(),"actual knife processing");
+                carcass.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+            }
+            t.runAfterDelay(2,()->{
+                for(int pass=0;pass<2;pass++)for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,boxes.get(pass))){
+                    if(drop.getItem().is(item("raw_goose")))counts[pass]+=drop.getItem().getCount();drop.discard();
+                }
+                t.assertTrue(counts[0]>0,"real carcass meat dropped");
+                near(t,counts[1],counts[0]*2,"butcher doubles real carcass meat once");t.succeed();
+            });
+        });
+    }
+    @GameTest(template="empty") public static void exchangeActualCombatAndCleanse(GameTestHelper t){
+        var p=player(t);var cow=EntityType.COW.create(t.getLevel());
+        p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+        float full=cow.getMaxHealth();cow.setHealth(full);cow.hurt(p.damageSources().playerAttack(p),2);float base=full-cow.getHealth();
+        equip(p,"belt",0,new ItemStack(item("heavyweight_belt")));
+        cow.setHealth(full);cow.invulnerableTime=0;cow.hurt(p.damageSources().playerAttack(p),2);
+        near(t,full-cow.getHealth(),base*1.3,"heavyweight actual physical hit");
+        equip(p,"belt",0,ItemStack.EMPTY);
+        equip(p,"ring",0,new ItemStack(item("lucky_ring")));
+        long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.2F)seed++;
+        p.getRandom().setSeed(seed);cow.setHealth(full);cow.invulnerableTime=0;cow.hurt(p.damageSources().playerAttack(p),2);
+        near(t,full-cow.getHealth(),base*2,"lucky actual double damage");
+        equip(p,"ring",0,ItemStack.EMPTY);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,200));
+        equip(p,"head",0,new ItemStack(item("pure_blood_headband")));
+        t.assertTrue(!p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"cleanse actual harmful effect");
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,200));p.tick();p.doTick();
+        t.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"cleanse respects cooldown");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void peacefulActualExperienceAndMining(GameTestHelper t){
+        var p=player(t);p.giveExperiencePoints(40);near(t,p.totalExperience,40,"base XP");
+        equip(p,"ring",0,new ItemStack(item("wisdom_ring")));p.giveExperiencePoints(40);
+        near(t,p.totalExperience,90,"wisdom actual XP");
+        equip(p,"ring",1,new ItemStack(item("wisdom_ring")));p.giveExperiencePoints(40);
+        near(t,p.totalExperience,140,"wisdom duplicates do not stack");
+        p.giveExperiencePoints(-20);near(t,p.totalExperience,120,"XP expense is unchanged");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
+        var stone=net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        p.setOnGround(true);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_PICKAXE));
+        float base=p.getDestroySpeed(stone);
+        equip(p,"ring",0,new ItemStack(item("worker_ring")));
+        p.setOnGround(true);
+        near(t,p.getDestroySpeed(stone),base*1.25,"actual mining speed");
+        equip(p,"ring",1,new ItemStack(item("worker_ring")));
+        p.setOnGround(true);
+        near(t,p.getDestroySpeed(stone),base*1.25,"worker duplicates do not stack");
+        p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+        near(t,p.getDestroySpeed(stone),1,"hand does not gain worker bonus");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void bossAccessoriesSlotsAndEffects(GameTestHelper t){
+        var p=player(t);
+        for(var spec:org.slavicmyths.accessories.BossAccessories.SPECS){
+            var stack=new ItemStack(item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"boss rarity "+spec.id());
+            equip(p,spec.slot(),0,stack);
+            t.assertTrue(org.slavicmyths.accessories.BossAccessories.wears(p,spec.id()),"boss equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);
+            t.assertTrue(!org.slavicmyths.accessories.BossAccessories.wears(p,spec.id()),"boss removed "+spec.id());
+        }
+        equip(p,"necklace",0,new ItemStack(item("swamp_guard_necklace")));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,200));
+        near(t,p.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN).getDuration(),100,"swamp slows half duration");
+        p.removeAllEffects();equip(p,"necklace",0,ItemStack.EMPTY);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,200));
+        near(t,p.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN).getDuration(),200,"swamp removed");
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void earlyInactiveSlots(GameTestHelper t){
+        var p=player(t);var inv=CuriosApi.getCuriosInventory(p).orElseThrow();
+        for(var entry:org.slavicmyths.accessories.Accessories.SLOTS.entrySet()){
+            equip(p,entry.getValue(),0,new ItemStack(item(entry.getKey())));
+            t.assertTrue(org.slavicmyths.accessories.Accessories.wears(p,entry.getKey()),"active "+entry.getKey());
+            inv.setSlotActive(entry.getValue(),0,false);
+            t.assertTrue(!org.slavicmyths.accessories.Accessories.wears(p,entry.getKey()),"inactive "+entry.getKey());
+            inv.setSlotActive(entry.getValue(),0,true);equip(p,entry.getValue(),0,ItemStack.EMPTY);
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void exchangeSecondWindActualLethalDamage(GameTestHelper t){
+        var p=player(t);equip(p,"charm",0,new ItemStack(item("second_wind_charm")));
+        p.setHealth(2);p.invulnerableTime=0;p.hurt(p.damageSources().fall(),100);
+        t.assertTrue(p.isAlive(),"second wind prevents ordinary lethal damage");
+        near(t,p.getHealth(),p.getMaxHealth()*.30,"second wind restores thirty percent");
+        p.invulnerableTime=0;p.hurt(p.damageSources().fall(),100);
+        t.assertTrue(!p.isAlive(),"second wind cannot repeat during ten minute cooldown");
+        var q=player(t);equip(q,"charm",0,new ItemStack(item("second_wind_charm")));
+        q.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.TOTEM_OF_UNDYING));
+        q.setHealth(2);q.invulnerableTime=0;q.hurt(q.damageSources().fall(),100);
+        t.assertTrue(q.isAlive()&&q.getOffhandItem().isEmpty(),"vanilla totem takes priority");
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(q).getLong("ExchangeAccessorySecondWind")==0,"totem does not consume accessory cooldown");
+        t.succeed();
+    }
     @GameTest(template="empty") public static void exchangeCatalogAndNativeSlots(GameTestHelper t){
         var p=player(t);var specs=org.slavicmyths.accessories.ExchangeAccessories.SPECS;
         var catalog=org.slavicmyths.accessories.ExchangeAccessoryMenu.CATALOG;
