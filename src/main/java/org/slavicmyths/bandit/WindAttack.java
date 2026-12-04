@@ -73,8 +73,8 @@ public final class WindAttack {
             if(along<0||along>8||Math.abs(across)>1.5+victim.getBbWidth()*.5||Math.abs(delta.y)>2) continue;
             float cover=exposure(w,source.getEyePosition(),victim);
             if(cover<=0) continue;
-            if(victim.hurt(source.damageSources().mobProjectile(source,source),7*cover))w.playSound(null,victim.blockPosition(),org.slavicmyths.registry.ModSounds.boss("nightingale_blade_wind_hit"),SoundSource.PLAYERS,.6F,1);
-            WindImpulse.push(victim,direction,.8*cover);
+            if(victim.hurt(source.damageSources().mobProjectile(source,source),12*cover))w.playSound(null,victim.blockPosition(),org.slavicmyths.registry.ModSounds.boss("nightingale_blade_wind_hit"),SoundSource.PLAYERS,.6F,1);
+            WindImpulse.push(victim,direction,1.4*cover);
         }
         for(int step=1;step<=8;step++) for(int lane=-3;lane<=3;lane++) {
             Vec3 point=source.position().add(direction.scale(step)).add(direction.z*lane*.5,1,-direction.x*lane*.5);

@@ -58,11 +58,9 @@ public final class LegendaryExtraSkills {
         ASHEN_CUT("ashen_greatsword","ashen_coal_cut",Action.SHIFT_LEFT_CLICK,200,2,
             "Угольный разрез: 42 урона и огонь на 4 с., дальность 6 блоков, откат 10 с."),
         TUGARIN_CROSS("tugarin_sword","tugarin_cross_slash",Action.RIGHT_CLICK,140,2,
-            "Перекрёстный удар: до 3 целей, 24 урона и кровотечение, откат 7 с."),
+            "Перекрёстный удар: до 3 целей, 12 урона и кровотечение II, откат 7 с."),
         TUGARIN_THRUST("tugarin_sword","tugarin_serpent_thrust",Action.SHIFT_LEFT_CLICK,160,2,
-            "Змеиный выпад: 28 урона и замедление на 2 с., дальность 5 блоков, откат 8 с."),
-        TUGARIN_RING("tugarin_sword","tugarin_fire_ring",Action.SHIFT_RIGHT_CLICK,240,2,
-            "Огненный круг: до 5 целей, 24 урона и огонь на 3 с., радиус 4 блока, откат 12 с."),
+            "Змеиный выпад: 16 урона, кровотечение II и замедление на 2 с., дальность 5 блоков, откат 8 с."),
         OSTROGA_SWEEP("navya_ostroga","navya_ostroga_spectral_sweep",Action.SHIFT_LEFT_CLICK,160,2,
             "Призрачный размах: 28 урона до 3 целей, радиус 4,5 блока, отталкивание; откат 8 с."),
         OSTROGA_SEAL("navya_ostroga","navya_ostroga_grave_seal",Action.SHIFT_RIGHT_CLICK,240,2,
@@ -247,15 +245,16 @@ public final class LegendaryExtraSkills {
             }
             case TUGARIN_CROSS -> {
                 boolean success=false;
-                for(var t:cone(p,4,.35,3))if(hit(p,t,24,ParticleTypes.SWEEP_ATTACK)){
-                    if(t.isAlive())RareBleedEffect.apply(p,t);
+                for(var t:cone(p,4,.35,3))if(hit(p,t,12,ParticleTypes.SWEEP_ATTACK)){
+                    if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
                     success=true;
                 }
                 return success;
             }
             case TUGARIN_THRUST -> {
                 var targets=line(p,5,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,28,ParticleTypes.CRIT))return false;
+                var t=targets.get(0);if(!hit(p,t,16,ParticleTypes.CRIT))return false;
+                 if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
                 if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
                 return true;
             }
@@ -293,17 +292,6 @@ public final class LegendaryExtraSkills {
             case INFERNAL_QUICK,EMPOWERED_QUICK -> {
                 return held.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow bow
                     && bow.quickShot(p,held);
-            }
-            case TUGARIN_RING -> {
-                boolean success=false;
-                for(var t:ring(p,4,5))if(hit(p,t,24,ParticleTypes.FLAME)){
-                    ignite(t,60);success=true;
-                }
-                if(success)for(int i=0;i<32;i++){
-                    double a=i*Math.PI/16;
-                    p.serverLevel().sendParticles(ParticleTypes.FLAME,p.getX()+Math.cos(a)*3.5,p.getY()+.25,p.getZ()+Math.sin(a)*3.5,1,0,0,0,0);
-                }
-                return success;
             }
         }
         return false;

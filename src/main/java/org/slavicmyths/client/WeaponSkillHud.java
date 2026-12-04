@@ -87,7 +87,6 @@ public final class WeaponSkillHud {
         Map.entry("ashen_coal_cut", skillTexture("ashen_coal_cut")),
         Map.entry("tugarin_cross_slash", skillTexture("tugarin_cross_slash")),
         Map.entry("tugarin_serpent_thrust", skillTexture("tugarin_serpent_thrust")),
-        Map.entry("tugarin_fire_ring", skillTexture("tugarin_fire_ring")),
         Map.entry("polkan_axe_command", skillTexture("polkan_axe_command")),
         Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
         Map.entry("skarapeya_gusli_wave", skillTexture("skarapeya_gusli_wave")),
@@ -436,7 +435,7 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("kalin_thrust","S+L",tag.getLong("KalinThrustReady")-now));
                 skills.add(new Skill("crit","",0));
             }
-            case "tugarin_sword" -> {} // All three active slots are supplied by LegendaryExtraSkills.
+            case "tugarin_sword" -> {} // Both active slots are supplied by LegendaryExtraSkills.
             case "nightingale_dagger" ->
                 skills.add(new Skill("nightingale_dagger_wind_gust", "R",VANILLA));
             case "pool_spear" ->
