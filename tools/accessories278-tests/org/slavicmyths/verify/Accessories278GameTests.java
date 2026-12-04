@@ -259,6 +259,19 @@ public final class Accessories278GameTests {
             t.assertTrue(t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(4)).isEmpty(),"doMobLoot false creates no accessory drops");t.succeed();
         }finally{rule.set(old,p.getServer());}
     }
+    @GameTest(template="empty") public static void merchantActualHeroReputationAndDemand(GameTestHelper t){
+        for(int percent:new int[]{10,25})for(int hero=0;hero<5;hero++)for(int demand:new int[]{0,20})for(boolean reputation:new boolean[]{false,true}){
+            var p=player(t);p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE,2000,hero));
+            var v=EntityType.VILLAGER.create(t.getLevel());v.moveTo(p.position());v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.FARMER));
+            if(reputation)v.getGossips().add(p.getUUID(),net.minecraft.world.entity.ai.gossip.GossipType.MAJOR_POSITIVE,20);
+            var offer=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD,20),Optional.empty(),new ItemStack(Items.BREAD),0,12,1,.05F,demand);var offers=new net.minecraft.world.item.trading.MerchantOffers();offers.add(offer);v.setOffers(offers);
+            v.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);t.assertTrue(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"native villager interaction opens trading menu");int ordinary=offer.getCostA().getCount();p.closeContainer();
+            equip(p,percent==25?"ring":"charm",0,new ItemStack(item(percent==25?"defender_amulet":"merchant_charm")));
+            v.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);t.assertTrue(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"reopen actual discounted native menu");var menu=(net.minecraft.world.inventory.MerchantMenu)p.containerMenu;int expected=Math.max(1,ordinary*(100-percent)/100);
+            near(t,offer.getCostA().getCount(),expected,"native Hero I-V reputation and demand retain current-price discount");menu.getSlot(0).set(new ItemStack(Items.EMERALD,expected));var result=menu.getSlot(2).remove(1);menu.getSlot(2).onTake(p,result);t.assertTrue(result.is(Items.BREAD)&&menu.getSlot(0).getItem().isEmpty(),"native Hero/reputation/demand sale consumes exact discounted payment");p.closeContainer();
+        }
+        t.succeed();
+    }
     @GameTest(template="empty") public static void merchantActualPricesPaymentsAndSecondPlayer(GameTestHelper t){
         var p=player(t);var other=player(t);
         for(int percent:new int[]{10,25}){
@@ -285,6 +298,31 @@ public final class Accessories278GameTests {
         p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);p.getRandom().setSeed(555);int before=p.totalExperience;for(int i=0;i<4096;i++){p.takeXpDelay=0;new net.minecraft.world.entity.ExperienceOrb(t.getLevel(),p.getX(),p.getY(),p.getZ(),1).playerTouch(p);}
         t.assertTrue(Math.abs((p.totalExperience-before)/4096.0-1.25)<.03,"small native orbs retain expected wisdom bonus without recursion");t.succeed();
     }
+    @GameTest(template="empty") public static void workerActualDepthsInNativeNether(GameTestHelper t){
+        var level=t.getLevel().getServer().getLevel(net.minecraft.world.level.Level.NETHER);t.assertTrue(level!=null,"native Nether test dimension exists");var pos=new net.minecraft.core.BlockPos(0,8,0);var ore=pos.offset(2,0,0);
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)for(int y=0;y<3;y++)level.setBlockAndUpdate(pos.offset(x,y,z),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos.below(),net.minecraft.world.level.block.Blocks.NETHERRACK.defaultBlockState());var state=net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState();level.setBlockAndUpdate(ore,state);
+        t.assertTrue(ore.getY()<=level.getSeaLevel()-16&&!level.canSeeSky(ore.above()),"native noise-generated Nether meets Depths depth and sky conditions");
+        var p=new ServerPlayer(level.getServer(),level,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"DepthsProbe"),ClientInformation.createDefault());p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);p.moveTo(pos.getBottomCenter());p.setNoGravity(true);var pick=new ItemStack(Items.DIAMOND_PICKAXE);pick.enchant(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY),5);p.setItemSlot(EquipmentSlot.MAINHAND,pick);for(int i=0;i<61;i++){p.tick();p.doTick();}
+        var combinations=List.of(List.of("mining_1","depths_iii"),List.of("mining_2","depths_iii"),List.of("mastery_iv","depths_iii"),List.of("mining_2","depths_iii","mastery_iv"));
+        for(int i=0;i<combinations.size();i++){
+            org.slavicmyths.item.ItemState.runes(pick,4,combinations.get(i));equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);p.setOnGround(true);double factor=i<2?1.30:1.35;near(t,p.getDigSpeed(state,ore),34*factor,"actual Depths native multiplicative cap");
+            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.industry.IndustryAccessories.RING.get()));p.setOnGround(true);near(t,p.getDigSpeed(state,ore),34*factor*1.25*1.12,"actual Depths cap with worker and prospector");
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void workerActualWaterFlightAndRuneCaps(GameTestHelper t){
+        var p=player(t);var pos=p.blockPosition();var ore=pos.offset(4,0,0);var state=net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState();t.getLevel().setBlockAndUpdate(ore,state);
+        t.assertTrue(ore.getY()>t.getLevel().getSeaLevel()-16||t.getLevel().canSeeSky(ore.above()),"native surface fixture does not satisfy Depths condition");
+        var pick=new ItemStack(Items.DIAMOND_PICKAXE);pick.enchant(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY),5);p.setItemSlot(EquipmentSlot.MAINHAND,pick);
+        var combinations=List.of(List.of("mining_1","depths_iii"),List.of("mining_2","depths_iii"),List.of("mastery_iv","depths_iii"),List.of("mining_2","depths_iii","mastery_iv"));
+        for(boolean water:new boolean[]{false,true})for(boolean ground:new boolean[]{false,true})for(int runes=0;runes<combinations.size();runes++){
+            for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)for(int y=-1;y<=2;y++)t.getLevel().setBlockAndUpdate(pos.offset(x,y,z),(water?net.minecraft.world.level.block.Blocks.WATER:net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+            p.moveTo(pos.getCenter());org.slavicmyths.item.ItemState.runes(pick,4,combinations.get(runes));equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);p.tick();p.doTick();p.setOnGround(ground);
+            t.assertTrue(p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)==water,"native eye fluid status matches water fixture");double vanilla=34*(water?.2:1)*(ground?1:.2);double runeFactor=new double[]{1.10,1.20,1.25,1.35}[runes];near(t,p.getDigSpeed(state,ore),vanilla*runeFactor,"native surface rune cap without jewelry");
+            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.industry.IndustryAccessories.RING.get()));p.setOnGround(ground);near(t,p.getDigSpeed(state,ore),vanilla*runeFactor*1.25*1.12,"native water/flight/rune cap and both accessory multipliers");
+        }
+        t.succeed();
+    }
     @GameTest(template="empty") public static void workerActualEnchantmentsAndEffects(GameTestHelper t){
         var p=player(t);var blocks=List.of(net.minecraft.world.level.block.Blocks.STONE,net.minecraft.world.level.block.Blocks.OAK_LOG,net.minecraft.world.level.block.Blocks.DIRT,net.minecraft.world.level.block.Blocks.HAY_BLOCK);
         var tools=new ArrayList<Item>(List.of(Items.IRON_PICKAXE,Items.IRON_AXE,Items.IRON_SHOVEL,Items.IRON_HOE,Items.WOODEN_PICKAXE,Items.STICK));
@@ -307,7 +345,8 @@ public final class Accessories278GameTests {
         var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
         @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
         var raids=org.slavicmyths.military.BanditRaids.get(t.getLevel());var anchor=p.blockPosition();
-        try{
+        var forced=new HashSet<Long>();for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){int cx=(anchor.getX()>>4)+x,cz=(anchor.getZ()>>4)+z;long key=net.minecraft.world.level.ChunkPos.asLong(cx,cz);if(!t.getLevel().getForcedChunks().contains(key)){t.getLevel().setChunkForced(cx,cz,true);forced.add(key);}t.getLevel().getChunk(cx,cz);}
+        t.runAfterDelay(5,()->{try{
             t.getLevel().setBlockAndUpdate(anchor,org.slavicmyths.military.Military.TABLE.get().defaultBlockState());
             var offers=org.slavicmyths.military.MilitaryQuests.available(p,anchor);
             var first=offers.stream().filter(q->q.getString("Id").equals("bandit_threat")).findFirst().orElseThrow();
@@ -318,14 +357,14 @@ public final class Accessories278GameTests {
             t.assertTrue(org.slavicmyths.military.MilitaryQuests.action(p,anchor,defend.getString("Key"),0),"accept native defend quest");
             t.assertTrue(!org.slavicmyths.military.MilitaryQuests.action(p,anchor,defend.getString("Key"),2),"defend cannot claim before victory");
             for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)t.getLevel().getChunk((anchor.getX()>>4)+x,(anchor.getZ()>>4)+z);
-            t.assertTrue(raids.start(t.getLevel(),anchor,UUID.randomUUID(),true),"native bandit raid spawns full group");
+            var spawned=startActualBanditRaid(t,raids,anchor);
             var raid=raids.inspect(anchor);var attackers=raid.getList("Attackers",10);t.assertTrue(attackers.size()>=3,"actual native raiders exist");
             near(t,p.getInventory().countItem(item("defender_amulet")),0,"starting raid does not grant victory reward");
-            for(var tag:attackers){var mob=t.getLevel().getEntity(((net.minecraft.nbt.CompoundTag)tag).getUUID("Id"));t.assertTrue(mob instanceof org.slavicmyths.bandit.BanditEntity,"actual bandit entity");mob.setInvulnerable(false);((LivingEntity)mob).invulnerableTime=0;mob.hurt(p.damageSources().playerAttack(p),10000);t.assertTrue(!mob.isAlive(),"native raider killed");}
+            for(var tag:attackers){var id=((net.minecraft.nbt.CompoundTag)tag).getUUID("Id");var mob=spawned.stream().filter(entity->entity.getUUID().equals(id)).findFirst().orElseThrow();t.assertTrue(mob.level()==t.getLevel()&&!mob.isRemoved(),"actual bandit entity");mob.setInvulnerable(false);((LivingEntity)mob).invulnerableTime=0;mob.hurt(p.damageSources().playerAttack(p),10000);t.assertTrue(!mob.isAlive(),"native raider killed");}
             t.assertTrue(raids.inspect(anchor).getString("EndReason").equals("VICTORY"),"native bandit raid finalizes victory");
             near(t,p.getInventory().countItem(item("defender_amulet")),1,"native bandit victory grants one defender");raids.tick(t.getLevel());near(t,p.getInventory().countItem(item("defender_amulet")),1,"repeated raid tick does not duplicate reward");
             t.assertTrue(org.slavicmyths.military.MilitaryQuests.action(p,anchor,defend.getString("Key"),2),"native bandit victory completes defend quest");near(t,p.getInventory().countItem(item("voivode_belt")),1,"native second quest grants voivode after companion");t.assertTrue(!org.slavicmyths.military.MilitaryQuests.action(p,anchor,defend.getString("Key"),2),"second quest cannot claim twice");t.succeed();
-        }finally{players.remove(p.getUUID());t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
+        }finally{players.remove(p.getUUID());t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);for(long key:forced){var chunk=new net.minecraft.world.level.ChunkPos(key);t.getLevel().setChunkForced(chunk.x,chunk.z,false);}}});
     }
     @GameTest(template="empty") public static void militiaActualQuestClaim(GameTestHelper t){
         var p=player(t);var table=p.blockPosition();t.getLevel().setBlockAndUpdate(table,org.slavicmyths.military.Military.TABLE.get().defaultBlockState());
@@ -339,6 +378,30 @@ public final class Accessories278GameTests {
         t.assertTrue(org.slavicmyths.military.MilitaryQuests.action(p,table,key,2),"native quest claim succeeds");
         near(t,p.getInventory().countItem(item("loyal_companion_belt")),1,"native claim grants companion belt");near(t,p.getInventory().countItem(item("ancient_coin")),8,"original coin reward preserved");near(t,p.getInventory().countItem(Items.ARROW),12,"original arrow reward preserved");
         t.assertTrue(!org.slavicmyths.military.MilitaryQuests.action(p,table,key,2),"repeat native claim rejected");near(t,p.getInventory().countItem(item("loyal_companion_belt")),1,"repeat claim no belt duplicate");p.containerMenu=p.inventoryMenu;t.succeed();
+    }
+    @GameTest(template="empty") public static void accessoryActualDeathAndNativeClone(GameTestHelper t){
+        var rule=t.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY);boolean prior=rule.get();
+        try{
+            for(boolean keep:new boolean[]{false,true}){
+                rule.set(keep,t.getLevel().getServer());var old=player(t);equip(old,"ring",0,new ItemStack(item("weapon_master_ring")));equip(old,"belt",0,new ItemStack(item("vitality_belt")));equip(old,"charm",0,new ItemStack(item("second_wind_charm")));org.slavicmyths.accessories.PeacefulAccessories.raidVictory(old);
+                old.invulnerableTime=0;old.hurt(old.damageSources().generic(),10000);t.assertTrue(old.isAlive(),"native second wind triggers before clone fixture");long cooldown=org.slavicmyths.rpg.PathData.data(old).getLong("ExchangeAccessorySecondWind");t.assertTrue(cooldown>t.getLevel().getGameTime(),"native second wind stores real persistent cooldown");equip(old,"charm",0,ItemStack.EMPTY);old.invulnerableTime=0;old.hurt(old.damageSources().generic(),10000);t.assertTrue(old.isDeadOrDying(),"actual lethal native hit reaches death");
+                var restored=new ServerPlayer(old.getServer(),old.serverLevel(),old.getGameProfile(),ClientInformation.createDefault());restored.connection=new Listener(restored);restored.moveTo(old.position());restored.setNoGravity(true);restored.restoreFrom(old,false);for(int i=0;i<61;i++){restored.tick();restored.doTick();}
+                near(t,restored.getMaxHealth(),keep?26:20,"native clone reapplies only retained health accessory");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),keep?5:4,"native clone has no orphan attack-speed modifier");t.assertTrue(org.slavicmyths.item.FolkAccessoryItem.equipped(restored,item("vitality_belt")).isEmpty()!=keep,"Curios native death/clone obeys keepInventory");
+                near(t,org.slavicmyths.rpg.PathData.data(restored).getLong("ExchangeAccessorySecondWind"),cooldown,"native clone cannot reset second wind cooldown");t.assertTrue(org.slavicmyths.military.MilitaryQuests.state(restored).getBoolean("DefenderAccessoryGranted"),"native clone retains one-time raid reward flag");int rewards=restored.getInventory().countItem(item("defender_amulet"));org.slavicmyths.accessories.PeacefulAccessories.raidVictory(restored);near(t,restored.getInventory().countItem(item("defender_amulet")),rewards,"death and native clone cannot duplicate raid reward");
+                equip(restored,"ring",0,ItemStack.EMPTY);equip(restored,"belt",0,ItemStack.EMPTY);near(t,restored.getMaxHealth(),20,"unequip after native clone removes retained health bonus");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),4,"unequip after native clone removes retained attack-speed bonus");
+            }
+        }finally{rule.set(prior,t.getLevel().getServer());}t.succeed();
+    }
+    @GameTest(template="empty") public static void accessoryActualDimensionTransition(GameTestHelper t)throws Exception{
+        var p=player(t);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STONE));equip(p,"ring",0,new ItemStack(item("weapon_master_ring")));equip(p,"belt",0,new ItemStack(item("builder_belt")));equip(p,"charm",0,new ItemStack(item("second_wind_charm")));p.hurt(p.damageSources().generic(),10000);t.assertTrue(p.isAlive(),"native second wind establishes dimension-transfer cooldown");long cooldown=org.slavicmyths.rpg.PathData.data(p).getLong("ExchangeAccessorySecondWind");equip(p,"charm",0,ItemStack.EMPTY);
+        var level=t.getLevel().getServer().getLevel(net.minecraft.world.level.Level.NETHER);var pos=new net.minecraft.core.BlockPos(12,80,12);for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)for(int y=0;y<3;y++)level.setBlockAndUpdate(pos.offset(x,y,z),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos.below(),net.minecraft.world.level.block.Blocks.NETHERRACK.defaultBlockState());t.getLevel().addNewPlayer(p);
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
+        @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
+        try{
+            var moved=p.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(level,pos.getBottomCenter(),Vec3.ZERO,0,0,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));t.assertTrue(moved==p&&p.level()==level,"native player dimension transition completed");for(int i=0;i<61;i++){p.tick();p.doTick();}
+            t.assertTrue(!org.slavicmyths.item.FolkAccessoryItem.equipped(p,item("weapon_master_ring")).isEmpty(),"native dimension transfer retains Curios equipment");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),5,"dimension transfer does not stack attack-speed bonus");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),5.5,"dimension transfer retains one placement range bonus");near(t,org.slavicmyths.rpg.PathData.data(p).getLong("ExchangeAccessorySecondWind"),cooldown,"dimension transfer preserves global second-wind deadline");
+            equip(p,"ring",0,ItemStack.EMPTY);equip(p,"belt",0,ItemStack.EMPTY);near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),4,"unequip after dimension transfer removes attack speed");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),4.5,"unequip after dimension transfer removes placement reach");t.succeed();
+        }finally{players.remove(p.getUUID());p.serverLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
     }
     @GameTest(template="empty") public static void accessoryActualPlayerSaveReload(GameTestHelper t){
         var original=player(t);original.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STONE));equip(original,"ring",0,new ItemStack(item("weapon_master_ring")));equip(original,"belt",0,new ItemStack(item("builder_belt")));
@@ -697,6 +760,49 @@ public final class Accessories278GameTests {
             }finally{players.remove(p.getUUID());zombie.discard();t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
         });
     }
+    @GameTest(template="empty") public static void militiaActualTwoOwnersAndDisconnect(GameTestHelper t)throws Exception{
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
+        @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(t.getLevel().getServer().getPlayerList());
+        var owners=new ArrayList<ServerPlayer>();var enemies=new ArrayList<LivingEntity>();long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.2F)seed++;
+        for(int owner=0;owner<2;owner++){
+            var p=player(t);p.moveTo(p.position().add(owner*8,0,0));t.getLevel().addNewPlayer(p);players.put(p.getUUID(),p);owners.add(p);equip(p,"belt",0,new ItemStack(item("loyal_companion_belt")));
+            for(int x=-6;x<=6;x++)for(int z=-6;z<=6;z++)t.getLevel().setBlockAndUpdate(p.blockPosition().offset(x,-1,z),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.moveTo(p.position().add(3,0,0));enemy.setNoAi(true);enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);enemy.setHealth(1000);t.getLevel().addFreshEntity(enemy);enemies.add(enemy);p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(enemy),1);
+        }
+        t.runAfterDelay(2,()->{
+            for(var owner:owners)t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID())).size()==2,"each native owner has separate two-person group owner="+owner.getUUID()+" ready="+org.slavicmyths.military.MilitaryQuests.state(owner).getLong("MilitiaAccessoryReady")+" alive="+owner.isAlive()+" mobs="+t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(40)).stream().map(m->m.getType()+":"+m.getPersistentData()).toList());
+            players.remove(owners.get(0).getUUID());
+        });
+        t.runAfterDelay(4,()->{
+            try{
+                for(int index=0;index<2;index++){var owner=owners.get(index);var group=t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID()));t.assertTrue(group.size()==(index==0?0:2),"disconnect removes only that owner's actual group");group.forEach(Entity::discard);}t.succeed();
+            }finally{for(var owner:owners){players.remove(owner.getUUID());t.getLevel().removePlayerImmediately(owner,Entity.RemovalReason.DISCARDED);}enemies.forEach(Entity::discard);}
+        });
+    }
+    private static List<org.slavicmyths.bandit.BanditEntity> startActualBanditRaid(GameTestHelper t,org.slavicmyths.military.BanditRaids raids,net.minecraft.core.BlockPos anchor){
+        var spawned=new ArrayList<org.slavicmyths.bandit.BanditEntity>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> observe=event->{if(event.getLevel()==t.getLevel()&&event.getEntity() instanceof org.slavicmyths.bandit.BanditEntity mob)spawned.add(mob);};
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,observe);
+        try{t.assertTrue(raids.start(t.getLevel(),anchor,UUID.randomUUID(),true),"native bandit raid starts");}finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observe);}
+        var ids=raids.inspect(anchor).getList("Attackers",10).stream().map(tag->((net.minecraft.nbt.CompoundTag)tag).getUUID("Id")).collect(java.util.stream.Collectors.toSet());
+        t.assertTrue(spawned.size()==ids.size()&&spawned.size()>=3&&spawned.stream().allMatch(mob->ids.contains(mob.getUUID())&&!mob.isRemoved()),"actual native spawn events exactly match saved raid participants");return spawned;
+    }
+    @GameTest(template="empty") public static void defenderActualBanditTimeoutDoesNotReward(GameTestHelper t)throws Exception{
+        var p=player(t);p.moveTo(p.position().add(-300,0,300));t.getLevel().addNewPlayer(p);var playerField=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");playerField.setAccessible(true);
+        @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)playerField.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);var raids=org.slavicmyths.military.BanditRaids.get(t.getLevel());var anchor=p.blockPosition();
+        var forced=new HashSet<Long>();for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){int cx=(anchor.getX()>>4)+x,cz=(anchor.getZ()>>4)+z;long key=net.minecraft.world.level.ChunkPos.asLong(cx,cz);if(!t.getLevel().getForcedChunks().contains(key)){t.getLevel().setChunkForced(cx,cz,true);forced.add(key);}t.getLevel().getChunk(cx,cz);}
+        var field=org.slavicmyths.military.BanditRaids.class.getDeclaredField("settlements");field.setAccessible(true);
+        @SuppressWarnings("unchecked") var records=(Map<Long,net.minecraft.nbt.CompoundTag>)field.get(raids);
+        t.runAfterDelay(5,()->{try{
+            for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)t.getLevel().getChunk((anchor.getX()>>4)+x,(anchor.getZ()>>4)+z);
+            var spawned=startActualBanditRaid(t,raids,anchor);var attackers=raids.inspect(anchor).getList("Attackers",10);
+            // Represent a loaded raid whose saved start time has expired; keep the world clock unchanged.
+            records.get(anchor.asLong()).putLong("LastStart",t.getLevel().getGameTime()-org.slavicmyths.military.Military.RAID_DURATION-1);
+            raids.tick(t.getLevel());t.assertTrue(raids.inspect(anchor).getString("EndReason").equals("TIMEOUT"),"native raid tick finalizes timeout");near(t,p.getInventory().countItem(item("defender_amulet")),0,"native timeout grants no defender reward");
+            for(var tag:attackers){var id=((net.minecraft.nbt.CompoundTag)tag).getUUID("Id");var mob=spawned.stream().filter(entity->entity.getUUID().equals(id)).findFirst().orElseThrow();{mob.hurt(p.damageSources().playerAttack(p),10000);mob.discard();}}
+            near(t,p.getInventory().countItem(item("defender_amulet")),0,"killing former attackers after timeout cannot grant late victory");t.succeed();
+        }finally{players.remove(p.getUUID());t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);for(long key:forced){var chunk=new net.minecraft.world.level.ChunkPos(key);t.getLevel().setChunkForced(chunk.x,chunk.z,false);}}});
+    }
     @GameTest(template="empty") public static void militiaActualShieldAndFailedGroup(GameTestHelper t){
         var p=player(t);equip(p,"belt",0,new ItemStack(item("loyal_companion_belt")));var pos=p.blockPosition();
         var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.moveTo(p.position().add(0,0,3));enemy.setNoAi(true);enemy.setNoGravity(true);t.getLevel().addFreshEntity(enemy);
@@ -732,11 +838,11 @@ public final class Accessories278GameTests {
         var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
         @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(t.getLevel().getServer().getPlayerList());
         var pos=t.absolutePos(new net.minecraft.core.BlockPos(6,3,6));var state=net.minecraft.world.level.block.Blocks.BREWING_STAND.defaultBlockState();t.getLevel().setBlockAndUpdate(pos,state);
-        for(int scenario=0;scenario<10;scenario++){
+        for(int scenario=0;scenario<12;scenario++){
             var p=player(t);p.moveTo(pos.getCenter().add(0,2,0));equip(p,"head",0,new ItemStack(item("alchemist_headband")));players.put(p.getUUID(),p);
             t.getLevel().removeBlockEntity(pos);var stand=new net.minecraft.world.level.block.entity.BrewingStandBlockEntity(pos,state);t.getLevel().setBlockEntity(stand);
-            int bottles=scenario<3?scenario+1:3;for(int i=0;i<bottles;i++)stand.setItem(i,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));stand.setItem(4,new ItemStack(Items.BLAZE_POWDER));
-            var menu=new net.minecraft.world.inventory.BrewingStandMenu(90,p.getInventory(),stand,new net.minecraft.world.inventory.SimpleContainerData(4));menu.setCarried(new ItemStack(Items.NETHER_WART,2));menu.clicked(3,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+            int bottles=scenario<3?scenario+1:3;for(int i=0;i<bottles;i++)stand.setItem(i,net.minecraft.world.item.alchemy.PotionContents.createItemStack(scenario==10?Items.SPLASH_POTION:Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));stand.setItem(4,new ItemStack(Items.BLAZE_POWDER));
+            var menu=new net.minecraft.world.inventory.BrewingStandMenu(90,p.getInventory(),stand,new net.minecraft.world.inventory.SimpleContainerData(4));menu.setCarried(new ItemStack(scenario==10?Items.DRAGON_BREATH:Items.NETHER_WART,2));menu.clicked(3,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
             long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.15F)seed++;p.getRandom().setSeed(seed);int expected=scenario<3?2:1;
             try{
                 switch(scenario){
@@ -747,10 +853,11 @@ public final class Accessories278GameTests {
                     case 7 -> {stand.setItem(3,new ItemStack(Items.NETHER_WART,3));expected=2;}
                     case 8 -> {var saved=stand.saveWithFullMetadata(p.registryAccess());stand=(net.minecraft.world.level.block.entity.BrewingStandBlockEntity)net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos,state,saved,p.registryAccess());t.getLevel().removeBlockEntity(pos);t.getLevel().setBlockEntity(stand);}
                     case 9 -> p.setHealth(0);
+                    case 11 -> {var other=player(t);var changed=new net.minecraft.world.inventory.BrewingStandMenu(92,other.getInventory(),stand,new net.minecraft.world.inventory.SimpleContainerData(4));changed.setCarried(new ItemStack(Items.NETHER_WART));changed.clicked(3,0,net.minecraft.world.inventory.ClickType.PICKUP,other);expected=2;}
                 }
                 for(int i=0;i<402;i++)net.minecraft.world.level.block.entity.BrewingStandBlockEntity.serverTick(t.getLevel(),pos,state,stand);
                 near(t,stand.getItem(3).getCount(),expected,"native alchemy ownership scenario "+scenario);
-                for(int i=scenario==6?1:0;i<bottles;i++)t.assertTrue(stand.getItem(i).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(net.minecraft.world.item.alchemy.Potions.AWKWARD),"native batch transformed before ingredient assertion "+scenario);
+                for(int i=scenario==6?1:0;i<bottles;i++)t.assertTrue(scenario==10?stand.getItem(i).is(Items.LINGERING_POTION):stand.getItem(i).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(net.minecraft.world.item.alchemy.Potions.AWKWARD),"native batch transformed before ingredient assertion "+scenario);
             }finally{players.remove(p.getUUID());}
         }
         t.succeed();
@@ -781,6 +888,20 @@ public final class Accessories278GameTests {
             for(int i=0;i<402;i++)net.minecraft.world.level.block.entity.BrewingStandBlockEntity.serverTick(t.getLevel(),pos,stand.getBlockState(),stand);
             near(t,stand.getItem(3).getCount(),1,"removed headband does not refund ingredient");t.succeed();
         }finally{players.remove(p.getUUID());}
+    }
+    @GameTest(template="empty") public static void herderActualFeedOwnersAndReload(GameTestHelper t){
+        var first=player(t);var second=player(t);t.getLevel().addNewPlayer(first);t.getLevel().addNewPlayer(second);var parents=new ArrayList<net.minecraft.world.entity.animal.Cow>();var babies=new ArrayList<net.minecraft.world.entity.animal.Animal>();
+        for(int pass=0;pass<5;pass++){
+            equip(first,"necklace",0,pass==0||pass==3?new ItemStack(item("herder_necklace")):ItemStack.EMPTY);equip(second,"necklace",0,pass==1?new ItemStack(item("herder_necklace")):ItemStack.EMPTY);
+            var a=EntityType.COW.create(t.getLevel());var b=EntityType.COW.create(t.getLevel());a.moveTo(first.position().add(pass*2,0,0));b.moveTo(a.position().add(1,0,0));a.setNoAi(true);b.setNoAi(true);t.getLevel().addFreshEntity(a);t.getLevel().addFreshEntity(b);a.setInLove(pass==2?null:first);b.setInLove(pass==2?null:second);if(pass==3)equip(first,"necklace",0,ItemStack.EMPTY);if(pass==4)equip(first,"necklace",0,new ItemStack(item("herder_necklace")));
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent> observe=event->{if(event.getParentA()==a&&event.getChild() instanceof net.minecraft.world.entity.animal.Animal baby)babies.add(baby);};net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,observe);try{a.spawnChildFromBreeding(t.getLevel(),b);}finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observe);}parents.add(a);parents.add(b);
+        }
+        t.runAfterDelay(2,()->{
+            for(int pass=0;pass<5;pass++)for(int parent=0;parent<2;parent++){int expected=pass==0||pass==4?4200:6000;t.assertTrue(Math.abs(parents.get(pass*2+parent).getAge()-expected)<6,"native feeder attribution/equip timing parent cooldown case "+pass);}
+            t.assertTrue(babies.size()==5&&babies.stream().allMatch(baby->baby.getAge()<-23990),"herder never accelerates native offspring growth");
+            var original=parents.get(0);var saved=original.saveWithoutId(new net.minecraft.nbt.CompoundTag());original.discard();var reloaded=EntityType.COW.create(t.getLevel());reloaded.load(saved);t.assertTrue(t.getLevel().addFreshEntity(reloaded),"native saved parent reloads");
+            t.runAfterDelay(2,()->{try{t.assertTrue(reloaded.getAge()>4180&&reloaded.getAge()<=4200,"native parent reload cannot apply the thirty percent bonus twice");t.succeed();}finally{t.getLevel().removePlayerImmediately(first,Entity.RemovalReason.DISCARDED);t.getLevel().removePlayerImmediately(second,Entity.RemovalReason.DISCARDED);}});
+        });
     }
     @GameTest(template="empty") public static void herderActualSpeciesAndFailedSpawn(GameTestHelper t){
         var p=player(t);t.getLevel().addNewPlayer(p);equip(p,"necklace",0,new ItemStack(item("herder_necklace")));
@@ -813,6 +934,20 @@ public final class Accessories278GameTests {
             }finally{t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
         });
     }
+    @GameTest(template="empty") public static void craftsmanActualBreakAndMending(GameTestHelper t){
+        var p=player(t);equip(p,"belt",0,new ItemStack(item("craftsman_belt")));var tool=new ItemStack(Items.IRON_PICKAXE);tool.setDamageValue(tool.getMaxDamage()-1);p.setItemSlot(EquipmentSlot.MAINHAND,tool);
+        long save=0;while(net.minecraft.util.RandomSource.create(save).nextFloat()>=.2F)save++;p.getRandom().setSeed(save);tool.mineBlock(t.getLevel(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),p.blockPosition(),p);t.assertTrue(!tool.isEmpty(),"native last-durability mining can be saved");near(t,tool.getDamageValue(),tool.getMaxDamage()-1,"saved native action spends no final durability");
+        long spend=0;while(net.minecraft.util.RandomSource.create(spend).nextFloat()<.2F)spend++;p.getRandom().setSeed(spend);tool.mineBlock(t.getLevel(),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),p.blockPosition(),p);t.assertTrue(tool.isEmpty()&&p.getMainHandItem().isEmpty(),"native unsuccessful save really breaks the tool");
+        tool=new ItemStack(Items.IRON_PICKAXE);tool.enchant(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.MENDING),1);tool.setDamageValue(10);p.setItemSlot(EquipmentSlot.MAINHAND,tool);p.takeXpDelay=0;new net.minecraft.world.entity.ExperienceOrb(t.getLevel(),p.getX(),p.getY(),p.getZ(),5).playerTouch(p);near(t,tool.getDamageValue(),0,"native Mending repair remains exact while craftsman is equipped");near(t,p.totalExperience,0,"repair does not duplicate spent native XP");t.succeed();
+    }
+    @GameTest(template="empty") public static void cookActualPartialAndTwoPlayers(GameTestHelper t){
+        var p=player(t);equip(p,"charm",0,new ItemStack(item("cook_charm")));var other=player(t);var output=new net.minecraft.world.SimpleContainer(3);output.setItem(2,new ItemStack(Items.COOKED_BEEF,64));var menu=new net.minecraft.world.inventory.FurnaceMenu(94,p.getInventory(),output,new net.minecraft.world.inventory.SimpleContainerData(4));
+        var rng=net.minecraft.util.RandomSource.create(555);int expected=0;for(int i=0;i<32;i++)if(rng.nextFloat()<.15F)expected++;p.getRandom().setSeed(555);menu.clicked(2,1,net.minecraft.world.inventory.ClickType.PICKUP,p);
+        near(t,menu.getCarried().getCount(),32,"native right-click extracts actual half stack");near(t,p.getInventory().countItem(Items.COOKED_BEEF),expected,"half-stack extraction rolls only thirty two portions");near(t,output.getItem(2).getCount(),32,"shared native output retains remaining half");
+        var next=new net.minecraft.world.inventory.FurnaceMenu(95,other.getInventory(),output,new net.minecraft.world.inventory.SimpleContainerData(4));next.quickMoveStack(other,2);near(t,other.getInventory().countItem(Items.COOKED_BEEF),32,"second player receives exact remaining output without first player's bonus");near(t,output.getItem(2).getCount(),0,"two players cannot extract original portions twice");
+        var one=player(t);equip(one,"charm",0,new ItemStack(item("cook_charm")));var contents=new net.minecraft.world.SimpleContainer(3);contents.setItem(2,new ItemStack(Items.COOKED_BEEF,64));var slot=new net.minecraft.world.inventory.FurnaceResultSlot(one,contents,2,0,0);long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.15F)seed++;one.getRandom().setSeed(seed);var taken=slot.remove(1);slot.onTake(one,taken);near(t,one.getInventory().countItem(Items.COOKED_BEEF),1,"single actual portion receives one successful roll");
+        one.getRandom().setSeed(555);taken=slot.remove(7);slot.onTake(one,taken);rng=net.minecraft.util.RandomSource.create(555);expected=0;for(int i=0;i<7;i++)if(rng.nextFloat()<.15F)expected++;near(t,one.getInventory().countItem(Items.COOKED_BEEF),1+expected,"partial native extraction rolls exactly seven portions");slot.onTake(one,taken);near(t,one.getInventory().countItem(Items.COOKED_BEEF),1+expected,"repeated callback cannot award same seven portions twice");t.succeed();
+    }
     @GameTest(template="empty") public static void craftsmanActualDurabilityAndUnbreaking(GameTestHelper t){
         var p=player(t);equip(p,"belt",0,new ItemStack(item("craftsman_belt")));
         var enchant=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING);
@@ -835,6 +970,23 @@ public final class Accessories278GameTests {
     }
     private static void fishingTimer(net.minecraft.world.entity.projectile.FishingHook hook,String name,int value)throws Exception{
         var field=hook.getClass().getDeclaredField(name);field.setAccessible(true);field.setInt(hook,value);
+    }
+    @GameTest(template="empty") public static void fishingActualWeatherLuckAndUnequip(GameTestHelper t)throws Exception{
+        var p=player(t);var level=t.getLevel();var data=(net.minecraft.world.level.storage.ServerLevelData)level.getLevelData();boolean rain=data.isRaining(),thunder=data.isThundering();int rainTime=data.getRainTime(),thunderTime=data.getThunderTime(),clear=data.getClearWeatherTime();
+        float oldRain=level.getRainLevel(1),oldThunder=level.getThunderLevel(1);var roof=p.blockPosition().above(3);var prior=level.getBlockState(roof);var method=net.minecraft.world.entity.projectile.FishingHook.class.getDeclaredMethod("catchingFish",net.minecraft.core.BlockPos.class);method.setAccessible(true);
+        try{
+            for(int weather=0;weather<3;weather++)for(int luck:new int[]{0,3})for(int lure=0;lure<=3;lure++){
+                level.setWeatherParameters(weather==0?6000:0,6000,weather>0,false);level.setRainLevel(weather>0?1:0);level.setThunderLevel(0);level.setBlockAndUpdate(roof,(weather==2?net.minecraft.world.level.block.Blocks.STONE:net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+                t.assertTrue(level.isRainingAt(p.blockPosition())==(weather==1),"actual native rain exposure matches weather/roof fixture");
+                equip(p,"necklace",0,ItemStack.EMPTY);var base=new net.minecraft.world.entity.projectile.FishingHook(p,level,luck,lure*100);base.getRandom().setSeed(555);method.invoke(base,p.blockPosition());int ordinary=fishingTimer(base,"timeUntilLured");
+                equip(p,"necklace",0,new ItemStack(item("fisher_necklace")));var boosted=new net.minecraft.world.entity.projectile.FishingHook(p,level,luck,lure*100);boosted.getRandom().setSeed(555);method.invoke(boosted,p.blockPosition());near(t,fishingTimer(boosted,"timeUntilLured"),Math.max(1,Math.ceil(ordinary*.8)),"actual weather/roof/Luck/Lure initial timer");
+                fishingTimer(boosted,"timeUntilLured",100);method.invoke(boosted,p.blockPosition());t.assertTrue(fishingTimer(boosted,"timeUntilLured")>=98,"native subsequent tick does not repeatedly multiply existing wait timer");
+                // The next stage after removal uses the ordinary native timer, even on an already cast hook.
+                fishingTimer(base,"timeUntilLured",1);fishingTimer(base,"timeUntilHooked",0);fishingTimer(boosted,"timeUntilLured",1);fishingTimer(boosted,"timeUntilHooked",0);equip(p,"necklace",0,ItemStack.EMPTY);
+                base.getRandom().setSeed(1234);boosted.getRandom().setSeed(1234);for(int tick=0;tick<20&&fishingTimer(base,"timeUntilHooked")==0;tick++){method.invoke(base,p.blockPosition());method.invoke(boosted,p.blockPosition());}
+                t.assertTrue(fishingTimer(base,"timeUntilHooked")>0,"native rain/roof stage eventually transitions");near(t,fishingTimer(boosted,"timeUntilHooked"),fishingTimer(base,"timeUntilHooked"),"unequipped already-cast hook receives no next-stage accessory acceleration");base.discard();boosted.discard();
+            }
+        }finally{level.setBlockAndUpdate(roof,prior);data.setRaining(rain);data.setThundering(thunder);data.setRainTime(rainTime);data.setThunderTime(thunderTime);data.setClearWeatherTime(clear);level.setRainLevel(oldRain);level.setThunderLevel(oldThunder);}t.succeed();
     }
     @GameTest(template="empty") public static void fishingActualNativeTimers(GameTestHelper t)throws Exception{
         var p=player(t);var method=net.minecraft.world.entity.projectile.FishingHook.class.getDeclaredMethod("catchingFish",net.minecraft.core.BlockPos.class);method.setAccessible(true);
@@ -908,6 +1060,25 @@ public final class Accessories278GameTests {
         t.assertTrue(!menu.clickMenuButton(p,99),"invalid offer rejected");
         var forged=new org.slavicmyths.accessories.ExchangeAccessoryMenu(18,p.getInventory(),v.getId(),3);
         t.assertTrue(!forged.clickMenuButton(p,0),"wrong vendor packet rejected");t.succeed();
+    }
+    @GameTest(template="empty") public static void butcherActualOtherMobFinisher(GameTestHelper t){
+        var p=player(t);var zombie=EntityType.ZOMBIE.create(t.getLevel());zombie.moveTo(p.position());var counts=new ArrayList<Map<Item,Integer>>();
+        for(int pass=0;pass<2;pass++){
+            equip(p,"necklace",0,pass==0?ItemStack.EMPTY:new ItemStack(item("butcher_amulet")));var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.position().add(2,0,0));cow.getRandom().setSeed(555);t.getLevel().getRandomSequence(ResourceLocation.parse("minecraft:entities/cow")).setSeed(555);t.getLevel().addFreshEntity(cow);cow.hurt(p.damageSources().playerAttack(p),1);cow.invulnerableTime=0;cow.hurt(p.damageSources().mobAttack(zombie),10000);t.assertTrue(!cow.isAlive(),"actual other-mob finishing hit kills animal");
+            t.assertTrue(t.getLevel().getEntitiesOfClass(org.slavicmyths.textile.Carcass.class,cow.getBoundingBox().inflate(2)).isEmpty(),"another mob's kill creates no player carcass");var map=new HashMap<Item,Integer>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,cow.getBoundingBox().inflate(3))){map.merge(drop.getItem().getItem(),drop.getItem().getCount(),Integer::sum);drop.discard();}counts.add(map);cow.discard();
+        }
+        t.assertTrue(!counts.get(0).isEmpty()&&counts.get(0).equals(counts.get(1)),"recent player credit does not grant butcher bonus to another mob's finishing kill");t.succeed();
+    }
+    @GameTest(template="empty") public static void butcherActualFireAspectKillCredit(GameTestHelper t){
+        var p=player(t);var counts=new ArrayList<Map<Item,Integer>>();
+        for(int pass=0;pass<3;pass++){
+            equip(p,"necklace",0,pass==0?ItemStack.EMPTY:new ItemStack(item("butcher_amulet")));var sword=new ItemStack(Items.IRON_SWORD);sword.enchant(p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FIRE_ASPECT),2);p.setItemSlot(EquipmentSlot.MAINHAND,sword);p.tick();p.doTick();p.setOnGround(true);p.attackStrengthTicker=100;
+            var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.position().add(2,0,0));cow.setNoAi(true);cow.setNoGravity(true);t.getLevel().addFreshEntity(cow);p.attack(cow);t.assertTrue(cow.isAlive()&&cow.isOnFire(),"native Fire Aspect hit ignites surviving animal");if(pass==2)equip(p,"necklace",0,ItemStack.EMPTY);
+            for(int tick=0;tick<160&&cow.isAlive();tick++)cow.tick();t.assertTrue(!cow.isAlive()&&cow.getLastDamageSource()!=null&&cow.getLastDamageSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE),"actual native fire tick delivers lethal damage");t.assertTrue(cow.getKillCredit()==p,"native fire death retains rightful player kill credit");
+            var carcasses=t.getLevel().getEntitiesOfClass(org.slavicmyths.textile.Carcass.class,cow.getBoundingBox().inflate(2));t.assertTrue(carcasses.size()==1,"native player-credited fire kill creates real carcass");var carcass=carcasses.get(0);p.moveTo(carcass.position().add(1,0,0));carcass.getRandom().setSeed(555);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item("butchering_knife")));carcass.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+            var map=new HashMap<Item,Integer>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,cow.getBoundingBox().inflate(3))){map.merge(drop.getItem().getItem(),drop.getItem().getCount(),Integer::sum);drop.discard();}counts.add(map);cow.discard();
+        }
+        t.assertTrue(counts.get(0).getOrDefault(Items.COOKED_BEEF,0)>0,"actual Fire Aspect carcass supplies cooked meat");near(t,counts.get(1).getOrDefault(Items.COOKED_BEEF,0),counts.get(0).get(Items.COOKED_BEEF)*2,"butcher doubles rightful native Fire Aspect cooked meat");for(var entry:counts.get(0).entrySet()){int factor=org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(entry.getKey()))?2:1;near(t,counts.get(1).getOrDefault(entry.getKey(),0),entry.getValue()*factor,"rightful native fire-kill whitelist material "+entry.getKey());}t.assertTrue(counts.get(2).equals(counts.get(0)),"unequip before native fire death removes all butcher bonus");t.succeed();
     }
     @GameTest(template="empty") public static void butcherActualGooseDrops(GameTestHelper t){
         var p=player(t);int[] counts=new int[2];
