@@ -45,7 +45,7 @@ public final class NineMorShot extends ThrowableItemProjectile {
     public void summonBehind(LivingEntity target,int index) {
         if(level().isClientSide||index<0||index>=4)return;
         markedTarget=target.getUUID();
-        hoveringTicks=16+index*7;
+        hoveringTicks=8+index*12;
         entityData.set(FORMATION,index+1);
         entityData.set(LAUNCHED,false);
         setNoGravity(true);

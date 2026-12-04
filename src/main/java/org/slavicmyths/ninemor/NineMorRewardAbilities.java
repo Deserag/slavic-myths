@@ -73,9 +73,13 @@ public final class NineMorRewardAbilities {
    server.playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.2F,.65F);
    return InteractionResultHolder.consume(stack);
   }
-  if(!server.getPersistentData().hasUUID(LAST))return InteractionResultHolder.fail(stack);
-  UUID id=server.getPersistentData().getUUID(LAST);
-  if(!(server.serverLevel().getEntity(id) instanceof LivingEntity target)||!eligible(server,target)||target.distanceToSqr(server)>36D*36D||!server.hasLineOfSight(target))return InteractionResultHolder.fail(stack);
+  LivingEntity target=null;
+  var eye=server.getEyePosition();var end=eye.add(server.getLookAngle().scale(36));
+  for(var candidate:server.serverLevel().getEntitiesOfClass(LivingEntity.class,new net.minecraft.world.phys.AABB(eye,end).inflate(1),e->eligible(server,e)&&server.hasLineOfSight(e)&&e.getBoundingBox().inflate(.4).clip(eye,end).isPresent())){
+   if(target==null||candidate.distanceToSqr(server)<target.distanceToSqr(server))target=candidate;
+  }
+  if(target==null&&server.getPersistentData().hasUUID(LAST)&&server.serverLevel().getEntity(server.getPersistentData().getUUID(LAST)) instanceof LivingEntity marked&&eligible(server,marked)&&marked.distanceToSqr(server)<=1296&&server.hasLineOfSight(marked))target=marked;
+  if(target==null)return InteractionResultHolder.fail(stack);
   Vec3 look=server.getLookAngle().multiply(1D,0D,1D).normalize();
   if(look.lengthSqr()<.01D)look=new Vec3(0D,0D,1D);
   Vec3 right=new Vec3(-look.z,0,look.x);
