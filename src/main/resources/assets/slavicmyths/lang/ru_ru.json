@@ -7441,5 +7441,19 @@
   "item.slavicmyths.weapon_master_ring.effect": "+25% скорости атаки, −15% перезарядки активных физических навыков.",
   "item.slavicmyths.guardian_headband": "Очелье стража",
   "item.slavicmyths.guardian_headband.effect": "Успешное блокирование щитом восстанавливает 4 HP. Откат 10 с.",
-  "exchange_accessories.retry": "Навык снова доступен!"
+  "exchange_accessories.retry": "Навык снова доступен!",
+  "exchange_accessories.title.0": "Обмен украшений — Баба-яга",
+  "exchange_accessories.title.1": "Обмен украшений — Кот Баюн",
+  "exchange_accessories.title.2": "Лечебные украшения",
+  "exchange_accessories.title.3": "Украшения ремесленников",
+  "exchange_accessories.buy": "Обмен",
+  "exchange_accessories.gate.marinka": "Требуется победа над Маринкой",
+  "exchange_accessories.gate.mor_all": "Требуются победы над шестью видами заражённых Мором",
+  "exchange_accessories.gate.trust85": "Требуется доверие Баюна 85",
+  "exchange_accessories.gate.marinka_kartaus": "Требуются победы над Маринкой и Картаусом",
+  "exchange_accessories.gate.tugarin": "Требуется победа над Тугарином",
+  "exchange_accessories.gate.kalin": "Требуется победа над Калин-царём",
+  "exchange_accessories.gate.idol": "Требуется победа над Идолищем",
+  "yaga.accessories": "Украшения",
+  "bayun.dialogue.accessories": "Обмен украшений"
 }

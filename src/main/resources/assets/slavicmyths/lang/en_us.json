@@ -7425,5 +7425,19 @@
   "item.slavicmyths.weapon_master_ring.effect": "+25% attack speed, −15% cooldown for active physical skills.",
   "item.slavicmyths.guardian_headband": "Guardian's Circlet",
   "item.slavicmyths.guardian_headband.effect": "Successful shield blocks restore 4 HP. Cooldown 10 s.",
-  "exchange_accessories.retry": "The skill is ready to use again!"
+  "exchange_accessories.retry": "The skill is ready to use again!",
+  "exchange_accessories.title.0": "Accessory Exchange — Baba Yaga",
+  "exchange_accessories.title.1": "Accessory Exchange — Bayun",
+  "exchange_accessories.title.2": "Healing Accessories",
+  "exchange_accessories.title.3": "Artisan Accessories",
+  "exchange_accessories.buy": "Exchange",
+  "exchange_accessories.gate.marinka": "Requires victory over Marinka",
+  "exchange_accessories.gate.mor_all": "Defeat all six kinds of Mor-infected creatures",
+  "exchange_accessories.gate.trust85": "Requires Bayun trust 85",
+  "exchange_accessories.gate.marinka_kartaus": "Requires victories over Marinka and Kartaus",
+  "exchange_accessories.gate.tugarin": "Requires victory over Tugarin",
+  "exchange_accessories.gate.kalin": "Requires victory over Tsar Kalin",
+  "exchange_accessories.gate.idol": "Requires victory over Idolishche",
+  "yaga.accessories": "Accessories",
+  "bayun.dialogue.accessories": "Exchange accessories"
 }

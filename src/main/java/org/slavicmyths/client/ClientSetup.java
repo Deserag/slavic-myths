@@ -545,6 +545,7 @@ public final class ClientSetup {
             event.<org.slavicmyths.rpg.RpgMenu,net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<org.slavicmyths.rpg.RpgMenu>>register(org.slavicmyths.rpg.RpgMenu.TYPE.get(),(menu,inventory,title)->menu.anvil?new RuneAnvilScreen(menu,inventory,title):new RpgScreen(menu,inventory,title));
 
             event.register(org.slavicmyths.yaga.YagaMenu.TYPE.get(),YagaScreen::new);
+            event.register(org.slavicmyths.accessories.ExchangeAccessoryMenu.TYPE.get(),ExchangeAccessoryScreen::new);
 
             event.register(org.slavicmyths.hunt.PouchMenu.TYPE.get(),PouchScreen::new);
 

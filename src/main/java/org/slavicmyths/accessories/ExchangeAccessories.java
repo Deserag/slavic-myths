@@ -52,7 +52,7 @@ public final class ExchangeAccessories {
     private static final ThreadLocal<Boolean> SHARED=ThreadLocal.withInitial(()->false);
     private static final Set<String> SECONDARY=Set.of("reward_reflection","rune_echo","rune_execute","rune_cost","cut","rare_bleeding","wolf_cut","bad_blood","morova_plague","death_mark","auka_frost_blood","solar_burn","poison","wither","on_fire","in_fire","thorns");
     private static ResourceLocation key(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
-    public static void init(){for(var spec:SPECS)ITEMS.put(spec.id(),ModItems.ITEMS.register(spec.id(),()->new FolkAccessoryItem(new Item.Properties().rarity(spec.rarity()),spec.slot())));}
+    public static void init(){for(var spec:SPECS)ITEMS.put(spec.id(),ModItems.ITEMS.register(spec.id(),()->new FolkAccessoryItem(new Item.Properties().rarity(spec.rarity()),spec.slot())));ExchangeAccessoryMenu.register();}
     public static Item item(String id){return ITEMS.get(id).get();}
     private static boolean equipped(LivingEntity e,String id){return e instanceof ServerPlayer p&&!p.isSpectator()&&!FolkAccessoryItem.equipped(p,item(id)).isEmpty();}
     public static boolean wears(LivingEntity e,String id){return e.isAlive()&&equipped(e,id);}
