@@ -628,4 +628,35 @@ public final class Accessories278GameTests {
         }finally{target.discard();p.discard();}
         t.succeed();
     }
+
+    @GameTest(template="empty") public static void regionalSavannaRegistryAndTradeoffs(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.savanna.RegionalSavannaAccessories.SPECS;
+        t.assertTrue(specs.size()==14,"all original savanna accessories");
+        var ids=new HashSet<String>();
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique savanna item "+spec.id());var stack=new ItemStack(org.slavicmyths.savanna.RegionalSavannaAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
+        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
+        double health=p.getMaxHealth();
+        equip(p,"necklace",0,new ItemStack(item("fragile_might_necklace")));
+        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
+        near(t,p.getMaxHealth(),health*.60,"fragile might health");near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.damageBonus(p),1,"fragile might damage");
+        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);near(t,p.getMaxHealth(),health,"health restored");
+        equip(p,"belt",0,new ItemStack(item("saiga_belt")));
+        near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.exhaustion(p,4),3,"25 percent less exhaustion");
+        equip(p,"belt",0,ItemStack.EMPTY);
+        equip(p,"ring",0,new ItemStack(item("swift_strike_ring")));equip(p,"ring",1,new ItemStack(item("swift_strike_ring")));
+        var attr=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
+        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
+        near(t,attr.getModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","savanna_attack")).amount(),.20,"duplicate ring not stacked");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("savanna"),"all savanna reward IDs registered");
+        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("savanna"),"trial rewards stay off");
+        t.succeed();
+    }
 }

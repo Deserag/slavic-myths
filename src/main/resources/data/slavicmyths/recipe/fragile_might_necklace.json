@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IHI",
+    "FPF",
+    " H "
+  ],
+  "key": {
+    "I": {
+      "item": "slavicmyths:steppe_ingot"
+    },
+    "H": {
+      "item": "slavicmyths:veteran_hyena_fang"
+    },
+    "F": {
+      "item": "slavicmyths:div_eye"
+    },
+    "P": {
+      "item": "slavicmyths:predator_necklace"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:fragile_might_necklace",
+    "count": 1
+  }
+}

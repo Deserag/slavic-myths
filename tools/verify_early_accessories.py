@@ -156,3 +156,33 @@ png(assets/"textures/entity/desert_accessories.png",(128,128))
 for item in ("dune_belt","chitin_necklace","scorching_sand_charm","venom_blood_ring","infected_wound_ring","scorching_sun_necklace"):
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
 print("PASS: sixteen desert accessories and six crafting recipes.")
+
+# Fourteen original savanna ornaments. PNGs are indexed with an explicit transparent palette entry.
+savanna_src=pathlib.Path("src/main/java/org/slavicmyths/savanna/RegionalSavannaAccessories.java").read_text(encoding="utf-8")
+savanna_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',savanna_src)
+assert len(savanna_specs)==14 and len({i for i,_,_ in savanna_specs})==14
+assert Counter(rank for _,_,rank in savanna_specs)=={"UNCOMMON":5,"RARE":5,"EPIC":4}
+assert Counter(slot for _,slot,_ in savanna_specs)=={"head":3,"belt":2,"ring":3,"necklace":3,"charm":3}
+pixels=set()
+for item,slot,rank in savanna_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        assert ("slavicmyths:"+item in read(root/f"data/curios/tags/item/{candidate}.json")["values"])==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item,item
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.size==(32,32),item
+        sprite.verify()
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getextrema()==(0,255),item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==14
+with Image.open(assets/"textures/entity/savanna_accessories.png") as atlas:
+    assert atlas.size==(128,128)
+    atlas.verify()
+for item in ("saiga_belt","swift_strike_ring","steppe_eagle_feather","predator_necklace","fragile_might_necklace"):
+    assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
+assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
+print("PASS: original fourteen savanna accessories and five crafting recipes.")

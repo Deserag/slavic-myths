@@ -22,7 +22,7 @@ public final class AccessoryPresentation {
     // Manual activation (including key-bound equipped items), not automatic reactive effects.
     private static final Set<String> ACTIVE = Set.of("hunter_charm", "obereg_ohotnika",
         "amulet_two_winters", "badlands_copper_crown", "tailwind_feather",
-        "viy_ring", "ring_of_grey_pack");
+        "viy_ring", "ring_of_grey_pack", "elusive_shadow_charm");
     public static boolean isActive(String id) { return ACTIVE.contains(id); }
     public static boolean isAccessory(String id) {
         var entry = CreativeCatalog.entry(id);
