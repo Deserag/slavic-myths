@@ -1,0 +1,5 @@
+PASS LARGE existing camera thresholds; orderly exit 0. Notice: 16 zero-motion samples, about 15 FPS; not proof of stall-free motion.
+OCEAN26_MOTION_CADENCE samples=25 zeroFrames=16 reverseFrames=0 mostNegativeForwardStep=0.0 maxStep=0.21716257012972645 maxYawStep=1.5258369445800781
+OCEAN26_TURN_SEAT frames=10 maxError=0.0011929989932427
+OCEAN26_DISMOUNT_CAMERA frames=24 maxLocalStep=0.10926987996355564
+OCEAN26_PERF_WITH_SHIP fps=15 mspt=37.104596666666666

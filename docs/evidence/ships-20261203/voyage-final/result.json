@@ -1,0 +1,84 @@
+{
+  "run": "20261204-091543",
+  "roles": {
+    "host": {
+      "exit": 0,
+      "scenario": "PASS voyage IV; two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+    },
+    "guest": {
+      "exit": 0,
+      "scenario": "PASS voyage IV; two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+    }
+  },
+  "cases": [
+    {
+      "class": "SMALL",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "205",
+      "maximumCrewHeightError": "0.26000000000146883",
+      "sourceRun": "20261204-085452"
+    },
+    {
+      "class": "MEDIUM",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "202",
+      "maximumCrewHeightError": "0.34159999847410916",
+      "sourceRun": "20261204-085452"
+    },
+    {
+      "class": "LARGE",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "205",
+      "maximumCrewHeightError": "0.26000000000146883",
+      "sourceRun": "20261204-085452"
+    },
+    {
+      "class": "LARGEST",
+      "actualClients": "2",
+      "lift": "true",
+      "landing": "true",
+      "nativePostflightChest": "true",
+      "packing": "true",
+      "replacement": "true",
+      "emeralds": "7",
+      "guestDiamonds": "15",
+      "beds": "2",
+      "layers": "16",
+      "furnaceCoal": "7",
+      "crewSamples": "210",
+      "maximumCrewHeightError": "0.22000000000001307",
+      "sourceRun": "20261204-091543"
+    }
+  ],
+  "scope": "I-III passed their individual full-voyage assertions in an owner-interrupted run, whose overall exit was not PASS. IV passed separately in visible clients, both exiting normally. This is not a single uninterrupted final four-class run."
+}

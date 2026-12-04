@@ -1,0 +1,10 @@
+{
+  "host": {
+    "exit": 0,
+    "scenario": "PASS two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+  },
+  "guest": {
+    "exit": 0,
+    "scenario": "PASS two real clients; shared 54-slot chest synchronized 15-to-0; guest inventory 15 diamonds; moving chest and distinct barrel GUI with 7 emeralds"
+  }
+}

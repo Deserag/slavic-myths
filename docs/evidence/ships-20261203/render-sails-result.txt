@@ -1,0 +1,1 @@
+PASS 7/7; repeated after uncompiled-section rendering fix; full log work/render-sails.log

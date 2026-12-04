@@ -27,7 +27,14 @@ public final class FirstShipMovingDeckEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
+        updateContact(event.getEntity(), false);
+    }
+
+    public static void finishClientTick(Player player) {
+        if (player.level().isClientSide) updateContact(player, true);
+    }
+
+    private static void updateContact(Player player, boolean finalClientFrame) {
         if (!player.isAlive() || player.isPassenger() || player.isSpectator()
                 || player.getAbilities().flying || player.isFallFlying()) {
             LAST.remove(player);
@@ -42,7 +49,7 @@ public final class FirstShipMovingDeckEvents {
             // A newly dismounted player has already been placed at the
             // CURRENT hull pose by vanilla. Reapplying the previous hull
             // transform on that first free tick caused a visible snap.
-            boolean newClientFrame = player.level().isClientSide && continuing
+            boolean newClientFrame = player.level().isClientSide && finalClientFrame && continuing
                     && ship.clientPoseFrame() != last.poseFrame();
             double oldX = newClientFrame ? ship.clientPreviousX() : ship.getX();
             double oldZ = newClientFrame ? ship.clientPreviousZ() : ship.getZ();
@@ -85,7 +92,10 @@ public final class FirstShipMovingDeckEvents {
                 player.setOnGround(true);
                 player.fallDistance = 0F;
             }
-            LAST.put(player, new Contact(ship.getId(), floor, ship.clientPoseFrame()));
+            // Early player ticks provide floor support before network movement;
+            // only the final client callback consumes the hull transform.
+            if (!player.level().isClientSide || finalClientFrame)
+                LAST.put(player, new Contact(ship.getId(), floor, ship.clientPoseFrame()));
             return;
         }
         LAST.remove(player);

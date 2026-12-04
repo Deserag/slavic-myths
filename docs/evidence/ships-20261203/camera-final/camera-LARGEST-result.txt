@@ -1,0 +1,1 @@
+PASS main maxStep=0.26781646523588193 zeroMotion=39 samples=67 turnFrames=22 turnError=8.859797497433284E-4 dismountFrames=41 dismountStep=7.32410687763558E-15

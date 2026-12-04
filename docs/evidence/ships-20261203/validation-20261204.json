@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "gameTests": {
+    "ocean": {
+      "passed": 34,
+      "required": 34,
+      "logSha256": "133903df55e568c00ac076c522c86680884289a91e345c94d03394f0b7c78dc1"
+    },
+    "flight": {
+      "passed": 7,
+      "required": 7,
+      "logSha256": "47b56e89a16c8edad5399bc6344e283b3a0e5b167ba5fcc33a30aa0276f78d0f"
+    },
+    "damage": {
+      "passed": 9,
+      "required": 9,
+      "logSha256": "369569bb2f3fbae16fa4cf2e1c5eebfef6594b65c079f24365465d6097350003"
+    },
+    "sails": {
+      "passed": 7,
+      "required": 7,
+      "logSha256": "1c3a83e7db257ebc4e6e9d62eb593b9ff75217fb60674880311859feafe698a7"
+    }
+  },
+  "total": 57,
+  "cleanBuild": "PASS; before final client-only step-bound/class-lookup refinements",
+  "finalBuild": "PASS after camera-matrix class-lookup refinement",
+  "finalClientCamera": "I-IV PASS; orderly exit 0",
+  "logsFolder": "validation-20261204 in delivered outputs"
+}

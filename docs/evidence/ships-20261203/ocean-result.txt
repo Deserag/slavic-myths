@@ -1,0 +1,2 @@
+[14:33:07] [Server thread/INFO] [minecraft/GameTestServer]: All 33 required tests passed :)
+BUILD SUCCESSFUL in 58s

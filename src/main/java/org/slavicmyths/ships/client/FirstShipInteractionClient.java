@@ -94,7 +94,7 @@ public final class FirstShipInteractionClient {
                 return;
             }
             if (!mc.player.isShiftKeyDown()) return;
-        } else if (useMovingDoor(mc, event)) return;
+        } else if (!mc.player.isShiftKeyDown() && useMovingDoor(mc, event)) return;
         if (mc.player.isShiftKeyDown() && !key) {
             placeOnMovingShip(mc, event);
             return;
@@ -136,6 +136,8 @@ public final class FirstShipInteractionClient {
                         ship.getX(), ship.getZ(), ship.shipYaw());
                 Vec3 localEye = new Vec3(start.x(), eye.y - ship.getY(), start.z());
                 Vec3 localEnd = new Vec3(end.x(), endWorld.y - ship.getY(), end.z());
+                var paletteHit = ship.modularConfiguration() == null ? null
+                        : ShipMovingCargoTarget.hit(ship, eye, endWorld, palette(ship));
                 String[] cargo = ship.movingCargoView().split(";");
                 for (int i = 0; i < cargo.length; i++) {
                     String[] fields = cargo[i].split(",");
@@ -145,9 +147,13 @@ public final class FirstShipInteractionClient {
                         int y = Integer.parseInt(fields[1]);
                         int z = Integer.parseInt(fields[2]);
                         int cargoKind = Integer.parseInt(fields[3]);
-                        // Only the four built-in portable menus are implemented.
-                        // Generic saved storage still travels with the hull.
-                        if ((cargoKind < 1 || cargoKind > 4) && !(fields.length >= 5 && fields[4].equals("slavicmyths:infernal_furnace"))) continue;
+                        // Use the nearest actual palette cell; never select a
+                        // hidden container through a wall or another chest.
+                        if (ship.modularConfiguration() != null
+                                && (paletteHit == null || !paletteHit.cell().equals(new BlockPos(x, y, z)))) continue;
+                        boolean supported = fields.length >= 5 && (fields[4].equals("slavicmyths:infernal_furnace")
+                                || fields[4].equals("minecraft:hopper"));
+                        if ((cargoKind < 1 || cargoKind > 4) && !supported) continue;
                         var hit = new net.minecraft.world.phys.AABB(x - .5D, y, z - .5D,
                                 x + .5D, y + 1D, z + .5D).clip(localEye, localEnd);
                         if (hit.isPresent()) {
@@ -266,8 +272,11 @@ public final class FirstShipInteractionClient {
             if (!ship.isMoving() || config == null) continue;
             Map<BlockPos, BlockState> blocks = palette(ship);
             var hit = ShipMovingCargoTarget.hit(ship, eye, end, blocks);
-            if (hit == null || !(blocks.get(hit.cell()).getBlock()
-                    instanceof net.minecraft.world.level.block.DoorBlock)) continue;
+            if (hit == null) continue;
+            var block = blocks.get(hit.cell()).getBlock();
+            if (!(block instanceof net.minecraft.world.level.block.DoorBlock)
+                    && !(block instanceof net.minecraft.world.level.block.TrapDoorBlock)
+                    && !(block instanceof net.minecraft.world.level.block.BedBlock)) continue;
             PacketDistributor.sendToServer(new FirstShipNetwork.UseMovingDoor(
                     ship.getId(), hit.cell().getX(), hit.cell().getY(), hit.cell().getZ()));
             event.setSwingHand(false);

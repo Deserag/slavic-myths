@@ -1,0 +1,13 @@
+import groovy.json.JsonOutput
+allprojects { afterEvaluate {
+ tasks.register('exportShipProbeLaunch') {
+  dependsOn tasks.named('prepareOcean26ClientProbeRun'), tasks.named('compileOcean26ClientProbeJava'), tasks.named('shipClientSafetyClasses')
+  doLast {
+   def run=tasks.named('runOcean26ClientProbe').get()
+   def data=[executable:run.executable, jvmArgs:run.allJvmArgs + run.jvmArgumentProviders.collectMany{it.asArguments().toList()}, args:run.args, mainClass:run.mainClass.get(), classpath:run.classpathProvider.asPath, env:run.environment.findAll{k,v->k.toString().startsWith('MOD_') || k.toString().startsWith('MC_')}]
+   file('work/probe-launch.json').text=JsonOutput.prettyPrint(JsonOutput.toJson(data))
+   println('EXPORTED_PROBE_LAUNCH')
+  }
+ }
+} }
+

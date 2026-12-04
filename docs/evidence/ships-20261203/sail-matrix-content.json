@@ -1,0 +1,486 @@
+{
+  "frames": 96,
+  "empty": [],
+  "manifest": [
+    {
+      "file": "SMALL-shape0-water-view0.png",
+      "sha256": "34d281aec3cdd4fb08ea22b855a400a383e96d0dd6ebd8cf57ff7c7a955e4a78",
+      "dark_pixels_120x80": 813
+    },
+    {
+      "file": "SMALL-shape0-water-view1.png",
+      "sha256": "034f1c00fff95a2aa5564f112d7d80673db563ef584c5f191605cfa4a675aaf9",
+      "dark_pixels_120x80": 924
+    },
+    {
+      "file": "SMALL-shape0-water-view2.png",
+      "sha256": "89a06d959f1bdcc040bbc7effc9d4edbfde86350a5ab150e1062d656226d8450",
+      "dark_pixels_120x80": 946
+    },
+    {
+      "file": "SMALL-shape0-water-view3.png",
+      "sha256": "307e67c6e7acbb28438d55d84f7341f585d22852a339399a8fc1effc5c87619f",
+      "dark_pixels_120x80": 831
+    },
+    {
+      "file": "SMALL-shape0-air-view0.png",
+      "sha256": "57bf18bf25c2fb1658df49427d1ba54da111fab81b02315ddc506bc6fdc98f50",
+      "dark_pixels_120x80": 809
+    },
+    {
+      "file": "SMALL-shape0-air-view1.png",
+      "sha256": "9006075b99b207e53c5898a2acb49d9f2a01b639adfc493993dff83854366d1e",
+      "dark_pixels_120x80": 907
+    },
+    {
+      "file": "SMALL-shape0-air-view2.png",
+      "sha256": "cab73f05b6581b68c04b8db1b853ab74671e81a511de23cb2e37b7145bfe83be",
+      "dark_pixels_120x80": 924
+    },
+    {
+      "file": "SMALL-shape0-air-view3.png",
+      "sha256": "0ad274274c1e11d9bdd4d884e9cb61bbb915a5a703cb3f27ace79df98d20bec0",
+      "dark_pixels_120x80": 819
+    },
+    {
+      "file": "SMALL-shape1-water-view0.png",
+      "sha256": "9c92b86461a3f90880c7f95af9d83ab745397885e663091e27bdf7a0f496920a",
+      "dark_pixels_120x80": 749
+    },
+    {
+      "file": "SMALL-shape1-water-view1.png",
+      "sha256": "5e2b13f5bca51eb002cdc971ba5fd969966b35f1b807815c6189adfe08b5c885",
+      "dark_pixels_120x80": 831
+    },
+    {
+      "file": "SMALL-shape1-water-view2.png",
+      "sha256": "930e26a80f846637617c3858919bcfc460827c8e43cc6a6f6653b474b00bd5c3",
+      "dark_pixels_120x80": 849
+    },
+    {
+      "file": "SMALL-shape1-water-view3.png",
+      "sha256": "528e41655ff4b4d2cefe9a880bf45414903ce5bd7f5b358f67c0b39b71221447",
+      "dark_pixels_120x80": 782
+    },
+    {
+      "file": "SMALL-shape1-air-view0.png",
+      "sha256": "f621b32c53a424448c0c51a82689b6147846ad4fb6559388de50d896fef04768",
+      "dark_pixels_120x80": 706
+    },
+    {
+      "file": "SMALL-shape1-air-view1.png",
+      "sha256": "75a9b8005c502f96b1633a83bad49d99d827836239607f80181532920d8eebb6",
+      "dark_pixels_120x80": 810
+    },
+    {
+      "file": "SMALL-shape1-air-view2.png",
+      "sha256": "3e9e078e0750964aef5cc3a9a399f6a75b81991fd0b0e97dde49816414c09416",
+      "dark_pixels_120x80": 865
+    },
+    {
+      "file": "SMALL-shape1-air-view3.png",
+      "sha256": "25c9a948da4bbc081f76ecdce1de95366138f896d2c7094370632b7e30dbebe4",
+      "dark_pixels_120x80": 722
+    },
+    {
+      "file": "SMALL-shape2-water-view0.png",
+      "sha256": "293953f98cd1d27aa05bbe3de591f0568b2f7fcac2e5e70fcda567cc6fd06039",
+      "dark_pixels_120x80": 819
+    },
+    {
+      "file": "SMALL-shape2-water-view1.png",
+      "sha256": "974f318860f56e16dcc6be1608693f12d945edcfa1caee296b68a804a6eab986",
+      "dark_pixels_120x80": 924
+    },
+    {
+      "file": "SMALL-shape2-water-view2.png",
+      "sha256": "56232f268aa14c2b8418de8c9adf7aa2764d1ce86ccd81c994635b94b44ead47",
+      "dark_pixels_120x80": 928
+    },
+    {
+      "file": "SMALL-shape2-water-view3.png",
+      "sha256": "0130b8336ed079855610ec46c97029b650009969cda976c4c281093faac66846",
+      "dark_pixels_120x80": 830
+    },
+    {
+      "file": "SMALL-shape2-air-view0.png",
+      "sha256": "c601d7a1c469975d7d923be05824e00377cb5f44795dfaed38e0d32af680a1ca",
+      "dark_pixels_120x80": 796
+    },
+    {
+      "file": "SMALL-shape2-air-view1.png",
+      "sha256": "3ac5abc8eaf7e34a562939279123539f3efdd4dd8e5c03cb45fb1aebc7e72a5e",
+      "dark_pixels_120x80": 899
+    },
+    {
+      "file": "SMALL-shape2-air-view2.png",
+      "sha256": "61925b39f12a8c22d7d506e0dfe681d219d8cd5986c0315ff7ad3298143c36e3",
+      "dark_pixels_120x80": 970
+    },
+    {
+      "file": "SMALL-shape2-air-view3.png",
+      "sha256": "7bcbdee4500d943474ec6993af2200d37a91df5d5f521667b01dbec02e9291b3",
+      "dark_pixels_120x80": 799
+    },
+    {
+      "file": "MEDIUM-shape0-water-view0.png",
+      "sha256": "9a66560ecc311218dc739c895f3c80c6abf6d39f880dcd27385e67ff6eac0a93",
+      "dark_pixels_120x80": 900
+    },
+    {
+      "file": "MEDIUM-shape0-water-view1.png",
+      "sha256": "5d81d4ceaa6717501dd81736b89430befd6068d852add42f75d11bcac0b97835",
+      "dark_pixels_120x80": 991
+    },
+    {
+      "file": "MEDIUM-shape0-water-view2.png",
+      "sha256": "5cd13fd88134e8046759751d4ce876bc95c82c247e9d0f9a263281bef237966c",
+      "dark_pixels_120x80": 1014
+    },
+    {
+      "file": "MEDIUM-shape0-water-view3.png",
+      "sha256": "a0142b1d224467462ddc96a0601e4180e9a97052bfb5da7a7c778eacc3fc19c5",
+      "dark_pixels_120x80": 900
+    },
+    {
+      "file": "MEDIUM-shape0-air-view0.png",
+      "sha256": "ef7ed9a42a8c2ab43a6b77ab8690ff46e39fefa77885bfe553bf1a7abb448192",
+      "dark_pixels_120x80": 883
+    },
+    {
+      "file": "MEDIUM-shape0-air-view1.png",
+      "sha256": "efc16211cfcbec06e3f6e5036b1772b7259f22e2766e97b61517ff88f32d4b41",
+      "dark_pixels_120x80": 985
+    },
+    {
+      "file": "MEDIUM-shape0-air-view2.png",
+      "sha256": "3ba631ccd94f68688efc8ffe6a6a4a3b8715058a98388ef9b5677c9b5684cb21",
+      "dark_pixels_120x80": 1003
+    },
+    {
+      "file": "MEDIUM-shape0-air-view3.png",
+      "sha256": "e9c94560dd316dcbbda05e2c2ba08684b36bacb761599dba0e27f4de3a2d5b03",
+      "dark_pixels_120x80": 882
+    },
+    {
+      "file": "MEDIUM-shape1-water-view0.png",
+      "sha256": "7b266f4d94acdb9907230b09d79a270a48c2f15ea223df29751859ad0fb604e4",
+      "dark_pixels_120x80": 802
+    },
+    {
+      "file": "MEDIUM-shape1-water-view1.png",
+      "sha256": "bf104c5a4832067a41a72666d8793ba2a6f5176736f303717d76f371080a38f5",
+      "dark_pixels_120x80": 900
+    },
+    {
+      "file": "MEDIUM-shape1-water-view2.png",
+      "sha256": "10358cd1880c1fda2a591c29e8a41a058d57c2ae32eeaa173b05789689c4df9b",
+      "dark_pixels_120x80": 915
+    },
+    {
+      "file": "MEDIUM-shape1-water-view3.png",
+      "sha256": "1166b26c1e9b7cd7b53ba333819338cf3e58b4d7a40956eb5b19341a9a5f6717",
+      "dark_pixels_120x80": 827
+    },
+    {
+      "file": "MEDIUM-shape1-air-view0.png",
+      "sha256": "d160b06754756db1162932acdee14dd8017dc4f021c2ba35056bc3b1b3d4c02b",
+      "dark_pixels_120x80": 796
+    },
+    {
+      "file": "MEDIUM-shape1-air-view1.png",
+      "sha256": "bf334e747daf56cb8ef3afb6a45555a87ecd82f794d932fe00575212e6421f79",
+      "dark_pixels_120x80": 897
+    },
+    {
+      "file": "MEDIUM-shape1-air-view2.png",
+      "sha256": "dd85e114fe8d33cfbd717b4b37d7463f296b1aa3413732671a445d71d74a900e",
+      "dark_pixels_120x80": 903
+    },
+    {
+      "file": "MEDIUM-shape1-air-view3.png",
+      "sha256": "964f08fd53804ed77913daba6f0701a4a82ae2b8dc78e7e96c2db21998496e53",
+      "dark_pixels_120x80": 806
+    },
+    {
+      "file": "MEDIUM-shape2-water-view0.png",
+      "sha256": "5f3be7504016a943f1d6a5cb202d6d5abda6db199d5607bec97527d830edbde4",
+      "dark_pixels_120x80": 887
+    },
+    {
+      "file": "MEDIUM-shape2-water-view1.png",
+      "sha256": "de0b95451c7ddeaf1b9920f5db964232e859e2b05da42d2bd08fa3d8cbb5608a",
+      "dark_pixels_120x80": 998
+    },
+    {
+      "file": "MEDIUM-shape2-water-view2.png",
+      "sha256": "23ad9eea0b015808d3909c22e87382b26cf576d42ddb3b95a4d66416206512bb",
+      "dark_pixels_120x80": 997
+    },
+    {
+      "file": "MEDIUM-shape2-water-view3.png",
+      "sha256": "d32f7c56ff3fdbfa8bc2a993fc6d8cab6612cd024209acf17ea5ca312256f9a6",
+      "dark_pixels_120x80": 896
+    },
+    {
+      "file": "MEDIUM-shape2-air-view0.png",
+      "sha256": "c6dd874cf677ed0de7f73c55fa3b4e4b7a9b11dcdd06738f01b35ef4e18b4d18",
+      "dark_pixels_120x80": 905
+    },
+    {
+      "file": "MEDIUM-shape2-air-view1.png",
+      "sha256": "b5cfc851e4733e8635885bacd001c6da6a07f8db4f4454e2ed64a32191c2bbda",
+      "dark_pixels_120x80": 983
+    },
+    {
+      "file": "MEDIUM-shape2-air-view2.png",
+      "sha256": "4059c94184ea66c2e52bac438fc2999c4b5031fb1f4ed502fd9ce78731e87caf",
+      "dark_pixels_120x80": 1000
+    },
+    {
+      "file": "MEDIUM-shape2-air-view3.png",
+      "sha256": "a31937faa61a671aef20c3e21e0b3e49fb4bd27fa50c6dd76811cea21f453b83",
+      "dark_pixels_120x80": 870
+    },
+    {
+      "file": "LARGE-shape0-water-view0.png",
+      "sha256": "4cf13768927932efe2476395c21624be4321c1f006153d781c03a03e9aa0a359",
+      "dark_pixels_120x80": 1354
+    },
+    {
+      "file": "LARGE-shape0-water-view1.png",
+      "sha256": "836f86a900493357a1bc3f88ff96be17cfc6e21ec0352e66edb1834f2f491279",
+      "dark_pixels_120x80": 1720
+    },
+    {
+      "file": "LARGE-shape0-water-view2.png",
+      "sha256": "65002e3cab1e74b59eac911a2d7cbd8486209a2c1fe033a693dbc977ca38bcae",
+      "dark_pixels_120x80": 1739
+    },
+    {
+      "file": "LARGE-shape0-water-view3.png",
+      "sha256": "d033882973b6bd2afe6137e530255f1bdf863ce90fe81bbd5f5d46b0994c380f",
+      "dark_pixels_120x80": 1388
+    },
+    {
+      "file": "LARGE-shape0-air-view0.png",
+      "sha256": "df906bd674c3aa5127b2d2ba7cce2e2443822ddb3d1568430fc804ed66cf521b",
+      "dark_pixels_120x80": 1314
+    },
+    {
+      "file": "LARGE-shape0-air-view1.png",
+      "sha256": "94f70e97f5472f662090e35dc90998e662a2a29df788cc15f850e03ce26895f9",
+      "dark_pixels_120x80": 1744
+    },
+    {
+      "file": "LARGE-shape0-air-view2.png",
+      "sha256": "a04520b7709175a04cc4766c2cbddf5777072eabfa9be96bcefbf5d2fb69cd0a",
+      "dark_pixels_120x80": 1814
+    },
+    {
+      "file": "LARGE-shape0-air-view3.png",
+      "sha256": "24c96f805ce03204d947dfe4055a9190444b3e489a1263e8dc23767b89e47770",
+      "dark_pixels_120x80": 1348
+    },
+    {
+      "file": "LARGE-shape1-water-view0.png",
+      "sha256": "5fe647ac09a017645b132c98b32da1107e76ff95cefbb641d5ae62597bb0317f",
+      "dark_pixels_120x80": 1467
+    },
+    {
+      "file": "LARGE-shape1-water-view1.png",
+      "sha256": "50c8949157213bab12b5dfe5fe7cb7ae7de16ab8c62b51596f5076c18c880653",
+      "dark_pixels_120x80": 1843
+    },
+    {
+      "file": "LARGE-shape1-water-view2.png",
+      "sha256": "d77c82d73aa90cab90d1349be13e144b61bc13c0b6c5f201acf9979c1110e47f",
+      "dark_pixels_120x80": 1722
+    },
+    {
+      "file": "LARGE-shape1-water-view3.png",
+      "sha256": "72124a80df56797cf59f36384fb45256ac84a1f781d69cc3dcdf6b03ec593892",
+      "dark_pixels_120x80": 1420
+    },
+    {
+      "file": "LARGE-shape1-air-view0.png",
+      "sha256": "b1a2c411f99c0987055e60ce50db597328923fa1894da9f9c66ceda3ec30dce6",
+      "dark_pixels_120x80": 1439
+    },
+    {
+      "file": "LARGE-shape1-air-view1.png",
+      "sha256": "3c6abe88a4fe0ae8c25d60d954fcdad02249c2d2b7093d207d1f1597fc1cb9e2",
+      "dark_pixels_120x80": 1872
+    },
+    {
+      "file": "LARGE-shape1-air-view2.png",
+      "sha256": "da714745ca636ad0637168accac712d3f8403fd1d4f9e951e0ed9f0f0cc68c62",
+      "dark_pixels_120x80": 1703
+    },
+    {
+      "file": "LARGE-shape1-air-view3.png",
+      "sha256": "ec0d3e6a95a38e5f547bf07e496b475820c96249db217a108eb88b3d393369f9",
+      "dark_pixels_120x80": 1394
+    },
+    {
+      "file": "LARGE-shape2-water-view0.png",
+      "sha256": "1fd090998be7692d591fa3988a2e1e7921e296572c750a5244da48f3cd9e41fe",
+      "dark_pixels_120x80": 1360
+    },
+    {
+      "file": "LARGE-shape2-water-view1.png",
+      "sha256": "4c06b28a326c5e102210f38786790273a3ba0137cbca90f6aa07d5618bbbae2f",
+      "dark_pixels_120x80": 1716
+    },
+    {
+      "file": "LARGE-shape2-water-view2.png",
+      "sha256": "76b812f8fd737e05ca449a6ae6d42e8d8fd645512bf168b6cd71ad97869d1701",
+      "dark_pixels_120x80": 1740
+    },
+    {
+      "file": "LARGE-shape2-water-view3.png",
+      "sha256": "84ad9955790fa3d30922138cc2ae100a64b8cf7fb3edfb63faef2fc7627fee95",
+      "dark_pixels_120x80": 1396
+    },
+    {
+      "file": "LARGE-shape2-air-view0.png",
+      "sha256": "d9e524545a85533004026be4b5fb104ecf79256fed934ed7a02c0e9dd0d1d1b7",
+      "dark_pixels_120x80": 1329
+    },
+    {
+      "file": "LARGE-shape2-air-view1.png",
+      "sha256": "7c8436eff66668d849bb73961f617028a03426ce624ca9c6e52b1d28c1dacf9c",
+      "dark_pixels_120x80": 1726
+    },
+    {
+      "file": "LARGE-shape2-air-view2.png",
+      "sha256": "43d5efbbb972eb41fc3eab302ef9d570a0f4138bd08c06bf91b6dd732b7f3679",
+      "dark_pixels_120x80": 1745
+    },
+    {
+      "file": "LARGE-shape2-air-view3.png",
+      "sha256": "449183869bfcace813b9bcc04cb764aab98210e9c9cf248923323237a14a3734",
+      "dark_pixels_120x80": 1356
+    },
+    {
+      "file": "LARGEST-shape0-water-view0.png",
+      "sha256": "1cf31e1f27b9b1204dd9052a71382b01f20e5e0567a5e4f1c10d50161ae80dc6",
+      "dark_pixels_120x80": 1101
+    },
+    {
+      "file": "LARGEST-shape0-water-view1.png",
+      "sha256": "dc0c20959f1369a4daae1630cb77029c1fcbe472519eb5858eb314cd6e2aa784",
+      "dark_pixels_120x80": 2221
+    },
+    {
+      "file": "LARGEST-shape0-water-view2.png",
+      "sha256": "7e2c177bf15b93cf2ef5b566293068d19281457e91bdcfaa719b4cffa703d77a",
+      "dark_pixels_120x80": 2234
+    },
+    {
+      "file": "LARGEST-shape0-water-view3.png",
+      "sha256": "6a586ab8c8284af84538ea4b5d996c55d0718769d1aac4c5fb7d69bdb0bfc763",
+      "dark_pixels_120x80": 1129
+    },
+    {
+      "file": "LARGEST-shape0-air-view0.png",
+      "sha256": "8d09774d9e45f0177a9e08f8ca0dcb02e3164a69620167a08afed76f0de321de",
+      "dark_pixels_120x80": 1093
+    },
+    {
+      "file": "LARGEST-shape0-air-view1.png",
+      "sha256": "b269550fe12429a5c454b8aa12adad0688885dc042db97e11e40bc2f66e029b9",
+      "dark_pixels_120x80": 2153
+    },
+    {
+      "file": "LARGEST-shape0-air-view2.png",
+      "sha256": "d1b80b3be9e5db6eec15ff228151a1cebfe3a0558e5782cfea934c96abf161b8",
+      "dark_pixels_120x80": 2321
+    },
+    {
+      "file": "LARGEST-shape0-air-view3.png",
+      "sha256": "a9d9fb1e4f9bdee034a593a5e5ec247016016624191d67fef304c744cab4a1a5",
+      "dark_pixels_120x80": 1116
+    },
+    {
+      "file": "LARGEST-shape1-water-view0.png",
+      "sha256": "6b0b95a3663ba776f938edbf46f5246188711c18be2ff33fed9cdf108e196098",
+      "dark_pixels_120x80": 1207
+    },
+    {
+      "file": "LARGEST-shape1-water-view1.png",
+      "sha256": "933434b44fdd236fff88ed0e3e65392dfddf02da608bf421a3481c501a0a0fab",
+      "dark_pixels_120x80": 2605
+    },
+    {
+      "file": "LARGEST-shape1-water-view2.png",
+      "sha256": "cf4d7d3544170babe0d592399aaadf921634d454585a082f5ce11b1fdc5cbae5",
+      "dark_pixels_120x80": 2192
+    },
+    {
+      "file": "LARGEST-shape1-water-view3.png",
+      "sha256": "cc49616fdd51c0e2bed7fb0cd432ec7a54118c9af24c88a1d1284692c39cd735",
+      "dark_pixels_120x80": 1137
+    },
+    {
+      "file": "LARGEST-shape1-air-view0.png",
+      "sha256": "09bafcca75843a09a5686882dc5eeaff70aca7353ef9096aeccb7389cc6dd075",
+      "dark_pixels_120x80": 1186
+    },
+    {
+      "file": "LARGEST-shape1-air-view1.png",
+      "sha256": "90d8df7a0a1aa50f6b041f702f3bce0dd282dc89e42351fe588097981076a631",
+      "dark_pixels_120x80": 2492
+    },
+    {
+      "file": "LARGEST-shape1-air-view2.png",
+      "sha256": "404f599b5016456830239f744ac0093d21ad07a99504370a943e4e35c4449104",
+      "dark_pixels_120x80": 2202
+    },
+    {
+      "file": "LARGEST-shape1-air-view3.png",
+      "sha256": "8f2958acb6394849efd806d85763da4e6c6de9cddac687696d0a3b9a776955e6",
+      "dark_pixels_120x80": 1130
+    },
+    {
+      "file": "LARGEST-shape2-water-view0.png",
+      "sha256": "97b3b69f8331f4b0990ceaf9c848fc8e086c5fd4dbae963359bb9d4c57a58e14",
+      "dark_pixels_120x80": 1139
+    },
+    {
+      "file": "LARGEST-shape2-water-view1.png",
+      "sha256": "2d7b7fde6b7e732039d64375f84694ef69cb9ef23af78324cae05dfba4b7e0dd",
+      "dark_pixels_120x80": 2220
+    },
+    {
+      "file": "LARGEST-shape2-water-view2.png",
+      "sha256": "c4a87db6b487621da34292615697a4e0d49030a9b4e353e667f0b9c87d185983",
+      "dark_pixels_120x80": 2374
+    },
+    {
+      "file": "LARGEST-shape2-water-view3.png",
+      "sha256": "1343ed3463fa2ea3edb2ce260fe59f0fc1363da388bbd6c468eaa0b05328ca4c",
+      "dark_pixels_120x80": 1137
+    },
+    {
+      "file": "LARGEST-shape2-air-view0.png",
+      "sha256": "72262f3dee40b3955c8f10aa07d66a5c37b872b4f5e01f45f499857db7a14b54",
+      "dark_pixels_120x80": 1104
+    },
+    {
+      "file": "LARGEST-shape2-air-view1.png",
+      "sha256": "a1e679e539cb76a3ce2ee66556188dfb6e6dc00a3ddc25ee6eb8ceedc468c20d",
+      "dark_pixels_120x80": 2155
+    },
+    {
+      "file": "LARGEST-shape2-air-view2.png",
+      "sha256": "8ad2723463ec6d0a16048d2be06618ddd426d80bce998775c3f77f7d7c1ba7fc",
+      "dark_pixels_120x80": 2398
+    },
+    {
+      "file": "LARGEST-shape2-air-view3.png",
+      "sha256": "4c19180e3c8a72218e9bae53dd0e18e373737c6db531986cbe88973bd6a3f308",
+      "dark_pixels_120x80": 1125
+    }
+  ]
+}

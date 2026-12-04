@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.slavicmyths.verify.safety.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MouseCaptureMixin"],
+  "injectors": {"defaultRequire": 1}
+}

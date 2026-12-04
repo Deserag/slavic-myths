@@ -1,0 +1,3 @@
+SHIP_SAIL_EDITOR_PASS catalogue=62 original=20 classes=4 layers=1,2,6,16 payment=true stale=true import=true
+[14:35:03] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)
+BUILD SUCCESSFUL in 32s
