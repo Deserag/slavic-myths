@@ -287,7 +287,8 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void workerActualEnchantmentsAndEffects(GameTestHelper t){
         var p=player(t);var blocks=List.of(net.minecraft.world.level.block.Blocks.STONE,net.minecraft.world.level.block.Blocks.OAK_LOG,net.minecraft.world.level.block.Blocks.DIRT,net.minecraft.world.level.block.Blocks.HAY_BLOCK);
-        var tools=List.of(Items.IRON_PICKAXE,Items.IRON_AXE,Items.IRON_SHOVEL,Items.IRON_HOE,Items.WOODEN_PICKAXE,Items.STICK);
+        var tools=new ArrayList<Item>(List.of(Items.IRON_PICKAXE,Items.IRON_AXE,Items.IRON_SHOVEL,Items.IRON_HOE,Items.WOODEN_PICKAXE,Items.STICK));
+        for(var candidate:BuiltInRegistries.ITEM)if(BuiltInRegistries.ITEM.getKey(candidate).getNamespace().equals("slavicmyths")&&org.slavicmyths.accessories.PeacefulAccessories.workingTool(new ItemStack(candidate)))tools.add(candidate);
         var efficiency=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY);
         for(var type:tools)for(var block:blocks)for(int enchant:new int[]{0,1,5})for(int effect=0;effect<4;effect++){
             var tool=new ItemStack(type);if(enchant>0&&type!=Items.STICK)tool.enchant(efficiency,enchant);p.setItemSlot(EquipmentSlot.MAINHAND,tool);p.removeAllEffects();
@@ -695,6 +696,64 @@ public final class Accessories278GameTests {
                 t.assertTrue(t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(48),e->org.slavicmyths.accessories.MilitiaAccessories.summoned(e)&&p.getUUID().equals(e.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER))).isEmpty(),"actual summoned group expires after thirty seconds despite belt swap");t.succeed();
             }finally{players.remove(p.getUUID());zombie.discard();t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
         });
+    }
+    @GameTest(template="empty") public static void militiaActualShieldAndFailedGroup(GameTestHelper t){
+        var p=player(t);equip(p,"belt",0,new ItemStack(item("loyal_companion_belt")));var pos=p.blockPosition();
+        var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.moveTo(p.position().add(0,0,3));enemy.setNoAi(true);enemy.setNoGravity(true);t.getLevel().addFreshEntity(enemy);
+        long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.2F)seed++;
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.SHIELD));p.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);for(int i=0;i<6;i++)p.tick();p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(enemy),2);
+        near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"fully blocked actual shield hit does not summon");p.stopUsingItem();
+        var other=player(t);p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().playerAttack(other),1);near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"native PvP hit does not summon militia");
+        var wolf=EntityType.WOLF.create(t.getLevel());wolf.tame(p);p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(wolf),1);near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"tamed pet hit does not summon militia");
+        for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)for(int y=-1;y<=2;y++)t.getLevel().setBlockAndUpdate(pos.offset(x,y,z),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        t.getLevel().setBlockAndUpdate(pos.offset(2,-1,0),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(enemy),1);
+        t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(10),org.slavicmyths.accessories.MilitiaAccessories::summoned).isEmpty(),"one available spawn point cannot leave partial native militia group");near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"failed native group does not spend shared cooldown");
+        enemy.discard();t.succeed();
+    }
+    @GameTest(template="empty") public static void cookActualFurnaceAndSmokerMenus(GameTestHelper t){
+        for(boolean smoker:new boolean[]{false,true})for(int mode=0;mode<5;mode++){
+            var p=player(t);equip(p,"charm",0,new ItemStack(item("cook_charm")));var pos=p.blockPosition();var state=(smoker?net.minecraft.world.level.block.Blocks.SMOKER:net.minecraft.world.level.block.Blocks.FURNACE).defaultBlockState();
+            net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace=smoker?new net.minecraft.world.level.block.entity.SmokerBlockEntity(pos,state):new net.minecraft.world.level.block.entity.FurnaceBlockEntity(pos,state);furnace.setLevel(t.getLevel());furnace.setItem(2,new ItemStack(Items.COOKED_BEEF,64));
+            net.minecraft.world.inventory.AbstractContainerMenu menu=smoker?new net.minecraft.world.inventory.SmokerMenu(91,p.getInventory(),furnace,new net.minecraft.world.inventory.SimpleContainerData(4)):new net.minecraft.world.inventory.FurnaceMenu(91,p.getInventory(),furnace,new net.minecraft.world.inventory.SimpleContainerData(4));
+            if(mode==2||mode==3)for(int slot=0;slot<36;slot++)p.getInventory().setItem(slot,new ItemStack(Items.DIRT,64));
+            var rng=net.minecraft.util.RandomSource.create(555);int expected=0;for(int i=0;i<64;i++)if(rng.nextFloat()<.15F)expected++;p.getRandom().setSeed(555);
+            var before=new HashSet<UUID>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(4)))before.add(drop.getUUID());
+            if(mode==0||mode==2)menu.quickMoveStack(p,2);else if(mode==4)furnace.removeItem(2,64);else menu.clicked(2,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+            int extra=t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(4),drop->!before.contains(drop.getUUID())&&drop.getItem().is(Items.COOKED_BEEF)).stream().mapToInt(drop->drop.getItem().getCount()).sum();
+            if(mode==0){near(t,p.getInventory().countItem(Items.COOKED_BEEF),64+expected,"native shift extraction plus exact bonus");near(t,furnace.getItem(2).getCount(),0,"native shift empties result");}
+            if(mode==1){near(t,menu.getCarried().getCount(),64,"native cursor obtains actual output");near(t,p.getInventory().countItem(Items.COOKED_BEEF),expected,"native cursor extraction bonus once");}
+            if(mode==2){near(t,furnace.getItem(2).getCount(),64,"full inventory prevents shift extraction");near(t,extra,0,"failed extraction creates no bonus");}
+            if(mode==3){near(t,menu.getCarried().getCount(),64,"full inventory still permits cursor extraction");near(t,extra,expected,"full inventory drops exact earned bonus");}
+            if(mode==4){near(t,p.getInventory().countItem(Items.COOKED_BEEF)+extra,0,"automation container extraction grants no player bonus");}
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void alchemistActualBatchOwnershipFailures(GameTestHelper t)throws Exception{
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
+        @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(t.getLevel().getServer().getPlayerList());
+        var pos=t.absolutePos(new net.minecraft.core.BlockPos(6,3,6));var state=net.minecraft.world.level.block.Blocks.BREWING_STAND.defaultBlockState();t.getLevel().setBlockAndUpdate(pos,state);
+        for(int scenario=0;scenario<10;scenario++){
+            var p=player(t);p.moveTo(pos.getCenter().add(0,2,0));equip(p,"head",0,new ItemStack(item("alchemist_headband")));players.put(p.getUUID(),p);
+            t.getLevel().removeBlockEntity(pos);var stand=new net.minecraft.world.level.block.entity.BrewingStandBlockEntity(pos,state);t.getLevel().setBlockEntity(stand);
+            int bottles=scenario<3?scenario+1:3;for(int i=0;i<bottles;i++)stand.setItem(i,net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION,net.minecraft.world.item.alchemy.Potions.WATER));stand.setItem(4,new ItemStack(Items.BLAZE_POWDER));
+            var menu=new net.minecraft.world.inventory.BrewingStandMenu(90,p.getInventory(),stand,new net.minecraft.world.inventory.SimpleContainerData(4));menu.setCarried(new ItemStack(Items.NETHER_WART,2));menu.clicked(3,0,net.minecraft.world.inventory.ClickType.PICKUP,p);
+            long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.15F)seed++;p.getRandom().setSeed(seed);int expected=scenario<3?2:1;
+            try{
+                switch(scenario){
+                    case 3 -> equip(p,"head",0,ItemStack.EMPTY);
+                    case 4 -> p.moveTo(p.position().add(20,0,0));
+                    case 5 -> players.remove(p.getUUID());
+                    case 6 -> stand.setItem(0,ItemStack.EMPTY);
+                    case 7 -> {stand.setItem(3,new ItemStack(Items.NETHER_WART,3));expected=2;}
+                    case 8 -> {var saved=stand.saveWithFullMetadata(p.registryAccess());stand=(net.minecraft.world.level.block.entity.BrewingStandBlockEntity)net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos,state,saved,p.registryAccess());t.getLevel().removeBlockEntity(pos);t.getLevel().setBlockEntity(stand);}
+                    case 9 -> p.setHealth(0);
+                }
+                for(int i=0;i<402;i++)net.minecraft.world.level.block.entity.BrewingStandBlockEntity.serverTick(t.getLevel(),pos,state,stand);
+                near(t,stand.getItem(3).getCount(),expected,"native alchemy ownership scenario "+scenario);
+                for(int i=scenario==6?1:0;i<bottles;i++)t.assertTrue(stand.getItem(i).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(net.minecraft.world.item.alchemy.Potions.AWKWARD),"native batch transformed before ingredient assertion "+scenario);
+            }finally{players.remove(p.getUUID());}
+        }
+        t.succeed();
     }
     @GameTest(template="empty") public static void alchemistActualBrewingAndAutomation(GameTestHelper t)throws Exception{
         var p=player(t);equip(p,"head",0,new ItemStack(item("alchemist_headband")));
