@@ -50,6 +50,8 @@ public final class BossAccessories {
     private static final String PREFIX="BossAccessory";
     private static final String BURN_OWNER=PREFIX+"BurnOwner",BURN_DOUBLE=PREFIX+"BurnDouble";
     private static final String COUNTER=PREFIX+"Counter",COUNTER_UNTIL=PREFIX+"CounterUntil";
+    private record SuppressedHit(UUID player,DamageSource source){}
+    private static final Map<LivingEntity,SuppressedHit> SUPPRESSED_HITS=new WeakHashMap<>();
     private static final Set<String> DOT=Set.of("cut","rare_bleeding","wolf_cut","bad_blood","morova_plague","death_mark","auka_frost_blood","wither","poison");
     private static final Set<String> COLD=Set.of("freeze","morozko_frost","morozko_aura","morozko_stream","morozko_mirror","morozko_icicle_damage","winter_frostbite","auka_frost");
     private static final Set<String> WIND=Set.of("wind","wind_gust","podvey_wind","wind_wave");
@@ -89,6 +91,7 @@ public final class BossAccessories {
     private static UUID summonOwner(LivingEntity mob){
         if(mob instanceof ServerPlayer)return null;var n=mob.getPersistentData();
         if(n.hasUUID(MilitiaAccessories.OWNER))return n.getUUID(MilitiaAccessories.OWNER);
+        if(n.hasUUID("SlavicGuardianOwner"))return n.getUUID("SlavicGuardianOwner");
         if(mob instanceof TamableAnimal&&!n.hasUUID("GreyPackOwner"))return null;
         return CombatTargeting.affiliation(mob);
     }
@@ -136,7 +139,7 @@ public final class BossAccessories {
         if(!n.hasUUID(k)||now(l)>=n.getLong(k+"Until"))return null;
         var p=l.getServer().getPlayerList().getPlayer(n.getUUID(k));return valid(p,target)?p:null;
     }
-    private static boolean poison(LivingEntity target,DamageSource s){return s.is(DamageTypes.MAGIC)&&s.getEntity()==null&&target.hasEffect(MobEffects.POISON);}
+    private static boolean poison(LivingEntity target,DamageSource s){return (s.is(DamageTypes.MAGIC)||s.is(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE))&&s.getEntity()==null&&target.hasEffect(MobEffects.POISON);}
     private static boolean plague(LivingEntity target,DamageSource s){return s.is(DamageTypes.MAGIC)&&s.getEntity()==null&&target.hasEffect(org.slavicmyths.registry.ModEffects.MOROVA_PLAGUE);}
     private static ServerPlayer dotOwner(LivingEntity target,DamageSource s){
         if(s.is(DamageTypeTags.IS_FIRE)||s.is(DamageTypes.ON_FIRE))return null;
@@ -148,9 +151,9 @@ public final class BossAccessories {
     }
     @SubscribeEvent(priority=EventPriority.NORMAL) public static void incoming(LivingIncomingDamageEvent e){
         var target=e.getEntity();if(!(target.level() instanceof ServerLevel)||e.getAmount()<=0||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-        var s=e.getSource();float amount=e.getAmount();
+        var s=e.getSource();float amount=e.getAmount();SUPPRESSED_HITS.remove(target);
         if(s.getEntity() instanceof ServerPlayer p&&valid(p,target)&&attack(s)){
-            if(wears(p,"suppression_charm")){if(hostileSummon(p,target))amount*=1.5F;if(now(p)<p.getPersistentData().getLong(PREFIX+"Suppression"))amount*=1.2F;}
+            if(wears(p,"suppression_charm")){if(hostileSummon(p,target)){amount*=1.5F;SUPPRESSED_HITS.put(target,new SuppressedHit(p.getUUID(),s));}if(now(p)<p.getPersistentData().getLong(PREFIX+"Suppression"))amount*=1.2F;}
             if(wears(p,"corruption_necklace"))amount*=1F+.1F*harmful(target);
             var n=p.getPersistentData();String el=element(s);
             if(wears(p,"three_elements_headband")&&!el.isEmpty()&&n.hasUUID(PREFIX+"ElementTarget")&&n.getUUID(PREFIX+"ElementTarget").equals(target.getUUID())&&now(p)<n.getLong(PREFIX+"ElementUntil")&&!el.equals(n.getString(PREFIX+"Element")))amount*=1.4F;
@@ -203,6 +206,7 @@ public final class BossAccessories {
         }return null;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void after(LivingDamageEvent.Post e){
+        if(e.getEntity().isAlive())SUPPRESSED_HITS.remove(e.getEntity());
         if(e.getNewDamage()<=0||!(e.getEntity().level() instanceof ServerLevel)||!attack(e.getSource()))return;
         var s=e.getSource();var target=e.getEntity();
         if(s.getEntity() instanceof ServerPlayer p&&valid(p,target)){
@@ -219,9 +223,10 @@ public final class BossAccessories {
             p.getCooldowns().addCooldown(item("morok_cloak"),600);RewardEvents.fx(p,"trophy_marinka_blink");
         }
     }
-    @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent e){
+    @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true) public static void death(LivingDeathEvent e){
+        var hit=SUPPRESSED_HITS.remove(e.getEntity());
         if(e.isCanceled()||!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p))return;
-        if(wears(p,"suppression_charm")&&hostileSummon(p,e.getEntity()))p.getPersistentData().putLong(PREFIX+"Suppression",now(p)+160);
+        if(wears(p,"suppression_charm")&&hit!=null&&hit.player().equals(p.getUUID())&&hit.source()==e.getSource())p.getPersistentData().putLong(PREFIX+"Suppression",now(p)+160);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||e.getEntity().level().isClientSide||!e.getEntity().level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
