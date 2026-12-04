@@ -65,3 +65,6 @@ config="slavicmyths.peaceful_accessories.mixins.json"
 
 [[mixins]]
 config="slavicmyths.boss_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.exchange_accessories.mixins.json"
