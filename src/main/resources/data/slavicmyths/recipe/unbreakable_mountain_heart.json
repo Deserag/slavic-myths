@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MAM",
+    "CLC",
+    " J "
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:malachite_seal"
+    },
+    "A": {
+      "item": "slavicmyths:aspid_heart"
+    },
+    "C": {
+      "item": "slavicmyths:gold_lizard_scale"
+    },
+    "L": {
+      "item": "slavicmyths:living_clay_core"
+    },
+    "J": {
+      "item": "slavicmyths:jasper_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:unbreakable_mountain_heart",
+    "count": 1
+  }
+}

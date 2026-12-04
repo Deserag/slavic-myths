@@ -186,3 +186,31 @@ for item in ("saiga_belt","swift_strike_ring","steppe_eagle_feather","predator_n
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
 assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
 print("PASS: original fourteen savanna accessories and five crafting recipes.")
+
+# Sixteen agreed badlands accessories, including cropped approved pixel-art icons.
+badlands_src=pathlib.Path("src/main/java/org/slavicmyths/badlands/RegionalBadlandsAccessories.java").read_text(encoding="utf-8")
+badlands_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',badlands_src)
+assert len(badlands_specs)==16 and len({i for i,_,_ in badlands_specs})==16
+assert Counter(rank for _,_,rank in badlands_specs)=={"UNCOMMON":5,"RARE":6,"EPIC":5}
+assert Counter(slot for _,slot,_ in badlands_specs)=={"ring":3,"necklace":3,"belt":3,"head":3,"charm":4}
+pixels=set()
+for item,slot,rank in badlands_specs:
+    for candidate in ("ring","head","necklace","belt","charm"):
+        assert ("slavicmyths:"+item in read(root/f"data/curios/tags/item/{candidate}.json")["values"])==(candidate==slot),(item,candidate)
+    for lang in (ru,en):
+        assert lang["item.slavicmyths."+item] and lang["item.slavicmyths."+item+".effect"],item
+    assert catalog.count(item+"\taccessories\t"+slot)==1,item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+item,item
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        assert sprite.size==(32,32),item
+        sprite.verify()
+    with Image.open(assets/f"textures/item/{item}.png") as sprite:
+        sprite=sprite.convert("RGBA")
+        assert sprite.getchannel("A").getextrema()==(0,255),item
+        pixels.add(sprite.tobytes())
+assert len(pixels)==16
+png(assets/"textures/entity/badlands_accessories.png",(128,128))
+for item in ("malachite_signet","jasper_necklace","stone_step_belt","mountain_wanderer_charm","jasper_crusher_headband","unbreakable_mountain_heart"):
+    assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
+assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
+print("PASS: sixteen badlands accessories, six recipes and approved sprite assets.")

@@ -89,6 +89,7 @@ public final class SlavicMyths {
         org.slavicmyths.winter.RegionalWinterAccessories.init();
         org.slavicmyths.desert.RegionalDesertAccessories.init();
         org.slavicmyths.savanna.RegionalSavannaAccessories.init();
+        org.slavicmyths.badlands.RegionalBadlandsAccessories.init();
         org.slavicmyths.kurgan.DarkenedWood.init();
         org.slavicmyths.kurgan.KurganBlocks.init();
         org.slavicmyths.hunt.BossEffects.init();

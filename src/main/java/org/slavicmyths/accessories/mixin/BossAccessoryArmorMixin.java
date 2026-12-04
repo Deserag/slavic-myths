@@ -10,6 +10,8 @@ public abstract class BossAccessoryArmorMixin {
     @ModifyArgs(method="getDamageAfterArmorAbsorb",at=@At(value="INVOKE",target="Lnet/minecraft/world/damagesource/CombatRules;getDamageAfterAbsorb(Lnet/minecraft/world/entity/LivingEntity;FLnet/minecraft/world/damagesource/DamageSource;FF)F"))
     private void slavicmyths$penetration(Args args){
         DamageSource source=args.get(2);LivingEntity target=(LivingEntity)(Object)this;
-        if(BossAccessories.pierces(source,target))args.set(3,((Float)args.get(3))*.75F);
+        float penetration=org.slavicmyths.badlands.RegionalBadlandsAccessories.penetration(source,target);
+        if(BossAccessories.pierces(source,target))penetration+=.25F;
+        if(penetration>0)args.set(3,((Float)args.get(3))*(1-Math.min(1F,penetration)));
     }
 }

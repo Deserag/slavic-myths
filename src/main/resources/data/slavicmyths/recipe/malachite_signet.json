@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "B B",
+    " B "
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:malachite"
+    },
+    "B": {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:malachite_signet",
+    "count": 1
+  }
+}

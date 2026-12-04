@@ -659,4 +659,35 @@ public final class Accessories278GameTests {
         t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("savanna"),"trial rewards stay off");
         t.succeed();
     }
+
+    @GameTest(template="empty") public static void regionalBadlandsRegistryAndDefense(GameTestHelper t){
+        var p=player(t);var specs=org.slavicmyths.badlands.RegionalBadlandsAccessories.SPECS;
+        t.assertTrue(specs.size()==16,"all agreed badlands accessories");
+        var ids=new HashSet<String>();
+        for(var spec:specs){
+            t.assertTrue(ids.add(spec.id()),"unique badlands item "+spec.id());var stack=new ItemStack(org.slavicmyths.badlands.RegionalBadlandsAccessories.item(spec.id()));
+            t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
+            t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+        }
+        var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
+        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);
+        double hp=p.getMaxHealth();var armor=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        double base=armor.getValue();
+        equip(p,"ring",0,new ItemStack(item("malachite_signet")));equip(p,"ring",1,new ItemStack(item("malachite_signet")));
+        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,armor.getValue(),base+4,"duplicate ring not stacked");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
+        equip(p,"necklace",0,new ItemStack(item("jasper_necklace")));
+        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp+4,"jasper health");
+        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp,"health restored");
+        equip(p,"belt",0,new ItemStack(item("stone_step_belt")));near(t,org.slavicmyths.badlands.RegionalBadlandsAccessories.physicalReduction(p),.15,"stone step protection");
+        equip(p,"belt",0,ItemStack.EMPTY);
+        equip(p,"charm",0,new ItemStack(item("mountain_wanderer_charm")));
+        near(t,damage(p,p.damageSources().fall()),3,"fall damage reduced 70 percent");
+        equip(p,"charm",0,ItemStack.EMPTY);
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("badlands"),"all badlands rewards registered");
+        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("badlands"),"caskets remain disabled");
+        p.discard();t.succeed();
+    }
 }
