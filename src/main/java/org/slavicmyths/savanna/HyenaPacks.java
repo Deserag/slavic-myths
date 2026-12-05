@@ -65,8 +65,9 @@ public final class HyenaPacks extends SavedData {
     }
     boolean spawn(SavannaAnimal seed,ServerLevel w){return spawn(seed,w,null);}
     boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){
-        if(summoner==null&&!w.getEntitiesOfClass(SavannaAnimal.class,seed.getBoundingBox().inflate(128),a->a!=seed&&a.hyenaRole()==SavannaAnimal.HyenaRole.LEADER&&a.packId!=null&&a.isAlive()).isEmpty())return false;
-        if(seed.hyenaRole()!=SavannaAnimal.HyenaRole.LEADER||!w.canSeeSky(seed.blockPosition())||!w.noCollision(seed))return false;
+        boolean dungeon=org.slavicmyths.dungeon.DungeonGuardians.guardian(seed);
+        if(summoner==null&&!dungeon&&!w.getEntitiesOfClass(SavannaAnimal.class,seed.getBoundingBox().inflate(128),a->a!=seed&&a.hyenaRole()==SavannaAnimal.HyenaRole.LEADER&&a.packId!=null&&a.isAlive()).isEmpty())return false;
+        if(seed.hyenaRole()!=SavannaAnimal.HyenaRole.LEADER||!dungeon&&!w.canSeeSky(seed.blockPosition())||!w.noCollision(seed))return false;
         List<SavannaAnimal> members=new ArrayList<>();members.add(seed);
         for(int i=1;i<SIZE;i++){
             SavannaAnimal member=(i<=2?ModEntities.HYENA_BODYGUARD:ModEntities.HYENA_RETINUE).get().create(w);
@@ -76,9 +77,9 @@ public final class HyenaPacks extends SavedData {
                 double angle=(i-1)*2*Math.PI/(SIZE-1)+attempt*.17,radius=(i<=2?4:6)+attempt*2;
                 BlockPos column=BlockPos.containing(seed.getX()+Math.cos(angle)*radius,seed.getY(),seed.getZ()+Math.sin(angle)*radius);
                 if(!w.hasChunkAt(column))continue;
-                BlockPos p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column);
+                BlockPos p=dungeon?column:w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column);
                 if(summoner!=null&&!w.mayInteract(summoner,p))continue;
-                if(Math.abs(p.getY()-seed.getY())>4||!w.canSeeSky(p)||!w.getFluidState(p).isEmpty()
+                if(Math.abs(p.getY()-seed.getY())>4||!dungeon&&!w.canSeeSky(p)||!w.getFluidState(p).isEmpty()
                     ||!w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP))continue;
                 member.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,seed.getYRot(),0);
                 if(!w.noCollision(member)||members.stream().anyMatch(a->a.getBoundingBox().intersects(member.getBoundingBox())))continue;
@@ -88,7 +89,7 @@ public final class HyenaPacks extends SavedData {
             members.add(member);
         }
         UUID id=UUID.randomUUID();Pack p=new Pack();
-        for(int i=0;i<SIZE;i++){SavannaAnimal a=members.get(i);a.packId=id;a.packSlot=i;p.ids[i]=a.getUUID();a.setHealth(hp(i));}
+        for(int i=0;i<SIZE;i++){SavannaAnimal a=members.get(i);if(dungeon){a.getPersistentData().putUUID("SlavicDungeonGroup",seed.getPersistentData().getUUID("SlavicDungeonGroup"));a.getPersistentData().putLong("SlavicDungeonOrigin",seed.getPersistentData().getLong("SlavicDungeonOrigin"));}a.packId=id;a.packSlot=i;p.ids[i]=a.getUUID();a.setHealth(dungeon&&i==0?a.getMaxHealth():hp(i));}
         packs.put(id,p);setDirty();
         List<SavannaAnimal> added=new ArrayList<>();
         for(int i=1;i<SIZE;i++){

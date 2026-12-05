@@ -21,11 +21,11 @@ public final class DungeonPiece extends StructurePiece {
     }
     public DungeonPiece(CompoundTag n){
         super(DungeonStructure.PIECE.get(),n);
-        plan=DungeonPlan.create(n.getLong("Seed"),n.getInt("Floors"),n.contains("PlanVersion")?n.getInt("PlanVersion"):1,n.getBoolean("BadlandsRoster"));
+        plan=DungeonPlan.create(n.getLong("Seed"),n.getInt("Floors"),n.contains("PlanVersion")?n.getInt("PlanVersion"):1,n.contains("TrialRegion")?n.getString("TrialRegion"):n.getBoolean("BadlandsRoster")?"badlands":"desert");
         origin=BlockPos.of(n.getLong("Origin"));wellY=n.getInt("WellY");badlands=n.getBoolean("BadlandsPalette");
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag n){
-        n.putLong("Seed",plan.seed);n.putInt("PlanVersion",plan.version);n.putInt("Floors",plan.floors.size());n.putLong("Origin",origin.asLong());n.putInt("WellY",wellY);n.putBoolean("BadlandsPalette",badlands);n.putBoolean("BadlandsRoster",plan.badlandsRoster);
+        n.putString("TrialRegion",plan.region);n.putLong("Seed",plan.seed);n.putInt("PlanVersion",plan.version);n.putInt("Floors",plan.floors.size());n.putLong("Origin",origin.asLong());n.putInt("WellY",wellY);n.putBoolean("BadlandsPalette",badlands);n.putBoolean("BadlandsRoster",plan.badlandsRoster);
     }
     @Override public synchronized void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         DungeonBuild.render(w,origin,plan,wellY,clip,badlands);

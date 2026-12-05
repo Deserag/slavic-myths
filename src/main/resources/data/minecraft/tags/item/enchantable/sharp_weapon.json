@@ -64,6 +64,12 @@
     "slavicmyths:desert_axe",
     "slavicmyths:desert_mace",
     "slavicmyths:desert_halberd",
-    "slavicmyths:desert_scythe"
+    "slavicmyths:desert_scythe",
+    "slavicmyths:steppe_sword",
+    "slavicmyths:steppe_axe",
+    "slavicmyths:steppe_mace",
+    "slavicmyths:steppe_halberd",
+    "slavicmyths:steppe_scythe",
+    "slavicmyths:steppe_spear"
   ]
 }

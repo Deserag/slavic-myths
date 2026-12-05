@@ -26,13 +26,14 @@ public final class TrialKeys {
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
   if(!TrialRegionalLoot.ENABLED)return;
   if(e.isCanceled()||!(e.getEntity().level() instanceof ServerLevel w)||!w.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
-  if(!(e.getSource().getEntity() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||p.level()!=w)return;
+  var p=org.slavicmyths.accessories.PeacefulAccessories.lootOwner(e.getEntity(),e.getSource(),e.isRecentlyHit());
+  if(p==null||p.isCreative()||p.isSpectator()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||p.level()!=w)return;
   var mob=e.getEntity();var tag=mob.getPersistentData();if(tag.getBoolean(PAID))return;
   var enemy=DungeonRecords.get(w).keyEnemy(mob);if(enemy==null)return;
   var enchant=w.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING);
   int looting=EnchantmentHelper.getItemEnchantmentLevel(enchant,p.getMainHandItem());
   double luck=p.getAttributeValue(Attributes.LUCK);tag.putBoolean(PAID,true);
-  for(var key:TrialRewardRules.keys(enemy,looting,luck,new Random(p.getRandom().nextLong())))e.getDrops().add(new ItemEntity(w,mob.getX(),mob.getY(),mob.getZ(),new ItemStack(item(key))));
+  for(var key:DungeonRecords.get(w).keyRewards(mob,TrialRewardRules.keys(enemy,looting,luck,new Random(p.getRandom().nextLong()))))e.getDrops().add(new ItemEntity(w,mob.getX(),mob.getY(),mob.getZ(),new ItemStack(item(key))));
  }
  private TrialKeys(){}
 }

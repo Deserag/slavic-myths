@@ -4,9 +4,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 public final class TrialRegionalLoot {
- // Opt-in runtime QA until the full rune and world-generation acceptance passes.
- // Start the server with -Dslavicmyths.trialCaskets=true; default remains off.
- public static final boolean ENABLED=Boolean.getBoolean("slavicmyths.trialCaskets");
+ // Enabled after the owner-authorized four-region native gameplay and build checks.
+ // A server can explicitly disable caskets with -Dslavicmyths.trialCaskets=false.
+ public static final boolean ENABLED=Boolean.parseBoolean(System.getProperty("slavicmyths.trialCaskets","true"));
  private static TrialRewardRules.Reward r(String id,int rank,int source){return new TrialRewardRules.Reward(id,TrialRewardRules.Rank.values()[rank],TrialRewardRules.Source.values()[source]);}
  public static final List<TrialRewardRules.Reward> WINTER=List.of(r("northern_traveler_headband",0,0),r("winter_hunter_charm",0,0),r("polar_vision_headband",1,0),r("ice_shatter_ring",2,0),r("eternal_winter_necklace",2,0),r("auka_crown",1,1),r("gluheya_charm",1,1),r("northern_beast_ring",1,1),r("ice_captain_charm",1,1),r("absolute_zero_belt",2,1),r("snow_tracker_belt",0,2),r("ice_crystal_necklace",0,2),r("frost_permafrost_ring",0,1),r("silence_ring",1,1),r("winter_owl_feather",1,1),r("northern_wolverine_fang",1,1),r("ice_captain_belt",1,1),r("snow_queen_heart",2,1),r("ice_crown",2,1),r("frost_mirror",2,1),r("black_wing_amulet",2,1));
  public static final List<TrialRewardRules.Reward> DESERT=List.of(r("desert_traveler_headband",0,0),r("solar_eye_headband",1,0),r("sandstorm_belt",1,0),r("solar_burn_necklace",1,0),r("venom_lord_crown",2,0),r("scorpion_sting_ring",1,1),r("serpent_venom_necklace",1,1),r("ant_queen_charm",1,1),r("sand_king_diadem",2,1),r("royal_swarm_charm",2,1),r("dune_belt",0,2),r("chitin_necklace",0,2),r("scorching_sand_charm",0,2),r("venom_blood_ring",0,2),r("infected_wound_ring",2,2),r("scorching_sun_necklace",2,2));

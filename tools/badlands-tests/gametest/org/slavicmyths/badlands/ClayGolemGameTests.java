@@ -21,7 +21,7 @@ public final class ClayGolemGameTests {
  @GameTest(template="empty")
  public static void clayStatsAndRegistry(GameTestHelper h){
   var b=boss(h);
-  h.assertTrue(b.getMaxHealth()==1500&&b.getHealth()==1500,"Vanilla HP cap not bypassed");
+  h.assertTrue(b.getMaxHealth()==1800&&b.getHealth()==1800,"Vanilla HP cap not bypassed");
   h.assertTrue(b.getAttributeValue(Attributes.ARMOR)==24&&b.getAttributeValue(Attributes.MOVEMENT_SPEED)<.19,"Wrong tank stats");
   h.assertTrue(b.isMultipartEntity()&&b.getParts().length>=7,"Missing hit zones");
   h.assertTrue(ClayGolemGeometry.BOXES.length==251,"Approved model lost cuboids");

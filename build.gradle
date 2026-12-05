@@ -85,7 +85,7 @@ if (project.hasProperty('accessories278Check')) {
     neoForge.runs { accessories278Checks {
         type = 'gameTestServer'
         gameDirectory = file('run-accessories278-20261025')
-        systemProperty 'slavicmyths.trialCaskets', System.getProperty('slavicmyths.trialCaskets', 'false')
+        systemProperty 'slavicmyths.trialCaskets', System.getProperty('slavicmyths.trialCaskets', 'true')
         systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
     } }
 }
@@ -1014,7 +1014,7 @@ if (project.hasProperty('badlandsCheck')) {
     neoForge.runs { badlandsTests {
         type = 'gameTestServer'
         gameDirectory = file('run-badlands-checks')
-        systemProperty 'slavicmyths.trialCaskets', System.getProperty('slavicmyths.trialCaskets', 'false')
+        systemProperty 'slavicmyths.trialCaskets', System.getProperty('slavicmyths.trialCaskets', 'true')
         systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
     } }
 }
