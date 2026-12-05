@@ -10,36 +10,42 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.rpg.PathData;
+import org.slavicmyths.combat.cooldowns.IndependentCooldownState;
 
 /** Server-owned, per-player and per-action deadlines; the item tag is a HUD mirror only. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class IndependentWeaponCooldowns {
-    public static final String NEVEYA="neveya_scythe", LOMEYA="lomeya_hammer",
-        SPEAR="nine_mor_spear", AXE="nine_mor_axe", MYTAR="mytar_shackled_sickle", POLOZ="poloz_whip", HARPOON="storm_harpoon", SHADOW_KNIFE="shadow_throwing_knife";
-    public static final String HEALING_STAFF="healing_staff";
-    public static String key(String weapon,boolean alternate){
-        return "SlavicSkillReady_"+weapon+(alternate?"_shift":"_normal");
+    // Compatibility aliases: existing weapon code retains the same public API.
+    public static final String NEVEYA = IndependentCooldownState.NEVEYA;
+    public static final String LOMEYA = IndependentCooldownState.LOMEYA;
+    public static final String SPEAR = IndependentCooldownState.SPEAR;
+    public static final String AXE = IndependentCooldownState.AXE;
+    public static final String MYTAR = IndependentCooldownState.MYTAR;
+    public static final String POLOZ = IndependentCooldownState.POLOZ;
+    public static final String HARPOON = IndependentCooldownState.HARPOON;
+    public static final String SHADOW_KNIFE = IndependentCooldownState.SHADOW_KNIFE;
+    public static final String HEALING_STAFF = IndependentCooldownState.HEALING_STAFF;
+
+    public static String key(String weapon, boolean alternate) {
+        return IndependentCooldownState.key(weapon, alternate);
     }
     public static boolean ready(ServerPlayer player,String weapon,boolean alternate){
         return PathData.data(player).getLong(key(weapon,alternate))<=player.level().getGameTime();
     }
     public static void start(ServerPlayer player,ItemStack stack,String weapon,boolean alternate,int ticks){
-        int duration=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(player,stack,key(weapon,alternate),weapon.equals(HEALING_STAFF)||weapon.equals("hala_solar_staff")||org.slavicmyths.rpg.Runes.category(stack).equals("staff"),ticks);
+        int duration=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(player,stack,key(weapon,alternate),weapon.equals(HEALING_STAFF)||weapon.equals(IndependentCooldownState.HALA_STAFF)||org.slavicmyths.rpg.Runes.category(stack).equals("staff"),ticks);
         PathData.data(player).putLong(key(weapon,alternate),player.level().getGameTime()+duration);
         sync(player,stack,weapon);
     }
     public static long remaining(CompoundTag tag,String weapon,boolean alternate,long now){
-        return Math.max(0L,tag.getLong(key(weapon,alternate))-now);
+        return IndependentCooldownState.remaining(tag, weapon, alternate, now);
     }
     private static void sync(ServerPlayer player,ItemStack stack,String weapon){
         CompoundTag data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         CompoundTag saved=PathData.data(player);
-        boolean changed=false;
-        for(boolean alternate:new boolean[]{false,true}){
-            String key=key(weapon,alternate);
-            long deadline=saved.getLong(key);
-            if(data.getLong(key)!=deadline){data.putLong(key,deadline);changed=true;}
-        }
+        boolean changed = mirrorDeadline(saved, data, key(weapon, false));
+        // Both keys must be copied even when the first one changed.
+        changed |= mirrorDeadline(saved, data, key(weapon, true));
         // Tether cooldown starts on successful impact, not on the throw.
         if(HARPOON.equals(weapon)){
             String key="MarineHarpoonReady";
@@ -51,6 +57,15 @@ public final class IndependentWeaponCooldowns {
         }
         if(changed)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
     }
+    private static boolean mirrorDeadline(CompoundTag saved, CompoundTag data, String key) {
+        long deadline = saved.getLong(key);
+        if (data.getLong(key) == deadline) {
+            return false;
+        }
+        data.putLong(key, deadline);
+        return true;
+    }
+
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer player))return;
         syncHeld(player);
@@ -59,13 +74,7 @@ public final class IndependentWeaponCooldowns {
         ItemStack stack=player.getMainHandItem();
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getNamespace().equals("slavicmyths"))return;
-        String weapon=switch(id.getPath()){
-            case NEVEYA,LOMEYA,SPEAR,AXE,MYTAR,POLOZ,HARPOON,SHADOW_KNIFE -> id.getPath();
-            case "lomeya_hammer_offhand" -> LOMEYA;
-            case "ice_healing_staff", "fire_healing_staff" -> HEALING_STAFF;
-            case "hala_solar_staff" -> id.getPath();
-            default -> null;
-        };
+        String weapon = IndependentCooldownState.heldWeapon(id.getPath());
         if(weapon!=null)sync(player,stack,weapon);
     }
     private IndependentWeaponCooldowns(){}

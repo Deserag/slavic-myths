@@ -53,3 +53,5 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyFermentationOffline --console=plain
       - name: Offline household storage persistence regression
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyStoragePersistenceOffline --console=plain
+      - name: Offline independent weapon cooldown protocol
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyIndependentCooldownStateOffline --console=plain
