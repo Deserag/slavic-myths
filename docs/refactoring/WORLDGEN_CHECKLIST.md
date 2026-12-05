@@ -23,8 +23,9 @@
 - [ ] N10-runtime: разрешение тегов в загруженной игре, biome selection, worldgen и dedicated; метрики до/после при отдельном разрешении игрового запуска.
 
 ## Последующие этапы
-- [ ] Единый каталог и архитектура структур/сооружений — IN_PROGRESS; см. [WORLDGEN_STRUCTURE_CHECKLIST.md](WORLDGEN_STRUCTURE_CHECKLIST.md).
-- [ ] Подземелья и испытания (только генерация, не предметы/награды).
+- [x] Единый каталог и архитектура native структур/сооружений — кодовый этап и CI PASS; [WORLDGEN_STRUCTURE_CHECKLIST.md](WORLDGEN_STRUCTURE_CHECKLIST.md).
+- [ ] Игровая приёмка native структур (seed/locate/save/load/GameTests) — NOT_RUN.
+- [ ] СЛЕДУЮЩИЙ КОДОВЫЙ ЭТАП: подземелья и испытания (только генерация, не предметы/награды).
 - [ ] Геология/руды и природные ресурсы.
 - [ ] Размещение и поиск структур, загрузка шаблонов.
 - [ ] Профилирование и проверка нагрузки на генерацию.
@@ -93,3 +94,5 @@
 - Кодовый рефакторинг N1–N9 реализован; не заявлять runtime parity, FPS/TPS или полную игровую приёмку без фактических проверок.
 
 - 2026-12-05: финальный clean Java 21 build `7f3ab2e` PASS ([47545489819](https://github.com/Deserag/slavic-myths/actions/runs/47545489819)). Кодовый этап биомов закрыт, runtime N1/N10 отдельно. Начат этап структур.
+
+- 2026-12-05: кодовый этап архитектуры native structures завершён, final `f34b366` CI [47547036536](https://github.com/Deserag/slavic-myths/actions/runs/47547036536) clean build и gates PASS. 42 type IDs, 31 saved piece IDs, 40 sets, 14 profiles, 540000 terrain comparisons. Игровая приёмка NOT_RUN. Далее — подземелья/испытания (генерация), см. structure checklist и map.
