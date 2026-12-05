@@ -1,0 +1,43 @@
+name: Architecture refactor verification
+on:
+  push:
+    branches: [refactor/architecture-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory self-test
+        run: python tools/refactoring/architecture_inventory.py --self-test
+      - name: Generate dependency and source inventory
+        run: python tools/refactoring/architecture_inventory.py --output build/reports/refactoring/architecture.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-inventory
+          path: build/reports/refactoring/architecture.json
+          if-no-files-found: error
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Clean production build
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
+      - name: Offline fermentation regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyFermentationOffline --console=plain

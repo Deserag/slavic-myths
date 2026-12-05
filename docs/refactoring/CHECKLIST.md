@@ -8,7 +8,8 @@
 - [x] Зафиксировать целевую архитектуру, правила и маршрут для следующего чата.
 - [x] Первичная инвентаризация Git tree: 2033 Java-файла, 105 верхнеуровневых групп (включая корневой класс), 391 файл под client, 12 194 146 байт Java. Выборочно изучены storage, combat, runes, boss rules, registry и документы.
 - [ ] Локально проверить HEAD и baseline clean build/GameTests, записать реальные команды и результаты; проверить наличие/расположение тестовых source sets в build.gradle (не делать вывод по отсутствию src/test).
-- [ ] Построить воспроизводимую карту пакетов, Java-импортов и циклов; отдельно reflection/mixin/event wiring/registry. Найти дубли, длинные методы, magic values и публичное изменяемое состояние.
+- [x] Добавить read-only генератор карты импортов/FQ references, SCC, wildcard imports, кандидатов common->client, длинных строк и event wiring; добавить self-test и branch-specific CI.
+- [ ] Получить и изучить реальный JSON-отчёт CI; построить воспроизводимую карту пакетов, Java-импортов и циклов; отдельно reflection/mixin/event wiring/registry. Найти дубли, длинные методы, magic values и публичное изменяемое состояние.
 - [ ] Снять baseline производительности (MSPT/TPS/FPS/heap) в изолированных сценариях после разрешения запуска.
 - [ ] Выбрать форматтер Java 21, закрепить версию и staged CI gate; пилот на небольших пакетах, затем отдельные коммиты форматирования.
 
@@ -42,3 +43,5 @@
 - 2026-12-05: базовая выборочная проверка и стандартизация документации. Сборка, GameTests, runtime profiling — NOT_RUN. Никаких утверждений о приросте FPS/TPS. Следующий шаг: воспроизводимая инвентаризация и локальная проверка первого среза storage.
 
 - 2026-12-05 — storage pilot 1: Household.java, StorageTile.java, StorageBlock.java. Проверка при подготовке патча: 10 Kind ID/tag/capacity неизменны; предикат меню эквивалентен для всех Kind; строки save/load/drop/interact/derived/onLoad неизменны. Не менялись registry IDs и NBT. Сборка, GameTests, проверка меню/воронок/сушки/брожения/старого sack overflow и runtime — NOT_RUN (локальный checkout недоступен в текущей сессии). Перед следующим семантическим срезом выполнить локальную сборку и соответствующие тесты; при ошибке исправлять в этой ветке.
+
+- 2026-12-05 — добавлены tools/refactoring/architecture_inventory.py и .github/workflows/architecture-refactor.yml. Инструмент статической эвристической инвентаризации, не компилятор; отдельные reflection/mixin/registry проверки ещё нужны. В build.gradle найден opt-in source set tools/barrel-offline и задача -PbarrelOfflineCheck verifyFermentationOffline; включена после clean build. Workflow запускается только на refactor/architecture-audit, игровые запуски не добавлены. Self-test/полный отчёт/Java build/offline regression до получения результатов CI: NOT_RUN. До подтверждения сборки не начинать новый семантический срез Java.
