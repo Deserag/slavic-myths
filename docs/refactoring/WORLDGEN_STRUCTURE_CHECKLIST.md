@@ -1,0 +1,21 @@
+# Этап 2 — структуры и сооружения
+
+Ветка refactor/worldgen-architecture; база этапа d3eb9163ce6f4027a1a8c2a376fa76525b53a19c.
+Прочитать AGENTS.md, ARCHITECTURE_STANDARD.md, WORLDGEN_CHECKLIST.md.
+Codex работает с предметами/экипировкой: не менять item/loot/reward/creative/HUD код. Общие Content-файлы — только точечные регистрационные ссылки.
+
+## Цель
+Единый владелец native StructureType и StructurePieceType, единый логический каталог, разделение native datapack placement metadata и Java geometry, shared terrain/lookup helpers. Не менять registry ID, piece save ID, NBT, codec, registration order, seed/salt, placement, геометрию, лут и игровое поведение.
+
+## Чек-лист
+- [x] Git tree: 42 native structure JSON, 40 structure_set JSON; weighted sets не равны one-to-one structures.
+- [x] S1a: перенести владельца DeferredRegister из swamp в world/structures/StructureRegistry, сохранив первые 8 swamp registrations, land_foundation и swamp_piece; старые SwampStructures поля — совместимые aliases. Перенести 13 registrars: camps, kurgans, chud, city, desert, badlands, trial structure registration (не dungeon mechanics).
+- [ ] S1b: остальные registrars (Nether, Navya, Cinder, Morovoy, Posad, sanctuary, serpent hill); общий registry lookup, native registration inventory. Не трогать порядок init в SlavicMyths.java и предметные регистраторы.
+- [ ] S2: единый каталог native structures, piece IDs, sets, biomes, placement metadata из authoritative datapack; сравнить с baseline, включая weighted sets и legacy piece IDs.
+- [ ] S3: изучить повторяющиеся terrain/height/biome/footprint helpers и устранить эквивалентное дублирование без изменения sample cache или алгоритмов размещения.
+- [ ] S4: согласовать каталоги семейств и уровней курганов/лагерей/болотных структур с существующими командами, профилями и public APIs; сохранить order, unknown-ID fallback.
+- [ ] S5: пройти по всем семействам — swamp/river, kurgan/camp, city/chud, desert, badlands, Nether, sanctuaries, serpent hill, regional dungeons (только registry), arena; зафиксировать границы общего и уникального.
+- [ ] S6: clean build, static regression for registrations/piece IDs/native JSON; runtime GameTests, seed parity, save/load and locate checks в разрешённом изолированном мире отдельно.
+
+## Журнал
+- S1a code prepared: new StructureRegistry owns the same deferred registries; SwampStructures preserves existing facade and occupied() logic. Original bus registration through facade unchanged, suppliers remain lazy. No resources modified. CI NOT_RUN, S1b next. Do not mark the entire stage done.

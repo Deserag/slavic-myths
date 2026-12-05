@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.mine;
 
+import org.slavicmyths.world.structures.StructureRegistry;
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 
 import java.util.*;
@@ -9,15 +11,14 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import org.slavicmyths.swamp.SwampStructures;
 import org.slavicmyths.worldgen.*;
 
 public final class MountainMineStructure extends Structure {
     public static final MapCodec<MountainMineStructure> CODEC=simpleCodec(MountainMineStructure::new);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<MountainMineStructure>> TYPE=
-        SwampStructures.STRUCTURES.register("badlands_mountain_mine",()->()->CODEC);
+        StructureRegistry.STRUCTURES.register("badlands_mountain_mine",()->()->CODEC);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=
-        SwampStructures.PIECES.register("badlands_mountain_mine",()->(ctx,tag)->new MountainMinePiece(tag));
+        StructureRegistry.PIECES.register("badlands_mountain_mine",()->(ctx,tag)->new MountainMinePiece(tag));
     public MountainMineStructure(StructureSettings settings){super(settings);}
     public static void init(){}
     @Override public StructureType<?> type(){return TYPE.get();}

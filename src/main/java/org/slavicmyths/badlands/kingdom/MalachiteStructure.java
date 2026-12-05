@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.kingdom;
 
+import org.slavicmyths.world.structures.StructureRegistry;
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 
 import java.util.*;
@@ -9,16 +11,15 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import org.slavicmyths.swamp.SwampStructures;
 import org.slavicmyths.worldgen.*;
 import static org.slavicmyths.badlands.kingdom.MalachitePlan.*;
 
 public final class MalachiteStructure extends Structure {
     public static final MapCodec<MalachiteStructure> CODEC=simpleCodec(MalachiteStructure::new);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<MalachiteStructure>> TYPE=
-        SwampStructures.STRUCTURES.register("malachite_kingdom",()->()->CODEC);
+        StructureRegistry.STRUCTURES.register("malachite_kingdom",()->()->CODEC);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=
-        SwampStructures.PIECES.register("malachite_kingdom",()->(ctx,tag)->new MalachitePiece(tag));
+        StructureRegistry.PIECES.register("malachite_kingdom",()->(ctx,tag)->new MalachitePiece(tag));
     public MalachiteStructure(StructureSettings settings){super(settings);}
     public static void init(){}
     @Override public StructureType<?> type(){return TYPE.get();}

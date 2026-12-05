@@ -1,4 +1,6 @@
 package org.slavicmyths.badlands.temple;
+
+import org.slavicmyths.world.structures.StructureRegistry;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -6,12 +8,11 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import org.slavicmyths.swamp.SwampStructures;
 import org.slavicmyths.worldgen.*;
 public final class BasiliskTempleStructure extends Structure {
     public static final MapCodec<BasiliskTempleStructure> CODEC=simpleCodec(BasiliskTempleStructure::new);
-    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<BasiliskTempleStructure>> TYPE=SwampStructures.STRUCTURES.register("basilisk_temple",()->()->CODEC);
-    public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=SwampStructures.PIECES.register("basilisk_temple",()->(ctx,n)->new BasiliskTemplePiece(n));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<BasiliskTempleStructure>> TYPE=StructureRegistry.STRUCTURES.register("basilisk_temple",()->()->CODEC);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=StructureRegistry.PIECES.register("basilisk_temple",()->(ctx,n)->new BasiliskTemplePiece(n));
     public static void init(){}
     public BasiliskTempleStructure(StructureSettings settings){super(settings);}
     @Override public StructureType<?> type(){return TYPE.get();}

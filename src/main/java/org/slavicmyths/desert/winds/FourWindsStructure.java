@@ -1,5 +1,7 @@
 package org.slavicmyths.desert.winds;
 
+import org.slavicmyths.world.structures.StructureRegistry;
+
 import java.util.List;
 import java.util.Optional;
 import com.mojang.serialization.MapCodec;
@@ -8,16 +10,15 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import org.slavicmyths.swamp.SwampStructures;
 import org.slavicmyths.worldgen.StructureCandidates;
 import org.slavicmyths.worldgen.StructureCoverageService;
 
 public final class FourWindsStructure extends Structure {
     public static final MapCodec<FourWindsStructure> CODEC=simpleCodec(FourWindsStructure::new);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<FourWindsStructure>> TYPE=
-        SwampStructures.STRUCTURES.register("four_winds_palace",()->()->CODEC);
+        StructureRegistry.STRUCTURES.register("four_winds_palace",()->()->CODEC);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=
-        SwampStructures.PIECES.register("four_winds_palace",()->(ctx,n)->new FourWindsPiece(n));
+        StructureRegistry.PIECES.register("four_winds_palace",()->(ctx,n)->new FourWindsPiece(n));
     public static void init(){}
     public FourWindsStructure(StructureSettings settings){super(settings);}
     @Override public StructureType<?> type(){return TYPE.get();}

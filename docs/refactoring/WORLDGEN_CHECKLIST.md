@@ -22,8 +22,8 @@
 - [x] N10-static: resource JSON parity и статические контракты всех регионов.
 - [ ] N10-runtime: разрешение тегов в загруженной игре, biome selection, worldgen и dedicated; метрики до/после при отдельном разрешении игрового запуска.
 
-## Последующие этапы (не начаты)
-- [ ] Единый каталог и архитектура структур/сооружений.
+## Последующие этапы
+- [ ] Единый каталог и архитектура структур/сооружений — IN_PROGRESS; см. [WORLDGEN_STRUCTURE_CHECKLIST.md](WORLDGEN_STRUCTURE_CHECKLIST.md).
 - [ ] Подземелья и испытания (только генерация, не предметы/награды).
 - [ ] Геология/руды и природные ресурсы.
 - [ ] Размещение и поиск структур, загрузка шаблонов.
@@ -81,7 +81,7 @@
 - [x] NetherEncounterSpawns: типизированные ResourceKey<Biome> вместо повторяющихся строк (9 wilderness, два набора по 3 для posad). Нет holder key — false как ранее; не подменять exact set расширяемым tag. NetherOreFeature использует общие custom biome paths, при этом сохранён прежний path-only comparison и multiplier.
 - [x] Расширен parity gate на configured/placed features, structure sets, world presets, noise settings и dimensions; native data не изменялись.
 - [x] CI этого среза: worldgen-contract и Settlement climate numerical regression PASS.
-- [ ] Финальный clean build этого среза: IN_PROGRESS на момент записи; runtime acceptance NOT_RUN.
+- [x] Финальный clean build этого среза: PASS (47545489819); runtime acceptance NOT_RUN.
 - [x] Не тронуты AccessoryEvents, RuneEffects, экипировка/предметы, HUD, creative inventory. Никаких изменений в баланс, веса спавна, шансы/seed/salt, геометрию, правила конкретных боссов. Два content alias изменения ранее отмечены для координации с Codex.
 - Следующий шаг: проверить финальный clean build `7f3ab2e`; при PASS кодовый этап биомов закрыт, runtime N1/N10 остаётся NOT_RUN до отдельного разрешения. Далее — архитектура структур по заданию владельца. Подробная карта: [WORLDGEN_BIOME_MAP.md](WORLDGEN_BIOME_MAP.md).
 
@@ -91,3 +91,5 @@
 - Расширенный inventory: 465 native JSON (91 tag, 88 modifier, 4 custom biome, 98 configured feature, 95 placed feature, 42 structure, 40 structure_set, 3 flat preset, 1 world preset, 2 noise settings, 1 dimension_type); 154 Java candidate lines; исходные JSON идентичны baseline. Candidate count не является метрикой производительности.
 - Общие Content-файлы IslandsContent, HallsContent, NochnitsaContent, DogheadContent: изменения только biome/tag aliases и imports. При объединении с Codex сохранить его предметные изменения и наши алиасы. Интеграционную ветку не меняли.
 - Кодовый рефакторинг N1–N9 реализован; не заявлять runtime parity, FPS/TPS или полную игровую приёмку без фактических проверок.
+
+- 2026-12-05: финальный clean Java 21 build `7f3ab2e` PASS ([47545489819](https://github.com/Deserag/slavic-myths/actions/runs/47545489819)). Кодовый этап биомов закрыт, runtime N1/N10 отдельно. Начат этап структур.
