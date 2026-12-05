@@ -9,6 +9,7 @@ public final class SteppeWeaponState {
     public static final String PROJECTILE_KEY = "SteppeProjectile";
     public static final String PROJECTILE_POISON_KEY = "SteppeProjectilePoison";
     public static final String PROJECTILE_CURSE_KEY = "SteppeProjectileCurse";
+    public static final String NEEDLE_KEY = "SteppeNeedle";
 
     private static final List<String> POISONS = List.of(
             "Яд", "Иссушение", "Замедление", "Слабость", "Ослепление", "Окаменение", "Чёрная кровь");

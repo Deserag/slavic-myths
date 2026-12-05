@@ -83,3 +83,5 @@
 - 2026-12-05 — Steppe slice 4: delayed action lifecycle isolated in package-private SteppeActionQueue; same WeakHashMap, cap 64, serverLevel clock, world/held identity, death/logout clearing, due-batch order and null-held semantics. Added pure queue lifecycle regression and CI. New build pending; no actual game launch.
 
 - 2026-12-05 — Steppe slice 5: pure SteppeWeaponState owns legacy split/poison/projectile keys and seven poison modes; item tooltip no longer calls server skill executor for mode label. 26 additional native/attribute/passive/projectile value groups in SteppeAbilityTuning, with tests. No changes to boss-specific poison/curse, NBT layout, draw/release, modifier preservation or damage source. CI pending.
+
+- 2026-12-05 — Steppe slice 6: common WeaponProjectile now reads shared SteppeNeedle/poison keys (six legacy state keys total); added architecture/icon/localization gate, scoped formatting checked via exact token sequence. CI pending. No new gameplay or art.

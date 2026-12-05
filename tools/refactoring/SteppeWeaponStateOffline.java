@@ -9,11 +9,12 @@ public final class SteppeWeaponStateOffline {
                 || !SteppeWeaponState.POISON_KEY.equals("SteppePoison")
                 || !SteppeWeaponState.PROJECTILE_KEY.equals("SteppeProjectile")
                 || !SteppeWeaponState.PROJECTILE_POISON_KEY.equals("SteppeProjectilePoison")
-                || !SteppeWeaponState.PROJECTILE_CURSE_KEY.equals("SteppeProjectileCurse")) {
+                || !SteppeWeaponState.PROJECTILE_CURSE_KEY.equals("SteppeProjectileCurse")
+                || !SteppeWeaponState.NEEDLE_KEY.equals("SteppeNeedle")) {
             throw new AssertionError("saved keys changed");
         }
         String[] oldNames = {"Яд","Иссушение","Замедление","Слабость","Ослепление","Окаменение","Чёрная кровь"};
-        int checks = 5;
+        int checks = 6;
         for (int i = -10000; i <= 10000; i++) {
             if (SteppeWeaponState.normalizePoison(i) != Math.floorMod(i, 7)
                     || !SteppeWeaponState.poisonName(i).equals(oldNames[Math.floorMod(i, 7)])) {
