@@ -1,5 +1,7 @@
 package org.slavicmyths.netherores;
 
+import org.slavicmyths.world.structures.WorldgenStructureGuard;
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 
 import net.minecraft.core.*;
@@ -26,7 +28,7 @@ public final class NetherOreFeature extends Feature<NoneFeatureConfiguration> {
  @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){
   var w=c.level();if(!(w instanceof net.minecraft.server.level.WorldGenRegion)||!w.getLevel().dimension().equals(Level.NETHER))return false;
   int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var chunk=w.getChunk(new BlockPos(bx,w.getMinBuildHeight()+10,bz));
-  if(chunk.getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))return false;
+  if(WorldgenStructureGuard.hasReferences(chunk))return false;
   // Keep the crater, dry arena and both access bridges free from the mineral pass.
   var ocean=org.slavicmyths.burningislands.IslandsWorldgen.context(w.getLevel());
   if(ocean!=null){var plan=ocean.plan(bx+8,bz+8);if(Math.hypot(bx+8-plan.x(),bz+8-plan.z())<54&&w.getBiome(new BlockPos(bx+8,plan.sea()+26,bz+8)).is(NetherBiomeCatalog.BURNING_ISLANDS))return false;}

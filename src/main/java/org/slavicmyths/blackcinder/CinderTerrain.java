@@ -3,13 +3,12 @@ import net.minecraft.core.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import org.slavicmyths.navya.NavyaProfile;
 /** Bounded new-chunk geology before ores; decoration after ores, no retro-generation. */
 public final class CinderTerrain extends Feature<NoneFeatureConfiguration> {
  private final boolean nature;
  public CinderTerrain(boolean nature){super(NoneFeatureConfiguration.CODEC);this.nature=nature;}
- public static int height(long seed,int x,int z){return (int)Math.round(65+8*NavyaProfile.noise(seed+203,x,z,96)+3*NavyaProfile.noise(seed+301,x,z,40));}
- public static boolean path(int x,int z){double wx=x+12*Math.sin(z/53.0),wz=z+13*Math.sin(x/61.0);return Math.abs(Math.IEEEremainder(wx,64))<2.5||Math.abs(Math.IEEEremainder(wz,64))<2.5;}
+ public static int height(long seed,int x,int z){return CinderTerrainProfile.height(seed,x,z);}
+ public static boolean path(int x,int z){return CinderTerrainProfile.path(x,z);}
  @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){
   var w=c.level();int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var anchor=new BlockPos(bx,80,bz);
   for(var ref:w.getChunk(anchor).getAllReferences().entrySet())if(!ref.getValue().isEmpty()){
@@ -26,7 +25,7 @@ public final class CinderTerrain extends Feature<NoneFeatureConfiguration> {
    if(!nature){for(int y=33;y<=174;y++){var p=new BlockPos(x,y,z);var old=w.getBlockState(p);if(w.getBlockEntity(p)!=null||!w.ensureCanWrite(p))continue;if(y<=h&&(old.isAir()||old.is(Blocks.NETHERRACK)))w.setBlock(p,Blocks.NETHERRACK.defaultBlockState(),2);else if(y>h&&old.is(Blocks.NETHERRACK))w.setBlock(p,Blocks.CAVE_AIR.defaultBlockState(),2);}changed=true;continue;}
    var p=new BlockPos(x,h,z);if(!w.getBlockState(p).is(Blocks.NETHERRACK)||!w.isEmptyBlock(p.above()))continue;
    boolean nearTrail=false;for(int delta=-10;delta<=10;delta++)if(path(x+delta,z)||path(x,z+delta)){nearTrail=true;break;}
-   double pool=nearTrail?0:NavyaProfile.noise(w.getSeed()+851,x,z,11);
+   double pool=nearTrail?0:CinderTerrainProfile.pool(w.getSeed(),x,z);
    String material=trail?"ash_crust":pool<-.66?null:pool<-.53?"charred_stone":c.random().nextInt(38)==0?"smoking_cinder":"black_cinder_soil";
    w.setBlock(p,material==null?Blocks.LAVA.defaultBlockState():CinderBlocks.get(material).defaultBlockState(),2);
    if(!trail&&pool>=-.66&&pool<-.59)w.setBlock(p,Blocks.MAGMA_BLOCK.defaultBlockState(),2);

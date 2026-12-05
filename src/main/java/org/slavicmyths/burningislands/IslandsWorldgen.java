@@ -1,5 +1,7 @@
 package org.slavicmyths.burningislands;
 
+import org.slavicmyths.world.structures.WorldgenStructureGuard;
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import java.util.*;
 import net.minecraft.core.*;
@@ -22,7 +24,7 @@ public final class IslandsWorldgen {
  @SubscribeEvent public static void ready(net.neoforged.neoforge.event.server.ServerStartedEvent e){for(var s:e.getServer().getAllLevels())if(s.dimension().equals(Level.NETHER))context(s);}
  public static OceanTerrain context(ServerLevel s){return s.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator g?((OceanTerrain.GeneratorAccess)(Object)g).slavicmyths$ocean(s.getChunkSource().randomState()):null;}
  public static final class Terrain extends Feature<NoneFeatureConfiguration>{public Terrain(){super(NoneFeatureConfiguration.CODEC);}
-  @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){var w=c.level();int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var chunk=w.getChunk(new BlockPos(bx,32,bz));if(chunk.getAllReferences().values().stream().anyMatch(v->!v.isEmpty()))return false;var context=context(w.getLevel());if(context==null)return false;var p=context.plan(bx,bz);boolean changed=false;
+  @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){var w=c.level();int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var chunk=w.getChunk(new BlockPos(bx,32,bz));if(WorldgenStructureGuard.hasReferences(chunk))return false;var context=context(w.getLevel());if(context==null)return false;var p=context.plan(bx,bz);boolean changed=false;
    for(int x=bx;x<bx+16;x++)for(int z=bz;z<bz+16;z++){if(!context.contains(Math.floorDiv(x,4),p.sea()/4,Math.floorDiv(z,4)))continue;int floor=OceanTerrain.floor(p,x,z);if(floor==Integer.MIN_VALUE)continue;
     for(int y=p.sea()-6;y<=p.sea()+36;y++){BlockPos at=new BlockPos(x,y,z);if(!w.ensureCanWrite(at)||w.getBlockEntity(at)!=null)continue;var old=w.getBlockState(at);if(!old.isAir()&&!old.is(Blocks.LAVA)&&!old.is(Blocks.NETHERRACK)&&!old.is(Blocks.BLACKSTONE)&&!old.is(Blocks.BASALT)&&!old.is(Blocks.GRAVEL))continue;
      boolean moat=OceanTerrain.craterLava(p,x,z)&&y>floor&&y<p.home().getY()-1;var block=moat?Blocks.LAVA:y<=floor?(y==floor&&Math.floorMod(x*17+z*31,43)==0?Blocks.OBSIDIAN:Math.floorMod(x+z+y,7)==0?Blocks.BASALT:Blocks.BLACKSTONE):Blocks.AIR;

@@ -1,5 +1,7 @@
 package org.slavicmyths.navya;
 
+import org.slavicmyths.world.terrain.DeterministicNoise;
+
 /** Continuous bounded geology, sampled identically by worldgen and offline QA. */
 public final class NavyaProfile {
     public static final int BIOME_SAMPLE_Y = 80;
@@ -18,12 +20,8 @@ public final class NavyaProfile {
     }
 
     public record Column(int lower,int middle,int upper,double pillar) { }
-    private static long mix(long x){x=(x^(x>>>30))*0xbf58476d1ce4e5b9L;x=(x^(x>>>27))*0x94d049bb133111ebL;return x^(x>>>31);}
-    private static double value(long seed,int x,int z){return (mix(seed+x*341873128712L+z*132897987541L)>>>11)*0x1.0p-52-1;}
-    private static double smooth(double x){return x*x*(3-2*x);}
     public static double noise(long seed,int x,int z,int scale){
-        int gx=Math.floorDiv(x,scale),gz=Math.floorDiv(z,scale);double fx=smooth(Math.floorMod(x,scale)/(double)scale),fz=smooth(Math.floorMod(z,scale)/(double)scale);
-        double a=value(seed,gx,gz)*(1-fx)+value(seed,gx+1,gz)*fx,b=value(seed,gx,gz+1)*(1-fx)+value(seed,gx+1,gz+1)*fx;return a*(1-fz)+b*fz;
+        return DeterministicNoise.sample(seed,x,z,scale);
     }
     public static Column at(long seed,int x,int z){
         int lower=(int)Math.round(39+6*noise(seed+17,x,z,96));

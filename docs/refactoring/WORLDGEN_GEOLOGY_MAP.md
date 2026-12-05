@@ -22,3 +22,8 @@ The new read-only geology_inventory.py discovers all native ore configurations b
 - Bog iron/Navya code d685a74: static job 47558302265 PASS; numerical geology and existing Navya profile checks reached past their steps; final build pending at time of record.
 - New geology inventory: NOT_RUN until CI. Runtime acceptance NOT_RUN.
 - Next: verify current CI; classify remaining procedural terrain (Black Cinder, Burning Islands, Lost Halls) and vegetation. Do not treat this inventory as completion of all worldgen architecture.
+
+## Regional terrain G4
+- Navya/Cinder use world/terrain/DeterministicNoise (same seed hashing, salts, negative-coordinate floor operations and interpolation order). CinderTerrainProfile is pure; public old entry points delegate.
+- WorldgenStructureGuard.hasReferences used only for strict any-reference exclusion in NetherOreFeature, HallsWorldgen and IslandsWorldgen; no change to chunk query position or Navya/Cinder exception semantics.
+- G2 clean build/offline PASS; G3 static inventory PASS. G4 exact parity and clean build pending.

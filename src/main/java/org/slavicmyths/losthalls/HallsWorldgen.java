@@ -1,5 +1,7 @@
 package org.slavicmyths.losthalls;
 
+import org.slavicmyths.world.structures.WorldgenStructureGuard;
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import java.util.*;
 import net.minecraft.core.*;
@@ -26,7 +28,7 @@ public final class HallsWorldgen {
  public static final class Terrain extends Feature<NoneFeatureConfiguration>{public Terrain(){super(NoneFeatureConfiguration.CODEC);}
   @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){var w=c.level();int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var chunk=w.getChunk(new BlockPos(bx,76,bz));
    // Structures own their footprint. Never carve a fortress/bastion/portal reference.
-   if(chunk.getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))return false;
+   if(WorldgenStructureGuard.hasReferences(chunk))return false;
    var p=plan(w.getSeed(),bx,bz);boolean changed=false;
    for(int x=bx;x<bx+16;x++)for(int z=bz;z<bz+16;z++){HallsGeometry.Column col=HallsGeometry.column(p,x,z);if(col==null||!w.getBiome(new BlockPos(x,76,z)).is(HallsContent.BIOME))continue;
     for(int y=col.floor()-3;y<=col.ceiling()+2;y++){BlockPos at=new BlockPos(x,y,z);if(!w.ensureCanWrite(at)||w.getBlockEntity(at)!=null)continue;var old=w.getBlockState(at);if(!old.isAir()&&!old.is(Blocks.NETHERRACK)&&!old.is(Blocks.BLACKSTONE)&&!old.is(Blocks.BASALT))continue;

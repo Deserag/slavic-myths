@@ -68,7 +68,8 @@ jobs:
       - name: Geology numerical regression
         run: |
           mkdir -p build/refactoring/geology
-          javac --release 21 -d build/refactoring/geology src/main/java/org/slavicmyths/industry/BogIronRules.java src/main/java/org/slavicmyths/navya/NavyaProfile.java tools/refactoring/GeologyRulesOffline.java tools/navya-tests/org/slavicmyths/verify/NavyaProfileCheck.java
+          javac --release 21 -d build/refactoring/geology src/main/java/org/slavicmyths/world/terrain/DeterministicNoise.java src/main/java/org/slavicmyths/blackcinder/CinderTerrainProfile.java src/main/java/org/slavicmyths/industry/BogIronRules.java src/main/java/org/slavicmyths/navya/NavyaProfile.java tools/refactoring/RegionalTerrainOffline.java tools/refactoring/GeologyRulesOffline.java tools/navya-tests/org/slavicmyths/verify/NavyaProfileCheck.java
+          java -cp build/refactoring/geology org.slavicmyths.refactoring.RegionalTerrainOffline
           java -cp build/refactoring/geology org.slavicmyths.refactoring.GeologyRulesOffline
           java -cp build/refactoring/geology org.slavicmyths.verify.NavyaProfileCheck
       - name: Settlement climate numerical regression
