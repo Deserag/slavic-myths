@@ -144,211 +144,29 @@ public final class WeaponSkillHud {
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         long now=mc.level.getGameTime();
         List<Skill> skills=new ArrayList<>();
-        var badlands=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
-        if(badlands!=null){for(int i=0;i<badlands.skills.length;i++)skills.add(new Skill(badlands.icon(i),badlands.keyLabel(i),badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW||badlands==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.CROSSBOW?VANILLA:tag.getLong(badlands.key(i))-now));}
         var steppe = SteppeWeaponSpec.byId(id.getPath());
-        if (badlands == null && steppe != null) {
-            boolean split = steppe == SteppeWeaponSpec.SKARAPEYA_BLADE
-                    && org.slavicmyths.savanna.SteppeWeapons.split(stack);
-            for (var slot : steppe.hudSlots()) {
-                long remaining = switch (slot.readiness()) {
-                    case DEADLINE -> tag.getLong(steppe.cooldownKey(slot.action())) - now;
-                    case VANILLA -> VANILLA;
-                    case PASSIVE -> 0;
-                };
-                skills.add(new Skill(slot.icon(split), slot.label(), remaining));
-            }
-        }
         var winter = WinterWeaponSpec.byId(id.getPath());
-        if (badlands == null && steppe == null && winter != null) {
-            boolean staff = winter == WinterWeaponSpec.QUEEN
-                    && org.slavicmyths.winter.WinterLegendItem.staffMode(stack);
-            for (var slot : winter.hudSlots(staff)) {
-                long remaining = slot.deadline()
-                        ? tag.getLong(winter.cooldownKey(slot.action(), staff)) - now : 0;
-                skills.add(new Skill(slot.icon(), slot.label(), remaining));
+        var flags = new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(
+                winter == WinterWeaponSpec.QUEEN && org.slavicmyths.winter.WinterLegendItem.staffMode(stack,tag),
+                steppe == SteppeWeaponSpec.SKARAPEYA_BLADE && org.slavicmyths.savanna.SteppeWeapons.split(stack,tag),
+                id.getPath().equals("lomeya_hammer") && stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get())
+                        && mc.player.getOffhandItem().isEmpty(),
+                tag.getInt("MorovoyStaffMode") == 1);
+        var definitions = org.slavicmyths.content.weapons.WeaponHudCatalog.slots(id.getPath(), flags);
+        if (definitions != null) {
+            java.util.function.ToLongFunction<String> saved = tag::getLong;
+            for (var definition : definitions) {
+                long remaining = definition.cooldown().remaining(saved, now,
+                        FrostClient::skillRemaining, NightClient::skillRemaining);
+                skills.add(new Skill(definition.icon(), definition.label(), remaining));
             }
         }
-        if(badlands==null && steppe==null && winter==null) switch(id.getPath()) {
-            case "steppe_veles_staff" -> skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
-
-            case "scorpion_double_sting" -> {
-                skills.add(new Skill("scorpion_double_strike","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))-now));
-            }
-            case "stinger_dagger" -> {
-                skills.add(new Skill("dagger_throw","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("stinger_dagger",1))-now));
-            }
-            case "sand_sling" -> {
-                skills.add(new Skill("sling_shot","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("sand_sling",1))-now));
-            }
-            case "desert_glass_blade" -> {
-                skills.add(new Skill("glass_dash","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("desert_glass_blade",1))-now));
-            }
-            case "hala_solar_staff" -> {
-                skills.add(new Skill("hala_beam","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"hala_solar_staff",false,now)));
-                skills.add(new Skill("hala_burst","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"hala_solar_staff",true,now)));
-            }
-            case "dune_mace" -> {
-                skills.add(new Skill("dune_wave","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("dune_mace",1))-now));
-                skills.add(new Skill("dune_smash","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("dune_mace",2))-now));
-            }
-            case "mirage_bow" -> {
-                skills.add(new Skill("mirage_draw","R",VANILLA));
-                skills.add(new Skill("mirage_trishot","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("mirage_bow",1))-now));
-                skills.add(new Skill("mirage_pierce","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("mirage_bow",2))-now));
-            }
-            case "quicksand_whip" -> {
-                skills.add(new Skill("whip_pull","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("quicksand_whip",1))-now));
-                skills.add(new Skill("whip_sweep","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("quicksand_whip",2))-now));
-            }
-            case "colony_scepter" -> {
-                skills.add(new Skill("colony_summon","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",1))-now));
-                skills.add(new Skill("colony_swarm","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",2))-now));
-                skills.add(new Skill("colony_command","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",3))-now));
-            }
-            case "four_winds_fists" -> {
-                skills.add(new Skill("winds_punch","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",1))-now));
-                skills.add(new Skill("winds_barrage","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",2))-now));
-                skills.add(new Skill("winds_crush","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",3))-now));
-            }
-            case "lamya_weapon" -> {
-                skills.add(new Skill("lamya_fire","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",1))-now));
-                skills.add(new Skill("lamya_solar","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",2))-now));
-                skills.add(new Skill("lamya_vortex","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",3))-now));
-            }
-            case "buried_hammer" -> {
-                skills.add(new Skill("hammer_slam","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",1))-now));
-                skills.add(new Skill("hammer_quicksand","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",2))-now));
-                skills.add(new Skill("hammer_pillars","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",3))-now));
-            }
-            case "ice_healing_staff", "fire_healing_staff" -> {
-                String shared=org.slavicmyths.combat.cooldowns.IndependentCooldownState.HEALING_STAFF;
-                skills.add(new Skill(id.getPath().equals("ice_healing_staff")?"ice_heal_self":"fire_heal_self","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,false,now)));
-                skills.add(new Skill(id.getPath().equals("ice_healing_staff")?"ice_heal_area":"fire_heal_area","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,true,now)));
-            }
-            case "abyss_staff" -> {
-                skills.add(new Skill("abyss_staff_shot","R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("staffShot"))-now));
-                skills.add(new Skill("abyss_staff_bubble","S+L",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("bubble"))-now));
-                skills.add(new Skill("abyss_staff_vortex","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("vortex"))-now));
-            }
-            case "storm_anchor" -> {
-                skills.add(new Skill("storm_anchor_cast","R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("anchor"))-now));
-                skills.add(new Skill("storm_anchor_slam","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("slam"))-now));
-            }
-            case "pharaohka_trident" -> {
-                skills.add(new Skill("pharaohka_trident_throw","R",VANILLA));
-                skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("wave"))-now));
-            }
-            case "storm_harpoon" -> {
-                skills.add(new Skill("storm_harpoon_throw","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"storm_harpoon",false,now)));
-                skills.add(new Skill("storm_harpoon_tether","S+R",Math.max(tag.getLong("MarineHarpoonReady")-now,org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"storm_harpoon",true,now))));
-            }
-            case "morozko_staff" -> {
-                skills.add(new Skill("morozko_staff_bolt","L",FrostClient.skillRemaining("BoltReady")));
-                skills.add(new Skill("morozko_staff_stream","R",FrostClient.skillRemaining("StreamReady")));
-                skills.add(new Skill("morozko_staff_icicles","S+L",FrostClient.skillRemaining("IcicleReady")));
-                skills.add(new Skill("morozko_staff_wave","S+R",FrostClient.skillRemaining("WaveReady")));
-            }
-            case "karachun_scythe" -> {
-                skills.add(new Skill("karachun_scythe_last_breath","S+L",NightClient.skillRemaining("BreathReady")));
-                skills.add(new Skill("karachun_scythe_black_harvest","S+R",NightClient.skillRemaining("HarvestReady")));
-            }
-            case "morovoy_staff" -> {
-                String shotIcon = tag.getInt("MorovoyStaffMode") == 1
-                    ? "morovoy_staff_shot_fire" : "morovoy_staff_shot_mor";
-                skills.add(new Skill(shotIcon,"L",tag.getLong("MorStaff25_bolt")-now));
-                skills.add(new Skill("morovoy_staff_switch","R",0));
-                skills.add(new Skill("morovoy_staff_flock","S+L",tag.getLong("MorStaff25_flock")-now));
-                skills.add(new Skill("morovoy_staff_area","S+R",tag.getLong("MorStaff25_area")-now));
-            }
-            case "gneteya_great_hammer" -> {
-                skills.add(new Skill("gneteya_crushing_blow", "S+R", tag.getLong("GneteyaSkillSlamReady") - now));
-                skills.add(new Skill("gneteya_bone_fracture_radial", "S+L", tag.getLong("GneteyaSkillFractureReady") - now));
-                skills.add(new Skill("gneteya_sentence", "R", tag.getLong("GneteyaSkillSentenceReady") - now));
-            }
-            case "neveya_scythe" -> {
-                skills.add(new Skill("neveya_scythe_reap","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.NEVEYA,false,now)));skills.add(new Skill("neveya_scythe_slash","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.NEVEYA,true,now)));
-            }
-            case "lomeya_hammer", "lomeya_hammer_offhand" -> {
-                boolean dual = stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get()) && mc.player.getOffhandItem().isEmpty();
-                skills.add(new Skill(dual ? "lomeya_dual_wave" : "lomeya_single_wave", "R", org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.LOMEYA,false,now)));
-                if (dual) skills.add(new Skill("lomeya_dual_fracture", "S+R", org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.LOMEYA,true,now)));
-            }
-            case "nine_mor_spear" -> {
-                skills.add(new Skill("nine_mor_spear_spears","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.SPEAR,false,now)));
-                skills.add(new Skill("nine_mor_spear_sweep","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.SPEAR,true,now)));
-            }
-            case "nine_mor_axe" -> {
-                skills.add(new Skill("nine_mor_axe_rift","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.AXE,false,now)));
-                skills.add(new Skill("nine_mor_axe_execution","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.AXE,true,now)));
-            }
-            case "ashen_greatsword" ->
-                skills.add(new Skill("ashen_greatsword_blow", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("ashen_greatsword")))-now));
-            case "volcanic_heart_flail" -> {
-                skills.add(new Skill("shot","R",VANILLA));
-                skills.add(new Skill("volcanic_heart_strike", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail")))-now));
-            }
-            case "navya_ostroga" ->
-                skills.add(new Skill("navya_ostroga_lunge", "R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("navya_ostroga")))-now));
-            case "shadow_throwing_knife" -> {
-                skills.add(new Skill("shot","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"shadow_throwing_knife",false,now)));
-                skills.add(new Skill("shadow_throwing_knife_curse", "S+R",Math.max(Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife")))-now,org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"shadow_throwing_knife",true,now))));
-            }
-            case "infernal_bow" -> {
-                skills.add(new Skill("native_bow_draw","R",VANILLA));
-                skills.add(new Skill("infernal_bow_flame_arrow", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("infernal_bow")))-now));
-            }
-            case "empowered_infernal_bow" -> {
-                skills.add(new Skill("native_bow_draw","R",VANILLA));
-                skills.add(new Skill("empowered_infernal_bow_chainfire", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("empowered_infernal_bow")))-now));
-            }
-            case "storm_staff" ->
-                skills.add(new Skill("storm_staff_thunder_pulse", "R",VANILLA));
-            case "veles_staff" ->
-                skills.add(new Skill("veles_staff_forest_guardian", "R",VANILLA));
-            case "likho_staff" ->
-                skills.add(new Skill("likho_staff_morok_eye", "R",VANILLA));
-            case "poloz_whip" -> {
-                skills.add(new Skill("poloz_whip_spikes", "R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.POLOZ,false,now)));
-                skills.add(new Skill("poloz_whip_earth_rift", "S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.POLOZ,true,now)));
-            }
-            case "tugarin_sword" -> {} // Both active slots are supplied by LegendaryExtraSkills.
-            case "nightingale_dagger" ->
-                skills.add(new Skill("nightingale_dagger_wind_gust", "R",VANILLA));
-            case "pool_spear" ->
-                skills.add(new Skill("pool_spear_underwater_dash", "R",VANILLA));
-            case "mytar_shackled_sickle" -> {
-                skills.add(new Skill("mytar_shackled_sickle_throw", "R", org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.MYTAR,false,now)));
-                skills.add(new Skill("mytar_shackled_sickle_chain_break", "S+R", org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.MYTAR,true,now)));
-            }
-            case "nine_mor_shield" ->
-                skills.add(new Skill("nine_mor_shield_soul_dome", "S+R",tag.getLong("SlavicNineMorDomeReady")-now));
-            case "three_breath_crossbow" -> {
-                skills.add(new Skill("three_breath_crossbow_triple_volley", "R",0));
-                skills.add(new Skill("three_breath_crossbow_mode_switch", "S+R", 0));
-                skills.add(new Skill("mode","S+L",0));
-            }
-            case "serpent_crossbow" ->
-                skills.add(new Skill("serpent_crossbow_serpent_bolt", "R",VANILLA));
-            case "finist_bow" -> {
-                skills.add(new Skill("finist_bow_homing_target", "R",0));
-                skills.add(new Skill("finist_bow_manual_aim", "S+R",0));
-            }
-            case "victor_spear" ->
-                skills.add(new Skill("victor_spear_marked_followup", "L",VANILLA));
-            case "thunder_axe" ->
-                skills.add(new Skill("thunder_axe_passive_lightning", "",VANILLA));
-            case "thunder_spear" ->
-                skills.add(new Skill("thunder_spear_passive_discharge", "",VANILLA));
-            case "zhelva_shield" ->
-                skills.add(new Skill("zhelva_shield_perfect_guard", "R",tag.getLong("MarineGuardReady")-now));
-            default -> {
-                if(!WeaponTooltips.isWeapon(id.getPath()))return;
-                boolean chargedWeapon=stack.getItem() instanceof org.slavicmyths.combat.FlailItem
+        if (definitions == null) {
+            if(!WeaponTooltips.isWeapon(id.getPath()))return;
+            boolean chargedWeapon=stack.getItem() instanceof org.slavicmyths.combat.FlailItem
                     ||stack.getItem() instanceof org.slavicmyths.combat.ThrowingWeaponItem;
-                if(!chargedWeapon&&!mc.player.getCooldowns().isOnCooldown(stack.getItem()))return;
-                skills.add(new Skill("shot","",VANILLA));
-            }
+            if(!chargedWeapon&&!mc.player.getCooldowns().isOnCooldown(stack.getItem()))return;
+            skills.add(new Skill("shot","",VANILLA));
         }
         if (!stack.isEmpty()) {
             for (var extra : LegendaryAbilityCatalog.forWeapon(id.getNamespace(), id.getPath())) {

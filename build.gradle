@@ -141,6 +141,16 @@ if (project.hasProperty('barrelOfflineCheck')) {
         classpath = sourceSets.barrelOffline.runtimeClasspath
         mainClass = 'org.slavicmyths.combat.abilities.LegendaryAbilityCatalogOffline'
     }
+    tasks.register('verifyWeaponDefinitionCatalogOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.content.weapons.WeaponDefinitionCatalogOffline'
+    }
+    tasks.register('verifyWeaponHudCatalogOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.content.weapons.WeaponHudCatalogOffline'
+    }
     tasks.register('verifyMarineWeaponMirrorOffline', JavaExec) {
         dependsOn 'barrelOfflineClasses'
         classpath = sourceSets.barrelOffline.runtimeClasspath

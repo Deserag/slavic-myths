@@ -53,7 +53,7 @@ jobs:
       - name: Pure desert weapon contract regression
         run: |
           mkdir -p build/refactoring/desert
-          javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
+          javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
           java -cp build/refactoring/desert org.slavicmyths.refactoring.DesertWeaponContractOffline
       - name: Pure legendary ability numerical regression
         run: |
@@ -65,7 +65,7 @@ jobs:
       - name: Pure steppe weapon metadata regression
         run: |
           mkdir -p build/refactoring/steppe
-          javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/savanna/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/savanna/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
           java -cp build/refactoring/steppe org.slavicmyths.refactoring.SteppeWeaponSpecOffline
       - name: Pure steppe ability numerical regression
         run: |
@@ -87,15 +87,19 @@ jobs:
       - name: Pure winter weapon input and cooldown regression
         run: |
           mkdir -p build/refactoring/winter
-          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
           java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
       - name: Winter weapon tuning extraction regression
         run: python tools/refactoring/winter_tuning_check.py
       - name: Nether weapon definitions and saved keys
         run: |
           mkdir -p build/refactoring/nether
-          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/nethersmithing/NetherWeaponSpec.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponSpec.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
           java -cp build/refactoring/nether org.slavicmyths.refactoring.NetherWeaponSpecOffline
+      - name: Weapon input and tooltip presentation regression
+        run: |
+          python tools/weapon_skill_input_check.py
+          python tools/weapon_tooltip_style_check.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression
@@ -110,3 +114,7 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWinterCooldownMirrorOffline --console=plain
       - name: Marine weapon legacy mirror regression
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyMarineWeaponMirrorOffline --console=plain
+      - name: Unified weapon HUD catalog differential regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponHudCatalogOffline --console=plain
+      - name: Full weapon definition membership regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponDefinitionCatalogOffline --console=plain

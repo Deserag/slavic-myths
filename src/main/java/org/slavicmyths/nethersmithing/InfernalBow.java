@@ -32,7 +32,7 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
 
     public InfernalBow() { this(false); }
     protected InfernalBow(boolean upgrade) {
-        super(true,new Item.Properties().durability(upgrade?1600:1200).fireResistant().rarity(Rarity.EPIC));
+        super(true,new Item.Properties().durability((upgrade?NetherWeaponSpec.EMPOWERED_BOW:NetherWeaponSpec.BOW).durability).fireResistant().rarity(Rarity.valueOf((upgrade?NetherWeaponSpec.EMPOWERED_BOW:NetherWeaponSpec.BOW).rarity().name())));
         empowered=upgrade;
     }
     public static final class Empowered extends InfernalBow {

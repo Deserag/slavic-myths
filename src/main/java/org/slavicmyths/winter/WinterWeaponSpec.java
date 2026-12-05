@@ -1,5 +1,7 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.combat.definitions.WeaponDefinition;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -7,7 +9,7 @@ import org.slavicmyths.combat.abilities.WeaponActionSpec;
 import static org.slavicmyths.combat.abilities.WeaponActionSpec.*;
 
 /** One shared input, persisted deadline and HUD description for the winter family. */
-public enum WinterWeaponSpec {
+public enum WinterWeaponSpec implements WeaponDefinition {
     CAPTAIN_AXES("ice_captain_axes", "captain", List.of(
             new HudSlot("winter_captain_throw", RIGHT_CLICK, true),
             new HudSlot("winter_captain_crush", SHIFT_LEFT_CLICK, true),
@@ -68,6 +70,26 @@ public enum WinterWeaponSpec {
             new HudSlot("winter_queen_golem", SHIFT_RIGHT_CLICK, true));
     private static final int STAFF_MASK = inputMask(STAFF_SLOTS);
     private static final Map<String, WinterWeaponSpec> BY_ID = index();
+
+    public record PairAttributes(float damage, float speed, float knockback) {}
+    private static final PairAttributes CAPTAIN_ATTRIBUTES = new PairAttributes(28,1.5F,.15F);
+    private static final PairAttributes HAMMER_ATTRIBUTES = new PairAttributes(25,1.05F,.35F);
+
+    public PairAttributes pairAttributes() {
+        return switch(this) {
+            case CAPTAIN_AXES -> CAPTAIN_ATTRIBUTES;
+            case WANDERER_HAMMERS -> HAMMER_ATTRIBUTES;
+            default -> throw new IllegalStateException("Not a paired mace definition: "+id);
+        };
+    }
+
+    public Rarity rarity() {
+        return switch(this) {
+            case CAPTAIN_AXES, SILENCE_SWORD, QUEEN -> Rarity.EPIC;
+            case WANDERER_HAMMERS, BLADES, CLAWS, BOW, KALIN -> Rarity.RARE;
+            default -> Rarity.UNCOMMON;
+        };
+    }
 
     public record MeleeAttributes(float damage, float speed, float reach) {}
 
@@ -208,4 +230,7 @@ public enum WinterWeaponSpec {
         }
         return WinterWeaponState.deadline(this == QUEEN && staff ? "staff" : family, action);
     }
+    @Override public String id() { return id; }
+    @Override public Family family() { return Family.WINTER; }
+
 }

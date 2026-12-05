@@ -1,6 +1,5 @@
 package org.slavicmyths.client;
 
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.minecraft.ChatFormatting;
@@ -19,10 +18,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.slavicmyths.SlavicMyths;
 
-/** Presentation only. Registered weapon IDs match the 102-entry source catalog. */
+/** Presentation only. Weapon membership is owned by the shared logical definition catalogue. */
 @net.neoforged.fml.common.EventBusSubscriber(modid = SlavicMyths.MOD_ID, value = Dist.CLIENT)
 public final class WeaponTooltips {
-    private static final Set<String> WEAPONS = Set.of("ice_captain_axes","snow_wanderer_hammers","ice_queen_spear_staff","absolute_silence_sword","silence_blades","northern_beast_claws","ice_sword","ice_axe","ice_mace","ice_halberd","ice_scythe","winter_hunt_bow","ice_crossbow","gneteya_great_hammer","abyss_staff","ancient_carolingian_sword","ancient_chekan","ancient_spear","ashen_greatsword","ataman_flail","battle_axe","berdysh","bone_arrow","bone_knife","butchering_knife","carved_staff","chekan","chud_multitool_axe","club","diamond_flail","diamond_spear","diamond_sulitsa","diamond_throwing_knife","empowered_infernal_bow","finist_bow","flail","gift_ilya_shield","gold_flail","gold_spear","gold_sulitsa","gold_throwing_knife","heavy_bow","infernal_bow","iron_spear","iron_sulitsa","iron_throwing_knife","karachun_scythe","likho_staff","lomeya_hammer","lomeya_hammer_offhand","mace","morovoy_staff","morozko_staff","mytar_shackled_sickle","mytar_sickle","navya_ostroga","netherite_flail","netherite_spear","netherite_sulitsa","netherite_throwing_knife","neveya_scythe","nightingale_dagger","nine_mor_axe","nine_mor_shield","nine_mor_spear","noon_sickle","perunite_axe","perunite_flail","perunite_mace","perunite_shield","perunite_spear","perunite_sulitsa","perunite_sword","perunite_throwing_knife","pharaohka_trident","poloz_whip","pool_spear","restored_carolingian_sword","restored_spear","retainer_shield","ritual_knife","serpent_crossbow","shadow_throwing_knife","short_bow","silver_dagger","silver_flail","silver_mace","silver_spear","silver_sulitsa","silver_sword","silver_throwing_knife","spear","stone_flail","stone_mace","stone_sulitsa","stone_throwing_knife","storm_anchor","storm_harpoon","storm_staff","three_breath_crossbow","thunder_axe","thunder_spear","trophy_kalin_sabre","tugarin_sword","veles_staff","victor_spear","volcanic_heart_flail","ward_shield","wooden_mace","zhara_axe","zhara_flail","zhara_spear","zhara_sulitsa","zhara_sword","zhara_throwing_knife","zhelva_shield");
+
     private static final int SECONDARY_GOLD = 0xD4AF37;
     private static final int ABILITY = 0xFFAA00;
     private static final int DAMAGE = 0xFF5555;
@@ -35,7 +34,7 @@ public final class WeaponTooltips {
     private static final Pattern SKILL_NAMES = Pattern.compile("(?<=— )[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё\\s-]{2,40}(?=:)");
     private static final Pattern TOKENS = Pattern.compile(KEYS.pattern() + "|" + SKILL_NAMES.pattern() + "|" + DAMAGE_VALUES.pattern() + "|" + VALUES.pattern());
 
-    public static boolean isWeapon(String id) { return "weapons".equals(java.util.Optional.ofNullable(org.slavicmyths.registry.CreativeCatalog.entry(id)).map(org.slavicmyths.registry.CreativeCatalog.Entry::tab).orElse("")) || WEAPONS.contains(id) || java.util.Arrays.stream(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.values()).anyMatch(k -> k.id.equals(id)) || java.util.Arrays.stream(org.slavicmyths.savanna.SteppeWeapons.Kind.values()).anyMatch(k -> k.id.equals(id)) || id.equals("steppe_veles_staff") || org.slavicmyths.desert.DesertWeaponItem.isDesertWeapon(id) || id.equals("ice_healing_staff") || id.equals("fire_healing_staff"); }
+    public static boolean isWeapon(String id) { return org.slavicmyths.content.weapons.WeaponDefinitionCatalog.contains(id); }
     public static boolean isElderSerpentWeapon(String id) { return org.slavicmyths.registry.WeaponPresentation.isElderSerpent(id); }
 
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void tooltip(ItemTooltipEvent event) {

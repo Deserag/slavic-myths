@@ -35,6 +35,14 @@ public final class WinterWeaponSpecOffline {
             need(stats.speed() == meleeBaseline[i][1], meleeIds[i] + " speed");
             need(stats.reach() == meleeBaseline[i][2], meleeIds[i] + " reach");
         }
+        var captain = WinterWeaponSpec.CAPTAIN_AXES.pairAttributes();
+        var hammer = WinterWeaponSpec.WANDERER_HAMMERS.pairAttributes();
+        need(captain.damage()==28 && captain.speed()==1.5F && captain.knockback()==.15F,"captain attributes");
+        need(hammer.damage()==25 && hammer.speed()==1.05F && hammer.knockback()==.35F,"hammer attributes");
+        String[] rarities={"EPIC","RARE","EPIC","RARE","RARE","UNCOMMON","UNCOMMON","UNCOMMON",
+                "UNCOMMON","UNCOMMON","RARE","UNCOMMON","EPIC","RARE"};
+        int rarityIndex=0;
+        for(var definition:WinterWeaponSpec.values())need(definition.rarity().name().equals(rarities[rarityIndex++]),definition.id+" rarity");
         int[][] cooldowns = {{0,80,240,500},{0,120,200,0},{0,120,400,700},
                 {0,100,0,240},{0,120,200,0},{0,100,0,0},{0,140,0,0},{0,160,0,0},
                 {0,140,0,140},{0,120,0,0},{0,0,100,240},{0,0,25,120},{0,10,160,240},{0,140,160,240}};

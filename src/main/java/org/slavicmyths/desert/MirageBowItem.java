@@ -11,7 +11,7 @@ import org.slavicmyths.rpg.PathData;
 
 /** Native held bow draw and release. Special volleys use the common server input contract. */
 public final class MirageBowItem extends BowItem implements WeaponInputHandler {
- public MirageBowItem(){super(new Item.Properties().durability(Tiers.DIAMOND.getUses()).rarity(Rarity.RARE).attributes(org.slavicmyths.combat.MaceItem.attributes(DesertWeaponSpec.MIRAGE_BOW.baseDamage,1.4F)));}
+ public MirageBowItem(){super(new Item.Properties().durability(Tiers.DIAMOND.getUses()).rarity(Rarity.valueOf(DesertWeaponSpec.MIRAGE_BOW.rarity().name())).attributes(org.slavicmyths.combat.MaceItem.attributes(DesertWeaponSpec.MIRAGE_BOW.baseDamage,DesertWeaponSpec.MIRAGE_BOW.attackSpeed())));}
  @Override public net.minecraft.world.entity.projectile.AbstractArrow customArrow(net.minecraft.world.entity.projectile.AbstractArrow arrow,ItemStack projectile,ItemStack weapon){
   arrow.setBaseDamage(arrow.getBaseDamage()+(double)DesertWeaponSpec.MIRAGE_BOW.baseDamage/3D-2D);arrow.setCritArrow(false);return arrow;
  }

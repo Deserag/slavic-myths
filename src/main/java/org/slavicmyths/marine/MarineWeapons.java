@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.content.weapons.marine.MarineWeaponSpec;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,11 +32,11 @@ import org.slavicmyths.rpg.Abilities;
 @EventBusSubscriber(modid = "slavicmyths")
 public final class MarineWeapons {
     public static final DeferredHolder<Item, Item> ANCHOR =
-        ModItems.ITEMS.register("storm_anchor", Anchor::new);
+        ModItems.ITEMS.register(MarineWeaponSpec.ANCHOR.id, Anchor::new);
     public static final DeferredHolder<Item, Item> STAFF =
-        ModItems.ITEMS.register("abyss_staff", Staff::new);
+        ModItems.ITEMS.register(MarineWeaponSpec.STAFF.id, Staff::new);
     public static final DeferredHolder<Item, Item> HARPOON =
-        ModItems.ITEMS.register("storm_harpoon", Harpoon::new);
+        ModItems.ITEMS.register(MarineWeaponSpec.HARPOON.id, Harpoon::new);
     private static final String HARPOON_READY = "SlavicStormHarpoonReady";
     public static void init() { MarineHarpoons.init(); }
 
@@ -44,7 +46,7 @@ public final class MarineWeapons {
     }
 
     private static final class Anchor extends FishingRodItem {
-        private Anchor() { super(new Item.Properties().durability(1200).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(30F,0.9F))); }
+        private Anchor() { super(new Item.Properties().durability(MarineWeaponSpec.ANCHOR.durability).rarity(Rarity.valueOf(MarineWeaponSpec.ANCHOR.rarity().name())).attributes(org.slavicmyths.combat.MaceItem.attributes(MarineWeaponSpec.ANCHOR.damage,MarineWeaponSpec.ANCHOR.speed))); }
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
@@ -73,7 +75,7 @@ public final class MarineWeapons {
     }
 
     private static final class Staff extends Item implements WeaponInputHandler {
-        private Staff() { super(new Item.Properties().durability(1000).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(22F,1.3F))); }
+        private Staff() { super(new Item.Properties().durability(MarineWeaponSpec.STAFF.durability).rarity(Rarity.valueOf(MarineWeaponSpec.STAFF.rarity().name())).attributes(org.slavicmyths.combat.MaceItem.attributes(MarineWeaponSpec.STAFF.damage,MarineWeaponSpec.STAFF.speed))); }
         // Keep vanilla left-click melee; only the other three combinations
         // are routed as marine staff abilities.
         @Override public boolean intercepts(Action action) {

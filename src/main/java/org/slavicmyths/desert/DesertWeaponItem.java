@@ -25,13 +25,8 @@ public final class DesertWeaponItem extends TieredItem implements WeaponInputHan
     private record Pulse(ServerLevel world,UUID target,long due,float damage,ParticleOptions particle,Vec3 origin){}
     private static final Map<UUID,List<Pulse>> PULSES=new HashMap<>();
     public DesertWeaponItem(DesertWeaponSpec spec){
-        super(Tiers.DIAMOND,new Item.Properties().rarity(switch(spec.rank){
-            case COMMON->Rarity.COMMON;case RARE->Rarity.RARE;case LEGENDARY->Rarity.EPIC;
-        }).attributes(org.slavicmyths.combat.MaceItem.attributes(spec.baseDamage,switch(spec){
-            case SCORPION_DOUBLE,STINGER_DAGGER->2.2F;
-            case FOUR_WINDS->1.7F;
-            case DUNE_MACE,BURIED_HAMMER->.85F;default->1.4F;
-        })));this.spec=spec;
+        super(Tiers.DIAMOND,new Item.Properties().rarity(Rarity.valueOf(spec.rarity().name()))
+                .attributes(org.slavicmyths.combat.MaceItem.attributes(spec.baseDamage,spec.attackSpeed())));this.spec=spec;
     }
     public static boolean isDesertWeapon(String id){return DesertWeaponSpec.byId(id)!=null;}
     public static String cooldownKey(String id,int slot){return DesertWeaponSpec.cooldownKey(id,slot);}

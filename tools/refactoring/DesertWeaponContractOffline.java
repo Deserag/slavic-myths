@@ -17,6 +17,9 @@ public final class DesertWeaponContractOffline {
         int[][] damage = {{18,26,0,0},{16,24,0,0},{16,28,0,0},{20,28,0,0},
                 {24,36,46,0},{28,38,48,0},{26,36,44,0},{22,30,42,0},
                 {32,12,60,72},{28,48,60,72},{34,48,60,72},{36,48,60,72}};
+        float[] speeds={2.2F,2.2F,1.4F,1.4F,1.4F,.85F,1.4F,1.4F,1.4F,1.7F,1.4F,.85F};
+        int speedIndex=0;
+        for(var definition:DesertWeaponSpec.values())need(definition.attackSpeed()==speeds[speedIndex++],definition.id+" attack speed");
         var values = DesertWeaponSpec.values();
         need(values.length == ids.length, "definition count");
         var seen = new HashSet<String>();

@@ -358,6 +358,35 @@
           ";\nimport net.minecraft.world.item.Items",
           ""
         ]
+      ],
+      [
+        [
+          1753,
+          "",
+          "kind==Kind.BLADES||kind==Kind.CLAWS?"
+        ],
+        [
+          1760,
+          "valueOf(kind.spec.r",
+          "RARE:R"
+        ],
+        [
+          1784,
+          "()",
+          ""
+        ],
+        [
+          1787,
+          "name())",
+          "UNCOMMON"
+        ]
+      ],
+      [
+        [
+          3723,
+          "if(!p.getPersistentData().hasUUID(WinterWeaponState.CLAW_TARGET))return;\n        ",
+          ""
+        ]
       ]
     ]
   },
@@ -788,6 +817,83 @@
           1129,
           ".CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS",
           "("
+        ]
+      ],
+      [
+        [
+          817,
+          "attributes(",
+          ""
+        ],
+        [
+          835,
+          ").damage()",
+          "?28:25"
+        ],
+        [
+          846,
+          "attributes(",
+          ""
+        ],
+        [
+          864,
+          ")",
+          "?1"
+        ],
+        [
+          866,
+          "speed()",
+          "5F:1.05F"
+        ],
+        [
+          876,
+          "attributes(",
+          ""
+        ],
+        [
+          894,
+          ")",
+          "?"
+        ],
+        [
+          896,
+          "knockback()",
+          "15F:.35F"
+        ],
+        [
+          954,
+          "Rarity.valueOf((",
+          ""
+        ],
+        [
+          978,
+          "WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDE",
+          ""
+        ],
+        [
+          1031,
+          "ER_HAMMERS).r",
+          ""
+        ],
+        [
+          1049,
+          "()",
+          ""
+        ],
+        [
+          1052,
+          "n",
+          "EPIC:R"
+        ],
+        [
+          1054,
+          "me())",
+          "rity.RARE"
+        ],
+        [
+          1091,
+          ";\n    }\n    private static WinterWeaponSpec.PairAttributes attributes(boolean captain) {\n        return (captain?WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS).pairAttributes()",
+          ""
         ]
       ]
     ]
@@ -1301,6 +1407,40 @@
           "",
           "t org.slavicmyths.icequeen.*;\nimport org.slavicmyths.morozko.*;\nimport org.slavicmyths.rpg.PathData"
         ]
+      ],
+      [
+        [
+          1441,
+          "valueOf((queen?WinterWeaponSpec.QU",
+          ""
+        ],
+        [
+          1476,
+          "EN:WinterWeaponSpec.S",
+          "P"
+        ],
+        [
+          1498,
+          "LEN",
+          ""
+        ],
+        [
+          1502,
+          "E_SWORD).rarity().name())",
+          ""
+        ]
+      ],
+      [
+        [
+          129,
+          ";\nimport net.minecraft.nbt.CompoundTag",
+          ""
+        ],
+        [
+          2037,
+          "/** Reuse a caller-owned snapshot during rendering instead of copying custom data twice. */\n    public static boolean staffMode(ItemStack stack,CompoundTag snapshot){\n        return stack.getItem() instanceof WinterLegendItem item && item.queen && snapshot.getBoolean(MODE);\n    }\n    ",
+          ""
+        ]
       ]
     ]
   },
@@ -1360,6 +1500,200 @@
           976,
           "RROW_SHOT",
           "rrow\""
+        ]
+      ],
+      [
+        [
+          992,
+          "",
+          "rivate static final String CHARGED=WinterWeaponState.CROSSBOW_CHARGED, READY=WinterWeaponState.CROSSBOW_READY;\n    private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}\n    private static boolean ready(ServerPlayer p,String key){return PathData.data(p).getLong(key)<=now(p);}\n    private static void cd(ServerPlayer p,String key,int ticks){PathData.data(p).putLong(key,now(p)+ticks);}\n    private static boolean valid(ServerPlayer p,ItemStack held,WeaponInputHandler.Action action){\n        return p.getMainHandItem()==held&&p.isAlive()&&!p.isSpectator()&&\n                ((action==WeaponInputHandler.Action.SHIFT_LEFT_CLICK||action==WeaponInputHandler.Action.SHIFT_RIGHT_CLICK)==p.isShiftKeyDown());\n    }\n    private static ItemStack ammo(ServerPlayer p){\n        for(var s:p.getInventory().offhand)if(s.is(Items.ARROW)&&!s.isEmpty())return s;\n        for(var s:p.getInventory().items)if(s.is(Items.ARROW)&&!s.isEmpty())return s;\n        return ItemStack.EMPTY;\n    }\n    private static boolean hasAmmo(ServerPlayer p){return p.hasInfiniteMaterials()||!ammo(p).isEmpty();}\n    private static void wear(ServerPlayer p,ItemStack stack){\n        if(!p.hasInfiniteMaterials())stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);\n        p.swing(InteractionHand.MAIN_HAND,true);\n    }\n    private static boolean arrow(ServerPlayer p,ItemStack weapon,float raw,float yawOffset){\n        var ammunition=ammo(p);if(!p.hasInfiniteMaterials()&&ammunition.isEmpty())return false;\n        var arrow=new Arrow(p.serverLevel(),p,new ItemStack(Items.ARROW),weapon.copyWithCount(1));\n        float speed=3.0F;arrow.setBaseDamage(raw/speed);\n        arrow.pickup=p.hasInfiniteMaterials()?AbstractArrow.Pickup.CREATIVE_ONLY:AbstractArrow.Pickup.ALLOWED;\n        arrow.getPersistentData().putBoolean(SHOT,true);\n        arrow.shootFromRotation(p,p.getXRot(),p.getYRot()+yawOffset,0,speed,0);\n        if(!p.serverLevel().addFreshEntity(arrow))return false;\n        if(!p.hasInfiniteMaterials())ammunition.shrink(1);\n        return true;\n    }\n    private static boolean shard(ServerPlayer p,float raw){\n        var ammunition=ammo(p);if(!p.hasInfiniteMaterials()&&ammunition.isEmpty())return false;\n        FrostShard.launch(p,p.getEyePosition().add(p.getLookAngle().scale(24)),raw,0,null);\n        if(!p.hasInfiniteMaterials())ammunition.shrink(1);\n        return true;\n    }\n    p"
+        ],
+        [
+          1089,
+          " ",
+          ""
+        ],
+        [
+          1092,
+          " Win",
+          "s"
+        ],
+        [
+          1097,
+          "erR",
+          ""
+        ],
+        [
+          1101,
+          "n",
+          "ck."
+        ],
+        [
+          1104,
+          "dSki",
+          "tOrDefau"
+        ],
+        [
+          1109,
+          "l",
+          "t(DataComponent"
+        ],
+        [
+          1112,
+          "",
+          "CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(CHARGED);\n    }\n    private static void "
+        ],
+        [
+          1118,
+          "d",
+          ""
+        ],
+        [
+          1120,
+          "",
+          "ItemStack "
+        ],
+        [
+          1125,
+          "",
+          ",boolean on,long ready){\n        var n=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();\n        n.putBoolean(CHARGED,on);if(on)n.putLong(READY,ready);else n.remove(READY);\n        stack.set(DataComponents.CUSTOM_DATA,CustomData.of(n)"
+        ],
+        [
+          2057,
+          "WinterRangedSkills.",
+          ""
+        ],
+        [
+          2134,
+          "",
+          "String key="
+        ],
+        [
+          2140,
+          "Rang",
+          "W"
+        ],
+        [
+          2145,
+          "d",
+          "apon"
+        ],
+        [
+          2147,
+          "kills",
+          "pec"
+        ],
+        [
+          2153,
+          "b",
+          "BOW.coold"
+        ],
+        [
+          2156,
+          "",
+          "nKey(a.spec(),false);if(!ready(p,key))return;\n            if(a=="
+        ],
+        [
+          2162,
+          "",
+          ".SHIFT_LEFT_CLICK&&shard(p,WinterAbilityTuning.BOW_ICE_DAMAGE)){cd(p,key,WinterAbilityTuning.BOW_ICE_COOLDOWN);wear(p,held);}\n            else if(a==Action.SHIFT_RIGHT_CLICK){\n                int shots=0;for(int i=-2;i<=2;i++)if(arrow"
+        ],
+        [
+          2170,
+          "a",
+          "WinterAbilityTuning.BOW_VOLLEY_DAMAGE,i*5))shots++;\n                if(shots>0){cd(p,key,WinterAbilityTuning.BOW_VOLLEY_COOLDOWN"
+        ],
+        [
+          2173,
+          "",
+          "wear(p,held);}\n            }"
+        ],
+        [
+          3496,
+          "WinterRangedSkills.",
+          ""
+        ],
+        [
+          3573,
+          "W",
+          ""
+        ],
+        [
+          3575,
+          "nterR",
+          "f("
+        ],
+        [
+          3581,
+          "ngedSkills.crossbow",
+          "=="
+        ],
+        [
+          3606,
+          "",
+          ".SHIFT_RIGHT_CLICK){\n                if(charged(held)||!ready(p,WinterWeaponState.CROSSBOW_CHARGE)||!hasAmmo(p))return;\n                charge(held,true,now(p)+20);cd(p,WinterWeaponState.CROSSBOW_CHARGE,WinterAbilityTuning.CROSSBOW_CHARGE_COOLDOWN);\n                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(\"winter.weapon.bolt_charged\"),true);return;\n            }\n            if(a!=Action.SHIFT_LEFT_CLICK||!ready(p,WinterWeaponState.CROSSBOW_FIRE)||!charged(held))return;\n            boolean special=charged(held);\n            if(special&&held.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getLong(READY)>now(p))return;\n            if(special?shard(p,WinterAbilityTuning.CROSSBOW_ICE_DAMAGE):arrow"
+        ],
+        [
+          3614,
+          "",
+          "13,0)){\n                if(speci"
+        ],
+        [
+          3615,
+          "",
+          "l)charge(held,false,0"
+        ],
+        [
+          3617,
+          "",
+          "cd(p,WinterWeaponState.CROSSBOW_FIRE,WinterAbilityTuning.CROSSBOW_SHOT_COOLDOWN);wear(p,held);\n            }"
+        ],
+        [
+          4120,
+          "vent",
+          ""
+        ],
+        [
+          4139,
+          "vent",
+          ""
+        ],
+        [
+          4178,
+          ")WinterRangedSkills.trail(",
+          "&&"
+        ],
+        [
+          4209,
+          "",
+          ".level() instanceof net.minecraft.server.level.ServerLevel w&&arrow.tickCount%3==0&&\n                arrow.getPersistentData().getBoolean(SHOT)&&arrow.getDeltaMovement().lengthSqr()>.05)\n            w.sendParticles(ParticleTypes.SNOWFLAKE,arrow.getX(),arrow.getY(),arrow.getZ(),1,.04,.04,.04,0"
+        ]
+      ],
+      [
+        [
+          1326,
+          "valueOf(WinterWeaponSpec.BOW.rarity().name())",
+          "RARE"
+        ],
+        [
+          2797,
+          "valueOf(WinterWeaponSpec.",
+          "UN"
+        ],
+        [
+          2823,
+          "R",
+          ""
+        ],
+        [
+          2825,
+          "SSB",
+          "MM"
+        ],
+        [
+          2829,
+          "W.rarity().name())",
+          "N"
         ]
       ]
     ]
@@ -1551,6 +1885,18 @@
           5028,
           "org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false)",
           "160"
+        ]
+      ],
+      [
+        [
+          3126,
+          "valueOf(org.slavicmyths.winter.WinterWeaponSpec.K",
+          "R"
+        ],
+        [
+          3176,
+          "LIN.rarity().name())",
+          "RE"
         ]
       ]
     ]

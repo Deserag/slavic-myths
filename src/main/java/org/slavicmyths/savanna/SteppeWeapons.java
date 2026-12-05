@@ -72,12 +72,14 @@ public final class SteppeWeapons {
  private static void material(String id,String name){MATERIALS.put(id,ModItems.ITEMS.register(id,()->new Item(new Item.Properties().rarity(Rarity.RARE)){@Override public Component getName(ItemStack s){return Component.translatableWithFallback(getDescriptionId(),name);}}));}
  public static Item item(Kind k){return ITEMS.get(k).get();}
  public static void init(){}
- static Item.Properties properties(Kind k){return new Item.Properties().durability(k.durability).rarity(Rarity.valueOf(k.definition.rank.name()));}
+ static Item.Properties properties(Kind k){return new Item.Properties().durability(k.durability).rarity(Rarity.valueOf(k.definition.rarity().name()));}
  static Component label(Kind k,ItemStack s){return Component.translatableWithFallback(s.getItem().getDescriptionId(),k.name);}
  static ResourceLocation id(String key){return ResourceLocation.fromNamespaceAndPath("slavicmyths",key);}
  public static Kind kind(ItemStack s){if(s.getItem() instanceof Weapon w)return w.kind;if(s.getItem() instanceof Bow b)return b.kind;return ITEMS.get(Kind.STEPPE_CROSSBOW).isBound()&&s.is(item(Kind.STEPPE_CROSSBOW))?Kind.STEPPE_CROSSBOW:null;}
  private static net.minecraft.nbt.CompoundTag state(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();}
  public static boolean split(ItemStack s){return s.getItem() instanceof Weapon w&&w.kind==Kind.SKARAPEYA_BLADE&&state(s).getBoolean(SteppeWeaponState.SPLIT_KEY);}
+ /** Read an existing snapshot without another per-frame custom-data copy. */
+ public static boolean split(ItemStack s,net.minecraft.nbt.CompoundTag snapshot){return s.getItem() instanceof Weapon w&&w.kind==Kind.SKARAPEYA_BLADE&&snapshot.getBoolean(SteppeWeaponState.SPLIT_KEY);}
  public static int poison(ItemStack s){return SteppeWeaponState.normalizePoison(state(s).getInt(SteppeWeaponState.POISON_KEY));}
  static void mode(ItemStack s,boolean split){var n=state(s);n.putBoolean(SteppeWeaponState.SPLIT_KEY,split);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));var current=s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,attrs(Kind.SKARAPEYA_BLADE,!split));var base=attrs(Kind.SKARAPEYA_BLADE,split);for(var e:current.modifiers())if(!e.modifier().id().equals(Item.BASE_ATTACK_DAMAGE_ID)&&!e.modifier().id().equals(Item.BASE_ATTACK_SPEED_ID)&&!e.modifier().id().equals(id("skarapeya_blade_reach")))base=base.withModifierAdded(e.attribute(),e.modifier(),e.slot());s.set(DataComponents.ATTRIBUTE_MODIFIERS,base);}
  static void poison(ItemStack s,int p){var n=state(s);n.putInt(SteppeWeaponState.POISON_KEY,SteppeWeaponState.normalizePoison(p));s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}

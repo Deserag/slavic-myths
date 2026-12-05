@@ -1,4 +1,6 @@
 package org.slavicmyths.marine;
+
+import org.slavicmyths.content.weapons.marine.MarineWeaponSpec;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
@@ -20,9 +22,15 @@ import org.slavicmyths.combat.IndependentWeaponCooldowns;
 public final class MarineHarpoons {
  public static final String HITS="MarineHarpoonHits",LAST="MarineHarpoonLast",TETHER="MarineHarpoonTether";
  public static final DeferredHolder<Item,Item> AMMO=MarineWeapons.HARPOON;
- public static void init(){}
+ private static boolean aliasesRegistered;
+ public static synchronized void init(){
+  if(aliasesRegistered)return;
+  ModItems.ITEMS.addAlias(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",MarineWeaponSpec.LEGACY_HARPOON_ID),
+      net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",MarineWeaponSpec.HARPOON.id));
+  aliasesRegistered=true;
+ }
  public static class Ammo extends TridentItem {
-  public Ammo(){super(new Properties().stacksTo(32).rarity(Rarity.EPIC).attributes(org.slavicmyths.combat.MaceItem.attributes(26F,1.4F)));}
+  public Ammo(){super(new Properties().stacksTo(MarineWeaponSpec.HARPOON.maxStack).rarity(Rarity.valueOf(MarineWeaponSpec.HARPOON.rarity().name())).attributes(org.slavicmyths.combat.MaceItem.attributes(MarineWeaponSpec.HARPOON.damage,MarineWeaponSpec.HARPOON.speed)));}
   @Override public boolean hasCraftingRemainingItem(ItemStack stack){return true;}
   @Override public ItemStack getCraftingRemainingItem(ItemStack stack){return stack.copyWithCount(1);}
   @Override public int getUseDuration(ItemStack stack,LivingEntity user){return 72000;}

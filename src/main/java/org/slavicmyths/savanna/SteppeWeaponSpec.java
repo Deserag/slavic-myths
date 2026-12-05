@@ -1,12 +1,14 @@
 package org.slavicmyths.savanna;
 
+import org.slavicmyths.combat.definitions.WeaponDefinition;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.slavicmyths.combat.abilities.WeaponActionSpec;
 
 /** Shared immutable steppe weapon metadata. No registry, server, or rendering dependency. */
-public enum SteppeWeaponSpec {
+public enum SteppeWeaponSpec implements WeaponDefinition {
     POLKAN_SPEAR("polkan_spear", "Копьё Полкана", 22F, 1.35F, 1700, "ПКМ: возвратное копьё; Shift+ЛКМ: размах; Shift+ПКМ: три броска.",
             Rank.EPIC, false, false, false, 1.5F, 14,
             List.of("ПКМ — Возвратное копьё: 34 урона; перезарядка 4 сек.",
@@ -236,4 +238,8 @@ public enum SteppeWeaponSpec {
     public List<HudSlot> hudSlots() {
         return hudSlots;
     }
+    @Override public String id() { return id; }
+    @Override public Family family() { return Family.STEPPE; }
+    @Override public Rarity rarity() { return Rarity.valueOf(rank.name()); }
+
 }

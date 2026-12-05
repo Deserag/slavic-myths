@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.content.weapons.marine.MarineWeaponSpec;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,15 +28,15 @@ import org.slavicmyths.rpg.Abilities;
 /** Vanilla trident projectile carries the original ItemStack's data components. */
 public final class PharaohkaTrident extends TridentItem {
     public static final DeferredHolder<Item, Item> ITEM = ModItems.ITEMS.register(
-        "pharaohka_trident", () -> new PharaohkaTrident());
+        MarineWeaponSpec.TRIDENT.id, () -> new PharaohkaTrident());
     static final int COOLDOWN = 240;
     static final double RADIUS = 3.5D;
     private static final String READY = "SlavicPharaohkaTidalRiftReady";
     private static final String SPENT = "SlavicPharaohkaTidalRiftSpent";
 
     private PharaohkaTrident() {
-        super(new Item.Properties().durability(900).rarity(Rarity.EPIC).fireResistant()
-            .attributes(org.slavicmyths.combat.MaceItem.attributes(28F,1.35F)));
+        super(new Item.Properties().durability(MarineWeaponSpec.TRIDENT.durability).rarity(Rarity.valueOf(MarineWeaponSpec.TRIDENT.rarity().name())).fireResistant()
+            .attributes(org.slavicmyths.combat.MaceItem.attributes(MarineWeaponSpec.TRIDENT.damage,MarineWeaponSpec.TRIDENT.speed)));
     }
     public static void init() {}
     @Override public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, LivingEntity user, int remaining) {

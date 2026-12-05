@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.rewards;
 
+import org.slavicmyths.content.weapons.badlands.BadlandsWeaponState;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -32,16 +34,13 @@ import org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class BadlandsCombat {
-    private static final String SHOT="BadlandsSpear",HEAT="BadlandsHeat",HOT="BadlandsOverheated",WARD="BadlandsWard";
+    private static final String SHOT=BadlandsWeaponState.SPEAR_SHOT,HEAT=BadlandsWeaponState.HEAT,HOT=BadlandsWeaponState.OVERHEATED,WARD=BadlandsWeaponState.WARD;
     private record Zone(ServerLevel world,Vec3 at,long expires,int mode){}
     private record Pulse(ServerLevel world,Vec3 at,long due,float damage,int kind){}
     private static final class State {final List<Zone> zones=new ArrayList<>();final List<Pulse> pulses=new ArrayList<>();}
     private static final Map<UUID,State> ACTIVE=new HashMap<>();
     private static final net.minecraft.resources.ResourceLocation ARMOR=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","badlands_gold_armor");
-    public static int cooldown(Kind k,int i){
-        return switch(k){case SWORD,AXE,BERDYSH,MACE,SCYTHE->100;case SPEAR->80;case BOW,CROSSBOW->0;case HORN->i==0?160:300;case TONGS->i==0?180:320;
-        case GREAT_BOW->new int[]{40,200,400,700}[i];case HEART,FURNACE,GAUNTLETS,CROWN->new int[]{100,200,400,700}[i];};
-    }
+    public static int cooldown(Kind kind,int slot){return kind.spec.cooldownTicks(slot);}
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     public static boolean ready(ServerPlayer p,Kind k,int i){return PathData.data(p).getLong(k.key(i))<=now(p);}
     private static void commit(ServerPlayer p,ItemStack s,Kind k,int i,int wear){
@@ -64,7 +63,7 @@ public final class BadlandsCombat {
     }
     public static boolean shot(ServerPlayer p,ItemStack model,float damage,int mode,float yaw,float speed,boolean gravity){
         var a=new WeaponProjectile(p.serverLevel(),p,model.copyWithCount(1),false,true);
-        a.configureDesert(damage,mode==1?100:0,false,mode==2?4:0);a.setNoGravity(!gravity);a.getPersistentData().putBoolean("BadlandsWeaponShot",true);
+        a.configureDesert(damage,mode==1?100:0,false,mode==2?4:0);a.setNoGravity(!gravity);a.getPersistentData().putBoolean(BadlandsWeaponState.WEAPON_SHOT,true);
         if(mode>=0)a.getPersistentData().putInt(SHOT,mode+1);
         a.shootFromRotation(p,p.getXRot(),p.getYRot()+yaw,0,speed,0);
         return p.serverLevel().addFreshEntity(a);
@@ -106,9 +105,9 @@ public final class BadlandsCombat {
     public static void armorWear(ServerPlayer p,LivingEntity t){
         if(!legal(p,t))return;var a=t.getAttribute(Attributes.ARMOR);if(a==null)return;
         var n=t.getPersistentData();long now=t.level().getGameTime();
-        int stacks=n.getLong("BadlandsArmorEnd")>now?Math.min(3,n.getInt("BadlandsArmorStacks")+1):1;
+        int stacks=n.getLong(BadlandsWeaponState.ARMOR_END)>now?Math.min(3,n.getInt(BadlandsWeaponState.ARMOR_STACKS)+1):1;
         a.removeModifier(ARMOR);a.addTransientModifier(new AttributeModifier(ARMOR,-2.0*stacks,AttributeModifier.Operation.ADD_VALUE));
-        n.putLong("BadlandsArmorEnd",now+160);n.putInt("BadlandsArmorStacks",stacks);
+        n.putLong(BadlandsWeaponState.ARMOR_END,now+160);n.putInt(BadlandsWeaponState.ARMOR_STACKS,stacks);
     }
     @SubscribeEvent public static void suppressPetrifiedAttack(LivingIncomingDamageEvent e){
         if(e.getSource().getEntity() instanceof LivingEntity t&&t.getPersistentData().getLong("BadlandsStoneFrozenUntil")>t.level().getGameTime())e.setCanceled(true);
@@ -120,9 +119,9 @@ public final class BadlandsCombat {
             if(t instanceof Mob m)m.getNavigation().stop();
             t.setDeltaMovement(0,Math.min(0,t.getDeltaMovement().y),0);t.hurtMarked=true;
         }
-        if(!t.getPersistentData().contains("BadlandsArmorEnd"))return;
-        if(t.level().getGameTime()>=t.getPersistentData().getLong("BadlandsArmorEnd")){
-            var a=t.getAttribute(Attributes.ARMOR);if(a!=null)a.removeModifier(ARMOR);t.getPersistentData().remove("BadlandsArmorEnd");t.getPersistentData().remove("BadlandsArmorStacks");
+        if(!t.getPersistentData().contains(BadlandsWeaponState.ARMOR_END))return;
+        if(t.level().getGameTime()>=t.getPersistentData().getLong(BadlandsWeaponState.ARMOR_END)){
+            var a=t.getAttribute(Attributes.ARMOR);if(a!=null)a.removeModifier(ARMOR);t.getPersistentData().remove(BadlandsWeaponState.ARMOR_END);t.getPersistentData().remove(BadlandsWeaponState.ARMOR_STACKS);
         }
     }
     /** A breakable, temporary clay shell. Never overwrite blocks, fluids or occupied cells. */
@@ -152,7 +151,7 @@ public final class BadlandsCombat {
         boolean ok=false;
         // Two at most per owner and type, with the old constructs removed before replacement.
         var w=p.serverLevel();
-        for(var e:w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(40),e->e.getPersistentData().hasUUID("BadlandsPlayerOwner")&&e.getPersistentData().getUUID("BadlandsPlayerOwner").equals(p.getUUID())&&(clay?e instanceof org.slavicmyths.badlands.ClayGolemMinion:e instanceof org.slavicmyths.badlands.kingdom.CopperTrialGolem)))e.discard();
+        for(var e:w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(40),e->e.getPersistentData().hasUUID(BadlandsWeaponState.PLAYER_OWNER)&&e.getPersistentData().getUUID(BadlandsWeaponState.PLAYER_OWNER).equals(p.getUUID())&&(clay?e instanceof org.slavicmyths.badlands.ClayGolemMinion:e instanceof org.slavicmyths.badlands.kingdom.CopperTrialGolem)))e.discard();
         for(int i=0;i<2;i++){
             var at=p.position().add(i==0?1.8:-1.8,0,0);
             Mob m;if(clay){var g=org.slavicmyths.registry.ModEntities.CLAY_GOLEM_MINION.get().create(w);if(g==null)continue;g.bindPlayer(p);m=g;}else{var g=org.slavicmyths.registry.ModEntities.COPPER_TRIAL_GOLEM.get().create(w);if(g==null)continue;g.bindPlayer(p);m=g;}

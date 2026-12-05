@@ -7,3 +7,5 @@ gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
 } }
 gradle.projectsEvaluated { def p=gradle.rootProject;p.neoForge.runs.client.gameDirectory=p.file('work/weapon-architecture-client-20261205');p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720') }
 
+
+gradle.projectsEvaluated { def p=gradle.rootProject; p.neoForge.runs.client.systemProperty 'slavicmyths.weaponVisualFocused', p.findProperty('weaponVisualFocused') ?: 'false' }

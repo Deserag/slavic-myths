@@ -17,9 +17,12 @@ import org.slavicmyths.combat.WeaponProjectile;
 public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implements WeaponInputHandler {
     private final boolean captain;
     public WinterPairItem(boolean captain){
-        super(Tiers.DIAMOND,captain?28:25,captain?1.5F:1.05F,0,captain?.15F:.35F,
-                new Item.Properties().rarity(captain?Rarity.EPIC:Rarity.RARE));
+        super(Tiers.DIAMOND,attributes(captain).damage(),attributes(captain).speed(),0,attributes(captain).knockback(),
+                new Item.Properties().rarity(Rarity.valueOf((captain?WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS).rarity().name())));
         this.captain=captain;
+    }
+    private static WinterWeaponSpec.PairAttributes attributes(boolean captain) {
+        return (captain?WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS).pairAttributes();
     }
     public boolean captain(){return captain;}
     @Override public boolean intercepts(Action action){

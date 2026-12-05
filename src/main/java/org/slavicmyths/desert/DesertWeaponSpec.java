@@ -1,10 +1,12 @@
 package org.slavicmyths.desert;
 
+import org.slavicmyths.combat.definitions.WeaponDefinition;
+
 import java.util.HashMap;
 import java.util.Map;
 
 /** Combat design values (HP and ticks), independent of rendering and registration. */
-public enum DesertWeaponSpec {
+public enum DesertWeaponSpec implements WeaponDefinition {
     SCORPION_DOUBLE("scorpion_double_sting",Rank.COMMON,18,26,0,0),
     STINGER_DAGGER("stinger_dagger",Rank.COMMON,16,24,0,0),
     SAND_SLING("sand_sling",Rank.COMMON,16,28,0,0),
@@ -72,4 +74,12 @@ public enum DesertWeaponSpec {
 
     public static final int SCORPION_HIT=13,GLASS_DIRECT=22,GLASS_BLEED=6,
         MIRAGE_ARROW=12,WIND_HIT=15,COLONY_WARRIORS=4;
+    @Override public String id() { return id; }
+    @Override public Family family() { return Family.DESERT; }
+    @Override public Rarity rarity() { return switch(rank){case COMMON->Rarity.COMMON;case RARE->Rarity.RARE;case LEGENDARY->Rarity.EPIC;}; }
+    public float attackSpeed() {
+        return switch(this){case SCORPION_DOUBLE,STINGER_DAGGER->2.2F;case FOUR_WINDS->1.7F;
+            case DUNE_MACE,BURIED_HAMMER->.85F;default->1.4F;};
+    }
+
 }

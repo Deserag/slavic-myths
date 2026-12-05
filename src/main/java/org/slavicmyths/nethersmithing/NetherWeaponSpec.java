@@ -1,5 +1,7 @@
 package org.slavicmyths.nethersmithing;
 
+import org.slavicmyths.combat.definitions.WeaponDefinition;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -7,7 +9,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /** Bootstrap attributes and native charge timing; HP and ticks. No registry/client dependencies. */
-public enum NetherWeaponSpec {
+public enum NetherWeaponSpec implements WeaponDefinition {
     OSTROGA("navya_ostroga", 24, 1.15F, 1800, 240, 10),
     GREATSWORD("ashen_greatsword", 32, .9F, 1950, 360, 16),
     KNIFE("shadow_throwing_knife", 18, 2, 1650, 240, 24),
@@ -45,4 +47,8 @@ public enum NetherWeaponSpec {
         var spec = byId(id);
         return spec == null ? "slavicmyths_skill_" + id : spec.stackDeadlineKey;
     }
+    @Override public String id() { return id; }
+    @Override public Family family() { return Family.NETHER; }
+    @Override public Rarity rarity() { return Rarity.EPIC; }
+
 }

@@ -39,7 +39,7 @@ public final class KalinSabreCombo {
         }
     }
     public static final class Sabre extends SwordItem implements WeaponInputHandler {
-        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.RARE));}
+        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.valueOf(org.slavicmyths.winter.WinterWeaponSpec.KALIN.rarity().name())));}
         @Override public boolean intercepts(Action a){return org.slavicmyths.winter.WinterWeaponSpec.KALIN.intercepts(a.spec(),false);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
             if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK)!=p.isShiftKeyDown())return;

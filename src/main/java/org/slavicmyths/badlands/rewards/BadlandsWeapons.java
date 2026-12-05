@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.rewards;
 
+import org.slavicmyths.content.weapons.badlands.BadlandsWeaponState;
+
 import java.util.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
@@ -16,34 +18,35 @@ import org.slavicmyths.registry.ModItems;
 
 public final class BadlandsWeapons {
     public enum Kind {
-        SWORD("badlands_sword","Малахитовый меч",0,16,1.6F,1400,"Размах"),
-        AXE("badlands_axe","Малахитовый топор",0,22,1F,1400,"Тяжёлый удар"),
-        SPEAR("badlands_spear","Малахитовое копьё",0,17,1.3F,1400,"Бросок копья"),
-        BERDYSH("badlands_berdysh","Малахитовый бердыш",0,20,1.05F,1400,"Широкий размах"),
-        MACE("badlands_mace","Малахитовая булава",0,23,.85F,1400,"Удар по земле"),
-        SCYTHE("badlands_scythe","Малахитовая коса",0,18,1.25F,1400,"Жатва"),
-        BOW("badlands_bow","Малахитовый лук",0,0,0,1400,"Прицельный выстрел"),
-        CROSSBOW("badlands_crossbow","Малахитовый самострел",0,0,0,1400,"Тяжёлый болт"),
-        HORN("badlands_wind_horn","Рожок буйных ветров",1,22,1.2F,1800,"Глас ветра","Песнь небес"),
-        TONGS("badlands_gold_tongs","Златые кузнечные клещи",1,24,1.05F,1900,"Золотой капкан","Золотая жила"),
-        HEART("badlands_clay_heart","Сердце живой глины",2,0,0,2400,"Кулак Иванушки","Глиняное погребение","Живая глина","Воплощение Иванушки"),
-        GREAT_BOW("badlands_great_bow","Великий лук гиблой земли",2,0,0,2400,"Каменное копьё","Ядовитое жало","Пронзающая смерть","Проклятие Василиска"),
-        FURNACE("badlands_aspid_furnace","Горн Аспида",2,0,0,2400,"Раскалённый самородок","Дыхание Аспида","Медная картечь","Пробуждение горнила"),
-        GAUNTLETS("badlands_malachite_gauntlets","Малахитовые рукавицы",2,0,0,2400,"Парящие молоты","Магическая кирка","Власть над водой","Власть над огнём"),
-        CROWN("badlands_copper_crown","Медный венец",2,0,0,2400,"Рудный залп","Шипы недр","Магнитное притяжение","Призыв малахитовых големов");
-        public final String id,name;public final int rank,durability;public final float damage,speed;public final String[] skills;
-        Kind(String id,String name,int rank,float damage,float speed,int durability,String... skills){this.id=id;this.name=name;this.rank=rank;this.damage=damage;this.speed=speed;this.durability=durability;this.skills=skills;}
-        public boolean bow(){return this==BOW||this==GREAT_BOW;}
-        public int slot(WeaponInputHandler.Action action){
-            int a=action.id();
-            if(this==GREAT_BOW)return switch(a){case 0->1;case 1->0;case 2->2;case 3->3;default->-1;};
-            if(rank==2)return a;
-            if(this==CROSSBOW||this==BOW)return a==1?0:-1;
-            return a==1?0:a==2&&rank==1?1:-1;
+        SWORD(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.SWORD),
+        AXE(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.AXE),
+        SPEAR(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.SPEAR),
+        BERDYSH(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.BERDYSH),
+        MACE(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.MACE),
+        SCYTHE(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.SCYTHE),
+        BOW(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.BOW),
+        CROSSBOW(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.CROSSBOW),
+        HORN(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.HORN),
+        TONGS(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.TONGS),
+        HEART(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.HEART),
+        GREAT_BOW(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.GREAT_BOW),
+        FURNACE(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.FURNACE),
+        GAUNTLETS(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.GAUNTLETS),
+        CROWN(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.CROWN);
+        public final org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec spec;
+        public final String id,name;
+        public final int rank,durability;
+        public final float damage,speed;
+        public final String[] skills;
+        Kind(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec spec) {
+            this.spec=spec;id=spec.id;name=spec.name;rank=spec.rank;durability=spec.durability;
+            damage=spec.damage;speed=spec.speed;skills=spec.skills.toArray(String[]::new);
         }
-        public String key(int slot){return "BadlandsCD_"+id+"_"+slot;}
-        public String icon(int slot){return id+"_"+slot;}
-        public String keyLabel(int i){if(this==GREAT_BOW)return new String[]{"R","L","S+L","S+R"}[i];return rank==2?new String[]{"L","R","S+L","S+R"}[i]:i==0?"R":"S+L";}
+        public boolean bow(){return spec.bow();}
+        public int slot(WeaponInputHandler.Action action){return spec.slot(action.spec());}
+        public String key(int slot){return spec.key(slot);}
+        public String icon(int slot){return spec.icon(slot);}
+        public String keyLabel(int slot){return spec.keyLabel(slot);}
         public Item repair(){return switch(this){case HORN,TONGS->ModItems.AGATE_GOLD_INGOT.get();case HEART,GREAT_BOW,FURNACE->ModItems.JASPER_STEEL_INGOT.get();default->ModItems.MALACHITE_BRONZE_INGOT.get();};}
     }
     private static final EnumMap<Kind,DeferredHolder<Item,Item>> ITEMS=new EnumMap<>(Kind.class);
@@ -52,7 +55,7 @@ public final class BadlandsWeapons {
     public static void init(){}
     public static Item item(Kind k){return ITEMS.get(k).get();}
     public static Kind kind(ItemStack s){return s.getItem() instanceof Weapon w?w.kind:s.getItem() instanceof Bow b?b.kind:s.getItem() instanceof Crossbow c?c.kind:null;}
-    static Item.Properties props(Kind k){return new Item.Properties().durability(k.durability).rarity(k.rank==2?Rarity.EPIC:k.rank==1?Rarity.RARE:Rarity.UNCOMMON);}
+    static Item.Properties props(Kind k){return new Item.Properties().durability(k.durability).rarity(Rarity.valueOf(k.spec.rarity().name()));}
     static void tips(Kind k,ItemStack s,List<Component> lines){
         String prefix="tooltip.slavicmyths.badlands."+k.id;
         for(int i=0;i<k.skills.length;i++){
@@ -67,13 +70,13 @@ public final class BadlandsWeapons {
             }
             case FURNACE -> {
                 lines.add(Component.translatable(prefix+".passive"));
-                lines.add(Component.translatable(prefix+".heat",s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsHeat")));
+                lines.add(Component.translatable(prefix+".heat",s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt(BadlandsWeaponState.HEAT)));
             }
             default -> {}
         }
     }
-    public static int mode(ItemStack s){return Math.clamp(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("BadlandsBowMode"),0,3);}
-    static void mode(ItemStack s,int i){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt("BadlandsBowMode",i);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
+    public static int mode(ItemStack s){return Math.clamp(s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt(BadlandsWeaponState.BOW_MODE),0,3);}
+    static void mode(ItemStack s,int i){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt(BadlandsWeaponState.BOW_MODE,i);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
     public static boolean crownWorn(LivingEntity e){return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(e).map(i->i.findCurios(s->s.is(item(Kind.CROWN))).stream().anyMatch(x->"charm".equals(x.slotContext().identifier()))).orElse(false);}
     public static final class Weapon extends Item implements WeaponInputHandler, top.theillusivec4.curios.api.type.capability.ICurioItem {
         @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext c,ItemStack s){return kind==Kind.CROWN&&"charm".equals(c.identifier());}

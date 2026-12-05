@@ -3,6 +3,7 @@ package org.slavicmyths.winter;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -21,12 +22,16 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
     private final boolean queen;
     private static final String MODE=WinterWeaponState.STAFF_MODE;
     public WinterLegendItem(boolean queen){
-        super(Tiers.DIAMOND,new Item.Properties().rarity(Rarity.EPIC).attributes(
+        super(Tiers.DIAMOND,new Item.Properties().rarity(Rarity.valueOf((queen?WinterWeaponSpec.QUEEN:WinterWeaponSpec.SILENCE_SWORD).rarity().name())).attributes(
                 queen?org.slavicmyths.item.SpearItem.attributes(Tiers.DIAMOND,SPEAR_MELEE):SwordItem.createAttributes(Tiers.DIAMOND,SWORD_MELEE-1-Tiers.DIAMOND.getAttackDamageBonus(),-2.5F)));
         this.queen=queen;
     }
     public static boolean staffMode(ItemStack stack){
         return stack.getItem() instanceof WinterLegendItem item&&item.queen&&stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(MODE);
+    }
+    /** Reuse a caller-owned snapshot during rendering instead of copying custom data twice. */
+    public static boolean staffMode(ItemStack stack,CompoundTag snapshot){
+        return stack.getItem() instanceof WinterLegendItem item && item.queen && snapshot.getBoolean(MODE);
     }
     @Override public boolean intercepts(ItemStack held,Action action,HitResult.Type hit){
         return (queen?WinterWeaponSpec.QUEEN:WinterWeaponSpec.SILENCE_SWORD).intercepts(action.spec(),staffMode(held));

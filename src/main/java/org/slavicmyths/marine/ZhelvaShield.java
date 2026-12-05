@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.content.weapons.marine.MarineWeaponSpec;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,14 +23,14 @@ import org.slavicmyths.registry.ModItems;
 /** Vanilla ShieldItem animation/block behavior, with a bounded server-side guard. */
 public final class ZhelvaShield extends ShieldItem {
     public static final DeferredHolder<Item, Item> ITEM = ModItems.ITEMS.register(
-        "zhelva_shield", () -> new ZhelvaShield());
+        MarineWeaponSpec.SHIELD.id, () -> new ZhelvaShield());
     static final int COOLDOWN = 240;
     static final int DURATION = 60;
     private static final String READY = "SlavicZhelvaShellGuardReady";
     private static final String UNTIL = "SlavicZhelvaShellGuardUntil";
 
     private ZhelvaShield() {
-        super(new Item.Properties().durability(1200).rarity(Rarity.EPIC).fireResistant());
+        super(new Item.Properties().durability(MarineWeaponSpec.SHIELD.durability).rarity(Rarity.valueOf(MarineWeaponSpec.SHIELD.rarity().name())).fireResistant());
     }
     public static void init() {}
 

@@ -35,7 +35,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
     }
     public final Kind kind;
     public WinterMeleeItem(Kind kind){
-        super(Tiers.DIAMOND,new Item.Properties().rarity(kind==Kind.BLADES||kind==Kind.CLAWS?Rarity.RARE:Rarity.UNCOMMON).attributes(attributes(kind)));
+        super(Tiers.DIAMOND,new Item.Properties().rarity(Rarity.valueOf(kind.spec.rarity().name())).attributes(attributes(kind)));
         this.kind=kind;
     }
     private static ItemAttributeModifiers attributes(Kind k){
@@ -62,6 +62,7 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
     }
     @SubscribeEvent public static void flurry(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p))return;
+        if(!p.getPersistentData().hasUUID(WinterWeaponState.CLAW_TARGET))return;
         boolean holdingClaws=p.getMainHandItem().getItem() instanceof WinterMeleeItem item && item.kind==Kind.CLAWS;
         WinterMeleeSkills.flurry(p,holdingClaws);
     }

@@ -35,16 +35,19 @@ def load_locale(code):
 def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     assert isinstance(catalog, (list, dict))
-    # The historical inventory is the source of truth for the 102 known IDs.
+    # The historical 102 IDs remain a regression subset of the shared catalogue.
     text = (ROOT / "docs/balance/weapon-audit-20261122/CATALOG.md").read_text(encoding="utf-8")
     ids = re.findall(r"^\| ([a-z0-9_]+) \|", text, flags=re.M)
     assert len(ids) == len(set(ids)) == 102, "invalid catalog count"
     src = STYLE.read_text(encoding="utf-8")
-    match = re.search(r"WEAPONS = Set.of\((.*?)\);", src, flags=re.S)
-    assert match, "missing weapon title palette"
+    definitions = (ROOT / "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java").read_text(encoding="utf-8")
+    presentation = (ROOT / "src/main/java/org/slavicmyths/registry/WeaponPresentation.java").read_text(encoding="utf-8")
+    assert "WeaponDefinitionCatalog.contains(id)" in src, "tooltip membership must use the shared catalogue"
+    match = re.search(r"LEGACY_IDS = Set.of\((.*?)\);", definitions, flags=re.S)
+    assert match, "missing historical weapon membership"
     styled = re.findall(r'"([a-z0-9_]+)"', match.group(1))
-    assert len(styled) == len(set(styled)) == 103 and set(styled) == set(ids) | {"gneteya_great_hammer"}, "catalog style coverage mismatch"
-    elder = re.search(r"ELDER_SERPENT_WEAPONS =\s*Set.of\((.*?)\);", src, flags=re.S)
+    assert len(styled) == len(set(styled)) and set(ids) | {"gneteya_great_hammer"} <= set(styled), "historical catalog style coverage mismatch"
+    elder = re.search(r"ELDER_SERPENT_WEAPONS =\s*Set.of\((.*?)\);", presentation, flags=re.S)
     assert elder and set(re.findall(r'"([a-z0-9_]+)"', elder.group(1))) == GOLD
     assert "stack.has(DataComponents.CUSTOM_NAME)" in src, "custom name protection missing"
     assert "Matcher tokens = TOKENS.matcher(value);" in src, "tooltip token pattern must be reused"
@@ -52,8 +55,8 @@ def main():
     assert "styledDescription(generic)" in src, "generic localized tooltips must receive semantic token colors"
     assert "DAMAGE_VALUES.pattern()" in src, "label-first damage numbers must be recognized"
     assert "DAMAGE_VALUES.matcher(token).matches() ? DAMAGE" in src, "damage values must be red"
-    for color in ["0xE4E4E7", "0x55FFFF", "0xAA55FF", "0xFFAA00", "0xD4AF37", "0xFF5555", "0x55FF55", "0xAAAAAA", "0xFFFF55"]:
-        assert color in src, "missing color " + color
+    for color in ["0xFFFFFF", "0x55FFFF", "0xAA55FF", "0xFFAA00", "0xD4AF37", "0xFF5555", "0x55FF55", "0xAAAAAA", "0xFFFF55"]:
+        assert color in src + presentation, "missing color " + color
     ru, en = load_locale("ru_ru"), load_locale("en_us")
     for item_id in ids + ["gneteya_great_hammer"]:
         key = "item.slavicmyths." + item_id
