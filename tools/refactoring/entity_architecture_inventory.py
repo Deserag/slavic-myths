@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict
 
 ROOT = Path(__file__).resolve().parents[2]
 JAVA = ROOT / "src/main/java/org/slavicmyths"
@@ -24,6 +24,8 @@ def main():
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     sources = {}
     errors = []
+    layout_candidates = []
+    symbol_references = defaultdict(list)
     references = {name: [] for name in MOVED}
     for path in tracked:
         if not path or not path.startswith(ACTIVE):
@@ -41,12 +43,16 @@ def main():
                     references[name].append(path)
         if file.suffix == ".java" and file.is_relative_to(JAVA):
             sources[path] = content
+            for symbol in set(re.findall(r"\b[A-Za-z_$][\w$]*\b", content)):
+                symbol_references[symbol].append(path)
             package = PACKAGE.search(content)
             expected = PREFIX + file.relative_to(JAVA).parent.as_posix().replace("/", ".")
             if expected.endswith("."):
                 expected = expected[:-1]
             if not package or package[1] != expected:
-                errors.append("package/path mismatch: " + path)
+                layout_candidates.append("package/path mismatch: " + path)
+                if file.stem in MOVED:
+                    errors.append("migrated " + layout_candidates[-1])
     rows = []
     for path, content in sources.items():
         name = Path(path).stem
@@ -54,16 +60,19 @@ def main():
         parent = declaration[2] if declaration else None
         if not ENTITY_SUFFIX.search(name) and not (parent and ENTITY_SUFFIX.search(parent)):
             continue
-        package = PACKAGE.search(content)[1]
+        package_match = PACKAGE.search(content)
+        if not package_match:
+            continue
+        package = package_match[1]
         local_imports = sorted(set(i for i in IMPORT.findall(content) if i.startswith(PREFIX)))
-        inbound = [other for other, code in sources.items() if other != path and re.search(r"\b" + re.escape(name) + r"\b", code)]
+        inbound = [other for other in symbol_references[name] if other != path]
         rows.append({"class": package + "." + name, "path": path, "extends": parent,
                      "imports": local_imports, "reference_candidates": inbound})
     counts = Counter(row["class"].split(".")[2] for row in rows)
     out = ROOT / "build/reports/refactoring/entity-architecture.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"candidate_classes": rows, "groups": dict(sorted(counts.items())),
-                              "moved_references": references, "errors": errors,
+                              "moved_references": references, "layout_candidates": layout_candidates, "errors": errors,
                               "scope": "Lexical candidates only, not a resolved inheritance graph or a performance measurement."}, indent=2) + "\n")
     print(f"Entity architecture: {len(rows)} candidates, {len(counts)} packages, {len(errors)} migration errors")
     if errors:

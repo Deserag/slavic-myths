@@ -13,8 +13,14 @@ public final class EntityArchitectureOffline {
     public static void main(String[] args) {
         double[] values = {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, -10, -0.0, 0, .1, .49, .5, .99, 1, 1500.2, 1e30};
         for (double current : values) for (double maximum : values) {
-            // The original clamp rejects a negative-zero maximum; compare ordinary valid bounds here.
-            if (Double.doubleToRawLongBits(maximum) == Double.doubleToRawLongBits(-0.0)) continue;
+            // Preserve the original invalid-bound behavior, including the signed-zero corner case.
+            if (Double.doubleToRawLongBits(maximum) == Double.doubleToRawLongBits(-0.0)) {
+                boolean rejected = false;
+                try { BossHealthDisplay.direct(current, maximum); }
+                catch (IllegalArgumentException expected) { rejected = true; }
+                equal(true, rejected);
+                continue;
+            }
             double m = maximum, c = current;
             if (!Double.isFinite(m) || m < 0) m = 0;
             if (!Double.isFinite(c)) c = 0;
