@@ -30,6 +30,8 @@ public final class DungeonRecords extends SavedData {
     private final List<Site> sites=new ArrayList<>();
     private final Map<Long,Integer> caskets=new HashMap<>();
     private final Set<Long> claimedCaskets=new HashSet<>();
+    private final Map<Long,int[]> awardedKeys=new HashMap<>();
+    private final Set<Long> settledKeyBudgets=new HashSet<>();
     public static DungeonRecords get(ServerLevel w){
         return w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(DungeonRecords::new,(n,r)->load(n)),"slavicmyths_trial_dungeons");
     }
@@ -54,7 +56,7 @@ public final class DungeonRecords extends SavedData {
             int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
             if(s.plan.boxes.stream().noneMatch(b->b.contains(x,y,z)))continue;
             List<String> lines=new ArrayList<>();
-            lines.add("Trial site: "+s.origin.toShortString()+"; seed "+s.seed+"; plan v"+s.plan.version+"; roster "+(s.plan.badlandsRoster?"badlands":"desert/legacy"));
+            lines.add("Trial site: "+s.origin.toShortString()+"; seed "+s.seed+"; plan v"+s.plan.version+"; roster "+s.plan.region);
             for(var floor:s.plan.floors){
                 Fight fight=s.fights.get(floor.index());
                 lines.add("Floor "+(floor.index()+1)+": "+String.join(", ",floor.bosses())+"; "+(fight==null?"not spawned":fight.dead.size()+"/"+fight.spawned.size()+" defeated"));
@@ -71,7 +73,7 @@ public final class DungeonRecords extends SavedData {
     public TrialRewardRules.Enemy keyEnemy(net.minecraft.world.entity.LivingEntity mob){
         var tag=mob.getPersistentData();
         if(DungeonGuardians.guardian(mob)){
-            for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.badlandsRoster?"badlands":"desert")&&s.origin.equals(BlockPos.of(tag.getLong(DungeonGuardians.ORIGIN)))){
+            for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.region)&&s.origin.equals(BlockPos.of(tag.getLong(DungeonGuardians.ORIGIN)))){
                 int floor=tag.getInt(DungeonGuardians.FLOOR),encounter=tag.getInt("SlavicDungeonEncounter");
                 Fight fight=s.fights.get(encounter);
                 if(fight==null||!fight.spawned.contains(mob.getUUID())||floor<0||floor>=s.floors)return null;
@@ -82,7 +84,7 @@ public final class DungeonRecords extends SavedData {
         }
         if(!(mob instanceof net.minecraft.world.entity.monster.Enemy)||org.slavicmyths.combat.CombatTargeting.affiliation(mob)!=null)return null;
         BlockPos at=mob.blockPosition();
-        for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.badlandsRoster?"badlands":"desert")){
+        for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.region)){
             int x=at.getX()-s.origin.getX(),y=at.getY()-s.origin.getY(),z=at.getZ()-s.origin.getZ();
             if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return TrialRewardRules.Enemy.NORMAL;
         }
@@ -140,14 +142,14 @@ public final class DungeonRecords extends SavedData {
             Mob boss=null;
             // Keep the original position first. Badlands large bosses may need a nearby
             // clear location if a pillar, a fixture or the player occupies the preferred cell.
-            int[][] offsets=s.plan.badlandsRoster?new int[][]{{0,0},{0,-4},{0,4},{-4,0},{4,0},{-4,-4},{4,-4},{-4,4},{4,4},{0,-8},{0,8},{-8,0},{8,0},{-8,-8},{8,-8},{-8,8},{8,8},{0,-12},{0,12},{-12,0},{12,0}}:new int[][]{{0,0}};
+            int[][] offsets=!s.plan.region.equals("desert")?new int[][]{{0,0},{0,-4},{0,4},{-4,0},{4,0},{-4,-4},{4,-4},{-4,4},{4,4},{0,-8},{0,8},{-8,0},{8,0},{-8,-8},{8,-8},{-8,8},{8,8},{0,-12},{0,12},{-12,0},{12,0}}:new int[][]{{0,0}};
             for(int[] offset:offsets){
                 BlockPos candidate=at.offset(offset[0],0,offset[1]);
                 int cx=candidate.getX()-s.origin.getX(),cz=candidate.getZ()-s.origin.getZ();
-                if(s.plan.badlandsRoster&&(cx<=arena.x0()+2||cx>=arena.x1()-2||cz<=arena.z0()+2||cz>=arena.z1()-2))continue;
+                if(!s.plan.region.equals("desert")&&(cx<=arena.x0()+2||cx>=arena.x1()-2||cz<=arena.z0()+2||cz>=arena.z1()-2))continue;
                 if(manual)w.getChunk(candidate.getX()>>4,candidate.getZ()>>4);
                 if(!w.hasChunkAt(candidate)||!spawnAir(w,candidate)||!spawnAir(w,candidate.above()))continue;
-                if(s.plan.badlandsRoster&&!w.getBlockState(candidate.below()).isSolidRender(w,candidate.below()))continue;
+                if(!s.plan.region.equals("desert")&&!w.getBlockState(candidate.below()).isSolidRender(w,candidate.below()))continue;
                 Mob trial=DungeonGuardians.create(w,roster.get(i),candidate,s.origin,f.index(),group,key,room,roaming);
                 if(trial==null)continue;
                 if(prepared.stream().anyMatch(other->other.getBoundingBox().intersects(trial.getBoundingBox())))continue;
@@ -195,25 +197,35 @@ public final class DungeonRecords extends SavedData {
         }
         return false;
     }
-    private void placeCaskets(ServerLevel w,Site s){
-        String region=s.plan.badlandsRoster?"badlands":"desert";
-        if(!TrialRegionalLoot.ready(region))return;
-        for(var f:s.plan.floors){
-            Random rng=new Random(s.seed^0x4341534B4554L^f.index());
+    record CasketRoom(DungeonPlan.Box room,int tier){}
+    static List<CasketRoom> plannedCaskets(DungeonPlan plan){
+        var result=new ArrayList<CasketRoom>();
+        for(var f:plan.floors){
+            Random rng=new Random(plan.seed^0x4341534B4554L^f.index());
             List<DungeonPlan.Box> rooms=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.SECRET||b.kind()==DungeonPlan.Kind.SHRINE||b.kind()==DungeonPlan.Kind.HALL).toList());
-            Collections.shuffle(rooms,rng);
-            int target=2+rng.nextInt(2);
-            if(rooms.size()<target){
-                List<DungeonPlan.Box> backup=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.PILLARS).toList());
-                Collections.shuffle(backup,rng);rooms.addAll(backup);
+            Collections.shuffle(rooms,rng);int target=2+rng.nextInt(2);
+            if(rooms.size()<target){List<DungeonPlan.Box> backup=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.PILLARS).toList());Collections.shuffle(backup,rng);rooms.addAll(backup);}
+            for(int i=0;i<Math.min(rooms.size(),target);i++){int tier=i==0&&f.index()==plan.floors.size()-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;result.add(new CasketRoom(rooms.get(i),tier));}
+        }return List.copyOf(result);
+    }
+    private void placeCaskets(ServerLevel w,Site s){
+        if(!TrialRegionalLoot.ready(s.plan.region))return;
+        for(var room:plannedCaskets(s.plan))placeRoomCasket(w,s,room.room(),room.tier());
+    }
+    /** Keep the agreed random rolls, limit the carry-over to one spare per type, and top up deficits once on gate completion. */
+    public List<TrialRewardRules.Key> keyRewards(net.minecraft.world.entity.LivingEntity mob,List<TrialRewardRules.Key> rolled){
+        for(Site site:sites){
+            boolean guardian=DungeonGuardians.guardian(mob);
+            if(guardian?!site.origin.equals(BlockPos.of(mob.getPersistentData().getLong(DungeonGuardians.ORIGIN))):!site.plan.boxes.stream().anyMatch(b->b.contains(mob.blockPosition().getX()-site.origin.getX(),mob.blockPosition().getY()-site.origin.getY(),mob.blockPosition().getZ()-site.origin.getZ())))continue;
+            if(!site.complete||!TrialRegionalLoot.ready(site.plan.region))continue;
+            int[] need=new int[3];for(var room:plannedCaskets(site.plan))need[room.tier()]++;
+            int[] paid=awardedKeys.computeIfAbsent(site.origin.asLong(),key->new int[3]);var result=new ArrayList<TrialRewardRules.Key>();for(var key:rolled)if(paid[key.ordinal()]<need[key.ordinal()]+1){result.add(key);paid[key.ordinal()]++;}
+            boolean complete=guardian&&site.plan.floors.stream().allMatch(f->{var fight=site.fights.get(f.index());return fight!=null&&fight.cleared();});
+            if(complete&&settledKeyBudgets.add(site.origin.asLong())){
+                for(var key:TrialRewardRules.Key.values())while(paid[key.ordinal()]<need[key.ordinal()]){result.add(key);paid[key.ordinal()]++;}
             }
-            int count=Math.min(rooms.size(),target);
-            for(int i=0;i<count;i++){
-                var b=rooms.get(i);
-                int tier=i==0&&f.index()==s.floors-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;
-                placeRoomCasket(w,s,b,tier);
-            }
-        }
+            setDirty();return List.copyOf(result);
+        }return rolled;
     }
     // Keep the legacy first anchor. Alternatives are fixed, not a new random roll.
     // Scan persisted positions before testing loaded blocks so a claimed fallback cannot respawn.
@@ -236,7 +248,7 @@ public final class DungeonRecords extends SavedData {
         if(claimedCaskets.contains(pos.asLong())||!Objects.equals(caskets.get(pos.asLong()),tier.ordinal()))return null;
         for(Site s:sites)if(s.complete){
             int x=pos.getX()-s.origin.getX(),y=pos.getY()-s.origin.getY(),z=pos.getZ()-s.origin.getZ();
-            if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return s.plan.badlandsRoster?"badlands":"desert";
+            if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return s.plan.region;
         }
         return null;
     }
@@ -288,14 +300,15 @@ public final class DungeonRecords extends SavedData {
                 for(Tag id:f.getList("Dead",8))fight.dead.add(UUID.fromString(id.getAsString()));
                 fights.put(f.getInt("Floor"),fight);
             }
-            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1,s.getBoolean("BadlandsRoster")),s.getBoolean("Complete"),fights));
+            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1,s.contains("TrialRegion")?s.getString("TrialRegion"):s.getBoolean("BadlandsRoster")?"badlands":"desert"),s.getBoolean("Complete"),fights));
         }
+        var budgets=n.getCompound("TrialKeyBudgets");for(String key:budgets.getAllKeys()){var row=budgets.getCompound(key);int[] paid=row.getIntArray("Awarded");if(paid.length==3)d.awardedKeys.put(Long.parseLong(key),paid);if(row.getBoolean("Settled"))d.settledKeyBudgets.add(Long.parseLong(key));}
         var c=n.getCompound("TrialCaskets");for(String key:c.getAllKeys())d.caskets.put(Long.parseLong(key),c.getInt(key));for(long pos:n.getLongArray("ClaimedTrialCaskets"))d.claimedCaskets.add(pos);return d;
     }
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
         ListTag list=new ListTag();
         for(Site s:sites){
-            CompoundTag t=new CompoundTag();t.putLong("Origin",s.origin.asLong());t.putLong("Seed",s.seed);t.putInt("Floors",s.floors);t.putInt("PlanVersion",s.plan.version);t.putBoolean("BadlandsRoster",s.plan.badlandsRoster);t.putBoolean("Complete",s.complete);
+            CompoundTag t=new CompoundTag();t.putString("TrialRegion",s.plan.region);t.putLong("Origin",s.origin.asLong());t.putLong("Seed",s.seed);t.putInt("Floors",s.floors);t.putInt("PlanVersion",s.plan.version);t.putBoolean("BadlandsRoster",s.plan.badlandsRoster);t.putBoolean("Complete",s.complete);
             ListTag fights=new ListTag();
             for(var entry:s.fights.entrySet()){
                 CompoundTag f=new CompoundTag();f.putInt("Floor",entry.getKey());ListTag spawned=new ListTag(),dead=new ListTag();
@@ -305,6 +318,7 @@ public final class DungeonRecords extends SavedData {
             }
             t.put("Fights",fights);list.add(t);
         }
+        var budgets=new CompoundTag();awardedKeys.forEach((origin,paid)->{var row=new CompoundTag();row.putIntArray("Awarded",paid);row.putBoolean("Settled",settledKeyBudgets.contains(origin));budgets.put(Long.toString(origin),row);});n.put("TrialKeyBudgets",budgets);
         n.put("Sites",list);var c=new CompoundTag();caskets.forEach((pos,tier)->c.putInt(Long.toString(pos),tier));n.put("TrialCaskets",c);n.putLongArray("ClaimedTrialCaskets",claimedCaskets.stream().mapToLong(Long::longValue).toArray());return n;
     }
 }

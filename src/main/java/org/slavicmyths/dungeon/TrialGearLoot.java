@@ -32,6 +32,10 @@ public final class TrialGearLoot {
         ordinary("gambeson"),ordinary("plate_cuirass"),
         boss("malachite_chestplate","great_griffon_vulture",1),
         boss("malachite_boots","gold_lizard",1),boss("malachite_leggings","clay_ivanushka",2));
+    private static final List<Entry> WINTER_WEAPONS=List.of(ordinary("ice_sword"),ordinary("ice_axe"),ordinary("ice_mace"),ordinary("ice_halberd"),ordinary("ice_scythe"),ordinary("winter_hunt_bow"),ordinary("ice_crossbow"));
+    private static final List<Entry> SAVANNA_WEAPONS=List.of(ordinary("steppe_sword"),ordinary("steppe_axe"),ordinary("steppe_mace"),ordinary("steppe_halberd"),ordinary("steppe_scythe"),ordinary("steppe_spear"),ordinary("steppe_bow"),ordinary("steppe_crossbow"));
+    private static final List<Entry> SAVANNA_ARMOR=List.of(ordinary("steppe_helmet"),ordinary("steppe_chestplate"),ordinary("steppe_leggings"),ordinary("steppe_boots"));
+    // Snow armor belongs to the protected queen progression, so the winter armor pool stays empty.
     // The basilisk helmet, Hala/Indrik weapons and Hala-dependent desert helmet are deliberately absent.
     private static final int[] GEAR_CHANCE={5,15,30}, BOSS_SHARE={0,10,20};
     private static final int[] ENCHANT_CHANCE={20,45,80}, SOCKET_ONE={10,35,70},
@@ -45,6 +49,8 @@ public final class TrialGearLoot {
         return switch(region){
             case "desert" -> armor?DESERT_ARMOR:DESERT_WEAPONS;
             case "badlands" -> armor?BADLANDS_ARMOR:BADLANDS_WEAPONS;
+            case "winter" -> armor?List.of():WINTER_WEAPONS;
+            case "savanna" -> armor?SAVANNA_ARMOR:SAVANNA_WEAPONS;
             default -> List.of();
         };
     }

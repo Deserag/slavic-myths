@@ -19,13 +19,19 @@ public final class DungeonStructure extends Structure {
         SwampStructures.STRUCTURES.register("desert_trial_dungeon",()->()->CODEC);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<DungeonStructure>> BADLANDS_TYPE=
         SwampStructures.STRUCTURES.register("badlands_trial_dungeon",()->()->BADLANDS_CODEC);
+    public static final MapCodec<DungeonStructure> WINTER_CODEC=simpleCodec(settings->new DungeonStructure(settings,"winter"));
+    public static final MapCodec<DungeonStructure> SAVANNA_CODEC=simpleCodec(settings->new DungeonStructure(settings,"savanna"));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<DungeonStructure>> WINTER_TYPE=SwampStructures.STRUCTURES.register("winter_trial_dungeon",()->()->WINTER_CODEC);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<DungeonStructure>> SAVANNA_TYPE=SwampStructures.STRUCTURES.register("savanna_trial_dungeon",()->()->SAVANNA_CODEC);
     public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=
         SwampStructures.PIECES.register("trial_dungeon",()->(ctx,tag)->new DungeonPiece(tag));
     public static void init(){}
     private final boolean badlands;
+    private final String region;
     public DungeonStructure(StructureSettings settings){this(settings,false);}
-    private DungeonStructure(StructureSettings settings,boolean badlands){super(settings);this.badlands=badlands;}
-    @Override public StructureType<?> type(){return badlands?BADLANDS_TYPE.get():TYPE.get();}
+    private DungeonStructure(StructureSettings settings,boolean badlands){this(settings,badlands?"badlands":"desert");}
+    private DungeonStructure(StructureSettings settings,String region){super(settings);this.region=region;this.badlands=region.equals("badlands");}
+    @Override public StructureType<?> type(){return switch(region){case "badlands"->BADLANDS_TYPE.get();case "winter"->WINTER_TYPE.get();case "savanna"->SAVANNA_TYPE.get();default->TYPE.get();};}
     private int height(GenerationContext c,int x,int z,Heightmap.Types type){
         if(badlands)return StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
         return c.chunkGenerator().getBaseHeight(x,z,type,c.heightAccessor(),c.randomState());
@@ -56,10 +62,10 @@ public final class DungeonStructure extends Structure {
     }
     private Optional<GenerationStub> candidate(GenerationContext c,int x,int z,long seed){
         for(int count=4;count>=3;count--){
-            DungeonPlan p=DungeonPlan.create(seed,count,badlands);var entry=p.entrance();
+            DungeonPlan p=DungeonPlan.create(seed,count,DungeonPlan.VERSION,region);var entry=p.entrance();
             int wx=x+entry.x(),wz=z+entry.z(),surface=height(c,wx,wz);
             var biome=c.biomeSource().getNoiseBiome(wx>>2,surface>>2,wz>>2,c.randomState().sampler());
-            if(badlands?!(biome.is(Biomes.BADLANDS)||biome.is(Biomes.WOODED_BADLANDS)||biome.is(Biomes.ERODED_BADLANDS)):!biome.is(Biomes.DESERT))return Optional.empty();
+            if(!biomes().contains(biome))return Optional.empty();
             int water=height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG);
             if(water!=surface||badlands&&!dryWell(c,wx,wz,surface))return Optional.empty();
             int low=surface;
@@ -77,7 +83,7 @@ public final class DungeonStructure extends Structure {
             BlockPos origin=new BlockPos(x,y,z),well=new BlockPos(wx,surface,wz);
             DungeonPiece piece=new DungeonPiece(p,origin,surface-y,badlands);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))continue;
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&!id.getPath().equals("basilisk_temple")&&(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("badlands_mountain_mine")&&!id.getPath().equals(badlands?"badlands_trial_dungeon":"desert_trial_dungeon"))?8:0))return Optional.empty();
+            if(!StructureCandidates.clear(c,c.chunkPos(),id->id!=null&&!id.getPath().equals("basilisk_temple")&&(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("badlands_mountain_mine")&&!id.getPath().equals(region+"_trial_dungeon"))?8:0))return Optional.empty();
             return Optional.of(new GenerationStub(well,b->b.addPiece(piece)));
         }
         return Optional.empty();

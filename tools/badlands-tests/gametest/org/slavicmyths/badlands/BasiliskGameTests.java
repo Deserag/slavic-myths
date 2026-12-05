@@ -16,7 +16,7 @@ public final class BasiliskGameTests {
  @GameTest(template="empty")
  public static void basiliskStatsAndRegistry(GameTestHelper h){
   var b=boss(h);
-  h.assertTrue(b.getMaxHealth()==1200&&b.getHealth()==1200,"Vanilla health ceiling");
+  h.assertTrue(b.getMaxHealth()==1400&&b.getHealth()==1400,"Vanilla health ceiling");
   h.assertTrue(b.getAttributeValue(Attributes.ARMOR)==16&&b.getAttributeValue(Attributes.ATTACK_DAMAGE)==20,"Stats");
   h.assertTrue(b.isMultipartEntity()&&b.getParts().length==12,"Missing hit zones");
   h.assertTrue(BasiliskGeometry.FACES.size()==1361,"Approved polygon count");
@@ -26,11 +26,16 @@ public final class BasiliskGameTests {
  }
  @GameTest(template="empty")
  public static void basiliskPhaseAndHealthPersistence(GameTestHelper h){
-  var b=boss(h);b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1920);b.setHealth(959);
+  var b=boss(h);b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1880);b.setHealth(939);
   CompoundTag tag=new CompoundTag();b.saveWithoutId(tag);var copy=boss(h);copy.load(tag);
-  h.assertTrue(copy.getMaxHealth()==1920&&copy.getHealth()==959,"Scaled health not saved");
+  h.assertTrue(copy.getMaxHealth()==1880&&copy.getHealth()==939,"Scaled health not saved");
   h.assertTrue(copy.phase()==2&&copy.action()==Basilisk.IDLE,"Wrong resumed phase");
   b.discard();copy.discard();h.succeed();
+ }
+ @GameTest(template="empty")
+ public static void basiliskLegacyPartyHealthMigration(GameTestHelper h){
+  var old=boss(h);old.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1920);old.setHealth(959);var tag=new CompoundTag();old.saveWithoutId(tag);var restored=boss(h);restored.load(tag);
+  h.assertTrue(restored.getMaxHealth()==1880&&Math.abs(restored.getHealth()-959F*1880/1920)<.01,"old three-player health migrates proportionally to approved 1400+2x240");old.discard();restored.discard();h.succeed();
  }
  @GameTest(template="empty",timeoutTicks=40)
  public static void basiliskMultipartDamage(GameTestHelper h){

@@ -17,13 +17,13 @@ public final class BasiliskAcceptanceGameTests {
  @GameTest(template="empty")
  public static void basiliskRegistryHealthAndScale(GameTestHelper h){
   var b=boss(h);var guard=ModEntities.BASILISK_GUARD.get().create(h.getLevel());
-  h.assertTrue(b.getHealth()==1200&&b.getMaxHealth()==1200&&b.getAttributeValue(Attributes.MAX_HEALTH)==1200,"Vanilla health ceiling");
+  h.assertTrue(b.getHealth()==1400&&b.getMaxHealth()==1400&&b.getAttributeValue(Attributes.MAX_HEALTH)==1400,"Vanilla health ceiling");
   h.assertTrue(b.getAttributeValue(Attributes.ARMOR)==16&&b.getAttributeValue(Attributes.ARMOR_TOUGHNESS)==4,"Wrong armor");
   h.assertTrue(BossBarPalette.levelForId("basilisk")==9,"Wrong difficulty");
   h.assertTrue(b.isMultipartEntity()&&b.getParts().length==12&&!b.isPickable(),"Missing independently targetable parts");
   h.assertTrue(guard!=null&&guard.getMaxHealth()==60,"Missing guard");
   h.assertTrue(ModItems.BASILISK_SPAWN_EGG.get()!=null&&ModItems.BASILISK_ANTIDOTE.get()!=null&&ModItems.BASILISK_MIRROR_SHIELD.get()!=null,"Missing encounter items");
-  b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthForPlayers(6));b.setHealth(3000);h.assertTrue(b.getHealth()==3000&&b.getMaxHealth()==3000,"Multiplayer health ceiling");
+  b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(healthForPlayers(6));b.setHealth(2600);h.assertTrue(b.getHealth()==2600&&b.getMaxHealth()==2600,"Multiplayer health ceiling");
   guard.discard();b.discard();h.succeed();
  }
  @GameTest(template="empty")

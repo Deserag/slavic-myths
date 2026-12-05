@@ -236,7 +236,7 @@ public final class ClientSetup {
 
     }
 
-    @SubscribeEvent public static void tugarinModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){TugarinPairClient.registerModels(event);}
+    @SubscribeEvent public static void tugarinModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){TugarinPairClient.registerModels(event);FolkInstrumentRender.registerModels(event);}
 
     @SubscribeEvent public static void tugarinBake(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event){TugarinPairClient.bake(event);}
 

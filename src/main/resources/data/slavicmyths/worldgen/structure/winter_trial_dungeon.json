@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:winter_trial_dungeon",
+  "biomes": "#slavicmyths:has_structure/winter_trial_dungeon",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

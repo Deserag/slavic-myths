@@ -14,7 +14,7 @@ public final class TrialGearGameTests {
         for(String boss:List.of("great_poloz","zmey_gorynych","deep_sea_serpent","fire_serpent","tugarin_zmey","morovoy_fire_zmey","nine_mor_serpent","skarapeya","hala","indrik_zmey","lamya","basilisk","aspid","viy","agneya","ledeya","tryaseya","gneteya","lomeya","neveya","ice_queen","snow_queen","copper_mistress","unknown")){
             h.assertTrue(!TrialGearLoot.allowedBoss(boss),"protected source "+boss);
         }
-        for(String region:List.of("desert","badlands"))for(var tier:TrialRewardRules.Key.values()){
+        for(String region:List.of("desert","badlands","winter","savanna"))for(var tier:TrialRewardRules.Key.values()){
             Set<String> eligible=new HashSet<>();
             for(boolean armor:new boolean[]{false,true})for(var e:TrialGearLoot.eligible(region,tier,armor)){
                 h.assertTrue(TrialGearLoot.allowed(e),"only explicit approved source");
