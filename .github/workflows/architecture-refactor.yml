@@ -47,6 +47,8 @@ jobs:
           mkdir -p build/refactoring/desert
           javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
           java -cp build/refactoring/desert org.slavicmyths.refactoring.DesertWeaponContractOffline
+      - name: Legendary ability assets and localization
+        run: python tools/legendary_weapon_skill_check.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression
@@ -55,3 +57,5 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyStoragePersistenceOffline --console=plain
       - name: Offline independent weapon cooldown protocol
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyIndependentCooldownStateOffline --console=plain
+      - name: Offline legendary ability catalog and legacy API
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyLegendaryAbilityCatalogOffline --console=plain

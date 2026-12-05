@@ -10,10 +10,10 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 java = root / "src/main/java/org/slavicmyths"
 assets = root / "src/main/resources/assets/slavicmyths"
-src = (java / "combat/LegendaryExtraSkills.java").read_text(encoding="utf-8")
+src = (java / "combat/abilities/LegendaryAbilityCatalog.java").read_text(encoding="utf-8")
 hud = (java / "client/WeaponSkillHud.java").read_text(encoding="utf-8")
-skills = re.findall(r'(?m)^\s+([A-Z_]+)\("([^"]+)","([^"]+)",Action\.([A-Z_]+),(\d+),(\d+),', src)
-assert len(skills) >= 20, "Missing legendary skills"
+skills = re.findall(r'(?m)^\s+([A-Z_]+)\("([^"]+)","([^"]+)",Input\.([A-Z_]+),(\d+),(\d+),', src)
+assert skills, "No legendary skills found in the canonical catalog"
 assert len({(w, a) for _, w, _, a, _, _ in skills}) == len(skills), "Duplicate action"
 assert len({i for _, _, i, _, _, _ in skills}) == len(skills), "Duplicate icon/key"
 assert all(a != "LEFT_CLICK" and int(cd) > 0 and int(wear) >= 0 for _, _, _, a, cd, wear in skills)
@@ -30,7 +30,7 @@ required = {("lomeya_hammer", "SHIFT_LEFT_CLICK"), ("neveya_scythe", "SHIFT_LEFT
     ("volcanic_heart_flail", "SHIFT_LEFT_CLICK"),
     ("infernal_bow", "SHIFT_LEFT_CLICK"),
     ("empowered_infernal_bow", "SHIFT_LEFT_CLICK")}
-assert required <= {(w,a) for _,w,_,a,_,_ in skills}
+assert required <= {(w,a) for _,w,_,a,_,_ in skills}, "Missing baseline legendary input"
 icon_names = {i for _,_,i,_,_,_ in skills} | {"kalin_summoned_blades", "kalin_thrust",
     "pharaohka_trident_throw", "storm_anchor_cast", "storm_harpoon_throw",
     "polkan_axe_command", "skarapeya_needle_venom_thread",

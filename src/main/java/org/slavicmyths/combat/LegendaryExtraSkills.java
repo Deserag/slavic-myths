@@ -30,61 +30,62 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.rpg.PathData;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
+import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
 
 /** Additional slots only. Existing weapon actions and their ledgers remain authoritative. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class LegendaryExtraSkills {
+    /**
+     * Compatibility facade for existing server callers and exhaustive execution switches.
+     * Metadata is owned only by LegendaryAbilityCatalog.
+     */
     public enum Skill {
-        LOMEYA("lomeya_hammer","lomeya_cross_strike",Action.SHIFT_LEFT_CLICK,200,2,
-            "Скрещённый удар: до 4 целей, 42 урона, отталкивание, откат 10 с."),
-        NEVEYA("neveya_scythe","neveya_mark_rupture",Action.SHIFT_LEFT_CLICK,180,2,
-            "Разрыв метки: 30 урона (50 по своей метке), дальность 6 блоков, откат 9 с."),
-        SPEAR("nine_mor_spear","nine_mor_spear_pierce",Action.SHIFT_LEFT_CLICK,160,2,
-            "Пронзающий выпад: до 3 целей на линии, 42 урона, дальность 8 блоков, откат 8 с."),
-        AXE("nine_mor_axe","nine_mor_axe_bone_guard",Action.SHIFT_LEFT_CLICK,280,2,
-            "Костяной заслон: 8 ед. поглощения на 6 с., откат 14 с."),
-        POLOZ("poloz_whip","poloz_serpent_grasp",Action.SHIFT_LEFT_CLICK,200,1,
-            "Змеиный захват: 32 урона и притягивание доступной цели, 8 блоков, откат 10 с."),
-        KARACHUN("karachun_scythe","karachun_shadow_step",Action.RIGHT_CLICK,240,2,
-            "Сумрачный шаг: Скорость II на 4 с. и Сопротивление I на 2 с., откат 12 с."),
-        PHARAOHKA("pharaohka_trident","pharaohka_water_lance",Action.SHIFT_LEFT_CLICK,160,2,
-            "Водяное копьё: 30 урона и замедление на 2 с., дальность 8 блоков, откат 8 с."),
-        ANCHOR("storm_anchor","storm_anchor_brace",Action.SHIFT_LEFT_CLICK,240,2,
-            "Якорная стойка: Сопротивление II и Замедление I на 3 с., откат 12 с."),
-        HARPOON("storm_harpoon","storm_harpoon_pierce",Action.SHIFT_LEFT_CLICK,140,0,
-            "Пробивающий выпад: до 2 целей на линии, 34 урона, 5 блоков, откат 7 с."),
-        ASHEN_ARC("ashen_greatsword","ashen_ash_arc",Action.RIGHT_CLICK,160,2,
-            "Пепельная дуга: до 3 целей, 38 урона и огонь на 2 с., откат 8 с."),
-        ASHEN_CUT("ashen_greatsword","ashen_coal_cut",Action.SHIFT_LEFT_CLICK,200,2,
-            "Угольный разрез: 42 урона и огонь на 4 с., дальность 6 блоков, откат 10 с."),
-        TUGARIN_CROSS("tugarin_sword","tugarin_cross_slash",Action.RIGHT_CLICK,140,2,
-            "Перекрёстный удар: до 3 целей, 12 урона и кровотечение II, откат 7 с."),
-        TUGARIN_THRUST("tugarin_sword","tugarin_serpent_thrust",Action.SHIFT_LEFT_CLICK,160,2,
-            "Змеиный выпад: 16 урона, кровотечение II и замедление на 2 с., дальность 5 блоков, откат 8 с."),
-        OSTROGA_SWEEP("navya_ostroga","navya_ostroga_spectral_sweep",Action.SHIFT_LEFT_CLICK,160,2,
-            "Призрачный размах: 28 урона до 3 целей, радиус 4,5 блока, отталкивание; откат 8 с."),
-        OSTROGA_SEAL("navya_ostroga","navya_ostroga_grave_seal",Action.SHIFT_RIGHT_CLICK,240,2,
-            "Печать Нави: 34 урона на расстоянии до 7 блоков; замедление на 2 с., а по уже замедленной цели — иссушение на 3 с.; откат 12 с."),
-        SHADOW_VEIL("shadow_throwing_knife","shadow_knife_veil",Action.SHIFT_LEFT_CLICK,280,2,
-            "Завеса теней: Невидимость и Скорость I на 3 с.; откат 14 с."),
-        VOLCANIC_LASH("volcanic_heart_flail","volcanic_heart_lash",Action.SHIFT_LEFT_CLICK,180,2,
-            "Раскалённая цепь: 36 урона до 6 блоков, огонь на 3 с. и отталкивание; откат 9 с."),
-        INFERNAL_QUICK("infernal_bow","infernal_bow_ember_shot",Action.SHIFT_LEFT_CLICK,120,0,
-            "Угольная стрела: быстрый выстрел без натяжения, 20 базового урона; расходует стрелу по обычным правилам; откат 6 с."),
-        EMPOWERED_QUICK("empowered_infernal_bow","empowered_infernal_bow_ash_shot",Action.SHIFT_LEFT_CLICK,120,0,
-            "Пепельная стрела: быстрый выстрел без натяжения, 26 базового урона и замедление усиленного лука; расходует стрелу по обычным правилам; откат 6 с.");
+        LOMEYA(LegendaryAbilityCatalog.Skill.LOMEYA),
+        NEVEYA(LegendaryAbilityCatalog.Skill.NEVEYA),
+        SPEAR(LegendaryAbilityCatalog.Skill.SPEAR),
+        AXE(LegendaryAbilityCatalog.Skill.AXE),
+        POLOZ(LegendaryAbilityCatalog.Skill.POLOZ),
+        KARACHUN(LegendaryAbilityCatalog.Skill.KARACHUN),
+        PHARAOHKA(LegendaryAbilityCatalog.Skill.PHARAOHKA),
+        ANCHOR(LegendaryAbilityCatalog.Skill.ANCHOR),
+        HARPOON(LegendaryAbilityCatalog.Skill.HARPOON),
+        ASHEN_ARC(LegendaryAbilityCatalog.Skill.ASHEN_ARC),
+        ASHEN_CUT(LegendaryAbilityCatalog.Skill.ASHEN_CUT),
+        TUGARIN_CROSS(LegendaryAbilityCatalog.Skill.TUGARIN_CROSS),
+        TUGARIN_THRUST(LegendaryAbilityCatalog.Skill.TUGARIN_THRUST),
+        OSTROGA_SWEEP(LegendaryAbilityCatalog.Skill.OSTROGA_SWEEP),
+        OSTROGA_SEAL(LegendaryAbilityCatalog.Skill.OSTROGA_SEAL),
+        SHADOW_VEIL(LegendaryAbilityCatalog.Skill.SHADOW_VEIL),
+        VOLCANIC_LASH(LegendaryAbilityCatalog.Skill.VOLCANIC_LASH),
+        INFERNAL_QUICK(LegendaryAbilityCatalog.Skill.INFERNAL_QUICK),
+        EMPOWERED_QUICK(LegendaryAbilityCatalog.Skill.EMPOWERED_QUICK);
 
         public final String weapon, icon, description;
         public final Action action;
         public final int cooldown, wear;
-        Skill(String weapon,String icon,Action action,int cooldown,int wear,String description){
-            this.weapon=weapon;this.icon=icon;this.action=action;
-            this.cooldown=cooldown;this.wear=wear;this.description=description;
+        private final LegendaryAbilityCatalog.Skill definition;
+
+        Skill(LegendaryAbilityCatalog.Skill definition) {
+            this.definition = definition;
+            this.weapon = definition.weapon;
+            this.icon = definition.icon;
+            this.description = definition.description;
+            this.action = Action.valueOf(definition.input.name());
+            this.cooldown = definition.cooldown;
+            this.wear = definition.wear;
         }
-        public String key(){return "LegendaryExtraReady_"+icon;}
-        public String label(){return switch(action){case RIGHT_CLICK->"R";case SHIFT_LEFT_CLICK->"S+L";case SHIFT_RIGHT_CLICK->"S+R";default->"L";};}
-        public Component tooltip(){String input=switch(action){case RIGHT_CLICK->"ПКМ";case SHIFT_LEFT_CLICK->"Shift+ЛКМ";case SHIFT_RIGHT_CLICK->"Shift+ПКМ";default->"ЛКМ";};
-            return Component.translatableWithFallback("tooltip.slavicmyths.legendary."+icon,input+" — "+description);}
+
+        public String key() {
+            return definition.key();
+        }
+
+        public String label() {
+            return definition.label();
+        }
+
+        public Component tooltip() {
+            return Component.translatableWithFallback(definition.translationKey(), definition.tooltipFallback());
+        }
     }
     private static final Map<String,List<Skill>> BY_WEAPON=Arrays.stream(Skill.values()).collect(
         Collectors.groupingBy(s->s.weapon,Collectors.toUnmodifiableList()));
@@ -99,7 +100,7 @@ public final class LegendaryExtraSkills {
         return null;
     }
     public static boolean supports(ItemStack stack,Action action){return skill(stack,action)!=null;}
-    public static long remaining(CompoundTag tag,Skill s,long now){return Math.max(0,tag.getLong(s.key())-now);}
+    public static long remaining(CompoundTag tag,Skill s,long now){return s.definition.remaining(tag.getLong(s.key()),now);}
     private static boolean control(ServerPlayer p,LivingEntity t){
         return CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t);
     }

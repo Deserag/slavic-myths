@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
 
 /** Uses GUI coordinates: an icon is exactly the vanilla inventory item's 16 GUI pixels. */
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
@@ -473,9 +474,11 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("shot","",VANILLA));
             }
         }
-        for(var extra:org.slavicmyths.combat.LegendaryExtraSkills.skills(stack)){
-            if(extra==org.slavicmyths.combat.LegendaryExtraSkills.Skill.LOMEYA&&!mc.player.getOffhandItem().isEmpty())continue;
-            skills.add(new Skill(extra.icon,extra.label(),org.slavicmyths.combat.LegendaryExtraSkills.remaining(tag,extra,now)));
+        if (!stack.isEmpty()) {
+            for (var extra : LegendaryAbilityCatalog.forWeapon(id.getNamespace(), id.getPath())) {
+                if (extra == LegendaryAbilityCatalog.Skill.LOMEYA && !mc.player.getOffhandItem().isEmpty()) continue;
+                skills.add(new Skill(extra.icon, extra.label(), extra.remaining(tag.getLong(extra.key()), now)));
+            }
         }
         // Keep all action slots in input order; passive indicators follow active abilities.
         skills.sort(java.util.Comparator.comparingInt(skill -> switch(skill.key()) {
