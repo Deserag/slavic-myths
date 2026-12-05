@@ -66,7 +66,7 @@ public final class SteppeWeapons {
   material("skarapeya_gland","Ядовитая железа Скарапеи");
   material("skarapeya_fang","Клык Скарапеи");
   for(Kind k:Kind.values())ITEMS.put(k,ModItems.ITEMS.register(k.id,()->k.bow()?new Bow(k):k==Kind.STEPPE_CROSSBOW?new CrossbowItem(properties(k)){
-  @Override protected void shootProjectile(LivingEntity shooter,net.minecraft.world.entity.projectile.Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){if(projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+3);super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);}
+  @Override protected void shootProjectile(LivingEntity shooter,net.minecraft.world.entity.projectile.Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){if(projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+SteppeAbilityTuning.NATIVE_CROSSBOW_BONUS);super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);}
   @Override public Component getName(ItemStack s){return label(k,s);}}:new Weapon(k)));
  }
  private static void material(String id,String name){MATERIALS.put(id,ModItems.ITEMS.register(id,()->new Item(new Item.Properties().rarity(Rarity.RARE)){@Override public Component getName(ItemStack s){return Component.translatableWithFallback(getDescriptionId(),name);}}));}
@@ -77,12 +77,12 @@ public final class SteppeWeapons {
  static ResourceLocation id(String key){return ResourceLocation.fromNamespaceAndPath("slavicmyths",key);}
  public static Kind kind(ItemStack s){if(s.getItem() instanceof Weapon w)return w.kind;if(s.getItem() instanceof Bow b)return b.kind;return ITEMS.get(Kind.STEPPE_CROSSBOW).isBound()&&s.is(item(Kind.STEPPE_CROSSBOW))?Kind.STEPPE_CROSSBOW:null;}
  private static net.minecraft.nbt.CompoundTag state(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();}
- public static boolean split(ItemStack s){return s.getItem() instanceof Weapon w&&w.kind==Kind.SKARAPEYA_BLADE&&state(s).getBoolean("SteppeSplit");}
- public static int poison(ItemStack s){return Math.floorMod(state(s).getInt("SteppePoison"),7);}
- static void mode(ItemStack s,boolean split){var n=state(s);n.putBoolean("SteppeSplit",split);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));var current=s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,attrs(Kind.SKARAPEYA_BLADE,!split));var base=attrs(Kind.SKARAPEYA_BLADE,split);for(var e:current.modifiers())if(!e.modifier().id().equals(Item.BASE_ATTACK_DAMAGE_ID)&&!e.modifier().id().equals(Item.BASE_ATTACK_SPEED_ID)&&!e.modifier().id().equals(id("skarapeya_blade_reach")))base=base.withModifierAdded(e.attribute(),e.modifier(),e.slot());s.set(DataComponents.ATTRIBUTE_MODIFIERS,base);}
- static void poison(ItemStack s,int p){var n=state(s);n.putInt("SteppePoison",Math.floorMod(p,7));s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
+ public static boolean split(ItemStack s){return s.getItem() instanceof Weapon w&&w.kind==Kind.SKARAPEYA_BLADE&&state(s).getBoolean(SteppeWeaponState.SPLIT_KEY);}
+ public static int poison(ItemStack s){return SteppeWeaponState.normalizePoison(state(s).getInt(SteppeWeaponState.POISON_KEY));}
+ static void mode(ItemStack s,boolean split){var n=state(s);n.putBoolean(SteppeWeaponState.SPLIT_KEY,split);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));var current=s.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS,attrs(Kind.SKARAPEYA_BLADE,!split));var base=attrs(Kind.SKARAPEYA_BLADE,split);for(var e:current.modifiers())if(!e.modifier().id().equals(Item.BASE_ATTACK_DAMAGE_ID)&&!e.modifier().id().equals(Item.BASE_ATTACK_SPEED_ID)&&!e.modifier().id().equals(id("skarapeya_blade_reach")))base=base.withModifierAdded(e.attribute(),e.modifier(),e.slot());s.set(DataComponents.ATTRIBUTE_MODIFIERS,base);}
+ static void poison(ItemStack s,int p){var n=state(s);n.putInt(SteppeWeaponState.POISON_KEY,SteppeWeaponState.normalizePoison(p));s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
  public static boolean visualPair(ItemStack s){Kind k=kind(s);return k!=null&&(k.pair()||split(s));}
- static ItemAttributeModifiers attrs(Kind k,boolean split){var a=org.slavicmyths.combat.MaceItem.attributes(split?24:k.damage,split?2.0F:k.speed);if(k.reach()>0&&!split)a=a.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(id(k.id+"_reach"),k.reach(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);return a;}
+ static ItemAttributeModifiers attrs(Kind k,boolean split){var a=org.slavicmyths.combat.MaceItem.attributes(split?SteppeAbilityTuning.SPLIT_BLADE_DAMAGE:k.damage,split?SteppeAbilityTuning.SPLIT_BLADE_SPEED:k.speed);if(k.reach()>0&&!split)a=a.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(id(k.id+"_reach"),k.reach(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);return a;}
  public static boolean isStandard(ItemStack s){var k=kind(s);return k!=null&&k.standard();}
  public static final class Weapon extends Item implements WeaponInputHandler {
   public final Kind kind;
@@ -91,7 +91,7 @@ public final class SteppeWeapons {
   @Override public boolean isEnchantable(ItemStack s){return true;}
   @Override public boolean isValidRepairItem(ItemStack s,ItemStack material){return material.is(SteppeResources.ITEMS.get("steppe_ingot").get());}
   @Override public Component getName(ItemStack s){return label(kind,s);}
-  @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){super.appendHoverText(s,c,lines,f);appendSkillLines(kind,lines);if(kind.serpent())lines.add(Component.literal("Яд: "+SteppeWeaponSkills.poisonName(poison(s))));if(kind==Kind.SKARAPEYA_BLADE)lines.add(Component.literal(split(s)?"Два клинка":"Двусторонний клинок"));}
+  @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){super.appendHoverText(s,c,lines,f);appendSkillLines(kind,lines);if(kind.serpent())lines.add(Component.literal("Яд: "+SteppeWeaponState.poisonName(poison(s))));if(kind==Kind.SKARAPEYA_BLADE)lines.add(Component.literal(split(s)?"Два клинка":"Двусторонний клинок"));}
   @Override public boolean supportsEnchantment(ItemStack stack,net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> e){return !e.is(net.minecraft.world.item.enchantment.Enchantments.SWEEPING_EDGE)&&(e.value().isSupportedItem(new ItemStack(Items.IRON_SWORD))||super.supportsEnchantment(stack,e));}
   @Override public boolean isPrimaryItemFor(ItemStack stack,net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> e){return supportsEnchantment(stack,e);}
   @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){if(attacker instanceof net.minecraft.server.level.ServerPlayer p){SteppeWeaponSkills.meleePassive(p,target,stack,kind);stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}return true;}
@@ -103,7 +103,7 @@ public final class SteppeWeapons {
  public static final class Bow extends BowItem implements WeaponInputHandler{
   final Kind kind;Bow(Kind k){super(properties(k));kind=k;}
   @Override protected void shootProjectile(LivingEntity shooter,net.minecraft.world.entity.projectile.Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
-   if(!shooter.level().isClientSide&&projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow ){arrow.setBaseDamage(arrow.getBaseDamage()+(kind==Kind.DIV_BOW?7.0:kind==Kind.POLKAN_BOW?5.5:3.0));arrow.getPersistentData().putBoolean("SteppeProjectile",true);arrow.getPersistentData().putInt("SteppeProjectilePoison",-1);arrow.getPersistentData().putBoolean("SteppeProjectileCurse",kind==Kind.DIV_BOW);}
+   if(!shooter.level().isClientSide&&projectile instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow ){arrow.setBaseDamage(arrow.getBaseDamage()+(kind==Kind.DIV_BOW?SteppeAbilityTuning.NATIVE_DIV_BOW_BONUS:kind==Kind.POLKAN_BOW?SteppeAbilityTuning.NATIVE_POLKAN_BOW_BONUS:SteppeAbilityTuning.NATIVE_STEPPE_BOW_BONUS));arrow.getPersistentData().putBoolean(SteppeWeaponState.PROJECTILE_KEY,true);arrow.getPersistentData().putInt(SteppeWeaponState.PROJECTILE_POISON_KEY,-1);arrow.getPersistentData().putBoolean(SteppeWeaponState.PROJECTILE_CURSE_KEY,kind==Kind.DIV_BOW);}
    super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
   }
   @Override public Component getName(ItemStack s){return label(kind,s);}

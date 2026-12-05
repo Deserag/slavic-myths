@@ -106,4 +106,32 @@ public final class SteppeAbilityTuning {
     public static final double STANDARD_AREA_ANGLE = 180;
     public static final float POLKAN_AXE_SWEEP_DAMAGE = 25;
     public static final float STANDARD_AREA_BONUS = 2;
+
+    // Item modes, native projectiles and weapon-specific passive values.
+    public static final float SPLIT_BLADE_DAMAGE = 24;
+    public static final float SPLIT_BLADE_SPEED = 2.0F;
+    public static final double NATIVE_CROSSBOW_BONUS = 3;
+    public static final double NATIVE_DIV_BOW_BONUS = 7.0;
+    public static final double NATIVE_POLKAN_BOW_BONUS = 5.5;
+    public static final double NATIVE_STEPPE_BOW_BONUS = 3.0;
+    public static final Effect WEAPON_POISON_POISON = new Effect(100, 0);
+    public static final Effect WEAPON_POISON_WITHER = new Effect(80, 0);
+    public static final Effect WEAPON_POISON_MOVEMENT_SLOWDOWN = new Effect(60, 1);
+    public static final Effect WEAPON_POISON_WEAKNESS = new Effect(100, 0);
+    public static final Effect WEAPON_POISON_BLINDNESS = new Effect(40, 0);
+    public static final double DIV_DOOM_RADIUS = 2.5;
+    public static final double DIV_DOOM_RADIUS_SQ = 6.25;
+    public static final int DIV_DOOM_DELAY = 20;
+    public static final float DIV_DOOM_DAMAGE = 36;
+    public static final float HYENA_PASSIVE_THRESHOLD = .5F;
+    public static final float HYENA_PASSIVE_MULTIPLIER = 1.20F;
+    public static final int HYENA_BLEED_DURATION = 80;
+    public static final int HYENA_BLEED_COUNT = 4;
+    public static final int HYENA_BLEED_INTERVAL = 20;
+    public static final double HYENA_BLEED_RANGE_SQ = 256;
+    public static final float HYENA_BLEED_DAMAGE = 2;
+    public static final float RETURNING_PROJECTILE_SPEED = 2.3F;
+    public static final float NEEDLE_PROJECTILE_SPEED = 2.5F;
+    public static final float SPECIAL_BOW_SPEED = 3.2F;
+    public static final float SPECIAL_OTHER_PROJECTILE_SPEED = 2.5F;
 }

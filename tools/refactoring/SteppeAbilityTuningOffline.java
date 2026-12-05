@@ -107,6 +107,32 @@ public final class SteppeAbilityTuningOffline {
         need(SteppeAbilityTuning.STANDARD_AREA_ANGLE == 180, "STANDARD_AREA_ANGLE");
         need(SteppeAbilityTuning.POLKAN_AXE_SWEEP_DAMAGE == 25, "POLKAN_AXE_SWEEP_DAMAGE");
         need(SteppeAbilityTuning.STANDARD_AREA_BONUS == 2, "STANDARD_AREA_BONUS");
+        need(SteppeAbilityTuning.SPLIT_BLADE_DAMAGE == 24, "SPLIT_BLADE_DAMAGE");
+        need(SteppeAbilityTuning.SPLIT_BLADE_SPEED == 2.0F, "SPLIT_BLADE_SPEED");
+        need(SteppeAbilityTuning.NATIVE_CROSSBOW_BONUS == 3, "NATIVE_CROSSBOW_BONUS");
+        need(SteppeAbilityTuning.NATIVE_DIV_BOW_BONUS == 7.0, "NATIVE_DIV_BOW_BONUS");
+        need(SteppeAbilityTuning.NATIVE_POLKAN_BOW_BONUS == 5.5, "NATIVE_POLKAN_BOW_BONUS");
+        need(SteppeAbilityTuning.NATIVE_STEPPE_BOW_BONUS == 3.0, "NATIVE_STEPPE_BOW_BONUS");
+        need(SteppeAbilityTuning.WEAPON_POISON_POISON.equals(new SteppeAbilityTuning.Effect(100, 0)), "WEAPON_POISON_POISON");
+        need(SteppeAbilityTuning.WEAPON_POISON_WITHER.equals(new SteppeAbilityTuning.Effect(80, 0)), "WEAPON_POISON_WITHER");
+        need(SteppeAbilityTuning.WEAPON_POISON_MOVEMENT_SLOWDOWN.equals(new SteppeAbilityTuning.Effect(60, 1)), "WEAPON_POISON_MOVEMENT_SLOWDOWN");
+        need(SteppeAbilityTuning.WEAPON_POISON_WEAKNESS.equals(new SteppeAbilityTuning.Effect(100, 0)), "WEAPON_POISON_WEAKNESS");
+        need(SteppeAbilityTuning.WEAPON_POISON_BLINDNESS.equals(new SteppeAbilityTuning.Effect(40, 0)), "WEAPON_POISON_BLINDNESS");
+        need(SteppeAbilityTuning.DIV_DOOM_RADIUS == 2.5, "DIV_DOOM_RADIUS");
+        need(SteppeAbilityTuning.DIV_DOOM_RADIUS_SQ == 6.25, "DIV_DOOM_RADIUS_SQ");
+        need(SteppeAbilityTuning.DIV_DOOM_DELAY == 20, "DIV_DOOM_DELAY");
+        need(SteppeAbilityTuning.DIV_DOOM_DAMAGE == 36, "DIV_DOOM_DAMAGE");
+        need(SteppeAbilityTuning.HYENA_PASSIVE_THRESHOLD == .5F, "HYENA_PASSIVE_THRESHOLD");
+        need(SteppeAbilityTuning.HYENA_PASSIVE_MULTIPLIER == 1.20F, "HYENA_PASSIVE_MULTIPLIER");
+        need(SteppeAbilityTuning.HYENA_BLEED_DURATION == 80, "HYENA_BLEED_DURATION");
+        need(SteppeAbilityTuning.HYENA_BLEED_COUNT == 4, "HYENA_BLEED_COUNT");
+        need(SteppeAbilityTuning.HYENA_BLEED_INTERVAL == 20, "HYENA_BLEED_INTERVAL");
+        need(SteppeAbilityTuning.HYENA_BLEED_RANGE_SQ == 256, "HYENA_BLEED_RANGE_SQ");
+        need(SteppeAbilityTuning.HYENA_BLEED_DAMAGE == 2, "HYENA_BLEED_DAMAGE");
+        need(SteppeAbilityTuning.RETURNING_PROJECTILE_SPEED == 2.3F, "RETURNING_PROJECTILE_SPEED");
+        need(SteppeAbilityTuning.NEEDLE_PROJECTILE_SPEED == 2.5F, "NEEDLE_PROJECTILE_SPEED");
+        need(SteppeAbilityTuning.SPECIAL_BOW_SPEED == 3.2F, "SPECIAL_BOW_SPEED");
+        need(SteppeAbilityTuning.SPECIAL_OTHER_PROJECTILE_SPEED == 2.5F, "SPECIAL_OTHER_PROJECTILE_SPEED");
         System.out.println("Steppe ability tuning offline PASS: " + checks + " assertions");
     }
 }
