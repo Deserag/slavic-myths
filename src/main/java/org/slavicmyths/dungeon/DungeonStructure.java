@@ -39,7 +39,6 @@ public final class DungeonStructure extends Structure {
         return StructureTerrain.rawHeight(c,x,z,type);
     }
     private int height(GenerationContext c,int x,int z){return height(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);}
-    private static final int[][] BADLANDS_OFFSETS={{0,0},{8,0},{0,8},{-8,0},{0,-8},{8,8},{-8,8},{-8,-8},{8,-8},{16,0},{0,16},{-16,0},{0,-16}};
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         long seed=c.random().nextLong();
@@ -47,8 +46,8 @@ public final class DungeonStructure extends Structure {
         // Keep the native owning chunk and placement salt. Try only a bounded set
         // of nearby sites on the rough Badlands terrain, with the same seeded plan.
         try(var samples=StructureCoverageService.sampleTerrain(c)){
-            for(int[] offset:BADLANDS_OFFSETS){
-                var result=candidate(c,x+offset[0],z+offset[1],seed);
+            for(var offset:DungeonTerrainPolicy.BADLANDS_OFFSETS){
+                var result=candidate(c,x+offset.x(),z+offset.z(),seed);
                 if(result.isPresent())return result;
             }
         }
@@ -56,11 +55,9 @@ public final class DungeonStructure extends Structure {
     }
     private boolean dryWell(GenerationContext c,int x,int z,int surface){
         // The 5x5 entrance must sit on dry ground, not over a cliff or in a lake.
-        for(int dx=-2;dx<=2;dx+=2)for(int dz=-2;dz<=2;dz+=2){
-            int ground=height(c,x+dx,z+dz);
-            if(Math.abs(ground-surface)>1||height(c,x+dx,z+dz,Heightmap.Types.WORLD_SURFACE_WG)!=ground)return false;
-        }
-        return true;
+        return DungeonTerrainPolicy.dryWell(x,z,surface,
+            (px,pz)->height(c,px,pz),
+            (px,pz)->height(c,px,pz,Heightmap.Types.WORLD_SURFACE_WG));
     }
     private Optional<GenerationStub> candidate(GenerationContext c,int x,int z,long seed){
         for(int count=4;count>=3;count--){
@@ -70,16 +67,7 @@ public final class DungeonStructure extends Structure {
             if(!biomes().contains(biome))return Optional.empty();
             int water=height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG);
             if(water!=surface||badlands&&!dryWell(c,wx,wz,surface))return Optional.empty();
-            int low=surface;
-            for(var b:p.boxes)if(b.floor()==0){
-                for(int dx=b.x0();dx<=b.x1();dx+=8)for(int dz=b.z0();dz<=b.z1();dz+=8)low=Math.min(low,height(c,x+dx,z+dz));
-                // Include the far edges that an eight-block grid may miss.
-                if(badlands){
-                    for(int dx=b.x0();dx<=b.x1();dx+=8)low=Math.min(low,height(c,x+dx,z+b.z1()));
-                    for(int dz=b.z0();dz<=b.z1();dz+=8)low=Math.min(low,height(c,x+b.x1(),z+dz));
-                    low=Math.min(low,height(c,x+b.x1(),z+b.z1()));
-                }
-            }
+            int low=DungeonTerrainPolicy.lowestRoof(p,x,z,surface,badlands,(px,pz)->height(c,px,pz));
             int y;try{y=p.anchorY(low,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());}catch(IllegalArgumentException invalid){continue;}
             if(y>=low||surface+4>=c.heightAccessor().getMaxBuildHeight())continue;
             BlockPos origin=new BlockPos(x,y,z),well=new BlockPos(wx,surface,wz);

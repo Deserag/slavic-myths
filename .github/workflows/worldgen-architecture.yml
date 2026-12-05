@@ -20,6 +20,7 @@ jobs:
       - run: python tools/refactoring/biome_policy_contract.py
       - run: python tools/refactoring/structure_inventory.py
       - run: python tools/refactoring/structure_terrain_contract.py
+      - run: python tools/refactoring/dungeon_architecture_contract.py
       - run: python tools/refactoring/biome_inventory.py --self-test
       - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
       - uses: actions/upload-artifact@v4
@@ -35,6 +36,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -43,6 +46,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Dungeon baseline and offline regression
+        run: python tools/refactoring/dungeon_architecture_contract.py --offline
       - name: Terrain sampling regression
         run: |
           mkdir -p build/refactoring/terrain-grid
