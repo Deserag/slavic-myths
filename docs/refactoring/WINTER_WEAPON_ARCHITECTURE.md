@@ -40,3 +40,7 @@ GameTests, real game, multiplayer and visual verification: NOT_RUN. No client as
 Production clean build: PASS (4m31s); final-source build: PASS (24s).
 Winter NBT differential mirror: PASS, 40106 assertions on both runs.
 Gradle test reports NO-SOURCE; these offline regressions are not GameTests.
+
+Follow-up tuning slice: 26 values extracted from all four winter item implementations.
+Reverse substitution reconstructs all four baseline sources exactly. Build PASS (24s);
+NBT differential regression PASS (40106 assertions). Other tuning remains to migrate.

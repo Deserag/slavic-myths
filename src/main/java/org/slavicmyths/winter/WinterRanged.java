@@ -66,7 +66,7 @@ public final class WinterRanged {
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(n));
     }
     public static final class Bow extends BowItem implements WeaponInputHandler {
-        public Bow(){super(new Item.Properties().durability(680).rarity(Rarity.RARE));}
+        public Bow(){super(new Item.Properties().durability(WinterAbilityTuning.BOW_DURABILITY).rarity(Rarity.RARE));}
         @Override protected void shootProjectile(LivingEntity shooter,Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
             if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+6);
             super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
@@ -76,16 +76,16 @@ public final class WinterRanged {
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
             if(!valid(p,held,a)||held.getItem()!=this)return;
             String key=WinterWeaponSpec.BOW.cooldownKey(a.spec(),false);if(!ready(p,key))return;
-            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,36)){cd(p,key,100);wear(p,held);}
+            if(a==Action.SHIFT_LEFT_CLICK&&shard(p,WinterAbilityTuning.BOW_ICE_DAMAGE)){cd(p,key,WinterAbilityTuning.BOW_ICE_COOLDOWN);wear(p,held);}
             else if(a==Action.SHIFT_RIGHT_CLICK){
-                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,16,i*5))shots++;
-                if(shots>0){cd(p,key,240);wear(p,held);}
+                int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,WinterAbilityTuning.BOW_VOLLEY_DAMAGE,i*5))shots++;
+                if(shots>0){cd(p,key,WinterAbilityTuning.BOW_VOLLEY_COOLDOWN);wear(p,held);}
             }
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext c,List<net.minecraft.network.chat.Component> lines,TooltipFlag f){lines.add(net.minecraft.network.chat.Component.translatableWithFallback("tooltip.slavicmyths.winter.bow.new","ПКМ — натяжение и обычный выстрел. Shift+ЛКМ — ледяной выстрел. Shift+ПКМ — залп из пяти стрел."));}
     }
     public static final class Crossbow extends CrossbowItem implements WeaponInputHandler {
-        public Crossbow(){super(new Item.Properties().durability(720).rarity(Rarity.UNCOMMON));}
+        public Crossbow(){super(new Item.Properties().durability(WinterAbilityTuning.CROSSBOW_DURABILITY).rarity(Rarity.UNCOMMON));}
         @Override protected void shootProjectile(LivingEntity shooter,Projectile projectile,int index,float velocity,float inaccuracy,float angle,LivingEntity target){
             if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+4);
             super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
@@ -96,14 +96,14 @@ public final class WinterRanged {
             if(!valid(p,held,a)||held.getItem()!=this)return;
             if(a==Action.SHIFT_RIGHT_CLICK){
                 if(charged(held)||!ready(p,WinterWeaponState.CROSSBOW_CHARGE)||!hasAmmo(p))return;
-                charge(held,true,now(p)+20);cd(p,WinterWeaponState.CROSSBOW_CHARGE,120);
+                charge(held,true,now(p)+20);cd(p,WinterWeaponState.CROSSBOW_CHARGE,WinterAbilityTuning.CROSSBOW_CHARGE_COOLDOWN);
                 p.displayClientMessage(net.minecraft.network.chat.Component.translatable("winter.weapon.bolt_charged"),true);return;
             }
             if(a!=Action.SHIFT_LEFT_CLICK||!ready(p,WinterWeaponState.CROSSBOW_FIRE)||!charged(held))return;
             boolean special=charged(held);
             if(special&&held.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getLong(READY)>now(p))return;
-            if(special?shard(p,30):arrow(p,held,13,0)){
-                if(special)charge(held,false,0);cd(p,WinterWeaponState.CROSSBOW_FIRE,25);wear(p,held);
+            if(special?shard(p,WinterAbilityTuning.CROSSBOW_ICE_DAMAGE):arrow(p,held,13,0)){
+                if(special)charge(held,false,0);cd(p,WinterWeaponState.CROSSBOW_FIRE,WinterAbilityTuning.CROSSBOW_SHOT_COOLDOWN);wear(p,held);
             }
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext c,List<net.minecraft.network.chat.Component> lines,TooltipFlag f){

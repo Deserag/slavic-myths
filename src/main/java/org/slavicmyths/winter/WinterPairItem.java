@@ -69,9 +69,9 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             if(!flying.isEmpty()){for(var axe:flying)axe.recallPair();return;}
             if(!ready(p,action))return;
             var axe=new WeaponProjectile(p.serverLevel(),p,held.copyWithCount(1),true,true);
-            axe.configurePairThrow(36);
+            axe.configurePairThrow(WinterAbilityTuning.CAPTAIN_THROW_DAMAGE);
             axe.shootFromRotation(p,p.getXRot(),p.getYRot(),0,1.9F,0);
-            if(p.serverLevel().addFreshEntity(axe))charge(p,held,action,80);
+            if(p.serverLevel().addFreshEntity(axe))charge(p,held,action,WinterAbilityTuning.CAPTAIN_THROW_COOLDOWN);
             return;
         }
         if(captain&&!axesInFlight(p).isEmpty())return;
@@ -83,11 +83,11 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
             strike(p,target,captain?44:38);
             p.swing(InteractionHand.OFF_HAND,true);
         }else if(action==Action.SHIFT_RIGHT_CLICK&&captain){
-            charge(p,held,action,500);
+            charge(p,held,action,WinterAbilityTuning.CAPTAIN_SPIN_COOLDOWN);
             p.getPersistentData().putLong(SPIN,now(p)+120);
             p.getPersistentData().putLong(NEXT,now(p)+20);
         }else if(action==Action.RIGHT_CLICK&&!captain){
-            charge(p,held,action,120);
+            charge(p,held,action,WinterAbilityTuning.HAMMER_WAVE_COOLDOWN);
             burst(p,4,34,false);
         }
     }

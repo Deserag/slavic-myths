@@ -84,12 +84,12 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
         if(!ready(p,action,staff))return;
         if(queen){queenAction(p,held,action,staff);return;}
         switch(action){
-            case RIGHT_CLICK -> {charge(p,held,action,false,120);area(p,8,35,SILENCE_WAVE);}
+            case RIGHT_CLICK -> {charge(p,held,action,false,WinterAbilityTuning.SILENCE_WAVE_COOLDOWN);area(p,8,35,SILENCE_WAVE);}
             case SHIFT_LEFT_CLICK -> {
                 UUID cast=UUID.randomUUID();var state=p.getPersistentData();
                 state.putUUID(CAST,cast);state.put(HITS,new CompoundTag());state.putLong(CAST_UNTIL,now(p)+100);
                 for(int i=-3;i<=3;i++)FrostShard.launchSilenceBlade(p,i*2.5F,cast);
-                charge(p,held,action,false,400);
+                charge(p,held,action,false,WinterAbilityTuning.SILENCE_BLADES_COOLDOWN);
             }
             case SHIFT_RIGHT_CLICK -> {
                 var state=p.getPersistentData();
@@ -99,7 +99,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
                     var delta=p.position().subtract(target.position());
                     if(delta.lengthSqr()>2)target.push(delta.normalize().x*.9,.1,delta.normalize().z*.9);
                 }
-                state.remove(MARK);state.remove(MARK_UNTIL);charge(p,held,action,false,700);damage(p,target,SILENCE_EXECUTION);
+                state.remove(MARK);state.remove(MARK_UNTIL);charge(p,held,action,false,WinterAbilityTuning.SILENCE_EXECUTION_COOLDOWN);damage(p,target,SILENCE_EXECUTION);
                 FrostVisuals.burst(p.serverLevel(),target.position().add(0,1,0),24);
             }
             default -> {}
@@ -126,14 +126,14 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
                     var safe=FrostWorld.safe(p.serverLevel(),dest,.6F,1.8F,0);
                     if(safe!=null&&p.serverLevel().clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),safe.add(0,1.62,0),net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p)).getType()==HitResult.Type.MISS)p.teleportTo(safe.x,safe.y,safe.z);
                     if(target.distanceToSqr(p)>25||!legal(p,target))return;
-                    charge(p,held,action,false,160);damage(p,target,SPEAR_DASH);
+                    charge(p,held,action,false,WinterAbilityTuning.SPEAR_DASH_COOLDOWN);damage(p,target,SPEAR_DASH);
                 }
-                case SHIFT_RIGHT_CLICK -> {charge(p,held,action,false,240);area(p,4.5,180,SPEAR_SWEEP);}
+                case SHIFT_RIGHT_CLICK -> {charge(p,held,action,false,WinterAbilityTuning.SPEAR_SWEEP_COOLDOWN);area(p,4.5,180,SPEAR_SWEEP);}
                 default -> {}
             }
         }else{
             switch(action){
-                case LEFT_CLICK -> {FrostShard.launch(p,p.getEyePosition().add(p.getLookAngle().scale(24)),STAFF_BOLT,0,null);charge(p,held,action,true,12);}
+                case LEFT_CLICK -> {FrostShard.launch(p,p.getEyePosition().add(p.getLookAngle().scale(24)),STAFF_BOLT,0,null);charge(p,held,action,true,WinterAbilityTuning.STAFF_BOLT_COOLDOWN);}
                 case SHIFT_LEFT_CLICK -> {
                     boolean spawned=false;
                     Vec3 direction=p.getLookAngle().multiply(1,0,1).normalize();
@@ -141,7 +141,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
                         Vec3 point=FrostWorld.safe(p.serverLevel(),p.position().add(direction.scale(i*1.6)),.6F,1.8F,0);
                         if(point!=null){FrostHazard.spike(p,point,8+i*3,STAFF_SPIKES,0,null);spawned=true;}
                     }
-                    if(spawned)charge(p,held,action,true,300);
+                    if(spawned)charge(p,held,action,true,WinterAbilityTuning.STAFF_SPIKES_COOLDOWN);
                 }
                 case SHIFT_RIGHT_CLICK -> {
                     var kind=QueenContent.Kind.LARGE_GOLEM;
@@ -149,7 +149,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
                     if(pos==null)return;
                     var golem=QueenContent.MINIONS.get(kind).get().create(p.serverLevel());
                     if(golem==null)return;golem.bindPlayer(p);golem.setPos(pos);
-                    if(p.serverLevel().addFreshEntity(golem)){charge(p,held,action,true,1800);FrostVisuals.burst(p.serverLevel(),pos.add(0,1,0),25);}
+                    if(p.serverLevel().addFreshEntity(golem)){charge(p,held,action,true,WinterAbilityTuning.STAFF_GOLEM_COOLDOWN);FrostVisuals.burst(p.serverLevel(),pos.add(0,1,0),25);}
                 }
                 default -> {}
             }

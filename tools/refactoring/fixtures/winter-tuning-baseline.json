@@ -1,0 +1,154 @@
+{
+  "WinterMeleeItem.java": {
+    "sha256": "8b4915711cdcc808b77dc8d3f7dc6f24103bff22070d96d5f343213ed2c19487",
+    "replacements": [
+      [
+        "configurePairThrow(32)",
+        "configurePairThrow(WinterAbilityTuning.BLADE_THROW_DAMAGE)"
+      ],
+      [
+        "cast(p,held,a,100)",
+        "cast(p,held,a,WinterAbilityTuning.BLADE_THROW_COOLDOWN)"
+      ],
+      [
+        "cast(p,held,a,240)",
+        "cast(p,held,a,WinterAbilityTuning.BLADE_BEHIND_COOLDOWN)"
+      ],
+      [
+        "cast(p,held,a,200)",
+        "cast(p,held,a,WinterAbilityTuning.CLAW_FLURRY_COOLDOWN)"
+      ],
+      [
+        "hit(p,target,16,0)",
+        "hit(p,target,WinterAbilityTuning.CLAW_FLURRY_DAMAGE,0)"
+      ]
+    ]
+  },
+  "WinterPairItem.java": {
+    "sha256": "71096c2a03412c7702c3360fd98c2eb06a60c8df342cc4a9ec377689751ee98c",
+    "replacements": [
+      [
+        "configurePairThrow(36)",
+        "configurePairThrow(WinterAbilityTuning.CAPTAIN_THROW_DAMAGE)"
+      ],
+      [
+        "charge(p,held,action,80)",
+        "charge(p,held,action,WinterAbilityTuning.CAPTAIN_THROW_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,500)",
+        "charge(p,held,action,WinterAbilityTuning.CAPTAIN_SPIN_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,120)",
+        "charge(p,held,action,WinterAbilityTuning.HAMMER_WAVE_COOLDOWN)"
+      ]
+    ]
+  },
+  "WinterLegendItem.java": {
+    "sha256": "c2293a55e344e65c1824a0948e9d7befedd32c749555ca9d473dd635e40b21fc",
+    "replacements": [
+      [
+        "charge(p,held,action,false,120)",
+        "charge(p,held,action,false,WinterAbilityTuning.SILENCE_WAVE_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,false,400)",
+        "charge(p,held,action,false,WinterAbilityTuning.SILENCE_BLADES_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,false,700)",
+        "charge(p,held,action,false,WinterAbilityTuning.SILENCE_EXECUTION_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,false,160)",
+        "charge(p,held,action,false,WinterAbilityTuning.SPEAR_DASH_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,false,240)",
+        "charge(p,held,action,false,WinterAbilityTuning.SPEAR_SWEEP_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,true,12)",
+        "charge(p,held,action,true,WinterAbilityTuning.STAFF_BOLT_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,true,300)",
+        "charge(p,held,action,true,WinterAbilityTuning.STAFF_SPIKES_COOLDOWN)"
+      ],
+      [
+        "charge(p,held,action,true,1800)",
+        "charge(p,held,action,true,WinterAbilityTuning.STAFF_GOLEM_COOLDOWN)"
+      ]
+    ]
+  },
+  "WinterRanged.java": {
+    "sha256": "4c7fc554a081eda9fd9f4266ac3e7a7317dce6e73c986e334305d85b491b2eeb",
+    "replacements": [
+      [
+        "durability(680)",
+        "durability(WinterAbilityTuning.BOW_DURABILITY)"
+      ],
+      [
+        "durability(720)",
+        "durability(WinterAbilityTuning.CROSSBOW_DURABILITY)"
+      ],
+      [
+        "shard(p,36)",
+        "shard(p,WinterAbilityTuning.BOW_ICE_DAMAGE)"
+      ],
+      [
+        "cd(p,key,100)",
+        "cd(p,key,WinterAbilityTuning.BOW_ICE_COOLDOWN)"
+      ],
+      [
+        "arrow(p,held,16,i*5)",
+        "arrow(p,held,WinterAbilityTuning.BOW_VOLLEY_DAMAGE,i*5)"
+      ],
+      [
+        "cd(p,key,240)",
+        "cd(p,key,WinterAbilityTuning.BOW_VOLLEY_COOLDOWN)"
+      ],
+      [
+        "cd(p,WinterWeaponState.CROSSBOW_CHARGE,120)",
+        "cd(p,WinterWeaponState.CROSSBOW_CHARGE,WinterAbilityTuning.CROSSBOW_CHARGE_COOLDOWN)"
+      ],
+      [
+        "shard(p,30)",
+        "shard(p,WinterAbilityTuning.CROSSBOW_ICE_DAMAGE)"
+      ],
+      [
+        "cd(p,WinterWeaponState.CROSSBOW_FIRE,25)",
+        "cd(p,WinterWeaponState.CROSSBOW_FIRE,WinterAbilityTuning.CROSSBOW_SHOT_COOLDOWN)"
+      ]
+    ]
+  },
+  "_constants": {
+    "BLADE_THROW_DAMAGE": "32",
+    "BLADE_THROW_COOLDOWN": "100",
+    "BLADE_BEHIND_COOLDOWN": "240",
+    "CLAW_FLURRY_COOLDOWN": "200",
+    "CLAW_FLURRY_DAMAGE": "16",
+    "CAPTAIN_THROW_DAMAGE": "36",
+    "CAPTAIN_THROW_COOLDOWN": "80",
+    "CAPTAIN_SPIN_COOLDOWN": "500",
+    "HAMMER_WAVE_COOLDOWN": "120",
+    "SILENCE_WAVE_COOLDOWN": "120",
+    "SILENCE_BLADES_COOLDOWN": "400",
+    "SILENCE_EXECUTION_COOLDOWN": "700",
+    "SPEAR_DASH_COOLDOWN": "160",
+    "SPEAR_SWEEP_COOLDOWN": "240",
+    "STAFF_BOLT_COOLDOWN": "12",
+    "STAFF_SPIKES_COOLDOWN": "300",
+    "STAFF_GOLEM_COOLDOWN": "1800",
+    "BOW_DURABILITY": "680",
+    "CROSSBOW_DURABILITY": "720",
+    "BOW_ICE_DAMAGE": "36",
+    "BOW_ICE_COOLDOWN": "100",
+    "BOW_VOLLEY_DAMAGE": "16",
+    "BOW_VOLLEY_COOLDOWN": "240",
+    "CROSSBOW_CHARGE_COOLDOWN": "120",
+    "CROSSBOW_ICE_DAMAGE": "30",
+    "CROSSBOW_SHOT_COOLDOWN": "25"
+  }
+}
