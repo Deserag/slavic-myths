@@ -30,7 +30,7 @@ def load_languages():
             for key, value in values.items():
                 if key in merged:
                     duplicates.append([locale, str(file.relative_to(ROOT)), key, "across namespaces"])
-                if not isinstance(value, str) or not value.strip():
+                if not isinstance(value, str):
                     raise ValueError(f"{file}: invalid translation {key}")
                 merged[key] = value
         languages[locale] = merged
@@ -95,6 +95,8 @@ def scan():
     report = {
         "language_counts": {k: len(v) for k, v in langs.items()},
         "duplicates": duplicates,
+        "empty_values": [[locale, key] for locale, lang in langs.items()
+                         for key, value in lang.items() if not value.strip()],
         "missing_ru": sorted(set(en) - set(ru)),
         "missing_en": sorted(set(ru) - set(en)),
         "creative_count": len(creative),
@@ -127,7 +129,7 @@ def main():
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Localization inventory:", report["language_counts"], "creative:", report["creative_count"],
           "literal registries:", report["literal_registry_count"], "Java files:", report["java_files"])
-    for key in ("duplicates", "missing_ru", "missing_en", "creative_missing", "registry_missing",
+    for key in ("duplicates", "empty_values", "missing_ru", "missing_en", "creative_missing", "registry_missing",
                 "model_name_candidates", "blockstate_name_candidates", "unresolved_literal_translation_calls",
                 "unresolved_fallback_translation_calls", "english_literal_candidates",
                 "boss_literal_name_candidates", "placeholder_mismatches"):
