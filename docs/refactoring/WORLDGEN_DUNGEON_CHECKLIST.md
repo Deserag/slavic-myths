@@ -12,7 +12,7 @@
 - [x] D3: вынести повторяющуюся выборку рельефа и footprint policy в детерминированный helper; сохранение коротких отказов и порядка retry.
 - [x] D4-static/offline: baseline offline parity всех четырёх регионов, 3 версий плана, 3–5 этажей, seed/rooms/edges/rosters/encounters, layers, terrain sample order; existing DungeonPlanSmoke; static NBT key/default/factory and native JSON parity.
 - [x] D5-review: карта архитектуры и пересечения с Codex проверены.
-- [ ] D5-final: clean Java 21 build и actual CompoundTag regression финального HEAD.
+- [x] D5-final: clean Java 21 build и actual CompoundTag regression финального HEAD.
 - [ ] D6-runtime: игровой запуск только с отдельным разрешением по AGENTS.md, изолированный GameTest сервер; native/manual generation, старые NBT fixtures, save/reload and boss gate parity. NOT_RUN.
 
 ## Журнал
@@ -31,3 +31,6 @@ Code HEAD `850bc60365f5ec25f555827790fb896d8545357d`: 5 commits, 18 changed file
 - Source reversal proved DungeonPiece and DungeonRecords exactly equal baseline except the shared plan payload calls. Reward/guardian/commands files unchanged. Registry and native resource parity retained. Compared all 110 worldgen changed paths against 11 paths from refactor/weapon-architecture, intersection 0 at review time. No integration merge.
 - Runtime NOT_RUN: AGENTS.md requires separate approval. Existing RegionalTrialDungeonGameTests (paletteAndCommonFixtures, regionalNaturalRegistration, sharedGatesAndRegionPersistence, regionalBossesOnly, everyTrialBossCanBeConstructed) run under -PbadlandsCheck with generated badlandsTests GameTest run; StructureFrequencyGameTests/RelatedTempleSpawnGameTests under existing accessories278 tests. Verify generated Gradle task names before running, isolate test world; do not touch player worlds. CompoundTag smoke does not prove live old-save deserialization or multiplayer.
 - Next: verify final CI; if PASS close D5, then stage 4 geology and natural resources. Preserve stage boundaries; no performance gain claims without measurements.
+
+## Final CI — PASS
+Final code `850bc60365f5ec25f555827790fb896d8545357d`: [47548634660](https://github.com/Deserag/slavic-myths/actions/runs/47548634660), clean Java 21 build and all static/offline checks PASS. Actual Minecraft CompoundTag: 180 fixtures, 12060 assertions PASS. D1–D5 code stage closed; D6 runtime remains NOT_RUN. Next code stage: geology and natural resources. Do not merge automatically or change Codex-owned item/reward systems.
