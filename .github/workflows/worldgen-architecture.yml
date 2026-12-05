@@ -19,6 +19,7 @@ jobs:
       - run: python tools/refactoring/biome_tag_contract.py
       - run: python tools/refactoring/biome_policy_contract.py
       - run: python tools/refactoring/structure_inventory.py
+      - run: python tools/refactoring/structure_terrain_contract.py
       - run: python tools/refactoring/biome_inventory.py --self-test
       - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
       - uses: actions/upload-artifact@v4
@@ -42,6 +43,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Terrain sampling regression
+        run: |
+          mkdir -p build/refactoring/terrain-grid
+          javac --release 21 -d build/refactoring/terrain-grid src/main/java/org/slavicmyths/world/structures/TerrainGrid.java tools/refactoring/TerrainGridOffline.java
+          java -cp build/refactoring/terrain-grid org.slavicmyths.refactoring.TerrainGridOffline
       - name: Structure family regression
         run: |
           mkdir -p build/refactoring/structure-families

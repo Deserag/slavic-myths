@@ -1,5 +1,7 @@
 package org.slavicmyths.desert.indrik;
 
+import org.slavicmyths.world.structures.StructureTerrain;
+
 import org.slavicmyths.world.structures.StructureRegistry;
 
 import java.util.List;
@@ -25,8 +27,8 @@ public final class IndrikLairStructure extends Structure {
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         try(var samples=StructureCoverageService.sampleTerrain(c)){
-            var y=IndrikLairPlan.anchor((wx,wz)->height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG),
-                (wx,wz)->height(c,wx,wz,Heightmap.Types.OCEAN_FLOOR_WG),x,z,
+            var y=IndrikLairPlan.anchor((wx,wz)->StructureTerrain.cachedHeight(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG),
+                (wx,wz)->StructureTerrain.cachedHeight(c,wx,wz,Heightmap.Types.OCEAN_FLOOR_WG),x,z,
                 c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
             if(y.isEmpty())return Optional.empty();
             for(int dx=-12;dx<=12;dx+=12)for(int dz=-12;dz<=12;dz+=12)
@@ -42,8 +44,5 @@ public final class IndrikLairStructure extends Structure {
             }))return Optional.empty();
             return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
         }
-    }
-    private static int height(GenerationContext c,int x,int z,Heightmap.Types type){
-        return StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
     }
 }

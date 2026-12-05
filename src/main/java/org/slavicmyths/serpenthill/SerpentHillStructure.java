@@ -1,4 +1,6 @@
 package org.slavicmyths.serpenthill;
+
+import org.slavicmyths.world.structures.StructureTerrain;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -18,7 +20,7 @@ public final class SerpentHillStructure extends Structure {
   if(x*x+z*z<MIN_ORIGIN_DISTANCE_SQUARED)return Optional.empty();
   int minY=c.heightAccessor().getMinBuildHeight(),maxY=c.heightAccessor().getMaxBuildHeight();
   if(maxY-minY<144)return Optional.empty();
-  int surface=c.chunkGenerator().getBaseHeight(center.getX(),center.getZ(),Heightmap.Types.OCEAN_FLOOR_WG,c.heightAccessor(),c.randomState());
+  int surface=StructureTerrain.rawHeight(c,center.getX(),center.getZ(),Heightmap.Types.OCEAN_FLOOR_WG);
   int y=Math.max(minY,Math.min(surface-12,maxY-144));
   var rotation=Rotation.getRandom(c.random());
   var origin=HillGeometry.origin(new BlockPos(center.getX()-64,y,center.getZ()-64),rotation);

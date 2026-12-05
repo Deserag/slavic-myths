@@ -1,5 +1,7 @@
 package org.slavicmyths.desert.winds;
 
+import org.slavicmyths.world.structures.StructureTerrain;
+
 import org.slavicmyths.world.structures.StructureRegistry;
 
 import java.util.List;
@@ -26,12 +28,12 @@ public final class FourWindsStructure extends Structure {
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         try(var samples=StructureCoverageService.sampleTerrain(c)){
             int entrance=z+FourWindsPlan.ENTRANCE_Z;
-            int ground=height(c,x,entrance,Heightmap.Types.OCEAN_FLOOR_WG);
-            if(height(c,x,entrance,Heightmap.Types.WORLD_SURFACE_WG)>ground)return Optional.empty();
+            int ground=StructureTerrain.cachedHeight(c,x,entrance,Heightmap.Types.OCEAN_FLOOR_WG);
+            if(StructureTerrain.cachedHeight(c,x,entrance,Heightmap.Types.WORLD_SURFACE_WG)>ground)return Optional.empty();
             if(!c.biomeSource().getNoiseBiome(x>>2,ground>>2,entrance>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
-            int center=height(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
+            int center=StructureTerrain.cachedHeight(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
             if(!c.biomeSource().getNoiseBiome(x>>2,center>>2,z>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
-            var y=FourWindsBuild.anchor((wx,wz)->height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG),
+            var y=FourWindsBuild.anchor((wx,wz)->StructureTerrain.cachedHeight(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG),
                 x,z,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
             if(y.isEmpty())return Optional.empty();
             var origin=new BlockPos(x,y.getAsInt(),z);
@@ -45,8 +47,5 @@ public final class FourWindsStructure extends Structure {
             }))return Optional.empty();
             return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
         }
-    }
-    private static int height(GenerationContext c,int x,int z,Heightmap.Types type){
-        return StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
     }
 }
