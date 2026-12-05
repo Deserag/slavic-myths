@@ -86,7 +86,9 @@ public final class CommandCatalogOffline {
    for(boolean player:new boolean[]{false,true})for(int op=0;op<=4;op++) {
     var src=source(op,player);boolean was=old.allowed().test(src),now=after.canUse(src);
     check(!now||was,"No escalation: "+old.path()+" OP"+op+" player="+player);
-    if(was&&(player||!CommandTree.playerOnly(path)))check(now,"Valid original context: "+old.path());
+    // A contributor fragment under dev inherits the shared administrative parent in the composed tree.
+    boolean sharedDevGate = old.path().startsWith("slavicmyths dev ") && op < 2;
+    if(was&&!sharedDevGate&&(player||!CommandTree.playerOnly(path)))check(now,"Valid original context: "+old.path()+" OP"+op+" player="+player);
     if(path.startsWith("slavicmyths dev ")&&op<2)check(!now,"Admin blocked OP"+op+": "+path);
    }
   }
@@ -115,6 +117,8 @@ public final class CommandCatalogOffline {
   check(d.parse("slavicmyths dev class Offline xp 0",src).getReader().canRead(),"Bad XP bound rejected");
   check(d.parse("slavicmyths dev class Offline level 99999",src).getReader().canRead(),"Bad level bound rejected");
   check(d.parse("slavicmyths dev navigation marker not-a-uuid",src).getReader().canRead(),"Bad UUID rejected");
+  check(tree.nodes().get("slavicmyths auka_decision boss token choice").canUse(source(0,true)),"Auka decision stays public");
+  check(!tree.nodes().get("slavicmyths auka_decision boss token choice").canUse(source(0,false)),"Auka decision requires a player");
   check(d.execute("slavicmyths help",source(0,true))>0,"Actual help runs without world");
   check(d.execute("slavicmyths help all",source(0,true))>0,"Paged player catalog");
   check(d.execute("slavicmyths help all 1",src)>0,"Paged admin catalog");
