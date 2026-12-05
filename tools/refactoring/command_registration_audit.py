@@ -38,8 +38,8 @@ def main():
             errors.append(f"missing contribution method: {owner}::{method}")
     listed = {(owner, method) for owner, _, method in owners}
     unlisted = sorted(set(contributors) - listed)
-    # Legacy helper methods may be called by another contributor; report them for review.
-    # An unlisted provider is not silently activated because its gameplay may be dormant.
+    if unlisted:
+        errors.append("unlisted contribution methods: " + repr(unlisted))
     if events != [CENTRAL]:
         errors.append("independent RegisterCommandsEvent handlers: " + repr(events))
     report = {"manifest_count": len(owners), "event_handlers": events,

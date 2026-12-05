@@ -77,6 +77,8 @@ public final class CommandCatalogOffline {
    check(pair.getValue().equals(tree.aliases().get(pair.getKey())),"Legacy path: "+pair.getKey());
    check(tree.nodes().get(pair.getKey()).getCommand()==tree.nodes().get(pair.getValue()).getCommand(),"Shared callback: "+pair.getKey());
   }
+  check(tree.handlerClass("slavicmyths dev generate ivan_workshop").equals("org.slavicmyths.badlands.workshop.IvanWorkshop"),"Approved workshop wins the original command path");
+  check(tree.handlerClass("slavicmyths dev generate ivan_workshop_prototype").equals("org.slavicmyths.badlands.workshop.IvanWorkshopCommands"),"Procedural prototype remains separately available");
   int leaves=0;
   for(var old:originals)if(old.node().getCommand()!=null) {
    leaves++;String path=CommandTree.canonical(old.path());var after=tree.nodes().get(path);

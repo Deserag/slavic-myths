@@ -18,7 +18,7 @@ public final class IvanWorkshopCommands {
     private static final Map<ServerLevel,Job> JOBS=new IdentityHashMap<>();
     public static void register(CommandTree tree){
         tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev")
-            .requires(s->s.hasPermission(2)).then(Commands.literal("ivan_workshop")
+            .requires(s->s.hasPermission(2)).then(Commands.literal("ivan_workshop_prototype")
             .then(Commands.literal("generate").executes(c->start(c.getSource()))))));
     }
     private static int start(CommandSourceStack source){

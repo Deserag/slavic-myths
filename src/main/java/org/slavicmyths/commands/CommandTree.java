@@ -79,6 +79,7 @@ public final class CommandTree {
         Map.entry("sun_temple generate","sun_temple"),Map.entry("four_winds_palace generate","four_winds_palace"),
         Map.entry("indrik_lair generate","indrik_lair"),Map.entry("malachite_kingdom generate","malachite_kingdom"),
         Map.entry("ivan_workshop generate","ivan_workshop"),
+        Map.entry("ivan_workshop_prototype generate","ivan_workshop_prototype"),
         Map.entry("dungeon generate desert","desert_trial_dungeon"),
         Map.entry("dungeon generate badlands","badlands_trial_dungeon"),
         Map.entry("dungeon generate mountain_mine","mountain_mine"));
