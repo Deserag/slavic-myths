@@ -12,7 +12,7 @@ java = root / "src/main/java/org/slavicmyths"
 assets = root / "src/main/resources/assets/slavicmyths"
 src = (java / "combat/abilities/LegendaryAbilityCatalog.java").read_text(encoding="utf-8")
 hud = (java / "client/WeaponSkillHud.java").read_text(encoding="utf-8")
-skills = re.findall(r'(?m)^\s+([A-Z_]+)\("([^"]+)","([^"]+)",Input\.([A-Z_]+),(\d+),(\d+),', src)
+skills = re.findall(r'(?m)^\s+([A-Z_]+)\("([^"]+)","([^"]+)",WeaponActionSpec\.([A-Z_]+),(\d+),(\d+),', src)
 assert skills, "No legendary skills found in the canonical catalog"
 assert len({(w, a) for _, w, _, a, _, _ in skills}) == len(skills), "Duplicate action"
 assert len({i for _, _, i, _, _, _ in skills}) == len(skills), "Duplicate icon/key"
@@ -52,6 +52,10 @@ for lang in ("ru_ru", "en_us"):
     data = json.loads((assets / "lang" / (lang + ".json")).read_text(encoding="utf-8"))
     for _, _, icon, _, _, _ in skills:
         assert data["tooltip.slavicmyths.legendary." + icon], f"Missing {lang} {icon}"
-for p in ("client/WeaponInputRouter.java", "combat/WeaponInputNetwork.java", "combat/WeaponVanillaActionGuards.java"):
-    assert "LegendaryExtraSkills.supports(" in (java / p).read_text(encoding="utf-8"), f"Missing routing: {p}"
+for p, contract in {
+    "client/WeaponInputRouter.java": "LegendaryAbilityLookup.supports(",
+    "combat/WeaponInputNetwork.java": "LegendaryExtraSkills.supports(",
+    "combat/WeaponVanillaActionGuards.java": "LegendaryAbilityLookup.supports(",
+}.items():
+    assert contract in (java / p).read_text(encoding="utf-8"), f"Missing routing: {p}"
 print(f"Verified {len(skills)} new action slots, {len(icon_names)} unique transparent PNGs and RU/EN localization")

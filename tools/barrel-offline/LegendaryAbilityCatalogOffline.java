@@ -77,17 +77,22 @@ public final class LegendaryAbilityCatalogOffline {
             } catch (UnsupportedOperationException expectedFailure) {
                 checks++;
             }
-            for (var input : LegendaryAbilityCatalog.Input.values()) {
+            for (var input : WeaponActionSpec.values()) {
                 var found = LegendaryAbilityCatalog.skill("slavicmyths", weapon, input);
                 need(found == group.stream().filter(skill -> skill.input == input).findFirst().orElse(null), "slot match");
             }
         }
-        for (var input : LegendaryAbilityCatalog.Input.values()) {
+        for (var input : WeaponActionSpec.values()) {
             var wire = WeaponInputHandler.Action.fromId(input.wireId);
             need(wire != null && wire.name().equals(input.name()), "network contract");
+            need(wire.spec() == input && wire.id() == input.wireId, "shared action");
+            need(wire.shifted() == (input.wireId == 2 || input.wireId == 3), "shift modifier");
+            need(WeaponActionSpec.fromId(input.wireId) == input, "shared wire decode");
         }
         need(WeaponInputHandler.Action.fromId(-1) == null && WeaponInputHandler.Action.fromId(4) == null,
                 "invalid action IDs");
+        need(WeaponActionSpec.fromId(Integer.MIN_VALUE) == null && WeaponActionSpec.fromId(Integer.MAX_VALUE) == null,
+                "invalid shared wire IDs");
         need(LegendaryAbilityCatalog.forWeapon("minecraft", "lomeya_hammer").isEmpty(), "foreign namespace");
         need(LegendaryAbilityCatalog.forWeapon("slavicmyths", "unknown").isEmpty(), "unknown weapon");
         need(LegendaryAbilityCatalog.forWeapon(null, null).isEmpty(), "null lookup");

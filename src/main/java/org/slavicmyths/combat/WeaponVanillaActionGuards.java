@@ -1,6 +1,7 @@
 package org.slavicmyths.combat;
 
 import net.minecraft.world.phys.HitResult;
+import org.slavicmyths.combat.abilities.LegendaryAbilityLookup;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -19,7 +20,7 @@ public final class WeaponVanillaActionGuards {
                 ? WeaponInputHandler.Action.SHIFT_LEFT_CLICK
                 : WeaponInputHandler.Action.LEFT_CLICK;
         var held=player.getMainHandItem();
-        if (LegendaryExtraSkills.supports(held,action)
+        if (LegendaryAbilityLookup.supports(held, action.spec())
                 || held.getItem() instanceof WeaponInputHandler handler && handler.intercepts(held, action, HitResult.Type.ENTITY)) event.setCanceled(true);
     }
 
@@ -30,7 +31,7 @@ public final class WeaponVanillaActionGuards {
                 ? WeaponInputHandler.Action.SHIFT_LEFT_CLICK
                 : WeaponInputHandler.Action.LEFT_CLICK;
         var held=player.getMainHandItem();
-        if (LegendaryExtraSkills.supports(held,action)
+        if (LegendaryAbilityLookup.supports(held, action.spec())
                 || held.getItem() instanceof WeaponInputHandler handler && handler.intercepts(held, action, HitResult.Type.BLOCK)) event.setCanceled(true);
     }
 

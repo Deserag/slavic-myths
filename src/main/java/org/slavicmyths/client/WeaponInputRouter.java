@@ -9,7 +9,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.slavicmyths.combat.WeaponInputHandler;
-import org.slavicmyths.combat.LegendaryExtraSkills;
+import org.slavicmyths.combat.abilities.LegendaryAbilityLookup;
 import org.slavicmyths.combat.WeaponInputNetwork;
 
 /**
@@ -37,7 +37,7 @@ public final class WeaponInputRouter {
         // A weapon can preserve ordinary melee or held right-click by opting out
         // of interception for that individual action only.
         var held = mc.player.getMainHandItem();
-        if (!LegendaryExtraSkills.supports(held, action)
+        if (!LegendaryAbilityLookup.supports(held, action.spec())
                 && (!(held.getItem() instanceof WeaponInputHandler handler)
                     || !handler.intercepts(held, action, mc.hitResult == null
                         ? net.minecraft.world.phys.HitResult.Type.MISS : mc.hitResult.getType()))) return;

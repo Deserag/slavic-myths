@@ -13,3 +13,6 @@ Scope: existing 19 additional actions on 16 weapons. Not the entire legendary we
 
 ## Boundaries still open
 Execution numeric parameters (damage, effects, range) are still in server code; local descriptions are not a proof of runtime balance. Native skill families outside these 19 entries retain their own paths. No claim of all legendary weapons fully migrated. Follow-up: typed values for additional actions and common input/definition design, with actual GameTests and dedicated-server validation when authorized.
+
+## Shared input protocol and lookup (slice 2)
+WeaponActionSpec is the common four-action wire/label/modifier contract. WeaponInputHandler.Action keeps its original enum/API and delegates to it. LegendaryAbilityLookup is the only ItemStack-to-definition adapter for additional abilities; the client router and common vanilla guards no longer reference the server executor. Server network still validates real player/held stack, modifier, menu and throttling before dispatch; event order and packet payload unchanged. Action mapping regression now checks stable IDs 0/1/2/3, shift flags and invalid IDs. The HUD still consumes path-based definitions, avoiding registry relookup. No other weapon family input rules were remapped.

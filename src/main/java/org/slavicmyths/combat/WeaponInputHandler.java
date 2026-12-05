@@ -3,6 +3,7 @@ package org.slavicmyths.combat;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
+import org.slavicmyths.combat.abilities.WeaponActionSpec;
 
 /**
  * One authoritative, four-action contract for weapons with active abilities.
@@ -11,25 +12,35 @@ import net.minecraft.world.phys.HitResult;
  */
 public interface WeaponInputHandler {
     enum Action {
-        LEFT_CLICK(0),
-        RIGHT_CLICK(1),
-        SHIFT_LEFT_CLICK(2),
-        SHIFT_RIGHT_CLICK(3);
+        LEFT_CLICK(WeaponActionSpec.LEFT_CLICK),
+        RIGHT_CLICK(WeaponActionSpec.RIGHT_CLICK),
+        SHIFT_LEFT_CLICK(WeaponActionSpec.SHIFT_LEFT_CLICK),
+        SHIFT_RIGHT_CLICK(WeaponActionSpec.SHIFT_RIGHT_CLICK);
 
-        private final int id;
-        Action(int id) { this.id = id; }
-        public int id() { return id; }
+        private final WeaponActionSpec spec;
+
+        Action(WeaponActionSpec spec) {
+            this.spec = spec;
+        }
+
+        public int id() {
+            return spec.wireId;
+        }
+
+        public WeaponActionSpec spec() {
+            return spec;
+        }
+
+        public boolean shifted() {
+            return spec.shifted;
+        }
 
         public static Action fromId(int id) {
-            for (Action action : values()) if (action.id == id) return action;
-            return null;
+            WeaponActionSpec spec = WeaponActionSpec.fromId(id);
+            return spec == null ? null : valueOf(spec.name());
         }
     }
 
-    /**
-     * Called exclusively on the logical server with the actual main-hand stack.
-     * Validate target, cooldown and any item-specific resource costs here.
-     */
     /**
      * Return false for a primary action that must remain vanilla (for example,
      * an ordinary melee hit or a held right-click charge/stream).
@@ -51,5 +62,9 @@ public interface WeaponInputHandler {
         return intercepts(action, target);
     }
 
+    /**
+     * Called exclusively on the logical server with the actual main-hand stack.
+     * Validate target, cooldown and any item-specific resource costs here.
+     */
     void onWeaponAction(ServerPlayer player, ItemStack held, Action action);
 }

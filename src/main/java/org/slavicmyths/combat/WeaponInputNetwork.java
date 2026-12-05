@@ -57,9 +57,7 @@ public final class WeaponInputNetwork {
     public static boolean validInputState(ServerPlayer player, WeaponInputHandler.Action action) {
         if (action == null || !player.isAlive() || player.isSpectator()
                 || player.containerMenu != player.inventoryMenu) return false;
-        boolean shifted = action == WeaponInputHandler.Action.SHIFT_LEFT_CLICK
-                || action == WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
-        return shifted == player.isShiftKeyDown();
+        return action.shifted() == player.isShiftKeyDown();
     }
 
     private WeaponInputNetwork() {}

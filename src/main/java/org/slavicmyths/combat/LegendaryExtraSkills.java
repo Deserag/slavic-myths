@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,6 +30,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.rpg.PathData;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
 import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
+import org.slavicmyths.combat.abilities.LegendaryAbilityLookup;
 
 /** Additional slots only. Existing weapon actions and their ledgers remain authoritative. */
 @EventBusSubscriber(modid="slavicmyths")
@@ -89,15 +89,14 @@ public final class LegendaryExtraSkills {
     }
     private static final Map<String,List<Skill>> BY_WEAPON=Arrays.stream(Skill.values()).collect(
         Collectors.groupingBy(s->s.weapon,Collectors.toUnmodifiableList()));
-    public static List<Skill> skills(ItemStack stack){
-        if(stack.isEmpty())return List.of();
-        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if(!"slavicmyths".equals(id.getNamespace()))return List.of();
-        return BY_WEAPON.getOrDefault(id.getPath(),List.of());
+    public static List<Skill> skills(ItemStack stack) {
+        var definitions = LegendaryAbilityLookup.skills(stack);
+        return definitions.isEmpty() ? List.of() : BY_WEAPON.getOrDefault(definitions.getFirst().weapon, List.of());
     }
-    public static Skill skill(ItemStack stack,Action action){
-        for(Skill s:skills(stack))if(s.action==action)return s;
-        return null;
+
+    public static Skill skill(ItemStack stack, Action action) {
+        var definition = LegendaryAbilityLookup.skill(stack, action == null ? null : action.spec());
+        return definition == null ? null : Skill.valueOf(definition.name());
     }
     public static boolean supports(ItemStack stack,Action action){return skill(stack,action)!=null;}
     public static long remaining(CompoundTag tag,Skill s,long now){return s.definition.remaining(tag.getLong(s.key()),now);}
@@ -152,7 +151,7 @@ public final class LegendaryExtraSkills {
         Skill s=skill(held,action);
         if(s==null||held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()
                 ||p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
-        if((action==Action.SHIFT_LEFT_CLICK||action==Action.SHIFT_RIGHT_CLICK)!=p.isShiftKeyDown())return;
+        if(action.shifted()!=p.isShiftKeyDown())return;
         boolean paired=s.weapon.equals("lomeya_hammer")||s.weapon.equals("tugarin_sword");
         if((paired||s.weapon.equals("ashen_greatsword"))&&!p.getOffhandItem().isEmpty())return;
         if(s==Skill.KARACHUN&&p.getPersistentData().contains(org.slavicmyths.karachun.NightCombat.KEY))return;
