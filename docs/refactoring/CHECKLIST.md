@@ -79,3 +79,5 @@
 - 2026-12-05 — Steppe slice 2: 97 effective active ability parameter groups in SteppeAbilityTuning (Cost/Wave/Area/Effect, named scalars), offline literal baseline. Reverse substitution of 93 changed fragments reconstructed use() byte-for-byte. No server state, damage provenance, action branches, clocks, delay order or tooltip text changes. Shared helper/passive tuning still separate. CI pending.
 
 - 2026-12-05 — Steppe slice 3: split use() into 14 named private action handlers; unchanged validation/dispatch order. Reconstructed old method from extracted bodies and original conditions, Java token comparison PASS. Scoped max line 1155 -> 367. CI pending.
+
+- 2026-12-05 — Steppe slice 4: delayed action lifecycle isolated in package-private SteppeActionQueue; same WeakHashMap, cap 64, serverLevel clock, world/held identity, death/logout clearing, due-batch order and null-held semantics. Added pure queue lifecycle regression and CI. New build pending; no actual game launch.

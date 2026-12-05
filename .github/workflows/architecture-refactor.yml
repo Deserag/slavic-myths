@@ -64,6 +64,11 @@ jobs:
           mkdir -p build/refactoring/steppe-tuning
           javac --release 21 -d build/refactoring/steppe-tuning src/main/java/org/slavicmyths/savanna/SteppeAbilityTuning.java tools/refactoring/SteppeAbilityTuningOffline.java
           java -cp build/refactoring/steppe-tuning org.slavicmyths.refactoring.SteppeAbilityTuningOffline
+      - name: Pure steppe delayed action lifecycle regression
+        run: |
+          mkdir -p build/refactoring/steppe-queue
+          javac --release 21 -d build/refactoring/steppe-queue src/main/java/org/slavicmyths/savanna/SteppeActionQueue.java tools/refactoring/SteppeActionQueueOffline.java
+          java -cp build/refactoring/steppe-queue org.slavicmyths.savanna.SteppeActionQueueOffline
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression

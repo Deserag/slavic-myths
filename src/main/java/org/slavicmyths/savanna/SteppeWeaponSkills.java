@@ -24,8 +24,14 @@ import org.slavicmyths.combat.WeaponInputHandler.Action;
 public final class SteppeWeaponSkills {
  private static final String[] POISONS={"Яд","Иссушение","Замедление","Слабость","Ослепление","Окаменение","Чёрная кровь"};
  private static final String POISON="SteppeProjectilePoison",CURSE="SteppeProjectileCurse";
- private static final Map<ServerPlayer,List<Task>> TASKS=new WeakHashMap<>();
- private record Task(long due,ServerLevel world,ItemStack held,java.util.function.Consumer<ServerPlayer> run){}
+ private static final SteppeActionQueue<ServerPlayer, ServerLevel, ItemStack> TASKS =
+   new SteppeActionQueue<>(new SteppeActionQueue.Access<ServerPlayer, ServerLevel, ItemStack>() {
+    @Override public boolean alive(ServerPlayer p) { return p.isAlive(); }
+    @Override public ServerLevel world(ServerPlayer p) { return p.serverLevel(); }
+    @Override public ItemStack held(ServerPlayer p) { return p.getMainHandItem(); }
+    @Override public boolean empty(ItemStack stack) { return stack.isEmpty(); }
+    @Override public long now(ServerPlayer p) { return p.serverLevel().getGameTime(); }
+   });
  static String poisonName(int n){return POISONS[Math.floorMod(n,7)];}
  private static boolean legal(ServerPlayer p,LivingEntity x,boolean area){return x!=null&&x!=p&&x.isAlive()&&x.level()==p.level()&&CombatTargeting.canAttack(p,x,area?CombatTargeting.Context.AREA:CombatTargeting.Context.DIRECT)&&(!area||CombatTargeting.isEnemy(p,x,CombatTargeting.Context.ACQUIRE)||x==p.getLastHurtMob()||x==p.getLastHurtByMob())&&p.hasLineOfSight(x);}
  private static String key(Kind k,Action a){return k.definition.cooldownKey(a.spec());}
@@ -41,9 +47,21 @@ public final class SteppeWeaponSkills {
   }
   if(changed)s.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(old));
  }
- private static void schedule(ServerPlayer p,ItemStack s,int delay,java.util.function.Consumer<ServerPlayer> r){var q=TASKS.computeIfAbsent(p,x->new ArrayList<>());if(q.size()<64)q.add(new Task(p.serverLevel().getGameTime()+delay,p.serverLevel(),s,r));}
- @SubscribeEvent public static void tick(PlayerTickEvent.Post e){if(!(e.getEntity() instanceof ServerPlayer p))return;syncHud(p);var q=TASKS.get(p);if(q==null)return;if(!p.isAlive()){TASKS.remove(p);return;}var due=new ArrayList<Task>();q.removeIf(t->{if(t.world()!=p.serverLevel()||t.held()!=null&&(t.held().isEmpty()||p.getMainHandItem()!=t.held()))return true;if(t.due()<=p.serverLevel().getGameTime()){due.add(t);return true;}return false;});for(var t:due)t.run().accept(p);if(q.isEmpty())TASKS.remove(p);}
- @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p)TASKS.remove(p);}
+ private static void schedule(ServerPlayer p, ItemStack s, int delay, java.util.function.Consumer<ServerPlayer> action) {
+  TASKS.schedule(p, s, delay, action);
+ }
+
+ @SubscribeEvent
+ public static void tick(PlayerTickEvent.Post event) {
+  if (!(event.getEntity() instanceof ServerPlayer player)) return;
+  syncHud(player);
+  TASKS.tick(player);
+ }
+
+ @SubscribeEvent
+ public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
+  if (event.getEntity() instanceof ServerPlayer player) TASKS.clear(player);
+ }
  private static Vec3 end(ServerPlayer p,double range){Vec3 from=p.getEyePosition(),to=from.add(p.getLookAngle().scale(range));var b=p.serverLevel().clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));return b.getType()==HitResult.Type.MISS?to:b.getLocation();}
  private static LivingEntity aim(ServerPlayer p,double range){Vec3 from=p.getEyePosition(),to=end(p,range);return p.serverLevel().getEntitiesOfClass(LivingEntity.class,new AABB(from,to).inflate(1),x->legal(p,x,false)&&x.getBoundingBox().inflate(.3).clip(from,to).isPresent()).stream().min(Comparator.comparingDouble(x->x.distanceToSqr(p))).orElse(null);}
  private static void line(ServerPlayer p,Vec3 start,Vec3 end,boolean cursed){int n=Math.min(90,Math.max(1,(int)(start.distanceTo(end)*4)));for(int i=0;i<=n;i++){var v=start.lerp(end,(double)i/n);p.serverLevel().sendParticles(cursed?ParticleTypes.WITCH:ParticleTypes.CRIT,v.x,v.y,v.z,1,.02,.02,.02,0);}}
