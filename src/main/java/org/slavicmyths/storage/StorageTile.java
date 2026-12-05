@@ -22,7 +22,7 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
     public final Kind kind;
     public final NonNullList<ItemStack> items;
     public final ItemStack[] results = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
-    public final int[] progress = new int[4], time = new int[4];
+    public final int[] progress = new int[DryingRules.SLOT_COUNT], time = new int[DryingRules.SLOT_COUNT];
     public final String[] recipes = {"", "", "", ""};
     public int hayCount = 1;
     private int viewers;
@@ -97,10 +97,7 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
  }
  @Override public void onLoad(){super.onLoad();viewers=0;if(level!=null&&!level.isClientSide&&!sackOverflow.isEmpty()){var spill=new ArrayList<>(sackOverflow);sackOverflow.clear();setChanged();for(var stack:spill)Block.popResource(level,worldPosition,stack);}derived();}
     public int stage(int i) {
-        if (items.get(i).isEmpty()) return 0;
-        if (time[i] == 0) return 4;
-        int percent = progress[i] * 100 / time[i];
-        return percent < 40 ? 1 : percent < 80 ? 2 : 3;
+        return DryingRules.stage(items.get(i).isEmpty(), progress[i], time[i]);
     }
     public static void tick(Level level, BlockPos pos, BlockState state, StorageTile tile) {
         if (level.isClientSide) {
@@ -114,13 +111,12 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
     }
 
     private void tickFermentation(Level level) {
-        if (!fermentation.active() || fermentation.age >= 12000) {
+        var step = fermentation.advanceAge();
+        if (step == org.slavicmyths.brewing.Fermentation.AgeStep.IDLE) {
             return;
         }
-        String before = org.slavicmyths.brewing.BrewRules.quality(fermentation.age);
-        fermentation.age++;
         superChanged();
-        if (!before.equals(org.slavicmyths.brewing.BrewRules.quality(fermentation.age))) {
+        if (step == org.slavicmyths.brewing.Fermentation.AgeStep.QUALITY_CHANGED) {
             fermentation.completed((net.minecraft.server.level.ServerLevel) level);
             setChanged();
         }
@@ -128,7 +124,7 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
 
     private void tickDrying() {
         boolean changed = false;
-        for (int slot = 0; slot < 4; slot++) {
+        for (int slot = 0; slot < DryingRules.SLOT_COUNT; slot++) {
             if (items.get(slot).isEmpty() || time[slot] == 0) {
                 continue;
             }
@@ -174,7 +170,7 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
         if (kind == Kind.DRY) {
             n.putIntArray("DryProgress", progress);
             n.putIntArray("DryTime", time);
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < DryingRules.SLOT_COUNT; i++) {
                 n.putString("DryRecipe" + i, recipes[i]);
                 if (!results[i].isEmpty()) n.put("DryResult" + i, results[i].save(p));
             }
@@ -211,9 +207,9 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
         } else for (ItemStack s : items) s.limitSize(getMaxStackSize(s));
         if (kind == Kind.DRY) {
             int[] pr = n.getIntArray("DryProgress"), ti = n.getIntArray("DryTime");
-            for (int i = 0; i < 4; i++) {
-                time[i] = i < ti.length ? Math.max(0, Math.min(120000, ti[i])) : 0;
-                progress[i] = i < pr.length ? Math.max(0, Math.min(time[i], pr[i])) : 0;
+            for (int i = 0; i < DryingRules.SLOT_COUNT; i++) {
+                time[i] = i < ti.length ? DryingRules.savedDuration(ti[i]) : 0;
+                progress[i] = i < pr.length ? DryingRules.savedProgress(pr[i], time[i]) : 0;
                 results[i] = ItemStack.parseOptional(p, n.getCompound("DryResult" + i));
                 recipes[i] = n.getString("DryRecipe" + i);
                 if (items.get(i).isEmpty() || results[i].isEmpty()) time[i] = 0;

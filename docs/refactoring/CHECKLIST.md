@@ -7,9 +7,11 @@
 - [x] Создать отдельную ветку от проверенного snapshot.
 - [x] Зафиксировать целевую архитектуру, правила и маршрут для следующего чата.
 - [x] Первичная инвентаризация Git tree: 2033 Java-файла, 105 верхнеуровневых групп (включая корневой класс), 391 файл под client, 12 194 146 байт Java. Выборочно изучены storage, combat, runes, boss rules, registry и документы.
+- [x] CI baseline a1aee65: clean build Java 21, inventory self-test, JSON report, verifyFermentationOffline PASS (run 47494600669).
 - [ ] Локально проверить HEAD и baseline clean build/GameTests, записать реальные команды и результаты; проверить наличие/расположение тестовых source sets в build.gradle (не делать вывод по отсутствию src/test).
 - [x] Добавить read-only генератор карты импортов/FQ references, SCC, wildcard imports, кандидатов common->client, длинных строк и event wiring; добавить self-test и branch-specific CI.
-- [ ] Получить и изучить реальный JSON-отчёт CI; построить воспроизводимую карту пакетов, Java-импортов и циклов; отдельно reflection/mixin/event wiring/registry. Найти дубли, длинные методы, magic values и публичное изменяемое состояние.
+- [x] Получить и изучить реальный JSON-отчёт CI: [DEPENDENCY_BASELINE.md](DEPENDENCY_BASELINE.md). 1192 связи групп; SCC 104/105; 28 кандидатов common->client, 1299 файлов с wildcard imports.
+- [ ] Уточнить граф без bootstrap/client/compat, проверить связи на уровне классов, reflection/mixin/event wiring/registry, классифицировать кандидатов. Найти дубли, длинные методы, magic values и публичное изменяемое состояние.
 - [ ] Снять baseline производительности (MSPT/TPS/FPS/heap) в изолированных сценариях после разрешения запуска.
 - [ ] Выбрать форматтер Java 21, закрепить версию и staged CI gate; пилот на небольших пакетах, затем отдельные коммиты форматирования.
 
@@ -47,3 +49,5 @@
 - 2026-12-05 — добавлены tools/refactoring/architecture_inventory.py и .github/workflows/architecture-refactor.yml. Инструмент статической эвристической инвентаризации, не компилятор; отдельные reflection/mixin/registry проверки ещё нужны. В build.gradle найден opt-in source set tools/barrel-offline и задача -PbarrelOfflineCheck verifyFermentationOffline; включена после clean build. Workflow запускается только на refactor/architecture-audit, игровые запуски не добавлены. Self-test/полный отчёт/Java build/offline regression до получения результатов CI: NOT_RUN. До подтверждения сборки не начинать новый семантический срез Java.
 
 - 2026-12-05 — storage formatting slice: StorageTile fields, inventory methods, stage, save/load, update packet expanded manually (whitespace only). Whole-file token sequence comparison PASS (3815 tokens; strings/comments preserved by tokenizer). Maximum line 1486 -> 594 characters. This is not a full formatter migration; no semantic change or Java compile claimed. CI for previous commit observed in progress. Next: read workflow results and real architecture report, then plan next semantic slice.
+
+- 2026-12-05 — storage/brewing pilot 2: общий Fermentation.advanceAge для StorageTile и BrewTile; единый лимит возраста BrewRules.MAX_AGE_TICKS; DryingRules для стадий и границ сохранения/codec. Сохранены NBT, registry IDs, порядок dirty marking перед completed и setChanged, границы 2400/8400/12000 и 40/80%. Добавлены exhaustive offline assertions в существующий FermentationOffline. Новая сборка и тесты — NOT_RUN до результата CI. Следующий шаг: проверить новый CI, затем отделять storage persistence/overflow либо начать пилот баланса. Не считать все storage или brewing завершёнными.

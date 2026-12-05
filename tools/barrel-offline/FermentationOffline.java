@@ -73,6 +73,34 @@ public final class FermentationOffline {
         trackedBrew.putUUID("JourneyStarter", owner); trackedBrew.putBoolean("JourneyAwarded", true); tracked.put("Fermentation", trackedBrew);
         f.load(tracked, drinks); CompoundTag trackedSaved = new CompoundTag(); f.save(trackedSaved); need(trackedSaved.equals(tracked));
         trackedBrew.putBoolean("JourneyAwarded", false); f.load(tracked, drinks); trackedSaved = new CompoundTag(); f.save(trackedSaved); need(trackedSaved.equals(tracked));
+        // Compare every tick against the previous vessel algorithm, including inactive and capped state.
+        Fermentation ticking = new Fermentation();
+        for (int servings : new int[]{0, 1, 8}) {
+            ticking.servings = servings;
+            for (int age = -1; age <= 12001; age++) {
+                ticking.age = age;
+                boolean advances = servings > 0 && age < 12000;
+                String previous = BrewRules.quality(age);
+                var step = ticking.advanceAge();
+                need(ticking.age == (advances ? age + 1 : age));
+                need(step == (!advances ? Fermentation.AgeStep.IDLE
+                        : previous.equals(BrewRules.quality(age + 1))
+                        ? Fermentation.AgeStep.ADVANCED : Fermentation.AgeStep.QUALITY_CHANGED));
+            }
+        }
+        // Verify drying stages and NBT bounds against the original integer calculations.
+        for (int duration : new int[]{0, 1, 3, 10, 100, 120000}) {
+            for (int progress = 0; progress <= duration; progress++) {
+                int expectedStage = duration == 0 ? 4 : progress * 100 / duration < 40 ? 1
+                        : progress * 100 / duration < 80 ? 2 : 3;
+                need(org.slavicmyths.storage.DryingRules.stage(false, progress, duration) == expectedStage);
+                need(org.slavicmyths.storage.DryingRules.stage(true, progress, duration) == 0);
+            }
+        }
+        for (int value : new int[]{Integer.MIN_VALUE, -1, 0, 1, 120000, 120001, Integer.MAX_VALUE}) {
+            need(org.slavicmyths.storage.DryingRules.savedDuration(value) == Math.max(0, Math.min(120000, value)));
+            need(org.slavicmyths.storage.DryingRules.savedProgress(value, 42) == Math.max(0, Math.min(42, value)));
+        }
         System.out.println("Fermentation offline NBT/quality assertions: " + checks + "; game launches: 0");
     }
 }
