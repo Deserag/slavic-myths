@@ -1,5 +1,7 @@
 package org.slavicmyths.netherstructures;
 
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -706,8 +708,7 @@ public final class AncestorShrinePiece extends StructurePiece {
         }
     }
     private boolean canPlace(WorldGenLevel world,BoundingBox clip) {
-        if(!world.getBiome(center).is(net.minecraft.tags.TagKey.create(Registries.BIOME,
-                AncestorShrineWorldgen.id("ancestor_shrine_biomes"))))return false;
+        if(!world.getBiome(center).is(BiomeTagCatalog.ANCESTOR_SHRINE))return false;
         int supported=0;
         for(int x=0;x<WIDTH;x++)for(int z=0;z<DEPTH;z++) {
             var below=world.getBlockState(at(x,-1,z));

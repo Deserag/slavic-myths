@@ -1,5 +1,7 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import java.util.HashSet;
 import java.util.Set;
 import com.mojang.logging.LogUtils;
@@ -31,8 +33,9 @@ import static org.slavicmyths.winter.WinterEncounterLayout.*;
 /** Persistent encounter sites. No force-loaded chunks, no random mob waves, no respawn after defeat. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterEncounterSpawns {
-    private static final TagKey<Biome> FOREST=tag("winter_forest"), LAND=tag("winter_land"), OCEAN=tag("winter_ocean");
-    private static TagKey<Biome> tag(String name){return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("slavicmyths",name));}
+    private static final TagKey<Biome> FOREST = BiomeTagCatalog.WINTER_FOREST;
+    private static final TagKey<Biome> LAND = BiomeTagCatalog.WINTER_LAND;
+    private static final TagKey<Biome> OCEAN = BiomeTagCatalog.WINTER_OCEAN;
     private static Habitat habitat(Holder<Biome> biome){
         if(biome.is(OCEAN))return Habitat.OCEAN;
         if(biome.is(FOREST))return Habitat.FOREST;

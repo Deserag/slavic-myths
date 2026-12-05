@@ -61,3 +61,12 @@
 - `woodland_plains` и `worldgen/core_plains`, `woodland_taiga` и `worldgen/core_taiga`, `woodland_swamp` и `worldgen/core_swamp`: текущие JSON равны, но разные точки расширения datapack. Не заменять один старый тег ссылкой на другой без отдельного контракта.
 - `feature_fields` включает саванну, `feature_bathhouse` — равнины и тайгу, `feature_water` — леса/реки/болота. Сохранять независимые политики.
 - Зимний кандидат N3: `WinterEncounterSpawns` и `WinterPalace` несколько раз создают одинаковый `winter_forest` TagKey. `FrozenShip` отдельно проверяет точные vanilla frozen_ocean/deep_frozen_ocean; не подменять его расширяемым тегом, пока не доказана эквивалентность.
+
+## N2/N3/N7/N8: единый доступ Java к нативным тегам
+- N1 CI [47544178252](https://github.com/Deserag/slavic-myths/actions/runs/47544178252): contract и clean Java 21 build PASS.
+- N2 inventory CI [47544498342](https://github.com/Deserag/slavic-myths/actions/runs/47544498342): self-test, native parity PASS; 91 biome tags, 88 biome modifiers, 4 custom biomes, 42 structures (225 resource JSON), 134 Java candidate lines; 16 sets of equal tag payloads, no unresolved local references printed. Full build of that run was in progress.
+- [x] Кодовый срез: `world/biomes/BiomeTagCatalog.java` — 17 именованных native tag keys, неизменный порядок 5 групп навигации и общий convention `spawn_<entity path>` для 5 морских боссов.
+- [x] Мигрированы 13 Java-файлов: HuntSpawns, BossAnchors, LargeCampStructure, NavigationManager, MarineEncounterSpawns, MorovoyArenaWorldgen, AncestorShrinePiece, NochnitsaContent, DogheadContent, SivkaExploration, WolfEncounter, WinterEncounterSpawns, WinterPalace. Публичные BIOMES/FORESTS aliases сохранены. Зимняя habitat priority OCEAN → FOREST → LAND не менялась.
+- [x] Устранена зависимость нового world/biomes модуля от navya: NetherPresetAccess в world/biomes, старый NavyaPresetAccess оставлен как совместимый дочерний интерфейс; mixin class и его callback неизменны.
+- [ ] Проверить CI нового среза, затем пройти оставшиеся прямые Biomes/ResourceLocation/Tag predicates из inventory и классифицировать: точные vanilla правила, независимые native tags, специфичные encounter rules. Не переносить AccessoryEvents: зона ответственности Codex. Не объединять отличающиеся или независимо переопределяемые JSON.
+- [ ] Завершить карту регионов (N2–N10) и runtime проверку. Java compilation / new contract gate NOT_RUN на момент этого коммита.

@@ -1,4 +1,6 @@
 package org.slavicmyths.hunt;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -28,7 +30,7 @@ public final class HuntSpawns {
   return w.noCollision(new AABB(p.getX()+.5-width/2,p.getY(),p.getZ()+.5-width/2,p.getX()+.5+width/2,p.getY()+height,p.getZ()+.5+width/2));
  }
  public static boolean alone(net.minecraft.server.level.ServerLevel w,BlockPos p,boolean oven){return w.getEntitiesOfClass(HuntMob.class,new AABB(p).inflate(oven?64:72),m->m.isAlive()&&m.huntTarget()==(oven?HuntTarget.OVINNIK:HuntTarget.VOLKOLAK)).isEmpty();}
- public static boolean openBiome(LevelAccessor w,BlockPos p){return w.getBiome(p).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","spawn_open")));}
+ public static boolean openBiome(LevelAccessor w,BlockPos p){return w.getBiome(p).is(BiomeTagCatalog.SPAWN_OPEN);}
  public static boolean airVolume(LevelAccessor w,BlockPos p,int radius,int height){for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++){BlockPos q=p.offset(x,0,z);if(!w.hasChunkAt(q))return false;for(int y=0;y<height;y++)if(!w.getBlockState(q.above(y)).getCollisionShape(w,q.above(y)).isEmpty()||!w.getFluidState(q.above(y)).isEmpty())return false;}return true;}
  public static boolean safe(LevelAccessor w,BlockPos p,BlockPos ground,HuntTarget k){if(k==HuntTarget.FIRE_SERPENT)return w.getBlockState(ground.below()).isFaceSturdy(w,ground.below(),Direction.UP)&&w.getFluidState(ground.below()).isEmpty()&&w.canSeeSky(p)&&airVolume(w,p.getY()-ground.getY()>=4?p.below(2):p,2,5);if(k==HuntTarget.PODVEY)return clearSpace(w,p,1.1F,2.55F)&&airVolume(w,p,1,4)&&w.canSeeSky(p);return clearSpace(w,p,k==HuntTarget.OVINNIK?1.15F:1.05F,k==HuntTarget.OVINNIK?2.45F:2.25F);}
  public static HuntMob create(Level w,HuntTarget k){switch(k){case OVINNIK:return ModEntities.OVINNIK.get().create(w);case VOLKOLAK:return ModEntities.VOLKOLAK.get().create(w);case FIRE_SERPENT:return ModEntities.FIRE_SERPENT.get().create(w);default:return ModEntities.PODVEY.get().create(w);}}

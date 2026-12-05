@@ -1,4 +1,6 @@
 package org.slavicmyths.nochnitsa;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +23,7 @@ import org.slavicmyths.registry.*;
 public final class NochnitsaContent {
     public static final DeferredHolder<EntityType<?>,EntityType<NochnitsaEntity>> ENTITY=ModEntities.ENTITIES.register("nochnitsa",()->EntityType.Builder.of(NochnitsaEntity::new,MobCategory.MONSTER).sized(.72F,2.15F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:nochnitsa"));
     public static final DeferredHolder<Item,Item> EGG=ModItems.ITEMS.register("nochnitsa_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(ENTITY,0x343b50,0xdce5f6,new Item.Properties()));
-    public static final TagKey<Biome> BIOMES=TagKey.create(Registries.BIOME,id("nochnitsa_surface"));
+    public static final TagKey<Biome> BIOMES=BiomeTagCatalog.NOCHNITSA_SURFACE;
     public static final List<String> CUES=List.of("ambient","breath","step","claw_swing","hurt","scream_inhale","scream_release","scream_interrupt","target_spotted","sunrise_dissolve","death","robes_rustle");
     private static final Map<String,DeferredHolder<SoundEvent,SoundEvent>> SOUNDS=new LinkedHashMap<>();
     static{for(String name:CUES)SOUNDS.put(name,ModSounds.SOUNDS.register("nochnitsa."+name,()->SoundEvent.createVariableRangeEvent(id("nochnitsa."+name))));}

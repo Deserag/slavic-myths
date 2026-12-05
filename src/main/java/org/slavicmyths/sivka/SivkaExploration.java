@@ -1,5 +1,7 @@
 package org.slavicmyths.sivka;
 
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
@@ -50,7 +52,7 @@ public final class SivkaExploration extends SavedData {
             double angle=(p.getYRot()+i*30)*Math.PI/180;int x=(int)Math.floor(p.getX()-Math.sin(angle)*24),z=(int)Math.floor(p.getZ()+Math.cos(angle)*24);
             if(!w.hasChunk(x>>4,z>>4))continue;
             var at=new BlockPos(x,w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
-            var biome=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,SivkaContent.id("sivka_grasslands"));
+            var biome=BiomeTagCatalog.SIVKA_GRASSLANDS;
             if(!w.getBiome(at).is(biome)||!SivkaContent.canAppear(w,at))continue;
             var horse=SivkaContent.ENTITY.get().create(w);if(horse==null)return;horse.moveTo(x+.5,at.getY(),z+.5,p.getYRot(),0);
             if(p.distanceToSqr(horse)>32*32||!p.hasLineOfSight(horse)||!EncounterPlacement.clear(w,horse.getBoundingBox())||!w.noCollision(horse))continue;

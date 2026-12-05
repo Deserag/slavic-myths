@@ -1,5 +1,7 @@
 package org.slavicmyths.navigation;
 
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -129,8 +131,7 @@ public final class NavigationManager {
             var biome=noise.getNoiseBiome(sx>>2,target.anchor().getY()>>2,sz>>2,sampler);
             boolean dry=!biome.is(net.minecraft.tags.BiomeTags.IS_OCEAN)&&!biome.is(net.minecraft.tags.BiomeTags.IS_DEEP_OCEAN);
             boolean same=biome.equals(home);
-            for(String tag:List.of("core_forest","core_plains","core_taiga","core_savanna","core_swamp")){
-                var key=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","worldgen/"+tag));
+            for(var key:BiomeTagCatalog.NAVIGATION_LAND_GROUPS){
                 same|=home.is(key)&&biome.is(key);
             }
             if(i==0&&(!dry||!level.getWorldBorder().isWithinBounds(new BlockPos(sx,target.anchor().getY(),sz))))return false;

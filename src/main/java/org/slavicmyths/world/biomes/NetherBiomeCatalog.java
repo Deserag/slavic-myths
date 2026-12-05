@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
-import org.slavicmyths.navya.NavyaPresetAccess;
 
 /**
  * Canonical keys and climate points for the four custom Nether biomes.
@@ -56,7 +55,7 @@ public final class NetherBiomeCatalog {
         var preset = registries.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
             .get(MultiNoiseBiomeSourceParameterLists.NETHER);
         if (holder.isPresent() && preset != null) {
-            ((NavyaPresetAccess) (Object) preset).slavicmyths$append(holder.get());
+            ((NetherPresetAccess) (Object) preset).slavicmyths$append(holder.get());
         }
     }
 

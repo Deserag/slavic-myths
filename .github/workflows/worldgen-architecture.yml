@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/refactoring/nether_biome_contract.py
+      - run: python tools/refactoring/biome_tag_contract.py
       - run: python tools/refactoring/biome_inventory.py --self-test
       - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
       - uses: actions/upload-artifact@v4

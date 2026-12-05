@@ -1,4 +1,6 @@
 package org.slavicmyths.pesigolovtsy;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +35,7 @@ public final class DogheadContent {
   for(var role:Role.values())for(String event:List.of("hurt","death")){String key=role.id()+"."+event;SOUNDS.put(key,ModSounds.SOUNDS.register("doghead."+key,()->SoundEvent.createVariableRangeEvent(id("doghead."+key))));}
  }
  public static SoundEvent sound(String key){return SOUNDS.get(key).get();}
- public static final TagKey<Biome> BIOMES=TagKey.create(Registries.BIOME,id("pesigolovtsy_wilderness"));
+ public static final TagKey<Biome> BIOMES=BiomeTagCatalog.PESIGOLOVTSY_WILDERNESS;
  public static boolean clearLargestBody(net.minecraft.server.level.ServerLevel w,net.minecraft.core.BlockPos p){return w.noCollision(null,new net.minecraft.world.phys.AABB(p.getX()+.025,p.getY(),p.getZ()+.025,p.getX()+.975,p.getY()+2.3,p.getZ()+.975));}
  private static final DeferredRegister<MapCodec<? extends BiomeModifier>> MODIFIERS=DeferredRegister.create(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS,"slavicmyths");
  private static final DeferredHolder<MapCodec<? extends BiomeModifier>,MapCodec<SpawnModifier>> SPAWNS=MODIFIERS.register("doghead_spawns",()->MapCodec.unit(SpawnModifier::new));

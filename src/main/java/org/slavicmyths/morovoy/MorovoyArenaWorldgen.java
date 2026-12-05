@@ -1,5 +1,7 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -12,7 +14,7 @@ import org.slavicmyths.swamp.SwampStructures;
 /** Arena-only registration. Boss entity, loot and quests are deliberately absent. */
 public final class MorovoyArenaWorldgen {
  public static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
- public static final TagKey<Biome> BIOMES=TagKey.create(Registries.BIOME,id("morovoy_raven_arena_biomes"));
+ public static final TagKey<Biome> BIOMES=BiomeTagCatalog.MOROVOY_ARENA;
  public static final DeferredHolder<StructureType<?>,StructureType<MorovoyArenaStructure>> STRUCTURE=
   SwampStructures.STRUCTURES.register("morovoy_raven_arena",()->()->MorovoyArenaStructure.CODEC);
  public static final DeferredHolder<StructurePieceType,StructurePieceType> PIECE=
