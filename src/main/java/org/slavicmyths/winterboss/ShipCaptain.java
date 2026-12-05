@@ -43,7 +43,7 @@ public final class ShipCaptain extends Monster {
     private Vec3 aimPoint=Vec3.ZERO;
     public ShipCaptain(EntityType<? extends ShipCaptain> type,Level level){
         super(type,level);xpReward=200;setHealth(getMaxHealth());
-        bar=new CreatureBossBar(this,Component.literal("Капитан корабля"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
+        bar=new CreatureBossBar(this,Component.translatable("entity.slavicmyths.ship_captain"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     }
     public static AttributeSupplier.Builder attributes(){return createMonsterAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,14).add(Attributes.ATTACK_DAMAGE,AXE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.75);}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
