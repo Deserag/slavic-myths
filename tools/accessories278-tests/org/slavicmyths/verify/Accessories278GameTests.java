@@ -26,7 +26,7 @@ public final class Accessories278GameTests {
         @Override public void send(net.minecraft.network.protocol.Packet<?> p){}
         @Override public void send(net.minecraft.network.protocol.Packet<?> p,net.minecraft.network.PacketSendListener listener){}
     }
-    private static ServerPlayer player(GameTestHelper t){
+    public static ServerPlayer player(GameTestHelper t){
         var p=new ServerPlayer(t.getLevel().getServer(),t.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),"CharmProbe"),ClientInformation.createDefault());
         p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);p.moveTo(t.absoluteVec(new Vec3(3,20,3)));p.setNoGravity(true);
         for(int i=0;i<61;i++)p.tick();return p;
@@ -151,6 +151,13 @@ public final class Accessories278GameTests {
         var p=player(t);var z=runeTarget(t,p);runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"trial_laceration");long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextDouble()>=.15)seed++;p.getRandom().setSeed(seed);runeHit(p,z,1);t.assertTrue(org.slavicmyths.combat.RareBleedEffect.current(z)!=null,"native trial laceration applies physiological bleeding");
         var q=player(t);var target=runeTarget(t,q);runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"trial_thunder");q.getRandom().setSeed(seed);near(t,runeHit(q,target,10),16,"native thunder adds six actual damage without secondary recursion");
         runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"trial_toxin");var holder=q.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE);var source=new net.minecraft.world.damagesource.DamageSource(holder,null,q);target.invulnerableTime=0;float hp=target.getHealth();target.hurt(source,10);near(t,hp-target.getHealth(),13,"attributed native poison damage amplified by toxin rune");z.discard();target.discard();t.succeed();
+    }
+    @GameTest(template="empty") public static void runeActualTrialStaffCooldownAndJewelry(GameTestHelper t){
+        var p=player(t);runeGear(p,EquipmentSlot.MAINHAND,org.slavicmyths.morozko.FrostContent.STAFF.get(),"trial_time");equip(p,"head",0,new ItemStack(item("spellcaster_headband")));p.attackStrengthTicker=100;org.slavicmyths.morozko.FrostSkills.shoot(p);long now=org.slavicmyths.morozko.FrostSkills.now(p);near(t,org.slavicmyths.morozko.FrostSkills.data(p).getLong("BoltReady")-now,6,"actual successful frost cast combines time rune and spellcaster once");t.succeed();
+    }
+    @GameTest(template="empty") public static void runeActualTrialNativePoisonAttribution(GameTestHelper t)throws Exception{
+        var p=player(t);var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);@SuppressWarnings("unchecked")var players=(Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
+        try{runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"trial_toxin");var z=runeTarget(t,p);z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(90);z.setHealth(90);z.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,50,1),p);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STICK));float hp=z.getHealth();for(int n=0;n<3;n++)z.tick();near(t,hp-z.getHealth(),1.3,"actual vanilla poison tick retains original toxin rune after switching weapon");z.removeAllEffects();z.invulnerableTime=0;z.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,50,1),p);runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"trial_toxin");hp=z.getHealth();for(int n=0;n<3;n++)z.tick();near(t,hp-z.getHealth(),1,"equipping rune later cannot enhance existing plain poison");z.discard();t.succeed();}finally{players.remove(p.getUUID());}
     }
     @GameTest(template="empty") public static void accessoryCreativeOrder(GameTestHelper t){
         var items=org.slavicmyths.registry.ModItemGroup.items(10);

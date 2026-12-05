@@ -24,8 +24,7 @@ public final class IndependentWeaponCooldowns {
         return PathData.data(player).getLong(key(weapon,alternate))<=player.level().getGameTime();
     }
     public static void start(ServerPlayer player,ItemStack stack,String weapon,boolean alternate,int ticks){
-        int duration=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(player,key(weapon,alternate),weapon.equals(HEALING_STAFF)||weapon.equals("hala_solar_staff")||org.slavicmyths.rpg.Runes.category(stack).equals("staff"),ticks);
-        duration=org.slavicmyths.rpg.TrialRunes.cooldown(player,stack,duration);
+        int duration=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(player,stack,key(weapon,alternate),weapon.equals(HEALING_STAFF)||weapon.equals("hala_solar_staff")||org.slavicmyths.rpg.Runes.category(stack).equals("staff"),ticks);
         PathData.data(player).putLong(key(weapon,alternate),player.level().getGameTime()+duration);
         sync(player,stack,weapon);
     }

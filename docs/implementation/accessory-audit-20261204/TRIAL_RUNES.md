@@ -4,3 +4,10 @@
 
 ## Casket integration follow-up (2026-12-05)
 Socket rewards now filter the 28 trial IDs through the same compatibility and installation rules used by the rune anvil, with conditional tier weights reweighted across valid candidates. One installed rune at most per generated gear stack; no boss-only runes. PNG assets, all native effects, projectile/periodic attribution and real combat/skill cooldown coverage still require local verification and completion. Do not mark the release gate complete on static inspection alone.
+
+## Approved art import and native regression checks — 2026-12-05
+All 28 previously missing PNG sprites are now extracted from the owner's labelled 1536×1024 reference, as transparent 32×32 RGBA assets. The source, crop-to-ID mapping and reviewed contact sheet are in `docs/media/trial-runes-20261205/`. No replacement art was generated. All model paths, distinct images, alpha and RU/EN names checked.
+
+The accessory suite passes 130 required native GameTests with `-Dslavicmyths.trialCaskets=true`. New coverage exercises the trial armor matrix, single legendary selection, duplicate cleanup, actual damage/status procs, vanilla poison ticks with weapon-switch provenance, rescue/totem/second-wind ordering, independent and real Frost skill cooldowns, native natural structure generation in fixed matching biomes, actual casket interaction/key consumption/drops, disk data reload, and previously saved claims across Java process restart (desert; Badlands fresh-storage reload passed).
+
+Reproduced fixes: plain arrows borrowed a newly held trial rune; registered `slavic_cut` and NeoForge poison were misclassified; the thunder proc lost all six HP to hurt immunity; non-independent skill families ignored trial cooldown runes; vanilla poison lost its originating rune after weapon switch. Successful runtime log: `RUNTIME_130_TRIAL_QA.log`. This does not claim complete client visual acceptance or every delayed custom skill/periodic source. Default casket gate remains opt-in pending the remaining audit.

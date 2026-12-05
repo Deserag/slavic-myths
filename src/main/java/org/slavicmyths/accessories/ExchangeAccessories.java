@@ -154,10 +154,14 @@ public final class ExchangeAccessories {
     }
     /** Use only at confirmed active-skill cooldown commits, never on a generic item cooldown. */
     public static int skillCooldown(ServerPlayer p,String skill,boolean magical,int ticks){
+        return skillCooldown(p,p.getMainHandItem(),skill,magical,ticks);
+    }
+    public static int skillCooldown(ServerPlayer p,ItemStack weapon,String skill,boolean magical,int ticks){
         if(ticks<=0)return ticks;
         var saved=state(p);String key=P+"Retry_"+skill;long time=now(p);
         boolean second=saved.getLong(key)>time;saved.remove(key);
         int duration=Math.max(1,(int)Math.ceil(ticks*(magical&&wears(p,"spellcaster_headband")?.75:!magical&&wears(p,"weapon_master_ring")?.85:1)));
+        duration=org.slavicmyths.rpg.TrialRunes.cooldown(p,weapon,duration);
         if(!second&&eligible(p)&&wears(p,"timeless_ring")&&p.getRandom().nextFloat()<.20F){
             saved.putLong(key,time+duration);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("exchange_accessories.retry"),true);return 0;
         }

@@ -34,8 +34,8 @@ public final class TrialRunes {
  private static boolean has(ItemStack s,String id){return supports(s,id)&&Runes.has(s,id);}
  private static final EquipmentSlot[] SLOTS={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET,EquipmentSlot.MAINHAND};
  // Deterministic single legendary selection: armor slots, then held weapon, in stable ID order.
- private static String legendary(ServerPlayer p){for(var slot:SLOTS)for(String id:IDS)if(rank(id)==3&&has(p.getItemBySlot(slot),id))return id;return "";}
- private static boolean active(ServerPlayer p,ItemStack s,String id){return has(s,id)&&(rank(id)<3||legendary(p).equals(id));}
+ private static String legendary(ServerPlayer p,ItemStack weapon){for(var slot:SLOTS)for(String id:IDS)if(rank(id)==3&&has(slot==EquipmentSlot.MAINHAND?weapon:p.getItemBySlot(slot),id))return id;return "";}
+ private static boolean active(ServerPlayer p,ItemStack s,String id){return has(s,id)&&(rank(id)<3||legendary(p,s).equals(id));}
  private static boolean armor(ServerPlayer p,String id){for(var slot:SLOTS)if(slot!=EquipmentSlot.MAINHAND&&active(p,p.getItemBySlot(slot),id))return true;return false;}
  public static int cooldown(ServerPlayer p,ItemStack s,int ticks){double reduction=active(p,s,"trial_time")?.5:has(s,"trial_mastery")?.3:has(s,"trial_focus")?.2:has(s,"trial_recovery")?.1:0;return ticks<=0?ticks:Math.max(1,(int)Math.ceil(ticks*(1-reduction)));}
  public static List<ItemStack> rewards(TrialRewardRules.Key key,double luck,Random random){
@@ -61,11 +61,41 @@ public final class TrialRunes {
  private static boolean control(ServerPlayer p,LivingEntity t){return CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t);}
  private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer);}
  private static boolean primary(DamageSource s){return s.is(DamageTypes.PLAYER_ATTACK)||s.is(DamageTypeTags.IS_PROJECTILE)||s.getMsgId().endsWith("weapon_skill")||s.getMsgId().equals("kalin_sabre");}
+ // Delayed arrows use the weapon captured at launch, never the current hand.
+ private static ItemStack weapon(ServerPlayer p,DamageSource source){
+  if(source.getDirectEntity() instanceof org.slavicmyths.combat.WeaponProjectile thrown)return thrown.getPickupItemStackOrigin();
+  if(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow){
+   var snapshot=org.slavicmyths.item.ItemState.snapshot(p.registryAccess(),arrow.getPersistentData().getCompound("SlavicBow"));
+   return !snapshot.isEmpty()?snapshot:arrow.getWeaponItem()==null?ItemStack.EMPTY:arrow.getWeaponItem();
+  }
+  return p.getMainHandItem();
+ }
+ private record Origin(ServerPlayer owner,ItemStack weapon){}
+ private static final String POISON_ORIGIN="TrialPoisonOrigin";
+ private static void rememberPoison(LivingEntity target,ServerPlayer p,ItemStack weapon){
+  var tag=new net.minecraft.nbt.CompoundTag();tag.putUUID("Owner",p.getUUID());tag.put("Weapon",weapon.saveOptional(p.registryAccess()));target.getPersistentData().put(POISON_ORIGIN,tag);
+ }
+ @SubscribeEvent public static void effect(MobEffectEvent.Added e){
+  if(!e.getEffectInstance().getEffect().equals(MobEffects.POISON)||e.getEntity().level().isClientSide)return;
+  if(e.getEffectSource() instanceof ServerPlayer p)rememberPoison(e.getEntity(),p,p.getMainHandItem());
+  else e.getEntity().getPersistentData().remove(POISON_ORIGIN);
+ }
+ private static Origin origin(LivingEntity target,DamageSource source){
+  if(source.is(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE)&&target.hasEffect(MobEffects.POISON)){
+   var tag=target.getPersistentData().getCompound(POISON_ORIGIN);
+   if(tag.hasUUID("Owner")&&target.level() instanceof net.minecraft.server.level.ServerLevel level){
+    var p=level.getServer().getPlayerList().getPlayer(tag.getUUID("Owner"));
+    if(p!=null&&(source.getEntity()==null||source.getEntity()==p))return new Origin(p,org.slavicmyths.item.ItemState.snapshot(p.registryAccess(),tag.getCompound("Weapon")));
+   }
+  }
+  return source.getEntity() instanceof ServerPlayer p?new Origin(p,weapon(p,source)):null;
+ }
  private static boolean roll(ServerPlayer p,double chance){return p.getRandom().nextDouble()<chance;}
- private static String element(DamageSource s){String n=s.getMsgId();if(n.equals("cut")||n.contains("bleed"))return "blood";if(n.contains("poison")||n.contains("venom"))return "toxin";if(n.contains("mor")&&!n.contains("morozko"))return "mor";if(s.is(DamageTypeTags.IS_FIRE)||n.contains("fire")||n.contains("burn")||n.contains("ember"))return "fire";if(n.contains("frost")||n.contains("morozko")||s.is(DamageTypes.FREEZE))return "ice";if(n.contains("lightning")||n.equals("trial_thunder"))return "thunder";return "";}
+ private static String element(DamageSource s){if(s.is(net.neoforged.neoforge.common.NeoForgeMod.POISON_DAMAGE))return "toxin";String n=s.getMsgId();if(n.equals("cut")||n.equals("slavic_cut")||n.contains("bleed"))return "blood";if(n.contains("poison")||n.contains("venom"))return "toxin";if(n.contains("mor")&&!n.contains("morozko"))return "mor";if(s.is(DamageTypeTags.IS_FIRE)||n.contains("fire")||n.contains("burn")||n.contains("ember"))return "fire";if(n.contains("frost")||n.contains("morozko")||s.is(DamageTypes.FREEZE))return "ice";if(n.contains("lightning")||n.equals("trial_thunder"))return "thunder";return "";}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void damage(LivingDamageEvent.Pre e){
-  if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!hostile(p,e.getEntity())||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-  var s=e.getSource();var w=p.getMainHandItem();boolean direct=primary(s);String el=element(s);double mult=1;
+  var origin=origin(e.getEntity(),e.getSource());if(e.getNewDamage()<=0||origin==null)return;var p=origin.owner();
+  if(!eligible(p)||!hostile(p,e.getEntity())||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
+  var s=e.getSource();var w=origin.weapon();boolean direct=primary(s);String el=element(s);double mult=1;
   if(direct&&has(w,"trial_might"))mult+=.1;
   if(Set.of("fire","ice","thunder").contains(el)&&active(p,w,"trial_elements"))mult+=.5;
   else if(Set.of("blood","toxin","mor").contains(el)&&active(p,w,"trial_doom"))mult+=.75;
@@ -75,10 +105,10 @@ public final class TrialRunes {
  }
  @SubscribeEvent public static void hit(LivingDamageEvent.Post e){
   if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!primary(e.getSource())||!hostile(p,e.getEntity()))return;
-  var t=e.getEntity();var w=p.getMainHandItem();
+  var t=e.getEntity();var w=weapon(p,e.getSource());
   if(has(w,"trial_laceration")&&roll(p,.25))RareBleedEffect.applyRune(p,t);
   if(has(w,"trial_frostbite")&&roll(p,.25)&&control(p,t))t.addEffect(new MobEffectInstance(ModEffects.AUKA_FROST,100,0),p);
-  if(has(w,"trial_poison")&&roll(p,.25))t.addEffect(new MobEffectInstance(MobEffects.POISON,100,1),p);
+  if(has(w,"trial_poison")&&roll(p,.25)&&t.addEffect(new MobEffectInstance(MobEffects.POISON,100,1),p))rememberPoison(t,p,w);
   if(has(w,"trial_stagger")&&roll(p,.15)&&control(p,t))t.addEffect(new MobEffectInstance(ModEffects.DISORIENTATION,40,0),p);
   if(has(w,"trial_ignition")&&roll(p,.25)){t.igniteForSeconds(6);t.addEffect(new MobEffectInstance(ModEffects.SOLAR_BURN,100,0),p);}
   if(has(w,"trial_thunder")&&roll(p,.20)){t.hurt(MythDamageSources.periodic("trial_thunder",p),6);p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK,t.getX(),t.getY()+1,t.getZ(),20,.3,.5,.3,.1);}
