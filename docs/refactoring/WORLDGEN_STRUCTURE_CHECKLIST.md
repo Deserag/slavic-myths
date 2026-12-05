@@ -10,7 +10,7 @@ Codex работает с предметами/экипировкой: не ме
 ## Чек-лист
 - [x] Git tree: 42 native structure JSON, 40 structure_set JSON; weighted sets не равны one-to-one structures.
 - [x] S1a: перенести владельца DeferredRegister из swamp в world/structures/StructureRegistry, сохранив первые 8 swamp registrations, land_foundation и swamp_piece; старые SwampStructures поля — совместимые aliases. Перенести 13 registrars: camps, kurgans, chud, city, desert, badlands, trial structure registration (не dungeon mechanics).
-- [ ] S1b: остальные registrars (Nether, Navya, Cinder, Morovoy, Posad, sanctuary, serpent hill); общий registry lookup, native registration inventory. Не трогать порядок init в SlavicMyths.java и предметные регистраторы.
+- [x] S1b: остальные registrars (Nether, Navya, Cinder, Morovoy, Posad, sanctuary, serpent hill); общий registry lookup, native registration inventory. Не трогать порядок init в SlavicMyths.java и предметные регистраторы.
 - [ ] S2: единый каталог native structures, piece IDs, sets, biomes, placement metadata из authoritative datapack; сравнить с baseline, включая weighted sets и legacy piece IDs.
 - [ ] S3: изучить повторяющиеся terrain/height/biome/footprint helpers и устранить эквивалентное дублирование без изменения sample cache или алгоритмов размещения.
 - [ ] S4: согласовать каталоги семейств и уровней курганов/лагерей/болотных структур с существующими командами, профилями и public APIs; сохранить order, unknown-ID fallback.
@@ -21,3 +21,5 @@ Codex работает с предметами/экипировкой: не ме
 - S1a code prepared: new StructureRegistry owns the same deferred registries; SwampStructures preserves existing facade and occupied() logic. Original bus registration through facade unchanged, suppliers remain lazy. No resources modified. CI NOT_RUN, S1b next. Do not mark the entire stage done.
 
 - S1b: migrated remaining 12 registrars (Nether, Navya, Cinder, Morovoy, Posad, sanctuary, serpent hill) to common StructureRegistry. In SanctuaryContent and HillContent only structure registrations/import changed; all item/block/sound code retained. ExistingSiteSearch and TemplateSiteJobs resolve through shared registry; LandFoundationPiece reads canonical holder. No change to root event bus wiring. Next: registration parity and catalogue audit; CI pending.
+
+- S2/S4 code: StructureFamilies centralizes stable kurgan/camp IDs, large-site command list and legacy family/tier parsing; registrations and coverage IDs use the same constants. Native placement authoritative in JSON; legacy Profile numeric values not silently synchronized (kurgan native weighted set currently differs). Added structure_inventory.py for exact type/piece factory and ID parity, native catalog report, weighted sets and legacy reference diagnostics; offline family test. CI pending. No changes to native JSON or root bus.

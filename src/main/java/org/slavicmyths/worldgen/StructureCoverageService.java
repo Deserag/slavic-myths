@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.StructureFamilies;
+
 import java.util.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.placement.*;
@@ -16,12 +18,12 @@ public final class StructureCoverageService {
  private static final Map<String,Profile> PROFILES;
  static {
   var p=new LinkedHashMap<String,Profile>();
-  add(p,"kurgan_small","kurgan",Tier.SMALL,20,4,841973,0,8,0,1000000);
-  add(p,"kurgan_warrior","kurgan",Tier.MEDIUM,64,8,841974,0,10,0,4000000);
-  add(p,"kurgan_great","kurgan",Tier.LARGE,128,8,841975,0,12,0,12000000);
-  add(p,"bandit_camp_small","bandit",Tier.SMALL,20,4,803701,0,6,8,4096);
-  add(p,"bandit_camp_medium","bandit",Tier.MEDIUM,64,8,803729,0,8,8,8192);
-  add(p,"bandit_camp_large","bandit",Tier.LARGE,320,81,813797,0,10,10,16384);
+  add(p,StructureFamilies.KURGAN_SMALL,"kurgan",Tier.SMALL,20,4,841973,0,8,0,1000000);
+  add(p,StructureFamilies.KURGAN_WARRIOR,"kurgan",Tier.MEDIUM,64,8,841974,0,10,0,4000000);
+  add(p,StructureFamilies.KURGAN_GREAT,"kurgan",Tier.LARGE,128,8,841975,0,12,0,12000000);
+  add(p,StructureFamilies.CAMP_SMALL,"bandit",Tier.SMALL,20,4,803701,0,6,8,4096);
+  add(p,StructureFamilies.CAMP_MEDIUM,"bandit",Tier.MEDIUM,64,8,803729,0,8,8,8192);
+  add(p,StructureFamilies.CAMP_LARGE,"bandit",Tier.LARGE,320,81,813797,0,10,10,16384);
   add(p,"bog_causeway","swamp",Tier.SMALL,16,4,731269,7,4,8,2048);
   add(p,"swamp_remnants","swamp",Tier.SMALL,20,4,733745,7,4,8,2048);
   add(p,"fishing_camp","swamp",Tier.SMALL,20,4,732507,7,4,8,4096);

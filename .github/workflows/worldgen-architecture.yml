@@ -18,13 +18,16 @@ jobs:
       - run: python tools/refactoring/nether_biome_contract.py
       - run: python tools/refactoring/biome_tag_contract.py
       - run: python tools/refactoring/biome_policy_contract.py
+      - run: python tools/refactoring/structure_inventory.py
       - run: python tools/refactoring/biome_inventory.py --self-test
       - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: worldgen-biomes
-          path: build/reports/refactoring/worldgen-biomes.json
+          path: |
+            build/reports/refactoring/worldgen-biomes.json
+            build/reports/refactoring/worldgen-structures.json
           if-no-files-found: error
   build:
     runs-on: ubuntu-latest
@@ -39,6 +42,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Structure family regression
+        run: |
+          mkdir -p build/refactoring/structure-families
+          javac --release 21 -d build/refactoring/structure-families src/main/java/org/slavicmyths/world/structures/StructureFamilies.java tools/refactoring/StructureFamiliesOffline.java
+          java -cp build/refactoring/structure-families org.slavicmyths.refactoring.StructureFamiliesOffline
       - name: Settlement climate numerical regression
         run: |
           mkdir -p build/refactoring/settlement-climate
