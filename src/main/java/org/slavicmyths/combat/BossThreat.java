@@ -25,33 +25,7 @@ public final class BossThreat {
  private static Threat entry(Encounter e,Player p,long now){var t=e.players.computeIfAbsent(p.getUUID(),id->new Threat(now));decay(t,now);return t;}
  private static void decay(Threat t,long now){t.score*=Math.pow(.5,Math.max(0,now-t.last)/160D);t.last=now;}
  public static boolean attacking(Mob b){
-  if(b instanceof LivingThreatBoss s)return s.threatAttackLocked();
-  if(b.swinging)return true;
-  if(b instanceof org.slavicmyths.icequeen.IceQueen q)return q.action()!=org.slavicmyths.icequeen.IceQueen.IDLE;
-  if(b instanceof org.slavicmyths.entity.LandSpiritEntity s&&s.morState()!=0)return s.morSkill()!=0;
-  if(b instanceof org.slavicmyths.sisters.SisterBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.sisters.LomeyaBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.sisters.NeveyaBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.sisters.ViyBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.sisters.AgneyaBoss s)return s.attackPoseTicks(0)>=0;
-  if(b instanceof org.slavicmyths.sisters.LedeyaBoss s)return s.attackTicks(0)>=0;
-  if(b instanceof org.slavicmyths.posad.boss.PosadBoss s)return s.move()!=org.slavicmyths.posad.boss.PosadBoss.Move.IDLE;
-  if(b instanceof org.slavicmyths.netherboss.NetherSummonBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.StratimBirdEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.OceanZmeyEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.DeepSeaSerpentEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.TsarPikeEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.PharaohkaEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.ZhelvaEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.morozko.Morozko s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.karachun.Karachun s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.morovoy.MorovoyFireZmey s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.bandit.NightingaleEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.skim.SkimBeastEntity s)return s.action()!=org.slavicmyths.skim.SkimAction.IDLE;
-  if(b instanceof org.slavicmyths.marinka.MarinkaEntity s)return s.action()!=org.slavicmyths.marinka.WitchAction.IDLE;
-  if(b instanceof org.slavicmyths.finist.KartausEntity s)return s.action()!=org.slavicmyths.finist.FalconAction.IDLE;
-  if(b instanceof org.slavicmyths.earth.EarthSpirit s)return s.action()!=org.slavicmyths.earth.EarthRules.Action.IDLE;
-  return false;
+  return org.slavicmyths.entity.boss.BossAttackState.attacking(b);
  }
  /** Same encounter ledger and decay as other bosses; Sand King additionally tracks non-player aggressors. */
  public static boolean recordedAttacker(Mob boss,LivingEntity attacker){

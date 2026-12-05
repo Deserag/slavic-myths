@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/refactoring/command_registration_audit.py
+      - run: python tools/refactoring/entity_architecture_inventory.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py
@@ -34,6 +35,7 @@ jobs:
           path: |
             build/reports/commands-offline/registration-audit.json
             build/reports/refactoring/repository-data.json
+            build/reports/refactoring/entity-architecture.json
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
             build/reports/refactoring/worldgen-geology.json
