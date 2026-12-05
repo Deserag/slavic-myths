@@ -1,0 +1,200 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :clean
+
+> Task :createMinecraftArtifacts
+Loaded 145 artifacts from D:\........... ........... ....\slavic-myths\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ DONE  Completed downloadJson in 0.02s
+*** Started working on downloadClientMappings
+*** Started working on downloadServer
+*** Started working on downloadClient
+ DONE  Completed downloadClient in 0.02s
+ DONE  Completed downloadServer in 0.02s
+ DONE  Completed downloadClientMappings in 0.02s
+*** Started working on stripClient
+ REUSE Used cache of stripClient in 0.00s
+*** Started working on mergeMappings
+ REUSE Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ REUSE Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ REUSE Used cache of stripServer in 0.00s
+*** Started working on merge
+ REUSE Used cache of merge in 0.00s
+*** Started working on rename
+ REUSE Used cache of rename in 0.00s
+*** Started working on decompile
+ REUSE Used cache of decompile in 0.00s
+*** Started working on inject
+ REUSE Used cache of inject in 0.00s
+*** Started working on patch
+ REUSE Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ REUSE Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ REUSE Used cache of transformSources in 0.00s
+*** Started working on recompile
+ REUSE Used cache of recompile in 0.01s
+*** Started working on sourcesWithNeoForge
+ REUSE Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ REUSE Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ REUSE Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+ Deleted 19 outdated lock files
+Total runtime: 1.05s
+
+
+> Task :compileJava FROM-CACHE
+> Task :generateBadlandsRewardAssets
+> Task :generateHalaAssets
+Hala V2: 2781 cuboids, 13 collision groups, 12 animation tracks
+
+> Task :generateIndrikAssets
+solid 5851 surface 2013 rig shell 3669 dimensions [20 29 47] components before repair 8
+Exported 3669 cuboids 23 bones 13 actions 189064 bytes
+
+> Task :generateLamyaAssets
+Lamya exported 0 idle
+Lamya exported 1 glide
+Lamya exported 2 glide
+Lamya exported 3 fire
+Lamya exported 4 solar
+Lamya exported 5 wind
+Lamya exported 6 claw
+Lamya exported 7 tail_sweep
+Lamya exported 8 tail_sting
+Lamya exported 9 drought
+Lamya exported 10 combo_fire_wind
+Lamya exported 11 combo_sun_wind
+Lamya exported 12 combo_fire_sun
+Lamya exported 13 ultimate
+Lamya exported 14 cast
+Lamya exported 15 cast
+Lamya exported 16 idle
+Lamya exported 17 idle
+Lamya mesh: 49311 vertices 39668 quads
+
+> Task :generateLostOasisAssets
+Gallery light audit: 1528 min 8 max 14 below8 0
+Final exported gallery light: 1523 8
+Lost Oasis V1: 78130 occupied blocks; 105 117 47
+
+> Task :generateSandKingAssets
+327 cuboids, 26 hit groups, 299 keyframes: 2122406 bytes
+13 original mono OGG sound effects
+Sand King assets verified: geometry and 13 OGG files.
+
+> Task :verifyRejectedVoiceQuarantine
+> Task :processResources
+> Task :verifyCreativeCatalogResource
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :compileDungeonPlanCheckJava FROM-CACHE
+> Task :processDungeonPlanCheckResources NO-SOURCE
+> Task :dungeonPlanCheckClasses UP-TO-DATE
+
+> Task :verifyDungeonPlan
+3000 layouts checked; combined arenas: 606
+
+> Task :check
+> Task :build
+
+> Task :compileBadlandsCheckJava
+
+Note: D:\Модификации славянского мода\slavic-myths\tools\badlands-tests\gametest\org\slavicmyths\dungeon\MountainMineGameTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :processBadlandsCheckResources
+> Task :badlandsCheckClasses
+
+> Task :downloadAssets
+Loaded 145 artifacts from D:\........... ........... ....\slavic-myths\build\tmp\downloadAssets\nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: C:\Users\pavel\.gradle\caches\neoformruntime\assets
+  DL    https://piston-meta.mojang.com/v1/packages/9b16298b1dc0697878cec88bb2d96168f5239e4f/17.json
+
+> Task :writeBadlandsTestsLegacyClasspath
+> Task :prepareBadlandsTestsRun
+
+> Task :runBadlandsTests
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[19:24:49] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.255, --fml.neoFormVersion, 20240808.144430]
+[19:24:49] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.12+7-LTS-205
+[19:24:49] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[19:24:49] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[19:24:50] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/pavel/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[19:24:50] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[19:24:50] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.5.1+1.21.1 (curios)
+		Just Enough Items 19.51.0.418 (jei)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.255 (neoforge)
+		Slavic Myths 2.6.1-ocean-accessories-20261121 (slavicmyths)
+[19:24:51] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[19:24:51] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[19:24:51] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[19:24:51] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[19:24:52] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[19:24:52] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[19:24:57] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[19:24:57] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[19:24:57] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[19:24:57] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[19:24:57] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[19:24:57] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.255, for MC 1.21.1
+[19:25:01] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:25:01] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[19:25:01] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[19:25:01] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [slavicmyths_accessories278]
+[19:25:02] [main/INFO] [minecraft/RecipeManager]: Loaded 2458 recipes
+[19:25:02] [main/INFO] [minecraft/AdvancementTree]: Loaded 1736 advancements
+[19:25:02] [main/INFO] [Curios API/]: Loaded 10 curio slots
+[19:25:02] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[19:25:04] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:25:04] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[19:25:04] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 120 ms
+[19:25:04] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[19:25:04] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[19:25:04] [Server thread/INFO] [minecraft/GameTestServer]: 37 tests are now running at position -8480573, -59, 9995545!
+[19:25:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (37 tests)...
+[19:25:05] [Server thread/INFO] [minecraft/GameTestServer]: [                                     ]
+[19:25:05] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++_++++__+++]
+[19:25:05] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++_+++++_+++]
+[19:25:05] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++_+++++_+++]
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++_+++++++++]
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++]
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: ========= 37 GAME TESTS COMPLETE IN 1.607 s ======================
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: All 37 required tests passed :)
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:25:06] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///D:/%D0%9C%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8%20%D1%81%D0%BB%D0%B0%D0%B2%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B4%D0%B0/slavic-myths/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 48s
+21 actionable tasks: 19 executed, 2 from cache
