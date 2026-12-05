@@ -6,3 +6,8 @@ Six approved concepts: gusli, balalaika, domra, gudok, svirel, tambourine. The o
 - Server broadcasts spatial note events; no persistent loop for new instruments. Require main hand and empty offhand. Two-hand carry and playing poses, mirrored by dominant hand; separate gudok bow.
 - No new boss or combat balance changes.
 - Build, actual client rendering, audio audition and multiplayer tests are NOT yet verified. Do not mark this patch fully complete before those checks. Ensemble synchronization and the remaining six instruments are out of this first implementation.
+
+## Follow-up — sound identity and third-person flute
+- Replaced four note samples with 16 kHz mono Vorbis: gusli resonant pluck, balalaika multi-string dry strum, domra picked tremolo, gudok sustained bowed timbre. Each has three independent original phrases and differentiated timing/dynamics. Svirel and tambourine audio unchanged. No existing song was used. Synthetic approximations, not live recordings.
+- Svirel in third person: mouthpiece uses the actual head-part transform and the same axis as two calculated grip targets. Head look is limited only visually while carrying the flute; first-person rendering unchanged. Other models/poses untouched.
+- Static asset and source checks only. Gradle and client verification still pending; the user must be able to check mouth/hand contact with both skins, handedness, crouch and movement, plus listen to all three tunes per instrument.

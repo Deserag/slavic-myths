@@ -70,18 +70,22 @@ public final class FolkInstrumentRender {
                 @Override public void setupAnim(AbstractClientPlayer p,float swing,float amount,float age,float yaw,float pitch){
                     super.setupAnim(p,swing,amount,age,yaw,pitch);
                     Kind k=selected(p);if(k==null)return;
+                    if(k==Kind.SVIREL){
+                        poseSvirel(this,p,age);
+                        return;
+                    }
                     float m=motion(p,age,k);
                     var main=sign(p)>0?rightArm:leftArm;
                     var other=sign(p)>0?leftArm:rightArm;
-                    main.xRot=k==Kind.SVIREL?-1.90F:-1.05F;
-                    other.xRot=k==Kind.SVIREL?-1.75F:-1.08F;
+                    main.xRot=-1.05F;
+                    other.xRot=-1.08F;
                     main.yRot=-sign(p)*.18F;other.yRot=sign(p)*.18F;
                     main.zRot=-sign(p)*.32F;other.zRot=sign(p)*.32F;
                     switch(k){
                         case GUSLI -> {main.xRot+=m*.14F;main.zRot+=m*.13F;}
                         case BALALAIKA,DOMRA -> {main.xRot+=m*.18F;main.zRot+=m*.15F;other.xRot=-1.24F;}
                         case GUDOK -> {main.zRot+=m*.28F;other.xRot=-1.20F;}
-                        case SVIREL -> {main.xRot+=m*.025F;other.xRot-=m*.025F;}
+                        case SVIREL -> { /* handled by head-relative grip solver above */ }
                         case BUBEN -> {main.xRot+=m*.30F;main.zRot+=m*.13F;}
                     }
                     rightSleeve.copyFrom(rightArm);leftSleeve.copyFrom(leftArm);
@@ -97,9 +101,23 @@ public final class FolkInstrumentRender {
         @Override public void render(PoseStack pose,MultiBufferSource buffer,int light,AbstractClientPlayer p,
                 float swing,float amount,float partial,float age,float yaw,float pitch){
             Kind k=selected(p);if(k==null||p.isInvisible())return;
+            if(k==Kind.SVIREL){
+                pose.pushPose();
+                try{
+                    // ModelPart applies exactly the same head-local transform used by the arms.
+                    getParentModel().head.translateAndRotate(pose);
+                    pose.translate(0,FLUTE_MOUTH_Y/16.0,FLUTE_MOUTH_Z/16.0);
+                    pose.mulPose(Axis.XP.rotationDegrees(180-FLUTE_ANGLE));
+                    pose.scale(FLUTE_SCALE,FLUTE_SCALE,FLUTE_SCALE);
+                    // The upper end (model Y=15) is the mouthpiece, not the item centre.
+                    pose.translate(0,-7.0/16.0,0);
+                    draw(p.getMainHandItem(),pose,buffer,light,p);
+                }finally{pose.popPose();}
+                return;
+            }
             float m=motion(p,age,k);int s=sign(p);
             pose.pushPose();
-            pose.translate(0,k==Kind.SVIREL?.24:.57,p.isCrouching()?-.48:-.55);
+            pose.translate(0,.57,p.isCrouching()?-.48:-.55);
             pose.mulPose(Axis.XP.rotationDegrees(180));
             instrumentPose(pose,k,s,p.getMainHandItem().getItem()==ModItems.GUSLI.get(),m,false);
             draw(p.getMainHandItem(),pose,buffer,light,p);pose.popPose();
@@ -109,6 +127,40 @@ public final class FolkInstrumentRender {
                 pose.scale(.73F,.73F,.73F);bow(p.getMainHandItem(),pose,buffer,light,s<0);pose.popPose();
             }
         }
+    }
+    // All coordinates are vanilla player-model pixels: Y down, front is -Z.
+    private static final float FLUTE_MOUTH_Y=-1.7F,FLUTE_MOUTH_Z=-4.15F;
+    private static final float FLUTE_ANGLE=42F,FLUTE_SCALE=.84F;
+    private static void poseSvirel(PlayerModel<AbstractClientPlayer> model,AbstractClientPlayer p,float age){
+        // A wind instrument is held to the lips: don't let a free-look yaw twist
+        // the mouthpiece behind the shoulders. The player's actual camera is unchanged.
+        model.head.yRot=Mth.clamp(model.head.yRot,-.28F,.28F);
+        model.head.xRot=Mth.clamp(model.head.xRot,-.22F,.28F);
+        model.hat.copyFrom(model.head);
+        int s=sign(p);
+        var main=s>0?model.rightArm:model.leftArm;
+        var other=s>0?model.leftArm:model.rightArm;
+        float motion=playing(p)?Mth.sin(age*.7F)*.12F:0;
+        // Upper/lower grip positions derived from the mouthpiece axis.
+        // Small lateral offset keeps the tube between the cubic hands.
+        aimGrip(main,fluteGrip(model.head,-s*1.35F,8.5F,motion));
+        aimGrip(other,fluteGrip(model.head,s*1.35F,5.4F,-motion));
+        model.rightSleeve.copyFrom(model.rightArm);
+        model.leftSleeve.copyFrom(model.leftArm);
+    }
+    private static org.joml.Vector3f fluteGrip(net.minecraft.client.model.geom.ModelPart head,float x,float along,float motion){
+        float rad=FLUTE_ANGLE*Mth.DEG_TO_RAD;
+        var v=new org.joml.Vector3f(x,FLUTE_MOUTH_Y+along*Mth.cos(rad)+motion,
+            FLUTE_MOUTH_Z-along*Mth.sin(rad));
+        v.rotate(new org.joml.Quaternionf().rotationZYX(head.zRot,head.yRot,head.xRot));
+        return v.add(head.x,head.y,head.z);
+    }
+    private static void aimGrip(net.minecraft.client.model.geom.ModelPart arm,org.joml.Vector3f target){
+        float dx=target.x-arm.x,dy=target.y-arm.y,dz=target.z-arm.z;
+        float horizontal=(float)Math.sqrt(dx*dx+dz*dz);
+        arm.xRot=(float)Math.atan2(-horizontal,dy);
+        arm.yRot=(float)Math.atan2(-dx,-dz);
+        arm.zRot=0;
     }
     private static void instrumentPose(PoseStack pose,Kind k,int s,boolean magical,float m,boolean first){
         float scale=first?.84F:.71F;
