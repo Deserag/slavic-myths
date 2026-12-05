@@ -63,6 +63,12 @@ jobs:
           mkdir -p build/refactoring/structure-families
           javac --release 21 -d build/refactoring/structure-families src/main/java/org/slavicmyths/world/structures/StructureFamilies.java tools/refactoring/StructureFamiliesOffline.java
           java -cp build/refactoring/structure-families org.slavicmyths.refactoring.StructureFamiliesOffline
+      - name: Geology numerical regression
+        run: |
+          mkdir -p build/refactoring/geology
+          javac --release 21 -d build/refactoring/geology src/main/java/org/slavicmyths/industry/BogIronRules.java src/main/java/org/slavicmyths/navya/NavyaProfile.java tools/refactoring/GeologyRulesOffline.java tools/navya-tests/org/slavicmyths/verify/NavyaProfileCheck.java
+          java -cp build/refactoring/geology org.slavicmyths.refactoring.GeologyRulesOffline
+          java -cp build/refactoring/geology org.slavicmyths.verify.NavyaProfileCheck
       - name: Settlement climate numerical regression
         run: |
           mkdir -p build/refactoring/settlement-climate

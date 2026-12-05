@@ -2,6 +2,21 @@ package org.slavicmyths.navya;
 
 /** Continuous bounded geology, sampled identically by worldgen and offline QA. */
 public final class NavyaProfile {
+    public static final int BIOME_SAMPLE_Y = 80;
+    public static final int MIN_TERRAIN_Y = 33;
+    public static final int MAX_TERRAIN_Y = 144;
+    public static final int LAVA_SAMPLE_Y = 31;
+    public static final int BLEND_SAMPLE_DISTANCE = 12;
+
+    /** Same ordered rounding as the original geology feature at a biome boundary. */
+    public static Column blend(Column target, int nativeFloor, int neighbors) {
+        double blend = neighbors / 5.;
+        int upper = (int) Math.round(nativeFloor * (1 - blend) + target.upper() * blend);
+        int middle = (int) Math.round(Math.min(nativeFloor, upper - 6) * (1 - blend)
+                + target.middle() * blend);
+        return new Column(target.lower(), middle, upper, target.pillar());
+    }
+
     public record Column(int lower,int middle,int upper,double pillar) { }
     private static long mix(long x){x=(x^(x>>>30))*0xbf58476d1ce4e5b9L;x=(x^(x>>>27))*0x94d049bb133111ebL;return x^(x>>>31);}
     private static double value(long seed,int x,int z){return (mix(seed+x*341873128712L+z*132897987541L)>>>11)*0x1.0p-52-1;}
