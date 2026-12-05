@@ -35,6 +35,48 @@ public final class ManualStructureRecordsSmoke {
         return tag;
     }
 
+    private static void checkSearch() {
+        var data = new ManualStructureRecords();
+        var origin = new BlockPos(0, 64, 0);
+        UUID first = new UUID(1, 1), tie = new UUID(1, 2), outside = new UUID(1, 3);
+        UUID wrongFamily = new UUID(1, 4), wrongTier = new UUID(1, 5), vertical = new UUID(1, 6);
+        // Deliberately separate arrival from bounds: the generic selector must not impose native validation.
+        var bounds = new BoundingBox(0, 64, 0, 0, 64, 0);
+        data.add(first, "kurgan", 1, new BlockPos(-1024, 64, 0), bounds);
+        data.add(tie, "kurgan", 1, new BlockPos(1024, 64, 0), bounds);
+        data.add(outside, "kurgan", 1, new BlockPos(1025, 64, 0), bounds);
+        data.add(wrongFamily, "construction", 1, origin, bounds);
+        data.add(wrongTier, "kurgan", 2, origin, bounds);
+        data.add(vertical, "kurgan", 1, new BlockPos(0, 1089, 0), bounds);
+        equal(first, SavedSiteSearch.nearestTier(data.entries(), origin, "kurgan", 1).orElseThrow().id());
+        equal(wrongTier, SavedSiteSearch.nearestFamily(data.entries(), origin, "kurgan").orElseThrow().id());
+        var visited = new java.util.ArrayList<UUID>();
+        var result = SavedSiteSearch.nearest(data.entries(), origin, 1024,
+                e -> e.family().equals("kurgan") && e.tier() == 1,
+                e -> { visited.add(e.id()); return !e.id().equals(first); });
+        equal(tie, result.orElseThrow().id());
+        equal(List.of(first, tie), visited);
+        equal(true, SavedSiteSearch.nearest(data.entries(), origin, 1023,
+                e -> e.family().equals("kurgan") && e.tier() == 1, e -> true).isEmpty());
+        equal(true, SavedSiteSearch.nearestFamily(data.entries(), origin, "missing").isEmpty());
+    }
+
+    private static void checkPriority() {
+        var ids = List.of("chud_city", "chud_abandoned", "serpent_hill", "desert_trial_dungeon",
+                "badlands_trial_dungeon", "badlands_mountain_mine", "basilisk_temple",
+                "malachite_kingdom", "morovoy_raven_arena", "morovoy_fire_zmey_arena",
+                "posad", "bandit_camp", "kurgan", "morovoy_raven_arena_extra");
+        for (String namespace : List.of("slavicmyths", "minecraft", "other")) {
+            for (int i = 0; i < ids.size(); i++) {
+                var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(namespace, ids.get(i));
+                equal(namespace.equals("slavicmyths") && i == 7, StructureNeighborPolicy.excludesSimple(id));
+                equal(namespace.equals("slavicmyths") && i < 10, StructureNeighborPolicy.excludesAccepted(id));
+            }
+        }
+        equal(false, StructureNeighborPolicy.excludesSimple(null));
+        equal(false, StructureNeighborPolicy.excludesAccepted(null));
+    }
+
     public static void main(String[] args) {
         UUID a = new UUID(0, 1), b = new UUID(0, 2), c = new UUID(0, 3);
         var data = new ManualStructureRecords();
@@ -78,6 +120,8 @@ public final class ManualStructureRecordsSmoke {
         equal(List.of(61,58,-102,145,96,-18), coords(migrated.entries().get(1).bounds()));
         var modern = migrated.save(new CompoundTag(), null);
         equal(modern, ManualStructureRecords.load(modern).save(new CompoundTag(), null));
+        checkSearch();
+        checkPriority();
         System.out.println("PASS manual records: " + assertions + " index/NBT assertions");
     }
 }

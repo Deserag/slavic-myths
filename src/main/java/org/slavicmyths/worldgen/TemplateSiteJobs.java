@@ -21,7 +21,7 @@ public final class TemplateSiteJobs {
  private static final Map<ServerLevel,Job> JOBS=new HashMap<>();
  public static int create(CommandSourceStack source,String id){return create(source,id,false);}
  public static int create(CommandSourceStack source,String id,boolean next){
-  var world=source.getLevel();if(world.dimension()!=net.minecraft.world.level.Level.OVERWORLD){source.sendFailure(net.minecraft.network.chat.Component.literal("Создание доступно только в обычном мире."));return 0;}var existing=ManualStructureRecords.get(world).entries().stream().filter(e->e.family().equals("site/"+id)&&e.arrival().distSqr(BlockPos.containing(source.getPosition()))<=1024.*1024).min(Comparator.comparingDouble(e->e.arrival().distSqr(BlockPos.containing(source.getPosition()))));
+  var world=source.getLevel();if(world.dimension()!=net.minecraft.world.level.Level.OVERWORLD){source.sendFailure(net.minecraft.network.chat.Component.literal("Создание доступно только в обычном мире."));return 0;}var existing=SavedSiteSearch.nearestFamily(ManualStructureRecords.get(world).entries(), BlockPos.containing(source.getPosition()), "site/"+id);
   if(!next&&existing.isPresent()){source.sendSuccess(()->Component.literal(id+": "+existing.get().arrival().toShortString()),false);return 1;}
   if(JOBS.containsKey(world)){source.sendFailure(Component.literal("Создание небольшой постройки уже выполняется."));return 0;}
   var spec=TemplateSiteCatalog.find(id);

@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Inspect actual starts only. Never requests a chunk or invokes placement/worldgen. */
 public final class ExistingSiteSearch {
- public static int locate(CommandSourceStack source,String id){return locate(source,id,1024);}
+ public static int locate(CommandSourceStack source,String id){return locate(source,id,SavedSiteSearch.DEFAULT_RADIUS);}
  public static int locate(CommandSourceStack source,String id,int radius){return locate(source,id,radius,true);}
  public static int locate(CommandSourceStack source,String id,int radius,boolean reportMissing){
   var world=source.getLevel();var at=BlockPos.containing(source.getPosition());
@@ -18,7 +18,9 @@ public final class ExistingSiteSearch {
   BlockPos nearest=null;double distance=(double)radius*radius;int range=(radius+15)/16;
   // Completed manual records survive unload/restart; construction reservations never qualify.
   // If their owning start is loaded below, the actual start provides the independent native path.
-  var saved=ManualStructureRecords.get(world).entries().stream().filter(v->v.family().equals(id)&&v.arrival().distSqr(at)<=(double)radius*radius&&v.bounds().isInside(v.arrival())&&validLoadedRecord(world,type,v.arrival())).min(java.util.Comparator.comparingDouble(v->v.arrival().distSqr(at)));
+  var saved=SavedSiteSearch.nearest(ManualStructureRecords.get(world).entries(), at, radius,
+      v -> v.family().equals(id),
+      v -> v.bounds().isInside(v.arrival()) && validLoadedRecord(world,type,v.arrival()));
   if(saved.isPresent()){var pos=saved.get().arrival();source.sendSuccess(()->Component.literal(id+": сохранённая завершённая постройка "+pos.toShortString()+" (чанки не загружались)"),false);return 1;}
   if(type!=null)for(int x=(at.getX()>>4)-range;x<=(at.getX()>>4)+range;x++)for(int z=(at.getZ()>>4)-range;z<=(at.getZ()>>4)+range;z++){
    var chunk=world.getChunkSource().getChunkNow(x,z);if(chunk==null)continue;
