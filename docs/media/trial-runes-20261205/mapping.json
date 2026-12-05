@@ -1,0 +1,318 @@
+{
+  "source": "approved-labelled-reference.png",
+  "source_sha256": "67a199ed6153b0fafa7c1f03013a8016f86dc4e4a0bbe622b78df292ec5a4da0",
+  "size": [
+    32,
+    32
+  ],
+  "runes": [
+    {
+      "id": "rune_trial_health",
+      "reference_label": "Руна Здоровья",
+      "crop": [
+        289,
+        18,
+        465,
+        183
+      ],
+      "sha256": "f964d96cbf56175980ca2bb217d0c09a557ca8bfe1859c861a5ee912fa2c8e6a"
+    },
+    {
+      "id": "rune_trial_guard",
+      "reference_label": "Руна Защиты",
+      "crop": [
+        543,
+        17,
+        720,
+        164
+      ],
+      "sha256": "816083ec98699c620dfc7bfcef79bba33bad57b372921968be0a99bc5f93cd84"
+    },
+    {
+      "id": "rune_trial_might",
+      "reference_label": "Руна Силы",
+      "crop": [
+        787,
+        17,
+        963,
+        184
+      ],
+      "sha256": "44fcb2f2ba1eb88d3661908d82950c5d88b960be23ed727fc7b7759dc15e1cef"
+    },
+    {
+      "id": "rune_trial_recovery",
+      "reference_label": "Руна Восстановления",
+      "crop": [
+        1047,
+        16,
+        1218,
+        167
+      ],
+      "sha256": "35cd8ba1ea2a642998e167d81ab52b2888b689ae3c193c0c9298ee08fd5d9bbf"
+    },
+    {
+      "id": "rune_trial_tempering",
+      "reference_label": "Руна Закалки",
+      "crop": [
+        1311,
+        17,
+        1488,
+        184
+      ],
+      "sha256": "774a6b7c9c5659e5ec77c235357ff4a8df533b801128b396cefaa0540cbac5b0"
+    },
+    {
+      "id": "rune_trial_vitality",
+      "reference_label": "Руна Живучести",
+      "crop": [
+        248,
+        245,
+        406,
+        400
+      ],
+      "sha256": "9b56b70084b9d064d43048ad202f15c5edfc2c822ffa246771859f58d462daa7"
+    },
+    {
+      "id": "rune_trial_blood",
+      "reference_label": "Руна Кровавого лезвия",
+      "crop": [
+        438,
+        246,
+        586,
+        399
+      ],
+      "sha256": "dcc3d01179ef27d4ca36b7af6c00228fc51d0e6830405636c592d1aef0fa4ee7"
+    },
+    {
+      "id": "rune_trial_fire",
+      "reference_label": "Руна Пламенного сердца",
+      "crop": [
+        614,
+        244,
+        769,
+        400
+      ],
+      "sha256": "d94b07180b07049ec2ed90f93d1ed73cf58855d89314db49a0fd65bee3605b05"
+    },
+    {
+      "id": "rune_trial_ice",
+      "reference_label": "Руна Ледяного сердца",
+      "crop": [
+        794,
+        243,
+        947,
+        400
+      ],
+      "sha256": "7381598899ac519d2f322a921ee0e36a5e91b7c5fe7476080da1d16e9340811f"
+    },
+    {
+      "id": "rune_trial_toxin",
+      "reference_label": "Руна Токсичности",
+      "crop": [
+        970,
+        244,
+        1130,
+        399
+      ],
+      "sha256": "545d5b81f29d5da32bfa1e624995b1a63e3ff8010de6a214d8b8c3ccd3b92859"
+    },
+    {
+      "id": "rune_trial_mor",
+      "reference_label": "Руна Моровой силы",
+      "crop": [
+        1160,
+        243,
+        1324,
+        400
+      ],
+      "sha256": "9ecee993eaea88abcd36abce62b70846efea76ebb1693cf14630bd2feac2e0a0"
+    },
+    {
+      "id": "rune_trial_focus",
+      "reference_label": "Руна Сосредоточения",
+      "crop": [
+        1347,
+        243,
+        1507,
+        400
+      ],
+      "sha256": "782c58cb2558573bc3f285b14514155579617924b282dc43be3b0e3164ccaca7"
+    },
+    {
+      "id": "rune_trial_laceration",
+      "reference_label": "Руна Рассечения",
+      "crop": [
+        197,
+        498,
+        339,
+        648
+      ],
+      "sha256": "79969fb49b8e9b96917fe83da94f73b28db2da6de9a1afaa8bc70564a1717e63"
+    },
+    {
+      "id": "rune_trial_frostbite",
+      "reference_label": "Руна Обморожения",
+      "crop": [
+        341,
+        498,
+        488,
+        649
+      ],
+      "sha256": "a7332002d87457094d0b6aaf6ce788e7658a2ad30451f9aedd801ea1f5a4a859"
+    },
+    {
+      "id": "rune_trial_poison",
+      "reference_label": "Руна Отравления",
+      "crop": [
+        490,
+        498,
+        631,
+        647
+      ],
+      "sha256": "c80e28236ecaae620b1104ee8fee84f54fa98e00737f0910aae26be62d4205fa"
+    },
+    {
+      "id": "rune_trial_stagger",
+      "reference_label": "Руна Сокрушения",
+      "crop": [
+        635,
+        498,
+        781,
+        648
+      ],
+      "sha256": "0b9557c54df131c69309ba52f4e98c0a31cd16e5e29968d841e94ab60b7c0423"
+    },
+    {
+      "id": "rune_trial_thunder",
+      "reference_label": "Руна Грозового удара",
+      "crop": [
+        782,
+        498,
+        930,
+        648
+      ],
+      "sha256": "f3854b96f55202962c557a9097b989483ab70108cefb667b9bc8e4888e15ed5c"
+    },
+    {
+      "id": "rune_trial_ignition",
+      "reference_label": "Руна Воспламенения",
+      "crop": [
+        932,
+        498,
+        1083,
+        648
+      ],
+      "sha256": "7cd4ea65964a995f8c7454a718af6dcdfe95adfa42bb1a9eece5402c76449263"
+    },
+    {
+      "id": "rune_trial_mastery",
+      "reference_label": "Руна Мастерства",
+      "crop": [
+        1086,
+        498,
+        1230,
+        648
+      ],
+      "sha256": "2c0412dfd02430576616260915428aaa2c43d24734e77ce2bc9d5347f2b6058a"
+    },
+    {
+      "id": "rune_trial_fortress",
+      "reference_label": "Руна Крепости",
+      "crop": [
+        1231,
+        498,
+        1374,
+        648
+      ],
+      "sha256": "b43acfd19f5d7c2d1a18337c8c71046412bf6ef9a6abdf6aa176f174a7eff29a"
+    },
+    {
+      "id": "rune_trial_steel",
+      "reference_label": "Руна Стального тела",
+      "crop": [
+        1375,
+        498,
+        1520,
+        648
+      ],
+      "sha256": "3b152730b1489185a7ca23ff3a294fdebbbab2603c82d6a7cc082edee53fd189"
+    },
+    {
+      "id": "rune_trial_echo",
+      "reference_label": "Руна Эха удара",
+      "crop": [
+        251,
+        737,
+        425,
+        918
+      ],
+      "sha256": "d127d2e4d0c2a5c238a0d4a3f3cc5ba4c10de10d56d8bba67938c5d81910b57d"
+    },
+    {
+      "id": "rune_trial_titan",
+      "reference_label": "Руна Титана",
+      "crop": [
+        433,
+        737,
+        604,
+        918
+      ],
+      "sha256": "3a09ea6dfa8afd2f4d4f494619958a83d68aecf09569ee883e57e30521ddf215"
+    },
+    {
+      "id": "rune_trial_bastion",
+      "reference_label": "Руна Неприступности",
+      "crop": [
+        606,
+        737,
+        780,
+        918
+      ],
+      "sha256": "20d0fef01eacb3b054fc58b19bca94c3616d9076a232cda5f666f1518e7a0f93"
+    },
+    {
+      "id": "rune_trial_elements",
+      "reference_label": "Руна Повелителя стихий",
+      "crop": [
+        790,
+        737,
+        965,
+        918
+      ],
+      "sha256": "4cce4ba7c9ea83699bbfe77bda4e97451517d065f767e359773d018d30777e2b"
+    },
+    {
+      "id": "rune_trial_time",
+      "reference_label": "Руна Искажения времени",
+      "crop": [
+        969,
+        737,
+        1142,
+        918
+      ],
+      "sha256": "b90de668142261d1692f82191fa1d3da55b0ad434912cb04b6ac2380988a08a2"
+    },
+    {
+      "id": "rune_trial_doom",
+      "reference_label": "Руна Неизбежной смерти",
+      "crop": [
+        1146,
+        737,
+        1326,
+        918
+      ],
+      "sha256": "b63198e42ea1111c479dec6c94e64933e9e3773e15b021a992cc57170e03950a"
+    },
+    {
+      "id": "rune_trial_immortal",
+      "reference_label": "Руна Бессмертия",
+      "crop": [
+        1329,
+        737,
+        1520,
+        918
+      ],
+      "sha256": "3d8d6d7c3e9bcaa0348f42be047a92897cac784802a8b42ded0b52a06a71d047"
+    }
+  ]
+}
