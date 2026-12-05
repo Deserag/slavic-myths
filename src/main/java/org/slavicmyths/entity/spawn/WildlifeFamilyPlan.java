@@ -1,4 +1,4 @@
-package org.slavicmyths.entity;
+package org.slavicmyths.entity.spawn;
 
 import net.minecraft.util.RandomSource;
 

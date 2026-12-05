@@ -1,4 +1,5 @@
 package org.slavicmyths.combat;
+import org.slavicmyths.entity.boss.BossHealthDisplay;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,9 +37,7 @@ public final class CreatureBossBar extends ServerBossEvent {
  @Override public void setColor(BossEvent.BossBarColor color){super.setColor(owner==null?color:BossBarPalette.colorFor(owner.getType(),color));}
  /** Shared formatter for group encounters with their own saved health ledger. */
  public static Component healthLabel(Component name,double current,double maximum){
-  if(!Double.isFinite(maximum)||maximum<0)maximum=0;
-  if(!Double.isFinite(current))current=0;
-  return name.copy().append("  "+(long)Math.ceil(Math.clamp(current,0,maximum))+" / "+Math.round(maximum)+" HP");
+  return name.copy().append(BossHealthDisplay.direct(current, maximum));
  }
  private void refresh(){
   if(label==null)return;
@@ -49,8 +48,7 @@ public final class CreatureBossBar extends ServerBossEvent {
   if(org.slavicmyths.dungeon.DungeonGuardians.guardian(owner))maximum=org.slavicmyths.dungeon.DungeonGuardians.logicalHealth(owner);
   // These legacy labels already contain their own logical health display.
   if(!org.slavicmyths.dungeon.DungeonGuardians.guardian(owner)&&label.getString().matches(".*[0-9]\\s*/\\s*[0-9].*")){super.setName(label);return;}
-  long current=Math.max(0,Math.round(getProgress()*maximum));
   var name=org.slavicmyths.dungeon.DungeonGuardians.guardian(owner)?owner.getDisplayName().copy():label.copy();if(org.slavicmyths.dungeon.DungeonGuardians.guardian(owner))name.append(" • ").append(Component.translatableWithFallback("effect.slavicmyths.dungeon_guardian","Хранитель подземелий"));
-  super.setName(name.append("  "+current+" / "+Math.round(maximum)+" HP"));
+  super.setName(name.append(BossHealthDisplay.progress(getProgress(), maximum)));
  }
 }

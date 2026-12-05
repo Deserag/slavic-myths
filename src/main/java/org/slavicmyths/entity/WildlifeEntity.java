@@ -1,4 +1,6 @@
 package org.slavicmyths.entity;
+
+import org.slavicmyths.entity.spawn.WildlifeFamilyPlan;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.ServerLevelAccessor;

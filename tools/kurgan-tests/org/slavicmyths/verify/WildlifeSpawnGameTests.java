@@ -28,8 +28,8 @@ public final class WildlifeSpawnGameTests {
  public static void families(GameTestHelper test) {
   var random=RandomSource.create(990099);int bears=0,stags=0,does=0,families=0;
   for(int i=0;i<1000;i++){
-   var bear=org.slavicmyths.entity.WildlifeFamilyPlan.bear(random,false);if(bear.babies()>0){bears++;test.assertTrue(bear.babies()<=2,"Too many cubs");}
-   var deer=org.slavicmyths.entity.WildlifeFamilyPlan.deer(random);if(deer.babies()>0)families++;else if(deer.adult()==org.slavicmyths.entity.WildlifeFamilyPlan.Adult.STAG)stags++;else does++;
+   var bear=org.slavicmyths.entity.spawn.WildlifeFamilyPlan.bear(random,false);if(bear.babies()>0){bears++;test.assertTrue(bear.babies()<=2,"Too many cubs");}
+   var deer=org.slavicmyths.entity.spawn.WildlifeFamilyPlan.deer(random);if(deer.babies()>0)families++;else if(deer.adult()==org.slavicmyths.entity.spawn.WildlifeFamilyPlan.Adult.STAG)stags++;else does++;
   }
   test.assertTrue(bears>=60&&bears<=140&&families>=60&&families<=140,"Family probability drift");
   test.assertTrue(stags>=380&&stags<=520&&does>=380&&does<=520,"Deer adult probability drift");

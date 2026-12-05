@@ -84,6 +84,11 @@ jobs:
           mkdir -p build/refactoring/site-requests
           javac --release 21 -d build/refactoring/site-requests src/main/java/org/slavicmyths/worldgen/SiteChunkRequests.java tools/refactoring/SiteChunkRequestsOffline.java
           java -cp build/refactoring/site-requests org.slavicmyths.worldgen.SiteChunkRequestsOffline
+      - name: Entity shared AI and boss label regression
+        run: |
+          mkdir -p build/refactoring/entity
+          javac --release 21 -d build/refactoring/entity src/main/java/org/slavicmyths/entity/ai/AttackTimeline.java src/main/java/org/slavicmyths/entity/boss/BossHealthDisplay.java tools/refactoring/EntityArchitectureOffline.java
+          java -cp build/refactoring/entity org.slavicmyths.entity.boss.EntityArchitectureOffline
       - name: Settlement climate numerical regression
         run: |
           mkdir -p build/refactoring/settlement-climate
