@@ -47,6 +47,11 @@ jobs:
           mkdir -p build/refactoring/desert
           javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
           java -cp build/refactoring/desert org.slavicmyths.refactoring.DesertWeaponContractOffline
+      - name: Pure legendary ability numerical regression
+        run: |
+          mkdir -p build/refactoring/legendary
+          javac --release 21 -d build/refactoring/legendary src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityTuning.java tools/refactoring/LegendaryAbilityTuningOffline.java
+          java -cp build/refactoring/legendary org.slavicmyths.refactoring.LegendaryAbilityTuningOffline
       - name: Legendary ability assets and localization
         run: python tools/legendary_weapon_skill_check.py
       - name: Clean production build

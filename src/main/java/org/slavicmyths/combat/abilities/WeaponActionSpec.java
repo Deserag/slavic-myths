@@ -19,13 +19,20 @@ public enum WeaponActionSpec {
         this.shifted = shifted;
     }
 
+    private static final WeaponActionSpec[] BY_ID = index();
+
+    private static WeaponActionSpec[] index() {
+        WeaponActionSpec[] result = new WeaponActionSpec[values().length];
+        for (WeaponActionSpec spec : values()) {
+            if (spec.wireId < 0 || spec.wireId >= result.length || result[spec.wireId] != null) {
+                throw new IllegalStateException("Invalid action wire ID: " + spec.name());
+            }
+            result[spec.wireId] = spec;
+        }
+        return result;
+    }
+
     public static WeaponActionSpec fromId(int id) {
-        return switch (id) {
-            case 0 -> LEFT_CLICK;
-            case 1 -> RIGHT_CLICK;
-            case 2 -> SHIFT_LEFT_CLICK;
-            case 3 -> SHIFT_RIGHT_CLICK;
-            default -> null;
-        };
+        return id >= 0 && id < BY_ID.length ? BY_ID[id] : null;
     }
 }

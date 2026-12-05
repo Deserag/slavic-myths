@@ -97,7 +97,7 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
         Shot shot=SHOT.get();
         boolean quick=shot!=null&&shot.owner==owner&&shot.quick;
         boolean special=shot!=null&&shot.owner==owner&&shot.requested&&velocity>=3.599F;
-        float raw=quick?(empowered?26F:20F):(special?(empowered?42F:34F):(empowered?30F:24F)*Math.min(1F,velocity/3.6F));
+        float raw=quick?org.slavicmyths.combat.abilities.LegendaryAbilityTuning.infernalQuickDamage(empowered):(special?(empowered?42F:34F):(empowered?30F:24F)*Math.min(1F,velocity/3.6F));
         arrow.getPersistentData().putFloat("InfernalRaw",raw);
         arrow.getPersistentData().putBoolean("InfernalSkill",special);
         arrow.getPersistentData().putBoolean("InfernalEmpowered",empowered);

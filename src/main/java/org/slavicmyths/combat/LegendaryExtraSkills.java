@@ -31,6 +31,9 @@ import org.slavicmyths.rpg.PathData;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
 import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
 import org.slavicmyths.combat.abilities.LegendaryAbilityLookup;
+import org.slavicmyths.combat.abilities.LegendaryAbilityTuning;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
 
 /** Additional slots only. Existing weapon actions and their ledgers remain authoritative. */
 @EventBusSubscriber(modid="slavicmyths")
@@ -177,116 +180,141 @@ public final class LegendaryExtraSkills {
         p.playSound(sound,.7F,s==Skill.LOMEYA?.6F:1F);
         if(s.wear>0&&held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(s.wear,p,EquipmentSlot.MAINHAND);
     }
+    private static List<LivingEntity> line(ServerPlayer player, LegendaryAbilityTuning.LineStrike strike) {
+        return line(player, strike.range(), strike.targets());
+    }
+
+    private static List<LivingEntity> cone(ServerPlayer player, LegendaryAbilityTuning.ConeStrike strike) {
+        return cone(player, strike.radius(), strike.dot(), strike.targets());
+    }
+
+    private static MobEffectInstance timed(Holder<MobEffect> effect, LegendaryAbilityTuning.TimedEffect timing) {
+        return new MobEffectInstance(effect, timing.ticks(), timing.amplifier());
+    }
+
     private static boolean apply(ServerPlayer p,ItemStack held,Skill s,long now){
         switch(s){
             case LOMEYA -> {
+                var strike = LegendaryAbilityTuning.LOMEYA_STRIKE;
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,4))if(hit(p,t,42,ParticleTypes.SOUL)){
-                    if(control(p,t))t.knockback(1.1,p.getX()-t.getX(),p.getZ()-t.getZ());
+                for(var t:cone(p,strike))if(hit(p,t,strike.damage(),ParticleTypes.SOUL)){
+                    if(control(p,t))t.knockback(LegendaryAbilityTuning.LOMEYA_KNOCKBACK,p.getX()-t.getX(),p.getZ()-t.getZ());
                     success=true;
                 }
                 if(success)effect(p,ParticleTypes.CRIT);
                 return success;
             }
             case NEVEYA -> {
-                var targets=line(p,6,1);if(targets.isEmpty())return false;
+                var strike = LegendaryAbilityTuning.NEVEYA_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
                 var t=targets.get(0);var n=t.getPersistentData();
                 boolean marked=n.getLong("SlavicNeveyaMarkedUntil")>now&&n.hasUUID("SlavicNeveyaMarkOwner")
                     &&n.getUUID("SlavicNeveyaMarkOwner").equals(p.getUUID());
-                if(!hit(p,t,marked?50:30,ParticleTypes.SOUL_FIRE_FLAME))return false;
+                if(!hit(p,t,marked?LegendaryAbilityTuning.NEVEYA_MARKED_DAMAGE:strike.damage(),ParticleTypes.SOUL_FIRE_FLAME))return false;
                 if(marked){n.remove("SlavicNeveyaMarkedUntil");n.remove("SlavicNeveyaMarkOwner");}
                 return true;
             }
             case SPEAR, HARPOON -> {
+                var strike = s == Skill.SPEAR ? LegendaryAbilityTuning.SPEAR_STRIKE : LegendaryAbilityTuning.HARPOON_STRIKE;
                 boolean success=false;
-                for(var t:line(p,s==Skill.SPEAR?8:5,s==Skill.SPEAR?3:2))
-                    success|=hit(p,t,s==Skill.SPEAR?42:34,s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
+                for(var t:line(p,strike))
+                    success|=hit(p,t,strike.damage(),s==Skill.SPEAR?ParticleTypes.SOUL:ParticleTypes.SPLASH);
                 return success;
             }
             case AXE -> {
-                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,1));
+                p.addEffect(timed(MobEffects.ABSORPTION,LegendaryAbilityTuning.AXE_ABSORPTION));
                 effect(p,ParticleTypes.SOUL);return true;
             }
             case POLOZ -> {
-                var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,32,ParticleTypes.CRIT))return false;
+                var strike = LegendaryAbilityTuning.POLOZ_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,strike.damage(),ParticleTypes.CRIT))return false;
                 if(control(p,t)){Vec3 delta=p.position().subtract(t.position()).multiply(1,0,1).normalize();
-                    t.push(delta.x*.9,.12,delta.z*.9);}
+                    var pull = LegendaryAbilityTuning.POLOZ_PULL;
+                    t.push(delta.x*pull.horizontal(),pull.vertical(),delta.z*pull.horizontal());}
                 return true;
             }
             case KARACHUN -> {
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,80,1));
-                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,40,0));
+                p.addEffect(timed(MobEffects.MOVEMENT_SPEED,LegendaryAbilityTuning.KARACHUN_SPEED));
+                p.addEffect(timed(MobEffects.DAMAGE_RESISTANCE,LegendaryAbilityTuning.KARACHUN_RESISTANCE));
                 effect(p,ParticleTypes.SOUL_FIRE_FLAME);return true;
             }
             case PHARAOHKA -> {
-                var targets=line(p,8,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,30,ParticleTypes.SPLASH))return false;
-                if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,1),p);
+                var strike = LegendaryAbilityTuning.PHARAOHKA_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,strike.damage(),ParticleTypes.SPLASH))return false;
+                if(control(p,t))t.addEffect(timed(MobEffects.MOVEMENT_SLOWDOWN,LegendaryAbilityTuning.PHARAOHKA_SLOW),p);
                 return true;
             }
             case ANCHOR -> {
-                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,60,1));
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,0));
+                p.addEffect(timed(MobEffects.DAMAGE_RESISTANCE,LegendaryAbilityTuning.ANCHOR_RESISTANCE));
+                p.addEffect(timed(MobEffects.MOVEMENT_SLOWDOWN,LegendaryAbilityTuning.ANCHOR_SLOW));
                 effect(p,ParticleTypes.SPLASH);return true;
             }
             case ASHEN_ARC -> {
+                var strike = LegendaryAbilityTuning.ASHEN_ARC_STRIKE;
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,3))if(hit(p,t,38,ParticleTypes.FLAME)){
-                    ignite(t,40);success=true;
+                for(var t:cone(p,strike))if(hit(p,t,strike.damage(),ParticleTypes.FLAME)){
+                    ignite(t,LegendaryAbilityTuning.ASHEN_ARC_FIRE_TICKS);success=true;
                 }
                 if(success)effect(p,ParticleTypes.ASH);
                 return success;
             }
             case ASHEN_CUT -> {
-                var targets=line(p,6,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,42,ParticleTypes.FLAME))return false;
-                ignite(t,80);return true;
+                var strike = LegendaryAbilityTuning.ASHEN_CUT_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,strike.damage(),ParticleTypes.FLAME))return false;
+                ignite(t,LegendaryAbilityTuning.ASHEN_CUT_FIRE_TICKS);return true;
             }
             case TUGARIN_CROSS -> {
+                var strike = LegendaryAbilityTuning.TUGARIN_CROSS_STRIKE;
                 boolean success=false;
-                for(var t:cone(p,4,.35,3))if(hit(p,t,12,ParticleTypes.SWEEP_ATTACK)){
-                    if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
+                for(var t:cone(p,strike))if(hit(p,t,strike.damage(),ParticleTypes.SWEEP_ATTACK)){
+                    if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,LegendaryAbilityTuning.TUGARIN_BLEED_LEVEL);
                     success=true;
                 }
                 return success;
             }
             case TUGARIN_THRUST -> {
-                var targets=line(p,5,1);if(targets.isEmpty())return false;
-                var t=targets.get(0);if(!hit(p,t,16,ParticleTypes.CRIT))return false;
-                 if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,2);
-                if(control(p,t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
+                var strike = LegendaryAbilityTuning.TUGARIN_THRUST_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
+                var t=targets.get(0);if(!hit(p,t,strike.damage(),ParticleTypes.CRIT))return false;
+                 if(t.isAlive())RareBleedEffect.applyNativeLevel(p,t,LegendaryAbilityTuning.TUGARIN_BLEED_LEVEL);
+                if(control(p,t))t.addEffect(timed(MobEffects.MOVEMENT_SLOWDOWN,LegendaryAbilityTuning.TUGARIN_THRUST_SLOW),p);
                 return true;
             }
             case OSTROGA_SWEEP -> {
+                var strike = LegendaryAbilityTuning.OSTROGA_SWEEP_STRIKE;
                 boolean success=false;
-                for(var t:cone(p,4.5,.4,3))if(hit(p,t,28,ParticleTypes.SOUL)){
-                    if(control(p,t))t.knockback(.65,p.getX()-t.getX(),p.getZ()-t.getZ());
+                for(var t:cone(p,strike))if(hit(p,t,strike.damage(),ParticleTypes.SOUL)){
+                    if(control(p,t))t.knockback(LegendaryAbilityTuning.OSTROGA_SWEEP_KNOCKBACK,p.getX()-t.getX(),p.getZ()-t.getZ());
                     success=true;
                 }
                 if(success)effect(p,ParticleTypes.SOUL_FIRE_FLAME);
                 return success;
             }
             case OSTROGA_SEAL -> {
-                var targets=line(p,7,1);if(targets.isEmpty())return false;
+                var strike = LegendaryAbilityTuning.OSTROGA_SEAL_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
                 var t=targets.getFirst();
                 boolean slowed=t.hasEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                if(!hit(p,t,34,ParticleTypes.SOUL_FIRE_FLAME))return false;
+                if(!hit(p,t,strike.damage(),ParticleTypes.SOUL_FIRE_FLAME))return false;
                 if(t.isAlive()&&control(p,t))t.addEffect(slowed
-                    ?new MobEffectInstance(MobEffects.WITHER,60,0)
-                    :new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0),p);
+                    ?timed(MobEffects.WITHER,LegendaryAbilityTuning.OSTROGA_SEAL_WITHER)
+                    :timed(MobEffects.MOVEMENT_SLOWDOWN,LegendaryAbilityTuning.OSTROGA_SEAL_SLOW),p);
                 return true;
             }
             case SHADOW_VEIL -> {
-                p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,60,0));
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,60,0));
+                p.addEffect(timed(MobEffects.INVISIBILITY,LegendaryAbilityTuning.SHADOW_VEIL_INVISIBILITY));
+                p.addEffect(timed(MobEffects.MOVEMENT_SPEED,LegendaryAbilityTuning.SHADOW_VEIL_SPEED));
                 effect(p,ParticleTypes.SMOKE);return true;
             }
             case VOLCANIC_LASH -> {
-                var targets=line(p,6,1);if(targets.isEmpty())return false;
-                var t=targets.getFirst();if(!hit(p,t,36,ParticleTypes.FLAME))return false;
-                ignite(t,60);
-                if(control(p,t))t.knockback(.8,p.getX()-t.getX(),p.getZ()-t.getZ());
+                var strike = LegendaryAbilityTuning.VOLCANIC_LASH_STRIKE;
+                var targets=line(p,strike);if(targets.isEmpty())return false;
+                var t=targets.getFirst();if(!hit(p,t,strike.damage(),ParticleTypes.FLAME))return false;
+                ignite(t,LegendaryAbilityTuning.VOLCANIC_LASH_FIRE_TICKS);
+                if(control(p,t))t.knockback(LegendaryAbilityTuning.VOLCANIC_LASH_KNOCKBACK,p.getX()-t.getX(),p.getZ()-t.getZ());
                 return true;
             }
             case INFERNAL_QUICK,EMPOWERED_QUICK -> {

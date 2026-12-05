@@ -58,4 +58,14 @@ for p, contract in {
     "combat/WeaponVanillaActionGuards.java": "LegendaryAbilityLookup.supports(",
 }.items():
     assert contract in (java / p).read_text(encoding="utf-8"), f"Missing routing: {p}"
+# Architectural guard for migrated consumers: only the server dispatcher calls the executor.
+for p in ("client/WeaponSkillHud.java", "client/WeaponTooltips.java", "client/WeaponInputRouter.java",
+          "combat/WeaponVanillaActionGuards.java"):
+    body = re.sub(r"(?m)//[^\n]*", "", (java / p).read_text(encoding="utf-8"))
+    assert "LegendaryExtraSkills" not in body, f"Executor dependency reintroduced: {p}"
+for p in ("combat/abilities/WeaponActionSpec.java", "combat/abilities/LegendaryAbilityCatalog.java",
+          "combat/abilities/LegendaryAbilityTuning.java"):
+    body = (java / p).read_text(encoding="utf-8")
+    assert not re.search(r"(?m)^import (?:net\.minecraft|net\.neoforged|org\.slavicmyths\.(?:client|registry))\.", body), \
+        f"World/client/registry dependency in pure contract: {p}"
 print(f"Verified {len(skills)} new action slots, {len(icon_names)} unique transparent PNGs and RU/EN localization")
