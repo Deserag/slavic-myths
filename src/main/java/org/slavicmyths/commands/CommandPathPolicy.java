@@ -18,7 +18,7 @@ final class CommandPathPolicy {
         else {
             if(p.equals("sm")||p.startsWith("sm "))p="slavicmyths"+p.substring(2);
             String[] parts=p.split(" ",3);
-            if(parts.length>1&&!Set.of("dev","hero","navigation","kalin","kartaus","wolf_decision").contains(parts[1]))
+            if(parts.length>1&&!Set.of("dev","hero","navigation","kalin","kartaus","wolf_decision","auka_decision").contains(parts[1]))
                 p="slavicmyths dev "+p.substring(12);
         }
         p=p.replace("slavicmyths wolf_decision","slavicmyths wolf decision")
@@ -80,7 +80,7 @@ final class CommandPathPolicy {
     static boolean playerOnly(String p) {
         p=generationOrigin(p);
         return p.startsWith("slavicmyths dev artifact sisters ")||p.startsWith("slavicmyths hero")||p.startsWith("slavicmyths wolf ")
-            ||p.startsWith("slavicmyths kalin")||p.startsWith("slavicmyths kartaus")
+            ||p.startsWith("slavicmyths auka_decision ")||p.startsWith("slavicmyths kalin")||p.startsWith("slavicmyths kartaus")
             ||p.equals("slavicmyths navigation")
             ||p.startsWith("slavicmyths dev navigation ")&&!p.endsWith(" stats")
             ||p.startsWith("slavicmyths dev boss ")||p.startsWith("slavicmyths dev hunt ")
