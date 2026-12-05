@@ -52,6 +52,7 @@ public final class SiteChunkRequestsOffline {
         }
         equal(false, SiteChunkRequests.timedOut(0, 60_000_000_000L));
         equal(true, SiteChunkRequests.timedOut(0, 60_000_000_001L));
+        requests.clear();
         for (int i = 0; i < 4; i++) requests.request(i, i);
         equal(false, requests.canRequest());
         equal(false, requests.ready(9));
