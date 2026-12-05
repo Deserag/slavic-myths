@@ -16,5 +16,7 @@ public final class TrialRegionalLoot {
  public static List<TrialRewardRules.Reward> registered(String region){return (region.equals("winter")?WINTER:region.equals("desert")?DESERT:region.equals("savanna")?SAVANNA:region.equals("badlands")?BADLANDS:List.<TrialRewardRules.Reward>of()).stream().filter(r->item(r.id())!=Items.AIR).toList();}
  public static boolean ready(String region){return ENABLED&&catalogReady(region);}
  public static boolean catalogReady(String region){return region.equals("winter")?registered(region).size()==WINTER.size():region.equals("desert")?registered(region).size()==DESERT.size():region.equals("savanna")?registered(region).size()==SAVANNA.size():region.equals("badlands")&&registered(region).size()==BADLANDS.size();}
+ /** Modest winter reward premium; never changes the eligible item pools or boss exclusions. */
+ public static double rewardLuck(String region,double playerLuck){return playerLuck+(region.equals("winter")?.5:0);}
  private TrialRegionalLoot(){}
 }

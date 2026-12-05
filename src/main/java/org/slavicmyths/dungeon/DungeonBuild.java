@@ -22,6 +22,12 @@ public final class DungeonBuild {
     private static final Palette DESERT=new Palette(Blocks.SANDSTONE.defaultBlockState(),Blocks.SMOOTH_SANDSTONE.defaultBlockState(),Blocks.CHISELED_SANDSTONE.defaultBlockState(),Blocks.CUT_SANDSTONE.defaultBlockState(),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState(),Blocks.SANDSTONE.defaultBlockState(),Blocks.CHISELED_SANDSTONE.defaultBlockState(),Blocks.SMOOTH_SANDSTONE.defaultBlockState());
     private static BlockState regional(String id){return org.slavicmyths.badlands.BadlandsBlocks.get(id).defaultBlockState();}
     private static Palette palette(boolean badlands){return badlands?new Palette(regional("terracotta_bricks"),regional("polished_terracotta"),regional("carved_terracotta"),regional("terracotta_pillar"),regional("polished_terracotta_stairs"),regional("cracked_terracotta_bricks"),regional("copper_inlaid_stone"),regional("terracotta_mosaic")):DESERT;}
+    private static Palette palette(String region){return switch(region){
+        case "badlands"->palette(true);
+        case "winter"->new Palette(Blocks.STONE_BRICKS.defaultBlockState(),Blocks.POLISHED_ANDESITE.defaultBlockState(),Blocks.CHISELED_STONE_BRICKS.defaultBlockState(),Blocks.BLUE_ICE.defaultBlockState(),Blocks.STONE_BRICK_STAIRS.defaultBlockState(),Blocks.CRACKED_STONE_BRICKS.defaultBlockState(),Blocks.BLUE_ICE.defaultBlockState(),Blocks.POLISHED_DIORITE.defaultBlockState());
+        case "savanna"->new Palette(Blocks.STONE_BRICKS.defaultBlockState(),Blocks.ACACIA_PLANKS.defaultBlockState(),Blocks.CHISELED_STONE_BRICKS.defaultBlockState(),Blocks.STRIPPED_ACACIA_LOG.defaultBlockState(),Blocks.ACACIA_STAIRS.defaultBlockState(),Blocks.MOSSY_STONE_BRICKS.defaultBlockState(),Blocks.ACACIA_WOOD.defaultBlockState(),Blocks.POLISHED_ANDESITE.defaultBlockState());
+        default->DESERT;
+    };}
     private static final Map<ServerLevel,Job> JOBS=new IdentityHashMap<>();
     private static final int BUDGET=4096;
     private record Layer(DungeonPlan.Box box,int pass,boolean legacy){Layer(DungeonPlan.Box box,int pass){this(box,pass,false);}}
@@ -48,7 +54,7 @@ public final class DungeonBuild {
         return result;
     }
     static void render(WorldGenLevel world,BlockPos origin,DungeonPlan plan,int wellY,BoundingBox clip,boolean badlands){
-        Palette materials=palette(badlands);
+        Palette materials=palette(plan.region);
         for(var layer:layers(plan,wellY)){
             var b=layer.box;
             for(int y=Math.max(b.y0(),clip.minY()-origin.getY());y<=Math.min(b.y1(),clip.maxY()-origin.getY());y++)
@@ -63,7 +69,7 @@ public final class DungeonBuild {
         final ServerLevel world;final BlockPos origin;final DungeonPlan plan;final List<Layer> layers;final java.util.function.IntConsumer onComplete;final boolean badlands;final Palette materials;
         int index,x,y,z;
         Job(ServerLevel world,BlockPos origin,DungeonPlan plan,int wellY,java.util.function.IntConsumer onComplete,boolean badlands){
-            this.badlands=badlands;this.materials=palette(badlands);
+            this.badlands=badlands;this.materials=palette(plan.region);
             this.world=world;this.origin=origin;this.plan=plan;this.layers=layers(plan,wellY);this.onComplete=onComplete;reset();
         }
         void reset(){if(index>=layers.size())return;var b=layers.get(index).box;x=b.x0();y=b.y0();z=b.z0();}
@@ -78,6 +84,7 @@ public final class DungeonBuild {
     }
     // Package-private probe for headless regional regression tests.
     static BlockState sample(DungeonPlan.Box box,int pass,int x,int y,int z,boolean badlands){return stateAt(new Layer(box,pass),x,y,z,palette(badlands),badlands);}
+    static BlockState sample(DungeonPlan.Box box,int pass,int x,int y,int z,String region){return stateAt(new Layer(box,pass),x,y,z,palette(region),region.equals("badlands"));}
     private static BlockState coal(){return BadlandsLights.GLOWING_COAL.get().defaultBlockState();}
     private static BlockState sun(){return BadlandsLights.SUN_HEART.get().defaultBlockState();}
     private static boolean arena(DungeonPlan.Kind k){return k==DungeonPlan.Kind.BOSS||k==DungeonPlan.Kind.DOUBLE||k==DungeonPlan.Kind.TRIAL;}

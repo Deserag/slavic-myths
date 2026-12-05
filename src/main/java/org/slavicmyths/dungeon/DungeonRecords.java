@@ -119,7 +119,7 @@ public final class DungeonRecords extends SavedData {
         Fight existing=s.fights.get(f.index());
         if(existing!=null){if(existing.cleared())openGate(w,s,f.index());return 0;}
         if(w.getDifficulty()==Difficulty.PEACEFUL)return 0;
-        if(!manual&&!(s.plan.badlandsRoster&&player!=null&&player.isCreative())&&f.index()>0){
+        if(!manual&&!(player!=null&&player.isCreative())&&f.index()>0){
             Fight previous=s.fights.get(f.index()-1);
             if(previous==null||!previous.cleared())return 0;
         }
@@ -260,7 +260,7 @@ public final class DungeonRecords extends SavedData {
     private void visit(ServerPlayer player){
         BlockPos p=player.blockPosition();
         for(Site s:sites){
-            if(!s.complete||player.isCreative()&&!s.plan.badlandsRoster)continue;
+            if(!s.complete)continue;
             if(Math.abs(p.getX()-s.origin.getX())<=128&&Math.abs(p.getZ()-s.origin.getZ())<=128)placeCaskets(player.serverLevel(),s);
             int x=p.getX()-s.origin.getX(),y=p.getY()-s.origin.getY(),z=p.getZ()-s.origin.getZ();
             // A gate may have been outside the loaded chunks when its boss died.
