@@ -48,3 +48,16 @@
 - Точные исходные выражения и параметры сверены при построении патча. Java compile, CI и runtime пока NOT_RUN.
 - Локальный checkout недоступен: окружение не видит D:\\ и DNS github.com; GitHub connector доступен. Для сборки использовать CI, не объявлять PASS без результата.
 - Следующий шаг: получить CI N1; если не проходит — исправить N1, затем инвентаризация N2. Не менять существующие миры; игровой запуск только по AGENTS.md.
+
+## N2–N10: инвентаризация и native resource parity
+- [x] Добавлен read-only `tools/refactoring/biome_inventory.py`: единый отчёт всех biome JSON, tag IDs, biome modifiers, structures, Java candidates и их потребителей. Равные JSON payloads диагностируются, но не сливаются автоматически.
+- [ ] Получить отчёт CI и классифицировать все Java key declarations по региону, затем мигрировать явные дубли в `world/biomes`.
+- Проверка baseline JSON: native biome/tag/modifier/structure resources сравниваются с 0e31bb992b6bfac2fccf86d9c9a939045a1f9469 без изменения порядка списков. Gate охватывает как новые/удалённые файлы, так и изменения содержимого.
+- Первый CI N1: [47544178252](https://github.com/Deserag/slavic-myths/actions/runs/47544178252) — статический contract PASS, Java clean build ещё не завершён на момент записи. Никаких новых Java изменений до его проверки.
+
+### Проверенные различия семантики
+- `woodland_forest` включает crimson_forest, warped_forest, windswept_forest; `worldgen/core_forest` включает grove и не включает эти три. Не объединять.
+- `woodland_river` только river; `worldgen/core_river` также frozen_river. Не объединять.
+- `woodland_plains` и `worldgen/core_plains`, `woodland_taiga` и `worldgen/core_taiga`, `woodland_swamp` и `worldgen/core_swamp`: текущие JSON равны, но разные точки расширения datapack. Не заменять один старый тег ссылкой на другой без отдельного контракта.
+- `feature_fields` включает саванну, `feature_bathhouse` — равнины и тайгу, `feature_water` — леса/реки/болота. Сохранять независимые политики.
+- Зимний кандидат N3: `WinterEncounterSpawns` и `WinterPalace` несколько раз создают одинаковый `winter_forest` TagKey. `FrozenShip` отдельно проверяет точные vanilla frozen_ocean/deep_frozen_ocean; не подменять его расширяемым тегом, пока не доказана эквивалентность.
