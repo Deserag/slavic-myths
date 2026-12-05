@@ -22,7 +22,7 @@ import org.slavicmyths.registry.ModSounds;
 @EventBusSubscriber(modid="slavicmyths")
 public final class FolkInstrumentItem extends Item {
     public enum Kind {
-        GUSLI(6,0), BALALAIKA(5,0), DOMRA(6,-2), GUDOK(7,-5), SVIREL(6,5), BUBEN(5,0);
+        GUSLI(6,-2), BALALAIKA(5,0), DOMRA(9,3), GUDOK(18,-3), SVIREL(6,5), BUBEN(5,0);
         final int step, transpose;
         Kind(int step,int transpose){this.step=step;this.transpose=transpose;}
         SoundEvent sound(){return switch(this){
@@ -36,12 +36,46 @@ public final class FolkInstrumentItem extends Item {
     }
     private static final String TUNE="SlavicFolkTune";
     private static final int REST=-99;
-    // Original modal phrases; each instrument has a distinct tempo, sample and voicing.
+    // Original flute phrases retained; the four string instruments now have independent scores.
     private static final int[][] TUNES={
         {0,2,3,7,5,3,2,0,0,3,5,7,10,7,5,REST,3,5,7,5,3,2,0,REST,0,2,3,5,3,2,0,REST},
         {0,0,5,7,5,3,2,REST,0,3,5,7,8,7,5,REST,7,7,8,10,7,5,3,REST,3,5,3,2,0,0,REST,REST},
         {0,3,2,0,REST,3,5,3,2,0,2,3,5,7,5,REST,7,5,3,2,3,5,7,REST,5,3,2,0,2,0,REST,REST}
     };
+    // Gusli: ringing open-fifth arpeggios; alternating low and high strings.
+    private static final int[][] GUSLI_TUNES={
+        {0,7,12,7,3,7,10,7,5,12,10,5,0,7,3,REST,0,7,12,10,7,3,5,7,3,7,10,7,0,7,0,REST},
+        {-5,2,7,2,0,7,12,7,5,10,12,10,2,7,2,REST,0,7,10,7,3,10,7,3,-5,2,7,5,0,7,0,REST},
+        {0,5,7,12,7,5,2,7,-5,2,7,10,7,2,0,REST,5,7,12,7,3,5,10,7,0,3,7,10,7,3,0,REST}
+    };
+    // Balalaika: brisk dance figures, off-beat rests and repeated chord strokes.
+    private static final int[][] BALALAIKA_TUNES={
+        {0,0,7,REST,0,0,5,7,5,5,0,REST,7,7,0,REST,0,2,4,5,7,7,5,REST,4,2,0,0,7,REST,0,REST},
+        {5,5,0,5,7,7,5,REST,0,0,4,4,5,7,5,REST,7,5,4,2,0,0,7,REST,5,5,4,2,0,REST,0,REST},
+        {0,7,0,7,2,7,2,REST,4,7,4,7,5,7,5,REST,7,7,5,4,2,2,0,REST,5,4,2,0,7,REST,0,REST}
+    };
+    // Domra: more lyrical picked/tremolo phrases, unequal accents and breathing spaces.
+    private static final int[][] DOMRA_TUNES={
+        {7,9,7,4,2,4,REST,5,7,9,5,2,REST,4,2,0,REST,4,5,7,4,2,0,REST},
+        {0,4,7,9,7,5,4,REST,2,5,4,2,0,REST,5,7,5,2,4,2,0,REST,REST,REST},
+        {5,4,2,REST,7,5,4,2,4,7,9,7,REST,5,2,4,2,0,REST,0,2,0,REST,REST}
+    };
+    // Gudok: widely spaced sustained bowed notes; no fast plucked chord pattern.
+    private static final int[][] GUDOK_TUNES={
+        {0,-2,-5,-2,0,3,2,0,REST,-5,-3,-5,0,2,0,REST},
+        {-5,-3,0,2,0,-3,-5,REST,-2,0,3,2,0,-2,-5,REST},
+        {2,0,-3,-2,0,-5,REST,-5,-2,0,2,5,3,2,0,REST}
+    };
+    private static int[] phrase(Kind kind,int tune){
+        return switch(kind){
+            case GUSLI -> GUSLI_TUNES[tune];
+            case BALALAIKA -> BALALAIKA_TUNES[tune];
+            case DOMRA -> DOMRA_TUNES[tune];
+            case GUDOK -> GUDOK_TUNES[tune];
+            case SVIREL -> TUNES[tune];
+            case BUBEN -> DRUM[tune];
+        };
+    }
     private static final int[][] DRUM={
         {0,REST,3,REST,0,0,3,REST,0,REST,3,0,REST,0,3,REST},
         {0,3,0,3,0,REST,3,3,0,3,0,REST,0,3,3,REST},
@@ -82,17 +116,24 @@ public final class FolkInstrumentItem extends Item {
         if(level.isClientSide)return;
         int age=getUseDuration(stack,entity)-remaining;
         if(age<0||age%kind.step!=0)return;
-        int[] phrase=(kind==Kind.BUBEN?DRUM:TUNES)[tune(stack)];
+        int[] phrase=phrase(kind,tune(stack));
         int index=age/kind.step;
         int note=phrase[index%phrase.length];
         if(note==REST)return;
         int transposed=Math.max(-12,Math.min(12,note+kind.transpose));
         float pitch=(float)Math.pow(2.0,transposed/12.0);
         // Server broadcasts one spatial sound per note, including to the performer.
-        level.playSound(null,player.getX(),player.getY()+1,player.getZ(),kind.sound(),SoundSource.PLAYERS,1.5F,pitch);
-        if(kind==Kind.GUSLI&&index%4==0){
-            float chord=(float)Math.pow(2.0,Math.min(12,transposed+7)/12.0);
-            level.playSound(null,player.getX(),player.getY()+1,player.getZ(),kind.sound(),SoundSource.PLAYERS,.65F,chord);
+        float accent=switch(kind){
+            case BALALAIKA -> index%4==0?1.5F:index%2==0?1.22F:1.04F;
+            case GUSLI -> index%4==0?1.20F:.98F;
+            case DOMRA -> index%4==0?1.42F:1.12F;
+            case GUDOK -> 1.25F;
+            default -> 1.5F;
+        };
+        level.playSound(null,player.getX(),player.getY()+1,player.getZ(),kind.sound(),SoundSource.PLAYERS,accent,pitch);
+        if(kind==Kind.GUSLI&&index%8==0){
+            float chord=(float)Math.pow(2.0,Math.max(-12,transposed-5)/12.0);
+            level.playSound(null,player.getX(),player.getY()+1,player.getZ(),kind.sound(),SoundSource.PLAYERS,.48F,chord);
         }
     }
     @SubscribeEvent public static void attack(AttackEntityEvent event){
