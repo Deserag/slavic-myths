@@ -344,6 +344,12 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> FLYING_BROOM=ITEMS.register("flying_broom",()->new org.slavicmyths.flight.FlightItem(properties().rarity(Rarity.RARE),false));
     public static final DeferredHolder<Item, Item> FLYING_MORTAR=ITEMS.register("flying_mortar",()->new org.slavicmyths.flight.FlightItem(properties().rarity(Rarity.RARE),true));
     public static final DeferredHolder<Item, Item> PESTLE=ITEMS.register("pestle",()->new Item(properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> FOLK_GUSLI=ITEMS.register("folk_gusli",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.GUSLI));
+    public static final DeferredHolder<Item, Item> FOLK_BALALAIKA=ITEMS.register("folk_balalaika",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.BALALAIKA));
+    public static final DeferredHolder<Item, Item> FOLK_DOMRA=ITEMS.register("folk_domra",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.DOMRA));
+    public static final DeferredHolder<Item, Item> FOLK_GUDOK=ITEMS.register("folk_gudok",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.GUDOK));
+    public static final DeferredHolder<Item, Item> FOLK_SVIREL=ITEMS.register("folk_svirel",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.SVIREL));
+    public static final DeferredHolder<Item, Item> FOLK_BUBEN=ITEMS.register("folk_buben",()->new org.slavicmyths.music.FolkInstrumentItem(org.slavicmyths.music.FolkInstrumentItem.Kind.BUBEN));
     public static final DeferredHolder<Item, Item> GUSLI=ITEMS.register("gusli",()->new org.slavicmyths.artifact.GusliItem(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> SKATERT=ITEMS.register("skatert",()->new org.slavicmyths.artifact.SkatertItem(properties().rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item, Item> BADNYAK=ITEMS.register("badnyak",()->new org.slavicmyths.artifact.BadnyakItem(properties().rarity(Rarity.RARE)));
