@@ -1,0 +1,15 @@
+// CI-only wiring: keep the common build.gradle free of concurrent equipment changes.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    p.tasks.register('verifyDungeonPersistenceOffline', JavaExec) {
+        dependsOn p.tasks.named('dungeonPlanCheckClasses')
+        classpath = p.sourceSets.dungeonPlanCheck.runtimeClasspath
+        mainClass = 'org.slavicmyths.dungeon.DungeonPersistenceSmoke'
+        javaLauncher = p.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+    p.tasks.named('check').configure {
+        dependsOn 'verifyDungeonPersistenceOffline'
+    }
+}
