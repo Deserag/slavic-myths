@@ -1,0 +1,211 @@
+[05дек.2026 09:32:29.135] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.255, --fml.neoFormVersion, 20240808.144430]
+[05дек.2026 09:32:29.139] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.12+7-LTS-205
+[05дек.2026 09:32:29.140] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[05дек.2026 09:32:29.240] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[05дек.2026 09:32:29.281] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/pavel/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[05дек.2026 09:32:29.610] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[05дек.2026 09:32:29.611] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.5.1+1.21.1 (curios)
+		Just Enough Items 19.51.0.418 (jei)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.255 (neoforge)
+		Slavic Myths 2.6.1-ocean-accessories-20261121 (slavicmyths)
+[05дек.2026 09:32:30.425] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[05дек.2026 09:32:30.443] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[05дек.2026 09:32:30.518] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[05дек.2026 09:32:30.519] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[05дек.2026 09:32:31.530] [main/WARN] [oshi.driver.windows.perfmon.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[05дек.2026 09:32:31.844] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[05дек.2026 09:32:37.171] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05дек.2026 09:32:37.172] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05дек.2026 09:32:37.174] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[05дек.2026 09:32:37.176] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[05дек.2026 09:32:37.177] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05дек.2026 09:32:37.233] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.255, for MC 1.21.1
+[05дек.2026 09:32:40.709] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[05дек.2026 09:32:40.782] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[05дек.2026 09:32:40.782] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[05дек.2026 09:32:40.788] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [slavicmyths_accessories278]
+[05дек.2026 09:32:42.241] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 2452 recipes
+[05дек.2026 09:32:42.386] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1736 advancements
+[05дек.2026 09:32:42.392] [main/INFO] [Curios API/]: Loaded 10 curio slots
+[05дек.2026 09:32:42.394] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[05дек.2026 09:32:43.920] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[05дек.2026 09:32:43.966] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[05дек.2026 09:32:44.033] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 113 ms
+[05дек.2026 09:32:44.044] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[05дек.2026 09:32:44.095] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[05дек.2026 09:32:44.185] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 109 tests are now running at position 2339094, -59, 3384061!
+[05дек.2026 09:32:44.966] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (50 tests)...
+[05дек.2026 09:32:45.276] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [                                                                                                             ]
+[05дек.2026 09:32:49.478] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [We Need to Go Deeper]
+[05дек.2026 09:32:49.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe died
+[05дек.2026 09:32:49.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe died
+[05дек.2026 09:32:49.967] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has completed the challenge [Hero of the Village]
+[05дек.2026 09:32:50.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.223] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.246] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.262] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.305] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.319] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.332] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.348] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.377] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.390] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.455] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.481] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.521] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.534] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.545] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.579] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.614] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.636] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.644] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.679] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:50.866] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 5664ms or 113 ticks behind
+[05дек.2026 09:32:51.192] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe was killed
+[05дек.2026 09:32:51.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:51.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Gave 8 experience points to CharmProbe]
+[05дек.2026 09:32:51.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Gave -4 experience points to CharmProbe]
+[05дек.2026 09:32:51.390] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Set 4 experience points on CharmProbe]
+[05дек.2026 09:32:51.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Gave 2 experience levels to CharmProbe]
+[05дек.2026 09:32:51.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Gave -1 experience levels to CharmProbe]
+[05дек.2026 09:32:51.392] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [CharmProbe: Gave 8 experience points to CharmProbe]
+[05дек.2026 09:32:51.613] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++  ++++++  ++++++  ++++++  ++++++                                                                      ]
+[05дек.2026 09:32:52.121] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [Best Friends Forever]
+[05дек.2026 09:32:52.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe hit the ground too hard
+[05дек.2026 09:32:52.197] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has reached the goal [Postmortal]
+[05дек.2026 09:32:52.524] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:52.716] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:52.976] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.171] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.321] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.562] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.762] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.899] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:53.997] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.094] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.190] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.294] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.398] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.511] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.625] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.738] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.845] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:54.935] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.033] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.140] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.221] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.327] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.415] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.488] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.556] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.624] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.693] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.761] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.831] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.900] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:55.965] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.027] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.090] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.157] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.227] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.301] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.375] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.439] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.501] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.575] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.644] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.736] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.839] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.908] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:56.974] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++_++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:57.443] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:1' (50 tests)...
+[05дек.2026 09:32:57.603] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++                                                           ]
+[05дек.2026 09:32:57.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:57.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [The Parrots and the Bats]
+[05дек.2026 09:32:58.444] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [Monster Hunter]
+[05дек.2026 09:32:59.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has completed the challenge [Hero of the Village]
+[05дек.2026 09:32:59.286] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++  +++++_  +++_++  ++_+++  ++++++  ++                  ]
+[05дек.2026 09:32:59.306] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [The Parrots and the Bats]
+[05дек.2026 09:32:59.355] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:59.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:59.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:59.374] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:32:59.922] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has completed the challenge [Hero of the Village]
+[05дек.2026 09:32:59.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [Monster Hunter]
+[05дек.2026 09:33:00.397] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++_++++++++++++++++++++++++         ]
+[05дек.2026 09:33:00.509] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:00.616] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:00.860] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.155] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.266] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.351] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.440] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.541] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.650] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.760] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.862] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:01.947] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.025] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.106] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.183] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.254] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.333] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.405] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.471] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.538] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.604] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.669] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.735] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.801] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.868] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:02.940] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:03.009] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:03.081] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:03.189] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:2' (9 tests)...
+[05дек.2026 09:33:03.298] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:03.377] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++         ]
+[05дек.2026 09:33:03.451] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [What a Deal!]
+[05дек.2026 09:33:03.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [Take Aim]
+[05дек.2026 09:33:03.480] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: CharmProbe has made the advancement [The Parrots and the Bats]
+[05дек.2026 09:33:03.679] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++]
+[05дек.2026 09:33:03.781] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++]
+[05дек.2026 09:33:03.835] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[05дек.2026 09:33:03.837] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 109 GAME TESTS COMPLETE IN 19.65 s ======================
+[05дек.2026 09:33:03.837] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 109 required tests passed :)
+[05дек.2026 09:33:03.837] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[05дек.2026 09:33:03.846] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[05дек.2026 09:33:03.846] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[05дек.2026 09:33:03.847] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[05дек.2026 09:33:04.072] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[05дек.2026 09:33:04.324] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[05дек.2026 09:33:04.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[05дек.2026 09:33:04.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[05дек.2026 09:33:04.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05дек.2026 09:33:04.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05дек.2026 09:33:04.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05дек.2026 09:33:04.424] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down
