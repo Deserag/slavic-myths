@@ -25,9 +25,9 @@ public final class DungeonPlan {
     public final boolean doubled;
     public final boolean badlandsRoster;
     public final String region;
-    public static final List<String> WINTER_BOSSES=List.of("northern_wolverine","winter_owl","ship_captain");
-    public static final List<String> SAVANNA_BOSSES=List.of("black_hyena","polkan","div");
-    public static final List<String> BADLANDS_BOSSES=List.of("great_griffon_vulture","gold_lizard","basilisk","clay_ivanushka");
+    public static final List<String> WINTER_BOSSES=DungeonRegion.WINTER.gateRoster();
+    public static final List<String> SAVANNA_BOSSES=DungeonRegion.SAVANNA.gateRoster();
+    public static final List<String> BADLANDS_BOSSES=DungeonRegion.BADLANDS.gateRoster();
     private DungeonPlan(long seed,List<Floor> floors,List<Box> boxes,boolean doubled,int version,boolean badlandsRoster){
         this(seed,floors,boxes,doubled,version,badlandsRoster,badlandsRoster?"badlands":"desert");
     }
@@ -129,10 +129,7 @@ public final class DungeonPlan {
             Collections.shuffle(early,new Random(seed^0x4241444C414E4453L));
             for(int i=0;i<count;i++){
                 Floor f=floors.get(i);
-                List<String> bosses;
-                if(i==count-1)bosses=doubled?List.of("basilisk","clay_ivanushka"):List.of("clay_ivanushka");
-                else if(i==count-2&&!doubled)bosses=List.of("basilisk");
-                else bosses=List.of(early.get(i%early.size()));
+                List<String> bosses=DungeonRegion.BADLANDS.gateBosses(i,count,doubled,early);
                 floors.set(i,new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));
             }
         }
@@ -140,9 +137,9 @@ public final class DungeonPlan {
     }
     public static DungeonPlan create(long seed,int count,int version,String region){
         if(region.equals("desert")||region.equals("badlands"))return create(seed,count,version,region.equals("badlands"));
-        List<String> pool=switch(region){case "winter"->WINTER_BOSSES;case "savanna"->SAVANNA_BOSSES;default->throw new IllegalArgumentException("Unknown trial region "+region);};
+        List<String> pool=DungeonRegion.require(region).gateRoster();
         DungeonPlan original=create(seed,count,version,false);var floors=new ArrayList<Floor>();
-        for(var f:original.floors){boolean last=f.index()==count-1;List<String> bosses=last?(original.doubled?List.of(pool.get(1),pool.get(2)):List.of(pool.get(2))):List.of(pool.get(f.index()%2));floors.add(new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));}
+        for(var f:original.floors){List<String> bosses=DungeonRegion.require(region).gateBosses(f.index(),count,original.doubled,pool);floors.add(new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));}
         var result=new DungeonPlan(seed,floors,original.boxes,original.doubled,version,false,region);result.validate();return result;
     }
     public void validate(){
@@ -156,7 +153,7 @@ public final class DungeonPlan {
             if(seen.size()!=floor.rooms.size()||!seen.contains(floor.trial)||!seen.contains(floor.boss))throw new IllegalStateException("Disconnected floor "+floor.index);
             for(int i=0;i<floor.rooms.size();i++)for(int j=i+1;j<floor.rooms.size();j++)if(floor.rooms.get(i).overlaps(floor.rooms.get(j)))throw new IllegalStateException("Overlapping rooms");
         }
-        if(region.equals("winter")||region.equals("savanna")){var pool=region.equals("winter")?WINTER_BOSSES:SAVANNA_BOSSES;for(var f:floors)if(!pool.containsAll(f.bosses))throw new IllegalStateException("Nonregional boss");return;}
+        if(region.equals("winter")||region.equals("savanna")){var pool=DungeonRegion.require(region).gateRoster();for(var f:floors)if(!pool.containsAll(f.bosses))throw new IllegalStateException("Nonregional boss");return;}
         if(badlandsRoster){
             for(Floor floor:floors)if(floor.bosses.isEmpty()||!BADLANDS_BOSSES.containsAll(floor.bosses))throw new IllegalStateException("Invalid Badlands floor bosses");
             long basilisk=floors.stream().flatMap(f->f.bosses.stream()).filter("basilisk"::equals).count();
@@ -183,12 +180,12 @@ public final class DungeonPlan {
             // One optional room guardian, sometimes a pair of small fire serpents.
             int room=candidates.removeFirst();
             Box b=f.rooms.get(room);
-            List<String> options=region.equals("winter")?List.of("northern_wolverine"):region.equals("savanna")?List.of("persian_leopard"):b.kind==Kind.SECRET?List.of("kladovik"):List.of("large_podzemnik","kladovik","fire_serpent");
+            List<String> options=DungeonRegion.require(region).optionalRoster(b.kind==Kind.SECRET);
             String id=options.get(r.nextInt(options.size()));
             result.add(new Encounter(f.index,room,false,id.equals("fire_serpent")&&b.x1-b.x0>=16&&b.z1-b.z0>=16&&r.nextBoolean()?List.of(id,id):List.of(id)));
         }
         int count=1+r.nextInt(3);
-        List<String> roam=region.equals("winter")?List.of("northern_wolverine"):region.equals("savanna")?List.of("persian_leopard"):List.of("podzemnik","large_podzemnik","ovinnik","fire_serpent");
+        List<String> roam=DungeonRegion.require(region).roamingRoster();
         for(int i=0;i<count&&!candidates.isEmpty();i++){
             int room=candidates.removeFirst();
             result.add(new Encounter(f.index,room,true,List.of(roam.get(r.nextInt(roam.size())))));

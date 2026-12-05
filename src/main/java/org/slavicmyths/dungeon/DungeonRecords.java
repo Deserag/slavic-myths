@@ -300,7 +300,7 @@ public final class DungeonRecords extends SavedData {
                 for(Tag id:f.getList("Dead",8))fight.dead.add(UUID.fromString(id.getAsString()));
                 fights.put(f.getInt("Floor"),fight);
             }
-            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlan.create(seed,floors,s.contains("PlanVersion")?s.getInt("PlanVersion"):1,s.contains("TrialRegion")?s.getString("TrialRegion"):s.getBoolean("BadlandsRoster")?"badlands":"desert"),s.getBoolean("Complete"),fights));
+            d.sites.add(new Site(BlockPos.of(s.getLong("Origin")),seed,floors,DungeonPlanPersistence.read(s),s.getBoolean("Complete"),fights));
         }
         var budgets=n.getCompound("TrialKeyBudgets");for(String key:budgets.getAllKeys()){var row=budgets.getCompound(key);int[] paid=row.getIntArray("Awarded");if(paid.length==3)d.awardedKeys.put(Long.parseLong(key),paid);if(row.getBoolean("Settled"))d.settledKeyBudgets.add(Long.parseLong(key));}
         var c=n.getCompound("TrialCaskets");for(String key:c.getAllKeys())d.caskets.put(Long.parseLong(key),c.getInt(key));for(long pos:n.getLongArray("ClaimedTrialCaskets"))d.claimedCaskets.add(pos);return d;
@@ -308,7 +308,7 @@ public final class DungeonRecords extends SavedData {
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
         ListTag list=new ListTag();
         for(Site s:sites){
-            CompoundTag t=new CompoundTag();t.putString("TrialRegion",s.plan.region);t.putLong("Origin",s.origin.asLong());t.putLong("Seed",s.seed);t.putInt("Floors",s.floors);t.putInt("PlanVersion",s.plan.version);t.putBoolean("BadlandsRoster",s.plan.badlandsRoster);t.putBoolean("Complete",s.complete);
+            CompoundTag t=new CompoundTag();DungeonPlanPersistence.write(t,s.plan,s.seed,s.floors);t.putLong("Origin",s.origin.asLong());t.putBoolean("Complete",s.complete);
             ListTag fights=new ListTag();
             for(var entry:s.fights.entrySet()){
                 CompoundTag f=new CompoundTag();f.putInt("Floor",entry.getKey());ListTag spawned=new ListTag(),dead=new ListTag();

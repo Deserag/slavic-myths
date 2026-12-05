@@ -21,11 +21,11 @@ public final class DungeonPiece extends StructurePiece {
     }
     public DungeonPiece(CompoundTag n){
         super(DungeonStructure.PIECE.get(),n);
-        plan=DungeonPlan.create(n.getLong("Seed"),n.getInt("Floors"),n.contains("PlanVersion")?n.getInt("PlanVersion"):1,n.contains("TrialRegion")?n.getString("TrialRegion"):n.getBoolean("BadlandsRoster")?"badlands":"desert");
+        plan=DungeonPlanPersistence.read(n);
         origin=BlockPos.of(n.getLong("Origin"));wellY=n.getInt("WellY");badlands=n.getBoolean("BadlandsPalette");
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag n){
-        n.putString("TrialRegion",plan.region);n.putLong("Seed",plan.seed);n.putInt("PlanVersion",plan.version);n.putInt("Floors",plan.floors.size());n.putLong("Origin",origin.asLong());n.putInt("WellY",wellY);n.putBoolean("BadlandsPalette",badlands);n.putBoolean("BadlandsRoster",plan.badlandsRoster);
+        DungeonPlanPersistence.write(n,plan,plan.seed,plan.floors.size());n.putLong("Origin",origin.asLong());n.putInt("WellY",wellY);n.putBoolean("BadlandsPalette",badlands);
     }
     @Override public synchronized void postProcess(WorldGenLevel w,StructureManager sm,ChunkGenerator g,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         DungeonBuild.render(w,origin,plan,wellY,clip,badlands);

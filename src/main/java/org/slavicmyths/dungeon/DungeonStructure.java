@@ -1,6 +1,7 @@
 package org.slavicmyths.dungeon;
 
 import org.slavicmyths.world.structures.StructureRegistry;
+import org.slavicmyths.world.structures.StructureTerrain;
 
 import java.util.*;
 import com.mojang.serialization.MapCodec;
@@ -34,8 +35,8 @@ public final class DungeonStructure extends Structure {
     private DungeonStructure(StructureSettings settings,String region){super(settings);this.region=region;this.badlands=region.equals("badlands");}
     @Override public StructureType<?> type(){return switch(region){case "badlands"->BADLANDS_TYPE.get();case "winter"->WINTER_TYPE.get();case "savanna"->SAVANNA_TYPE.get();default->TYPE.get();};}
     private int height(GenerationContext c,int x,int z,Heightmap.Types type){
-        if(badlands)return StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
-        return c.chunkGenerator().getBaseHeight(x,z,type,c.heightAccessor(),c.randomState());
+        if(badlands)return StructureTerrain.cachedHeight(c,x,z,type);
+        return StructureTerrain.rawHeight(c,x,z,type);
     }
     private int height(GenerationContext c,int x,int z){return height(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);}
     private static final int[][] BADLANDS_OFFSETS={{0,0},{8,0},{0,8},{-8,0},{0,-8},{8,8},{-8,8},{-8,-8},{8,-8},{16,0},{0,16},{-16,0},{0,-16}};
