@@ -7,7 +7,7 @@ import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 /** Terrain-safe temporary ground/cloud; loaded lifetime capped, no block writes or chunk tickets. */
 public final class MorZone extends Entity {
  private static final EntityDataAccessor<Integer> STYLE=SynchedEntityData.defineId(MorZone.class,EntityDataSerializers.INT);

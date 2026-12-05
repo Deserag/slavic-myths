@@ -5,7 +5,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class MorEvents {

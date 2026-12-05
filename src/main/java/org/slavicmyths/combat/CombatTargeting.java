@@ -6,7 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Local combat/control policy. No faction manager or global entity scans. */
 public final class CombatTargeting {

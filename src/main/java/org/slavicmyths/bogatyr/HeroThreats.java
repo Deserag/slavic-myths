@@ -19,7 +19,7 @@ public final class HeroThreats {
                 || m.getTarget() != owner && m.getTarget() != hero)) return false;
         return true;
     }
-    public static boolean blighted(LivingEntity e){return e instanceof org.slavicmyths.entity.LandSpiritEntity s&&s.morState()==2;}
+    public static boolean blighted(LivingEntity e){return e instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity s&&s.morState()==2;}
     public static boolean debugEnemy(LivingEntity e) {
         return e instanceof IdolishcheEntity b&&b.debug
                 ||e instanceof org.slavicmyths.marinka.MarinkaEntity m&&m.debug&&m.arena==null&&!m.falseBody()

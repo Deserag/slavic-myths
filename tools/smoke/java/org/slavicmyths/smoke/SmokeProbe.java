@@ -19,8 +19,8 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.slavicmyths.entity.DomovoyEntity;
-import org.slavicmyths.entity.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.DomovoyEntity;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
 import org.slavicmyths.registry.ModEntities;
 
 /** Opt-in local integration test, excluded from the production JAR. */

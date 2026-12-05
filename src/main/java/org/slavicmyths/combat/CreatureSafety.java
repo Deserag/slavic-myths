@@ -43,7 +43,7 @@ public final class CreatureSafety {
                 var data=org.slavicmyths.hunt.HuntRecords.get(w);var row=data.bosses.get(boss.encounter);
                 if(row!=null&&mob.getUUID().equals(row.target)){row.active=false;row.ready=w.getGameTime();data.setDirty();}
             }
-            if(mob instanceof org.slavicmyths.entity.LandSpiritEntity spirit)spirit.mor.cleanup();
+            if(mob instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit)spirit.mor.cleanup();
             if(mob instanceof org.slavicmyths.finist.KartausEntity kartaus){if(kartaus.encounter!=null){var data=org.slavicmyths.finist.KartausEncounter.get(w);var row=data.entries.get(kartaus.encounter);if(row!=null)data.finish(w,row,false);}kartaus.cleanup();}
             if(mob instanceof org.slavicmyths.kalin.KalinEntity kalin){var row=kalin.entry();if(row!=null)org.slavicmyths.kalin.KalinEncounter.get(w).finish(w,row,false);kalin.cleanup();}
             if(mob instanceof org.slavicmyths.marinka.MarinkaEntity witch){var row=witch.yard();if(row!=null)org.slavicmyths.marinka.WitchYard.fail(w,row);witch.cleanup();}

@@ -2,7 +2,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.entity.PoludnitsaEntity;
+import org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity;
 public final class PoludnitsaRenderer extends MobRenderer<PoludnitsaEntity,PoludnitsaModel> {
  private final PoludnitsaModel normal=new PoludnitsaModel(),blighted=new PoludnitsaModel(true);
  @Override public void render(PoludnitsaEntity e,float yaw,float partial,com.mojang.blaze3d.vertex.PoseStack p,net.minecraft.client.renderer.MultiBufferSource out,int light){model=MorVisual.shown(e)?blighted:normal;super.render(e,yaw,partial,p,out,light);}

@@ -1,6 +1,6 @@
 package org.slavicmyths.mor;
 import net.minecraft.world.entity.LivingEntity;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.combat.CombatTargeting;
 /** Recent real attackers can provoke a response; passive bystanders are not new prey. */
 public final class MorRetaliation {

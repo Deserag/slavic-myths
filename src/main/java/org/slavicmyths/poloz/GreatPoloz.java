@@ -17,7 +17,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.*;
 import net.minecraft.util.Mth;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.registry.ModEntities;
 
 /** One health owner with native NeoForge multipart collision, server path and bounded impact queues. */

@@ -31,7 +31,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.BossEvent;
 import net.minecraft.server.level.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.registry.ModEntities;
 import static org.slavicmyths.hunt.HuntRules.Move;
 

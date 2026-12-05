@@ -8,7 +8,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.tick.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 @EventBusSubscriber(modid="slavicmyths")
 public final class Quest185Events {
  public static boolean mor(Entity e){return e instanceof LandSpiritEntity s&&s.morState()==2;}

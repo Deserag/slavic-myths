@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.entity.KikimoraEntity;
+import org.slavicmyths.entity.creatures.spirits.KikimoraEntity;
 public final class KikimoraModel extends EntityModel<KikimoraEntity>{
  private int texWidth=64,texHeight=32;
  private final FolkModelGeometry geometry=new FolkModelGeometry();

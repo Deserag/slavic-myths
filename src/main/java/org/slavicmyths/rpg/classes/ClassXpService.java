@@ -16,9 +16,9 @@ public final class ClassXpService {
     public static boolean hostile(ServerPlayer p, LivingEntity target) {
         return org.slavicmyths.combat.CombatTargeting.isHostileTo(p,target) && target!=p && !target.isAlliedTo(p) && !p.isAlliedTo(target) && !target.getType().is(org.slavicmyths.combat.CombatTargeting.PROTECTED)
             && !(target instanceof net.minecraft.world.entity.TamableAnimal animal&&p.getUUID().equals(animal.getOwnerUUID()))
-            && !(target instanceof org.slavicmyths.entity.LandSpiritEntity spirit&&spirit.permits(p))
+            && !(target instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit&&spirit.permits(p))
             && !target.getPersistentData().getBoolean("ClassXpArtificial")
-            && !(target instanceof org.slavicmyths.entity.LandSpiritEntity spirit&&spirit.morClone());
+            && !(target instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit&&spirit.morClone());
     }
     public static CompoundTag ledger(ServerPlayer p) {
         var d=ClassState.data(p);if(!d.contains("XpLedger",10))d.put("XpLedger",new CompoundTag());return d.getCompound("XpLedger");

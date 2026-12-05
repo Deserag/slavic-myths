@@ -1,4 +1,7 @@
 package org.slavicmyths.rpg;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.DomovoyEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;

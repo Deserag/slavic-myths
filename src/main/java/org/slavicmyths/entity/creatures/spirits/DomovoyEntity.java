@@ -1,4 +1,4 @@
-package org.slavicmyths.entity;
+package org.slavicmyths.entity.creatures.spirits;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;

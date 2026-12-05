@@ -11,7 +11,7 @@ public final class BossAttackState {
   if(b instanceof LivingThreatBoss s)return s.threatAttackLocked();
   if(b.swinging)return true;
   if(b instanceof org.slavicmyths.icequeen.IceQueen q)return q.action()!=org.slavicmyths.icequeen.IceQueen.IDLE;
-  if(b instanceof org.slavicmyths.entity.LandSpiritEntity s&&s.morState()!=0)return s.morSkill()!=0;
+  if(b instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity s&&s.morState()!=0)return s.morSkill()!=0;
   if(b instanceof org.slavicmyths.sisters.SisterBoss s)return s.action()!=0;
   if(b instanceof org.slavicmyths.sisters.LomeyaBoss s)return s.action()!=0;
   if(b instanceof org.slavicmyths.sisters.NeveyaBoss s)return s.action()!=0;

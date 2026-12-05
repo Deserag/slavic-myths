@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.entity.PolevikEntity;
+import org.slavicmyths.entity.creatures.spirits.PolevikEntity;
 public final class PolevikModel extends EntityModel<PolevikEntity>{
  private final java.util.Map<java.util.UUID,float[]> cropTransitions=new java.util.LinkedHashMap<>();
  private int texWidth=64,texHeight=32;

@@ -1,4 +1,8 @@
 package org.slavicmyths.mor;
+import org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.KikimoraEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.entity.boss.hunt.OvinnikEntity;
 
 import java.util.*;

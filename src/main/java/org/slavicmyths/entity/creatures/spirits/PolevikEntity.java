@@ -1,4 +1,4 @@
-package org.slavicmyths.entity;
+package org.slavicmyths.entity.creatures.spirits;
 
 import org.slavicmyths.entity.ai.AttackTimeline;
 import net.minecraft.world.entity.ai.attributes.Attribute;

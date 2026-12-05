@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.*;
 import net.neoforged.neoforge.event.entity.*;
 import net.neoforged.neoforge.event.entity.living.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 @EventBusSubscriber(modid="slavicmyths")
 public final class PolozEvents {
  @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST) public static void single(EntityJoinLevelEvent e){if(!(e.getLevel() instanceof ServerLevel w)||!(e.getEntity() instanceof GreatPoloz boss)||!boss.isAlive())return;var d=PolozEvent.get(w);if(w.dimension()!=net.minecraft.world.level.Level.OVERWORLD||d.running()&&!boss.getUUID().equals(d.boss)){e.setCanceled(true);return;}if(!d.running()){d.boss=boss.getUUID();d.event=UUID.randomUUID();d.spawn=boss.blockPosition();d.state=PolozEvent.State.ACTIVE;d.elapsed=180;d.setDirty();}}

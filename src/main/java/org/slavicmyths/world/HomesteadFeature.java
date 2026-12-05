@@ -17,7 +17,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.registry.*;
 /** Each small building stays within its generating chunk; no runtime structure searches. */
 public final class HomesteadFeature extends Feature<NoneFeatureConfiguration> {
