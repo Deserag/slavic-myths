@@ -18,6 +18,14 @@ jobs:
         run: python tools/refactoring/architecture_inventory.py --self-test
       - name: Generate dependency and source inventory
         run: python tools/refactoring/architecture_inventory.py --output build/reports/refactoring/architecture.json
+      - name: Audit Russian and English language resources
+        run: python tools/refactoring/localization_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localization-inventory
+          path: build/reports/refactoring/localization.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: architecture-inventory
