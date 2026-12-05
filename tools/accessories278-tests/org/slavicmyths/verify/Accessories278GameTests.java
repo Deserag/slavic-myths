@@ -54,6 +54,20 @@ public final class Accessories278GameTests {
         t.assertTrue(p.getInventory().countItem(Items.COOKED_BEEF)==expected,"no repeated reward");
         t.succeed();
     }
+    @GameTest(template="empty") public static void catalogNativeSlotsAndAttributeCleanup(GameTestHelper t){
+        var slots=List.of("ring","necklace","charm","belt","head");int tested=0;
+        for(var item:org.slavicmyths.registry.ModItemGroup.items(10)){
+            String id=BuiltInRegistries.ITEM.getKey(item).getPath();var p=player(t);var stack=new ItemStack(item);var valid=new ArrayList<String>();
+            for(String slot:slots)if(CuriosApi.isStackValid(new SlotContext(slot,p,0,false,true),stack))valid.add(slot);
+            t.assertTrue(valid.size()<=1,"catalog item cannot enter multiple native slot types "+id+" "+valid);
+            var baseline=new HashMap<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>,Double>();for(var attribute:p.getAttributes().getSyncableAttributes())baseline.put(attribute.getAttribute(),attribute.getValue());
+            if(valid.isEmpty()){var entry=org.slavicmyths.registry.CreativeCatalog.entry(id);t.assertTrue(entry!=null&&entry.group().contains("use"),"wearable catalog item has native Curios slot "+id);p.getInventory().setItem(9,stack);}
+            else{String slot=valid.getFirst();int expected=org.slavicmyths.registry.AccessoryPresentation.slotOrder(id);if(expected<5)t.assertTrue(slot.equals(slots.get(expected)),"native slot agrees with declared catalog type "+id);equip(p,slot,0,stack);t.assertTrue(CuriosApi.getCuriosInventory(p).orElseThrow().getStacksHandler(slot).orElseThrow().getStacks().getStackInSlot(0).is(item),"native equipped item "+id);equip(p,slot,0,ItemStack.EMPTY);}
+            for(int tick=0;tick<40;tick++){p.tick();p.doTick();}
+            for(var attribute:p.getAttributes().getSyncableAttributes())near(t,attribute.getValue(),baseline.getOrDefault(attribute.getAttribute(),attribute.getBaseValue()),"no residual native attribute after unequip "+id+" "+attribute.getAttribute());tested++;
+        }
+        t.assertTrue(tested>=193,"all current catalog accessories checked");System.out.println("ACCESSORY_NATIVE_CATALOG_COUNT="+tested);t.succeed();
+    }
     @GameTest(template="empty") public static void accessoryCreativeOrder(GameTestHelper t){
         var items=org.slavicmyths.registry.ModItemGroup.items(10);
         int rank=-1,active=-1,slot=-1;
