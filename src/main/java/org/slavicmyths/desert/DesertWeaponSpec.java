@@ -77,6 +77,7 @@ public enum DesertWeaponSpec implements WeaponDefinition {
     @Override public String id() { return id; }
     @Override public Family family() { return Family.DESERT; }
     @Override public Rarity rarity() { return switch(rank){case COMMON->Rarity.COMMON;case RARE->Rarity.RARE;case LEGENDARY->Rarity.EPIC;}; }
+    public int traceRange() { return this==SCORPION_DOUBLE?4:this==GLASS_BLADE?6:this==QUICKSAND_WHIP?9:24; }
     public float attackSpeed() {
         return switch(this){case SCORPION_DOUBLE,STINGER_DAGGER->2.2F;case FOUR_WINDS->1.7F;
             case DUNE_MACE,BURIED_HAMMER->.85F;default->1.4F;};

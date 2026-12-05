@@ -50,6 +50,8 @@ jobs:
           mkdir -p build/refactoring/poloz
           javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/poloz/PolozRules.java tools/refactoring/PolozBalanceOffline.java
           java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozBalanceOffline
+      - name: Exact desert server execution regression
+        run: python tools/refactoring/desert_execution_check.py
       - name: Pure desert weapon contract regression
         run: |
           mkdir -p build/refactoring/desert

@@ -18,18 +18,7 @@ public final class MirageBowItem extends BowItem implements WeaponInputHandler {
  @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
  @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
   if(!intercepts(a)||held.getItem()!=this||p.getMainHandItem()!=held||!p.isAlive()||p.isSpectator()||!p.isShiftKeyDown())return;
-  int slot=a==Action.SHIFT_LEFT_CLICK?1:2;
-  String key=DesertWeaponSpec.cooldownKey(DesertWeaponSpec.MIRAGE_BOW.id,slot);long now=p.server.overworld().getGameTime();var state=PathData.data(p);
-  if(state.getLong(key)>now)return;
-  if(p.isUsingItem())p.stopUsingItem();
-  boolean fired=false;
-  for(int i=slot==1?-1:0;i<=(slot==1?1:0);i++){
-   var shot=new WeaponProjectile(p.serverLevel(),p,new ItemStack(Items.ARROW),true,true);
-   shot.configureDesert(slot==1?DesertWeaponSpec.MIRAGE_ARROW:DesertWeaponSpec.MIRAGE_BOW.shiftRightDamage,0,false,slot==2?4:0);
-   shot.shootFromRotation(p,p.getXRot(),p.getYRot()+i*4,0,2.1F,0);
-   fired|=p.serverLevel().addFreshEntity(shot);
-  }
-  if(fired){p.serverLevel().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ARROW_SHOOT,net.minecraft.sounds.SoundSource.PLAYERS,.8F,slot==1?1.1F:.8F);state.putLong(key,now+(slot==1?DesertWeaponSpec.MIRAGE_VOLLEY_COOLDOWN_TICKS:DesertWeaponSpec.MIRAGE_PIERCE_COOLDOWN_TICKS));p.swing(InteractionHand.MAIN_HAND,true);if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
+  DesertWeaponSkills.mirageVolley(p,held,a==Action.SHIFT_LEFT_CLICK?1:2);
  }
  @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
   lines.add(Component.translatable("tooltip.slavicmyths.mirage_bow.controls"));
