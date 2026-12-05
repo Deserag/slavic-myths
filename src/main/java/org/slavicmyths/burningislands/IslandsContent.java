@@ -1,5 +1,7 @@
 package org.slavicmyths.burningislands;
 
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
+
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
@@ -12,7 +14,7 @@ import org.slavicmyths.registry.*;
 /** Independent playable entities/items. Natural selection stays disconnected until ocean-mask proof. */
 public final class IslandsContent {
  public enum Kind { HEAT_SALAMANDER,SLAG_CRAB,VENT_GOLEM,MAGMA_LORD }
- public static final ResourceKey<Biome> BIOME=ResourceKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","burning_islands"));
+ public static final ResourceKey<Biome> BIOME=NetherBiomeCatalog.BURNING_ISLANDS;
  public static final Map<Kind,DeferredHolder<EntityType<?>,EntityType<IslandsMob>>> TYPES=new EnumMap<>(Kind.class);
  public static final Map<String,DeferredHolder<Item,Item>> MATERIALS=new LinkedHashMap<>();
  public static String id(Kind k){return k.name().toLowerCase(Locale.ROOT);}

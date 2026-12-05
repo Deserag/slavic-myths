@@ -1,4 +1,6 @@
 package org.slavicmyths.burningislands;
+
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +18,7 @@ import org.slavicmyths.registry.ModFeatures;
 public final class IslandsWorldgen {
  public static final net.neoforged.neoforge.registries.DeferredHolder<Feature<?>,Terrain> TERRAIN=ModFeatures.FEATURES.register("burning_islands_terrain",Terrain::new);
  public static void init(net.neoforged.bus.api.IEventBus bus){TemporaryTerrain.init(bus);}
- @SubscribeEvent public static void preset(net.neoforged.neoforge.event.server.ServerAboutToStartEvent e){var r=e.getServer().registryAccess();var b=r.registryOrThrow(Registries.BIOME).getHolder(IslandsContent.BIOME);var p=r.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST).get(net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists.NETHER);if(b.isPresent()&&p!=null)((org.slavicmyths.navya.NavyaPresetAccess)(Object)p).slavicmyths$append(b.get());}
+ @SubscribeEvent public static void preset(net.neoforged.neoforge.event.server.ServerAboutToStartEvent e){NetherBiomeCatalog.appendToPreset(e.getServer().registryAccess(), NetherBiomeCatalog.BURNING_ISLANDS);}
  @SubscribeEvent public static void ready(net.neoforged.neoforge.event.server.ServerStartedEvent e){for(var s:e.getServer().getAllLevels())if(s.dimension().equals(Level.NETHER))context(s);}
  public static OceanTerrain context(ServerLevel s){return s.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator g?((OceanTerrain.GeneratorAccess)(Object)g).slavicmyths$ocean(s.getChunkSource().randomState()):null;}
  public static final class Terrain extends Feature<NoneFeatureConfiguration>{public Terrain(){super(NoneFeatureConfiguration.CODEC);}

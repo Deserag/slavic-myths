@@ -1,5 +1,7 @@
 package org.slavicmyths.losthalls;
 
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
+
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
@@ -11,7 +13,7 @@ import org.slavicmyths.registry.*;
 
 public final class HallsContent {
  public enum Kind { SHEPTUN,OSKOLNIK,GULOKRYL,EKHOVIK,GRIBOSHMYG }
- public static final ResourceKey<Biome> BIOME=ResourceKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","lost_halls"));
+ public static final ResourceKey<Biome> BIOME=NetherBiomeCatalog.LOST_HALLS;
  public static final Map<Kind,DeferredHolder<EntityType<?>,EntityType<HallsMob>>> TYPES=new EnumMap<>(Kind.class);
  public static final Map<String,DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
  public static String id(Kind k){return k.name().toLowerCase(Locale.ROOT);}
