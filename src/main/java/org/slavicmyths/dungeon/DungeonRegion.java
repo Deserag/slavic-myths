@@ -8,11 +8,14 @@ import java.util.List;
  * This catalogue does not own boss attributes, items, rewards or loot.
  */
 public enum DungeonRegion {
-    DESERT("desert", List.of(), List.of()),
+    DESERT("desert", List.of("ant_queen", "sand_king"), List.of()),
     BADLANDS("badlands", List.of("great_griffon_vulture", "gold_lizard", "basilisk", "clay_ivanushka"), List.of()),
     WINTER("winter", List.of("northern_wolverine", "winter_owl", "ship_captain"), List.of("northern_wolverine")),
     SAVANNA("savanna", List.of("black_hyena", "polkan", "div"), List.of("persian_leopard"));
 
+    static final List<String> DESERT_LEGACY_EARLY = List.of("podzemnik", "large_podzemnik");
+    static final List<String> DESERT_FIRST_V3 = List.of("large_podzemnik", "kladovik", "ovinnik", "fire_serpent");
+    static final List<String> DESERT_REGIONAL_V3 = List.of("hala", "indrik_zmey", "storm_idol");
     private static final List<String> SECRET = List.of("kladovik");
     private static final List<String> OPTIONAL = List.of("large_podzemnik", "kladovik", "fire_serpent");
     private static final List<String> ROAMING = List.of("podzemnik", "large_podzemnik", "ovinnik", "fire_serpent");

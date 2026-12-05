@@ -16,3 +16,5 @@
 
 ## Журнал
 D1 реализован; сохранены plan versions, IDs, Seed/Floors/TrialRegion/PlanVersion/BadlandsRoster, независимый BadlandsPalette и исходная геометрия. Изменения в DungeonRecords — только вызовы persistence helper (никакой логики предметов/наград). CI и regression NOT_RUN. Следующий D2.
+
+D2: DungeonPalettes owns the exact material definitions; DungeonLayers owns shared construction order (shell, interior, fixture, shaft, pool liner/water, stair, entrance well). DungeonBuild retains rendering/queue/stateAt implementation, existing method signatures, block states and update flags. Desert legacy/v3 roster lists moved to DungeonRegion without changing RNG order; regional gate aliases preserved. No caching change. CI pending. Next D3 deterministic terrain helper + D4 executable parity gates.

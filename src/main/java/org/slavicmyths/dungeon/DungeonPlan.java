@@ -63,11 +63,11 @@ public final class DungeonPlan {
         if(count<3||count>5)throw new IllegalArgumentException("Expected 3–5 floors");
         Random r=new Random(seed);boolean doubled=r.nextInt(5)==0;
         boolean queenFirst=r.nextBoolean();
-        String[] old={"podzemnik","large_podzemnik"};
+        List<String> old=DungeonRegion.DESERT_LEGACY_EARLY;
         List<Floor> floors=new ArrayList<>();List<Box> all=new ArrayList<>();Point previous=null;
         int rotation=r.nextInt(4);
         Random roster=new Random(seed^0x5F444553455254L);
-        List<String> regional=new ArrayList<>(List.of("hala","indrik_zmey","storm_idol"));
+        List<String> regional=new ArrayList<>(DungeonRegion.DESERT_REGIONAL_V3);
         Collections.shuffle(regional,roster);
         for(int f=0;f<count;f++){
             int y=-f*pitch;int turn=(rotation+f)%4;
@@ -113,9 +113,9 @@ public final class DungeonPlan {
                 else all.add(stairBox(previous,y,f));
             }
             List<String> bosses=last?(doubled?List.of("ant_queen","sand_king"):List.of(queenFirst?"sand_king":"ant_queen")):
-                f==count-2&&!doubled?List.of(queenFirst?"ant_queen":"sand_king"):List.of(old[r.nextInt(old.length)]);
+                f==count-2&&!doubled?List.of(queenFirst?"ant_queen":"sand_king"):List.of(old.get(r.nextInt(old.size())));
             if(version>=3&&!last&&(f!=count-2||doubled)){
-                bosses=f==0?List.of(List.of("large_podzemnik","kladovik","ovinnik","fire_serpent").get(roster.nextInt(4))):List.of(regional.removeFirst());
+                bosses=f==0?List.of(DungeonRegion.DESERT_FIRST_V3.get(roster.nextInt(4))):List.of(regional.removeFirst());
             }
             floors.add(new Floor(f,List.copyOf(rooms),List.copyOf(edges),previous==null?entryCell:17,trial,16,exit,bosses));
             all.addAll(rooms);all.addAll(passages);
