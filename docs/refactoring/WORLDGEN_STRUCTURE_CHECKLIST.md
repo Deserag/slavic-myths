@@ -19,3 +19,5 @@ Codex работает с предметами/экипировкой: не ме
 
 ## Журнал
 - S1a code prepared: new StructureRegistry owns the same deferred registries; SwampStructures preserves existing facade and occupied() logic. Original bus registration through facade unchanged, suppliers remain lazy. No resources modified. CI NOT_RUN, S1b next. Do not mark the entire stage done.
+
+- S1b: migrated remaining 12 registrars (Nether, Navya, Cinder, Morovoy, Posad, sanctuary, serpent hill) to common StructureRegistry. In SanctuaryContent and HillContent only structure registrations/import changed; all item/block/sound code retained. ExistingSiteSearch and TemplateSiteJobs resolve through shared registry; LandFoundationPiece reads canonical holder. No change to root event bus wiring. Next: registration parity and catalogue audit; CI pending.

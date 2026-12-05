@@ -1,4 +1,6 @@
 package org.slavicmyths.worldgen;
+
+import org.slavicmyths.world.structures.StructureRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.WorldGenLevel;
@@ -13,8 +15,8 @@ import net.minecraft.util.RandomSource;
 /** Saved native earth terrace; placed before authored buildings, clipped to the generated chunk. */
 public final class LandFoundationPiece extends StructurePiece {
  private final int x0,z0,x1,z1,target,padding;
- public LandFoundationPiece(BoundingBox core,int target,int padding,int minY,int maxY){super(org.slavicmyths.swamp.SwampStructures.LAND_FOUNDATION.get(),0,new BoundingBox(core.minX()-padding,minY,core.minZ()-padding,core.maxX()+padding,maxY,core.maxZ()+padding));x0=core.minX();z0=core.minZ();x1=core.maxX();z1=core.maxZ();this.target=target;this.padding=padding;}
- public LandFoundationPiece(CompoundTag n){super(org.slavicmyths.swamp.SwampStructures.LAND_FOUNDATION.get(),n);x0=n.getInt("X0");z0=n.getInt("Z0");x1=n.getInt("X1");z1=n.getInt("Z1");target=n.getInt("Target");padding=n.getInt("Padding");}
+ public LandFoundationPiece(BoundingBox core,int target,int padding,int minY,int maxY){super(StructureRegistry.LAND_FOUNDATION.get(),0,new BoundingBox(core.minX()-padding,minY,core.minZ()-padding,core.maxX()+padding,maxY,core.maxZ()+padding));x0=core.minX();z0=core.minZ();x1=core.maxX();z1=core.maxZ();this.target=target;this.padding=padding;}
+ public LandFoundationPiece(CompoundTag n){super(StructureRegistry.LAND_FOUNDATION.get(),n);x0=n.getInt("X0");z0=n.getInt("Z0");x1=n.getInt("X1");z1=n.getInt("Z1");target=n.getInt("Target");padding=n.getInt("Padding");}
  public int constructionY(){return target;}
  @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag n){n.putInt("X0",x0);n.putInt("Z0",z0);n.putInt("X1",x1);n.putInt("Z1",z1);n.putInt("Target",target);n.putInt("Padding",padding);}
  @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){

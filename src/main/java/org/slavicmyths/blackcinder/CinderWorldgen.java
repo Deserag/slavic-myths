@@ -1,5 +1,7 @@
 package org.slavicmyths.blackcinder;
 
+import org.slavicmyths.world.structures.StructureRegistry;
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -10,15 +12,14 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.swamp.SwampStructures;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class CinderWorldgen {
  public static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
  public static final ResourceKey<Biome> BIOME=NetherBiomeCatalog.BLACK_CINDER;
  public static final DeferredHolder<Feature<?>,CinderTerrain> TERRAIN=ModFeatures.FEATURES.register("black_cinder_terrain",()->new CinderTerrain(false));
  public static final DeferredHolder<Feature<?>,CinderTerrain> NATURE=ModFeatures.FEATURES.register("black_cinder_nature",()->new CinderTerrain(true));
- public static final DeferredHolder<StructureType<?>,StructureType<CinderArenaStructure>> ARENA=SwampStructures.STRUCTURES.register("zharenitsa_arena",()->()->CinderArenaStructure.CODEC);
- public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE=SwampStructures.PIECES.register("zharenitsa_arena",()->(c,t)->new CinderArenaPiece(t));
+ public static final DeferredHolder<StructureType<?>,StructureType<CinderArenaStructure>> ARENA=StructureRegistry.STRUCTURES.register("zharenitsa_arena",()->()->CinderArenaStructure.CODEC);
+ public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE=StructureRegistry.PIECES.register("zharenitsa_arena",()->(c,t)->new CinderArenaPiece(t));
  public static final DeferredHolder<EntityType<?>,EntityType<CinderCoal>> COAL=ModEntities.ENTITIES.register("cinder_coal",()->EntityType.Builder.<CinderCoal>of(CinderCoal::new,MobCategory.MISC).sized(.35F,.35F).fireImmune().clientTrackingRange(10).updateInterval(1).build("slavicmyths:cinder_coal"));
  public static final DeferredHolder<EntityType<?>,EntityType<CinderSpike>> SPIKE=ModEntities.ENTITIES.register("cinder_ash_spike",()->EntityType.Builder.<CinderSpike>of(CinderSpike::new,MobCategory.MISC).sized(.8F,2F).fireImmune().clientTrackingRange(10).updateInterval(3).build("slavicmyths:cinder_ash_spike"));
  @net.neoforged.bus.api.SubscribeEvent public static void loaded(net.neoforged.neoforge.event.server.ServerAboutToStartEvent e){NetherBiomeCatalog.appendToPreset(e.getServer().registryAccess(), BIOME);}

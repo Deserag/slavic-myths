@@ -1,5 +1,7 @@
 package org.slavicmyths.navya;
 
+import org.slavicmyths.world.structures.StructureRegistry;
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -8,12 +10,11 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.slavicmyths.swamp.SwampStructures;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class NavyaWorldgen {
     public static final ResourceKey<Biome> BIOME=NetherBiomeCatalog.NAVYA_GROVE;
-    public static final DeferredHolder<StructureType<?>,StructureType<NavyaHeartStructure>> HEART=SwampStructures.STRUCTURES.register("navya_heart",()->()->NavyaHeartStructure.CODEC);
-    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE=SwampStructures.PIECES.register("navya_heart",()->(context,tag)->new NavyaHeartPiece(tag));
+    public static final DeferredHolder<StructureType<?>,StructureType<NavyaHeartStructure>> HEART=StructureRegistry.STRUCTURES.register("navya_heart",()->()->NavyaHeartStructure.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECE=StructureRegistry.PIECES.register("navya_heart",()->(context,tag)->new NavyaHeartPiece(tag));
     public static ResourceLocation id(String name){return ResourceLocation.fromNamespaceAndPath("slavicmyths",name);}
     public static boolean protectedChunk(WorldGenLevel world,BlockPos pos){
         for(var entry:world.getChunk(pos).getAllReferences().entrySet()) {
