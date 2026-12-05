@@ -71,7 +71,7 @@ public final class DungeonRecords extends SavedData {
     public TrialRewardRules.Enemy keyEnemy(net.minecraft.world.entity.LivingEntity mob){
         var tag=mob.getPersistentData();
         if(DungeonGuardians.guardian(mob)){
-            for(Site s:sites)if(s.complete&&s.origin.equals(BlockPos.of(tag.getLong(DungeonGuardians.ORIGIN)))){
+            for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.badlandsRoster?"badlands":"desert")&&s.origin.equals(BlockPos.of(tag.getLong(DungeonGuardians.ORIGIN)))){
                 int floor=tag.getInt(DungeonGuardians.FLOOR),encounter=tag.getInt("SlavicDungeonEncounter");
                 Fight fight=s.fights.get(encounter);
                 if(fight==null||!fight.spawned.contains(mob.getUUID())||floor<0||floor>=s.floors)return null;
@@ -82,7 +82,7 @@ public final class DungeonRecords extends SavedData {
         }
         if(!(mob instanceof net.minecraft.world.entity.monster.Enemy)||org.slavicmyths.combat.CombatTargeting.affiliation(mob)!=null)return null;
         BlockPos at=mob.blockPosition();
-        for(Site s:sites)if(s.complete){
+        for(Site s:sites)if(s.complete&&TrialRegionalLoot.ready(s.plan.badlandsRoster?"badlands":"desert")){
             int x=at.getX()-s.origin.getX(),y=at.getY()-s.origin.getY(),z=at.getZ()-s.origin.getZ();
             if(s.plan.boxes.stream().anyMatch(b->b.contains(x,y,z)))return TrialRewardRules.Enemy.NORMAL;
         }
@@ -202,14 +202,33 @@ public final class DungeonRecords extends SavedData {
             Random rng=new Random(s.seed^0x4341534B4554L^f.index());
             List<DungeonPlan.Box> rooms=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.SECRET||b.kind()==DungeonPlan.Kind.SHRINE||b.kind()==DungeonPlan.Kind.HALL).toList());
             Collections.shuffle(rooms,rng);
-            int count=Math.min(rooms.size(),2+rng.nextInt(2));
+            int target=2+rng.nextInt(2);
+            if(rooms.size()<target){
+                List<DungeonPlan.Box> backup=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.PILLARS).toList());
+                Collections.shuffle(backup,rng);rooms.addAll(backup);
+            }
+            int count=Math.min(rooms.size(),target);
             for(int i=0;i<count;i++){
                 var b=rooms.get(i);
                 int tier=i==0&&f.index()==s.floors-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;
-                // Fixed independent room anchor; never reroll on a later visit or after opening.
-                BlockPos at=s.origin.offset(b.x0()+2,b.y0()+1,b.z0()+2);long pos=at.asLong();
-                if(caskets.containsKey(pos)||claimedCaskets.contains(pos)||!w.hasChunkAt(at)||!w.isEmptyBlock(at)||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
-                if(w.setBlock(at,TrialCaskets.block(TrialRewardRules.Key.values()[tier]).defaultBlockState(),Block.UPDATE_CLIENTS)){caskets.put(pos,tier);setDirty();}
+                placeRoomCasket(w,s,b,tier);
+            }
+        }
+    }
+    // Keep the legacy first anchor. Alternatives are fixed, not a new random roll.
+    // Scan persisted positions before testing loaded blocks so a claimed fallback cannot respawn.
+    private void placeRoomCasket(ServerLevel w,Site s,DungeonPlan.Box b,int tier){
+        List<BlockPos> anchors=List.of(
+            s.origin.offset(b.x0()+2,b.y0()+1,b.z0()+2),
+            s.origin.offset(b.x1()-2,b.y0()+1,b.z1()-2),
+            s.origin.offset(b.x0()+2,b.y0()+1,b.z1()-2),
+            s.origin.offset(b.x1()-2,b.y0()+1,b.z0()+2));
+        if(anchors.stream().anyMatch(at->caskets.containsKey(at.asLong())||claimedCaskets.contains(at.asLong())))return;
+        for(BlockPos at:anchors){
+            if(!w.hasChunkAt(at))return; // do not choose a different position merely because a chunk is unloaded
+            if(!w.isEmptyBlock(at)||!w.isEmptyBlock(at.above())||!w.getBlockState(at.below()).isSolidRender(w,at.below()))continue;
+            if(w.setBlock(at,TrialCaskets.block(TrialRewardRules.Key.values()[tier]).defaultBlockState(),Block.UPDATE_CLIENTS)){
+                caskets.put(at.asLong(),tier);setDirty();return;
             }
         }
     }

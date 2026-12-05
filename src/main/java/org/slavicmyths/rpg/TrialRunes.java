@@ -46,6 +46,17 @@ public final class TrialRunes {
   int selected=tier;var pool=IDS.stream().filter(id->rank(id)==selected).toList();
   return List.of(new ItemStack(ITEMS.get(pool.get(random.nextInt(pool.size()))).get()));
  }
+ /** Socket loot uses the same conditional rarity weights, reweighted over compatible trial runes. */
+ public static String compatibleReward(ItemStack stack,TrialRewardRules.Key key,int slots,Random random){
+  int[][] weights={{65,30,4,1},{30,50,17,3},{10,35,40,15}};
+  List<String> candidates=IDS.stream().filter(id->Runes.installationReason(1,Runes.capacity(stack),slots,List.of(),id,Runes.compatible(stack,id)).isEmpty()).toList();
+  int[] w=weights[key.ordinal()].clone();
+  for(int i=0;i<w.length;i++){int tier=i;if(candidates.stream().noneMatch(id->rank(id)==tier))w[i]=0;}
+  int total=Arrays.stream(w).sum();if(total==0)return null;
+  int draw=random.nextInt(total),tier=0;while(tier<3&&draw>=w[tier])draw-=w[tier++];
+  int selected=tier;var pool=candidates.stream().filter(id->rank(id)==selected).toList();
+  return pool.get(random.nextInt(pool.size()));
+ }
  private static boolean hostile(ServerPlayer p,LivingEntity t){return t!=p&&t.isAlive()&&!(t instanceof Player)&&p.level()==t.level()&&CombatTargeting.canAttack(p,t)&&CombatTargeting.isHostileTo(p,t)&&!CombatTargeting.sceneProtected(t)&&CombatTargeting.affiliation(t)==null;}
  private static boolean control(ServerPlayer p,LivingEntity t){return CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t);}
  private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer);}

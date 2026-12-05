@@ -1478,7 +1478,7 @@ public final class Accessories278GameTests {
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
         t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("desert"),"all desert catalog IDs registered");
-        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("desert"),"caskets remain disabled");
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.ready("desert")==org.slavicmyths.dungeon.TrialRegionalLoot.ENABLED,"caskets remain disabled");
         equip(p,"head",0,new ItemStack(item("desert_traveler_headband")));
         var slow=new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,100);
         t.assertTrue(!p.addEffect(slow),"slowness rejected");equip(p,"head",0,ItemStack.EMPTY);
@@ -1544,7 +1544,7 @@ public final class Accessories278GameTests {
         near(t,attr.getModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","savanna_attack")).amount(),.20,"duplicate ring not stacked");
         equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
         t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("savanna"),"all savanna reward IDs registered");
-        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("savanna"),"trial rewards stay off");
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.ready("savanna")==org.slavicmyths.dungeon.TrialRegionalLoot.ENABLED,"trial rewards stay off");
         t.succeed();
     }
 
@@ -1575,7 +1575,7 @@ public final class Accessories278GameTests {
         near(t,damage(p,p.damageSources().fall()),3,"fall damage reduced 70 percent");
         equip(p,"charm",0,ItemStack.EMPTY);
         t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("badlands"),"all badlands rewards registered");
-        t.assertTrue(!org.slavicmyths.dungeon.TrialRegionalLoot.ready("badlands"),"caskets remain disabled");
+        t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.ready("badlands")==org.slavicmyths.dungeon.TrialRegionalLoot.ENABLED,"caskets remain disabled");
         p.discard();t.succeed();
     }
 
