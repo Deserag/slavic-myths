@@ -38,10 +38,14 @@ final class CommandHelp {
             source.sendFailure(Component.translatable("command.slavicmyths.help.unknown"));
             return 0;
         }
-        return showAll(source, catalog.accessibleSyntax(source, normalized), page);
+        return showPage(source, catalog.accessibleSyntax(source, normalized), page, normalized);
     }
 
     private static int showAll(CommandSourceStack source, List<String> syntax, int page) {
+        return showPage(source, syntax, page, "");
+    }
+
+    private static int showPage(CommandSourceStack source, List<String> syntax, int page, String category) {
         int pageSize = 20;
         int pages = Math.max(1, (syntax.size() + pageSize - 1) / pageSize);
         if (page > pages) {
@@ -54,7 +58,12 @@ final class CommandHelp {
             source.sendSuccess(() -> Component.translatable("command.slavicmyths.help.usage", line), false);
         }
         if (page < pages) {
-            source.sendSuccess(() -> Component.translatable("command.slavicmyths.help.all.next", page + 1), false);
+            if (category.isEmpty()) {
+                source.sendSuccess(() -> Component.translatable("command.slavicmyths.help.all.next", page + 1), false);
+            } else {
+                String next = "/slavicmyths help all category " + (page + 1) + " " + category;
+                source.sendSuccess(() -> Component.translatable("command.slavicmyths.help.usage", next), false);
+            }
         }
         return 1;
     }

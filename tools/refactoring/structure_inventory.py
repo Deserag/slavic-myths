@@ -132,7 +132,15 @@ def main():
     assert owner.count("DeferredRegister.create(") == 2
     assert owner.index('PIECES.register("land_foundation"') < owner.index('PIECES.register("swamp_piece"') < owner.index("STRUCTURES.register(id")
     root = PKG + "SlavicMyths.java"
-    assert (ROOT / root).read_text(encoding="utf-8") == git("show", args.baseline + ":" + root), "Root registration order changed"
+    # Commands now use the single RegisterCommandsEvent contributor registry.
+    # Allow exactly this migrated listener, retaining byte-for-byte parity for all other bootstrap code.
+    legacy_listener = "        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.sisters.SisterArtifactCommands::register);\n"
+    old_root = git("show", args.baseline + ":" + root)
+    current_root = (ROOT / root).read_text(encoding="utf-8")
+    assert current_root in (old_root, old_root.replace(legacy_listener, "", 1)), "Root registration order changed"
+    if current_root != old_root:
+        manifest = (ROOT / (PKG + "commands/CommandContributors.java")).read_text(encoding="utf-8")
+        assert 'org.slavicmyths.sisters.SisterArtifactCommands::register' in manifest
     for path, source in registration_sources().items():
         if path != root:
             assert not re.search(r"SwampStructures\.(STRUCTURES|PIECES)\.register", source), path
