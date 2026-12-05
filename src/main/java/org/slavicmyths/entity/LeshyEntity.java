@@ -1,5 +1,7 @@
 package org.slavicmyths.entity;
 
+import org.slavicmyths.entity.ai.AttackTimeline;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;

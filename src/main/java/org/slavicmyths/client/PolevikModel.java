@@ -165,7 +165,7 @@ public final class PolevikModel extends EntityModel<PolevikEntity>{
   sample(transition[0],e.state(),e.attackPhase(),walk,amount,age,yaw,pitch);
  }
  /** Source fixture calls the exact production pose without constructing a world/entity. */
- public void sample(float crop,int state,org.slavicmyths.entity.AttackTimeline.Phase phase,float walk,float amount,float age,float yaw,float pitch){
+ public void sample(float crop,int state,org.slavicmyths.entity.ai.AttackTimeline.Phase phase,float walk,float amount,float age,float yaw,float pitch){
  root.getAllParts().forEach(p->{p.visible=true;p.skipDraw=false;});
  root.setPos(0.0F,0.0F,0.0F);root.xRot=0.0F;root.yRot=0.0F;root.zRot=0.0F;
  body.setPos(0.0F,0.0F,0.0F);body.xRot=0.07F;body.yRot=0.0F;body.zRot=-0.06F;

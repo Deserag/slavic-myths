@@ -1,4 +1,4 @@
-package org.slavicmyths.entity;
+package org.slavicmyths.entity.ai;
 
 /** Server-local attack clock. Reload cancels an unfinished attack instead of replaying damage. */
 public final class AttackTimeline {

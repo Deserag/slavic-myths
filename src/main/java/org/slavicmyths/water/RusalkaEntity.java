@@ -13,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.server.level.ServerLevel;
-import org.slavicmyths.entity.AttackTimeline;
+import org.slavicmyths.entity.ai.AttackTimeline;
 import org.slavicmyths.progression.Knowledge;
 
 /** Existing identity/rewards/charm, dedicated synchronized visual actions and bounded water movement. */

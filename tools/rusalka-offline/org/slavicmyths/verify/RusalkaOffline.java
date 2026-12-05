@@ -8,7 +8,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 import org.slavicmyths.client.*;
 import org.slavicmyths.water.RusalkaActions;
-import org.slavicmyths.entity.AttackTimeline;
+import org.slavicmyths.entity.ai.AttackTimeline;
 
 /** Calls production model/attack/path code only; no game bootstrap or world is constructed. */
 public final class RusalkaOffline {

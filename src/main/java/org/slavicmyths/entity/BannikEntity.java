@@ -1,4 +1,6 @@
 package org.slavicmyths.entity;
+
+import org.slavicmyths.entity.ai.AttackTimeline;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.*;
