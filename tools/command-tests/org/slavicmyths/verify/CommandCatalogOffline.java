@@ -118,6 +118,12 @@ public final class CommandCatalogOffline {
   check(d.execute("slavicmyths help",source(0,true))>0,"Actual help runs without world");
   check(d.execute("slavicmyths help all",source(0,true))>0,"Paged player catalog");
   check(d.execute("slavicmyths help all 1",src)>0,"Paged admin catalog");
+  check(d.execute("slavicmyths help all category 1 dev generate",src)>0,"Paged generation catalog");
+  check(d.execute("slavicmyths help all category 1 navigation",source(0,true))>0,"Paged player category");
+  check(d.execute("slavicmyths help all category 1 dev generate",source(0,true))==0,"Category catalog rejects unauthorized access");
+  check(d.execute("slavicmyths help all category 1 not_a_category",src)==0,"Unknown category rejected");
+  check(d.execute("slavicmyths help all category 2147483647 dev generate",src)==0,"Category page overflow rejected");
+  check(d.getCompletionSuggestions(d.parse("slavicmyths help all category 1 ",source(0,true))).join().getList().stream().noneMatch(x->x.getText().startsWith("dev")),"Category completion filters admin");
   check(d.execute("slavicmyths help all 2147483647",src)==0,"Invalid page is rejected before arithmetic");
   for(String name:List.of("desert_trial_dungeon","badlands_trial_dungeon","mountain_mine"))check(tree.nodes().get("slavicmyths dev generate "+name).getCommand()!=null,"Unified dungeon generation: "+name);
   check(d.execute("slavicmyths help dev city",source(2,true))>0,"Actual admin category help");

@@ -46,6 +46,15 @@ final class CommandCatalog {
         }
     }
 
+    List<String> accessibleSyntax(CommandSourceStack source, String category) {
+        String prefix = category.isBlank() ? "slavicmyths" : "slavicmyths " + category.trim();
+        return entries.stream()
+                .filter(entry -> entry.path().equals(prefix) || entry.path().startsWith(prefix + " "))
+                .filter(entry -> entry.accessible(source))
+                .map(Entry::syntax)
+                .toList();
+    }
+
     List<String> accessibleSyntax(CommandSourceStack source) {
         return entries.stream().filter(entry -> entry.accessible(source)).map(Entry::syntax).toList();
     }

@@ -15,16 +15,33 @@ final class CommandHelp {
     static void attach(CommandNode<CommandSourceStack> root,Set<String> canonical) {
         var catalog = new CommandCatalog(root, canonical);
         root.addChild(Commands.literal("help").executes(c->show(c.getSource(),root,canonical,""))
-            .then(Commands.literal("all").executes(c -> showAll(c.getSource(), catalog, 1))
+            .then(Commands.literal("all").executes(c -> showAll(c.getSource(), catalog.accessibleSyntax(c.getSource()), 1))
                 .then(Commands.argument("page", IntegerArgumentType.integer(1))
-                    .executes(c -> showAll(c.getSource(), catalog, IntegerArgumentType.getInteger(c, "page")))))
+                    .executes(c -> showAll(c.getSource(), catalog.accessibleSyntax(c.getSource()), IntegerArgumentType.getInteger(c, "page"))))
+                .then(Commands.literal("category")
+                    .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                        .then(Commands.argument("path", StringArgumentType.greedyString())
+                            .suggests((c,b) -> SharedSuggestionProvider.suggest(categories(c.getSource(),root,canonical),b))
+                            .executes(c -> showCategory(c.getSource(), root, canonical, catalog,
+                                    StringArgumentType.getString(c, "path"),
+                                    IntegerArgumentType.getInteger(c, "page")))))))
             .then(Commands.argument("category",StringArgumentType.greedyString())
                 .suggests((c,b)->SharedSuggestionProvider.suggest(categories(c.getSource(),root,canonical),b))
                 .executes(c->show(c.getSource(),root,canonical,StringArgumentType.getString(c,"category")))).build());
     }
 
-    private static int showAll(CommandSourceStack source, CommandCatalog catalog, int page) {
-        var syntax = catalog.accessibleSyntax(source);
+    private static int showCategory(CommandSourceStack source, CommandNode<CommandSourceStack> root,
+            Set<String> canonical, CommandCatalog catalog, String category, int page) {
+        String normalized = String.join(" ", category.trim().split(" +"));
+        var node = resolve(root, normalized, source);
+        if (node == null || !visible(node, "slavicmyths " + normalized, source, canonical)) {
+            source.sendFailure(Component.translatable("command.slavicmyths.help.unknown"));
+            return 0;
+        }
+        return showAll(source, catalog.accessibleSyntax(source, normalized), page);
+    }
+
+    private static int showAll(CommandSourceStack source, List<String> syntax, int page) {
         int pageSize = 20;
         int pages = Math.max(1, (syntax.size() + pageSize - 1) / pageSize);
         if (page > pages) {
