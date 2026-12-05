@@ -114,6 +114,10 @@ public final class CommandCatalogOffline {
   check(d.parse("slavicmyths dev class Offline level 99999",src).getReader().canRead(),"Bad level bound rejected");
   check(d.parse("slavicmyths dev navigation marker not-a-uuid",src).getReader().canRead(),"Bad UUID rejected");
   check(d.execute("slavicmyths help",source(0,true))>0,"Actual help runs without world");
+  check(d.execute("slavicmyths help all",source(0,true))>0,"Paged player catalog");
+  check(d.execute("slavicmyths help all 1",src)>0,"Paged admin catalog");
+  check(d.execute("slavicmyths help all 2147483647",src)==0,"Invalid page is rejected before arithmetic");
+  for(String name:List.of("desert_trial_dungeon","badlands_trial_dungeon","mountain_mine"))check(tree.nodes().get("slavicmyths dev generate "+name).getCommand()!=null,"Unified dungeon generation: "+name);
   check(d.execute("slavicmyths help dev city",source(2,true))>0,"Actual admin category help");
   check(d.execute("slavicmyths help dev city",source(0,true))==0,"Inaccessible help category denied");
   // No gameplay execution. All callback replacements are confined to this disposable tree.

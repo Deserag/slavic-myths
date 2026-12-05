@@ -78,7 +78,10 @@ public final class CommandTree {
         Map.entry("basilisk_temple generate","basilisk_temple"),Map.entry("lost_oasis generate","lost_oasis"),
         Map.entry("sun_temple generate","sun_temple"),Map.entry("four_winds_palace generate","four_winds_palace"),
         Map.entry("indrik_lair generate","indrik_lair"),Map.entry("malachite_kingdom generate","malachite_kingdom"),
-        Map.entry("ivan_workshop generate","ivan_workshop"));
+        Map.entry("ivan_workshop generate","ivan_workshop"),
+        Map.entry("dungeon generate desert","desert_trial_dungeon"),
+        Map.entry("dungeon generate badlands","badlands_trial_dungeon"),
+        Map.entry("dungeon generate mountain_mine","mountain_mine"));
     private static String generationPath(String p) {
         String root="slavicmyths dev ";if(!p.startsWith(root))return p;
         String rest=p.substring(root.length());
@@ -188,7 +191,8 @@ public final class CommandTree {
             addRedirect("slavicmyths debug chud_city",city);
             addRedirect("slavicmyths dev debug chud_city",city);
         }
-        CommandHelp.attach(nodes.get("slavicmyths"),nodes.keySet().stream().filter(p->!aliases.containsKey(p)).toList());
+        CommandHelp.attach(nodes.get("slavicmyths"),Collections.unmodifiableSet(nodes.keySet().stream()
+            .filter(p->!aliases.containsKey(p)).collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new))));
         // Exactly one real registration of our canonical root. The remaining roots are compatibility only.
         dispatcher.getRoot().addChild(nodes.get("slavicmyths"));
         dispatcher.register(Commands.literal("sm").redirect(nodes.get("slavicmyths")));

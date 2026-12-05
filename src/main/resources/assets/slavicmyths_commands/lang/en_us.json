@@ -42,5 +42,8 @@
   "commands.slavicmyths.kingdom.complete": "Malachite Kingdom built. Entrance: %s. Residents activate as you approach.",
   "commands.slavicmyths.kingdom.error": "Kingdom placement interrupted: %s",
   "commands.slavicmyths.workshop.boss_ready": "Clay Ivanushka has spawned in the main hall.",
-  "commands.slavicmyths.workshop.boss_pending": "Clay Ivanushka will spawn when the factory is visited. Difficulty must be above Peaceful."
+  "commands.slavicmyths.workshop.boss_pending": "Clay Ivanushka will spawn when the factory is visited. Difficulty must be above Peaceful.",
+  "command.slavicmyths.help.all.title": "Commands: page %s of %s (%s available forms)",
+  "command.slavicmyths.help.all.invalid": "Page must be between 1 and %s.",
+  "command.slavicmyths.help.all.next": "Next page: /slavicmyths help all %s"
 }
