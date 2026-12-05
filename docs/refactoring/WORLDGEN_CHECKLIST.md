@@ -25,7 +25,7 @@
 ## Последующие этапы
 - [x] Единый каталог и архитектура native структур/сооружений — кодовый этап и CI PASS; [WORLDGEN_STRUCTURE_CHECKLIST.md](WORLDGEN_STRUCTURE_CHECKLIST.md).
 - [ ] Игровая приёмка native структур (seed/locate/save/load/GameTests) — NOT_RUN.
-- [ ] Подземелья и испытания (только генерация, не предметы/награды) — IN_PROGRESS; [WORLDGEN_DUNGEON_CHECKLIST.md](WORLDGEN_DUNGEON_CHECKLIST.md).
+- [ ] Подземелья и испытания — код реализован, final CI проверяется; [WORLDGEN_DUNGEON_CHECKLIST.md](WORLDGEN_DUNGEON_CHECKLIST.md).
 - [ ] Геология/руды и природные ресурсы.
 - [ ] Размещение и поиск структур, загрузка шаблонов.
 - [ ] Профилирование и проверка нагрузки на генерацию.
@@ -96,3 +96,5 @@
 - 2026-12-05: финальный clean Java 21 build `7f3ab2e` PASS ([47545489819](https://github.com/Deserag/slavic-myths/actions/runs/47545489819)). Кодовый этап биомов закрыт, runtime N1/N10 отдельно. Начат этап структур.
 
 - 2026-12-05: кодовый этап архитектуры native structures завершён, final `f34b366` CI [47547036536](https://github.com/Deserag/slavic-myths/actions/runs/47547036536) clean build и gates PASS. 42 type IDs, 31 saved piece IDs, 40 sets, 14 profiles, 540000 terrain comparisons. Игровая приёмка NOT_RUN. Далее — подземелья/испытания (генерация), см. structure checklist и map.
+
+- 2026-12-05: dungeon refactor code HEAD `850bc60`; 4752 baseline plans, 444017 ordered terrain calls and 3000 smoke layouts PASS on earlier clean build. Final static/offline PASS; actual CompoundTag and final clean build pending. See dungeon checklist and map. Runtime NOT_RUN.
