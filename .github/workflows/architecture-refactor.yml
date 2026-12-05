@@ -99,3 +99,5 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyIndependentCooldownStateOffline --console=plain
       - name: Offline legendary ability catalog and legacy API
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyLegendaryAbilityCatalogOffline --console=plain
+      - name: Offline winter cooldown NBT mirror
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWinterCooldownMirrorOffline --console=plain

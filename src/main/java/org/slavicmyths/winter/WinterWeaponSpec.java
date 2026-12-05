@@ -66,16 +66,19 @@ public enum WinterWeaponSpec {
             new HudSlot("winter_queen_bolt", LEFT_CLICK, true),
             new HudSlot("winter_queen_spikes", SHIFT_LEFT_CLICK, true),
             new HudSlot("winter_queen_golem", SHIFT_RIGHT_CLICK, true));
+    private static final int STAFF_MASK = inputMask(STAFF_SLOTS);
     private static final Map<String, WinterWeaponSpec> BY_ID = index();
 
     public final String id;
     private final String family;
     private final List<HudSlot> slots;
+    private final int inputMask;
 
     WinterWeaponSpec(String id, String family, List<HudSlot> slots) {
         this.id = id;
         this.family = family;
         this.slots = slots;
+        this.inputMask = inputMask(slots);
     }
 
     private static Map<String, WinterWeaponSpec> index() {
@@ -96,11 +99,20 @@ public enum WinterWeaponSpec {
         return this == QUEEN && staff ? STAFF_SLOTS : slots;
     }
 
-    public boolean intercepts(WeaponActionSpec action, boolean staff) {
-        for (HudSlot slot : hudSlots(staff)) {
-            if (slot.deadline() && slot.action() == action) return true;
+    private static int inputMask(List<HudSlot> slots) {
+        int mask = 0;
+        for (HudSlot slot : slots) {
+            if (slot.deadline()) {
+                int bit = 1 << slot.action().wireId;
+                if ((mask & bit) != 0) throw new IllegalStateException("Duplicate winter action");
+                mask |= bit;
+            }
         }
-        return false;
+        return mask;
+    }
+
+    public boolean intercepts(WeaponActionSpec action, boolean staff) {
+        return action != null && ((this == QUEEN && staff ? STAFF_MASK : inputMask) & (1 << action.wireId)) != 0;
     }
 
     public String cooldownKey(WeaponActionSpec action, boolean staff) {

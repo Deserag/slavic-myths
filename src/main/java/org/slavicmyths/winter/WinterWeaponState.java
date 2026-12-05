@@ -1,6 +1,8 @@
 package org.slavicmyths.winter;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.slavicmyths.combat.abilities.WeaponActionSpec;
 
 /** Stable persisted winter and Kalin protocol. Never rename keys during refactoring. */
@@ -17,10 +19,28 @@ public final class WinterWeaponState {
     public static final String KALIN_THRUST = "KalinThrustReady";
     private static final List<String> KALIN_KEYS = List.of(KALIN_WAVE, KALIN_SUMMON, KALIN_THRUST);
 
+    // Immutable cached keys for every existing numbered family. Unknown names retain the legacy format.
+    private static final Map<String, List<String>> DEADLINES = buildDeadlines();
+
+    private static Map<String, List<String>> buildDeadlines() {
+        var result = new HashMap<String, List<String>>();
+        for (String family : List.of("captain", "hammers", "silence", "BLADES", "CLAWS",
+                "SWORD", "AXE", "MACE", "HALBERD", "SCYTHE", "bow", "spear", "staff")) {
+            result.put(family, List.of(legacyKey(family, 0), legacyKey(family, 1),
+                    legacyKey(family, 2), legacyKey(family, 3)));
+        }
+        return Map.copyOf(result);
+    }
+
+    private static String legacyKey(String family, int action) {
+        return PREFIX + family + "_" + action;
+    }
+
     private WinterWeaponState() {}
 
     static String deadline(String family, WeaponActionSpec action) {
-        return PREFIX + family + "_" + action.wireId;
+        var keys = family == null ? null : DEADLINES.get(family);
+        return keys == null ? legacyKey(family, action.wireId) : keys.get(action.wireId);
     }
 
     public static List<String> kalinKeys() {

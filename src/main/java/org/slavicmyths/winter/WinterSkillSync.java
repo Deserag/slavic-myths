@@ -16,15 +16,7 @@ public final class WinterSkillSync {
         if(!(item instanceof WinterMeleeItem||item instanceof WinterPairItem||item instanceof WinterLegendItem||item instanceof WinterRanged.Bow||item instanceof WinterRanged.Crossbow||item instanceof org.slavicmyths.rewards.KalinSabreCombo.Sabre))return;
         var data=PathData.data(p);
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-        boolean changed=false;
-        for(String key:data.getAllKeys()){
-            if(!WinterWeaponState.isCooldownKey(key))continue;
-            long value=data.getLong(key);
-            if(tag.getLong(key)!=value){tag.putLong(key,value);changed=true;}
-        }
-        for(String key:new java.util.ArrayList<>(tag.getAllKeys())){
-            if(WinterWeaponState.isCooldownKey(key)&&!data.contains(key)){tag.remove(key);changed=true;}
-        }
+        boolean changed=WinterCooldownMirror.mirror(data,tag);
         if(changed)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }
     private WinterSkillSync(){}

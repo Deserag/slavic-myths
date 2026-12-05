@@ -141,6 +141,11 @@ if (project.hasProperty('barrelOfflineCheck')) {
         classpath = sourceSets.barrelOffline.runtimeClasspath
         mainClass = 'org.slavicmyths.combat.abilities.LegendaryAbilityCatalogOffline'
     }
+    tasks.register('verifyWinterCooldownMirrorOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.winter.WinterCooldownMirrorOffline'
+    }
 }
 
 // Chud city fixtures are opt-in, with a separate smoke world and no production test classes.
