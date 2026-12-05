@@ -59,6 +59,11 @@ jobs:
           mkdir -p build/refactoring/steppe
           javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/savanna/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
           java -cp build/refactoring/steppe org.slavicmyths.refactoring.SteppeWeaponSpecOffline
+      - name: Pure steppe ability numerical regression
+        run: |
+          mkdir -p build/refactoring/steppe-tuning
+          javac --release 21 -d build/refactoring/steppe-tuning src/main/java/org/slavicmyths/savanna/SteppeAbilityTuning.java tools/refactoring/SteppeAbilityTuningOffline.java
+          java -cp build/refactoring/steppe-tuning org.slavicmyths.refactoring.SteppeAbilityTuningOffline
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression
