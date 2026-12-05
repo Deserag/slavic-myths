@@ -38,6 +38,9 @@ public final class CommandTree {
     /** Deterministic migration; only confirmed equivalent handlers are folded together. */
     public static String canonical(String old) {
         String p=old.trim();
+        if(p.equals("netherboss")||p.startsWith("netherboss "))return "slavicmyths dev nether boss"+p.substring("netherboss".length());
+        if(p.equals("slavicmyths_ores_count"))return "slavicmyths dev nether ores count";
+        if(p.equals("sisters_artifact")||p.startsWith("sisters_artifact "))return "slavicmyths dev artifact sisters"+p.substring("sisters_artifact".length());
         if(p.equals("smclass")||p.startsWith("smclass "))p="slavicmyths dev class"+p.substring(7);
         else if(p.startsWith("locate structure slavicmyths:chud_"))
             p=p.endsWith("chud_city")?"slavicmyths dev city search":"slavicmyths dev abandoned search";
@@ -71,7 +74,11 @@ public final class CommandTree {
         Map.entry("skim_valley place","skim_valley"),Map.entry("place barracks","barracks"),
         Map.entry("place village","village"),
         Map.entry("test village_showcase","village_showcase"),Map.entry("test gorodishche_showcase","gorodishche_showcase"),
-        Map.entry("encounter courtyard","courtyard"),Map.entry("bogatyr courtyard","courtyard_debug"));
+        Map.entry("encounter courtyard","courtyard"),Map.entry("bogatyr courtyard","courtyard_debug"),
+        Map.entry("basilisk_temple generate","basilisk_temple"),Map.entry("lost_oasis generate","lost_oasis"),
+        Map.entry("sun_temple generate","sun_temple"),Map.entry("four_winds_palace generate","four_winds_palace"),
+        Map.entry("indrik_lair generate","indrik_lair"),Map.entry("malachite_kingdom generate","malachite_kingdom"),
+        Map.entry("ivan_workshop generate","ivan_workshop"));
     private static String generationPath(String p) {
         String root="slavicmyths dev ";if(!p.startsWith(root))return p;
         String rest=p.substring(root.length());
@@ -98,7 +105,7 @@ public final class CommandTree {
     /** Context gates only reject sources that the original handlers could not serve. */
     public static boolean playerOnly(String p) {
         p=generationOrigin(p);
-        return p.startsWith("slavicmyths hero")||p.startsWith("slavicmyths wolf ")
+        return p.startsWith("slavicmyths dev artifact sisters ")||p.startsWith("slavicmyths hero")||p.startsWith("slavicmyths wolf ")
             ||p.startsWith("slavicmyths kalin")||p.startsWith("slavicmyths kartaus")
             ||p.equals("slavicmyths navigation")
             ||p.startsWith("slavicmyths dev navigation ")&&!p.endsWith(" stats")
@@ -185,8 +192,10 @@ public final class CommandTree {
         // Exactly one real registration of our canonical root. The remaining roots are compatibility only.
         dispatcher.getRoot().addChild(nodes.get("slavicmyths"));
         dispatcher.register(Commands.literal("sm").redirect(nodes.get("slavicmyths")));
-        if(nodes.containsKey("smclass"))dispatcher.getRoot().addChild(nodes.get("smclass"));
-        if(nodes.containsKey("locate"))dispatcher.getRoot().addChild(nodes.get("locate"));
+        // Compatibility roots retain the original spelling, requirements and argument types.
+        for (String legacyRoot : List.of("smclass","locate","netherboss","slavicmyths_ores_count","sisters_artifact")) {
+            if (nodes.containsKey(legacyRoot)) dispatcher.getRoot().addChild(nodes.get(legacyRoot));
+        }
     }
 
     private void attach(String path) {

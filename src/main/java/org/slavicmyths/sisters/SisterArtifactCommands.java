@@ -6,13 +6,13 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slavicmyths.commands.CommandTree;
 import java.util.ArrayList;
 import java.util.List;
 
 public final class SisterArtifactCommands {
-    public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("sisters_artifact")
+    public static void register(CommandTree tree) {
+        tree.add(Commands.literal("sisters_artifact")
             .requires(source -> source.hasPermission(2))
             .then(Commands.argument("player", EntityArgument.player())
                 .then(Commands.argument("type", StringArgumentType.word())
