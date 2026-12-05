@@ -39,10 +39,17 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
  public GreatPoloz(EntityType<? extends GreatPoloz> type,Level level){super(type,level);setPersistenceRequired();noPhysics=true;noCulling=true;
   for(int i=0;i<24;i++)parts[i]=new PolozPart(this,i,false,PolozRules.width(i),i<20?3:1.4f);
   for(int i=0;i<3;i++)parts[24+i]=new PolozPart(this,new int[]{5,12,18}[i],true,i==1?1.2f:1,i==1?.3f:.9f);
-  setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);setHealth(3000);
+  setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);setHealth(PolozRules.MAX_HEALTH);
  }
- public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,3000).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,80).add(Attributes.ATTACK_DAMAGE,26);}
- @Override public float getMaxHealth(){return 3000;}
+    public static AttributeSupplier.Builder attributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, PolozRules.MAX_HEALTH)
+                .add(Attributes.MOVEMENT_SPEED, PolozRules.BASE_MOVEMENT_SPEED)
+                .add(Attributes.KNOCKBACK_RESISTANCE, PolozRules.KNOCKBACK_RESISTANCE)
+                .add(Attributes.FOLLOW_RANGE, PolozRules.FOLLOW_RANGE)
+                .add(Attributes.ATTACK_DAMAGE, PolozRules.BASE_DAMAGE);
+    }
+ @Override public float getMaxHealth(){return PolozRules.MAX_HEALTH;}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ACTION,0);b.define(CLOCK,0);b.define(TRACK,new CompoundTag());b.define(PHASE_START,0L);}
  @Override public boolean isMultipartEntity(){return true;}
@@ -124,7 +131,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
   for(int i=0;i<cooldowns.length;i++)if(cooldowns[i]>0)cooldowns[i]--;if(rest>0)rest--;
   if(tickCount%20==0){hitTimes.entrySet().removeIf(e->w.getGameTime()-e.getValue()>100);if(projectiles.size()>512)projectiles.clear();updateBar(w);pickTarget(w);minions.removeIf(id->w.getEntity(id) instanceof LivingEntity l&&!l.isAlive());}
   if(action()==0&&rest==0&&getTarget()!=null){int chosen=choose();if(chosen>0)begin(chosen);}
-  double speed=(surfaceWater()?.18:.23)*(phase()==1?1:phase()==2?1.1:1.2);Vec3 direction;
+  double speed=PolozRules.movementSpeed(surfaceWater(),phase());Vec3 direction;
   if(action()==1&&attackAge>=30&&attackAge<60||action()==2&&attackAge>=40&&attackAge<80){speed=.55;direction=aim;}else if(action()==5){speed=.55;double a=Math.atan2(aim.z,aim.x)+attackAge*.061;Vec3 ring=mark.add(Math.cos(a)*9,0,Math.sin(a)*9);direction=ring.subtract(position()).multiply(1,0,1).normalize();}else {var target=getTarget();if(target!=null){float wanted=(float)(Mth.atan2(target.getZ()-getZ(),target.getX()-getX())*180/Math.PI)-90;heading=Mth.rotateIfNecessary(heading,wanted,15);if(tickCount%20==0)shoreHeading(w);}else if(tickCount%160==0)heading+=random.nextInt(61)-30;direction=Vec3.directionFromRotation(0,heading+(float)Math.sin(tickCount*.055)*5);}
   if(action()!=0&&action()!=5&&attackAge<windup(action()))speed=0;
   Vec3 dest=position().add(direction.scale(speed));var pos=BlockPos.containing(dest);if(w.hasChunkAt(pos)&&w.getWorldBorder().isWithinBounds(pos)){int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ());if(action()==2&&!surfaceWater()&&attackAge>=40&&attackAge<100)y-=3;double dy=Math.clamp(y-getY(),-.4,.4);setPos(dest.x,getY()+dy,dest.z);setYRot(heading);}
@@ -135,7 +142,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
   if(tickCount%300==0)playSound(PolozContent.sound("poloz_ambient_rumble"),2,1);
   if(debugTicks>0){debugTicks--;if(tickCount%4==0)for(var part:parts)if(PolozRules.multiplier(phase(),part.segment,part.scar)>0)w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME,part.getX(),part.getY()+.5,part.getZ(),2,.2,.2,.2,0);}
  }
- private void updateBar(ServerLevel w){bar.setProgress(Math.clamp(getHealth()/3000f,0,1));for(var p:new ArrayList<>(bar.getPlayers()))if(!p.isAlive()||p.serverLevel()!=w||nearestDistance(p.position())>256*256)bar.removePlayer(p);for(var p:w.players())if(p.isAlive()&&nearestDistance(p.position())<=256*256)bar.addPlayer(p);}
+ private void updateBar(ServerLevel w){bar.setProgress(Math.clamp(getHealth()/(float)PolozRules.MAX_HEALTH,0,1));for(var p:new ArrayList<>(bar.getPlayers()))if(!p.isAlive()||p.serverLevel()!=w||nearestDistance(p.position())>256*256)bar.removePlayer(p);for(var p:w.players())if(p.isAlive()&&nearestDistance(p.position())<=256*256)bar.addPlayer(p);}
  private void pickTarget(ServerLevel w){deferredTarget=null;AABB area=getBoundingBox();for(var part:parts)area=area.minmax(part.getBoundingBox());
   setTarget(w.getEntitiesOfClass(LivingEntity.class,area.inflate(48),e->validVictim(e)&&nearestDistance(e.position())<=48*48&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(e->nearestDistance(e.position()))).orElse(null));
  }
