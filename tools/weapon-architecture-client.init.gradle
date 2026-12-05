@@ -1,0 +1,9 @@
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+ p.sourceSets { weaponArchitectureVisual { java.srcDir 'tools/weapon-architecture-client' } }
+ p.sourceSets.weaponArchitectureVisual.compileClasspath += p.sourceSets.main.output+p.sourceSets.main.compileClasspath
+ p.sourceSets.weaponArchitectureVisual.runtimeClasspath += p.sourceSets.main.runtimeClasspath
+ p.tasks.named('compileWeaponArchitectureVisualJava') { dependsOn p.tasks.named('classes') }
+ p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.weaponArchitectureVisual)
+} }
+gradle.projectsEvaluated { def p=gradle.rootProject;p.neoForge.runs.client.gameDirectory=p.file('work/weapon-architecture-client-20261205');p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720') }
+

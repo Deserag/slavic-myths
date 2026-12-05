@@ -35,6 +35,20 @@ public final class WinterWeaponSpecOffline {
             need(stats.speed() == meleeBaseline[i][1], meleeIds[i] + " speed");
             need(stats.reach() == meleeBaseline[i][2], meleeIds[i] + " reach");
         }
+        int[][] cooldowns = {{0,80,240,500},{0,120,200,0},{0,120,400,700},
+                {0,100,0,240},{0,120,200,0},{0,100,0,0},{0,140,0,0},{0,160,0,0},
+                {0,140,0,140},{0,120,0,0},{0,0,100,240},{0,0,25,120},{0,10,160,240},{0,140,160,240}};
+        int index=0;
+        for (var definition : WinterWeaponSpec.values()) {
+            for (var action : WeaponActionSpec.values()) {
+                need(definition.cooldownTicks(action,false)==cooldowns[index][action.wireId], definition.id+" base cooldown "+action);
+            }
+            index++;
+        }
+        int[] staffCooldowns={12,10,300,1800};
+        for(var action:WeaponActionSpec.values()) {
+            need(WinterWeaponSpec.QUEEN.cooldownTicks(action,true)==staffCooldowns[action.wireId],"staff cooldown "+action);
+        }
         need(WinterWeaponSpec.values().length == 14, "weapon count");
         need(rows.size() == 15, "14 weapons plus staff mode");
         need(WinterWeaponSpec.byId("not_a_weapon") == null, "unknown path");

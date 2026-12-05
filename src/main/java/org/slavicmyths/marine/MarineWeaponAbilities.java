@@ -19,7 +19,7 @@ import org.slavicmyths.rpg.Abilities;
 /** Server authority for the approved sea-weapon abilities. Durations are game ticks. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class MarineWeaponAbilities {
- static final String PREFIX="MarineWeapon_";
+ static final String PREFIX=MarineWeaponState.PREFIX;
  static void wear(ServerPlayer p,int amount){p.getMainHandItem().hurtAndBreak(amount,p,EquipmentSlot.MAINHAND);}
  static boolean ready(ServerPlayer p,String name,int cooldown){var data=p.getPersistentData();long now=p.serverLevel().getGameTime();if(data.getLong(PREFIX+name)>now)return false;if(Set.of("staffShot","bubble","vortex","wave","slam","anchor").contains(name))cooldown=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"marine_"+name,Set.of("staffShot","bubble","vortex").contains(name),cooldown);data.putLong(PREFIX+name,now+cooldown);return true;}
  static LivingEntity aim(ServerPlayer p,double range){
@@ -91,9 +91,9 @@ public final class MarineWeaponAbilities {
   }
   var held=p.getMainHandItem();if(MarineWeaponRules.weapon(held)){
    var tag=held.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-   for(String key:new String[]{"slam","anchor","wave","vortex","bubble","staffShot","perfectBlock"})tag.putLong(PREFIX+key,data.getLong(PREFIX+key));
-   tag.putInt("MarineHarpoonHits",data.getInt("MarineHarpoonHits"));tag.putLong("MarineHarpoonReady",data.getLong("MarineHarpoonReady"));
-   held.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+   if (MarineWeaponState.mirror(data, tag)) {
+    held.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+   }
   }
   if(data.hasUUID(PREFIX+"anchorTarget")&&now>=data.getLong(PREFIX+"anchorImpact")){
    var anchorTarget=p.serverLevel().getEntity(data.getUUID(PREFIX+"anchorTarget"));data.remove(PREFIX+"anchorTarget");

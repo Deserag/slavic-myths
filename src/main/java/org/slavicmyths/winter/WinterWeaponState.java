@@ -7,6 +7,22 @@ import org.slavicmyths.combat.abilities.WeaponActionSpec;
 
 /** Stable persisted winter and Kalin protocol. Never rename keys during refactoring. */
 public final class WinterWeaponState {
+    public static final String CLAW_TARGET = "WinterClawFlurryTarget";
+    public static final String CLAW_LEFT = "WinterClawFlurryLeft";
+    public static final String CLAW_NEXT = "WinterClawFlurryNext";
+    public static final String CAPTAIN_SPIN = "WinterCaptainSpinUntil";
+    public static final String CAPTAIN_NEXT = "WinterCaptainSpinNext";
+    public static final String SILENCE_CAST = "WinterSilenceCast";
+    public static final String SILENCE_HITS = "WinterSilenceHits";
+    public static final String SILENCE_CAST_UNTIL = "WinterSilenceCastUntil";
+    public static final String SILENCE_MARK = "WinterSilenceMark";
+    public static final String SILENCE_MARK_UNTIL = "WinterSilenceMarkUntil";
+    public static final String KALIN_LAST = "KalinLastTarget";
+    public static final String KALIN_LAST_TICK = "KalinLastTargetTick";
+    public static final String KALIN_TARGET = "KalinSummonTarget";
+    public static final String KALIN_LEFT = "KalinSummonLeft";
+    public static final String KALIN_NEXT = "KalinSummonNext";
+    public static final String ARROW_SHOT = "SlavicWinterArrow";
     private static final String PREFIX = "CD_winter_";
     public static final String STAFF_MODE = "WinterStaffMode";
     public static final String CROSSBOW_CHARGED = "WinterCharged";

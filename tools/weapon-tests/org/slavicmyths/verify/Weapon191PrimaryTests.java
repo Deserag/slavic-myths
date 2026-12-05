@@ -51,7 +51,7 @@ public final class Weapon191PrimaryTests {
     private static void scythe(GameTestHelper t,int armor){
         var p=Issue217GameTests.player(t,"Delayed191");p.setItemInHand(InteractionHand.MAIN_HAND,Issue225GameTests.item("karachun_scythe"));for(int i=0;i<60;i++)p.doTick();
         var target=EntityType.SLIME.create(t.getLevel());target.setSize(4,true);target.setNoAi(true);target.setNoGravity(true);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);target.setHealth(500);target.getAttribute(Attributes.ARMOR).setBaseValue(armor);target.moveTo(p.getX(),p.getY(),p.getZ()+2);t.getLevel().addFreshEntity(target);
-        p.attack(target);var state=p.getPersistentData().getCompound(org.slavicmyths.karachun.NightCombat.KEY);
+        ((org.slavicmyths.combat.WeaponInputHandler)p.getMainHandItem().getItem()).onWeaponAction(p,p.getMainHandItem(),org.slavicmyths.combat.WeaponInputHandler.Action.LEFT_CLICK);var state=p.getPersistentData().getCompound(org.slavicmyths.karachun.NightCombat.KEY);
         t.assertTrue(!state.isEmpty()&&target.getHealth()==500,"Scythe must start a delayed native attack, not deal immediate damage");int windup=state.getInt("Windup");
         t.runAfterDelay(windup,()->{
             // This unregistered fixture player has no world tick wrapper; invoke

@@ -21,7 +21,7 @@ import org.slavicmyths.rpg.PathData;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterRanged {
-    public static final String SHOT="SlavicWinterArrow";
+    public static final String SHOT=WinterWeaponState.ARROW_SHOT;
     private static final String CHARGED=WinterWeaponState.CROSSBOW_CHARGED, READY=WinterWeaponState.CROSSBOW_READY;
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     private static boolean ready(ServerPlayer p,String key){return PathData.data(p).getLong(key)<=now(p);}

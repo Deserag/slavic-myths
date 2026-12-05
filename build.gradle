@@ -141,6 +141,11 @@ if (project.hasProperty('barrelOfflineCheck')) {
         classpath = sourceSets.barrelOffline.runtimeClasspath
         mainClass = 'org.slavicmyths.combat.abilities.LegendaryAbilityCatalogOffline'
     }
+    tasks.register('verifyMarineWeaponMirrorOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.marine.MarineWeaponMirrorOffline'
+    }
     tasks.register('verifyWinterCooldownMirrorOffline', JavaExec) {
         dependsOn 'barrelOfflineClasses'
         classpath = sourceSets.barrelOffline.runtimeClasspath

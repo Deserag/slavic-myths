@@ -19,7 +19,7 @@ import org.slavicmyths.rpg.PathData;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class KalinSabreCombo {
-    private static final String LAST="KalinLastTarget", LAST_TICK="KalinLastTargetTick", TARGET="KalinSummonTarget", LEFT="KalinSummonLeft", NEXT="KalinSummonNext";
+    private static final String LAST=org.slavicmyths.winter.WinterWeaponState.KALIN_LAST, LAST_TICK=org.slavicmyths.winter.WinterWeaponState.KALIN_LAST_TICK, TARGET=org.slavicmyths.winter.WinterWeaponState.KALIN_TARGET, LEFT=org.slavicmyths.winter.WinterWeaponState.KALIN_LEFT, NEXT=org.slavicmyths.winter.WinterWeaponState.KALIN_NEXT;
     private static boolean held(net.minecraft.world.entity.player.Player p){return p.getMainHandItem().getItem() instanceof Sabre;}
     private static boolean legal(ServerPlayer p,LivingEntity t){return t!=null&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)&&p.hasLineOfSight(t)&&p.distanceToSqr(t)<=256;}
     @SubscribeEvent public static void critical(CriticalHitEvent e){
@@ -47,19 +47,19 @@ public final class KalinSabreCombo {
             if(key.isEmpty())return;
             var state=PathData.data(p);long now=p.serverLevel().getGameTime();
             if(state.getLong(key)>now)return;
-            if(a==Action.RIGHT_CLICK){RewardEvents.sabreWave(p);state.putLong(key,now+140);}
+            if(a==Action.RIGHT_CLICK){RewardEvents.sabreWave(p);state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));}
             else if(a==Action.SHIFT_RIGHT_CLICK){
                 var n=p.getPersistentData();
                 if(!n.hasUUID(LAST)||!(p.serverLevel().getEntity(n.getUUID(LAST)) instanceof LivingEntity t)||!legal(p,t))return;
                 n.putUUID(TARGET,t.getUUID());n.putInt(LEFT,3);n.putLong(NEXT,now);
-                state.putLong(key,now+240);
+                state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
             }else if(a==Action.SHIFT_LEFT_CLICK){
                 var eye=p.getEyePosition();var end=eye.add(p.getLookAngle().scale(7));
                 var target=p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().expandTowards(p.getLookAngle().scale(7)).inflate(1),t->legal(p,t)&&t.getBoundingBox().inflate(.3).clip(eye,end).isPresent()).stream()
                     .min(java.util.Comparator.comparingDouble(t->t.getBoundingBox().getCenter().distanceToSqr(eye))).orElse(null);
                 if(target==null)return;
                 if(!target.hurt(MythDamageSources.caused("reward_sweep",p),44F))return;
-                state.putLong(key,now+160);
+                state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
                 p.serverLevel().sendParticles(ParticleTypes.CRIT,target.getX(),target.getY()+target.getBbHeight()*.5,target.getZ(),16,.3,.3,.3,.08);
             }else return;
             CustomData.update(DataComponents.CUSTOM_DATA,s,n->n.putLong(key,state.getLong(key)));

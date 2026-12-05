@@ -87,8 +87,15 @@ jobs:
       - name: Pure winter weapon input and cooldown regression
         run: |
           mkdir -p build/refactoring/winter
-          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
           java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
+      - name: Winter weapon tuning extraction regression
+        run: python tools/refactoring/winter_tuning_check.py
+      - name: Nether weapon definitions and saved keys
+        run: |
+          mkdir -p build/refactoring/nether
+          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/nethersmithing/NetherWeaponSpec.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
+          java -cp build/refactoring/nether org.slavicmyths.refactoring.NetherWeaponSpecOffline
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression
@@ -101,3 +108,5 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyLegendaryAbilityCatalogOffline --console=plain
       - name: Offline winter cooldown NBT mirror
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWinterCooldownMirrorOffline --console=plain
+      - name: Marine weapon legacy mirror regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyMarineWeaponMirrorOffline --console=plain

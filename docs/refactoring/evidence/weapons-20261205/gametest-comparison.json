@@ -1,0 +1,28 @@
+{
+  "baseline": "0e31bb992 plus identical winter damage fixture",
+  "baseline_result": {
+    "total": 43,
+    "failures": {
+      "benchrecipesandupgrade": "Index 0 out of bounds for length 0",
+      "multipartentitycontractallstates": "Multipart declares missing entity: Block{slavicmyths:morovoy_raven_head}[cell=a,facing=north,half=lower,quarter=ne]",
+      "nativeblockrecoveryandcreative": "Uncharged sulitsa consumed item",
+      "scythearmor20": "Scythe must start a delayed native attack, not deal immediate damage",
+      "sabrefriendlyandcooldown": "Actual use/reuse cooldown failed",
+      "stormandlikhoactualuse": "Likho actual offhand use did not apply cost/CD",
+      "scytheunarmored": "Scythe must start a delayed native attack, not deal immediate damage",
+      "partsandcosts": "Part recipe count 22",
+      "scythearmor8": "Scythe must start a delayed native attack, not deal immediate damage",
+      "trophynativeplacementandupperremoval": "Head placement rejected NINE_MOR_SERPENT",
+      "actualarmorermenuconsumesandrejectsduplication": "Native result slot empty slavicmyths:weapon_part_iron_spearhead"
+    }
+  },
+  "current_result": {
+    "total": 45,
+    "failures": {
+      "multipartentitycontractallstates": "Multipart declares missing entity: Block{slavicmyths:morovoy_raven_head}[cell=a,facing=north,half=lower,quarter=ne]",
+      "trophynativeplacementandupperremoval": "Head placement rejected NINE_MOR_SERPENT"
+    }
+  },
+  "new_failures": [],
+  "note": "Baseline fixture expectations updated only in current tree to use current input contract and correct 4x4 recipe padding. Two remaining failures are trophy block tests."
+}

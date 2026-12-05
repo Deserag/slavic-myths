@@ -76,9 +76,11 @@ public final class Issue217GameTests {
   t.assertTrue(target.getHealth()<before,"Actual storm ray pulse did not damage valid target");t.assertTrue(storm.getDamageValue()==1&&p.getCooldowns().isOnCooldown(storm.getItem()),"Storm cost/CD not applied");
   float after=target.getHealth();storm.getItem().use(w,p,InteractionHand.MAIN_HAND);t.assertTrue(target.getHealth()==after&&storm.getDamageValue()==1,"Storm cooldown allowed repeat damage/cost");
   var likho=item("likho_staff");p.setItemInHand(InteractionHand.OFF_HAND,likho);p.setXRot(0);likho.getItem().use(w,p,InteractionHand.OFF_HAND);
-  t.assertTrue(likho.getDamageValue()==1&&p.getCooldowns().isOnCooldown(likho.getItem()),"Likho actual offhand use did not apply cost/CD");
+  t.assertTrue(likho.getDamageValue()==0&&!p.getCooldowns().isOnCooldown(likho.getItem()),"Offhand activated main-hand-only skill");
+  p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);p.setItemInHand(InteractionHand.MAIN_HAND,likho);likho.getItem().use(w,p,InteractionHand.MAIN_HAND);
+  t.assertTrue(likho.getDamageValue()==1&&p.getCooldowns().isOnCooldown(likho.getItem()),"Likho actual main-hand use did not apply cost/CD");
   t.assertTrue(target.getPersistentData().getUUID("RareMorokOwner").equals(p.getUUID()),"Likho did not affect selected actual target");
-  target.discard();System.out.println("ISSUE217_STAVES_RUNTIME_PASS storm hit/cost/CD rejection and Likho offhand target/owner");t.succeed();
+  target.discard();System.out.println("ISSUE217_STAVES_RUNTIME_PASS storm hit/cost/CD rejection and Likho main-hand target/owner; offhand rejected");t.succeed();
  }
  @GameTest(template="empty") public static void velesActualGuardianAndReuse(GameTestHelper t){
   var p=player(t,"Veles217");var w=t.getLevel();var at=p.blockPosition();for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){w.setBlock(at.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);w.setBlock(at.offset(x,0,z),Blocks.AIR.defaultBlockState(),3);w.setBlock(at.offset(x,1,z),Blocks.AIR.defaultBlockState(),3);}

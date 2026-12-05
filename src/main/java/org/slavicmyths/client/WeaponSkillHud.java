@@ -227,17 +227,17 @@ public final class WeaponSkillHud {
                 skills.add(new Skill(id.getPath().equals("ice_healing_staff")?"ice_heal_area":"fire_heal_area","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,true,now)));
             }
             case "abyss_staff" -> {
-                skills.add(new Skill("abyss_staff_shot","R",tag.getLong("MarineWeapon_staffShot")-now));
-                skills.add(new Skill("abyss_staff_bubble","S+L",tag.getLong("MarineWeapon_bubble")-now));
-                skills.add(new Skill("abyss_staff_vortex","S+R",tag.getLong("MarineWeapon_vortex")-now));
+                skills.add(new Skill("abyss_staff_shot","R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("staffShot"))-now));
+                skills.add(new Skill("abyss_staff_bubble","S+L",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("bubble"))-now));
+                skills.add(new Skill("abyss_staff_vortex","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("vortex"))-now));
             }
             case "storm_anchor" -> {
-                skills.add(new Skill("storm_anchor_cast","R",tag.getLong("MarineWeapon_anchor")-now));
-                skills.add(new Skill("storm_anchor_slam","S+R",tag.getLong("MarineWeapon_slam")-now));
+                skills.add(new Skill("storm_anchor_cast","R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("anchor"))-now));
+                skills.add(new Skill("storm_anchor_slam","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("slam"))-now));
             }
             case "pharaohka_trident" -> {
                 skills.add(new Skill("pharaohka_trident_throw","R",VANILLA));
-                skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong("MarineWeapon_wave")-now));
+                skills.add(new Skill("pharaohka_trident_wave","S+R",tag.getLong(org.slavicmyths.marine.MarineWeaponState.cooldownKey("wave"))-now));
             }
             case "storm_harpoon" -> {
                 skills.add(new Skill("storm_harpoon_throw","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"storm_harpoon",false,now)));
@@ -283,24 +283,24 @@ public final class WeaponSkillHud {
                 skills.add(new Skill("nine_mor_axe_execution","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.AXE,true,now)));
             }
             case "ashen_greatsword" ->
-                skills.add(new Skill("ashen_greatsword_blow", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_ashen_greatsword"))-now));
+                skills.add(new Skill("ashen_greatsword_blow", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("ashen_greatsword")))-now));
             case "volcanic_heart_flail" -> {
                 skills.add(new Skill("shot","R",VANILLA));
-                skills.add(new Skill("volcanic_heart_strike", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_volcanic_heart_flail"))-now));
+                skills.add(new Skill("volcanic_heart_strike", "S+R", Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail")))-now));
             }
             case "navya_ostroga" ->
-                skills.add(new Skill("navya_ostroga_lunge", "R",Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_navya_ostroga"))-now));
+                skills.add(new Skill("navya_ostroga_lunge", "R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("navya_ostroga")))-now));
             case "shadow_throwing_knife" -> {
                 skills.add(new Skill("shot","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"shadow_throwing_knife",false,now)));
-                skills.add(new Skill("shadow_throwing_knife_curse", "S+R",Math.max(Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_shadow_throwing_knife"))-now,org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"shadow_throwing_knife",true,now))));
+                skills.add(new Skill("shadow_throwing_knife_curse", "S+R",Math.max(Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife")))-now,org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,"shadow_throwing_knife",true,now))));
             }
             case "infernal_bow" -> {
                 skills.add(new Skill("native_bow_draw","R",VANILLA));
-                skills.add(new Skill("infernal_bow_flame_arrow", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_infernal_bow"))-now));
+                skills.add(new Skill("infernal_bow_flame_arrow", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("infernal_bow")))-now));
             }
             case "empowered_infernal_bow" -> {
                 skills.add(new Skill("native_bow_draw","R",VANILLA));
-                skills.add(new Skill("empowered_infernal_bow_chainfire", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong("slavicmyths_skill_empowered_infernal_bow"))-now));
+                skills.add(new Skill("empowered_infernal_bow_chainfire", "S+R",Math.max(tag.getLong("NetherHudReady"),tag.getLong(org.slavicmyths.nethersmithing.NetherWeaponSpec.stackDeadlineKey("empowered_infernal_bow")))-now));
             }
             case "storm_staff" ->
                 skills.add(new Skill("storm_staff_thunder_pulse", "R",VANILLA));

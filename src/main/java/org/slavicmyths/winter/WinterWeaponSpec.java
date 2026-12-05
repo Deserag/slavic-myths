@@ -128,6 +128,67 @@ public enum WinterWeaponSpec {
         return action != null && ((this == QUEEN && staff ? STAFF_MASK : inputMask) & (1 << action.wireId)) != 0;
     }
 
+    /** Base durations before the existing accessory modifier. Unsupported/native slots are zero. */
+    public int cooldownTicks(WeaponActionSpec action, boolean staff) {
+        if (action == null) return 0;
+        return switch (this) {
+            case CAPTAIN_AXES -> switch (action) {
+                case RIGHT_CLICK -> WinterAbilityTuning.CAPTAIN_THROW_COOLDOWN;
+                case SHIFT_LEFT_CLICK -> 240;
+                case SHIFT_RIGHT_CLICK -> WinterAbilityTuning.CAPTAIN_SPIN_COOLDOWN;
+                default -> 0;
+            };
+            case WANDERER_HAMMERS -> switch (action) {
+                case RIGHT_CLICK -> WinterAbilityTuning.HAMMER_WAVE_COOLDOWN;
+                case SHIFT_LEFT_CLICK -> 200;
+                default -> 0;
+            };
+            case SILENCE_SWORD -> switch (action) {
+                case RIGHT_CLICK -> WinterAbilityTuning.SILENCE_WAVE_COOLDOWN;
+                case SHIFT_LEFT_CLICK -> WinterAbilityTuning.SILENCE_BLADES_COOLDOWN;
+                case SHIFT_RIGHT_CLICK -> WinterAbilityTuning.SILENCE_EXECUTION_COOLDOWN;
+                default -> 0;
+            };
+            case BLADES -> switch (action) {
+                case RIGHT_CLICK -> WinterAbilityTuning.BLADE_THROW_COOLDOWN;
+                case SHIFT_RIGHT_CLICK -> WinterAbilityTuning.BLADE_BEHIND_COOLDOWN;
+                default -> 0;
+            };
+            case CLAWS -> switch (action) {
+                case RIGHT_CLICK -> 120;
+                case SHIFT_LEFT_CLICK -> WinterAbilityTuning.CLAW_FLURRY_COOLDOWN;
+                default -> 0;
+            };
+            case SWORD -> action == RIGHT_CLICK ? 100 : 0;
+            case AXE -> action == RIGHT_CLICK ? 140 : 0;
+            case MACE -> action == RIGHT_CLICK ? 160 : 0;
+            case HALBERD -> action == RIGHT_CLICK || action == SHIFT_RIGHT_CLICK ? 140 : 0;
+            case SCYTHE -> action == RIGHT_CLICK ? 120 : 0;
+            case BOW -> switch (action) {
+                case SHIFT_LEFT_CLICK -> WinterAbilityTuning.BOW_ICE_COOLDOWN;
+                case SHIFT_RIGHT_CLICK -> WinterAbilityTuning.BOW_VOLLEY_COOLDOWN;
+                default -> 0;
+            };
+            case CROSSBOW -> switch (action) {
+                case SHIFT_RIGHT_CLICK -> WinterAbilityTuning.CROSSBOW_CHARGE_COOLDOWN;
+                case SHIFT_LEFT_CLICK -> WinterAbilityTuning.CROSSBOW_SHOT_COOLDOWN;
+                default -> 0;
+            };
+            case QUEEN -> switch (action) {
+                case RIGHT_CLICK -> 10;
+                case LEFT_CLICK -> staff ? WinterAbilityTuning.STAFF_BOLT_COOLDOWN : 0;
+                case SHIFT_LEFT_CLICK -> staff ? WinterAbilityTuning.STAFF_SPIKES_COOLDOWN : WinterAbilityTuning.SPEAR_DASH_COOLDOWN;
+                case SHIFT_RIGHT_CLICK -> staff ? WinterAbilityTuning.STAFF_GOLEM_COOLDOWN : WinterAbilityTuning.SPEAR_SWEEP_COOLDOWN;
+            };
+            case KALIN -> switch (action) {
+                case RIGHT_CLICK -> 140;
+                case SHIFT_LEFT_CLICK -> 160;
+                case SHIFT_RIGHT_CLICK -> 240;
+                default -> 0;
+            };
+        };
+    }
+
     public String cooldownKey(WeaponActionSpec action, boolean staff) {
         if (this == QUEEN && action == RIGHT_CLICK) return WinterWeaponState.MODE_COOLDOWN;
         if (this == CROSSBOW) {

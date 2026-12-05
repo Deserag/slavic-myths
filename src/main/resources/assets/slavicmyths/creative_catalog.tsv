@@ -1281,7 +1281,7 @@ zhelva_amulet	accessories	marine_accessories
 marine_compass	magic	marine_artifacts
 depths_lantern	magic	marine_artifacts
 breathing_bowl	magic	marine_artifacts
-storm_harpoon_ammo	weapons	legendary_ocean
+storm_harpoon_ammo	hidden	legacy_alias
 
 mytar_sickle	weapons	mytar
 mytar_shackled_sickle	weapons	mytar
@@ -1403,6 +1403,7 @@ snow_helmet	armor	snow_set
 snow_chestplate	armor	snow_set
 snow_leggings	armor	snow_set
 snow_boots	armor	snow_set
+neveya_scythe	weapons	boss_material_weapon
 lomeya_hammer	weapons	boss_material_weapon
 lomeya_hammer_offhand	hidden	legacy_migration
 ancient_sandstone	decor	desert_stone

@@ -28,5 +28,15 @@ public final class WinterAbilityTuning {
     public static final int CROSSBOW_CHARGE_COOLDOWN = 120;
     public static final float CROSSBOW_ICE_DAMAGE = 30;
     public static final int CROSSBOW_SHOT_COOLDOWN = 25;
+    public static final int SPEAR_MELEE = 32;
+    public static final int SWORD_MELEE = 34;
+    public static final int SILENCE_WAVE = 36;
+    public static final int SILENCE_BLADE = 11;
+    public static final int SILENCE_EXECUTION = 72;
+    public static final int SPEAR_DASH = 48;
+    public static final int SPEAR_SWEEP = 44;
+    public static final int STAFF_BOLT = 24;
+    public static final int STAFF_SPIKES = 42;
+    public static final int GOLEM_DAMAGE = 24;
     private WinterAbilityTuning() {}
 }

@@ -12,14 +12,14 @@ public final class NetherWeapons {
  @net.neoforged.bus.api.SubscribeEvent public static void defaults(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent e){for(var entry:ITEMS.entrySet()){String id=entry.getKey();e.modify(entry.getValue().get(),b->{b.set(DataComponents.MAX_DAMAGE,NetherWeaponRules.durability(id));if(!id.equals("infernal_bow")&&!id.equals("empowered_infernal_bow")){var attrs=org.slavicmyths.combat.MaceItem.attributes(NetherWeaponRules.raw(id),NetherWeaponRules.speed(id));if(id.equals("navya_ostroga"))attrs=attrs.withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,new net.minecraft.world.entity.ai.attributes.AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","spear_reach"),1.25,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);b.set(DataComponents.ATTRIBUTE_MODIFIERS,attrs);}});}}
  private static InteractionResultHolder<ItemStack> begin(Level w,Player p,InteractionHand hand,String id,boolean twoHands){var s=p.getItemInHand(hand);if(hand!=InteractionHand.MAIN_HAND||twoHands&&!p.getOffhandItem().isEmpty())return InteractionResultHolder.fail(s);if(p instanceof ServerPlayer server&&!NetherSkills.ready(server,s,id)){NetherSkills.waitMessage(server,s,id);return InteractionResultHolder.fail(s);}p.startUsingItem(hand);return InteractionResultHolder.consume(s);}
  public static class Ostroga extends SwordItem {
-  public Ostroga(){super(TIER,props("navya_ostroga").attributes(org.slavicmyths.combat.MaceItem.attributes(24,1.15F)));}
+  public Ostroga(){super(TIER,props("navya_ostroga").attributes(org.slavicmyths.combat.MaceItem.attributes(NetherWeaponRules.raw("navya_ostroga"),NetherWeaponRules.speed("navya_ostroga"))));}
   @Override public int getUseDuration(ItemStack s,LivingEntity e){return 72000;}@Override public UseAnim getUseAnimation(ItemStack s){return UseAnim.SPEAR;}
   @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand hand){return p.isShiftKeyDown()?InteractionResultHolder.fail(p.getItemInHand(hand)):begin(w,p,hand,"navya_ostroga",false);}
   @Override public void releaseUsing(ItemStack s,Level w,LivingEntity e,int remaining){if(e instanceof ServerPlayer p)NetherSkills.release(p,s,"navya_ostroga",getUseDuration(s,e)-remaining);}
   @Override public boolean hurtEnemy(ItemStack s,LivingEntity target,LivingEntity user){if(user instanceof ServerPlayer p&&NetherSkills.legal(p,target)){long now=NetherSkills.now(p);var d=target.getPersistentData();if(d.getLong("OstrogaProc")<=now&&p.getRandom().nextFloat()<.2){d.putLong("OstrogaProc",now+80);target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,40),p);}}return super.hurtEnemy(s,target,user);}
  }
  public static final class Greatsword extends SwordItem {
-  public Greatsword(){super(TIER,props("ashen_greatsword").attributes(org.slavicmyths.combat.MaceItem.attributes(32,.9F)));}
+  public Greatsword(){super(TIER,props("ashen_greatsword").attributes(org.slavicmyths.combat.MaceItem.attributes(NetherWeaponRules.raw("ashen_greatsword"),NetherWeaponRules.speed("ashen_greatsword"))));}
   @Override public int getUseDuration(ItemStack s,LivingEntity e){return 72000;}@Override public UseAnim getUseAnimation(ItemStack s){return UseAnim.SPEAR;}
   @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand hand){return p.isShiftKeyDown()?begin(w,p,hand,"ashen_greatsword",true):InteractionResultHolder.pass(p.getItemInHand(hand));}
   @Override public void releaseUsing(ItemStack s,Level w,LivingEntity e,int remaining){if(e instanceof ServerPlayer p)NetherSkills.release(p,s,"ashen_greatsword",getUseDuration(s,e)-remaining);}
@@ -44,7 +44,7 @@ public final class NetherWeapons {
   @Override public void projectileHit(WeaponProjectile projectile,LivingEntity target,LivingEntity owner,boolean success){if(success&&owner instanceof ServerPlayer p&&NetherSkills.legal(p,target))NetherSkills.knifeHit(p,target,projectile.netherSkill());}
  }
  public static final class VolcanicFlail extends FlailItem {
-  public VolcanicFlail(){super(TIER,props("volcanic_heart_flail"),29F/9F,.9F,.75F);}
+  public VolcanicFlail(){super(TIER,props("volcanic_heart_flail"),NetherWeaponRules.raw("volcanic_heart_flail")/9F,NetherWeaponRules.speed("volcanic_heart_flail"),.75F);}
   @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand hand){if(hand!=InteractionHand.MAIN_HAND)return InteractionResultHolder.pass(p.getItemInHand(hand));if(!w.isClientSide)p.getPersistentData().putBoolean("NetherFlailSkill",p.isShiftKeyDown());return p.isShiftKeyDown()?begin(w,p,hand,"volcanic_heart_flail",false):super.use(w,p,hand);}
   @Override public void releaseUsing(ItemStack s,Level w,LivingEntity user,int remaining){if(user.getPersistentData().getBoolean("NetherFlailSkill")){if(user instanceof ServerPlayer p)NetherSkills.release(p,s,"volcanic_heart_flail",getUseDuration(s,user)-remaining);}else super.releaseUsing(s,w,user,remaining);user.getPersistentData().remove("NetherFlailSkill");}
  }

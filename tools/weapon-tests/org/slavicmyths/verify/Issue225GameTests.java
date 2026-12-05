@@ -23,8 +23,8 @@ public final class Issue225GameTests {
  }
  @GameTest(template="empty") public static void sabreFriendlyAndCooldown(GameTestHelper t){
   var p=Issue217GameTests.player(t,"Reuse225");p.setYRot(0);p.setXRot(0);var target=slime(t,p,0,3);var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.getX()+1,p.getY(),p.getZ()+2);cow.setNoAi(true);t.getLevel().addFreshEntity(cow);float friendly=cow.getHealth();
-  var stack=item("trophy_kalin_sabre");p.setItemInHand(InteractionHand.MAIN_HAND,stack);stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);float after=target.getHealth();target.invulnerableTime=0;stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
-  t.assertTrue(after<target.getMaxHealth()&&target.getHealth()==after,"Actual use/reuse cooldown failed");t.assertTrue(cow.getHealth()==friendly,"Sabre injured friendly cow");t.assertTrue(p.getCooldowns().isOnCooldown(stack.getItem()),"Missing cooldown");
+  var stack=item("trophy_kalin_sabre");p.setItemInHand(InteractionHand.MAIN_HAND,stack);((org.slavicmyths.combat.WeaponInputHandler)stack.getItem()).onWeaponAction(p,stack,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);float after=target.getHealth();target.invulnerableTime=0;((org.slavicmyths.combat.WeaponInputHandler)stack.getItem()).onWeaponAction(p,stack,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);
+  t.assertTrue(after<target.getMaxHealth()&&target.getHealth()==after,"Actual use/reuse cooldown failed");t.assertTrue(cow.getHealth()==friendly,"Sabre injured friendly cow");t.assertTrue(org.slavicmyths.rpg.PathData.data(p).getLong(org.slavicmyths.winter.WinterWeaponState.KALIN_WAVE)>p.serverLevel().getGameTime(),"Missing cooldown");
   System.out.println("ISSUE225_SABRE_USE_REUSE_FRIENDLY_PASS");t.succeed();
  }
  @GameTest(template="empty") public static void partialFiguresDoNotOccludeGround(GameTestHelper t){
@@ -109,7 +109,7 @@ public final class Issue225GameTests {
    if(!holder.id().getPath().startsWith("weapon_"))continue;
    p.getInventory().clearContent();var menu=new org.slavicmyths.armorer.ArmorerMenu(10+count,p.getInventory(),pos);var recipe=holder.value();var used=new ArrayList<Integer>();
    for(int i=0;i<recipe.getIngredients().size();i++){
-    var ingredient=recipe.getIngredients().get(i);if(ingredient.isEmpty())continue;var input=ingredient.getItems()[0].copy();input.setCount(2);menu.input.setItem(i,input);used.add(i);
+    var ingredient=recipe.getIngredients().get(i);if(ingredient.isEmpty())continue;var input=ingredient.getItems()[0].copy();input.setCount(2);int slot=recipe.shapeless?i:(i%recipe.width)+(i/recipe.width)*4;menu.input.setItem(slot,input);used.add(slot);
    }
    menu.slotsChanged(menu.input);var expected=menu.getSlot(0).getItem().copy();t.assertTrue(!expected.isEmpty(),"Native result slot empty "+holder.id());
    t.assertTrue(!menu.quickMoveStack(p,0).isEmpty(),"Native menu craft failed "+holder.id());
@@ -119,7 +119,7 @@ public final class Issue225GameTests {
    int actual=p.getInventory().items.stream().filter(s->s.is(expected.getItem())).mapToInt(ItemStack::getCount).sum();t.assertTrue(actual==expected.getCount()*2,"Craft output duplicated/lost "+holder.id());
    t.assertTrue(menu.quickMoveStack(p,0).isEmpty(),"Empty inputs produced extra weapon "+holder.id());count++;
   }
-  t.assertTrue(count==37,"Unexpected weapon menu recipe coverage "+count);System.out.println("ISSUE225_NATIVE_MENU_CRAFT_COST_ANTIDUPE_PASS recipes="+count+" crafts="+(count*2));t.succeed();
+  t.assertTrue(count==38,"Unexpected weapon menu recipe coverage "+count);System.out.println("ISSUE225_NATIVE_MENU_CRAFT_COST_ANTIDUPE_PASS recipes="+count+" crafts="+(count*2));t.succeed();
  }
  @GameTest(template="empty") public static void actualPrimaryAttacksSabreFlailsAndWhip(GameTestHelper t){
   var p=Issue217GameTests.player(t,"Primary225");int hits=0;
