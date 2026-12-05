@@ -108,8 +108,10 @@ public final class CommandTree {
             addRedirect("slavicmyths debug chud_city",city);
             addRedirect("slavicmyths dev debug chud_city",city);
         }
-        CommandHelp.attach(nodes.get("slavicmyths"),Collections.unmodifiableSet(nodes.keySet().stream()
-            .filter(p->!aliases.containsKey(p)).collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new))));
+        Set<String> canonicalPaths = nodes.keySet().stream()
+            .filter(path -> !aliases.containsKey(path))
+            .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
+        CommandHelp.attach(nodes.get("slavicmyths"), Collections.unmodifiableSet(canonicalPaths));
         // Exactly one real registration of our canonical root. The remaining roots are compatibility only.
         dispatcher.getRoot().addChild(nodes.get("slavicmyths"));
         dispatcher.register(Commands.literal("sm").redirect(nodes.get("slavicmyths")));
