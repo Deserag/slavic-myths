@@ -148,6 +148,12 @@ public final class ModSounds {
     private static DeferredHolder<SoundEvent,SoundEvent> sound(String id) {
         return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("slavicmyths", id)));
     }
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_GUSLI=sound("folk_gusli");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_BALALAIKA=sound("folk_balalaika");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_DOMRA=sound("folk_domra");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_GUDOK=sound("folk_gudok");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_SVIREL=sound("folk_svirel");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_BUBEN=sound("folk_buben");
     public static final DeferredHolder<SoundEvent,SoundEvent> GUSLI_LOOP = sound("gusli_loop");
     public static final DeferredHolder<SoundEvent,SoundEvent> VODYANOY_AMBIENT=sound("vodyanoy_ambient"),VODYANOY_ANGRY=sound("vodyanoy_angry"),VODYANOY_HURT=sound("vodyanoy_hurt"),VODYANOY_DEATH=sound("vodyanoy_death"),RUSALKA_AMBIENT=sound("rusalka_ambient"),RUSALKA_ANGRY=sound("rusalka_angry"),RUSALKA_HURT=sound("rusalka_hurt"),RUSALKA_DEATH=sound("rusalka_death"),RUSALKA_SONG=sound("rusalka_song");
     public static final DeferredHolder<SoundEvent,SoundEvent> ELDER_IDLE=sound("elder_idle"),ELDER_HURT=sound("elder_hurt"),ELDER_ATTACK=sound("elder_attack"),ELDER_HEAVY=sound("elder_heavy"),ELDER_DASH=sound("elder_dash"),ELDER_WAVE=sound("elder_wave"),ELDER_PULL=sound("elder_pull"),ELDER_PHASE=sound("elder_phase"),ELDER_DEATH=sound("elder_death");

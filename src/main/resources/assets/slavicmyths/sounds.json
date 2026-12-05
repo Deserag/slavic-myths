@@ -1,4 +1,10 @@
 {
+  "folk_gusli": {"subtitle":"subtitles.slavicmyths.folk_gusli","sounds":[{"name":"slavicmyths:folk/gusli","volume":0.62,"attenuation_distance":32}]},
+  "folk_balalaika": {"subtitle":"subtitles.slavicmyths.folk_balalaika","sounds":[{"name":"slavicmyths:folk/balalaika","volume":0.62,"attenuation_distance":32}]},
+  "folk_domra": {"subtitle":"subtitles.slavicmyths.folk_domra","sounds":[{"name":"slavicmyths:folk/domra","volume":0.62,"attenuation_distance":32}]},
+  "folk_gudok": {"subtitle":"subtitles.slavicmyths.folk_gudok","sounds":[{"name":"slavicmyths:folk/gudok","volume":0.62,"attenuation_distance":32}]},
+  "folk_svirel": {"subtitle":"subtitles.slavicmyths.folk_svirel","sounds":[{"name":"slavicmyths:folk/svirel","volume":0.62,"attenuation_distance":32}]},
+  "folk_buben": {"subtitle":"subtitles.slavicmyths.folk_buben","sounds":[{"name":"slavicmyths:folk/buben","volume":0.62,"attenuation_distance":32}]},
   "domovoy_ambient": {
     "subtitle": "subtitles.slavicmyths.domovoy_ambient",
     "sounds": [
