@@ -103,7 +103,7 @@ public class GreyWolf extends PathfinderMob {
  private void summon(){
   var w=(ServerLevel)level();var valid=packSpots.stream().filter(p->WolfEncounter.safeWolf(w,p)).toList();if(valid.size()<2)return;
   int count=Math.min(3-packAlive(),random.nextFloat()<.6F?2:3);count=Math.min(count,valid.size());if(count<2)return;
-  var created=new ArrayList<org.slavicmyths.entity.WildlifeEntity>();for(int i=0;i<count;i++){
+  var created=new ArrayList<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>();for(int i=0;i<count;i++){
    var wolf=ModEntities.FOREST_WOLF.get().create(w);if(wolf==null)return;var pos=valid.get(i);wolf.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,getYRot(),0);var d=wolf.getPersistentData();d.putBoolean("summonedByGreyWolf",true);d.putUUID("encounterId",encounter);d.putUUID("greyWolfActor",getUUID());d.putUUID("targetPlayerUUID",participant);d.putLong("expireGameTime",w.getGameTime()+1500);d.putLong("greyWolfActivate",w.getGameTime()+8);wolf.setPersistenceRequired();created.add(wolf);
   }
   for(var wolf:created)if(!w.addFreshEntity(wolf)){created.forEach(Entity::discard);return;}

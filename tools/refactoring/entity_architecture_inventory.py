@@ -12,6 +12,18 @@ PREFIX = "org.slavicmyths."
 MOVED = {
     "AttackTimeline": PREFIX + "entity.ai.AttackTimeline",
     "WildlifeFamilyPlan": PREFIX + "entity.spawn.WildlifeFamilyPlan",
+    "HotStoneEntity": PREFIX + "entity.projectile.HotStoneEntity",
+    "OvinnikEntity": PREFIX + "entity.boss.hunt.OvinnikEntity",
+    "VolkolakEntity": PREFIX + "entity.boss.hunt.VolkolakEntity",
+    "LandSpiritEntity": PREFIX + "entity.creatures.spirits.LandSpiritEntity",
+    "BannikEntity": PREFIX + "entity.creatures.spirits.BannikEntity",
+    "DomovoyEntity": PREFIX + "entity.creatures.spirits.DomovoyEntity",
+    "IgoshaEntity": PREFIX + "entity.creatures.spirits.IgoshaEntity",
+    "KikimoraEntity": PREFIX + "entity.creatures.spirits.KikimoraEntity",
+    "LeshyEntity": PREFIX + "entity.creatures.spirits.LeshyEntity",
+    "PolevikEntity": PREFIX + "entity.creatures.spirits.PolevikEntity",
+    "PoludnitsaEntity": PREFIX + "entity.creatures.spirits.PoludnitsaEntity",
+    "WildlifeEntity": PREFIX + "entity.creatures.wildlife.WildlifeEntity",
 }
 DECLARATION = re.compile(r"\b(?:class|record|interface|enum)\s+(\w+)\s*(?:<[^>{}]+>)?\s*(?:extends\s+([\w.]+))?")
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;", re.M)
@@ -38,7 +50,10 @@ def main():
             for name, new in MOVED.items():
                 legacy = PREFIX + "entity." + name
                 if legacy in content or "org/slavicmyths/entity/" + name + ".java" in content:
-                    errors.append("stale migrated reference: " + path + " -> " + legacy)
+                    if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
+                        errors.append("stale migrated reference: " + path + " -> " + legacy)
+                    else:
+                        layout_candidates.append("historical tool reference: " + path + " -> " + legacy)
                 if re.search(r"\b" + name + r"\b", content):
                     references[name].append(path)
         if file.suffix == ".java" and file.is_relative_to(JAVA):
@@ -55,6 +70,8 @@ def main():
                     errors.append("migrated " + layout_candidates[-1])
     rows = []
     for path, content in sources.items():
+        if "import org.slavicmyths.entity.*;" in content:
+            layout_candidates.append("legacy wildcard: " + path)
         name = Path(path).stem
         declaration = next((m for m in DECLARATION.finditer(content) if m[1] == name), None)
         parent = declaration[2] if declaration else None

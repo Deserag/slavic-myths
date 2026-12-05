@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 import org.slavicmyths.registry.ModItems;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class ArtifactEvents {

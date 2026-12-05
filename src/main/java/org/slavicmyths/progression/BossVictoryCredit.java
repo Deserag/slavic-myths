@@ -16,7 +16,7 @@ public final class BossVictoryCredit {
  public static UUID recent(CompoundTag data,long now){var n=data.getCompound(KEY);long at=n.getLong("At");return n.hasUUID("Player")&&now>=at&&now-at<=200?n.getUUID("Player"):null;}
  private static ServerPlayer owner(DamageSource source){
   if(source.getEntity() instanceof ServerPlayer p)return p;
-  if(source.getEntity() instanceof org.slavicmyths.entity.WildlifeEntity wolf)return wolf.ringOwner();
+  if(source.getEntity() instanceof org.slavicmyths.entity.creatures.wildlife.WildlifeEntity wolf)return wolf.ringOwner();
   if(source.getEntity() instanceof OwnableEntity pet&&pet.getOwner() instanceof ServerPlayer p)return p;
   return null;
  }

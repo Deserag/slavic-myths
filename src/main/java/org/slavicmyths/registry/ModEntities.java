@@ -32,12 +32,12 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.spirits.IgoshaEntity>> IGOSHA = ENTITIES.register("igosha", () -> EntityType.Builder.of(org.slavicmyths.entity.creatures.spirits.IgoshaEntity::new, MobCategory.MONSTER).sized(0.5F,0.75F).clientTrackingRange(10).build("slavicmyths:igosha"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.boss.hunt.OvinnikEntity>> OVINNIK = ENTITIES.register("ovinnik", () -> EntityType.Builder.of(org.slavicmyths.entity.boss.hunt.OvinnikEntity::new, MobCategory.MONSTER).sized(1.15F,2.45F).clientTrackingRange(12).fireImmune().build("slavicmyths:ovinnik"));
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.projectile.HotStoneEntity>> HOT_STONE = ENTITIES.register("hot_stone", () -> EntityType.Builder.<org.slavicmyths.entity.projectile.HotStoneEntity>of(org.slavicmyths.entity.projectile.HotStoneEntity::new, MobCategory.MISC).sized(.25F,.25F).clientTrackingRange(4).updateInterval(10).build("slavicmyths:hot_stone"));
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> BROWN_BEAR = wildlife("brown_bear", org.slavicmyths.entity.WildlifeEntity.Kind.BEAR, 1.35F, 1.65F);
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> BEAR_CUB = wildlife("bear_cub", org.slavicmyths.entity.WildlifeEntity.Kind.CUB, .72F, .78F);
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> FOREST_WOLF = wildlife("forest_wolf", org.slavicmyths.entity.WildlifeEntity.Kind.WOLF, .82F, 1.05F);
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> BOAR = wildlife("boar", org.slavicmyths.entity.WildlifeEntity.Kind.BOAR, 1.05F, 1.0F);
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> STAG = wildlife("stag", org.slavicmyths.entity.WildlifeEntity.Kind.STAG, 1.0F, 2.1F);
-    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> DOE = wildlife("doe", org.slavicmyths.entity.WildlifeEntity.Kind.DOE, .9F, 1.8F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> BROWN_BEAR = wildlife("brown_bear", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BEAR, 1.35F, 1.65F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> BEAR_CUB = wildlife("bear_cub", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.CUB, .72F, .78F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> FOREST_WOLF = wildlife("forest_wolf", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.WOLF, .82F, 1.05F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> BOAR = wildlife("boar", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BOAR, 1.05F, 1.0F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> STAG = wildlife("stag", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.STAG, 1.0F, 2.1F);
+    public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> DOE = wildlife("doe", org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.DOE, .9F, 1.8F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> AUROCHS = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.AUROCHS, 1.3F, 1.95F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> SAIGA = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.SAIGA, 0.7F, 1.45F);
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> TARPAN = savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind.TARPAN, 1F, 1.95F);
@@ -70,8 +70,8 @@ public final class ModEntities {
     private static DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.savanna.SavannaAnimal>> savannaAnimal(org.slavicmyths.savanna.SavannaAnimal.Kind kind,float width,float height){
         return ENTITIES.register(kind.id,()->EntityType.Builder.<org.slavicmyths.savanna.SavannaAnimal>of((type,world)->new org.slavicmyths.savanna.SavannaAnimal(type,world,kind),MobCategory.CREATURE).sized(width,height).clientTrackingRange(10).build("slavicmyths:"+kind.id));
     }
-    private static DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.WildlifeEntity>> wildlife(String id, org.slavicmyths.entity.WildlifeEntity.Kind kind, float width, float height) {
-        return ENTITIES.register(id, () -> EntityType.Builder.<org.slavicmyths.entity.WildlifeEntity>of((type,world) -> new org.slavicmyths.entity.WildlifeEntity(type,world,kind), MobCategory.CREATURE).sized(width,height).clientTrackingRange(10).build("slavicmyths:"+id));
+    private static DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>> wildlife(String id, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind kind, float width, float height) {
+        return ENTITIES.register(id, () -> EntityType.Builder.<org.slavicmyths.entity.creatures.wildlife.WildlifeEntity>of((type,world) -> new org.slavicmyths.entity.creatures.wildlife.WildlifeEntity(type,world,kind), MobCategory.CREATURE).sized(width,height).clientTrackingRange(10).build("slavicmyths:"+id));
     }
 
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.bandit.NightingaleEntity>> NIGHTINGALE = ENTITIES.register("nightingale", () -> EntityType.Builder.of(org.slavicmyths.bandit.NightingaleEntity::new, MobCategory.MONSTER).sized(.95F,1.85F).eyeHeight(1.25F).clientTrackingRange(12).build("slavicmyths:nightingale"));
@@ -127,8 +127,8 @@ public final class ModEntities {
         event.put(VOLKOLAK.get(),org.slavicmyths.entity.boss.hunt.VolkolakEntity.attributes().build());
         event.put(CURSED_VOLKOLAK.get(),org.slavicmyths.volkolak.CursedVolkolak.attributes().build());
         event.put(OVINNIK.get(), org.slavicmyths.entity.boss.hunt.OvinnikEntity.attributes().build());
-        event.put(BROWN_BEAR.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.BEAR).build());
-        event.put(BEAR_CUB.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.CUB).build());
+        event.put(BROWN_BEAR.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BEAR).build());
+        event.put(BEAR_CUB.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.CUB).build());
         event.put(AUROCHS.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.AUROCHS).build());
         event.put(SAIGA.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.SAIGA).build());
         event.put(DIV.get(),org.slavicmyths.savanna.Div.attributes().build());
@@ -156,10 +156,10 @@ public final class ModEntities {
         event.put(CLAY_GOLEM_MINION.get(),org.slavicmyths.badlands.ClayGolemMinion.attributes().build());
         event.put(GRIFFON_VULTURE.get(),org.slavicmyths.badlands.GriffonVulture.attributes().build());
         event.put(STEPPE_EAGLE.get(),org.slavicmyths.savanna.SavannaAnimal.attributes(org.slavicmyths.savanna.SavannaAnimal.Kind.STEPPE_EAGLE).build());
-        event.put(FOREST_WOLF.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.WOLF).build());
-        event.put(BOAR.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.BOAR).build());
-        event.put(STAG.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.STAG).build());
-        event.put(DOE.get(), org.slavicmyths.entity.WildlifeEntity.attributes(org.slavicmyths.entity.WildlifeEntity.Kind.DOE).build());
+        event.put(FOREST_WOLF.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.WOLF).build());
+        event.put(BOAR.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BOAR).build());
+        event.put(STAG.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.STAG).build());
+        event.put(DOE.get(), org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.attributes(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.DOE).build());
 
     }
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.water.RiverFish>> PIKE=ENTITIES.register("pike",()->EntityType.Builder.<org.slavicmyths.water.RiverFish>of((t,w)->new org.slavicmyths.water.RiverFish(t,w,0),MobCategory.WATER_AMBIENT).sized(.85F,.35F).clientTrackingRange(8).build("slavicmyths:pike"));

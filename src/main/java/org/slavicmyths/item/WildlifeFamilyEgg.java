@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.Spawner;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 import org.slavicmyths.entity.spawn.WildlifeFamilyPlan;
 import org.slavicmyths.registry.ModEntities;
 

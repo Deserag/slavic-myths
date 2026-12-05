@@ -482,9 +482,9 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.FINIST_ARROW.get(),FinistArrowRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.BROWN_BEAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.BEAR,"brown_bear",.8F));
+        event.registerEntityRenderer(ModEntities.BROWN_BEAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BEAR,"brown_bear",.8F));
 
-        event.registerEntityRenderer(ModEntities.BEAR_CUB.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.CUB,"bear_cub",.4F));
+        event.registerEntityRenderer(ModEntities.BEAR_CUB.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.CUB,"bear_cub",.4F));
 
         event.registerEntityRenderer(ModEntities.AUROCHS.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.AUROCHS,0.72F));
         event.registerEntityRenderer(ModEntities.SAIGA.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.SAIGA,0.39F));
@@ -515,13 +515,13 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CLAY_GOLEM_MINION.get(),ClayGolemRenderer.Minion::new);
         event.registerEntityRenderer(ModEntities.GRIFFON_VULTURE.get(),GriffonVultureRenderer::new);
         event.registerEntityRenderer(ModEntities.STEPPE_EAGLE.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.savanna.SavannaAnimal.Kind.STEPPE_EAGLE,0.41F));
-        event.registerEntityRenderer(ModEntities.FOREST_WOLF.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.WOLF,"forest_wolf",.5F));
+        event.registerEntityRenderer(ModEntities.FOREST_WOLF.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.WOLF,"forest_wolf",.5F));
 
-        event.registerEntityRenderer(ModEntities.BOAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.BOAR,"boar",.6F));
+        event.registerEntityRenderer(ModEntities.BOAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BOAR,"boar",.6F));
 
-        event.registerEntityRenderer(ModEntities.STAG.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.STAG,"stag",.6F));
+        event.registerEntityRenderer(ModEntities.STAG.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.STAG,"stag",.6F));
 
-        event.registerEntityRenderer(ModEntities.DOE.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.WildlifeEntity.Kind.DOE,"doe",.5F));
+        event.registerEntityRenderer(ModEntities.DOE.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.DOE,"doe",.5F));
 
         event.registerEntityRenderer(ModEntities.BABA_YAGA.get(),BabaYagaRenderer::new);
 
