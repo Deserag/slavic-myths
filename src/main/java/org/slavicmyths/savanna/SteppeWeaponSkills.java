@@ -99,43 +99,269 @@ public final class SteppeWeaponSkills {
   if(k==Kind.SKARAPEYA_NEEDLE&&a==Action.SHIFT_LEFT_CLICK&&!ready(p,k,Action.LEFT_CLICK))return;
   int venom=SteppeWeapons.poison(s);
   if(k==Kind.SKARAPEYA_BLADE&&a==Action.RIGHT_CLICK&&!SteppeWeapons.split(s)&&p.isShiftKeyDown())return;
-  if(a==Action.SHIFT_RIGHT_CLICK&&(k==Kind.SKARAPEYA_GUSLI||k==Kind.SKARAPEYA_WHIP||k==Kind.SKARAPEYA_NEEDLE)){SteppeWeapons.poison(s,venom+1);p.displayClientMessage(Component.literal(poisonName(venom+1)),true);commit(p,s,k,a,SteppeAbilityTuning.POISON_SWITCH_COST);return;}
-  if(k==Kind.SKARAPEYA_BLADE&&a==Action.SHIFT_RIGHT_CLICK){if(!WeaponProjectile.pairedInFlight(p).isEmpty())return;SteppeWeapons.mode(s,!SteppeWeapons.split(s));commit(p,s,k,a,SteppeAbilityTuning.BLADE_SWITCH_COST);return;}
-  if(k==Kind.SKARAPEYA_NEEDLE&&a==Action.RIGHT_CLICK){
-   if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
-   if(!p.hasInfiniteMaterials()&&s.getMaxDamage()-s.getDamageValue()<SteppeAbilityTuning.NEEDLE_THREAD_COST.wear())return;
-   wave(p,SteppeAbilityTuning.NEEDLE_THREAD_WAVE,venom,false,false);
-   commit(p,s,k,a,SteppeAbilityTuning.NEEDLE_THREAD_COST);
-   p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,.6F,1.3F);
+  if (a==Action.SHIFT_RIGHT_CLICK&&(k==Kind.SKARAPEYA_GUSLI||k==Kind.SKARAPEYA_WHIP||k==Kind.SKARAPEYA_NEEDLE)) {
+   switchPoison(p, s, k, a, venom);
    return;
   }
-  if(k==Kind.SKARAPEYA_NEEDLE){if(a!=Action.LEFT_CLICK&&a!=Action.SHIFT_LEFT_CLICK)return;int n=a==Action.SHIFT_LEFT_CLICK?SteppeAbilityTuning.NEEDLE_FAN_COUNT:1,done=0;for(int i=0;i<n;i++){if(!p.hasInfiniteMaterials()&&s.getMaxDamage()-s.getDamageValue()<=done)break;if(shot(p,s,SteppeAbilityTuning.NEEDLE_DAMAGE,(i-(n-1)*.5F)*SteppeAbilityTuning.NEEDLE_SPREAD,venom,false,0,true))done++;}if(done>0){commit(p,s,k,a,n==1?SteppeAbilityTuning.NEEDLE_SINGLE_TICKS:SteppeAbilityTuning.NEEDLE_FAN_TICKS,done);p.getPersistentData().putLong(key(k,Action.LEFT_CLICK),p.server.overworld().getGameTime()+SteppeAbilityTuning.NEEDLE_SINGLE_TICKS);p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,.6F,1.5F);}return;}
-  if(k.bow()){boolean fan=a==Action.SHIFT_LEFT_CLICK;int n=fan?SteppeAbilityTuning.BOW_FAN_COUNT:1,done=0;for(int i=0;i<n;i++)if(shot(p,s,fan?(k==Kind.DIV_BOW?SteppeAbilityTuning.DIV_BOW_FAN_DAMAGE:SteppeAbilityTuning.POLKAN_BOW_FAN_DAMAGE):(k==Kind.DIV_BOW?SteppeAbilityTuning.DIV_BOW_PIERCE_DAMAGE:SteppeAbilityTuning.POLKAN_BOW_PIERCE_DAMAGE),(i-(n-1)*.5F)*SteppeAbilityTuning.BOW_FAN_SPREAD,-1,k==Kind.DIV_BOW,fan?0:SteppeAbilityTuning.BOW_PIERCE_LEVEL,false))done++;if(done>0)commit(p,s,k,a,fan?SteppeAbilityTuning.BOW_FAN_COST:SteppeAbilityTuning.BOW_PIERCE_COST);return;}
-  if(k==Kind.POLKAN_SPEAR||k==Kind.STEPPE_SPEAR){
-   if(a==Action.SHIFT_LEFT_CLICK){area(p,p.position(),SteppeAbilityTuning.POLKAN_SWEEP_AREA,-1,false);commit(p,s,k,a,SteppeAbilityTuning.POLKAN_SWEEP_COST);return;}
-   if(!WeaponProjectile.pairedInFlight(p).isEmpty()){WeaponProjectile.pairedInFlight(p).forEach(WeaponProjectile::recallPair);return;}
-   if(returning(p,s,k==Kind.POLKAN_SPEAR?SteppeAbilityTuning.POLKAN_SPEAR_DAMAGE:SteppeAbilityTuning.STEPPE_SPEAR_DAMAGE,0)){commit(p,s,k,a,a==Action.SHIFT_RIGHT_CLICK?SteppeAbilityTuning.POLKAN_TRIPLE_COST:SteppeAbilityTuning.SPEAR_THROW_COST);if(a==Action.SHIFT_RIGHT_CLICK)for(int i=1;i<SteppeAbilityTuning.POLKAN_TRIPLE_COUNT;i++)schedule(p,s,i*SteppeAbilityTuning.POLKAN_TRIPLE_INTERVAL,x->{if(returning(x,s,SteppeAbilityTuning.POLKAN_SPEAR_DAMAGE,0))x.swing(InteractionHand.MAIN_HAND,true);});}return;}
-  if(k==Kind.SKARAPEYA_GUSLI){if(a==Action.LEFT_CLICK){wave(p,SteppeAbilityTuning.GUSLI_PRIMARY_WAVE,venom,false,true);commit(p,s,k,a,SteppeAbilityTuning.GUSLI_PRIMARY_COST);}else if(a==Action.RIGHT_CLICK){commit(p,s,k,a,SteppeAbilityTuning.GUSLI_MELODY_COST);for(int i=0;i<SteppeAbilityTuning.GUSLI_MELODY_COUNT;i++){int phase=i;schedule(p,s,i*SteppeAbilityTuning.GUSLI_MELODY_INTERVAL+1,x->{melody(x,phase);x.swing(InteractionHand.MAIN_HAND,true);wave(x,SteppeAbilityTuning.GUSLI_MELODY_WAVE,venom,false,true);});}}else{var target=aim(p,SteppeAbilityTuning.GUSLI_ZONE_AIM);Vec3 at=target==null?p.position().add(p.getLookAngle().scale(SteppeAbilityTuning.GUSLI_ZONE_FALLBACK)):target.position();ring(p,at,SteppeAbilityTuning.GUSLI_ZONE_AREA.radius(),true);commit(p,s,k,a,SteppeAbilityTuning.GUSLI_ZONE_COST);for(int i=0;i<SteppeAbilityTuning.GUSLI_ZONE_COUNT;i++)schedule(p,s,SteppeAbilityTuning.GUSLI_ZONE_INTERVAL+i*SteppeAbilityTuning.GUSLI_ZONE_INTERVAL,x->area(x,at,SteppeAbilityTuning.GUSLI_ZONE_AREA,venom,false));}return;}
-  if(k==Kind.DIV_STAFF){if(a==Action.SHIFT_RIGHT_CLICK){var t=aim(p,SteppeAbilityTuning.DIV_STAFF_DOOM_AIM);if(t!=null&&DivCurse.owned(t,p.getUUID())&&DivCurse.active(t).length==SteppeAbilityTuning.DIV_STAFF_DOOM_MARKS){doom(p,t);commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_DOOM_COST);}}else if(a==Action.SHIFT_LEFT_CLICK){area(p,p.position(),SteppeAbilityTuning.DIV_STAFF_FAN_AREA,-1,true);commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_FAN_COST);}else{wave(p,SteppeAbilityTuning.DIV_STAFF_MARK_WAVE,-1,true,false);commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_MARK_COST);}return;}
-  if(k==Kind.SKARAPEYA_BLADE){if(SteppeWeapons.split(s)){if(a==Action.RIGHT_CLICK){if(!WeaponProjectile.pairedInFlight(p).isEmpty()){WeaponProjectile.pairedInFlight(p).forEach(WeaponProjectile::recallPair);return;}if(returning(p,s,SteppeAbilityTuning.BLADE_THROW_DAMAGE,-SteppeAbilityTuning.BLADE_THROW_SPREAD)){returning(p,s,SteppeAbilityTuning.BLADE_THROW_DAMAGE,SteppeAbilityTuning.BLADE_THROW_SPREAD);commit(p,s,k,a,SteppeAbilityTuning.BLADE_THROW_COST);}}else{commit(p,s,k,a,SteppeAbilityTuning.BLADE_SERIES_COST);for(int i=0;i<SteppeAbilityTuning.BLADE_SERIES_COUNT;i++){int hand=i;schedule(p,s,i*SteppeAbilityTuning.BLADE_SERIES_INTERVAL+1,x->{x.swing(hand%2==0?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND,true);arc(x,4,65,true);var t=aim(x,SteppeAbilityTuning.BLADE_SERIES_AIM);if(t!=null)hit(x,t,SteppeAbilityTuning.BLADE_SERIES_DAMAGE,venom,false,true);});}}}else if(a==Action.RIGHT_CLICK){wave(p,SteppeAbilityTuning.BLADE_WAVE,venom,false,true);commit(p,s,k,a,SteppeAbilityTuning.BLADE_WAVE_COST);}else{area(p,p.position(),SteppeAbilityTuning.BLADE_CIRCLE_AREA,venom,false);commit(p,s,k,a,SteppeAbilityTuning.BLADE_CIRCLE_COST);}return;}
-  if(k==Kind.SKARAPEYA_WHIP){if(a==Action.RIGHT_CLICK)wave(p,SteppeAbilityTuning.WHIP_WAVE,venom,false,true);else area(p,p.position(),SteppeAbilityTuning.WHIP_CIRCLE_AREA,venom,false);commit(p,s,k,a,SteppeAbilityTuning.WHIP_ATTACK_COST);return;}
-  if(k==Kind.DIV_CLAWS||k==Kind.JACKAL_DAGGERS||k==Kind.HYENA_KNUCKLES){LivingEntity t=aim(p,SteppeAbilityTuning.PAIR_AIM);if(t==null)return;
-   if(a==Action.SHIFT_LEFT_CLICK){if(t.distanceToSqr(p)>SteppeAbilityTuning.PAIR_SERIES_RANGE_SQ)return;commit(p,s,k,a,SteppeAbilityTuning.PAIR_SERIES_COST);int n=k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_SERIES_COUNT:SteppeAbilityTuning.PAIR_SERIES_COUNT;for(int i=0;i<n;i++)schedule(p,s,1+i*SteppeAbilityTuning.PAIR_SERIES_INTERVAL,x->{if(legal(x,t,false)&&t.distanceToSqr(x)<=SteppeAbilityTuning.PAIR_SERIES_RANGE_SQ){x.swing(InteractionHand.MAIN_HAND,true);arc(x,2.5,50,k==Kind.DIV_CLAWS);hit(x,t,k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_SERIES_DAMAGE:SteppeAbilityTuning.PAIR_SERIES_DAMAGE,-1,k==Kind.DIV_CLAWS,true);if(k==Kind.HYENA_KNUCKLES)bleed(x,t);}});}
-   else if(a==Action.SHIFT_RIGHT_CLICK){if(!p.onGround())return;commit(p,s,k,a,SteppeAbilityTuning.DIV_CLAWS_DIVE_COST);p.setDeltaMovement(p.getDeltaMovement().add(0,SteppeAbilityTuning.DIV_CLAWS_LIFT,0));p.hurtMarked=true;schedule(p,s,SteppeAbilityTuning.DIV_CLAWS_DIVE_DELAY,x->{if(dash(x,t,SteppeAbilityTuning.DIV_CLAWS_DIVE_DISTANCE)){area(x,t.position(),SteppeAbilityTuning.DIV_CLAWS_DIVE_AREA,-1,true);x.fallDistance=0;}});}
-   else if(dash(p,t,SteppeAbilityTuning.PAIR_DASH_DISTANCE)){hit(p,t,k==Kind.HYENA_KNUCKLES&&t.getHealth()<t.getMaxHealth()*.5?SteppeAbilityTuning.HYENA_WOUNDED_DAMAGE:k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_DASH_DAMAGE:SteppeAbilityTuning.PAIR_DASH_DAMAGE,-1,k==Kind.DIV_CLAWS,true);if(k==Kind.HYENA_KNUCKLES)bleed(p,t);commit(p,s,k,a,SteppeAbilityTuning.PAIR_DASH_COST);}return;}
-  if(k==Kind.POLKAN_AXE&&a==Action.SHIFT_RIGHT_CLICK){
-   if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
-   p.addEffect(timed(MobEffects.DAMAGE_RESISTANCE,SteppeAbilityTuning.POLKAN_COMMAND_RESISTANCE));
-   for(var target:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(SteppeAbilityTuning.POLKAN_COMMAND_RADIUS),t->legal(p,t,true)&&p.distanceToSqr(t)<=SteppeAbilityTuning.POLKAN_COMMAND_RADIUS_SQ)){
-    if(CombatTargeting.canControl(p,target)&&!CombatTargeting.controlResistant(target))
-     target.addEffect(timed(MobEffects.WEAKNESS,SteppeAbilityTuning.POLKAN_COMMAND_WEAKNESS),p);
-   }
-   ring(p,p.position(),SteppeAbilityTuning.POLKAN_COMMAND_RADIUS,false);
-   p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.IRON_GOLEM_ATTACK,SoundSource.PLAYERS,.7F,.8F);
-   commit(p,s,k,a,SteppeAbilityTuning.POLKAN_COMMAND_COST);return;
+  if (k==Kind.SKARAPEYA_BLADE&&a==Action.SHIFT_RIGHT_CLICK) {
+   switchBlade(p, s, k, a);
+   return;
   }
-  if(k==Kind.POLKAN_AXE&&a==Action.RIGHT_CLICK){var t=aim(p,SteppeAbilityTuning.POLKAN_AXE_AIM);if(t==null||!dash(p,t,SteppeAbilityTuning.POLKAN_AXE_DASH))return;hit(p,t,SteppeAbilityTuning.POLKAN_AXE_DASH_DAMAGE,-1,false,true);commit(p,s,k,a,SteppeAbilityTuning.POLKAN_AXE_DASH_COST);return;}
-  if(k==Kind.STEPPE_AXE){var t=aim(p,SteppeAbilityTuning.STANDARD_AXE_AIM);if(t==null)return;hit(p,t,SteppeAbilityTuning.STANDARD_AXE_DAMAGE,-1,false,true);}else if(k==Kind.STEPPE_HALBERD&&a==Action.SHIFT_RIGHT_CLICK)wave(p,SteppeAbilityTuning.STANDARD_HALBERD_WAVE,-1,false,true);else area(p,p.position(),k==Kind.STEPPE_SWORD?SteppeAbilityTuning.STANDARD_SWORD_RADIUS:SteppeAbilityTuning.STANDARD_AREA_RADIUS,k==Kind.STEPPE_SWORD?SteppeAbilityTuning.STANDARD_SWORD_ANGLE:SteppeAbilityTuning.STANDARD_AREA_ANGLE,k==Kind.POLKAN_AXE?SteppeAbilityTuning.POLKAN_AXE_SWEEP_DAMAGE:k.damage+SteppeAbilityTuning.STANDARD_AREA_BONUS,-1,false);commit(p,s,k,a,SteppeAbilityTuning.STANDARD_ATTACK_COST);
+  if (k==Kind.SKARAPEYA_NEEDLE&&a==Action.RIGHT_CLICK) {
+   useNeedleThread(p, s, k, a, venom);
+   return;
+  }
+  if (k==Kind.SKARAPEYA_NEEDLE) {
+   useNeedleShot(p, s, k, a, venom);
+   return;
+  }
+  if (k.bow()) {
+   useBow(p, s, k, a);
+   return;
+  }
+  if (k==Kind.POLKAN_SPEAR||k==Kind.STEPPE_SPEAR) {
+   useSpear(p, s, k, a);
+   return;
+  }
+  if (k==Kind.SKARAPEYA_GUSLI) {
+   useGusli(p, s, k, a, venom);
+   return;
+  }
+  if (k==Kind.DIV_STAFF) {
+   useDivStaff(p, s, k, a);
+   return;
+  }
+  if (k==Kind.SKARAPEYA_BLADE) {
+   useBlade(p, s, k, a, venom);
+   return;
+  }
+  if (k==Kind.SKARAPEYA_WHIP) {
+   useWhip(p, s, k, a, venom);
+   return;
+  }
+  if (k==Kind.DIV_CLAWS||k==Kind.JACKAL_DAGGERS||k==Kind.HYENA_KNUCKLES) {
+   usePaired(p, s, k, a);
+   return;
+  }
+  if (k==Kind.POLKAN_AXE&&a==Action.SHIFT_RIGHT_CLICK) {
+   usePolkanCommand(p, s, k, a);
+   return;
+  }
+  if (k==Kind.POLKAN_AXE&&a==Action.RIGHT_CLICK) {
+   usePolkanDash(p, s, k, a);
+   return;
+  }
+  useStandard(p, s, k, a);
+ }
+
+ private static void switchPoison(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  SteppeWeapons.poison(s,venom+1);
+  p.displayClientMessage(Component.literal(poisonName(venom+1)),true);
+  commit(p,s,k,a,SteppeAbilityTuning.POISON_SWITCH_COST);
+  return;
+ }
+
+ private static void switchBlade(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  if(!WeaponProjectile.pairedInFlight(p).isEmpty())return;
+  SteppeWeapons.mode(s,!SteppeWeapons.split(s));
+  commit(p,s,k,a,SteppeAbilityTuning.BLADE_SWITCH_COST);
+  return;
+ }
+
+ private static void useNeedleThread(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
+  if(!p.hasInfiniteMaterials()&&s.getMaxDamage()-s.getDamageValue()<SteppeAbilityTuning.NEEDLE_THREAD_COST.wear())return;
+  wave(p,SteppeAbilityTuning.NEEDLE_THREAD_WAVE,venom,false,false);
+  commit(p,s,k,a,SteppeAbilityTuning.NEEDLE_THREAD_COST);
+  p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,.6F,1.3F);
+  return;
+ }
+
+ private static void useNeedleShot(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  if(a!=Action.LEFT_CLICK&&a!=Action.SHIFT_LEFT_CLICK)return;
+  int n=a==Action.SHIFT_LEFT_CLICK?SteppeAbilityTuning.NEEDLE_FAN_COUNT:1,done=0;
+  for(int i=0;i<n;i++) {
+    if(!p.hasInfiniteMaterials()&&s.getMaxDamage()-s.getDamageValue()<=done)break;
+    if(shot(p,s,SteppeAbilityTuning.NEEDLE_DAMAGE,(i-(n-1)*.5F)*SteppeAbilityTuning.NEEDLE_SPREAD,venom,false,0,true))done++;
+  }
+  if(done>0) {
+    commit(p,s,k,a,n==1?SteppeAbilityTuning.NEEDLE_SINGLE_TICKS:SteppeAbilityTuning.NEEDLE_FAN_TICKS,done);
+    p.getPersistentData().putLong(key(k,Action.LEFT_CLICK),p.server.overworld().getGameTime()+SteppeAbilityTuning.NEEDLE_SINGLE_TICKS);
+    p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,.6F,1.5F);
+  }
+  return;
+ }
+
+ private static void useBow(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  boolean fan=a==Action.SHIFT_LEFT_CLICK;
+  int n=fan?SteppeAbilityTuning.BOW_FAN_COUNT:1,done=0;
+  for(int i=0;i<n;i++)if(shot(p,s,fan?(k==Kind.DIV_BOW?SteppeAbilityTuning.DIV_BOW_FAN_DAMAGE:SteppeAbilityTuning.POLKAN_BOW_FAN_DAMAGE):(k==Kind.DIV_BOW?SteppeAbilityTuning.DIV_BOW_PIERCE_DAMAGE:SteppeAbilityTuning.POLKAN_BOW_PIERCE_DAMAGE),(i-(n-1)*.5F)*SteppeAbilityTuning.BOW_FAN_SPREAD,-1,k==Kind.DIV_BOW,fan?0:SteppeAbilityTuning.BOW_PIERCE_LEVEL,false))done++;
+  if(done>0)commit(p,s,k,a,fan?SteppeAbilityTuning.BOW_FAN_COST:SteppeAbilityTuning.BOW_PIERCE_COST);
+  return;
+ }
+
+ private static void useSpear(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  if(a==Action.SHIFT_LEFT_CLICK) {
+    area(p,p.position(),SteppeAbilityTuning.POLKAN_SWEEP_AREA,-1,false);
+    commit(p,s,k,a,SteppeAbilityTuning.POLKAN_SWEEP_COST);
+    return;
+  }
+  if(!WeaponProjectile.pairedInFlight(p).isEmpty()) {
+    WeaponProjectile.pairedInFlight(p).forEach(WeaponProjectile::recallPair);
+    return;
+  }
+  if(returning(p,s,k==Kind.POLKAN_SPEAR?SteppeAbilityTuning.POLKAN_SPEAR_DAMAGE:SteppeAbilityTuning.STEPPE_SPEAR_DAMAGE,0)) {
+    commit(p,s,k,a,a==Action.SHIFT_RIGHT_CLICK?SteppeAbilityTuning.POLKAN_TRIPLE_COST:SteppeAbilityTuning.SPEAR_THROW_COST);
+    if(a==Action.SHIFT_RIGHT_CLICK)for(int i=1;i<SteppeAbilityTuning.POLKAN_TRIPLE_COUNT;i++)schedule(p,s,i*SteppeAbilityTuning.POLKAN_TRIPLE_INTERVAL,x-> {
+      if(returning(x,s,SteppeAbilityTuning.POLKAN_SPEAR_DAMAGE,0))x.swing(InteractionHand.MAIN_HAND,true);
+    });
+  }
+  return;
+ }
+
+ private static void useGusli(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  if(a==Action.LEFT_CLICK) {
+    wave(p,SteppeAbilityTuning.GUSLI_PRIMARY_WAVE,venom,false,true);
+    commit(p,s,k,a,SteppeAbilityTuning.GUSLI_PRIMARY_COST);
+  } else if(a==Action.RIGHT_CLICK) {
+    commit(p,s,k,a,SteppeAbilityTuning.GUSLI_MELODY_COST);
+    for(int i=0;i<SteppeAbilityTuning.GUSLI_MELODY_COUNT;i++) {
+      int phase=i;
+      schedule(p,s,i*SteppeAbilityTuning.GUSLI_MELODY_INTERVAL+1,x-> {
+        melody(x,phase);
+        x.swing(InteractionHand.MAIN_HAND,true);
+        wave(x,SteppeAbilityTuning.GUSLI_MELODY_WAVE,venom,false,true);
+      });
+    }
+  } else {
+    var target=aim(p,SteppeAbilityTuning.GUSLI_ZONE_AIM);
+    Vec3 at=target==null?p.position().add(p.getLookAngle().scale(SteppeAbilityTuning.GUSLI_ZONE_FALLBACK)):target.position();
+    ring(p,at,SteppeAbilityTuning.GUSLI_ZONE_AREA.radius(),true);
+    commit(p,s,k,a,SteppeAbilityTuning.GUSLI_ZONE_COST);
+    for(int i=0;i<SteppeAbilityTuning.GUSLI_ZONE_COUNT;i++)schedule(p,s,SteppeAbilityTuning.GUSLI_ZONE_INTERVAL+i*SteppeAbilityTuning.GUSLI_ZONE_INTERVAL,x->area(x,at,SteppeAbilityTuning.GUSLI_ZONE_AREA,venom,false));
+  }
+  return;
+ }
+
+ private static void useDivStaff(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  if(a==Action.SHIFT_RIGHT_CLICK) {
+    var t=aim(p,SteppeAbilityTuning.DIV_STAFF_DOOM_AIM);
+    if(t!=null&&DivCurse.owned(t,p.getUUID())&&DivCurse.active(t).length==SteppeAbilityTuning.DIV_STAFF_DOOM_MARKS) {
+      doom(p,t);
+      commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_DOOM_COST);
+    }
+  } else if(a==Action.SHIFT_LEFT_CLICK) {
+    area(p,p.position(),SteppeAbilityTuning.DIV_STAFF_FAN_AREA,-1,true);
+    commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_FAN_COST);
+  } else {
+    wave(p,SteppeAbilityTuning.DIV_STAFF_MARK_WAVE,-1,true,false);
+    commit(p,s,k,a,SteppeAbilityTuning.DIV_STAFF_MARK_COST);
+  }
+  return;
+ }
+
+ private static void useBlade(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  if(SteppeWeapons.split(s)) {
+    if(a==Action.RIGHT_CLICK) {
+      if(!WeaponProjectile.pairedInFlight(p).isEmpty()) {
+        WeaponProjectile.pairedInFlight(p).forEach(WeaponProjectile::recallPair);
+        return;
+      }
+      if(returning(p,s,SteppeAbilityTuning.BLADE_THROW_DAMAGE,-SteppeAbilityTuning.BLADE_THROW_SPREAD)) {
+        returning(p,s,SteppeAbilityTuning.BLADE_THROW_DAMAGE,SteppeAbilityTuning.BLADE_THROW_SPREAD);
+        commit(p,s,k,a,SteppeAbilityTuning.BLADE_THROW_COST);
+      }
+    } else {
+      commit(p,s,k,a,SteppeAbilityTuning.BLADE_SERIES_COST);
+      for(int i=0;i<SteppeAbilityTuning.BLADE_SERIES_COUNT;i++) {
+        int hand=i;
+        schedule(p,s,i*SteppeAbilityTuning.BLADE_SERIES_INTERVAL+1,x-> {
+          x.swing(hand%2==0?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND,true);
+          arc(x,4,65,true);
+          var t=aim(x,SteppeAbilityTuning.BLADE_SERIES_AIM);
+          if(t!=null)hit(x,t,SteppeAbilityTuning.BLADE_SERIES_DAMAGE,venom,false,true);
+        });
+      }
+    }
+  } else if(a==Action.RIGHT_CLICK) {
+    wave(p,SteppeAbilityTuning.BLADE_WAVE,venom,false,true);
+    commit(p,s,k,a,SteppeAbilityTuning.BLADE_WAVE_COST);
+  } else {
+    area(p,p.position(),SteppeAbilityTuning.BLADE_CIRCLE_AREA,venom,false);
+    commit(p,s,k,a,SteppeAbilityTuning.BLADE_CIRCLE_COST);
+  }
+  return;
+ }
+
+ private static void useWhip(ServerPlayer p, ItemStack s, Kind k, Action a, int venom) {
+  if(a==Action.RIGHT_CLICK)wave(p,SteppeAbilityTuning.WHIP_WAVE,venom,false,true);
+  else area(p,p.position(),SteppeAbilityTuning.WHIP_CIRCLE_AREA,venom,false);
+  commit(p,s,k,a,SteppeAbilityTuning.WHIP_ATTACK_COST);
+  return;
+ }
+
+ private static void usePaired(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  LivingEntity t=aim(p,SteppeAbilityTuning.PAIR_AIM);
+  if(t==null)return;
+  if(a==Action.SHIFT_LEFT_CLICK) {
+    if(t.distanceToSqr(p)>SteppeAbilityTuning.PAIR_SERIES_RANGE_SQ)return;
+    commit(p,s,k,a,SteppeAbilityTuning.PAIR_SERIES_COST);
+    int n=k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_SERIES_COUNT:SteppeAbilityTuning.PAIR_SERIES_COUNT;
+    for(int i=0;i<n;i++)schedule(p,s,1+i*SteppeAbilityTuning.PAIR_SERIES_INTERVAL,x-> {
+      if(legal(x,t,false)&&t.distanceToSqr(x)<=SteppeAbilityTuning.PAIR_SERIES_RANGE_SQ) {
+        x.swing(InteractionHand.MAIN_HAND,true);
+        arc(x,2.5,50,k==Kind.DIV_CLAWS);
+        hit(x,t,k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_SERIES_DAMAGE:SteppeAbilityTuning.PAIR_SERIES_DAMAGE,-1,k==Kind.DIV_CLAWS,true);
+        if(k==Kind.HYENA_KNUCKLES)bleed(x,t);
+      }
+    });
+  } else if(a==Action.SHIFT_RIGHT_CLICK) {
+    if(!p.onGround())return;
+    commit(p,s,k,a,SteppeAbilityTuning.DIV_CLAWS_DIVE_COST);
+    p.setDeltaMovement(p.getDeltaMovement().add(0,SteppeAbilityTuning.DIV_CLAWS_LIFT,0));
+    p.hurtMarked=true;
+    schedule(p,s,SteppeAbilityTuning.DIV_CLAWS_DIVE_DELAY,x-> {
+      if(dash(x,t,SteppeAbilityTuning.DIV_CLAWS_DIVE_DISTANCE)) {
+        area(x,t.position(),SteppeAbilityTuning.DIV_CLAWS_DIVE_AREA,-1,true);
+        x.fallDistance=0;
+      }
+    });
+  } else if(dash(p,t,SteppeAbilityTuning.PAIR_DASH_DISTANCE)) {
+    hit(p,t,k==Kind.HYENA_KNUCKLES&&t.getHealth()<t.getMaxHealth()*.5?SteppeAbilityTuning.HYENA_WOUNDED_DAMAGE:k==Kind.DIV_CLAWS?SteppeAbilityTuning.DIV_CLAWS_DASH_DAMAGE:SteppeAbilityTuning.PAIR_DASH_DAMAGE,-1,k==Kind.DIV_CLAWS,true);
+    if(k==Kind.HYENA_KNUCKLES)bleed(p,t);
+    commit(p,s,k,a,SteppeAbilityTuning.PAIR_DASH_COST);
+  }
+  return;
+ }
+
+ private static void usePolkanCommand(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  if(p.containerMenu!=p.inventoryMenu||p.isUsingItem())return;
+  p.addEffect(timed(MobEffects.DAMAGE_RESISTANCE,SteppeAbilityTuning.POLKAN_COMMAND_RESISTANCE));
+  for(var target:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(SteppeAbilityTuning.POLKAN_COMMAND_RADIUS),t->legal(p,t,true)&&p.distanceToSqr(t)<=SteppeAbilityTuning.POLKAN_COMMAND_RADIUS_SQ)) {
+    if(CombatTargeting.canControl(p,target)&&!CombatTargeting.controlResistant(target)) target.addEffect(timed(MobEffects.WEAKNESS,SteppeAbilityTuning.POLKAN_COMMAND_WEAKNESS),p);
+  }
+  ring(p,p.position(),SteppeAbilityTuning.POLKAN_COMMAND_RADIUS,false);
+  p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.IRON_GOLEM_ATTACK,SoundSource.PLAYERS,.7F,.8F);
+  commit(p,s,k,a,SteppeAbilityTuning.POLKAN_COMMAND_COST);
+  return;
+ }
+
+ private static void usePolkanDash(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  var t=aim(p,SteppeAbilityTuning.POLKAN_AXE_AIM);
+  if(t==null||!dash(p,t,SteppeAbilityTuning.POLKAN_AXE_DASH))return;
+  hit(p,t,SteppeAbilityTuning.POLKAN_AXE_DASH_DAMAGE,-1,false,true);
+  commit(p,s,k,a,SteppeAbilityTuning.POLKAN_AXE_DASH_COST);
+  return;
+ }
+
+ private static void useStandard(ServerPlayer p, ItemStack s, Kind k, Action a) {
+  if(k==Kind.STEPPE_AXE) {
+    var t=aim(p,SteppeAbilityTuning.STANDARD_AXE_AIM);
+    if(t==null)return;
+    hit(p,t,SteppeAbilityTuning.STANDARD_AXE_DAMAGE,-1,false,true);
+  } else if(k==Kind.STEPPE_HALBERD&&a==Action.SHIFT_RIGHT_CLICK)wave(p,SteppeAbilityTuning.STANDARD_HALBERD_WAVE,-1,false,true);
+  else area(p,p.position(),k==Kind.STEPPE_SWORD?SteppeAbilityTuning.STANDARD_SWORD_RADIUS:SteppeAbilityTuning.STANDARD_AREA_RADIUS,k==Kind.STEPPE_SWORD?SteppeAbilityTuning.STANDARD_SWORD_ANGLE:SteppeAbilityTuning.STANDARD_AREA_ANGLE,k==Kind.POLKAN_AXE?SteppeAbilityTuning.POLKAN_AXE_SWEEP_DAMAGE:k.damage+SteppeAbilityTuning.STANDARD_AREA_BONUS,-1,false);
+  commit(p,s,k,a,SteppeAbilityTuning.STANDARD_ATTACK_COST);
  }
  private SteppeWeaponSkills(){}
 }
