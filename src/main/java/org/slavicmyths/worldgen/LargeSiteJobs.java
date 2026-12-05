@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 
 import org.slavicmyths.world.biomes.SettlementClimate;
@@ -59,7 +61,7 @@ public final class LargeSiteJobs {
    }
    pieces=List.copyOf(list);var shaped=list.stream().filter(p->!(p instanceof LandFoundationPiece)).toList();var b=shaped.getFirst().getBoundingBox();box=new BoundingBox(b.minX(),b.minY()-(id.equals("gorodishche")||id.equals("serpent_hill")?0:8),b.minZ(),b.maxX(),b.maxY(),b.maxZ());for(var p:shaped)box.encapsulate(p.getBoundingBox());
    if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),0,box.minZ()))||!w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),0,box.maxZ()))||!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Место занято или выходит за границы мира");
-   structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));if(structure==null)throw new IllegalStateException("Нет типа постройки "+id);
+   structure=NativeStructureCatalog.get(w.registryAccess(),id);if(structure==null)throw new IllegalStateException("Нет типа постройки "+id);
    for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)footprint.add(new ChunkPos(x,z));
   }
   void step(){try{

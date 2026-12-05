@@ -3,7 +3,6 @@ package org.slavicmyths.world.structures;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -49,8 +48,7 @@ public final class StructureRegistry {
 
     /** Resolve the active datapack registry, never retain a level-specific Structure in a static cache. */
     public static Structure get(ServerLevel world, String id) {
-        return world.registryAccess().registryOrThrow(Registries.STRUCTURE)
-            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths", id));
+        return NativeStructureCatalog.get(world.registryAccess(), id);
     }
 
     private StructureRegistry() {}

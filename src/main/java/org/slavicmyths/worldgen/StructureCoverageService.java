@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import org.slavicmyths.world.structures.StructureProfileCatalog;
 
 import java.util.*;
@@ -54,7 +56,7 @@ public final class StructureCoverageService {
   * Generation happens outside the lock, so native worldgen workers never wait for one large plan.
   */
  public static List<net.minecraft.world.level.levelgen.structure.BoundingBox> neighborFootprints(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext c,net.minecraft.world.level.levelgen.structure.Structure other,ChunkPos chunk){
-  var id=c.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(other);
+  var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);
   var key=new FootprintKey(c.chunkGenerator(),c.randomState(),c.structureTemplateManager(),c.registryAccess(),c.seed(),id.toString(),chunk.toLong(),c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
   synchronized(FOOTPRINTS){var cached=FOOTPRINTS.get(key);if(cached!=null){footprintHits++;return cached;}footprintMisses++;}
   var start=neighborPlan(c,other,chunk);var boxes=new ArrayList<net.minecraft.world.level.levelgen.structure.BoundingBox>();if(start.isValid())for(var piece:start.getPieces()){var b=piece.getBoundingBox();boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()));}
@@ -92,7 +94,7 @@ public final class StructureCoverageService {
  }
  /** Neighbor plans are cached only during this invocation; no loaded-world lookup or recursive kurgan call. */
  public static net.minecraft.world.level.levelgen.structure.StructureStart neighborPlan(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext c,net.minecraft.world.level.levelgen.structure.Structure other,ChunkPos chunk){
-  var id=c.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(other);var key=new Neighbor(id.toString(),chunk.toLong());var active=ACTIVE_SAMPLES.get();
+  var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);var key=new Neighbor(id.toString(),chunk.toLong());var active=ACTIVE_SAMPLES.get();
   var cached=active==null?null:active.neighbors.get(key);if(cached!=null)return cached;
   org.slavicmyths.chud.ChudSearchBudget.check();var result=other.generate(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),c.structureTemplateManager(),c.seed(),chunk,0,c.heightAccessor(),other.biomes()::contains);
   if(active!=null&&active.neighbors.size()<256)active.neighbors.put(key,result);return result;
@@ -102,7 +104,7 @@ public final class StructureCoverageService {
   int[] rings={0,16,32,48,64,96,128,160,192,256};
   int[][] directions={{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1},{0,-1},{1,-1}};
   int rotation=Math.floorMod(context.seed()^context.chunkPos().toLong(),8);
-  var id=context.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(structure);
+  var id=NativeStructureCatalog.structures(context.registryAccess()).getKey(structure);
   var profile=id!=null?PROFILES.get(id.getPath()):null;
   int maxRadius=profile!=null&&profile.tier()==Tier.SMALL?128:256;
   // Do not sample all 73 noise columns when the first site succeeds.

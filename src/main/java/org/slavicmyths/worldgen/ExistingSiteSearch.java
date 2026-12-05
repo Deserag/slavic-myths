@@ -1,6 +1,6 @@
 package org.slavicmyths.worldgen;
 
-import org.slavicmyths.world.structures.StructureRegistry;
+import org.slavicmyths.world.structures.NativeStructureCatalog;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -14,7 +14,7 @@ public final class ExistingSiteSearch {
  public static int locate(CommandSourceStack source,String id,int radius){return locate(source,id,radius,true);}
  public static int locate(CommandSourceStack source,String id,int radius,boolean reportMissing){
   var world=source.getLevel();var at=BlockPos.containing(source.getPosition());
-  var type=StructureRegistry.get(world,id);
+  var type=NativeStructureCatalog.get(world.registryAccess(),id);
   BlockPos nearest=null;double distance=(double)radius*radius;int range=(radius+15)/16;
   // Completed manual records survive unload/restart; construction reservations never qualify.
   // If their owning start is loaded below, the actual start provides the independent native path.

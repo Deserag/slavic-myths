@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.ToIntFunction;
@@ -15,8 +17,8 @@ public final class StructureCandidates {
         return clear(c,c.chunkPos(),margin);
     }
     public static boolean clear(Structure.GenerationContext c,ChunkPos candidate,ToIntFunction<ResourceLocation> margin) {
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)) {
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
+        for(var set:NativeStructureCatalog.sets(c.registryAccess())) {
             if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
             for(var entry:set.structures()) {
                 Structure other=entry.structure().value();
@@ -40,10 +42,10 @@ public final class StructureCandidates {
      * Discarded cells cannot reserve a footprint. No chunks are loaded by this check.
      */
     public static boolean clearAccepted(Structure.GenerationContext c,ChunkPos candidate,ToIntFunction<ResourceLocation> margin,java.util.List<net.minecraft.world.level.levelgen.structure.StructurePiece> proposed){
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
         int minX=Integer.MAX_VALUE,minZ=Integer.MAX_VALUE,maxX=Integer.MIN_VALUE,maxZ=Integer.MIN_VALUE;
         for(var piece:proposed){var box=piece.getBoundingBox();minX=Math.min(minX,box.minX()>>4);minZ=Math.min(minZ,box.minZ()>>4);maxX=Math.max(maxX,box.maxX()>>4);maxZ=Math.max(maxZ,box.maxZ()>>4);}
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)){
+        for(var set:NativeStructureCatalog.sets(c.registryAccess())){
             if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
             int spacing=placement.spacing();
             for(var entry:set.structures()){
@@ -78,7 +80,7 @@ public final class StructureCandidates {
     }
     public static RandomSpreadStructurePlacement placement(net.minecraft.server.level.ServerLevel world,Structure structure){
         if(structure==null)return null;
-        var holder=world.registryAccess().registryOrThrow(Registries.STRUCTURE).wrapAsHolder(structure);
+        var holder=NativeStructureCatalog.structures(world.registryAccess()).wrapAsHolder(structure);
         return world.getChunkSource().getGeneratorState().getPlacementsForStructure(holder).stream().filter(RandomSpreadStructurePlacement.class::isInstance).map(RandomSpreadStructurePlacement.class::cast).findFirst().orElse(null);
     }
     public static boolean biome(net.minecraft.server.level.ServerLevel world,Structure structure,ChunkPos chunk){

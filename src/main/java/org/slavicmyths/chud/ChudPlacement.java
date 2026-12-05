@@ -1,5 +1,7 @@
 package org.slavicmyths.chud;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -10,7 +12,7 @@ import org.slavicmyths.worldgen.StructureCoverageService;
 public final class ChudPlacement {
     private static java.util.List<BoundingBox> neighbors(Structure.GenerationContext c,Structure other,net.minecraft.world.level.ChunkPos at){
         long began=System.nanoTime();var result=StructureCoverageService.neighborFootprints(c,other,at);
-        if(Boolean.getBoolean("slavicmyths.chudPlacementDiagnostics")&&System.nanoTime()-began>250_000_000L)com.mojang.logging.LogUtils.getLogger().info("Chud protection plan {} {} took {}ms",c.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(other),at,(System.nanoTime()-began)/1_000_000);
+        if(Boolean.getBoolean("slavicmyths.chudPlacementDiagnostics")&&System.nanoTime()-began>250_000_000L)com.mojang.logging.LogUtils.getLogger().info("Chud protection plan {} {} took {}ms",NativeStructureCatalog.structures(c.registryAccess()).getKey(other),at,(System.nanoTime()-began)/1_000_000);
         return result;
     }
     private record RingKey(Object generator,Object random,Object registries,long seed,ConcentricRingsStructurePlacement placement){}
@@ -51,8 +53,8 @@ public final class ChudPlacement {
         }}
         if(root instanceof ChudPiece city&&city.repairsRoof())city.roofCover().protect(columns);else if(root instanceof AbandonedPiece abandoned&&abandoned.repairsRoof())abandoned.roofCover().protect(columns);
         if(ChudRegionArchive.protectedRecords(c,columns.values()))return false;
-        var bounds=BoundingBox.encapsulatingBoxes(columns.values()).orElseThrow();var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET))if(set.placement() instanceof RandomSpreadStructurePlacement p){
+        var bounds=BoundingBox.encapsulatingBoxes(columns.values()).orElseThrow();var structures=NativeStructureCatalog.structures(c.registryAccess());
+        for(var set:NativeStructureCatalog.sets(c.registryAccess()))if(set.placement() instanceof RandomSpreadStructurePlacement p){
                 if(set.structures().stream().allMatch(e->{var id=structures.getKey(e.structure().value());return id!=null&&id.getNamespace().equals("slavicmyths")&&(id.getPath().equals("chud_city")||id.getPath().equals("chud_abandoned"));}))continue;
                 if(set.structures().stream().noneMatch(e->c.biomeSource().possibleBiomes().stream().anyMatch(e.structure().value().biomes()::contains)))continue;
                 int minX=(bounds.minX()>>4)-8,maxX=(bounds.maxX()>>4)+8,minZ=(bounds.minZ()>>4)-8,maxZ=(bounds.maxZ()>>4)+8;
@@ -77,7 +79,7 @@ public final class ChudPlacement {
         while(!entries.isEmpty()){
             ChudSearchBudget.check();int draw=singleton?0:random.nextInt(total),index=0;
             for(var entry:entries){draw-=entry.weight();if(draw<0)break;index++;}
-            var entry=entries.get(index);var other=entry.structure().value();var id=c.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(other);
+            var entry=entries.get(index);var other=entry.structure().value();var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);
             if(id!=null&&id.getNamespace().equals("slavicmyths")&&(id.getPath().equals("chud_city")||id.getPath().equals("chud_abandoned")))throw new IllegalStateException("Recursive mixed Chud structure set");
             var boxes=neighbors(c,other,at);if(!boxes.isEmpty())return new Neighbor(id,boxes);
             entries.remove(index);total-=entry.weight();
@@ -88,9 +90,9 @@ public final class ChudPlacement {
         return clear(c,plan.bounds());
     }
     public static boolean clear(Structure.GenerationContext c,BoundingBox bounds){
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
         var protectedBox=new BoundingBox(bounds.minX()-16,bounds.minY()-16,bounds.minZ()-16,bounds.maxX()+16,bounds.maxY()+16,bounds.maxZ()+16);
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)){
+        for(var set:NativeStructureCatalog.sets(c.registryAccess())){
             for(var entry:set.structures()){
                 var other=entry.structure().value();var id=structures.getKey(other);if(id==null||!(id.getNamespace().equals("minecraft")&&id.getPath().equals("stronghold")||id.getNamespace().equals("slavicmyths")&&id.getPath().equals("serpent_hill")))continue;
                 if(c.biomeSource().possibleBiomes().stream().noneMatch(other.biomes()::contains))continue;
