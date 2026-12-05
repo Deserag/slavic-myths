@@ -18,7 +18,16 @@ import org.slavicmyths.storage.Household.Kind;
 import org.slavicmyths.kitchen.KitchenII;
 import org.slavicmyths.kitchen.KitchenTile;
 public class StorageTile extends BlockEntity implements Container,MenuProvider {
- public final org.slavicmyths.brewing.Fermentation fermentation=new org.slavicmyths.brewing.Fermentation();public final Kind kind;public final NonNullList<ItemStack> items;public final ItemStack[] results={ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY};public final int[] progress=new int[4],time=new int[4];public final String[] recipes={"","","",""};public int hayCount=1;private int viewers;private boolean loading;private final List<ItemStack> sackOverflow=new ArrayList<>();
+    public final org.slavicmyths.brewing.Fermentation fermentation = new org.slavicmyths.brewing.Fermentation();
+    public final Kind kind;
+    public final NonNullList<ItemStack> items;
+    public final ItemStack[] results = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    public final int[] progress = new int[4], time = new int[4];
+    public final String[] recipes = {"", "", "", ""};
+    public int hayCount = 1;
+    private int viewers;
+    private boolean loading;
+    private final List<ItemStack> sackOverflow = new ArrayList<>();
  public StorageTile(BlockPos p,BlockState s){super(Household.TYPE.get(),p,s);kind=((StorageBlock)s.getBlock()).kind;items=NonNullList.withSize(kind.capacity,ItemStack.EMPTY);}
  public AABB getRenderBoundingBox(){return new AABB(worldPosition).inflate(kind.multi()?1.1:.1);}
     @Override
@@ -40,8 +49,25 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
     public int getMaxStackSize() {
         return kind.containerStackLimit();
     }
- public ItemStack removeItem(int i,int n){ItemStack s=ContainerHelper.removeItem(items,i,n);if(!s.isEmpty())setChanged();return s;}public ItemStack removeItemNoUpdate(int i){return ContainerHelper.takeItem(items,i);}
- public void setItem(int i,ItemStack s){items.set(i,s);s.limitSize(getMaxStackSize(s));setChanged();}public void clearContent(){items.clear();setChanged();}
+    public ItemStack removeItem(int i, int n) {
+        ItemStack s = ContainerHelper.removeItem(items, i, n);
+        if (!s.isEmpty()) setChanged();
+        return s;
+    }
+
+    public ItemStack removeItemNoUpdate(int i) {
+        return ContainerHelper.takeItem(items, i);
+    }
+    public void setItem(int i, ItemStack s) {
+        items.set(i, s);
+        s.limitSize(getMaxStackSize(s));
+        setChanged();
+    }
+
+    public void clearContent() {
+        items.clear();
+        setChanged();
+    }
  public boolean accepted(ItemStack s){return !s.isEmpty()&&(kind.tag.isEmpty()||s.is(KitchenII.tag("storage/"+kind.tag)));}
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
@@ -70,7 +96,12 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
   if(!level.getBlockState(worldPosition).equals(s))level.setBlock(worldPosition,s,2);
  }
  @Override public void onLoad(){super.onLoad();viewers=0;if(level!=null&&!level.isClientSide&&!sackOverflow.isEmpty()){var spill=new ArrayList<>(sackOverflow);sackOverflow.clear();setChanged();for(var stack:spill)Block.popResource(level,worldPosition,stack);}derived();}
- public int stage(int i){if(items.get(i).isEmpty())return 0;if(time[i]==0)return 4;int percent=progress[i]*100/time[i];return percent<40?1:percent<80?2:3;}
+    public int stage(int i) {
+        if (items.get(i).isEmpty()) return 0;
+        if (time[i] == 0) return 4;
+        int percent = progress[i] * 100 / time[i];
+        return percent < 40 ? 1 : percent < 80 ? 2 : 3;
+    }
     public static void tick(Level level, BlockPos pos, BlockState state, StorageTile tile) {
         if (level.isClientSide) {
             return;
@@ -129,7 +160,72 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
   for(int i=first;i<last&&n>0;i++){ItemStack old=items.get(i);if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,held))continue;int put=Math.min(n,getMaxStackSize(held)-old.getCount());if(put<=0)continue;if(old.isEmpty())items.set(i,held.copyWithCount(put));else old.grow(put);if(!p.getAbilities().instabuild)held.shrink(put);n-=put;}setChanged();
  }
  public void dropAll(){if(kind==Kind.BARREL)fermentation.dropAll(this);if(kind==Kind.HAY){int count=hayCount;hayCount=0;if(count>0)Block.popResource(level,worldPosition,new ItemStack(Items.HAY_BLOCK,count));return;}for(int i=0;i<items.size();i++){ItemStack s=items.get(i);items.set(i,ItemStack.EMPTY);if(!s.isEmpty())Block.popResource(level,worldPosition,s);}}
- protected void saveAdditional(CompoundTag n,HolderLookup.Provider p){super.saveAdditional(n,p);n.putInt("DataVersion",1);if(kind==Kind.BARREL)fermentation.save(n);if(kind==Kind.HAY)n.putInt("HayCount",hayCount);else ContainerHelper.saveAllItems(n,items,p);if(kind==Kind.SACK&&!sackOverflow.isEmpty()){var overflow=new net.minecraft.nbt.ListTag();for(var stack:sackOverflow)overflow.add(stack.save(p));n.put("SackOverflow",overflow);}if(kind==Kind.DRY){n.putIntArray("DryProgress",progress);n.putIntArray("DryTime",time);for(int i=0;i<4;i++){n.putString("DryRecipe"+i,recipes[i]);if(!results[i].isEmpty())n.put("DryResult"+i,results[i].save(p));}}}
- protected void loadAdditional(CompoundTag n,HolderLookup.Provider p){super.loadAdditional(n,p);loading=true;if(kind==Kind.BARREL)fermentation.load(n);items.clear();if(kind==Kind.HAY)hayCount=Math.max(1,Math.min(4,n.getInt("HayCount")));else ContainerHelper.loadAllItems(n,items,p);if(kind==Kind.SACK){sackOverflow.clear();for(var tag:n.getList("SackOverflow",10))sackOverflow.add(ItemStack.parseOptional(p,(CompoundTag)tag));if(items.stream().anyMatch(stack->stack.getCount()>getMaxStackSize(stack))){var legacy=new ArrayList<ItemStack>();for(var stack:items)if(!stack.isEmpty())legacy.add(stack.copy());items.clear();for(var stack:legacy){for(int i=0;i<items.size()&&!stack.isEmpty();i++){var old=items.get(i);if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,stack))continue;int take=Math.min(stack.getCount(),getMaxStackSize(stack)-old.getCount());if(take>0){if(old.isEmpty())items.set(i,stack.copyWithCount(take));else old.grow(take);stack.shrink(take);}}if(!stack.isEmpty())sackOverflow.add(stack.copy());}}}else for(ItemStack s:items)s.limitSize(getMaxStackSize(s));if(kind==Kind.DRY){int[]pr=n.getIntArray("DryProgress"),ti=n.getIntArray("DryTime");for(int i=0;i<4;i++){time[i]=i<ti.length?Math.max(0,Math.min(120000,ti[i])):0;progress[i]=i<pr.length?Math.max(0,Math.min(time[i],pr[i])):0;results[i]=ItemStack.parseOptional(p,n.getCompound("DryResult"+i));recipes[i]=n.getString("DryRecipe"+i);if(items.get(i).isEmpty()||results[i].isEmpty())time[i]=0;}}loading=false;}
- public CompoundTag getUpdateTag(HolderLookup.Provider p){return saveWithoutMetadata(p);}public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
+    protected void saveAdditional(CompoundTag n, HolderLookup.Provider p) {
+        super.saveAdditional(n, p);
+        n.putInt("DataVersion", 1);
+        if (kind == Kind.BARREL) fermentation.save(n);
+        if (kind == Kind.HAY) n.putInt("HayCount", hayCount);
+        else ContainerHelper.saveAllItems(n, items, p);
+        if (kind == Kind.SACK && !sackOverflow.isEmpty()) {
+            var overflow = new net.minecraft.nbt.ListTag();
+            for (var stack : sackOverflow) overflow.add(stack.save(p));
+            n.put("SackOverflow", overflow);
+        }
+        if (kind == Kind.DRY) {
+            n.putIntArray("DryProgress", progress);
+            n.putIntArray("DryTime", time);
+            for (int i = 0; i < 4; i++) {
+                n.putString("DryRecipe" + i, recipes[i]);
+                if (!results[i].isEmpty()) n.put("DryResult" + i, results[i].save(p));
+            }
+        }
+    }
+    protected void loadAdditional(CompoundTag n, HolderLookup.Provider p) {
+        super.loadAdditional(n, p);
+        loading = true;
+        if (kind == Kind.BARREL) fermentation.load(n);
+        items.clear();
+        if (kind == Kind.HAY) hayCount = Math.max(1, Math.min(4, n.getInt("HayCount")));
+        else ContainerHelper.loadAllItems(n, items, p);
+        if (kind == Kind.SACK) {
+            sackOverflow.clear();
+            for (var tag : n.getList("SackOverflow", 10)) sackOverflow.add(ItemStack.parseOptional(p, (CompoundTag) tag));
+            if (items.stream().anyMatch(stack -> stack.getCount() > getMaxStackSize(stack))) {
+                var legacy = new ArrayList<ItemStack>();
+                for (var stack : items) if (!stack.isEmpty()) legacy.add(stack.copy());
+                items.clear();
+                for (var stack : legacy) {
+                    for (int i = 0; i < items.size() && !stack.isEmpty(); i++) {
+                        var old = items.get(i);
+                        if (!old.isEmpty() && !ItemStack.isSameItemSameComponents(old, stack)) continue;
+                        int take = Math.min(stack.getCount(), getMaxStackSize(stack) - old.getCount());
+                        if (take > 0) {
+                            if (old.isEmpty()) items.set(i, stack.copyWithCount(take));
+                            else old.grow(take);
+                            stack.shrink(take);
+                        }
+                    }
+                    if (!stack.isEmpty()) sackOverflow.add(stack.copy());
+                }
+            }
+        } else for (ItemStack s : items) s.limitSize(getMaxStackSize(s));
+        if (kind == Kind.DRY) {
+            int[] pr = n.getIntArray("DryProgress"), ti = n.getIntArray("DryTime");
+            for (int i = 0; i < 4; i++) {
+                time[i] = i < ti.length ? Math.max(0, Math.min(120000, ti[i])) : 0;
+                progress[i] = i < pr.length ? Math.max(0, Math.min(time[i], pr[i])) : 0;
+                results[i] = ItemStack.parseOptional(p, n.getCompound("DryResult" + i));
+                recipes[i] = n.getString("DryRecipe" + i);
+                if (items.get(i).isEmpty() || results[i].isEmpty()) time[i] = 0;
+            }
+        }
+        loading = false;
+    }
+    public CompoundTag getUpdateTag(HolderLookup.Provider p) {
+        return saveWithoutMetadata(p);
+    }
+
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }
