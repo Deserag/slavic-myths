@@ -21,21 +21,21 @@ public enum WinterWeaponSpec {
             new HudSlot("winter_silence_execution", SHIFT_RIGHT_CLICK, true))),
     BLADES("silence_blades", "BLADES", List.of(
             new HudSlot("winter_blades_throw", RIGHT_CLICK, true),
-            new HudSlot("winter_blades_behind", SHIFT_RIGHT_CLICK, true))),
+            new HudSlot("winter_blades_behind", SHIFT_RIGHT_CLICK, true)), new MeleeAttributes(24, 2.0F, 0)),
     CLAWS("northern_beast_claws", "CLAWS", List.of(
             new HudSlot("winter_claw_dash", RIGHT_CLICK, true),
-            new HudSlot("winter_claw_flurry", SHIFT_LEFT_CLICK, true))),
+            new HudSlot("winter_claw_flurry", SHIFT_LEFT_CLICK, true)), new MeleeAttributes(19, 2.5F, 0)),
     SWORD("ice_sword", "SWORD", List.of(
-            new HudSlot("winter_sword_wave", RIGHT_CLICK, true))),
+            new HudSlot("winter_sword_wave", RIGHT_CLICK, true)), new MeleeAttributes(12, 1.6F, 0)),
     AXE("ice_axe", "AXE", List.of(
-            new HudSlot("winter_axe_crush", RIGHT_CLICK, true))),
+            new HudSlot("winter_axe_crush", RIGHT_CLICK, true)), new MeleeAttributes(16, 1.0F, 0)),
     MACE("ice_mace", "MACE", List.of(
-            new HudSlot("winter_mace_slam", RIGHT_CLICK, true))),
+            new HudSlot("winter_mace_slam", RIGHT_CLICK, true)), new MeleeAttributes(18, .85F, 0)),
     HALBERD("ice_halberd", "HALBERD", List.of(
             new HudSlot("winter_halberd_sweep", RIGHT_CLICK, true),
-            new HudSlot("winter_halberd_projectile", SHIFT_RIGHT_CLICK, true))),
+            new HudSlot("winter_halberd_projectile", SHIFT_RIGHT_CLICK, true)), new MeleeAttributes(14, 1.15F, 1.25F)),
     SCYTHE("ice_scythe", "SCYTHE", List.of(
-            new HudSlot("winter_scythe_harvest", RIGHT_CLICK, true))),
+            new HudSlot("winter_scythe_harvest", RIGHT_CLICK, true)), new MeleeAttributes(13, 1.25F, .75F)),
     BOW("winter_hunt_bow", "bow", List.of(
             new HudSlot("winter_bow_draw", RIGHT_CLICK, false),
             new HudSlot("winter_bow_ice", SHIFT_LEFT_CLICK, true),
@@ -69,16 +69,29 @@ public enum WinterWeaponSpec {
     private static final int STAFF_MASK = inputMask(STAFF_SLOTS);
     private static final Map<String, WinterWeaponSpec> BY_ID = index();
 
+    public record MeleeAttributes(float damage, float speed, float reach) {}
+
     public final String id;
+    private final MeleeAttributes meleeAttributes;
     private final String family;
     private final List<HudSlot> slots;
     private final int inputMask;
 
     WinterWeaponSpec(String id, String family, List<HudSlot> slots) {
+        this(id, family, slots, null);
+    }
+
+    WinterWeaponSpec(String id, String family, List<HudSlot> slots, MeleeAttributes meleeAttributes) {
+        this.meleeAttributes = meleeAttributes;
         this.id = id;
         this.family = family;
         this.slots = slots;
         this.inputMask = inputMask(slots);
+    }
+
+    public MeleeAttributes meleeAttributes() {
+        if (meleeAttributes == null) throw new IllegalStateException("Not a melee definition: " + id);
+        return meleeAttributes;
     }
 
     private static Map<String, WinterWeaponSpec> index() {

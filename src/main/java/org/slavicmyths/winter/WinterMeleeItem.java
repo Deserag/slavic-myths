@@ -24,12 +24,11 @@ import org.slavicmyths.rpg.PathData;
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterMeleeItem extends TieredItem implements WeaponInputHandler {
     public enum Kind {
-        BLADES(24,2.0F,0,WinterWeaponSpec.BLADES), CLAWS(19,2.5F,0,WinterWeaponSpec.CLAWS),
-        SWORD(12,1.6F,0,WinterWeaponSpec.SWORD), AXE(16,1.0F,0,WinterWeaponSpec.AXE), MACE(18,.85F,0,WinterWeaponSpec.MACE),
-        HALBERD(14,1.15F,1.25F,WinterWeaponSpec.HALBERD), SCYTHE(13,1.25F,.75F,WinterWeaponSpec.SCYTHE);
-        final float damage,speed,reach;
+        BLADES(WinterWeaponSpec.BLADES), CLAWS(WinterWeaponSpec.CLAWS),
+        SWORD(WinterWeaponSpec.SWORD), AXE(WinterWeaponSpec.AXE), MACE(WinterWeaponSpec.MACE),
+        HALBERD(WinterWeaponSpec.HALBERD), SCYTHE(WinterWeaponSpec.SCYTHE);
         final WinterWeaponSpec spec;
-        Kind(float damage,float speed,float reach,WinterWeaponSpec spec){this.damage=damage;this.speed=speed;this.reach=reach;this.spec=spec;}
+        Kind(WinterWeaponSpec spec){this.spec=spec;}
     }
     private static final String TARGET="WinterClawFlurryTarget", LEFT="WinterClawFlurryLeft", NEXT="WinterClawFlurryNext";
     public final Kind kind;
@@ -38,9 +37,10 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
         this.kind=kind;
     }
     private static ItemAttributeModifiers attributes(Kind k){
-        var result=org.slavicmyths.combat.MaceItem.attributes(k.damage,k.speed);
-        return k.reach==0?result:result.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,
-                new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_weapon_reach"),k.reach,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);
+        var stats = k.spec.meleeAttributes();
+        var result=org.slavicmyths.combat.MaceItem.attributes(stats.damage(),stats.speed());
+        return stats.reach()==0?result:result.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,
+                new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_weapon_reach"),stats.reach(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND);
     }
     @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
         if(!attacker.level().isClientSide)stack.hurtAndBreak(1,attacker,EquipmentSlot.MAINHAND);

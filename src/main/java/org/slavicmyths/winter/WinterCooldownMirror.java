@@ -1,6 +1,5 @@
 package org.slavicmyths.winter;
 
-import java.util.ArrayList;
 import net.minecraft.nbt.CompoundTag;
 
 /** Exact legacy prefix mirror, independent from player, held item and world. */
@@ -17,9 +16,12 @@ public final class WinterCooldownMirror {
                 changed = true;
             }
         }
-        for (String key : new ArrayList<>(tag.getAllKeys())) {
+        // CompoundTag exposes its live key set; iterator removal avoids copying every key each tick.
+        var keys = tag.getAllKeys().iterator();
+        while (keys.hasNext()) {
+            String key = keys.next();
             if (WinterWeaponState.isCooldownKey(key) && !data.contains(key)) {
-                tag.remove(key);
+                keys.remove();
                 changed = true;
             }
         }

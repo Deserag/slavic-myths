@@ -24,6 +24,17 @@ public final class WinterWeaponSpecOffline {
             need(fields.length == 5, "fixture shape");
             rows.computeIfAbsent(fields[0] + ":" + fields[1], ignored -> new ArrayList<>()).add(fields);
         }
+        // Exact pre-refactor item attribute inputs, independent of production definitions.
+        String[] meleeIds = {"silence_blades", "northern_beast_claws", "ice_sword", "ice_axe",
+                "ice_mace", "ice_halberd", "ice_scythe"};
+        float[][] meleeBaseline = {{24, 2.0F, 0}, {19, 2.5F, 0}, {12, 1.6F, 0},
+                {16, 1.0F, 0}, {18, .85F, 0}, {14, 1.15F, 1.25F}, {13, 1.25F, .75F}};
+        for (int i = 0; i < meleeIds.length; i++) {
+            var stats = WinterWeaponSpec.byId(meleeIds[i]).meleeAttributes();
+            need(stats.damage() == meleeBaseline[i][0], meleeIds[i] + " damage");
+            need(stats.speed() == meleeBaseline[i][1], meleeIds[i] + " speed");
+            need(stats.reach() == meleeBaseline[i][2], meleeIds[i] + " reach");
+        }
         need(WinterWeaponSpec.values().length == 14, "weapon count");
         need(rows.size() == 15, "14 weapons plus staff mode");
         need(WinterWeaponSpec.byId("not_a_weapon") == null, "unknown path");
