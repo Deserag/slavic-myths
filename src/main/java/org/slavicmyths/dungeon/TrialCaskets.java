@@ -32,7 +32,7 @@ public final class TrialCaskets {
   if(p.isSpectator()||p.isCreative()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||!e.getItemStack().is(TrialKeys.item(tier))){p.displayClientMessage(Component.translatable("trial.casket.key"),true);return;}
   var records=DungeonRecords.get(w);String region=records.casketRegion(e.getPos(),tier);
   if(region==null||!TrialRegionalLoot.ready(region)){p.displayClientMessage(Component.translatable("trial.casket.unavailable"),true);return;}
-  double luck=p.getAttributeValue(Attributes.LUCK);
+  double luck=TrialRegionalLoot.rewardLuck(region,p.getAttributeValue(Attributes.LUCK));
   Random random=new Random(p.getRandom().nextLong());
   var rewards=TrialRewardRules.casket(tier,TrialRegionalLoot.registered(region),luck,random);
   if(rewards.isEmpty())return;
