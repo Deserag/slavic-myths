@@ -33,8 +33,8 @@ public final class DesertWeaponItem extends TieredItem implements WeaponInputHan
             case DUNE_MACE,BURIED_HAMMER->.85F;default->1.4F;
         })));this.spec=spec;
     }
-    public static boolean isDesertWeapon(String id){for(var s:DesertWeaponSpec.values())if(s.id.equals(id))return true;return false;}
-    public static String cooldownKey(String id,int slot){return "CD_desert_"+id+"_"+slot;}
+    public static boolean isDesertWeapon(String id){return DesertWeaponSpec.byId(id)!=null;}
+    public static String cooldownKey(String id,int slot){return DesertWeaponSpec.cooldownKey(id,slot);}
     private static int slot(Action a){return switch(a){case RIGHT_CLICK->1;case SHIFT_RIGHT_CLICK->2;case SHIFT_LEFT_CLICK->3;default->0;};}
     @Override public boolean intercepts(Action a){int s=slot(a);return s==1||s==2&&spec.rank!=DesertWeaponSpec.Rank.COMMON||s==3&&spec.rank==DesertWeaponSpec.Rank.LEGENDARY||s==0&&(spec==DesertWeaponSpec.SAND_SLING||spec==DesertWeaponSpec.MIRAGE_BOW);}
     @Override public Component getName(ItemStack s){return Component.translatableWithFallback(getDescriptionId(),switch(spec){

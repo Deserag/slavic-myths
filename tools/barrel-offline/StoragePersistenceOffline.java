@@ -110,7 +110,7 @@ public final class StoragePersistenceOffline {
         need(readTime[3] == 0 && readProgress[3] == 0, "short legacy array behavior");
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();

@@ -235,53 +235,53 @@ public final class WeaponSkillHud {
             case "steppe_veles_staff" -> skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
 
             case "scorpion_double_sting" -> {
-                skills.add(new Skill("scorpion_double_strike","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("scorpion_double_sting",1))-now));
+                skills.add(new Skill("scorpion_double_strike","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))-now));
             }
             case "stinger_dagger" -> {
-                skills.add(new Skill("dagger_throw","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("stinger_dagger",1))-now));
+                skills.add(new Skill("dagger_throw","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("stinger_dagger",1))-now));
             }
             case "sand_sling" -> {
-                skills.add(new Skill("sling_shot","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("sand_sling",1))-now));
+                skills.add(new Skill("sling_shot","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("sand_sling",1))-now));
             }
             case "desert_glass_blade" -> {
-                skills.add(new Skill("glass_dash","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("desert_glass_blade",1))-now));
+                skills.add(new Skill("glass_dash","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("desert_glass_blade",1))-now));
             }
             case "hala_solar_staff" -> {
                 skills.add(new Skill("hala_beam","R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"hala_solar_staff",false,now)));
                 skills.add(new Skill("hala_burst","S+R",org.slavicmyths.combat.IndependentWeaponCooldowns.remaining(tag,"hala_solar_staff",true,now)));
             }
             case "dune_mace" -> {
-                skills.add(new Skill("dune_wave","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("dune_mace",1))-now));
-                skills.add(new Skill("dune_smash","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("dune_mace",2))-now));
+                skills.add(new Skill("dune_wave","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("dune_mace",1))-now));
+                skills.add(new Skill("dune_smash","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("dune_mace",2))-now));
             }
             case "mirage_bow" -> {
                 skills.add(new Skill("mirage_draw","R",VANILLA));
-                skills.add(new Skill("mirage_trishot","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("mirage_bow",1))-now));
-                skills.add(new Skill("mirage_pierce","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("mirage_bow",2))-now));
+                skills.add(new Skill("mirage_trishot","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("mirage_bow",1))-now));
+                skills.add(new Skill("mirage_pierce","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("mirage_bow",2))-now));
             }
             case "quicksand_whip" -> {
-                skills.add(new Skill("whip_pull","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("quicksand_whip",1))-now));
-                skills.add(new Skill("whip_sweep","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("quicksand_whip",2))-now));
+                skills.add(new Skill("whip_pull","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("quicksand_whip",1))-now));
+                skills.add(new Skill("whip_sweep","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("quicksand_whip",2))-now));
             }
             case "colony_scepter" -> {
-                skills.add(new Skill("colony_summon","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("colony_scepter",1))-now));
-                skills.add(new Skill("colony_swarm","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("colony_scepter",2))-now));
-                skills.add(new Skill("colony_command","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("colony_scepter",3))-now));
+                skills.add(new Skill("colony_summon","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",1))-now));
+                skills.add(new Skill("colony_swarm","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",2))-now));
+                skills.add(new Skill("colony_command","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("colony_scepter",3))-now));
             }
             case "four_winds_fists" -> {
-                skills.add(new Skill("winds_punch","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("four_winds_fists",1))-now));
-                skills.add(new Skill("winds_barrage","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("four_winds_fists",2))-now));
-                skills.add(new Skill("winds_crush","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("four_winds_fists",3))-now));
+                skills.add(new Skill("winds_punch","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",1))-now));
+                skills.add(new Skill("winds_barrage","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",2))-now));
+                skills.add(new Skill("winds_crush","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("four_winds_fists",3))-now));
             }
             case "lamya_weapon" -> {
-                skills.add(new Skill("lamya_fire","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("lamya_weapon",1))-now));
-                skills.add(new Skill("lamya_solar","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("lamya_weapon",2))-now));
-                skills.add(new Skill("lamya_vortex","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("lamya_weapon",3))-now));
+                skills.add(new Skill("lamya_fire","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",1))-now));
+                skills.add(new Skill("lamya_solar","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",2))-now));
+                skills.add(new Skill("lamya_vortex","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("lamya_weapon",3))-now));
             }
             case "buried_hammer" -> {
-                skills.add(new Skill("hammer_slam","R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("buried_hammer",1))-now));
-                skills.add(new Skill("hammer_quicksand","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("buried_hammer",2))-now));
-                skills.add(new Skill("hammer_pillars","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey("buried_hammer",3))-now));
+                skills.add(new Skill("hammer_slam","R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",1))-now));
+                skills.add(new Skill("hammer_quicksand","S+R",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",2))-now));
+                skills.add(new Skill("hammer_pillars","S+L",tag.getLong(org.slavicmyths.desert.DesertWeaponSpec.cooldownKey("buried_hammer",3))-now));
             }
             case "ice_healing_staff", "fire_healing_staff" -> {
                 String shared=org.slavicmyths.combat.IndependentWeaponCooldowns.HEALING_STAFF;

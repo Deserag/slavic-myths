@@ -1,5 +1,8 @@
 package org.slavicmyths.desert;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /** Combat design values (HP and ticks), independent of rendering and registration. */
 public enum DesertWeaponSpec {
     SCORPION_DOUBLE("scorpion_double_sting",Rank.COMMON,18,26,0,0),
@@ -18,9 +21,44 @@ public enum DesertWeaponSpec {
     public final String id;
     public final Rank rank;
     public final int baseDamage,rightDamage,shiftRightDamage,shiftLeftDamage;
+    private final String[] cooldownKeys;
+    private static final Map<String, DesertWeaponSpec> BY_ID = index();
+
+    private static Map<String, DesertWeaponSpec> index() {
+        var byId = new HashMap<String, DesertWeaponSpec>();
+        for (var definition : values()) {
+            if (byId.put(definition.id, definition) != null) {
+                throw new IllegalStateException("Duplicate desert weapon ID: " + definition.id);
+            }
+        }
+        return Map.copyOf(byId);
+    }
+
+    /** Registry path lookup; preserves the previous case-sensitive membership test. */
+    public static DesertWeaponSpec byId(String id) {
+        return id == null ? null : BY_ID.get(id);
+    }
+
+    /** Existing persistent/HUD protocol; do not rename keys or reinterpret slot numbers. */
+    public static String cooldownKey(String id, int slot) {
+        var definition = byId(id);
+        if (definition != null && slot >= 0 && slot < definition.cooldownKeys.length) {
+            return definition.cooldownKeys[slot];
+        }
+        return legacyKey(id, slot);
+    }
+
+    private static String legacyKey(String id, int slot) {
+        return "CD_desert_" + id + "_" + slot;
+    }
+
     DesertWeaponSpec(String id,Rank rank,int base,int right,int shiftRight,int shiftLeft){
         this.id=id;this.rank=rank;baseDamage=base;rightDamage=right;
         shiftRightDamage=shiftRight;shiftLeftDamage=shiftLeft;
+        cooldownKeys = new String[4];
+        for (int slot = 0; slot < cooldownKeys.length; slot++) {
+            cooldownKeys[slot] = legacyKey(id, slot);
+        }
     }
     public int cooldownTicks(boolean shiftRight,boolean shiftLeft){
         if(shiftRight&&shiftLeft)return 0;
@@ -28,6 +66,10 @@ public enum DesertWeaponSpec {
         if(shiftRight)return switch(rank){case COMMON->0;case RARE->300;case LEGENDARY->400;};
         return switch(rank){case COMMON->100;case RARE->160;case LEGENDARY->200;};
     }
+    // The native bow has a legacy slot protocol: 1 = Shift+LMB volley, 2 = Shift+RMB pierce.
+    public static final int MIRAGE_VOLLEY_COOLDOWN_TICKS = 160;
+    public static final int MIRAGE_PIERCE_COOLDOWN_TICKS = 300;
+
     public static final int SCORPION_HIT=13,GLASS_DIRECT=22,GLASS_BLEED=6,
         MIRAGE_ARROW=12,WIND_HIT=15,COLONY_WARRIORS=4;
 }
