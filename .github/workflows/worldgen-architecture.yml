@@ -65,6 +65,8 @@ jobs:
           mkdir -p build/refactoring/structure-families
           javac --release 21 -d build/refactoring/structure-families src/main/java/org/slavicmyths/world/structures/StructureFamilies.java tools/refactoring/StructureFamiliesOffline.java
           java -cp build/refactoring/structure-families org.slavicmyths.refactoring.StructureFamiliesOffline
+      - name: Vegetation ordered plan and RNG parity
+        run: python tools/refactoring/vegetation_parity.py
       - name: Geology numerical regression
         run: |
           mkdir -p build/refactoring/geology
