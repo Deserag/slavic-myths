@@ -100,3 +100,5 @@
 - 2026-12-05: dungeon refactor code HEAD `850bc60`; 4752 baseline plans, 444017 ordered terrain calls and 3000 smoke layouts PASS on earlier clean build. Final static/offline PASS; actual CompoundTag and final clean build pending. See dungeon checklist and map. Runtime NOT_RUN.
 
 - 2026-12-05: dungeon code stage D1–D5 closed; final `850bc60` [47548634660](https://github.com/Deserag/slavic-myths/actions/runs/47548634660) clean build PASS, 4752 baseline plans, 444017 terrain calls, 3000 smoke layouts, 180 NBT fixtures/12060 assertions PASS. Runtime D6 NOT_RUN. Next geology/resources. 
+
+- 2026-12-05: mineral catalog `a1a1728` clean build PASS; [CI 47557697587](https://github.com/Deserag/slavic-myths/actions/runs/47557697587) static gate FAIL because biome predicate moved to NetherMineral; gate now reads the actual owner. No native resource or generation algorithm changes. Next: verify corrected CI, then BogIron/Navya and native ore inventory. Runtime NOT_RUN.

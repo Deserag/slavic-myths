@@ -39,5 +39,5 @@ assert "unwrapKey().map(allowed::contains).orElse(false)" in nether
 for key in ("NAVYA_GROVE", "BLACK_CINDER", "LOST_HALLS", "BURNING_ISLANDS"):
     assert "NetherBiomeCatalog." + key in nether
     assert "NetherBiomeCatalog." + key + ".location().getPath()" in (
-        JAVA / "netherores/NetherOreFeature.java").read_text(encoding="utf-8")
+        JAVA / "netherores/NetherMineral.java").read_text(encoding="utf-8")
 print("PASS: 3 exact shared predicates, 8 consumers, 4 climate palette consumers, typed Nether biome matching")
