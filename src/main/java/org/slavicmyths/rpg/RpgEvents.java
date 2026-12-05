@@ -17,7 +17,6 @@ import net.neoforged.neoforge.event.entity.player.*;
 
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.Mod;
-import org.slavicmyths.entity.*;
 import org.slavicmyths.registry.ModItems;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class RpgEvents {

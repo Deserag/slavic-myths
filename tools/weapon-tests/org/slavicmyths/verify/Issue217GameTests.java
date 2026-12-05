@@ -84,7 +84,7 @@ public final class Issue217GameTests {
   var p=player(t,"Veles217");var w=t.getLevel();var at=p.blockPosition();for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){w.setBlock(at.offset(x,-1,z),Blocks.STONE.defaultBlockState(),3);w.setBlock(at.offset(x,0,z),Blocks.AIR.defaultBlockState(),3);w.setBlock(at.offset(x,1,z),Blocks.AIR.defaultBlockState(),3);}
   var staff=item("veles_staff");p.setItemInHand(InteractionHand.MAIN_HAND,staff);var result=staff.getItem().use(w,p,InteractionHand.MAIN_HAND);
   t.assertTrue(result.getResult().consumesAction()&&staff.getDamageValue()==1,"Veles actual summon rejected/cost incorrect");
-  var owned=w.getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,p.getBoundingBox().inflate(5),e->e.getPersistentData().hasUUID("SlavicGuardianOwner")&&e.getPersistentData().getUUID("SlavicGuardianOwner").equals(p.getUUID()));
+  var owned=w.getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,p.getBoundingBox().inflate(5),e->e.getPersistentData().hasUUID("SlavicGuardianOwner")&&e.getPersistentData().getUUID("SlavicGuardianOwner").equals(p.getUUID()));
   t.assertTrue(owned.size()==1,"Veles did not create exactly one guardian");staff.getItem().use(w,p,InteractionHand.MAIN_HAND);t.assertTrue(staff.getDamageValue()==1,"Veles repeat spent durability despite server cooldown");owned.forEach(Entity::discard);System.out.println("ISSUE217_VELES_RUNTIME_PASS actual guardian/owner/durability/server reuse rejection");t.succeed();
  }
  @GameTest(template="empty") public static void shieldAndHornActualUse(GameTestHelper t){

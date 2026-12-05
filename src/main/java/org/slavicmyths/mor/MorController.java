@@ -19,7 +19,6 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
-import org.slavicmyths.entity.*;
 import org.slavicmyths.hunt.ElementHuntMob;
 import org.slavicmyths.registry.ModEntities;
 

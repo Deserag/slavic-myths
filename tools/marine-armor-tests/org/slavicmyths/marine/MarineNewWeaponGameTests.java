@@ -184,7 +184,7 @@ public final class MarineNewWeaponGameTests {
  } @GameTest(template="empty",timeoutTicks=40) public static void higherMorRetaliatesInsteadOfSwitchingToNearbyPlayer(GameTestHelper t){
   var p=player(t);var cow=target(t);
   var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","ovinnik"));
-  var boss=(org.slavicmyths.entity.LandSpiritEntity)type.create(t.getLevel());
+  var boss=(org.slavicmyths.entity.creatures.spirits.LandSpiritEntity)type.create(t.getLevel());
   boss.moveTo(cow.getX()+2,cow.getY(),cow.getZ());boss.setHealth(boss.getMaxHealth());boss.morSync(2,0,0);boss.tickCount=10;t.getLevel().addFreshEntity(boss);
   t.assertTrue(!org.slavicmyths.mor.MorRetaliation.valid(boss,cow),"Passive bystander became retaliation target");
   boss.setLastHurtByMob(cow);boss.setTarget(p);
