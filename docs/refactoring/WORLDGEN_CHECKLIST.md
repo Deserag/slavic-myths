@@ -9,16 +9,18 @@
 ## Этап 1. Биомы и региональные особенности
 - [x] Инвентаризация Git tree: четыре собственных biome JSON (navya_grove, black_cinder, lost_halls, burning_islands); отдельный зимний тестовый preset slavic_winter; теги и biome modifiers для регионов обычного мира.
 - [x] Кодовый срез N1: единый NetherBiomeCatalog — четыре стабильных ResourceKey и климатические точки; общий appendToPreset. Сохранены четыре существующих подписчика ServerAboutToStartEvent и порядок их подключения; не менялся алгоритм выбора биома и идемпотентность NetherParametersMixin.
-- [ ] N1: clean build и regression gate (CI); runtime Nether climate/preset parity, missing holder, повторный запуск сервера, vanilla biome selection, одинаковые seed/chunks. До проверки не считать этап принятым.
-- [ ] N2: леса, тайга, равнины, болота, реки — проанализировать woodland/core/feature tags, modifiers, Java predicates и карту дублирования.
-- [ ] N3: зима — winter_land/forest/ocean/regions, геология, тестовый preset; исключить смешение обычного мира и тестового.
-- [ ] N4: пустыня — правила деревьев, пустынных колодцев, храмов и генерации.
-- [ ] N5: саванна/степь — теги растительности, ресурсов и региональных спавнов; не менять вероятности.
-- [ ] N6: каменистые пустоши — ограничения биомов и ресурсов.
-- [ ] N7: морские и водные биомы — океаны, реки, берег, водные структуры.
-- [ ] N8: нижний мир — карта tag/modifier, связь навигации и особых областей; не менять климат, геометрию, спавн.
-- [ ] N9: свести региональные определения к одному логическому каталогу: общий API, данные в существующих native tags/modifiers, раздельные политики (не объединять теги с одинаковым текущим составом, если у них независимая datapack-семантика).
-- [ ] N10: все регионы — регрессия ресурсных ID, разрешение тегов, biome selection, worldgen и dedicated; метрики до/после при отдельном разрешении игрового запуска.
+- [x] N1: clean build и regression gate (CI) PASS.
+- [ ] N1-runtime: Nether climate/preset parity, missing holder, повторный запуск сервера, vanilla biome selection, одинаковые seed/chunks. До игровой проверки не считать этап полностью принятым.
+- [x] N2: леса, тайга, равнины, болота, реки — проанализировать woodland/core/feature tags, modifiers, Java predicates и карту дублирования.
+- [x] N3: зима — winter_land/forest/ocean/regions, геология, тестовый preset; исключить смешение обычного мира и тестового.
+- [x] N4: пустыня — правила деревьев, пустынных колодцев, храмов и генерации.
+- [x] N5: саванна/степь — теги растительности, ресурсов и региональных спавнов; не менять вероятности.
+- [x] N6: каменистые пустоши — ограничения биомов и ресурсов.
+- [x] N7: морские и водные биомы — океаны, реки, берег, водные структуры.
+- [x] N8: нижний мир — карта tag/modifier, связь навигации и особых областей; не менять климат, геометрию, спавн.
+- [x] N9: свести региональные определения к одному логическому каталогу: общий API, данные в существующих native tags/modifiers, раздельные политики (не объединять теги с одинаковым текущим составом, если у них независимая datapack-семантика).
+- [x] N10-static: resource JSON parity и статические контракты всех регионов.
+- [ ] N10-runtime: разрешение тегов в загруженной игре, biome selection, worldgen и dedicated; метрики до/после при отдельном разрешении игрового запуска.
 
 ## Последующие этапы (не начаты)
 - [ ] Единый каталог и архитектура структур/сооружений.
@@ -51,7 +53,7 @@
 
 ## N2–N10: инвентаризация и native resource parity
 - [x] Добавлен read-only `tools/refactoring/biome_inventory.py`: единый отчёт всех biome JSON, tag IDs, biome modifiers, structures, Java candidates и их потребителей. Равные JSON payloads диагностируются, но не сливаются автоматически.
-- [ ] Получить отчёт CI и классифицировать все Java key declarations по региону, затем мигрировать явные дубли в `world/biomes`.
+- [x] Получен отчёт CI; Java candidates классифицированы, явные дубли мигрированы в `world/biomes`.
 - Проверка baseline JSON: native biome/tag/modifier/structure resources сравниваются с 0e31bb992b6bfac2fccf86d9c9a939045a1f9469 без изменения порядка списков. Gate охватывает как новые/удалённые файлы, так и изменения содержимого.
 - Первый CI N1: [47544178252](https://github.com/Deserag/slavic-myths/actions/runs/47544178252) — статический contract PASS, Java clean build ещё не завершён на момент записи. Никаких новых Java изменений до его проверки.
 
@@ -68,8 +70,8 @@
 - [x] Кодовый срез: `world/biomes/BiomeTagCatalog.java` — 17 именованных native tag keys, неизменный порядок 5 групп навигации и общий convention `spawn_<entity path>` для 5 морских боссов.
 - [x] Мигрированы 13 Java-файлов: HuntSpawns, BossAnchors, LargeCampStructure, NavigationManager, MarineEncounterSpawns, MorovoyArenaWorldgen, AncestorShrinePiece, NochnitsaContent, DogheadContent, SivkaExploration, WolfEncounter, WinterEncounterSpawns, WinterPalace. Публичные BIOMES/FORESTS aliases сохранены. Зимняя habitat priority OCEAN → FOREST → LAND не менялась.
 - [x] Устранена зависимость нового world/biomes модуля от navya: NetherPresetAccess в world/biomes, старый NavyaPresetAccess оставлен как совместимый дочерний интерфейс; mixin class и его callback неизменны.
-- [ ] Проверить CI нового среза, затем пройти оставшиеся прямые Biomes/ResourceLocation/Tag predicates из inventory и классифицировать: точные vanilla правила, независимые native tags, специфичные encounter rules. Не переносить AccessoryEvents: зона ответственности Codex. Не объединять отличающиеся или независимо переопределяемые JSON.
-- [ ] Завершить карту регионов (N2–N10) и runtime проверку. Java compilation / new contract gate NOT_RUN на момент этого коммита.
+- [x] CI нового среза PASS; оставшиеся прямые Biomes/ResourceLocation/Tag predicates классифицированы. AccessoryEvents оставлен Codex; разные native tags сохранены.
+- [x] Карта регионов завершена, Java compilation / contract gate этого среза PASS. Runtime отдельно в N10-runtime.
 
 ## N2–N10: завершение кодовых региональных политик
 - CI `c2b88c1` [47544498342](https://github.com/Deserag/slavic-myths/actions/runs/47544498342) и `f85fcda` [47544886835](https://github.com/Deserag/slavic-myths/actions/runs/47544886835): clean build и static gates PASS.
@@ -78,6 +80,14 @@
 - [x] SettlementClimate: четыре одинаковых климатических порога для естественной и ручной генерации/QA поселений, строго < .25F и > 1F, старые строковые palette IDs сохранены. Offline numerical regression сравнивает старые float/double выражения.
 - [x] NetherEncounterSpawns: типизированные ResourceKey<Biome> вместо повторяющихся строк (9 wilderness, два набора по 3 для posad). Нет holder key — false как ранее; не подменять exact set расширяемым tag. NetherOreFeature использует общие custom biome paths, при этом сохранён прежний path-only comparison и multiplier.
 - [x] Расширен parity gate на configured/placed features, structure sets, world presets, noise settings и dimensions; native data не изменялись.
-- [ ] CI этого среза и отдельная runtime acceptance. Не объявлять весь этап завершённым до получения результата и записи.
+- [x] CI этого среза: worldgen-contract и Settlement climate numerical regression PASS.
+- [ ] Финальный clean build этого среза: IN_PROGRESS на момент записи; runtime acceptance NOT_RUN.
 - [x] Не тронуты AccessoryEvents, RuneEffects, экипировка/предметы, HUD, creative inventory. Никаких изменений в баланс, веса спавна, шансы/seed/salt, геометрию, правила конкретных боссов. Два content alias изменения ранее отмечены для координации с Codex.
-- Следующий шаг: проверить CI, закрыть кодовые N2–N9 и оставить runtime N10 как NOT_RUN до отдельного разрешения, затем перейти к архитектуре структур по заданию владельца. Подробная карта: [WORLDGEN_BIOME_MAP.md](WORLDGEN_BIOME_MAP.md).
+- Следующий шаг: проверить финальный clean build `7f3ab2e`; при PASS кодовый этап биомов закрыт, runtime N1/N10 остаётся NOT_RUN до отдельного разрешения. Далее — архитектура структур по заданию владельца. Подробная карта: [WORLDGEN_BIOME_MAP.md](WORLDGEN_BIOME_MAP.md).
+
+## Handoff: состояние на 2026-12-05
+- Кодовый HEAD: `7f3ab2e7b434004b63dbd3eaa6ad0c1548c9315f`; четыре кодовых коммита относительно исходного HEAD, 48 файлов (40 production Java), 0 изменений src/main/resources.
+- [CI финального кода 47545489819](https://github.com/Deserag/slavic-myths/actions/runs/47545489819): три статических контракта, inventory self-test, parity PASS; numerical regression PASS (200026 сравнений); clean build IN_PROGRESS на момент записи.
+- Расширенный inventory: 465 native JSON (91 tag, 88 modifier, 4 custom biome, 98 configured feature, 95 placed feature, 42 structure, 40 structure_set, 3 flat preset, 1 world preset, 2 noise settings, 1 dimension_type); 154 Java candidate lines; исходные JSON идентичны baseline. Candidate count не является метрикой производительности.
+- Общие Content-файлы IslandsContent, HallsContent, NochnitsaContent, DogheadContent: изменения только biome/tag aliases и imports. При объединении с Codex сохранить его предметные изменения и наши алиасы. Интеграционную ветку не меняли.
+- Кодовый рефакторинг N1–N9 реализован; не заявлять runtime parity, FPS/TPS или полную игровую приёмку без фактических проверок.
