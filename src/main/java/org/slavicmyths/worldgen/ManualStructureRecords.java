@@ -1,4 +1,6 @@
 package org.slavicmyths.worldgen;
+
+import org.slavicmyths.world.structures.SiteFootprint;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -13,9 +15,9 @@ public final class ManualStructureRecords extends SavedData {
  public static ManualStructureRecords get(ServerLevel world){return world.getDataStorage().computeIfAbsent(new SavedData.Factory<>(ManualStructureRecords::new,(tag,registries)->load(tag)),"slavicmyths_manual_structures");}
  public void add(UUID id,String family,int tier,BlockPos arrival,net.minecraft.world.level.levelgen.structure.BoundingBox bounds){var old=entries.put(id,new Entry(id,family,tier,arrival,bounds));if(old!=null)unindex(old);index(entries.get(id));snapshot=List.copyOf(entries.values());setDirty();}
  public void replace(UUID id,String family,int tier,BlockPos arrival,net.minecraft.world.level.levelgen.structure.BoundingBox bounds){add(id,family,tier,arrival,bounds);}
- private void index(Entry entry){var box=entry.bounds();for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)byChunk.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x,z),k->new ArrayList<>()).add(entry.id());}
- private void unindex(Entry entry){var box=entry.bounds();for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++){long key=net.minecraft.world.level.ChunkPos.asLong(x,z);var ids=byChunk.get(key);if(ids!=null){ids.remove(entry.id());if(ids.isEmpty())byChunk.remove(key);}}}
- public List<Entry> overlapping(net.minecraft.world.level.levelgen.structure.BoundingBox box){var ids=new LinkedHashSet<UUID>();for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)ids.addAll(byChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(x,z),List.of()));var result=new ArrayList<Entry>();for(var id:ids){var entry=entries.get(id);if(entry!=null&&entry.bounds().intersects(box))result.add(entry);}return result;}
+ private void index(Entry entry){SiteFootprint.forEachChunk(entry.bounds(),(x,z)->byChunk.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x,z),k->new ArrayList<>()).add(entry.id()));}
+ private void unindex(Entry entry){SiteFootprint.forEachChunk(entry.bounds(),(x,z)->{long key=net.minecraft.world.level.ChunkPos.asLong(x,z);var ids=byChunk.get(key);if(ids!=null){ids.remove(entry.id());if(ids.isEmpty())byChunk.remove(key);}});}
+ public List<Entry> overlapping(net.minecraft.world.level.levelgen.structure.BoundingBox box){var ids=new LinkedHashSet<UUID>();SiteFootprint.forEachChunk(box,(x,z)->ids.addAll(byChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(x,z),List.of())));var result=new ArrayList<Entry>();for(var id:ids){var entry=entries.get(id);if(entry!=null&&entry.bounds().intersects(box))result.add(entry);}return result;}
  public void remove(UUID id){var old=entries.remove(id);if(old==null)return;unindex(old);snapshot=List.copyOf(entries.values());setDirty();}
  /** Published on the server thread; worldgen may inspect immutable completed/reserved footprints. */
  public List<Entry> entries(){return snapshot;}

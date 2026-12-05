@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.SiteFootprint;
+
 import org.slavicmyths.world.structures.NativeStructureCatalog;
 
 import org.slavicmyths.world.biomes.BiomePolicies;
@@ -62,7 +64,7 @@ public final class LargeSiteJobs {
    pieces=List.copyOf(list);var shaped=list.stream().filter(p->!(p instanceof LandFoundationPiece)).toList();var b=shaped.getFirst().getBoundingBox();box=new BoundingBox(b.minX(),b.minY()-(id.equals("gorodishche")||id.equals("serpent_hill")?0:8),b.minZ(),b.maxX(),b.maxY(),b.maxZ());for(var p:shaped)box.encapsulate(p.getBoundingBox());
    if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),0,box.minZ()))||!w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),0,box.maxZ()))||!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Место занято или выходит за границы мира");
    structure=NativeStructureCatalog.get(w.registryAccess(),id);if(structure==null)throw new IllegalStateException("Нет типа постройки "+id);
-   for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)footprint.add(new ChunkPos(x,z));
+   SiteFootprint.appendChunks(box,footprint);
   }
   void step(){try{
    if(w.getGameTime()>=notice){notice=w.getGameTime()+100;source.sendSuccess(()->Component.literal(id+": этап "+phase+", чанки "+chunk+"/"+footprint.size()),false);}
@@ -76,7 +78,7 @@ public final class LargeSiteJobs {
     if(chunk==footprint.size()){if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка занята другим заданием во время подготовки");ManualStructureRecords.get(w).add(token,"construction",0,arrival,box);reserved=true;phase=3;chunk=piece=0;y=box.minY();}else if(y==Integer.MIN_VALUE)phase=1;return;
    }
    if(phase==3){long until=System.nanoTime()+chunks.budgetNanos();
-    while(chunk<footprint.size()&&System.nanoTime()<until){var cp=footprint.get(chunk);var clip=new BoundingBox(cp.getMinBlockX(),y,cp.getMinBlockZ(),cp.getMaxBlockX(),Math.min(y+3,box.maxY()),cp.getMaxBlockZ());var p=pieces.get(piece++);if(p.getBoundingBox().intersects(clip))p.postProcess(w,w.structureManager(),w.getChunkSource().getGenerator(),w.random,clip,cp,origin);
+    while(chunk<footprint.size()&&System.nanoTime()<until){var cp=footprint.get(chunk);var clip=SiteFootprint.clip(cp,y,Math.min(y+3,box.maxY()));var p=pieces.get(piece++);if(p.getBoundingBox().intersects(clip))p.postProcess(w,w.structureManager(),w.getChunkSource().getGenerator(),w.random,clip,cp,origin);
      if(piece==pieces.size()){piece=0;y+=4;if(y>box.maxY()){chunk++;y=box.minY();}}
     }
     if(chunk<footprint.size())return;

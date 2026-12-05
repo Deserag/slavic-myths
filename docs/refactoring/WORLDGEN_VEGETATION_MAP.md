@@ -15,3 +15,5 @@ Shared six-face BFS belongs to world/vegetation/LeafConnectivity. It accepts the
 Verification: 2432 baseline/current ordered plan hashes, including log axes, leaves, hanging order, Navya weathering and woodland caller RNG. Separate 12-roll Navya size test. Direct javac consumers updated. V1 new CI pending; actual sapling/worldgen, block placement, chunk boundaries and performance not measured.
 
 Next: validate V1; review native vegetation/feature wiring and distinct placement lifecycle, then proceed to structure placement/search/template architecture.
+
+- V1 final CI 47559369723: ordered plan/RNG parity, Navya roll parity, static gates and clean build PASS. Actual placement and game runtime NOT_RUN.

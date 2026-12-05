@@ -17,7 +17,17 @@ gradle.projectsEvaluated {
             languageVersion = JavaLanguageVersion.of(21)
         }
     }
+    p.tasks.register('verifySiteFootprintOffline', JavaExec) {
+        dependsOn p.tasks.named('dungeonPlanCheckClasses')
+        classpath = p.sourceSets.dungeonPlanCheck.runtimeClasspath
+        mainClass = 'org.slavicmyths.worldgen.SiteFootprintSmoke'
+        workingDir p.projectDir
+        javaLauncher = p.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
     p.tasks.named('check').configure {
+        dependsOn 'verifySiteFootprintOffline'
         dependsOn 'verifyManualStructureRecordsOffline'
         dependsOn 'verifyDungeonPersistenceOffline'
     }
