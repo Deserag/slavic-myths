@@ -1,4 +1,4 @@
-package org.slavicmyths.entity;
+package org.slavicmyths.entity.projectile;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;

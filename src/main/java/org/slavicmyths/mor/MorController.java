@@ -1,4 +1,5 @@
 package org.slavicmyths.mor;
+import org.slavicmyths.entity.boss.hunt.OvinnikEntity;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;

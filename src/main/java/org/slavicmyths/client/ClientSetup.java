@@ -470,7 +470,7 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.SERPENT_PROJECTION.get(),m->new ElementRenderer<org.slavicmyths.hunt.SerpentProjection>(m,true));
 
-        event.registerEntityRenderer(ModEntities.VOLKOLAK.get(), m->new HuntRenderer<org.slavicmyths.entity.VolkolakEntity>(m,false));
+        event.registerEntityRenderer(ModEntities.VOLKOLAK.get(), m->new HuntRenderer<org.slavicmyths.entity.boss.hunt.VolkolakEntity>(m,false));
 
         event.registerEntityRenderer(ModEntities.CURSED_VOLKOLAK.get(),CursedVolkolakRenderer::new);
 

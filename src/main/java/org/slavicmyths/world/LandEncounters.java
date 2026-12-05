@@ -1,4 +1,5 @@
 package org.slavicmyths.world;
+import org.slavicmyths.entity.boss.hunt.OvinnikEntity;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ServerLevelAccessor;
