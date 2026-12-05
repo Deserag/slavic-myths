@@ -23,3 +23,13 @@ SCC означает взаимную достижимость через цеп
 
 ## Проверки исходного snapshot
 CI clean build PASS; inventory self-test PASS; inventory artifact PASS; verifyFermentationOffline PASS. Игровые тесты, dedicated server, FPS/TPS и MSPT — NOT_RUN.
+
+## Проверка графа без инфраструктурных узлов
+На том же JSON-отчёте построены индуцированные подграфы (Tarjan/SCC через NetworkX):
+
+| Исключены верхние группы | Осталось групп | Связей | Крупнейшая SCC |
+|---|---:|---:|---:|
+| root, client, compat, registry | 101 | 836 | 93 |
+| те же + commands | 100 | 754 | 91 |
+
+Даже исключение наиболее очевидных инфраструктурных узлов не устраняет крупную циклическую связность. Поэтому простое перемещение bootstrap или client не решит задачу. Это приближённый срез: feature-local client и bootstrap внутри остальных пакетов ещё остаются в графе.

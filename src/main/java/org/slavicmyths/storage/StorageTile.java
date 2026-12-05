@@ -97,7 +97,10 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
  }
  @Override public void onLoad(){super.onLoad();viewers=0;if(level!=null&&!level.isClientSide&&!sackOverflow.isEmpty()){var spill=new ArrayList<>(sackOverflow);sackOverflow.clear();setChanged();for(var stack:spill)Block.popResource(level,worldPosition,stack);}derived();}
     public int stage(int i) {
-        return DryingRules.stage(items.get(i).isEmpty(), progress[i], time[i]);
+        if (items.get(i).isEmpty()) {
+            return 0;
+        }
+        return DryingRules.stage(false, progress[i], time[i]);
     }
     public static void tick(Level level, BlockPos pos, BlockState state, StorageTile tile) {
         if (level.isClientSide) {
