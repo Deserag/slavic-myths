@@ -55,7 +55,7 @@ def scan():
     literal_names = []
     russian_boss_literals = []
     sources = sorted(JAVA.rglob("*.java"))
-    registration = re.compile(r'\b(ENTITIES|ITEMS|BLOCKS|EFFECTS)\s*\.\s*register(?:Block|Item|SimpleBlock|SimpleItem)?\s*\(\s*"([a-z0-9_./-]+)"')
+    registration = re.compile(r'\b(ENTITIES|ITEMS|BLOCKS|EFFECTS)\s*\.\s*register(?:Block|Item|SimpleBlock|SimpleItem)?\s*\(\s*"([a-z0-9_./-]+)"\s*(?=,)')
     kinds = {"ENTITIES": "entity", "ITEMS": "item", "BLOCKS": "block", "EFFECTS": "effect"}
     calls = re.compile(r'\b(?:Component|I18n)\s*\.\s*(translatableWithFallback|translatable|exists|get)\s*\(\s*"([^"\\]+)"\s*(?=[,)])')
     for file in sources:
@@ -140,7 +140,11 @@ def main():
     assert not report["duplicates"], "Duplicate language keys"
     assert not report["missing_ru"] and not report["missing_en"], "Language parity regression"
     assert not report["creative_missing"], "Untranslated creative catalog item"
-    print("Language parity and creative catalog PASS; other candidates are report-only pending review.")
+    assert not report["registry_missing"], "Untranslated literal registry path"
+    assert not report["unresolved_fallback_translation_calls"], "Missing fallback translation"
+    assert not report["placeholder_mismatches"], "Locale placeholder mismatch"
+    assert not report["blockstate_name_candidates"], "Missing blockstate name"
+    print("Language parity, creative catalog, literal registries, blockstates and fallback calls PASS; model and literal candidates remain report-only.")
 
 if __name__ == "__main__":
     main()

@@ -520,7 +520,7 @@ public final class FirstShipEntity extends Boat {
     @Override public boolean hurt(DamageSource source, float damage) { return false; }
     @Override public ItemStack getPickResult() { return new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()); }
     @Override public Item getDropItem() { return RaftContent.FIRST_SHIP_ITEM.get(); }
-    @Override protected Component getTypeName() { return Component.literal("Деревянный корабль 7×11"); }
+    @Override protected Component getTypeName() { return Component.translatable("entity.slavicmyths.ship_wooden_7x11_entity"); }
 
     private ListTag storeModules(HolderLookup.Provider registries) {
         ListTag list = new ListTag();

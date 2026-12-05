@@ -36,5 +36,5 @@ public final class NamedShipPart extends Item {
         if (name.equals("Судовой руль")) text.add(Component.literal("Рулевой направляет судно с поднятым парусом").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
-    @Override public Component getName(ItemStack stack) { return Component.literal(name); }
+    @Override public Component getName(ItemStack stack) { return Component.translatableWithFallback(getDescriptionId(), name); }
 }

@@ -30,9 +30,13 @@ public final class RaftItem extends Item {
     @Override public net.minecraft.network.chat.Component getName(ItemStack stack) {
         RaftCharacteristics.Info info = RaftCharacteristics.fromItem(stack);
         int sails = info == null ? 0 : info.sails();
-        return net.minecraft.network.chat.Component.literal(size.title +
-                (sails == 2 ? " — два паруса" : sails == 1 ? " — один парус" : "") +
-                (sails > 0 && info != null && info.helm() ? " и руль" : ""));
+        var name = net.minecraft.network.chat.Component.translatableWithFallback(getDescriptionId(), size.title);
+        if (sails == 2) name.append(net.minecraft.network.chat.Component.translatable("ship.slavicmyths.raft.two_sails"));
+        else if (sails == 1) name.append(net.minecraft.network.chat.Component.translatable("ship.slavicmyths.raft.one_sail"));
+        if (sails > 0 && info != null && info.helm()) {
+            name.append(net.minecraft.network.chat.Component.translatable("ship.slavicmyths.raft.helm"));
+        }
+        return name;
     }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {

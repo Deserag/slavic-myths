@@ -55,7 +55,7 @@ public final class GluheyaBoss extends Monster {
     private static final EntityDataAccessor<Boolean> SECOND=SynchedEntityData.defineId(GluheyaBoss.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ORBIT=SynchedEntityData.defineId(GluheyaBoss.class,EntityDataSerializers.INT);
     private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
-        Component.literal("Глухея"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),
+        Component.translatable("entity.slavicmyths.gluheya"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),
         BossEvent.BossBarOverlay.PROGRESS);
     private final Map<UUID,ArrayDeque<Long>> lodged=new HashMap<>();
     private final List<Shot> activeShots=new ArrayList<>();
@@ -75,7 +75,7 @@ public final class GluheyaBoss extends Monster {
     public GluheyaBoss(EntityType<? extends GluheyaBoss> type,Level level) {
         super(type,level);
         setPersistenceRequired();
-        setCustomName(Component.literal("Глухея"));
+        setCustomName(Component.translatable("entity.slavicmyths.gluheya"));
         setCustomNameVisible(false);
         setHealth(getMaxHealth());
         xpReward=0;

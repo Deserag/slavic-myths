@@ -14,5 +14,5 @@ public final class ShipyardBenchItem extends BlockItem {
         text.add(Component.literal("«Модификации»: поместите судно и установите детали").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
-    @Override public Component getName(ItemStack stack) { return Component.literal("Корабельный верстак"); }
+    @Override public Component getName(ItemStack stack) { return Component.translatable("block.slavicmyths.shipyard_workbench"); }
 }
