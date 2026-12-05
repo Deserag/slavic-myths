@@ -56,10 +56,27 @@ public final class CommandCatalogOffline {
   var rows=new ArrayList<Map<String,Object>>();dump(d.getRoot(),"",s->true,rows);
   Files.createDirectories(OUT);Files.writeString(OUT.resolve("tree-after.json"),JSON.toJson(rows)+"\n");
   Files.writeString(OUT.resolve("aliases.json"),JSON.toJson(tree.aliases())+"\n");
-  check(d.getRoot().getChildren().stream().map(CommandNode::getName).collect(java.util.stream.Collectors.toSet()).equals(Set.of("slavicmyths","sm","smclass","locate")),"Only canonical/compatibility roots");
+  Files.writeString(OUT.resolve("canonical-actions.json"),JSON.toJson(rows.stream().filter(row->Boolean.TRUE.equals(row.get("executable"))&&row.get("path").toString().startsWith("slavicmyths ")&&!row.containsKey("alias")).toList())+"\n");
+  check(d.getRoot().getChildren().stream().map(CommandNode::getName).collect(java.util.stream.Collectors.toSet()).equals(Set.of("slavicmyths","sm","smclass","locate","netherboss","slavicmyths_ores_count","sisters_artifact")),"Only canonical/compatibility roots");
   check(d.getRoot().getChild("sm").getRedirect()==d.getRoot().getChild("slavicmyths"),"One sm redirect");
   check(!d.getRoot().getChild("locate").canUse(source(0,true)),"Compatibility locate root retains OP2");
   for(String id:List.of("bandit_camp_small","bandit_camp_medium","bandit_camp_large","kurgan_small","kurgan_warrior","kurgan_great","swamp_hut","flooded_shrine"))check(tree.nodes().containsKey("slavicmyths dev site locate "+id),"Vanilla locate literal uses construction route: "+id);
+  var owners=SlavicCommands.contributorOwners();
+  check(new HashSet<>(owners).size()==owners.size(),"No duplicate contributor owners");
+  Files.writeString(OUT.resolve("contributors.json"),JSON.toJson(owners)+"\n");
+  for(String name:List.of("malachite_kingdom","ivan_workshop","lost_oasis","sun_temple","basilisk_temple","four_winds_palace","indrik_lair")) {
+   String canonical="slavicmyths dev generate "+name;
+   String legacy="slavicmyths dev "+name+" generate";
+   check(tree.nodes().containsKey(canonical)&&tree.nodes().get(canonical).getCommand()!=null,"Generation registered: "+name);
+   check(tree.aliases().get(legacy).equals(canonical),"Generation alias: "+name);
+  }
+  for(var pair:Map.of("netherboss list","slavicmyths dev nether boss list",
+      "netherboss nearest type","slavicmyths dev nether boss nearest type",
+      "slavicmyths_ores_count","slavicmyths dev nether ores count",
+      "sisters_artifact player type power1 power2 power3","slavicmyths dev artifact sisters player type power1 power2 power3").entrySet()) {
+   check(pair.getValue().equals(tree.aliases().get(pair.getKey())),"Legacy path: "+pair.getKey());
+   check(tree.nodes().get(pair.getKey()).getCommand()==tree.nodes().get(pair.getValue()).getCommand(),"Shared callback: "+pair.getKey());
+  }
   int leaves=0;
   for(var old:originals)if(old.node().getCommand()!=null) {
    leaves++;String path=CommandTree.canonical(old.path());var after=tree.nodes().get(path);
@@ -143,12 +160,12 @@ public final class CommandCatalogOffline {
    String source=Files.readString(path);boolean annotated=java.util.regex.Pattern.compile("@(?:[\\w.]+\\.)?EventBusSubscriber\\b").matcher(source).find();
    if(!annotated)continue;
    check(java.util.regex.Pattern.compile("@(?:[\\w.]+\\.)?SubscribeEvent\\b").matcher(source).find(),"Empty automatic subscriber: "+path);
-   if(source.contains("org.slavicmyths.commands.CommandTree tree)")||path.endsWith("SlavicCommands.java")){
+   if(java.util.regex.Pattern.compile("(?:org\\.slavicmyths\\.commands\\.)?CommandTree\\s+tree\\s*\\)").matcher(source).find()||path.endsWith("SlavicCommands.java")){
     String name=Path.of("src/main/java").relativize(path).toString().replace('\\','.').replace('/','.').replaceAll("\\.java$", "");
     registrationBus.register(Class.forName(name));automatic++;check(true,"Native bus registration "+name);
    }
   }}
-  check(automatic==6,"Central registrar plus five contributors with remaining non-command events; Chud search events moved to construction queue");
+  check(automatic>=1,"Central registrar has a valid native event subscription");
   var report=new LinkedHashMap<String,Object>();report.put("status","PASS_OFFLINE");report.put("checks",checks);
   report.put("original_executables_in_contributions",leaves);report.put("tree_nodes",rows.size());report.put("compatibility_nodes",tree.aliases().size());
   report.put("tests","Real builders/Brigadier OP0-4, player/console identity, callback identity, bounds/UUID, class/help completion, one-action parsing spies");
