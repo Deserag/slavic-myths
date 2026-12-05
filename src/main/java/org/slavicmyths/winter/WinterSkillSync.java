@@ -18,12 +18,12 @@ public final class WinterSkillSync {
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         boolean changed=false;
         for(String key:data.getAllKeys()){
-            if(!key.startsWith("CD_winter_")&&!key.equals("KalinWaveReady")&&!(key.equals("KalinSummonReady")||key.equals("KalinThrustReady")))continue;
+            if(!WinterWeaponState.isCooldownKey(key))continue;
             long value=data.getLong(key);
             if(tag.getLong(key)!=value){tag.putLong(key,value);changed=true;}
         }
         for(String key:new java.util.ArrayList<>(tag.getAllKeys())){
-            if((key.startsWith("CD_winter_")||key.equals("KalinWaveReady")||(key.equals("KalinSummonReady")||key.equals("KalinThrustReady")))&&!data.contains(key)){tag.remove(key);changed=true;}
+            if(WinterWeaponState.isCooldownKey(key)&&!data.contains(key)){tag.remove(key);changed=true;}
         }
         if(changed)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }

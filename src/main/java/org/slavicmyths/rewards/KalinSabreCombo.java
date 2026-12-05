@@ -40,10 +40,10 @@ public final class KalinSabreCombo {
     }
     public static final class Sabre extends SwordItem implements WeaponInputHandler {
         public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.RARE));}
-        @Override public boolean intercepts(Action a){return a==Action.RIGHT_CLICK||a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK;}
+        @Override public boolean intercepts(Action a){return org.slavicmyths.winter.WinterWeaponSpec.KALIN.intercepts(a.spec(),false);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
             if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK)!=p.isShiftKeyDown())return;
-            String key=switch(a){case RIGHT_CLICK->"KalinWaveReady";case SHIFT_RIGHT_CLICK->"KalinSummonReady";case SHIFT_LEFT_CLICK->"KalinThrustReady";default->"";};
+            String key=org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownKey(a.spec(),false);
             if(key.isEmpty())return;
             var state=PathData.data(p);long now=p.serverLevel().getGameTime();
             if(state.getLong(key)>now)return;
@@ -78,7 +78,7 @@ public final class KalinSabreCombo {
         if(held(p)){
             var stack=p.getMainHandItem();var state=PathData.data(p);
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();boolean dirty=false;
-            for(String key:new String[]{"KalinWaveReady","KalinSummonReady","KalinThrustReady"}){
+            for(String key:org.slavicmyths.winter.WinterWeaponState.kalinKeys()){
                 long deadline=state.getLong(key);if(tag.getLong(key)!=deadline){tag.putLong(key,deadline);dirty=true;}
             }
             if(dirty)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));

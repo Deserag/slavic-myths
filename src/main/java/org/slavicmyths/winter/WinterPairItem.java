@@ -26,13 +26,14 @@ public final class WinterPairItem extends org.slavicmyths.combat.MaceItem implem
     }
     public boolean captain(){return captain;}
     @Override public boolean intercepts(Action action){
-        return action==Action.RIGHT_CLICK||action==Action.SHIFT_LEFT_CLICK||captain&&action==Action.SHIFT_RIGHT_CLICK;
+        return spec().intercepts(action.spec(),false);
     }
     private static long now(ServerPlayer p){return p.serverLevel().getGameTime();}
     private boolean ready(ServerPlayer p,Action action){
         return PathData.data(p).getLong(key(action))<=p.server.overworld().getGameTime();
     }
-    private String key(Action a){return "CD_winter_"+(captain?"captain_":"hammers_")+a.id();}
+    private WinterWeaponSpec spec(){return captain?WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS;}
+    private String key(Action a){return spec().cooldownKey(a.spec(),false);}
     private void charge(ServerPlayer p,ItemStack stack,Action action,int ticks){
         PathData.data(p).putLong(key(action),p.server.overworld().getGameTime()+ticks);
         if(!p.hasInfiniteMaterials())stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);

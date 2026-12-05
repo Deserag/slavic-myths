@@ -1,0 +1,62 @@
+package org.slavicmyths.refactoring;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.slavicmyths.combat.abilities.WeaponActionSpec;
+import org.slavicmyths.winter.WinterWeaponSpec;
+import org.slavicmyths.winter.WinterWeaponState;
+
+/** Baseline is the exact pre-migration HUD order, keys and input ownership. */
+public final class WinterWeaponSpecOffline {
+    private static int checks;
+    private static void need(boolean condition, String reason) {
+        checks++;
+        if (!condition) throw new AssertionError(reason);
+    }
+    public static void main(String[] args) throws Exception {
+        Map<String, List<String[]>> rows = new LinkedHashMap<>();
+        for (String line : Files.readAllLines(Path.of(args[0]))) {
+            String[] fields = line.split("\t", -1);
+            need(fields.length == 5, "fixture shape");
+            rows.computeIfAbsent(fields[0] + ":" + fields[1], ignored -> new ArrayList<>()).add(fields);
+        }
+        need(WinterWeaponSpec.values().length == 14, "weapon count");
+        need(rows.size() == 15, "14 weapons plus staff mode");
+        need(WinterWeaponSpec.byId("not_a_weapon") == null, "unknown path");
+        for (var entry : rows.values()) {
+            String id = entry.getFirst()[0];
+            boolean staff = Boolean.parseBoolean(entry.getFirst()[1]);
+            var spec = WinterWeaponSpec.byId(id);
+            need(spec != null && spec.id.equals(id), id);
+            var slots = spec.hudSlots(staff);
+            need(slots.size() == entry.size(), id + " slots");
+            for (int i = 0; i < slots.size(); i++) {
+                var old = entry.get(i);
+                var actual = slots.get(i);
+                need(actual.icon().equals(old[2]), id + " icon " + i);
+                need(actual.label().equals(old[3].equals("-") ? "" : old[3]), id + " label " + i);
+                need(actual.deadline() == !old[4].equals("-"), id + " readiness " + i);
+                if (actual.deadline()) {
+                    need(spec.cooldownKey(actual.action(), staff).equals(old[4]), id + " key " + i);
+                    need(WinterWeaponState.isCooldownKey(old[4]), id + " sync ownership");
+                }
+            }
+            for (var action : WeaponActionSpec.values()) {
+                boolean expected = entry.stream().anyMatch(r -> r[3].equals(action.label) && !r[4].equals("-"));
+                need(spec.intercepts(action, staff) == expected, id + " action " + action);
+            }
+        }
+        need(WinterWeaponState.STAFF_MODE.equals("WinterStaffMode"), "saved staff mode");
+        need(WinterWeaponState.CROSSBOW_CHARGED.equals("WinterCharged"), "saved charge flag");
+        need(WinterWeaponState.CROSSBOW_READY.equals("WinterChargeReady"), "saved charge time");
+        need(WinterWeaponState.kalinKeys().equals(List.of("KalinWaveReady", "KalinSummonReady", "KalinThrustReady")), "Kalin sync");
+        need(WinterWeaponState.isCooldownKey("CD_winter_unknown_99"), "old prefix policy");
+        need(!WinterWeaponState.isCooldownKey("WinterCharged"), "do not remove mode flag");
+        need(!WinterWeaponState.isCooldownKey("KalinOtherReady"), "unrelated state");
+        System.out.println("Winter weapon contract offline PASS: " + checks + " assertions");
+    }
+}

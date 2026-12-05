@@ -13,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
 import org.slavicmyths.savanna.SteppeWeaponSpec;
+import org.slavicmyths.winter.WinterWeaponSpec;
 
 /** Uses GUI coordinates: an icon is exactly the vanilla inventory item's 16 GUI pixels. */
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
@@ -158,7 +159,17 @@ public final class WeaponSkillHud {
                 skills.add(new Skill(slot.icon(split), slot.label(), remaining));
             }
         }
-        if(badlands==null && steppe==null) switch(id.getPath()) {
+        var winter = WinterWeaponSpec.byId(id.getPath());
+        if (badlands == null && steppe == null && winter != null) {
+            boolean staff = winter == WinterWeaponSpec.QUEEN
+                    && org.slavicmyths.winter.WinterLegendItem.staffMode(stack);
+            for (var slot : winter.hudSlots(staff)) {
+                long remaining = slot.deadline()
+                        ? tag.getLong(winter.cooldownKey(slot.action(), staff)) - now : 0;
+                skills.add(new Skill(slot.icon(), slot.label(), remaining));
+            }
+        }
+        if(badlands==null && steppe==null && winter==null) switch(id.getPath()) {
             case "steppe_veles_staff" -> skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
 
             case "scorpion_double_sting" -> {
@@ -214,61 +225,6 @@ public final class WeaponSkillHud {
                 String shared=org.slavicmyths.combat.cooldowns.IndependentCooldownState.HEALING_STAFF;
                 skills.add(new Skill(id.getPath().equals("ice_healing_staff")?"ice_heal_self":"fire_heal_self","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,false,now)));
                 skills.add(new Skill(id.getPath().equals("ice_healing_staff")?"ice_heal_area":"fire_heal_area","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,true,now)));
-            }
-            case "ice_captain_axes" -> {
-                skills.add(new Skill("winter_captain_throw","R",tag.getLong("CD_winter_captain_1")-now));
-                skills.add(new Skill("winter_captain_crush","S+L",tag.getLong("CD_winter_captain_2")-now));
-                skills.add(new Skill("winter_captain_vortex","S+R",tag.getLong("CD_winter_captain_3")-now));
-            }
-            case "snow_wanderer_hammers" -> {
-                skills.add(new Skill("winter_hammer_wave","R",tag.getLong("CD_winter_hammers_1")-now));
-                skills.add(new Skill("winter_hammer_crush","S+L",tag.getLong("CD_winter_hammers_2")-now));
-            }
-            case "absolute_silence_sword" -> {
-                skills.add(new Skill("winter_silence_wave","R",tag.getLong("CD_winter_silence_1")-now));
-                skills.add(new Skill("winter_silence_seven","S+L",tag.getLong("CD_winter_silence_2")-now));
-                skills.add(new Skill("winter_silence_execution","S+R",tag.getLong("CD_winter_silence_3")-now));
-            }
-            case "silence_blades" -> {
-                skills.add(new Skill("winter_blades_throw","R",tag.getLong("CD_winter_BLADES_1")-now));
-                skills.add(new Skill("winter_blades_behind","S+R",tag.getLong("CD_winter_BLADES_3")-now));
-            }
-            case "northern_beast_claws" -> {
-                skills.add(new Skill("winter_claw_dash","R",tag.getLong("CD_winter_CLAWS_1")-now));
-                skills.add(new Skill("winter_claw_flurry","S+L",tag.getLong("CD_winter_CLAWS_2")-now));
-            }
-            case "ice_sword" -> {
-                skills.add(new Skill("winter_sword_wave","R",tag.getLong("CD_winter_SWORD_1")-now));
-            }
-            case "ice_axe" -> {
-                skills.add(new Skill("winter_axe_crush","R",tag.getLong("CD_winter_AXE_1")-now));
-            }
-            case "ice_mace" -> {
-                skills.add(new Skill("winter_mace_slam","R",tag.getLong("CD_winter_MACE_1")-now));
-            }
-            case "ice_halberd" -> {
-                skills.add(new Skill("winter_halberd_sweep","R",tag.getLong("CD_winter_HALBERD_1")-now));
-                skills.add(new Skill("winter_halberd_projectile","S+R",tag.getLong("CD_winter_HALBERD_3")-now));
-            }
-            case "ice_scythe" -> {
-                skills.add(new Skill("winter_scythe_harvest","R",tag.getLong("CD_winter_SCYTHE_1")-now));
-            }
-            case "winter_hunt_bow" -> {
-                skills.add(new Skill("winter_bow_draw","R",0));
-                skills.add(new Skill("winter_bow_ice","S+L",tag.getLong("CD_winter_bow_2")-now));
-                skills.add(new Skill("winter_bow_volley","S+R",tag.getLong("CD_winter_bow_3")-now));
-            }
-            case "ice_crossbow" -> {
-                skills.add(new Skill("winter_crossbow_load","R",0));
-                skills.add(new Skill("winter_crossbow_ice","S+R",tag.getLong("CD_winter_crossbow_charge")-now));
-                skills.add(new Skill("winter_crossbow_shot","S+L",tag.getLong("CD_winter_crossbow_fire")-now));
-            }
-            case "ice_queen_spear_staff" -> {
-                boolean staff=org.slavicmyths.winter.WinterLegendItem.staffMode(stack);
-                skills.add(new Skill("winter_queen_switch","R",tag.getLong("CD_winter_mode")-now));
-                if(staff)skills.add(new Skill("winter_queen_bolt","L",tag.getLong("CD_winter_staff_0")-now));
-                skills.add(new Skill(staff?"winter_queen_spikes":"winter_queen_dash","S+L",tag.getLong(staff?"CD_winter_staff_2":"CD_winter_spear_2")-now));
-                skills.add(new Skill(staff?"winter_queen_golem":"winter_queen_sweep","S+R",tag.getLong(staff?"CD_winter_staff_3":"CD_winter_spear_3")-now));
             }
             case "abyss_staff" -> {
                 skills.add(new Skill("abyss_staff_shot","R",tag.getLong("MarineWeapon_staffShot")-now));
@@ -355,12 +311,6 @@ public final class WeaponSkillHud {
             case "poloz_whip" -> {
                 skills.add(new Skill("poloz_whip_spikes", "R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.POLOZ,false,now)));
                 skills.add(new Skill("poloz_whip_earth_rift", "S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,org.slavicmyths.combat.cooldowns.IndependentCooldownState.POLOZ,true,now)));
-            }
-            case "trophy_kalin_sabre" -> {
-                skills.add(new Skill("trophy_kalin_sabre_sweeping_strike","R",tag.getLong("KalinWaveReady")-now));
-                skills.add(new Skill("kalin_summoned_blades","S+R",tag.getLong("KalinSummonReady")-now));
-                skills.add(new Skill("kalin_thrust","S+L",tag.getLong("KalinThrustReady")-now));
-                skills.add(new Skill("crit","",0));
             }
             case "tugarin_sword" -> {} // Both active slots are supplied by LegendaryExtraSkills.
             case "nightingale_dagger" ->

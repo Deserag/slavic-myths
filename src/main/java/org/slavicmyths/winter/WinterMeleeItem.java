@@ -24,10 +24,12 @@ import org.slavicmyths.rpg.PathData;
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterMeleeItem extends TieredItem implements WeaponInputHandler {
     public enum Kind {
-        BLADES(24,2.0F,0), CLAWS(19,2.5F,0),
-        SWORD(12,1.6F,0), AXE(16,1.0F,0), MACE(18,.85F,0), HALBERD(14,1.15F,1.25F), SCYTHE(13,1.25F,.75F);
+        BLADES(24,2.0F,0,WinterWeaponSpec.BLADES), CLAWS(19,2.5F,0,WinterWeaponSpec.CLAWS),
+        SWORD(12,1.6F,0,WinterWeaponSpec.SWORD), AXE(16,1.0F,0,WinterWeaponSpec.AXE), MACE(18,.85F,0,WinterWeaponSpec.MACE),
+        HALBERD(14,1.15F,1.25F,WinterWeaponSpec.HALBERD), SCYTHE(13,1.25F,.75F,WinterWeaponSpec.SCYTHE);
         final float damage,speed,reach;
-        Kind(float damage,float speed,float reach){this.damage=damage;this.speed=speed;this.reach=reach;}
+        final WinterWeaponSpec spec;
+        Kind(float damage,float speed,float reach,WinterWeaponSpec spec){this.damage=damage;this.speed=speed;this.reach=reach;this.spec=spec;}
     }
     private static final String TARGET="WinterClawFlurryTarget", LEFT="WinterClawFlurryLeft", NEXT="WinterClawFlurryNext";
     public final Kind kind;
@@ -50,9 +52,9 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
     @Override public boolean isPrimaryItemFor(ItemStack stack,Holder<Enchantment> enchantment){
         return !enchantment.is(Enchantments.SWEEPING_EDGE)&&(enchantment.value().isPrimaryItem(new ItemStack(Items.IRON_SWORD))||super.isPrimaryItemFor(stack,enchantment));
     }
-    @Override public boolean intercepts(Action a){return a==Action.RIGHT_CLICK||kind==Kind.HALBERD&&a==Action.SHIFT_RIGHT_CLICK||kind==Kind.BLADES&&a==Action.SHIFT_RIGHT_CLICK||kind==Kind.CLAWS&&a==Action.SHIFT_LEFT_CLICK;}
+    @Override public boolean intercepts(Action a){return kind.spec.intercepts(a.spec(),false);}
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
-    private String key(Action a){return "CD_winter_"+kind.name()+"_"+a.id();}
+    private String key(Action a){return kind.spec.cooldownKey(a.spec(),false);}
     private boolean ready(ServerPlayer p,Action a){return PathData.data(p).getLong(key(a))<=now(p);}
     private void cast(ServerPlayer p,ItemStack held,Action a,int cd){
         PathData.data(p).putLong(key(a),now(p)+cd);
@@ -142,6 +144,6 @@ public final class WinterMeleeItem extends TieredItem implements WeaponInputHand
     }
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<net.minecraft.network.chat.Component> lines,TooltipFlag flag){
         lines.add(net.minecraft.network.chat.Component.translatable(getDescriptionId()+".skills"));
-        if(kind==Kind.HALBERD)lines.add(net.minecraft.network.chat.Component.literal(java.util.Locale.getDefault().getLanguage().equals("ru")?"Shift+ПКМ — ледяной снаряд: 20 урона, откат 7 с.":"Shift+RMB — frost projectile: 20 damage, 7s cooldown."));
+        if(kind==Kind.HALBERD)lines.add(net.minecraft.network.chat.Component.translatable("tooltip.slavicmyths.winter.halberd.projectile"));
     }
 }

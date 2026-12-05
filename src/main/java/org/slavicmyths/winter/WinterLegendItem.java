@@ -21,7 +21,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
     public static final int SPEAR_MELEE=32, SWORD_MELEE=34, SILENCE_WAVE=36, SILENCE_BLADE=11, SILENCE_EXECUTION=72;
     public static final int SPEAR_DASH=48, SPEAR_SWEEP=44, STAFF_BOLT=24, STAFF_SPIKES=42, GOLEM_DAMAGE=24;
     private final boolean queen;
-    private static final String MODE="WinterStaffMode";
+    private static final String MODE=WinterWeaponState.STAFF_MODE;
     private static final String CAST="WinterSilenceCast", HITS="WinterSilenceHits", CAST_UNTIL="WinterSilenceCastUntil";
     private static final String MARK="WinterSilenceMark", MARK_UNTIL="WinterSilenceMarkUntil";
     public WinterLegendItem(boolean queen){
@@ -37,10 +37,11 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
         data.putBoolean(MODE,!data.getBoolean(MODE));stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
     }
     @Override public boolean intercepts(ItemStack held,Action action,HitResult.Type hit){
-        return action!=Action.LEFT_CLICK||queen&&staffMode(held);
+        return spec().intercepts(action.spec(),staffMode(held));
     }
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
-    private String key(Action action,boolean staff){return "CD_winter_"+(queen?(staff?"staff_":"spear_"):"silence_")+action.id();}
+    private WinterWeaponSpec spec(){return queen?WinterWeaponSpec.QUEEN:WinterWeaponSpec.SILENCE_SWORD;}
+    private String key(Action action,boolean staff){return spec().cooldownKey(action.spec(),staff);}
     private boolean ready(ServerPlayer p,Action action,boolean staff){return PathData.data(p).getLong(key(action,staff))<=now(p);}
     private void charge(ServerPlayer p,ItemStack stack,Action action,boolean staff,int ticks){
         ticks=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,key(action,staff),staff,ticks);
@@ -74,7 +75,7 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
         if((action==Action.SHIFT_LEFT_CLICK||action==Action.SHIFT_RIGHT_CLICK)!=p.isShiftKeyDown())return;
         boolean staff=staffMode(held);
         if(queen&&action==Action.RIGHT_CLICK){
-            String cd="CD_winter_mode";
+            String cd=WinterWeaponState.MODE_COOLDOWN;
             if(PathData.data(p).getLong(cd)>now(p))return;
             toggle(held);PathData.data(p).putLong(cd,now(p)+10);
             p.displayClientMessage(net.minecraft.network.chat.Component.translatable(staffMode(held)?"winter.weapon.staff_mode":"winter.weapon.spear_mode"),true);
@@ -156,18 +157,17 @@ public final class WinterLegendItem extends SwordItem implements WeaponInputHand
     }
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<net.minecraft.network.chat.Component> lines,TooltipFlag flag){
         super.appendHoverText(stack,context,lines,flag);
-        boolean ru=java.util.Locale.getDefault().getLanguage().equals("ru");
-        String description;
-        if(queen){
-            if(staffMode(stack))description=ru?
-                "Посох: ЛКМ — ледяной снаряд (%d урона); ПКМ — смена формы; Shift+ЛКМ — шипы (%d урона); Shift+ПКМ — голем (100 HP, %d урона, 45 с; откат 90 с).".formatted(STAFF_BOLT,STAFF_SPIKES,GOLEM_DAMAGE):
-                "Staff: LMB frost bolt (%d damage); RMB switch form; Shift+LMB spikes (%d damage); Shift+RMB golem (100 HP, %d damage, 45s; 90s cooldown).".formatted(STAFF_BOLT,STAFF_SPIKES,GOLEM_DAMAGE);
-            else description=ru?
-                "Копьё: ЛКМ — %d урона; ПКМ — смена формы; Shift+ЛКМ — рывок (%d урона); Shift+ПКМ — круговой удар (%d урона).".formatted(SPEAR_MELEE,SPEAR_DASH,SPEAR_SWEEP):
-                "Spear: LMB %d damage; RMB switch form; Shift+LMB dash (%d damage); Shift+RMB circular strike (%d damage).".formatted(SPEAR_MELEE,SPEAR_DASH,SPEAR_SWEEP);
-        }else description=ru?
-            "ЛКМ — %d урона; ПКМ — волна (%d урона, откат 6 с); Shift+ЛКМ — 7 клинков (%d урона каждый, 20 с); Shift+ПКМ — казнь отмеченной цели (%d урона, 35 с).".formatted(SWORD_MELEE,SILENCE_WAVE,SILENCE_BLADE,SILENCE_EXECUTION):
-            "LMB %d damage; RMB wave (%d damage, 6s); Shift+LMB seven blades (%d damage each, 20s); Shift+RMB marked-target execution (%d damage, 35s).".formatted(SWORD_MELEE,SILENCE_WAVE,SILENCE_BLADE,SILENCE_EXECUTION);
-        lines.add(net.minecraft.network.chat.Component.literal(description));
+        if (queen) {
+            if (staffMode(stack)) {
+                lines.add(net.minecraft.network.chat.Component.translatable(
+                        "tooltip.slavicmyths.winter.queen.staff", STAFF_BOLT, STAFF_SPIKES, GOLEM_DAMAGE));
+            } else {
+                lines.add(net.minecraft.network.chat.Component.translatable(
+                        "tooltip.slavicmyths.winter.queen.spear", SPEAR_MELEE, SPEAR_DASH, SPEAR_SWEEP));
+            }
+        } else {
+            lines.add(net.minecraft.network.chat.Component.translatable(
+                    "tooltip.slavicmyths.winter.silence", SWORD_MELEE, SILENCE_WAVE, SILENCE_BLADE, SILENCE_EXECUTION));
+        }
     }
 }

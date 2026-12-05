@@ -84,6 +84,11 @@ jobs:
           java -cp build/refactoring/steppe-state org.slavicmyths.refactoring.SteppeWeaponStateOffline
       - name: Steppe architectural and resource contract
         run: python tools/refactoring/steppe_contract_check.py
+      - name: Pure winter weapon input and cooldown regression
+        run: |
+          mkdir -p build/refactoring/winter
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
+          java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Offline fermentation regression

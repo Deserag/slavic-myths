@@ -22,10 +22,10 @@ import org.slavicmyths.rpg.PathData;
 @EventBusSubscriber(modid="slavicmyths")
 public final class WinterRanged {
     public static final String SHOT="SlavicWinterArrow";
-    private static final String CHARGED="WinterCharged", READY="WinterChargeReady";
+    private static final String CHARGED=WinterWeaponState.CROSSBOW_CHARGED, READY=WinterWeaponState.CROSSBOW_READY;
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
-    private static boolean ready(ServerPlayer p,String key){return PathData.data(p).getLong("CD_winter_"+key)<=now(p);}
-    private static void cd(ServerPlayer p,String key,int ticks){PathData.data(p).putLong("CD_winter_"+key,now(p)+ticks);}
+    private static boolean ready(ServerPlayer p,String key){return PathData.data(p).getLong(key)<=now(p);}
+    private static void cd(ServerPlayer p,String key,int ticks){PathData.data(p).putLong(key,now(p)+ticks);}
     private static boolean valid(ServerPlayer p,ItemStack held,WeaponInputHandler.Action action){
         return p.getMainHandItem()==held&&p.isAlive()&&!p.isSpectator()&&
                 ((action==WeaponInputHandler.Action.SHIFT_LEFT_CLICK||action==WeaponInputHandler.Action.SHIFT_RIGHT_CLICK)==p.isShiftKeyDown());
@@ -71,11 +71,11 @@ public final class WinterRanged {
             if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+6);
             super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
         }
-        @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
+        @Override public boolean intercepts(Action a){return WinterWeaponSpec.BOW.intercepts(a.spec(),false);}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand h){return super.use(level,p,h);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
             if(!valid(p,held,a)||held.getItem()!=this)return;
-            String key="bow_"+a.id();if(!ready(p,key))return;
+            String key=WinterWeaponSpec.BOW.cooldownKey(a.spec(),false);if(!ready(p,key))return;
             if(a==Action.SHIFT_LEFT_CLICK&&shard(p,36)){cd(p,key,100);wear(p,held);}
             else if(a==Action.SHIFT_RIGHT_CLICK){
                 int shots=0;for(int i=-2;i<=2;i++)if(arrow(p,held,16,i*5))shots++;
@@ -90,20 +90,20 @@ public final class WinterRanged {
             if(projectile instanceof AbstractArrow arrow)arrow.setBaseDamage(arrow.getBaseDamage()+4);
             super.shootProjectile(shooter,projectile,index,velocity,inaccuracy,angle,target);
         }
-        @Override public boolean intercepts(Action a){return a==Action.SHIFT_LEFT_CLICK||a==Action.SHIFT_RIGHT_CLICK;}
+        @Override public boolean intercepts(Action a){return WinterWeaponSpec.CROSSBOW.intercepts(a.spec(),false);}
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand h){return super.use(level,p,h);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action a){
             if(!valid(p,held,a)||held.getItem()!=this)return;
             if(a==Action.SHIFT_RIGHT_CLICK){
-                if(charged(held)||!ready(p,"crossbow_charge")||!hasAmmo(p))return;
-                charge(held,true,now(p)+20);cd(p,"crossbow_charge",120);
+                if(charged(held)||!ready(p,WinterWeaponState.CROSSBOW_CHARGE)||!hasAmmo(p))return;
+                charge(held,true,now(p)+20);cd(p,WinterWeaponState.CROSSBOW_CHARGE,120);
                 p.displayClientMessage(net.minecraft.network.chat.Component.translatable("winter.weapon.bolt_charged"),true);return;
             }
-            if(a!=Action.SHIFT_LEFT_CLICK||!ready(p,"crossbow_fire")||!charged(held))return;
+            if(a!=Action.SHIFT_LEFT_CLICK||!ready(p,WinterWeaponState.CROSSBOW_FIRE)||!charged(held))return;
             boolean special=charged(held);
             if(special&&held.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getLong(READY)>now(p))return;
             if(special?shard(p,30):arrow(p,held,13,0)){
-                if(special)charge(held,false,0);cd(p,"crossbow_fire",25);wear(p,held);
+                if(special)charge(held,false,0);cd(p,WinterWeaponState.CROSSBOW_FIRE,25);wear(p,held);
             }
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext c,List<net.minecraft.network.chat.Component> lines,TooltipFlag f){

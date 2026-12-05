@@ -1,0 +1,125 @@
+package org.slavicmyths.winter;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.slavicmyths.combat.abilities.WeaponActionSpec;
+import static org.slavicmyths.combat.abilities.WeaponActionSpec.*;
+
+/** One shared input, persisted deadline and HUD description for the winter family. */
+public enum WinterWeaponSpec {
+    CAPTAIN_AXES("ice_captain_axes", "captain", List.of(
+            new HudSlot("winter_captain_throw", RIGHT_CLICK, true),
+            new HudSlot("winter_captain_crush", SHIFT_LEFT_CLICK, true),
+            new HudSlot("winter_captain_vortex", SHIFT_RIGHT_CLICK, true))),
+    WANDERER_HAMMERS("snow_wanderer_hammers", "hammers", List.of(
+            new HudSlot("winter_hammer_wave", RIGHT_CLICK, true),
+            new HudSlot("winter_hammer_crush", SHIFT_LEFT_CLICK, true))),
+    SILENCE_SWORD("absolute_silence_sword", "silence", List.of(
+            new HudSlot("winter_silence_wave", RIGHT_CLICK, true),
+            new HudSlot("winter_silence_seven", SHIFT_LEFT_CLICK, true),
+            new HudSlot("winter_silence_execution", SHIFT_RIGHT_CLICK, true))),
+    BLADES("silence_blades", "BLADES", List.of(
+            new HudSlot("winter_blades_throw", RIGHT_CLICK, true),
+            new HudSlot("winter_blades_behind", SHIFT_RIGHT_CLICK, true))),
+    CLAWS("northern_beast_claws", "CLAWS", List.of(
+            new HudSlot("winter_claw_dash", RIGHT_CLICK, true),
+            new HudSlot("winter_claw_flurry", SHIFT_LEFT_CLICK, true))),
+    SWORD("ice_sword", "SWORD", List.of(
+            new HudSlot("winter_sword_wave", RIGHT_CLICK, true))),
+    AXE("ice_axe", "AXE", List.of(
+            new HudSlot("winter_axe_crush", RIGHT_CLICK, true))),
+    MACE("ice_mace", "MACE", List.of(
+            new HudSlot("winter_mace_slam", RIGHT_CLICK, true))),
+    HALBERD("ice_halberd", "HALBERD", List.of(
+            new HudSlot("winter_halberd_sweep", RIGHT_CLICK, true),
+            new HudSlot("winter_halberd_projectile", SHIFT_RIGHT_CLICK, true))),
+    SCYTHE("ice_scythe", "SCYTHE", List.of(
+            new HudSlot("winter_scythe_harvest", RIGHT_CLICK, true))),
+    BOW("winter_hunt_bow", "bow", List.of(
+            new HudSlot("winter_bow_draw", RIGHT_CLICK, false),
+            new HudSlot("winter_bow_ice", SHIFT_LEFT_CLICK, true),
+            new HudSlot("winter_bow_volley", SHIFT_RIGHT_CLICK, true))),
+    CROSSBOW("ice_crossbow", "crossbow", List.of(
+            new HudSlot("winter_crossbow_load", RIGHT_CLICK, false),
+            new HudSlot("winter_crossbow_ice", SHIFT_RIGHT_CLICK, true),
+            new HudSlot("winter_crossbow_shot", SHIFT_LEFT_CLICK, true))),
+    QUEEN("ice_queen_spear_staff", "spear", List.of(
+            new HudSlot("winter_queen_switch", RIGHT_CLICK, true),
+            new HudSlot("winter_queen_dash", SHIFT_LEFT_CLICK, true),
+            new HudSlot("winter_queen_sweep", SHIFT_RIGHT_CLICK, true))),
+    KALIN("trophy_kalin_sabre", "kalin", List.of(
+            new HudSlot("trophy_kalin_sabre_sweeping_strike", RIGHT_CLICK, true),
+            new HudSlot("kalin_summoned_blades", SHIFT_RIGHT_CLICK, true),
+            new HudSlot("kalin_thrust", SHIFT_LEFT_CLICK, true),
+            new HudSlot("crit", null, false)));
+
+    /** A zero-readiness row remains a native action or passive, not a deadline. */
+    public record HudSlot(String icon, WeaponActionSpec action, boolean deadline) {
+        public String label() {
+            return action == null ? "" : action.label;
+        }
+    }
+
+    private static final List<HudSlot> STAFF_SLOTS = List.of(
+            new HudSlot("winter_queen_switch", RIGHT_CLICK, true),
+            new HudSlot("winter_queen_bolt", LEFT_CLICK, true),
+            new HudSlot("winter_queen_spikes", SHIFT_LEFT_CLICK, true),
+            new HudSlot("winter_queen_golem", SHIFT_RIGHT_CLICK, true));
+    private static final Map<String, WinterWeaponSpec> BY_ID = index();
+
+    public final String id;
+    private final String family;
+    private final List<HudSlot> slots;
+
+    WinterWeaponSpec(String id, String family, List<HudSlot> slots) {
+        this.id = id;
+        this.family = family;
+        this.slots = slots;
+    }
+
+    private static Map<String, WinterWeaponSpec> index() {
+        Map<String, WinterWeaponSpec> result = new HashMap<>();
+        for (WinterWeaponSpec spec : values()) {
+            if (result.put(spec.id, spec) != null) {
+                throw new IllegalStateException("Duplicate winter weapon: " + spec.id);
+            }
+        }
+        return Map.copyOf(result);
+    }
+
+    public static WinterWeaponSpec byId(String id) {
+        return BY_ID.get(id);
+    }
+
+    public List<HudSlot> hudSlots(boolean staff) {
+        return this == QUEEN && staff ? STAFF_SLOTS : slots;
+    }
+
+    public boolean intercepts(WeaponActionSpec action, boolean staff) {
+        for (HudSlot slot : hudSlots(staff)) {
+            if (slot.deadline() && slot.action() == action) return true;
+        }
+        return false;
+    }
+
+    public String cooldownKey(WeaponActionSpec action, boolean staff) {
+        if (this == QUEEN && action == RIGHT_CLICK) return WinterWeaponState.MODE_COOLDOWN;
+        if (this == CROSSBOW) {
+            return switch (action) {
+                case SHIFT_RIGHT_CLICK -> WinterWeaponState.CROSSBOW_CHARGE;
+                case SHIFT_LEFT_CLICK -> WinterWeaponState.CROSSBOW_FIRE;
+                default -> "";
+            };
+        }
+        if (this == KALIN) {
+            return switch (action) {
+                case RIGHT_CLICK -> WinterWeaponState.KALIN_WAVE;
+                case SHIFT_RIGHT_CLICK -> WinterWeaponState.KALIN_SUMMON;
+                case SHIFT_LEFT_CLICK -> WinterWeaponState.KALIN_THRUST;
+                default -> "";
+            };
+        }
+        return WinterWeaponState.deadline(this == QUEEN && staff ? "staff" : family, action);
+    }
+}
