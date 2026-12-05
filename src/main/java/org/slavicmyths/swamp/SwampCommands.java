@@ -92,7 +92,7 @@ public final class SwampCommands {
     }
     private static int structure(CommandSourceStack source,String id,boolean next)throws CommandSyntaxException {
         if(!overworld(source))return 0;
-        if(!SwampStructures.TYPES.containsKey(id)||id.equals("swamp_remnants")){source.sendFailure(Component.translatable("swamp.command.bad_id"));return 0;}
+        if(!org.slavicmyths.world.structures.StructureRegistry.isSwampStructure(id)||id.equals("swamp_remnants")){source.sendFailure(Component.translatable("swamp.command.bad_id"));return 0;}
         return org.slavicmyths.worldgen.TemplateSiteJobs.create(source,id,next);
     }
 

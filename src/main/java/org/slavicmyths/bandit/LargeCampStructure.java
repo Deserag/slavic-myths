@@ -17,7 +17,7 @@ public final class LargeCampStructure extends Structure {
  public LargeCampStructure(StructureSettings settings){super(settings);}
  public static final MapCodec<LargeCampStructure> CODEC=simpleCodec(settings->new LargeCampStructure(settings));
  @Override public StructureType<?> type(){return CampStructures.LARGE.get();}
- private boolean candidate(GenerationContext c,ChunkPos at,List<StructurePiece> pieces){return StructureCandidates.clearAccepted(c,at,other->{if(other==null)return 0;if(other.getNamespace().equals("slavicmyths"))return org.slavicmyths.swamp.SwampStructures.TYPES.containsKey(other.getPath())?7:0;if(StructureCandidates.vanilla(other,"village","woodland_mansion"))return 12;return StructureCandidates.vanilla(other,"pillager_outpost","ruined_portal")?7:0;},pieces);}
+ private boolean candidate(GenerationContext c,ChunkPos at,List<StructurePiece> pieces){return StructureCandidates.clearAccepted(c,at,other->{if(other==null)return 0;if(other.getNamespace().equals("slavicmyths"))return org.slavicmyths.world.structures.StructureRegistry.isSwampStructure(other.getPath())?7:0;if(StructureCandidates.vanilla(other,"village","woodland_mansion"))return 12;return StructureCandidates.vanilla(other,"pillager_outpost","ruined_portal")?7:0;},pieces);}
  @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext context){
  try(var samples=org.slavicmyths.worldgen.StructureCoverageService.sampleTerrain(context)){
  for(BlockPos anchor:org.slavicmyths.worldgen.StructureCoverageService.localCandidates(context,this)){

@@ -12,6 +12,19 @@ public final class StructureFamilies {
     public static final String CAMP_MEDIUM = "bandit_camp_medium";
     public static final String CAMP_LARGE = "bandit_camp_large";
 
+    public static final String SWAMP_HUT = "swamp_hut";
+    public static final String ABANDONED_SETTLEMENT = "abandoned_settlement";
+    public static final String BOG_CAUSEWAY = "bog_causeway";
+    public static final String FLOODED_SHRINE = "flooded_shrine";
+    public static final String FISHING_CAMP = "fishing_camp";
+    public static final String UNDERWATER_RUINS = "underwater_ruins";
+    public static final String SWAMP_REMNANTS = "swamp_remnants";
+    public static final String SWAMP_WATCHTOWER = "swamp_watchtower";
+
+    public static final List<String> SWAMP_IDS = List.of(
+        SWAMP_HUT, ABANDONED_SETTLEMENT, BOG_CAUSEWAY, FLOODED_SHRINE,
+        FISHING_CAMP, UNDERWATER_RUINS, SWAMP_REMNANTS, SWAMP_WATCHTOWER);
+
     public static final List<String> KURGAN_IDS = List.of(KURGAN_SMALL, KURGAN_WARRIOR, KURGAN_GREAT);
     public static final List<String> CAMP_IDS = List.of(CAMP_SMALL, CAMP_MEDIUM, CAMP_LARGE);
     public static final List<String> LARGE_SITE_IDS = List.of(

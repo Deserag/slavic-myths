@@ -74,9 +74,16 @@ def registrations(sources, legacy=False):
     found = {}
     family = {} if legacy else constants()
     swamp_source = sources[SWAMP if legacy else OWNER]
-    ids = re.search(r"\b(?:IDS|SWAMP_IDS)\s*=\s*\{([^}]+)\}", swamp_source)
-    assert ids, "Missing swamp registration list"
-    swamp_ids = re.findall(r'"([^"]+)"', ids[1])
+    if legacy:
+        ids = re.search(r"\bIDS\s*=\s*\{([^}]+)\}", swamp_source)
+        assert ids, "Missing legacy swamp registration list"
+        swamp_ids = re.findall(r'"([^"]+)"', ids[1])
+    else:
+        assert "SWAMP_IDS = StructureFamilies.SWAMP_IDS.toArray(String[]::new)" in swamp_source
+        source = (ROOT / FAMILIES).read_text(encoding="utf-8")
+        ids = re.search(r"SWAMP_IDS\s*=\s*List\.of\(([^)]+)\)", source)
+        assert ids, "Missing canonical swamp registration list"
+        swamp_ids = [family[key.strip()] for key in ids[1].split(",")]
     for path, source in sources.items():
         for match in REGISTER.finditer(source):
             kind = match[1]
@@ -154,18 +161,26 @@ def main():
                         "step": data["step"], "registration": registration,
                         "sets": placements[identifier]})
     # Diagnostic only: legacy Profile.placement may deliberately differ from native sets.
-    coverage = (ROOT / (PKG + "worldgen/StructureCoverageService.java")).read_text(encoding="utf-8")
+    profile_source = (ROOT / (PKG + "world/structures/StructureProfileCatalog.java")).read_text(encoding="utf-8")
     profiles = []
-    for match in re.finditer(r'add\(p,([^,]+),"([^"]+)",Tier\.(\w+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)\);', coverage):
-        key = match[1].strip()
-        identifier = constants()[key.split(".")[1]] if key.startswith("StructureFamilies.") else key.strip('"')
-        spacing, jitter, salt, water, slope, foundation, budget = map(int, match.groups()[3:])
+    actual_rows = []
+    for match in re.finditer(r'new Definition\(\s*StructureFamilies\.(\w+),\s*"([^"]+)",\s*Tier\.(\w+),\s*([\d,\s]+)\)', profile_source):
+        identifier = constants()[match[1]]
+        spacing, jitter, salt, water, slope, foundation, budget = map(int, match[4].split(","))
+        actual_rows.append((identifier, match[2], match[3], spacing, jitter, salt, water, slope, foundation, budget))
         profiles.append({"id": "slavicmyths:" + identifier, "family": match[2], "tier": match[3],
                          "legacy_spacing": spacing, "legacy_separation": spacing - jitter - 1,
                          "legacy_salt": salt, "water": water, "slope": slope,
                          "foundation_depth": foundation, "budget": budget,
                          "native_sets": placements["slavicmyths:" + identifier]})
     assert len(profiles) == 14, len(profiles)
+    old_coverage = git("show", args.baseline + ":" + PKG + "worldgen/StructureCoverageService.java")
+    old_rows = [(m[1], m[2], m[3], *map(int, m.groups()[3:])) for m in re.finditer(
+        r'add\(p,"([^"]+)","([^"]+)",Tier\.(\w+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)\);', old_coverage)]
+    assert actual_rows == old_rows, (actual_rows, old_rows)
+    coverage = (ROOT / (PKG + "worldgen/StructureCoverageService.java")).read_text(encoding="utf-8")
+    assert "StructureProfileCatalog.definitions()" in coverage
+    print("PASS 14 structure coverage profiles: exact baseline values and order")
     refs = []
     for path in (ROOT / JAVA).rglob("*.java"):
         for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

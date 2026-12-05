@@ -48,6 +48,11 @@ jobs:
           mkdir -p build/refactoring/terrain-grid
           javac --release 21 -d build/refactoring/terrain-grid src/main/java/org/slavicmyths/world/structures/TerrainGrid.java tools/refactoring/TerrainGridOffline.java
           java -cp build/refactoring/terrain-grid org.slavicmyths.refactoring.TerrainGridOffline
+      - name: Structure profile regression
+        run: |
+          mkdir -p build/refactoring/structure-profiles
+          javac --release 21 -d build/refactoring/structure-profiles src/main/java/org/slavicmyths/world/structures/StructureFamilies.java src/main/java/org/slavicmyths/world/structures/StructureProfileCatalog.java tools/refactoring/StructureProfileOffline.java
+          java -cp build/refactoring/structure-profiles org.slavicmyths.refactoring.StructureProfileOffline
       - name: Structure family regression
         run: |
           mkdir -p build/refactoring/structure-families

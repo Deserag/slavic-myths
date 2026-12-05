@@ -29,10 +29,7 @@ public final class StructureRegistry {
         DeferredRegister.create(Registries.STRUCTURE_PIECE, "slavicmyths");
 
     // Legacy aliases expose these exact collections; do not change their ABI here.
-    public static final String[] SWAMP_IDS = {
-        "swamp_hut", "abandoned_settlement", "bog_causeway", "flooded_shrine",
-        "fishing_camp", "underwater_ruins", "swamp_remnants", "swamp_watchtower"
-    };
+    public static final String[] SWAMP_IDS = StructureFamilies.SWAMP_IDS.toArray(String[]::new);
     public static final Map<String, DeferredHolder<StructureType<?>, StructureType<SwampStructure>>>
         SWAMP_TYPES = new LinkedHashMap<>();
     public static final DeferredHolder<StructurePieceType, StructurePieceType> LAND_FOUNDATION =
@@ -44,6 +41,10 @@ public final class StructureRegistry {
         for (String id : SWAMP_IDS) {
             SWAMP_TYPES.put(id, STRUCTURES.register(id, () -> () -> SwampStructure.codec(id)));
         }
+    }
+
+    public static boolean isSwampStructure(String id) {
+        return SWAMP_TYPES.containsKey(id);
     }
 
     /** Resolve the active datapack registry, never retain a level-specific Structure in a static cache. */

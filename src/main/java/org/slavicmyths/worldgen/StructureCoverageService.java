@@ -1,6 +1,6 @@
 package org.slavicmyths.worldgen;
 
-import org.slavicmyths.world.structures.StructureFamilies;
+import org.slavicmyths.world.structures.StructureProfileCatalog;
 
 import java.util.*;
 import net.minecraft.world.level.ChunkPos;
@@ -11,27 +11,19 @@ public final class StructureCoverageService {
  public enum Tier { SMALL, MEDIUM, LARGE }
  public enum Rejection { ACCEPTED, TERRAFORM_REQUIRED, INVALID_BIOME, DEEP_WATER, LAVA, WORLD_BOUNDS, PROTECTED_STRUCTURE, BLOCK_ENTITY_COLLISION, EXTREME_TERRAIN, TERRAFORM_BUDGET_EXCEEDED, UNDERGROUND_COLLISION, SPACING_CONFLICT, UNIQUE_STRUCTURE_RULE }
  public record Profile(String id,String family,Tier tier,int spacing,int jitter,int salt,int water,int slope,int foundationDepth,int budget){
+  /** Legacy compatibility projection; use active structure-set placement for natural generation. */
   public RandomSpreadStructurePlacement placement(){return new RandomSpreadStructurePlacement(spacing,spacing-jitter-1,RandomSpreadType.LINEAR,salt);}
-  public int hardDistance(){return switch(tier){case SMALL->1000;case MEDIUM->2000;case LARGE->4000;};}
+  public int hardDistance(){return StructureProfileCatalog.Tier.valueOf(tier.name()).hardDistance();}
  }
  public record TerrainDecision(Rejection reason,int minFloor,int maxFloor,int waterDepth,int fillCost){public boolean accepted(){return reason==Rejection.ACCEPTED||reason==Rejection.TERRAFORM_REQUIRED;}}
  private static final Map<String,Profile> PROFILES;
  static {
   var p=new LinkedHashMap<String,Profile>();
-  add(p,StructureFamilies.KURGAN_SMALL,"kurgan",Tier.SMALL,20,4,841973,0,8,0,1000000);
-  add(p,StructureFamilies.KURGAN_WARRIOR,"kurgan",Tier.MEDIUM,64,8,841974,0,10,0,4000000);
-  add(p,StructureFamilies.KURGAN_GREAT,"kurgan",Tier.LARGE,128,8,841975,0,12,0,12000000);
-  add(p,StructureFamilies.CAMP_SMALL,"bandit",Tier.SMALL,20,4,803701,0,6,8,4096);
-  add(p,StructureFamilies.CAMP_MEDIUM,"bandit",Tier.MEDIUM,64,8,803729,0,8,8,8192);
-  add(p,StructureFamilies.CAMP_LARGE,"bandit",Tier.LARGE,320,81,813797,0,10,10,16384);
-  add(p,"bog_causeway","swamp",Tier.SMALL,16,4,731269,7,4,8,2048);
-  add(p,"swamp_remnants","swamp",Tier.SMALL,20,4,733745,7,4,8,2048);
-  add(p,"fishing_camp","swamp",Tier.SMALL,20,4,732507,7,4,8,4096);
-  add(p,"swamp_hut","swamp",Tier.SMALL,20,4,730031,7,4,8,4096);
-  add(p,"swamp_watchtower","swamp",Tier.MEDIUM,48,6,970041,7,4,8,4096);
-  add(p,"flooded_shrine","swamp",Tier.MEDIUM,48,6,731888,7,4,8,4096);
-  add(p,"abandoned_settlement","swamp",Tier.LARGE,96,8,730650,7,4,8,16384);
-  add(p,"underwater_ruins","water",Tier.SMALL,20,4,733126,64,6,8,4096);
+  for(var definition:StructureProfileCatalog.definitions()){
+   add(p,definition.id(),definition.family(),Tier.valueOf(definition.tier().name()),
+       definition.legacySpacing(),definition.legacyJitter(),definition.legacySalt(),
+       definition.water(),definition.slope(),definition.foundationDepth(),definition.budget());
+  }
   PROFILES=Collections.unmodifiableMap(p);
  }
  private static void add(Map<String,Profile> profiles,String id,String family,Tier tier,int spacing,int jitter,int salt,int water,int slope,int foundationDepth,int budget){profiles.put(id,new Profile(id,family,tier,spacing,jitter,salt,water,slope,foundationDepth,budget));}
