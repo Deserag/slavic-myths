@@ -1,4 +1,6 @@
 package org.slavicmyths.gorodishche;
+
+import org.slavicmyths.world.biomes.SettlementClimate;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -20,7 +22,7 @@ public final class GorodishcheStructure extends Structure {
   Collections.sort(floors);int terrace=floors.get(floors.size()/2);
   if(max-min>48||wet>floors.size()/3){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"cityTerraformSpan",max-min);return Optional.empty();}
   if(terrace-24<c.heightAccessor().getMinBuildHeight()||max+4>=c.heightAccessor().getMaxBuildHeight()){StructureCoverageService.note(StructureCoverageService.Rejection.WORLD_BOUNDS,"cityTerraceY",terrace);return Optional.empty();}
-  var biome=c.biomeSource().getNoiseBiome((x+size/2)>>2,(min+max)>>3,(z+size/2)>>2,c.randomState().sampler()).value();String climate=biome.getBaseTemperature()<.25F?"cold":biome.getBaseTemperature()>1F?"warm":"temperate";
+  var biome=c.biomeSource().getNoiseBiome((x+size/2)>>2,(min+max)>>3,(z+size/2)>>2,c.randomState().sampler()).value();String climate=SettlementClimate.palette(biome.getBaseTemperature());
   long seed=c.seed()^c.chunkPos().toLong()^125176L;var plan=CityPlan.make(climate,seed,x,z,(px,pz)->terrace,false);
   CityPlacement.validate(plan,c.structureTemplateManager(),c.heightAccessor(),null);
   var pieces=CityPlacement.pieces(plan,c.structureTemplateManager(),seed,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight(),terrace,min,max);

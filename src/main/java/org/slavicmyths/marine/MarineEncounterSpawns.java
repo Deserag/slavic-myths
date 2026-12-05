@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 
 import net.minecraft.core.BlockPos;
@@ -26,7 +28,7 @@ public final class MarineEncounterSpawns {
         for(var player:world.players()) {
             if(player.isSpectator())continue;
             var biome=world.getBiome(player.blockPosition());
-            if(!biome.is(BiomeTags.IS_OCEAN)&&!biome.is(BiomeTags.IS_RIVER))continue;
+            if(!BiomePolicies.isVanillaOceanOrRiver(biome))continue;
             attempt(world,player.blockPosition(),types.get(index));
         }
     }

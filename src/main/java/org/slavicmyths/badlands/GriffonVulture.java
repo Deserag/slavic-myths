@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -56,7 +58,7 @@ public final class GriffonVulture extends PathfinderMob {
     }
     private static boolean canSpawn(EntityType<GriffonVulture> type,ServerLevelAccessor w,MobSpawnType reason,BlockPos p,RandomSource random){
         var b=w.getBiome(p);
-        return w.getLevel().dimension()==Level.OVERWORLD&&(b.is(Biomes.BADLANDS)||b.is(Biomes.WOODED_BADLANDS)||b.is(Biomes.ERODED_BADLANDS))&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP)&&Mob.checkMobSpawnRules(type,w,reason,p,random);
+        return w.getLevel().dimension()==Level.OVERWORLD&&BiomePolicies.isVanillaBadlands(b)&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP)&&Mob.checkMobSpawnRules(type,w,reason,p,random);
     }
     private List<GriffonVulture> members(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(72),v->v.isAlive()&&flock!=null&&flock.equals(v.flock));}
     private boolean formFlock(ServerLevel w){

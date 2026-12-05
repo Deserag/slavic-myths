@@ -17,6 +17,7 @@ jobs:
           python-version: '3.12'
       - run: python tools/refactoring/nether_biome_contract.py
       - run: python tools/refactoring/biome_tag_contract.py
+      - run: python tools/refactoring/biome_policy_contract.py
       - run: python tools/refactoring/biome_inventory.py --self-test
       - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
       - uses: actions/upload-artifact@v4
@@ -38,5 +39,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Settlement climate numerical regression
+        run: |
+          mkdir -p build/refactoring/settlement-climate
+          javac --release 21 -d build/refactoring/settlement-climate src/main/java/org/slavicmyths/world/biomes/SettlementClimate.java tools/refactoring/SettlementClimateOffline.java
+          java -cp build/refactoring/settlement-climate org.slavicmyths.refactoring.SettlementClimateOffline
       - run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain

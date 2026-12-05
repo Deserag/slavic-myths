@@ -70,3 +70,14 @@
 - [x] Устранена зависимость нового world/biomes модуля от navya: NetherPresetAccess в world/biomes, старый NavyaPresetAccess оставлен как совместимый дочерний интерфейс; mixin class и его callback неизменны.
 - [ ] Проверить CI нового среза, затем пройти оставшиеся прямые Biomes/ResourceLocation/Tag predicates из inventory и классифицировать: точные vanilla правила, независимые native tags, специфичные encounter rules. Не переносить AccessoryEvents: зона ответственности Codex. Не объединять отличающиеся или независимо переопределяемые JSON.
 - [ ] Завершить карту регионов (N2–N10) и runtime проверку. Java compilation / new contract gate NOT_RUN на момент этого коммита.
+
+## N2–N10: завершение кодовых региональных политик
+- CI `c2b88c1` [47544498342](https://github.com/Deserag/slavic-myths/actions/runs/47544498342) и `f85fcda` [47544886835](https://github.com/Deserag/slavic-myths/actions/runs/47544886835): clean build и static gates PASS.
+- Полный артефакт worldgen-biomes из первого inventory прочитан: 134 candidate lines в 81 Java-файле, 16 групп равных tag payload, 0 unresolved local biome references. 13 Java tag adapters уже мигрированы. Остальные прямые проверки классифицированы: exact vanilla IDs, vanilla/NeoForge tags, native structure.biomes(), custom keys и специальные локальные encounter policies.
+- [x] Объединены повторяющиеся compound predicates: 3 точных vanilla badlands в 4 consumers, vanilla forest/taiga в KurganSurface (2 места), VolkolakStory, LargeSiteJobs; ocean/river в MarineEncounterSpawns и LargeSiteJobs. Не заменять их NeoForge tags.
+- [x] SettlementClimate: четыре одинаковых климатических порога для естественной и ручной генерации/QA поселений, строго < .25F и > 1F, старые строковые palette IDs сохранены. Offline numerical regression сравнивает старые float/double выражения.
+- [x] NetherEncounterSpawns: типизированные ResourceKey<Biome> вместо повторяющихся строк (9 wilderness, два набора по 3 для posad). Нет holder key — false как ранее; не подменять exact set расширяемым tag. NetherOreFeature использует общие custom biome paths, при этом сохранён прежний path-only comparison и multiplier.
+- [x] Расширен parity gate на configured/placed features, structure sets, world presets, noise settings и dimensions; native data не изменялись.
+- [ ] CI этого среза и отдельная runtime acceptance. Не объявлять весь этап завершённым до получения результата и записи.
+- [x] Не тронуты AccessoryEvents, RuneEffects, экипировка/предметы, HUD, creative inventory. Никаких изменений в баланс, веса спавна, шансы/seed/salt, геометрию, правила конкретных боссов. Два content alias изменения ранее отмечены для координации с Codex.
+- Следующий шаг: проверить CI, закрыть кодовые N2–N9 и оставить runtime N10 как NOT_RUN до отдельного разрешения, затем перейти к архитектуре структур по заданию владельца. Подробная карта: [WORLDGEN_BIOME_MAP.md](WORLDGEN_BIOME_MAP.md).

@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.kingdom;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -25,7 +27,7 @@ public final class MalachiteStructure extends Structure {
     }
     private boolean dryBadlands(GenerationContext c,int x,int z,int y){
         var b=c.biomeSource().getNoiseBiome(x>>2,y>>2,z>>2,c.randomState().sampler());
-        return (b.is(Biomes.BADLANDS)||b.is(Biomes.WOODED_BADLANDS)||b.is(Biomes.ERODED_BADLANDS))
+        return BiomePolicies.isVanillaBadlands(b)
             &&y==height(c,x,z,Heightmap.Types.WORLD_SURFACE_WG);
     }
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){

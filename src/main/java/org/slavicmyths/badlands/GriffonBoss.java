@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -66,7 +68,7 @@ public final class GriffonBoss extends PathfinderMob {
     public static void placements(RegisterSpawnPlacementsEvent e){e.register(ModEntities.GREAT_GRIFFON_VULTURE.get(),SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,GriffonBoss::canSpawn,RegisterSpawnPlacementsEvent.Operation.REPLACE);}
     private static boolean canSpawn(EntityType<GriffonBoss> type,ServerLevelAccessor w,MobSpawnType reason,BlockPos p,RandomSource random){
         var b=w.getBiome(p);
-        return w.getLevel().dimension()==Level.OVERWORLD&&w.getLevel().getDifficulty()!=Difficulty.PEACEFUL&&(b.is(Biomes.BADLANDS)||b.is(Biomes.WOODED_BADLANDS)||b.is(Biomes.ERODED_BADLANDS))
+        return w.getLevel().dimension()==Level.OVERWORLD&&w.getLevel().getDifficulty()!=Difficulty.PEACEFUL&&BiomePolicies.isVanillaBadlands(b)
             &&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)
             &&Mob.checkMobSpawnRules(type,w,reason,p,random)&&w.getLevel().getEntitiesOfClass(GriffonBoss.class,new net.minecraft.world.phys.AABB(p).inflate(256),GriffonBoss::isAlive).isEmpty()
             &&w.getLevel().noCollision(new net.minecraft.world.phys.AABB(p.getX()-2,p.getY(),p.getZ()-2,p.getX()+3,p.getY()+5,p.getZ()+3));

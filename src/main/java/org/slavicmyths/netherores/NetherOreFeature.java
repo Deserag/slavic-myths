@@ -1,5 +1,7 @@
 package org.slavicmyths.netherores;
 
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
+
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -27,14 +29,14 @@ public final class NetherOreFeature extends Feature<NoneFeatureConfiguration> {
   if(chunk.getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))return false;
   // Keep the crater, dry arena and both access bridges free from the mineral pass.
   var ocean=org.slavicmyths.burningislands.IslandsWorldgen.context(w.getLevel());
-  if(ocean!=null){var plan=ocean.plan(bx+8,bz+8);if(Math.hypot(bx+8-plan.x(),bz+8-plan.z())<54&&w.getBiome(new BlockPos(bx+8,plan.sea()+26,bz+8)).is(org.slavicmyths.burningislands.IslandsContent.BIOME))return false;}
+  if(ocean!=null){var plan=ocean.plan(bx+8,bz+8);if(Math.hypot(bx+8-plan.x(),bz+8-plan.z())<54&&w.getBiome(new BlockPos(bx+8,plan.sea()+26,bz+8)).is(NetherBiomeCatalog.BURNING_ISLANDS))return false;}
   var r=c.random();boolean changed=false;
   int[] attempts={12,1,1,5,2},min={24,12,20,24,24},max={176,132,144,160,148},size={6,3,2,4,4};
   String[] ids={"livingstone_ore","alatyrite_ore","runnik_ore","infernal_ore","sulfur_deposit"};
   for(int ore=0;ore<5;ore++){
    int low=low(w.getMinBuildHeight(),min[ore]),high=high(w.getMaxBuildHeight(),max[ore]);if(high<low)continue;
    var biome=w.getBiome(new BlockPos(bx+8,(low+high)/2,bz+8)).unwrapKey().orElseThrow().location().getPath();
-   float multiplier=(ore==1&&(biome.equals("soul_sand_valley")||biome.equals("navya_grove"))||ore==2&&(biome.equals("warped_forest")||biome.equals("lost_halls"))||ore==3&&(biome.equals("basalt_deltas")||biome.equals("black_cinder")||biome.equals("burning_islands")))?1.25F:1;
+   float multiplier=(ore==1&&(biome.equals("soul_sand_valley")||biome.equals(NetherBiomeCatalog.NAVYA_GROVE.location().getPath()))||ore==2&&(biome.equals("warped_forest")||biome.equals(NetherBiomeCatalog.LOST_HALLS.location().getPath()))||ore==3&&(biome.equals("basalt_deltas")||biome.equals(NetherBiomeCatalog.BLACK_CINDER.location().getPath())||biome.equals(NetherBiomeCatalog.BURNING_ISLANDS.location().getPath())))?1.25F:1;
    int tries=extra(r,attempts[ore]*multiplier*(ore==4?1.5F:1));
    for(int i=0;i<tries;i++){
     int x=bx+1+r.nextInt(14),z=bz+1+r.nextInt(14),y=low+r.nextInt(high-low+1);BlockPos at=new BlockPos(x,y,z);

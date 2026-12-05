@@ -1,5 +1,7 @@
 package org.slavicmyths.badlands.mine;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -35,7 +37,7 @@ public final class MountainMineStructure extends Structure {
             int ex=x+plan.entry.x(),ez=z+plan.entry.z();
             int surface=height(c,ex,ez,Heightmap.Types.OCEAN_FLOOR_WG);
             var biome=c.biomeSource().getNoiseBiome(ex>>2,surface>>2,ez>>2,c.randomState().sampler());
-            if(!(biome.is(Biomes.BADLANDS)||biome.is(Biomes.WOODED_BADLANDS)||biome.is(Biomes.ERODED_BADLANDS)))return Optional.empty();
+            if(!BiomePolicies.isVanillaBadlands(biome))return Optional.empty();
             if(surface!=height(c,ex,ez,Heightmap.Types.WORLD_SURFACE_WG)||high-low<12||high<90)return Optional.empty();
             int y=low-MountainMinePlan.TOP-5;
             if(y+MountainMinePlan.BOTTOM<c.heightAccessor().getMinBuildHeight()+5||surface+2>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();

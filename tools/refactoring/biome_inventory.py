@@ -15,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = "src/main/resources/data/"
 JAVA = ROOT / "src/main/java"
 CATEGORIES = ("tags/worldgen/biome/", "worldgen/biome/",
-              "neoforge/biome_modifier/", "worldgen/structure/")
+              "neoforge/biome_modifier/", "worldgen/structure/",
+              "worldgen/configured_feature/", "worldgen/placed_feature/",
+              "worldgen/structure_set/", "worldgen/world_preset/",
+              "worldgen/flat_level_generator_preset/", "worldgen/noise_settings/",
+              "dimension/", "dimension_type/")
 JAVA_PATTERN = re.compile(
     r"Registries\.BIOME\b|TagKey\s*<\s*(?:[\w.]+\.)?Biome\s*>|"
     r"\b(?:Biomes|BiomeTags)\.\w+|\bgetBiome\s*\(|\bgetNoiseBiome\s*\("
@@ -115,7 +119,10 @@ def self_test():
     assert classify(DATA + "slavicmyths/tags/worldgen/biome/worldgen/core_forest.json") == (
         "tags/worldgen/biome/", "slavicmyths:worldgen/core_forest"
     )
-    assert classify(DATA + "slavicmyths/worldgen/structure_set/test.json") is None
+    assert classify(DATA + "slavicmyths/worldgen/structure_set/test.json") == (
+        "worldgen/structure_set/", "slavicmyths:test"
+    )
+    assert classify(DATA + "slavicmyths/recipe/test.json") is None
     assert list(references(["#slavicmyths:a", {"id": "slavicmyths:b", "required": False}])) == [
         ("#slavicmyths:a", True), ("slavicmyths:b", False)]
     assert KEY_PATTERN.search("TagKey<net.minecraft.world.level.biome.Biome> FOREST")
