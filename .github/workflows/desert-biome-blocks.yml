@@ -58,7 +58,7 @@ jobs:
       - name: Check 1000 generated desert tree geometries
         run: |
           mkdir -p /tmp/desert-tree
-          javac -d /tmp/desert-tree src/main/java/org/slavicmyths/wood/TreeShape.java tools/desert-tests/DesertTreeShapeCheck.java
+          javac -d /tmp/desert-tree src/main/java/org/slavicmyths/world/vegetation/LeafConnectivity.java src/main/java/org/slavicmyths/wood/TreeShape.java tools/desert-tests/DesertTreeShapeCheck.java
           java -cp /tmp/desert-tree DesertTreeShapeCheck
       - name: Run native seal GameTests
         shell: bash

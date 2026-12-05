@@ -1,5 +1,7 @@
 package org.slavicmyths.wood;
 
+import org.slavicmyths.world.vegetation.LeafConnectivity;
+
 import java.util.*;
 
 /** Pure geometry, shared by worldgen and saplings; no world writes until validation. */
@@ -22,13 +24,7 @@ public final class TreeShape {
   switch(species){case "linden":linden();break;case "rowan":rowan();break;case "willow":willow();break;case "pine":pine();break;case "ice_pine":icePine();break;case "frost_willow":frostWillow();break;case "date_palm":datePalm();break;case "tamarisk":tamarisk();break;case "baobab":baobab();break;case "marula":marula();break;default:throw new IllegalArgumentException(species);}
   for(Cell c:logs.keySet())leaves.remove(c);
   // Match vanilla six-face leaf distance, avoiding disconnected leaves that immediately decay.
-  ArrayDeque<Cell> queue=new ArrayDeque<>();Map<Cell,Integer> distance=new HashMap<>();
-  for(Cell c:logs.keySet()){distance.put(c,0);queue.add(c);}
-  while(!queue.isEmpty()){Cell c=queue.remove();int d=distance.get(c)+1;if(d>6)continue;
-   for(int[]v:DIRS){Cell n=c.offset(v[0],v[1],v[2]);if(leaves.containsKey(n)&&!distance.containsKey(n)){distance.put(n,d);queue.add(n);}}
-  }
-  leaves.entrySet().removeIf(e->!distance.containsKey(e.getKey()));
-  for(Map.Entry<Cell,Integer>e:leaves.entrySet())e.setValue(distance.get(e.getKey()));
+  LeafConnectivity.retainSupported(logs.keySet(),leaves,DIRS,Cell::offset);
   if(species.equals("willow")||species.equals("frost_willow")||species.equals("date_palm")){
    for(Cell c:new ArrayList<>(leaves.keySet()))if(c.y>=4&&(Math.abs(c.x)>=3||Math.abs(c.z)>=3)&&!leaves.containsKey(c.offset(0,-1,0))&&nextInt.applyAsInt(3)==0){
     int length=1+nextInt.applyAsInt(species.equals("frost_willow")?5:3);for(int i=1;i<=length&&c.y-i>=1;i++){Cell n=c.offset(0,-i,0);if(logs.containsKey(n)||leaves.containsKey(n))break;hanging.add(n);}

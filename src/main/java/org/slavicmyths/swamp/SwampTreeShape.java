@@ -1,5 +1,7 @@
 package org.slavicmyths.swamp;
 
+import org.slavicmyths.world.vegetation.LeafConnectivity;
+
 import java.util.*;
 
 /** Bounded, deterministic geometry. No world or registries are accessed here. */
@@ -34,12 +36,7 @@ public final class SwampTreeShape {
         }
         leaves.keySet().removeAll(logs.keySet());
         // Actual leaf connectivity, rather than distance values painted by geometry.
-        ArrayDeque<Cell> queue=new ArrayDeque<>();Map<Cell,Integer> distances=new HashMap<>();
-        for(Cell c:logs.keySet()){distances.put(c,0);queue.add(c);}
-        while(!queue.isEmpty()){Cell c=queue.remove();int d=distances.get(c)+1;if(d>6)continue;
-            for(int[] a:AXES){Cell q=c.offset(a[0],a[1],a[2]);if(leaves.containsKey(q)&&!distances.containsKey(q)){distances.put(q,d);queue.add(q);}}
-        }
-        leaves.entrySet().removeIf(e->!distances.containsKey(e.getKey()));leaves.replaceAll((c,d)->distances.get(c));
+        LeafConnectivity.retainSupported(logs.keySet(),leaves,AXES,Cell::offset);
         if(kind.equals("willow"))for(Cell c:List.copyOf(leaves.keySet()))if(!leaves.containsKey(c.offset(0,-1,0))&&r.nextInt(4)==0){
             for(int n=1;n<=1+r.nextInt(3);n++){Cell q=c.offset(0,-n,0);if(q.y()<2||logs.containsKey(q)||leaves.containsKey(q))break;hanging.add(q);}
         }

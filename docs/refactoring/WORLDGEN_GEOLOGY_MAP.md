@@ -27,3 +27,5 @@ The new read-only geology_inventory.py discovers all native ore configurations b
 - Navya/Cinder use world/terrain/DeterministicNoise (same seed hashing, salts, negative-coordinate floor operations and interpolation order). CinderTerrainProfile is pure; public old entry points delegate.
 - WorldgenStructureGuard.hasReferences used only for strict any-reference exclusion in NetherOreFeature, HallsWorldgen and IslandsWorldgen; no change to chunk query position or Navya/Cinder exception semantics.
 - G2 clean build/offline PASS; G3 static inventory PASS. G4 exact parity and clean build pending.
+
+- G4 final clean build and static/offline regression PASS, run 47558795800. G3 final inventory and build PASS, run 47558491805. Runtime NOT_RUN; no measured performance claim.

@@ -57,7 +57,7 @@ def run():
       assert v.split(':')[1] in manifest[folder] or (RES/'assets/slavicmyths'/('blockstates'if folder=='blocks'else'models/item')/(v.split(':')[1]+'.json')).exists(),v
  # Execute only pure geometry Java, no Forge/Minecraft bootstrap.
  out=ROOT/'build/tree-shape-check';out.mkdir(parents=True,exist_ok=True);jdk=ROOT/'.tools/jdk8/jdk8u504-b01/bin'
- subprocess.run([str(jdk/'javac.exe'),'-d',str(out),str(ROOT/'src/main/java/org/slavicmyths/wood/TreeShape.java'),str(ROOT/'tools/checks/TreeShapeCheck.java')],check=True)
+ subprocess.run([str(jdk/'javac.exe'),'-d',str(out),str(ROOT/'src/main/java/org/slavicmyths/world/vegetation/LeafConnectivity.java'),str(ROOT/'src/main/java/org/slavicmyths/wood/TreeShape.java'),str(ROOT/'tools/checks/TreeShapeCheck.java')],check=True)
  subprocess.run([str(jdk/'java.exe'),'-cp',str(out),'TreeShapeCheck'],check=True)
  with zipfile.ZipFile(ROOT/'build/libs/slavicmyths-0.8.0.1.jar')as jar:
   assert not any('TreeShapeCheck'in n or n.startswith('tools/')for n in jar.namelist())

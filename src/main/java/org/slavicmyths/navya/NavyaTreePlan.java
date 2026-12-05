@@ -4,6 +4,11 @@ import java.util.*;
 
 /** Pure bounded geometry; every wooden cell is face-connected to the trunk. */
 public final class NavyaTreePlan {
+    /** Existing 12-way roll: one giant, four small and seven medium trees. */
+    public static int sizeForRoll(int roll) {
+        return roll == 0 ? 2 : roll < 5 ? 0 : 1;
+    }
+
     public record Cell(int x,int y,int z) { }
     public record Timber(int axis,boolean weathered) { }
     public final Map<Cell,Timber> logs=new LinkedHashMap<>();

@@ -33,5 +33,9 @@ with tempfile.TemporaryDirectory(prefix="slavicmyths-vegetation-") as raw:
         current.append(common)
     before = run(old, temp / "before")
     after = run(current, temp / "after")
+    subprocess.run(["javac", "--release", "21", "-cp", str(temp / "after"), "-d", str(temp / "after"),
+                    str(ROOT / "tools/refactoring/VegetationRulesOffline.java")], cwd=ROOT, check=True)
+    subprocess.run(["java", "-cp", str(temp / "after"), "org.slavicmyths.refactoring.VegetationRulesOffline"],
+                   cwd=ROOT, check=True)
     assert before == after, f"Tree geometry or RNG changed:\n{before}\n{after}"
     print("PASS vegetation parity:", after)

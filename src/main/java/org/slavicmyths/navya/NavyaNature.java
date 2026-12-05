@@ -43,7 +43,7 @@ public final class NavyaNature extends Feature<NoneFeatureConfiguration> {
             for(int y=NavyaProfile.MAX_TERRAIN_Y;y>=40;y--) {
                 var pos=new BlockPos(x,y,z);
                 if(NavyaBlocks.soil(w.getBlockState(pos)) && w.isEmptyBlock(pos.above())) {
-                    int roll=random.nextInt(12);NavyaTreeFeature.grow(w,pos.above(),random,roll==0?2:roll<5?0:1);break;
+                    int roll=random.nextInt(12);NavyaTreeFeature.grow(w,pos.above(),random,NavyaTreePlan.sizeForRoll(roll));break;
                 }
             }
         }
