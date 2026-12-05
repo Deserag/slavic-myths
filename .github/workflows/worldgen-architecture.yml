@@ -18,6 +18,7 @@ jobs:
       - run: python tools/refactoring/nether_biome_contract.py
       - run: python tools/refactoring/biome_tag_contract.py
       - run: python tools/refactoring/biome_policy_contract.py
+      - run: python tools/refactoring/geology_inventory.py
       - run: python tools/refactoring/structure_inventory.py
       - run: python tools/refactoring/structure_terrain_contract.py
       - run: python tools/refactoring/dungeon_architecture_contract.py
@@ -30,6 +31,7 @@ jobs:
           path: |
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
+            build/reports/refactoring/worldgen-geology.json
           if-no-files-found: error
   build:
     runs-on: ubuntu-latest
