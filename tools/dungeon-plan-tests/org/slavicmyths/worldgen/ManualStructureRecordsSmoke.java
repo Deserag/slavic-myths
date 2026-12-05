@@ -77,6 +77,28 @@ public final class ManualStructureRecordsSmoke {
         equal(false, StructureNeighborPolicy.excludesAccepted(null));
     }
 
+    private static void checkLoadedPlan() {
+        var origin = new BlockPos(-8, 70, -8);
+        var candidates = new java.util.ArrayList<LoadedSiteSearchPlan.Candidate>();
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                candidates.add(new LoadedSiteSearchPlan.Candidate(null, new net.minecraft.world.level.ChunkPos(x, z)));
+            }
+        }
+        var original = List.copyOf(candidates);
+        var legacy = new java.util.ArrayList<>(candidates);
+        legacy.sort(java.util.Comparator.comparingDouble(c -> {
+            var pos = c.chunk().getMiddleBlockPosition(origin.getY());
+            double x = (double) origin.getX() - pos.getX(), z = (double) origin.getZ() - pos.getZ();
+            return x*x + z*z;
+        }));
+        equal(legacy.subList(0, 32), LoadedSiteSearchPlan.ordered(candidates, origin));
+        equal(original, candidates);
+        equal(List.of(), LoadedSiteSearchPlan.ordered(List.of(), origin));
+        equal(original.subList(0, 1), LoadedSiteSearchPlan.ordered(original.subList(0, 1), origin));
+        equal(30_000_000_000L, LoadedSiteSearchPlan.TIMEOUT_NANOS);
+    }
+
     public static void main(String[] args) {
         UUID a = new UUID(0, 1), b = new UUID(0, 2), c = new UUID(0, 3);
         var data = new ManualStructureRecords();
@@ -122,6 +144,7 @@ public final class ManualStructureRecordsSmoke {
         equal(modern, ManualStructureRecords.load(modern).save(new CompoundTag(), null));
         checkSearch();
         checkPriority();
+        checkLoadedPlan();
         System.out.println("PASS manual records: " + assertions + " index/NBT assertions");
     }
 }
