@@ -28,15 +28,15 @@ public final class SteppeWeaponSkills {
  private record Task(long due,ServerLevel world,ItemStack held,java.util.function.Consumer<ServerPlayer> run){}
  static String poisonName(int n){return POISONS[Math.floorMod(n,7)];}
  private static boolean legal(ServerPlayer p,LivingEntity x,boolean area){return x!=null&&x!=p&&x.isAlive()&&x.level()==p.level()&&CombatTargeting.canAttack(p,x,area?CombatTargeting.Context.AREA:CombatTargeting.Context.DIRECT)&&(!area||CombatTargeting.isEnemy(p,x,CombatTargeting.Context.ACQUIRE)||x==p.getLastHurtMob()||x==p.getLastHurtByMob())&&p.hasLineOfSight(x);}
- private static String key(Kind k,Action a){return "SteppeCD_"+k.id+"_"+a.id();}
+ private static String key(Kind k,Action a){return k.definition.cooldownKey(a.spec());}
  private static boolean ready(ServerPlayer p,Kind k,Action a){return p.getPersistentData().getLong(key(k,a))<=p.server.overworld().getGameTime();}
  private static void commit(ServerPlayer p,ItemStack s,Kind k,Action a,int cd,int wear){p.getPersistentData().putLong(key(k,a),p.server.overworld().getGameTime()+cd);if(k==Kind.SKARAPEYA_BLADE&&wear>0){SteppeWeapons.poison(s,SteppeWeapons.poison(s)+1);}if(wear>0&&!p.hasInfiniteMaterials())s.hurtAndBreak(wear,p,EquipmentSlot.MAINHAND);p.swing(InteractionHand.MAIN_HAND,true);}
  private static void syncHud(ServerPlayer p){
   ItemStack s=p.getMainHandItem();Kind k=SteppeWeapons.kind(s);if(k==null)return;
   var old=s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
   boolean changed=false;
-  for(Action a:Action.values()){
-   String key=key(k,a);long ready=p.getPersistentData().getLong(key);
+  for(String key:k.definition.cooldownKeys()){
+   long ready=p.getPersistentData().getLong(key);
    if(old.getLong(key)!=ready){old.putLong(key,ready);changed=true;}
   }
   if(changed)s.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(old));
