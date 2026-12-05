@@ -64,6 +64,7 @@ public final class DungeonPlan {
         Random r=new Random(seed);boolean doubled=r.nextInt(5)==0;
         boolean queenFirst=r.nextBoolean();
         List<String> old=DungeonRegion.DESERT_LEGACY_EARLY;
+        List<String> finals=DungeonRegion.DESERT.gateRoster();
         List<Floor> floors=new ArrayList<>();List<Box> all=new ArrayList<>();Point previous=null;
         int rotation=r.nextInt(4);
         Random roster=new Random(seed^0x5F444553455254L);
@@ -112,8 +113,8 @@ public final class DungeonPlan {
                 if(version==1)all.add(new Box(previous.x-2,y+1,previous.z-2,previous.x+2,y+pitch,previous.z+2,Kind.SHAFT,f));
                 else all.add(stairBox(previous,y,f));
             }
-            List<String> bosses=last?(doubled?List.of("ant_queen","sand_king"):List.of(queenFirst?"sand_king":"ant_queen")):
-                f==count-2&&!doubled?List.of(queenFirst?"ant_queen":"sand_king"):List.of(old.get(r.nextInt(old.size())));
+            List<String> bosses=last?(doubled?finals:List.of(finals.get(queenFirst?1:0))):
+                f==count-2&&!doubled?List.of(finals.get(queenFirst?0:1)):List.of(old.get(r.nextInt(old.size())));
             if(version>=3&&!last&&(f!=count-2||doubled)){
                 bosses=f==0?List.of(DungeonRegion.DESERT_FIRST_V3.get(roster.nextInt(4))):List.of(regional.removeFirst());
             }
@@ -137,9 +138,10 @@ public final class DungeonPlan {
     }
     public static DungeonPlan create(long seed,int count,int version,String region){
         if(region.equals("desert")||region.equals("badlands"))return create(seed,count,version,region.equals("badlands"));
-        List<String> pool=DungeonRegion.require(region).gateRoster();
+        DungeonRegion definition=DungeonRegion.require(region);
+        List<String> pool=definition.gateRoster();
         DungeonPlan original=create(seed,count,version,false);var floors=new ArrayList<Floor>();
-        for(var f:original.floors){List<String> bosses=DungeonRegion.require(region).gateBosses(f.index(),count,original.doubled,pool);floors.add(new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));}
+        for(var f:original.floors){List<String> bosses=definition.gateBosses(f.index(),count,original.doubled,pool);floors.add(new Floor(f.index,f.rooms,f.edges,f.entry,f.trial,f.boss,f.exit,bosses));}
         var result=new DungeonPlan(seed,floors,original.boxes,original.doubled,version,false,region);result.validate();return result;
     }
     public void validate(){
@@ -156,13 +158,13 @@ public final class DungeonPlan {
         if(region.equals("winter")||region.equals("savanna")){var pool=DungeonRegion.require(region).gateRoster();for(var f:floors)if(!pool.containsAll(f.bosses))throw new IllegalStateException("Nonregional boss");return;}
         if(badlandsRoster){
             for(Floor floor:floors)if(floor.bosses.isEmpty()||!BADLANDS_BOSSES.containsAll(floor.bosses))throw new IllegalStateException("Invalid Badlands floor bosses");
-            long basilisk=floors.stream().flatMap(f->f.bosses.stream()).filter("basilisk"::equals).count();
-            long clay=floors.stream().flatMap(f->f.bosses.stream()).filter("clay_ivanushka"::equals).count();
+            long basilisk=floors.stream().flatMap(f->f.bosses.stream()).filter(BADLANDS_BOSSES.get(2)::equals).count();
+            long clay=floors.stream().flatMap(f->f.bosses.stream()).filter(BADLANDS_BOSSES.get(3)::equals).count();
             if(basilisk!=1||clay!=1)throw new IllegalStateException("Missing/duplicate Badlands final bosses");
             return;
         }
-        long queen=floors.stream().flatMap(f->f.bosses.stream()).filter("ant_queen"::equals).count();
-        long king=floors.stream().flatMap(f->f.bosses.stream()).filter("sand_king"::equals).count();
+        long queen=floors.stream().flatMap(f->f.bosses.stream()).filter(DungeonRegion.DESERT.gateRoster().get(0)::equals).count();
+        long king=floors.stream().flatMap(f->f.bosses.stream()).filter(DungeonRegion.DESERT.gateRoster().get(1)::equals).count();
         if(queen!=1||king!=1)throw new IllegalStateException("Missing/duplicate desert bosses");
     }
     /** Optional encounters have stable IDs independent of the mandatory gate fights. */
