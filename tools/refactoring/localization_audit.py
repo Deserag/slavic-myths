@@ -55,18 +55,28 @@ def scan():
     literal_names = []
     russian_boss_literals = []
     sources = sorted(JAVA.rglob("*.java"))
+    source_texts = {str(f.relative_to(ROOT)): f.read_text(encoding="utf-8") for f in sources}
+    empty_usage = {key: [] for lang in langs.values() for key, value in lang.items() if not value.strip()}
     registration = re.compile(r'\b(ENTITIES|ITEMS|BLOCKS|EFFECTS)\s*\.\s*register(?:Block|Item|SimpleBlock|SimpleItem)?\s*\(\s*"([a-z0-9_./-]+)"\s*(?=,)')
     kinds = {"ENTITIES": "entity", "ITEMS": "item", "BLOCKS": "block", "EFFECTS": "effect"}
     calls = re.compile(r'\b(?:Component|I18n)\s*\.\s*(translatableWithFallback|translatable|exists|get)\s*\(\s*"([^"\\]+)"\s*(?=[,)])')
     for file in sources:
         text = file.read_text(encoding="utf-8")
         rel = str(file.relative_to(ROOT))
+        for key in empty_usage:
+            # Search the full key and its suffix used in dynamically constructed descriptions.
+            tail = key.rsplit(".", 1)[-1]
+            for i, line in enumerate(text.splitlines(), 1):
+                if tail in line:
+                    empty_usage[key].append([rel, i, line.strip()[:500]])
         for m in registration.finditer(text):
             registry[(kinds[m[1]], m[2])].add(rel)
         for m in calls.finditer(text):
             key = m[2]
             if "." not in key or key.startswith(("item.minecraft.", "block.minecraft.", "entity.minecraft.",
-                                                    "effect.minecraft.", "gui.", "key.keyboard.", "key.mouse.")):
+                                                    "effect.minecraft.", "key.keyboard.", "key.mouse.")):
+                continue
+            if key.startswith("gui.") and "slavicmyths" not in key:
                 continue
             if key not in both:
                 target = fallbacks if m[1] == "translatableWithFallback" else refs
@@ -79,6 +89,53 @@ def scan():
             russian_boss_literals.append([rel, text.count("\n", 0, m.start()) + 1, m[1]])
     models = sorted((ASSETS / NAMESPACE / "models/item").glob("*.json"))
     blocks = sorted((ASSETS / NAMESPACE / "blockstates").glob("*.json"))
+    missing_models = {f.stem for f in models if missing("item", f.stem)}
+    # Model override/parent references are evidence that an asset is a rendering variant.
+    referenced_models = set()
+    for model in models:
+        try:
+            body = json.loads(model.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if not isinstance(body, dict):
+            continue
+        refs_to_models = [body.get("parent", "")] + [o.get("model", "") for o in body.get("overrides", [])
+                                                   if isinstance(o, dict)]
+        for ref in refs_to_models:
+            if isinstance(ref, str) and ref.startswith("slavicmyths:item/"):
+                referenced_models.add(ref.split("/", 1)[1])
+    # Search exact Java string literals only; substring matches inside model paths do not prove registration.
+    candidate_sources = collections.defaultdict(list)
+    candidate_pattern = re.compile(r'"(' + "|".join(re.escape(x) for x in sorted(missing_models)) + r')"') if missing_models else None
+    if candidate_pattern:
+        for path, text in source_texts.items():
+            for match in candidate_pattern.finditer(text):
+                name = match[1]
+                candidate_sources[name].append([path, text.count("\n", 0, match.start()) + 1,
+                                                text[max(0, match.start()-80):match.end()+100]])
+    # Actual references to slavicmyths item IDs in datapack JSON may expose dynamic registrations.
+    # Do not assume every string in a data file is an item: collect only recognized item fields.
+    item_refs = collections.defaultdict(set)
+    data_root = ROOT / "src/main/resources/data"
+    def walk_data(value, path):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k in ("item", "id", "name") and isinstance(v, str) and v.startswith("slavicmyths:"):
+                    id = v.split(":", 1)[1]
+                    if id in missing_models:
+                        item_refs[id].add(path)
+                walk_data(v, path)
+        elif isinstance(value, list):
+            for v in value:
+                walk_data(v, path)
+    for file in data_root.rglob("*.json"):
+        if not any(part in ("recipe", "recipes", "loot_table", "loot_tables", "advancement", "advancements")
+                   for part in file.parts):
+            continue
+        try:
+            walk_data(json.loads(file.read_text(encoding="utf-8")), str(file.relative_to(ROOT)))
+        except (OSError, ValueError):
+            continue
     def placeholders(value):
         # Minecraft's translatable components support %s, %N$s and %%.
         implicit = 0
@@ -107,7 +164,11 @@ def scan():
                              for (k, id), paths in sorted(registry.items()) if missing(k, id)],
         "model_count": len(models),
         "blockstate_count": len(blocks),
-        "model_name_candidates": [f.stem for f in models if missing("item", f.stem)],
+        "model_name_candidates": sorted(missing_models),
+        "model_variant_references": sorted(missing_models & referenced_models),
+        "untranslated_model_source_references": dict(sorted(candidate_sources.items())),
+        "untranslated_model_datapack_references": {k: sorted(v) for k, v in sorted(item_refs.items())},
+        "empty_value_usage": empty_usage,
         "blockstate_name_candidates": [f.stem for f in blocks if missing("block", f.stem)],
         "unresolved_literal_translation_calls": dict(sorted(refs.items())),
         "unresolved_fallback_translation_calls": dict(sorted(fallbacks.items())),
@@ -141,6 +202,7 @@ def main():
     assert not report["missing_ru"] and not report["missing_en"], "Language parity regression"
     assert not report["creative_missing"], "Untranslated creative catalog item"
     assert not report["registry_missing"], "Untranslated literal registry path"
+    assert not report["unresolved_literal_translation_calls"], "Missing literal translation"
     assert not report["unresolved_fallback_translation_calls"], "Missing fallback translation"
     assert not report["placeholder_mismatches"], "Locale placeholder mismatch"
     assert not report["blockstate_name_candidates"], "Missing blockstate name"

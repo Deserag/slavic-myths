@@ -30,7 +30,7 @@ public final class SisterArtifactCommands {
     private static int give(ServerPlayer executor, ServerPlayer target, String type, List<String> powers) {
         var holder = SisterArtifacts.ITEMS.get(type);
         if (holder == null || powers.stream().anyMatch(power -> !SisterArtifacts.IDS.contains(power)) || powers.stream().distinct().count() != powers.size()) {
-            executor.sendSystemMessage(Component.literal("Invalid artifact type or powers. Types: " + SisterArtifacts.TYPES + "; powers: " + SisterArtifacts.IDS));
+            executor.sendSystemMessage(Component.translatable("commands.slavicmyths.sisters_artifact.invalid", SisterArtifacts.TYPES.toString(), SisterArtifacts.IDS.toString()));
             return 0;
         }
         ItemStack stack = new ItemStack(holder.get());
@@ -39,7 +39,7 @@ public final class SisterArtifactCommands {
             if (stack.isEmpty()) return 0;
         }
         if (!target.getInventory().add(stack)) target.drop(stack, false);
-        executor.sendSystemMessage(Component.literal("Created " + type + " with powers " + powers + " for " + target.getName().getString()));
+        executor.sendSystemMessage(Component.translatable("commands.slavicmyths.sisters_artifact.created", type, powers.toString(), target.getName()));
         return 1;
     }
 
