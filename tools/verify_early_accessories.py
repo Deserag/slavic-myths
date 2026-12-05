@@ -184,7 +184,7 @@ with Image.open(assets/"textures/entity/savanna_accessories.png") as atlas:
     atlas.verify()
 for item in ("saiga_belt","swift_strike_ring","steppe_eagle_feather","predator_necklace","fragile_might_necklace"):
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
-assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
+assert 'ENABLED=Boolean.getBoolean("slavicmyths.trialCaskets")' in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text(), "trial caskets must remain opt-in for QA"
 print("PASS: original fourteen savanna accessories and five crafting recipes.")
 
 # Sixteen agreed badlands accessories, including cropped approved pixel-art icons.
@@ -212,7 +212,7 @@ assert len(pixels)==16
 png(assets/"textures/entity/badlands_accessories.png",(128,128))
 for item in ("malachite_signet","jasper_necklace","stone_step_belt","mountain_wanderer_charm","jasper_crusher_headband","unbreakable_mountain_heart"):
     assert read(root/f"data/slavicmyths/recipe/{item}.json")["result"]["id"]=="slavicmyths:"+item
-assert "ENABLED=false" in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text()
+assert 'ENABLED=Boolean.getBoolean("slavicmyths.trialCaskets")' in pathlib.Path("src/main/java/org/slavicmyths/dungeon/TrialRegionalLoot.java").read_text(), "trial caskets must remain opt-in for QA"
 print("PASS: sixteen badlands accessories, six recipes and approved sprite assets.")
 
 # Marine audit only replaces the six existing inventory textures.
