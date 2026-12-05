@@ -165,18 +165,11 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
         if (kind == Kind.BARREL) fermentation.save(n);
         if (kind == Kind.HAY) n.putInt("HayCount", hayCount);
         else ContainerHelper.saveAllItems(n, items, p);
-        if (kind == Kind.SACK && !sackOverflow.isEmpty()) {
-            var overflow = new net.minecraft.nbt.ListTag();
-            for (var stack : sackOverflow) overflow.add(stack.save(p));
-            n.put("SackOverflow", overflow);
+        if (kind == Kind.SACK) {
+            StoragePersistence.saveSackOverflow(n, p, sackOverflow);
         }
         if (kind == Kind.DRY) {
-            n.putIntArray("DryProgress", progress);
-            n.putIntArray("DryTime", time);
-            for (int i = 0; i < DryingRules.SLOT_COUNT; i++) {
-                n.putString("DryRecipe" + i, recipes[i]);
-                if (!results[i].isEmpty()) n.put("DryResult" + i, results[i].save(p));
-            }
+            StoragePersistence.saveDrying(n, p, progress, time, recipes, results);
         }
     }
     protected void loadAdditional(CompoundTag n, HolderLookup.Provider p) {
@@ -187,36 +180,12 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
         if (kind == Kind.HAY) hayCount = Math.max(1, Math.min(4, n.getInt("HayCount")));
         else ContainerHelper.loadAllItems(n, items, p);
         if (kind == Kind.SACK) {
-            sackOverflow.clear();
-            for (var tag : n.getList("SackOverflow", 10)) sackOverflow.add(ItemStack.parseOptional(p, (CompoundTag) tag));
-            if (items.stream().anyMatch(stack -> stack.getCount() > getMaxStackSize(stack))) {
-                var legacy = new ArrayList<ItemStack>();
-                for (var stack : items) if (!stack.isEmpty()) legacy.add(stack.copy());
-                items.clear();
-                for (var stack : legacy) {
-                    for (int i = 0; i < items.size() && !stack.isEmpty(); i++) {
-                        var old = items.get(i);
-                        if (!old.isEmpty() && !ItemStack.isSameItemSameComponents(old, stack)) continue;
-                        int take = Math.min(stack.getCount(), getMaxStackSize(stack) - old.getCount());
-                        if (take > 0) {
-                            if (old.isEmpty()) items.set(i, stack.copyWithCount(take));
-                            else old.grow(take);
-                            stack.shrink(take);
-                        }
-                    }
-                    if (!stack.isEmpty()) sackOverflow.add(stack.copy());
-                }
-            }
-        } else for (ItemStack s : items) s.limitSize(getMaxStackSize(s));
+            StoragePersistence.loadSackOverflow(n, p, items, sackOverflow, this::getMaxStackSize);
+        } else {
+            for (ItemStack s : items) s.limitSize(getMaxStackSize(s));
+        }
         if (kind == Kind.DRY) {
-            int[] pr = n.getIntArray("DryProgress"), ti = n.getIntArray("DryTime");
-            for (int i = 0; i < DryingRules.SLOT_COUNT; i++) {
-                time[i] = i < ti.length ? DryingRules.savedDuration(ti[i]) : 0;
-                progress[i] = i < pr.length ? DryingRules.savedProgress(pr[i], time[i]) : 0;
-                results[i] = ItemStack.parseOptional(p, n.getCompound("DryResult" + i));
-                recipes[i] = n.getString("DryRecipe" + i);
-                if (items.get(i).isEmpty() || results[i].isEmpty()) time[i] = 0;
-            }
+            StoragePersistence.loadDrying(n, p, items, progress, time, recipes, results);
         }
         loading = false;
     }
