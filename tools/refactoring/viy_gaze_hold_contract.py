@@ -12,7 +12,8 @@ def restore_viy_gaze_hold(path,source):
     return source
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
-    assert restore_viy_gaze_hold(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8"))==before
+    from viy_attack_contract import restore_viy_attack
+    assert restore_viy_gaze_hold(M["path"],restore_viy_attack(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

@@ -3,6 +3,9 @@ package org.slavicmyths.entity.boss.sisters;
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 import org.slavicmyths.entity.boss.sisters.combat.ViyGaze;
 import org.slavicmyths.entity.boss.sisters.combat.ViyHold;
+import org.slavicmyths.entity.boss.sisters.combat.ViyAttackExecution;
+import org.slavicmyths.entity.boss.sisters.encounter.ViyServantEncounter;
+import org.slavicmyths.entity.boss.sisters.rules.ViyAttackRules;
 
 import java.util.ArrayDeque;
 import java.util.EnumSet;
@@ -109,104 +112,19 @@ public final class ViyBoss extends Monster {
         entityData.set(MOVE,IDLE);entityData.set(FRAME,0);
         cooldown=phaseTwo()?21:34;
     }
-    private int duration(int move){return switch(move){
-        case FIST->40;case STOMP->54;case RIFT->60;case IRON_HAND->90;
-        case OPEN_EYES->42;case SUMMON->70;case FINGER->42;case EYE_WAVE->65;case VERDICT->120;
-        default->0;};}
-    private boolean facing(LivingEntity p,double reach){
-        Vec3 d=p.position().subtract(position()).multiply(1,0,1);
-        Vec3 f=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        return d.lengthSqr()<=reach*reach&&d.lengthSqr()>.001&&d.normalize().dot(f)>.1;
-    }
-    private void sweep(ServerLevel world,float amount,double radius){
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,2.8,radius),this::valid))
-            if(Math.abs(p.getY()-getY())<3&&facing(p,radius)&&getSensing().hasLineOfSight(p))p.hurt(damageSources().mobAttack(this),amount);
-    }
-    private void area(ServerLevel world,Vec3 center,float radius,float amount){
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(21,5,21),this::valid))
-            if(getSensing().hasLineOfSight(p)&&Math.abs(p.getY()-center.y)<3&&p.position().multiply(1,0,1).distanceToSqr(center.multiply(1,0,1))<=radius*radius)
-                p.hurt(damageSources().mobAttack(this),amount);
-    }
-    private void warning(ServerLevel world,Vec3 center,double radius){
-        for(int j=0;j<24;j++){
-            double a=j*Math.PI/12;
-            world.sendParticles(ParticleTypes.ASH,center.x+Math.cos(a)*radius,center.y+.15,center.z+Math.sin(a)*radius,1,.1,.01,.1,.01);
-        }
-    }
+    private int duration(int move){return ViyAttackRules.duration(move);}
+    private boolean facing(LivingEntity p,double reach){return ViyAttackExecution.facing(this,p,reach);}
+    private void sweep(ServerLevel world,float amount,double radius){ViyAttackExecution.sweep(this,world,amount,radius,this::valid);}
+    private void area(ServerLevel world,Vec3 center,float radius,float amount){ViyAttackExecution.area(this,world,center,radius,amount,this::valid);}
+    private void warning(ServerLevel world,Vec3 center,double radius){ViyAttackExecution.warning(world,center,radius);}
     private void reachAndHold(ServerLevel world){hold.reachAndHold(this,world,this::valid,this::facing);}
     private ServerPlayer captive(ServerLevel world){return hold.captive(world,this::valid);}
     private void maintainHold(ServerLevel world,int frame){hold.maintainHold(this,world,frame,this::valid,this::curse);}
-    private void summon(ServerLevel world,LivingEntity target){
-        int alive=world.getEntitiesOfClass(ViyServant.class,getBoundingBox().inflate(64,20,64),
-            s->s.isAlive()&&getUUID().equals(s.ownerId())).size();
-        if(alive>=4)return;
-        EntityType<? extends ViyServant>[] types=new EntityType[]{
-            org.slavicmyths.viy.ViyContent.VIY_UPYR.get(),org.slavicmyths.viy.ViyContent.VIY_NAV.get(),
-            org.slavicmyths.viy.ViyContent.VIY_KORNELAP.get(),org.slavicmyths.viy.ViyContent.VIY_KORNELAP.get()};
-        for(int i=0;i<Math.min(4-alive,types.length);i++){
-            ViyServant servant=types[i].create(world);
-            if(servant==null)continue;
-            double a=i*1.57+getYRot()*Math.PI/180;
-            Vec3 point=position().add(Math.cos(a)*4.6,0,Math.sin(a)*4.6);
-            servant.setPos(point.x,getY(),point.z);
-            if(!world.noCollision(servant))continue;
-            servant.link(this,target);
-            world.addFreshEntity(servant);
-            world.sendParticles(ParticleTypes.SOUL,point.x,point.y+.6,point.z,12,.6,.4,.6,.03);
-        }
-    }
-    private void finger(ServerLevel world,LivingEntity target){
-        if(!valid(target))return;
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING,120,0));
-        for(ViyServant s:world.getEntitiesOfClass(ViyServant.class,getBoundingBox().inflate(64),v->getUUID().equals(v.ownerId())))
-            s.setTarget(target);
-    }
+    private void summon(ServerLevel world,LivingEntity target){ViyServantEncounter.summon(this,world,target);}
+    private void finger(ServerLevel world,LivingEntity target){ViyServantEncounter.finger(this,world,target,this::valid);}
     private void stepAction(ServerLevel world,LivingEntity target){
         int frame=actionFrame()+1,move=action();entityData.set(FRAME,frame);
-        if(frame%8==0)world.sendParticles(ParticleTypes.ASH,getX(),getY()+1.4,getZ(),5,1.0,.7,1.0,.02);
-        switch(move){
-            case FIST->{if(frame==22)sweep(world,30,5);}
-            case STOMP->{if(frame==21)warning(world,position(),7);if(frame==37)area(world,position(),7,24);}
-            case RIFT->{
-                if(frame==15||frame==25)warning(world,lockedTarget.add(0,0,0),3.0);
-                if(frame==36||frame==45)area(world,lockedTarget,3.0F,26);
-            }
-            case IRON_HAND->{
-                if(frame==24)reachAndHold(world);
-                if(frame>=25&&frame<=76&&hold.holding())maintainHold(world,frame);
-            }
-            case OPEN_EYES->{if(frame==20)entityData.set(EYES_OPEN,true);}
-            case SUMMON->{if(frame==33)summon(world,target);}
-            case FINGER->{if(frame==27)finger(world,target);}
-            case EYE_WAVE->{
-                if(frame==18)world.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,faceCenter().x,faceCenter().y,faceCenter().z,20,.7,.6,.7,.05);
-                if(frame==43){
-                    sweep(world,25,20);
-                    for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(24),this::valid))
-                        if(facing(p,20)&&seesEye(world,p))curse(p);
-                }
-            }
-            case VERDICT->{
-                if(frame==25||frame==40||frame==55){
-                    int wave=(frame-25)/15;
-                    for(int i=0;i<6;i++){
-                        double a=i*Math.PI/3+wave*.38;
-                        Vec3 center=lockedTarget.add(Math.cos(a)*(3+wave*2),0,Math.sin(a)*(3+wave*2));
-                        warning(world,center,2.7);
-                    }
-                }
-                if(frame==54||frame==69||frame==84){
-                    int wave=(frame-54)/15;
-                    for(int i=0;i<6;i++){
-                        double a=i*Math.PI/3+wave*.38;
-                        Vec3 center=lockedTarget.add(Math.cos(a)*(3+wave*2),0,Math.sin(a)*(3+wave*2));
-                        area(world,center,2.7F,29);
-                    }
-                }
-                if(frame==86||frame==96)warning(world,lockedTarget,5);if(frame==106)area(world,lockedTarget,5,32);
-            }
-            default->{}
-        }
+        ViyAttackExecution.execute(this,world,target,frame,move,()->lockedTarget,this::valid,hold,this::curse,()->entityData.set(EYES_OPEN,true));
         if(frame>=duration(move))finish();
     }
     @Override protected void customServerAiStep(){

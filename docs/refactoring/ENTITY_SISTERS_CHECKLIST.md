@@ -12,3 +12,5 @@ Baseline aa0135bc5193a219ac15dfef5ce08a0f7177deae. Preserve native IDs, all curr
 CI pending for first slice. No item or asset changes.
 
 - Extracted Viy gaze history, eye geometry, curse stages and held-player lifecycle into separate state owners; original thresholds, predicates and effect ordering retained. CI pending.
+
+- Extracted nine Viy attack branches, duration table, facing/sweep/area geometry, servant creation and commanded focus. Native frame and eye synchronization stay in root. CI pending.
