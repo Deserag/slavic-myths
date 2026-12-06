@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect;
@@ -239,6 +240,6 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
  }
  private void ring(ServerLevel w,Vec3 p,double r,SimpleParticleType type){for(int i=0;i<20;i++){double a=i*Math.PI/10;w.sendParticles(type,p.x+r*Math.cos(a),p.y+.12,p.z+r*Math.sin(a),1,.02,.04,.02,0);}}
  @Override public void die(DamageSource s){zones.clear();super.die(s);bar.removeAllPlayers();}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("LamyaCooldown",cooldown);n.putIntArray("LamyaStun",stun);n.putInt("LamyaSequence",sequence);n.putInt("LamyaPhase",seenPhase);if(home!=null){n.putDouble("LamyaX",home.x);n.putDouble("LamyaY",home.y);n.putDouble("LamyaZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==28D)armor.setBaseValue(20D);int[] a=n.getIntArray("LamyaCooldown"),b=n.getIntArray("LamyaStun");for(int i=0;i<Math.min(a.length,cooldown.length);i++)cooldown[i]=Math.max(0,a[i]);for(int i=0;i<Math.min(b.length,3);i++)stun[i]=Math.clamp(b[i],0,100);sequence=Math.max(0,n.getInt("LamyaSequence"));seenPhase=Math.clamp(n.getInt("LamyaPhase"),1,3);if(n.contains("LamyaX"))home=new Vec3(n.getDouble("LamyaX"),n.getDouble("LamyaY"),n.getDouble("LamyaZ"));zones.clear();locked=null;change(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveLamya(n,cooldown,stun,sequence,seenPhase,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=DesertPersistence.readLamya(n,getAttribute(Attributes.ARMOR),cooldown,stun,home);sequence=state.sequence();seenPhase=state.seenPhase();home=state.home();zones.clear();locked=null;change(IDLE);}
 }

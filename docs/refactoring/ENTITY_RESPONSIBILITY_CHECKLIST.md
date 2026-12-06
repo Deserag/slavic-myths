@@ -191,3 +191,11 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   Entity attributes() APIs delegate. Exact original builder expressions, order,
   values, conditional variants and health constants preserved. Added explicit
   source reconstruction and independent builder-expression verification. New CI pending.
+
+- DesertPersistence now owns save/read logic for all seven concrete desert
+  entity classes. Preserved original key names, types, ordering, defaults,
+  cooldown partial copies, legacy armor migration and ant ownership fields.
+  Entity methods retain super calls, state assignment and original post-load
+  action reset/side effects. Explicit source-parity contract compares extracted
+  method bodies to the frozen original; actual CompoundTag offline fixture added
+  to the existing Java 21 entity audit init script. Build/test results pending.

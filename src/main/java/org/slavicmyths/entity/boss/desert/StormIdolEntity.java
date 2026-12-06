@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.sound.StormIdolSounds;
@@ -179,6 +180,6 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  }
  private void ring(ServerLevel w,Vec3 p,double r){for(int i=0;i<16;i++){double a=i*Math.PI/8;w.sendParticles(ParticleTypes.CLOUD,p.x+r*Math.cos(a),p.y-.45,p.z+r*Math.sin(a),1,.05,.1,.05,.015);}}
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("StormCooldown",cooldown);n.putInt("StormSequence",sequence);if(home!=null){n.putDouble("StormX",home.x);n.putDouble("StormY",home.y);n.putDouble("StormZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==24D)armor.setBaseValue(18D);int[] saved=n.getIntArray("StormCooldown");for(int i=0;i<Math.min(saved.length,cooldown.length);i++)cooldown[i]=Math.max(0,saved[i]);sequence=n.getInt("StormSequence");if(n.contains("StormX"))home=new Vec3(n.getDouble("StormX"),n.getDouble("StormY"),n.getDouble("StormZ"));change(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveStormIdol(n,cooldown,sequence,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=DesertPersistence.readStormIdol(n,getAttribute(Attributes.ARMOR),cooldown,home);sequence=state.sequence();home=state.home();change(IDLE);}
 }

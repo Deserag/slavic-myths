@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
@@ -252,6 +253,6 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
   }exposure.keySet().retainAll(near);
  }
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shots.clear();exposure.clear();patches.clear();}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("HalaCooldowns",cd);n.putInt("HalaSequence",sequence);if(home!=null){n.putDouble("HalaHomeX",home.x);n.putDouble("HalaHomeY",home.y);n.putDouble("HalaHomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==16D)armor.setBaseValue(14D);int[] old=n.getIntArray("HalaCooldowns");for(int i=0;i<Math.min(old.length,cd.length);i++)cd[i]=Math.max(0,old[i]);sequence=n.getInt("HalaSequence");if(n.contains("HalaHomeX"))home=new Vec3(n.getDouble("HalaHomeX"),n.getDouble("HalaHomeY"),n.getDouble("HalaHomeZ"));action(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveHala(n,cd,sequence,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=DesertPersistence.readHala(n,getAttribute(Attributes.ARMOR),cd,home);sequence=state.sequence();home=state.home();action(IDLE);}
 }

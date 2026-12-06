@@ -23,6 +23,7 @@ jobs:
       - run: python tools/refactoring/desert_rules_contract.py
       - run: python tools/refactoring/desert_registry_contract.py
       - run: python tools/refactoring/desert_attribute_contract.py
+      - run: python tools/refactoring/desert_persistence_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py

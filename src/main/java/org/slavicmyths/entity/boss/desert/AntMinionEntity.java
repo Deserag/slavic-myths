@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.sound.AntSounds;
@@ -52,6 +53,6 @@ public final class AntMinionEntity extends AntEntity {
   if(!fired&&age>=hit){fired=true;if(legal(t)&&distanceToSqr(t)<(a==DIVE?4:2.25)&&hasLineOfSight(t)&&t.hurt(damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE))){if(accessoryBound&&w.getEntity(owner) instanceof net.minecraft.server.level.ServerPlayer p&&CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t))t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,100),p);Vec3 d=t.position().subtract(position());t.knockback(a==DIVE?1.35:.15,-d.x,-d.z);playSound(AntSounds.BITE.get(),.35F,1.6F);}}
   if(age>=len){action(IDLE);locked=null;rest=anger>0?(flying?36:18):(flying?60:30);}
  }
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID("AntOwner",owner);n.putInt("AntSlot",slot);n.putBoolean("AntDispersing",dispersing);n.putInt("AntFlee",flee);n.putBoolean("AntPlayerBound",playerBound);n.putBoolean("AntAccessoryBound",accessoryBound);n.putLong("AntPlayerUntil",playerUntil);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);owner=n.hasUUID("AntOwner")?n.getUUID("AntOwner"):null;slot=Math.max(0,n.getInt("AntSlot"));dispersing=n.getBoolean("AntDispersing");flee=n.getInt("AntFlee");playerBound=n.getBoolean("AntPlayerBound");accessoryBound=n.getBoolean("AntAccessoryBound");playerUntil=n.getLong("AntPlayerUntil");if(playerBound&&!accessoryBound)getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12);action(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveAntMinion(n,owner,slot,dispersing,flee,playerBound,accessoryBound,playerUntil);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=DesertPersistence.readAntMinion(n);owner=state.owner();slot=state.slot();dispersing=state.dispersing();flee=state.flee();playerBound=state.playerBound();accessoryBound=state.accessoryBound();playerUntil=state.playerUntil();if(playerBound&&!accessoryBound)getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12);action(IDLE);}
 }

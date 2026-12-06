@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.combat.SandKingDamage;
@@ -191,6 +192,6 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
  private void shockwave(ServerLevel w,double radius){if(shockCenter==null)return;for(int i=0;i<32;i++){double a=i*Math.PI/16;Vec3 p=shockCenter.add(Math.cos(a)*radius,.22,Math.sin(a)*radius);w.sendParticles(ParticleTypes.POOF,p.x,p.y,p.z,1,.15,.16,.15,.03);}for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(shockCenter,shockCenter).inflate(radius,3,radius),this::attackable))if(e.position().subtract(shockCenter).horizontalDistanceSqr()<=radius*radius&&hasLineOfSight(e)&&shockHits.add(e.getUUID()))damage(e,22,1.6,shockCenter,.8,false);}
  private void damage(LivingEntity e,float amount,double knock,Vec3 from,double lift,boolean rapid){DamageSource source=rapid?SandKingDamage.combo(this):damageSources().mobAttack(this);if(!e.hurt(source,amount))return;Vec3 d=e.position().subtract(from).multiply(1,0,1);if(d.lengthSqr()<.001)d=forward();e.knockback(knock,-d.x,-d.z);if(lift>0){e.push(0,lift,0);e.hurtMarked=true;}}
  private void dust(ServerLevel w,Vec3 center,double radius,int n){w.sendParticles(ParticleTypes.POOF,center.x,center.y+.3,center.z,n,radius*.55,.5,radius*.55,.04);}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}n.putIntArray("SandKingCooldowns",cooldowns);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==20D)armor.setBaseValue(14D);if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));int[] saved=n.getIntArray("SandKingCooldowns");for(int i=0;i<Math.min(saved.length,cooldowns.length);i++)cooldowns[i]=Math.max(0,saved[i]);entityData.set(ACTION,IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveSandKing(n,cooldowns,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);home=DesertPersistence.readSandKing(n,getAttribute(Attributes.ARMOR),cooldowns,home);entityData.set(ACTION,IDLE);}
 }

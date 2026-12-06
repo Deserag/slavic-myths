@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.geometry.IndrikGeometry;
@@ -132,6 +133,6 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  private void dust(ServerLevel w,Vec3 p,double r){for(int i=0;i<16;i++){double a=i*Math.PI/8;w.sendParticles(ParticleTypes.CLOUD,p.x+r*Math.cos(a),p.y+.15,p.z+r*Math.sin(a),1,.1,.08,.1,.01);}}
  private void updateShards(ServerLevel w){for(var it=shards.listIterator();it.hasNext();){Shard shard=it.next();Vec3 start=shard.pos(),end=start.add(shard.vel());if(shard.ttl()<=0||!w.isLoaded(BlockPos.containing(end))){it.remove();continue;}var block=w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));double best=block.getType()==HitResult.Type.MISS?Double.POSITIVE_INFINITY:start.distanceToSqr(block.getLocation());LivingEntity struck=null;for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),this::hostile)){var box=e.getBoundingBox().inflate(.25);double d=box.contains(start)?0:box.clip(start,end).map(start::distanceToSqr).orElse(Double.POSITIVE_INFINITY);if(d<best){best=d;struck=e;}}if(struck!=null){struck.hurt(damageSources().mobAttack(this),14);it.remove();continue;}if(block.getType()!=HitResult.Type.MISS){it.remove();continue;}w.sendParticles(ParticleTypes.END_ROD,end.x,end.y,end.z,3,.06,.06,.06,0);it.set(new Shard(end,shard.vel(),shard.ttl()-1));}}
  @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shards.clear();}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("IndrikCooldowns",cd);n.putInt("IndrikSequence",sequence);if(home!=null){n.putDouble("IndrikHomeX",home.x);n.putDouble("IndrikHomeY",home.y);n.putDouble("IndrikHomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==18D)armor.setBaseValue(16D);int[] saved=n.getIntArray("IndrikCooldowns");for(int i=0;i<Math.min(saved.length,cd.length);i++)cd[i]=Math.max(0,saved[i]);sequence=n.getInt("IndrikSequence");if(n.contains("IndrikHomeX"))home=new Vec3(n.getDouble("IndrikHomeX"),n.getDouble("IndrikHomeY"),n.getDouble("IndrikHomeZ"));action(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveIndrik(n,cd,sequence,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=DesertPersistence.readIndrik(n,getAttribute(Attributes.ARMOR),cd,home);sequence=state.sequence();home=state.home();action(IDLE);}
 }

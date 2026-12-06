@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.desert.AntContent;
@@ -108,6 +109,6 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
   }playSound(AntSounds.CALL.get(),1.5F,flying?1.2F:.8F);
  }
  @Override public void die(DamageSource source){super.die(source);bar.removeAllPlayers();if(level() instanceof ServerLevel w)for(var a:colony(w))a.disperse();}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putIntArray("AntCooldowns",cd);if(home!=null){n.putDouble("AntHomeX",home.x);n.putDouble("AntHomeY",home.y);n.putDouble("AntHomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);int[] c=n.getIntArray("AntCooldowns");for(int i=0;i<Math.min(c.length,cd.length);i++)cd[i]=Math.max(0,c[i]);if(n.contains("AntHomeX"))home=new Vec3(n.getDouble("AntHomeX"),n.getDouble("AntHomeY"),n.getDouble("AntHomeZ"));action(IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveAntQueen(n,cd,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);home=DesertPersistence.readAntQueen(n,cd,home);action(IDLE);}
 }

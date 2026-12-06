@@ -14,5 +14,15 @@ gradle.projectsEvaluated {
             languageVersion = JavaLanguageVersion.of(21)
         }
     }
-    p.tasks.named('check').configure { dependsOn 'verifyEntityClassLayoutOffline' }
+    p.tasks.register('verifyDesertPersistenceOffline', JavaExec) {
+        dependsOn p.tasks.named('classes'), p.tasks.named('entityLayoutAuditClasses')
+        classpath = p.sourceSets.entityLayoutAudit.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.DesertPersistenceOffline'
+        javaLauncher = p.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+    p.tasks.named('check').configure {
+        dependsOn 'verifyEntityClassLayoutOffline', 'verifyDesertPersistenceOffline'
+    }
 }
