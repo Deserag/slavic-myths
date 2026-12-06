@@ -18,7 +18,24 @@ ENTITY_SUFFIX = re.compile(r"(Entity|Boss|Creature|Mob|Monster|Animal|Spirit|Pro
 ACTIVE = ("src/main/java/", "src/main/resources/", "tools/", "build.gradle", ".github/workflows/")
 
 
+def has_legacy_reference(content, legacy):
+    # A moved class may share its prefix with a registration or helper class
+    # (WinterOwl vs WinterOwlContent). Only match complete Java identifiers.
+    return (re.search(r"(?<![\w$])" + re.escape(legacy) + r"(?![\w$])", content) is not None
+            or legacy.replace(".", "/") + ".java" in content)
+
+
+def verify_reference_matcher():
+    name = "org.slavicmyths.example.OldEntity"
+    assert has_legacy_reference("import " + name + ";", name)
+    assert has_legacy_reference(name + ".Nested.class", name)
+    assert has_legacy_reference(name.replace(".", "/") + ".java", name)
+    assert not has_legacy_reference(name + "Content.init();", name)
+    assert not has_legacy_reference(name + "Renderer", name)
+
+
 def main():
+    verify_reference_matcher()
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
     sources = {}
     errors = []
@@ -35,7 +52,7 @@ def main():
         if path not in ("tools/refactoring/entity_architecture_inventory.py", "tools/refactoring/entity_migrations.json", "tools/refactoring/entity_migration_contract.py"):
             for legacy, new in MOVED.items():
                 name = legacy.rsplit(".", 1)[-1]
-                if legacy in content or legacy.replace(".", "/") + ".java" in content:
+                if has_legacy_reference(content, legacy):
                     if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
                         errors.append("stale migrated reference: " + path + " -> " + legacy)
                     else:
