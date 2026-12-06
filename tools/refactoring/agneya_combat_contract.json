@@ -1,0 +1,24 @@
+{
+  "baseline": "70bc4968fc387ce546f604be68dc1665fef4ddc7",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/AgneyaBoss.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+      "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.combat.AgneyaCombat;"
+    },
+    {
+      "old": "private double reachSq(LivingEntity target) {\n        double reach = getBbWidth()*.5D + target.getBbWidth()*.5D + 1.65D;\n        return reach*reach;\n    }",
+      "new": "private double reachSq(LivingEntity target){return AgneyaCombat.reachSq(this,target);}"
+    },
+    {
+      "old": "            if (swingTick == 14) {\n                playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, .7F);\n                if(level() instanceof net.minecraft.server.level.ServerLevel world){\n                    var front=net.minecraft.world.phys.Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();\n                    for(var target:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(3,1.5,3),p->org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.AREA))){\n                        var delta=target.position().subtract(position()).multiply(1,0,1);if(distanceToSqr(target)>reachSq(target)||delta.lengthSqr()<.001||delta.normalize().dot(front)<(shieldStrike()?.65:.25)||!getSensing().hasLineOfSight(target))continue;\n                        if(target.hurt(damageSources().mobAttack(this),shieldStrike()?10F:(float)getAttributeValue(Attributes.ATTACK_DAMAGE))){if(shieldStrike()&&org.slavicmyths.combat.CombatTargeting.canControl(this,target))target.knockback(1.0,getX()-target.getX(),getZ()-target.getZ());playSound(shieldStrike()?SoundEvents.SHIELD_BLOCK:SoundEvents.PLAYER_ATTACK_STRONG,1F,.8F);}\n                    }\n                }\n            }\n",
+      "new": "            if(swingTick==14)AgneyaCombat.impact(this);\n"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/AgneyaCombat.java": [
+      "public static double reachSq(AgneyaBoss boss,LivingEntity target) {\n        double reach = boss.getBbWidth()*.5D + target.getBbWidth()*.5D + 1.65D;\n        return reach*reach;\n    }",
+      "public static void impact(AgneyaBoss boss){\n                boss.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, .7F);\n                if(boss.level() instanceof net.minecraft.server.level.ServerLevel world){\n                    var front=net.minecraft.world.phys.Vec3.directionFromRotation(0,boss.getYRot()).multiply(1,0,1).normalize();\n                    for(var target:world.getEntitiesOfClass(LivingEntity.class,boss.getBoundingBox().inflate(3,1.5,3),p->org.slavicmyths.combat.CombatTargeting.canAttack(boss,p,org.slavicmyths.combat.CombatTargeting.Context.AREA))){\n                        var delta=target.position().subtract(boss.position()).multiply(1,0,1);if(boss.distanceToSqr(target)>reachSq(boss,target)||delta.lengthSqr()<.001||delta.normalize().dot(front)<(boss.shieldStrike()?.65:.25)||!boss.getSensing().hasLineOfSight(target))continue;\n                        if(target.hurt(boss.damageSources().mobAttack(boss),boss.shieldStrike()?10F:(float)boss.getAttributeValue(Attributes.ATTACK_DAMAGE))){if(boss.shieldStrike()&&org.slavicmyths.combat.CombatTargeting.canControl(boss,target))target.knockback(1.0,boss.getX()-target.getX(),boss.getZ()-target.getZ());boss.playSound(boss.shieldStrike()?SoundEvents.SHIELD_BLOCK:SoundEvents.PLAYER_ATTACK_STRONG,1F,.8F);}\n                    }\n                }\n            }"
+    ]
+  }
+}

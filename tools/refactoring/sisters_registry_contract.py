@@ -20,7 +20,8 @@ def verify():
         from ledeya_archery_contract import restore_ledeya_archery
         from sisters_heavy_combat_contract import restore_sisters_heavy_combat
         from gluheya_bell_contract import restore_gluheya_bell
-        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_ledeya_archery(path,restore_sisters_heavy_combat(path,restore_gluheya_bell(path,(ROOT/path).read_text(encoding="utf-8"))))))))))==before,path
+        from agneya_combat_contract import restore_agneya_combat
+        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_ledeya_archery(path,restore_sisters_heavy_combat(path,restore_gluheya_bell(path,restore_agneya_combat(path,(ROOT/path).read_text(encoding="utf-8")))))))))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

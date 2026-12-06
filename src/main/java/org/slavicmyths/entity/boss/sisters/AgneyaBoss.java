@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.AgneyaCombat;
 
 import java.util.EnumSet;
 import net.minecraft.network.chat.Component;
@@ -67,10 +68,7 @@ public final class AgneyaBoss extends Monster {
 
     public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.agneyaBoss();}
 
-    private double reachSq(LivingEntity target) {
-        double reach = getBbWidth()*.5D + target.getBbWidth()*.5D + 1.65D;
-        return reach*reach;
-    }
+    private double reachSq(LivingEntity target){return AgneyaCombat.reachSq(this,target);}
 
     private void startMaceAttack() {
         if (swingTick >= 0 || cooldown > 0 || level().isClientSide) return;
@@ -87,16 +85,7 @@ public final class AgneyaBoss extends Monster {
         if (level().isClientSide) return;
         if (cooldown > 0) --cooldown;
         if (swingTick >= 0) {
-            if (swingTick == 14) {
-                playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1F, .7F);
-                if(level() instanceof net.minecraft.server.level.ServerLevel world){
-                    var front=net.minecraft.world.phys.Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-                    for(var target:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(3,1.5,3),p->org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.AREA))){
-                        var delta=target.position().subtract(position()).multiply(1,0,1);if(distanceToSqr(target)>reachSq(target)||delta.lengthSqr()<.001||delta.normalize().dot(front)<(shieldStrike()?.65:.25)||!getSensing().hasLineOfSight(target))continue;
-                        if(target.hurt(damageSources().mobAttack(this),shieldStrike()?10F:(float)getAttributeValue(Attributes.ATTACK_DAMAGE))){if(shieldStrike()&&org.slavicmyths.combat.CombatTargeting.canControl(this,target))target.knockback(1.0,getX()-target.getX(),getZ()-target.getZ());playSound(shieldStrike()?SoundEvents.SHIELD_BLOCK:SoundEvents.PLAYER_ATTACK_STRONG,1F,.8F);}
-                    }
-                }
-            }
+            if(swingTick==14)AgneyaCombat.impact(this);
             if (++swingTick >= MACE_ATTACK_TICKS) {
                 swingTick = -1;
                 cooldown = 15;
