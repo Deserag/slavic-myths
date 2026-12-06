@@ -20,3 +20,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted eight native save schemas (pair, Gluheya, spirits, barrier, zone, Viy servants and both bolts). All keys/defaults/clamps, missing-field behavior and native superclass/sync order preserved. Added actual CompoundTag fixture; CI pending.
 
 - Extracted Gluheya dagger flight/lodged-hit history as one transient state owner, and canonical attack lengths/phase-one selection. Original iterator clear/break order, four-hit threshold and native pull transition maintained. CI pending.
+
+- Extracted Ledeya arrow construction, aimed/rapid shots, clear-column geometry, rain telegraph/release and signal-arrow lifecycle. Retained native attack enum identity and exact RNG/arrow insertion order. CI pending.

@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.LedeyaArchery;
 
 import java.util.EnumSet;
 import net.minecraft.network.chat.Component;
@@ -113,61 +114,15 @@ public final class LedeyaBoss extends Monster {
             && getSensing().hasLineOfSight(target);
     }
 
-    private Arrow arrow(Vec3 origin, double damage, boolean tipped) {
-        ItemStack stack = new ItemStack(tipped ? Items.TIPPED_ARROW : Items.ARROW);
-        if (tipped) {
-            MobEffectInstance effect = switch (getRandom().nextInt(4)) {
-                case 0 -> new MobEffectInstance(MobEffects.POISON, 90);
-                case 1 -> new MobEffectInstance(MobEffects.WITHER, 65);
-                case 2 -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 1);
-                default -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 70, 1);
-            };
-            stack.set(DataComponents.POTION_CONTENTS, new PotionContents(
-                Optional.empty(), Optional.empty(), List.of(effect)));
-        }
-        Arrow arrow = new Arrow(level(), this, stack, new ItemStack(Items.BOW));
-        arrow.setPos(origin.x, origin.y, origin.z);
-        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
-        arrow.setBaseDamage(damage);
-        return arrow;
-    }
+    private Arrow arrow(Vec3 origin,double damage,boolean tipped){return LedeyaArchery.arrow(this,origin,damage,tipped);}
 
-    private void fireAt(LivingEntity target, boolean rapid) {
-        Vec3 origin = position().add(0, 3.55, 0);
-        Vec3 aim = target.getEyePosition().subtract(origin);
-        double lift = aim.horizontalDistance() * .11;
-        Arrow arrow = arrow(origin, rapid ? 1.4 : 2.6, true);
-        arrow.shoot(aim.x, aim.y + lift, aim.z, rapid ? 2.1F : 2.4F, rapid ? 3F : .7F);
-        if (level().addFreshEntity(arrow)) playSound(SoundEvents.ARROW_SHOOT, 1F, rapid ? 1.22F : .9F);
-    }
+    private void fireAt(LivingEntity target,boolean rapid){LedeyaArchery.fireAt(this,target,rapid);}
 
-    private boolean clearColumn(Vec3 bottom, Vec3 top) {
-        return level().hasChunkAt(BlockPos.containing(top))
-            && level().clip(new ClipContext(bottom, top, ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
-    }
+    private boolean clearColumn(Vec3 bottom,Vec3 top){return LedeyaArchery.clearColumn(this,bottom,top);}
 
-    private void warnRain(ServerLevel world) {
-        for (int i = 0; i < 12; i++) {
-            double angle = i * Math.PI / 6;
-            world.sendParticles(ParticleTypes.SNOWFLAKE, rainCenter.x + 2.3 * Math.cos(angle),
-                rainCenter.y + .1, rainCenter.z + 2.3 * Math.sin(angle), 1, 0, 0, 0, 0);
-        }
-    }
+    private void warnRain(ServerLevel world){LedeyaArchery.warnRain(world,rainCenter);}
 
-    private void releaseRain(ServerLevel world) {
-        for (int i = 0; i < 9; i++) {
-            double angle = i * Math.PI / 4;
-            double radius = i == 8 ? 0 : 1.75;
-            Vec3 floor = rainCenter.add(radius * Math.cos(angle), 0, radius * Math.sin(angle));
-            Vec3 origin = floor.add(0, 8, 0);
-            if (!clearColumn(floor, origin)) continue;
-            Arrow arrow = arrow(origin, 1.9, true);
-            arrow.shoot(0, -1, 0, 1.25F, 0);
-            world.addFreshEntity(arrow);
-        }
-        world.playSound(null, BlockPos.containing(rainCenter), SoundEvents.ARROW_SHOOT, getSoundSource(), 1F, .78F);
-    }
+    private void releaseRain(ServerLevel world){LedeyaArchery.releaseRain(this,world,()->rainCenter,this::getSoundSource);}
 
     @Override public void aiStep() {
         super.aiStep();
@@ -183,15 +138,11 @@ public final class LedeyaBoss extends Monster {
             if (tick == 18) {
                 Vec3 origin = position().add(0, 3.55, 0);
                 if (onGround() && canShoot(target) && clearColumn(origin, origin.add(0, 6, 0))) {
-                    for (int i = -1; i <= 1; i++) {
-                        Arrow signal = arrow(origin, 0, false);
-                        signal.shoot(i * .13, 1, 0, 1.15F, 0);
-                        if (world.addFreshEntity(signal)) signals.add(signal);
-                    }
+                    archery.fireSignals(this,world,origin);
                     playSound(SoundEvents.ARROW_SHOOT, 1F, .82F);
                 } else rainCenter = null;
             }
-            if (tick == 33 && !signals.isEmpty()) releaseRain(world);
+            if (tick == 33 && archery.hasSignals()) releaseRain(world);
         } else if (isAlive() && onGround() && canShoot(target)) {
             if (attack == Attack.SHOT && tick == 16) fireAt(target, false);
             if (attack == Attack.RAPID && tick >= 10 && tick <= 34 && (tick - 10) % 6 == 0
@@ -203,12 +154,9 @@ public final class LedeyaBoss extends Monster {
         if (tick >= attack.duration) finishAttack();
     }
 
-    private final java.util.ArrayList<Arrow> signals = new java.util.ArrayList<>(3);
+    private final LedeyaArchery archery = new LedeyaArchery();
 
-    private void clearSignals() {
-        signals.forEach(Arrow::discard);
-        signals.clear();
-    }
+    private void clearSignals(){archery.clearSignals();}
 
     private void finishAttack() {
         clearSignals();

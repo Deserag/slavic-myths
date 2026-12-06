@@ -17,7 +17,8 @@ def verify():
         from sister_pair_combat_contract import restore_sister_pair_combat
         from sisters_persistence_contract import restore_sisters_persistence
         from gluheya_hunt_contract import restore_gluheya_hunt
-        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,(ROOT/path).read_text(encoding="utf-8")))))))==before,path
+        from ledeya_archery_contract import restore_ledeya_archery
+        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_ledeya_archery(path,(ROOT/path).read_text(encoding="utf-8"))))))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path
