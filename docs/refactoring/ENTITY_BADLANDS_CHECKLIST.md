@@ -96,3 +96,14 @@ Basilisk 1400+240 per extra member (max 2600), Clay 1800/900 and phase-2 damage
 No production code, assertion category, threshold strictness or test coverage removed.
 Baseline Badlands test-source compilation and nine-attribute extraction builds PASS
 (47632172448 and 47632308389). Re-run new combined rule tests and final build.
+
+### Basilisk effect and network boundary
+
+BasiliskStone implementation is in effect/, with all NBT keys, stage and rescue
+validation, modifiers and event bodies unchanged. The old class forwards all 13
+public APIs without holding state, protecting Codex item consumers and existing
+bootstrap listener references. The entity and server payload handler directly use
+the canonical implementation. BasiliskNetwork relocated into network/ with the
+original Rescue payload type ID, codec, handler and registrar version; root listener
+and client adapter only change FQN. Existing source baseline and new exact effect
+facade gate validate this split. No client class imported by common effect/network.

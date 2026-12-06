@@ -4,7 +4,7 @@ import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
 import org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose;
 import org.slavicmyths.entity.boss.badlands.rules.BasiliskRules;
-import org.slavicmyths.badlands.BasiliskStone;
+import org.slavicmyths.entity.boss.badlands.effect.BasiliskStone;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 

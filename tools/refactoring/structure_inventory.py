@@ -145,6 +145,7 @@ def main():
         "org.slavicmyths.badlands.kingdom.MalachiteGuard": "org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard",
         "org.slavicmyths.badlands.GriffonBoss": "org.slavicmyths.entity.boss.badlands.GriffonBoss",
         "org.slavicmyths.badlands.GriffonVulture": "org.slavicmyths.entity.boss.badlands.GriffonVulture",
+        "org.slavicmyths.badlands.BasiliskNetwork": "org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork",
     }
     expected_root = old_root
     for old_name, new_name in relocations.items():

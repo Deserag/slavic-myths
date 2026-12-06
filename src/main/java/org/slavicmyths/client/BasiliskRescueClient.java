@@ -8,7 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.slavicmyths.badlands.BasiliskNetwork;
+import org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork;
 import org.slavicmyths.registry.ModEffects;
 
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)

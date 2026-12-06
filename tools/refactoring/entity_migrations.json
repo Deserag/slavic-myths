@@ -1035,6 +1035,11 @@
       "old": "org.slavicmyths.badlands.GriffonVulture",
       "new": "org.slavicmyths.entity.boss.badlands.GriffonVulture",
       "baseline": "73fa031c6880015bac57976ab2ae6cc03bd598df"
+    },
+    {
+      "old": "org.slavicmyths.badlands.BasiliskNetwork",
+      "new": "org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork",
+      "baseline": "490cba06e72d43cd2ff7c75676573cd4a7543562"
     }
   ],
   "registration_baselines": [

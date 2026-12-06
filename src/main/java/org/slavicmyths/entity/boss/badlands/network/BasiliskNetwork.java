@@ -1,4 +1,5 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.network;
+import org.slavicmyths.entity.boss.badlands.effect.BasiliskStone;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

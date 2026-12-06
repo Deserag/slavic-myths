@@ -175,7 +175,7 @@ public final class SlavicMyths {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::block);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::rescue);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::leftBlock);
-        bus.addListener(org.slavicmyths.badlands.BasiliskNetwork::register);
+        bus.addListener(org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork::register);
         org.slavicmyths.auka.AukaContent.init(bus);
         org.slavicmyths.sanctuary.SanctuaryContent.init(bus);
         org.slavicmyths.guardians.GuardianContent.init(bus);
