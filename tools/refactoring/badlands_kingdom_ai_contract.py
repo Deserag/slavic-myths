@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+from badlands_copper_hazard_contract import restore_copper_hazards
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "tools/refactoring/badlands_kingdom_ai_contract.json").read_text(encoding="utf-8"))
@@ -23,7 +24,7 @@ def main():
     for fqcn, row in MANIFEST["entities"].items():
         old = subprocess.check_output(["git", "show", MANIFEST["baseline"] + ":" + row["path"]], cwd=ROOT, text=True, encoding="utf-8")
         new = (ROOT / row["path"]).read_text(encoding="utf-8")
-        restored = restore_kingdom_ai(fqcn, new)
+        restored = restore_kingdom_ai(fqcn, restore_copper_hazards(fqcn, new))
         restored = restored.replace("\nimport org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;", "").replace("\nimport org.slavicmyths.entity.boss.badlands.ai.MalachiteMineGoal;", "")
         assert restored == old, fqcn
     print("PASS kingdom AI call-site and mining goal registration parity")
