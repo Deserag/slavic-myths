@@ -32,3 +32,5 @@ CI pending for first slice. No item or asset changes.
 - Separated Viy gaze accounting from world sensing and curse application. Added offline checks for continuous gaze, ten short glances, three-tick interruption, held-player lazy skip, independent UUIDs, expiry and pruning. CI pending.
 
 - Extracted independent Viy, Lomeya and Neveya selectors, preserving original counter increments and phase checks. Added differential cases for those selectors, pair combinations and duration tables. CI pending.
+
+- Extracted pair partner identity, target acquisition/closer choice and native ranged/melee positioning. Preserve root null-target reset, target setter order, distance calculation timing and partner validity. CI pending.

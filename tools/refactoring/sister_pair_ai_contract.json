@@ -1,0 +1,39 @@
+{
+  "baseline": "0466959e95809738744d85592d1f9a1073cd2851",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/SisterBoss.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.sisters.rules.SisterAttackRules;",
+      "new": "import org.slavicmyths.entity.boss.sisters.rules.SisterAttackRules;\nimport org.slavicmyths.entity.boss.sisters.ai.SisterPairTargeting;"
+    },
+    {
+      "old": "private SisterBoss loadedPartner(ServerLevel world) {\n        if (partner==null) return null;\n        return world.getEntity(partner) instanceof SisterBoss sister && sister.isAlive() && encounter!=null && encounter.equals(sister.encounter) ? sister : null;\n    }",
+      "new": "private SisterBoss loadedPartner(ServerLevel world){return SisterPairTargeting.loadedPartner(world,partner,encounter);}"
+    },
+    {
+      "old": "private boolean valid(LivingEntity p) {return p!=null && p!=this && !(p instanceof SisterBoss) && !(p instanceof FeverSpirit) && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }",
+      "new": "private boolean valid(LivingEntity p){return SisterPairTargeting.valid(this,p);}"
+    },
+    {
+      "old": "        LivingEntity victim=valid(getTarget())?getTarget():null;\n        if(victim==null&&ally!=null&&valid(ally.getTarget())){victim=ally.getTarget();setTarget(victim);}\n",
+      "new": "        LivingEntity victim=SisterPairTargeting.primary(this,ally,this::valid);\n"
+    },
+    {
+      "old": "        if (ally!=null && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<distanceToSqr(victim)) victim=ally.getTarget();\n",
+      "new": "        victim=SisterPairTargeting.closer(this,ally,victim,this::valid);\n"
+    },
+    {
+      "old": "        if (isTryaseya()) {\n            // RangedAttackGoal owns approach/aiming; retreat at 12 blocks and\n            // keep a preferred annulus of 12-20 blocks without melee pursuit.\n            double horizontal=position().subtract(victim.position()).multiply(1,0,1).length();\n            if (horizontal<12) {\n                Vec3 away=position().subtract(victim.position()).multiply(1,0,1).normalize();\n                if (away.lengthSqr()>.001) {\n                    Vec3 retreat=position().add(away.scale(6));\n                    if (world.hasChunkAt(BlockPos.containing(retreat))) getNavigation().moveTo(retreat.x,Math.max(victim.getY()+1.5,getY()),retreat.z,1.4);\n                }\n            } else if (horizontal<=20) getNavigation().stop();\n        } else {\n            // MeleeAttackGoal handles charging and melee hits.\n            if (ally!=null && ally.isTryaseya() && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<900 && !(getLastHurtByMob()==victim)) setTarget(ally.getTarget());\n        }\n",
+      "new": "        SisterPairTargeting.positionForAttack(this,world,ally,victim,this::valid);\n"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/ai/SisterPairTargeting.java": [
+      "public static SisterBoss loadedPartner(ServerLevel world,UUID partner,UUID encounter) {\n        if (partner==null) return null;\n        return world.getEntity(partner) instanceof SisterBoss sister && sister.isAlive() && encounter!=null && encounter.equals(sister.encounterId()) ? sister : null;\n    }",
+      "public static boolean valid(SisterBoss boss,LivingEntity p){return p!=null && p!=boss && !(p instanceof SisterBoss) && !(p instanceof FeverSpirit) && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(boss,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }",
+      "public static LivingEntity primary(SisterBoss boss,SisterBoss ally,Predicate<LivingEntity> valid){\n        LivingEntity victim=valid.test(boss.getTarget())?boss.getTarget():null;\n        if(victim==null&&ally!=null&&valid.test(ally.getTarget())){victim=ally.getTarget();boss.setTarget(victim);}\n        return victim;\n    }",
+      "public static LivingEntity closer(SisterBoss boss,SisterBoss ally,LivingEntity victim,Predicate<LivingEntity> valid){\n        if (ally!=null && valid.test(ally.getTarget()) && boss.distanceToSqr(ally.getTarget())<boss.distanceToSqr(victim)) victim=ally.getTarget();\n        return victim;\n    }",
+      "public static void positionForAttack(SisterBoss boss,ServerLevel world,SisterBoss ally,LivingEntity victim,Predicate<LivingEntity> valid){\n        if (boss.isTryaseya()) {\n            // RangedAttackGoal owns approach/aiming; retreat at 12 blocks and\n            // keep a preferred annulus of 12-20 blocks without melee pursuit.\n            double horizontal=boss.position().subtract(victim.position()).multiply(1,0,1).length();\n            if (horizontal<12) {\n                Vec3 away=boss.position().subtract(victim.position()).multiply(1,0,1).normalize();\n                if (away.lengthSqr()>.001) {\n                    Vec3 retreat=boss.position().add(away.scale(6));\n                    if (world.hasChunkAt(BlockPos.containing(retreat))) boss.getNavigation().moveTo(retreat.x,Math.max(victim.getY()+1.5,boss.getY()),retreat.z,1.4);\n                }\n            } else if (horizontal<=20) boss.getNavigation().stop();\n        } else {\n            // MeleeAttackGoal handles charging and melee hits.\n            if (ally!=null && ally.isTryaseya() && valid.test(ally.getTarget()) && boss.distanceToSqr(ally.getTarget())<900 && !(boss.getLastHurtByMob()==victim)) boss.setTarget(ally.getTarget());\n        }\n    }"
+    ]
+  }
+}

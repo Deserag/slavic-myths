@@ -22,7 +22,8 @@ def verify():
         from gluheya_bell_contract import restore_gluheya_bell
         from agneya_combat_contract import restore_agneya_combat
         from sisters_attack_selection_contract import restore_sisters_selection
-        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_ledeya_archery(path,restore_sisters_heavy_combat(path,restore_gluheya_bell(path,restore_agneya_combat(path,restore_sisters_selection(path,(ROOT/path).read_text(encoding="utf-8"))))))))))))==before,path
+        from sister_pair_ai_contract import restore_sister_pair_ai
+        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_ledeya_archery(path,restore_sisters_heavy_combat(path,restore_gluheya_bell(path,restore_agneya_combat(path,restore_sisters_selection(path,restore_sister_pair_ai(path,(ROOT/path).read_text(encoding="utf-8")))))))))))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

@@ -14,7 +14,8 @@ def verify():
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
         from gluheya_hunt_contract import restore_gluheya_hunt
         from gluheya_bell_contract import restore_gluheya_bell
-        assert restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_gluheya_bell(path,(ROOT/path).read_text(encoding="utf-8"))))==before,path
+        from sister_pair_ai_contract import restore_sister_pair_ai
+        assert restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_gluheya_bell(path,restore_sister_pair_ai(path,(ROOT/path).read_text(encoding="utf-8")))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

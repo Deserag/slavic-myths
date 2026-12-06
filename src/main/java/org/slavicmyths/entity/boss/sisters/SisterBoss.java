@@ -6,6 +6,7 @@ import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 import org.slavicmyths.entity.boss.sisters.combat.SisterPairCombat;
 import org.slavicmyths.entity.boss.sisters.encounter.SisterSummons;
 import org.slavicmyths.entity.boss.sisters.rules.SisterAttackRules;
+import org.slavicmyths.entity.boss.sisters.ai.SisterPairTargeting;
 
 import org.slavicmyths.sisters.SistersContent;
 import org.slavicmyths.sisters.SistersLedger;
@@ -115,10 +116,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
     @Override public void stopSeenByPlayer(ServerPlayer player) {super.stopSeenByPlayer(player);bar.removePlayer(player);}
     @Override public boolean removeWhenFarAway(double distance) {return false;}
 
-    private SisterBoss loadedPartner(ServerLevel world) {
-        if (partner==null) return null;
-        return world.getEntity(partner) instanceof SisterBoss sister && sister.isAlive() && encounter!=null && encounter.equals(sister.encounter) ? sister : null;
-    }
+    private SisterBoss loadedPartner(ServerLevel world){return SisterPairTargeting.loadedPartner(world,partner,encounter);}
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
@@ -126,10 +124,9 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         if (encounter!=null && !enraged() && SistersLedger.get(world).partnerDied(encounter,isTryaseya())) { entityData.set(RAGE,true); if (isTryaseya()) world.playSound(null,blockPosition(),TryaseyaSounds.ENRAGE.get(),SoundSource.HOSTILE,1.35F,.86F); }
         bar.setProgress(Math.clamp(getHealth()/Math.max(1,getMaxHealth()),0,1));
         SisterBoss ally=loadedPartner(world);
-        LivingEntity victim=valid(getTarget())?getTarget():null;
-        if(victim==null&&ally!=null&&valid(ally.getTarget())){victim=ally.getTarget();setTarget(victim);}
+        LivingEntity victim=SisterPairTargeting.primary(this,ally,this::valid);
         if (victim==null) { if (action()!=IDLE) resetAttack();return; }
-        if (ally!=null && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<distanceToSqr(victim)) victim=ally.getTarget();
+        victim=SisterPairTargeting.closer(this,ally,victim,this::valid);
         if (action()!=IDLE) {
             getNavigation().stop();
             int frame=actionFrame()+1;
@@ -140,21 +137,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
             return;
         }
         double d=distanceToSqr(victim);
-        if (isTryaseya()) {
-            // RangedAttackGoal owns approach/aiming; retreat at 12 blocks and
-            // keep a preferred annulus of 12-20 blocks without melee pursuit.
-            double horizontal=position().subtract(victim.position()).multiply(1,0,1).length();
-            if (horizontal<12) {
-                Vec3 away=position().subtract(victim.position()).multiply(1,0,1).normalize();
-                if (away.lengthSqr()>.001) {
-                    Vec3 retreat=position().add(away.scale(6));
-                    if (world.hasChunkAt(BlockPos.containing(retreat))) getNavigation().moveTo(retreat.x,Math.max(victim.getY()+1.5,getY()),retreat.z,1.4);
-                }
-            } else if (horizontal<=20) getNavigation().stop();
-        } else {
-            // MeleeAttackGoal handles charging and melee hits.
-            if (ally!=null && ally.isTryaseya() && valid(ally.getTarget()) && distanceToSqr(ally.getTarget())<900 && !(getLastHurtByMob()==victim)) setTarget(ally.getTarget());
-        }
+        SisterPairTargeting.positionForAttack(this,world,ally,victim,this::valid);
         if (cooldown>0) {cooldown--;return;}
         if (d>900 || !getSensing().hasLineOfSight(victim)) return;
         int next=SisterAttackRules.choose(this::isTryaseya,()->attackNumber++,()->ally!=null,()->ally.action(),d);
@@ -191,7 +174,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         if (action()==WALL || action()==SPIKES || action()==ZONE) world.sendParticles(new DustParticleOptions(hue,1.1F),lockedTarget.x,lockedTarget.y+.07,lockedTarget.z,7,1.3,.02,1.3,.01);
     }
     private boolean clearSight(LivingEntity target){return SisterPairCombat.clearSight(this,target);}
-    private boolean valid(LivingEntity p) {return p!=null && p!=this && !(p instanceof SisterBoss) && !(p instanceof FeverSpirit) && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
+    private boolean valid(LivingEntity p){return SisterPairTargeting.valid(this,p);}
     private void resolve(ServerLevel world,LivingEntity target,SisterBoss ally){SisterPairCombat.resolve(this,world,target,ally,this::valid,()->lockedTarget);}
     private void createWall(ServerLevel world,LivingEntity target){SisterSummons.createWall(this,world,target);}
     /** Corresponds to the swinging modeled lantern attached to the right hand. */
