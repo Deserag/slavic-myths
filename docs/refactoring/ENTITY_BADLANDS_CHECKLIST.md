@@ -270,3 +270,7 @@ ClayGolemTerrainHazards owns temporary block and trap lists, collision-safe plac
 ### Griffon grab execution
 
 GriffonGrabAttack owns grab victim, accumulated escape damage, carry origin and collision-checked teleport/release. Dive origin remains on the boss; original grab origin is assigned at successful contact and used only during this attack. Native damage, targeting, flight and transition callbacks retained; reset and death release are explicit. CI pending.
+
+### Native area combat boundary
+
+BadlandsAreaCombat owns the six boss area/hit execution policies. Shared flat-vector operation is canonical inside this component, but validity, strict inequalities, lazy aim/phase/LOS reads, dedup and cap mutation order, control permission and secondary effects remain distinct. All six entity facades delegate. No stat, damage, resource or native attack dispatch changes. Exact historical reconstruction composes the prior hazard gates. CI pending.

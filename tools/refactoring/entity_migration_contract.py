@@ -26,6 +26,7 @@ from badlands_aspid_blade_contract import restore_aspid_blades
 from badlands_clay_projectile_contract import restore_clay_projectiles
 from badlands_clay_terrain_contract import restore_clay_terrain
 from badlands_griffon_grab_contract import restore_griffon_grab
+from badlands_area_combat_contract import restore_badlands_area
 from badlands_copper_hazard_contract import restore_copper_hazards
 from badlands_minion_persistence_contract import restore_badlands_minion_persistence
 from badlands_boss_persistence_contract import restore_badlands_boss_persistence
@@ -141,6 +142,7 @@ def main():
         current = restore_encounter(row["new"], current)
         current = restore_targeting(row["new"], current)
         current = restore_copper_hazards(row["new"], current)
+        current = restore_badlands_area(row["new"], current)
         current = restore_griffon_grab(row["new"], current)
         current = restore_clay_terrain(row["new"], current)
         current = restore_clay_projectiles(row["new"], current)

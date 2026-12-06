@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.GoldLizardAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -66,13 +67,7 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);hit.clear();rest=phase()==3?10:18;stop();}
  private void ring(ServerLevel w,Vec3 c,double r){for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.CLOUD,c.x+Math.cos(a)*r,c.y+.15,c.z+Math.sin(a)*r,1,0,0,0,0);}}
  private void dust(ServerLevel w,Vec3 c){w.sendParticles(ParticleTypes.CLOUD,c.x,c.y+.2,c.z,24,1.5,.25,1.5,.02);}
- private void area(ServerLevel w,int a,Vec3 at,double r,double h,double dot,double kb,boolean ground){
-  for(ServerPlayer p:w.players()){
-   Vec3 d=flat(p.position().subtract(at)),from=flat(p.position().subtract(position()));
-   if(!valid(p)||d.lengthSqr()>r*r||Math.abs(p.getY()-at.y)>h||forward().dot(from.normalize())<dot||ground&&!p.onGround()||!hasLineOfSight(p)||!CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)||!hit.add(p.getUUID()))continue;
-   if(p.hurt(damageSources().mobAttack(this),damage(a,phase()))&&kb>0)p.knockback(kb,at.x-p.getX(),at.z-p.getZ());
-  }
- }
+ private void area(ServerLevel w,int a,Vec3 at,double r,double h,double dot,double kb,boolean ground){BadlandsAreaCombat.gold(w,this,a,at,r,h,dot,kb,ground,this::valid,this::forward,hit);}
  private Vec3 surface(ServerLevel w,Vec3 near){
   BlockPos b=BlockPos.containing(near);
   for(int r=0;r<=6;r+=2)for(int i=0;i<(r==0?1:8);i++)for(int dy=2;dy>=-4;dy--){

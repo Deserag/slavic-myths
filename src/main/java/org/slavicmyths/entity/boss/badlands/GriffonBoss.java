@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.combat.GriffonGrabAttack;
 import org.slavicmyths.entity.boss.badlands.encounter.GriffonFlockEncounter;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
@@ -197,15 +198,8 @@ public final class GriffonBoss extends PathfinderMob {
     }
     private void finish(){grabAttack.clear();locked=null;entityData.set(ACTION,REST);entityData.set(AGE,0);rest=phase()==2?13:24;hit.clear();}
     private boolean available(int a){return allowed(a,phase())&&ready[a]<=level().getGameTime();}
-    private boolean hitPlayer(ServerPlayer p,int a,double kb){
-        if(!hostile(p)||!hasLineOfSight(p)||!CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)||!hit.add(p.getUUID()))return false;
-        if(!p.hurt(damageSources().mobAttack(this),damage(a,phase())))return false;
-        if(kb>0)p.knockback(kb,getX()-p.getX(),getZ()-p.getZ());
-        return true;
-    }
-    private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double dot,double kb){
-        for(var p:w.players())if(hostile(p)&&flat(p.position().subtract(center)).lengthSqr()<=radius*radius&&Math.abs(p.getY()-center.y)<=height&&forward().dot(flat(p.position().subtract(position())).normalize())>=dot)hitPlayer(p,a,kb);
-    }
+    private boolean hitPlayer(ServerPlayer p,int a,double kb){return BadlandsAreaCombat.griffonHit(this,p,a,kb,this::hostile,hit);}
+    private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double dot,double kb){BadlandsAreaCombat.griffonArea(w,this,a,center,radius,height,dot,kb,this::hostile,this::forward,this::hitPlayer);}
     private void ring(ServerLevel w,Vec3 center,double radius){
         for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.CLOUD,center.x+Math.cos(a)*radius,center.y+.15,center.z+Math.sin(a)*radius,1,0,0,0,0);}
     }

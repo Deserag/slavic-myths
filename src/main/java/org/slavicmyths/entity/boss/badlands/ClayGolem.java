@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards;
 import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards.Temporary;
 import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards.Trap;
@@ -200,11 +201,7 @@ public final class ClayGolem extends Monster {
   playSound(SoundEvents.RAVAGER_ROAR,1.4F,.57F);
  }
  private void finish(){changeAnimation(IDLE,40,0);marks.clear();hit.clear();rebuildPart=-1;rest=phase()==1?18:11;stop();}
- private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double sector,double knock,boolean ground){
-  for(ServerPlayer p:w.players()){Vec3 delta=flat(p.position().subtract(center)),from=flat(p.position().subtract(position()));
-   if(!valid(p)||delta.lengthSqr()>radius*radius||Math.abs(p.getY()-center.y)>height||ground&&!p.onGround()||sector>-1&&dir.dot(from.normalize())<sector||!hasLineOfSight(p)||!hit.add(p.getUUID()))continue;
-   if(p.hurt(damageSources().mobAttack(this),damage(a,phase()))&&knock>0&&CombatTargeting.canControl(this,p))p.knockback(knock,center.x-p.getX(),center.z-p.getZ());}
- }
+ private void area(ServerLevel w,int a,Vec3 center,double radius,double height,double sector,double knock,boolean ground){BadlandsAreaCombat.clay(w,this,a,center,radius,height,sector,knock,ground,this::valid,()->dir,hit);}
  private boolean place(ServerLevel w,BlockPos p,int ticks){return terrainHazards.place(w,this,p,ticks);}
  private void burial(ServerLevel w,Vec3 v){terrainHazards.burial(w,this,v,this::valid,this::dust);}
  private void cleanup(ServerLevel w){terrainHazards.clear(w,this);shots.clear();}

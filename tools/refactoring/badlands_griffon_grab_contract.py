@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+from badlands_area_combat_contract import restore_badlands_area
 
 ROOT = Path(__file__).resolve().parents[2]
 M = json.loads((ROOT / "tools/refactoring/badlands_griffon_grab_contract.json").read_text(encoding="utf-8"))
@@ -20,7 +21,7 @@ def restore_griffon_grab(fqcn, source):
 
 def verify():
     before = subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT,text=True,encoding="utf-8")
-    after = (ROOT / M["path"]).read_text(encoding="utf-8")
+    after = restore_badlands_area(OWNER, (ROOT / M["path"]).read_text(encoding="utf-8"))
     assert restore_griffon_grab(OWNER,after) == before
     canonical = (ROOT / M["canonical"]).read_text(encoding="utf-8")
     assert canonical.count(M["body"]) == 1

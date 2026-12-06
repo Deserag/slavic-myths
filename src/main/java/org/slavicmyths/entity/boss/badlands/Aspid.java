@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.effect.AspidBladeHazard;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.AspidAttackAI;
@@ -218,23 +219,9 @@ public final class Aspid extends Monster {
     }
     private void sparks(ServerLevel w,Vec3 at,int count){w.sendParticles(ParticleTypes.CRIT,at.x,at.y,at.z,count,.35,.35,.35,.05);}
     private void trail(ServerLevel w,Vec3 a,Vec3 b){for(int i=0;i<=12;i++){Vec3 p=a.lerp(b,i/12.0);sparks(w,p,2);}}
-    private void hit(ServerPlayer p,Vec3 from,float raw,float cap,double kb){
-        if(!valid(p)||raw<=0)return;float factor=damageMultiplier(phase(),action());
-        float actual=remainingDamage(raw*factor,dealt.getOrDefault(p.getUUID(),0F),cap*factor);
-        if(actual<=0)return;
-        if(p.hurt(damageSources().mobAttack(this),actual)){
-            dealt.merge(p.getUUID(),actual,Float::sum);
-            if(kb>0&&CombatTargeting.canControl(this,p))p.knockback(kb,from.x-p.getX(),from.z-p.getZ());
-        }
-    }
-    private void area(ServerLevel w,Vec3 at,double radius,double height,float damage,float cap,double kb){
-        for(var p:players(w))if(flat(p.position().subtract(at)).lengthSqr()<=radius*radius&&Math.abs(p.getY()-at.y)<=height&&line(w,at.add(0,.7,0),p))hit(p,at,damage,cap,kb);
-    }
-    private void cone(ServerLevel w,Vec3 from,Vec3 direction,double range,double dot,float damage,float cap){
-        for(var p:players(w)){Vec3 d=p.getEyePosition().subtract(from);if(d.lengthSqr()<=range*range&&direction.dot(d.normalize())>=dot&&line(w,from,p)){
-            float before=dealt.getOrDefault(p.getUUID(),0F);hit(p,from,damage,cap,.1);if(dealt.getOrDefault(p.getUUID(),0F)>before)p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0));
-        }}
-    }
+    private void hit(ServerPlayer p,Vec3 from,float raw,float cap,double kb){BadlandsAreaCombat.aspidHit(this,p,from,raw,cap,kb,this::valid,dealt);}
+    private void area(ServerLevel w,Vec3 at,double radius,double height,float damage,float cap,double kb){BadlandsAreaCombat.aspidArea(w,at,radius,height,damage,cap,kb,this::players,this::line,this::hit);}
+    private void cone(ServerLevel w,Vec3 from,Vec3 direction,double range,double dot,float damage,float cap){BadlandsAreaCombat.aspidCone(w,from,direction,range,dot,damage,cap,this::players,this::line,this::hit,dealt);}
     private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){blades.spawn(w,from,to,this::sparks);}
     private void tickBlades(ServerLevel w){blades.tick(w,this::loaded,this::los,this::line,this::players,this::sparks,this::hit);}
     private void begin(Attack a,ServerPlayer p){

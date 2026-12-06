@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+from badlands_area_combat_contract import restore_badlands_area
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,7 +25,7 @@ def compact(source):
 
 def verify():
     before = subprocess.check_output(["git", "show", M["baseline"] + ":" + M["path"]], cwd=ROOT, text=True, encoding="utf-8")
-    after = (ROOT / M["path"]).read_text(encoding="utf-8")
+    after = restore_badlands_area(OWNER, (ROOT / M["path"]).read_text(encoding="utf-8"))
     assert restore_basilisk_hazards(OWNER, after) == before
     canonical = compact((ROOT / M["canonical"]).read_text(encoding="utf-8"))
     old = M["rewrites"][2]["old"]

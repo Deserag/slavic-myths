@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.effect.CopperTrialHazards;
 import org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
@@ -122,14 +123,7 @@ public final class CopperMistress extends Monster {
         w.sendParticles(type,p.x,p.y,p.z,n,spread,spread,spread,.025);
     }
     private static BlockParticleOption ore(){return new BlockParticleOption(ParticleTypes.BLOCK,Blocks.COPPER_ORE.defaultBlockState());}
-    private void area(ServerLevel w,Vec3 at,double r,float damage,Skill kind){
-        for(ServerPlayer p:targets(w)){
-            if(flat(p.position().subtract(at)).lengthSqr()>r*r||Math.abs(p.getY()-at.y)>3||!clear(w,at.add(0,.5,0),p.getEyePosition()))continue;
-            hit(p,damage);
-            if(kind==Skill.FIRE)p.setRemainingFireTicks(Math.max(p.getRemainingFireTicks(),80));
-            if(kind==Skill.WATER){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,0));p.knockback(.7,at.x-p.getX(),at.z-p.getZ());}
-        }
-    }
+    private void area(ServerLevel w,Vec3 at,double r,float damage,Skill kind){BadlandsAreaCombat.copperArea(w,at,r,damage,kind,this::targets,this::clear,this::hit);}
     private void mark(ServerLevel w,Vec3 pos,Skill kind,int delay){hazards.mark(w,this,pos,kind,delay,this::inArena);}
     private void strikeTick(ServerLevel w){hazards.strikeTick(w,this::ring,this::fx,this::area);}
     private void shotTick(ServerLevel w){hazards.shotTick(w,this,this::clear,this::targets,this::hit,this::fx);}

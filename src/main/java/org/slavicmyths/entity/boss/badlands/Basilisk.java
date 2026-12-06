@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.effect.BasiliskVenomHazards;
 import org.slavicmyths.entity.boss.badlands.effect.BasiliskVenomHazards.Puddle;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
@@ -122,10 +123,10 @@ public final class Basilisk extends Monster {
  @Override public boolean hurt(DamageSource s,float amount){if(level() instanceof ServerLevel w&&s.getEntity() instanceof ServerPlayer p&&valid(p)){scale(w);setTarget(p);}return super.hurt(s,amount);}
  private boolean los(ServerLevel w,Vec3 origin,ServerPlayer p){return w.clip(new ClipContext(origin,p.getEyePosition(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
  private Vec3 mouth(){var q=new BasiliskGeometry.Prepared(pose(0)).point(new BasiliskGeometry.V(0,-62,61),BasiliskGeometry.HEAD);Vec3 f=forward();return position().add(new Vec3(-f.z,0,f.x).scale(q.x())).add(0,q.y(),0).add(f.scale(-q.z()));}
- private boolean inCone(ServerLevel w,ServerPlayer p,Vec3 origin,Vec3 direction,double radius,double dot){Vec3 d=p.getEyePosition().subtract(origin);return d.lengthSqr()<=radius*radius&&flat(direction).normalize().dot(flat(d).normalize())>=dot&&los(w,origin,p);}
- private void hurtPlayer(ServerPlayer p,float damage,double knockback){if(!valid(p)||damage<=0)return;if(p.hurt(damageSources().mobAttack(this),damage)&&knockback>0)p.knockback(knockback,getX()-p.getX(),getZ()-p.getZ());}
+ private boolean inCone(ServerLevel w,ServerPlayer p,Vec3 origin,Vec3 direction,double radius,double dot){return BadlandsAreaCombat.basiliskCone(w,p,origin,direction,radius,dot,this::los);}
+ private void hurtPlayer(ServerPlayer p,float damage,double knockback){BadlandsAreaCombat.basiliskHit(this,p,damage,knockback,this::valid);}
  private void expose(ServerPlayer p,double gain){if(valid(p)&&CombatTargeting.canControl(this,p))BasiliskStone.expose(p,gain);}
- private void area(ServerLevel w,Vec3 pos,double r,double h,double dot,float damage,double kb){for(var p:players(w))if(flat(p.position().subtract(pos)).lengthSqr()<=r*r&&Math.abs(p.getY()-pos.y)<=h&&flat(p.position().subtract(position())).normalize().dot(forward())>=dot&&los(w,pos.add(0,1,0),p))hurtPlayer(p,damage,kb);}
+ private void area(ServerLevel w,Vec3 pos,double r,double h,double dot,float damage,double kb){BadlandsAreaCombat.basiliskArea(w,this,pos,r,h,dot,damage,kb,this::players,this::forward,this::los,this::hurtPlayer);}
  private void ring(ServerLevel w,Vec3 pos,double radius){for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.CLOUD,pos.x+Math.cos(a)*radius,pos.y+.15,pos.z+Math.sin(a)*radius,1,0,0,0,0);}}
  private void coneFX(ServerLevel w,Vec3 o,Vec3 d,double length,boolean poison){for(int i=1;i<=5;i++){Vec3 q=o.add(d.scale(length*i/5));w.sendParticles(poison?ParticleTypes.HAPPY_VILLAGER:ParticleTypes.END_ROD,q.x,q.y,q.z,3,.3,.3,.3,.01);}}
  private boolean ready(Attack a,ServerPlayer p){if(!a.allowed(phase())||ready[a.ordinal()]>level().getGameTime())return false;double d=flat(p.position().subtract(position())).length();double max=switch(a){case BEAK,CLAWS->4.5;case TAIL->7;case WINGS->8;case JUMP->15;case SPIT->24;case GAZE->22;case BREATH->14;case SCREAM->18;default->32;};return d<=max&&Math.abs(p.getY()-getY())<8&&hasLineOfSight(p);}
