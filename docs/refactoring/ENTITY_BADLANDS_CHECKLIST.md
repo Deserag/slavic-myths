@@ -250,3 +250,7 @@ CI pending; runtime not run.
 ### Vulture attack and patrol lifecycle
 
 Strike, pursuit, patrol and landing now live in GriffonVultureFlightAI. Native entity retains synchronized accessors and original mutable counters through a typed state adapter. No duplicated counters or changed timer/flight constants. Prior CI 47635800443 and 47636073843 fully PASS. New CI pending.
+
+### Aspid blade hazard
+
+AspidBladeHazard owns the blade list, spawn, reverse iteration, nearest-hit traversal and expiry. Original damage cap/phase/target callbacks remain entity-owned; attack reset clears canonical hazard state. Original source restoration and exact canonical body gate added. No balance changes. CI pending.

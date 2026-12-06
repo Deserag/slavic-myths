@@ -1,0 +1,16 @@
+{
+  "baseline": "6f95bbd7a95275ebf6820c13be3ac6b0d2a3cc7c",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/Aspid.java",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/effect/AspidBladeHazard.java",
+  "rewrites": [
+    {
+      "old": "    private record Blade(Vec3 position,Vec3 velocity,int life){}\n    private final List<Blade> blades=new ArrayList<>();",
+      "replacement": "    private final AspidBladeHazard blades=new AspidBladeHazard();"
+    },
+    {
+      "old": "    private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){\n        Vec3 direction=to.subtract(from);if(direction.lengthSqr()<.01||blades.size()>=24)return;\n        blades.add(new Blade(from,direction.normalize().scale(1.5),24));sparks(w,from,8);\n    }\n    private void tickBlades(ServerLevel w){\n        for(int i=blades.size()-1;i>=0;i--){\n            Blade b=blades.get(i);Vec3 end=b.position().add(b.velocity());\n            if(!loaded(w,new AABB(b.position(),end).inflate(.3))||!los(w,b.position(),end)){blades.remove(i);continue;}\n            sparks(w,end,3);ServerPlayer nearest=null;double best=Double.POSITIVE_INFINITY;\n            for(var p:players(w)){\n                var intercept=p.getBoundingBox().inflate(.25).clip(b.position(),end);\n                if(intercept.isPresent()&&line(w,b.position(),p)){double d=intercept.get().distanceToSqr(b.position());if(d<best){best=d;nearest=p;}}\n            }\n            if(nearest!=null){hit(nearest,b.position(),BLADE_RAIN.damage,BLADE_RAIN.cap,.25);blades.remove(i);}\n            else if(b.life()<=1)blades.remove(i);else blades.set(i,new Blade(end,b.velocity(),b.life()-1));\n        }\n    }\n",
+      "replacement": "    private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){blades.spawn(w,from,to,this::sparks);}\n    private void tickBlades(ServerLevel w){blades.tick(w,this::loaded,this::los,this::line,this::players,this::sparks,this::hit);}\n"
+    }
+  ],
+  "body": "    public void spawn(ServerLevel w,Vec3 from,Vec3 to,Sparks sparks){\n        Vec3 direction=to.subtract(from);if(direction.lengthSqr()<.01||blades.size()>=24)return;\n        blades.add(new Blade(from,direction.normalize().scale(1.5),24));sparks.apply(w,from,8);\n    }\n    public void tick(ServerLevel w,Loaded loaded,SegmentSight los,PlayerSight line,Function<ServerLevel,List<ServerPlayer>> players,Sparks sparks,Hit hit){\n        for(int i=blades.size()-1;i>=0;i--){\n            Blade b=blades.get(i);Vec3 end=b.position().add(b.velocity());\n            if(!loaded.test(w,new AABB(b.position(),end).inflate(.3))||!los.test(w,b.position(),end)){blades.remove(i);continue;}\n            sparks.apply(w,end,3);ServerPlayer nearest=null;double best=Double.POSITIVE_INFINITY;\n            for(var p:players.apply(w)){\n                var intercept=p.getBoundingBox().inflate(.25).clip(b.position(),end);\n                if(intercept.isPresent()&&line.test(w,b.position(),p)){double d=intercept.get().distanceToSqr(b.position());if(d<best){best=d;nearest=p;}}\n            }\n            if(nearest!=null){hit.apply(nearest,b.position(),BLADE_RAIN.damage,BLADE_RAIN.cap,.25);blades.remove(i);}\n            else if(b.life()<=1)blades.remove(i);else blades.set(i,new Blade(end,b.velocity(),b.life()-1));\n        }\n    }\n"
+}

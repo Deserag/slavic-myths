@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.effect.AspidBladeHazard;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.AspidAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -51,8 +52,7 @@ public final class Aspid extends Monster {
     private Vec3 home,aim=Vec3.ZERO,launch=Vec3.ZERO,landing;
     private int rest=30,airTicks,groundTicks,sequence,landAge,coilSign=1;
     private int poseTick=-1,poseAge=-1;private Attack poseAction;private boolean poseAir;private AspidCombatPose.Point[] pose;
-    private record Blade(Vec3 position,Vec3 velocity,int life){}
-    private final List<Blade> blades=new ArrayList<>();
+    private final AspidBladeHazard blades=new AspidBladeHazard();
     private boolean forcedLanding,overheatPending,landingShock;
     private static final int BODY_PARTS=17;
     private final Segment[] parts=new Segment[BODY_PARTS+10];
@@ -235,23 +235,8 @@ public final class Aspid extends Monster {
             float before=dealt.getOrDefault(p.getUUID(),0F);hit(p,from,damage,cap,.1);if(dealt.getOrDefault(p.getUUID(),0F)>before)p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40,0));
         }}
     }
-    private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){
-        Vec3 direction=to.subtract(from);if(direction.lengthSqr()<.01||blades.size()>=24)return;
-        blades.add(new Blade(from,direction.normalize().scale(1.5),24));sparks(w,from,8);
-    }
-    private void tickBlades(ServerLevel w){
-        for(int i=blades.size()-1;i>=0;i--){
-            Blade b=blades.get(i);Vec3 end=b.position().add(b.velocity());
-            if(!loaded(w,new AABB(b.position(),end).inflate(.3))||!los(w,b.position(),end)){blades.remove(i);continue;}
-            sparks(w,end,3);ServerPlayer nearest=null;double best=Double.POSITIVE_INFINITY;
-            for(var p:players(w)){
-                var intercept=p.getBoundingBox().inflate(.25).clip(b.position(),end);
-                if(intercept.isPresent()&&line(w,b.position(),p)){double d=intercept.get().distanceToSqr(b.position());if(d<best){best=d;nearest=p;}}
-            }
-            if(nearest!=null){hit(nearest,b.position(),BLADE_RAIN.damage,BLADE_RAIN.cap,.25);blades.remove(i);}
-            else if(b.life()<=1)blades.remove(i);else blades.set(i,new Blade(end,b.velocity(),b.life()-1));
-        }
-    }
+    private void blade(ServerLevel w,Vec3 from,Vec3 to,float damage,float cap){blades.spawn(w,from,to,this::sparks);}
+    private void tickBlades(ServerLevel w){blades.tick(w,this::loaded,this::los,this::line,this::players,this::sparks,this::hit);}
     private void begin(Attack a,ServerPlayer p){
         aim=p.position();launch=position();if(!airborne())face(aim);
         if(a==COILS){Vec3 d=flat(aim.subtract(position()));if(d.lengthSqr()>.01){Vec3 radial=d.normalize();coilSign=1;face(position().add(new Vec3(radial.z,0,-radial.x)));aim=position().add(radial.scale(4.4));}}
