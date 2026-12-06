@@ -28,3 +28,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted Gluheya bell wave/ring/storm, timed silence-field state and native safe teleport geometry. Attack scheduler and sync transitions remain in native entity. CI pending.
 
 - Extracted Agneya native mace/shield impact and reach calculation; native swing clock, third-attack shield toggle, cooldown and navigation remain root-owned. CI pending.
+
+- Separated Viy gaze accounting from world sensing and curse application. Added offline checks for continuous gaze, ten short glances, three-tick interruption, held-player lazy skip, independent UUIDs, expiry and pruning. CI pending.

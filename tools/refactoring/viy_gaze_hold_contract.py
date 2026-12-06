@@ -15,7 +15,8 @@ def verify():
     from viy_attack_contract import restore_viy_attack
     assert restore_viy_gaze_hold(M["path"],restore_viy_attack(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
     for path,bodies in M["helpers"].items():
-        source=(ROOT/path).read_text(encoding="utf-8")
+        from viy_gaze_history_contract import restore_viy_gaze_history
+        source=restore_viy_gaze_history(path,(ROOT/path).read_text(encoding="utf-8"))
         for body in bodies:assert source.count(body)==1,path
     print("PASS Viy gaze memory, curse and hold lifecycle")
 if __name__=="__main__":verify()

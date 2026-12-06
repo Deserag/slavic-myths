@@ -14,12 +14,7 @@ import static org.slavicmyths.entity.boss.sisters.ViyBoss.*;
 
 /** Per-boss gaze history and authored eye geometry/curse application. */
 public final class ViyGaze {
-    private final Map<UUID,GazeMeter> meters=new HashMap<>();
-    private static final class GazeMeter {
-        int on,off;
-        long lastContact;
-        final ArrayDeque<Long> glances=new ArrayDeque<>();
-    }
+    private final ViyGazeHistory history=new ViyGazeHistory();
     public static Vec3 faceCenter(ViyBoss boss){
         Vec3 forward=Vec3.directionFromRotation(0,boss.getYRot()).multiply(1,0,1).normalize();
         return boss.position().add(0,3.14,0).add(forward.scale(1.05));
@@ -64,22 +59,8 @@ public final class ViyGaze {
     public void processLooks(ViyBoss boss,ServerLevel world,Predicate<LivingEntity> valid,Predicate<UUID> held,Consumer<ServerPlayer> curse){
         long now=world.getGameTime();
         for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,boss.getBoundingBox().inflate(25,7,25),valid::test)){
-            GazeMeter meter=meters.computeIfAbsent(p.getUUID(),id->new GazeMeter());
-            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();
-            if(held.test(p.getUUID()))continue;
-            boolean looking=seesEye(boss,world,p,valid);
-            if(looking){
-                meter.lastContact=now;meter.off=0;meter.on++;
-                if(meter.on>=LOOK_TICKS){curse.accept(p);meter.on=0;meter.glances.clear();}
-            }else{
-                meter.off++;
-                if(meter.off==3){
-                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);
-                    meter.on=0;
-                    if(meter.glances.size()>=GLANCE_COUNT){curse.accept(p);meter.glances.clear();}
-                }
-            }
+            history.observe(p.getUUID(),now,()->held.test(p.getUUID()),()->seesEye(boss,world,p,valid),()->curse.accept(p));
         }
-        if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);
+        history.prune(now);
     }
 }
