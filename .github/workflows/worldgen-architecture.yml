@@ -228,7 +228,7 @@ jobs:
       - name: Underground rules, SavedData and model offline regression (no game launch)
         run: ./gradlew --no-daemon -I tools/underground-offline.gradle undergroundOfflineChecks --console=plain
       - name: Guardian actual NBT and world-record health migration (no game launch)
-        run: ./gradlew --no-daemon -I tools/refactoring/guardians_offline.init.gradle guardianPersistenceOffline --console=plain
+        run: ./gradlew --no-daemon -I tools/refactoring/guardians_offline.init.gradle -I tools/guardian-offline.gradle guardianPersistenceOffline guardianOfflineChecks --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4

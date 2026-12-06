@@ -1,0 +1,23 @@
+# Mor boss family — inventory and continuation
+
+Read-only inventory at 726d4961f06ac65cd9fd33ebd3ee1bd43e6ec17c. Preserve existing normal-spirit MorController path, LandSpiritEntity sync and native callbacks, reward/equipment and worldgen boundaries. No game launch.
+
+- [x] Inventory all 13 Java files under entity/boss/mor (three existing subfamilies); identify higher form cross-owner interfaces and test tooling.
+- [ ] Higher forms (Likho / Ovinnik): canonical pure rules and persistence, distinct priority selector, target admission and refresh, attack/zone/presence execution, native sync and compatibility.
+- [ ] Morovoy Raven and Morovoy Fire Zmey: registry/attributes, attack clocks and geometry, projectiles/fields, owner/target/cancellation, native NBT and network order.
+- [ ] NineMorSerpent: canonical phase and attacks, native execution, multipart/model contracts, persistence and reward boundary.
+- [ ] Confirm remaining Mor registry/zone ownership; never move item/projectile registrations belonging to equipment or ordinary transformation as a side effect.
+- [ ] Java 21 full build, historical offline Mor and Likho fixtures, exact original source contracts; runtime NOT_RUN.
+
+| Existing owner | Confirmed responsibility |
+| --- | --- |
+| higher/HigherMor | Local arena scheduler, phase2 transition, three release delays and ember burst, ordered target refresh, close sweep/cloud/beam choices, bounded ground/cloud spawn and native clock/heading. Mob is existing LandSpiritEntity, not a separately registered entity. |
+| higher/HigherRules | Pure arena limits, HP threshold, timing and zone predicates; compatibility consumer in MorZone. |
+| higher/HigherSnapshot | Exact slavicmyths:higher_* NBT fields, clamps, valid skill IDs and finite heading; load order in HigherMor must remain. |
+| higher/MorPresence and MorPresenceRules | Local exposure, shared accepted-hit weak ledger with Likho zones; passive timing and distance rules. Retain weak-key semantics and do not merge Ovinnik damage. |
+| MorController / LandSpiritEntity | Native form transformation, state/remaining/skill clocks, target guard and attributes. Higher form controller is composed; do not rewrite ordinary forms or shared entity sync. |
+| MorZone / MorContent | Zone overlay lifetime/damage/owner and particle/registry facade. MorContent also owns MorFlaskProjectile and MorBolt; mixed registration boundaries, keep exact order. |
+| morovoy | MorovoyFireZmey, MorovoyRaven, MorovoyZmeyBolt, MorovoyZmeyField, RavenBlightBolt, RavenMiasma, ZmeyBreathAttackGoal (inventory only; detailed source review pending). |
+| ninemor/NineMorSerpent | Distinct boss, detailed source review pending. |
+
+Existing test tooling: tools/mor-offline.gradle (morOfflineChecks), tools/likho93-offline.gradle (verifyLikho93Offline), tools/likho193-offline and tools/ninemor-visual.init.gradle; inspect current tests before enabling, no automatic game launches. Next after guardian integrated gate: higher-form rule/selector and source baseline contracts, then native execution and persistence review. Do not mark any family complete from this inventory alone.

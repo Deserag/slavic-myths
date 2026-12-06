@@ -304,3 +304,8 @@ Final Poloz NBT verification PASS (47643103158), after correcting only the test'
 ## Sanctuary guardians stage started
 
 [ENTITY_GUARDIANS_CHECKLIST.md](ENTITY_GUARDIANS_CHECKLIST.md): five native classes; four factories and three default attribute builders extracted; entity state IDs, timings, balance and pure combat rules moved to a canonical owner, with legacy public constants/methods forwarding and world-record migration unchanged. First implementation `60ae154`, CI 47648040000 pending. No reward, equipment, block or worldgen changes. Next common goal/targeting, arena geometry, FireGuardian and SpringKeeper execution and hazard state, NBT/sync and purification boundaries.
+
+
+## Sanctuary guardians structural checkpoint
+
+[ENTITY_GUARDIANS_CHECKLIST.md](ENTITY_GUARDIANS_CHECKLIST.md): four native factories, three attribute builders, canonical rules, native pursuit/targeting/geometry, distinct fire and spring attack selection/execution, spring-owned hazards, common encounter tick, entity NBT and all twelve original sync slots reviewed. Initial registry CI 47648040000 and geometry CI 47650630391 SUCCESS. Static and pure Java selection/rules fixture 47651005535 SUCCESS, build pending at recording. Final actual NBT and historical guardian arena/ledger/mesh suite scheduled. No worldgen/reward/equipment/assets or runtime changes; do not mark integrated stage verified until CI completes. Next [ENTITY_MOR_CHECKLIST.md](ENTITY_MOR_CHECKLIST.md).
