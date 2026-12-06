@@ -63,7 +63,13 @@ marine executor was found. Mixins/JSON keep their existing paths.
   20,491 checks (96,128 total), marine/armor287/accessories278 fixture compilation PASS.
   Final post-import build/marine compilation PASS (40s). Local logs:
   `work/rune-marine-final-validation.log`, `work/rune-marine-post-import-build.log`.
-- [ ] Publish commit and verify branch CI.
+- [x] Code `d85052f3a8297bdf99d5f72cd068fd427a56b654` pushed to current upstream.
+  [CI 47651808903](https://github.com/Deserag/slavic-myths/actions/runs/47651808903)
+  SUCCESS on this exact code: clean build, existing offline suites, five fixture
+  compilations, Two Winters offline fixture, equipment/rune source gates and all
+  independent metadata checks including the new 35 marine-rune assertions.
+- [x] Production JAR contains the facade, definition and effect classes, excludes
+  MarineRuneDefinitionOffline. No game launch or other branch integration.
 
 ## Next assigned slices
 
@@ -79,3 +85,12 @@ The global P0 rune item remains OPEN. This first marine slice is not completion 
 all runes. Existing gameplay requirements and resources remain intact; no runtime
 balance reload, new effects, rebalancing, boss implementation or branch merge is included.
 Minecraft/GameTest execution, world save/load and multiplayer acceptance: NOT_RUN.
+
+## Current continuation point
+
+Marine slice 1 is completed and verified; the overall rune architecture remains active.
+Next implementation: the mining bootstrap metadata slice above. Its init entry is
+`Industry.register` -> `MiningRunes.init`; ChudPerson trades consume the existing
+ITEMS map. Preserve List-based registration order separately from IDS Set iteration,
+public itemId fallback behavior and the existing IndustryRules speed/Fortune authority.
+Further documentation-only commits do not change the CI-tested Java source.

@@ -94,3 +94,8 @@ rune bootstrap metadata, then remaining regional families and installation/stack
 provenance. Do not silently include new gameplay, runtime reload or boss implementation.
 Current checklist/dependency map: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
 Armor/jewelry/accessory stage remains closed; game acceptance is still NOT_RUN.
+
+Rune continuation checkpoint: marine definitions/effect boundary completed in
+`d85052f3a`; CI 47651808903 SUCCESS. Full rune stage remains ACTIVE. Next bounded
+implementation is mining rune bootstrap metadata (see its checklist and consumer map).
+No Minecraft client/GameTest server launched, no boss branch integrated.

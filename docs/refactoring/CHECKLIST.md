@@ -139,3 +139,8 @@
   compilations PASS. Final build/CI publication recorded in the
   [active rune checklist](RUNE_ARCHITECTURE_CHECKLIST.md). Whole rune stage remains
   OPEN; next small slice is mining bootstrap metadata. No game launch.
+
+- Marine rune slice publication: `d85052f3a`, CI
+  [47651808903](https://github.com/Deserag/slavic-myths/actions/runs/47651808903)
+  SUCCESS; production JAR class/fixture exclusion check PASS. Marine slice closed,
+  overall P0 runes remains OPEN; continue mining metadata per the active checklist.
