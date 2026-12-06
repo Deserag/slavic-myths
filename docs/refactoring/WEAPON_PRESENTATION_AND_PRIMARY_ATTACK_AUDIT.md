@@ -105,7 +105,11 @@ native attack strength и 14/15/20-tick анимацию — они сохран
   и фактический Minecraft renderer этой проверкой не исполняются.
 - Weapon GameTest sources, включая новую base-family fixture: compile PASS;
   GameTest execution / клиент / multiplayer / performance: NOT_RUN.
-- CI после публикации: PENDING; проверяется отдельно по точному SHA кода.
+- Первый CI `47685029373`: чистая сборка, шесть компиляций fixtures, новый
+  weapon/JAR audit PASS; затем обнаружена ошибка package-import в новом Python
+  проверочном адаптере при запуске armor progression gate. Импорт исправлен;
+  оба способа запуска, armor progression и early-accessory gates локально PASS.
+  Повторный CI: PENDING. Это не ошибка кода брони или игрового исполнения.
 
 ## Что осталось
 
