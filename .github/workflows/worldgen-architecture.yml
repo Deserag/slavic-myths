@@ -42,6 +42,7 @@ jobs:
       - run: python tools/refactoring/badlands_aspid_blade_contract.py
       - run: python tools/refactoring/badlands_clay_projectile_contract.py
       - run: python tools/refactoring/badlands_clay_terrain_contract.py
+      - run: python tools/refactoring/badlands_griffon_grab_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py

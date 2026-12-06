@@ -266,3 +266,7 @@ CopperTrialHazards owns delayed strikes, ore projectiles and visual cleanup. Are
 ### Clay terrain and trap lifecycle
 
 ClayGolemTerrainHazards owns temporary block and trap lists, collision-safe placement, ownership-checked removal, burial shell rollback, periodic trap damage and NBT list handoff. Entity retains native attack clock and projectile ordering. Save keys, original world/block subsystem, placement flags and timers unchanged. Exact source and canonical body gates compose with projectile and persistence gates. CI pending.
+
+### Griffon grab execution
+
+GriffonGrabAttack owns grab victim, accumulated escape damage, carry origin and collision-checked teleport/release. Dive origin remains on the boss; original grab origin is assigned at successful contact and used only during this attack. Native damage, targeting, flight and transition callbacks retained; reset and death release are explicit. CI pending.

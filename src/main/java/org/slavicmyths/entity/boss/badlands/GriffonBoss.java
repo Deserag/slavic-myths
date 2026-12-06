@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.combat.GriffonGrabAttack;
 import org.slavicmyths.entity.boss.badlands.encounter.GriffonFlockEncounter;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.GriffonBossAttackAI;
@@ -48,10 +49,11 @@ public final class GriffonBoss extends PathfinderMob {
     private final Set<UUID> hit=new HashSet<>();
     private final long[] ready=new long[12];
     private Vec3 home,aim,actionOrigin;
-    private UUID locked,grabbed;
+    private UUID locked;
+    private final GriffonGrabAttack grabAttack=new GriffonGrabAttack();
     private int flockSize,reinforcements=REINFORCEMENTS,rest=30,groundWindow,sequence,landingTicks;
     private boolean flockCreated,forceLand,callUsed;
-    private float leftDamage,rightDamage,escape;
+    private float leftDamage,rightDamage;
     private long dustUntil;
     private Vec3 dustAt;
     public GriffonBoss(EntityType<? extends GriffonBoss> type,Level world){
@@ -135,7 +137,7 @@ public final class GriffonBoss extends PathfinderMob {
     private boolean hostile(ServerPlayer p){return valid(p)&&(org.slavicmyths.dungeon.DungeonGuardians.guardian(this)||threats.getOrDefault(p.getUUID(),0L)>level().getGameTime());}
     @Override public boolean hurt(DamageSource src,float amount){
         float before=getHealth();boolean h=super.hurt(src,amount);
-        if(h&&!level().isClientSide&&grabbed!=null)escape+=Math.max(0,before-getHealth());
+        if(h&&!level().isClientSide&&grabAttack.holding())grabAttack.recordDamage(Math.max(0,before-getHealth()));
         if(h&&!level().isClientSide&&src.getEntity() instanceof ServerPlayer p)provoke(p);
         return h;
     }
@@ -187,13 +189,13 @@ public final class GriffonBoss extends PathfinderMob {
         return null;
     }
     private void start(int a,ServerPlayer p){
-        entityData.set(ACTION,a);entityData.set(AGE,0);hit.clear();escape=0;grabbed=null;
+        entityData.set(ACTION,a);entityData.set(AGE,0);hit.clear();grabAttack.reset();
         locked=p==null?null:p.getUUID();aim=p==null?position():p.position();actionOrigin=position();landingTicks=0;
         getNavigation().stop();
         if(a>=DIVE&&a<=CHARGE){ready[a]=level().getGameTime()+cooldown(a,phase());playSound(SoundEvents.PHANTOM_AMBIENT,1.4F,.65F);}
         if(a==FLIGHT||a==DIVE||a==GRAB)air(true);
     }
-    private void finish(){grabbed=null;locked=null;entityData.set(ACTION,REST);entityData.set(AGE,0);rest=phase()==2?13:24;hit.clear();}
+    private void finish(){grabAttack.clear();locked=null;entityData.set(ACTION,REST);entityData.set(AGE,0);rest=phase()==2?13:24;hit.clear();}
     private boolean available(int a){return allowed(a,phase())&&ready[a]<=level().getGameTime();}
     private boolean hitPlayer(ServerPlayer p,int a,double kb){
         if(!hostile(p)||!hasLineOfSight(p)||!CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)||!hit.add(p.getUUID()))return false;
@@ -283,19 +285,7 @@ public final class GriffonBoss extends PathfinderMob {
             }
             case WING->{stop();if(n<9)face(p.position());if(n==contact(a)){area(w,a,position(),7,3,-1,1.9);ring(w,position(),6);}if(n>=duration(a))finish();}
             case PECK->{stop();if(n<7)face(p.position());if(n==contact(a))area(w,a,position().add(forward().scale(1.7)),3,2.8,.45,.6);if(n>=duration(a))finish();}
-            case GRAB->{
-                if(n<22)fly(p.position().add(0,2.4,0),.8);
-                if(n==contact(a)&&distanceToSqr(p)<16&&getY()-p.getY()>=1.8&&CombatTargeting.canControl(this,p)&&hitPlayer(p,a,.1)){grabbed=p.getUUID();actionOrigin=position();}
-                if(n>=22&&n<49&&grabbed!=null){
-                    ServerPlayer victim=player(w,grabbed);
-                    if(!hostile(victim)||escape>=GRAB_ESCAPE){grabbed=null;start(LAND,p);return;}
-                    fly(actionOrigin.add(0,Math.min(8,w.getMaxBuildHeight()-6-actionOrigin.y),0),.42);
-                    Vec3 at=position().add(forward().scale(.6)).add(0,-1.2,0);
-                    Vec3 delta=at.subtract(victim.position());
-                    if(delta.lengthSqr()>16||!w.noCollision(victim,victim.getBoundingBox().expandTowards(delta))||!hasLineOfSight(victim)){grabbed=null;start(LAND,p);return;}
-                    victim.teleportTo(at.x,at.y,at.z);victim.setDeltaMovement(Vec3.ZERO);victim.fallDistance=0;
-                }else if(n>=49){grabbed=null;start(LAND,p);}else if(n>22&&grabbed==null)start(LAND,p);
-            }
+            case GRAB->grabAttack.advance(w,this,p,a,n,this::fly,this::hitPlayer,this::player,this::hostile,this::forward,()->start(LAND,p));
             case DUST->{stop();if(n==contact(a)){dustAt=position();dustUntil=w.getGameTime()+100;area(w,a,dustAt,8,3,-1,.3);ring(w,dustAt,8);}if(n>=duration(a))finish();}
             case CALL->{stop();if(n==contact(a)){callUsed=true;int count=Math.min(reinforcements,Math.max(0,flockSize-flock(w).size()));if(spawnFlock(w,count))reinforcements-=count;orderFlock(w,p);}if(n>=duration(a))finish();}
             case CHARGE->{
@@ -306,7 +296,7 @@ public final class GriffonBoss extends PathfinderMob {
             default->finish();
         }
     }
-    @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)releaseFlock(w);grabbed=null;bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);super.die(s);}
+    @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)releaseFlock(w);grabAttack.clear();bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);super.die(s);}
     @Override protected void tickDeath(){entityData.set(AGE,Math.min(duration(DEATH),actionAge()+1));super.tickDeath();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();if(level() instanceof ServerLevel w&&r.shouldDestroy())releaseFlock(w);super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveGriffonBoss(n,phase(),flockSize,flockCreated,callUsed,reinforcements,ready,leftDamage,rightDamage,groundWindow,home,threats);}
