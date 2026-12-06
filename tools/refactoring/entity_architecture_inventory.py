@@ -25,6 +25,13 @@ MOVED = {
     "PoludnitsaEntity": PREFIX + "entity.creatures.spirits.PoludnitsaEntity",
     "WildlifeEntity": PREFIX + "entity.creatures.wildlife.WildlifeEntity",
 }
+MOVED_WATER = {
+    "WaterSpirit": PREFIX + "entity.creatures.water.WaterSpirit",
+    "RusalkaEntity": PREFIX + "entity.creatures.water.RusalkaEntity",
+    "VodyanoyEntity": PREFIX + "entity.creatures.water.VodyanoyEntity",
+    "RiverFish": PREFIX + "entity.creatures.wildlife.RiverFish",
+}
+MOVED.update(MOVED_WATER)
 DECLARATION = re.compile(r"\b(?:class|record|interface|enum)\s+(\w+)\s*(?:<[^>{}]+>)?\s*(?:extends\s+([\w.]+))?")
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;", re.M)
 PACKAGE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
@@ -48,8 +55,8 @@ def main():
         content = file.read_text(encoding="utf-8", errors="replace")
         if path != "tools/refactoring/entity_architecture_inventory.py":
             for name, new in MOVED.items():
-                legacy = PREFIX + "entity." + name
-                if legacy in content or "org/slavicmyths/entity/" + name + ".java" in content:
+                legacy = PREFIX + ("water." if name in MOVED_WATER else "entity.") + name
+                if legacy in content or legacy.replace(".", "/") + ".java" in content:
                     if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
                         errors.append("stale migrated reference: " + path + " -> " + legacy)
                     else:

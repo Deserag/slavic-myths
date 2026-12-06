@@ -1,4 +1,4 @@
-package org.slavicmyths.water;
+package org.slavicmyths.entity.creatures.wildlife;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.player.Player;

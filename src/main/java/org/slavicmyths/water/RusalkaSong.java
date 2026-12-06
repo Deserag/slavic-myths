@@ -1,4 +1,5 @@
 package org.slavicmyths.water;
+import org.slavicmyths.entity.creatures.water.RusalkaEntity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.nbt.CompoundTag;

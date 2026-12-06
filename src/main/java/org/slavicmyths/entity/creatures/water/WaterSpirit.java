@@ -1,4 +1,4 @@
-package org.slavicmyths.water;
+package org.slavicmyths.entity.creatures.water;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.*;

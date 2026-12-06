@@ -10,7 +10,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import org.slavicmyths.water.RusalkaEntity;
+import org.slavicmyths.entity.creatures.water.RusalkaEntity;
 import org.slavicmyths.water.RusalkaEncounter;
 import org.slavicmyths.water.RusalkaActions;
 import org.slavicmyths.registry.ModSounds;

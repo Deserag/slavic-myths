@@ -5,7 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.sounds.*;
-import org.slavicmyths.water.WaterSpirit;
+import org.slavicmyths.entity.creatures.water.WaterSpirit;
 /** Slow bog ambusher; its limited control power is applied only after a melee hit. */
 public final class BolotnikEntity extends WaterSpirit {
  public BolotnikEntity(EntityType<? extends BolotnikEntity> type,Level level){super(type,level);}

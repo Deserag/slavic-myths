@@ -1,4 +1,4 @@
-package org.slavicmyths.water;
+package org.slavicmyths.entity.creatures.water;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;

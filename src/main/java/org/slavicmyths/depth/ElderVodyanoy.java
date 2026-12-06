@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.BossEvent;
-import org.slavicmyths.water.WaterSpirit;
+import org.slavicmyths.entity.creatures.water.WaterSpirit;
 import org.slavicmyths.registry.ModSounds;
 public final class ElderVodyanoy extends WaterSpirit {
  private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(ElderVodyanoy.class,EntityDataSerializers.INT);

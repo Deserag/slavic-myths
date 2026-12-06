@@ -1,4 +1,7 @@
-package org.slavicmyths.water;
+package org.slavicmyths.entity.creatures.water;
+import org.slavicmyths.water.RusalkaSong;
+import org.slavicmyths.water.RusalkaEncounter;
+import org.slavicmyths.water.RusalkaActions;
 
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
