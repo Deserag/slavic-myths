@@ -258,3 +258,7 @@ AspidBladeHazard owns the blade list, spawn, reverse iteration, nearest-hit trav
 ### Clay Golem projectile hazard
 
 ClayGolemProjectileHazard owns native projectile state, trajectory, collision, area impact and expiry. Boss retains persisted temporary block/trap state, valid player and dust callbacks. No change to damage-at-launch, gravity, expiry, collision selection or cleanup order. Exact extraction gate added. CI pending.
+
+### Copper trial hazard lifecycle
+
+CopperTrialHazards owns delayed strikes, ore projectiles and visual cleanup. Arena validation, target cache, damage and particle callbacks retain native ownership. Existing skill enum, marker delays, cap, first-hit ordering and reset semantics retained. Exact source restoration and canonical body gate added. CI pending.

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.effect.CopperTrialHazards;
 import org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
@@ -47,8 +48,7 @@ public final class CopperMistress extends Monster {
     private final Set<UUID> participants=new LinkedHashSet<>();
     private final Set<UUID> rewardClaims=new HashSet<>();
     private final List<UUID> summons=new ArrayList<>();
-    private final List<Strike> strikes=new ArrayList<>();
-    private final List<Shot> shots=new ArrayList<>();
+    private final CopperTrialHazards hazards=new CopperTrialHazards();
     private final Set<UUID> waveHits=new HashSet<>();
     private Vec3 home,aim=Vec3.ZERO;
     private UUID marked,linked;
@@ -57,11 +57,6 @@ public final class CopperMistress extends Monster {
     private boolean comboCast;
     private long targetCacheTick=Long.MIN_VALUE;
     private List<ServerPlayer> targetCache=List.of();
-    private record Strike(Vec3 pos,long due,Skill kind,UUID visual){}
-    private static final class Shot {
-        Vec3 pos; final Vec3 velocity; final UUID visual; final BlockParticleOption ore; int life=35;
-        Shot(Vec3 p,Vec3 v,UUID visual,BlockParticleOption ore){pos=p;velocity=v;this.visual=visual;this.ore=ore;}
-    }
     public CopperMistress(EntityType<? extends CopperMistress> type,Level world){
         super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
     }
@@ -135,52 +130,9 @@ public final class CopperMistress extends Monster {
             if(kind==Skill.WATER){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,0));p.knockback(.7,at.x-p.getX(),at.z-p.getZ());}
         }
     }
-    private void mark(ServerLevel w,Vec3 pos,Skill kind,int delay){
-        if(strikes.size()>=24||!w.hasChunkAt(BlockPos.containing(pos)))return;
-        if(getPersistentData().contains("SlavicMalachiteOrigin")&&!inArena(pos))return;
-        UUID visual=null;
-        if(kind==Skill.RISE||kind==Skill.FALL){
-            float height=0;
-            if(kind==Skill.FALL){
-                for(int i=1;i<=8;i++){
-                    BlockPos b=BlockPos.containing(pos.add(0,i,0));
-                    if(!w.hasChunkAt(b)||!w.getBlockState(b).getCollisionShape(w,b).isEmpty())break;
-                    height=i-.25F;
-                }
-                if(height<1.6F)return;
-            }
-            visual=CopperTrialVisual.spawn(this,pos,kind==Skill.RISE?0:1,delay,height,0);
-        }
-        strikes.add(new Strike(pos,w.getGameTime()+delay,kind,visual));
-    }
-    private void strikeTick(ServerLevel w){
-        for(var it=strikes.iterator();it.hasNext();){
-            Strike s=it.next();Vec3 p=s.pos();long left=s.due()-w.getGameTime();
-            if(left>0){
-                if(left%5==0)ring(w,p,s.kind()==Skill.HAMMERS?1.5:1.9,ParticleTypes.HAPPY_VILLAGER);
-                continue;
-            }
-            switch(s.kind()){
-                case HAMMERS -> {for(int i=-2;i<=2;i++)fx(w,ore(),p.add(i*.25,.65,0),4,.12);area(w,p,1.5,14,Skill.HAMMERS);}
-                case RISE -> {for(int i=0;i<6;i++)fx(w,ore(),p.add(0,i*.38,0),5,.18);area(w,p,1.9,16,Skill.RISE);}
-                case FALL -> {fx(w,ore(),p.add(0,.6,0),24,.55);area(w,p,1.9,20,Skill.FALL);}
-                case WATER -> {fx(w,ParticleTypes.SPLASH,p.add(0,.5,0),24,.7);area(w,p,2.4,6,Skill.WATER);}
-                case FIRE -> {for(int i=0;i<5;i++)fx(w,ParticleTypes.FLAME,p.add(0,i*.6,0),8,.35);area(w,p,1.9,16,Skill.FIRE);}
-                default -> {}
-            }
-            it.remove();
-        }
-    }
-    private void shotTick(ServerLevel w){
-        for(var it=shots.iterator();it.hasNext();){
-            Shot s=it.next();Vec3 next=s.pos.add(s.velocity);
-            if(--s.life<=0||!w.hasChunkAt(BlockPos.containing(next))||!clear(w,s.pos,next)){removeVisual(w,s.visual);it.remove();continue;}
-            boolean impact=false;
-            for(ServerPlayer p:targets(w))if(p.getBoundingBox().inflate(.25).clip(s.pos,next).isPresent()){hit(p,8);impact=true;break;}
-            if(impact){fx(w,s.ore,next,8,.2);removeVisual(w,s.visual);it.remove();continue;}
-            s.pos=next;if(s.visual!=null&&w.getEntity(s.visual) instanceof CopperTrialVisual v)v.setPos(next);if(tickCount%3==0)fx(w,s.ore,next,1,.08);
-        }
-    }
+    private void mark(ServerLevel w,Vec3 pos,Skill kind,int delay){hazards.mark(w,this,pos,kind,delay,this::inArena);}
+    private void strikeTick(ServerLevel w){hazards.strikeTick(w,this::ring,this::fx,this::area);}
+    private void shotTick(ServerLevel w){hazards.shotTick(w,this,this::clear,this::targets,this::hit,this::fx);}
     private void begin(Skill a,ServerPlayer p,ServerLevel w){
         entityData.set(ACTION,a.ordinal());entityData.set(AGE,0);marked=p.getUUID();linked=null;aim=p.position();waveHits.clear();
         entityData.set(HAMMER_A_T,-100);entityData.set(HAMMER_B_T,-100);
@@ -216,9 +168,9 @@ public final class CopperMistress extends Monster {
             case PICK -> {if(t==30){for(var q:targets(w)){Vec3 d=flat(q.position().subtract(position()));if(d.lengthSqr()<=36&&d.normalize().dot(forward())>=0&&Math.abs(q.getY()-getY())<3&&clear(w,getEyePosition(),q.getEyePosition()))hit(q,22);}for(int i=-8;i<=8;i++){Vec3 f=forward().yRot(i*.18F);fx(w,ore(),position().add(f.scale(4)).add(0,1,0),3,.2);}}}
             case WATER -> {if(t==25){Vec3 dir=flat(aim.subtract(position())).normalize();for(int i=1;i<=5;i++)mark(w,position().add(dir.scale(i*2)),a,i*5);}}
             case FIRE,RISE,FALL -> {if(t==24||t==55&&phase()==3){for(var q:targets(w).stream().limit(4).toList()){mark(w,q.position(),a,22);if(a==Skill.RISE)mark(w,q.position().add(flat(q.getDeltaMovement()).scale(8)),a,30);}}}
-            case ORE -> {if(t>=25&&t<=75&&t%8==1&&shots.size()<12){Vec3 from=position().add(0,2.5,0).subtract(forward().scale(.45));Vec3 v=p.getEyePosition().subtract(from).normalize().scale(.65);int material=random.nextInt(3);var state=switch(material){case 1->Blocks.IRON_ORE.defaultBlockState();case 2->Blocks.GOLD_ORE.defaultBlockState();default->Blocks.COPPER_ORE.defaultBlockState();};
+            case ORE -> {if(t>=25&&t<=75&&t%8==1&&hazards.shotCount()<12){Vec3 from=position().add(0,2.5,0).subtract(forward().scale(.45));Vec3 v=p.getEyePosition().subtract(from).normalize().scale(.65);int material=random.nextInt(3);var state=switch(material){case 1->Blocks.IRON_ORE.defaultBlockState();case 2->Blocks.GOLD_ORE.defaultBlockState();default->Blocks.COPPER_ORE.defaultBlockState();};
                 UUID visual=CopperTrialVisual.spawn(this,from,2,35,0,material);
-                shots.add(new Shot(from,v,visual,new BlockParticleOption(ParticleTypes.BLOCK,state)));}}
+                hazards.spawnShot(from,v,visual,new BlockParticleOption(ParticleTypes.BLOCK,state));}}
             case WAVE -> {if(t>=30&&t<=60&&t%3==0){double r=(t-27)*.35;ring(w,position(),r,ore());for(var q:targets(w)){double d=flat(q.position().subtract(position())).length();if(Math.abs(d-r)<1.1&&Math.abs(q.getY()-getY())<3&&clear(w,getEyePosition(),q.getEyePosition())&&waveHits.add(q.getUUID()))hit(q,24);}}}
             case GOLEMS -> {if(t==30)summon(w);}
             case BARRIER -> {if(t%8==0)ring(w,position(),1.7,ParticleTypes.END_ROD);}
@@ -235,10 +187,8 @@ public final class CopperMistress extends Monster {
             comboCast=false;entityData.set(ACTION,0);entityData.set(AGE,0);rest=phase()==3?18:28;
         }
     }
-    private static void removeVisual(ServerLevel w,UUID id){if(id!=null&&w.getEntity(id) instanceof CopperTrialVisual v)v.discard();}
     private void cleanup(ServerLevel w){
-        for(var s:strikes)removeVisual(w,s.visual());for(var s:shots)removeVisual(w,s.visual);
-        strikes.clear();shots.clear();queuedCombo=null;comboCast=false;for(UUID id:summons)if(w.getEntity(id) instanceof CopperTrialGolem g)g.discard();
+        hazards.clear(w);queuedCombo=null;comboCast=false;for(UUID id:summons)if(w.getEntity(id) instanceof CopperTrialGolem g)g.discard();
         summons.clear();marked=linked=null;setTarget(null);stop();bar.removeAllPlayers();
     }
     private void finish(ServerLevel w){
