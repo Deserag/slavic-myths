@@ -14,7 +14,8 @@ def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
     from poloz_state_contract import restore_poloz_state
     from poloz_execution_contract import restore_poloz_execution
-    assert restore_poloz_geometry_ai(M["owner"],restore_poloz_state(M["owner"],restore_poloz_execution(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8"))))==before
+    from poloz_movement_contract import restore_poloz_movement
+    assert restore_poloz_geometry_ai(M["owner"],restore_poloz_state(M["owner"],restore_poloz_execution(M["owner"],restore_poloz_movement(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8")))))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies: assert source.count(body)==1,path

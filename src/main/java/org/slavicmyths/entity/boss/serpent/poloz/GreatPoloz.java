@@ -6,6 +6,8 @@ import org.slavicmyths.poloz.PolozRewards;
 import org.slavicmyths.entity.boss.serpent.poloz.geometry.PolozBodyGeometry;
 import org.slavicmyths.entity.boss.serpent.poloz.network.PolozTrackCodec;
 import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozMovementAI;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozTargeting;
 import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozAttackExecution;
 import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozSummonEncounter;
 import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozDamageLedger;
@@ -51,6 +53,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
  private final int[] cooldowns=new int[6];private int attackAge,rest,phaseAge,noPlayers,debugTicks;
  private UUID rainVolley=UUID.randomUUID();public UUID rainVolley(){return rainVolley;}
  private UUID deferredTarget;private Vec3 aim=Vec3.ZERO,mark=Vec3.ZERO;private float heading;private boolean finished;private long trackReceived;
+ private final PolozMovementAI.Heading movementHeading=new PolozMovementAI.Heading(){public float get(){return heading;}public void set(float value){heading=value;}};
  public final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.great_poloz"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public GreatPoloz(EntityType<? extends GreatPoloz> type,Level level){super(type,level);setPersistenceRequired();noPhysics=true;noCulling=true;
   for(int i=0;i<24;i++)parts[i]=new PolozPart(this,i,false,PolozRules.width(i),i<20?3:1.4f);
@@ -68,7 +71,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
  @Override public boolean isPushable(){return false;}
  @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type){return false;}
  private boolean surfaceWater(){return isInWater()||level().getFluidState(blockPosition().below()).is(net.minecraft.tags.FluidTags.WATER);}
- private void shoreHeading(ServerLevel w){if(!surfaceWater())return;Vec3 nearest=null;double best=Double.POSITIVE_INFINITY;for(int r:new int[]{16,32})for(int i=0;i<8;i++){double angle=i*Math.PI/4;BlockPos q=blockPosition().offset((int)(Math.cos(angle)*r),0,(int)(Math.sin(angle)*r));if(!w.hasChunkAt(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(!w.getFluidState(q.below()).isEmpty())continue;double d=position().distanceToSqr(Vec3.atBottomCenterOf(q));if(d<best){best=d;nearest=Vec3.atBottomCenterOf(q);}}if(nearest!=null)heading=Mth.rotateIfNecessary(heading,(float)(Math.atan2(nearest.z-getZ(),nearest.x-getX())*180/Math.PI)-90,15);}
+ private void shoreHeading(ServerLevel w){PolozMovementAI.shoreHeading(this,w,this::surfaceWater,movementHeading);}
  @Override public boolean removeWhenFarAway(double distance){return false;}
  public int phase(){return entityData.get(PHASE);}public int action(){return entityData.get(ACTION);}public float actionAge(float partial){return Math.max(0,level().getGameTime()-entityData.get(CLOCK)+partial);}
  public float reveal(float partial){return (float)Math.clamp((level().getGameTime()-entityData.get(PHASE_START)+partial)/60,0,1);}
@@ -137,10 +140,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
   for(int i=0;i<cooldowns.length;i++)if(cooldowns[i]>0)cooldowns[i]--;if(rest>0)rest--;
   if(tickCount%20==0){damageLedger.prune(w::getGameTime);updateBar(w);pickTarget(w);minions.removeIf(id->w.getEntity(id) instanceof LivingEntity l&&!l.isAlive());}
   if(action()==0&&rest==0&&getTarget()!=null){int chosen=choose();if(chosen>0)begin(chosen);}
-  double speed=PolozRules.movementSpeed(surfaceWater(),phase());Vec3 direction;
-  if(action()==1&&attackAge>=30&&attackAge<60||action()==2&&attackAge>=40&&attackAge<80){speed=.55;direction=aim;}else if(action()==5){speed=.55;double a=Math.atan2(aim.z,aim.x)+attackAge*.061;Vec3 ring=mark.add(Math.cos(a)*9,0,Math.sin(a)*9);direction=ring.subtract(position()).multiply(1,0,1).normalize();}else {var target=getTarget();if(target!=null){float wanted=(float)(Mth.atan2(target.getZ()-getZ(),target.getX()-getX())*180/Math.PI)-90;heading=Mth.rotateIfNecessary(heading,wanted,15);if(tickCount%20==0)shoreHeading(w);}else if(tickCount%160==0)heading+=random.nextInt(61)-30;direction=Vec3.directionFromRotation(0,heading+(float)Math.sin(tickCount*.055)*5);}
-  if(action()!=0&&action()!=5&&attackAge<windup(action()))speed=0;
-  Vec3 dest=position().add(direction.scale(speed));var pos=BlockPos.containing(dest);if(w.hasChunkAt(pos)&&w.getWorldBorder().isWithinBounds(pos)){int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ());if(action()==2&&!surfaceWater()&&attackAge>=40&&attackAge<100)y-=3;double dy=Math.clamp(y-getY(),-.4,.4);setPos(dest.x,getY()+dy,dest.z);setYRot(heading);}
+  PolozMovementAI.move(this,w,this::surfaceWater,()->attackAge,()->aim,()->mark,movementHeading,random,()->shoreHeading(w));
   if(history.isEmpty())initializeBody();if(history.peekFirst().distanceToSqr(position())>.0025){history.addFirst(position().add(0,surfaceWater()?-1.5:0,0));while(history.size()>600)history.removeLast();}
   headBox();if(tickCount%4==0){updateParts();syncTrack();if(action()==2&&attackAge>=40&&attackAge<100)impact.patch(w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition()).below());else impact.sample(this);}impact.tick(this);
   if(action()==2&&attackAge>=40&&attackAge<100&&tickCount%8==0)fx(w,net.minecraft.core.particles.ParticleTypes.CLOUD,position().add(0,.35,0),6,1.5);
@@ -149,12 +149,10 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
   if(debugTicks>0){debugTicks--;if(tickCount%4==0)for(var part:parts)if(PolozRules.multiplier(phase(),part.segment,part.scar)>0)w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME,part.getX(),part.getY()+.5,part.getZ(),2,.2,.2,.2,0);}
  }
  private void updateBar(ServerLevel w){bar.setProgress(Math.clamp(getHealth()/(float)PolozRules.MAX_HEALTH,0,1));for(var p:new ArrayList<>(bar.getPlayers()))if(!p.isAlive()||p.serverLevel()!=w||nearestDistance(p.position())>256*256)bar.removePlayer(p);for(var p:w.players())if(p.isAlive()&&nearestDistance(p.position())<=256*256)bar.addPlayer(p);}
- private void pickTarget(ServerLevel w){deferredTarget=null;AABB area=getBoundingBox();for(var part:parts)area=area.minmax(part.getBoundingBox());
-  setTarget(w.getEntitiesOfClass(LivingEntity.class,area.inflate(48),e->validVictim(e)&&nearestDistance(e.position())<=48*48&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(e->nearestDistance(e.position()))).orElse(null));
- }
+ private void pickTarget(ServerLevel w){deferredTarget=null;PolozTargeting.pickTarget(this,w);}
  private int choose(){return PolozAttackAI.choose(this::phase,random::nextInt,cooldowns,()->getBoundingBox().distanceToSqr(getTarget().position()),()->parts[23].getBoundingBox().distanceToSqr(getTarget().position()),this::ringSpace,()->getTarget().distanceTo(this),minions::size);}
  private int windup(int skill){return PolozAttackAI.windup(skill);}
- private boolean ringSpace(){if(getTarget()==null||isInWater())return false;Vec3 center=getTarget().position();for(int i=0;i<16;i++){double a=i*Math.PI/8;BlockPos p=BlockPos.containing(center.add(Math.cos(a)*9,0,Math.sin(a)*9));if(!level().hasChunkAt(p)||!level().getFluidState(p).isEmpty()||Math.abs(level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())-center.y)>2)return false;for(int y=0;y<4;y++)if(!level().getBlockState(p.above(y)).getCollisionShape(level(),p.above(y)).isEmpty())return false;}return true;}
+ private boolean ringSpace(){return PolozTargeting.ringSpace(this);}
  private void begin(int skill){entityData.set(ACTION,skill);entityData.set(CLOCK,(int)level().getGameTime());attackAge=0;attackHits.clear();if(skill==3)rainVolley=UUID.randomUUID();var target=getTarget();mark=target==null?position():target.position();aim=mark.subtract(position()).multiply(1,0,1).normalize();cooldowns[skill-1]=PolozRules.cooldown(skill,phase());playSound(PolozContent.sound(switch(skill){case 2->"poloz_burrow";case 3->"poloz_mor_rain";case 4->"poloz_tail_slam";case 6->"poloz_minion_call";default->"poloz_surface_roar";}),2,1);}
  private void attack(ServerLevel w){int skill=action();attackAge++;int wind=windup(skill);if(attackAge<wind)windupFx(w,skill);
   PolozAttackExecution.execute(this,w,skill,()->attackAge,()->aim,()->mark,attackHits,random,this::fx,this::ringFx,()->summon(w));
