@@ -930,6 +930,16 @@
       "old": "org.slavicmyths.wolf.GreyWolf",
       "new": "org.slavicmyths.entity.boss.story.wolf.GreyWolf",
       "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.AntGeometry",
+      "new": "org.slavicmyths.entity.boss.desert.geometry.AntGeometry",
+      "baseline": "e96ad0c4e1aef4b04b802c0cf5911b1b8ee35969"
+    },
+    {
+      "old": "org.slavicmyths.desert.SandKingGeometry",
+      "new": "org.slavicmyths.entity.boss.desert.geometry.SandKingGeometry",
+      "baseline": "e96ad0c4e1aef4b04b802c0cf5911b1b8ee35969"
     }
   ],
   "registration_baselines": [

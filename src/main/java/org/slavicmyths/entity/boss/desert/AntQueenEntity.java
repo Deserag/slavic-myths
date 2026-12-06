@@ -1,7 +1,7 @@
 package org.slavicmyths.entity.boss.desert;
 
 import org.slavicmyths.desert.AntContent;
-import org.slavicmyths.desert.AntGeometry;
+import org.slavicmyths.entity.boss.desert.geometry.AntGeometry;
 import org.slavicmyths.entity.boss.desert.sound.AntSounds;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 

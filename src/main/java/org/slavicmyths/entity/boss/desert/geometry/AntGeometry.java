@@ -1,8 +1,8 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.geometry;
 
 import java.util.*;
 import static java.lang.Math.*;
-import static org.slavicmyths.desert.AntRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.AntRules.*;
 
 /** Procedural cuboids ported from the approved Python prototype, in block units.
  * Intermediate coordinates are (width, longitudinal, height); output is (X,Y,Z).

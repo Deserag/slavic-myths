@@ -1,4 +1,4 @@
-import org.slavicmyths.desert.SandKingGeometry;
+import org.slavicmyths.entity.boss.desert.geometry.SandKingGeometry;
 public class GeometryCheck {
  public static void main(String[] args){
   var g=SandKingGeometry.INSTANCE;float[] v=g.sample(0,0,false);float[] lo={99,99,99},hi={-99,-99,-99};

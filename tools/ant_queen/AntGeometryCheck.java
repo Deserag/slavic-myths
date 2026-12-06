@@ -1,4 +1,4 @@
-import org.slavicmyths.desert.AntGeometry;
+import org.slavicmyths.entity.boss.desert.geometry.AntGeometry;
 import static org.slavicmyths.desert.AntRules.*;
 public class AntGeometryCheck {
  public static void main(String[] args){

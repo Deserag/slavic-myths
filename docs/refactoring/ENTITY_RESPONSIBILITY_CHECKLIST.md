@@ -167,3 +167,8 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   Existing Content.init remains the original lazy bootstrap entry point.
 - Corrected the exact-source verifier to remove the inserted import without
   consuming the original blank line; no relaxation of the baseline.
+
+- Geometry relocation batch A: AntGeometry and SandKingGeometry moved to
+  entity/boss/desert/geometry, with entity, renderer and offline-tool consumers
+  updated. No old implementation remains; no collision/pose algorithm or resource
+  path changed. Exact historical body and compiled-layout contracts extended.

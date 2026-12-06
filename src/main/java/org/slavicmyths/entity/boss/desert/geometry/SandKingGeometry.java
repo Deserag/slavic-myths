@@ -1,4 +1,4 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.geometry;
 import java.io.*;
 import java.util.zip.GZIPInputStream;
 /** Exact vertices of V2, exported from tools/sand_king/prototype.py, shared by server and client. */

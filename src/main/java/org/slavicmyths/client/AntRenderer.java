@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.desert.geometry.AntGeometry;
 
 import org.slavicmyths.entity.boss.desert.AntEntity;
 
