@@ -1,4 +1,6 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.entity.boss.marine;
+
+import org.slavicmyths.marine.PharaohkaContent;
 
 import java.util.List;
 import java.util.UUID;

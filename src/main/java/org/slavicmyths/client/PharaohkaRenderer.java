@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.PharaohkaContent;
-import org.slavicmyths.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
 
 public final class PharaohkaRenderer extends MobRenderer<PharaohkaEntity,PharaohkaModel> {
     private static final ResourceLocation WHITE =

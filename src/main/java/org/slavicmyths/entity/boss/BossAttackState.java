@@ -1,5 +1,12 @@
 package org.slavicmyths.entity.boss;
 
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
+
 import net.minecraft.world.entity.Mob;
 import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;
 
@@ -20,12 +27,12 @@ public final class BossAttackState {
   if(b instanceof org.slavicmyths.sisters.LedeyaBoss s)return s.attackTicks(0)>=0;
   if(b instanceof org.slavicmyths.posad.boss.PosadBoss s)return s.move()!=org.slavicmyths.posad.boss.PosadBoss.Move.IDLE;
   if(b instanceof org.slavicmyths.netherboss.NetherSummonBoss s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.StratimBirdEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.OceanZmeyEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.DeepSeaSerpentEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.TsarPikeEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.PharaohkaEntity s)return s.action()!=0;
-  if(b instanceof org.slavicmyths.marine.ZhelvaEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.StratimBirdEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.OceanZmeyEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.TsarPikeEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.PharaohkaEntity s)return s.action()!=0;
+  if(b instanceof org.slavicmyths.entity.boss.marine.ZhelvaEntity s)return s.action()!=0;
   if(b instanceof org.slavicmyths.morozko.Morozko s)return s.action()!=0;
   if(b instanceof org.slavicmyths.karachun.Karachun s)return s.action()!=0;
   if(b instanceof org.slavicmyths.morovoy.MorovoyFireZmey s)return s.action()!=0;

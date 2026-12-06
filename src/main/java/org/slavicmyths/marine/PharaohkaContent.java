@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;

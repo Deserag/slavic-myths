@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
 
 /**
  * Independent procedurally voxelized STORM ZMEY, in real ModelPart cuboids.

@@ -1,4 +1,11 @@
 package org.slavicmyths.combat;
+
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
 import org.slavicmyths.entity.boss.targeting.BossThreat;
 
 import net.minecraft.core.BlockPos;
@@ -16,12 +23,12 @@ public final class LargeMobRecovery {
         return m instanceof org.slavicmyths.gorynych.Gorynych
             || m instanceof org.slavicmyths.morovoy.MorovoyRaven
             || m instanceof org.slavicmyths.morovoy.MorovoyFireZmey
-            || m instanceof org.slavicmyths.marine.OceanZmeyEntity
-            || m instanceof org.slavicmyths.marine.DeepSeaSerpentEntity
-            || m instanceof org.slavicmyths.marine.StratimBirdEntity
-            || m instanceof org.slavicmyths.marine.ZhelvaEntity
-            || m instanceof org.slavicmyths.marine.TsarPikeEntity
-            || m instanceof org.slavicmyths.marine.PharaohkaEntity;
+            || m instanceof org.slavicmyths.entity.boss.marine.OceanZmeyEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.StratimBirdEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.ZhelvaEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.TsarPikeEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.PharaohkaEntity;
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
         if(event.getEntity() instanceof Mob m && !m.level().isClientSide && m.tickCount%10==0

@@ -1,4 +1,4 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.entity.boss.marine;
 
 import java.util.HashSet;
 import java.util.Set;

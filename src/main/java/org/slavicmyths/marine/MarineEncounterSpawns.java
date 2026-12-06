@@ -1,5 +1,12 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 
 import org.slavicmyths.world.biomes.BiomeTagCatalog;

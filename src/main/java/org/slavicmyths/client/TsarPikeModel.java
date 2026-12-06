@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
 
 /** Approved V1 pike anatomy: separate skull/jaw, tapering body rings and volumetric fins.
  * All components are genuine ModelPart cuboids (not a resized vanilla fish).

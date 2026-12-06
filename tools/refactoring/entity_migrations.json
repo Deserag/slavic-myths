@@ -165,6 +165,36 @@
       "old": "org.slavicmyths.nochnitsa.NochnitsaEntity",
       "new": "org.slavicmyths.entity.creatures.spirits.NochnitsaEntity",
       "baseline": "70a5eb138cd714863326a8fb40cb0948e4410451"
+    },
+    {
+      "old": "org.slavicmyths.marine.DeepSeaSerpentEntity",
+      "new": "org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.marine.OceanZmeyEntity",
+      "new": "org.slavicmyths.entity.boss.marine.OceanZmeyEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.marine.PharaohkaEntity",
+      "new": "org.slavicmyths.entity.boss.marine.PharaohkaEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.marine.StratimBirdEntity",
+      "new": "org.slavicmyths.entity.boss.marine.StratimBirdEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.marine.TsarPikeEntity",
+      "new": "org.slavicmyths.entity.boss.marine.TsarPikeEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.marine.ZhelvaEntity",
+      "new": "org.slavicmyths.entity.boss.marine.ZhelvaEntity",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
     }
   ],
   "registration_baselines": [
@@ -187,6 +217,30 @@
     {
       "path": "src/main/java/org/slavicmyths/nochnitsa/NochnitsaContent.java",
       "baseline": "70a5eb138cd714863326a8fb40cb0948e4410451"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/DeepSeaSerpentContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/OceanZmeyContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/PharaohkaContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/StratimBirdContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/TsarPikeContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marine/ZhelvaContent.java",
+      "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
     }
   ]
 }

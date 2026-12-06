@@ -1,4 +1,4 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.entity.boss.marine;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;

@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.OceanZmeyContent;
-import org.slavicmyths.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
 
 public final class OceanZmeyRenderer extends MobRenderer<OceanZmeyEntity,OceanZmeyModel> {
     private static final ResourceLocation WHITE=

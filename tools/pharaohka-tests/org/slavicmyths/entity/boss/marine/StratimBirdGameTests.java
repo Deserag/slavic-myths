@@ -1,4 +1,6 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.entity.boss.marine;
+
+import org.slavicmyths.marine.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

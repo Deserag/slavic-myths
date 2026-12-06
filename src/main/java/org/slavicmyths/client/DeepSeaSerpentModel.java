@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
 
 /**
  * Independent procedurally voxelized sea serpent, in real ModelPart cuboids.
