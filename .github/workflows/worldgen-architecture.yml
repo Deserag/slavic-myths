@@ -17,6 +17,8 @@ jobs:
           python-version: '3.12'
       - run: python tools/refactoring/command_registration_audit.py
       - run: python tools/refactoring/entity_architecture_inventory.py
+      - run: python tools/refactoring/entity_dependency_inventory.py --self-test
+      - run: python tools/refactoring/entity_dependency_inventory.py
       - run: python tools/refactoring/entity_migration_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
@@ -37,6 +39,7 @@ jobs:
             build/reports/commands-offline/registration-audit.json
             build/reports/refactoring/repository-data.json
             build/reports/refactoring/entity-architecture.json
+            build/reports/refactoring/entity-dependencies.json
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
             build/reports/refactoring/worldgen-geology.json
@@ -92,6 +95,11 @@ jobs:
           mkdir -p build/refactoring/entity
           javac --release 21 -d build/refactoring/entity src/main/java/org/slavicmyths/entity/ai/AttackTimeline.java src/main/java/org/slavicmyths/entity/boss/BossHealthDisplay.java tools/refactoring/EntityArchitectureOffline.java
           java -cp build/refactoring/entity org.slavicmyths.entity.boss.EntityArchitectureOffline
+      - name: Desert phase differential regression
+        run: |
+          mkdir -p build/refactoring/desert-phase
+          javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
+          java -cp build/refactoring/desert-phase org.slavicmyths.refactoring.DesertPhaseOffline
       - name: Settlement climate numerical regression
         run: |
           mkdir -p build/refactoring/settlement-climate
@@ -99,6 +107,8 @@ jobs:
           java -cp build/refactoring/settlement-climate org.slavicmyths.refactoring.SettlementClimateOffline
       - run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - run: chmod +x gradlew && ./gradlew --no-daemon -I tools/refactoring/dungeon_persistence.init.gradle -I tools/refactoring/entity_layout.init.gradle clean build --console=plain
+      - name: Compile desert GameTest sources without running a game
+        run: ./gradlew --no-daemon -PdesertCheck compileDesertCheckJava --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4
