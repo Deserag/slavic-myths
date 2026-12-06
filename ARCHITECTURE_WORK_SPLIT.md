@@ -102,3 +102,15 @@ docs/refactoring/RUNE_ARCHITECTURE_COMPLETION.md.
 Checklist: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
 Only separately authorized GameTest/client/multiplayer/visual/performance acceptance
 remains outside this no-launch code stage. ChatGPT entity/boss scope is unchanged.
+
+## Latest synchronization and remaining work — 2026-12-06
+
+See docs/refactoring/CURRENT_REMAINING_WORK.md before choosing a new slice.
+Current weapon upstream was already synchronized at 9e568d09b; entity updates fetched
+at 0130a4727 (exact-head CI SUCCESS) remain on their separate branch. No merge implied.
+Armor/accessory and full rune code stages remain closed. The weapon catalog exists:
+172 logical IDs, 72 typed definitions and 100 LEGACY fallback entries requiring role
+classification (including ammunition/service variants) before further migration.
+Recommended next Codex coding slice: classify that remaining coverage, then one native
+weapon family. Global dependency/system audit and combined-branch/runtime acceptance
+remain distinct open work; no game launch or performance claim in this synchronization.

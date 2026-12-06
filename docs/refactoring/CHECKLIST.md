@@ -1,6 +1,7 @@
 # Архитектурный аудит — рабочий чек-лист и handoff
 Ветка: refactor/architecture-audit. База: feature/accessory-audit @ 1d785cf9024e22f06d0a74c60ca8cd58c9a83ccc (2026-12-05). База содержит feature/boss-audit (79 коммитов впереди, 0 позади при проверке). Другие параллельные изменения не гарантированы. Не подтягивать их без согласования.
 Целевой стандарт: [ARCHITECTURE_STANDARD.md](ARCHITECTURE_STANDARD.md). Прочитать AGENTS.md.
+Актуальный статус после синхронизации: [CURRENT_REMAINING_WORK.md](CURRENT_REMAINING_WORK.md); исторические next-step записи ниже не заменяют его.
 [x] — выполнен указанный артефакт/проверка; [ ] — не завершено. Публикация кода не означает прохождение тестов.
 
 ## P0. Базовая инвентаризация и проверяемость
@@ -20,7 +21,7 @@
 - [ ] Спроектировать типизированный balance bootstrap/reload lifecycle; выбрать один небольшой boss/weapon pilot, сохранить поведение и старые сохранения; тесты равенства значений.
 - [x] Закрытый кодовый срез: дополнительные легендарные навыки (19 действий, 16 оружий), общие action IDs, каталог метаданных и effective tuning, независимые cooldown keys, HUD/tooltip/input adapters, тесты и ресурсный gate. CI ecee0a5 PASS; [отчёт](LEGENDARY_ABILITY_CATALOG.md). Игровая приёмка остаётся отдельной задачей.
 - [x] Начальная карта оставшихся ledger families / clocks: [WEAPON_COOLDOWN_LEDGER_MAP.md](WEAPON_COOLDOWN_LEDGER_MAP.md). Проверены ключевые writers/readers; полное покрытие всех игровых навыков ещё открыто.
-- [ ] Единый WeaponDefinition / AbilityDefinition: покрыть 4 input, существующие обработчики, cooldown provenance, tooltips/HUD, sound/animation hooks; миграция по семействам.
+- [ ] Довести покрытие WeaponDefinition / AbilityDefinition: общий каталог уже существует (172 ID, 72 typed / 100 LEGACY). Сначала классифицировать реальное оружие, боеприпасы и служебные варианты в LEGACY, затем мигрировать оставшиеся семейства с сохранением input/cooldown/HUD/animation контрактов.
 - [ ] Боссы: общие атрибуты, фазовые контракты, targeting, damage, здоровье и multiplayer scaling; начать с AspidRules как положительного образца, сравнить GreatPoloz.
 - [x] Руны: полный кодовый этап каталогов, установки/состояния/операций, всех семейств эффектов и UI/server границ завершён; [карта и проверки](RUNE_ARCHITECTURE_COMPLETION.md). Чистая сборка и 111,491 native/existing + 453,993 differential checks PASS; CI 47661147489 SUCCESS на 0a2eec45f. Игровая приёмка NOT_RUN.
 - [x] Броня/украшения: кодовый архитектурный этап завершён без ребаланса; [отчёт](EQUIPMENT_OWNERSHIP_COMPLETION.md), CI 47649740699 PASS. Игровая приёмка NOT_RUN.
@@ -163,3 +164,11 @@
   SUCCESS. All allocated rune code families and core boundaries completed; no further
   mining/regional code slice pending. Current owner index and full completion record
   supersede historical pilot next-step notes. Game acceptance remains NOT_RUN.
+
+- 2026-12-06 — owner requested Git synchronization and remaining-work report. Fetch/pull
+  current upstream: already up to date at 9e568d09b; no incoming code or local edits.
+  Entity branch fetched at 0130a4727 with exact-head CI SUCCESS, not merged. Fresh
+  inventory/source-boundary checks PASS; compiled catalog query confirms 172 IDs /
+  72 typed / 100 LEGACY (not 100 broken weapons). Current remaining work recorded in
+  CURRENT_REMAINING_WORK.md and the ownership index. Documentation-only update;
+  no new Java build, game launch, branch integration or performance claim.
