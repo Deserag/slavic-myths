@@ -940,6 +940,21 @@
       "old": "org.slavicmyths.desert.SandKingGeometry",
       "new": "org.slavicmyths.entity.boss.desert.geometry.SandKingGeometry",
       "baseline": "e96ad0c4e1aef4b04b802c0cf5911b1b8ee35969"
+    },
+    {
+      "old": "org.slavicmyths.desert.HalaGeometry",
+      "new": "org.slavicmyths.entity.boss.desert.geometry.HalaGeometry",
+      "baseline": "d572f22ea7c01c9db597ed117f8c393ad2b27648"
+    },
+    {
+      "old": "org.slavicmyths.desert.IndrikGeometry",
+      "new": "org.slavicmyths.entity.boss.desert.geometry.IndrikGeometry",
+      "baseline": "d572f22ea7c01c9db597ed117f8c393ad2b27648"
+    },
+    {
+      "old": "org.slavicmyths.desert.LamyaGeometry",
+      "new": "org.slavicmyths.entity.boss.desert.geometry.LamyaGeometry",
+      "baseline": "d572f22ea7c01c9db597ed117f8c393ad2b27648"
     }
   ],
   "registration_baselines": [

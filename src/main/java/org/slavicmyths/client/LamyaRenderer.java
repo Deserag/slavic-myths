@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.desert.geometry.LamyaGeometry;
 
 import org.slavicmyths.entity.boss.desert.LamyaEntity;
 

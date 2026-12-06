@@ -1,4 +1,6 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.geometry;
+
+import org.slavicmyths.entity.boss.desert.rules.IndrikRules;
 import java.io.*;
 import java.util.*;
 import java.util.zip.GZIPInputStream;

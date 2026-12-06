@@ -1,4 +1,6 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.geometry;
+
+import org.slavicmyths.entity.boss.desert.rules.LamyaRules;
 import java.io.*;
 import java.util.zip.GZIPInputStream;
 /** Collision bounds from the same V6 frames as the client mesh. */

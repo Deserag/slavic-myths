@@ -1,6 +1,6 @@
 package org.slavicmyths.entity.boss.desert;
 
-import org.slavicmyths.desert.IndrikGeometry;
+import org.slavicmyths.entity.boss.desert.geometry.IndrikGeometry;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;

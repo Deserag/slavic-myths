@@ -35,7 +35,7 @@ jobs:
       - name: Verify Hala V2 geometry and burn rules
         run: |
           mkdir -p /tmp/hala-check
-          javac -d /tmp/hala-check src/main/java/org/slavicmyths/desert/HalaGeometry.java src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java src/main/java/org/slavicmyths/desert/HalaRules.java tools/hala/RulesCheck.java
+          javac -d /tmp/hala-check src/main/java/org/slavicmyths/entity/boss/desert/geometry/HalaGeometry.java src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java src/main/java/org/slavicmyths/desert/HalaRules.java tools/hala/RulesCheck.java
           java -cp /tmp/hala-check:build/resources/main RulesCheck
       - name: Verify Storm Idol procedural mesh
         run: |
@@ -45,7 +45,7 @@ jobs:
       - name: Verify Indrik articulated collision support
         run: |
           mkdir -p /tmp/indrik-check
-          javac -d /tmp/indrik-check src/main/java/org/slavicmyths/desert/IndrikGeometry.java src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/IndrikRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java tools/indrik/GeometryCheck.java
+          javac -d /tmp/indrik-check src/main/java/org/slavicmyths/entity/boss/desert/geometry/IndrikGeometry.java src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/IndrikRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java tools/indrik/GeometryCheck.java
           java -cp /tmp/indrik-check:build/resources/main GeometryCheck
       - name: Verify Lamya exported mesh and collision frames
         run: python3 tools/lamya/check.py build/resources/main/assets/slavicmyths/lamya

@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
 
 import org.slavicmyths.entity.boss.desert.HalaEntity;
 

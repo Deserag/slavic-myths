@@ -1,4 +1,6 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.geometry;
+
+import org.slavicmyths.entity.boss.desert.rules.HalaRules;
 import java.io.*;
 import java.util.zip.GZIPInputStream;
 /** Exact approved V2 cuboids and animation keyframes, loaded by the client; collision data is separate. */

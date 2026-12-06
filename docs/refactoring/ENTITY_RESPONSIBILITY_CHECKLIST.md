@@ -172,3 +172,8 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   entity/boss/desert/geometry, with entity, renderer and offline-tool consumers
   updated. No old implementation remains; no collision/pose algorithm or resource
   path changed. Exact historical body and compiled-layout contracts extended.
+
+- Geometry relocation batch B: HalaGeometry, IndrikGeometry and LamyaGeometry
+  moved with all known entity/render/test consumers and standalone javac lists.
+  The five desert geometry implementations now live in a single server-safe
+  family package, without legacy copies. Asset paths and algorithm bodies unchanged.
