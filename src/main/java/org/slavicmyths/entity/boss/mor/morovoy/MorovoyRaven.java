@@ -41,8 +41,8 @@ import net.minecraft.world.phys.Vec3;
  * tickets, permanent block edits, or dependence on client animation timing.
  */
 public final class MorovoyRaven extends PathfinderMob {
-    public static final int CIRCLE = 0, HOVER = 1, PROJECTILE = 2, SUMMON = 3, DIVE = 4, RECOVER = 5, BEAK = 6, CLAWS = 7, WING = 8, PLAGUE = 9;
-    public static final int LANDING = 10, GROUND_IDLE = 11, TAKEOFF = 12;
+    public static final int CIRCLE=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.CIRCLE,HOVER=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.HOVER,PROJECTILE=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.PROJECTILE,SUMMON=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.SUMMON,DIVE=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.DIVE,RECOVER=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.RECOVER,BEAK=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.BEAK,CLAWS=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.CLAWS,WING=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.WING,PLAGUE=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.PLAGUE;
+    public static final int LANDING=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.LANDING,GROUND_IDLE=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.GROUND_IDLE,TAKEOFF=org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.TAKEOFF;
     private static final EntityDataAccessor<Integer> POSE = SynchedEntityData.defineId(MorovoyRaven.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> POSE_START = SynchedEntityData.defineId(MorovoyRaven.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> BANK = SynchedEntityData.defineId(MorovoyRaven.class, EntityDataSerializers.FLOAT);
@@ -65,9 +65,7 @@ public final class MorovoyRaven extends PathfinderMob {
     }
     @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     public boolean minion() { return getType() == MorovoyRavenContent.MINION.get(); }
-    public static AttributeSupplier.Builder attributes(boolean minion) {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, minion ? 28 : 2000).add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.FLYING_SPEED, minion ? .65 : .5).add(Attributes.FOLLOW_RANGE, minion ? 28 : 68).add(Attributes.ATTACK_DAMAGE, minion ? 4 : 13).add(Attributes.KNOCKBACK_RESISTANCE, minion ? .1 : .8);
-    }
+    public static AttributeSupplier.Builder attributes(boolean minion) { return org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyAttributes.raven(minion); }
     @Override protected PathNavigation createNavigation(Level world) {
         FlyingPathNavigation path = new FlyingPathNavigation(this, world);
         path.setCanFloat(true);
@@ -207,8 +205,7 @@ public final class MorovoyRaven extends PathfinderMob {
         } else if (pose() == HOVER) {
             steer(world, target.position().add(0, 14, 0), .25);
             if (phaseTicks >= 26) {
-                int attack = attackIndex++ % 5;
-                pose(switch (attack) { case 0 -> PROJECTILE; case 1 -> SUMMON; case 2 -> DIVE; case 3 -> PLAGUE; default -> WING; });
+                pose(org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.attack(attackIndex++));
                 if (pose() == DIVE) { waypoint = target.position().add(0, 1.3, 0); playSound(SoundEvents.PHANTOM_SWOOP, 3F, .72F); }
             }
         } else if (pose() == PROJECTILE) {
@@ -435,7 +432,7 @@ public final class MorovoyRaven extends PathfinderMob {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if(!minion()){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1600D){float old=getHealth();hp.setBaseValue(2000D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,1024D,getMaxHealth()));}}
+        if(!minion()){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1600D){float old=getHealth();hp.setBaseValue(org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.BOSS_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,1024D,getMaxHealth()));}}
         home = tag.getBoolean("HasHome") ? new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ")) : null;
         parent = tag.hasUUID("Parent") ? tag.getUUID("Parent") : null;
         staffOwner=tag.hasUUID("StaffOwner")?tag.getUUID("StaffOwner"):null;

@@ -89,6 +89,7 @@ jobs:
       - run: python tools/refactoring/underground_combat_rules_contract.py
       - run: python tools/refactoring/guardian_registry_rules_contract.py
       - run: python tools/refactoring/higher_mor_rules_contract.py
+      - run: python tools/refactoring/morovoy_registry_rules_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -213,6 +214,11 @@ jobs:
           java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorRulesOffline
           javac --release 21 -cp build/refactoring/higher-mor -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/combat/HigherHitLedger.java tools/refactoring/HigherMorExecutionOffline.java
           java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorExecutionOffline
+      - name: Morovoy attack order and rule regression
+        run: |
+          mkdir -p build/refactoring/morovoy
+          javac --release 21 -d build/refactoring/morovoy src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyZmeyCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyRavenRules.java src/main/java/org/slavicmyths/morovoy/MorovoyZmeyRules.java tools/refactoring/MorovoyRulesOffline.java
+          java -cp build/refactoring/morovoy org.slavicmyths.refactoring.MorovoyRulesOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity
