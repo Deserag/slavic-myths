@@ -120,3 +120,9 @@
   server launched. [Completion report](EQUIPMENT_OWNERSHIP_COMPLETION.md) and root
   ownership index supersede earlier equipment next-step notes. Entity/boss branch
   remains separate; in-game acceptance/performance are NOT_RUN.
+
+- Equipment closure publication: code `9f25c9459` pushed without force; GitHub Actions
+  [47649740699](https://github.com/Deserag/slavic-myths/actions/runs/47649740699) SUCCESS
+  on that exact code. Production JAR relocation/fixture exclusion check PASS.
+  Automatically triggered ship workflow 47649740812 cancelled; headless server step
+  SKIPPED, preserving the no-game-launch scope. No other branch integrated.

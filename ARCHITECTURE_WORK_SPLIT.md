@@ -12,11 +12,11 @@ Completed previous stage: weapon contracts and 105 equipment class relocations.
 1. COMPLETED for armor/jewelry/accessories: canonical immutable equipment definitions. Start with the seven base
    accessories: preserve registration order, Curios slots and public facade. Then
    inventory regional armor/accessory/rune metadata and migrate coherent families.
-2. Separate server effect execution, immutable metadata, persistent state and client
+2. COMPLETED for this armor/accessory stage: separate server effect execution, immutable metadata, persistent state and client
    presentation. Preserve event priority, clocks, stacking and existing callback order.
-3. Split item-side bootstrap by ownership: ModItems and mixed ModGear only after
+3. COMPLETED for this armor/accessory stage: split item-side bootstrap by ownership: ModItems and mixed ModGear only after
    dependency/init-order mapping. Registry IDs and registration timing remain stable.
-4. Persistence/network keys, component codecs, legacy migration and compatibility
+4. COMPLETED for this armor/accessory stage: persistence/network keys, component codecs, legacy migration and compatibility
    guards for equipment; no new balance or reload lifecycle without a separate plan.
 
 Owned: content/{weapons,armor,accessories,runes}, equipment-facing combat contracts,
@@ -77,6 +77,7 @@ explicit frozen exception. No boss/AI implementation or other branch merged.
 Java 21 clean/final builds PASS; 96,128 existing offline checks + 4,853 Two Winters
 checks PASS; five fixture source-set compilations and resource/source gates PASS.
 Minecraft/GameTest execution/multiplayer/visual/performance acceptance NOT_RUN.
+Published code: 9f25c9459; equipment CI 47649740699 SUCCESS. No game launch.
 Report: docs/refactoring/EQUIPMENT_OWNERSHIP_COMPLETION.md.
 Checklist: docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
 The earlier rune relocation/regressions remain; no new rune mechanics project is

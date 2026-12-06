@@ -115,6 +115,26 @@ Minecraft client, GameTest/server execution, multiplayer, relog/save/load in the
 visual acceptance and FPS/TPS measurements: NOT_RUN by owner instruction.
 No claim of gameplay acceptance or performance improvement is made.
 
+## Published verification
+
+Implementation commit: `9f25c9459c049194cb1517f6afe13ad298a9d820`, pushed to the
+upstream of `refactor/weapon-architecture` without force. GitHub Actions
+[Equipment relocation verification](https://github.com/Deserag/slavic-myths/actions/runs/47649740699)
+completed SUCCESS on that exact source commit: clean build, offline suites, five
+fixture compilations, Two Winters fixture, source/resource gates and all independent
+catalog checks. Later documentation-only commits do not change the tested source.
+
+The local production JAR `slavicmyths-2.6.1-ocean-accessories-20261121.jar` contains
+all 26 additionally relocated classes at their new names, no duplicate old class
+entries and no EquipmentDefinitionsOffline/WintersChecks fixture classes.
+SHA-256: `387f181f449d455b3b382ffe61103ca7b6bdfe9738f2fc5977ddb54b69c1c721`.
+
+Changing build.gradle also automatically triggered the pre-existing ship GameTest
+workflow. [Run 47649740812](https://github.com/Deserag/slavic-myths/actions/runs/47649740812)
+was cancelled to honor this stage's no-game-launch instruction; its headless server
+step is SKIPPED. It is not a failed equipment gate or a gameplay acceptance result.
+The shared ship workflow itself was not changed.
+
 ## Scope closure
 
 The assigned code architecture for armor, jewelry and accessories is implemented:
