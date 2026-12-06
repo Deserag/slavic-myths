@@ -70,7 +70,10 @@ Codex current point: base accessory catalog and five regional armor definitions 
 Static equipment metadata map: docs/refactoring/EQUIPMENT_METADATA_MAP.md.
 Regional armor: independent 106-value/immutability checks, original-source/resource gate,
 Java 21 build, armor287 compilation, armor offline 173 checks and progression gate PASS.
-Next: marine armor bootstrap definitions, preserving deferred ingredient suppliers,
-existing public facades, event behavior and all values. Detailed continuation:
+Marine armor (four pieces) and accessory (six identities/slots) definitions now extracted;
+independent contracts, compatibility/resource gate, static assets and Java 21 build/marine
+test compilation PASS. No game launch. Next: winter, nether and Sisters armor metadata,
+then remaining regional accessory/rune definitions. Effects/state/item bootstrap remain open.
+Detailed continuation:
 docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
 ChatGPT next slice: entity dependency map, then the first justified shared contract.

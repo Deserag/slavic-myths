@@ -218,10 +218,14 @@ print("PASS: sixteen badlands accessories, six recipes and approved sprite asset
 # Marine audit only replaces the six existing inventory textures.
 marine_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessories.java").read_text(encoding="utf-8")
 marine_specs={"tide_ring":"ring","abyss_necklace":"necklace","storm_bracelet":"charm","tailwind_feather":"charm","tsar_pike_belt":"belt","zhelva_amulet":"charm"}
-assert set(re.findall(r'register\("([^"]+)"\)',marine_src))==set(marine_specs)
+marine_def=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessoryDefinition.java").read_text(encoding="utf-8")
+marine_definitions={name:(item,slot) for name,item,slot in re.findall(r'^\s*(\w+)\("([^"]+)", "([^"]+)"\)',marine_def,re.M)}
+registered=set(re.findall(r'register\(MarineAccessoryDefinition\.(\w+)\.itemId\(\)\)',marine_src))
+assert registered==set(marine_definitions)
+assert {item:slot for item,slot in marine_definitions.values()}==marine_specs
 pixels=set()
 for item,slot in marine_specs.items():
-    assert f'"{item}", "{slot}"' in marine_src,item
+    assert f'"{item}", "{slot}"' in marine_def,item
     assert catalog.count(item+"\taccessories\tmarine_accessories")==1,item
     assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/ocean/"+item,item
     with Image.open(assets/f"textures/item/ocean/{item}.png") as sprite:

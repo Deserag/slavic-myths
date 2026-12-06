@@ -8,7 +8,12 @@ on:
       - 'tools/refactoring/equipment_relocation_check.py'
       - 'tools/refactoring/BaseAccessoryCatalogOffline.java'
       - 'tools/refactoring/RegionalArmorDefinitionOffline.java'
+      - 'tools/refactoring/MarineArmorDefinitionOffline.java'
+      - 'tools/refactoring/MarineAccessoryDefinitionOffline.java'
+      - 'tools/refactoring/fixtures/marine-accessory-extraction.json'
+      - 'tools/refactoring/fixtures/marine-armor-extraction.json'
       - 'tools/verify_armor_progression_balance.py'
+      - 'tools/verify_early_accessories.py'
       - 'tools/refactoring/fixtures/regional-armor-extraction.json'
       - 'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json'
       - 'build.gradle'
@@ -45,3 +50,14 @@ jobs:
           javac --release 21 -d build/refactoring/regional-armor src/main/java/org/slavicmyths/content/armor/regional/RegionalArmorDefinition.java tools/refactoring/RegionalArmorDefinitionOffline.java
           java -cp build/refactoring/regional-armor org.slavicmyths.refactoring.RegionalArmorDefinitionOffline
       - run: python tools/verify_armor_progression_balance.py
+      - name: Marine armor bootstrap contract
+        run: |
+          mkdir -p build/refactoring/marine-armor
+          javac --release 21 -d build/refactoring/marine-armor src/main/java/org/slavicmyths/content/armor/marine/MarineArmorDefinition.java tools/refactoring/MarineArmorDefinitionOffline.java
+          java -cp build/refactoring/marine-armor org.slavicmyths.refactoring.MarineArmorDefinitionOffline
+      - name: Marine accessory bootstrap contract
+        run: |
+          mkdir -p build/refactoring/marine-accessories
+          javac --release 21 -d build/refactoring/marine-accessories src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessoryDefinition.java tools/refactoring/MarineAccessoryDefinitionOffline.java
+          java -cp build/refactoring/marine-accessories org.slavicmyths.refactoring.MarineAccessoryDefinitionOffline
+      - run: python tools/verify_early_accessories.py

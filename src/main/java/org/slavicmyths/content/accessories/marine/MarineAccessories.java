@@ -34,21 +34,14 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 /** Six Curios-only rewards; inventory and hand alone never enable a passive effect. */
 @EventBusSubscriber(modid = "slavicmyths")
 public final class MarineAccessories {
-    private static final Map<String, String> SLOTS = Map.of(
-        "tide_ring", "ring",
-        "abyss_necklace", "necklace",
-        "storm_bracelet", "charm",
-        "tailwind_feather", "charm",
-        "tsar_pike_belt", "belt",
-        "zhelva_amulet", "charm"
-    );
+    private static final Map<String, String> SLOTS = MarineAccessoryDefinition.SLOTS;
     private static final Map<String, DeferredHolder<Item, Item>> ITEMS = new LinkedHashMap<>();
-    public static final DeferredHolder<Item, Item> TIDE_RING = register("tide_ring");
-    public static final DeferredHolder<Item, Item> ABYSS_NECKLACE = register("abyss_necklace");
-    public static final DeferredHolder<Item, Item> STORM_BRACELET = register("storm_bracelet");
-    public static final DeferredHolder<Item, Item> TAILWIND_FEATHER = register("tailwind_feather");
-    public static final DeferredHolder<Item, Item> TSAR_PIKE_BELT = register("tsar_pike_belt");
-    public static final DeferredHolder<Item, Item> ZHELVA_AMULET = register("zhelva_amulet");
+    public static final DeferredHolder<Item, Item> TIDE_RING = register(MarineAccessoryDefinition.TIDE_RING.itemId());
+    public static final DeferredHolder<Item, Item> ABYSS_NECKLACE = register(MarineAccessoryDefinition.ABYSS_NECKLACE.itemId());
+    public static final DeferredHolder<Item, Item> STORM_BRACELET = register(MarineAccessoryDefinition.STORM_BRACELET.itemId());
+    public static final DeferredHolder<Item, Item> TAILWIND_FEATHER = register(MarineAccessoryDefinition.TAILWIND_FEATHER.itemId());
+    public static final DeferredHolder<Item, Item> TSAR_PIKE_BELT = register(MarineAccessoryDefinition.TSAR_PIKE_BELT.itemId());
+    public static final DeferredHolder<Item, Item> ZHELVA_AMULET = register(MarineAccessoryDefinition.ZHELVA_AMULET.itemId());
     private static final ResourceLocation TIDE_MOVE = key("tide_ring_speed");
     private static final ResourceLocation PIKE_SWIM = key("tsar_pike_belt_swim");
     private static final ResourceLocation SHELL_ARMOR = key("zhelva_amulet_armor");

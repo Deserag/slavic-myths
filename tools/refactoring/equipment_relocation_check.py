@@ -22,6 +22,12 @@ for old,new in m['classes'].items():
  if old == 'org.slavicmyths.regionalarmor.RegionalArmor':
   for current, original in sorted(json.loads((root/'tools/refactoring/fixtures/regional-armor-extraction.json').read_text(encoding='utf8')),key=lambda pair:-len(pair[0])):
    body=body.replace(current,original)
+ if old == 'org.slavicmyths.marine.MarineArmor':
+  for current, original in sorted(json.loads((root/'tools/refactoring/fixtures/marine-armor-extraction.json').read_text(encoding='utf8')),key=lambda pair:-len(pair[0])):
+   body=body.replace(current,original)
+ if old == 'org.slavicmyths.marine.MarineAccessories':
+  for current, original in sorted(json.loads((root/'tools/refactoring/fixtures/marine-accessory-extraction.json').read_text(encoding='utf8')),key=lambda pair:-len(pair[0])):
+   body=body.replace(current,original)
  if old.endswith('ZnakharJewelry'):body=body.replace('public static void register(', 'static void register(')
  assert body==m['bodies'][old].replace('\r\n','\n'),old+' body changed'
 for p in (root/'src/main/resources').glob('*mixins.json'):

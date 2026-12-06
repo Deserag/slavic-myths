@@ -44,3 +44,24 @@ No Minecraft launch. Regional metadata/effects and item bootstrap are not comple
 Next coherent family: inventory and extract marine armor bootstrap definitions,
 keeping MarineRewards ingredient suppliers and existing public armor/effect facades.
 Do not start a shared reloadable balance system or alter server effect ordering.
+
+## Marine bootstrap slice — 2026-12-06
+
+- [x] MarineArmorDefinition owns four IDs, defense/durability, material/layer ID,
+  enchantability, toughness and knockback. No Minecraft/bootstrap dependencies.
+- [x] MarineArmor keeps public holder fields and their original declaration order;
+  MarineRewards ingredient resolution stays inside its original lazy supplier.
+  Health, water support, buffs, effects and callbacks are untouched.
+- [x] MarineAccessoryDefinition owns six IDs and Curios slots. MarineAccessories
+  keeps original public holders, registration order, rarity/stack properties,
+  wears checks, effects, cooldowns and saved keys.
+- [x] Independent armor contract: 22 baseline checks PASS. Independent accessory
+  ID/order/slot/immutable-view contract PASS. Original-body/resource gate PASS.
+- [x] Existing early/exchange/regional/marine/rune static asset gate PASS after
+  adapting its source lookup to the new definition owner.
+- [x] Final Java 21 build and marine test-source compilation PASS (1m45s); no game launch.
+
+Next within the already assigned scope: snow/winter armor bootstrap metadata,
+then nether and Sisters armor; remaining regional accessory/rune definitions.
+Effect/persistence separation and item bootstrap mapping are still open stages.
+The Codex assignment as a whole is not complete; no new task allocation is needed yet.
