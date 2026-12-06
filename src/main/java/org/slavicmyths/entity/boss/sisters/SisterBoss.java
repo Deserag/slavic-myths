@@ -1,6 +1,9 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.SisterPairCombat;
+import org.slavicmyths.entity.boss.sisters.encounter.SisterSummons;
+import org.slavicmyths.entity.boss.sisters.rules.SisterAttackRules;
 
 import org.slavicmyths.sisters.SistersContent;
 import org.slavicmyths.sisters.SistersLedger;
@@ -152,11 +155,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         }
         if (cooldown>0) {cooldown--;return;}
         if (d>900 || !getSensing().hasLineOfSight(victim)) return;
-        int next = isTryaseya()?new int[]{FEVER,SPIRITS,FLASH,ZONE,EVADE}[attackNumber++%5]:new int[]{HEAVY,WALL,SLAM,PULL,SPIKES}[attackNumber++%5];
-        if (isTryaseya() && ally!=null && ally.action()==WALL) next=FEVER;
-        if (!isTryaseya() && ally!=null && ally.action()==SPIRITS) next=HEAVY;
-        if(isTryaseya()){if(next==EVADE&&ally==null)next=d<64?FLASH:ZONE;else if(next==FLASH&&d>36)next=FEVER;}
-        else if((next==HEAVY||next==SLAM)&&d>36)next=d<=100?PULL:SPIKES;else if(next==PULL&&d>100)next=SPIKES;
+        int next=SisterAttackRules.choose(this::isTryaseya,()->attackNumber++,()->ally!=null,()->ally.action(),d);
         begin(next,victim);
     }
     @Override public boolean doHurtTarget(net.minecraft.world.entity.Entity target){return action()==IDLE&&target instanceof LivingEntity living&&valid(living)&&super.doHurtTarget(target);}
@@ -177,11 +176,11 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         entityData.set(FRAME,0);
         lockedTarget=victim.position();
         impactDone=false;
-        actionLength=next==WALL||next==SPIRITS?54:next==SLAM?46:next==EVADE?34:42;
+        actionLength=SisterAttackRules.length(next);
         getNavigation().stop();
         getLookControl().setLookAt(victim,30,30);
     }
-    private int impactFrame() {return action()==WALL?30:action()==SPIRITS?27:action()==SLAM?32:action()==EVADE?20:26;}
+    private int impactFrame(){return SisterAttackRules.impactFrame(this::action);}
     private void resetAttack() {entityData.set(ACTION,IDLE);entityData.set(FRAME,0);actionLength=0;impactDone=false;}
     private void telegraph(ServerLevel world,int frame) {
         if (frame%6!=0 || frame>impactFrame()) return;
@@ -189,115 +188,15 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
         world.sendParticles(new DustParticleOptions(hue,1.5F),getX(),getY()+Math.min(3,getBbHeight()*.55),getZ(),5,.7,.6,.7,.015);
         if (action()==WALL || action()==SPIKES || action()==ZONE) world.sendParticles(new DustParticleOptions(hue,1.1F),lockedTarget.x,lockedTarget.y+.07,lockedTarget.z,7,1.3,.02,1.3,.01);
     }
-    private boolean clearSight(LivingEntity target) {return getSensing().hasLineOfSight(target) && level().clip(new ClipContext(getEyePosition(),target.getEyePosition(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
+    private boolean clearSight(LivingEntity target){return SisterPairCombat.clearSight(this,target);}
     private boolean valid(LivingEntity p) {return p!=null && p!=this && !(p instanceof SisterBoss) && !(p instanceof FeverSpirit) && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
-    private void resolve(ServerLevel world,LivingEntity target,SisterBoss ally) {
-        float power=enraged()?1.22F:1F;
-        switch (action()) {
-            case HEAVY -> {
-                Vec3 front=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-                for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5.0,2.5,5.0),this::valid)) {
-                    Vec3 delta=p.position().subtract(position()).multiply(1,0,1);
-                    if(delta.lengthSqr()>24 || delta.lengthSqr()<.1 || front.dot(delta.normalize())<-.1 || !clearSight(p)) continue;
-                    if(p.hurt(damageSources().mobAttack(this),19*power)) p.push(delta.normalize().x*.65,.25,delta.normalize().z*.65);
-                }
-            }
-            case SLAM -> {
-                world.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,getX(),getY()+.2,getZ(),38,3,.25,3,.14);
-                for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(5,1.5,5),this::valid)) {
-                    if(Math.abs(p.getY()-getY())>2.1 || !clearSight(p))continue;
-                    if(p.hurt(damageSources().mobAttack(this),12*power)) p.push((p.getX()-getX())*.14,.32,(p.getZ()-getZ())*.14);
-                }
-            }
-            case WALL -> createWall(world,target);
-            case PULL -> {
-                if(distanceToSqr(target)>100 || !clearSight(target) || target.isBlocking())break;
-                Vec3 towards=position().subtract(target.position()).multiply(1,0,1).normalize().scale(.85);
-                target.setDeltaMovement(target.getDeltaMovement().add(towards.x,.14,towards.z));
-                target.hurtMarked=true;
-            }
-            case SPIKES -> {
-                world.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,lockedTarget.x,lockedTarget.y+.2,lockedTarget.z,25,1,.65,1,.05);
-                for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,new AABB(lockedTarget,lockedTarget).inflate(1.5,2,1.5),this::valid)) if(clearSight(p))p.hurt(damageSources().mobAttack(this),8*power);
-            }
-            case FEVER -> {
-                SisterBolt bolt=SistersContent.BOLT.get().create(world);
-                if (bolt==null)break;
-                Vec3 start=lanternOrigin();
-                Vec3 end=target.getEyePosition().subtract(start).normalize();
-                bolt.setPos(start.x,start.y,start.z);
-                bolt.configure(this,7*power);
-                bolt.shoot(end.x,end.y,end.z,1.1F,.5F);
-                world.addFreshEntity(bolt);
-            }
-            case FLASH -> {
-                world.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH,getX(),getY()+2.0,getZ(),48,2.2,1.5,2.2,.1);
-                for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(4,2,4),this::valid)) {
-                    if(!clearSight(p))continue;
-                    if(p.hurt(damageSources().mobAttack(this),6*power))p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,38,0));
-                }
-            }
-            case SPIRITS -> summonSpirits(world,target);
-            case ZONE -> {
-                SistersZone zone=SistersContent.ZONE.get().create(world);
-                if(zone!=null){zone.setPos(lockedTarget.x,lockedTarget.y+.05,lockedTarget.z);zone.bind(this);world.addFreshEntity(zone);}
-            }
-            case EVADE -> spectralEvasion(world,target,ally);
-            default -> { }
-        }
-    }
-    private void createWall(ServerLevel world,LivingEntity target) {
-        if (world.getEntitiesOfClass(BoneBarrier.class,getBoundingBox().inflate(35)).size()>=10)return;
-        Vec3 backwards=target.getLookAngle().multiply(-1,0,-1).normalize();
-        if (backwards.lengthSqr()<.01) backwards=target.position().subtract(position()).multiply(1,0,1).normalize();
-        Vec3 center=target.position().add(backwards.scale(3.0));
-        Vec3 side=new Vec3(-backwards.z,0,backwards.x);
-        for (int i=-2;i<=2;i++) {
-            Vec3 site=center.add(side.scale(i*.96));
-            BlockPos ground=BlockPos.containing(site);
-            if(!world.hasChunkAt(ground) || !world.getBlockState(ground).getCollisionShape(world,ground).isEmpty())continue;
-            BoneBarrier part=SistersContent.BARRIER.get().create(world);
-            if(part==null)continue;
-            part.setPos(site.x,site.y,site.z);
-            if(!world.noCollision(part) || !world.getEntitiesOfClass(Player.class,part.getBoundingBox().inflate(.3)).isEmpty())continue;
-            part.bind(this,Math.abs(i)*2);
-            world.addFreshEntity(part);
-        }
-    }
+    private void resolve(ServerLevel world,LivingEntity target,SisterBoss ally){SisterPairCombat.resolve(this,world,target,ally,this::valid,()->lockedTarget);}
+    private void createWall(ServerLevel world,LivingEntity target){SisterSummons.createWall(this,world,target);}
     /** Corresponds to the swinging modeled lantern attached to the right hand. */
-    private Vec3 lanternOrigin() {
-        Vec3 right=Vec3.directionFromRotation(0,getYRot()+90).multiply(1,0,1).normalize();
-        Vec3 front=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        return position().add(right.scale(.75)).add(front.scale(.35)).add(0,1.35,0);
-    }
-    private void summonSpirits(ServerLevel world,LivingEntity target) {
-        int active=world.getEntitiesOfClass(FeverSpirit.class,getBoundingBox().inflate(36),e -> getUUID().equals(e.ownerId())).size();
-        for(int i=0;i<Math.min(enraged()?3:2,6-active);i++) {
-            FeverSpirit spirit=SistersContent.SPIRIT.get().create(world);
-            if(spirit==null)break;
-            Vec3 spawn=lanternOrigin().add(Math.cos(i*2.3)*.35,-.25,Math.sin(i*2.3)*.35);
-            spirit.setPos(spawn.x,spawn.y,spawn.z);
-            if(!world.noCollision(spirit))continue;
-            spirit.bind(this,i);spirit.setTarget(target);world.addFreshEntity(spirit);
-        }
-    }
-    private void evadeMovement(ServerLevel world,LivingEntity target,SisterBoss ally) {
-        if(ally==null)return;
-        Vec3 direction=position().subtract(target.position()).multiply(1,0,1).normalize();
-        Vec3 offset=position().add(direction.scale(.18));
-        if(world.hasChunkAt(BlockPos.containing(offset)) && world.noCollision(this,getBoundingBox().move(offset.subtract(position())))) setDeltaMovement(direction.scale(.18).add(0,.02,0));
-    }
-    private void spectralEvasion(ServerLevel world,LivingEntity target,SisterBoss ally) {
-        if(ally==null)return;
-        Vec3 axis=position().subtract(target.position()).multiply(1,0,1).normalize();
-        Vec3 candidate=ally.position().add(axis.scale(5)).add(0,1.5,0);
-        if(!world.hasChunkAt(BlockPos.containing(candidate)))return;
-        if(!world.noCollision(this,getBoundingBox().move(candidate.subtract(position()))))return;
-        if(world.clip(new ClipContext(position().add(0,1,0),candidate.add(0,1,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS)return;
-        world.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH,getX(),getY()+1,getZ(),36,.6,1,.6,.09);
-        teleportTo(candidate.x,candidate.y,candidate.z);
-        world.sendParticles(net.minecraft.core.particles.ParticleTypes.WITCH,getX(),getY()+1,getZ(),36,.6,1,.6,.09);
-    }
+    private Vec3 lanternOrigin(){return SisterPairCombat.lanternOrigin(this);}
+    private void summonSpirits(ServerLevel world,LivingEntity target){SisterSummons.summonSpirits(this,world,target);}
+    private void evadeMovement(ServerLevel world,LivingEntity target,SisterBoss ally){SisterPairCombat.evadeMovement(this,world,target,ally);}
+    private void spectralEvasion(ServerLevel world,LivingEntity target,SisterBoss ally){SisterPairCombat.spectralEvasion(this,world,target,ally);}
     @Override public void die(DamageSource source) {
         if(!deathRecorded && level() instanceof ServerLevel world) {deathRecorded=true;SistersLedger.get(world).recordDeath(encounter,isTryaseya());}
         super.die(source);

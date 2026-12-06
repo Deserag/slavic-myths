@@ -14,7 +14,8 @@ def verify():
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
         from viy_gaze_hold_contract import restore_viy_gaze_hold
         from viy_attack_contract import restore_viy_attack
-        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,(ROOT/path).read_text(encoding="utf-8"))))==before,path
+        from sister_pair_combat_contract import restore_sister_pair_combat
+        assert restore_sisters_registry(path,restore_viy_gaze_hold(path,restore_viy_attack(path,restore_sister_pair_combat(path,(ROOT/path).read_text(encoding="utf-8")))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

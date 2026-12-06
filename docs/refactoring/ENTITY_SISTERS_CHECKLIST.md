@@ -14,3 +14,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted Viy gaze history, eye geometry, curse stages and held-player lifecycle into separate state owners; original thresholds, predicates and effect ordering retained. CI pending.
 
 - Extracted nine Viy attack branches, duration table, facing/sweep/area geometry, servant creation and commanded focus. Native frame and eye synchronization stay in root. CI pending.
+
+- Extracted paired attack selection and frame rules, ten native attack branches, sight/lantern/evade geometry, spirit and bone-wall spawning. Preserved original lazy partner queries, action counter and rage multiplier. CI pending.
