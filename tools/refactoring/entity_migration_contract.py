@@ -39,6 +39,7 @@ from poloz_geometry_ai_contract import restore_poloz_geometry_ai
 from poloz_state_contract import restore_poloz_state
 from poloz_execution_contract import restore_poloz_execution
 from poloz_movement_contract import restore_poloz_movement
+from poloz_terrain_contract import restore_poloz_terrain
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -142,6 +143,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_poloz_terrain(row["new"], current)
         current = restore_poloz_movement(row["new"], current)
         current = restore_poloz_execution(row["new"], current)
         current = restore_poloz_state(row["new"], current)

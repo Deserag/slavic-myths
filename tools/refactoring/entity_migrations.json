@@ -1040,6 +1040,11 @@
       "old": "org.slavicmyths.badlands.BasiliskNetwork",
       "new": "org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork",
       "baseline": "490cba06e72d43cd2ff7c75676573cd4a7543562"
+    },
+    {
+      "old": "org.slavicmyths.poloz.PolozWorldImpact",
+      "new": "org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozWorldImpact",
+      "baseline": "cb7b443d5585b4ccaa2833e5ec36ed4565343d25"
     }
   ],
   "registration_baselines": [

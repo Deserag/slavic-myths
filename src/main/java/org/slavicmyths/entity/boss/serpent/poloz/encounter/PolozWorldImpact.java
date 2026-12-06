@@ -1,4 +1,4 @@
-package org.slavicmyths.poloz;
+package org.slavicmyths.entity.boss.serpent.poloz.encounter;
 
 import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
 

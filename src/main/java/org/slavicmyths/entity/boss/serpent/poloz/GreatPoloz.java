@@ -15,7 +15,7 @@ import org.slavicmyths.entity.boss.serpent.poloz.persistence.PolozPersistence;
 import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;
 import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;
 import org.slavicmyths.poloz.PolozTrophy;
-import org.slavicmyths.poloz.PolozWorldImpact;
+import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozWorldImpact;
 
 
 import java.util.*;

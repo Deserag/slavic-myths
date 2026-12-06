@@ -17,12 +17,14 @@ serpents are separate follow-ups. No Minecraft launch. Equipment owned by Codex.
 | Codex-owned | MorHorn, PolozRelic, PolozWhip, PolozRewards, PolozRewardEvents, PolozTrophy and armor internals; do not move or rewrite |
 
 - [x] Review original family source and responsibility map.
-- [ ] Obtain whole-branch reverse-consumer report (16 symbols).
+- [x] Obtain whole-branch reverse-consumer report (16 symbols, 201 lexical references; CI 47639117105).
 - [x] Move exact canonical rule implementation; compatibility API aliases constants and delegates methods.
 - [x] Separate one native attribute builder and three entity factories at original registration sites.
-- [ ] Separate geometry/track serialization, AI selectors, native damage and attack execution.
-- [ ] Separate entity save schema, encounter/terrain ownership and native goal hooks with compatibility.
-- [ ] Audit native synchronization and client adapters; preserve IDs and resource paths.
+- [x] Separate geometry/track serialization, AI selectors, native damage and attack execution.
+- [x] Separate collection NBT schema, encounter/terrain ownership and native goal hooks with compatibility.
+- [ ] Scalar entity NBT and world event NBT remain with the native lifecycle owners; final review.
+- [x] Audit five native synchronized allocation sites and direct common-side dependencies; static contract added.
+- [ ] Final CI for movement, native goals, terrain move and sync gate.
 - [ ] Clean Java 21 build, pure/offline regression and compile Poloz test sources.
 - [ ] Runtime acceptance NOT_RUN by owner instruction.
 
@@ -45,3 +47,5 @@ CI pending for first slice. No game launched.
 - CI 47638848662, 47639002131 and 47639117105 both jobs PASS, including clean Java 21 build and Poloz test-source compilation. Extracted movement/shore selection and target acquisition/ring clearance into AI owners; native heading updates, lazy reads, target setter, RNG and tick order preserved. New CI pending.
 
 - Extracted encounter melee, flee and target goals from the native event subscriber, preserving priorities, guards, order and weak installation ledger. Corrected heading arithmetic grouping to match the original integer subtraction before float addition. New CI pending.
+
+- Relocated the sole terrain impact implementation into the family encounter package; whole-branch report identified the root entity as the only Java consumer. Exact original queue implementation, capacities, mutation budgets and event order preserved. Native sync contract compares five slots and defaults to the successful 537b28b baseline; actual runtime not claimed.

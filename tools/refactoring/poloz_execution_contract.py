@@ -13,7 +13,8 @@ def restore_poloz_execution(fqcn,source):
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
     from poloz_movement_contract import restore_poloz_movement
-    assert restore_poloz_execution(M["owner"],restore_poloz_movement(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
+    from poloz_terrain_contract import restore_poloz_terrain
+    assert restore_poloz_execution(M["owner"],restore_poloz_movement(M["owner"],restore_poloz_terrain(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8"))))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies: assert source.count(body)==1,path
