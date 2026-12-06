@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import org.slavicmyths.wolverine.NorthernWolverine;
+import org.slavicmyths.entity.boss.winter.NorthernWolverine;
 import org.slavicmyths.wolverine.WolverineContent;
 
 public final class WolverineRenderer extends MobRenderer<NorthernWolverine,WolverineModel>{

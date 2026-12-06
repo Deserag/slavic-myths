@@ -1,4 +1,6 @@
-package org.slavicmyths.owl;
+package org.slavicmyths.entity.boss.winter;
+
+import org.slavicmyths.owl.WinterOwlContent;
 import java.util.HashSet;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.item.SpawnEggItem;

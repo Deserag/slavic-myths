@@ -1,5 +1,7 @@
 package org.slavicmyths.wolverine;
 
+import org.slavicmyths.entity.boss.winter.NorthernWolverine;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

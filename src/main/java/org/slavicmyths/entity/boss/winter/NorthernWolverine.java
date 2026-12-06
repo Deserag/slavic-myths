@@ -1,4 +1,6 @@
-package org.slavicmyths.wolverine;
+package org.slavicmyths.entity.boss.winter;
+
+import org.slavicmyths.wolverine.WolverineContent;
 
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;

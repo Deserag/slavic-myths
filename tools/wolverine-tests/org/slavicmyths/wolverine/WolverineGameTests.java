@@ -1,5 +1,7 @@
 package org.slavicmyths.wolverine;
 
+import org.slavicmyths.entity.boss.winter.NorthernWolverine;
+
 import java.lang.reflect.Field;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;

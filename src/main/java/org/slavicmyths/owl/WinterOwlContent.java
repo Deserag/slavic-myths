@@ -1,4 +1,6 @@
 package org.slavicmyths.owl;
+
+import org.slavicmyths.entity.boss.winter.WinterOwl;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;

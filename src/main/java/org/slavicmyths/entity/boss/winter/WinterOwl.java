@@ -1,4 +1,6 @@
-package org.slavicmyths.owl;
+package org.slavicmyths.entity.boss.winter;
+
+import org.slavicmyths.owl.WinterOwlContent;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

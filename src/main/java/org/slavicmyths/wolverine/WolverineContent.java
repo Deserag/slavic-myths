@@ -1,5 +1,7 @@
 package org.slavicmyths.wolverine;
 
+import org.slavicmyths.entity.boss.winter.NorthernWolverine;
+
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;

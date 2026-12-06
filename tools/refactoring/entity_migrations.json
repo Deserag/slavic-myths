@@ -145,6 +145,16 @@
       "old": "org.slavicmyths.hunt.EmberClump",
       "new": "org.slavicmyths.entity.projectile.hunt.EmberClump",
       "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.owl.WinterOwl",
+      "new": "org.slavicmyths.entity.boss.winter.WinterOwl",
+      "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
+    },
+    {
+      "old": "org.slavicmyths.wolverine.NorthernWolverine",
+      "new": "org.slavicmyths.entity.boss.winter.NorthernWolverine",
+      "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
     }
   ],
   "registration_baselines": [
@@ -155,6 +165,14 @@
     {
       "path": "src/main/java/org/slavicmyths/auka/AukaContent.java",
       "baseline": "6e19d7a0716034162368ed7b54087dcad922dcd7"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/owl/WinterOwlContent.java",
+      "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/wolverine/WolverineContent.java",
+      "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
     }
   ]
 }
