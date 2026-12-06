@@ -21,7 +21,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run watch 47624337260 --exit-status
+          for attempt in $(seq 1 120); do
+            state="$(gh run view 47624337260 --json status --jq .status || true)"
+            if [ "$state" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$state" = completed
           test "$(gh run view 47624337260 --json headSha --jq .headSha)" = fb4f81739a7c8e5f6f4b469c33a97cb1a39e67f5
           test "$(gh run view 47624337260 --json conclusion --jq .conclusion)" = success
       - uses: actions/download-artifact@v4
