@@ -84,3 +84,15 @@ MalachiteGuard retains its independently initialized TYPE and attribute subscrib
 until that local registration is reviewed. Added exact reconstruction and independent
 factory-expression comparisons, preserving historical registration baselines.
 No ModItems or ModGear changes. New CI pending.
+
+### Historical rule test corrections
+
+CI 47632727493 static job SUCCESS; standalone Java compiled but the first legacy
+Aspid assertion failed on stale pre-balance HP expectations. Verified all five
+canonical rules are byte-identical to f831d39 modulo package. Updated only test
+expectations to that frozen source: Aspid 2200+200 per extra member (max 3200),
+Basilisk 1400+240 per extra member (max 2600), Clay 1800/900 and phase-2 damage
+36/36, Gold Lizard .35/.20/.10, Griffon 26/25/30 for the tested damage cases.
+No production code, assertion category, threshold strictness or test coverage removed.
+Baseline Badlands test-source compilation and nine-attribute extraction builds PASS
+(47632172448 and 47632308389). Re-run new combined rule tests and final build.

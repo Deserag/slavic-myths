@@ -4,7 +4,7 @@ import static org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules.*;
 public class ClayGolemRulesTest {
  static void check(boolean b){if(!b)throw new AssertionError();}
  public static void main(String[] args){
-  check(HP==1500&&phase(751)==1&&phase(750)==2);
+  check(HP==1800&&phase(901)==1&&phase(900)==2);
   check(armor(ALL)==24&&armor(0)==6&&speed(0)==1.5F);
   check(duration(SLAM,0)<duration(SLAM,ALL));
   check(Math.abs(contact(SLAM,ALL,1)/(double)duration(SLAM,ALL)-.60)<.02);
@@ -34,7 +34,7 @@ public class ClayGolemRulesTest {
   check(allowed(REBUILD,1,0,2)&&!allowed(REBUILD,1,0,3)&&!allowed(REBUILD,2,0,0));
   check(!allowed(BURST,1,ALL,0)&&allowed(BURST,2,ALL,0));
   check(trapLimit(1)==3&&trapLimit(2)==5&&trapTicks(2)==200&&contact(BURIAL,ALL,2)==30);
-  check(damage(SLAM,2)==48&&damage(BURST,2)==55);
+  check(damage(SLAM,2)==36&&damage(BURST,2)==36);
   var centered=org.slavicmyths.badlands.ClayGolemBurialPlan.at(.5,64,.5);
   var seam=org.slavicmyths.badlands.ClayGolemBurialPlan.at(.99,64,.99);
   check(centered.shell().size()==33&&seam.shell().size()==52);

@@ -8,8 +8,8 @@ import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.Attack.*;
 public final class AspidRulesTest {
     private static void check(boolean yes,String message){if(!yes)throw new AssertionError(message);}
     public static void main(String[] args){
-        check(maximum(0)==1400&&maximum(1)==1400&&maximum(2)==1700&&maximum(3)==2000&&maximum(6)==2900&&maximum(20)==2900,"party HP");
-        check(phase(981,1400,1)==1&&phase(980,1400,1)==2&&phase(420,1400,2)==3,"solo phase thresholds");
+        check(maximum(0)==2200&&maximum(1)==2200&&maximum(2)==2400&&maximum(3)==2600&&maximum(6)==3200&&maximum(20)==3200,"party HP");
+        check(phase(1541,2200,1)==1&&phase(1540,2200,1)==2&&phase(660,2200,2)==3,"solo phase thresholds");
         check(phase(1400,2000,1)==2&&phase(600,2000,2)==3&&phase(1600,2000,3)==3,"group thresholds and no rollback");
         check(armor(1,false)==20&&armor(3,false)==14&&armor(3,true)==8,"armor");
         check(!ULTIMATE.allowed(2,true,false)&&ULTIMATE.allowed(3,true,false),"ultimate phase");
