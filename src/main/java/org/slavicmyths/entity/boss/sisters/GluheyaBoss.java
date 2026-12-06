@@ -1,6 +1,8 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+import org.slavicmyths.entity.boss.sisters.effect.GluheyaBladeHunt;
+import org.slavicmyths.entity.boss.sisters.rules.GluheyaAttackRules;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 
@@ -61,20 +63,13 @@ public final class GluheyaBoss extends Monster {
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatable("entity.slavicmyths.gluheya"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),
         BossEvent.BossBarOverlay.PROGRESS);
-    private final Map<UUID,ArrayDeque<Long>> lodged=new HashMap<>();
-    private final List<Shot> activeShots=new ArrayList<>();
+    private final GluheyaBladeHunt bladeHunt=new GluheyaBladeHunt();
     private int cooldown=80,sequence,teleportCooldown=180,huntCooldown=200,fieldCooldown=100;
     private int fieldTicks=0,comboHits=0;
     private Vec3 fieldCenter=Vec3.ZERO,stormCenter=Vec3.ZERO,lockedAim=Vec3.ZERO;
     private UUID pulledPlayer;
     private boolean summonedField;
-    private static final class Shot {
-        private Vec3 pos;
-        private final Vec3 direction;
-        private final UUID target;
-        private int remaining=18;
-        Shot(Vec3 pos,Vec3 direction,UUID target){this.pos=pos;this.direction=direction;this.target=target;}
-    }
+    
 
     public GluheyaBoss(EntityType<? extends GluheyaBoss> type,Level level) {
         super(type,level);
@@ -135,7 +130,7 @@ public final class GluheyaBoss extends Monster {
         entityData.set(ACTION,action);entityData.set(FRAME,0);
         getNavigation().stop();
         if(p!=null){lockedAim=p.position();faceAttack(lockedAim);}
-        if(action==HUNT){entityData.set(ORBIT,7);lodged.clear();activeShots.clear();}
+        if(action==HUNT){entityData.set(ORBIT,7);bladeHunt.clear();}
         if(action==BELL_STORM)stormCenter=lockedAim;
         if(action==COMBO)comboHits=0;
         playSound(SoundEvents.AMETHYST_BLOCK_CHIME,1.0F,.65F);
@@ -146,12 +141,7 @@ public final class GluheyaBoss extends Monster {
         cooldown=secondPhase()?20+random.nextInt(16):85+random.nextInt(40);
         pulledPlayer=null;
     }
-    private int length(int action){return switch(action){
-        case FAST_WAVE->35;case LONG_BELL->72;case SILENCE_RING->38;
-        case SILENCE_FIELD->36;case BELL_STORM->220;case SHIFT->65;
-        case COMBO->46;case DAGGER_THROW->34;case BACKSTAB->50;
-        case HUNT->245;case PULL->55;default->0;
-    };}
+    private int length(int action){return GluheyaAttackRules.length(action);}
     private void wave(ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong){
         Vec3 origin=position().add(0,1.8,0);
         Vec3 forward=lockedAim.add(0,1.0,0).subtract(origin);
@@ -229,44 +219,8 @@ public final class GluheyaBoss extends Monster {
         }
         return false;
     }
-    private void launchBlade(ServerLevel world,LivingEntity target){
-        if(!valid(target))return;
-        Vec3 from=position().add(0,2.5,0);
-        Vec3 aim=target.getEyePosition().subtract(from);
-        if(aim.lengthSqr()<.001)return;
-        activeShots.add(new Shot(from,aim.normalize(),target.getUUID()));
-        world.sendParticles(ParticleTypes.SNOWFLAKE,from.x,from.y,from.z,9,.25,.25,.25,.08);
-    }
-    private void updateShots(ServerLevel world){
-        Iterator<Shot> it=activeShots.iterator();
-        while(it.hasNext()){
-            Shot s=it.next();
-            Vec3 next=s.pos.add(s.direction.scale(2.5));
-            HitResult block=world.clip(new ClipContext(s.pos,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
-            if(block.getType()!=HitResult.Type.MISS||--s.remaining<=0){it.remove();continue;}
-            world.sendParticles(ParticleTypes.SNOWFLAKE,next.x,next.y,next.z,4,.12,.12,.12,.02);
-            var entity=world.getEntity(s.target);
-            if(entity instanceof LivingEntity p&&valid(p)&&p.getBoundingBox().inflate(.42).clip(s.pos,next).isPresent()){
-                boolean hit=damage(p,5);
-                if(hit&&action()==HUNT){
-                    long now=world.getGameTime();
-                    var hits=lodged.computeIfAbsent(p.getUUID(),key->new ArrayDeque<>());
-                    while(!hits.isEmpty()&&now-hits.peekFirst()>240)hits.removeFirst();
-                    hits.addLast(now);
-                    if(hits.size()>=4){
-                        pulledPlayer=p.getUUID();
-                        entityData.set(ACTION,PULL);
-                        entityData.set(FRAME,0);
-                        entityData.set(ORBIT,0);
-                        activeShots.clear();
-                        huntCooldown=800;
-                        break;
-                    }
-                }
-                it.remove();
-            }else s.pos=next;
-        }
-    }
+    private void launchBlade(ServerLevel world,LivingEntity target){bladeHunt.launch(this,world,target,this::valid);}
+    private void updateShots(ServerLevel world){bladeHunt.tick(this,world,this::valid,this::damage,id->{pulledPlayer=id;entityData.set(ACTION,PULL);entityData.set(FRAME,0);entityData.set(ORBIT,0);},()->huntCooldown=800);}
     private void actionStep(ServerLevel world,LivingEntity p){
         int act=action(),f=actionFrame()+1;entityData.set(FRAME,f);
         switch(act){
@@ -301,7 +255,7 @@ public final class GluheyaBoss extends Monster {
                     var victim=world.getEntity(pulledPlayer);
                     if(victim instanceof LivingEntity v&&valid(v)&&distanceToSqr(v)<36){
                         damage(v,18);
-                        lodged.remove(v.getUUID());
+                        bladeHunt.forget(v.getUUID());
                         world.sendParticles(ParticleTypes.SONIC_BOOM,v.getX(),v.getY()+1,v.getZ(),1,0,0,0,0);
                     }}}
             default->{}
@@ -376,14 +330,7 @@ public final class GluheyaBoss extends Monster {
         }else{start(switch(sequence++%4){case 0->COMBO;case 1->DAGGER_THROW;
             case 2->BACKSTAB;default->COMBO;},p);}
     }
-    static int phaseOneAttack(int choice,double distanceSquared){
-        return switch(choice){
-            case 1->LONG_BELL;
-            case 2->distanceSquared<=100D?SILENCE_RING:FAST_WAVE;
-            case 3->BELL_STORM;
-            default->FAST_WAVE;
-        };
-    }
+    static int phaseOneAttack(int choice,double distanceSquared){return GluheyaAttackRules.phaseOneAttack(choice,distanceSquared);}
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
         SistersPersistence.writeGluheya(tag,secondPhase(),huntCooldown);

@@ -18,3 +18,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted paired attack selection and frame rules, ten native attack branches, sight/lantern/evade geometry, spirit and bone-wall spawning. Preserved original lazy partner queries, action counter and rage multiplier. CI pending.
 
 - Extracted eight native save schemas (pair, Gluheya, spirits, barrier, zone, Viy servants and both bolts). All keys/defaults/clamps, missing-field behavior and native superclass/sync order preserved. Added actual CompoundTag fixture; CI pending.
+
+- Extracted Gluheya dagger flight/lodged-hit history as one transient state owner, and canonical attack lengths/phase-one selection. Original iterator clear/break order, four-hit threshold and native pull transition maintained. CI pending.

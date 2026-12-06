@@ -12,7 +12,8 @@ def restore_sisters_persistence(path,source):
 def verify():
     for path in M["edits"]:
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
-        assert restore_sisters_persistence(path,(ROOT/path).read_text(encoding="utf-8"))==before,path
+        from gluheya_hunt_contract import restore_gluheya_hunt
+        assert restore_sisters_persistence(path,restore_gluheya_hunt(path,(ROOT/path).read_text(encoding="utf-8")))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path
