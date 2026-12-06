@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.LomeyaCombat;
 
 import org.slavicmyths.sisters.FractureHooks;
 
@@ -41,7 +42,7 @@ public final class LomeyaBoss extends Monster {
     private static final EntityDataAccessor<Integer> FRAME=SynchedEntityData.defineId(LomeyaBoss.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PHASE_TWO=SynchedEntityData.defineId(LomeyaBoss.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bossBar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.lomeya"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
-    private final Set<UUID> fracturedThisAction=new HashSet<>();
+    private final LomeyaCombat combat=new LomeyaCombat();
     private int cooldown=35, cycle;
     private Vec3 lockedPosition=Vec3.ZERO;
 
@@ -80,57 +81,21 @@ public final class LomeyaBoss extends Monster {
     }
     private boolean canHit(LivingEntity p) { return p != null && p.isAlive() && org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
     private void begin(int action,LivingEntity target) {
-        fracturedThisAction.clear();
+        combat.clear();
         Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
         lockedPosition=position().add(forward.scale(3.2));
         entityData.set(MOVE,action);entityData.set(FRAME,0);
         getNavigation().stop();
     }
-    private int duration(int action) {
-        return switch(action) {case COMBO -> 46;case GRAB -> 38;case SLAM -> 46;case GIANT_WINDUP -> 40;case GIANT_STRIKE -> 58;default -> 0;};
-    }
-    private void damage(LivingEntity p,float amount,boolean fracture) {
-        if (!canHit(p) || !getSensing().hasLineOfSight(p) || !p.hurt(damageSources().mobAttack(this),amount)) return;
-        if (fracture && p instanceof Player player && fracturedThisAction.add(p.getUUID())) FractureHooks.apply(player);
-    }
-    private boolean forward(LivingEntity p,double reach) {
-        Vec3 delta=p.position().subtract(position()).multiply(1,0,1);
-        Vec3 facing=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        return delta.lengthSqr()<=reach*reach && delta.lengthSqr()>.0001 && delta.normalize().dot(facing)>.22;
-    }
-    private void sweep(ServerLevel world,float amount,double radius) {
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,2.5,radius),this::canHit))
-            if (forward(p,radius)) damage(p,amount,true);
-    }
-    private void area(ServerLevel world,float amount,double radius) {
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius+3,3,radius+3),this::canHit))
-            if (Math.abs(p.getY()-lockedPosition.y)<2.5&&p.position().multiply(1,0,1).distanceToSqr(lockedPosition.multiply(1,0,1))<=radius*radius)
-                damage(p,amount,true);
-    }
+    private int duration(int action){return LomeyaCombat.duration(action);}
+    private void damage(LivingEntity p,float amount,boolean fracture){combat.damage(this,p,amount,fracture,this::canHit);}
+    private boolean forward(LivingEntity p,double reach){return LomeyaCombat.forward(this,p,reach);}
+    private void sweep(ServerLevel world,float amount,double radius){combat.sweep(this,world,amount,radius,this::canHit);}
+    private void area(ServerLevel world,float amount,double radius){combat.area(this,world,amount,radius,this::canHit,()->lockedPosition);}
     private void updateMove(ServerLevel world,LivingEntity target) {
         int frame=actionFrame()+1,action=action();
         entityData.set(FRAME,frame);
-        if (frame%5==0 && frame<duration(action)-8) {
-            world.sendParticles(ParticleTypes.CRIT,getX(),getY()+2.6,getZ(),4,.45,.25,.45,.02);
-            if (action==SLAM || action==GIANT_STRIKE)
-                for(int i=0;i<20;i++){double a=i*Math.PI/10,r=action==GIANT_STRIKE?5:3.5;world.sendParticles(ParticleTypes.CLOUD,lockedPosition.x+Math.cos(a)*r,lockedPosition.y+.15,lockedPosition.z+Math.sin(a)*r,1,0,.02,0,0);}
-        }
-        switch(action) {
-            case COMBO -> {
-                // Four timed hits, but only one Fracture increase per combo.
-                if(frame==12 || frame==21 || frame==29 || frame==37) sweep(world,13F,3.8);
-            }
-            case GRAB -> {
-                if(frame==22 && canHit(target) && Math.abs(target.getY()-getY())<2.5 && getSensing().hasLineOfSight(target) && forward(target,3.6)) {
-                    Vec3 pull=position().subtract(target.position()).multiply(1,0,1).normalize().scale(.65);
-                    if(!target.isBlocking()&&org.slavicmyths.combat.CombatTargeting.canControl(this,target))target.push(pull.x,.18,pull.z);
-                    damage(target,18.2F,true);
-                }
-            }
-            case SLAM -> { if(frame==27) area(world,18.2F,3.5); }
-            case GIANT_STRIKE -> { if(frame==36) { area(world,30F,5); world.sendParticles(ParticleTypes.POOF,lockedPosition.x,lockedPosition.y+.2,lockedPosition.z,30,2,.2,2,.15); } }
-            default -> {}
-        }
+        combat.execute(this,world,target,frame,action,this::canHit,()->lockedPosition);
         if(frame>=duration(action)) {
             entityData.set(MOVE,IDLE);entityData.set(FRAME,0);
             cooldown=phaseTwo()?27:22;
@@ -144,7 +109,7 @@ public final class LomeyaBoss extends Monster {
             entityData.set(PHASE_TWO,true);
             entityData.set(MOVE,IDLE);entityData.set(FRAME,0);
             cooldown=45;
-            fracturedThisAction.clear();
+            combat.clear();
             playSound(SoundEvents.IRON_GOLEM_REPAIR,1.5F,.55F);
         }
         LivingEntity target=canHit(getTarget())?getTarget():null;

@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.NeveyaCombat;
 
 import org.slavicmyths.sisters.SistersContent;
 
@@ -45,7 +46,7 @@ public final class NeveyaBoss extends Monster {
     private static final EntityDataAccessor<Boolean> PHASE_TWO=SynchedEntityData.defineId(NeveyaBoss.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLYING=SynchedEntityData.defineId(NeveyaBoss.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.neveya"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),BossEvent.BossBarOverlay.PROGRESS);
-    private final Map<UUID,Integer> victims=new HashMap<>();
+    private final NeveyaCombat combat=new NeveyaCombat();
     private int cooldown=36,sequence,verdictCooldown=480;
     private Vec3 markedCenter=Vec3.ZERO;
     private boolean transition;
@@ -82,7 +83,7 @@ public final class NeveyaBoss extends Monster {
     }
     private boolean targetable(LivingEntity p){return p!=null&&p.isAlive()&&org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
     private void start(int kind,LivingEntity target){
-        victims.clear();markedCenter=target.position();
+        combat.clear();markedCenter=target.position();
         entityData.set(ACTION,kind);entityData.set(FRAME,0);
         boolean air=kind==DASH||kind==DIVE;entityData.set(FLYING,air);setNoGravity(air);
         getNavigation().stop();setDeltaMovement(Vec3.ZERO);
@@ -92,105 +93,19 @@ public final class NeveyaBoss extends Monster {
         entityData.set(ACTION,IDLE);entityData.set(FRAME,0);
         entityData.set(FLYING,false);setNoGravity(false);setDeltaMovement(Vec3.ZERO);
         cooldown=phaseTwo()?18:28;
-        victims.clear();
+        combat.clear();
     }
-    private int duration(int act){return switch(act){
-        case COMBO->49;case SWEEP->44;case MARK->37;case HARVEST->50;
-        case BOLT->36;case CIRCLES->65;case DASH->55;case DIVE->65;case VERDICT->113;
-        default->0;};}
-    private float hit(LivingEntity p,float amount,int maxHits){
-        if(!targetable(p)||!getSensing().hasLineOfSight(p))return 0;
-        if(victims.getOrDefault(p.getUUID(),0)>=maxHits)return 0;
-        float before=p.getHealth();
-        if(!p.hurt(damageSources().mobAttack(this),amount))return 0;
-        victims.merge(p.getUUID(),1,Integer::sum);
-        return Math.max(0,before-p.getHealth());
-    }
-    private boolean withinArc(LivingEntity p,double radius){
-        Vec3 dir=p.position().subtract(position()).multiply(1,0,1);
-        Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        return dir.lengthSqr()>0.01&&dir.lengthSqr()<=radius*radius&&dir.normalize().dot(forward)>.08;
-    }
-    private void arc(ServerLevel world,float amount,double radius,int maxHits,boolean wither,boolean heal){
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius,3,radius),this::targetable)){
-            if(!withinArc(p,radius))continue;
-            float real=hit(p,amount,maxHits);
-            if(real>0&&wither)p.addEffect(new MobEffectInstance(MobEffects.WITHER,160,1));
-            if(real>0&&heal)setHealth(Math.min(getMaxHealth(),getHealth()+real*.20F));
-        }
-    }
-    private void circle(ServerLevel world,Vec3 center,double radius,float damage,int maxHits){
-        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(22,7,22),this::targetable)){
-            if(p.position().multiply(1,0,1).distanceToSqr(center.multiply(1,0,1))<=radius*radius&&Math.abs(p.getY()-center.y)<3.5)
-                hit(p,damage,maxHits);
-        }
-    }
-    private Vec3 minorCircle(int wave,int index){
-        double a=(Math.PI*2*index/9.0)+(wave*.55);
-        double r=3.0+(index%3)*4.35;
-        return markedCenter.add(Math.cos(a)*r,0,Math.sin(a)*r);
-    }
-    private void telegraph(ServerLevel world,Vec3 center,double radius){
-        for(int i=0;i<20;i++){
-            double a=i*Math.PI/10.0;
-            world.sendParticles(ParticleTypes.SOUL_FIRE_FLAME,center.x+radius*Math.cos(a),center.y+.16,center.z+radius*Math.sin(a),1,.04,.02,.04,.002);
-        }
-    }
-    private void floatToward(LivingEntity target,int frame,boolean dive){
-        if(frame<16){setDeltaMovement(0,.17,0);return;}
-        if(frame<32){
-            Vec3 aim=target.position().add(0,dive?5.5:1.4,0).subtract(position());
-            if(aim.lengthSqr()>.05){
-                Vec3 motion=aim.normalize().scale(dive?.42:.53);
-                if(level().noCollision(this,getBoundingBox().move(motion)))setDeltaMovement(motion);
-                else setDeltaMovement(Vec3.ZERO);
-            }
-            return;
-        }
-        if(dive&&frame<43)setDeltaMovement(0,-.52,0);
-        else setDeltaMovement(Vec3.ZERO);
-    }
+    private int duration(int act){return NeveyaCombat.duration(act);}
+    private float hit(LivingEntity p,float amount,int maxHits){return combat.hit(this,p,amount,maxHits,this::targetable);}
+    private boolean withinArc(LivingEntity p,double radius){return NeveyaCombat.withinArc(this,p,radius);}
+    private void arc(ServerLevel world,float amount,double radius,int maxHits,boolean wither,boolean heal){combat.arc(this,world,amount,radius,maxHits,wither,heal,this::targetable);}
+    private void circle(ServerLevel world,Vec3 center,double radius,float damage,int maxHits){combat.circle(this,world,center,radius,damage,maxHits,this::targetable);}
+    private Vec3 minorCircle(int wave,int index){return NeveyaCombat.minorCircle(markedCenter,wave,index);}
+    private void telegraph(ServerLevel world,Vec3 center,double radius){NeveyaCombat.telegraph(world,center,radius);}
+    private void floatToward(LivingEntity target,int frame,boolean dive){NeveyaCombat.floatToward(this,target,frame,dive);}
     private void actionStep(ServerLevel world,LivingEntity target){
         int f=actionFrame()+1,act=action();entityData.set(FRAME,f);
-        if((act==DASH||act==DIVE)&&target!=null)floatToward(target,f,act==DIVE);
-        if(f%6==0&&f<duration(act)-8){
-            world.sendParticles(ParticleTypes.SOUL,getX(),getY()+2.4,getZ(),5,.35,.35,.35,.025);
-        }
-        switch(act){
-            case COMBO->{if(f==16||f==29||f==40)arc(world,f==40?23F:15F,4.5,3,false,false);}
-            case SWEEP->{if(f==29)arc(world,18.2F,5.8,1,false,false);}
-            case MARK->{if(f==19)telegraph(world,markedCenter,5.0);if(f==29){
-                for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(17,5,17),this::targetable))
-                    if(p.distanceToSqr(markedCenter)<25&&getSensing().hasLineOfSight(p))
-                        p.addEffect(new MobEffectInstance(ModEffects.DEATH_MARK,600,0,false,true,true));
-            }}
-            case HARVEST->{if(f==30)arc(world,26F,5.1,1,true,true);}
-            case BOLT->{if(f==20&&target!=null&&getSensing().hasLineOfSight(target)){
-                NeveyaBolt bolt=new NeveyaBolt(SistersContent.NEVEYA_BOLT.get(),world);
-                Vec3 origin=position().add(getLookAngle().scale(1.8)).add(0,2.8,0);
-                bolt.setPos(origin.x,origin.y,origin.z);bolt.configure(this,20.8F);
-                Vec3 direction=target.getEyePosition().subtract(origin).normalize();
-                bolt.shoot(direction.x,direction.y,direction.z,1.35F,0);
-                world.addFreshEntity(bolt);
-            }}
-            case CIRCLES->{if(f==15||f==25||f==35)telegraph(world,markedCenter.add(f==25?3:f==35?-3:0,0,f==25?2:f==35?-2:0),2.9);
-                if(f==29||f==39||f==49)circle(world,markedCenter.add(f==39?3:f==49?-3:0,0,f==39?2:f==49?-2:0),2.9,18.2F,2);}
-            case DASH->{if(f==32||f==36)arc(world,29.9F,4.8,1,false,false);}
-            case DIVE->{if(f==43)circle(world,position(),5.0,30F,1);}
-            case VERDICT->{
-                if(f==20)telegraph(world,markedCenter,16.0);
-                if(f==26||f==42||f==58){
-                    int wave=(f-26)/16;
-                    for(int i=0;i<9;i++)telegraph(world,minorCircle(wave,i),2.25);
-                }
-                if(f==50||f==66||f==82){
-                    int wave=(f-50)/16;
-                    for(int i=0;i<9;i++)circle(world,minorCircle(wave,i),2.2,18.2F,2);
-                }
-                if(f==74||f==86)telegraph(world,markedCenter,4.4);if(f==95)circle(world,markedCenter,4.4,32F,3);
-            }
-            default->{}
-        }
+        combat.execute(this,world,target,f,act,this::targetable,()->markedCenter);
         if(f>=duration(act))finish();
     }
     @Override protected void customServerAiStep(){

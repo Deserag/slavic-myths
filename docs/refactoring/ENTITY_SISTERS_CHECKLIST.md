@@ -22,3 +22,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted Gluheya dagger flight/lodged-hit history as one transient state owner, and canonical attack lengths/phase-one selection. Original iterator clear/break order, four-hit threshold and native pull transition maintained. CI pending.
 
 - Extracted Ledeya arrow construction, aimed/rapid shots, clear-column geometry, rain telegraph/release and signal-arrow lifecycle. Retained native attack enum identity and exact RNG/arrow insertion order. CI pending.
+
+- Extracted Lomeya and Neveya native attack execution with separate per-action fracture/victim ledgers, geometry and timing; native action and phase transitions retained. Original FractureHooks/DEATH_MARK APIs called without modifying weapon-owned code. CI pending.

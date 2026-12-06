@@ -54,6 +54,7 @@ from sister_pair_combat_contract import restore_sister_pair_combat
 from sisters_persistence_contract import restore_sisters_persistence
 from gluheya_hunt_contract import restore_gluheya_hunt
 from ledeya_archery_contract import restore_ledeya_archery
+from sisters_heavy_combat_contract import restore_sisters_heavy_combat
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -157,6 +158,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_sisters_heavy_combat(new, current)
         current = restore_ledeya_archery(new, current)
         current = restore_gluheya_hunt(new, current)
         current = restore_sisters_persistence(new, current)
