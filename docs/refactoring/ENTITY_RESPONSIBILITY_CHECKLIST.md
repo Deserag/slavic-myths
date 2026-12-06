@@ -149,3 +149,16 @@ family-owned geometry/sounds/encounter components in coherent groups.
   SandKingEntity, StormIdolEntity. Exact reverse-import comparison PASS; no entity
   method body change. Remaining external consumers will be classified by the
   desert-rules-consumers report before further relocations.
+
+## Desert family — entity registry and sound ownership
+
+DesertEntityRegistry now owns eight exact entity factories and six attribute callbacks.
+Lazy nested registrar groups initialize only when the corresponding original Content
+class is initialized; do not aggregate eagerly. Old Content fields remain aliases;
+item/egg fields, creative callbacks, sound init and global event listener order remain
+unchanged. Five sound classes moved to entity/boss/desert/sound, with forwarding
+facades preserving holders and the existing init trigger. Original exact source
+and the registration baseline are checked by desert_registry_contract.py and the
+existing entity_migration_contract.py via explicit reversal. Added full-branch
+component consumer inventory for geometry, sounds, effects, quicksand and Content.
+No ModItems/ModGear changes, no resource changes, no game launch. New CI pending.

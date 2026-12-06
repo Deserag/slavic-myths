@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from desert_registry_contract import restore_content
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -115,7 +116,7 @@ def main():
     for row in manifest["registration_baselines"]:
         path = row["path"]
         before = original(row["baseline"], path)
-        after = (ROOT / path).read_text(encoding="utf-8")
+        after = restore_content(path, (ROOT / path).read_text(encoding="utf-8"))
         assert normalized(before, renames) == normalized(after, renames), f"Registration body/order changed: {path}"
     visibility = sum(len(row.get("visibility_changes", [])) for row in rows)
     print(f"PASS entity migration contract: {len(rows)} class bodies, {visibility} explicit visibility widenings, and {len(manifest['registration_baselines'])} registration bodies")

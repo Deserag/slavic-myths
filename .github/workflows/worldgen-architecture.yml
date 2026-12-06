@@ -21,6 +21,7 @@ jobs:
       - run: python tools/refactoring/entity_dependency_inventory.py
       - run: python tools/refactoring/entity_migration_contract.py
       - run: python tools/refactoring/desert_rules_contract.py
+      - run: python tools/refactoring/desert_registry_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py
@@ -42,6 +43,7 @@ jobs:
             build/reports/refactoring/entity-architecture.json
             build/reports/refactoring/entity-dependencies.json
             build/reports/refactoring/desert-rules-consumers.txt
+            build/reports/refactoring/desert-component-consumers.txt
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
             build/reports/refactoring/worldgen-geology.json

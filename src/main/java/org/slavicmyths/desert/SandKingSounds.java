@@ -1,11 +1,23 @@
 package org.slavicmyths.desert;
-import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.slavicmyths.registry.ModSounds;
+
+/** Compatibility facade; sound registrations are owned by the desert entity family. */
 public final class SandKingSounds {
- private static DeferredHolder<SoundEvent,SoundEvent> sound(String name){String id="sand_king_"+name;return ModSounds.SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("slavicmyths",id)));}
- public static final DeferredHolder<SoundEvent,SoundEvent> AMBIENT=sound("ambient"), ALERT=sound("alert"), HURT=sound("hurt"), DEATH=sound("death"), STEP=sound("step"), STING=sound("sting"), POISON=sound("poison"), CLAW=sound("claw"), JUMP=sound("jump"), LAND=sound("land"), SLAM_CHARGE=sound("slam_charge"), SLAM=sound("slam"), RAGE=sound("rage");
- public static void init(){}
- private SandKingSounds(){}
+    private SandKingSounds() {}
+    public static final DeferredHolder<SoundEvent,SoundEvent> AMBIENT = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.AMBIENT;
+    public static final DeferredHolder<SoundEvent,SoundEvent> ALERT = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.ALERT;
+    public static final DeferredHolder<SoundEvent,SoundEvent> HURT = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.HURT;
+    public static final DeferredHolder<SoundEvent,SoundEvent> DEATH = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.DEATH;
+    public static final DeferredHolder<SoundEvent,SoundEvent> STEP = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.STEP;
+    public static final DeferredHolder<SoundEvent,SoundEvent> STING = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.STING;
+    public static final DeferredHolder<SoundEvent,SoundEvent> POISON = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.POISON;
+    public static final DeferredHolder<SoundEvent,SoundEvent> CLAW = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.CLAW;
+    public static final DeferredHolder<SoundEvent,SoundEvent> JUMP = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.JUMP;
+    public static final DeferredHolder<SoundEvent,SoundEvent> LAND = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.LAND;
+    public static final DeferredHolder<SoundEvent,SoundEvent> SLAM_CHARGE = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.SLAM_CHARGE;
+    public static final DeferredHolder<SoundEvent,SoundEvent> SLAM = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.SLAM;
+    public static final DeferredHolder<SoundEvent,SoundEvent> RAGE = org.slavicmyths.entity.boss.desert.sound.SandKingSounds.RAGE;
+    public static void init() { org.slavicmyths.entity.boss.desert.sound.SandKingSounds.init(); }
 }
