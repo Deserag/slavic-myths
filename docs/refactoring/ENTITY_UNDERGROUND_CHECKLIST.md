@@ -15,3 +15,5 @@ Baseline 081be37be314a890040b5868825606b9447993cc. Seven native classes, five re
 - Extracted independent miner, Kladovik and large Podzemnik attack priorities, retaining lazy variant/ready/safe/knockdown checks, exact range boundaries and native action execution. Kladovik's empty spike search still consumes the selected branch without fallback. Added exhaustive differential decision and callback-order fixture. CI pending.
 
 Checkpoint: static contracts PASS through `30d035eb` (47645568069). Integrated build and the new attack-selection differential fixture on `19305843` (47645717074) pending. No runtime launch.
+
+- Extracted Kladovik attack-specific state, spike and burrow preparation, five attack branches and stone launch; native action clock, recovery, cancellation and death callbacks preserved. CI pending.
