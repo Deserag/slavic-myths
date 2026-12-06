@@ -66,5 +66,11 @@ Java 21 builds, static checks, offline value/codec/differential tests and compil
 of game-test sources are allowed. Preserve worlds and local changes. No performance
 claim without measurements. Record exact PASS/FAIL/NOT_RUN per stage.
 
-Codex first slice: base accessory definitions extracted; Java 21 build, independent bootstrap contract and relocation/resource compatibility gate PASS. Next: inventory regional accessory and armor metadata, then migrate the first coherent family. Detailed continuation: docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
+Codex current point: base accessory catalog and five regional armor definitions completed.
+Static equipment metadata map: docs/refactoring/EQUIPMENT_METADATA_MAP.md.
+Regional armor: independent 106-value/immutability checks, original-source/resource gate,
+Java 21 build, armor287 compilation, armor offline 173 checks and progression gate PASS.
+Next: marine armor bootstrap definitions, preserving deferred ingredient suppliers,
+existing public facades, event behavior and all values. Detailed continuation:
+docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
 ChatGPT next slice: entity dependency map, then the first justified shared contract.

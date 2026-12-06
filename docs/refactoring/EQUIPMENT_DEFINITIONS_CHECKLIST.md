@@ -25,3 +25,22 @@ old compatibility fixture or freezing all future architecture changes.
 
 No entity implementation, ModEntities, worldgen or game runtime is part of this slice.
 No Minecraft launch. Regional metadata/effects and item bootstrap are not complete.
+
+## Regional armor slice — 2026-12-06
+
+- [x] Static owner/bootstrap/consumer map: EQUIPMENT_METADATA_MAP.md. Consumer
+  counts are lexical references; detailed value/phase mapping for later families remains open.
+- [x] Five RegionalArmor sets (20 pieces): pure immutable RegionalArmorDefinition.
+  Defense/HP/toughness/knockback/durability/speed use one source of truth.
+- [x] SetKind names/order/public key and item/material registration facade retained.
+  No changes to ingredient supplier timing, modifier IDs/operations, effect conditions,
+  sockets, textures, loot, event subscribers or save/network contracts.
+- [x] Independent Java 21 baseline: 106 assertions; defensive copy, immutable piece
+  lists, all original piece values and exact floating-point values PASS.
+- [x] Original RegionalArmor source restored exactly by reversing only the documented
+  metadata extraction, with the original relocation fixture left intact. Gate PASS.
+- [x] Java 21 build and armor287 test-source compilation PASS (1m31s); armor offline 173 checks PASS; armor recipe/progression static gate PASS.
+
+Next coherent family: inventory and extract marine armor bootstrap definitions,
+keeping MarineRewards ingredient suppliers and existing public armor/effect facades.
+Do not start a shared reloadable balance system or alter server effect ordering.

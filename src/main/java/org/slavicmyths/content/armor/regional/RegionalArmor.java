@@ -16,16 +16,18 @@ import org.slavicmyths.registry.ModItems;
 
 public final class RegionalArmor {
     public enum SetKind {
-        DESERT("desert",new int[]{5,9,7,4},new int[]{3,6,5,2},2.5F,0F),
-        MALACHITE("malachite",new int[]{4,9,8,4},new int[]{4,6,5,3},3.5F,.125F),
-        EARTH_WORLD("earth_world",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F),
-        ROGUE("rogue",new int[]{4,7,6,3},new int[]{2,4,4,2},2F,.025F),
-        VEDUN("vedun",new int[]{3,7,5,3},new int[]{3,5,4,2},1.5F,.05F);
+        DESERT(RegionalArmorDefinition.DESERT),
+        MALACHITE(RegionalArmorDefinition.MALACHITE),
+        EARTH_WORLD(RegionalArmorDefinition.EARTH_WORLD),
+        ROGUE(RegionalArmorDefinition.ROGUE),
+        VEDUN(RegionalArmorDefinition.VEDUN);
+
         public final String key;
-        final int[] armor,hp;
-        final float toughness,knockback;
-        SetKind(String key,int[] armor,int[] hp,float toughness,float knockback){
-            this.key=key;this.armor=armor;this.hp=hp;this.toughness=toughness;this.knockback=knockback;
+        final RegionalArmorDefinition definition;
+
+        SetKind(RegionalArmorDefinition definition) {
+            this.definition = definition;
+            this.key = definition.key();
         }
     }
     public static final DeferredHolder<Item,Item> INDRIK_GLAND=ModItems.ITEMS.register("indrik_venom_gland",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
@@ -36,10 +38,10 @@ public final class RegionalArmor {
     static {
         for(var kind:SetKind.values()){
             MATERIALS.put(kind,ModGear.ARMOR_MATERIALS.register(kind.key+"_armor",()->new ArmorMaterial(
-                Map.of(TYPES[0],kind.armor[0],TYPES[1],kind.armor[1],TYPES[2],kind.armor[2],TYPES[3],kind.armor[3]),
+                Map.of(TYPES[0],kind.definition.armor(0),TYPES[1],kind.definition.armor(1),TYPES[2],kind.definition.armor(2),TYPES[3],kind.definition.armor(3)),
                 18,SoundEvents.ARMOR_EQUIP_NETHERITE,
                 ()->Ingredient.of(switch(kind){case DESERT->ModItems.FIERY_IRON_INGOT.get();case MALACHITE->ModItems.MALACHITE_BRONZE_INGOT.get();case EARTH_WORLD->org.slavicmyths.poloz.PolozContent.SCALE.get();case ROGUE->Items.LEATHER;case VEDUN->ModItems.LINEN_CLOTH.get();}),
-                List.of(new ArmorMaterial.Layer(id(kind.key+"_armor"))),kind.toughness,kind.knockback)));
+                List.of(new ArmorMaterial.Layer(id(kind.key+"_armor"))),kind.definition.toughness(),kind.definition.knockback())));
             Map<ArmorItem.Type,DeferredHolder<Item,Item>> items=new EnumMap<>(ArmorItem.Type.class);
             ITEMS.put(kind,items);
             for(var type:TYPES)items.put(type,ModItems.ITEMS.register(itemId(kind,type),()->new Piece(kind,type)));
@@ -60,18 +62,18 @@ public final class RegionalArmor {
     public static final class Piece extends ArmorItem {
         public final SetKind kind;
         Piece(SetKind kind,Type type){
-            super(MATERIALS.get(kind),type,new Item.Properties().durability(new int[]{550,800,750,650}[index(type)]+(kind==SetKind.EARTH_WORLD?500:kind==SetKind.MALACHITE?100:0)).rarity(Rarity.EPIC).fireResistant());
+            super(MATERIALS.get(kind),type,new Item.Properties().durability(kind.definition.durability(index(type))).rarity(Rarity.EPIC).fireResistant());
             this.kind=kind;
         }
         @Override public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack){
             var slot=EquipmentSlotGroup.bySlot(getEquipmentSlot());
             var key=itemId(kind,getType());
             var mods=super.getDefaultAttributeModifiers(stack).withModifierAdded(Attributes.MAX_HEALTH,
-                new AttributeModifier(id(key+"_hp"),kind.hp[index(getType())],AttributeModifier.Operation.ADD_VALUE),slot);
+                new AttributeModifier(id(key+"_hp"),kind.definition.health(index(getType())),AttributeModifier.Operation.ADD_VALUE),slot);
             if(kind==SetKind.DESERT)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,
-                new AttributeModifier(id(key+"_speed"),new double[]{.03,.04,.04,.04}[index(getType())],AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
+                new AttributeModifier(id(key+"_speed"),kind.definition.speed(index(getType())),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
             if((kind==SetKind.EARTH_WORLD||kind==SetKind.ROGUE)&&getType()==Type.BOOTS)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,
-                new AttributeModifier(id(key+"_speed"),.25,AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
+                new AttributeModifier(id(key+"_speed"),kind.definition.speed(index(getType())),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);
             return mods;
         }
         @Override public ResourceLocation getArmorTexture(ItemStack stack,Entity e,EquipmentSlot slot,ArmorMaterial.Layer layer,boolean inner){

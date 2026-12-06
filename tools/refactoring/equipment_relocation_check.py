@@ -19,6 +19,9 @@ for old,new in m['classes'].items():
  for a,b in inverse:body=body.replace(a,b).replace(a.removeprefix('org.slavicmyths.'),b.removeprefix('org.slavicmyths.'))
  if old == 'org.slavicmyths.accessories.Accessories':
   body=body.replace('BaseAccessoryCatalog.SLOTS','Map.of("pool_ring","ring","bath_ward","charm","harvest_ring","ring",\n            "podvey_belt","belt","leshy_necklace","necklace","spark_ring","ring","gneteya_amulet","necklace")').replace('BaseAccessoryCatalog.IDS','List.of("pool_ring","bath_ward","harvest_ring","podvey_belt","leshy_necklace","spark_ring","gneteya_amulet")')
+ if old == 'org.slavicmyths.regionalarmor.RegionalArmor':
+  for current, original in sorted(json.loads((root/'tools/refactoring/fixtures/regional-armor-extraction.json').read_text(encoding='utf8')),key=lambda pair:-len(pair[0])):
+   body=body.replace(current,original)
  if old.endswith('ZnakharJewelry'):body=body.replace('public static void register(', 'static void register(')
  assert body==m['bodies'][old].replace('\r\n','\n'),old+' body changed'
 for p in (root/'src/main/resources').glob('*mixins.json'):

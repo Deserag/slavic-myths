@@ -7,6 +7,9 @@ on:
       - 'src/main/resources/**'
       - 'tools/refactoring/equipment_relocation_check.py'
       - 'tools/refactoring/BaseAccessoryCatalogOffline.java'
+      - 'tools/refactoring/RegionalArmorDefinitionOffline.java'
+      - 'tools/verify_armor_progression_balance.py'
+      - 'tools/refactoring/fixtures/regional-armor-extraction.json'
       - 'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json'
       - 'build.gradle'
       - '.github/workflows/equipment-relocation.yml'
@@ -36,3 +39,9 @@ jobs:
           mkdir -p build/refactoring/base-accessories
           javac --release 21 -d build/refactoring/base-accessories src/main/java/org/slavicmyths/content/accessories/BaseAccessoryCatalog.java tools/refactoring/BaseAccessoryCatalogOffline.java
           java -cp build/refactoring/base-accessories org.slavicmyths.refactoring.BaseAccessoryCatalogOffline
+      - name: Regional armor definition contract
+        run: |
+          mkdir -p build/refactoring/regional-armor
+          javac --release 21 -d build/refactoring/regional-armor src/main/java/org/slavicmyths/content/armor/regional/RegionalArmorDefinition.java tools/refactoring/RegionalArmorDefinitionOffline.java
+          java -cp build/refactoring/regional-armor org.slavicmyths.refactoring.RegionalArmorDefinitionOffline
+      - run: python tools/verify_armor_progression_balance.py
