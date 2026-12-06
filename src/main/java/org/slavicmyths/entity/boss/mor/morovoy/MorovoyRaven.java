@@ -55,7 +55,8 @@ public final class MorovoyRaven extends PathfinderMob {
     private long nextAttack;
     private double orbitAngle;
     private Vec3 waypoint = Vec3.ZERO;
-    private boolean strikeDone;
+    private final RavenCombat combat = new RavenCombat(this);
+    private final RavenFlight flight = new RavenFlight(this);
 
     public MorovoyRaven(EntityType<? extends MorovoyRaven> type, Level level) {
         super(type, level);
@@ -109,11 +110,9 @@ public final class MorovoyRaven extends PathfinderMob {
         entityData.set(POSE, next);
         entityData.set(POSE_START, tickCount);
         phaseTicks = 0;
-        strikeDone = false;
+        combat.resetStrike();
     }
-    private boolean valid(LivingEntity target) {
-        return target instanceof Player p && p.isAlive() && !p.isSpectator() && !p.isCreative() && !isAlliedTo(p)&&org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE);
-    }
+    boolean valid(LivingEntity target) { return org.slavicmyths.entity.boss.mor.morovoy.ai.RavenTargeting.valid(this,target); }
     @Override public boolean isAlliedTo(Entity other) {
         if(staffOwner!=null&&(staffOwner.equals(other.getUUID())||other instanceof MorovoyRaven bird&&staffOwner.equals(bird.staffOwner)))return true;
         if (other instanceof MorovoyRaven bird) return (minion() && parent != null && parent.equals(bird.getUUID())) || (!minion() && getUUID().equals(bird.parent)) || (parent != null && parent.equals(bird.parent));
@@ -137,13 +136,7 @@ public final class MorovoyRaven extends PathfinderMob {
         activeTicks++;
         // Stock Minecraft wing foley only; original boss calls/death audio remain unapproved.
         if (pose() != LANDING && pose() != GROUND_IDLE && tickCount % 28 == 0) playSound(SoundEvents.PHANTOM_FLAP, 2.4F, .73F);
-        if (tickCount % 20 == 0) {
-            LivingEntity current = getTarget();
-            if (!valid(current) || distanceToSqr(current) > 72 * 72) {
-                ServerPlayer chosen = world.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(64, 35, 64), this::valid).stream().min((a,b) -> Double.compare(distanceToSqr(a), distanceToSqr(b))).orElse(null);
-                setTarget(chosen);
-            }
-        }
+        org.slavicmyths.entity.boss.mor.morovoy.ai.RavenTargeting.refresh(this,world);
         LivingEntity target = getTarget();
         if (!valid(target)) {
             setTarget(null);
@@ -198,7 +191,7 @@ public final class MorovoyRaven extends PathfinderMob {
             double radius = pose() == PLAGUE ? 38 : 23;
             waypoint = center.add(Math.cos(theta) * radius, 17 + Math.sin(theta * .75) * 4, Math.sin(theta) * radius);
             steer(world, waypoint, .42);
-            if (pose() == PLAGUE && phaseTicks % 9 == 0) placeMiasma(world, position().add(0, -8, 0), 4.8F, 200);
+            if (pose() == PLAGUE && phaseTicks % 9 == 0) combat.placeMiasma(world, position().add(0, -8, 0), 4.8F, 200);
             // 720 ticks at .010 rad/tick is more than a full lap; 165 ticks was only a quarter circle.
             if (pose() == PLAGUE && phaseTicks >= 720) { pose(RECOVER); nextAttack = world.getGameTime() + 55; }
             else if (pose() == CIRCLE && world.getGameTime() >= nextAttack) pose(HOVER);
@@ -210,33 +203,33 @@ public final class MorovoyRaven extends PathfinderMob {
             }
         } else if (pose() == PROJECTILE) {
             brake();
-            if (phaseTicks == 12 || phaseTicks == 24 || phaseTicks == 36) shoot(world, target);
+            if (phaseTicks == 12 || phaseTicks == 24 || phaseTicks == 36) combat.shoot(world, target);
             if (phaseTicks >= 48) finishAttack(world, 48);
         } else if (pose() == SUMMON) {
             brake();
-            if (phaseTicks == 24) { playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.6F, .8F); summon(world); }
+            if (phaseTicks == 24) { playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.6F, .8F); combat.summon(world); }
             if (phaseTicks >= 55) finishAttack(world, 60);
         } else if (pose() == DIVE) {
             if (phaseTicks < 15) { brake(); waypoint = target.position().add(0, .9, 0); }
             else {
                 steer(world, waypoint, .72);
-                if (phaseTicks >= 18 && !strikeDone && getBoundingBox().inflate(.8, .6, .8).intersects(target.getBoundingBox())) hit(target, 17, .6F);
+                if (phaseTicks >= 18 && !combat.strikeDone() && getBoundingBox().inflate(.8, .6, .8).intersects(target.getBoundingBox())) combat.hit(target, 17, .6F);
             }
             if (phaseTicks >= 43 || phaseTicks > 15 && (horizontalCollision || verticalCollision)) {
-                pose(strikeDone ? RECOVER : BEAK);
+                pose(combat.strikeDone() ? RECOVER : BEAK);
             }
         } else if (pose() == BEAK) {
             steer(world, target.position().add(0, 1.5, 0), .23);
-            if (phaseTicks == 13) hitCone(target, 3.4, .55, 13, .7F);
+            if (phaseTicks == 13) combat.hitCone(target, 3.4, .55, 13, .7F);
             if (phaseTicks >= 24) pose(CLAWS);
         } else if (pose() == CLAWS) {
             brake();
-            if (phaseTicks == 14) hitCone(target, 3.7, .35, 15, .7F);
+            if (phaseTicks == 14) combat.hitCone(target, 3.7, .35, 15, .7F);
             if (phaseTicks >= 27) finishAttack(world, 52);
         } else if (pose() == WING) {
             brake();
-            if (phaseTicks >= 11 && phaseTicks <= 19 && phaseTicks % 2 == 1) wingTelegraph(world);
-            if (phaseTicks == 19) { playSound(SoundEvents.PHANTOM_FLAP, 3.4F, .66F); wingSweep(world); }
+            if (phaseTicks >= 11 && phaseTicks <= 19 && phaseTicks % 2 == 1) combat.wingTelegraph(world);
+            if (phaseTicks == 19) { playSound(SoundEvents.PHANTOM_FLAP, 3.4F, .66F); combat.wingSweep(world); }
             if (phaseTicks >= 36) finishAttack(world, 54);
         } else if (pose() == RECOVER) {
             Vec3 center = home == null ? position() : Vec3.atCenterOf(home).add(0, 14, 0);
@@ -244,14 +237,8 @@ public final class MorovoyRaven extends PathfinderMob {
             if (phaseTicks >= 36) pose(CIRCLE);
         }
     }
-    private Vec3 landingSpot(ServerLevel world) {
-        if (home == null || !world.hasChunkAt(home)) return null;
-        Vec3 center = Vec3.atCenterOf(home);
-        Vec3 top = center.add(0, 14, 0), bottom = center.add(0, -29, 0);
-        if (!world.hasChunkAt(BlockPos.containing(bottom))) return null;
-        net.minecraft.world.phys.BlockHitResult hit = world.clip(new ClipContext(top, bottom, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-        return hit.getType() == HitResult.Type.BLOCK ? new Vec3(center.x, hit.getLocation().y + .05, center.z) : null;
-    }
+    private Vec3 landingSpot(ServerLevel world) { return flight.landingSpot(world); }
+    BlockPos flightHome() { return home; }
     private void tickStaffMinion(ServerLevel world) {
         if(staffOwner==null||!(world.getEntity(staffOwner) instanceof ServerPlayer player)||!player.isAlive()
                 ||player.isSpectator()||--minionLife<=0||distanceToSqr(player)>48*48){discard();return;}
@@ -296,127 +283,11 @@ public final class MorovoyRaven extends PathfinderMob {
             steer(world, boss.position().add(Math.sin(angle) * 8, 3, Math.cos(angle) * 8), .4);
         }
     }
-    private void steer(ServerLevel world, Vec3 goal, double speed) {
-        Vec3 difference = goal.subtract(position());
-        if (difference.lengthSqr() < .16) { brake(); return; }
-        Vec3 forward = difference.normalize().scale(Math.min(speed, difference.length() * .18));
-        Vec3 chosen = safe(world, forward) ? forward : null;
-        if (chosen == null) {
-            Vec3 lateral = new Vec3(-forward.z, 0, forward.x);
-            Vec3[] alternatives = { forward.add(0, .5, 0), forward.add(0, -.45, 0), lateral.add(0, .18, 0), lateral.scale(-1).add(0, .18, 0) };
-            for (Vec3 alternative : alternatives) if (safe(world, alternative)) { chosen = alternative; break; }
-        }
-        if (chosen == null) { brake(); return; }
-        Vec3 movement = getDeltaMovement().scale(.52).add(chosen.scale(.48));
-        if (safe(world, movement)) setDeltaMovement(movement);
-        else setDeltaMovement(chosen.scale(.35));
-        // Bank from the actual signed yaw change: chosen and difference are
-        // parallel when unobstructed, so their cross-product is always zero.
-        float desiredYaw = (float)Math.toDegrees(Math.atan2(-chosen.x, chosen.z));
-        float turn = Math.clamp(net.minecraft.util.Mth.wrapDegrees(desiredYaw - getYRot()), -9F, 9F);
-        float newYaw = getYRot() + turn;
-        setYRot(newYaw);
-        yBodyRot = yHeadRot = newYaw;
-        float oldBank = entityData.get(BANK);
-        float nextBank = oldBank * .72F + Math.clamp(turn * .038F, -.40F, .40F) * .28F;
-        if (Math.abs(nextBank - oldBank) > .002F) entityData.set(BANK, nextBank);
-    }
-    private boolean safe(ServerLevel world, Vec3 step) {
-        // Predicts the broad four-wing flight envelope, not just the body hitbox.
-        if (!world.hasChunkAt(BlockPos.containing(position().add(step.scale(3)))) || !world.getWorldBorder().isWithinBounds(BlockPos.containing(position().add(step.scale(3))))) return false;
-        boolean landing = pose() == LANDING;
-        // Expanded feather fans reach almost nine blocks horizontally. Takeoff also has opened wings.
-        double reach = minion() ? 2.4 : landing ? 5.5 : 9.0;
-        // A landing envelope must not dip into the legitimate floor by artificial vertical inflation.
-        AABB envelope = getBoundingBox().expandTowards(step.scale(3)).inflate(reach, minion() ? .15 : landing ? 0 : .2, reach);
-        if (!minion() && !landing) envelope = envelope.expandTowards(0, 2.7, 0);
-        if (!world.hasChunkAt(BlockPos.containing(envelope.minX, getY(), envelope.minZ)) || !world.hasChunkAt(BlockPos.containing(envelope.maxX, getY(), envelope.maxZ)) || !world.hasChunkAt(BlockPos.containing(envelope.maxX, getY(), envelope.minZ)) || !world.hasChunkAt(BlockPos.containing(envelope.minX, getY(), envelope.maxZ))) return false;
-        return world.noCollision(this, envelope) && world.clip(new ClipContext(position(), position().add(step.scale(3)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;
-    }
-    private void brake() {
-        setDeltaMovement(getDeltaMovement().scale(.68));
-        float oldBank = entityData.get(BANK);
-        if (Math.abs(oldBank) > .002F) entityData.set(BANK, oldBank * .78F);
-    }
+    private void steer(ServerLevel world, Vec3 goal, double speed) { flight.steer(world,goal,speed); }
+    private void brake() { flight.brake(); }
+    void applyFlightYaw(float yaw) { setYRot(yaw); yBodyRot = yHeadRot = yaw; }
+    void setFlightBank(float value) { entityData.set(BANK,value); }
     private void finishAttack(ServerLevel world, int cooldown) { pose(RECOVER); nextAttack = world.getGameTime() + cooldown; }
-    private void hit(LivingEntity victim, float damage, float knockback) {
-        strikeDone = true;
-        if (!valid(victim) || !hasLineOfSight(victim)) return;
-        if (victim.hurt(damageSources().mobAttack(this), damage)) {
-            victim.addEffect(new MobEffectInstance(MobEffects.POISON, 70, 0));
-            if(org.slavicmyths.combat.CombatTargeting.canControl(this,victim))victim.knockback(knockback, getX()-victim.getX(), getZ()-victim.getZ());
-        }
-    }
-    private void hitCone(LivingEntity target, double reach, double dotMinimum, float damage, float knockback) {
-        Vec3 diff = target.getBoundingBox().getCenter().subtract(position());
-        Vec3 facing = getLookAngle();
-        if (!strikeDone && diff.lengthSqr() < reach * reach && diff.normalize().dot(facing) > dotMinimum) hit(target, damage, knockback);
-    }
-    private void wingTelegraph(ServerLevel world) {
-        Vec3 facing = getLookAngle();
-        Vec3 forward = new Vec3(facing.x, 0, facing.z);
-        if (forward.lengthSqr() < .0001) forward = new Vec3(0, 0, 1);
-        forward = forward.normalize();
-        Vec3 lateral = new Vec3(forward.z, 0, -forward.x);
-        // A visible warning follows the feather span; geometry and hit sector use the same lateral axis.
-        for (int side : new int[]{-1, 1}) for (int segment = 2; segment <= 8; segment += 2) {
-            Vec3 point = getBoundingBox().getCenter().add(lateral.scale(side * segment)).add(forward.scale(.35 + segment * .08));
-            world.sendParticles(org.slavicmyths.mor.MorContent.SPARK.get(), point.x, point.y, point.z, 2, .18, .12, .18, .01);
-        }
-    }
-    private void wingSweep(ServerLevel world) {
-        strikeDone = true;
-        Vec3 look = getLookAngle();
-        Vec3 horizontal = new Vec3(look.x, 0, look.z);
-        if (horizontal.lengthSqr() < .0001) horizontal = new Vec3(0, 0, 1);
-        horizontal = horizontal.normalize();
-        Vec3 lateral = new Vec3(horizontal.z, 0, -horizontal.x);
-        // The strike runs along the two feather fans, not an invisible 360-degree cube.
-        for (ServerPlayer player : world.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(8.0, 3.2, 8.0), this::valid)) {
-            Vec3 relative = player.getBoundingBox().getCenter().subtract(getBoundingBox().getCenter());
-            double across = Math.abs(relative.dot(lateral));
-            double forward = relative.dot(horizontal);
-            if (across >= 1.0 && across <= 8.2 && Math.abs(forward) <= 3.5 && Math.abs(relative.y) <= 3.2 && hasLineOfSight(player)) hit(player, 11, 1.5F);
-        }
-    }
-    private void shoot(ServerLevel world, LivingEntity target) {
-        if (!valid(target) || !hasLineOfSight(target)) return;
-        RavenBlightBolt bolt = MorovoyRavenContent.BOLT.get().create(world);
-        if (bolt == null) return;
-        Vec3 origin = position().add(getLookAngle().scale(2)).add(0, 1, 0);
-        bolt.setPos(origin.x, origin.y, origin.z);
-        bolt.configure(this, 8);
-        Vec3 direction = target.getBoundingBox().getCenter().subtract(origin);
-        bolt.shoot(direction.x, direction.y, direction.z, 1.25F, .8F);
-        world.addFreshEntity(bolt);
-        playSound(SoundEvents.WITHER_SHOOT, 2.4F, .82F);
-    }
-    private void summon(ServerLevel world) {
-        int existing = world.getEntitiesOfClass(MorovoyRaven.class, getBoundingBox().inflate(42), bird -> bird.minion() && getUUID().equals(bird.parent())).size();
-        for (int slot = existing; slot < Math.min(4, existing + 2); slot++) {
-            MorovoyRaven bird = MorovoyRavenContent.MINION.get().create(world);
-            if (bird == null) break;
-            Vec3 offset = position().add(Math.cos(slot * 2.1) * 3, -1, Math.sin(slot * 2.1) * 3);
-            if (!world.hasChunkAt(BlockPos.containing(offset)) || !world.noCollision(bird.getBoundingBox().move(offset.subtract(bird.position())))) continue;
-            bird.setPos(offset);
-            bird.attach(this, slot);
-            world.addFreshEntity(bird);
-        }
-    }
-    private void placeMiasma(ServerLevel world, Vec3 sample, float radius, int life) {
-        BlockPos pos = BlockPos.containing(sample);
-        if (!world.hasChunkAt(pos)) return;
-        // Nether heightmaps point to the BEDROCK ROOF, not the arena floor.
-        // Raycast downward inside the already-loaded arena instead.
-        Vec3 lower = sample.add(0, -22, 0);
-        if (!world.hasChunkAt(BlockPos.containing(lower))) return;
-        HitResult groundHit = world.clip(new ClipContext(sample, lower, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-        if (groundHit.getType() != HitResult.Type.BLOCK) return;
-        BlockPos ground = BlockPos.containing(groundHit.getLocation().add(0, .2, 0));
-        if (ground.distSqr(blockPosition()) > 45 * 45 || Math.abs(ground.getY() - getY()) > 32) return;
-        RavenMiasma zone = MorovoyRavenContent.MIASMA.get().create(world);
-        if (zone != null) { zone.setPos(ground.getX() + .5, ground.getY() + .05, ground.getZ() + .5); zone.configure(this, radius, life); world.addFreshEntity(zone); }
-    }
     @Override public boolean removeWhenFarAway(double distance) { return minion(); }
     @Override public boolean causeFallDamage(float distance, float multiplier, DamageSource source) { return false; }
     @Override protected void dropAllDeathLoot(ServerLevel world, DamageSource source) { if (!minion() && staffOwner == null && parent == null) { spawnAtLocation(new net.minecraft.world.item.ItemStack(MorovoyRavenContent.FEATHER.get(), 2 + random.nextInt(2))); spawnAtLocation(new net.minecraft.world.item.ItemStack(MorovoyRavenContent.CORE.get())); } }
