@@ -3,7 +3,7 @@ import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose;
 import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
-import org.slavicmyths.badlands.GriffonVulture;
+import org.slavicmyths.entity.boss.badlands.GriffonVulture;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 

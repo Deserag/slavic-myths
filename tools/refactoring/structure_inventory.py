@@ -144,6 +144,7 @@ def main():
         "org.slavicmyths.losthalls.ShadowDecoy": "org.slavicmyths.entity.boss.nether.halls.ShadowDecoy",
         "org.slavicmyths.badlands.kingdom.MalachiteGuard": "org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard",
         "org.slavicmyths.badlands.GriffonBoss": "org.slavicmyths.entity.boss.badlands.GriffonBoss",
+        "org.slavicmyths.badlands.GriffonVulture": "org.slavicmyths.entity.boss.badlands.GriffonVulture",
     }
     expected_root = old_root
     for old_name, new_name in relocations.items():

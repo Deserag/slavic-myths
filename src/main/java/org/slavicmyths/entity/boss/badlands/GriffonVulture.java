@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands;
 
 import org.slavicmyths.entity.boss.badlands.GriffonBoss;
 

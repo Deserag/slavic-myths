@@ -31,7 +31,7 @@ Do not unify merely similar numerical values.
 
 - [x] Review current family layout and ownership.
 - [x] Receive whole-branch reverse-consumer inventory: CI 47632172448 static job PASS, 27 symbols and 152 lexical references.
-- [ ] Move remaining native entity and update all consumers with historical migration gate.
+- [x] Move GriffonVulture into entity/boss/badlands and update all known consumers with historical migration gate.
 - [x] Centralize five rules classes, preserving enum/record identity (single definitions).
 - [x] Move six shared geometry classes; resource paths and standalone javac lists preserved.
 - [ ] Centralize attribute definitions and compatible AI selection.
@@ -65,3 +65,12 @@ parallel enum identities. Updated known entity, client, effect and offline/test 
 from the branch-specific inventory; the newly added attributes class uses canonical types.
 Existing five standalone rule/pose test programs are now included in the worldgen CI
 without launching a game. No changes to equipment or resource content. CI pending.
+
+### Griffon flock native entity
+
+GriffonVulture relocated beside its boss because the neutral natural flock and
+boss-bound dungeon flock share the same implementation. No movement, spawn,
+retaliation, persistence or sync body edited. ModEntities and SlavicMyths edits
+are FQN-only; historical migration, biome predicate and structure root gates
+account for this exact relocation. The entity type ID remains griffon_vulture.
+Client model/renderer and regional test import updated. No item code touched.

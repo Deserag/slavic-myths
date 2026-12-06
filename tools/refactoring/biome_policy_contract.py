@@ -18,7 +18,7 @@ for name, keys in expected.items():
     assert parts == ["biome.is(" + key + ")" for key in keys], (name, parts)
 calls = {
     "entity/boss/badlands/GriffonBoss.java": ("isVanillaBadlands",),
-    "badlands/GriffonVulture.java": ("isVanillaBadlands",),
+    "entity/boss/badlands/GriffonVulture.java": ("isVanillaBadlands",),
     "badlands/kingdom/MalachiteStructure.java": ("isVanillaBadlands",),
     "badlands/mine/MountainMineStructure.java": ("isVanillaBadlands",),
     "kurgan/KurganSurface.java": ("isVanillaForestOrTaiga",),

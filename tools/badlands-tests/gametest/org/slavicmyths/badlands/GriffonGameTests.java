@@ -1,4 +1,5 @@
 package org.slavicmyths.badlands;
+import org.slavicmyths.entity.boss.badlands.GriffonVulture;
 import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
 import org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules;
 

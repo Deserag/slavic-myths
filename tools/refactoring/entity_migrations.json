@@ -1030,6 +1030,11 @@
       "old": "org.slavicmyths.badlands.GriffonBossPose",
       "new": "org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose",
       "baseline": "939dd554c59ff081f682e53ef62c3bea4e21f824"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GriffonVulture",
+      "new": "org.slavicmyths.entity.boss.badlands.GriffonVulture",
+      "baseline": "73fa031c6880015bac57976ab2ae6cc03bd598df"
     }
   ],
   "registration_baselines": [
