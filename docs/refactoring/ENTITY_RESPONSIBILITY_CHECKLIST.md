@@ -211,3 +211,13 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   positions, collision checks, binding and sound/particles). Original queen
   callback/death/pheromone order remains. Locked target is supplied lazily at
   each original spawn bind point, rather than captured once. No spawn IDs changed.
+
+- Added real Java 21 offline differential test for all desert attack selectors,
+  including lazy predicate order and RNG call sequence (20,000 seeded cases).
+- Native synchronization reviewed: AntEntity, Hala, Indrik, Lamya, SandKing and
+  StormIdol own their original 21 SynchedEntityData definitions. AntQueen/Minion
+  inherit AntEntity's slots; multipart empty definitions unchanged. Keep defineId
+  and defineSynchedData in the original native owner classes deliberately; no
+  independent custom payload/PacketDistributor in these eight facades. Added
+  exact owner/serializer/order/default and direct client-dependency checks.
+  This is source-level validation, not a dedicated-server runtime result.
