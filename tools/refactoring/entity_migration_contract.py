@@ -18,6 +18,7 @@ from badlands_attribute_contract import restore_badlands_attributes
 from badlands_ai_contract import restore_badlands_ai
 from badlands_kingdom_ai_contract import restore_kingdom_ai
 from badlands_vulture_ai_contract import restore_vulture_ai
+from badlands_vulture_patrol_contract import restore_vulture_patrol
 from badlands_vulture_encounter_contract import restore_vulture_encounter
 from badlands_minion_ai_contract import restore_minion_ai
 from badlands_basilisk_hazards_contract import restore_basilisk_hazards
@@ -136,6 +137,7 @@ def main():
         current = restore_targeting(row["new"], current)
         current = restore_basilisk_hazards(row["new"], current)
         current = restore_minion_ai(row["new"], current)
+        current = restore_vulture_patrol(row["new"], current)
         current = restore_vulture_encounter(row["new"], current)
         current = restore_vulture_ai(row["new"], current)
         current = restore_kingdom_ai(row["new"], current)

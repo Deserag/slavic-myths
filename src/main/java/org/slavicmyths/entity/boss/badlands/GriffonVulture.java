@@ -114,39 +114,20 @@ public final class GriffonVulture extends PathfinderMob {
         if(tickCount%20==0)for(var bird:members(w))if(bird.angerUntil>angerUntil&&bird.aggressor!=null&&bird.angerUntil>w.getGameTime())anger(bird.aggressor,bird.angerUntil);
         if(isInWater()){motion(REST);setDeltaMovement(getDeltaMovement().add(0,.08,0));return;}
         var target=enemy(w);
-        if(strikeAge>0){
-            motion(STRIKE);entityData.set(STRIKE_AGE,strikeAge);
-            if(target!=null&&strikeAge==6&&distanceToSqr(target)<6.25&&hasLineOfSight(target))doHurtTarget(target);
-            if(target!=null)steer(target.position().add(0,.65,0),.32);
-            if(++strikeAge>14){strikeAge=0;entityData.set(STRIKE_AGE,0);cooldown=28+random.nextInt(25);motion(FLAP);}
-            return;
-        }
-        if(target!=null){
-            rest=0;flightAge=0;
-            if(cooldown==0&&distanceToSqr(target)<5.5&&hasLineOfSight(target)){strikeAge=1;entityData.set(STRIKE_AGE,1);motion(STRIKE);return;}
-            if(cooldown>0){motion(FLAP);double a=(tickCount+getId()*11)*.09;steer(target.position().add(Math.cos(a)*7,5,Math.sin(a)*7),.48);}
-            else{motion(DIVE);steer(target.position().add(0,.75,0),.62);}
-            return;
-        }
-        if(motion()==REST&&onGround()&&rest-->0){setDeltaMovement(getDeltaMovement().multiply(.7,1,.7));return;}
-        double angle=w.getGameTime()*.018+(getId()%6)*Math.PI/3;
-        Vec3 anchor=Vec3.atCenterOf(home);
-        double x=anchor.x+Math.cos(angle)*15,z=anchor.z+Math.sin(angle)*15;
-        if(!w.hasChunkAt(BlockPos.containing(x,0,z)))return;
-        BlockPos ground=dungeonFlock?BlockPos.containing(x,home.getY(),z):w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,BlockPos.containing(x,0,z));
-        if(++flightAge>450+(getId()%6)*22){
-            double lx=anchor.x+Math.cos((getId()%6)*Math.PI/3)*4,lz=anchor.z+Math.sin((getId()%6)*Math.PI/3)*4;
-            if(!w.hasChunkAt(BlockPos.containing(lx,0,lz)))return;
-            BlockPos landing=dungeonFlock?BlockPos.containing(lx,home.getY(),lz):w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,BlockPos.containing(lx,0,lz));
-            motion(LAND);Vec3 at=Vec3.atBottomCenterOf(landing);
-            if(onGround()&&distanceToSqr(at)<4){motion(REST);flightAge=0;rest=90+random.nextInt(120);return;}
-            if(position().distanceToSqr(at)<1.5){setNoGravity(false);setDeltaMovement(0,-.12,0);}
-            else steer(at,.27);
-            if(flightAge>780){flightAge=0;motion(FLAP);}
-        }else{
-            motion(flightAge<40||flightAge%100<25?FLAP:GLIDE);
-            steer(new Vec3(x,Math.min(w.getMaxBuildHeight()-4,Math.max(home.getY(),ground.getY())+(dungeonFlock?5:10)+(getId()%3)*1.5),z),.38);
-        }
+        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,new GriffonVultureFlightAI.State(){
+            public int strikeAge(){return strikeAge;}
+            public void strikeAge(int value){strikeAge=value;}
+            public int flightAge(){return flightAge;}
+            public void flightAge(int value){flightAge=value;}
+            public int rest(){return rest;}
+            public void rest(int value){rest=value;}
+            public int cooldown(){return cooldown;}
+            public void cooldown(int value){cooldown=value;}
+            public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}
+            public void motion(int value){GriffonVulture.this.motion(value);}
+            public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}
+            public int randomInt(int bound){return random.nextInt(bound);}
+        });
     }
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveGriffonVulture(n,bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readGriffonVulture(n,bossOwner,flock,aggressor,home);dungeonFlock=state.dungeonFlock();bossOwner=state.bossOwner();flock=state.flock();aggressor=state.aggressor();angerUntil=state.angerUntil();home=state.home();pendingFlock=state.pendingFlock();motion(REST);}

@@ -39,7 +39,8 @@ Do not unify merely similar numerical values.
 - [x] Extract all 12 factories and 11 attribute callbacks, including independent guard initialization.
 - [x] Update entity/geometry/packet client adapters; exact common-side source gate added.
 - [x] Static gates, five standalone rule/geometry programs, 200000 AI assertions, 37 boss and 11 minion NBT assertions, clean Java 21 build and Badlands test-source compilation through 218d9c5 (CI 47634136398).
-- [ ] Final registry, encounter and sync gates and build for latest code.
+- [x] Registry, encounter and sync gates and clean Java 21 build through 778c018 (CI 47636073843).
+- [ ] Final integrated build after remaining execution slices.
 - [ ] Runtime acceptance NOT_RUN by owner instruction.
 
 Added a lexical consumer inventory for 27 named components and the sequential
@@ -245,3 +246,7 @@ reader/writer receives the canonical puddle list with unchanged schema and
 constructor. Entity death clears both lists in the original order. Exact
 reconstruction and hazard-body parity compose the existing persistence gate.
 CI pending; runtime not run.
+
+### Vulture attack and patrol lifecycle
+
+Strike, pursuit, patrol and landing now live in GriffonVultureFlightAI. Native entity retains synchronized accessors and original mutable counters through a typed state adapter. No duplicated counters or changed timer/flight constants. Prior CI 47635800443 and 47636073843 fully PASS. New CI pending.
