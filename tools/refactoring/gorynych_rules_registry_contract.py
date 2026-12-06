@@ -15,7 +15,8 @@ def verify():
     from gorynych_grab_breath_contract import restore_gorynych_grab_breath
     from gorynych_head_contract import restore_gorynych_head
     from gorynych_body_contract import restore_gorynych_body
-    for path in M["edits"]:assert restore_gorynych(path,restore_gorynych_grab_breath(path,restore_gorynych_head(path,restore_gorynych_body(path,read(path)))))==old(path),path
+    from gorynych_movement_contract import restore_gorynych_movement
+    for path in M["edits"]:assert restore_gorynych(path,restore_gorynych_grab_breath(path,restore_gorynych_head(path,restore_gorynych_body(path,restore_gorynych_movement(path,read(path))))))==old(path),path
     for row in M["canonical"]:
         assert read(row["new"]).replace("package "+row["package"]+";","package org.slavicmyths.gorynych;",1)==old(row["old"])
         assert read(row["old"])==row["facade"]

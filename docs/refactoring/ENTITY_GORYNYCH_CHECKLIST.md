@@ -17,3 +17,5 @@ Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/1
 - Extracted independent head attack execution and multipart track codec (original tag keys, sync cadence, interpolation consumers and native root arrays). No new allocations or change in head/target/attack order. CI pending.
 
 - Extracted seven body attack channels, body attack age/rest/aim and telegraph mark ownership into a single component. Native BODY/FLY transitions remain explicit callbacks; head track reads a read-only marks view. Original effect, RNG, movement and cancellation order retained. CI pending.
+
+- Extracted patrol, surface transition, flight cycle and loaded/bounded movement, plus candidate policy and transient target cache. Native node/flight state, original RNG and collision ordering preserved; air-age reset is explicit. CI pending.

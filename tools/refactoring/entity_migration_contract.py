@@ -44,6 +44,7 @@ from gorynych_rules_registry_contract import restore_gorynych
 from gorynych_grab_breath_contract import restore_gorynych_grab_breath
 from gorynych_head_contract import restore_gorynych_head
 from gorynych_body_contract import restore_gorynych_body
+from gorynych_movement_contract import restore_gorynych_movement
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -147,6 +148,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_gorynych_movement(new, current)
         current = restore_gorynych_body(new, current)
         current = restore_gorynych_head(new, current)
         current = restore_gorynych_grab_breath(new, current)
