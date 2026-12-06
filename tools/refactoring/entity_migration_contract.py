@@ -15,6 +15,7 @@ from desert_ai_contract import restore_ai
 from desert_encounter_contract import restore_encounter
 from desert_targeting_contract import restore_targeting
 from badlands_attribute_contract import restore_badlands_attributes
+from badlands_registry_contract import restore_badlands_registry
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -129,6 +130,7 @@ def main():
         path = row["path"]
         before = original(row["baseline"], path)
         after = restore_content(path, (ROOT / path).read_text(encoding="utf-8"))
+        after = restore_badlands_registry(path, after)
         assert normalized(before, renames) == normalized(after, renames), f"Registration body/order changed: {path}"
     visibility = sum(len(row.get("visibility_changes", [])) for row in rows)
     print(f"PASS entity migration contract: {len(rows)} class bodies, {visibility} explicit visibility widenings, and {len(manifest['registration_baselines'])} registration bodies")

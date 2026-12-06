@@ -74,3 +74,13 @@ retaliation, persistence or sync body edited. ModEntities and SlavicMyths edits
 are FQN-only; historical migration, biome predicate and structure root gates
 account for this exact relocation. The entity type ID remains griffon_vulture.
 Client model/renderer and regional test import updated. No item code touched.
+
+### Entity registration
+
+BadlandsEntityRegistry owns eleven native factories and ten attribute callbacks
+formerly in ModEntities. Calls stay at the exact original interleaved locations;
+no grouped eager static initialization. Original holders remain public in ModEntities.
+MalachiteGuard retains its independently initialized TYPE and attribute subscriber
+until that local registration is reviewed. Added exact reconstruction and independent
+factory-expression comparisons, preserving historical registration baselines.
+No ModItems or ModGear changes. New CI pending.

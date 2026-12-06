@@ -30,6 +30,7 @@ jobs:
       - run: python tools/refactoring/desert_targeting_contract.py
       - run: python tools/refactoring/badlands_component_inventory.py
       - run: python tools/refactoring/badlands_attribute_contract.py
+      - run: python tools/refactoring/badlands_registry_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py
