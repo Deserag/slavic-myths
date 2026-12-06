@@ -38,7 +38,11 @@ public final class ShipDynamicCollision {
     public static void carryWithWorldCollision(Player player, FirstShipEntity ship, Vec3 delta) {
         CARRY.set(new Carry(player, ship));
         try {
-            player.move(MoverType.SELF, delta);
+            // External platform transport must not run Player's SELF/PLAYER
+            // sneak edge-backoff: our own hull is deliberately excluded from
+            // this collision query, so that guard sees an artificial drop.
+            // SHULKER retains world collisions without the piston distance cap.
+            player.move(MoverType.SHULKER, delta);
         } finally {
             CARRY.remove();
         }

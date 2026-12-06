@@ -61,6 +61,35 @@ public final class ShipMovingClearance {
         return highest - (bounds.minY-pose.y());
     }
 
+    /** Packing is allowed on land only when the actual lowest hull cells are
+     * supported by solid, dry ground. The two-block emergency hover is not a
+     * landing, and a single tree or unloaded column cannot authorize packing. */
+    public static boolean groundedForPacking(ServerLevel level, ShipRigidMotion.SpatialPose pose,
+            Map<BlockPos, BlockState> palette) {
+        if (palette == null || palette.isEmpty()) return false;
+        var bounds = airBounds(pose, palette);
+        double surface = Math.rint(bounds.minY);
+        if (bounds.minY < surface - 1E-7D || bounds.minY > surface + .12D
+                || !clearAirSweep(level, pose, pose, palette)) return false;
+        int bottom = palette.keySet().stream().mapToInt(BlockPos::getY).min().orElseThrow();
+        double angle = Math.toRadians(pose.yaw()), cos = Math.cos(angle), sin = Math.sin(angle);
+        boolean supported = false;
+        for (BlockPos cell : palette.keySet()) {
+            if (cell.getY() != bottom) continue;
+            for (double sx : SAMPLES) for (double sz : SAMPLES) {
+                double x = cell.getX() + sx, z = cell.getZ() + sz;
+                BlockPos below = BlockPos.containing(pose.x() + x*cos - z*sin,
+                        surface - 1D, pose.z() + x*sin + z*cos);
+                if (!level.hasChunkAt(below)) return false;
+                BlockState ground = level.getBlockState(below);
+                if (!ground.getFluidState().isEmpty() || !ground.isFaceSturdy(level, below,
+                        net.minecraft.core.Direction.UP)) return false;
+                supported = true;
+            }
+        }
+        return supported;
+    }
+
     private static net.minecraft.world.phys.AABB airBounds(ShipRigidMotion.SpatialPose pose,
             Map<BlockPos,BlockState> palette) {
         double minX=Double.POSITIVE_INFINITY,minZ=minX,maxX=Double.NEGATIVE_INFINITY,maxZ=maxX;

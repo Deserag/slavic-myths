@@ -1,0 +1,20 @@
+{
+  "ocean": [
+    "[10:31:41] [Server thread/INFO] [minecraft/GameTestServer]: All 34 required tests passed :)",
+    "BUILD SUCCESSFUL in 49s"
+  ],
+  "flight": [
+    "[10:29:55] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)",
+    "BUILD SUCCESSFUL in 1m 55s"
+  ],
+  "sails": [
+    "[10:30:36] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)",
+    "BUILD SUCCESSFUL in 29s"
+  ],
+  "damage": [
+    "[10:32:24] [Server thread/INFO] [minecraft/GameTestServer]: All 9 required tests passed :)",
+    "BUILD SUCCESSFUL in 37s"
+  ],
+  "clean_build_client_compile": "PASS (4m10s)",
+  "production_jar_test_code_excluded": true
+}
