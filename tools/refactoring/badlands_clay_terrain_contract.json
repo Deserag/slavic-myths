@@ -1,5 +1,5 @@
 {
-  "baseline": "1877388203ee549a5e20f5a0eedfd8af0d7202",
+  "baseline": "8ca903b86085da7e4786e397b01bb76fae4b5d26",
   "path": "src/main/java/org/slavicmyths/entity/boss/badlands/ClayGolem.java",
   "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/effect/ClayGolemTerrainHazards.java",
   "rewrites": [
