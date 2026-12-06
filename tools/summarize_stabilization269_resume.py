@@ -5,8 +5,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/implementation/stabilization269-resume-20261026'
-OLD = ROOT / 'docs/implementation/stabilization269-20261026'
+OUT = ROOT / 'history/implementation/stabilization269-resume-20261026'
+OLD = ROOT / 'history/implementation/stabilization269-20261026'
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))

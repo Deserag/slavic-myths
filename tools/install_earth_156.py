@@ -1,7 +1,7 @@
 """Install the verified 1.5.6 candidate into the existing MC1.21.1 test instance; never launch it."""
 from pathlib import Path
 import json,hashlib,shutil,datetime
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/earth-1.5.6'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/earth-1.5.6'
 r=json.loads((OUT/'resource-gates.json').read_text());p=json.loads((OUT/'offline-gates.json').read_text())
 sha=lambda file:hashlib.sha256(file.read_bytes()).hexdigest()
 source=Path(r['jar']);assert r['version']=='1.5.6' and r['production']==r['resources']==p['build']==p['offline_checks']=='PASS'

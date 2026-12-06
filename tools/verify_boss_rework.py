@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--build-dir',default='build')
 parser.add_argument('--jar')
-parser.add_argument('--output-dir',default='docs/verification/boss-rework-2026-10-09')
+parser.add_argument('--output-dir',default='tests/verification/boss-rework-2026-10-09')
 args=parser.parse_args()
 BUILD=ROOT/args.build_dir
 RES=ROOT/'src/main/resources'; A=RES/'assets/slavicmyths'

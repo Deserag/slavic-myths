@@ -1,7 +1,7 @@
 """Install only into the already selected 1.21.1 test instance after production gates."""
 from pathlib import Path
 import json,hashlib,shutil,datetime
-R=Path(__file__).resolve().parents[1];out=R/'docs/verification/nochnitsa-1.6.4';gate=json.loads((out/'resource-gates.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();source=Path(gate['jar'])
+R=Path(__file__).resolve().parents[1];out=R/'tests/verification/nochnitsa-1.6.4';gate=json.loads((out/'resource-gates.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();source=Path(gate['jar'])
 assert gate['clean_build']=='PASS' and gate['gameplay_visual_audio_mp']=='NOT TESTED' and sha(source)==gate['sha256']
 instance=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve();mods=(instance/'.minecraft/mods').resolve();assert mods.is_dir() and mods.is_relative_to(instance)
 versions={c['uid']:c['version'] for c in json.loads((instance/'mmc-pack.json').read_text())['components']};assert versions['net.minecraft']=='1.21.1' and versions['net.neoforged.neoforge']=='21.1.255'

@@ -1,7 +1,8 @@
 """Document verified production and installation results without inventing runtime tests."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,hashlib,re
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/gorynych-1.9.6'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/gorynych-1.9.6'
 def main():
  gate=json.loads((O/'resource-gates.json').read_text(encoding='utf-8'))
  install=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
@@ -29,7 +30,7 @@ Native mesh: 40 bones, 292 cuboids, 7008 проверенных UV vertices; 9 �
 
 '''
  for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
-  p=R/'docs'/name;old=p.read_text(encoding='utf-8-sig');p.write_text(summary+results+old,encoding='utf-8')
+  p=documentation_path(R, name);old=p.read_text(encoding='utf-8-sig');p.write_text(summary+results+old,encoding='utf-8')
  checks='\n'.join('- '+s.strip() for s in log.splitlines() if 'OFFLINE_PASS' in s or '120 native block' in s)
  report='# Змей Горыныч — 1.9.6\n\n'+summary.split('\n',1)[1]+results+f'''
 ## Подтверждённые проверки
@@ -83,10 +84,10 @@ Backup непосредственно заменённого JAR: `{install['bac
 
 Все игровые сценарии выше пока требуют ручной приёмки: агент не запускал игру.
 '''
- (R/'docs/GORYNYCH_1.9.6.md').write_text(guide,encoding='utf-8')
- (O/'ASSET_LICENSE.md').write_text('# Происхождение assets\n\nГеометрия, пиксельные текстуры и синтезированные звуки созданы локальными воспроизводимыми генераторами этого проекта. Звуки не копируются из игр/модов. Приложенные пользователем художественные листы сохранены в docs/specs/1.9.6 как референсы; исходные изображения референсов не включаются в production JAR. Offline preview — проекция авторской геометрии, не игровой screenshot.\n',encoding='utf-8')
+ (R/'specifications/systems/GORYNYCH_1.9.6.md').write_text(guide,encoding='utf-8')
+ (O/'ASSET_LICENSE.md').write_text('# Происхождение assets\n\nГеометрия, пиксельные текстуры и синтезированные звуки созданы локальными воспроизводимыми генераторами этого проекта. Звуки не копируются из игр/модов. Приложенные пользователем художественные листы сохранены в specifications/versions/1.9.6 как референсы; исходные изображения референсов не включаются в production JAR. Offline preview — проекция авторской геометрии, не игровой screenshot.\n',encoding='utf-8')
  for name in ['README.md','CHANGELOG.md']:
   p=R/name
-  if p.exists():p.write_text('## 1.9.6 — Змей Горыныч\n\nГорыныч Змеиной горы, яйцо в творческой вкладке «Мобы», два этапа боя и очищение трёх голов, собираемые дыхания, персональные награды, арбалеты, три руны и драконья броня. PolyMC Testing обновлён после clean build и offline/resource gates. Игровых запусков агентом: 0. [Использование](docs/GORYNYCH_1.9.6.md), [результаты](docs/verification/gorynych-1.9.6/REPORT.md).\n\n'+p.read_text(encoding='utf-8-sig'),encoding='utf-8')
+  if p.exists():p.write_text('## 1.9.6 — Змей Горыныч\n\nГорыныч Змеиной горы, яйцо в творческой вкладке «Мобы», два этапа боя и очищение трёх голов, собираемые дыхания, персональные награды, арбалеты, три руны и драконья броня. PolyMC Testing обновлён после clean build и offline/resource gates. Игровых запусков агентом: 0. [Использование](specifications/systems/GORYNYCH_1.9.6.md), [результаты](tests/verification/gorynych-1.9.6/REPORT.md).\n\n'+p.read_text(encoding='utf-8-sig'),encoding='utf-8')
  print('GORYNYCH_REPORT_DOCS_PASS')
 if __name__=='__main__':main()

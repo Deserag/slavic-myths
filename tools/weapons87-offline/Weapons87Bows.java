@@ -29,7 +29,7 @@ public final class Weapons87Bows {
         var bows=new HashMap<String,Item>();
         for(String id:List.of("short_bow","heavy_bow","finist_bow")){var bow=Weapons87Native.factory(id);net.minecraft.core.Registry.register(registry,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",id),bow);bows.put(id,bow);}
         var gson=new GsonBuilder().registerTypeAdapter(ItemTransform.class,new ItemTransform.Deserializer()).create();
-        var inputs=JsonParser.parseString(Files.readString(Path.of("docs/implementation/weapons87/bow-native-inputs.json"))).getAsJsonArray();var samples=new JsonArray();int comparisons=0;
+        var inputs=JsonParser.parseString(Files.readString(Path.of("history/implementation/weapons87/bow-native-inputs.json"))).getAsJsonArray();var samples=new JsonArray();int comparisons=0;
         for(var input:inputs){var in=input.getAsJsonObject();String id=in.get("id").getAsString();boolean left=in.get("left").getAsBoolean();var bow=bows.get(id);int duration=bow instanceof FieldBowItem field?field.drawTicks():30;
             for(int ticks=0;ticks<=100;ticks++){float server=bow instanceof FieldBowItem field?field.drawPower(ticks):((FinistBow)bow).power(ticks);if(Math.abs(server-BowDrawClient.visualPower(ticks,duration))>1e-6)throw new AssertionError("Server visual power mismatch "+id+":"+ticks);comparisons++;}
             for(float equip:new float[]{0,.5F})for(float ticks:new float[]{0,1,3,6,9,12,19.5F,20,30,45}) {
@@ -40,7 +40,7 @@ public final class Weapons87Bows {
                 }
             }
         }
-        Files.writeString(Path.of("docs/implementation/weapons87/bow-native.json"),new GsonBuilder().setPrettyPrinting().create().toJson(samples));
+        Files.writeString(Path.of("history/implementation/weapons87/bow-native.json"),new GsonBuilder().setPrettyPrinting().create().toJson(samples));
         System.out.println("PASS: "+comparisons+" actual server-power comparisons;120 independent vanilla-pose comparisons;240 native before/after bow transforms, no world/entity/game.");
     }
 }

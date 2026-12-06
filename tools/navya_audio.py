@@ -59,7 +59,7 @@ def main():
     text=descriptions[event][index]
    data['subtitles.slavicmyths.navya.'+event]=text
   path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- report=ROOT/'docs/implementation/navya-grove/audio-routing.json'
+ report=ROOT/'history/implementation/navya-grove/audio-routing.json'
  report.write_text(json.dumps({'sources':'Vanilla 1.21.1 sound events, no copied OGG','hearing':'NOT_RUN','events':events,'actualVanillaOggSources':source_files},indent=2)+'\n',encoding='utf-8')
  print('Validated vanilla 1.21.1 event references:',len(events),'client hearing NOT_RUN')
 

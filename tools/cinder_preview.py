@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math,copy
 from PIL import Image,ImageDraw
 from navya_entity_assets import render
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/black-cinder-production';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/black-cinder-production';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  rigs=json.loads((O/'native-rigs.json').read_text());sheet=Image.new('RGB',(360*6,400*5),'#18171f')
  for row,(name,rig) in enumerate(rigs.items()):

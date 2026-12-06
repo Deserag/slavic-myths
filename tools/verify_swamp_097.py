@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,hashlib,json,zipfile,sys
 from PIL import Image
 from verify_swamp_073 import read_nbt
-R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';OUT=R/'docs/verification/swamp-0.9.7';OUT.mkdir(exist_ok=True);parser=argparse.ArgumentParser();parser.add_argument('--resources-only',action='store_true');args=parser.parse_args()
+R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';OUT=R/'tests/verification/swamp-0.9.7';OUT.mkdir(exist_ok=True);parser=argparse.ArgumentParser();parser.add_argument('--resources-only',action='store_true');args=parser.parse_args()
 def require(ok,message):
  if not ok:raise AssertionError(message)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -44,7 +44,7 @@ for folder in ['models','blockstates']:
 expected=json.loads(vanilla.read('assets/minecraft/blockstates/oak_door.json'))
 for v in expected['variants'].values():v['model']=v['model'].replace('minecraft:block/oak_door','slavicmyths:block/linden_door')
 require(json.loads((RES/'assets/slavicmyths/blockstates/linden_door.json').read_text(encoding='utf-8'))==expected,'Door orientations mismatch native 1.21.1')
-templates=json.loads((R/'docs/swamp/templates-0.9.7.json').read_text(encoding='utf-8'));require(len(templates)==21,'Template count');hashes={}
+templates=json.loads((R/'design/swamp/templates-0.9.7.json').read_text(encoding='utf-8'));require(len(templates)==21,'Template count');hashes={}
 for name,meta in templates.items():
  p=RES/f'data/slavicmyths/structure/swamp/{name}.nbt';doc=read_nbt(p.read_bytes());require(doc['DataVersion']==3955,'Old template format');require(doc['size']==meta['size'],'Wrong size');require(len(doc['blocks'])==meta['blocks'],'Wrong blocks')
  positions={tuple(b['pos']) for b in doc['blocks']};require(len(positions)==len(doc['blocks']),'Duplicate cells')

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/main/java/org/slavicmyths"
-CATALOG = ROOT / "docs/balance/weapon-audit-20261122/catalog.json"
+CATALOG = ROOT / "specifications/balance/weapon-audit-20261122/catalog.json"
 
 
 def source(relative: str) -> str:
@@ -25,7 +25,7 @@ def main() -> None:
     ids = [item["id"] for item in catalog]
     assert len(ids) == 102, f"Expected 102 catalog weapon IDs, found {len(ids)}"
     assert len(ids) == len(set(ids)), "Duplicate weapon ID"
-    matrix = (ROOT / "docs/requirements/WEAPON_INPUT_102_COVERAGE_20261122.md").read_text(encoding="utf-8")
+    matrix = (ROOT / "specifications/requirements/WEAPON_INPUT_102_COVERAGE_20261122.md").read_text(encoding="utf-8")
     mapped = [line.split("`")[1] for line in matrix.splitlines()
               if line.startswith("| `") and "` |" in line]
     assert len(mapped) == len(set(mapped)), "Duplicate weapon in input matrix"

@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json,hashlib,zipfile,struct,re,subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/karachun-1.9.2';A=R/'src/main/resources/assets/slavicmyths';J=R/'build/libs/slavicmyths-1.9.2.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/karachun-1.9.2';A=R/'src/main/resources/assets/slavicmyths';J=R/'build/libs/slavicmyths-1.9.2.jar';checks=0
 def need(ok,msg):
  global checks;checks+=1
  if not ok:raise AssertionError(msg)

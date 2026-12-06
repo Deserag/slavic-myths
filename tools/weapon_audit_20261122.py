@@ -2,10 +2,10 @@
 from pathlib import Path
 import json, re, hashlib
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/balance/weapon-audit-20261122'; O.mkdir(exist_ok=True)
+O=R/'specifications/balance/weapon-audit-20261122'; O.mkdir(exist_ok=True)
 java={p.relative_to(R).as_posix():p.read_text(encoding='utf-8-sig') for p in (R/'src/main/java').rglob('*.java')}
 lang=json.loads((R/'src/main/resources/assets/slavicmyths/lang/ru_ru.json').read_text(encoding='utf-8-sig'))
-historical=(R/'docs/requirements/15-WEAPON-BY-ID.md').read_text(encoding='utf-8-sig')
+historical=(R/'specifications/requirements/15-WEAPON-BY-ID.md').read_text(encoding='utf-8-sig')
 ids=set(re.findall(r'^\| ([a-z_]+) \|',historical,re.M))
 ids.update('ritual_knife perunite_axe butchering_knife mytar_sickle mytar_shackled_sickle lomeya_hammer lomeya_hammer_offhand neveya_scythe morovoy_staff nine_mor_spear nine_mor_axe nine_mor_shield storm_anchor abyss_staff storm_harpoon pharaohka_trident zhelva_shield retainer_shield perunite_shield ward_shield gift_ilya_shield navya_ostroga ashen_greatsword shadow_throwing_knife volcanic_heart_flail infernal_bow empowered_infernal_bow chud_multitool_axe'.split())
 ids.update('zhara_'+x for x in ['sword','axe','spear','sulitsa','throwing_knife','flail'])

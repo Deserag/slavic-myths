@@ -1,12 +1,12 @@
 """Release gate for the production NeoForge artifact, original assets and actual test evidence."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import json,hashlib,zipfile,struct,re,subprocess,shutil
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/skim-1.7.3';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/skim-1.7.3';checks=0
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def check(ok,label):
  global checks

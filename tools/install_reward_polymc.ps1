@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 $taskRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $instance=(Resolve-Path -LiteralPath 'C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').Path
 $mods=(Resolve-Path -LiteralPath (Join-Path $instance '.minecraft/mods')).Path
-$report=Join-Path $taskRoot 'docs/implementation/reward-polymc-update'
+$report=Join-Path $taskRoot 'history/implementation/reward-polymc-update'
 function Digest([string]$path){(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}
 $gate=Get-Content -LiteralPath (Join-Path $report 'RESOURCE_JAR_CHECKS.json') -Raw | ConvertFrom-Json
 $source=[IO.Path]::GetFullPath($gate.jar)
@@ -11,7 +11,7 @@ $expectedSource=[IO.Path]::GetFullPath((Join-Path $taskRoot ('build/libs/slavicm
 if($source -ne $expectedSource){throw 'Unexpected production artifact path'}
 $version=(Select-String -LiteralPath (Join-Path $taskRoot 'gradle.properties') -Pattern '^mod_version=(.+)$').Matches.Groups[1].Value
 if($version -ne $gate.version){throw 'Version changed since gates'}
-if((Get-Content -LiteralPath (Join-Path $taskRoot 'docs/implementation/reward-polymc-update/FINAL_BUILD_RUNTIME.log') -Raw) -notmatch 'BUILD SUCCESSFUL'){throw 'Clean build gate missing'}
+if((Get-Content -LiteralPath (Join-Path $taskRoot 'history/implementation/reward-polymc-update/FINAL_BUILD_RUNTIME.log') -Raw) -notmatch 'BUILD SUCCESSFUL'){throw 'Clean build gate missing'}
 $pack=Get-Content -LiteralPath (Join-Path $instance 'mmc-pack.json') -Raw | ConvertFrom-Json
 if(($pack.components | Where-Object uid -eq 'net.minecraft').version -ne '1.21.1' -or ($pack.components | Where-Object uid -eq 'net.neoforged.neoforge').version -ne '21.1.255'){throw 'Wrong target platform'}
 $game=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -in @('java.exe','javaw.exe') -and $_.CommandLine -match 'net.minecraft.client.main.Main|--gameDir|cpw.mods.bootstraplauncher.BootstrapLauncher|org.multimc|org.polymc'})

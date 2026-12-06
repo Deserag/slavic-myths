@@ -3,7 +3,7 @@ from pathlib import Path
 import json,zipfile,hashlib,re,subprocess,array,io
 from PIL import Image
 from check_event_subscribers import check as subscribers
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/poloz-1.8.3.2';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/poloz-1.8.3.2';OUT.mkdir(parents=True,exist_ok=True)
 checks=0
 def check(ok,label):
  global checks
@@ -19,7 +19,7 @@ def main():
   names=set(z.namelist())
   for n in names:
    check(not any(s in n.lower() for s in ['polozgametests','polozintegrationtests','polozchecks','morblockchecks','tools/smoke']),'no test leakage '+n)
-  ids=json.loads((ROOT/'docs/spec-1.8.3/TECHNICAL_CONSTANTS.json').read_text(encoding='utf-8'))['blocks']
+  ids=json.loads((ROOT/'specifications/versions/spec-1.8.3/TECHNICAL_CONSTANTS.json').read_text(encoding='utf-8'))['blocks']
   for n in ids:
    for path in [f'assets/slavicmyths/blockstates/{n}.json',f'assets/slavicmyths/models/item/{n}.json',f'data/slavicmyths/loot_table/blocks/{n}.json']:check(path in names,'block resources '+path)
   for n in ['mor_horn','mor_dust','eye_of_mor','ashen_heart','poloz_core','poloz_scale']:

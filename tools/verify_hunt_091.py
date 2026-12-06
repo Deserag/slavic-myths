@@ -14,7 +14,7 @@ for i,n in enumerate(ITEMS):
  image=Image.open(A/f'textures/item/{n}.png');size=256 if n in SMALL else 512;assert image.size==(size,size);assert image.getbbox() and len(image.getcolors(size*size))>4
  thumbnail=image.resize((220,220),Image.Resampling.NEAREST);board.alpha_composite(thumbnail,((i%4)*256+18,(i//4)*300+8));b.text(((i%4)*256+8,(i//4)*300+244),n,fill='white')
  for lang in ['ru_ru','en_us']:assert read(A/f'lang/{lang}.json')['item.slavicmyths.'+n+'.effect']
-board.convert('RGB').save(R/'docs/verification/hunt-items-0.9.1.png')
+board.convert('RGB').save(R/'tests/verification/hunt-items-0.9.1.png')
 for n in ['fire_serpent','podvey']:assert Image.open(A/f'textures/entity/{n}.png').size==(512,512)
 assert read(D/'recipes/obereg_padayuschey_zvezdy.json')['pattern']==['SIS',' F ','STS'];assert read(D/'recipes/vetrovoy_uzel.json')['pattern']==['TUT','LBL',' S ']
 for n,expected in [('sosud_ognennogo_dyhaniya',['pustoy_ritualny_sosud','pylayuschaya_cheshuya','pylayuschaya_cheshuya','ognennoe_pero']),('sosud_podveya',['pustoy_ritualny_sosud','uzel_podveya','vihrevaya_nit','vihrevaya_nit'])]:assert [e['item'] for e in read(D/f'recipes/{n}.json')['ingredients']]==['slavicmyths:'+x for x in expected]
@@ -32,5 +32,5 @@ wind=(java/'hunt/WindKnotItem.java').read_text();assert 'addCooldown(this,500)' 
 projection=(java/'hunt/SerpentProjection.java').read_text();assert 'xpReward=0' in projection and 'LootTables.EMPTY' in projection and 'HuntRecords' not in projection
 pouch=(java/'hunt/PouchMenu.java').read_text();assert 'new Inventory(9)' in pouch and 'ClickType.SWAP' in pouch
 report={'version':'0.9.1','resource_reproducibility':'PASS','exact_recipes_loot_tags_advancements':'PASS','native_art_dimensions':'PASS','existing_art_hashes':user,'minecraft_launches':0,'runtime_qa':'TODO'}
-write(R/'docs/verification/headless-0.9.1.json',report)
+write(R/'tests/verification/headless-0.9.1.json',report)
 print('PASS: Hunt II eight authored assets, exact four recipes/two loot tables, tags, advancements, reproducibility and preserved existing art. GUI/AI runtime not tested.')

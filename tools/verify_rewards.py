@@ -1,12 +1,12 @@
 """1.7.6 production gates, relative to the accepted 1.7.5 release."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import hashlib,json,zipfile,io,struct,re,subprocess,sys
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/rewards-1.7.6'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/rewards-1.7.6'
 jar=R/'build/libs/slavicmyths-1.7.6.jar';baseline=R/'release/slavicmyths-1.7.5.jar'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(baseline)=='03c52508b6ae5332f201259895df3e6f7fad085e35d41d8b8fc34704eac93cf4'
@@ -51,7 +51,7 @@ with zipfile.ZipFile(jar) as z,zipfile.ZipFile(baseline) as old:
   for key,value in a.items():check(b.get(key)==value,'Existing translation changed '+key)
  sounds=json.loads(z.read('assets/slavicmyths/sounds.json'))
  for key,value in json.loads(old.read('assets/slavicmyths/sounds.json')).items():check(sounds.get(key)==value,'Existing sound changed '+key)
- spec=R/'docs/specs/1.7.6';icons=list((spec/'07_Visual_References/Item_Textures_64').glob('*.png'));check(len(icons)==19,'Not nineteen supplied icons')
+ spec=R/'specifications/versions/1.7.6';icons=list((spec/'07_Visual_References/Item_Textures_64').glob('*.png'));check(len(icons)==19,'Not nineteen supplied icons')
  for p in icons:
   im=Image.open(p);check(im.size==(64,64) and im.mode=='RGBA','Invalid icon '+p.name)
   check(z.read('assets/slavicmyths/textures/item/'+p.name)==p.read_bytes(),'Approved icon drift '+p.name)

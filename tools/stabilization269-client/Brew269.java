@@ -3,7 +3,7 @@ import java.nio.file.*;import java.util.*;import java.util.concurrent.atomic.Ato
 import net.minecraft.client.Minecraft;import net.minecraft.core.*;import net.minecraft.world.*;import net.minecraft.world.entity.item.ItemEntity;import net.minecraft.world.item.*;import net.minecraft.world.level.*;import net.minecraft.world.level.block.*;import net.minecraft.world.phys.*;import org.slavicmyths.brewing.*;import org.slavicmyths.progression.Knowledge;
 /** Real production aging ticks; no assignment to fermentation age or game-time acceleration. Combat is outside this fixture. */
 public final class Brew269 {
- static final String MODE=System.getProperty("slavicmyths.qa269.brewMode","initial");static final Path OUT=Path.of("../../docs/implementation/stabilization269-brewing-20261026");
+ static final String MODE=System.getProperty("slavicmyths.qa269.brewMode","initial");static final Path OUT=Path.of("../../history/implementation/stabilization269-brewing-20261026");
  static final BlockPos A=new BlockPos(1000,201,10),B=new BlockPos(1004,201,10),PRESS=new BlockPos(1000,201,6),KEG=new BlockPos(1004,201,6);
  static final List<Map<String,Object>> checks=new ArrayList<>();static final Map<String,Object> out=new LinkedHashMap<>();static final AtomicBoolean queued=new AtomicBoolean();static final Set<String> shots=new HashSet<>();
  static final String[] INITIAL={"blocked","beerStart","kvassStart","wrong","youngBeer","youngKvass","pressLoad","press1","press2","press3","juice","pomace"};

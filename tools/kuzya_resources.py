@@ -5,7 +5,7 @@ from pathlib import Path
 import csv,json,random,math,shutil,subprocess,array
 from PIL import Image,ImageDraw
 R=Path(__file__).resolve().parents[1]
-S=R/'docs/kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ'
+S=R/'design/kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ'
 A=R/'src/main/resources/assets/slavicmyths'
 J=R/'src/main/java/org/slavicmyths'
 def write(p,s):
@@ -17,7 +17,7 @@ def merge(p,v):
 clips=rows('animation_clips.csv');keys=rows('animation_keyframes.csv');events=rows('animation_events.csv')
 sounds=json.loads((S/'resources_overlay/assets/slavicmyths/sounds.json').read_text(encoding='utf8'))
 audio=json.loads((S/'manifests/AUDIO_FILES.json').read_text(encoding='utf8'));dialogue=json.loads((S/'manifests/dialogue_ru.json').read_text(encoding='utf8'))
-film_manifest=R/'docs/kuzya/film-voices.json'
+film_manifest=R/'design/kuzya/film-voices.json'
 film=json.loads(film_manifest.read_text(encoding='utf8')) if film_manifest.exists() else None
 if film:
  dialogue=film['voices'];audio=[{'file':v['file']} for v in dialogue]
@@ -104,7 +104,7 @@ for name,(x,y,x1,y1,palette) in tiles.items():
     draw.rectangle((cx-1,cy-3,cx+1,cy+3),fill='#d8bf91')
     draw.rectangle((cx-3,cy-1,cx+3,cy+1),fill='#d8bf91')
 im.save(A/'textures/entity/kuzya.png')
-dump(R/'docs/kuzya/atlas.json',{'size':[256,256],'texels_per_model_pixel':4,'padding':2,'filter':'nearest','islands':tiles})
+dump(R/'design/kuzya/atlas.json',{'size':[256,256],'texels_per_model_pixel':4,'padding':2,'filter':'nearest','islands':tiles})
 nodes=[];lines=['package org.slavicmyths.client;','import net.minecraft.client.model.geom.*;','import net.minecraft.client.model.geom.builders.*;','public final class KuzyaMesh {public static ModelPart create(){var mesh=new MeshDefinition();var root=mesh.getRoot().addOrReplaceChild("root",CubeListBuilder.create(),PartPose.offset(0,24,0));']
 def f(x):return f'{float(x):.5f}F'
 def node(name,parent,pos,boxes=(),rot=(0,0,0)):
@@ -146,5 +146,5 @@ for i in range(36):
 lines+=['return LayerDefinition.create(mesh,256,256).bakeRoot().getChild("root");}','public static java.util.Map<String,ModelPart> index(ModelPart r){var m=new java.util.LinkedHashMap<String,ModelPart>();m.put("root",r);']
 for n in nodes:lines.append(f'm.put("{n["name"]}",m.get("{n["parent"]}").getChild("{n["name"]}"));')
 lines+=['return m;}','}']
-write(J/'client/KuzyaMesh.java','\n'.join(lines)+'\n');dump(R/'docs/kuzya/rig.json',nodes)
+write(J/'client/KuzyaMesh.java','\n'.join(lines)+'\n');dump(R/'design/kuzya/rig.json',nodes)
 print('Kuzya resources:',len(names),'clips,',len(keys),'frames,',len(nodes),'bones,',sum(len(n['boxes']) for n in nodes),'cubes,',len(list((A/'sounds/kuzya').rglob('*.ogg'))),'OGG')

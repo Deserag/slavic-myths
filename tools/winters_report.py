@@ -1,7 +1,7 @@
 """Idempotent completion report; preserve previous milestones."""
 from pathlib import Path
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/winters-1.9.7'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/winters-1.9.7'
 def main():
  gate=json.loads((O/'resource-gates.json').read_text(encoding='utf-8-sig'));install=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
  log=(R/'.tools/winters-clean-build.log').read_text(encoding='utf-8',errors='replace')
@@ -33,10 +33,10 @@ Production: build/libs/slavicmyths-1.9.7.jar; SHA256 {gate['sha256']}. PolyMC Te
 
 Архитектура: существующий PathData/RPG sync; WintersEvents — события боя и локальный cast, inventory/aura раз в 20 тиков плюс лёгкий Inventory.setChanged; WintersRecipe — exact 3×3 CustomRecipe/native remaining-items; WintersTemplates — SavedData выданных оригиналов. CLIENT property/tooltip; stable KB modifier, свой щит и эффект aura. Автоматический Crafter отключён для этих двух рецептов. Будущие milestone не реализованы.
 
-Подробнее: docs/TWO_WINTERS_1.9.7.md, docs/verification/winters-1.9.7/REPORT.md.
+Подробнее: specifications/systems/TWO_WINTERS_1.9.7.md, tests/verification/winters-1.9.7/REPORT.md.
 
 """
- for path in ['docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md','CHANGELOG.md']:
+ for path in ['history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md','CHANGELOG.md']:
   p=R/path;old=p.read_text(encoding='utf-8-sig')
   if not old.startswith('## 1.9.7 — Оберег двух зим'):p.write_text(section+old,encoding='utf-8')
  print('WINTERS_REPORT_PASS')

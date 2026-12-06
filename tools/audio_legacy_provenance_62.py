@@ -1,14 +1,14 @@
 """Trace legacy procedural audio by exact hashes, without executing generators."""
 from pathlib import Path
 import json,hashlib,csv,collections
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/audio-review'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'art/audio/review'
 def trace():
  evidence=collections.defaultdict(list)
- for name in ['docs/firebird/audio-manifest.json','docs/nochnitsa/audio-manifest.json','docs/pesigolovtsy/source/audio-manifest.json']:
+ for name in ['design/firebird/audio-manifest.json','design/nochnitsa/audio-manifest.json','design/pesigolovtsy/source/audio-manifest.json']:
   f=R/name;data=json.loads(f.read_text(encoding='utf-8'));rows=data['files'] if isinstance(data,dict) else data
   for row in rows:
    if row.get('sha256'):evidence[row['sha256']].append(name+'; '+row.get('source',data.get('provenance','') if isinstance(data,dict) else ''))
- packs=[('docs/specs/1.7.3/07_Audio','manifest.json'),('docs/specs/1.7.4/07_Audio','MANIFEST_RIGHTS_AUDIO.json'),('docs/specs/1.7.5/07_Audio','MANIFEST_RIGHTS_AUDIO.json'),('docs/specs/1.7.6/08_Audio','MANIFEST_RIGHTS.json'),('docs/specs/1.7.2/06_Audio','../08_Legal_and_Resources/01_PROVENANCE_LICENSE_AND_AUDIO_INTEGRATION.md')]
+ packs=[('specifications/versions/1.7.3/07_Audio','manifest.json'),('specifications/versions/1.7.4/07_Audio','MANIFEST_RIGHTS_AUDIO.json'),('specifications/versions/1.7.5/07_Audio','MANIFEST_RIGHTS_AUDIO.json'),('specifications/versions/1.7.6/08_Audio','MANIFEST_RIGHTS.json'),('specifications/versions/1.7.2/06_Audio','../08_Legal_and_Resources/01_PROVENANCE_LICENSE_AND_AUDIO_INTEGRATION.md')]
  for root,rights in packs:
   folder=R/root;declaration=folder/rights;assert declaration.exists(),declaration
   text=declaration.read_text(encoding='utf-8');assert any(s in text.lower() for s in ['procedural','algorithmically','oscillators','synthetic']),declaration

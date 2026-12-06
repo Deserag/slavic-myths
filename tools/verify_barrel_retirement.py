@@ -117,7 +117,7 @@ def main():
     report = dict(status='PASS', version=version, checks=checks, resources=len(resources), templates=templates,
                   changed_templates=len(changed), jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),
                   client_starts=0, server_starts=0, gametest_starts=0, runtime='NOT_RUN')
-    dest = ROOT/'docs/implementation/barrel-retirement/GATES.json'
+    dest = ROOT/'history/implementation/barrel-retirement/GATES.json'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(report, indent=2)+'\n', encoding='utf8')
     print(json.dumps(report))

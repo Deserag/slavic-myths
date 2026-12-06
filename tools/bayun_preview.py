@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/bayun/meshes.json').read_text());out=R/'docs/verification/bayun-book-final';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/bayun/meshes.json').read_text());out=R/'tests/verification/bayun-book-final';out.mkdir(parents=True,exist_ok=True)
 texture=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/kot_bayun/skin.png').convert('RGB')
 panels=[('idle_breath',0,'FRONT'),('idle_breath',90,'SIDE'),('idle_sit',180,'BACK'),('sleep_curl_loop',25,'SLEEP'),('eat_milk',25,'MILK'),('hypnosis_song',25,'SONG')]
 canvas=Image.new('RGB',(1500,1000),(34,28,25));draw=ImageDraw.Draw(canvas)

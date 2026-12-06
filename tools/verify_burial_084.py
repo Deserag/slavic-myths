@@ -7,7 +7,7 @@ def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def snapshot():return {str(p.relative_to(RES)):hashlib.sha256(p.read_bytes()).digest()for p in RES.rglob('*')if p.is_file()}
 def main():
  before=snapshot();generate();assert before==snapshot(),'Resource regeneration changed output'
- manifest=read(R/'docs/verification/burial-0.8.4.json');code=(R/'src/main/java/org/slavicmyths/kurgan/DarkenedWood.java').read_text(encoding='utf-8');registered=re.findall(r'add\("([a-z_]+)"',code);assert registered==KINDS
+ manifest=read(R/'tests/verification/burial-0.8.4.json');code=(R/'src/main/java/org/slavicmyths/kurgan/DarkenedWood.java').read_text(encoding='utf-8');registered=re.findall(r'add\("([a-z_]+)"',code);assert registered==KINDS
  assert manifest['blocks']==['darkened_'+k for k in registered]
  for k in KINDS:
   assert(A/f'blockstates/darkened_{k}.json').exists();assert(D/f'loot_tables/blocks/darkened_{k}.json').exists()

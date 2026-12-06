@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,struct,zipfile,subprocess
 from check_event_subscribers import check as subscribers
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/verification/guardian-spawn-1.9.5.1'
+O=R/'tests/verification/guardian-spawn-1.9.5.1'
 J=R/'build/libs/slavicmyths-1.9.5.1.jar'
 BASE='dbdb101677397ac28ebe4b937d6f2352956fb4e40f36d6c3c55aebd885047b22'
 checks=0

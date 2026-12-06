@@ -4,7 +4,7 @@ import hashlib,json,zipfile,tomllib,struct,subprocess
 from PIL import Image
 import ritual_cache_item40 as art
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/implementation/creative-cache-40'
+O=R/'history/implementation/creative-cache-40'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  baseline=json.loads((O/'baseline-source-sha256.json').read_text(encoding='utf-8'))

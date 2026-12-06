@@ -78,4 +78,4 @@ if args.jar:
     for tag in ['durability','mining_loot']:check(z.read(f'data/minecraft/tags/item/enchantable/{tag}.json')==(r/f'data/minecraft/tags/item/enchantable/{tag}.json').read_bytes(),tag+' final packaged tags')
     for grass in ['short_grass','tall_grass']:check(z.read(f'data/slavicmyths/loot_modifiers/{grass}_farming_seeds.json')==(d/f'loot_modifiers/{grass}_farming_seeds.json').read_bytes(),grass+' final packaged modifier')
     report.update(jar=str(jar),sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),productionChecks=len(checks)-report['checks'])
-out=root/'docs/verification/farming-1.1.0';out.mkdir(parents=True,exist_ok=True);(out/'static-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+out=root/'tests/verification/farming-1.1.0';out.mkdir(parents=True,exist_ok=True);(out/'static-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

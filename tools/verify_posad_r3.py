@@ -8,7 +8,7 @@ r3=(java/"PosadArchitectureR3.java").read_text("utf-8")
 piece=(java/"PosadPiece.java").read_text("utf-8")
 geom=(java/"PosadGeometry.java").read_text("utf-8")
 tests=(root/"tools/posad-runtime-tests/org/slavicmyths/verify/PosadShellGameTests.java").read_text("utf-8")
-source=root/"docs/concepts/nether-settlement-2.2/posadnik-terem"
+source=root/"design/concepts/nether-settlement-2.2/posadnik-terem"
 proposal=json.loads((source/"posadnik_terem_A_proposal.json").read_text("utf-8"))
 delta=json.loads((source/"posadnik_terem_Aplus_delta.json").read_text("utf-8"))
 assert len(proposal["blocks"])==1259 and len(delta["placements"])==80

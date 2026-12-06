@@ -66,5 +66,5 @@ public final class BookUiChecks {
    check(Math.abs(view.y(0,nodes.get("n999")[1])+16-height/2.0)<=1,"selected centered y");
   }
  }
- public static void main(String[]args)throws Exception{layout();lines();viewport();var out=new JsonObject();out.addProperty("checks",checks);out.addProperty("scope","offline native StringSplitter with fixed glyph widths, exact DDA pixels; not GPU frames or game FPS");out.add("allocation",allocation());Path p=Path.of("docs/implementation/book-performance-20261024/offline.json");Files.writeString(p,new GsonBuilder().setPrettyPrinting().create().toJson(out));System.out.println(out);}
+ public static void main(String[]args)throws Exception{layout();lines();viewport();var out=new JsonObject();out.addProperty("checks",checks);out.addProperty("scope","offline native StringSplitter with fixed glyph widths, exact DDA pixels; not GPU frames or game FPS");out.add("allocation",allocation());Path p=Path.of("history/implementation/book-performance-20261024/offline.json");Files.writeString(p,new GsonBuilder().setPrettyPrinting().create().toJson(out));System.out.println(out);}
 }

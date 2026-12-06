@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,re,subprocess,tomllib,zipfile
 from PIL import Image
 import beer_models_125 as art
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/drinks-19726';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/drinks-19726';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
 
 def hashes(root):return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
 def main():

@@ -23,7 +23,7 @@ import org.slavicmyths.sanctuary.*;
 public final class RitualMp269 {
  static final Gson G=new GsonBuilder().setPrettyPrinting().create();
  static final boolean RESTART=Boolean.getBoolean("slavicmyths.qa269.ritualRestart");
- static final Path OUT=Path.of("../../docs/implementation/stabilization269-mp-ritual-20261026/"+(RESTART?"restart":"initial"));
+ static final Path OUT=Path.of("../../history/implementation/stabilization269-mp-ritual-20261026/"+(RESTART?"restart":"initial"));
  static final String WHO=Client269.REMOTE?"guest":"host";
  static final BlockPos FIRE=new BlockPos(1000,201,4),FC=new BlockPos(1002,201,4),P0=new BlockPos(1000,201,8),P1=new BlockPos(1001,201,8),SC=new BlockPos(1002,201,8);
  static final UUID FI=UUID.nameUUIDFromBytes("qa269-real-network-fire".getBytes()),SI=UUID.nameUUIDFromBytes("qa269-real-network-spring".getBytes());

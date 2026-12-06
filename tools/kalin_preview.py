@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/kalin-1.7.5'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/kalin-1.7.5'
 meshes=json.loads((R/'work/kalin/meshes.json').read_text())
 def render(key,angle):
  tex=np.asarray(Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity'/(key.rsplit('_',1)[0]+'.png')))

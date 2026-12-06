@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/verification/chud-1.5.1/previews'
+OUT = ROOT / 'tests/verification/chud-1.5.1/previews'
 OUT.mkdir(parents=True, exist_ok=True)
 names = ['minecraft:air']
 values = np.zeros((279, 118, 279), dtype=np.uint16)

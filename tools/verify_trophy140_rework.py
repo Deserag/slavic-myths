@@ -5,7 +5,7 @@ from PIL import Image
 from trophy140_skim_parts import source
 
 root=Path(__file__).resolve().parents[1]
-report=root/'docs/implementation/trophy140-rework'
+report=root/'history/implementation/trophy140-rework'
 protected=json.loads((report/'protected-source.json').read_text())
 # Legacy protected SHA256 snapshot predates accepted current main. Keep the historical file,
 # but pin every original boss rig and texture to exact current-main Git blob SHA1.

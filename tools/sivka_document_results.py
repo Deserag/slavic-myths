@@ -1,7 +1,8 @@
 """Write factual delivery evidence after production/install gates."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,re,shutil
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/sivka-1.6.0';WORK=ROOT/'work/sivka';SPEC=ROOT/'work/sivka-spec/Sivka_Burka_1.6_Codex_TZ'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/sivka-1.6.0';WORK=ROOT/'work/sivka';SPEC=ROOT/'work/sivka-spec/Sivka_Burka_1.6_Codex_TZ'
 g=json.loads((OUT/'resource-gates.json').read_text());i=json.loads((OUT/'polymc-installation.json').read_text());assert g['status']=='PASS' and g['sha256']==i['production_sha256'] and i['minecraft_launches']==0
 log=(WORK/'build.log').read_text(encoding='utf8');assert 'BUILD SUCCESSFUL' in log;offline=int(re.search(r'SIVKA OFFLINE PASS: (\d+)',log).group(1));duration=re.search(r'BUILD SUCCESSFUL in (.+)',log).group(1)
 shutil.copyfile(WORK/'build.log',OUT/'build.log');shutil.copyfile(WORK/'native-preview.png',OUT/'native-preview.png');shutil.copyfile(WORK/'audio-source/manifest.json',OUT/'audio-manifest.json')
@@ -20,9 +21,9 @@ report=f'''# Сивка-Бурка 1.6.0 — тестовый кандидат
 - JAR: `{g['jar']}`. SHA256 `{g['sha256']}`.
 - PolyMC: `{i['installed_jar']}`; предыдущая1.5.6: `{i['previous_jar']}`; {i['other_files_preserved']} остальных файлов неизменны. Старый1.16.5 и игровые миры не изменены.
 
-Native-модель: `src/main/java/org/slavicmyths/client/SivkaMesh.java`, редактируемый источник `docs/sivka/source/native-rig.json`, UV `docs/sivka/source/uv-regions.png`; 152кубоида/51узел,2.975блока,atlas256² + selective glow. Статическое actual-native превью `native-preview.png` просмотрено, но не является игровым доказательством fidelity/animation/seat.
+Native-модель: `src/main/java/org/slavicmyths/client/SivkaMesh.java`, редактируемый источник `design/sivka/source/native-rig.json`, UV `design/sivka/source/uv-regions.png`; 152кубоида/51узел,2.975блока,atlas256² + selective glow. Статическое actual-native превью `native-preview.png` просмотрено, но не является игровым доказательством fidelity/animation/seat.
 
-Ключевые кадры: `SivkaPoses.java`, supplied timeline → `assets/slavicmyths/animations/sivka_burka.json`, editable `docs/sivka/source/keyframes.csv`; runtimecontroller `SivkaClient.Model`. Свисток64²: `textures/item/sivka_whistle.png`.
+Ключевые кадры: `SivkaPoses.java`, supplied timeline → `assets/slavicmyths/animations/sivka_burka.json`, editable `design/sivka/source/keyframes.csv`; runtimecontroller `SivkaClient.Model`. Свисток64²: `textures/item/sivka_whistle.png`.
 
 Питание: `minecraft:apple`, `minecraft:wheat`, `minecraft:carrot`, `slavicmyths:blueberry`, `slavicmyths:blueberry_pancakes`, `minecraft:honey_bottle`, `minecraft:golden_apple`. Все продукты реально существовали; mod berries natural taiga feature и рецепт pancake проверены. Timer72000 online ticks, expiry сохраняет stage/отзываетtoken; recovery apple; stage7 permanent. Owner ledger `SivkaBonds`, per-owner generation; безопасный local summon5–12/40проб, без forcedchunks, 25s ожидание ухода.
 
@@ -46,7 +47,7 @@ arch='''`sivka`: `SivkaContent` расширяет прежние registries/spa
 
 '''
 for name in ('PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md'):
-    p=ROOT/'docs'/name;old=p.read_text(encoding='utf8');prefix=common+(arch if name=='ARCHITECTURE.md' else '')
+    p=documentation_path(ROOT, name);old=p.read_text(encoding='utf8');prefix=common+(arch if name=='ARCHITECTURE.md' else '')
     if old.startswith('## Сивка-Бурка 1.6.0 —'):old=old[old.index('\n## ',5)+1:]
     p.write_text(prefix+old,encoding='utf8')
 print('Factual report/status/matrix written; game launches 0; acceptance OPEN.')

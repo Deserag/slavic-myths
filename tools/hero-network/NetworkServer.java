@@ -14,7 +14,7 @@ import org.slavicmyths.skim.HeroCalls;
 import org.slavicmyths.yaga.*;
 @EventBusSubscriber(modid="slavicmyths")
 public final class NetworkServer {
- static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/heroes-coop");
+ static final Path OUT=Path.of("D:/slavic-myths/history/implementation/heroes-coop");
  static int tick,phase,heroIndex;static boolean stopped;static final List<String> results=new ArrayList<>();
  static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);results.add("PASS "+message);System.out.println("HERO_NETWORK_PASS "+message);}
  @SubscribeEvent public static void tick(ServerTickEvent.Post e)throws Exception{

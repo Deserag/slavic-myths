@@ -38,5 +38,5 @@ for idx,row in enumerate(rows):
  if not any(x['event']==name for x in manifest):sounds[name]={'subtitle':'subtitles.slavicmyths.'+name,'sounds':[]}
  sounds[name]['sounds'].append({'name':'slavicmyths:nochnitsa/'+file[:-4],'attenuation_distance':radius})
  manifest.append({'event':name,'file':str(ogg.relative_to(A)),'duration':duration,'min':float(row['duration_min_s']),'max':float(row['duration_max_s']),'sample_rate':sr,'channels':1,'sha256':hashlib.sha256(ogg.read_bytes()).hexdigest(),'source':'Original seeded nonlinguistic formant/noise DSP, tools/nochnitsa_audio.py'})
-(A/'sounds.json').write_text(json.dumps(sounds,ensure_ascii=False,indent=2)+'\n',encoding='utf8');p=R/'docs/nochnitsa/audio-manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(manifest,indent=2)+'\n');print(len(manifest),'original mono Vorbis variants')
+(A/'sounds.json').write_text(json.dumps(sounds,ensure_ascii=False,indent=2)+'\n',encoding='utf8');p=R/'design/nochnitsa/audio-manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(manifest,indent=2)+'\n');print(len(manifest),'original mono Vorbis variants')
 

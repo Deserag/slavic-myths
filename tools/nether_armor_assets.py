@@ -54,7 +54,7 @@ def model():
     if p['material'] in ['ruby','ember']:glow.putpixel((u+xx,v+yy),(*col,255))
  for name in IDS[4:]:
   f=A/f'textures/armor/nether/{name}.png';f.parent.mkdir(parents=True,exist_ok=True);image.save(f);glow.save(f.with_name(name+'_glow.png'))
- manifest=R/'docs/implementation/2026-10-29-hell-remaining/armor_model_parts.tsv';manifest.write_text('part\tparent\tslot\tpivot\tsize\tmaterial\tuv\n'+'\n'.join('\t'.join(str(p[k]) for k in ['name','parent','slot','pivot','size','material','uv']) for p in parts)+'\n',encoding='utf-8')
+ manifest=R/'history/implementation/2026-10-29-hell-remaining/armor_model_parts.tsv';manifest.write_text('part\tparent\tslot\tpivot\tsize\tmaterial\tuv\n'+'\n'.join('\t'.join(str(p[k]) for k in ['name','parent','slot','pivot','size','material','uv']) for p in parts)+'\n',encoding='utf-8')
 def textures():
  if (A/'zhara_armor/rig.json').is_file():
   print('Preserving authored Zhara armor textures')

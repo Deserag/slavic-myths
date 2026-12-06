@@ -3,8 +3,8 @@ from pathlib import Path
 import copy,hashlib,io,json,zipfile
 from PIL import Image,ImageDraw
 from trophy111_source_preview import render,CLIENT
-ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'docs/implementation/accessories-148/audit/gui-before';OUT.mkdir(exist_ok=True)
-BEFORE=ROOT/'docs/implementation/accessories-148/before'
+ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'history/implementation/accessories-148/audit/gui-before';OUT.mkdir(exist_ok=True)
+BEFORE=ROOT/'history/implementation/accessories-148/before'
 def original(p):
  b=BEFORE/p.relative_to(ROOT)
  return b if b.exists() else p

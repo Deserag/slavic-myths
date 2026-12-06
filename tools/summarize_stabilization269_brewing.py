@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,re,hashlib
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/stabilization269-brewing-20261026'
+OUT=ROOT/'history/implementation/stabilization269-brewing-20261026'
 receipts={name:json.loads((OUT/(name+'-receipt.json')).read_text(encoding='utf-8')) for name in ('initial','fixed','restart')}
 for name,r in receipts.items():
  assert r['status']=='PASS_SINGLE_CLIENT_BREW_SCOPE' and all(c['status']=='PASS' for c in r['checks']),name

@@ -18,7 +18,7 @@ public final class Weapons87GripChecks {
     static void itemLayer(PoseStack p,boolean left){p.mulPose(Axis.XP.rotationDegrees(-90));p.mulPose(Axis.YP.rotationDegrees(180));p.translate((left?-1F:1F)/16,.125,-.625);}
     public static void main(String[] args)throws Exception {
         int models=0;
-        try(var files=Files.list(Path.of("docs/implementation/weapons87/blueprints/grips"))){
+        try(var files=Files.list(Path.of("history/implementation/weapons87/blueprints/grips"))){
             for(var file:files.filter(p->p.toString().endsWith(".json")).toList()){
                 var plan=JsonParser.parseString(Files.readString(file)).getAsJsonObject();var model=JsonParser.parseString(Files.readString(Path.of(plan.get("source_model").getAsString()))).getAsJsonObject();
                 var grip=plan.getAsJsonArray("grip");models++;

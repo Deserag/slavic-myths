@@ -4,7 +4,7 @@ import hashlib,io,json,re,zipfile
 from PIL import Image
 from check_event_subscribers import check
 from weapon_patch_assets import main as generate
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapon-visual-repair';J=R/'build/libs/slavicmyths-1.9.7.3.jar'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapon-visual-repair';J=R/'build/libs/slavicmyths-1.9.7.3.jar'
 checks=0
 def need(value,label):
  global checks

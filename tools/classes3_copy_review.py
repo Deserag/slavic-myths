@@ -28,8 +28,8 @@ for lang in ['ru_ru','en_us']:
 for rel in files:
  if '/lang/' in rel:continue
  target=dest/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(root/rel,target)
-out=dest/'docs/implementation/classes3';out.mkdir(parents=True,exist_ok=True)
-for p in (root/'docs/implementation/classes3').glob('*'):
+out=dest/'history/implementation/classes3';out.mkdir(parents=True,exist_ok=True)
+for p in (root/'history/implementation/classes3').glob('*'):
  if p.is_file():shutil.copy2(p,out/p.name)
-(root/'docs/implementation/classes3/OWNED_FILES.json').write_text(json.dumps(files,indent=2)+'\n',encoding='utf-8')
+(root/'history/implementation/classes3/OWNED_FILES.json').write_text(json.dumps(files,indent=2)+'\n',encoding='utf-8')
 print(dest);print('Copied',len(files),'owned files; neighbouring changes excluded')

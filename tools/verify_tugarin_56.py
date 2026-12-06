@@ -16,7 +16,7 @@ def main():
  snap={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in expected if not any(n in p for n in ['WorldBossModel','TugarinPoses'])}
  subprocess.run([sys.executable,str(R/'tools/boss_reimplementation_resources.py'),'--tugarin-model-only'],cwd=R,check=True,capture_output=True)
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic Tugarin generator '+p)
- before=json.loads(gzip.decompress((R/'docs/implementation/tugarin-56/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/tugarin-56/after-native.json.gz').read_bytes()))
+ before=json.loads(gzip.decompress((R/'history/implementation/tugarin-56/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/tugarin-56/after-native.json.gz').read_bytes()))
  for form in ['likho','mor_likho']:check(after[form]==before[form],'Exact all-44-pose native geometry preservation '+form)
  for form in ['warrior','serpent']:
   check(set(before[form])==set(after[form]) and len(after[form])==44,'Same 44 native pose samples '+form)
@@ -48,5 +48,5 @@ def main():
     entry=compiled.relative_to(R/'build/classes/java/main').as_posix();check(z.read(entry)==compiled.read_bytes(),'Actual compiled model class parity '+entry)
 
  report=dict(status='IN_PROGRESS',checks=len(checks),native_poses_per_form=44,additional_fire_release_samples=3,forms=4,likho_and_mor_likho_native_parity=True,warrior_idle_armed_bounds_blocks=bounds,physical_hitbox=[3.5,4.85],serpent_idle_bounds_blocks=serpent_bounds,serpent_full_silhouette_inside_hitbox=all(-1.75<=serpent_bounds[i][0] and serpent_bounds[i][1]<=1.75 for i in [0,2]) and serpent_bounds[1][0]>=-3.35,jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),audio='BLOCKED_NEEDS_AUDIO_SOURCE: recorded candidates not retrieved; canonical preview URLs unverified, HTTP403/player blocked; no fake replacement',runtime_launches=0,owner_accepted=False,poly_mc='NOT_INSTALLED')
- (R/'docs/implementation/tugarin-56/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'history/implementation/tugarin-56/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

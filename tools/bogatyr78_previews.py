@@ -4,7 +4,7 @@ import json,sys
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from skim77_previews import render
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/bogatyr-78'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/bogatyr-78'
 def main():
  poses=json.loads((O/'native-poses.json').read_text(encoding='utf-8'));tex=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/alyosha_popovich.png')
  for action in ['ARRIVE','RECALL']:

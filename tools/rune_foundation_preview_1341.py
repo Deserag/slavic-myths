@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import zipfile,json,io
-ROOT=Path(__file__).resolve().parents[1];ASSET=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'docs/media/rune-foundation-1341'
+ROOT=Path(__file__).resolve().parents[1];ASSET=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'art/media/rune-foundation-1341'
 GLYPHS={}
 with zipfile.ZipFile('C:/Users/pavel/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar') as archive:
  for provider in json.loads(archive.read('assets/minecraft/font/include/default.json'))['providers']:

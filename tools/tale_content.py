@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
-AUDIT = ROOT / 'docs/verification/bayun-book-final'
+AUDIT = ROOT / 'tests/verification/bayun-book-final'
 DATA = json.loads((AUDIT / 'registry-audit.json').read_text(encoding='utf8'))
 LOCALES = {lang: json.loads((RES / f'assets/slavicmyths/lang/{lang}.json').read_text(encoding='utf8')) for lang in ('ru_ru', 'en_us')}
 for key in ('podzemnik','podzemnik_miner','kladovik','large_podzemnik'):
@@ -20,7 +20,7 @@ for key in ('podzemnik','podzemnik_miner','kladovik','large_podzemnik'):
     value=LOCALES['ru_ru'][full]
     try: LOCALES['ru_ru'][full]=value.encode('cp1251').decode('utf8')
     except (UnicodeEncodeError,UnicodeDecodeError): pass
-VANILLA_RU = json.loads((ROOT / 'docs/bayun/vanilla-ru-1.21.json').read_text(encoding='utf8'))
+VANILLA_RU = json.loads((ROOT / 'design/bayun/vanilla-ru-1.21.json').read_text(encoding='utf8'))
 OUT = RES / 'data/slavicmyths/tales'
 OUT.mkdir(parents=True, exist_ok=True)
 entries, coverage = {}, []
@@ -427,7 +427,7 @@ if facts_path.exists():
 
 # Individually authored context, deliberately not one padded bestiary template.
 # Concise English pages retain all existing mechanical facts; Russian is primary.
-notes=json.loads((ROOT/'docs/bayun/creature-notes.json').read_text(encoding='utf8'))
+notes=json.loads((ROOT/'design/bayun/creature-notes.json').read_text(encoding='utf8'))
 for key,note in notes.items():
     assert 'slavicmyths:'+key in entries,key
     for suffix in ('rumor','discovered','studied','verified'):

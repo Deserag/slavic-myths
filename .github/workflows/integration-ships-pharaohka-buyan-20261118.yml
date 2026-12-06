@@ -115,7 +115,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch origin integration/release-ships-pharaohka-buyan-20261118
           git checkout -B integration-status origin/integration/release-ships-pharaohka-buyan-20261118
-          mkdir -p docs/integration
+          mkdir -p history/integration
           {
             echo '# Integration verification'
             echo
@@ -125,8 +125,8 @@ jobs:
             echo "- Ship GameTests: **${OCEAN_TESTS}**"
             echo "- Pharaohka GameTests: **${PHARAOHKA_TESTS}**"
             echo "- Buyan GameTests: **${BUYAN_TESTS}**"
-          } > docs/integration/VERIFICATION-20261118.md
-          git add docs/integration/VERIFICATION-20261118.md
+          } > history/integration/VERIFICATION-20261118.md
+          git add history/integration/VERIFICATION-20261118.md
           if ! git diff --cached --quiet; then
             git commit -m 'Record integrated Java 21 CI verification results'
             git push origin HEAD:refs/heads/integration/release-ships-pharaohka-buyan-20261118

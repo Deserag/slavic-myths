@@ -1,7 +1,7 @@
 """#75 V2: actual camera/rules on JVM and JAR parity, never game screenshots."""
 from pathlib import Path
 import hashlib,json,re,subprocess,tomllib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/classes-75-v2';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/classes-75-v2';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
 def main():
  out=R/'.tools/class-ui-v2';out.mkdir(parents=True,exist_ok=True)
  files=['src/main/java/org/slavicmyths/rpg/classes/ClassDefinitions.java','src/main/java/org/slavicmyths/rpg/classes/ClassLearningRules.java','src/main/java/org/slavicmyths/client/ClassTreeLayout.java','src/main/java/org/slavicmyths/client/ClassTreeViewport.java','tools/class-ui-tests/ClassUiChecks.java']

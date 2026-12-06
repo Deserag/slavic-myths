@@ -8,7 +8,7 @@ from pathlib import Path
 import sys,copy
 import collections,json,random,subprocess,csv,math,hashlib
 from verify_swamp_073 import read_nbt
-R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';D=RES/'data/slavicmyths';L=D/'loot_table';O=R/'docs/implementation/loot276-20261026';B=R/'build/loot276-offline'
+R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';D=RES/'data/slavicmyths';L=D/'loot_table';O=R/'history/implementation/loot276-20261026';B=R/'build/loot276-offline'
 N=20000
 def save(name,data):
     (O/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

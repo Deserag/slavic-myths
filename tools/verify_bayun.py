@@ -4,13 +4,13 @@ This is a packaging/static/audio gate, not a client or performance test.
 """
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import array,csv,hashlib,io,json,math,re,subprocess,zipfile
 from PIL import Image
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/verification/bayun-book-final'
+O=R/'tests/verification/bayun-book-final'
 J=R/'build/libs/slavicmyths-1.6.9.jar'
 checks=0
 def need(value,message):
@@ -77,7 +77,7 @@ expected={'items':['slavicmyths:kot_bayun_spawn_egg'],'entity_type':['slavicmyth
 for k,v in delta.items():need(v==expected.get(k,[]),'unexpected registry changes '+k)
 entries={p.stem:json.loads(read(p)) for p in (R/'src/main/resources/data/slavicmyths/tales').glob('*.json')}
 need(len(entries)==217,'catalogue count')
-notes=json.loads(read(R/'docs/bayun/creature-notes.json'));need(len(notes)==58,'individually authored living profiles')
+notes=json.loads(read(R/'design/bayun/creature-notes.json'));need(len(notes)==58,'individually authored living profiles')
 locale=json.loads(new.read('assets/slavicmyths/lang/ru_ru.json'))
 for key in notes:
  for stage,(lo,hi) in zip(('rumor','discovered','studied','verified'),((45,95),(45,100),(60,130),(80,160))):
@@ -108,7 +108,7 @@ for k in owned:
  need(bool(re.search('[А-Яа-яЁё]',v)) or k.startswith('tales.recipe.tag.'),'Russian primary '+k)
 audio=[];sounds=json.loads(new.read('assets/slavicmyths/sounds.json'));cues={k:v for k,v in sounds.items() if k.startswith('bayun.')}
 need(len(cues)==19,'19 routed sound events')
-spec=R/'docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ'
+spec=R/'design/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ'
 for cue,value in cues.items():
  need(value['subtitle'] in ru and value['subtitle'] in en,'subtitle '+cue)
  for sound in value['sounds']:
@@ -122,7 +122,7 @@ for cue,value in cues.items():
   audio.append(dict(file=n,seconds=len(v)/22050,rms=rms,peak=peak,channels=1,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
 need(len(audio)==19,'19 physical samples')
 need(Image.open(io.BytesIO(new.read('assets/slavicmyths/textures/entity/kot_bayun/skin.png'))).size==(256,256),'dense authored atlas')
-model=json.loads(read(R/'docs/bayun/kot_bayun.bbmodel'));need(len(model['elements'])==254 and len(model['animations'])==17,'editable authored model')
+model=json.loads(read(R/'design/bayun/kot_bayun.bbmodel'));need(len(model['elements'])==254 and len(model['animations'])==17,'editable authored model')
 report=dict(status='PASS',version='1.6.9',checks=checks,jar=str(J),sha256=hashlib.sha256(J.read_bytes()).hexdigest(),
  clean_build='PASS',native_offline='PASS',dedicated_cases=15,actual_disk_restart='PASS',client_launches=0,
  client_visual_audio_multiplayer='NOT_RUN',mspt_fps='NOT_MEASURED',baseline_entries_preserved=preserved,

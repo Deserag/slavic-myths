@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, math, csv, shutil
 from PIL import Image,ImageDraw
-ROOT=Path(__file__).resolve().parents[1]; A=ROOT/'src/main/resources/assets/slavicmyths'; D=ROOT/'src/main/resources/data/slavicmyths'; OUT=ROOT/'docs/sivka/source'
+ROOT=Path(__file__).resolve().parents[1]; A=ROOT/'src/main/resources/assets/slavicmyths'; D=ROOT/'src/main/resources/data/slavicmyths'; OUT=ROOT/'design/sivka/source'
 def write(p,o):
     p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def merge(p,o):
@@ -54,7 +54,7 @@ for mat,(x,y,w,h) in regions.items():
         for xx in range(x,x+w):draw.point((xx,yy),fill=colors[(xx//5+yy//7+(xx//17))%len(colors)])
     ud.rectangle((x,y,x+w-1,y+h-1),outline='#ffffff');ud.text((x+2,y+2),mat,fill='#ffffff')
     if mat=='glow':ed.rectangle((x,y,x+w-1,y+h-1),fill='#FFE18D')
-lines=['package org.slavicmyths.client;','import net.minecraft.client.model.geom.*;','import net.minecraft.client.model.geom.builders.*;','/** Generated from docs/sivka/source/native-rig.json; editable pivots, never vanilla horse geometry. */','public final class SivkaMesh {','public static ModelPart create(){var mesh=new MeshDefinition();var root=mesh.getRoot();']
+lines=['package org.slavicmyths.client;','import net.minecraft.client.model.geom.*;','import net.minecraft.client.model.geom.builders.*;','/** Generated from design/sivka/source/native-rig.json; editable pivots, never vanilla horse geometry. */','public final class SivkaMesh {','public static ModelPart create(){var mesh=new MeshDefinition();var root=mesh.getRoot();']
 # Adjacent overlapping facets used to share exactly the same plane. Colour their
 # conflicts and offset only those surfaces by a small, reproducible shell gap.
 origins={'root':[0,0,0]}

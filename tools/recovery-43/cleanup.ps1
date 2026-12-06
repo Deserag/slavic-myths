@@ -1,7 +1,7 @@
 [CmdletBinding(SupportsShouldProcess=$true, ConfirmImpact='High')]
 param([string[]]$ApprovedPath = @(), [switch]$Execute, [switch]$ContinueOnError)
 $ErrorActionPreference = 'Stop'
-$cleanupManifestPath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../docs/maintenance/issue-43/LOCAL_SIZES_BEFORE_AFTER.csv'))
+$cleanupManifestPath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../maintenance/archive/issue-43/LOCAL_SIZES_BEFORE_AFTER.csv'))
 $cleanupRows = Import-Csv -LiteralPath $cleanupManifestPath
 if ($ApprovedPath.Count -eq 0) { $cleanupRows | Where-Object decision -eq 'SAFE_TO_REMOVE' | Select-Object path,bytes,backup; return }
 Add-Type -AssemblyName System.IO.Compression.FileSystem

@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,zipfile,hashlib,io,math,csv
 from PIL import Image
-R=Path(__file__).resolve().parents[1];S=Path(json.loads((R/'work/pesigolovtsy/snapshot-location.json').read_text())['path']);out=R/'docs/verification/pesigolovtsy-1.6.5';out.mkdir(parents=True,exist_ok=True);J=R/'build/libs/slavicmyths-1.6.5.jar';checks=0
+R=Path(__file__).resolve().parents[1];S=Path(json.loads((R/'work/pesigolovtsy/snapshot-location.json').read_text())['path']);out=R/'tests/verification/pesigolovtsy-1.6.5';out.mkdir(parents=True,exist_ok=True);J=R/'build/libs/slavicmyths-1.6.5.jar';checks=0
 def need(b,s):
  global checks;checks+=1
  if not b:raise AssertionError(s)
@@ -35,14 +35,14 @@ for key,event in events.items():
  for sound in event['sounds']:
   n='assets/slavicmyths/sounds/'+sound['name'].split(':')[1]+'.ogg';need(n in names and new.read(n)[:4]==b'OggS','OGG data '+n);files.append(n)
 need(len(set(files))==70,'70 originals, aliases only reuse correct role variants')
-audio=json.loads((R/'docs/pesigolovtsy/source/audio-manifest.json').read_text())['files'];need(len(audio)==70,'70 decoded QA entries')
+audio=json.loads((R/'design/pesigolovtsy/source/audio-manifest.json').read_text())['files'];need(len(audio)==70,'70 decoded QA entries')
 for row in audio:
  n='assets/slavicmyths/sounds/'+row['file'];need(hashlib.sha256(new.read(n)).hexdigest()==row['sha256'],'decoded audio SHA '+n);need(row['peak_db']<=-1 and row['rms_db']>-46,'decoded waveform '+n)
 for role in ['hunter','scout','leader']:
  need(Image.open(io.BytesIO(new.read('assets/slavicmyths/textures/entity/pesigolovtsy/'+role+'.png'))).size==(256,256),'native 256 atlas '+role)
  need(json.loads(new.read('assets/slavicmyths/models/item/pesigolovets_'+role+'_spawn_egg.json'))['parent']=='minecraft:item/template_spawn_egg','egg '+role)
  for language in langs.values():need('entity.slavicmyths.pesigolovets_'+role in language and 'item.slavicmyths.pesigolovets_'+role+'_spawn_egg' in language,'role translation '+role)
- rig=json.loads((R/f'docs/pesigolovtsy/source/{role}-rig.json').read_text());rects=[]
+ rig=json.loads((R/f'design/pesigolovtsy/source/{role}-rig.json').read_text());rects=[]
  for bone in rig['bones']:
   for box in bone['cubes']:
    x,y=box['uv'];w,h,d=box['size'];rect=(x-2,y-2,x-2+math.ceil(2*(w+d))+4,y-2+math.ceil(h+d)+4)

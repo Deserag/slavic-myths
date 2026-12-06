@@ -126,5 +126,5 @@ def generate():
    'kurgan.kind.1':('Родовой / Воинский курган','Warrior / Clan Kurgan')}
   for key,val in messages.items():data[key]=val[index]
   write(p,data)
- write(R/'docs/verification/kurgan-0.8.5.json',{'blocks':list(NAMES),'items':list(NAMES),'source_texture_size':64,'reference_package':'Slavic_Myths_0.8.5_Kurgan_Codex_Package.zip'})
+ write(R/'tests/verification/kurgan-0.8.5.json',{'blocks':list(NAMES),'items':list(NAMES),'source_texture_size':64,'reference_package':'Slavic_Myths_0.8.5_Kurgan_Codex_Package.zip'})
 if __name__=='__main__':generate()

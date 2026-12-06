@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,re,zipfile
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/implementation/likho93'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/implementation/likho93'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def body(source,signature):
  start=source.index('{',source.index(signature));depth=1;end=start+1

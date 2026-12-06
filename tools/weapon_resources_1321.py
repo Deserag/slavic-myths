@@ -141,7 +141,7 @@ def historical_main():
   draw.text((x*120+5,4),en,fill='#282321')
   for y,kind in enumerate(TYPES):sheet.alpha_composite(icon(kind,dark,light).resize((64,64),Image.Resampling.NEAREST),(x*120+20,25+y*105));draw.text((x*120+2,90+y*105),kind,fill='#282321')
  for x,kind in enumerate(('short_bow','heavy_bow')):sheet.alpha_composite(icon(kind).resize((64,64),Image.Resampling.NEAREST),(x*120+20,465));draw.text((x*120+2,535),kind,fill='#282321')
- out=ROOT/'docs/media/weapons-1321.png';out.parent.mkdir(exist_ok=True);sheet.save(out)
+ out=ROOT/'art/media/weapons-1321.png';out.parent.mkdir(exist_ok=True);sheet.save(out)
  from weapons87_approved_cd import apply as approved_cd
  approved_cd(ROOT)
  print(f'Generated {len(ids)} new items, 30 weapon forms (three existing IDs retained), parts and bench recipes.')

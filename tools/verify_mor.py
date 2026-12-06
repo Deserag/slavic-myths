@@ -1,20 +1,20 @@
 """Production, source, linked-resource and baseline gates. Does not launch a game."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 from PIL import Image
 import hashlib,json,zipfile,struct,re,subprocess,sys
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/mor-1.8.1';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/mor-1.8.1';checks=0
 def check(ok,label):
  global checks
  checks+=1
  if not ok:raise AssertionError(label)
 log=(R/'work/mor-1.8.1/clean-build-final.log').read_text(encoding='utf-8',errors='replace')
 check('BUILD SUCCESSFUL' in log,'clean build failed');match=re.search(r'MOR OFFLINE PASS checks=(\d+) native_meshes=(\d+)',log);check(match is not None,'offline native checks missing');check('UI_LOGIC_PASS checks=71' in log,'UI regression missing')
-task=R/'docs/tasks/1.8.1';manifest=json.loads((task/'MANIFEST_SHA256.json').read_text())
+task=R/'history/tasks/1.8.1';manifest=json.loads((task/'MANIFEST_SHA256.json').read_text())
 for path,digest in manifest['files'].items():check(hashlib.sha256((task/path).read_bytes()).hexdigest()==digest,'altered source specification '+path)
 jar=R/'build/libs/slavicmyths-1.8.1.jar';prior=R/'release/slavicmyths-1.7.9.jar'
 allow_classes=['SlavicMyths','entity/LandSpiritEntity','entity/LeshyEntity','entity/PoludnitsaEntity','entity/KikimoraEntity','hunt/HuntMob','hunt/ElementHuntMob','registry/ModItems','registry/ModItemGroup','tales/TaleEvents',*('client/'+c for c in ['ClientSetup','LeshyModel','LeshyRenderer','PoludnitsaModel','PoludnitsaRenderer','KikimoraModel','KikimoraRenderer','ElementModel','ElementRenderer'])]

@@ -65,5 +65,5 @@ def main():
  prior=[dict(file=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in installed.glob('slavicmyths-*.jar')]
  check(len(prior)==1,'Read-only installed profile has one Slavic Myths JAR')
  report=dict(status='IN_PROGRESS',checks=len(checks),jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),recorded_notes_hz=freq,new_ogg_count=12,installed_polymc_read_only=prior,installation='NOT_UPDATED_PENDING_AUDIO_ACCEPTANCE_59',runtime_launches=0,in_game_audio='NOT_RUN',in_game_visual='NOT_RUN',gameplay='NOT_RUN')
- out=R/'docs/implementation/quality-59-53';out.mkdir(parents=True,exist_ok=True);(out/'gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ out=R/'history/implementation/quality-59-53';out.mkdir(parents=True,exist_ok=True);(out/'gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

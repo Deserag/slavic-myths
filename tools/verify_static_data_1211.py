@@ -10,15 +10,15 @@ errors=[]
 def require(ok,message):
     if not ok: errors.append(message)
 def qualify(value): return value if ':' in value else 'minecraft:'+value
-baseline=json.loads((ROOT/'docs/port/baseline-0.9.3.json').read_text(encoding='utf-8'))
+baseline=json.loads((ROOT/'maintenance/porting/baseline-0.9.3.json').read_text(encoding='utf-8'))
 known={kind:{row['target_id'] for row in baseline['entries'] if row['kind']==kind} for kind in ['item','block','entity_type','structure','feature']}
-helper=json.loads((ROOT/'docs/port/baseline-helper-entries-0.9.3.json').read_text(encoding='utf-8'))
+helper=json.loads((ROOT/'maintenance/porting/baseline-helper-entries-0.9.3.json').read_text(encoding='utf-8'))
 for entry in helper['entries']:known.setdefault(entry['kind'],set()).add(entry['target_id'])
 if '--kurgan-rework' in sys.argv or '--swamp-rework' in sys.argv or '--mob-worldgen-overhaul' in sys.argv:
-    for entry in json.loads((ROOT/'docs/kurgan/registry-additions-0.9.6.json').read_text(encoding='utf-8'))['entries']:
+    for entry in json.loads((ROOT/'design/kurgan/registry-additions-0.9.6.json').read_text(encoding='utf-8'))['entries']:
         known.setdefault(entry['kind'],set()).add(entry['target_id'])
 if '--swamp-rework' in sys.argv or '--mob-worldgen-overhaul' in sys.argv:
-    for entry in json.loads((ROOT/'docs/swamp/registry-additions-0.9.7.json').read_text(encoding='utf-8'))['entries']:
+    for entry in json.loads((ROOT/'design/swamp/registry-additions-0.9.7.json').read_text(encoding='utf-8'))['entries']:
         known.setdefault(entry['kind'],set()).add(entry['target_id'])
 sources=ROOT/'build/moddev/artifacts/neoforge-21.1.255-sources.jar'
 vanilla=ROOT/'build/moddev/artifacts/neoforge-21.1.255-client-extra-aka-minecraft-resources.jar'
@@ -188,7 +188,7 @@ def visit(id,path):
     for child in loot_graph.get(id,[]): visit(child,path+[id])
 for id in loot_graph: visit(id,[])
 report={'scope':'static-schema-and-references','counts':counts,'references_checked':refs,'errors':errors,'target_codec_loading':'Separate loader evidence: finalize-runtime-nojei.log and finalize-runtime-companions.log','runtime_verified':False}
-audit=ROOT/('docs/verification/mob-worldgen-0.9.9/static-data-audit.json' if '--mob-worldgen-overhaul' in sys.argv else 'docs/verification/swamp-0.9.7/static-data-audit.json' if '--swamp-rework' in sys.argv else 'docs/verification/kurgan-0.9.6/static-data-audit.json' if '--kurgan-rework' in sys.argv else 'docs/verification/navigation-0.9.5/static-data-audit.json' if '--navigation' in sys.argv else 'docs/port/stage2-data-audit.json')
+audit=ROOT/('tests/verification/mob-worldgen-0.9.9/static-data-audit.json' if '--mob-worldgen-overhaul' in sys.argv else 'tests/verification/swamp-0.9.7/static-data-audit.json' if '--swamp-rework' in sys.argv else 'tests/verification/kurgan-0.9.6/static-data-audit.json' if '--kurgan-rework' in sys.argv else 'tests/verification/navigation-0.9.5/static-data-audit.json' if '--navigation' in sys.argv else 'maintenance/porting/stage2-data-audit.json')
 audit.parent.mkdir(parents=True,exist_ok=True)
 audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(counts));print(f'{refs} references checked; {len(errors)} errors. This static audit does not execute codecs; see separate loader logs.')

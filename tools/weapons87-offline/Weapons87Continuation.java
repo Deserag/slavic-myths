@@ -12,7 +12,7 @@ import java.util.*;
 
 /** Offline real ModelPart/UV and production deformation; no Minecraft client/world/server. */
 public final class Weapons87Continuation {
- static final Path OUT=Path.of(System.getProperty("slavicmyths.continuationOutput","docs/implementation/weapons87/continuation53"));
+ static final Path OUT=Path.of(System.getProperty("slavicmyths.continuationOutput","history/implementation/weapons87/continuation53"));
  static void check(boolean ok,String why){if(!ok)throw new AssertionError(why);}
  public static void main(String[] args)throws Exception{
   var gson=new GsonBuilder().registerTypeAdapter(ItemTransform.class,new ItemTransform.Deserializer()).create();

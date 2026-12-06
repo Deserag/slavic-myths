@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess,json,hashlib
 R=Path(__file__).resolve().parents[1]
 if (R/'src/main/java/org/slavicmyths/gorynych/CrossbowDamage.java').exists():raise RuntimeError('Already integrated: preserve current files and original baseline')
-O=R/'docs/implementation/reward-polymc-update';O.mkdir(parents=True,exist_ok=True)
+O=R/'history/implementation/reward-polymc-update';O.mkdir(parents=True,exist_ok=True)
 before={str(p.relative_to(R)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in (R/'src/main').rglob('*') if p.is_file()}
 (O/'BASELINE_HASHES.json').write_text(json.dumps(before,indent=2))
 def copy(ref,path):

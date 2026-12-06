@@ -8,7 +8,7 @@ gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
 gradle.projectsEvaluated { def p=gradle.rootProject
  p.neoForge.runs.client.gameDirectory=p.file('work/issue217/client-first-run')
  p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720')
- p.neoForge.runs.client.systemProperty('slavicmyths.issue217.output',p.file('docs/implementation/weapons87/issue217/'+(p.findProperty('issue217Output') ?: 'client-focused-first')).absolutePath)
+ p.neoForge.runs.client.systemProperty('slavicmyths.issue217.output',p.file('history/implementation/weapons87/issue217/'+(p.findProperty('issue217Output') ?: 'client-focused-first')).absolutePath)
  p.neoForge.runs.client.systemProperty('slavicmyths.issue217.catalog',p.file('src/main/resources/assets/slavicmyths/creative_catalog.tsv').absolutePath)
  if(p.hasProperty('issue225WorldReload'))p.neoForge.runs.client.systemProperty('slavicmyths.issue225.reload','true')
  if(p.hasProperty('issue105Wave'))p.neoForge.runs.client.systemProperty('slavicmyths.issue105.wave','true')

@@ -61,5 +61,5 @@ for lang in ['en_us','ru_ru']:
  put(p,v)
 put(A/'models/block/pale_blue_kurgan_stone_variant.json',{'parent':'minecraft:block/cube_all','textures':{'all':'slavicmyths:block/pale_blue_kurgan_stone_variant'}})
 put(A/'blockstates/pale_blue_kurgan_stone.json',{'variants':{'':[{'model':'slavicmyths:block/pale_blue_kurgan_stone','weight':3},{'model':'slavicmyths:block/pale_blue_kurgan_stone_variant','weight':1}]}})
-put(Path('docs/kurgan/registry-additions-0.9.6.json'),{'entries':[{'kind':kind,'target_id':'slavicmyths:'+n} for n in new for kind in ['block','item']]})
+put(Path('design/kurgan/registry-additions-0.9.6.json'),{'entries':[{'kind':kind,'target_id':'slavicmyths:'+n} for n in new for kind in ['block','item']]})
 print('KURGAN_RESOURCES newBlocks='+str(len(new))+' recipes=explicit shapes, stonecutting, carved')

@@ -56,7 +56,7 @@ def main():
  write(RES/'data/slavicmyths/tags/entity_type/rune_death_immune.json',{'replace':False,'values':['slavicmyths:nightingale','slavicmyths:likho_one_eyed','slavicmyths:tugarin_zmey','slavicmyths:kurgan_voevoda','slavicmyths:unresting_prince']})
  shield=Image.new('RGBA',(32,32));d=ImageDraw.Draw(shield);d.polygon([(4,5),(16,2),(28,5),(25,23),(16,30),(7,23)],fill='#6683a866',outline='#c4cef2cc');d.line([(16,5),(16,25)],fill='#c4cef2aa',width=2);d.line([(8,12),(23,12)],fill='#c4cef299',width=1);p=RES/'assets/slavicmyths/textures/entity/rune_shield.png';p.parent.mkdir(parents=True,exist_ok=True);shield.save(p)
  cracked=shield.copy();d=ImageDraw.Draw(cracked);d.line([(16,2),(13,10),(20,14),(12,20),(16,29)],fill=(0,0,0,0),width=2);d.line([(20,14),(27,9)],fill=(0,0,0,0),width=2);cracked.save(p.with_name('rune_shield_cracked.png'))
- out=ROOT/'docs/media/rare-runes-1343';out.mkdir(parents=True,exist_ok=True);sheet=Image.new('RGB',(960,360),'#201b24');d=ImageDraw.Draw(sheet)
+ out=ROOT/'art/media/rare-runes-1343';out.mkdir(parents=True,exist_ok=True);sheet=Image.new('RGB',(960,360),'#201b24');d=ImageDraw.Draw(sheet)
  for n,(id,(ru,en,im)) in enumerate(ids.items()):x=(n%6)*160;y=(n//6)*180;image=im.resize((128,128),Image.Resampling.NEAREST);sheet.paste(image,(x+16,y+6),image);d.text((x+5,y+145),id.replace('rune_',''),fill='#ddd4df')
  sheet.save(out/'items.png');print('6 rare runes, 4 named fragments, 4 restorations, 4 source loot overlays')
  # Preserve the current combat/model overlay when regenerating historical resources.

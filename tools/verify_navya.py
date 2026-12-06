@@ -4,7 +4,7 @@ import hashlib,json,subprocess,sys,zipfile
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths'
-REPORT=ROOT/'docs/implementation/navya-grove'
+REPORT=ROOT/'history/implementation/navya-grove'
 PRESERVATION_REF=sys.argv[sys.argv.index('--preservation-ref')+1] if '--preservation-ref' in sys.argv else '275ecaa5'
 
 def baseline(path):
@@ -64,7 +64,7 @@ def main():
    before=json.loads(baseline(relative));after=json.loads(path.read_text())
    assert all(v in after['values'] for v in before['values']),('removed vanilla integration tag value',relative)
  # Previous HELL terrain profile must remain byte-for-byte unchanged.
- inherited=json.loads((ROOT/'docs/implementation/hell-patch1/source-manifest.json').read_text())
+ inherited=json.loads((ROOT/'history/implementation/hell-patch1/source-manifest.json').read_text())
  for path,digest in inherited['productionDelta'].items():
   raw=(ROOT/path).read_bytes()
   if path=='gradle.properties' and '--version-bump-from' in sys.argv:

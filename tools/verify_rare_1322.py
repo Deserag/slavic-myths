@@ -31,7 +31,7 @@ with zipfile.ZipFile(jar) as z:
  for p in RES.rglob('*'):
   if p.is_file() and p.relative_to(RES).as_posix()!='META-INF/neoforge.mods.toml':check(z.read(p.relative_to(RES).as_posix())==p.read_bytes(),'JAR differs '+str(p))
  for cls in ('RareWeapons','RareCombat','RareBleedEffect','DisorientationEffect','LikhoStaffItem'):check('org/slavicmyths/combat/'+cls+'.class' in z.namelist(),'Missing production class')
-receipt=json.loads((ROOT/'docs/verification/polymc-1.3.2.1-installation.json').read_text());baseline=Path(receipt['installed']);check(hashlib.sha256(baseline.read_bytes()).hexdigest()==receipt['sha256'],'Baseline changed')
+receipt=json.loads((ROOT/'tests/verification/polymc-1.3.2.1-installation.json').read_text());baseline=Path(receipt['installed']);check(hashlib.sha256(baseline.read_bytes()).hexdigest()==receipt['sha256'],'Baseline changed')
 preserved=0;changed=[]
 with zipfile.ZipFile(baseline) as z:
  for name in z.namelist():
@@ -45,4 +45,4 @@ with zipfile.ZipFile(baseline) as z:
   elif name=='data/slavicmyths/loot_table/entities/ataman.json':check(new['pools'][:-1]==old['pools'],'Old ataman drops changed')
   else:raise AssertionError('Unexpected old resource change '+name)
 report={'version':version,'checks':checks,'preserved_old_resources':preserved,'additive_changed_resources':changed,'new_item_ids':['slavicmyths:'+i for i in art.NAMES],'jar':str(jar),'bytes':jar.stat().st_size,'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'client_launches':0,'performance_measured':False}
-(ROOT/'docs/verification/rare-weapons-1.3.2.2-resources.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))
+(ROOT/'tests/verification/rare-weapons-1.3.2.2-resources.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))

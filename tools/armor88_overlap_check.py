@@ -1,7 +1,7 @@
 """Visible coplanar front-plane intersections in actual idle native meshes (offline only)."""
 from pathlib import Path
 import json,itertools
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-full'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-full'
 def intersections(sample):
  faces=[]
  for f in sample['layers'][1]['faces']:

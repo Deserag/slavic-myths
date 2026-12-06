@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,shutil,subprocess,sys,tempfile,zipfile
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87';A=R/'src/main/resources/assets/slavicmyths'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--generators',action='store_true');parser.add_argument('--jar',action='store_true');args=parser.parse_args();checks=[]
@@ -87,7 +87,7 @@ def main():
   work=R/'work';work.mkdir(exist_ok=True);sandbox=Path(tempfile.mkdtemp(prefix='weapons87-generators-',dir=work));check(sandbox.resolve().is_relative_to(work.resolve()),'sandbox inside workspace work directory');shutil.copytree(R/'src/main/resources',sandbox/'src/main/resources');(sandbox/'tools').mkdir()
   scripts=['weapon_patch_assets.py','weapon_feedback_assets.py','weapon_visual_repair_assets.py','poloz_full_assets.py','weapons87_flails.py','weapons87_grips.py','weapons87_flail_motion.py','weapons87_spears.py','weapons87_silver_mace.py','weapons87_storm_staff.py','weapons87_tugarin_icon.py','weapons87_whip.py','weapons87_balance_b.py','weapons87_likho_gui.py','weapons87_unique_art.py']
   for name in scripts:shutil.copy2(R/'tools'/name,sandbox/'tools'/name)
-  shutil.copytree(O/'blueprints/uniques-p20-p25',sandbox/'docs/implementation/weapons87/blueprints/uniques-p20-p25')
+  shutil.copytree(O/'blueprints/uniques-p20-p25',sandbox/'history/implementation/weapons87/blueprints/uniques-p20-p25')
   shutil.copytree(R/'tools/weapon-art-original',sandbox/'tools/weapon-art-original');src=sandbox/'src/main/resources';initial={p.relative_to(src).as_posix():sha(p) for p in src.rglob('*') if p.is_file()};runs=[]
   for name in ['weapons87_flails.py','weapon_visual_repair_assets.py','weapon_feedback_assets.py','weapon_patch_assets.py','poloz_full_assets.py','weapons87_flails.py']:
    flags=['--apply'] if name=='weapons87_flails.py' else ['--weapon-only'] if name=='poloz_full_assets.py' else []

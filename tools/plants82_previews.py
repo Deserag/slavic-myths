@@ -6,7 +6,7 @@ from pathlib import Path
 import math,json,zipfile
 from PIL import Image,ImageDraw,ImageFont
 import plants82_assets as art
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/plants-82'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/plants-82'
 FONT=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',12)
 def texture(name,phase):
  folder='item' if name=='cabbage' else 'block'

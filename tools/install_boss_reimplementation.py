@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve()
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
-    gate=json.loads((ROOT/'docs/verification/boss-reimplementation/gates.json').read_text())
+    gate=json.loads((ROOT/'tests/verification/boss-reimplementation/gates.json').read_text())
     assert gate['build']=='clean build PASS' and gate['boss_server_tests']==40 and gate['combat_server_tests']==63
     assert gate['native_model_checks']==9176 and gate['rare_rune_checks']==20491 and gate['resources']=='PASS'
     source=ROOT/'build/libs'/('slavicmyths-'+gate['version']+'.jar');assert digest(source)==gate['sha256']
@@ -29,5 +29,5 @@ def main():
         if target.exists():target.unlink()
         shutil.move(str(saved),str(prior));raise
     receipt={'version':gate['version'],'installed':str(target),'sha256':gate['sha256'],'backup':str(saved),'previous_sha256':oldhash,'protected_files_unchanged':len(protected),'client_launches':0,'active_slavic_jars':1,'minecraft':'1.21.1','neoforge':'21.1.255'}
-    (ROOT/'docs/verification'/('polymc-'+gate['version']+'-installation.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt,ensure_ascii=False))
+    (ROOT/'tests/verification'/('polymc-'+gate['version']+'-installation.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt,ensure_ascii=False))
 if __name__=='__main__':main()

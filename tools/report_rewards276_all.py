@@ -1,7 +1,7 @@
 """Render the single owner-facing report from measured offline receipts."""
 import json
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/loot276-all-20261026'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/loot276-all-20261026'
 def load(n):return json.loads((O/n).read_text(encoding='utf8'))
 def f(n):return f'{n:.4f}'.rstrip('0').rstrip('.')
 def main():

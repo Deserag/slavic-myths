@@ -43,7 +43,7 @@ public final class Weapons87Player {
             }
             var row=new JsonObject();row.addProperty("body",slim?"Alex":"Steve");row.addProperty("pose",poseName);row.addProperty("texture","minecraft:textures/entity/player/"+(slim?"slim/alex":"wide/steve")+".png");row.add("faces",faces);row.add("hands",hands);samples.add(row);
         }
-        Files.writeString(Path.of("docs/implementation/weapons87/player-native.json"),new GsonBuilder().create().toJson(samples));
+        Files.writeString(Path.of("history/implementation/weapons87/player-native.json"),new GsonBuilder().create().toJson(samples));
         System.out.println("WEAPONS87_PLAYER: 8 actual baked ModelPart/UV samples + native hand matrices; no entities/world/game");
     }
 }

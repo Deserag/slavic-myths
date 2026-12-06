@@ -10,7 +10,7 @@ import numpy as np
 import weapons87_geometry as g
 from weapons87_flails import TILE
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'docs/implementation/weapons87/continuation53/thrown'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'history/implementation/weapons87/continuation53/thrown'
 MATERIALS=('stone','gold','iron','silver','diamond','perunite','netherite')
 def models():
     result={}

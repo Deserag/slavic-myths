@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import materials81_n98_t99 as art
 
 root=Path(__file__).resolve().parents[1]
-out=root/'docs/implementation/materials-81/N98-T99'
+out=root/'history/implementation/materials-81/N98-T99'
 for label,names in [('natural',art.NATURAL),('stone-gold',art.TIPS[:4]),('iron-silver',art.TIPS[4:])]:
     board=Image.new('RGB',(1200,470),'#252b34');draw=ImageDraw.Draw(board)
     draw.text((10,8),f'#{98 if label=="natural" else 99} {label}: actual PNG A/B. OFFLINE source preview, NOT Minecraft screenshots.',fill='white')

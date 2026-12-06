@@ -3,7 +3,7 @@ from pathlib import Path
 from io import BytesIO
 import math,json
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/skim-77/after'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/skim-77/after'
 PAL={'coat':['#4F3830','#211E1C','#80614B','#654234'],'mane':['#282122','#211E1C','#654234','#4F3830'],'warm':['#654234','#352624','#80614B','#4F3830'],'scar':['#872C2B','#5C2525','#D35B38','#982E2A'],'bone':['#D5C29E','#9B896A','#E0DBC0','#B3A17F'],'claw':['#D5C29E','#9B896A','#F0E2C4','#B6AA90'],'nose':['#211E1C','#171416','#4F3830','#322726'],'mouth':['#5A222B','#291A20','#873A3D','#702A31'],'eye':['#F4B73D','#B9492E','#FFD772','#F18436']}
 def changed(p,b):
  p.parent.mkdir(parents=True,exist_ok=True)

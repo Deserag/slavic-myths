@@ -44,5 +44,5 @@ public final class AbandonedTerrainGameTests {
         write("natural-candidates.json",report);
         t.assertTrue(totalAccepted>0,"No naturally accepted abandoned complex in measured mountain candidates");t.succeed();
     }
-    private static void write(String name,com.google.gson.JsonElement data)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"docs/verification/chud-1.5.2",name);java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data));}
+    private static void write(String name,com.google.gson.JsonElement data)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"tests/verification/chud-1.5.2",name);java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data));}
 }

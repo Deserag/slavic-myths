@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,math
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/creative-cache-40'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/creative-cache-40'
 m=json.loads((R/'src/main/resources/assets/slavicmyths/models/item/sanctuary_ritual_cache.json').read_text());tex=Image.open(R/'src/main/resources/assets/slavicmyths/textures/item/sanctuary_ritual_cache.png').convert('RGBA')
 im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)
 def project(v):

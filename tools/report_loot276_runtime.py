@@ -1,7 +1,7 @@
 """Owner-facing integration results, with explicit limits instead of synthetic acceptance."""
 import collections,json,hashlib,shutil,re
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/loot276-runtime-20261026'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/loot276-runtime-20261026'
 def load(n):return json.loads((O/n).read_text(encoding='utf8'))
 def xyz(v):
     x=(v>>38)&0x3ffffff;z=(v>>12)&0x3ffffff;y=v&4095

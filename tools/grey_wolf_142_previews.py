@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'docs/verification/grey_wolf_1.4.2/previews'
+ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'tests/verification/grey_wolf_1.4.2/previews'
 OUT.mkdir(parents=True,exist_ok=True)
 names=['ring_of_grey_pack','finist_bow','finist_bow_pulling_0','finist_bow_pulling_1','finist_bow_pulling_2','finist_quiver']
 im=Image.new('RGB',(960,390),'#282B30');d=ImageDraw.Draw(im)

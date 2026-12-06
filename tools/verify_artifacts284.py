@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,subprocess,zipfile,tempfile,shutil
 import artifacts284_resources as overlay
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/artifacts284-20261025';checks=[]
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/artifacts284-20261025';checks=[]
 def check(ok,label):
  if not ok:raise AssertionError(label)
  checks.append(label)

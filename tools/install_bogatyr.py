@@ -4,11 +4,11 @@ Never starts Minecraft; aborts if a client is running or the installed JAR chang
 """
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import datetime,hashlib,json,shutil,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/bogatyr-1.7.1'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/bogatyr-1.7.1'
 gate=json.loads((O/'resource-gates.json').read_text(encoding='utf8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 source=R/'build/libs/slavicmyths-1.7.1.jar'

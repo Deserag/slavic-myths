@@ -1,6 +1,7 @@
+from documentation_path import documentation_path
 from pathlib import Path
 import json,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/karachun-1.9.2';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/karachun-1.9.2';O.mkdir(parents=True,exist_ok=True)
 s=(R/'tools/install_morozko.ps1').read_text(encoding='utf-8').replace('morozko-1.9.1','karachun-1.9.2').replace('slavicmyths-1.9.1','slavicmyths-1.9.2').replace('morozko-clean-build.log','karachun-clean-build.log').replace("version='1.9.1'","version='1.9.2'").replace('Морозко 1.9.1','Карачуна 1.9.2').replace('org.multimc','org.multimc|org.polymc')
 (R/'tools/install_karachun.ps1').write_text(s,encoding='utf-8')
 gate=json.loads((O/'resource-gates.json').read_text(encoding='utf-8')) if (O/'resource-gates.json').exists() else None
@@ -17,7 +18,7 @@ header=f'''## Испытание Карачуна — 1.9.2, 2026-10-13
 
 '''
 for file in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/file;old=p.read_text(encoding='utf-8');marker='## Испытание Карачуна — 1.9.2, 2026-10-13\n';
+ p=documentation_path(R, file);old=p.read_text(encoding='utf-8');marker='## Испытание Карачуна — 1.9.2, 2026-10-13\n';
  if old.startswith(marker):old=old[old.index('\n## ',len(marker))+1:]
  p.write_text(header+old,encoding='utf-8')
 report=f'''# Карачун 1.9.2 — фактическая реализация

@@ -1,7 +1,7 @@
 """Read-only #78 event/resource/callsite audit. Never synthesizes or changes audio."""
 from pathlib import Path
 import csv,json,re,hashlib,sys
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/bogatyr-78'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/bogatyr-78'
 sys.path.insert(0,str(R/'.tools/audio-libs'))
 import soundfile as sf
 import numpy as np

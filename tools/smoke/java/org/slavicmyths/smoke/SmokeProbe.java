@@ -199,7 +199,7 @@ public final class SmokeProbe {
             Minecraft mc = Minecraft.getInstance();
             LOG.info("SMOKE: initial screen {}", mc.screen);
             try (NativeImage picture = ScreenShotHelper.takeScreenshot(mc.getWindow().getWidth(),mc.getWindow().getHeight(),mc.getMainRenderTarget())) {
-                picture.writeToFile(new File("../docs/verification/startup-0.4.png"));
+                picture.writeToFile(new File("../tests/verification/startup-0.4.png"));
             } catch (Exception ex) { LOG.error("SMOKE startup capture failed",ex); }
         }
         if (event.phase != TickEvent.Phase.END || !sceneReady) return;
@@ -223,7 +223,7 @@ public final class SmokeProbe {
         if (frames == 600) { sceneReady = false; mc.level.disconnect(); mc.clearLevel(); mc.stop(); return; }
         if (frames != 120 && frames != 300 && frames != 440 && frames != 560) return;
         try (NativeImage picture = ScreenShotHelper.takeScreenshot(mc.getWindow().getWidth(),mc.getWindow().getHeight(),mc.getMainRenderTarget())) {
-            File output = new File("../docs/verification/" + (frames==120 ? "spirits-0.4-ingame.png" : frames==300 ? "book-0.4.png" : frames==440 ? "shrine-0.4.png" : "jei-0.4.png"));
+            File output = new File("../tests/verification/" + (frames==120 ? "spirits-0.4-ingame.png" : frames==300 ? "book-0.4.png" : frames==440 ? "shrine-0.4.png" : "jei-0.4.png"));
             picture.writeToFile(output);
             LOG.info("SMOKE PASS: captured in-game frame {}",output.getAbsolutePath());
         } catch (Exception ex) { LOG.error("SMOKE screenshot failed",ex); }

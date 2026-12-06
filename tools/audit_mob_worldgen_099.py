@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'src/main/java/org/slavicmyths'
 DATA = ROOT / 'src/main/resources/data/slavicmyths'
-REPORT = ROOT / 'docs/verification/mob-worldgen-0.9.9'
+REPORT = ROOT / 'tests/verification/mob-worldgen-0.9.9'
 
 def read(path):
     return path.read_text(encoding='utf-8')
@@ -37,7 +37,7 @@ def main():
         render = ', '.join(p for p, text in sources.items() if p.startswith('client/') and (ident in text or row['class'].rsplit('.', 1)[-1] in text) and ('Renderer' in p or p.endswith('ClientSetup.java')))
         problems = 'implemented; headless windows/family checks; manual combat/navigation/visual QA pending' if category in {'FULL_REWORK', 'MAJOR_REWORK'} else 'full kit/loot/audio review pending'
         lines.append(f"| {row['id']} | {row['class']} | {stats} | {', '.join(row['spawnEggs']) or '—'} | {spawns} | {str(loot.relative_to(ROOT)) if loot.exists() else 'class-defined / source review'} | {audio} | {render or 'helper renderer registration review'} | {category} | {problems} |")
-    target = ROOT / 'docs/mobs/MOB_REGISTRY_AUDIT_0.9.9.md'
+    target = ROOT / 'design/mobs/MOB_REGISTRY_AUDIT_0.9.9.md'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     worldgen = []

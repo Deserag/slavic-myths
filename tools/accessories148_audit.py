@@ -3,9 +3,9 @@ from pathlib import Path
 import csv,hashlib,json,re
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'docs/implementation/accessories-148/audit'
-BEFORE=ROOT/'docs/implementation/accessories-148/before'
-BASELINE=json.loads((ROOT/'docs/implementation/accessories-148/baseline.json').read_text())
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'history/implementation/accessories-148/audit'
+BEFORE=ROOT/'history/implementation/accessories-148/before'
+BASELINE=json.loads((ROOT/'history/implementation/accessories-148/baseline.json').read_text())
 def original(p):
  q=BEFORE/p.relative_to(ROOT)
  return q if q.exists() else p

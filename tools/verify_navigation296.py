@@ -35,5 +35,5 @@ def main():
   for path in OWNED:
    cls=path.removeprefix('src/main/java/').removesuffix('.java')+'.class';assert z.read(cls)==(R/'build/classes/java/main'/cls).read_bytes(),('class packaging mismatch',cls)
  out={'scope':'SOURCE/RESOURCES/PRODUCTION_JAR_ONLY','baseline':BASE,'jar':str(jar),'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'sources':{p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in OWNED+LANG},'minecraft_launches':0,'visual':'NOT_RUN','relog':'NOT_RUN','MP':'NOT_RUN'}
- (R/'docs/implementation/navigation296-20261025/source-jar.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print('PASS scoped #296 source, public projection, protocol preservation, RU/EN overlay and production class packaging')
+ (R/'history/implementation/navigation296-20261025/source-jar.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print('PASS scoped #296 source, public projection, protocol preservation, RU/EN overlay and production class packaging')
 if __name__=='__main__':main()

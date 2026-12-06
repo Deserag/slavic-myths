@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1] / 'docs/implementation/hell-patch1'
+ROOT = Path(__file__).resolve().parents[1] / 'history/implementation/hell-patch1'
 before = json.loads((ROOT/'vanilla-columns.json').read_text())
 after = json.loads((ROOT/'candidate-columns.json').read_text())
 assert len(before) == len(after) == 20

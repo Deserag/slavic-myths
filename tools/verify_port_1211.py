@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT/'src/main/resources'
 partial = '--resources-only' in sys.argv
 navigation = '--navigation' in sys.argv
-OUT = ROOT/('docs/verification/navigation-0.9.5' if navigation else 'docs/port')
+OUT = ROOT/('tests/verification/navigation-0.9.5' if navigation else 'maintenance/porting')
 OUT.mkdir(parents=True,exist_ok=True)
 errors = []
 def check(ok, text):
     if not ok:
         errors.append(text)
 
-baseline = json.loads((ROOT/'docs/port/baseline-0.9.3.json').read_text(encoding='utf-8'))
+baseline = json.loads((ROOT/'maintenance/porting/baseline-0.9.3.json').read_text(encoding='utf-8'))
 properties = dict(line.split('=',1) for line in (ROOT/'gradle.properties').read_text().splitlines()
                   if '=' in line and not line.startswith('#'))
 check(properties['minecraft_version'] == '1.21.1','Minecraft target')

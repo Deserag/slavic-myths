@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,zipfile,hashlib,io,csv
 from PIL import Image
-R=Path(__file__).resolve().parents[1];out=R/'docs/verification/nochnitsa-1.6.4';J=R/'build/libs/slavicmyths-1.6.4.jar';checks=0
+R=Path(__file__).resolve().parents[1];out=R/'tests/verification/nochnitsa-1.6.4';J=R/'build/libs/slavicmyths-1.6.4.jar';checks=0
 def need(b,s):
  global checks;checks+=1
  if not b:raise AssertionError(s)

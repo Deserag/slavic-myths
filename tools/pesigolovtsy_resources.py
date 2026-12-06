@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math,csv
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';S=R/'docs/pesigolovtsy/source';S.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';S=R/'design/pesigolovtsy/source';S.mkdir(parents=True,exist_ok=True)
 SPEC=R/'work/pesigolovtsy-spec/Slavic_Myths_1.6.3_Pesigolovtsy_Codex_TZ'
 def write(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 all_roles={}

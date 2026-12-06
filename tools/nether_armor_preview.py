@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from PIL import Image,ImageDraw
 from nether327_preview import view,VIEWS
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/2026-10-29-hell-remaining/native-armor'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/2026-10-29-hell-remaining/native-armor'
 def main():
  data=json.loads((O/'models.json').read_text(encoding='utf-8'));tex=Image.open(O/'texture.png').convert('RGBA');sheet=Image.new('RGB',(1800,800),'#18171f')
  for row,(name,model) in enumerate(data.items()):

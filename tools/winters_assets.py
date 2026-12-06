@@ -7,7 +7,7 @@ def write(p,value):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def main():
  for name,ref in [('amulet_two_winters','04_amulet_neutral_32.png'),('amulet_two_winters_morozko','05_amulet_morozko_32.png'),('amulet_two_winters_karachun','06_amulet_karachun_32.png')]:
-  source=R/'docs/specs/1.9.7/references'/ref;im=Image.open(source)
+  source=R/'specifications/versions/1.9.7/references'/ref;im=Image.open(source)
   assert im.size==(32,32) and im.mode=='RGBA' and im.getextrema()[3][0]==0
   dest=A/'textures/item'/f'{name}.png';dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
   model={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}}
@@ -37,6 +37,6 @@ def main():
  'aura_0':'The Nether aura gathers. Find an Amulet of Two Winters','aura_1':'Nether aura: Weakness I','aura_2':'Nether aura: Weakness II, damage every 4 s','aura_3':'Nether aura: Weakness II, damage every 3 s'}
  for lang,strings in [('ru_ru',ru),('en_us',en)]:
   p=A/'lang'/f'{lang}.json';data=json.loads(p.read_text(encoding='utf-8'));data.update({k if '.' in k else 'winters.slavicmyths.'+k:v for k,v in strings.items()});write(p,data)
- out=R/'docs/verification/winters-1.9.7';out.mkdir(parents=True,exist_ok=True)
+ out=R/'tests/verification/winters-1.9.7';out.mkdir(parents=True,exist_ok=True)
  (out/'ASSETS.md').write_text('## Assets 1.9.7\n\nThree unchanged 32×32 RGBA pixel sprites supplied by the user in the task archive. No poster textures are packaged. Flat generated item models use native vanilla transforms. Sounds use vanilla Minecraft events; no external OGG or new audio licenses. Cold wave: twelve local dust particles over ten ticks; shield: six snowflakes per second; aura: two dust particles every five seconds.\n',encoding='utf-8')
 if __name__=='__main__':main()

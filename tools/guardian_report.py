@@ -1,7 +1,8 @@
 """Document verified production output separately from unperformed gameplay QA."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/guardians-1.9.4'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/guardians-1.9.4'
 g=json.loads((O/'resource-gates.json').read_text(encoding='utf-8'));i=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
 assert g['status']==i['status']=='PASS' and g['sha256']==i['sha256']
 intro=f"""## Осквернённые хранители — 1.9.4, 2026-10-13
@@ -14,11 +15,11 @@ Clean build, семь offline наборов и {g['checks']} production/resourc
 
 """
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;old=p.read_text(encoding='utf-8')
+ p=documentation_path(R, name);old=p.read_text(encoding='utf-8')
  if not old.startswith('## Осквернённые хранители — 1.9.4'):p.write_text(intro+old,encoding='utf-8')
 report=f"""# Осквернённые хранители — 1.9.4
 
-Статус реализации: **Complete; игровая приёмка не выполнялась**. Задание: docs/specs/1.9.4. Фактический target сохранён: Minecraft 1.21.1 / NeoForge 21.1.255 / Java 21 / official mappings / slavicmyths; указания архивного ТЗ про 1.16.5 не меняют действующую платформу.
+Статус реализации: **Complete; игровая приёмка не выполнялась**. Задание: specifications/versions/1.9.4. Фактический target сохранён: Minecraft 1.21.1 / NeoForge 21.1.255 / Java 21 / official mappings / slavicmyths; указания архивного ТЗ про 1.16.5 не меняют действующую платформу.
 
 ## Сделано
 
@@ -61,8 +62,8 @@ PolyMC Testing обновлён: один JAR 1.9.4, {i['other_files_preserved']
 5. Сделать настоящий restart/перезаход, оценить модели/анимации/звук на всех ракурсах и измерить нагрузку. Не перезаписывать пользовательские миры.
 """
 (O/'REPORT.md').write_text(report,encoding='utf-8');(O/'03_REPORT.md').write_text(report,encoding='utf-8')
-(O/'CHECKLIST.md').write_text("# Приёмка 1.9.4\n\n- [x] Два реальных encounter controllers и независимые модели/анимации/ресурсы.\n- [x] Старые hooks/ритуальные флаги, персональные claims и lore.\n- [x] Clean build, семь offline suites, production/resource gates, PolyMC replacement.\n- [ ] A/B: старый игровой мир и визуальная приёмка относительно approved refs.\n- [ ] C/D: полный бой, телеграфы, counterplay, пороги и очищение.\n- [ ] E/G: реальный MP, полный инвентарь, restart/unload/relog и crash/recovery.\n- [ ] F: runtime звук, HUD, частицы, анимации и измерение нагрузки.\n\nПолная игровая матрица: docs/specs/1.9.4/04_ACCEPTANCE.md. Реальных запусков 0.\n",encoding='utf-8')
-(O/'CONTINUE.md').write_text("# Продолжение\n\nСначала выполнить ручную матрицу docs/specs/1.9.4/04_ACCEPTANCE.md на копии тестового мира; исходный код guardians/, клиентские Guardian*, генератор guardian_assets.py, отчёт REPORT.md. Не повторять полный аудит репозитория. Не считать offline gates игровыми проверками. Будущие оберег/рецепт/Лихо/гора/Горыныч добавляются только по отдельному заданию.\n",encoding='utf-8')
-p=R/'README.md';s=p.read_text(encoding='utf-8').replace('**Версия 1.9.3 ·','**Версия 1.9.4 ·');s+="\n\n1.9.4: два осквернённых хранителя в существующих святынях, очищение и персональные половины оберега. PolyMC Testing обновлён после успешных gates; игровых запусков 0. [Отчёт](docs/verification/guardians-1.9.4/REPORT.md).\n";p.write_text(s,encoding='utf-8')
+(O/'CHECKLIST.md').write_text("# Приёмка 1.9.4\n\n- [x] Два реальных encounter controllers и независимые модели/анимации/ресурсы.\n- [x] Старые hooks/ритуальные флаги, персональные claims и lore.\n- [x] Clean build, семь offline suites, production/resource gates, PolyMC replacement.\n- [ ] A/B: старый игровой мир и визуальная приёмка относительно approved refs.\n- [ ] C/D: полный бой, телеграфы, counterplay, пороги и очищение.\n- [ ] E/G: реальный MP, полный инвентарь, restart/unload/relog и crash/recovery.\n- [ ] F: runtime звук, HUD, частицы, анимации и измерение нагрузки.\n\nПолная игровая матрица: specifications/versions/1.9.4/04_ACCEPTANCE.md. Реальных запусков 0.\n",encoding='utf-8')
+(O/'CONTINUE.md').write_text("# Продолжение\n\nСначала выполнить ручную матрицу specifications/versions/1.9.4/04_ACCEPTANCE.md на копии тестового мира; исходный код guardians/, клиентские Guardian*, генератор guardian_assets.py, отчёт REPORT.md. Не повторять полный аудит репозитория. Не считать offline gates игровыми проверками. Будущие оберег/рецепт/Лихо/гора/Горыныч добавляются только по отдельному заданию.\n",encoding='utf-8')
+p=R/'README.md';s=p.read_text(encoding='utf-8').replace('**Версия 1.9.3 ·','**Версия 1.9.4 ·');s+="\n\n1.9.4: два осквернённых хранителя в существующих святынях, очищение и персональные половины оберега. PolyMC Testing обновлён после успешных gates; игровых запусков 0. [Отчёт](tests/verification/guardians-1.9.4/REPORT.md).\n";p.write_text(s,encoding='utf-8')
 p=R/'CHANGELOG.md';p.write_text("# 1.9.4 — Осквернённые хранители\n\nДва самостоятельных хранителя в залах 1.9.3, локальные фазовые бои, очищение, персональные части оберега, модели/анимации/звуки/сказания. Старые шаблоны, обычные рецепты и лут сохранены. Build/offline/resource gates PASS; PolyMC Testing обновлён; игровых запусков 0.\n\n"+p.read_text(encoding='utf-8'),encoding='utf-8')
 print('GUARDIAN_DOCUMENTATION_PASS')

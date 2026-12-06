@@ -4,7 +4,7 @@ import csv, sys, json
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'.tools/audio-libs'))
 import numpy as np
 import soundfile as sf
-O=R/'docs/audio-review'
+O=R/'art/audio/review'
 pairs=[r['members'].split(';') for r in csv.DictReader((O/'DUPLICATES.csv').open(encoding='utf-8-sig')) if r['kind']=='ENVELOPE_SCREEN_ONLY']
 cache={}
 for name in sorted({p for pair in pairs for p in pair}):

@@ -6,7 +6,7 @@ from pathlib import Path
 import math,json,zipfile
 from PIL import Image,ImageDraw,ImageFont
 import meat83_assets as art
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/meat-83'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/meat-83'
 FONT=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',12)
 def texture(name,phase):
  folder='item'

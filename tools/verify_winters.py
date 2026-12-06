@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json,hashlib,zipfile,subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/winters-1.9.7';J=R/'build/libs/slavicmyths-1.9.7.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/winters-1.9.7';J=R/'build/libs/slavicmyths-1.9.7.jar';checks=0
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def need(value,message):
  global checks
@@ -30,7 +30,7 @@ def main():
   for n in names:
    if n.endswith('.json'):json.loads(z.read(n));need(True,'valid JSON '+n)
   for mode,ref in [('amulet_two_winters','04_amulet_neutral_32.png'),('amulet_two_winters_morozko','05_amulet_morozko_32.png'),('amulet_two_winters_karachun','06_amulet_karachun_32.png')]:
-   n='assets/slavicmyths/textures/item/'+mode+'.png';need(z.read(n)==(R/'docs/specs/1.9.7/references'/ref).read_bytes(),'exact provided pixel sprite '+mode)
+   n='assets/slavicmyths/textures/item/'+mode+'.png';need(z.read(n)==(R/'specifications/versions/1.9.7/references'/ref).read_bytes(),'exact provided pixel sprite '+mode)
    im=Image.open(res/n);need(im.mode=='RGBA' and im.size==(32,32) and im.getextrema()[3][0]==0,'32px transparent sprite')
    need('assets/slavicmyths/models/item/'+mode+'.json' in names,'native generated model '+mode)
   for lang in ['ru_ru','en_us']:

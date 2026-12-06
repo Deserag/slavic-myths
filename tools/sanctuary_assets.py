@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 from nbtlib import File,Compound,List,Int,String,Long
 import io,gzip,json,math,random,hashlib,re,wave,struct,subprocess,shutil
 from morozko_assets import write,merge
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/sanctuaries-1.9.3'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/sanctuaries-1.9.3'
 class Layout:
  def __init__(self,spring=False):self.spring=spring;self.width=96 if spring else 80;self.depth=86 if spring else 76;self.cells={};self.markers=[]
  def put(self,x,y,z,name,**props):
@@ -363,7 +363,7 @@ def language():
  apply_rituals273()
 
 def main():
- O.mkdir(parents=True,exist_ok=True);spec=R/'docs/specs/1.9.3';rows=[re.match(r'([a-f0-9]{64})  (.+)',s) for s in (spec/'00_START_HERE/04_SHA256_MANIFEST.txt').read_text(encoding='utf-8').splitlines()];rows=[m for m in rows if m];assert rows and all(hashlib.sha256((spec/m[2]).read_bytes()).hexdigest()==m[1] for m in rows)
+ O.mkdir(parents=True,exist_ok=True);spec=R/'specifications/versions/1.9.3';rows=[re.match(r'([a-f0-9]{64})  (.+)',s) for s in (spec/'00_START_HERE/04_SHA256_MANIFEST.txt').read_text(encoding='utf-8').splitlines()];rows=[m for m in rows if m];assert rows and all(hashlib.sha256((spec/m[2]).read_bytes()).hexdigest()==m[1] for m in rows)
  layouts=[fire().save(),spring().save()];icons();block_assets();loot();recipes();worldgen();audio();language();print('SANCTUARY_ASSETS_PASS',len(rows),'spec files;',sum(len(l['tiles']) for l in layouts),'native tiles;',sum(l['blocks'] for l in layouts),'authored blocks')
 if __name__=='__main__':main()
 

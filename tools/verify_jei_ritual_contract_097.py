@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json
-R=Path('.');javap=Path('C:/Program Files/Java/jdk-21.0.12/bin/javap.exe');cp=str(R/'build/classes/java/main');out=R/'docs/verification/swamp-0.9.7';out.mkdir(exist_ok=True)
+R=Path('.');javap=Path('C:/Program Files/Java/jdk-21.0.12/bin/javap.exe');cp=str(R/'build/classes/java/main');out=R/'tests/verification/swamp-0.9.7';out.mkdir(exist_ok=True)
 code=subprocess.check_output([str(javap),'-c','-p','-classpath',cp,'org.slavicmyths.compat.JeiRituals'],text=True)
 section=code.split('public void registerRecipeCatalysts')[1].split('private static')[0]
 assert 'anewarray' in section and 'RecipeType' in section and 'getstatic' in section and 'RECIPE_TYPE' in section

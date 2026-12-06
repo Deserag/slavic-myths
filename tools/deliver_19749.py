@@ -6,7 +6,7 @@ from decor_all_woods import targets, encoded
 import trophy110_art, trophy111_art
 
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/implementation/delivery-19749'
+O=R/'history/implementation/delivery-19749'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():

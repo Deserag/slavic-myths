@@ -8,7 +8,7 @@ from collections import Counter
 import hashlib, json, re, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/port'
+OUT = ROOT / 'maintenance/porting'
 OUT.mkdir(parents=True, exist_ok=True)
 snapshot = OUT / 'baseline-0.9.3.json'
 if snapshot.exists():
@@ -70,7 +70,7 @@ for p, source in sources.items():
         if '/compat/' in ev and 'jei' in source.lower():
             add('jei_category', name, ev)
 
-for p in (ROOT/'docs/verification').glob('*.json'):
+for p in (ROOT/'tests/verification').glob('*.json'):
     data = json.loads(p.read_text(encoding='utf-8-sig'))
     for field, kind in (('items','item'),('blocks','block'),('world_only_blocks','block')):
         for name in data.get(field, []):
@@ -120,7 +120,7 @@ if backup.exists():
     print(json.dumps(data['counts'],ensure_ascii=False))
     raise SystemExit('Preserved original source checkpoint; inventory corrected.')
 with zipfile.ZipFile(backup,'w',zipfile.ZIP_DEFLATED) as z:
-    for folder in ('src','tools','docs','gradle'):
+    for folder in ('src','tools','specifications','design','guides','maintenance','history','tests','gradle'):
         for p in (ROOT/folder).rglob('*'):
             if p.is_file() and '__pycache__' not in p.parts:
                 z.write(p,p.relative_to(ROOT))

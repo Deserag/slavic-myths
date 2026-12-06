@@ -1,6 +1,7 @@
+from documentation_path import documentation_path
 from pathlib import Path
 import json,shutil
-R=Path(__file__).resolve().parents[1];out=R/'docs/verification/visual-1.6.2';gate=json.loads((out/'resource-gates.json').read_text())
+R=Path(__file__).resolve().parents[1];out=R/'tests/verification/visual-1.6.2';gate=json.loads((out/'resource-gates.json').read_text())
 shutil.copy2(R/'work/visual-162/build.log',out/'build.log')
 for subsystem in ['earth','sivka','firebird']:shutil.copy2(R/f'work/{subsystem}/native-preview.png',out/f'{subsystem}-native-preview.png')
 report=f'''# Исправления 1.6.2 — 2026-10-10
@@ -45,6 +46,6 @@ Clean build PASS (49s); Earth6186/Sivka7107/Firebird200020/Visual8 offline PASS,
 
 '''
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;p.write_text(entry+p.read_text(encoding='utf8'),encoding='utf8')
-p=R/'docs/firebird/IMPLEMENTATION.md';p.write_text('> Обновление 1.6.2: по новому прямому указанию пользователя добавлено яйцо призыва; модель/лапы переработаны. Прежнее исключение яйца ниже описывает только 1.6.1. См. ../verification/visual-1.6.2/REPORT.md.\n\n'+p.read_text(encoding='utf8'),encoding='utf8')
+ p=documentation_path(R, name);p.write_text(entry+p.read_text(encoding='utf8'),encoding='utf8')
+p=R/'design/firebird/IMPLEMENTATION.md';p.write_text('> Обновление 1.6.2: по новому прямому указанию пользователя добавлено яйцо призыва; модель/лапы переработаны. Прежнее исключение яйца ниже описывает только 1.6.1. См. ../verification/visual-1.6.2/REPORT.md.\n\n'+p.read_text(encoding='utf8'),encoding='utf8')
 print('1.6.2 documentation updated; runtime acceptance NOT TESTED.')

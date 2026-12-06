@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/finist-1.7.4'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/finist-1.7.4'
 meshes=json.loads((R/'work/finist/meshes.json').read_text())
 def render(key,angle):
  tex=np.asarray(Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity'/({'finist':'finist.png','kartaus':'kartaus.png','falcon':'finist_falcon.png'}[key.split('_')[0]])))

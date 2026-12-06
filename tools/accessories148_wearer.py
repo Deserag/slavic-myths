@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw
 import armor88_preview as paint
 from accessories148_art import NEW,OLD
 RESUME='--resume' in sys.argv
-ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';O=ROOT/'docs/implementation/accessories-148';B=O/'before';OUT=O/'wearer';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';O=ROOT/'history/implementation/accessories-148';B=O/'before';OUT=O/'wearer';OUT.mkdir(exist_ok=True)
 @functools.lru_cache(maxsize=128)
 def tex(name):
  if name.startswith('minecraft:'):return np.array(Image.open(io.BytesIO(paint.Z.read('assets/minecraft/'+name.split(':')[1]))).convert('RGBA'))

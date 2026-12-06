@@ -5,7 +5,7 @@ explicit Minecraft1.21.1 HELL instance is touched; backup lives outside mods.
 """
 from pathlib import Path
 import datetime,json,hashlib,subprocess,zipfile,shutil
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/items286-20261026'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/items286-20261026'
 INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-2.0.0-HELL')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run():

@@ -47,6 +47,6 @@ for hero in ['ilya_muromets','dobrynya_nikitich','alyosha_popovich','finist']:
  trace.append(dict(hero=hero,before_end=asdict(b)))
  b.finish();check(b.recoveries==0 and b.state=='absent');check(b.summon());b.start('battle-2');check(b.exhausted()=='recovering' and b.recoveries==1)
  trace[-1]['next_battle']=asdict(b)
-O=Path(__file__).resolve().parents[1]/'docs/design-review/1.8.0-proposal/revision-2'
+O=Path(__file__).resolve().parents[1]/'art/review/design/1.8.0-proposal/revision-2'
 (O/'recovery-rule-checks.json').write_text(json.dumps(dict(status='DRAFT_MODEL_PASS',checks=checks,production_integration='NOT_IMPLEMENTED',minecraft_launches=0,trace=trace),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print('DRAFT_RECOVERY_MODEL_PASS checks='+str(checks)+' production integration NOT_IMPLEMENTED')

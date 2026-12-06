@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,zipfile,tomllib,struct
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/creatures-79'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/creatures-79'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  jar=R/'build/libs/slavicmyths-1.9.7.32.jar';resources=R/'build/resources/main';classes=R/'build/classes/java/main'

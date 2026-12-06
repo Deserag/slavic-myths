@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,zipfile,tomllib,struct
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/polymc-19745'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/polymc-19745'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  before=json.loads((O/'source-before.json').read_text());after={p.as_posix():sha(R/p) for p in map(Path,before)}

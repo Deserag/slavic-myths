@@ -8,14 +8,14 @@ from decor_all_woods import ROOT,TEXTURES,WOODS,ARCHIVE,targets,encoded,apply,ba
 from decor106_preview import Sources,material
 from verify_decor106 import model_refs
 
-OUT=ROOT/'docs/implementation/decor106-all-woods';A=TEXTURES.parent
+OUT=ROOT/'history/implementation/decor106-all-woods';A=TEXTURES.parent
 sha=lambda b:hashlib.sha256(b).hexdigest();checks=[]
 def check(ok,label):checks.append({'requirement':label,'status':'PASS' if ok else 'FAIL'});assert ok,label
 def execute(nodes,scope):exec(compile(ast.Module(body=nodes,type_ignores=[]),'isolated-real-wood-hook','exec'),scope)
 
 def main():
  baseline=json.loads((OUT/'workspace-before.json').read_text());prefix='src/main/resources/assets/slavicmyths/textures/'
- allowed={prefix+rel for rel in targets()}|{'tools/woodlands_0801.py','tools/gardens_resources.py','tools/rc2_visual_resources.py','tools/burial_084.py','docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md'}
+ allowed={prefix+rel for rel in targets()}|{'tools/woodlands_0801.py','tools/gardens_resources.py','tools/rc2_visual_resources.py','tools/burial_084.py','history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md'}
  changed=[p for p,h in baseline.items() if not (ROOT/p).is_file() or sha((ROOT/p).read_bytes())!=h]
  check(set(changed)<=allowed,'all original src/tools/status docs outside timber scope byte-exact')
  added={p.relative_to(ROOT).as_posix() for p in (ROOT/'src').rglob('*') if p.is_file()}-{p for p in baseline if p.startswith('src/')}

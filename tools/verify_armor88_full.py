@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,zipfile,tomllib,struct,subprocess,sys
 from PIL import Image
-R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-full'
+R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-full'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  base=json.loads((O/'baseline-sha256.json').read_text());scope=json.loads((O/'integration-scope.json').read_text());a=json.loads((O/'before-native.json').read_text());b=json.loads((O/'after-native.json').read_text());assert len(a)==len(b)==232
@@ -13,7 +13,7 @@ def main():
  own=set(scope['changed']+scope['added'])
  foreign=lambda n:n.startswith('src/main/java/org/slavicmyths/client/runeglow/') or n.startswith('src/main/resources/data/minecraft/tags/item/enchantable/') or n in ['src/main/resources/assets/slavicmyths/shaders/core/rune_glint.fsh','src/main/resources/assets/slavicmyths/shaders/core/rune_glint.vsh','src/main/resources/assets/slavicmyths/textures/misc/rune_glint.png']
  assert all(n in own or foreign(n) for n in changed+added),[n for n in changed+added if n not in own and not foreign(n)]
- other=json.loads((R/'docs/implementation/polymc-19745/source-before.json').read_text());assert all(sha(R/n)==other[n] for n in changed+added if foreign(n)), 'parallel agent source changed since installed45'
+ other=json.loads((R/'history/implementation/polymc-19745/source-before.json').read_text());assert all(sha(R/n)==other[n] for n in changed+added if foreign(n)), 'parallel agent source changed since installed45'
  for id in excluded:
   for n,h in base.items():
    if id in Path(n).name:assert sha(R/n)==h,('excluded accessory modified',n)

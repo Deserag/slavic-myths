@@ -18,7 +18,7 @@ def main():
   nonlocal checked
   checked+=1;sha=hashlib.sha256(data).hexdigest()
   if sha not in EXPECTED:return
-  folder,name=EXPECTED[sha];dest=R/'docs/concepts'/folder/'approved_originals'/name;dest.parent.mkdir(parents=True,exist_ok=True)
+  folder,name=EXPECTED[sha];dest=R/'design/concepts'/folder/'approved_originals'/name;dest.parent.mkdir(parents=True,exist_ok=True)
   if dest.exists() and hashlib.sha256(dest.read_bytes()).hexdigest()!=sha:raise ValueError('Refuse to overwrite different original '+str(dest))
   dest.write_bytes(data);found[sha]=(source,str(dest.relative_to(R)))
  import os
@@ -38,7 +38,7 @@ def main():
        for info in z.infolist():
         if info.filename.lower().endswith('.png') and info.file_size<30000000:check(z.read(info),str(path)+'!'+info.filename)
     except (OSError,ValueError,zipfile.BadZipFile,RuntimeError) as error:errors.append(str(path)+': '+str(error))
- out=R/'docs/implementation/2026-10-29-hell-remaining'
+ out=R/'history/implementation/2026-10-29-hell-remaining'
  with (out/'ASSET_PROVENANCE.tsv').open('w',encoding='utf-8',newline='') as f:
   w=csv.writer(f,delimiter='\t');w.writerow(['expected_file','expected_sha256','actual_source','imported_path','status'])
   for sha,(folder,name) in EXPECTED.items():w.writerow([folder+'/'+name,sha,*found.get(sha,('NOT_FOUND','NOT_IMPORTED')),'ART_SOURCE_PASS' if sha in found else 'ART_BLOCKED_REFERENCE'])

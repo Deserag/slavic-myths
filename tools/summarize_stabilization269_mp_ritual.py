@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/stabilization269-mp-ritual-20261026'
+OUT=ROOT/'history/implementation/stabilization269-mp-ritual-20261026'
 rows=[]
 for phase in ('initial','restart'):
     for who in ('host','guest'):
@@ -22,7 +22,7 @@ for path in sorted(OUT.glob('*.log')):
     index.append({'original':path.name,'original_sha256':hashlib.sha256(raw).hexdigest(),'review':review.name,'review_sha256':hashlib.sha256(review.read_bytes()).hexdigest()})
     starts+="Launching target 'forgeclientdev'" in text
     errors.extend({'log':path.name,'line':n,'text':line} for n,line in enumerate(text.splitlines(),1) if re.search(r'/ERROR\]|Exception|Connection reset',line))
-install=json.loads((ROOT/'docs/implementation/stabilization269-205-20261026/installation-receipt.json').read_text(encoding='utf-8'))
+install=json.loads((ROOT/'history/implementation/stabilization269-205-20261026/installation-receipt.json').read_text(encoding='utf-8'))
 jar=Path(install['installed_jar']);assert hashlib.sha256(jar.read_bytes()).hexdigest()==install['installed_sha256'];assert list(jar.parent.glob('slavicmyths*.jar'))==[jar]
 with ZipFile(jar) as archive:
     classes=[n for n in archive.namelist() if n.endswith('.class')]

@@ -6,11 +6,11 @@ root = Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser()
 parser.add_argument('--version',default='1.5.3')
 args=parser.parse_args()
-report = root / ('docs/verification/ancient-depths-' + args.version)
+report = root / ('tests/verification/ancient-depths-' + args.version)
 jar = root / ('build/libs/slavicmyths-' + args.version + '.jar')
 baseline = Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing/.minecraft/mods/slavicmyths-1.5.2.2.jar')
 if not baseline.exists():
-    installed = json.loads((root / 'docs/verification/ancient-depths-1.5.3/polymc-installation.json').read_text(encoding='utf-8'))
+    installed = json.loads((root / 'tests/verification/ancient-depths-1.5.3/polymc-installation.json').read_text(encoding='utf-8'))
     baseline = Path(next(p['backup'] for p in installed['previous_jars'] if p['name'] == 'slavicmyths-1.5.2.2.jar'))
 checks = 0
 def check(ok, label):

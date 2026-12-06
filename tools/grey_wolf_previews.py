@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math,re
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/grey_wolf_1.4.1/previews';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/grey_wolf_1.4.1/previews';OUT.mkdir(parents=True,exist_ok=True)
 def rotation(a):
  x,y,z=a;cx,sx=math.cos(x),math.sin(x);cy,sy=math.cos(y),math.sin(y);cz,sz=math.cos(z),math.sin(z)
  return np.array([[cz,-sz,0],[sz,cz,0],[0,0,1]])@np.array([[cy,0,sy],[0,1,0],[-sy,0,cy]])@np.array([[1,0,0],[0,cx,-sx],[0,sx,cx]])

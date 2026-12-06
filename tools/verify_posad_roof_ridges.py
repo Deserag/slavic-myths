@@ -11,7 +11,7 @@ java = root / "src/main/java/org/slavicmyths/posad"
 resources = root / "src/main/resources/data/slavicmyths/posad"
 models = [
     ("communal", resources / "communal_house_r1.json", 13, 15, 16, 0, 22, 6, 7, 8, 1992),
-    ("military", root / "docs/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json", 12, 75, 17, 1, 26, 5, 6, 7, 2440),
+    ("military", root / "design/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json", 12, 75, 17, 1, 26, 5, 6, 7, 2440),
 ]
 patched = set()
 

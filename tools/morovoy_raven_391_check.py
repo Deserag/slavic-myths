@@ -34,7 +34,7 @@ assert 'morovoy_raven_emissive.png' in renderer and 'morovoy_raven_glow.png' not
 assert 'RenderType.eyes(EMISSIVE)' in renderer, "No same-rig UV emission pass"
 assert 'double reach = minion() ? 2.4 : landing ? 5.5 : 9.0' in mob, "Actual 4-wing collision envelope regressed"
 
-bbmodel = json.loads((root / 'docs/implementation/2.3.1-morovoy-raven-391/MOROVOY_RAVEN_WIP.bbmodel').read_text())
+bbmodel = json.loads((root / 'history/implementation/2.3.1-morovoy-raven-391/MOROVOY_RAVEN_WIP.bbmodel').read_text())
 assert len({e['uuid'] for e in bbmodel['elements']}) == len(bbmodel['elements']), 'duplicate Blockbench cube UUIDs'
 wing_groups = {p['name']: p for p in bbmodel['outliner'][0]['children'] if isinstance(p, dict) and p['name'] in ('main_left','main_right','upper_left','upper_right')}
 assert len(wing_groups) == 4, 'Blockbench main/upper wing roots must all exist'

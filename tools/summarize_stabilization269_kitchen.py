@@ -2,7 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 import json,hashlib,re
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/implementation/stabilization269-kitchen-20261026'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/implementation/stabilization269-kitchen-20261026'
 runs=[];intervals=[];index=[];errors=[]
 for phase,logname in [('initial','initial-client.log'),('restart','restart-client.log'),('visual','visual-client-206.log')]:
  path=OUT/(phase+'-receipt.json');r=json.loads(path.read_text(encoding='utf-8'));text=(OUT/logname).read_text(encoding='utf-8-sig',errors='replace')

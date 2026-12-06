@@ -24,7 +24,7 @@ def placeholders(s):
 def main():
     errors=[];count=0;langs={}
     files=list((R/'src/main/java').rglob('*.java'))
-    # Books/dialogue and other visible data are included; binary assets and docs/tools are not.
+    # Books/dialogue and other visible data are included; binary assets and tools are not.
     files+=list((R/'src/main/resources/assets/slavicmyths').rglob('*.json'))
     files+=list((R/'src/main/resources/data/slavicmyths').rglob('*.json'))
     for p in files:

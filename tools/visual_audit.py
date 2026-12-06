@@ -85,7 +85,7 @@ def main():
                     for dy in range(scale):
                         for dx in range(scale): canvas[oy+y*scale+dy][ox+x*scale+dx]=p
     version=re.search(r"version = '([^']+)'",(ROOT/'build.gradle').read_text()).group(1)
-    out=ROOT/f'docs/verification/visual-{version}.png'; out.write_bytes(png_rgba(canvas))
+    out=ROOT/f'tests/verification/visual-{version}.png'; out.write_bytes(png_rgba(canvas))
     print('PASS:',len(rows),'item textures;',len(all_pixels),'distinct item/block/armor textures; 0 identical pixels; 0 shared paths; 0 mass reused silhouettes')
     for i,(name,_) in enumerate(rows): print(f'{i:02d} {name}')
     print('Contact sheet:',out)

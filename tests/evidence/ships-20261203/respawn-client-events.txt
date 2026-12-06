@@ -1,0 +1,8 @@
+class=SMALL actualDeathScreen=true
+class=SMALL actualRespawn=true pos=(8192.5, 101.0, 8191.5)
+class=MEDIUM actualDeathScreen=true
+class=MEDIUM actualRespawn=true pos=(8368.5, 101.0, 8189.5)
+class=LARGE actualDeathScreen=true
+class=LARGE actualRespawn=true pos=(8549.5, 102.0, 8172.5)
+class=LARGEST actualDeathScreen=true
+class=LARGEST actualRespawn=true pos=(8727.5, 102.0, 8162.5)

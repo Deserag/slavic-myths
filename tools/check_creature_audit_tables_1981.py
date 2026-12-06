@@ -1,7 +1,7 @@
 """Documentation consistency gate; no build, game, resource generation or fixes."""
 from pathlib import Path
 import csv,json,re,hashlib
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/audit/creatures-1.9.8.1'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/audit/creatures-1.9.8.1'
 def rows(name):
     with (OUT/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 creatures=rows('CREATURES.csv');attacks=rows('ATTACKS.csv')

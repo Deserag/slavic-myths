@@ -127,5 +127,5 @@ def main():
   path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  sheet=Image.new('RGBA',(8*64,5*72),'#211c17');d=ImageDraw.Draw(sheet)
  for n,name in enumerate(definitions.SKILLS):sheet.alpha_composite(icon(name).resize((48,48),Image.Resampling.NEAREST),(n%8*64+8,n//8*72+3));d.text((n%8*64+2,n//8*72+53),name[:10],fill='#eadbb9')
- sheet.save(ROOT/'docs/media/class-icons-1323.png');print('Class UI: 34 native 32px skills, 3 crests, 9 GUI sprites and bilingual text.')
+ sheet.save(ROOT/'art/media/class-icons-1323.png');print('Class UI: 34 native 32px skills, 3 crests, 9 GUI sprites and bilingual text.')
 if __name__=='__main__':main()

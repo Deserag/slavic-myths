@@ -1,12 +1,12 @@
 """Production resource and baseline gate, with actual bounded test evidence."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import zipfile,json,hashlib,subprocess,struct,io
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/kalin-1.7.5';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/kalin-1.7.5';checks=0
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def check(c,s):
  global checks
@@ -42,7 +42,7 @@ with zipfile.ZipFile(jar) as z,zipfile.ZipFile(before) as old:
  a=json.loads(old.read('assets/slavicmyths/sounds.json'));b=json.loads(z.read('assets/slavicmyths/sounds.json'))
  for key,value in a.items():check(b.get(key)==value,'Existing sound changed '+key)
 
- for src in (R/'docs/specs/1.7.5/07_Audio/ogg').glob('*.ogg'):
+ for src in (R/'specifications/versions/1.7.5/07_Audio/ogg').glob('*.ogg'):
   key='kalin.'+src.stem;check(key in b,'Missing sound event '+key);check(z.read('assets/slavicmyths/sounds/kalin/'+src.name)==src.read_bytes(),'Supplied audio changed '+src.name)
   probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=codec_name,sample_rate,channels','-of','json',str(src)]))['streams'][0];check(probe['codec_name']=='vorbis' and probe['channels']==1,'Audio codec '+src.name)
   subprocess.run(['ffmpeg','-v','error','-i',str(src),'-f','null','-'],check=True,capture_output=True);checks+=1
@@ -60,9 +60,9 @@ with zipfile.ZipFile(jar) as z,zipfile.ZipFile(before) as old:
   damage=json.loads(z.read('data/slavicmyths/damage_type/kalin_'+key+'.json'));check(damage['scaling']=='when_caused_by_living_non_player','Damage difficulty rules')
  check('version="1.7.5"' in z.read('META-INF/neoforge.mods.toml').decode().replace(' ',''),'Production version')
 # Verify package provenance, and deterministic generator without changing unrelated resources.
-for line in (R/'docs/specs/1.7.5/CHECKSUMS_SHA256.txt').read_text().splitlines():
+for line in (R/'specifications/versions/1.7.5/CHECKSUMS_SHA256.txt').read_text().splitlines():
  if not line.strip():continue
- digest,name=line.split(None,1);check(sha(R/'docs/specs/1.7.5'/name.strip())==digest,'ZIP package checksum '+name)
+ digest,name=line.split(None,1);check(sha(R/'specifications/versions/1.7.5'/name.strip())==digest,'ZIP package checksum '+name)
 paths=list((R/'src/main/resources').rglob('*'))+list((R/'src/main/java/org/slavicmyths/client').glob('*.java'));snapshot={p:sha(p) for p in paths if p.is_file()};subprocess.run(['python',str(R/'tools/kalin_assets.py')],check=True)
 for p,digest in snapshot.items():check(sha(p)==digest,'Generator drift '+str(p))
 import re

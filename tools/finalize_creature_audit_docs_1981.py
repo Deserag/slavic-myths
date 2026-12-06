@@ -1,7 +1,8 @@
 """Documentation-only finalization, preserving the prior report as history."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/audit/creatures-1.9.8.1'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/audit/creatures-1.9.8.1'
 report=OUT/'REPORT.md';history=OUT/'REPORT_BEFORE_FINALIZATION.md'
 if 'финальный аналитический аудит' in report.read_text(encoding='utf-8'):
     raise SystemExit('Documentation already finalized; edit reviewed sections explicitly.')
@@ -208,7 +209,7 @@ order. Эти проверки не являются дополнительны�
 '''
 risk.write_text(s,encoding='utf-8')
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
-    p=ROOT/'docs'/name;s=p.read_text(encoding='utf-8')
+    p=documentation_path(ROOT, name);s=p.read_text(encoding='utf-8')
     p.write_text('''## Финальный аналитический аудит1.9.8.1 —2026-10-13
 
 COMPLETE_WITH_LIMITATIONS:69/69 существ классифицированы,262 известные строки
@@ -219,7 +220,7 @@ COMPLETE_WITH_LIMITATIONS:69/69 существ классифицированы,
 Архитектура runtime и production-версия аудитом не менялись,1.9.8.2 не начата.
 Build/resources NOT_REPEATED, игровые запуски0. Параллельные production правки
 сохранены, текущий JAR hash отличается от исторического; чужие gates не приняты.
-Результаты: docs/audit/creatures-1.9.8.1/REPORT.md. Git/PolyMC и маркировка
+Результаты: history/audit/creatures-1.9.8.1/REPORT.md. Git/PolyMC и маркировка
 «патч оружия» после реализации: POST_IMPLEMENTATION_REQUIREMENTS.md там же.
 Нижеследующие IN_PROGRESS записи — история предыдущих итераций.
 

@@ -1,7 +1,7 @@
 """Static source/assets/production JAR gate. Does NOT test natural spawn, AI or gameplay."""
 from pathlib import Path
 import json,hashlib,re,zipfile
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/implementation/burning-islands-205'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'history/implementation/burning-islands-205'
 def main():
  baseline=json.loads((O/'baseline-production.json').read_text());changed=[];missing=[]
  for rel,sha in baseline.items():

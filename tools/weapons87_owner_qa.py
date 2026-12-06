@@ -6,7 +6,7 @@ from issue217_models import original_crossbow
 
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/slavicmyths'
-DOCS=ROOT/'docs/implementation/weapons87/owner-qa-20261022'
+DOCS=ROOT/'history/implementation/weapons87/owner-qa-20261022'
 SOURCE=json.loads((DOCS/'before-12-crossbow-transforms.json').read_text(encoding='utf-8'))
 IDS=('serpent_crossbow','three_breath_crossbow')
 STATES=('','_pulling_0','_pulling_1','_pulling_2','_arrow','_firework')

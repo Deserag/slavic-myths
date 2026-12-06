@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json, zipfile, hashlib, re, struct, subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/morozko-1.9.1';A=R/'src/main/resources/assets/slavicmyths';J=R/'build/libs/slavicmyths-1.9.1.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/morozko-1.9.1';A=R/'src/main/resources/assets/slavicmyths';J=R/'build/libs/slavicmyths-1.9.1.jar';checks=0
 def require(ok,message):
  global checks
  assert ok,message

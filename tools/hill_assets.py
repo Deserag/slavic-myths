@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import json,random,math,wave,struct,subprocess,shutil
 from morozko_assets import write,merge
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/serpent-hill-1.9.5'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/serpent-hill-1.9.5'
 NAMES={'serpent_masonry':('Змеиная кладка','Serpent Masonry'),'cracked_serpent_masonry':('Потрескавшаяся змеиная кладка','Cracked Serpent Masonry'),'ruined_serpent_masonry':('Разрушенная змеиная кладка','Ruined Serpent Masonry'),'serpent_bas_relief':('Змеиный барельеф','Serpent Bas-relief'),'ancient_ritual_slab':('Древняя ритуальная плита','Ancient Ritual Slab'),'defiled_ritual_slab':('Осквернённая ритуальная плита','Defiled Ritual Slab'),'serpent_torch':('Змеиный факел','Serpent Torch'),'ritual_brazier':('Ритуальная жаровня','Ritual Brazier'),'defiled_ritual_brazier':('Осквернённая ритуальная жаровня','Defiled Ritual Brazier'),'ancient_hanging_lamp':('Древний подвесной светильник','Ancient Hanging Lamp'),'mor_crystal':('Моровой кристалл','Mor Crystal')}
 LIGHT=[0,0,0,2,0,4,12,15,10,12,7]
 def glyph(d,red=False):

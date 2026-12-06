@@ -113,7 +113,7 @@ def run(jar=None):
             'preserved_recipe_unlocks':sum(k.startswith('recipes/')for k in baseline),'new_ids':sorted(set(nodes)-set(baseline)),
             'restored_display':sorted(k for k in tree if k in baseline and 'display'not in baseline[k]),
             'json_files':json_count,'png_files':png_count,'max_depth':max(depth.values()),'generator_replay':'NOT_RUN_BY_READ_ONLY_PORT_CHECK','production_jar':jar_result,'minecraft_launches':0,'runtime':'NOT_RUN'}
-    (ROOT/'docs/implementation/advancements-main-port/CHECKS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (ROOT/'history/implementation/advancements-main-port/CHECKS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':

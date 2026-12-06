@@ -43,7 +43,7 @@ def texture(name,image):
  path=A/'textures/block'/f'{name}.png';path.parent.mkdir(parents=True,exist_ok=True);image.save(path)
 
 def atlas(file):
- root=ET.parse(ROOT/'docs/concepts/navya-grove'/file).getroot()
+ root=ET.parse(ROOT/'design/concepts/navya-grove'/file).getroot()
  rects=list(root.iter('{http://www.w3.org/2000/svg}rect'))
  result=[]
  for card in [r for r in rects if r.get('rx')]:
@@ -272,7 +272,7 @@ def main():
   write(A/'models/item'/(name+'.json'),{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
   if name not in known:text+=f'{name}\tresources\tnavya_grove\n'
  catalog.write_text(text,encoding='utf-8')
- report=ROOT/'docs/implementation/navya-grove';report.mkdir(parents=True,exist_ok=True)
+ report=ROOT/'history/implementation/navya-grove';report.mkdir(parents=True,exist_ok=True)
  sheet=Image.new('RGB',(640,320),'#1b1d23');d=ImageDraw.Draw(sheet)
  for i,name in enumerate(GEO+['navya_log','navya_log_weathered','stripped_navya_log','navya_planks']):
   x=(i%4)*160;y=(i//4)*104

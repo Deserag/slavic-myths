@@ -5,7 +5,7 @@ from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
-OUT=ROOT/'docs/implementation/kurgan-16-v2'
+OUT=ROOT/'history/implementation/kurgan-16-v2'
 SCOPE_BASE='722eabc203cd56452c6767044e7f2c3a72527a34'
 BASE='75786e6a3c589c2683dae89dd3cff0917ce6ca2d'
 checks=0

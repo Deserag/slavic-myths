@@ -6,7 +6,7 @@ import json,zipfile,math,io
 from PIL import Image,ImageDraw
 import numpy as np
 
-R=Path(__file__).resolve().parents[1];O=R/'docs/design-review/1.8.0-proposal';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'art/review/design/1.8.0-proposal';O.mkdir(parents=True,exist_ok=True)
 glyphs={}
 for path in Path('C:/Users/pavel/.gradle/caches/neoformruntime/intermediate_results').glob('*resourcesOutput.jar'):
  with zipfile.ZipFile(path) as z:

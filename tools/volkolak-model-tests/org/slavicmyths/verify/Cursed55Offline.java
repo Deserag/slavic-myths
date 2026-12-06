@@ -42,7 +42,7 @@ public final class Cursed55Offline {
   for(int tick:new int[]{22,28,40})keys.add(new Key("grab_"+tick,Move.GRAB,tick,true,tick>=28,0));
   for(int tick:new int[]{0,19,49,87,102,131})keys.add(new Key("escape_"+tick,Move.ESCAPE,tick,false,false,0));
   var output=new JsonObject();for(var k:keys){model.sample(k.action,k.tick,k.upright,k.held,false,0,2,k.movement,20,0,0);var polygons=new JsonArray();mesh(parts.get("root"),new PoseStack(),polygons);output.add(k.name,polygons);}
-  boolean baseline=Boolean.getBoolean("slavicmyths.cursed55Baseline");var path=Path.of(baseline?"docs/implementation/cursed-volkolak-55/before-native.json.gz":"build/cursed-55/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var stream=new GZIPOutputStream(Files.newOutputStream(path))){stream.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+  boolean baseline=Boolean.getBoolean("slavicmyths.cursed55Baseline");var path=Path.of(baseline?"history/implementation/cursed-volkolak-55/before-native.json.gz":"build/cursed-55/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var stream=new GZIPOutputStream(Files.newOutputStream(path))){stream.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   if(!baseline){
    for(int phase=0;phase<48;phase++)for(boolean upright:new boolean[]{false,true}){
     model.sample(Move.IDLE,0,upright,false,false,0,phase*.15F,.8F,20,0,0);

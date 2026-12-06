@@ -8,7 +8,7 @@ from issue217_models import original_crossbow
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "src/main/resources/assets/slavicmyths"
-ARCHIVE = ROOT / "docs/implementation/weapons87/before-crossbow-tp-grips.zip"
+ARCHIVE = ROOT / "history/implementation/weapons87/before-crossbow-tp-grips.zip"
 
 def original(p, archive):
     return json.loads(archive.read(p).decode("utf-8"))

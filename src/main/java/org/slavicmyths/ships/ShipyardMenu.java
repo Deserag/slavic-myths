@@ -95,6 +95,34 @@ public final class ShipyardMenu extends AbstractContainerMenu {
         return original;
     }
 
+    /** One atomic confirmation against the exact vessel inspected by the client. */
+    public boolean applySails(ServerPlayer player,int menuId,String expected,String requested,boolean imported){
+        if(menuId!=containerId||player.containerMenu!=this||!stillValid(player))return false;
+        ItemStack current=input.getItem(0);FirstShipEntity placed=current.isEmpty()?nearbyModular(player):null;
+        var old=placed==null?ShipyardModular.configuration(current):placed.modularConfiguration();
+        if(old==null||!old.wire().equals(expected))return false;
+        try{
+            var next=ShipBuildConfiguration.fromWire(requested);
+            if(!next.sails().valid(player.registryAccess())||next.equals(old))return false;
+            var allowed=old.withTallRig().withSails(next.sails());
+            if(next.sailTiers().size()!=old.sailTiers().size())return false;
+            for(int i=0;i<next.sailTiers().size();i++)allowed=allowed.withSail(i,next.sailTiers().get(i));
+            if(!allowed.equals(next))return false;
+            boolean bannerChanged=imported&&ShipSailAppearance.marksChanged(old,next);
+            if(imported){
+                var source=ShipSailAppearance.fromBanner(bannerTemplate(),0,0).marks();
+                for(int i=0;i<next.sailTiers().size();i++){
+                    var marks=next.sails().forMast(i).marks();
+                    if(!marks.equals(old.sails().forMast(i).marks())&&!marks.equals(source))return false;
+                }
+            }
+            if(placed!=null){if(!placed.upgradeModularInWorld(player,next,imported))return false;}
+            else{var changed=ShipyardModular.modify(player,current,next,imported);if(changed.isEmpty())return false;input.setItem(0,changed);}
+            if(bannerChanged&&!player.getAbilities().instabuild)input.removeItem(1,1);
+            broadcastChanges();return true;
+        }catch(IllegalArgumentException ex){return false;}
+    }
+
     @Override public boolean clickMenuButton(Player player, int action) {
         if (!(player instanceof ServerPlayer) || !stillValid(player)) return false;
         if(action>=700&&action<10940){
@@ -111,8 +139,8 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 var next=old.withTallRig().withSails(mast<0?look:old.sails().withMast(mast,look));
                 if(size>0){if(mast>=0)next=next.withSail(mast,size);else for(int i=0;i<old.sailTiers().size();i++)next=next.withSail(i,size);}
                 if(next.equals(old))return false;
-                if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next))return false;}
-                else{var changed=ShipyardModular.modify(player,current,next);if(changed.isEmpty())return false;input.setItem(0,changed);}
+                if(placed!=null){if(!placed.upgradeModularInWorld((ServerPlayer)player,next,banner))return false;}
+                else{var changed=ShipyardModular.modify(player,current,next,banner);if(changed.isEmpty())return false;input.setItem(0,changed);}
                 if(banner&&ShipSailAppearance.marksChanged(old,next)&&!player.getAbilities().instabuild)input.removeItem(1,1);
                 broadcastChanges();return true;
             }catch(IllegalArgumentException ex){return false;}

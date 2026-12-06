@@ -6,7 +6,7 @@ import copy,json,math
 import numpy as np
 from PIL import Image,ImageDraw
 import design_review_forward_pose as view
-base=view.base;R=view.R;O=R/'docs/design-review/1.8.0-proposal/revision-3';O.mkdir(parents=True,exist_ok=True)
+base=view.base;R=view.R;O=R/'art/review/design/1.8.0-proposal/revision-3';O.mkdir(parents=True,exist_ok=True)
 CHANGES={'ilya':(0,0),'alyosha':(2,3),'dobrynya':(.5,2),'finist':(.5,.5)}
 def bounds(cubes):
  p=np.array([v[:3] for c in cubes for face in c['faces'] for v in face]);return p.min(0),p.max(0)

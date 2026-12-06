@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import csv,json,math,random,shutil,collections
-R=Path(__file__).resolve().parents[1];S=R/'docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data';J=R/'src/main/java/org/slavicmyths'
+R=Path(__file__).resolve().parents[1];S=R/'design/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data';J=R/'src/main/java/org/slavicmyths'
 def write(p,s):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf8')
 def dump(p,j):write(p,json.dumps(j,ensure_ascii=False,indent=2)+'\n')
 def merge(p,j):old=json.loads(p.read_text(encoding='utf8')) if p.exists() else {};old.update(j);dump(p,old)
@@ -97,7 +97,7 @@ for n in nodes:
  lines[-1]=lines[-1].replace('n'+str(len(lines)-1),'p_'+n['name'],1)
 lines+=['return LayerDefinition.create(mesh,256,256).bakeRoot().getChild("root");}','public static java.util.Map<String,ModelPart> index(ModelPart root){var m=new java.util.LinkedHashMap<String,ModelPart>();m.put("root",root);']
 for n in nodes[1:]:lines.append(f'm.put("{n["name"]}",m.get("{n["parent"]}").getChild("{n["name"]}"));')
-lines+=['return m;}','}'];write(J/'client/BayunMesh.java','\n'.join(lines)+'\n');dump(R/'docs/bayun/rig.json',nodes)
+lines+=['return m;}','}'];write(J/'client/BayunMesh.java','\n'.join(lines)+'\n');dump(R/'design/bayun/rig.json',nodes)
 # Closed book inventory sprite with spine, clasp and a large tree; no borrowed vanilla sprite.
 im=Image.new('RGBA',(64,64));d=ImageDraw.Draw(im);d.polygon([(10,7),(49,3),(56,9),(56,53),(17,61),(8,55)],fill='#201916');d.polygon([(16,10),(50,6),(53,10),(53,51),(17,57)],fill='#3A2926');d.polygon([(8,10),(15,10),(16,57),(10,54)],fill='#704A36');d.line([(19,14),(47,11),(48,48),(20,53),(19,14)],fill='#A87C3E',width=2);d.rectangle((43,27,54,35),fill='#A87C3E');d.rectangle((47,29,54,32),fill='#E3C47F');d.line([(32,44),(32,23)],fill='#C49D61',width=4)
 for end in [(21,23),(23,16),(31,15),(42,16),(44,22)]:d.line([(32,31),end],fill='#C49D61',width=3);d.rectangle((end[0]-2,end[1]-2,end[0]+2,end[1]+2),fill='#E1BE75')

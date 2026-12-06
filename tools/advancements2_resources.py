@@ -7,11 +7,11 @@ Run this last after historical generators, whose old layouts must not reappear.
 from pathlib import Path
 import copy,json
 ROOT=Path(__file__).resolve().parents[1]
-DESIGN=ROOT/'docs/implementation/advancements-redesign'
+DESIGN=ROOT/'history/implementation/advancements-redesign'
 RES=ROOT/'src/main/resources'
 
 def apply(root=ROOT):
-    design=root/'docs/implementation/advancements-redesign';res=root/'src/main/resources'
+    design=root/'history/implementation/advancements-redesign';res=root/'src/main/resources'
     if not design.is_dir():design=DESIGN
     source=json.loads((design/'SOURCE.json').read_text(encoding='utf-8-sig'))
     tree=json.loads((design/'TREE.json').read_text(encoding='utf-8-sig'))

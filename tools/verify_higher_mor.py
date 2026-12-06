@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import zipfile,json,hashlib,re,struct,subprocess,sys
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/higher-1.8.2';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/higher-1.8.2';checks=0
 def check(ok,label):
  global checks
  checks+=1
@@ -11,7 +11,7 @@ def check(ok,label):
 log=(R/'work/higher-1.8.2/clean-build-final.log').read_text(encoding='utf-8',errors='replace');check('BUILD SUCCESSFUL' in log,'clean build gate');match=re.search(r'HIGHER MOR OFFLINE PASS checks=(\d+) native_meshes=(\d+)',log);check(match is not None,'native/policy/NBT checks');check('UI_LOGIC_PASS checks=71' in log,'existing UI regression gate')
 with zipfile.ZipFile('C:/Users/pavel/Downloads/Slavic_Myths_1.8.2_Codex_TZ.zip') as spec:
  for name in spec.namelist():
-  if not name.endswith('/'):check((R/'docs/tasks/1.8.2'/name).read_bytes()==spec.read(name),'unaltered specification '+name)
+  if not name.endswith('/'):check((R/'history/tasks/1.8.2'/name).read_bytes()==spec.read(name),'unaltered specification '+name)
 jar=R/'build/libs/slavicmyths-1.8.2.jar';prior=R/'work/higher-1.8.2/baseline-1.8.1.jar'
 allowed=['entity/LandSpiritEntity','entity/OvinnikEntity','hunt/HuntMob','hunt/WorldBoss','hunt/EmberClump',*('client/'+c for c in ['ClientSetup','HuntModel','HuntRenderer','WorldBossModel','WorldBossRenderer']),*('mor/'+c for c in ['MorController','MorRules','MorAudio','MorEvents','MorContent'])]
 allowed_resources={'META-INF/MANIFEST.MF','META-INF/neoforge.mods.toml','assets/slavicmyths/lang/ru_ru.json','assets/slavicmyths/lang/en_us.json'}

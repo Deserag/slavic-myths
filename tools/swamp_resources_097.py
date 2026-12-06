@@ -85,7 +85,7 @@ for v in range(3):
  for z in range(13,27):deck(b,6,z,3,1)
  for x in range(8,24):deck(b,x,25,1,3)
  b.loot(8,2,10,'great_shrine');b.loot(26,2,8,'great_shrine');b.loot(26,10+v,25,'great_shrine');b.encounter(5,2,10,'bolotnik_elite');reports[b.name]=save(b)
-(root:=R/'docs/swamp').mkdir(exist_ok=True);(root/'templates-0.9.7.json').write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+(root:=R/'design/swamp').mkdir(exist_ok=True);(root/'templates-0.9.7.json').write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
 RES=R/'src/main/resources/data/slavicmyths'
 def js(p,d):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
 themes={'fisher':[('minecraft:cod',7,2,5),('minecraft:salmon',6,1,4),('minecraft:fishing_rod',2,1,1),('minecraft:string',6,2,6),('slavicmyths:reed',5,2,5)],'watchtower':[('minecraft:arrow',8,6,16),('minecraft:bread',6,2,5),('minecraft:iron_ingot',3,1,3),('minecraft:bow',2,1,1)],'ritual':[('slavicmyths:pearl_fragment',4,1,3),('minecraft:bone',8,2,6),('slavicmyths:reed',6,3,7),('slavicmyths:ancient_water_sign',1,1,1)],'salvage':[('minecraft:iron_nugget',8,3,9),('minecraft:string',6,2,5),('minecraft:bread',5,1,3)],'great_shrine':[('slavicmyths:pearl_fragment',5,2,5),('slavicmyths:ancient_water_sign',2,1,1),('minecraft:emerald',4,2,5),('minecraft:gold_ingot',4,2,4)]}

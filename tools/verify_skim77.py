@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,gzip,subprocess,sys,csv
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/skim-77'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/skim-77'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 C={}
 def check(name,ok,evidence):
@@ -19,7 +19,7 @@ for i in range(2):
  subprocess.run([sys.executable,str(R/'tools/skim_assets.py'),'--model-only'],cwd=R,check=True)
  check('generator_repeat_'+str(i),production()==original,'Entire src/main SHA256 unchanged after regeneration, no hero/item/lang/audio writes')
 source=json.loads((O/'before/source.json').read_text(encoding='utf-8'))
-for p in ['docs/design/ISSUE_77_SKIM_MODEL_SPEC.svg','docs/specs/1.7.3/06_References/Approved/APPROVED_Skim_Beast_4_views_and_attacks.png']:
+for p in ['design/systems/ISSUE_77_SKIM_MODEL_SPEC.svg','specifications/versions/1.7.3/06_References/Approved/APPROVED_Skim_Beast_4_views_and_attacks.png']:
  check('frozen_'+Path(p).stem,sha(R/p)==source['files'][p],source['files'][p])
 g=json.loads((O/'after/authored-rig.json').read_text());parts={p['name']:p for p in g['parts']};rects=g['rectangles'];texpath=R/'src/main/resources/assets/slavicmyths/textures/entity/skim_beast.png';body=np.asarray(Image.open(texpath));check('atlas512',body.shape==(512,512,4),body.shape)
 from skim_77_model import PAL

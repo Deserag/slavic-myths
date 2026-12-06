@@ -20,6 +20,6 @@ public final class CinderClimate {
    if(counts.size()!=7)throw new AssertionError("all seven climate classifications must remain represented: "+counts);
    var row=new JsonObject();row.addProperty("seed",seed);row.add("counts",new Gson().toJsonTree(counts));rows.add(row);
   }
-  var report=new JsonObject();report.addProperty("scope","Offline classification only, vanilla native noise settings, step64 across 16k area; not actual hell worldgen/arena/spawn");report.add("seeds",rows);Files.writeString(Path.of("docs/implementation/black-cinder-production/offline-climate.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));System.out.println("PASS offline native climate: five seeds, all five vanilla + Navya + Black Cinder represented. No worlds.");
+  var report=new JsonObject();report.addProperty("scope","Offline classification only, vanilla native noise settings, step64 across 16k area; not actual hell worldgen/arena/spawn");report.add("seeds",rows);Files.writeString(Path.of("history/implementation/black-cinder-production/offline-climate.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));System.out.println("PASS offline native climate: five seeds, all five vanilla + Navya + Black Cinder represented. No worlds.");
  }
 }

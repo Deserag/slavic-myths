@@ -228,7 +228,7 @@ for row,c in enumerate(CROPS):
         im=Image.open(A/f'textures/item/{id}.png');sheet.paste(im,(404+col*48,row*44+8),im)
 for i,id in enumerate(TOOLS):
     im=Image.open(A/f'textures/item/{id}.png');sheet.paste(im,(80+i*100,330),im);draw.text((70+i*100,365),id,fill='#25251e')
-p=Path('docs/verification/farming-1.1.0');p.mkdir(parents=True,exist_ok=True);sheet.save(p/'farming-assets.png')
+p=Path('tests/verification/farming-1.1.0');p.mkdir(parents=True,exist_ok=True);sheet.save(p/'farming-assets.png')
 print('Generated 49 crop stages, 18 item sprites and all farming data; existing content preserved.')
 
 # Preserve the current brewing assets/tags after this earlier resource pass.

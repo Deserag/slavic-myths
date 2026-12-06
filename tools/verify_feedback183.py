@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import zipfile,json,hashlib,re,struct,subprocess,sys
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/feedback-1.8.3';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/feedback-1.8.3';checks=0
 def check(ok,label):
  global checks
  checks+=1
@@ -11,7 +11,7 @@ def check(ok,label):
 log=(R/'work/feedback-1.8.3/clean-build-final.log').read_text(encoding='utf-8',errors='replace');check('BUILD SUCCESSFUL' in log,'clean build gate');match=re.search(r'HIGHER MOR OFFLINE PASS checks=(\d+) native_meshes=(\d+)',log);check(match is not None,'native/policy/NBT checks');grips=re.search(r'FEEDBACK183_NATIVE_PASS checks=(\d+) meshes=(\d+)',(R/'work/feedback-1.8.3/connected-native.log').read_text(encoding='utf-8',errors='replace'));check(grips is not None,'production hero palm/pose gates');check('UI_LOGIC_PASS checks=71' in log,'existing UI regression gate')
 with zipfile.ZipFile('C:/Users/pavel/Downloads/Slavic_Myths_1.8.2_Codex_TZ.zip') as spec:
  for name in spec.namelist():
-  if not name.endswith('/'):check((R/'docs/tasks/1.8.2'/name).read_bytes()==spec.read(name),'unaltered specification '+name)
+  if not name.endswith('/'):check((R/'history/tasks/1.8.2'/name).read_bytes()==spec.read(name),'unaltered specification '+name)
 jar=R/'build/libs/slavicmyths-1.8.3.jar';prior=R/'work/feedback-1.8.3/baseline.jar'
 allowed=['entity/LandSpiritEntity','entity/OvinnikEntity','hunt/HuntMob','hunt/WorldBoss','hunt/EmberClump',*('client/'+c for c in ['ClientSetup','HuntModel','HuntRenderer','WorldBossModel','WorldBossRenderer']),*('mor/'+c for c in ['MorController','MorRules','MorAudio','MorEvents','MorContent'])]
 allowed += ['bogatyr/HeroThreats','bogatyr/IdolishcheEntity','marinka/MarinkaEntity','skim/SkimBeastEntity','finist/KartausEntity','kalin/KalinEntity','mor/HigherMor','client/IlyaMesh','client/AlyoshaMesh','client/DobrynyaMesh','client/FinistMesh','client/BogatyrClient','client/SkimModel','client/WitchModel','client/FinistModel']

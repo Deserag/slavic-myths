@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/feedback-1.7.7'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/feedback-1.7.7'
 source=(R/'tools/bogatyr_preview.py').read_text(encoding='utf8').split("for who in ['ilya','idol']:")[0]
 source=source.replace("('ilya_muromets.png' if key.startswith('ilya') else 'idolishche_poganoe.png')","texture_names[key]")
 source=source.replace("scale=9 if key.startswith('ilya') else 2.8;","scale=7.5;")

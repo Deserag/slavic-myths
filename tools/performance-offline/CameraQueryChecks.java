@@ -91,6 +91,6 @@ public final class CameraQueryChecks {
         }
         JsonObject report=new JsonObject();report.addProperty("scope","OFFLINE native EntitySectionStorage/LevelEntityGetterAdapter, caller list reuse; not full camera or FPS/MSPT");
         report.addProperty("checks",checks);report.addProperty("java",System.getProperty("java.version"));report.addProperty("game_processes",0);report.add("allocation",measurements);
-        var out=Path.of("docs/implementation/performance-20261024/native-query.json");Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");System.out.println(report);
+        var out=Path.of("history/implementation/performance-20261024/native-query.json");Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");System.out.println(report);
     }
 }

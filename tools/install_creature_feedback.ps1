@@ -2,7 +2,7 @@
 $taskRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $instance=(Resolve-Path -LiteralPath 'C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').Path
 $mods=(Resolve-Path -LiteralPath (Join-Path $instance '.minecraft/mods')).Path
-$report=Join-Path $taskRoot 'docs/implementation/creature-feedback'
+$report=Join-Path $taskRoot 'history/implementation/creature-feedback'
 function Digest([string]$path){(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()}
 $gate=Get-Content -LiteralPath (Join-Path $report 'ARTIFACT_GATES.json') -Raw | ConvertFrom-Json
 $source=Join-Path $taskRoot 'build/libs/slavicmyths-1.9.7.jar'

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class Issue225WorldProbe {
  static boolean opened,working,done;static int stage,ticks;static final List<Map<String,Object>> rows=new ArrayList<>();
  static final String[] IDS={"kurgan_small","sanctuary_unfading_fire"};
- static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/issue225/natural-world");
+ static final Path OUT=Path.of("D:/slavic-myths/history/implementation/issue225/natural-world");
  @SubscribeEvent public static void tick(ClientTickEvent.Post event)throws Exception{
   if(!Boolean.getBoolean("slavicmyths.issue225.world"))return;var mc=Minecraft.getInstance();
   if(!opened&&mc.screen instanceof TitleScreen){opened=true;Files.createDirectories(OUT);mc.options.pauseOnLostFocus=false;mc.options.renderDistance().set(3);mc.options.simulationDistance().set(5);mc.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(.2D);if(Boolean.getBoolean("slavicmyths.issue225.reload")){mc.createWorldOpenFlows().openWorld(Files.readString(OUT.resolve("last-world.txt")).trim(),()->{});return;}String worldName="Issue225-Normal-"+System.currentTimeMillis();Files.writeString(OUT.resolve("last-world.txt"),worldName);mc.createWorldOpenFlows().createFreshLevel(worldName,new LevelSettings("Issue225 natural generation QA",GameType.CREATIVE,false,Difficulty.NORMAL,true,new GameRules(),WorldDataConfiguration.DEFAULT),new WorldOptions(2252026L,true,false),r->r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),mc.screen);return;}

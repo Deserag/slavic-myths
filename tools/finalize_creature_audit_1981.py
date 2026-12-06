@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv, json, re
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/audit/creatures-1.9.8.1'
+OUT=ROOT/'history/audit/creatures-1.9.8.1'
 def read(name):
     with (OUT/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def write(name,rows):

@@ -35,6 +35,6 @@ def main():
   assert 'YleArkisto' in credit and 'https://creativecommons.org/licenses/by/4.0/' in credit and 'Crop/resample/EQ/fade/gain/montage' in credit
   for row in rows:assert z.read('assets/slavicmyths/sounds/'+row['file'])==(A/'sounds'/row['file']).read_bytes()
  report=dict(status='PASS_OFFLINE_OWNER_PENDING',baseline=BASE,version=version,events=3,recorded_variants=5,active_source_gaps=0,owner_deferred=3,igosha='KEEP_CURRENT_BYTE_IDENTICAL',java='UNCHANGED',jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),runtime='NOT_RUN',hearing='NOT_LISTENED',owner_accepted=False)
- (R/'docs/audio-review/WHISPER_CUB_19716_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'art/audio/review/WHISPER_CUB_19716_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 
 if __name__=='__main__':main()

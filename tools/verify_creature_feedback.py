@@ -1,7 +1,7 @@
 """Focused artifact/preservation gates; runtime mechanics are tested separately by GameTest."""
 from pathlib import Path
 import hashlib,json,zipfile,re,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/creature-feedback';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/creature-feedback';O.mkdir(parents=True,exist_ok=True)
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 checks=[]
 def require(ok,name):
@@ -37,7 +37,7 @@ with zipfile.ZipFile(jar) as z:
   rel=f.relative_to(R/'build/classes/java/main').as_posix();require(rel in names and z.read(rel)==f.read_bytes(),'class '+rel)
  require(b'GorynychBalance1982' in z.read('org/slavicmyths/gorynych/GorynychRules.class'),'Gorynych migration marker retained')
  require(b'AdvancedRuneRules' in z.read('org/slavicmyths/rpg/AdvancedRunes.class'),'parallel rune implementation included')
-owned=json.loads((R/'docs/implementation/runes-patch/OWNED_HASHES.json').read_text(encoding='utf-8-sig'))
+owned=json.loads((R/'history/implementation/runes-patch/OWNED_HASHES.json').read_text(encoding='utf-8-sig'))
 preserved={p:digest(R/p)==h for p,h in owned.items() if not p.startswith('docs/') and p!='src/main/resources/assets/slavicmyths/lang/ru_ru.json'}
 locale_path='src/main/resources/assets/slavicmyths/lang/ru_ru.json'
 before=R/'.tools/creature-feedback-before'/locale_path

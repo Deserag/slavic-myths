@@ -118,8 +118,20 @@ public final class FirstShipNetwork {
     }
 
 
+    public record SailRefit(int menuId,String expected,String requested,boolean imported) implements CustomPacketPayload {
+        public static final Type<SailRefit> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("slavicmyths","shipyard_sail_refit"));
+        public static final StreamCodec<FriendlyByteBuf,SailRefit> CODEC=StreamCodec.of(
+            (b,p)->{b.writeVarInt(p.menuId);b.writeUtf(p.expected,16000);b.writeUtf(p.requested,16000);b.writeBoolean(p.imported);},
+            b->new SailRefit(b.readVarInt(),b.readUtf(16000),b.readUtf(16000),b.readBoolean()));
+        @Override public Type<SailRefit> type(){return TYPE;}
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("2.6.6");
+        registrar.playToServer(SailRefit.TYPE,SailRefit.CODEC,(packet,context)->context.enqueueWork(()->{
+            if(context.player() instanceof ServerPlayer player&&player.containerMenu instanceof ShipyardMenu menu)
+                menu.applySails(player,packet.menuId(),packet.expected(),packet.requested(),packet.imported());
+        }));
         registrar.playToClient(MotionPose.TYPE, MotionPose.CODEC, (pose, context) -> {
             context.enqueueWork(() -> {
                 if (context.player().level().getEntity(pose.shipId()) instanceof FirstShipEntity ship)

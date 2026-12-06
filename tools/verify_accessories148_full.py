@@ -4,7 +4,7 @@ import hashlib,json,shutil,tempfile,zipfile,subprocess
 from PIL import Image
 import accessories148_resources as presentation
 import accessories148_art as art
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'docs/implementation/accessories-148';BEFORE=OUT/'before';checks=[]
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'history/implementation/accessories-148';BEFORE=OUT/'before';checks=[]
 def require(ok,label):
  if not ok:raise AssertionError(label)
  checks.append(label)

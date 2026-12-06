@@ -15,5 +15,5 @@ with zipfile.ZipFile(candidate) as new,zipfile.ZipFile(baseline) as old:
  assert changed==expected,sorted(changed)
  assert not any('serpenthill' in n for n in a),'Future content in JAR'
 result={'status':'PASS','changed_entries':sorted(changed),'resources':'BYTE_IDENTICAL_TO_INSTALLED_1.9.4','sha256':hashlib.sha256(candidate.read_bytes()).hexdigest(),'baseline_sha256':hashlib.sha256(baseline.read_bytes()).hexdigest(),'client_starts':0,'server_starts':0}
-(r/'docs/verification/startup-fix-1.9.4/jar-comparison.json').write_text(json.dumps(result,indent=2)+'\n')
+(r/'tests/verification/startup-fix-1.9.4/jar-comparison.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result))

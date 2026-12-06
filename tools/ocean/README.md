@@ -25,7 +25,7 @@ python tools/ocean/tsar_pike_v1_1/tsar_pike_v1_1_escape.py
 
 Generated PNG/GIF files are written next to the respective scripts; do not
 commit generated images unless explicitly approved. See
-`docs/ocean/tsar-pike/DECISIONS_AND_BALANCE_RU.md` for design rules.
+`design/ocean/tsar-pike/DECISIONS_AND_BALANCE_RU.md` for design rules.
 
 The current marine integration branch is `integration/ocean-updates`,
 forked from `integration/release-ships-pharaohka-buyan-20261118`.

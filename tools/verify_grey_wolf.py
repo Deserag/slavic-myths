@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,zipfile,math,subprocess,struct
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'docs/verification/grey_wolf_1.4.1';checks=0
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'tests/verification/grey_wolf_1.4.1';checks=0
 
 def check(ok,msg):
  global checks

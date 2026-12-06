@@ -1,7 +1,7 @@
 """Write a review bundle scoped to the task-start snapshot, including untracked task files."""
 from pathlib import Path
 import json,hashlib,subprocess,difflib,shutil,re
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/creature-feedback';B=R/'.tools/creature-feedback-before';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/creature-feedback';B=R/'.tools/creature-feedback-before';O.mkdir(parents=True,exist_ok=True)
 manifest=json.loads((B/'manifest.json').read_text(encoding='utf-8'));gates=json.loads((O/'ARTIFACT_GATES.json').read_text(encoding='utf-8'))
 def norm(p):return p.read_bytes().replace(b'\r\n',b'\n')
 changed=[p for p in manifest['paths'] if norm(R/p)!=norm(B/p)]

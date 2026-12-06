@@ -4,7 +4,7 @@ import argparse,copy,hashlib,json
 from PIL import Image,ImageDraw
 import weapons87_flails as f
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/silver-mace';KEY='models/item/silver_mace.json'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/silver-mace';KEY='models/item/silver_mace.json'
 def proposal():
  before=json.loads((A/KEY).read_text());display=copy.deepcopy(before['display']);display['gui']=centered([8,9.25,8],[0,0,-35],[.8]*3)
  b=lambda lo,hi,m='silver':f.box(lo,hi,m)

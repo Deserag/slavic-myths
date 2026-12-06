@@ -9,8 +9,8 @@ import hashlib, json, math, subprocess, sys, zipfile
 from PIL import Image
 
 R = Path(__file__).resolve().parents[1]
-OLD = R / 'docs/implementation/armor88-full'
-OUT = R / 'docs/implementation/issue129-current'
+OLD = R / 'history/implementation/armor88-full'
+OUT = R / 'history/implementation/issue129-current'
 EXCLUDED = ['invisibility_cap','woven_belt','hunter_belt','volchiy_poyas',
  'poyas_tugarina','gift_alyosha_belt','underground_guard_belt','perunite_shield',
  'retainer_shield','ward_shield','gift_ilya_shield','miners_goggles','finist_quiver']

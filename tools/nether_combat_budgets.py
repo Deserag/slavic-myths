@@ -1,11 +1,11 @@
 """Source-derived current action budgets. No gameplay balance application or simulated DPS claim."""
 from pathlib import Path
 import csv,json,re,hashlib,math
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/2026-10-29-hell-remaining';J=R/'src/main/java/org/slavicmyths';B=R/'docs/balance'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/2026-10-29-hell-remaining';J=R/'src/main/java/org/slavicmyths';B=R/'specifications/balance'
 def rows(p):return list(csv.DictReader(p.open(encoding='utf-8-sig'),delimiter='\t' if p.suffix=='.tsv' else ','))
 def save(p,data):
  with p.open('w',newline='',encoding='utf-8') as f:w=csv.DictWriter(f,list(data[0]));w.writeheader();w.writerows(data)
-entities=rows(R/'docs/implementation/nether-creature-balance/NEW_NETHER_ENTITIES.tsv');actions=[]
+entities=rows(R/'history/implementation/nether-creature-balance/NEW_NETHER_ENTITIES.tsv');actions=[]
 def add(id,action,raw,attempts,dot,control,range,timing,src,anchor,notes=''):
  p=J/src;text=p.read_text(encoding='utf-8');line=next((i for i,l in enumerate(text.splitlines(),1) if anchor in l),None);assert line,(src,anchor)
  actions.append(dict(entity_id='slavicmyths:'+id,action=action,raw_per_attempt_HP=raw,max_attempts_per_victim=attempts,raw_burst_upper_HP=raw*attempts,dot_upper_HP=dot,control=control,range_blocks=range,timing_ticks=timing,source=p.relative_to(R).as_posix()+':'+str(line),source_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),assumptions=notes or 'Normal difficulty; raw before armor/effects/runes; upper attempts not guaranteed hits; vanilla invulnerability/LOS/geometry apply',status='SOURCE_BUDGET;RUNTIME_NOT_RUN;TARGET_A1_A7_NOT_APPLIED'))
@@ -72,4 +72,4 @@ for row in master:
   row['immunity_source']='nature_'+e['actual_nature_tag'].lower()+'.json; traits '+e['actual_trait_tags']+'; CreatureProperties.java + native flags in '+e['source']
 
 save(B/'CREATURES_2.0.csv',master)
-report={'twenty_entities':len(entities),'current_actions':len(actions),'damage_effect_callsites':len(ledger),'master_rows':len(master),'status':'SOURCE_BUDGET_COMPLETE;NO_HP_DAMAGE_REBALANCE','runtime':'NOT_RUN','historical_sha256':hashlib.sha256((R/'docs/audit/creatures-1.9.8.1/CREATURES.csv').read_bytes()).hexdigest()};(O/'combat-budgets.json').write_text(json.dumps(report,indent=2)+'\n');print(report)
+report={'twenty_entities':len(entities),'current_actions':len(actions),'damage_effect_callsites':len(ledger),'master_rows':len(master),'status':'SOURCE_BUDGET_COMPLETE;NO_HP_DAMAGE_REBALANCE','runtime':'NOT_RUN','historical_sha256':hashlib.sha256((R/'history/audit/creatures-1.9.8.1/CREATURES.csv').read_bytes()).hexdigest()};(O/'combat-budgets.json').write_text(json.dumps(report,indent=2)+'\n');print(report)

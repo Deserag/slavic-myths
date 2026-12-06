@@ -2,7 +2,7 @@
 from pathlib import Path
 import re,json,csv,subprocess
 R=Path(__file__).resolve().parents[1];JAVA=R/'src/main/java/org/slavicmyths';RES=R/'src/main/resources/data/slavicmyths'
-OUT=R/'docs/implementation/encounters271-20261025'
+OUT=R/'history/implementation/encounters271-20261025'
 def read(p):return p.read_text(encoding='utf-8')
 def inventory():
     rows={};dynamic=[]

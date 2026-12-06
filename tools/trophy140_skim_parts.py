@@ -7,7 +7,7 @@ import copy, json
 ROOT = Path(__file__).resolve().parents[1]
 
 def source(parts=None):
-    parts = copy.deepcopy(parts if parts is not None else json.loads((ROOT/'docs/implementation/skim-77/after/authored-rig.json').read_text())['parts'])
+    parts = copy.deepcopy(parts if parts is not None else json.loads((ROOT/'history/implementation/skim-77/after/authored-rig.json').read_text())['parts'])
     selected = []
     names = {'neck'}
     for part in parts:

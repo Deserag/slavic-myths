@@ -19,7 +19,7 @@ out=R/'release'/V
 body=(out/'CHANGELOG_0.9.10-RC2.md').read_text(encoding='utf-8')+'\n\n'+(out/'KNOWN_ISSUES.md').read_text(encoding='utf-8')+'\n\n'+(out/'DEPENDENCIES.md').read_text(encoding='utf-8')
 body+='\n\nServer gates: 9/9 workstation+hotfix tests and 27/27 regressions, clean build/resource checks passed. Client launches: 0. Download player-pack ZIP and run DOWNLOAD_MODS.ps1, or import the MRPACK in a compatible launcher. Player branch: https://github.com/Deserag/slavic-myths/tree/release/0.9.10-distribution . Full source: https://github.com/Deserag/slavic-myths/tree/main .\n'
 release=api(BASE+'/releases',json.dumps({'tag_name':TAG,'target_commitish':'main','name':'Slavic Myths 0.9.10 RC2','body':body,'prerelease':True,'draft':False}).encode(),'POST')
-receipt={'version':V,'url':release['html_url'],'prerelease':True,'defaultBranch':'main','assets':[]};report=R/'docs/verification/playtest-0.9.10-rc2';receipt_path=R/'work/playtest-rc2-publication.json';upload=release['upload_url'].split('{')[0]
+receipt={'version':V,'url':release['html_url'],'prerelease':True,'defaultBranch':'main','assets':[]};report=R/'tests/verification/playtest-0.9.10-rc2';receipt_path=R/'work/playtest-rc2-publication.json';upload=release['upload_url'].split('{')[0]
 files=['slavicmyths-'+V+'.jar','SHA256SUMS.txt','README_PLAYTEST.md','CHANGELOG_0.9.10-RC2.md','DEPENDENCIES.md','KNOWN_ISSUES.md','REMAINING_WORK.md','slavicmyths-'+V+'-player-pack.zip','slavicmyths-'+V+'.mrpack']
 for name in files:
  content=(out/name).read_bytes();a=api(upload+'?name='+name,content,'POST','application/octet-stream');assert a['size']==len(content)

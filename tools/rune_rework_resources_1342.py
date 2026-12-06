@@ -75,7 +75,7 @@ def main():
  weapon_models=[p.stem for p in (RES/'assets/slavicmyths/models/item').glob('*.json') if re.fullmatch(r'.*_(sword|dagger|spear|sulitsa|throwing_knife|axe|mace|flail)',p.stem)]
  values=['#minecraft:swords','#minecraft:axes','minecraft:trident','minecraft:mace','#slavicmyths:rune_dagger','#slavicmyths:rune_spear','#slavicmyths:rune_heavy','#slavicmyths:rune_staff','slavicmyths:spear','slavicmyths:flail','slavicmyths:mace','slavicmyths:chekan','slavicmyths:berdysh']+['slavicmyths:'+id for id in sorted(weapon_models)]
  write(RES/'data/slavicmyths/tags/item/rune_melee_weapons.json',{'replace':False,'values':list(dict.fromkeys(values))})
- out=ROOT/'docs/media/runes-rework-1342';out.mkdir(parents=True,exist_ok=True);im=Image.new('RGB',(1040,440),'#211912');d=ImageDraw.Draw(im)
+ out=ROOT/'art/media/runes-rework-1342';out.mkdir(parents=True,exist_ok=True);im=Image.new('RGB',(1040,440),'#211912');d=ImageDraw.Draw(im)
  for n,(id,tier,base,ru,en) in enumerate(DEFS):
   x=n%4*260;y=n//4*220;s=stone(id,tier).resize((160,160),Image.Resampling.NEAREST);im.paste(s,(x+45,y+10),s);d.text((x+16,y+182),f'{en} {tier} / {base}',fill='#e5dac8')
  im.save(out/'runes.png');print('Rune rework: 8 recipes, 6 new canonical IDs, 14 physical stone sprites')

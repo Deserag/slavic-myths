@@ -25,4 +25,4 @@ skull unearthing and curse clearing: original deterministic procedural foley.
 No sound copied from another game or mod. No silent substitute cues.
 Every encoded file is decoded again and checked for peak <= -1 dBFS.
 Detailed per-file durations, hashes, offsets and sources:
-docs/verification/volkolak_1.4.3/resource_gates.json in the source project.
+tests/verification/volkolak_1.4.3/resource_gates.json in the source project.

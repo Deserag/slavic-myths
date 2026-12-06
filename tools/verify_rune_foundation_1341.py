@@ -3,7 +3,7 @@ from pathlib import Path
 import json,re,zipfile,hashlib,importlib
 from PIL import Image,ImageDraw
 import rune_foundation_resources_1341 as overlay
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'docs/media/rune-foundation-1341'
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'art/media/rune-foundation-1341'
 checks=0
 def check(value,message):
  global checks
@@ -72,5 +72,5 @@ def main():
   while scale<requested and w//(scale+1)>=320 and h//(scale+1)>=240:scale+=1
   gw=(w+scale-1)//scale;gh=(h+scale-1)//scale;check(202<=gw and 214<=gh,'Compact GUI bounds');layout.append({'physical':[w,h],'requestedScale':requested,'actualScale':scale,'gui':[gw,gh],'container':[202,214]})
  report={'version':'1.3.4.1','offlineJvmChecks':int(offline.group(1)),'rosterPlans':int(offline.group(2)),'observedUpyrs':offline.group(3).strip(),'resourceJarChecks':checks,'oldResourcesPreserved':preserved,'changedOldClasses':changed,'jar':str(jar),'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'clientRuns':0,'serverRuns':0,'runtimeMenuCraftPersistenceTested':False,'guiLayout':layout,'jei':'Compilation against pinned 19.51.0.418 + isolated class audit; runtime untested'}
- path=ROOT/'docs/verification/rune-foundation-1.3.4.1.json';path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({'resourceJarChecks':checks,'preserved':preserved,'sha256':report['sha256']},ensure_ascii=False))
+ path=ROOT/'tests/verification/rune-foundation-1.3.4.1.json';path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({'resourceJarChecks':checks,'preserved':preserved,'sha256':report['sha256']},ensure_ascii=False))
 if __name__=='__main__':main()

@@ -1,7 +1,7 @@
 """Install only a gated candidate, preserving prior JAR and every other instance file."""
 from pathlib import Path
 import json,hashlib,shutil,datetime
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/sivka-1.6.0';gate=json.loads((OUT/'resource-gates.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();source=Path(gate['jar']);assert gate['status']=='PASS' and gate['minecraft_launches']==0 and sha(source)==gate['sha256']
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/sivka-1.6.0';gate=json.loads((OUT/'resource-gates.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();source=Path(gate['jar']);assert gate['status']=='PASS' and gate['minecraft_launches']==0 and sha(source)==gate['sha256']
 instance=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve();mods=(instance/'.minecraft/mods').resolve();assert mods.is_dir() and mods.is_relative_to(instance)
 versions={c['uid']:c['version'] for c in json.loads((instance/'mmc-pack.json').read_text())['components']};assert versions['net.minecraft']=='1.21.1' and versions['net.neoforged.neoforge']=='21.1.255'
 old=list(mods.glob('slavicmyths-*.jar'));baseline=ROOT/'work/sivka/baseline/slavicmyths-1.5.6.jar';assert len(old)==1 and sha(old[0])==sha(baseline),'Installed mod changed: preserve user files'

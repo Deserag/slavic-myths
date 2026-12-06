@@ -8,7 +8,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 java = root / "src/main/java/org/slavicmyths/posad"
-src = root / "docs/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json"
+src = root / "design/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json"
 model = json.loads(src.read_text(encoding="utf-8"))
 rows = model["rows_y_z_x"]
 palette = model["palette"]

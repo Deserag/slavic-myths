@@ -137,7 +137,7 @@ def generate():
   write(D/f'advancements/{n}.json',obj);messages['advancements.slavicmyths.'+n+'.title']=(ru,en);messages['advancements.slavicmyths.'+n+'.description']=(dr,de)
  for key,(ru,en) in messages.items():langs['ru_ru'][key]=ru;langs['en_us'][key]=en
  for l,data in langs.items():write(A/f'lang/{l}.json',data)
- write(R/'docs/verification/hunt-0.9.1.json',{'version':'0.9.1','items':list(ITEMS),'small_items':sorted(SMALL),'entities':['fire_serpent','podvey'],'recipes':list(rows)+['sosud_ognennogo_dyhaniya','sosud_podveya'],'minecraft_launches':0})
+ write(R/'tests/verification/hunt-0.9.1.json',{'version':'0.9.1','items':list(ITEMS),'small_items':sorted(SMALL),'entities':['fire_serpent','podvey'],'recipes':list(rows)+['sosud_ognennogo_dyhaniya','sosud_podveya'],'minecraft_launches':0})
 if __name__=='__main__':generate()
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ def write(path, text):
     temporary.write_text(text, encoding='utf-8')
     temporary.replace(path)
 
-report = json.loads((ROOT/'docs/verification/classes-1.3.1-resources.json').read_text())
+report = json.loads((ROOT/'tests/verification/classes-1.3.1-resources.json').read_text())
 jar = Path(report['jar'])
 assert hashlib.sha256(jar.read_bytes()).hexdigest() == report['sha256']
 build = ROOT/'work/classes-131-final-clean-build.log'
@@ -28,7 +28,7 @@ for log in sorted((ROOT/'work').glob('classes-131-*.log')):
     if 'Started game test server' in text:
         launches.append({'log':log.name, 'passed':bool(re.search(r'All \d+ required tests passed',text)),
                          'sha256':hashlib.sha256(log.read_bytes()).hexdigest()})
-evidence = ROOT/'docs/verification/classes-1.3.1'
+evidence = ROOT/'tests/verification/classes-1.3.1'
 evidence.mkdir(exist_ok=True)
 for launch in launches:
     shutil.copy2(ROOT/'work'/launch['log'],evidence/launch['log'])
@@ -49,14 +49,14 @@ acceptance = {
         'village_first_three':'Native pickup/deposit or long linen chain timeout; moved fixture chest closer and extended chain time, physical assertions unchanged.',
         'first_clean':'Transient Gradle artifact file lock; repeated clean build passed.'
     },
-    'client_manual_checklist':'docs/MANUAL_QA_CLASSES_1.3.1.md',
+    'client_manual_checklist':'tests/manual/guides/MANUAL_QA_CLASSES_1.3.1.md',
 }
-installation=ROOT/'docs/verification/polymc-1.3.1-installation.json'
+installation=ROOT/'tests/verification/polymc-1.3.1-installation.json'
 if installation.is_file():
     installed=json.loads(installation.read_text())
     if installed['sha256']==report['sha256']:
-        acceptance.update(polymc_updated=True,polymc_installation='docs/verification/polymc-1.3.1-installation.json')
-write('docs/verification/classes-1.3.1-acceptance.json',json.dumps(acceptance,ensure_ascii=False,indent=2)+'\n')
+        acceptance.update(polymc_updated=True,polymc_installation='tests/verification/polymc-1.3.1-installation.json')
+write('tests/verification/classes-1.3.1-acceptance.json',json.dumps(acceptance,ensure_ascii=False,indent=2)+'\n')
 
 intro = f'''## 1.3.1 — Классы 2.0 (2026-10-08)
 
@@ -68,9 +68,9 @@ Clean build PASS; ресурсы/воспроизводимость/JAR PASS. И
 
 '''
 extra = {
-    'docs/PROJECT_STATUS.md':'',
-    'docs/ROADMAP.md':'Объём Class 2.0 завершён в рамках задания. Оружие/броня 1.3.2, руны 2.0, мана, боги и новые измерения не реализованы. Следующий шаг — ручная приёмка текущей версии, а не автоматическое выполнение будущих milestone.\n\n',
-    'docs/ARCHITECTURE.md':'Class2 хранится внутри прежнего SlavicPaths; LegacyPaths сохраняет исходный compound. ClassDefinitions/ClassBalance централизуют требования и численные параметры; ClassState выполняет серверные переходы/идемпотентные атрибуты. ClassNetwork принимает только намерения; ClassRuntime/ClassEvents используют нативный бой/столкновения и ограниченные таймеры. ClassClient/ClassScreen изолированы на client side. Нет глобального поиска по миру/игрокам или chunk loading ради способностей; test source set включается только opt-in и не входит в production JAR.\n\n',
+    'history/reports/PROJECT_STATUS.md':'',
+    'specifications/systems/ROADMAP.md':'Объём Class 2.0 завершён в рамках задания. Оружие/броня 1.3.2, руны 2.0, мана, боги и новые измерения не реализованы. Следующий шаг — ручная приёмка текущей версии, а не автоматическое выполнение будущих milestone.\n\n',
+    'specifications/systems/ARCHITECTURE.md':'Class2 хранится внутри прежнего SlavicPaths; LegacyPaths сохраняет исходный compound. ClassDefinitions/ClassBalance централизуют требования и численные параметры; ClassState выполняет серверные переходы/идемпотентные атрибуты. ClassNetwork принимает только намерения; ClassRuntime/ClassEvents используют нативный бой/столкновения и ограниченные таймеры. ClassClient/ClassScreen изолированы на client side. Нет глобального поиска по миру/игрокам или chunk loading ради способностей; test source set включается только opt-in и не входит в production JAR.\n\n',
 }
 for name, detail in extra.items():
     old=(ROOT/name).read_text(encoding='utf-8')
@@ -82,10 +82,10 @@ needle='- Алтари, подношения, знания, репутация, 
 if 'Классы 2.0:' not in readme:
     readme=readme.replace(needle,needle+'- Классы 2.0: три базы, 18 ветвей, дерево навыков и эволюции; G/H/J — активные слоты, K — меню. Class XP пока выдаётся через API/debug `/smclass`, отдельно от vanilla XP.\n')
 readme=readme.replace('1.2.5 реализована и проходит clean build и проверки production-ресурсов.',
-    '1.3.1 реализована: clean build и production-ресурсы PASS, итоговые headless suites 82/82. [Классы и ограничения](docs/CLASSES_1.3.1.md), [ручной список](docs/MANUAL_QA_CLASSES_1.3.1.md).')
+    '1.3.1 реализована: clean build и production-ресурсы PASS, итоговые headless suites 82/82. [Классы и ограничения](specifications/systems/CLASSES_1.3.1.md), [ручной список](tests/manual/guides/MANUAL_QA_CLASSES_1.3.1.md).')
 write('README.md',readme)
 changelog=(ROOT/'CHANGELOG.md').read_text(encoding='utf-8')
 if '## 1.3.1' not in changelog:
-    changelog=changelog.replace('# Changelog\n','# Changelog\n\n## 1.3.1\n\n- Классы 2.0: три базы, 18 ветвей, 28 навыков и шесть эволюций; отдельные XP/очки, три активных слота и один пассивный, автоматические триггеры.\n- Серверные проверки, миграция старых путей, сохранение после смерти и загрузки без удвоения атрибутов/сброса КД.\n- Самостоятельный экран/дерево, численные параметры, переназначаемые G/H/J и K, HUD, 34 разные skill icons и ru_ru/en_us.\n- Сохранены параллельные исправления башен, интерьеров, света, лестниц и окон: [городские изменения](docs/CITY_POLISH_1.3.1.md).\n\nClean build/resource gates PASS; итоговые suites 82/82. [Отчёт и ручные ограничения](docs/CLASSES_1.3.1.md).\n')
+    changelog=changelog.replace('# Changelog\n','# Changelog\n\n## 1.3.1\n\n- Классы 2.0: три базы, 18 ветвей, 28 навыков и шесть эволюций; отдельные XP/очки, три активных слота и один пассивный, автоматические триггеры.\n- Серверные проверки, миграция старых путей, сохранение после смерти и загрузки без удвоения атрибутов/сброса КД.\n- Самостоятельный экран/дерево, численные параметры, переназначаемые G/H/J и K, HUD, 34 разные skill icons и ru_ru/en_us.\n- Сохранены параллельные исправления башен, интерьеров, света, лестниц и окон: [городские изменения](specifications/systems/CITY_POLISH_1.3.1.md).\n\nClean build/resource gates PASS; итоговые suites 82/82. [Отчёт и ручные ограничения](specifications/systems/CLASSES_1.3.1.md).\n')
 write('CHANGELOG.md',changelog)
 print(json.dumps({'sha256':report['sha256'],'launches':len(launches),'passed':sum(finals.values())}))

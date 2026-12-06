@@ -74,5 +74,5 @@ public final class AbandonedSeedFinderGameTests {
         Surface(NoiseBasedChunkGenerator g,LevelHeightAccessor h,RandomState r){this(g,h,r,new HashMap<>());}
         int height(int x,int z){long key=BlockPos.asLong(x,0,z);var saved=cache.get(key);if(saved!=null)return saved;int result=generator.getBaseHeight(x,z,Heightmap.Types.OCEAN_FLOOR_WG,height,random)-1;if(cache.size()>=8192)cache.clear();cache.put(key,result);return result;}
     }
-    private static void write(com.google.gson.JsonArray report)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"docs/verification/chud-1.5.2/native-seed-finder.json");java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));}
+    private static void write(com.google.gson.JsonArray report)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"tests/verification/chud-1.5.2/native-seed-finder.json");java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));}
 }

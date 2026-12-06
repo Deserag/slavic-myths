@@ -6,7 +6,7 @@ from check_event_subscribers import check as subscribers
 from weapon_patch_assets import main as generate
 
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/verification/weapon-patch'
+O=R/'tests/verification/weapon-patch'
 J=R/'build/libs/slavicmyths-1.9.7.jar'
 checks=0
 def need(ok, label):

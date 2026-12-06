@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/higher-1.8.2'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/higher-1.8.2'
 meshes=json.loads((R/'work/higher-1.8.2/meshes.json').read_text())
 # Reuse the project's existing triangle/UV rasterizer without executing its other previews.
 s=(R/'tools/finist_preview.py').read_text();fn=s[s.index('def render('):s.index("for who in ['finist'")]

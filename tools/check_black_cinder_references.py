@@ -62,9 +62,9 @@ def validate(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', nargs='?', type=Path,
-                        default=ROOT / 'docs/concepts/black-cinder/approved_refs')
+                        default=ROOT / 'design/concepts/black-cinder/approved_refs')
     parser.add_argument('--report', type=Path,
-                        default=ROOT / 'docs/implementation/black-cinder262-20261027/reference-gate.json')
+                        default=ROOT / 'history/implementation/black-cinder262-20261027/reference-gate.json')
     args = parser.parse_args()
     rows = validate(args.source)
     passed = all(row['status'] == 'PASS' for row in rows)

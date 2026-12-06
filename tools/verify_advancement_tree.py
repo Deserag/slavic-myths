@@ -13,10 +13,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
-HISTORICAL_OUT = ROOT / 'docs/implementation/advancements-2-implementation'
-OUT = ROOT / 'docs/implementation/advancements-v3'
-DESIGN = ROOT / 'docs/implementation/advancements-redesign'
-CONTRACT = ROOT / 'docs/implementation/advancements-micro-patch/save-contract.json'
+HISTORICAL_OUT = ROOT / 'history/implementation/advancements-2-implementation'
+OUT = ROOT / 'history/implementation/advancements-v3'
+DESIGN = ROOT / 'history/implementation/advancements-redesign'
+CONTRACT = ROOT / 'history/implementation/advancements-micro-patch/save-contract.json'
 
 
 def read(p):

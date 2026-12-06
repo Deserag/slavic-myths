@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import gzip,json,io,subprocess
 from grey_wolf_54_previews import draw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/nightingale-57'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/nightingale-57'
 def main():
  a=json.loads(gzip.decompress((R/'build/nightingale-57/after-native.json.gz').read_bytes()));b=json.loads(gzip.decompress((O/'before-native.json.gz').read_bytes()))
  textures={}

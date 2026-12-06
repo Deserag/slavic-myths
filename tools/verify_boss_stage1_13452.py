@@ -33,5 +33,5 @@ def main():
   check(sounds[key]=={'sounds':[{'name':target,'type':'event'}]},'sound source '+key)
   if target.startswith('slavicmyths:'):check(target.split(':')[1] in sounds,'missing source event '+target)
  result={'version':'1.3.4.5.2','scope':'boss rework stage1: weapon range and sound profiles; full boss implementation incomplete','build':'clean build PASS','automated_server_tests':63,'actual_server_launches':1,'client_launches':0,'pure_rule_checks':20491,'resource_checks':count,'boss_sound_keys':len(profiles),'jar':str(jar),'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'manual_client_check':'REQUIRES_MANUAL_CLIENT_CHECK'}
- (ROOT/'docs/verification/boss-stage1-1.3.4.5.2.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+ (ROOT/'tests/verification/boss-stage1-1.3.4.5.2.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -1,7 +1,7 @@
 """No gameplay claim: exact preservation of production and armor registry/resource packaging."""
 from pathlib import Path
 import subprocess,json,hashlib,zipfile
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/armor287-20261026';checks=[]
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/armor287-20261026';checks=[]
 def check(ok,name):
  if not ok:raise AssertionError(name)
  checks.append(name)

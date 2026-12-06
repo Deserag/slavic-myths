@@ -61,5 +61,5 @@ def main():
  hashes={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in generated};overlay.main()
  for p,d in hashes.items():check(hashlib.sha256(p.read_bytes()).hexdigest()==d,'reproducible '+p.name)
  report={'version':'1.3.4.3','resource_checks':checks,'preserved_old_resources':preserved,'changed_old_classes':changed,'offline_checks':counts,'real_client_runs':0,'real_server_runs':0,'runtime_verified':False,'jar_bytes':jar.stat().st_size,'jar_sha256':hashlib.sha256(jar.read_bytes()).hexdigest()}
- p=ROOT/'docs/verification/rare-runes-1.3.4.3.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))
+ p=ROOT/'tests/verification/rare-runes-1.3.4.3.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))
 if __name__=='__main__':main()

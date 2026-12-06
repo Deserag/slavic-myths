@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 import gzip, json, math, hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/mob332'
+OUT=ROOT/'history/implementation/mob332'
 BG=(32,35,43,255)
 AFTER=(OUT/'latest-after.txt').read_text().strip() if (OUT/'latest-after.txt').exists() else 'after'
 

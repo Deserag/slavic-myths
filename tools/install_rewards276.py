@@ -1,7 +1,7 @@
 """Owner-authorized file-only PolyMC update. Never starts an application."""
 from pathlib import Path
 import datetime,hashlib,json,shutil,subprocess,tomllib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/loot276-all-20261026'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/loot276-all-20261026'
 INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-2.0.0-HELL')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def mod(p):

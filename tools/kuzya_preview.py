@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/kuzya/meshes.json').read_text());out=R/'docs/verification/kuzya-1.6.7';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/kuzya/meshes.json').read_text());out=R/'tests/verification/kuzya-1.6.7';out.mkdir(parents=True,exist_ok=True)
 texture=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/kuzya.png').convert('RGB')
 panels=[('idle_stand',0,'FRONT'),('idle_stand',90,'SIDE'),('idle_stand',180,'BACK'),('sleep_loop',25,'SLEEP'),('eat_bite',25,'EAT'),('grumble_large',25,'GRUMBLE')]
 canvas=Image.new('RGB',(1500,1000),(34,28,25));draw=ImageDraw.Draw(canvas)

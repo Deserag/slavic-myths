@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,re,shutil,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/verification/navigation-0.9.5'
+OUT=ROOT/'tests/verification/navigation-0.9.5'
 parser=argparse.ArgumentParser();parser.add_argument('--headless-boots',required=True,type=int)
 parser.add_argument('--failed-runs',required=True,type=int);args=parser.parse_args()
 def require(ok,message):
@@ -48,7 +48,7 @@ acceptance=dict(schema_version=1,version='0.9.5',platform={'minecraft':'1.21.1',
     gates={k:'PASS' for k in 'ABCDEF'},jar_sha256=sha(jar),client_launches=0,
     headless_server_boots=args.headless_boots,headless_server_failed_runs=args.failed_runs,
     final_tests_per_server=7,manual_gameplay_verified=False,
-    manual_qa='docs/MANUAL_QA_0.9.5_NAVIGATION.md',
+    manual_qa='tests/manual/guides/MANUAL_QA_0.9.5_NAVIGATION.md',
     evidence_sha256={name:sha(OUT/name) for name in [*logs,'statistics.json','static-data-audit.json','resource-check.json']})
 (OUT/'acceptance.json').write_text(json.dumps(acceptance,indent=2)+'\n',encoding='utf-8')
 subprocess.run([sys.executable,str(ROOT/'tools/verify_port_1211.py'),'--navigation'],cwd=ROOT,check=True)

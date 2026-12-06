@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / "src/main/java/org/slavicmyths/posad"
-source = runpy.run_path(str(ROOT / "docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))
+source = runpy.run_path(str(ROOT / "design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))
 voxels = source["decode"]()
 assert len(voxels) == 3598
 model = {(b["u"],b["y"],b["v"]):b["symbol"] for b in voxels}

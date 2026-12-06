@@ -1,7 +1,7 @@
 """Record 0.9.6 gates separately, including legacy defects and manual checks still pending."""
 from pathlib import Path
 import argparse,collections,hashlib,json,re,shutil,subprocess,sys
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/kurgan-0.9.6';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/kurgan-0.9.6';OUT.mkdir(parents=True,exist_ok=True)
 parser=argparse.ArgumentParser();parser.add_argument('--headless-boots',type=int,required=True);parser.add_argument('--failed-runs',type=int,required=True);args=parser.parse_args()
 def require(ok,message):
  if not ok:raise AssertionError(message)
@@ -33,7 +33,7 @@ report_dir=OUT/'plans';report_dir.mkdir(exist_ok=True)
 for p in plans:shutil.copy2(p,report_dir/p.name)
 (OUT/'statistics.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 jar=ROOT/'build/libs/slavicmyths-0.9.6.jar';require(jar.is_file(),'No artifact');resources=json.loads((OUT/'resource-check.json').read_text(encoding='utf-8'))
-acceptance={'version':'0.9.6','platform':{'minecraft':'1.21.1','neoforge':'21.1.255','java':21},'jar_sha256':sha(jar),'gates':{'cleanBuild':'PASS','layoutAndLegacyRegression':'PASS','registryDataLoaders':'PASS','placementInventoryTrap':'PASS','newAssetsAndReferences':'PASS'},'client_launches':0,'headless_server_boots':args.headless_boots,'headless_server_failed_runs':args.failed_runs,'final_tests_per_server':10,'manual_gameplay_verified':False,'manual_visual_qa_verified':False,'existing_asset_issues':resources['existingBaselineAssetIssues'],'manual_qa':'docs/MANUAL_QA_0.9.6_KURGAN.md','evidence_sha256':{n:sha(OUT/n) for n in [*logs,'statistics.json','static-data-audit.json','resource-check.json']}}
+acceptance={'version':'0.9.6','platform':{'minecraft':'1.21.1','neoforge':'21.1.255','java':21},'jar_sha256':sha(jar),'gates':{'cleanBuild':'PASS','layoutAndLegacyRegression':'PASS','registryDataLoaders':'PASS','placementInventoryTrap':'PASS','newAssetsAndReferences':'PASS'},'client_launches':0,'headless_server_boots':args.headless_boots,'headless_server_failed_runs':args.failed_runs,'final_tests_per_server':10,'manual_gameplay_verified':False,'manual_visual_qa_verified':False,'existing_asset_issues':resources['existingBaselineAssetIssues'],'manual_qa':'tests/manual/guides/MANUAL_QA_0.9.6_KURGAN.md','evidence_sha256':{n:sha(OUT/n) for n in [*logs,'statistics.json','static-data-audit.json','resource-check.json']}}
 (OUT/'acceptance.json').write_text(json.dumps(acceptance,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 subprocess.run([sys.executable,str(ROOT/'tools/verify_kurgan_096.py')],cwd=ROOT,check=True)
 print('PASS: 0.9.6 production gates recorded; visual/gameplay QA remains manual; baseline door references documented')

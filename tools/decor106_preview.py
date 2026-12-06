@@ -13,7 +13,7 @@ from PIL import Image,ImageDraw
 from trophy111_source_preview import render,CLIENT
 from decor106_linden import ROOT,FIX,KEEP
 
-A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'docs/implementation/decor106-linden'
+A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'history/implementation/decor106-linden'
 
 class Sources:
  def __init__(self,before=False):self.before=before;self.zip=zipfile.ZipFile(CLIENT);self.used=set()

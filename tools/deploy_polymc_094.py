@@ -8,7 +8,7 @@ from pathlib import Path
 import hashlib, json, shutil, subprocess, sys, zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/port'
+OUT=ROOT/'maintenance/porting'
 LOCK=ROOT/'packaging/test-pack-lock.json'
 pack=json.loads(LOCK.read_text(encoding='utf-8'))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -35,7 +35,7 @@ acceptance={'schema_version':2,'platform':{'minecraft':'1.21.1','neoforge':'21.1
     'headless_server_boots_this_session':6,'headless_server_failed_runs':1,
     'note':'Six GameTest server boots: one initial test-fixture failure, five passing runs. Loader attempt before server bootstrap failed; no client launch.',
     'evidence_sha256':{name:sha(OUT/name) for name in logs},
-    'manual_gameplay_verified':False,'manual_qa':'docs/MANUAL_QA_0.9.4_1.21.1.md'}
+    'manual_gameplay_verified':False,'manual_qa':'tests/manual/guides/MANUAL_QA_0.9.4_1.21.1.md'}
 write_json(OUT/'acceptance.json',acceptance)
 for script,args in [('verify_static_data_1211.py',[]),('verify_port_1211.py',[])]:
     subprocess.run([sys.executable,str(ROOT/'tools'/script),*args],cwd=ROOT,check=True)

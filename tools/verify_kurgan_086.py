@@ -24,5 +24,5 @@ for name in CREATURES:
 common='\n'.join((R/'src/main/java/org/slavicmyths/kurgan'/p).read_text(encoding='utf-8') for p in ['KurganCreature.java','KurganFighter.java','KurganBolt.java','KurganEncounters.java','KurganRoster.java','KurganEncounterState.java','KurganCurse.java'])
 assert 'net.minecraft.client' not in common,'Common/client isolation'
 report={'version':'0.8.6','resource_reproducibility':'PASS','preserved_user_weapon_art':'PASS','vanilla_fallback_events_checked':count,'headless_rosters':900,'headless_plans':1200,'minecraft_launches':0,'runtime_qa':'TODO'}
-(R/'docs/verification/headless-0.8.6.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+(R/'tests/verification/headless-0.8.6.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(f'PASS: six atlases, nine distinct sprites, reproducible resources, preserved user art, {count} vanilla 1.16.5 sound events and guaranteed boss drops; client isolation. Runtime QA TODO.')

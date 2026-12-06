@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,subprocess,zipfile,tomllib,shutil,os,re
 from datetime import datetime,timezone
-R=Path(__file__).resolve().parents[1];INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve();MODS=(INSTANCE/'.minecraft/mods').resolve();OUT=R/'docs/implementation/audio-60'
+R=Path(__file__).resolve().parents[1];INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve();MODS=(INSTANCE/'.minecraft/mods').resolve();OUT=R/'history/implementation/audio-60'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def git(*args):return subprocess.check_output(['git',*args],cwd=R,text=True).strip()
 def metadata(p):
@@ -22,7 +22,7 @@ def main(*, build_kind="audio", gate_paths=None, receipt_dir=None, authorization
  assert git('ls-remote','origin','refs/heads/main').split()[0]==head,'GitHub main differs from selected build source'
  assert not git('diff','HEAD','--','src/main','gradle.properties','tools'),'Uncommitted implementation is not a main build'
  expected=sha(artifact);build=json.loads((out/'TEST_PREVIEW_BUILD.json').read_text(encoding='utf-8'));assert build['source_commit']==head and build['jar_sha256']==expected and build['version']==version and build['clean_build']=='PASS'
- for name in gate_paths or ['art/audio/project-61/gates.json','art/audio/pack-a-60/voice-rework/gates.json','art/audio/pack-a-60/voice-rework/batch-gates.json','art/audio/pack-a-60/frost-foley/gates.json','art/audio/kurgan-65/gates.json','docs/implementation/audio-60/gates.json']:
+ for name in gate_paths or ['art/audio/project-61/gates.json','art/audio/pack-a-60/voice-rework/gates.json','art/audio/pack-a-60/voice-rework/batch-gates.json','art/audio/pack-a-60/frost-foley/gates.json','art/audio/kurgan-65/gates.json','history/implementation/audio-60/gates.json']:
   gate=json.loads((R/name).read_text(encoding='utf-8'));assert gate['jar_sha256']==expected and gate['checks']>0,name
  assert metadata(artifact)['version']==version
  with zipfile.ZipFile(artifact) as z:

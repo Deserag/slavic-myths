@@ -95,9 +95,9 @@ def inspect(sources, expected=EXPECTED):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', nargs='*', type=Path)
-    parser.add_argument('--report', type=Path, default=ROOT / 'docs/implementation/lost-halls-source-gate/evidence/references.json')
+    parser.add_argument('--report', type=Path, default=ROOT / 'history/implementation/lost-halls-source-gate/evidence/references.json')
     args = parser.parse_args()
-    result = inspect(args.sources or [ROOT / 'docs/concepts/lost-halls/approved_originals'])
+    result = inspect(args.sources or [ROOT / 'design/concepts/lost-halls/approved_originals'])
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(result['status'], 'PNG candidates:', result['pngs_scanned'], args.report.resolve())

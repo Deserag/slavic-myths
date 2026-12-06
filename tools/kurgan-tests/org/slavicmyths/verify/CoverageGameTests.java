@@ -76,10 +76,10 @@ public final class CoverageGameTests {
     row.addProperty(tier.name()+"Pass",!applicable||(measured&&unmatched==0&&values.get("max")<=limit));
    }
    report.add(row);
-   Path partial=Path.of(System.getProperty("slavicmyths.portRoot"),"docs/verification/mob-worldgen-0.9.9/accepted-"+(natural?"natural":"flat")+"-networks.partial.json");Files.createDirectories(partial.getParent());Files.writeString(partial,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
+   Path partial=Path.of(System.getProperty("slavicmyths.portRoot"),"tests/verification/mob-worldgen-0.9.9/accepted-"+(natural?"natural":"flat")+"-networks.partial.json");Files.createDirectories(partial.getParent());Files.writeString(partial,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
    System.out.println("COVERAGE_ACCEPTED_"+(natural?"NATURAL":"FLAT")+"_MEASURED family="+family+" seed="+seed+" accepted="+points.size()+" rejected="+rejected);
   }
-  Path path=Path.of(System.getProperty("slavicmyths.portRoot"),"docs/verification/mob-worldgen-0.9.9/accepted-"+(natural?"natural":"flat")+"-networks.json");Files.createDirectories(path.getParent());Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
+  Path path=Path.of(System.getProperty("slavicmyths.portRoot"),"tests/verification/mob-worldgen-0.9.9/accepted-"+(natural?"natural":"flat")+"-networks.json");Files.createDirectories(path.getParent());Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
   for(var element:report){var row=element.getAsJsonObject();for(var tier:StructureCoverageService.Tier.values())test.assertTrue(row.get(tier.name()+"Pass").getAsBoolean(),"Accepted structure coverage exceeds limit "+row.get("family")+" "+tier+" "+row.get(tier.name()));}
   if(!natural){int checked=0;
    for(long seed:new long[]{0,17,731269})for(var kurgan:acceptedBoxes.getOrDefault(seed+":kurgan",List.of()))for(var camp:acceptedBoxes.getOrDefault(seed+":bandit",List.of())){checked++;test.assertTrue(!kurgan.intersects(camp),"Accepted native kurgan/camp footprint overlap seed="+seed+" kurgan="+kurgan+" camp="+camp);}

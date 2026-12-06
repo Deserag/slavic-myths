@@ -1,7 +1,7 @@
 """Freeze completed local package evidence, never changes production or GitHub."""
 from pathlib import Path
 import argparse,hashlib,json,subprocess,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87'
 def main():
  p=argparse.ArgumentParser();p.add_argument('number',type=int);p.add_argument('scope');p.add_argument('folders',nargs='+');args=p.parse_args();n=args.number
  target=O/f'package{n}-receipt.json'

@@ -1,63 +1,63 @@
 # Preserve original bytes only for newly published proof packages.
-/docs/implementation/bogatyr-78/before/** -text
-/docs/implementation/bogatyr-78/**/before/** -text
-/docs/implementation/bogatyr-78/*.patch -text
-/docs/implementation/bogatyr-78/**/*.patch -text
-/docs/implementation/bogatyr-78/BUILD.log -text
-/docs/implementation/bogatyr-78/**/BUILD.log -text
-/docs/implementation/creatures-79/before/** -text
-/docs/implementation/creatures-79/**/before/** -text
-/docs/implementation/creatures-79/*.patch -text
-/docs/implementation/creatures-79/**/*.patch -text
-/docs/implementation/creatures-79/BUILD.log -text
-/docs/implementation/creatures-79/**/BUILD.log -text
-/docs/implementation/materials-81/before/** -text
-/docs/implementation/materials-81/**/before/** -text
-/docs/implementation/materials-81/*.patch -text
-/docs/implementation/materials-81/**/*.patch -text
-/docs/implementation/materials-81/BUILD.log -text
-/docs/implementation/materials-81/**/BUILD.log -text
-/docs/implementation/plants-82/before/** -text
-/docs/implementation/plants-82/**/before/** -text
-/docs/implementation/plants-82/*.patch -text
-/docs/implementation/plants-82/**/*.patch -text
-/docs/implementation/plants-82/BUILD.log -text
-/docs/implementation/plants-82/**/BUILD.log -text
-/docs/implementation/meat-83/before/** -text
-/docs/implementation/meat-83/**/before/** -text
-/docs/implementation/meat-83/*.patch -text
-/docs/implementation/meat-83/**/*.patch -text
-/docs/implementation/meat-83/BUILD.log -text
-/docs/implementation/meat-83/**/BUILD.log -text
+/history/implementation/bogatyr-78/before/** -text
+/history/implementation/bogatyr-78/**/before/** -text
+/history/implementation/bogatyr-78/*.patch -text
+/history/implementation/bogatyr-78/**/*.patch -text
+/history/implementation/bogatyr-78/BUILD.log -text
+/history/implementation/bogatyr-78/**/BUILD.log -text
+/history/implementation/creatures-79/before/** -text
+/history/implementation/creatures-79/**/before/** -text
+/history/implementation/creatures-79/*.patch -text
+/history/implementation/creatures-79/**/*.patch -text
+/history/implementation/creatures-79/BUILD.log -text
+/history/implementation/creatures-79/**/BUILD.log -text
+/history/implementation/materials-81/before/** -text
+/history/implementation/materials-81/**/before/** -text
+/history/implementation/materials-81/*.patch -text
+/history/implementation/materials-81/**/*.patch -text
+/history/implementation/materials-81/BUILD.log -text
+/history/implementation/materials-81/**/BUILD.log -text
+/history/implementation/plants-82/before/** -text
+/history/implementation/plants-82/**/before/** -text
+/history/implementation/plants-82/*.patch -text
+/history/implementation/plants-82/**/*.patch -text
+/history/implementation/plants-82/BUILD.log -text
+/history/implementation/plants-82/**/BUILD.log -text
+/history/implementation/meat-83/before/** -text
+/history/implementation/meat-83/**/before/** -text
+/history/implementation/meat-83/*.patch -text
+/history/implementation/meat-83/**/*.patch -text
+/history/implementation/meat-83/BUILD.log -text
+/history/implementation/meat-83/**/BUILD.log -text
 
-/docs/implementation/metals-vanilla-36/before/** -text
-/docs/implementation/metals-vanilla-36/*.patch -text
-/docs/implementation/metals-vanilla-36/BUILD.log -text
+/history/implementation/metals-vanilla-36/before/** -text
+/history/implementation/metals-vanilla-36/*.patch -text
+/history/implementation/metals-vanilla-36/BUILD.log -text
 
-/docs/implementation/runes-102-pilot/before/** -text -whitespace
-/docs/implementation/runes-102-pilot/BUILD.log -text -whitespace
+/history/implementation/runes-102-pilot/before/** -text -whitespace
+/history/implementation/runes-102-pilot/BUILD.log -text -whitespace
 
-/docs/implementation/runes-102-full/before/** -text -whitespace
-/docs/implementation/runes-102-full/BUILD.log -text -whitespace
+/history/implementation/runes-102-full/before/** -text -whitespace
+/history/implementation/runes-102-full/BUILD.log -text -whitespace
 
-/docs/implementation/boss-runes-103/before/** -text -whitespace
-/docs/implementation/boss-runes-103/BUILD.log -text -whitespace
+/history/implementation/boss-runes-103/before/** -text -whitespace
+/history/implementation/boss-runes-103/BUILD.log -text -whitespace
 
-/docs/implementation/creative-cache-40/before/** -text -whitespace
-/docs/implementation/creative-cache-40/BUILD.log -text -whitespace
+/history/implementation/creative-cache-40/before/** -text -whitespace
+/history/implementation/creative-cache-40/BUILD.log -text -whitespace
 
-/docs/implementation/tools87/before/** -text -whitespace
-/docs/implementation/tools87/BUILD.log -text -whitespace
+/history/implementation/tools87/before/** -text -whitespace
+/history/implementation/tools87/BUILD.log -text -whitespace
 
-/docs/implementation/rune-glow-104/before/** -text -whitespace
-/docs/implementation/rune-glow-104/BUILD.log -text -whitespace
-/docs/implementation/rune-glow-104/NATIVE-EXPORT.log -text -whitespace
+/history/implementation/rune-glow-104/before/** -text -whitespace
+/history/implementation/rune-glow-104/BUILD.log -text -whitespace
+/history/implementation/rune-glow-104/NATIVE-EXPORT.log -text -whitespace
 
-/docs/implementation/accessories278-20261025/*.log -text -whitespace
+/history/implementation/accessories278-20261025/*.log -text -whitespace
 
-/docs/implementation/artifacts284-20261025/*.log -text -whitespace
-/docs/implementation/artifacts284-20261025/before/** -text -whitespace
+/history/implementation/artifacts284-20261025/*.log -text -whitespace
+/history/implementation/artifacts284-20261025/before/** -text -whitespace
 
-/docs/implementation/armor287-20261026/*.log -text -whitespace
+/history/implementation/armor287-20261026/*.log -text -whitespace
 
-/docs/implementation/prince277-20261026/*.log -text -whitespace
+/history/implementation/prince277-20261026/*.log -text -whitespace

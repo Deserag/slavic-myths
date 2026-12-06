@@ -40,7 +40,7 @@ public final class GreyWolf54Offline {
    model.sample(state,actions[i],times[i],i==2,0,2,i==1||i==2?.8F:0,20,i==3?20:0,0);
    var polygons=new JsonArray();mesh(parts.get("root"),new PoseStack(),polygons);data.add(names[i],polygons);
   }
-  boolean baseline=Boolean.getBoolean("slavicmyths.wolf54Baseline");var path=Path.of(baseline?"docs/implementation/grey-wolf-54/before-native.json.gz":"build/grey-wolf-54/after-native.json.gz");Files.createDirectories(path.getParent());
+  boolean baseline=Boolean.getBoolean("slavicmyths.wolf54Baseline");var path=Path.of(baseline?"history/implementation/grey-wolf-54/before-native.json.gz":"build/grey-wolf-54/after-native.json.gz");Files.createDirectories(path.getParent());
   if(baseline&&Files.exists(path))throw new AssertionError("Preserve recorded baseline");
   try(var stream=new GZIPOutputStream(Files.newOutputStream(path))){stream.write(new Gson().toJson(data).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   model.sample(WolfTimeline.State.TRIAL_ACTIVE,WolfTimeline.Move.NONE,20,false,0,0,0,20,0,0);String rest=transforms(parts);

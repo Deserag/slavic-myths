@@ -28,6 +28,6 @@ for lang in ['ru_ru','en_us']:
     new=json.loads((ROOT/f'src/main/resources/assets/slavicmyths/lang/{lang}.json').read_text(encoding='utf-8'))
     locales[lang]={k:{'before':old.get(k),'after':new.get(k)} for k in sorted(old.keys()|new.keys()) if old.get(k)!=new.get(k) and not k.startswith('itemGroup.slavicmyths.')}
 (ROOT/'.tools/creative-parallel-locales.json').write_text(json.dumps(locales,ensure_ascii=False,indent=2),encoding='utf-8')
-OUT=ROOT/'docs/implementation/creative-inventory'
+OUT=ROOT/'history/implementation/creative-inventory'
 (OUT/'PARALLEL_CHANGES.json').write_text(json.dumps({'files':concurrent,'localization':locales,'note':'Observed edits by the separate active weapon-fix chat, preserved in the shared checkout. Not creative-inventory changes.'},ensure_ascii=False,indent=2),encoding='utf-8')
 print('CHECKPOINT production_inputs=',len(inputs),'preserved_concurrent_files=',len(concurrent))

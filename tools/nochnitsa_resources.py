@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data';S=R/'docs/nochnitsa/source';S.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data';S=R/'design/nochnitsa/source';S.mkdir(parents=True,exist_ok=True)
 def write(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 palette={'skin':((0,0,63,31),'#B5BBC9','#747987','#D0D6DF'),'dress':((0,32,63,79),'#454B5D','#272B38','#626A80'),'hair':((64,0,127,31),'#1C202B','#101219','#343948'),'claw':((64,32,95,63),'#54414D','#28212C','#876573'),'shadow':((96,32,127,63),'#747987','#4A4E5B','#9298A8'),'eye':((96,64,127,79),'#EAF1FF','#EAF1FF','#FFFFFF')}
 atlas=Image.new('RGBA',(128,128));glow=Image.new('RGBA',(128,128));draw=ImageDraw.Draw(atlas);gd=ImageDraw.Draw(glow)

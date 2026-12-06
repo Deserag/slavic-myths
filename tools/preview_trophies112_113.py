@@ -21,6 +21,6 @@ def main():
             assert im.getbbox(),(n,context)
             im=im.resize((160,160),Image.Resampling.NEAREST)
             board.paste(im,(j*210,i*230+30),im);d.text((j*210,i*230+5),n+' '+context[:5],fill='white')
-    board.save(root/'docs/implementation/trophies112-113/special-models-KEEP.png')
+    board.save(root/'history/implementation/trophies112-113/special-models-KEEP.png')
 
 if __name__=='__main__':main()

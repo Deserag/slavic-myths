@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 import hashlib,json,re,subprocess,zipfile
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'docs/verification/grey_wolf_1.4.2';checks=0
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'tests/verification/grey_wolf_1.4.2';checks=0
 def check(condition,message):
  global checks
  checks+=1
@@ -11,7 +11,7 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 version=re.search(r'^mod_version=(.+)$',(ROOT/'gradle.properties').read_text(),re.M).group(1)
 jar=ROOT/f'build/libs/slavicmyths-{version}.jar'
 allowed={
- 'build.gradle','gradle.properties','docs/ARCHITECTURE.md','docs/PROJECT_STATUS.md','docs/ROADMAP.md',
+ 'build.gradle','gradle.properties','specifications/systems/ARCHITECTURE.md','history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md',
  'tools/finalize_065.py','tools/grey-wolf-tests/org/slavicmyths/verify/GreyWolfGameTests.java'}
 allowed|={'src/main/java/org/slavicmyths/'+s for s in [
  'client/ClientSetup.java','client/CuriosAccessories.java','client/FlightClient.java','flight/FlyingVessel.java',

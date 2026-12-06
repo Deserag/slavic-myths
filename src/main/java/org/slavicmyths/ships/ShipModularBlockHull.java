@@ -19,6 +19,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.CraftingTableBlock;
@@ -327,10 +329,11 @@ public final class ShipModularBlockHull {
         boolean supported = below == ShipHullVoxelLayout.Part.DECK
                 || below == ShipHullVoxelLayout.Part.BRIDGE
                 || below == ShipHullVoxelLayout.Part.HULL;
-        if (iv && !supported) {
-            // A buildable IV deck must permit stacked player decoration.
-            // The blueprint identifies the load-bearing floor; vanilla
-            // placement itself checks the actual support block below.
+        if (!supported) {
+            // Engine rooms need a furnace, downward hopper and fuel chest
+            // stacked above the same load-bearing floor on every hull.
+            // Occupied hull cells and stair/door approaches remain excluded.
+            // Vanilla placement still checks the actual support block below.
             for (int depth = 2; depth <= 5 && !supported; depth++) {
                 var floor = plan.get(new ShipHullVoxelLayout.Cell(x, y - depth, z));
                 supported = floor == ShipHullVoxelLayout.Part.DECK
@@ -703,6 +706,12 @@ public final class ShipModularBlockHull {
     public static ListTag withAddedMovingCargo(ServerLevel level,
             ShipBuildConfiguration config, ListTag entries,
             BlockPos local, BlockState requested) {
+        return withAddedMovingCargo(level, config, entries, local, requested, true);
+    }
+
+    public static ListTag withAddedMovingCargo(ServerLevel level,
+            ShipBuildConfiguration config, ListTag entries,
+            BlockPos local, BlockState requested, boolean mergeChest) {
         if (level == null || config == null || config.withdrawn()
                 || entries == null || local == null || requested == null
                 || requested.isAir() || ShipCargoPlacementGuard.forbidden(requested))
@@ -751,8 +760,45 @@ public final class ShipModularBlockHull {
                     : blockEntity.saveWithFullMetadata(level.registryAccess());
             next.add(new Cargo(p.getX(), p.getY(), p.getZ(), type, state, data));
         }
+        if (mergeChest && requested.is(Blocks.CHEST)) joinChest(next, local);
         ListTag encoded = encode(next);
         return decode(config, encoded) == null ? null : encoded;
+    }
+
+    private static boolean at(Cargo cargo, BlockPos cell) {
+        return cargo.x() == cell.getX() && cargo.y() == cell.getY() && cargo.z() == cell.getZ();
+    }
+
+    private static Cargo withChestType(Cargo cargo, ChestType type) {
+        return new Cargo(cargo.x(), cargo.y(), cargo.z(), cargo.kind(),
+                cargo.state().setValue(ChestBlock.TYPE, type), cargo.data());
+    }
+
+    /** Join only one adjacent single chest facing the same way; never create triples. */
+    private static void joinChest(List<Cargo> cargo, BlockPos local) {
+        int added = -1;
+        for (int i = 0; i < cargo.size(); i++) if (at(cargo.get(i), local)) { added = i; break; }
+        if (added < 0) return;
+        Cargo placed = cargo.get(added);
+        if (!placed.state().is(Blocks.CHEST) || placed.state().getValue(ChestBlock.TYPE) != ChestType.SINGLE) return;
+        Direction facing = placed.state().getValue(ChestBlock.FACING);
+        int found = -1;
+        ChestType newType = ChestType.SINGLE;
+        for (int i = 0; i < cargo.size(); i++) {
+            Cargo candidate = cargo.get(i);
+            if (!candidate.state().is(Blocks.CHEST)
+                    || candidate.state().getValue(ChestBlock.TYPE) != ChestType.SINGLE
+                    || candidate.state().getValue(ChestBlock.FACING) != facing) continue;
+            ChestType side = at(candidate, local.relative(facing.getClockWise())) ? ChestType.LEFT
+                    : at(candidate, local.relative(facing.getCounterClockWise())) ? ChestType.RIGHT : ChestType.SINGLE;
+            if (side == ChestType.SINGLE) continue;
+            if (found >= 0) return;
+            found = i;
+            newType = side;
+        }
+        if (found < 0) return;
+        cargo.set(added, withChestType(placed, newType));
+        cargo.set(found, withChestType(cargo.get(found), newType == ChestType.LEFT ? ChestType.RIGHT : ChestType.LEFT));
     }
 
     /** Creative editing of a detached ship uses the same validated cargo format. */
@@ -779,6 +825,23 @@ public final class ShipModularBlockHull {
                 next.removeIf(entry -> entry.x() == partner.getX()
                         && entry.y() == partner.getY() && entry.z() == partner.getZ()
                         && entry.state().getBlock() == bedBlock);
+            } else if (placed.state().is(Blocks.CHEST)) {
+                ChestType type = placed.state().getValue(ChestBlock.TYPE);
+                Direction facing = placed.state().getValue(ChestBlock.FACING);
+                if (type != ChestType.SINGLE) {
+                    BlockPos partner = local.relative(type == ChestType.LEFT
+                            ? facing.getClockWise() : facing.getCounterClockWise());
+                    for (int i = 0; i < next.size(); i++) {
+                        Cargo other = next.get(i);
+                        if (at(other, partner) && other.state().is(Blocks.CHEST)
+                                && other.state().getValue(ChestBlock.FACING) == facing
+                                && other.state().getValue(ChestBlock.TYPE)
+                                    == (type == ChestType.LEFT ? ChestType.RIGHT : ChestType.LEFT)) {
+                            next.set(i, withChestType(other, ChestType.SINGLE));
+                            break;
+                        }
+                    }
+                }
             }
         } else {
             Map<BlockPos, BlockState> fixture = localPalette(config);

@@ -1,7 +1,8 @@
 """Write honest status only after exact-JAR build/resource/install proof. No production edits."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,hashlib,re,shutil
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/verification/earth-1.5.6'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'tests/verification/earth-1.5.6'
 r=json.loads((OUT/'resource-gates.json').read_text());o=json.loads((OUT/'offline-gates.json').read_text());i=json.loads((OUT/'polymc-installation.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert r['production']==r['resources']==o['build']==o['offline_checks']=='PASS'
@@ -56,12 +57,12 @@ Build/offline/resources PASS; установлен кандидат 1.5.6. Иг�
 '''
 }
 for name,section in sections.items():
- path=ROOT/'docs'/name;old=path.read_bytes()
+ path=documentation_path(ROOT, name);old=path.read_bytes()
  if old.startswith(title.encode('utf-8')):
   boundary=old.find(b'\n## ',len(title.encode('utf-8')));assert boundary>=0,'Existing status boundary missing';old=old[boundary+1:]
  else:assert title not in old.decode('utf-8'),'Status section is not at the expected owned position'
  path.write_bytes(section.encode('utf-8')+old)
-path=ROOT/'docs/earth-spirit/DECISIONS.md';s=path.read_text(encoding='utf-8')
+path=ROOT/'design/earth-spirit/DECISIONS.md';s=path.read_text(encoding='utf-8')
 if '## Дополнительный запрос пользователя' not in s:
  s+='\n## Дополнительный запрос пользователя\n\nВместо яйца босса — поставленный игроком рунический блок для плоского тестового мира. Название реализации: «Запирающий камень Духа земли» (игровое). Удар/разрушение активируют; без свободного объёма блок сохраняется. Редкая награда по прежнему решению остаётся только настоящей арене.\n';path.write_text(s,encoding='utf-8')
 print('PROJECT_STATUS, ROADMAP, ARCHITECTURE and 15-line report updated from exact-JAR proof. Runtime OPEN; 0 Minecraft launches.')

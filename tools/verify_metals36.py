@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib,ast,tempfile,zipfile,tomllib,struct
 from PIL import Image
 import metals36_assets as art
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/metals-vanilla-36'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/metals-vanilla-36'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  base=json.loads((O/'baseline-source-sha256.json').read_text(encoding='utf-8'))

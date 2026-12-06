@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/verification/kurgan-0.9.6'
+OUT=ROOT/'tests/verification/kurgan-0.9.6'
 LOCK=ROOT/'packaging/test-pack-lock.json'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def require(ok,message):
@@ -31,7 +31,7 @@ require(sha(temporary)==acceptance['jar_sha256'],'Copy verification failed')
 os.replace(temporary,target)
 if old!=target:old.unlink() # Both resolved exact files are confined to the verified test mods directory.
 pack['slavicMyths']={'version':'0.9.6','filename':jar.name,'sha256':sha(target),'installedPath':target.as_posix(),'status':'INSTALLED_NOT_LAUNCHED'}
-pack['deploymentStatus']='INSTALLED_NOT_LAUNCHED';pack['kurganAcceptance']='docs/verification/kurgan-0.9.6/acceptance.json'
+pack['deploymentStatus']='INSTALLED_NOT_LAUNCHED';pack['kurganAcceptance']='tests/verification/kurgan-0.9.6/acceptance.json'
 pack['previousArtifactBackup']=backup.as_posix()
 LOCK.write_text(json.dumps(pack,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 cfg=instance/'instance.cfg';lines=cfg.read_text(encoding='utf-8').splitlines()

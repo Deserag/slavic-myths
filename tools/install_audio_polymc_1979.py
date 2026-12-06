@@ -23,7 +23,7 @@ def main():
  artifact=R/f'build/libs/slavicmyths-{VERSION}.jar';expected=digest(artifact)
  assert metadata(artifact)['version']==VERSION
  with zipfile.ZipFile(artifact) as z:assert z.testzip() is None
- for file in ['art/audio/pack-a-60/voice-rework/gates.json','art/audio/pack-a-60/voice-rework/batch-gates.json','docs/implementation/audio-60/gates.json']:
+ for file in ['art/audio/pack-a-60/voice-rework/gates.json','art/audio/pack-a-60/voice-rework/batch-gates.json','history/implementation/audio-60/gates.json']:
   gate=json.loads((R/file).read_text(encoding='utf-8'));assert gate['jar_sha256']==expected and gate['checks']>0
  assert 'BUILD SUCCESSFUL' in (R/'.tools/audio-1979-build.log').read_text(encoding='utf-8')
  pack=json.loads((INSTANCE/'mmc-pack.json').read_text());versions={r['uid']:r.get('version') for r in pack['components']}
@@ -59,5 +59,5 @@ def main():
  source=[p for p in (R/'src/main').rglob('*') if p.is_file()]+[R/'gradle.properties']
  snapshot=hashlib.sha256('\n'.join(p.relative_to(R).as_posix()+' '+digest(p) for p in sorted(source)).encode()).hexdigest()
  receipt=dict(status='INSTALLED_FOR_OWNER_TEST_NOT_ACCEPTED',version=VERSION,source_commit=base,source_has_uncommitted_changes=True,source_snapshot_sha256=snapshot,installed_jar=str(target),sha256=digest(target),backup=str(backup),previous_jar=old.name,previous_sha256=oldhash,profile_name=name,other_files_preserved=len(others),active_slavic_jars=1,runtime_launches=0,worlds='NOT_MODIFIED',old_1_16_5='NOT_MODIFIED',purpose='Explicit owner request: intermediate audio test build, not final delivery or release',platform=versions)
- (R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt,ensure_ascii=False,indent=2))
+ (R/'history/implementation/audio-60/POLYMC_INSTALLATION.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(receipt,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

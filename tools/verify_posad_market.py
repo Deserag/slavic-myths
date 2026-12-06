@@ -7,7 +7,7 @@ import struct
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-design = json.loads((root / "docs/concepts/nether-settlement-2.2/menovye-ryady-2.2.6/2.2_6_MARKET_VOXELS_DRAFT_A.json").read_text("utf-8"))
+design = json.loads((root / "design/concepts/nether-settlement-2.2/menovye-ryady-2.2.6/2.2_6_MARKET_VOXELS_DRAFT_A.json").read_text("utf-8"))
 compact = json.loads((root / "src/main/resources/data/slavicmyths/posad/menovye_ryady_2_2_6.json").read_text("utf-8"))
 assert compact["origin"] == [75, 75] and compact["size"] == [27, 12, 25]
 assert len(design["blocks"]) == len(compact["blocks"]) == 2203

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 from armor88_preview import render
 
 root=Path(__file__).resolve().parents[1]
-out=root/'docs/implementation/trophy140-rework'
+out=root/'history/implementation/trophy140-rework'
 before=json.loads((out/'before.json').read_text())
 after=json.loads((out/'after.json').read_text())
 def sample(row):

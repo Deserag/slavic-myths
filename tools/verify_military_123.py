@@ -54,4 +54,4 @@ if args.jar:
     if rel!='META-INF/neoforge.mods.toml':check(z.read(rel)==f.read_bytes(),'Exact resource '+rel)
   for c in ['Military','GuardBehavior','MilitaryQuests','MilitaryBoards','BanditRaids','MilitaryNetwork']:check('org/slavicmyths/military/'+c+'.class' in names,'Production class '+c)
 report={'version':'1.2.3','checks':checks,'json_files':len(files),'new_textures':len(textures),'client_launches':0,'jar':str(args.jar) if args.jar else None}
-(ROOT/'docs/verification/military-1.2.3-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+(ROOT/'tests/verification/military-1.2.3-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

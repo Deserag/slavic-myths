@@ -6,7 +6,7 @@ from creative_source_inventory import inventory, ROOT
 from creative_tab_names import TAB_NAMES
 
 RES = ROOT/'src/main/resources'
-OUT = ROOT/'docs/implementation/creative-inventory'
+OUT = ROOT/'history/implementation/creative-inventory'
 OUT.mkdir(parents=True,exist_ok=True)
 checks=[]
 parser=argparse.ArgumentParser()

@@ -77,7 +77,7 @@ def generate(root):
                     for dy in range(6):
                         for dx in range(6):
                             sheet[(y+2)*6+dy][(i*20+x+2)*6+dx] = rgba
-    png(root/'docs/verification/textures-0.2.png', sheet, len(images)*20*6, 20*6)
+    png(root/'tests/verification/textures-0.2.png', sheet, len(images)*20*6, 20*6)
 
 if __name__ == '__main__':
     generate(Path(__file__).resolve().parents[1])

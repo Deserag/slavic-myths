@@ -4,7 +4,7 @@ import argparse,copy,hashlib,json,math,zipfile
 from PIL import Image,ImageDraw
 import weapons87_flails as f
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/poloz-whip'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/poloz-whip'
 ANGLES=[
  [0,22.5,45,67.5,90,112.5,135,157.5,180,180,180,180,180,180,180,180,180,180,180,180],
  [0,-22.5,-45,-67.5,-90,-112.5,-135,-157.5,-180,-180,-180,-180,-180,-180,-180,-180,-180,-180,-180,-180],

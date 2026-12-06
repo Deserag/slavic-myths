@@ -97,11 +97,11 @@ def generate():
  for k,(ru,en) in msgs.items():langs['ru_ru'][k]=ru;langs['en_us'][k]=en
  for l,data in langs.items():write(A/f'lang/{l}.json',data)
  effect=Image.new('RGBA',(64,64));ed=ImageDraw.Draw(effect);ed.line([(12,53),(20,37),(11,24),(19,12),(41,13),(50,27),(41,39),(22,39),(16,26),(25,19),(37,21),(42,29),(33,32),(28,27),(34,24)],fill='#302622',width=6);ed.line([(12,53),(20,37),(11,24),(19,12),(41,13),(50,27),(41,39)],fill='#632126',width=2);ed.ellipse((26,22,39,30),fill='#88775B');ed.ellipse((31,24,34,28),fill='#241713');effect.save(A/'textures/mob_effect/durnaya_dolya.png')
- write(R/'docs/verification/hunt-0.9.2.json',{'version':'0.9.2','items':list(ITEMS),'small_items':sorted(SMALL),'entities':['likho_one_eyed','tugarin_zmey'],'recipes':['uzel_durnoy_doli','stepnoy_shtandart','odnoglazyy_obereg','poyas_tugarina'],'minecraft_launches':0})
+ write(R/'tests/verification/hunt-0.9.2.json',{'version':'0.9.2','items':list(ITEMS),'small_items':sorted(SMALL),'entities':['likho_one_eyed','tugarin_zmey'],'recipes':['uzel_durnoy_doli','stepnoy_shtandart','odnoglazyy_obereg','poyas_tugarina'],'minecraft_launches':0})
  # Actual authored item sheet for visual inspection.
  sheet=Image.new('RGBA',(768,512),'#20232A');sd=ImageDraw.Draw(sheet)
  for i,n in enumerate(ITEMS):sheet.alpha_composite(Image.open(A/f'textures/item/{n}.png').resize((128,128),Image.Resampling.NEAREST),(i%6*128,i//6*256));sd.text((i%6*128,i//6*256+132),n[:20],fill='white')
- sheet.convert('RGB').save(R/'docs/verification/world-bosses-0.9.2/items.png')
+ sheet.convert('RGB').save(R/'tests/verification/world-bosses-0.9.2/items.png')
 if __name__=='__main__':generate()
 
 if __name__ == "__main__":

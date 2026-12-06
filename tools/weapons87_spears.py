@@ -4,7 +4,7 @@ import argparse,copy,hashlib,json
 from PIL import Image,ImageDraw
 import weapons87_flails as f
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/spears'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/spears'
 MATERIALS=['gold','iron','diamond','perunite','netherite']
 def held(material):
  b=lambda lo,hi,m=material:f.box(lo,hi,m)

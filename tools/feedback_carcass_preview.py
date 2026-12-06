@@ -3,7 +3,7 @@ import json,sys
 from pathlib import Path
 from PIL import Image,ImageDraw
 from native_pose_preview_56 import draw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/feedback-20261024'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/feedback-20261024'
 poses=json.loads((O/'native-carcass.json').read_text())
 sheet=Image.new('RGB',(1000,7*300),'#202b30')
 for row,(kind,scale) in enumerate([('cow','1.0'),('pig','0.9'),('sheep','0.8'),('rabbit','0.35'),('goose','0.55'),('duck','0.5'),('domestic_goat','0.8')]):

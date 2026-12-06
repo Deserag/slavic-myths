@@ -33,6 +33,6 @@ public final class UiScreenProbe {
   System.out.println("UI_SCENE="+NAMES[n]);
  }
  @SubscribeEvent public static void render(RenderFrameEvent.Post e){if(stage<0||shot==stage||ticks<30+stage*55+25)return;var mc=Minecraft.getInstance();if((stage==1||stage==8)&&ticks<30+stage*55+35){var map=(Map<String,int[]>)field(mc.screen,"positions");var p=map.entrySet().stream().filter(v->ClassDefinitions.SKILLS.containsKey(v.getKey())&&v.getValue()[1]>=(int)field(mc.screen,"contentTop")&&v.getValue()[1]+32<(int)field(mc.screen,"contentBottom")).findFirst().orElseThrow().getValue();pointer(mc,p[0]+12,p[1]+12);return;}
-  try{var out=Path.of("../../docs/verification/ui-1.7.8/client-frames");Files.createDirectories(out);try(var picture=Screenshot.takeScreenshot(mc.getMainRenderTarget())){picture.writeToFile(out.resolve(NAMES[stage]+".png"));}shot=stage;System.out.println("UI_FRAME="+NAMES[stage]);}catch(Exception ex){throw new RuntimeException(ex);}
+  try{var out=Path.of("../../tests/verification/ui-1.7.8/client-frames");Files.createDirectories(out);try(var picture=Screenshot.takeScreenshot(mc.getMainRenderTarget())){picture.writeToFile(out.resolve(NAMES[stage]+".png"));}shot=stage;System.out.println("UI_FRAME="+NAMES[stage]);}catch(Exception ex){throw new RuntimeException(ex);}
  }
 }

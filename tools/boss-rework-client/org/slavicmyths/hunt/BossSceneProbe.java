@@ -24,7 +24,7 @@ public final class BossSceneProbe {
  private static int time,stage=-1,shot=-1;
  private static Entity actor,prey;
  private static final String[] names={"tugarin-earth","tugarin-serpent","nightingale-forest","nightingale-enraged","werewolf-four-legs","werewolf-upright","tugarin-spin","nightingale-airborne","werewolf-active-ai"};
- private static final Path OUT=Path.of("../docs/verification/combat-feedback-2026-10-09/client-frames");
+ private static final Path OUT=Path.of("../tests/verification/combat-feedback-2026-10-09/client-frames");
  @SubscribeEvent public static void tick(ClientTickEvent.Post event){
   var mc=Minecraft.getInstance();mc.options.tutorialStep=net.minecraft.client.tutorial.TutorialSteps.NONE;
   if(!opened&&mc.screen instanceof TitleScreen){opened=true;mc.createWorldOpenFlows().openWorld("BossReworkQA",()->{});}

@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json,sys
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/implementation/weapons87/issue217'
+O=R/'history/implementation/weapons87/issue217'
 ids=[line.split('\t')[0] for line in (R/'src/main/resources/assets/slavicmyths/creative_catalog.tsv').read_text().splitlines() if '\tweapons\t' in line]
 ids+=['retainer_shield','beast_challenge_horn','birch_bark','animal_fat','goat_hide','large_animal_bone','stone_spearhead','stone_light_spearhead','gold_spearhead','gold_light_spearhead','iron_spearhead','iron_light_spearhead','silver_spearhead','silver_light_spearhead','tugarin_head','skim_head','cursed_volkolak_head','likho_head','mor_likho_head','large_podzemnik_head']
 rows=[]

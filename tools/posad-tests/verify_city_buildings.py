@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-concept = root / "docs/concepts/nether-settlement-2.2"
+concept = root / "design/concepts/nether-settlement-2.2"
 spec = importlib.util.spec_from_file_location("veche", concept / "2.2_VECHE_HALL_VOXELS_R1.py")
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)

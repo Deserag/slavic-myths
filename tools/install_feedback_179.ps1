@@ -1,11 +1,11 @@
-throw 'ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
+throw 'ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
 
 $ErrorActionPreference='Stop'
 $taskRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $instance=(Resolve-Path -LiteralPath 'C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').Path
 $mods=(Resolve-Path -LiteralPath (Join-Path $instance '.minecraft/mods')).Path
 function Digest([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
-$gate=Get-Content -LiteralPath (Join-Path $taskRoot 'docs/verification/feedback-1.7.9/resource-gates.json') -Raw | ConvertFrom-Json
+$gate=Get-Content -LiteralPath (Join-Path $taskRoot 'tests/verification/feedback-1.7.9/resource-gates.json') -Raw | ConvertFrom-Json
 $source=Join-Path $taskRoot 'build/libs/slavicmyths-1.7.9.jar'
 if ($gate.status -ne 'PASS' -or (Digest $source) -ne $gate.sha256) { throw 'Candidate differs from passed production gates' }
 if ((Get-Content -LiteralPath (Join-Path $taskRoot 'work/feedback-1.7.9-build.log') -Raw) -notmatch 'BUILD SUCCESSFUL') { throw 'Clean build missing' }
@@ -58,5 +58,5 @@ try {
  throw
 }
 $receipt=[ordered]@{version='1.7.9';status='PASS';instance=$instance;installed_jar=$target;sha256=(Digest $target);backup=$backupPath;previous_sha256=$priorHash;other_files_preserved=$before.Count;intentional_config_changes=@('Jade displayTooltip=true','Jade numeric current/max HP, including fractions','Jade toggle=NumPad6; class ability NumPad1 preserved');client_launches=0;server_launches=0;old_1_16_5='NOT_TOUCHED';worlds='NOT_TOUCHED'}
-$receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $taskRoot 'docs/verification/feedback-1.7.9/polymc-installation.json') -Encoding utf8
+$receipt | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $taskRoot 'tests/verification/feedback-1.7.9/polymc-installation.json') -Encoding utf8
 $receipt | ConvertTo-Json -Depth 4

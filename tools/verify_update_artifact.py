@@ -1,7 +1,7 @@
 """Current production artifact integrity; deliberately no gameplay claims."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import hashlib, json, struct, zipfile
@@ -40,7 +40,7 @@ with zipfile.ZipFile(jar) as archive:
         require(not removed, 'Previous entries removed: '+str(sorted(removed)))
         changed = sorted(name for name in previous.namelist() if previous.read(name)!=archive.read(name))
 result = dict(version=version, status='PASS', checks=checks, sha256=hashlib.sha256(jar.read_bytes()).hexdigest(), event_subscribers=subscribers(jar), changed_since_179=changed, client_launches=0, server_launches=0, gameplay='NOT_RUN')
-out = root/'docs/verification'/f'update-{version}'
+out = root/'tests/verification'/f'update-{version}'
 out.mkdir(parents=True, exist_ok=True)
 (out/'resource-gates.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 print(f'PRODUCTION_INTEGRITY_PASS checks={checks} subscribers={result["event_subscribers"]} sha256={result["sha256"]}')

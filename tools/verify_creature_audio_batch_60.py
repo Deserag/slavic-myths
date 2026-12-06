@@ -59,6 +59,6 @@ def main():
   for name in ['hunt/HuntMob','entity/OvinnikEntity']:
    key='org/slavicmyths/'+name+'.class';check(z.read(key)==(R/'build/classes/java/main'/key).read_bytes(),'Actual compiled audio dispatch '+name)
   check('assets/slavicmyths/audio_licenses/creature-batch-60.txt' in z.namelist(),'New source attribution included')
- report=dict(status='IN_PROGRESS',checks=checks,new_recorded_files=17,changed_existing_events=18,voice_takes=14,movement_foley=3,owner_accepted=False,runtime_launches=0,poly_mc_updated=hashlib.sha256(jar.read_bytes()).hexdigest()==json.loads((R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json').read_text())['sha256'],jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest())
+ report=dict(status='IN_PROGRESS',checks=checks,new_recorded_files=17,changed_existing_events=18,voice_takes=14,movement_foley=3,owner_accepted=False,runtime_launches=0,poly_mc_updated=hashlib.sha256(jar.read_bytes()).hexdigest()==json.loads((R/'history/implementation/audio-60/POLYMC_INSTALLATION.json').read_text())['sha256'],jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest())
  (P/'batch-gates.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

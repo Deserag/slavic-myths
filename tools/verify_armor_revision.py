@@ -5,7 +5,7 @@ from PIL import Image
 from armor_revision_assets import ROOT, A, IDS
 from check_event_subscribers import check as subscribers
 
-O=ROOT/'docs/armor-revision'; W=ROOT/'work/armor-revision'; checks=0
+O=ROOT/'design/armor-revision'; W=ROOT/'work/armor-revision'; checks=0
 JAVA={f'src/main/java/org/slavicmyths/client/{name}.java' for name in
       ('DragonArmor','PeruniteArmor','RewardArmor','UniqueArmorModels')}
 TOOLS={f'tools/{name}' for name in ('unique_armor_resources.py','bandits_080.py','folk_equipment.py',

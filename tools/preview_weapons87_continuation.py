@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 import armor88_preview as painter
 import weapons87_geometry as geometry
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87/continuation53'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87/continuation53'
 original_texture=painter.texture
 def texture(ref):
     return original_texture(ref) if ':textures/' in ref else geometry.texture(ref)

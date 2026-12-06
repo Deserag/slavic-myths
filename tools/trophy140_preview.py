@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw
 from armor88_preview import render
 from trophy111_source_preview import rotation
 
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/heads140-generation141'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/heads140-generation141'
 
 def sample(vertices,texture):
  faces=[]

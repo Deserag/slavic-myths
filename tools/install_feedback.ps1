@@ -1,11 +1,11 @@
-throw 'ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
+throw 'ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
 
 $ErrorActionPreference='Stop'
 $taskRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $instance=(Resolve-Path -LiteralPath 'C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').Path
 $mods=(Resolve-Path -LiteralPath (Join-Path $instance '.minecraft/mods')).Path
 if (-not $mods.StartsWith($instance+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Mods path outside selected instance' }
-$gate=Get-Content -LiteralPath (Join-Path $taskRoot 'docs/verification/feedback-1.7.7/resource-gates.json') -Raw | ConvertFrom-Json
+$gate=Get-Content -LiteralPath (Join-Path $taskRoot 'tests/verification/feedback-1.7.7/resource-gates.json') -Raw | ConvertFrom-Json
 $source=Join-Path $taskRoot 'build/libs/slavicmyths-1.7.7.jar'
 function Digest([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
 if ($gate.status -ne 'PASS' -or (Digest $source) -ne $gate.sha256) { throw 'Candidate does not match passed production gates' }
@@ -44,5 +44,5 @@ try {
 if ((Digest $target) -ne $gate.sha256 -or @(Get-ChildItem -LiteralPath $mods -Filter 'slavicmyths*.jar' -File).Count -ne 1) { throw 'Installed JAR verification failed' }
 foreach ($entry in $before.GetEnumerator()) { if ((Digest $entry.Key) -ne $entry.Value) { throw ('Other instance file changed: '+$entry.Key) } }
 $receipt=[ordered]@{version='1.7.7';status='PASS';instance=$instance;installed_jar=$target;sha256=(Digest $target);previous_jar=$saved;previous_sha256=$priorHash;other_files_preserved=$before.Count;client_launches=0;old_1_16_5_instance='NOT_TOUCHED';acceptance='Client/gameplay acceptance NOT_RUN'}
-$receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $taskRoot 'docs/verification/feedback-1.7.7/polymc-installation.json') -Encoding utf8
+$receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $taskRoot 'tests/verification/feedback-1.7.7/polymc-installation.json') -Encoding utf8
 $receipt | ConvertTo-Json

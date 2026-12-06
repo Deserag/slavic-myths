@@ -1,12 +1,12 @@
 """Production resource and baseline gate, with actual bounded test evidence."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import zipfile,json,hashlib,subprocess,struct,io
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/finist-1.7.4';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/finist-1.7.4';checks=0
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def check(c,s):
  global checks
@@ -41,12 +41,12 @@ with zipfile.ZipFile(jar) as z,zipfile.ZipFile(before) as old:
   for item in ['finist_call_feather','kartaus_black_seal','kartaus_spawn_egg']:check('item.slavicmyths.'+item in b,'Item translation')
  a=json.loads(old.read('assets/slavicmyths/sounds.json'));b=json.loads(z.read('assets/slavicmyths/sounds.json'))
  for key,value in a.items():check(b.get(key)==value,'Existing sound changed '+key)
- for key,value in json.loads((R/'docs/specs/1.7.4/07_Audio/Integration_Examples/sounds_174_fragment.json').read_text()).items():
+ for key,value in json.loads((R/'specifications/versions/1.7.4/07_Audio/Integration_Examples/sounds_174_fragment.json').read_text()).items():
   check(b.get(key)==value,'Provided event altered '+key)
   for sound in value['sounds']:check('assets/slavicmyths/sounds/'+sound['name'].split(':')[1]+'.ogg' in names,'Missing OGG '+key)
   for locale in ['ru_ru','en_us']:check(value['subtitle'] in json.loads(z.read('assets/slavicmyths/lang/'+locale+'.json')),'Missing subtitle')
 for name in ['finist_call_feather','kartaus_black_seal','kartaus_spawn_egg']:
- p=R/'src/main/resources/assets/slavicmyths/textures/item'/f'{name}.png';check(Image.open(p).size==(64,64),'Item dimensions');check(sha(p)==sha(R/'docs/specs/1.7.4/06_References/Technical/Item_Sprites'/p.name),'Approved sprite changed')
+ p=R/'src/main/resources/assets/slavicmyths/textures/item'/f'{name}.png';check(Image.open(p).size==(64,64),'Item dimensions');check(sha(p)==sha(R/'specifications/versions/1.7.4/06_References/Technical/Item_Sprites'/p.name),'Approved sprite changed')
 for name in ['finist','kartaus','finist_falcon','kartaus_banner','kartaus_curse_anchor']:
  rig=json.loads((O/(name+'-rig.json')).read_text());occupied=set()
  for box in rig['boxes']:

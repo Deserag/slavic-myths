@@ -87,7 +87,7 @@ def manifests():
     # Canonical plans are generated from actual Java by verify_loot276_l1.py.
     file=O/'native-layouts.json';return json.loads(file.read_text(encoding='utf8'))
 def camp_variants(tier,after):
-    old=R/'docs/implementation/loot276-20261026/template-loot-markers.json';m=json.loads(old.read_text())
+    old=R/'history/implementation/loot276-20261026/template-loot-markers.json';m=json.loads(old.read_text())
     def counts(pieces):
         c=collections.Counter()
         for p in pieces:

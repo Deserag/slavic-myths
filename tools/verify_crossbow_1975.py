@@ -2,7 +2,7 @@ from pathlib import Path
 import json,hashlib,zipfile
 from PIL import Image
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/implementation/crossbow-1.9.7.5'
+O=R/'history/implementation/crossbow-1.9.7.5'
 checks=0
 for p in (R/'src/main/resources').rglob('*.json'):
     json.loads(p.read_text(encoding='utf-8-sig'));checks+=1

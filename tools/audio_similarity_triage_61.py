@@ -1,7 +1,7 @@
 """Triage measured matches; sharing a material prop is not a voice clone verdict."""
 from pathlib import Path
 import json,csv,collections
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/audio-review';P=R/'art/audio/project-61'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'art/audio/review';P=R/'art/audio/project-61'
 
 # Only positively identified material/prop banks qualify as physical reuse.
 # Unknown families must not silently become props (e.g. newly added cat voices).

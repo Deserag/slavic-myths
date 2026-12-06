@@ -11,4 +11,4 @@
 - До RC-правок hotfix прошёл 5 серверных GameTests с JEI и без дополнительных companion mods. Общая регрессия: 26/27; один тест обнаружил расчистку каменной кладки. Исправлено ограничение расчистки и исключение палитры из дорожки; серверный тест после исправления не перезапускался, поскольку последний запрос запрещает автоматический запуск Minecraft. Не выдаём статическую проверку за игровой тест.
 - Полная естественная частота/покрытие обычного мира и измеренный MSPT не приняты этим RC.
 
-- Resource validator отмечает 16 существующих door model parents (birch-family mod woods): прежние имена vanilla door parents требуют отдельной миграции. Это не скрыто заявлением о resource PASS; перечень есть в docs/verification/mob-worldgen-0.9.9/resource-check.json.
+- Resource validator отмечает 16 существующих door model parents (birch-family mod woods): прежние имена vanilla door parents требуют отдельной миграции. Это не скрыто заявлением о resource PASS; перечень есть в tests/verification/mob-worldgen-0.9.9/resource-check.json.

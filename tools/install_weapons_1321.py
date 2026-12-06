@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1]
 instance=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve()
 mods=instance/'.minecraft/mods'
 source=root/'build/libs/slavicmyths-1.3.2.1.jar'
-gate=json.loads((root/'docs/verification/weapons-1.3.2.1-resources.json').read_text())
+gate=json.loads((root/'tests/verification/weapons-1.3.2.1-resources.json').read_text())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert digest(source)==gate['sha256']
 target=mods/source.name
@@ -30,5 +30,5 @@ except Exception:
  shutil.move(str(saved),str(prior))
  raise
 report={'version':'1.3.2.1','instance':str(instance),'source':str(source),'installed':str(target),'sha256':digest(target),'size':target.stat().st_size,'backup':str(backup),'previous_jar':str(saved),'previous_sha256':previous_hash,'active_slavic_jars':1,'protected_files_unchanged':len(protected),'client_launches':0}
-(root/'docs/verification/polymc-1.3.2.1-installation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(root/'tests/verification/polymc-1.3.2.1-installation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False))

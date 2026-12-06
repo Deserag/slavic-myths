@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from trophy110_art import IDS, sprite, ROOT
 
 A = ROOT / 'src/main/resources/assets/slavicmyths'
-OUT = ROOT / 'docs/implementation/trophy110'
+OUT = ROOT / 'history/implementation/trophy110'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 checks = []
 
@@ -55,7 +55,7 @@ def main():
     baseline=json.loads((OUT/'workspace-before.json').read_text())
     whitelist={f'src/main/resources/assets/slavicmyths/textures/item/{n}.png' for n in IDS}
     whitelist.update(f'tools/{n}.py' for n in ['hunt_090','hunt_091','hunt_092','kurgan_086','vanilla_item_style'])
-    whitelist.update(['docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md'])
+    whitelist.update(['history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md'])
     changed=[]
     for path,old_hash in baseline.items():
         p=ROOT/path

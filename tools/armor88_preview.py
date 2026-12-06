@@ -3,7 +3,7 @@ from pathlib import Path
 import json,zipfile,io,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-linen'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-linen'
 Z=zipfile.ZipFile(Path.home()/'.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
 def texture(n):
  if n.startswith('minecraft:'):return np.array(Image.open(io.BytesIO(Z.read('assets/minecraft/'+n.split(':')[1]))).convert('RGBA'))

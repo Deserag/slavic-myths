@@ -58,5 +58,5 @@ def main():
   assert json.loads(z.read('assets/slavicmyths/sounds.json'))==current
   for row in rows:assert z.read('assets/slavicmyths/sounds/'+row['file'])==(A/'sounds'/row['file']).read_bytes()
  report=dict(status='PASS_OFFLINE_OWNER_PENDING',baseline=BASE,version=version,events=4,variants=6,active_source_gaps=0,owner_deferred=3,java='UNCHANGED',existing_art_and_audio='BINARY_BYTE_IDENTICAL_TEXT_GIT_IDENTICAL',restorer='BYTE_IDENTICAL',doe_source_sex='UNSPECIFIED_BY_AUTHOR',terminal_calls='GAME_INTERPRETATION_NOT_RECORDED_DEATH',fawn='EXISTING_SHARED_DOE_ROUTE_UNCHANGED',jar_sha256=sha(jar),runtime='NOT_RUN',hearing='NOT_LISTENED',owner_accepted=False)
- (R/'docs/audio-review/DEER_19717_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'art/audio/review/DEER_19717_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

@@ -1,13 +1,13 @@
 """Static production packaging/audio gate. Does not claim client acceptance."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import hashlib,io,json,subprocess,zipfile
 from PIL import Image
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/verification/bogatyr-1.7.1'
+O=R/'tests/verification/bogatyr-1.7.1'
 J=R/'build/libs/slavicmyths-1.7.1.jar'
 checks=0
 def need(ok,msg):
@@ -50,7 +50,7 @@ for name in ('ilya_muromets','idolishche_poganoe'):
   x,y,w,h=b['uv'];need(x>=2 and y>=2 and x+w<=size-2 and y+h<=size-2,'UV bounds')
   for c in boxes[:i]:
    xx,yy,ww,hh=c['uv'];need(x>=xx+ww+4 or xx>=x+w+4 or y>=yy+hh+4 or yy>=y+h+4,'UV island padding')
-source=R/'docs/specs/1.7.1'
+source=R/'specifications/versions/1.7.1'
 origin=json.loads(read(O/'audio-origin.json'));need(len(origin)==33,'33 OGG')
 events=json.loads(new.read('assets/slavicmyths/sounds.json'))
 for rel,digest in origin.items():

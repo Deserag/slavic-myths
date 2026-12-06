@@ -6,7 +6,7 @@ import org.slavicmyths.guides.*;import org.slavicmyths.tales.*;import org.slavic
 /** Disposable NORMAL world: real NPC menu requests followed by travel/native worldgen. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class GuideWorldProbe {
- static boolean enabled,opened,working,done,replay,presented,metricDone,interactionDone,replayTravel;static int replayWait;static int ticks,phase,request;static String worldName;static long started;static BlockPos sentinel;static UUID yaga,cat;static final List<String> rows=new ArrayList<>();static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/guides236/normal-world");
+ static boolean enabled,opened,working,done,replay,presented,metricDone,interactionDone,replayTravel;static int replayWait;static int ticks,phase,request;static String worldName;static long started;static BlockPos sentinel;static UUID yaga,cat;static final List<String> rows=new ArrayList<>();static final Path OUT=Path.of("D:/slavic-myths/history/implementation/guides236/normal-world");
  public static void begin(){enabled=true;}
  public static void beginReplay(){enabled=true;replay=true;}
  static void snapshotMetric(ServerPlayer p,String label){

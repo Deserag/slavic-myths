@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/nochnitsa/meshes.json').read_text());out=R/'docs/verification/nochnitsa-1.6.4';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/nochnitsa/meshes.json').read_text());out=R/'tests/verification/nochnitsa-1.6.4';out.mkdir(parents=True,exist_ok=True)
 texture=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/nochnitsa.png').convert('RGB')
 panels=[('WANDER',0,'FRONT'),('WANDER',90,'SIDE'),('WANDER',180,'BACK'),('PURSUE',25,'CHASE'),('CLAW_LEFT',25,'CLAW CONTACT'),('WINDUP',25,'SCREAM WINDUP')]
 canvas=Image.new('RGB',(1500,1000),(30,34,44));draw=ImageDraw.Draw(canvas)

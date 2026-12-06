@@ -3,7 +3,7 @@ from pathlib import Path
 import json,gzip,hashlib,csv,subprocess,sys,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/volkolak-76';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/volkolak-76';A=R/'src/main/resources/assets/slavicmyths'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 checks={}
 def check(name,ok,evidence):
@@ -14,7 +14,7 @@ m=manifest()
 for n in range(2):
  subprocess.run([sys.executable,str(R/'tools/volkolak_143_resources.py'),'--model-only'],cwd=R,check=True)
  check('generator_repeat_'+str(n),manifest()==m,'Entire src/main SHA256 manifest identical after model-only regeneration')
-baseline=json.loads((R/'docs/implementation/hero-hud-90-v3/build-source-sha256.json').read_text())
+baseline=json.loads((R/'history/implementation/hero-hud-90-v3/build-source-sha256.json').read_text())
 allowed={'src/main/java/org/slavicmyths/client/CursedVolkolakGeometry.java','src/main/java/org/slavicmyths/client/CursedVolkolakModel.java','src/main/resources/assets/slavicmyths/cursed_volkolak_geometry.json','src/main/resources/assets/slavicmyths/textures/entity/cursed_volkolak.png','src/main/resources/assets/slavicmyths/textures/entity/cursed_volkolak_eyes.png','gradle.properties'}
 changed=[p for p,h in baseline.items() if not (R/p).exists() or sha(R/p)!=h]
 check('frozen_production_scope',set(changed)<=allowed,changed)

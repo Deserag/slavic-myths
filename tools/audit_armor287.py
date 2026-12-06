@@ -1,7 +1,7 @@
 """Current named source/acquisition index; registry stats are supplied by native server evidence."""
 from pathlib import Path
 import json,re
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/armor287-20261026';RES=R/'src/main/resources'
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/armor287-20261026';RES=R/'src/main/resources'
 OUT.mkdir(parents=True,exist_ok=True)
 ids=[f[0] for line in (RES/'assets/slavicmyths/creative_catalog.tsv').read_text(encoding='utf8').splitlines() if line and not line.startswith('#') for f in [line.split('\t')] if f[1]=='armor'];assert len(ids)==34
 java={p.relative_to(R).as_posix():p.read_text(encoding='utf8') for p in (R/'src/main/java').rglob('*.java')}

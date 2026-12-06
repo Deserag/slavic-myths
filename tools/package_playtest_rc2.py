@@ -30,5 +30,5 @@ index={'formatVersion':1,'game':'minecraft','versionId':V,'name':'Slavic Myths 0
 with zipfile.ZipFile(out/('slavicmyths-'+V+'.mrpack'),'w',zipfile.ZIP_DEFLATED) as z:
  z.writestr('modrinth.index.json',json.dumps(index,indent=2)+'\n');z.write(jar,'overrides/mods/'+jar.name)
 report={'version':V,'jar':str(jar),'sha256':sha(jar),'build':'PASS','resources':'PASS','missingAssetReferences':0,'hotfixAndWorkstationTests':'9/9 PASS','regressionTests':'27/27 PASS','serverLaunchesThisContinuation':3,'clientLaunches':0,'realMultiplayerAndReconnect':'MANUAL PENDING','visualAcceptance':'MANUAL PENDING','msptMeasured':False,'sourceBranch':'main','distributionBranch':'release/0.9.10-distribution'}
-report_dir=R/'docs/verification/playtest-0.9.10-rc2';report_dir.mkdir(parents=True,exist_ok=True);(report_dir/'acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+report_dir=R/'tests/verification/playtest-0.9.10-rc2';report_dir.mkdir(parents=True,exist_ok=True);(report_dir/'acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('RC2 package PASS SHA256='+sha(jar))

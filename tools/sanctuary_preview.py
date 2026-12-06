@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/sanctuaries-1.9.3';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/sanctuaries-1.9.3';A=R/'src/main/resources/assets/slavicmyths'
 def color(name):
  name=name.split(':')[-1]
  if name=='air':return None

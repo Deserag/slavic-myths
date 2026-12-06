@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,copy,hashlib,json,zipfile
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/tugarin-icon';KEY='models/item/tugarin_sword.json'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/tugarin-icon';KEY='models/item/tugarin_sword.json'
 
 def proposal():
  # Extrude the actual 16px sprite at its native aspect ratio. Each pixel maps to

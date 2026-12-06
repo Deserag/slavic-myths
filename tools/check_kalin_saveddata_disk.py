@@ -22,4 +22,4 @@ assert num('B')==10;text();root=payload(10);data=root['data'];history=data['Prog
 owner,flags=next(iter(history.items()));assert flags['kalin_battle_started']==1 and flags['kalin_battle_won']==1 and flags['times_kalin_defeated']==1 and flags['pending_reward_1_7_6']==1
 assert flags['selected_hero_a']=='ilya_muromets' and flags['selected_hero_b']=='finist';assert data['Rollback']==[]
 result=dict(status='PASS',source=str(source),sha256=hashlib.sha256(source.read_bytes()).hexdigest(),actual_saveddata_disk_readback=True,flags=flags,rollback_reservations=0,real_player_relog=False,real_world_restart=False)
-(R/'docs/verification/kalin-1.7.5/saveddata-disk-readback.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+(R/'tests/verification/kalin-1.7.5/saveddata-disk-readback.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

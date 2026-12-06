@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-src = root / "docs/concepts/nether-settlement-2.2"
+src = root / "design/concepts/nether-settlement-2.2"
 j = root / "src/main/java/org/slavicmyths/posad"
 code = (j / "PosadCourtyardFinishes.java").read_text("utf-8")
 piece = (j / "PosadPiece.java").read_text("utf-8")

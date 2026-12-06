@@ -4,7 +4,7 @@ References are shape/palette guides; poster pixels are never used as textures.
 from pathlib import Path
 from PIL import Image, ImageDraw
 import json, math, random, subprocess, shutil, wave, struct
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/morozko-1.9.1'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/morozko-1.9.1'
 PALETTE={'navy':('203B6D','182F54','294E80'),'fur':('DDE7EF','B8C9D6','F2F6FA'),'wood':('49392E','332A2A','655044'),'metal':('A7B4C6','606979','DDE7EF'),'skin':('D6B39B','B69586','EDCDB3'),'boot':('383D46','24282F','535B65'),'ice':('AEE8FF','6EC9FC','D8F7FF'),'eye':('53CAFF','3194DF','E9FCFF')}
 def write(p,n):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(n,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def merge(p,n):old=json.loads(p.read_text(encoding='utf-8-sig')) if p.exists() else {};old.update(n);write(p,old)

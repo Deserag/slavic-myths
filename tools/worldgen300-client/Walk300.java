@@ -6,7 +6,7 @@ import net.neoforged.api.distmarker.Dist;import net.neoforged.bus.api.SubscribeE
 @net.neoforged.fml.common.Mod(value="worldgen300client",dist=Dist.CLIENT)
 @EventBusSubscriber(modid="worldgen300client",value=Dist.CLIENT)
 public final class Walk300 {
- static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/worldgen-chud-yaga/client");static final AtomicBoolean queued=new AtomicBoolean();static final TicketType<Long> TICKET=TicketType.create("qa300_walk",Long::compare);
+ static final Path OUT=Path.of("D:/slavic-myths/history/implementation/worldgen-chud-yaga/client");static final AtomicBoolean queued=new AtomicBoolean();static final TicketType<Long> TICKET=TicketType.create("qa300_walk",Long::compare);
  static final List<ChunkPos> chunks=new ArrayList<>(),held=new ArrayList<>();static final List<Map<String,Object>> checks=new ArrayList<>();static final Map<String,Object> out=new LinkedHashMap<>();static final List<Map.Entry<String,BlockPos>> goals=new ArrayList<>();
  record Route(int serial,String label,List<BlockPos> points,BlockPos target){}
  static volatile Route route;static volatile int arrived=-1;static boolean opened,done,ready;static int phase,load,goal,routeIndex,routeSeen=-1,age,still,jumps,shot=-1;static long routeStarted;static long began=System.nanoTime(),lastServer=Long.MIN_VALUE;static Vec3 lastPos=Vec3.ZERO;static BlockPos yagaAnchor;static ChudSurfaceAccess access;static StructureStart start;static BoundingBox bounds;static ChunkPos owner;static String family,label;static com.google.gson.JsonObject config;

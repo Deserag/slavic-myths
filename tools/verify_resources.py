@@ -27,24 +27,24 @@ def registered(file):
     if file == 'registry/ModItems.java': found.update(re.findall(r'\b(?:food|stew|egg)\(\s*"([a-z_]+)"',source))
     return found
 
-yaga=read(ROOT/'docs/verification/yaga-0.9.3.json')
+yaga=read(ROOT/'tests/verification/yaga-0.9.3.json')
 items = registered('registry/ModItems.java')
 blocks = registered('registry/ModBlocks.java')
-wood_manifest=ROOT/'docs/verification/woodlands-0.8.0.1.json'
+wood_manifest=ROOT/'tests/verification/woodlands-0.8.0.1.json'
 if wood_manifest.exists():
     wood=read(wood_manifest); items.update(wood['items']); blocks.update(wood['blocks'])
-furniture_manifest=ROOT/'docs/verification/furniture-0.8.1.json'
+furniture_manifest=ROOT/'tests/verification/furniture-0.8.1.json'
 if furniture_manifest.exists():
     furniture=read(furniture_manifest); items.update(furniture['items']); blocks.update(furniture['blocks'])
-burial_manifest=ROOT/'docs/verification/burial-0.8.4.json'
+burial_manifest=ROOT/'tests/verification/burial-0.8.4.json'
 if burial_manifest.exists():
     burial=read(burial_manifest); items.update(burial['items']); blocks.update(burial['blocks'])
-kurgan_manifest=ROOT/'docs/verification/kurgan-0.8.5.json'
+kurgan_manifest=ROOT/'tests/verification/kurgan-0.8.5.json'
 if kurgan_manifest.exists():
     kurgan=read(kurgan_manifest); items.update(kurgan['items']); blocks.update(kurgan['blocks'])
-creatures=read(ROOT/'docs/verification/kurgan-creatures-0.8.6.json')
-hunt=read(ROOT/'docs/verification/hunt-0.9.0.json')
-hunt2=read(ROOT/'docs/verification/hunt-0.9.1.json')
+creatures=read(ROOT/'tests/verification/kurgan-creatures-0.8.6.json')
+hunt=read(ROOT/'tests/verification/hunt-0.9.0.json')
+hunt2=read(ROOT/'tests/verification/hunt-0.9.1.json')
 assert not re.search(r'\.durability\([^)]*\)\.stacksTo\(', (JAVA/'registry/ModItems.java').read_text()), 'Durable items must not call stacksTo after durability'
 assert len(items) >= 74 and len(blocks) >= 18
 assert {'birch_bark_scroll', 'thunder_stone', 'warding_charm'} <= items
@@ -112,7 +112,7 @@ for path in pngs:
                     expected = (32,32)  # Native material atlas for physical weapon models.
             if path.parent.name == 'item' and path.stem in hunt2['items']: expected=(256,256) if path.stem in hunt2['small_items'] else (512,512)
             if path.parent.name == 'entity' and path.stem in hunt2['entities']: expected=(512,512)
-            hunt3=read(ROOT/'docs/verification/hunt-0.9.2.json')
+            hunt3=read(ROOT/'tests/verification/hunt-0.9.2.json')
             if path.parent.name == 'item' and path.stem in hunt3['items']: expected=(256,256) if path.stem in hunt3['small_items'] else (512,512)
             if path.parent.name == 'entity' and path.stem in hunt3['entities']: expected=(512,512)
             if path.parent.name == 'mob_effect' and path.stem=='durnaya_dolya': expected=(64,64)

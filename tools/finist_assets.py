@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 import inspect,textwrap,json,shutil,hashlib
 import bogatyr_assets as base
-R=Path(__file__).resolve().parents[1];S=R/'docs/specs/1.7.4';O=R/'docs/verification/finist-1.7.4';O.mkdir(parents=True,exist_ok=True);A=R/'src/main/resources/assets/slavicmyths';base.O=O
+R=Path(__file__).resolve().parents[1];S=R/'specifications/versions/1.7.4';O=R/'tests/verification/finist-1.7.4';O.mkdir(parents=True,exist_ok=True);A=R/'src/main/resources/assets/slavicmyths';base.O=O
 base.PALETTE.update({'sand':('D1AF73','8A6745','E4CA96'),'cream':('E5E0D1','C4BEAE','F2ECE0'),'navy':('243F6A','182A49','38527C'),'iris':('357FC0','254F83','79B7E1'),'skin':('E6BC96','B68464','F2CDA8'),'gold':('D0A64E','967537','EACB67'),'chain':('B6B8B4','606772','D2D4D1'),'crimson':('8F3432','592327','AF4742'),'black':('18181D','2B252A','3A303A'),'iron':('646269','414148','929095'),'rust':('B94C24','873920','DA6735'),'pallid':('B8A28C','806F60','CCB9A5'),'violet':('6C2B9A','432064','9C5CCC'),'lens':('D62D3B','841F2B','EF5E59'),'slate':('716557','483F37','998875'),'amber':('D2A148','493425','E6C16C')})
 classes={'finist':'FinistMesh','kartaus':'KartausMesh','finist_falcon':'FalconMesh','kartaus_banner':'BlackBannerMesh','kartaus_curse_anchor':'CurseAnchorMesh'}
 s=textwrap.dedent(inspect.getsource(base.Rig.emit)).replace("cls='IlyaMesh' if self.name=='ilya_muromets' else 'IdolishcheMesh'","cls=classes[self.name]").replace('size=256;',"size=128 if self.name=='finist_falcon' else 256;")

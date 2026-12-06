@@ -36,7 +36,7 @@ def main():
   for name in ['hunt/TugarinCombat','registry/ModSounds']:
    k='org/slavicmyths/'+name+'.class';check(z.read(k)==(R/'build/classes/java/main'/k).read_bytes(),'Actual compiled callsite/registry parity')
   check(not any('/verify/' in n for n in z.namelist()),'No fixtures in JAR')
- receipt=R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json';install=json.loads((receipt if receipt.exists() else R/'docs/implementation/weapon-grip-58/POLYMC_INSTALLATION.json').read_text(encoding='utf-8-sig'));check(hashlib.sha256(Path(install['installed_jar']).read_bytes()).hexdigest()==install['sha256'],'Installed JAR matches latest authorized receipt')
+ receipt=R/'history/implementation/audio-60/POLYMC_INSTALLATION.json';install=json.loads((receipt if receipt.exists() else R/'history/implementation/weapon-grip-58/POLYMC_INSTALLATION.json').read_text(encoding='utf-8-sig'));check(hashlib.sha256(Path(install['installed_jar']).read_bytes()).hexdigest()==install['sha256'],'Installed JAR matches latest authorized receipt')
  report=dict(status='IN_PROGRESS',checks=checks,production_foley_events=3,preview_clips=8,game_launches=0,owner_accepted=False,package_a_complete=False,remaining='Remaining Tugarin phase/transform and Skim special cues, other epic groups; owner in-game hearing pending',jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),installed_model_source=install['source_commit'],installed_model_sha256=install['sha256'],new_audio_installed=hashlib.sha256(jar.read_bytes()).hexdigest()==install['sha256'])
- out=R/'docs/implementation/audio-60';out.mkdir(exist_ok=True);(out/'gates.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+ out=R/'history/implementation/audio-60';out.mkdir(exist_ok=True);(out/'gates.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

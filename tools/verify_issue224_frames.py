@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87/issue217';folder=O/'client-marker224-camera'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87/issue217';folder=O/'client-marker224-camera'
 def gold(rgb):
  r,g,b=rgb[:3];return r>120 and r>=g and g>b*1.12
 rows=[]

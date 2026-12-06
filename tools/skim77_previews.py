@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,math,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/"docs/implementation/skim-77"
+R=Path(__file__).resolve().parents[1];O=R/"history/implementation/skim-77"
 
 def render(pose,texture,depth,yaw,size=(400,400),scale=6,eye=None,flat=False,pitch=7,stats=None,perspective=False,emission=.30):
  w,h=size;rgb=np.full((h,w,3),(31,42,48),dtype=np.uint8);zbuf=np.full((h,w),np.inf);ids=np.full((h,w),"",dtype=object);t=np.asarray(texture.convert('RGBA'));et=np.asarray(eye.convert('RGBA')) if eye else None
@@ -91,7 +91,7 @@ def extras():
   silhouettes.paste(render(a['poses']['IDLE_0'],tex,1,yaw,size=(520,420),scale=4,flat=True),(c*520,20));d.text((c*520+8,3),'SILHOUETTE / '+str(yaw),fill='white')
  d.text((8,434),'NOT IN GAME / actual native silhouette',fill='white');silhouettes.save(O/'silhouette.png')
  # Approved art is shown whole, separately from actual model, never used as a texture.
- poster=Image.open(R/'docs/specs/1.7.3/06_References/Approved/APPROVED_Skim_Beast_4_views_and_attacks.png').convert('RGB');poster=poster.resize((672,840),Image.Resampling.LANCZOS)
+ poster=Image.open(R/'specifications/versions/1.7.3/06_References/Approved/APPROVED_Skim_Beast_4_views_and_attacks.png').convert('RGB');poster=poster.resize((672,840),Image.Resampling.LANCZOS)
  board=Image.new('RGB',(1712,880),'#1f2a30');board.paste(poster,(0,23));d=ImageDraw.Draw(board);d.text((8,5),'APPROVED OWNER POSTER1.7.3 / artistic reference',fill='white')
  for c,(yaw,pitch,label) in enumerate([(0,7,'FRONT'),(90,7,'SIDE'),(180,7,'BACK'),(0,90,'TOP')]):
   pose=a['poses']['IDLE_0']

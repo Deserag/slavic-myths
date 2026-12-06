@@ -11,7 +11,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/implementation/lost-halls-source-gate/evidence'
+OUT = ROOT / 'history/implementation/lost-halls-source-gate/evidence'
 JAVA = ROOT / 'src/main/java/org/slavicmyths'
 RES = ROOT / 'src/main/resources'
 

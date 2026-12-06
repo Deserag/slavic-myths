@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,math
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/2026-10-29-hell-remaining';ids=['navya_ostroga','ashen_greatsword','shadow_throwing_knife','volcanic_heart_flail','infernal_bow'];checks=0
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/2026-10-29-hell-remaining';ids=['navya_ostroga','ashen_greatsword','shadow_throwing_knife','volcanic_heart_flail','infernal_bow'];checks=0
 atlas=Image.open(A/'textures/item/nether_weapon_materials.png');sheet=Image.new('RGB',(1000,750),'#ddd6c7');dr=ImageDraw.Draw(sheet)
 for k,n in enumerate(ids):
  m=json.loads((A/'models/item'/f'{n+"_held" if k==3 else n}.json').read_text());els=m['elements'];assert len(els)>5

@@ -47,6 +47,19 @@ import org.slavicmyths.ships.RaftContent;
 @GameTestHolder("slavicmyths_ocean26")
 @PrefixGameTestTemplate(false)
 public final class Ocean26GameTests {
+    @GameTest(template="empty",timeoutTicks=40,batch="crouching_platform_transport")
+    public static void crouchingCrewReceivesExternalCarryAndWorldCollision(GameTestHelper t){
+        var level=t.getLevel();var start=t.absoluteVec(new Vec3(5.5D,50D,5.5D));
+        var crew=player(level,"CrouchingCrew",start);crew.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);crew.getAbilities().flying=false;crew.setShiftKeyDown(true);crew.setOnGround(true);
+        var ship=RaftContent.FIRST_SHIP.get().create(level);
+        org.slavicmyths.ships.ShipDynamicCollision.carryWithWorldCollision(crew,ship,new Vec3(.25D,0,0));
+        t.assertTrue(Math.abs(crew.getX()-start.x-.25D)<1E-6D,"Sneak edge-backoff cancelled external ship transport");
+        crew.setPos(start);crew.setOnGround(true);
+        var wall=t.absolutePos(new BlockPos(6,50,5));level.setBlock(wall,Blocks.STONE.defaultBlockState(),2);level.setBlock(wall.above(),Blocks.STONE.defaultBlockState(),2);
+        org.slavicmyths.ships.ShipDynamicCollision.carryWithWorldCollision(crew,ship,new Vec3(1D,0,0));
+        t.assertTrue(crew.getX()<start.x+.25D,"External transport bypassed a real world wall");
+        crew.discard();t.succeed();
+    }
     private static final TicketType<Long> VOYAGE_TICKET = TicketType.create(
             "slavicmyths_ocean26_voyage", Long::compare);
     private static void assertPairedStair(GameTestHelper test, ServerLevel level,
@@ -766,6 +779,11 @@ public final class Ocean26GameTests {
                             berth.x(), ship.getY() + 7D, berth.z()));
                     ServerPlayer crewB = player(level, "IVCargoCrewB", new Vec3(
                             berth.x() + .3D, ship.getY() + 7D, berth.z()));
+                    var cargoAim = FirstShipHull.toWorld(2D, 0D,
+                            ship.getX(), ship.getZ(), ship.getYRot());
+                    Vec3 cargoTarget = new Vec3(cargoAim.x(), ship.getY() + 7.5D, cargoAim.z());
+                    crewA.lookAt(EntityAnchorArgument.Anchor.EYES, cargoTarget);
+                    crewB.lookAt(EntityAnchorArgument.Anchor.EYES, cargoTarget);
                     t.assertTrue(ship.openMovingCargo(crewA, 0)
                                     && ship.openMovingCargo(crewB, 0)
                                     && crewA.containerMenu != crewA.inventoryMenu

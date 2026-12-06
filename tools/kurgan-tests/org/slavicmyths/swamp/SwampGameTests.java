@@ -16,7 +16,7 @@ public final class SwampGameTests {
  @GameTest(template="port_empty",timeoutTicks=200)
  public static void wetStructures(GameTestHelper test)throws Exception{
   var world=test.getLevel();var manager=world.getStructureManager();int count=0,loot=0,supports=0;
-  var report=com.google.gson.JsonParser.parseString(Files.readString(Path.of(System.getProperty("slavicmyths.portRoot"),"docs/swamp/templates-0.9.7.json"))).getAsJsonObject();
+  var report=com.google.gson.JsonParser.parseString(Files.readString(Path.of(System.getProperty("slavicmyths.portRoot"),"design/swamp/templates-0.9.7.json"))).getAsJsonObject();
   for(var entry:report.entrySet())for(boolean wet:new boolean[]{true,false}){
    var origin=test.absolutePos(new BlockPos(2048+count*48,80,2048));var piece=new SwampPiece(manager,entry.getKey(),origin,0);var clip=piece.getBoundingBox();
    for(int x=clip.minX()>>4;x<=clip.maxX()>>4;x++)for(int z=clip.minZ()>>4;z<=clip.maxZ()>>4;z++)world.getChunk(x,z);

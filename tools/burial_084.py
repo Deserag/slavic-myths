@@ -57,7 +57,7 @@ def wood():
   for tag,kind in [('logs',None),('logs_that_burn',None),('planks','planks'),('wooden_stairs','stairs'),('wooden_slabs','slab'),('wooden_fences','fence'),('wooden_doors','door'),('wooden_trapdoors','trapdoor')]:merge_tag('minecraft',folder,tag,['#slavicmyths:darkened_logs'if kind is None else'slavicmyths:darkened_'+kind])
   merge_tag('forge',folder,'fence_gates/wooden',['slavicmyths:darkened_fence_gate'])
  merge_tag('minecraft','blocks','fence_gates',['slavicmyths:darkened_fence_gate'])
- write(R/'docs/verification/burial-0.8.4.json',{'blocks':['darkened_'+k for k in KINDS],'items':['darkened_'+k for k in KINDS]})
+ write(R/'tests/verification/burial-0.8.4.json',{'blocks':['darkened_'+k for k in KINDS],'items':['darkened_'+k for k in KINDS]})
 
 def models():
  tex={n:'slavicmyths:item/burial_'+n for n in ['wood','iron','rust','edge','leather','silver','bone','clay','red','blue','amber','patina']};tex['particle']=tex['wood']

@@ -6,7 +6,7 @@ import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / "src/main/java/org/slavicmyths/posad"
-src = runpy.run_path(str(ROOT / "docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))["decode"]()
+src = runpy.run_path(str(ROOT / "design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))["decode"]()
 assert len(src) == 3598
 r1 = {(b["u"],b["y"],b["v"]): b["symbol"] for b in src}
 def original(u,y,v):

@@ -3,7 +3,7 @@ No game classes/bootstrap. Geometry adapters are not runtime worldgen evidence.
 """
 import json,subprocess,collections
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/loot276-all-20261026';B=R/'build/rewards276-city'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/loot276-all-20261026';B=R/'build/rewards276-city'
 def run():
     catalog=json.loads((R/'src/main/resources/data/slavicmyths/gorodishche/catalog.json').read_text())['buildings']
     sources={

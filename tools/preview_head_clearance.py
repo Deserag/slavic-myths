@@ -5,7 +5,7 @@ from armor88_preview import render
 from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parents[1]
-out = root / 'docs/implementation/weapons87/head-clearance'
+out = root / 'history/implementation/weapons87/head-clearance'
 before = json.loads((out / 'before.json').read_text())
 after = json.loads((out / 'after.json').read_text())
 for kind in ('TUGARIN', 'VOLKOLAK', 'PODZEMNIK'):

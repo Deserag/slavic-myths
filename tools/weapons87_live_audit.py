@@ -9,7 +9,7 @@ import argparse, csv, hashlib, json, zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
-DOCS=ROOT/'docs/implementation/weapons87'
+DOCS=ROOT/'history/implementation/weapons87'
 ART=RES/'assets/slavicmyths'
 
 def digest(p: Path)->str:

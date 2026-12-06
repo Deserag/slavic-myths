@@ -4,8 +4,8 @@ import hashlib,json,shutil,datetime
 
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-old_receipt=json.loads((ROOT/'docs/verification/polymc-1.2.5-installation.json').read_text())
-gate=json.loads((ROOT/'docs/verification/classes-1.3.1-acceptance.json').read_text())
+old_receipt=json.loads((ROOT/'tests/verification/polymc-1.2.5-installation.json').read_text())
+gate=json.loads((ROOT/'tests/verification/classes-1.3.1-acceptance.json').read_text())
 assert gate['clean_build']=='PASS' and gate['required_passed']==82 and gate['checks']>11000
 source=Path(gate['jar']).resolve()
 assert source.parent== (ROOT/'build/libs').resolve() and sha(source)==gate['sha256']
@@ -53,8 +53,8 @@ receipt={
     'previous_sha256':sha(saved),'active_slavic_jars':1,'protected_files_unchanged':len(before),
     'protected_hashes':before,'worlds_modified':False,'client_launches':0,'polymc_launches':0,
 }
-(ROOT/'docs/verification/polymc-1.3.1-installation.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-gate['polymc_installation']='docs/verification/polymc-1.3.1-installation.json'
+(ROOT/'tests/verification/polymc-1.3.1-installation.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+gate['polymc_installation']='tests/verification/polymc-1.3.1-installation.json'
 gate['polymc_updated']=True
-(ROOT/'docs/verification/classes-1.3.1-acceptance.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(ROOT/'tests/verification/classes-1.3.1-acceptance.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:receipt[k] for k in ('installed','sha256','backup','protected_files_unchanged')}))

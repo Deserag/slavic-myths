@@ -27,7 +27,7 @@ def longest_column(im,color):
  return longest
 
 def main():
- baseline=json.loads((OUT/'workspace-before.json').read_text());allowed={f'src/main/resources/assets/slavicmyths/textures/block/{n}.png' for n in FIX}|{'tools/woodlands_0801.py','docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md'}
+ baseline=json.loads((OUT/'workspace-before.json').read_text());allowed={f'src/main/resources/assets/slavicmyths/textures/block/{n}.png' for n in FIX}|{'tools/woodlands_0801.py','history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md'}
  changes=[p for p,h in baseline.items() if not (ROOT/p).is_file() or sha((ROOT/p).read_bytes())!=h]
  check(set(changes)<=allowed,'all original src/tools/docs outside pilot preserved byte-exact')
  check(set(p.relative_to(ROOT).as_posix() for p in (ROOT/'src').rglob('*') if p.is_file())=={p for p in baseline if p.startswith('src/')},'no added/deleted source/resource files')

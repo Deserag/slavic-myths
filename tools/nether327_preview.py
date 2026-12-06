@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math,copy
 from PIL import Image,ImageDraw
 from navya_entity_assets import render
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/p0-bosses-327'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/p0-bosses-327'
 VIEWS=[('front',0),('left',math.pi/2),('back',math.pi),('top',0),('three-quarter',-.65)]
 def view(frame,texture,label,angle,scale):
  f=copy.deepcopy(frame)

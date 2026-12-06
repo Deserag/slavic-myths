@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,copy,hashlib,json,zipfile
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/crossbow-grips';IDS=['serpent_crossbow','three_breath_crossbow'];SUFFIXES=['','_pulling_0','_pulling_1','_pulling_2','_arrow','_firework'];GRIP=[8,5.5,12.5]
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/crossbow-grips';IDS=['serpent_crossbow','three_breath_crossbow'];SUFFIXES=['','_pulling_0','_pulling_1','_pulling_2','_arrow','_firework'];GRIP=[8,5.5,12.5]
 
 def proposal():
  assets={}

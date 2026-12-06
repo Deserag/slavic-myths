@@ -2,7 +2,7 @@
 from pathlib import Path
 import copy,json,hashlib
 import weapons87_flails as f
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87'
 def apply():
  owned=[]
  def write(name,data):

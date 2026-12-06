@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'src/main/java/org/slavicmyths'
-OUT = ROOT / 'docs/audit/creatures-1.9.8.1'
+OUT = ROOT / 'history/audit/creatures-1.9.8.1'
 OUT.mkdir(parents=True, exist_ok=True)
 lang = json.loads((ROOT / 'src/main/resources/assets/slavicmyths/lang/ru_ru.json').read_text(encoding='utf-8'))
 entries = []

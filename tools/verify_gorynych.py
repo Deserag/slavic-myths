@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import hashlib,json,re,struct,zipfile,subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/gorynych-1.9.6';J=R/'build/libs/slavicmyths-1.9.6.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/gorynych-1.9.6';J=R/'build/libs/slavicmyths-1.9.6.jar';checks=0
 BASE='45c33a8b7275e475fa50287505ad0d0916068939ffcf41c9a59903d1c99fa910'
 def need(ok,message):
  global checks

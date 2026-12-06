@@ -4,7 +4,7 @@ import shutil, subprocess, sys
 from PIL import Image, ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/media/readme'
+OUT=ROOT/'art/media/readme'
 OUT.mkdir(parents=True,exist_ok=True)
 (ROOT/'work').mkdir(exist_ok=True)
 for script in ['preview_gorodishche_125.py','preview_buildings_124.py']:

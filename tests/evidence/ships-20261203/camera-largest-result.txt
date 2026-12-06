@@ -1,0 +1,6 @@
+FAIL observed on unchanged product HEAD 528807e2e, isolated ShipCameraIVLimitsQA, 2026-12-03 22:16 Moscow.
+Camera after dismount: 44 rendered frames; max local step 0.31790322145646144; allowed 0.12.
+Turn: 22 frames, max seat error 0.0009320884536356921; allowed 0.04.
+Motion: 46 samples, 20 zero-motion samples, max step 0.3595926018010782, reverse=0.
+Actual revision-4 IV limits: forward 0.72, angular 0.85; unchanged tick tolerances 0.011 and 0.11.
+Result transcribed from observed console measurements. Hypothetical client-carry reordering did not validate and was reverted; no camera fix is claimed.

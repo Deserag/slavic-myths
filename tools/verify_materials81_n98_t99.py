@@ -5,7 +5,7 @@ from PIL import Image
 import materials81_n98_t99 as art
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/materials-81/N98-T99'
+OUT=ROOT/'history/implementation/materials-81/N98-T99'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def load_defs(path,names,env):
     tree=ast.parse((ROOT/path).read_text(encoding='utf-8'))

@@ -1,0 +1,4 @@
+PASS SMALL actual client, orderly exit 0
+OCEAN26_MOTION_CADENCE samples=25 zeroFrames=0 reverseFrames=0 mostNegativeForwardStep=0.0 maxStep=0.2955000000000025 maxYawStep=2.11199951171875
+OCEAN26_TURN_SEAT frames=16 maxError=2.9518159021994794E-4
+OCEAN26_DISMOUNT_CAMERA frames=44 maxLocalStep=0.009117898474330755

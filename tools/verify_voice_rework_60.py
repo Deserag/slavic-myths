@@ -68,7 +68,7 @@ def main():
    k='org/slavicmyths/'+name+'.class';check(z.read(k)==(R/'build/classes/java/main'/k).read_bytes(),'Actual compiled callsite parity')
   check(not any('/verify/' in n or '/alternatives/' in n or 'voice-rework/preview' in n for n in z.namelist()),'No fixtures or unapproved preview tree in JAR')
   check('assets/slavicmyths/audio_licenses/voice-rework-60.txt' in z.namelist(),'CC attribution actually packaged')
- receipt=R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json';install=json.loads((receipt if receipt.exists() else R/'docs/implementation/weapon-grip-58/POLYMC_INSTALLATION.json').read_text(encoding='utf-8-sig'));check(hashlib.sha256(Path(install['installed_jar']).read_bytes()).hexdigest()==install['sha256'],'Installed profile matches its latest authorized receipt')
+ receipt=R/'history/implementation/audio-60/POLYMC_INSTALLATION.json';install=json.loads((receipt if receipt.exists() else R/'history/implementation/weapon-grip-58/POLYMC_INSTALLATION.json').read_text(encoding='utf-8-sig'));check(hashlib.sha256(Path(install['installed_jar']).read_bytes()).hexdigest()==install['sha256'],'Installed profile matches its latest authorized receipt')
  report=dict(status='IN_PROGRESS',checks=checks,voice_candidates=8,timbre_approved_keys=sorted(keys),production_selected_files=23,owner_approved_files=4,agent_selected_files=19,other_candidates_and_eq_not_wired=True,package_a_complete=False,owner_accepted=False,runtime_accepted=False,runtime_launches=0,poly_mc_updated_this_iteration=hashlib.sha256(jar.read_bytes()).hexdigest()==install['sha256'],jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest())
  (P/'gates.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

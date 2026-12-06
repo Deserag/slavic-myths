@@ -1,7 +1,7 @@
 """Review native server receipts; fail on missing runtime evidence."""
 import collections,hashlib,json,subprocess,zipfile,tomllib
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/loot276-runtime-20261026'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/loot276-runtime-20261026'
 def main():
     old=json.loads((O/'preflight.json').read_text(encoding='utf8'));created=json.loads((O/'create-results.json').read_text());restarted=json.loads((O/'restart-results.json').read_text())
     assert created['status']==restarted['status']=='PASS'

@@ -4,7 +4,7 @@ Run the Java fixture first, then --write; --check never rewrites artifacts.
 """
 from pathlib import Path
 import hashlib,json,re,sys
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/commands-74'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/commands-74'
 
 GENERATION_ORIGINS = {
     'bayun':'bayun generate','yaga':'yaga generate','city':'city generate',
@@ -191,7 +191,7 @@ def generate():
         if 'CommandTree tree' in t or p.parent.name=='commands' or p.name in ('VillageRoles.java','ClassDefinitions.java','ChudPlan.java','AbandonedPlan.java','SearchArea.java'):
             files.append(dict(path=p.relative_to(R).as_posix(),sha256=hashlib.sha256(p.read_text(encoding='utf-8').encode('utf-8')).hexdigest()))
     registry=dict(scope='real production builders, offline Brigadier; server runtime NOT_RUN',sources=files,nodes=rows,migration=migrations)
-    artifacts={'docs/COMMANDS.md':'\n'.join(lines),'docs/COMMAND_MIGRATION.md':'\n'.join(migration)}
+    artifacts={'guides/COMMANDS.md':'\n'.join(lines),'maintenance/COMMAND_MIGRATION.md':'\n'.join(migration)}
     # One record per line keeps complete machine evidence reviewable in Git.
     def array(items,pad='  '):
         return '[\n'+',\n'.join(pad+json.dumps(item,ensure_ascii=False,separators=(',',':')) for item in items)+'\n'+pad[:-2]+']'
@@ -199,11 +199,11 @@ def generate():
     for key,value in registry.items():
         encoded=array(value,'    ') if isinstance(value,list) else json.dumps(value,ensure_ascii=False)
         parts.append('  '+json.dumps(key)+': '+encoded)
-    artifacts['docs/implementation/commands-74/registry.json']='{\n'+',\n'.join(parts)+'\n}\n'
+    artifacts['history/implementation/commands-74/registry.json']='{\n'+',\n'.join(parts)+'\n}\n'
     # Preserve raw dump schemas and values; normalize formatting only after capture.
     for name in ('tree-before.json','tree-after.json','contributions.json','registrars-before.json'):
         value=json.loads((O/name).read_text(encoding='utf-8'))
-        artifacts['docs/implementation/commands-74/'+name]=array(value)+'\n'
+        artifacts['history/implementation/commands-74/'+name]=array(value)+'\n'
     return artifacts
 
 

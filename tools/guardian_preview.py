@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/guardians-1.9.4';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/guardians-1.9.4';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  out=Image.new('RGB',(1500,1200),'#191924');d=ImageDraw.Draw(out)
  d.text((20,12),'GUARDIANS 1.9.4 - ACTUAL UV / CUBOID PROJECTION - NOT A GAME SCREENSHOT',fill='#BBD4D9')

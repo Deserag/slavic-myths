@@ -1,0 +1,10 @@
+{
+  "host": {
+    "exit": 4294967295,
+    "scenario": "MISSING"
+  },
+  "guest": {
+    "exit": 4294967295,
+    "scenario": "MISSING"
+  }
+}

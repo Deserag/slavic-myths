@@ -87,7 +87,7 @@ def generate():
   data['advancement.slavicmyths.black_feather.title']='Свист в чаще'if ru else 'A Whistle in the Thicket';data['advancement.slavicmyths.black_feather.description']='Найдите загадочное чёрное перо'if ru else 'Find a mysterious black feather'
   write(A/f'lang/{lang}.json',data)
  write(D/'advancements/black_feather.json',{'parent':'slavicmyths:bad_people','display':{'icon':{'item':'slavicmyths:mysterious_black_feather'},'title':{'translate':'advancement.slavicmyths.black_feather.title'},'description':{'translate':'advancement.slavicmyths.black_feather.description'},'frame':'task','hidden':True,'show_toast':True,'announce_to_chat':False},'criteria':{'found':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'item':'slavicmyths:mysterious_black_feather'}]}}}})
- write(ROOT/'docs/verification/furniture-0.8.1.json',{'blocks':[n for n,k,w in ids],'items':[n for n,k,w in ids]+['mysterious_black_feather']})
+ write(ROOT/'tests/verification/furniture-0.8.1.json',{'blocks':[n for n,k,w in ids],'items':[n for n,k,w in ids]+['mysterious_black_feather']})
 _legacy_generate_decor108 = generate
 def generate():
  _legacy_generate_decor108()

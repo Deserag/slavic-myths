@@ -1,0 +1,4116 @@
+{
+  "files_preserved": 2147,
+  "root_docs_absent": true,
+  "packaged_sources_identical": true,
+  "markdown_targets_checked": 4398,
+  "unresolved_targets": [
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/release25-posad-integration/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/terrain-and-boss-sync-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/manual-posad-commands-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/posad-runtime-20261030/BUILDINGS_2_2_2_AND_2_2_3.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/home-desktop-sync-20261029/CURRENT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/home-desktop-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/2.1.6-trizna-pyre/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/home-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/2026-10-28-hell-all-tasks/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/mob332/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/boss331-rework/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/boss-audit-331/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/version-209-20261028/installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/home-update-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/nether-first-three-review-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/lost-halls-2.0.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/lost-halls-2.0.4/PROGRESS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/lost-halls-source-gate/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/black-cinder-production/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/black-cinder-production/installation-receipt.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/black-cinder262-20261027/single-run-update/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/navya252-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/worldgen-chud-yaga/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/BUILD_RESULT.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/chud298-preview-20261027/APPROVED_REFERENCE.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/ERRATA.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/scouting269-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-brewing-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-kitchen-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-kitchen-20261026/REMAINING.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-mp-ritual-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-205-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization269-resume-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/loot276-runtime-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/loot276-all-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor287-20261026/extended-receipt.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/prince277-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/artifacts284-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/accessories278-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/navigation296-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/generation295-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/generation295-20261025/HANDOFF.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rituals273-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/performance274-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/yaga272-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/structures275-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/encounters271-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization272-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/stabilization271-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runtime-repair-20261025/AUDIT_INDEX.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runtime-repair-20261025/OWNER_REMAINING_FIXES.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runtime-repair-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/hell-consolidation-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/navya-grove/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/hell-patch1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/generation-encounters-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/on-demand-generation/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/cleanup-2.0-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/heroes-coop/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19765/pending.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/feedback19765/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/kurgan241/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/chud258/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19764/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/three-issues-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/optimization-19762/RESULTS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/performance-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19762/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/staff-audit-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/feedback-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/advancements-main-port/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/project9-owner-acceptance-19760/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/issue129-current/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/issue121-current/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19760/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/issue225/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/materials-81/Q101/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy114/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19759/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophies112-113/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/materials-81/M97-T100/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/project9-owner-acceptance-20261023/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapons87/issue217/finist223/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapons87/issue217/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy140-fx/P2_REMAINING.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy140-fx/P1_LIKHO.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho193/QA_HANDOFF.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho193/P1-4_DPS_AUDIT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho93/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho93/verification.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho93/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/likho93/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/heads140-generation141/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/heads140-generation141/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/decor108/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/decor108/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/delivery-19749/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/decor106-all-woods/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/decor106-linden/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy111-refinement/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy111/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy110/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor-health-48/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor-health-48/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor88-full/shared47-verification.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor88-full/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor88-full/AUDIT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor88-full/verification.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19745/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19745/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-104-revision/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-fix-44/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-fix-44/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/armor88-linen/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-104/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-104/publication.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rune-glow-104/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/creative-cache-40/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/creative-cache-40/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/boss-runes-103/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/boss-runes-103/installed.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runes-102-full/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runes-102-pilot/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19736/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19735/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/meat-83/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/plants-82/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/materials-81/M1-96/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19732/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/creatures-79/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/bogatyr-78/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19730/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/skim-77/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19729/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/volkolak-76/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19728/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/hero-hud-90-v3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/hero-hud-90/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/drinks-19726/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19725/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/beer-84-85-v2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/beer-84-85/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/intoxication-85/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/classes-75-v3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/classes-75-v2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/loading-fix-19721/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-19720/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/classes-75/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/classes-75/PLAYER_GUIDE.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/frost-staff-targeting/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/commands-74/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/localization-73/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/consolidated-19719/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/tugarin-56/ITERATION_19718.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.12.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.11.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.10.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/FROST_FOLEY.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/POLYMC_INSTALLATION.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/audio-60/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapon-grip-58/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/nightingale-57/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/tugarin-56/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/cursed-volkolak-55/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/grey-wolf-54/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/quality-59-53/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/rusalka-49/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/kurgan-16-v2/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/kurgan-16/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/barrel-retirement/README.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../maintenance/archive/issue-43/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/crossbow-1.9.7.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "CHATGPT_HANDOFF_2026-10-14.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/tool-runes-iii-iv/FILES.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runes-craft-iii-iv/POLYMC_INSTALLATION.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/runes-craft-iii-iv/FILES.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapon-visual-repair/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapon-feedback/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/creative-inventory/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/creature-feedback/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/weapon-patch/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/gorynych-1.9.6/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/guardian-spawn-1.9.5.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/serpent-hill-1.9.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/startup-fix-1.9.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/guardians-1.9.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/sanctuaries-1.9.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/karachun-1.9.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/morozko-1.9.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/poloz-full-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/poloz-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/mor-1.8.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/update-1.8.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/feedback-1.7.9/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.4.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.3.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.2.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/marinka-1.7.2/TEST_MATRIX.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/bogatyr-1.7.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/nochnitsa-1.6.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/visual-1.6.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/visual-1.6.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/firebird-1.6.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/firebird-1.6.1/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/sivka-1.6.0/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/sivka-1.6.0/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/earth-1.5.6/IMPLEMENTATION.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/mobs-1.5.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/industry-1.5.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/lighting-masonry/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/simple-generation/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/placement-fix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/search-fix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/combat-feedback-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/boss-rework-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/chud-1.5.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/volkolak_1.4.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/polymc-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.4.1-recheck.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/IMPLEMENTATION.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/MANUAL_QA.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/resource_gates.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/polymc-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/SOUND_SOURCES.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/wind-charge-1.3.4.5.5.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.5-wind-charge-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/wind-boots-1.3.4.5.4.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.4-wind-boots-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.3-unique-equipment-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/unique-equipment.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/boss-stage1-1.3.4.5.2.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/tugarin-1.3.4.5.1.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.4.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/rare-runes-1.3.4.3.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/armor-runes-1.3.3.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/classes-ui-1.3.2.3.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.2.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-resources.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.2.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.3.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/classes-1.3.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/city-polish-1.3.1.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.2.5-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../maintenance/archive/PERFORMANCE_AUDIT_1.2.5.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../maintenance/archive/RELEASE_PREPARATION_1.2.5.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/gorodishche-1.2.5-runtime.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/polymc-1.2.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/village-1.2.1-checks.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/navigation-0.9.5/acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/audit/runtime-1.3.4.3/AUDIT_REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/pesigolovtsy-1.6.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/kuzya-1.6.6/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/kuzya-1.6.7/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/kuzya-1.6.8/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../tests/verification/bayun-book-final/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/accessories-148/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapons87/continuation53/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapons87/LOCAL-RECOVERY-20261022.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/weapons87/head-clearance/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/trophy140-rework/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/materials-81/N98-T99/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/book237/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/guides236/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/loot276-l1-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/build-install-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/burning-islands-205/FINAL_QA_REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/polymc-update-20261028/INSTALL_AND_NETHER_CHECKLIST.md"
+    },
+    {
+      "file": "specifications/systems/ARCHITECTURE.md",
+      "target": "../../history/implementation/p0-bosses-327/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ARMOR_RUNE_SLOTS_1.3.3.md",
+      "target": "../../tests/verification/polymc-1.3.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/ARMOR_RUNE_SLOTS_1.3.3.md",
+      "target": "../../tests/verification/armor-runes-1.3.3.json"
+    },
+    {
+      "file": "history/reports/CHANGELOG_1.9.1.md",
+      "target": "../../tests/verification/morozko-1.9.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/CITY_POLISH_1.3.1.md",
+      "target": "../../tests/verification/city-polish-1.3.1.json"
+    },
+    {
+      "file": "specifications/systems/CLASSES_1.3.1.md",
+      "target": "../../tests/verification/classes-1.3.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/CLASSES_1.3.1.md",
+      "target": "../../tests/verification/polymc-1.3.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/CLASSES_UI_1.3.2.3.md",
+      "target": "../../tests/verification/classes-ui-1.3.2.3.json"
+    },
+    {
+      "file": "specifications/systems/CLASSES_UI_1.3.2.3.md",
+      "target": "../../tests/verification/polymc-1.3.2.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/COMBAT_RUNE_FIXES_1.3.4.4.md",
+      "target": "../../tests/verification/polymc-1.3.4.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/COMBAT_RUNE_FIXES_1.3.4.4.md",
+      "target": "../../tests/verification/combat-fixes-1.3.4.4.json"
+    },
+    {
+      "file": "specifications/systems/COMBAT_RUNE_FIXES_1.3.4.4.md",
+      "target": "../../tests/verification/combat-1.3.4.4"
+    },
+    {
+      "file": "specifications/systems/COMBAT_RUNE_FIXES_1.3.4.4.md",
+      "target": "../../tests/verification/combat-1.3.4.4/TROPHY_BALANCE.csv"
+    },
+    {
+      "file": "guides/CONTROLS.md",
+      "target": "../history/implementation/guides236/skill-combos-installed.json"
+    },
+    {
+      "file": "specifications/systems/CREATURE_CLASSIFICATION.md",
+      "target": "../../history/implementation/creatures-79/AUXILIARY.csv"
+    },
+    {
+      "file": "specifications/systems/CREATURE_CLASSIFICATION.md",
+      "target": "../../history/implementation/creatures-79/auxiliary-source-facts.json"
+    },
+    {
+      "file": "specifications/systems/CREATURE_CLASSIFICATION.md",
+      "target": "../../history/implementation/creatures-79/legacy-tags.json"
+    },
+    {
+      "file": "specifications/systems/CREATURE_CLASSIFICATION.md",
+      "target": "../../history/implementation/creatures-79/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/MILITARY_1.2.3.md",
+      "target": "../../tests/verification/polymc-1.2.3-bandit-hotfix-installation.json"
+    },
+    {
+      "file": "specifications/systems/MILITARY_1.2.3.md",
+      "target": "../../tests/verification/military-1.2.3-files.json"
+    },
+    {
+      "file": "specifications/systems/MILITARY_1.2.3_BANDIT_HOTFIX.md",
+      "target": "../../tests/verification/polymc-1.2.3-bandit-hotfix-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/release25-posad-integration/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/terrain-and-boss-sync-20261030/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/manual-posad-commands-20261030/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/posad-runtime-20261030/BUILDINGS_2_2_2_AND_2_2_3.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/home-desktop-sync-20261029/CURRENT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/home-desktop-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/2.1.6-trizna-pyre/STATUS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/home-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/2026-10-28-hell-all-tasks/STATUS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/mob332/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/boss331-rework/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/boss-audit-331/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/version-209-20261028/installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/home-update-20261028/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/nether-first-three-review-20261028/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/lost-halls-2.0.4/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/lost-halls-2.0.4/PROGRESS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/lost-halls-source-gate/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/black-cinder-production/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/black-cinder-production/installation-receipt.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/black-cinder262-20261027/single-run-update/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/navya252-20261027/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/worldgen-chud-yaga/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-next-20261027/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-next-20261027/BUILD_RESULT.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/chud298-preview-20261027/APPROVED_REFERENCE.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-next-20261027/ERRATA.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/scouting269-20261027/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-brewing-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-kitchen-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-kitchen-20261026/REMAINING.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-mp-ritual-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-205-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-resume-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization269-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/loot276-runtime-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/loot276-all-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor287-20261026/extended-receipt.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/prince277-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/artifacts284-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/accessories278-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/navigation296-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/generation295-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/generation295-20261025/HANDOFF.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rituals273-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/performance274-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/yaga272-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/structures275-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/encounters271-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization272-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/stabilization271-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runtime-repair-20261025/AUDIT_INDEX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runtime-repair-20261025/OWNER_REMAINING_FIXES.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runtime-repair-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/hell-consolidation-20261025/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/navya-grove/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/hell-patch1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/generation-encounters-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/on-demand-generation/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/cleanup-2.0-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/heroes-coop/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19765/pending.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/feedback19765/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/kurgan241/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/chud258/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19764/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/three-issues-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/optimization-19762/RESULTS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/performance-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19762/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/staff-audit-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/feedback-20261024/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/advancements-main-port/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/project9-owner-acceptance-19760/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/issue129-current/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/issue121-current/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19760/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/issue225/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/materials-81/Q101/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy114/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19759/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophies112-113/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/materials-81/M97-T100/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/project9-owner-acceptance-20261023/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/issue217/finist223/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/issue217/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/continuation53/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/continuation53/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy140-fx/P2_REMAINING.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy140-fx/P1_LIKHO.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho193/QA_HANDOFF.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho193/P1-4_DPS_AUDIT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho93/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho93/verification.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho93/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/likho93/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/heads140-generation141/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/heads140-generation141/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/decor108/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/decor108/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/delivery-19749/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/decor106-all-woods/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/decor106-linden/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy111-refinement/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy111/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy110/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor-health-48/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor-health-48/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor88-full/shared47-verification.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor88-full/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor88-full/AUDIT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor88-full/verification.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19745/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19745/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-104-revision/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-fix-44/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-fix-44/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/armor88-linen/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-104/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-104/publication.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rune-glow-104/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/creative-cache-40/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/creative-cache-40/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/boss-runes-103/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/boss-runes-103/installed.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runes-102-full/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runes-102-pilot/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19736/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19735/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/meat-83/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/plants-82/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/materials-81/M1-96/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19732/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/creatures-79/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/bogatyr-78/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19730/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/skim-77/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19729/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/volkolak-76/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19728/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/hero-hud-90-v3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/hero-hud-90/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/drinks-19726/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19725/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/beer-84-85-v2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/beer-84-85/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/intoxication-85/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/classes-75-v3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/classes-75-v2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/loading-fix-19721/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-19720/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/classes-75/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/classes-75/PLAYER_GUIDE.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/frost-staff-targeting/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/commands-74/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/localization-73/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/consolidated-19719/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/tugarin-56/ITERATION_19718.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/TEST_PREVIEW_1.9.7.12.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/TEST_PREVIEW_1.9.7.11.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/TEST_PREVIEW_1.9.7.10.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/FROST_FOLEY.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/POLYMC_INSTALLATION.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/audio-60/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapon-grip-58/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/nightingale-57/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/tugarin-56/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/cursed-volkolak-55/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/grey-wolf-54/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/quality-59-53/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/rusalka-49/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/kurgan-16-v2/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/kurgan-16/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/barrel-retirement/README.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../maintenance/archive/issue-43/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/crossbow-1.9.7.5/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "CHATGPT_HANDOFF_2026-10-14.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/tool-runes-iii-iv/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runes-craft-iii-iv/POLYMC_INSTALLATION.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/runes-craft-iii-iv/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapon-visual-repair/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapon-feedback/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/creative-inventory/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/creature-feedback/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/weapon-patch/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/gorynych-1.9.6/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/guardian-spawn-1.9.5.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/serpent-hill-1.9.5/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/startup-fix-1.9.4/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/guardians-1.9.4/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/sanctuaries-1.9.3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/karachun-1.9.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/morozko-1.9.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/quest-1.8.5-final/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/quest-1.8.5/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/poloz-full-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/poloz-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/feedback-1.8.3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/higher-1.8.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/higher-1.8.2/polymc-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/mor-1.8.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/mor-1.8.1/POLYMC_INSTALLATION.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/update-1.8.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/feedback-1.7.9/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ui-1.7.8/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ui-1.7.8/polymc-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/feedback-1.7.7/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/feedback-1.7.7/polymc-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.5.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/kalin-1.7.5/TEST_MATRIX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.4.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/finist-1.7.4/TEST_MATRIX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.3.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/skim-1.7.3/TEST_MATRIX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.2.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/marinka-1.7.2/TEST_MATRIX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/bogatyr-1.7.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/bogatyr-1.7.1/TEST_MATRIX.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/nochnitsa-1.6.4/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/visual-1.6.3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/visual-1.6.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/firebird-1.6.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/firebird-1.6.1/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/sivka-1.6.0/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/sivka-1.6.0/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/earth-1.5.6/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/earth-1.5.6/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/mobs-1.5.5/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/mobs-1.5.5/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/industry-1.5.4/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/industry-1.5.4/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/lighting-masonry/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/simple-generation/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/placement-fix/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/search-fix/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/combat-feedback-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/boss-rework-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.2/CONTINUE.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/chud-1.5.1/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/volkolak_1.4.3/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.2/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/polymc-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.4.1-recheck.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/IMPLEMENTATION.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/MANUAL_QA.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/resource_gates.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/polymc-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/SOUND_SOURCES.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/wind-charge-1.3.4.5.5.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.5-wind-charge-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/wind-boots-1.3.4.5.4.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.4-wind-boots-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.3-unique-equipment-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/unique-equipment.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/boss-reimplementation/gates.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/boss-reimplementation/integration-1.3.4.5.5.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/boss-stage1-1.3.4.5.2.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/tugarin-1.3.4.5.1.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.1-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.4-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.4.3-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/rare-runes-1.3.4.3.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/rune-foundation-1.3.4.1.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.3-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/armor-runes-1.3.3.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/classes-ui-1.3.2.3.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.2.3-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-acceptance.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-resources.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.2.1-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-acceptance.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.3.1-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/classes-1.3.1-acceptance.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/city-polish-1.3.1.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.2.5-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../maintenance/archive/RELEASE_PREPARATION_1.2.5.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/gorodishche-1.2.5-runtime.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.2.4-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/village-1.2.1-checks.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/polymc-1.2.1-installation.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/navigation-0.9.5/acceptance.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../audit/runtime-1.3.4.3/AUDIT_REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/pesigolovtsy-1.6.5/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/kuzya-1.6.6/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/kuzya-1.6.7/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/kuzya-1.6.8/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../../tests/verification/bayun-book-final/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/accessories-148/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/LOCAL-RECOVERY-20261022.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/weapons87/head-clearance/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/trophy140-rework/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/materials-81/N98-T99/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/book237/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/guides236/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/items286-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/items286-20261026/delivery.json"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/loot276-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/loot276-l1-20261026/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/build-install-20261028/REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/burning-islands-205/FINAL_QA_REPORT.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/polymc-update-20261028/INSTALL_AND_NETHER_CHECKLIST.md"
+    },
+    {
+      "file": "history/reports/PROJECT_STATUS.md",
+      "target": "../implementation/p0-bosses-327/REPORT.md"
+    },
+    {
+      "file": "maintenance/PROJECT_WORKFLOW.md",
+      "target": "../history/implementation/issue225/REPORT.md"
+    },
+    {
+      "file": "maintenance/PROJECT_WORKFLOW.md",
+      "target": "../history/implementation/project9-owner-acceptance-20261023/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/RARE_RUNES_1.3.4.3.md",
+      "target": "../../tests/verification/rare-runes-1.3.4.3.json"
+    },
+    {
+      "file": "specifications/systems/RARE_WEAPONS_1.3.2.2.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/RARE_WEAPONS_1.3.2.2.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-resources.json"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "tests/manual/guides/MANUAL_QA_0.9.3.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "tests/manual/guides/MANUAL_QA_0.9.1.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "tests/manual/guides/MANUAL_TEST_0.8.5.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CHECKLIST_0.8.1.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CONTINUE_0.8.1.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CHECKLIST_0.8.0.1.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CHECKLIST_0.8.0.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "specifications/systems/ARMORER_RECIPES_0.8.0.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CONTINUE_0.7.3.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "docs/CONTINUE_0.7.2.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "history/reports/PROJECT_STATUS.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "specifications/systems/ROADMAP.md"
+    },
+    {
+      "file": "guides/README_LEGACY_1.16.5.md",
+      "target": "specifications/systems/ARCHITECTURE.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/release25-posad-integration/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/terrain-and-boss-sync-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/manual-posad-commands-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/posad-runtime-20261030/BUILDINGS_2_2_2_AND_2_2_3.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/posad-runtime-20261030/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/home-desktop-sync-20261029/CURRENT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/home-desktop-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/2.1.6-trizna-pyre/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/home-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/2026-10-28-hell-all-tasks/STATUS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/mob332/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/boss331-rework/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/boss-audit-331/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/version-209-20261028/installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/home-update-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/nether-first-three-review-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/lost-halls-2.0.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/lost-halls-2.0.4/PROGRESS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/lost-halls-source-gate/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/black-cinder-production/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/black-cinder-production/installation-receipt.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/black-cinder262-20261027/single-run-update/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/black-cinder262-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/navya252-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/worldgen-chud-yaga/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/BUILD_RESULT.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/chud298-preview-20261027/APPROVED_REFERENCE.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-next-20261027/ERRATA.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/scouting269-20261027/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-brewing-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-kitchen-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-kitchen-20261026/REMAINING.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-mp-ritual-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-205-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization269-resume-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/loot276-runtime-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/loot276-all-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor287-20261026/extended-receipt.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/prince277-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor287-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/artifacts284-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/accessories278-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/navigation296-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/generation295-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/generation295-20261025/HANDOFF.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rituals273-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/performance274-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/yaga272-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/structures275-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/encounters271-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization272-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/stabilization271-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runtime-repair-20261025/AUDIT_INDEX.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runtime-repair-20261025/OWNER_REMAINING_FIXES.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runtime-repair-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/hell-consolidation-20261025/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/navya-grove/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/hell-patch1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/generation-encounters-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/on-demand-generation/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/cleanup-2.0-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/heroes-coop/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19766/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19765/pending.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/feedback19765/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/kurgan241/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/chud258/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19764/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/three-issues-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/optimization-19762/RESULTS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/performance-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19762/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/staff-audit-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/feedback-20261024/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/advancements-main-port/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/project9-owner-acceptance-19760/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/issue129-current/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/issue121-current/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19760/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/issue225/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/materials-81/Q101/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy114/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19759/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophies112-113/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/materials-81/M97-T100/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/project9-owner-acceptance-20261023/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapons87/issue217/finist223/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapons87/issue217/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapons87/continuation53/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy140-fx/P1_LIKHO.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho193/QA_HANDOFF.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho193/P1-4_DPS_AUDIT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho93/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho93/verification.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho93/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/likho93/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/heads140-generation141/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/heads140-generation141/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/decor108/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/decor108/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/delivery-19749/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/decor106-all-woods/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/decor106-linden/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy111-refinement/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy111/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy110/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor-health-48/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor-health-48/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor88-full/shared47-verification.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor88-full/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor88-full/AUDIT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor88-full/verification.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19745/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19745/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-104-revision/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-fix-44/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-fix-44/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/armor88-linen/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-104/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-104/publication.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rune-glow-104/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/creative-cache-40/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/creative-cache-40/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/boss-runes-103/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/boss-runes-103/installed.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runes-102-full/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runes-102-pilot/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19736/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/metals-vanilla-36/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19735/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/meat-83/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/plants-82/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/materials-81/M1-96/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19732/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/creatures-79/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/bogatyr-78/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19730/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/skim-77/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19729/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/volkolak-76/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19728/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/hero-hud-90-v3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/hero-hud-90/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/drinks-19726/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19725/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/beer-84-85-v2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/beer-84-85/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/intoxication-85/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/classes-75-v3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/classes-75-v2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/loading-fix-19721/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-19720/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/classes-75/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/classes-75/PLAYER_GUIDE.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/frost-staff-targeting/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/commands-74/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/localization-73/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/consolidated-19719/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/tugarin-56/ITERATION_19718.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.12.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.11.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.10.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/FROST_FOLEY.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/POLYMC_INSTALLATION.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/audio-60/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapon-grip-58/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/nightingale-57/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/tugarin-56/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/cursed-volkolak-55/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/grey-wolf-54/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/quality-59-53/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/rusalka-49/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/kurgan-16-v2/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/kurgan-16/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/barrel-retirement/README.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../maintenance/archive/issue-43/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/crossbow-1.9.7.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "CHATGPT_HANDOFF_2026-10-14.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/tool-runes-iii-iv/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runes-craft-iii-iv/POLYMC_INSTALLATION.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/runes-craft-iii-iv/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapon-visual-repair/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapon-feedback/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/creative-inventory/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/creature-feedback/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/weapon-patch/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/gorynych-1.9.6/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/guardian-spawn-1.9.5.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/serpent-hill-1.9.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/startup-fix-1.9.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/guardians-1.9.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/sanctuaries-1.9.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/karachun-1.9.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/morozko-1.9.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/quest-1.8.5-final/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/quest-1.8.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/poloz-full-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/poloz-1.8.3.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/feedback-1.8.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/higher-1.8.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/mor-1.8.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/update-1.8.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/feedback-1.7.9/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/ui-1.7.8/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/feedback-1.7.7/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.5.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/kalin-1.7.5/TEST_MATRIX.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.4.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/finist-1.7.4/TEST_MATRIX.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.3.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/skim-1.7.3/TEST_MATRIX.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "IMPLEMENTATION_REPORT_1.7.2.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/bogatyr-1.7.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/nochnitsa-1.6.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/visual-1.6.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/visual-1.6.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/firebird-1.6.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/firebird-1.6.1/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/sivka-1.6.0/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/sivka-1.6.0/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/earth-1.5.6/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/earth-1.5.6/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/mobs-1.5.5/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/mobs-1.5.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/industry-1.5.4/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/industry-1.5.4/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3.1/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/ancient-depths-1.5.3/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/lighting-masonry/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/simple-generation/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/COMMANDS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/placement-fix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/search-fix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/combat-feedback-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/boss-rework-2026-10-09/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.2/CONTINUE.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/chud-1.5.1/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/volkolak_1.4.3/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.2/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/wolf-flight-hotfix/polymc-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.4.1-recheck.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/IMPLEMENTATION.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/MANUAL_QA.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/resource_gates.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/polymc-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/grey_wolf_1.4.1/SOUND_SOURCES.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/wind-charge-1.3.4.5.5.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.5-wind-charge-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/wind-boots-1.3.4.5.4.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.4-wind-boots-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.3-unique-equipment-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/unique-equipment.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/boss-reimplementation/gates.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/boss-reimplementation/integration-1.3.4.5.5.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/boss-stage1-1.3.4.5.2.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/tugarin-1.3.4.5.1.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.4.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/rare-runes-1.3.4.3.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/armor-runes-1.3.3.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/classes-ui-1.3.2.3.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.2.3-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/rare-weapons-1.3.2.2-resources.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.2.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.3.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/classes-1.3.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/city-polish-1.3.1.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.2.5-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../maintenance/archive/RELEASE_PREPARATION_1.2.5.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/polymc-1.2.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/navigation-0.9.5/acceptance.json"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/audit/runtime-1.3.4.3/AUDIT_REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/pesigolovtsy-1.6.5/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/kuzya-1.6.6/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/kuzya-1.6.7/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/kuzya-1.6.8/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../tests/verification/bayun-book-final/TEST_RESULTS.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/accessories-148/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapons87/LOCAL-RECOVERY-20261022.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/weapons87/head-clearance/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/trophy140-rework/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/materials-81/N98-T99/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/book237/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/guides236/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/items286-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/loot276-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/loot276-l1-20261026/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/build-install-20261028/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/burning-islands-205/FINAL_QA_REPORT.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/polymc-update-20261028/INSTALL_AND_NETHER_CHECKLIST.md"
+    },
+    {
+      "file": "specifications/systems/ROADMAP.md",
+      "target": "../../history/implementation/p0-bosses-327/REPORT.md"
+    },
+    {
+      "file": "specifications/systems/RUNES_REWORK_1.3.4.2.md",
+      "target": "../../tests/verification/runes-rework-1.3.4.2.json"
+    },
+    {
+      "file": "specifications/systems/RUNE_FOUNDATION_1.3.4.1.md",
+      "target": "../../tests/verification/rune-foundation-1.3.4.1.json"
+    },
+    {
+      "file": "specifications/systems/TUGARIN_REWORK_1.3.4.5.1.md",
+      "target": "../../tests/verification/tugarin-1.3.4.5.1.json"
+    },
+    {
+      "file": "specifications/systems/UNIQUE_EQUIPMENT_COMPLETION.md",
+      "target": "../../tests/verification/unique-equipment.json"
+    },
+    {
+      "file": "maintenance/VERSIONING.md",
+      "target": "archive/issue-43/HISTORICAL_ARTIFACTS.md"
+    },
+    {
+      "file": "specifications/systems/VILLAGERS_1.2.1.md",
+      "target": "../../tests/verification/village-1.2.1-checks.json"
+    },
+    {
+      "file": "specifications/systems/VILLAGERS_1.2.1.md",
+      "target": "../../tests/verification/polymc-1.2.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/VILLAGERS_1.2.1.md",
+      "target": "../../tests/verification/village-1.2.1-files.json"
+    },
+    {
+      "file": "specifications/systems/VILLAGE_BUILDINGS_1.2.4.md",
+      "target": "../../tests/verification/polymc-1.2.4-installation.json"
+    },
+    {
+      "file": "specifications/systems/VILLAGE_BUILDINGS_1.2.4.md",
+      "target": "../../tests/verification/village-1.2.4-mapping.json"
+    },
+    {
+      "file": "specifications/systems/VILLAGE_BUILDINGS_1.2.4.md",
+      "target": "../../tests/verification/village-1.2.4-checks.json"
+    },
+    {
+      "file": "specifications/systems/WEAPONS_1.3.2.1.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/WEAPONS_1.3.2.1.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-resources.json"
+    },
+    {
+      "file": "specifications/systems/WEAPONS_1.3.2.1.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-catalog.json"
+    },
+    {
+      "file": "specifications/systems/WEAPONS_1.3.2.1.md",
+      "target": "../../tests/verification/weapons-1.3.2.1-acceptance.json"
+    },
+    {
+      "file": "specifications/systems/WEAPONS_1.3.2.1.md",
+      "target": "../../tests/verification/polymc-1.3.2.1-installation.json"
+    },
+    {
+      "file": "specifications/systems/WIND_BOOTS_JUMP_1.3.4.5.4.md",
+      "target": "../../tests/verification/wind-boots-1.3.4.5.4.json"
+    },
+    {
+      "file": "specifications/systems/WIND_BOOTS_JUMP_1.3.4.5.4.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.4-wind-boots-installation.json"
+    },
+    {
+      "file": "specifications/systems/WIND_BOOTS_MOMENTUM_1.3.4.5.5.md",
+      "target": "../../tests/verification/wind-charge-1.3.4.5.5.json"
+    },
+    {
+      "file": "specifications/systems/WIND_BOOTS_MOMENTUM_1.3.4.5.5.md",
+      "target": "../../tests/verification/wind-charge-1.3.4.5.5"
+    },
+    {
+      "file": "specifications/systems/WIND_BOOTS_MOMENTUM_1.3.4.5.5.md",
+      "target": "../../tests/verification/polymc-1.3.4.5.5-wind-charge-installation.json"
+    },
+    {
+      "file": "design/armor-revision/REPORT.md",
+      "target": "clean-build.log"
+    },
+    {
+      "file": "art/audio/review/EPIC_MATRIX.md",
+      "target": "../../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.14.json"
+    },
+    {
+      "file": "art/audio/review/EPIC_MATRIX.md",
+      "target": "../../../history/implementation/audio-60/TEST_PREVIEW_1.9.7.11.json"
+    },
+    {
+      "file": "design/bogatyr/IMPLEMENTATION.md",
+      "target": "../../tests/verification/bogatyr-1.7.1/REPORT.md"
+    },
+    {
+      "file": "design/concepts/black-cinder/CODEX_2.0.3_FULL_IMPLEMENTATION.md",
+      "target": "mobs-2.0.3.4.md"
+    },
+    {
+      "file": "design/concepts/lost-halls/POSTEN_MODEL_COMBAT_LOCK_2.0.4.5.md",
+      "target": "../../../../src/main/java/org/slavicmyths/rpg/RuneFoundation.java"
+    },
+    {
+      "file": "design/concepts/lost-halls/RUNE_SHADOW_FACE_LOCK_2.0.4.5.md",
+      "target": "../../../../src/main/java/org/slavicmyths/rpg/RuneFoundation.java"
+    },
+    {
+      "file": "design/concepts/nether-armor/NETHER_CREATURE_LEVELS_2.0.X_DRAFT.md",
+      "target": "../../../history/audit/creatures-1.9.8.1/CREATURES.csv"
+    },
+    {
+      "file": "design/concepts/nether-armor/NETHER_CREATURE_LEVELS_2.0.X_DRAFT.md",
+      "target": "../../../history/audit/creatures-1.9.8.1/ATTACKS.csv"
+    },
+    {
+      "file": "design/concepts/nether-structures/2.1.4_FORGOTTEN_SHRINE_SPEC.md",
+      "target": "../../../history/implementation/2.1.4-forgotten-shrine/STATUS.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/2.1.6-trizna-pyre/STATUS.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/home-sync-20261029/REPORT.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/2.1.1-nether-watchpost/STATUS.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "design/concepts/nether-structures/ROADMAP_2.1_2026-10-29.md",
+      "target": "../../../history/implementation/2.1.5-ancestor-shrine/STATUS.md"
+    },
+    {
+      "file": "design/systems/CRAFT_RUNE_ART_STANDARD.md",
+      "target": "../../history/implementation/tool-runes-iii-iv/spec/docs/03_VISUAL_BLUEPRINTS.md"
+    },
+    {
+      "file": "design/systems/CRAFT_RUNE_ART_STANDARD.md",
+      "target": "../../history/implementation/runes-102-pilot/REPORT.md"
+    },
+    {
+      "file": "design/systems/ISSUE_83_MEAT_MICROPATCH_GUIDE.md",
+      "target": "../../history/implementation/creative-inventory/INVENTORY.csv"
+    },
+    {
+      "file": "design/systems/boss-runes/INDEX.md",
+      "target": "../../../history/implementation/boss-runes-103/BEFORE.png"
+    },
+    {
+      "file": "design/systems/boss-runes/INDEX.md",
+      "target": "../../../history/implementation/boss-runes-103/inventory.json"
+    },
+    {
+      "file": "design/systems/boss-runes/INDEX.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/INDEX.md",
+      "target": "../../../history/implementation/boss-runes-103/REPORT.md"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_battle_line.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_dispelling.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_dragon_flame.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_earth_heart_iii.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_earth_lord_iv.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_mor_breath.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_pursuit.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_stomp.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_storm_strike.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/boss-runes/rune_suppression.md",
+      "target": "../../../history/implementation/boss-runes-103/AB-10.png"
+    },
+    {
+      "file": "design/systems/craft-runes/INDEX.md",
+      "target": "../../../history/implementation/tool-runes-iii-iv/spec/docs/03_VISUAL_BLUEPRINTS.md"
+    },
+    {
+      "file": "history/implementation/bossbar-tier-colors-20261105/REPORT.md",
+      "target": "../../audit/creatures-1.9.8.1/CREATURES.csv"
+    },
+    {
+      "file": "design/kuzya/IMPLEMENTATION.md",
+      "target": "../../tests/verification/kuzya-1.6.6/REPORT.md"
+    },
+    {
+      "file": "design/kuzya/IMPLEMENTATION.md",
+      "target": "../../tests/verification/kuzya-1.6.7/REPORT.md"
+    },
+    {
+      "file": "design/pesigolovtsy/IMPLEMENTATION.md",
+      "target": "../../tests/verification/pesigolovtsy-1.6.5/REPORT.md"
+    },
+    {
+      "file": "maintenance/porting/PORT_STATUS_0.9.4.md",
+      "target": "../../tests/verification/navigation-0.9.5/acceptance.json"
+    }
+  ],
+  "unresolved_anchors": [],
+  "python_syntax_findings": [
+    {
+      "file": "tools\\military_resources.py",
+      "error": "expected ':' (<unknown>, line 102)"
+    }
+  ],
+  "baseline_head": "d86bbaa440951cdcdd7d01ca318bda98ca4d5a92",
+  "baseline_unresolved_targets": 1036,
+  "baseline_targets_checked": 4398,
+  "baseline_python_syntax_error": true,
+  "files_with_additional_unresolved_links": {}
+}

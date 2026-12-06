@@ -36,7 +36,7 @@ def main():
    name=path.removeprefix('src/main/java/').removesuffix('.java')+'.class'
    assert z.read(name)==(R/'build/classes/java/main'/name).read_bytes()
  report=dict(status='PASS_OFFLINE_OWNER_PENDING',baseline=BASE,version=version,events=2,recorded_variants=3,ordinary_override='COMPILED_JAR_VERIFIED',rage='actual dog growl',howl='actual FWS wolf howl',other_hunt_dispatch='PRESERVED_BY_EXACT_SOURCE_CONTRACT',cursed_volkolak='UNCHANGED',combat_rules='UNCHANGED',jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),runtime='NOT_RUN',hearing='NOT_LISTENED',owner_accepted=False)
- (R/'docs/audio-review/VOLKOLAK_HUNT_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+ (R/'art/audio/review/VOLKOLAK_HUNT_GATES.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
  print(json.dumps(report,indent=2))
 
 if __name__=='__main__':main()

@@ -25,7 +25,7 @@ import org.slavicmyths.trophy.*;
 /** Real client framebuffer captures of production renderers, in a disposable world only. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class Boss331Capture {
- static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/boss331-rework/client");
+ static final Path OUT=Path.of("D:/slavic-myths/history/implementation/boss331-rework/client");
  static boolean opened,setup,done,finishing;static volatile boolean finishReady;static volatile boolean ready;static int age,scene=-1,shot=-1;
  record View(String name,double x,double y,double z,double tx,double ty,double tz){}
  static final List<View> VIEWS=new ArrayList<>();

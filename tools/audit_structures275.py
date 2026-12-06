@@ -1,7 +1,7 @@
 """Resource/registry catalog and unfiltered placement arithmetic. No world or biome simulation."""
 from pathlib import Path
 import json,re,csv
-R=Path(__file__).resolve().parents[1];J=R/'src/main/java/org/slavicmyths';D=R/'src/main/resources/data/slavicmyths';OUT=R/'docs/implementation/structures275-20261025'
+R=Path(__file__).resolve().parents[1];J=R/'src/main/java/org/slavicmyths';D=R/'src/main/resources/data/slavicmyths';OUT=R/'history/implementation/structures275-20261025'
 def read(p):return p.read_text(encoding='utf-8')
 def main():
     definitions={p.stem:json.loads(read(p)) for p in (D/'worldgen/structure').glob('*.json')}

@@ -21,6 +21,6 @@ public final class Nether324Offline {
    if(hot!=100000||Math.abs(hot/(double)cold-1.5)>.015||minBudget!=3||maxBudget!=6)throw new AssertionError("sulfur bias/range");var row=new JsonObject();row.addProperty("seed",seed);row.addProperty("hot",hot);row.addProperty("cold",cold);row.addProperty("ratio",hot/(double)cold);row.addProperty("thermalSurfaceAttemptRange",minBudget+":"+maxBudget);thermal.add(row);
   }report.add("sulfurAcceptanceNotWorldgen",thermal);
   report.addProperty("scope","PASS native vanilla ore_drops simulation 10000/material/Fortune; structural alternatives/height checks. Actual LootContext, mining tool, worldgen, furnace, relog and MP NOT_RUN.");
-  Files.createDirectories(Path.of("docs/implementation/nether-ores-2.0.x"));Path output=Path.of("docs/implementation/nether-ores-2.0.x/native-loot.json");String text=new GsonBuilder().setPrettyPrinting().create().toJson(report);if(!Files.exists(output)||!Files.readString(output).equals(text))Files.writeString(output,text);System.out.println(report);
+  Files.createDirectories(Path.of("history/implementation/nether-ores-2.0.x"));Path output=Path.of("history/implementation/nether-ores-2.0.x/native-loot.json");String text=new GsonBuilder().setPrettyPrinting().create().toJson(report);if(!Files.exists(output)||!Files.readString(output).equals(text))Files.writeString(output,text);System.out.println(report);
  }
 }

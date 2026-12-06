@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json,zipfile,hashlib,struct,re,subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/guardians-1.9.4';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.4.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/guardians-1.9.4';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.4.jar';checks=0
 def need(ok,why):
  global checks;checks+=1
  if not ok:raise AssertionError(why)
@@ -65,7 +65,7 @@ def main():
    for lang in langs.values():
     for stage in ['title','rumor','known','studied','completed','legend']:need('tales.entry.'+name+'.'+stage in lang,'lore localization')
   # Verify a dry traversable valve route in the unchanged authored 1.9.3 layout.
-  scene={tuple(b['pos']):b for b in json.loads((R/'docs/verification/sanctuaries-1.9.3/spring-blocks.json').read_text(encoding='utf-8'))}
+  scene={tuple(b['pos']):b for b in json.loads((R/'tests/verification/sanctuaries-1.9.3/spring-blocks.json').read_text(encoding='utf-8'))}
   for x in range(72,87):
    need(scene.get((x,0,20),{}).get('name')!='minecraft:air','valve route floor')
    for y in range(1,4):need(scene.get((x,y,20),{}).get('name')=='minecraft:air','valve route clearance')

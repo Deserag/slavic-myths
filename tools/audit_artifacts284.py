@@ -1,7 +1,7 @@
 """Current artifact registry/source/acquisition index. No generators or game starts."""
 from pathlib import Path
 import json,re,subprocess
-R=Path(__file__).resolve().parents[1]; RES=R/'src/main/resources'; OUT=R/'docs/implementation/artifacts284-20261025'
+R=Path(__file__).resolve().parents[1]; RES=R/'src/main/resources'; OUT=R/'history/implementation/artifacts284-20261025'
 # role, current mechanic, canonical source, progression/acquisition interpretation
 FACTS={
 'thunder_stone':('INGREDIENT','Ритуальный материал; не активная граната/оружие','registry/ModItems.java;ritual/Rituals.java','Капища/таблицы ниже → ритуалы Перуна/посоха/оружия'),

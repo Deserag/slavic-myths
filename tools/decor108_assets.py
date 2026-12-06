@@ -13,7 +13,7 @@ from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
 A=ROOT/'src/main/resources/assets/slavicmyths'
 MASTER=Path(__file__).with_name('decor108_templates.zip')
-OUT=ROOT/'docs/implementation/decor108'
+OUT=ROOT/'history/implementation/decor108'
 FACE={'west':(0,False,2,1),'east':(0,True,2,1),'down':(1,False,0,2),'up':(1,True,0,2),'north':(2,False,0,1),'south':(2,True,0,1)}
 
 def original(rel):

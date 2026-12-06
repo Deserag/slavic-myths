@@ -6,7 +6,7 @@ from weapons87_p42_models import FINIST
 from weapons87_p43_overlay import ADDITIONS as P43
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'src/main/resources/assets/slavicmyths'
-MANIFEST=ROOT/'docs/implementation/weapons87/unique-source-review/source-manifest.json'
+MANIFEST=ROOT/'history/implementation/weapons87/unique-source-review/source-manifest.json'
 IDS=('finist_bow','thunder_axe','thunder_spear')
 BASE_COMMIT='ad9897b0eb4c5bb63462484d63a31e6593e05e4b'
 rows={row['id']:row for row in json.loads(MANIFEST.read_text(encoding='utf-8'))}

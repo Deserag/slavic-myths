@@ -5,7 +5,7 @@ from collections import Counter, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HERE = ROOT / "docs/concepts/nether-settlement-2.2/posadnik-terem"
+HERE = ROOT / "design/concepts/nether-settlement-2.2/posadnik-terem"
 base = json.loads((HERE / "posadnik_terem_A_proposal.json").read_text(encoding="utf-8"))
 delta = json.loads((HERE / "posadnik_terem_Aplus_delta.json").read_text(encoding="utf-8"))
 assert base["block_count"] == delta["baseline_blocks"] == 1259

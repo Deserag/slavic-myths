@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageChops,ImageEnhance
 import math,json
-A=Path('src/main/resources/assets/slavicmyths');O=Path('docs/verification/rc2-ui-visual');O.mkdir(parents=True,exist_ok=True)
+A=Path('src/main/resources/assets/slavicmyths');O=Path('tests/verification/rc2-ui-visual');O.mkdir(parents=True,exist_ok=True)
 canvas=Image.new('RGBA',(800,260),(235,220,185,255));d=ImageDraw.Draw(canvas)
 def rotate(v,yaw):
  x,y,z=v;t=math.radians(yaw);x,z=x*math.cos(t)+z*math.sin(t),-x*math.sin(t)+z*math.cos(t);t=math.radians(15);return x,y*math.cos(t)-z*math.sin(t),y*math.sin(t)+z*math.cos(t)

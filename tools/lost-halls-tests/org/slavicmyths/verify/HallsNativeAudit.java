@@ -24,7 +24,7 @@ public final class HallsNativeAudit {
    }
   }
   if(all.size()!=8||complete==0)throw new AssertionError("Missing biome classification or complete candidate region: "+all+" full="+complete);
-  Map<String,Object> report=new LinkedHashMap<>();report.put("scope","20 windows of native noise classification plus seven-anchor biome checks; not terrain/arena/route/spawn proof");report.put("status","PASS_OFFLINE_CLASSIFICATION_ONLY");report.put("runtime_launches",0);report.put("biomes",all);report.put("completeCandidateRegions",complete);report.put("windows",rows);Files.writeString(Path.of("docs/implementation/p0-bosses-327/native-climate.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));System.out.println("Native climate: eight classifications, 20 windows, complete candidate regions="+complete+". Generated-world QA NOT_RUN.");
+  Map<String,Object> report=new LinkedHashMap<>();report.put("scope","20 windows of native noise classification plus seven-anchor biome checks; not terrain/arena/route/spawn proof");report.put("status","PASS_OFFLINE_CLASSIFICATION_ONLY");report.put("runtime_launches",0);report.put("biomes",all);report.put("completeCandidateRegions",complete);report.put("windows",rows);Files.writeString(Path.of("history/implementation/p0-bosses-327/native-climate.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));System.out.println("Native climate: eight classifications, 20 windows, complete candidate regions="+complete+". Generated-world QA NOT_RUN.");
  }
  private static ResourceKey<Biome> key(String id){return ResourceKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths",id));}
 }

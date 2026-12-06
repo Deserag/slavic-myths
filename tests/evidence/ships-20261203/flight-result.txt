@@ -1,0 +1,6 @@
+SHIP_FLIGHT_LIFECYCLE_PASS class=SMALL layers=16 diamonds=15 furnaceCoal=8 beds=2 vessels=1 mooredSleep=true absentBedFallback=true
+SHIP_FLIGHT_LIFECYCLE_PASS class=MEDIUM layers=16 diamonds=15 furnaceCoal=8 beds=2 vessels=1 mooredSleep=true absentBedFallback=true
+SHIP_FLIGHT_LIFECYCLE_PASS class=LARGE layers=16 diamonds=15 furnaceCoal=8 beds=2 vessels=1 mooredSleep=true absentBedFallback=true
+SHIP_FLIGHT_LIFECYCLE_PASS class=LARGEST layers=16 diamonds=15 furnaceCoal=8 beds=2 vessels=1 mooredSleep=true absentBedFallback=true
+[14:33:51] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)
+BUILD SUCCESSFUL in 42s

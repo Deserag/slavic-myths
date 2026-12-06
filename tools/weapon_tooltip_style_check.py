@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "docs/balance/weapon-audit-20261122/catalog.json"
+CATALOG = ROOT / "specifications/balance/weapon-audit-20261122/catalog.json"
 STYLE = ROOT / "src/main/java/org/slavicmyths/client/WeaponTooltips.java"
 LANG = ROOT / "src/main/resources/assets/slavicmyths/lang"
 NINE = ROOT / "src/main/java/org/slavicmyths/ninemor/NineMorNamedItems.java"
@@ -36,7 +36,7 @@ def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     assert isinstance(catalog, (list, dict))
     # The historical inventory is the source of truth for the 102 known IDs.
-    text = (ROOT / "docs/balance/weapon-audit-20261122/CATALOG.md").read_text(encoding="utf-8")
+    text = (ROOT / "specifications/balance/weapon-audit-20261122/CATALOG.md").read_text(encoding="utf-8")
     ids = re.findall(r"^\| ([a-z0-9_]+) \|", text, flags=re.M)
     assert len(ids) == len(set(ids)) == 102, "invalid catalog count"
     src = STYLE.read_text(encoding="utf-8")

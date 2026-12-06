@@ -22,7 +22,7 @@ public final class Mob332Export {
     try{m.getClass().getMethod("poseMob",String.class,float.class,float.class,float.class,float.class,int.class,int.class,boolean.class,boolean.class,int.class).invoke(m,n,w,a,t,s.equals("attack")?t:0,s.equals("hurt")?6:0,s.equals("death")?(int)t:0,s.equals("sit"),s.equals("glide"),v);}catch(NoSuchMethodException missing){m.pose(w,a,t,s.equals("attack")?t:0,0,s.equals("hurt")?6:0,s.equals("death")?(int)t:0);}catch(Exception e){throw new RuntimeException(e);}
    }));}
   for(var k:IslandsContent.Kind.values()){if(k==IslandsContent.Kind.MAGMA_LORD)continue;String n=IslandsContent.id(k);var m=IslandsModel.bundled(k);rigs.put(n,new Rig(m.root(),nodes(m),"textures/entity/burning_islands/"+n+".png",(s,t,w,a)->m.pose(k,s.equals("attack")?MagmaCombat.Action.CLAWS:s.equals("alert")?MagmaCombat.Action.WARN:MagmaCombat.Action.IDLE,t,false,false,w,a,t,0,0,s.equals("hurt")?6:0,s.equals("death")?(int)t:0)));}
-  Path out=Path.of("docs/implementation/mob332/"+(args.length==0?"after":args[0]));Files.createDirectories(out);
+  Path out=Path.of("history/implementation/mob332/"+(args.length==0?"after":args[0]));Files.createDirectories(out);
   for(var e:rigs.entrySet()){
    JsonObject d=new JsonObject();d.addProperty("id",e.getKey());d.addProperty("texture",e.getValue().texture);JsonArray frames=new JsonArray();
    for(String state:List.of("idle","walk","run","stop","alert","attack","hurt","death","sit","glide")){
