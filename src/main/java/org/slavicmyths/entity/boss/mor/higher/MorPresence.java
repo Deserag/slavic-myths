@@ -14,7 +14,7 @@ import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Server-owned, local mor Likho aura; shares periodic hit throttling with its ground/cloud zones. */
 public final class MorPresence {
- private static final Map<LivingEntity,Long> NEXT_HIT=new WeakHashMap<>();
+ private static final org.slavicmyths.entity.boss.mor.higher.combat.HigherHitLedger<LivingEntity> NEXT_HIT=new org.slavicmyths.entity.boss.mor.higher.combat.HigherHitLedger<>();
  private record Exposure(long enteredAt,long groundedAt){}
  private final LandSpiritEntity mob;
  private final Map<UUID,Exposure> present=new HashMap<>();
@@ -47,9 +47,6 @@ public final class MorPresence {
  public static boolean hurt(LandSpiritEntity owner,LivingEntity target,DamageSource source,float amount,int cooldown){
   if(owner.level().isClientSide||owner.level().getDifficulty()==Difficulty.PEACEFUL||!owner.isAlive()||owner.isRemoved()||owner.level()!=target.level()||!HigherMor.enemy(owner,target))return false;
   long now=owner.level().getGameTime();
-  if(!MorPresenceRules.mayHit(now,NEXT_HIT.getOrDefault(target,Long.MIN_VALUE)))return false;
-  boolean hit=target.hurt(source,amount);
-  if(hit)NEXT_HIT.put(target,now+Math.max(MorPresenceRules.SAMPLE_TICKS*2,cooldown));
-  return hit;
+  return NEXT_HIT.tryHit(target,now,cooldown,()->target.hurt(source,amount));
  }
 }

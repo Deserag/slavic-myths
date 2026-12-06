@@ -211,6 +211,8 @@ jobs:
           mkdir -p build/refactoring/higher-mor
           javac --release 21 -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/MorPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/ai/HigherAttackSelection.java tools/refactoring/HigherMorRulesOffline.java
           java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorRulesOffline
+          javac --release 21 -cp build/refactoring/higher-mor -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/combat/HigherHitLedger.java tools/refactoring/HigherMorExecutionOffline.java
+          java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorExecutionOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity
