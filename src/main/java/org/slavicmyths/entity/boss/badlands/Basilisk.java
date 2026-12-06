@@ -1,9 +1,9 @@
 package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
-import org.slavicmyths.badlands.BasiliskGeometry;
-import org.slavicmyths.badlands.BasiliskPose;
-import org.slavicmyths.badlands.BasiliskRules;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose;
+import org.slavicmyths.entity.boss.badlands.rules.BasiliskRules;
 import org.slavicmyths.badlands.BasiliskStone;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.registry.ModEntities;
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 
 public final class Basilisk extends Monster {
  public static final int IDLE=0, TRANSITION=13, DEATH=14;

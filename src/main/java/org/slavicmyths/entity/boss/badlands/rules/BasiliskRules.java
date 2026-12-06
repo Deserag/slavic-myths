@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.rules;
 
 /** Server-independent contract for the approved basilisk encounter. Time units are game ticks. */
 public final class BasiliskRules {

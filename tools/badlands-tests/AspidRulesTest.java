@@ -1,7 +1,8 @@
 package org.slavicmyths.badlands;
+import org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose;
 
-import static org.slavicmyths.badlands.AspidRules.*;
-import static org.slavicmyths.badlands.AspidRules.Attack.*;
+import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.Attack.*;
 
 /** Standalone Java 21 contract checks; no Minecraft dependencies. */
 public final class AspidRulesTest {

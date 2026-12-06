@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.geometry;
 
 import java.util.ArrayList;
 import java.util.List;

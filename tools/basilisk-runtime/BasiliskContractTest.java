@@ -1,5 +1,6 @@
 package org.slavicmyths.badlands;
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 public final class BasiliskContractTest {
     private static void check(boolean ok,String name){if(!ok)throw new AssertionError(name);}
     public static void main(String[] args){

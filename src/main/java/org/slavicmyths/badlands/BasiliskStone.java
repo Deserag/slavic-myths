@@ -9,7 +9,7 @@ import org.slavicmyths.registry.ModEffects;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.*;
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 
 public final class BasiliskStone {
  private static final String KEY="SlavicBasiliskStone";

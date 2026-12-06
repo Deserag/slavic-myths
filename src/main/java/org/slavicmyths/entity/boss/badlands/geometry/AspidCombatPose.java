@@ -1,6 +1,7 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.geometry;
+import org.slavicmyths.entity.boss.badlands.rules.AspidRules;
 
-import static org.slavicmyths.badlands.AspidRules.Attack;
+import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.Attack;
 
 /** V2 fixed-link centreline in block units: x lateral, y up, z aft.
  * Shared server sockets; renderer must consume these transforms rather than a second curve. */

@@ -1,8 +1,8 @@
 package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
-import org.slavicmyths.badlands.AspidCombatPose;
-import org.slavicmyths.badlands.AspidRules;
+import org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose;
+import org.slavicmyths.entity.boss.badlands.rules.AspidRules;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 
@@ -29,8 +29,8 @@ import net.minecraft.world.phys.*;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.kalin.KalinParty;
 import org.slavicmyths.karachun.NightOwners;
-import static org.slavicmyths.badlands.AspidRules.*;
-import static org.slavicmyths.badlands.AspidRules.Attack.*;
+import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.AspidRules.Attack.*;
 
 /**
  * Server combat and shared V2 centerline. The client reconstruction is provisional.

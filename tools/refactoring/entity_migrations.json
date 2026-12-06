@@ -975,6 +975,31 @@
       "old": "org.slavicmyths.desert.LamyaDroughtEffect",
       "new": "org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect",
       "baseline": "6f2d5b1e4fa3b91b04cc1de26fb05a14c1d77624"
+    },
+    {
+      "old": "org.slavicmyths.badlands.AspidRules",
+      "new": "org.slavicmyths.entity.boss.badlands.rules.AspidRules",
+      "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
+    },
+    {
+      "old": "org.slavicmyths.badlands.AspidCombatPose",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose",
+      "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
+    },
+    {
+      "old": "org.slavicmyths.badlands.BasiliskRules",
+      "new": "org.slavicmyths.entity.boss.badlands.rules.BasiliskRules",
+      "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
+    },
+    {
+      "old": "org.slavicmyths.badlands.BasiliskPose",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose",
+      "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
+    },
+    {
+      "old": "org.slavicmyths.badlands.BasiliskGeometry",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry",
+      "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
     }
   ],
   "registration_baselines": [

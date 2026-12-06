@@ -1,6 +1,6 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.geometry;
 
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 
 /** Pose parameters in approved Python coordinates (X lateral, Y aft, Z up).
  * Renderer and hitboxes must sample this same pose, including fractional tick ages. */

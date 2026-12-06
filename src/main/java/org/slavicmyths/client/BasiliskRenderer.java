@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
 
 import org.slavicmyths.entity.boss.badlands.Basilisk;
 import org.slavicmyths.entity.boss.badlands.BasiliskGuard;

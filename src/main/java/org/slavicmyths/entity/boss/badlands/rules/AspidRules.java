@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.rules;
 
 /** Local Aspid combat contract. All durations are game ticks, damage is raw HP. */
 public final class AspidRules {
