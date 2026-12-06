@@ -2,6 +2,7 @@ package org.slavicmyths.entity.boss.underground;
 
 import org.slavicmyths.underground.UndergroundMobs;
 import org.slavicmyths.underground.UndergroundSounds;
+import org.slavicmyths.entity.boss.underground.combat.PodzemnikCombat;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ public final class Podzemnik extends EncounterMob {
  public Component getDisplayName(){return hasCustomName()?super.getDisplayName():Component.translatable(variant()==1?"entity.slavicmyths.podzemnik_miner":"entity.slavicmyths.podzemnik");}
  protected net.minecraft.sounds.SoundEvent getAmbientSound(){return UndergroundSounds.sound("podzemnik","idle");}protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource d){return UndergroundSounds.sound("podzemnik","hurt");}protected net.minecraft.sounds.SoundEvent getDeathSound(){return UndergroundSounds.sound("podzemnik","death");}
  protected void choose(){double d=distanceTo(getTarget());org.slavicmyths.entity.boss.underground.ai.UndergroundAttackSelection.podzemnik(d,this::variant,this::ready,()->safe(blockPosition().relative(getDirection(),2)),this::begin);}
- protected void step(){switch(action()){case MELEE->{if(elapsed==6)melee(variant()==1?6.5F:5,2.4);if(elapsed==duration)finish(Action.MELEE,1,1);}case MINER_HEAVY->{if(elapsed==20){var t=getTarget();melee(10,2.6);if(validTarget(t)&&distanceTo(t)<2.6&&hasLineOfSight(t))t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,50,0));dust(position(),5);}if(elapsed==duration)finish(Action.MINER_HEAVY,160,12);}case LUNGE->{if(elapsed==7&&validTarget(getTarget())){var v=getTarget().position().subtract(position()).normalize();if(safe(net.minecraft.core.BlockPos.containing(position().add(v.scale(1.5)))))setDeltaMovement(v.scale(.35));}if(elapsed==12)melee(5,2.4);if(elapsed==duration)finish(Action.LUNGE,200,8);}default->{}}}
+ protected void step(){PodzemnikCombat.execute(this,action(),()->elapsed,()->duration,this::validTarget,this::safe,this::melee,this::dust,this::finish);}
  public ResourceKey<LootTable> getDefaultLootTable(){return ResourceKey.create(Registries.LOOT_TABLE,UndergroundMobs.id("entities/"+(variant()==1?"podzemnik_miner":"podzemnik")));}
  public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("Variant",variant());}
  public void readAdditionalSaveData(CompoundTag n){float health=n.contains("Health",99)?n.getFloat("Health"):Float.NaN;super.readAdditionalSaveData(n);variant(n.getInt("Variant"));if(!Float.isNaN(health))setHealth(Math.min(health,getMaxHealth()));}
