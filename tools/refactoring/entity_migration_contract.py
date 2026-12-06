@@ -33,6 +33,17 @@ def normalized(source, renames):
     return HEADER.sub("", source).strip()
 
 
+def expected_body(source, row, renames):
+    # Explicit, individually recorded package-boundary access widening only.
+    for change in row.get("visibility_changes", []):
+        before, after = change["before"], change["after"]
+        assert after == "public " + before, "Non-visibility change"
+        assert not re.match(r"(?:public|protected|private)\b", before)
+        assert source.count(before) == 1, "Ambiguous visibility change: " + before
+        source = source.replace(before, after, 1)
+    return normalized(source, renames)
+
+
 def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = manifest["migrations"]
@@ -47,13 +58,14 @@ def main():
         package = row["new"].rsplit(".", 1)[0]
         assert re.search(r"^package\s+" + re.escape(package) + r"\s*;", current, re.M), new
         before = original(row["baseline"], old)
-        assert normalized(before, renames) == normalized(current, renames), f"Moved class body changed: {new}"
+        assert expected_body(before, row, renames) == normalized(current, renames), f"Moved class body changed: {new}"
     for row in manifest["registration_baselines"]:
         path = row["path"]
         before = original(row["baseline"], path)
         after = (ROOT / path).read_text(encoding="utf-8")
         assert normalized(before, renames) == normalized(after, renames), f"Registration body/order changed: {path}"
-    print(f"PASS entity migration contract: {len(rows)} exact class bodies and {len(manifest['registration_baselines'])} registration bodies")
+    visibility = sum(len(row.get("visibility_changes", [])) for row in rows)
+    print(f"PASS entity migration contract: {len(rows)} class bodies, {visibility} explicit visibility widenings, and {len(manifest['registration_baselines'])} registration bodies")
 
 
 if __name__ == "__main__":

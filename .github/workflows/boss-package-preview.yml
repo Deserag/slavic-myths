@@ -28,11 +28,13 @@ jobs:
         run: python tools/refactoring/boss_package_preview.py
       - name: Exact source and registration contract
         run: python tools/refactoring/entity_migration_contract.py
-      - name: Compile relocated classes
+      - name: Build relocated classes
         run: |
           echo "allprojects { tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','1000'] } }" > /tmp/boss-diagnostics.gradle
           chmod +x gradlew
-          ./gradlew --no-daemon -I /tmp/boss-diagnostics.gradle -I tools/refactoring/entity_layout.init.gradle compileJava --console=plain
+          python -m pip install Pillow numpy matplotlib scipy soundfile
+          ./gradlew --no-daemon -I /tmp/boss-diagnostics.gradle -I tools/refactoring/entity_layout.init.gradle -I tools/refactoring/dungeon_persistence.init.gradle clean build --console=plain
+          ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - name: Stale references
         run: python tools/refactoring/entity_architecture_inventory.py
       - name: Export preview patch

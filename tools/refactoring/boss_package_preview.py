@@ -52,6 +52,15 @@ GROUPS = {
  "mor": ("mor.higher", "HigherMor HigherRules HigherSnapshot MorPresence MorPresenceRules"),
  "combat": ("shared", "CreatureBossBar BossBarPalette"),
 }
+
+# Only the cross-domain entry points diagnosed by javac. No field or method
+# body is changed, and private pack state remains package-local.
+ACCESS = {
+ "HyenaPacks": ["boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){"],
+ "JackalPacks": ["boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){"],
+ "DivCurse": ["static long[] active(LivingEntity x){", "static boolean owned(LivingEntity x,UUID id){", "static int add(LivingEntity x,UUID owner){", "static void clear(LivingEntity x){"],
+}
+
 PACKAGE=re.compile(r"(?m)^\s*package\s+([\w.]+)\s*;")
 IMPORT=re.compile(r"\bimport\s+(static\s+)?([\w.*]+)\s*;")
 HEADER=re.compile(r"(?m)^\s*(?:package|import)\s+(?:static\s+)?[\w.*]+\s*;[^\S\n]*\n?")
@@ -150,6 +159,10 @@ def main():
     else:
      at=0
     c=c[:at]+"\n\n"+"\n".join("import "+fq+";" for fq in sorted(set(imports)))+"\n"+c[at:]
+   if dest and p.stem in ACCESS:
+    for declaration in ACCESS[p.stem]:
+     assert c.count(declaration)==1,(p,declaration)
+     c=c.replace(declaration,"public "+declaration,1)
    if c!=s or target!=p:
     updated[str(p)]=str(target)
     if dest: p.unlink()
@@ -163,7 +176,11 @@ def main():
  m=json.loads(read(MANIFEST))
  prior={x["old"] for x in m["migrations"]}
  assert not (prior & renames.keys())
- m["migrations"] += [{"old":k,"new":v,"baseline":BASE} for k,v in sorted(renames.items())]
+ for k,v in sorted(renames.items()):
+  row={"old":k,"new":v,"baseline":BASE}
+  if k.rsplit(".",1)[-1] in ACCESS:
+   row["visibility_changes"]=[{"before":d,"after":"public "+d} for d in ACCESS[k.rsplit(".",1)[-1]]]
+  m["migrations"].append(row)
  previous={x["path"] for x in m["registration_baselines"]}
  m["registration_baselines"] += [{"path":p,"baseline":BASE} for p in sorted(registration-previous)]
  write(MANIFEST,json.dumps(m,indent=2,ensure_ascii=False)+"\n")
