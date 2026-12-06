@@ -20,6 +20,53 @@ ModGear tiers, attributes, repair materials, projectile ownership and native dra
 before extracting immutable definitions. Preserve IDs, saved stack identity and damage.
 Do not apply one generic ability contract to ammunition or paired items.
 
-Status: full inventory recorded; registration/type and numeric dependency map pending.
-No production Java/resources changed, no game launch. This is the start of the remaining
-weapon assignment, not completion of those 100 entries.
+## Native spear / throwing dependency map
+
+| Owner | Existing responsibility / contract |
+| --- | --- |
+| `registry/ModItems.java` | Canonical `spear` (stone) and `silver_spear` factories. |
+| `combat/WeaponCatalog.java` | Seven material families, lazy repair suppliers, sockets and canonical ID aliases; five additional spears and fourteen throwing variants. Netherite remains fire resistant. |
+| `item/ModGear.java` | Silver/perunite tier values and lazy repair ingredients; vanilla tiers remain vanilla. |
+| `item/SpearItem.java` | Sword attributes, main-hand reach +1.25 blocks and server hit push. Netherite/perunite spear damage overrides stay in WeaponCatalog. |
+| `combat/ThrowingWeaponItem.java` | Native use/release, server inventory transfer, creative handling, cooldown hooks, enchantment adapters and projectile hooks. |
+| `combat/throwing/ThrowingWeaponRules.java` | Extracted pure melee/throw damage, attack speed, reach, release velocity and cooldown calculations. |
+| `combat/WeaponProjectile.java` | Collision, owner/PvP checks, enchantment application, exact stack recovery, loyalty, NBT and synchronization; unchanged. |
+| `nethersmithing/NetherSmithing.java` | Three zhara variants use the same spear/throw adapters, diamond tier and existing 1.15 throw multiplier. |
+| `nethersmithing/NetherWeapons.java` | ShadowKnife inherits the native throwing adapter with its existing overrides. |
+| `content/runes/RuneEquipmentPolicy.java` | Reads the retained public knife discriminator; rune compatibility unchanged. |
+| `morozko/PlayerDouble.java` | Existing entity consumer of the retained discriminator and projectile API; unchanged. |
+| `client/ThrowingMotionClient.java`, `ThirdPersonWeaponMotion.java`, `PlayerWeaponPose.java`, `WeaponSkillHud.java` | Existing ID/type-driven models, animation and HUD consumers; unchanged. |
+
+Bootstrap attributes remain registration-time values. Tier lookup, supplier evaluation,
+throw checks, projectile creation and side effects keep their original order in the
+native item. Pure rules receive the existing tier bonus; they do not capture tier or
+registry instances and introduce no reload lifecycle. No registry ID, resource, component,
+NBT, network payload or ability input changes are part of this extraction.
+
+This map identifies 21 base material weapons plus three zhara variants; it does not
+reclassify all 100 fallbacks as ordinary weapons. Frozen whole-item source reconstruction
+allows only seven declared substitutions (one import and six expressions). Numerical
+regression uses the pre-refactor expressions and compares exact float/double bits,
+including extreme inputs and release duration boundaries.
+
+Status: full 100-ID inventory and native family dependency map recorded; the first pure
+calculation boundary is implemented. Typed catalog coverage is still 72/172; the 100
+fallback entries remain open. Next: immutable base-family bootstrap definitions connected
+to the existing material factories, with native tier/attribute and registry parity checks.
+Game launch and runtime acceptance are NOT_RUN.
+
+
+## Verification — native calculation boundary
+
+- `python tools/refactoring/run_throwing_weapon_offline.py`: PASS, 173,405 exact-bit
+  differential assertions and whole-item baseline reconstruction.
+- Equipment architecture, rune architecture and relocation gates: PASS; 105 historical
+  class bodies and 13,054 resource snapshots preserved.
+- Java 21 Gradle `build`: PASS (56 seconds, incremental build; not a new clean build).
+- `verifyWeaponDefinitionCatalogOffline`: PASS, 172 IDs / 3,076 assertions.
+- `verifyLegendaryAbilityCatalogOffline`: PASS, 613 assertions.
+- `verifyWeaponHudCatalogOffline`: PASS, 99 IDs / 307,200 differential assertions.
+- `compileWeaponCheckJava`: PASS. GameTest execution / Minecraft / multiplayer /
+  visual / performance acceptance: NOT_RUN.
+- New source-and-calculation gate added to the existing branch-specific equipment CI;
+  remote result must be checked separately after publication.

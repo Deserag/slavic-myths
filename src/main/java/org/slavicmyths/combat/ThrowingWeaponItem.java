@@ -1,5 +1,7 @@
 package org.slavicmyths.combat;
 
+import org.slavicmyths.combat.throwing.ThrowingWeaponRules;
+
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
@@ -24,10 +26,10 @@ public class ThrowingWeaponItem extends TieredItem {
         this.directMultiplier=directMultiplier;
     }
     public static ItemAttributeModifiers attributes(Tier tier,boolean knife){return ItemAttributeModifiers.builder()
-            .add(Attributes.ATTACK_DAMAGE,new AttributeModifier(BASE_ATTACK_DAMAGE_ID,(knife?1:2)+tier.getAttackDamageBonus(),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED,new AttributeModifier(BASE_ATTACK_SPEED_ID,knife?-1.7:-2.5,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","sulitsa_reach"),knife?0:.5,AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND).build();}
-    public static float thrownDamage(Tier tier,boolean knife,float multiplier){return (knife?2+tier.getAttackDamageBonus()*.35F:5+tier.getAttackDamageBonus())*multiplier;}
+            .add(Attributes.ATTACK_DAMAGE,new AttributeModifier(BASE_ATTACK_DAMAGE_ID,ThrowingWeaponRules.meleeDamageBonus(tier.getAttackDamageBonus(),knife),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.ATTACK_SPEED,new AttributeModifier(BASE_ATTACK_SPEED_ID,ThrowingWeaponRules.attackSpeed(knife),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.ENTITY_INTERACTION_RANGE,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","sulitsa_reach"),ThrowingWeaponRules.reachBonus(knife),AttributeModifier.Operation.ADD_VALUE),EquipmentSlotGroup.MAINHAND).build();}
+    public static float thrownDamage(Tier tier,boolean knife,float multiplier){return ThrowingWeaponRules.thrownDamage(tier.getAttackDamageBonus(),knife,multiplier);}
     public float thrownDamage(){return thrownDamage(getTier(),knife,directMultiplier);}
     @Override public int getUseDuration(ItemStack stack,LivingEntity user){return 72000;}
     @Override public UseAnim getUseAnimation(ItemStack stack){return UseAnim.SPEAR;}
@@ -42,7 +44,7 @@ public class ThrowingWeaponItem extends TieredItem {
         int held=getUseDuration(stack,user)-remaining;
         if(held<0||throwCoolingDown(player,stack)||stack.getDamageValue()>=stack.getMaxDamage()-1)return;
         if(level.isClientSide)player.swing(player.getUsedItemHand());
-        throwOne(level,player,player.getUsedItemHand(),stack,1.9F+Math.min(held,10)/10F*.6F);
+        throwOne(level,player,player.getUsedItemHand(),stack,ThrowingWeaponRules.releaseVelocity(held));
     }
     protected void throwOne(Level level,Player player,InteractionHand hand,ItemStack stack,float velocity) {
         if(level.isClientSide)return;
@@ -62,7 +64,7 @@ public class ThrowingWeaponItem extends TieredItem {
         level.playSound(null,player.blockPosition(),knife?SoundEvents.SNOWBALL_THROW:SoundEvents.TRIDENT_THROW.value(),SoundSource.PLAYERS,knife?.3F:.45F,knife?1.7F:1F);
     }
     protected boolean throwCoolingDown(Player player,ItemStack stack){return player.getCooldowns().isOnCooldown(this);}
-    protected void markThrowCooldown(Player player,ItemStack stack){player.getCooldowns().addCooldown(this,knife?8:16);}
+    protected void markThrowCooldown(Player player,ItemStack stack){player.getCooldowns().addCooldown(this,ThrowingWeaponRules.cooldownTicks(knife));}
     protected int throwingWear(Player player,ItemStack stack){return 1;}
     protected void prepareThrownStack(Player player,ItemStack stack){}
     protected void configureProjectile(WeaponProjectile projectile,Player player,ItemStack stack){}

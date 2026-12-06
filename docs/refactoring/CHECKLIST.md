@@ -172,3 +172,12 @@
   72 typed / 100 LEGACY (not 100 broken weapons). Current remaining work recorded in
   CURRENT_REMAINING_WORK.md and the ownership index. Documentation-only update;
   no new Java build, game launch, branch integration or performance claim.
+
+
+- 2026-12-06 — remaining native weapon continuation: 100-ID reference inventory and
+  spear/throwing dependency map recorded in [LEGACY_WEAPON_CONTINUATION.md](LEGACY_WEAPON_CONTINUATION.md).
+  ThrowingWeaponRules isolates six existing calculations; unchanged item lifecycle
+  verified by frozen source reconstruction. 173,405 independent numerical checks PASS;
+  Java 21 incremental build, catalog 3,076, abilities 613, HUD 307,200 checks and weapon
+  fixture compilation PASS. Game not started. Typed coverage remains 72/172; next step
+  is base-family immutable definitions and native registry/tier/attribute parity.
