@@ -34,11 +34,12 @@ Do not unify merely similar numerical values.
 - [x] Move GriffonVulture into entity/boss/badlands and update all known consumers with historical migration gate.
 - [x] Centralize five rules classes, preserving enum/record identity (single definitions).
 - [x] Move six shared geometry classes; resource paths and standalone javac lists preserved.
-- [ ] Centralize attribute definitions and compatible AI selection.
-- [ ] Review encounter state, persistence and network owner boundaries.
-- [ ] Extract entity registry without changing initialization order or equipment code.
-- [ ] Update required client adapters; no server references to client-only types.
-- [ ] Static gates, standalone rule tests, clean Java 21 build and Badlands test-source compilation.
+- [x] Centralize eleven living default attribute builders and five boss attack selection loops; Copper-specific native selection remains a separately tracked follow-up.
+- [x] Extract ten concrete save schemas, summon/flock components and Basilisk network/effect; review structure-owned site records and native sync boundaries.
+- [x] Extract all 12 factories and 11 attribute callbacks, including independent guard initialization.
+- [x] Update entity/geometry/packet client adapters; exact common-side source gate added.
+- [x] Static gates, five standalone rule/geometry programs, 200000 AI assertions, 37 boss and 11 minion NBT assertions, clean Java 21 build and Badlands test-source compilation through 218d9c5 (CI 47634136398).
+- [ ] Final registry, encounter and sync gates and build for latest code.
 - [ ] Runtime acceptance NOT_RUN by owner instruction.
 
 Added a lexical consumer inventory for 27 named components and the sequential
@@ -168,3 +169,23 @@ placement and collision predicates, binding order, RNG order and rollback retain
 Copper phase evaluated after pruning; particle callback stays at successful add.
 Existing structure reservation/overlap/plan and worldgen-owned records remain in
 site packages. Seven explicit original-source reconstruction slices added.
+
+### Native sync and acceptance boundary
+
+All 12 native classes audited against f831d39: eight owner classes, 50 syntactic
+SynchedEntityData.defineId call sites (some loop-allocated arrays; not a runtime
+slot count), exact default bodies and original owners. No independent custom
+payload inside entity facades; Basilisk rescue protocol remains its own common
+network module, and the client adapter stays client-only. Added a source gate.
+
+CI 47634136398 both jobs SUCCESS: five rule/pose programs, 200000 decisions and
+callback trace assertions, 37 actual boss NBT and 11 minion NBT assertions,
+compiled class layout 3691 classes/571 classified/0 unresolved superclasses,
+Java 21 clean build and test-source compilation. CI 47634231157 registry static
+job SUCCESS; encounter and final sync builds pending when written.
+
+Remaining explicit work: final CI for registry/encounter/sync; deeper native
+stateful execution, Copper-specific Skill selection, neutral-flock/miner native AI
+and shared structure encounter boundaries. Do not mark the entire family or
+runtime accepted until these are reviewed. Keep native accessor ownership and
+structure reservation with their original owners. No game launch.

@@ -248,3 +248,16 @@ Badlands initial map and dedicated checklist: [ENTITY_BADLANDS_CHECKLIST.md](ENT
 Added whole-branch consumer inventory and compileBadlandsCheckJava (no game launch).
 Next use actual consumers to relocate GriffonVulture, rules and geometry while
 preserving enum/record identity, native registration order and equipment ownership.
+
+## Badlands structural checkpoint
+
+Badlands checklist now records 12 native entity factories, 11 default living
+attribute builders/callbacks, five canonical rules and six geometry classes,
+five attack selectors, ten entity save schemas, seven summon/flock methods,
+Basilisk effect and rescue network split, and native synchronization boundary.
+All original production rule values retained. CI 47634136398 through boss NBT
+fixtures PASS (200000 AI, 37 boss + 11 subordinate NBT, clean build and regional
+source compilation); later registry/encounter/sync CI pending at this checkpoint.
+Remaining Copper/neutral-flock/miner AI and deeper native execution, structure
+encounter contracts and runtime explicitly open. Do not switch family before
+checking latest CI. Equipment scope remains Codex-owned.
