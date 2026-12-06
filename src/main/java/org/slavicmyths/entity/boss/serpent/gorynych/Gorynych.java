@@ -3,9 +3,10 @@ package org.slavicmyths.entity.boss.serpent.gorynych;
 import org.slavicmyths.gorynych.GorynychContent;
 import org.slavicmyths.gorynych.GorynychLedger;
 import org.slavicmyths.gorynych.GorynychPlaces;
-import org.slavicmyths.gorynych.GorynychPose;
+import org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose;
+import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychEntityAttributes;
 import org.slavicmyths.gorynych.GorynychRewards;
-import org.slavicmyths.gorynych.GorynychRules;
+import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;
 
 import java.util.*;
 import net.minecraft.core.*;
@@ -34,7 +35,7 @@ public final class Gorynych extends PathfinderMob implements Enemy {
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,GorynychContent.text("boss"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
  private final Set<UUID> effects=new HashSet<>();private final List<Vec3> marks=new ArrayList<>();private float pendingDamage;private boolean damagePass;private int bodyAge,bodyRest=80,patrolAt,airAge;private Vec3 bodyAim=Vec3.ZERO;private List<LivingEntity> nearby=List.of();private int nearbyAt=-100;private ServerPlayer grabbed;private int grabAge,grabHits;
  public Gorynych(EntityType<? extends Gorynych> type,Level level){super(type,level);setPersistenceRequired();xpReward=0;for(int i=0;i<3;i++)parts[i]=new GorynychHead(this,i);setId(ENTITY_COUNTER.getAndAdd(4)+1);}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,1024).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,24).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1);}
+ public static AttributeSupplier.Builder attributes(){return GorynychEntityAttributes.gorynych();}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STATE,0);b.define(AGE,0);b.define(CLEAN,0);b.define(BODY,0);b.define(WINGS,false);b.define(FLY,false);b.define(DUCK,false);b.define(HP,GorynychRules.HP);b.define(HEADS,new CompoundTag());}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new Goal(){ {setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}@Override public boolean canUse(){return (state()==GorynychRules.GROUND||state()==GorynychRules.AIR&&!flying())&&getTarget()!=null;}@Override public void tick(){var t=getTarget();getLookControl().setLookAt(t,8,8);if(tickCount%20==0&&distanceToSqr(t)>90&&GorynychPlaces.loaded((ServerLevel)level(),getBoundingBox().inflate(40)))getNavigation().moveTo(t,.85);}});}
  public int state(){return entityData.get(STATE);}public int age(){return entityData.get(AGE);}public int cleanMask(){return entityData.get(CLEAN);}public boolean wings(){return entityData.get(WINGS);}public boolean flying(){return entityData.get(FLY);}public boolean ducking(){return entityData.get(DUCK);}public float logicalHealth(){return entityData.get(HP);}public int bodyAction(){return entityData.get(BODY);}public CompoundTag heads(){return entityData.get(HEADS);}

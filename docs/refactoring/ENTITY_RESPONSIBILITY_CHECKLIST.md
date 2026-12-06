@@ -276,3 +276,7 @@ Canonical Poloz rules, exact native attributes and three factories now live with
 the entity architecture. Original mixed content holder initialization order
 preserved, equipment untouched. Branch CI includes pure rules and test-source
 compilation, no game launch.
+
+## Gorynych structural stage
+
+Poloz prior encounter CI 47639117105 both jobs PASS. Movement, encounter goals, terrain relocation and native sync checks implemented; their final CI remains pending. Gorynych first slice separates canonical rules, pose, native attribute builder and three entity factories, with compatibility facades for older callers. See [ENTITY_GORYNYCH_CHECKLIST.md](ENTITY_GORYNYCH_CHECKLIST.md). Historical Gorynych test expects obsolete balance; new current-balance fixture checks existing 2800/1500/75 and migration without adjusting production.

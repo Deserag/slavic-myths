@@ -2,7 +2,7 @@ package org.slavicmyths.entity.boss.serpent.gorynych;
 
 import org.slavicmyths.gorynych.GorynychContent;
 import org.slavicmyths.gorynych.GorynychLedger;
-import org.slavicmyths.gorynych.GorynychRules;
+import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;
 
 import java.util.*;
 import net.minecraft.core.particles.*;

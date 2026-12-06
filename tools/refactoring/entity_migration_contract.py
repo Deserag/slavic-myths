@@ -40,6 +40,7 @@ from poloz_state_contract import restore_poloz_state
 from poloz_execution_contract import restore_poloz_execution
 from poloz_movement_contract import restore_poloz_movement
 from poloz_terrain_contract import restore_poloz_terrain
+from gorynych_rules_registry_contract import restore_gorynych
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -143,6 +144,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_gorynych(new, current)
         current = restore_poloz_terrain(row["new"], current)
         current = restore_poloz_movement(row["new"], current)
         current = restore_poloz_execution(row["new"], current)
@@ -180,6 +182,7 @@ def main():
         after = restore_content(path, (ROOT / path).read_text(encoding="utf-8"))
         after = restore_badlands_registry(path, after)
         after = restore_poloz_registry(path, after)
+        after = restore_gorynych(path, after)
         assert normalized(before, renames) == normalized(after, renames), f"Registration body/order changed: {path}"
     visibility = sum(len(row.get("visibility_changes", [])) for row in rows)
     print(f"PASS entity migration contract: {len(rows)} class bodies, {visibility} explicit visibility widenings, and {len(manifest['registration_baselines'])} registration bodies")

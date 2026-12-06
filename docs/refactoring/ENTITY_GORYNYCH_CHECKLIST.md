@@ -1,0 +1,13 @@
+# Gorynych entity architecture
+
+Baseline 4f4fce21617bc02425a4efb2637755da037e5e60. Preserve existing logical 2800 HP, 1500 transform threshold, 75 exhaustion floor, native 1024 attribute, one-time NBT migration and purification state machine. No reward, equipment, resource or world generation rebalance.
+
+- [x] Inventory original entity, multipart heads, projectiles, rules, pose, ledger and mixed registry.
+- [x] Canonical rules and authored pose; compatibility facades only.
+- [x] Separate three entity factories and one native attribute builder without changing mixed bootstrap order.
+- [ ] Verify first-slice CI, including current balance/migration and geometry fixture.
+- [ ] Separate head and body attack execution, grab state, targeting and movement.
+- [ ] Separate breath effect lifecycle, synchronization and encounter persistence boundaries.
+- [ ] Final clean build and static contracts; runtime not claimed.
+
+Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/180 values; do not treat it as a valid current balance regression. Added current Java 21 fixture without changing that unrelated historical test or production values. Equipment and item-related hooks remain Codex-owned.
