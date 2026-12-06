@@ -31,6 +31,6 @@ public final class UndergroundMobs {
  private static void egg(String n,DeferredHolder<EntityType<?>,? extends EntityType<? extends Mob>> type,int a,int b){ModItems.ITEMS.register(n+"_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(type,a,b,new Item.Properties()));}
  public static ResourceLocation id(String n){return ResourceLocation.fromNamespaceAndPath("slavicmyths",n);}
  public static void init(IEventBus bus){EFFECTS.register(bus);org.slavicmyths.rpg.RuneDefinition.ALL.put("ominous_aura",new org.slavicmyths.rpg.RuneDefinition("ominous_aura",java.util.Map.of(),java.util.Set.of("sword","dagger","spear","heavy","bow","shield","staff","pickaxe")));}
- @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){e.put(PODZEMNIK.get(),EncounterMob.attributes(28,.25,5,20,.1).build());e.put(KLADOVIK.get(),EncounterMob.attributes(200,.26,6,32,.3).build());e.put(LARGE.get(),EncounterMob.attributes(300,.22,10,28,.75).build());}
+ @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){e.put(PODZEMNIK.get(),org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnik().build());e.put(KLADOVIK.get(),org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.kladovik().build());e.put(LARGE.get(),org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.large().build());}
  private UndergroundMobs(){}
 }

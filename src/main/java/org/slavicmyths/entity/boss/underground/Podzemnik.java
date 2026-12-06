@@ -24,7 +24,7 @@ public final class Podzemnik extends EncounterMob {
  protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(VARIANT,0);}
  public int variant(){return entityData.get(VARIANT);}
  public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(VARIANT))refreshDimensions();}
- public void variant(int v){entityData.set(VARIANT,v==1?1:0);getAttribute(Attributes.MAX_HEALTH).setBaseValue(v==1?40:28);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(v==1?.24:.25);getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(v==1?6.5:5);setHealth(getMaxHealth());setItemSlot(EquipmentSlot.MAINHAND,v==1?new ItemStack(Items.IRON_PICKAXE):ItemStack.EMPTY);setDropChance(EquipmentSlot.MAINHAND,0);refreshDimensions();}
+ public void variant(int v){entityData.set(VARIANT,v==1?1:0);getAttribute(Attributes.MAX_HEALTH).setBaseValue(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikHealth(v));getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikSpeed(v));getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikDamage(v));setHealth(getMaxHealth());setItemSlot(EquipmentSlot.MAINHAND,v==1?new ItemStack(Items.IRON_PICKAXE):ItemStack.EMPTY);setDropChance(EquipmentSlot.MAINHAND,0);refreshDimensions();}
  public EntityDimensions getDefaultDimensions(Pose pose){return variant()==1?EntityDimensions.scalable(.78F,1.82F):super.getDefaultDimensions(pose);}
  public SpawnGroupData finalizeSpawn(ServerLevelAccessor l,DifficultyInstance d,MobSpawnType type,SpawnGroupData group){var result=super.finalizeSpawn(l,d,type,group);variant(random.nextFloat()<.3?1:0);return result;}
  public Component getDisplayName(){return hasCustomName()?super.getDisplayName():Component.translatable(variant()==1?"entity.slavicmyths.podzemnik_miner":"entity.slavicmyths.podzemnik");}
@@ -32,6 +32,6 @@ public final class Podzemnik extends EncounterMob {
  protected void choose(){double d=distanceTo(getTarget());org.slavicmyths.entity.boss.underground.ai.UndergroundAttackSelection.podzemnik(d,this::variant,this::ready,()->safe(blockPosition().relative(getDirection(),2)),this::begin);}
  protected void step(){PodzemnikCombat.execute(this,action(),()->elapsed,()->duration,this::validTarget,this::safe,this::melee,this::dust,this::finish);}
  public ResourceKey<LootTable> getDefaultLootTable(){return ResourceKey.create(Registries.LOOT_TABLE,UndergroundMobs.id("entities/"+(variant()==1?"podzemnik_miner":"podzemnik")));}
- public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("Variant",variant());}
- public void readAdditionalSaveData(CompoundTag n){float health=n.contains("Health",99)?n.getFloat("Health"):Float.NaN;super.readAdditionalSaveData(n);variant(n.getInt("Variant"));if(!Float.isNaN(health))setHealth(Math.min(health,getMaxHealth()));}
+ public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.writeVariant(n,variant());}
+ public void readAdditionalSaveData(CompoundTag n){float health=org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.savedHealth(n);super.readAdditionalSaveData(n);variant(org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.readVariant(n));if(!Float.isNaN(health))setHealth(Math.min(health,getMaxHealth()));}
 }

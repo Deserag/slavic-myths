@@ -20,6 +20,12 @@ public final class UndergroundPersistenceOffline {
   tag.putString("EncounterAction","BURROW");UndergroundPersistence.read(tag,(p,k)->{},r->{},read);check(read.get(Action.THROW)==321&&read.get(Action.MELEE)==200&&read.get(Action.CHARGE)==200);
   UndergroundPersistence.read(new CompoundTag(),(p,k)->{throw new AssertionError("Unexpected home bind");},r->check(!r),read);check(read.values().stream().allMatch(v->v==200));
   var noHome=new CompoundTag();UndergroundPersistence.write(noHome,null,"",()->false,new EnumMap<Action,Integer>(Action.class),()->Action.IDLE);check(!noHome.contains("EncounterHome"));check(noHome.getCompound("EncounterCooldowns").isEmpty());
-  System.out.println("PASS underground native encounter NBT "+assertions+" assertions");
+  var v=new CompoundTag();check(Float.isNaN(UndergroundPersistence.savedHealth(v)));check(UndergroundPersistence.readVariant(v)==0);
+  UndergroundPersistence.writeVariant(v,1);v.putFloat("Health",17.25f);check(UndergroundPersistence.readVariant(v)==1);check(UndergroundPersistence.savedHealth(v)==17.25f);
+  UUID owner=new UUID(1,2),previous=new UUID(3,4);check(UndergroundPersistence.readSpikeOwner(v,previous).equals(previous));UndergroundPersistence.writeSpikeOwner(v,owner);check(UndergroundPersistence.readSpikeOwner(v,previous).equals(owner));
+  check(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikHealth(0)==28&&org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikHealth(1)==40);
+  check(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikSpeed(0)==.25&&org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikSpeed(1)==.24);
+  check(org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikDamage(0)==5&&org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikDamage(1)==6.5);
+  System.out.println("PASS underground native encounter/variant NBT and stats "+assertions+" assertions");
  }
 }

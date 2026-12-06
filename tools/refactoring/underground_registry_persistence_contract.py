@@ -1,6 +1,7 @@
 """Check underground factories, attribute builder and exact encounter save/load extraction."""
 import json
 import subprocess
+from underground_variant_contract import restore_underground_variant
 from underground_common_contract import restore_underground_common
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ def restore_underground(path,source):
 def verify():
     for path in M["edits"]:
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
-        assert restore_underground(path,restore_underground_common(path,(ROOT/path).read_text(encoding="utf-8")))==before,path
+        assert restore_underground(path,restore_underground_common(path,restore_underground_variant(path,(ROOT/path).read_text(encoding="utf-8"))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

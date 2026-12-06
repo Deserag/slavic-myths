@@ -84,6 +84,7 @@ jobs:
       - run: python tools/refactoring/underground_selection_contract.py
       - run: python tools/refactoring/kladovik_combat_contract.py
       - run: python tools/refactoring/underground_attack_execution_contract.py
+      - run: python tools/refactoring/underground_variant_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py

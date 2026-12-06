@@ -9,7 +9,7 @@ public final class StoneSpike extends Entity {
  public StoneSpike(EntityType<?> t,Level l){super(t,l);noPhysics=true;}
  protected void defineSynchedData(SynchedEntityData.Builder b){}
  public boolean shouldBeSaved(){return false;}
- protected void readAdditionalSaveData(CompoundTag n){if(n.hasUUID("Owner"))owner=n.getUUID("Owner");tickCount=11;}
- protected void addAdditionalSaveData(CompoundTag n){if(owner!=null)n.putUUID("Owner",owner);}
+ protected void readAdditionalSaveData(CompoundTag n){owner=org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.readSpikeOwner(n,owner);tickCount=11;}
+ protected void addAdditionalSaveData(CompoundTag n){org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.writeSpikeOwner(n,owner);}
  public void tick(){super.tick();if(!level().isClientSide&&(tickCount>10||owner!=null&&level() instanceof net.minecraft.server.level.ServerLevel s&&(s.getEntity(owner)==null||!s.getEntity(owner).isAlive())))discard();}
 }

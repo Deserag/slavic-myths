@@ -19,3 +19,5 @@ Checkpoint: static contracts PASS through `30d035eb` (47645568069). Integrated b
 - Extracted Kladovik attack-specific state, spike and burrow preparation, five attack branches and stone launch; native action clock, recovery, cancellation and death callbacks preserved. CI pending.
 
 - Extracted LargePodzemnik heavy/tremor/charge and charge hit ledger, and Podzemnik mining melee/lunge. Unified typed native callback interfaces and preserved live elapsed/duration reads in all three executors even across native hit events. CI pending.
+
+- Centralized original registered HP/speed/damage attributes and Podzemnik variant values; native sync, health reset, vanilla pickaxe setup and dimension refresh remain unchanged. Extracted variant/legacy health and spike owner NBT fields, including missing owner retention. Extended offline fixture. CI pending.
