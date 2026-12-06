@@ -1,5 +1,4 @@
 package org.slavicmyths.client;
-import org.slavicmyths.entity.boss.hunt.TugarinCombat;
 import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import java.util.Map;
