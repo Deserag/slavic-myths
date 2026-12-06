@@ -238,3 +238,13 @@ Java 21 clean build and desert source compilation PASS through c071f5f;
 47630787788 remains pending at this checkpoint. Stateful native combat execution
 and runtime acceptance explicitly remain open; no false claim of complete
 behavioral verification. Do not start the next family until final desert gate.
+
+## Badlands stage started
+
+Final desert targeting CI 47630787788 both jobs SUCCESS, including clean Java 21
+build and compileDesertCheckJava. Desert structural checkpoint verified; native
+execution deeper extraction and runtime acceptance remain explicit open tasks.
+Badlands initial map and dedicated checklist: [ENTITY_BADLANDS_CHECKLIST.md](ENTITY_BADLANDS_CHECKLIST.md).
+Added whole-branch consumer inventory and compileBadlandsCheckJava (no game launch).
+Next use actual consumers to relocate GriffonVulture, rules and geometry while
+preserving enum/record identity, native registration order and equipment ownership.

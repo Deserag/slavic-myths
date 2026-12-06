@@ -28,6 +28,7 @@ jobs:
       - run: python tools/refactoring/desert_encounter_contract.py
       - run: python tools/refactoring/desert_sync_contract.py
       - run: python tools/refactoring/desert_targeting_contract.py
+      - run: python tools/refactoring/badlands_component_inventory.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py
@@ -50,6 +51,7 @@ jobs:
             build/reports/refactoring/entity-dependencies.json
             build/reports/refactoring/desert-rules-consumers.txt
             build/reports/refactoring/desert-component-consumers.txt
+            build/reports/refactoring/badlands-component-consumers.txt
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
             build/reports/refactoring/worldgen-geology.json
@@ -125,6 +127,8 @@ jobs:
       - run: chmod +x gradlew && ./gradlew --no-daemon -I tools/refactoring/dungeon_persistence.init.gradle -I tools/refactoring/entity_layout.init.gradle clean build --console=plain
       - name: Compile desert GameTest sources without running a game
         run: ./gradlew --no-daemon -PdesertCheck compileDesertCheckJava --console=plain
+      - name: Compile badlands GameTest sources without running a game
+        run: ./gradlew --no-daemon -PbadlandsCheck compileBadlandsCheckJava --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4

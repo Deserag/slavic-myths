@@ -26,7 +26,7 @@ Do not merge branches automatically.
   clean Java 21 build, 280000 decision/callback assertions, 24 actual NBT assertions,
   compiled layout 3668 classes/571 classified/0 unresolved superclasses,
   compileDesertCheckJava PASS).
-- [ ] Verify final targeting slice f39d8de in CI 47630787788 (pending when written).
+- [x] Verify final targeting slice f39d8de in CI 47630787788: both jobs SUCCESS, all static gates, Java 21 clean build and desert test-source compilation PASS.
 - [ ] Runtime acceptance: old worlds, client/dedicated server, GameTests, combat,
   spawn, event subscriber ordering and network behavior NOT_RUN by owner instruction.
 - [ ] Further separation of stateful native attack execution where a cohesive controller

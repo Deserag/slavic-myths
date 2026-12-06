@@ -1,0 +1,47 @@
+# Badlands entity architecture
+
+Baseline: f831d39f1e683498e0aea9aa1f4bd1eada78cbba.
+Desert structural scope verified (CI 47630787788); deeper native execution and
+runtime acceptance remain explicit separate follow-ups. No Minecraft/GameTest launch.
+
+## Initial ownership map (source review)
+
+| Owner | Existing components / boundaries |
+| --- | --- |
+| entity/boss/badlands | Aspid, Basilisk, BasiliskGuard, ClayGolem, ClayGolemMinion, GoldLizard, GriffonBoss |
+| entity/boss/badlands/kingdom | CopperMistress, CopperTrialGolem, CopperTrialVisual, MalachiteGuard |
+| Remaining native entity | badlands/GriffonVulture (PathfinderMob; neutral flock, native spawn placement, boss-bound dungeon flock) |
+| Family rules | AspidRules (Attack enum), BasiliskRules (Attack enum and Stone record), ClayGolemRules, GoldLizardRules, GriffonBossRules |
+| Shared geometry | AspidCombatPose, BasiliskGeometry/Pose, ClayGolemGeometry/Pose, GriffonBossPose |
+| Combat / state | BasiliskStone and BasiliskNetwork; ClayGolemBurialPlan, temporary block and tile (world/block boundary) |
+| Structure-owned | AspidLairRecords, BasiliskTempleRecords, IvanWorkshopRecords, MalachitePopulation, StructureBossSpawn (classify shared site lifecycle) |
+| Registration | ModEntities owns native factories, attributes; spawn-placement callbacks on GriffonBoss and GriffonVulture |
+| Codex-owned | RegionalBadlandsAccessories, rewards/BadlandsWeapons, equipment internals; do not move or rewrite these |
+| Client | Existing renderers, kingdom client adapters; update references only as required |
+
+Known lexical cycles from previous entity report: GriffonBoss/GriffonVulture;
+Aspid/AspidLairRecords; Basilisk/BasiliskTempleRecords. Do not equate lexical SCC
+with runtime coupling. Preserve flock retaliation, boss order and release, natural
+spawn filters and dungeon participation. Preserve Aspid monotone scaling and heat,
+Basilisk separate Stone state and packet contract, Clay Golem part mask/cooldowns,
+Gold Lizard absolute health thresholds, Griffon phase and wing/escape conditions.
+Do not unify merely similar numerical values.
+
+## Work checklist
+
+- [x] Review current family layout and ownership.
+- [ ] Receive whole-branch reverse-consumer inventory (CI output + artifact).
+- [ ] Move remaining native entity and update all consumers with historical migration gate.
+- [ ] Centralize five rules classes, preserving enum/record identity (do not duplicate types).
+- [ ] Move shared geometry; preserve resource paths and standalone javac tooling.
+- [ ] Centralize attribute definitions and compatible AI selection.
+- [ ] Review encounter state, persistence and network owner boundaries.
+- [ ] Extract entity registry without changing initialization order or equipment code.
+- [ ] Update required client adapters; no server references to client-only types.
+- [ ] Static gates, standalone rule tests, clean Java 21 build and Badlands test-source compilation.
+- [ ] Runtime acceptance NOT_RUN by owner instruction.
+
+Added a lexical consumer inventory for 27 named components and the sequential
+compileBadlandsCheckJava CI step to expose any pre-existing package-access errors.
+Neither executes Minecraft. Read reports before moving enum/record classes and
+GriffonVulture. Registry and structure classes have separate historical gates.
