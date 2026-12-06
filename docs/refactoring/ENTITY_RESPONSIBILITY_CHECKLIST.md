@@ -280,3 +280,11 @@ compilation, no game launch.
 ## Gorynych structural stage
 
 Poloz prior encounter CI 47639117105 both jobs PASS. Movement, encounter goals, terrain relocation and native sync checks implemented; their final CI remains pending. Gorynych first slice separates canonical rules, pose, native attribute builder and three entity factories, with compatibility facades for older callers. See [ENTITY_GORYNYCH_CHECKLIST.md](ENTITY_GORYNYCH_CHECKLIST.md). Historical Gorynych test expects obsolete balance; new current-balance fixture checks existing 2800/1500/75 and migration without adjusting production.
+
+## Verified serpent-family checkpoint
+
+Poloz movement, native goals, terrain impact relocation and native sync: CI 47640509960, 47640569189, 47640756389 both jobs PASS. Pure attack selection 73728 cases and lazy callback traces, damage ledger boundary fixture PASS. Scalar/entity and event NBT extraction at 7ac40ba has new native CompoundTag fixture; CI 47642068460 pending at this checkpoint.
+
+Gorynych: 3c0f968, CI 47641677999 both jobs PASS, including 3406 current balance/NBT/pose assertions. Canonical rules/geometry, registry, separate head/body attacks, grab, breath effects, movement, targeting, persistence and sync boundary implemented. See [ENTITY_GORYNYCH_CHECKLIST.md](ENTITY_GORYNYCH_CHECKLIST.md). Historical full offline test with obsolete balance values was not executed. Native lifecycle, equipment and worldgen boundaries deliberately retained. No gameplay or dedicated-server runtime acceptance.
+
+Next selected family: sisters and Viy, whose existing dependency-map edge mixes encounter ledger, sound, health and combat. Source inspection identified 13 Java files under entity/boss/sisters; SisterBoss and ViyBoss are the largest roots (341/350 lines). Audit their registry, attributes, twin encounter, gaze/hold and summon boundaries first; preserve existing owner-defined stats and equipment. Do not mark the entire boss direction complete. Finish latest Poloz CI before making changes to the next family.
