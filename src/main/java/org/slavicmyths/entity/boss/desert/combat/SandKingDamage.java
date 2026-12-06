@@ -1,4 +1,4 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.combat;
 
 import org.slavicmyths.entity.boss.desert.SandKingEntity;
 

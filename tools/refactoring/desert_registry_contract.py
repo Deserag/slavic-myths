@@ -39,7 +39,12 @@ def verify():
         path = JAVA + "desert/" + name + "Content.java"
         old = original(path)
         current = (ROOT / path).read_text(encoding="utf-8")
-        assert restore_content(path, current).replace("\n\n" + REGISTRY_IMPORT, "", 1) == old, name
+        restored = restore_content(path, current).replace("\n\n" + REGISTRY_IMPORT, "", 1)
+        if name == "SandKing":
+            added = "\nimport org.slavicmyths.entity.boss.desert.encounter.SandKingQuicksand;"
+            assert restored.count(added) == 1
+            restored = restored.replace(added, "", 1)
+        assert restored == old, name
         start = registry.index("    public static final class " + name + " {")
         end = registry.index("        private " + name + "() {}", start)
         group = registry[start:end]

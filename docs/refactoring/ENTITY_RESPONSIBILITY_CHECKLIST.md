@@ -177,3 +177,11 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   moved with all known entity/render/test consumers and standalone javac lists.
   The five desert geometry implementations now live in a single server-safe
   family package, without legacy copies. Asset paths and algorithm bodies unchanged.
+
+- Moved the Sand King damage type helper, both regional effects, and quicksand
+  encounter lifecycle to canonical combat/effect/encounter packages. Updated
+  entity, test, seasonal-element and ModEffects references. Existing event
+  annotations, subscription order, damage IDs, SavedData filename, NBT fields and
+  code bodies unchanged. The two ModEffects constructor references and the
+  SandKingContent import are the only shared registration file edits in this batch.
+  Exact body and layout contracts extended; final CI still required.

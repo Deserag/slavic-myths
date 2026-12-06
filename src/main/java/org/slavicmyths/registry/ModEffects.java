@@ -30,8 +30,8 @@ public final class ModEffects {
  public static final DeferredHolder<MobEffect,MobEffect> DISORIENTATION=EFFECTS.register("disorientation",org.slavicmyths.combat.DisorientationEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> CLASS_ROOT=EFFECTS.register("class_root",org.slavicmyths.rpg.classes.ClassControl.RootEffect::new);
     public static final DeferredHolder<MobEffect, MobEffect> MOROVA_PLAGUE = EFFECTS.register("morova_plague", org.slavicmyths.netherboss.MorovaPlagueEffect::new);
- public static final DeferredHolder<MobEffect,MobEffect> SOLAR_BURN=EFFECTS.register("solar_burn",org.slavicmyths.desert.SolarBurnEffect::new);
- public static final DeferredHolder<MobEffect,MobEffect> LAMYA_DROUGHT=EFFECTS.register("lamya_drought",org.slavicmyths.desert.LamyaDroughtEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> SOLAR_BURN=EFFECTS.register("solar_burn",org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> LAMYA_DROUGHT=EFFECTS.register("lamya_drought",org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> SKARAPEYA_STONE=EFFECTS.register("skarapeya_stone",org.slavicmyths.entity.boss.savanna.SkarapeyaPoison.Stone::new);
  public static final DeferredHolder<MobEffect,MobEffect> SKARAPEYA_BLOOD=EFFECTS.register("skarapeya_black_blood",org.slavicmyths.entity.boss.savanna.SkarapeyaPoison.BlackBlood::new);
  public static final DeferredHolder<MobEffect,MobEffect> KUPALA_FIRE=EFFECTS.register("kupala_fire",org.slavicmyths.kupala.KupalaElements.FireMark::new);

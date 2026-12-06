@@ -1,8 +1,8 @@
 package org.slavicmyths.entity.boss.desert;
 
-import org.slavicmyths.desert.SandKingDamage;
+import org.slavicmyths.entity.boss.desert.combat.SandKingDamage;
 import org.slavicmyths.entity.boss.desert.geometry.SandKingGeometry;
-import org.slavicmyths.desert.SandKingQuicksand;
+import org.slavicmyths.entity.boss.desert.encounter.SandKingQuicksand;
 import org.slavicmyths.entity.boss.desert.sound.SandKingSounds;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 

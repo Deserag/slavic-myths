@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import org.slavicmyths.registry.ModEffects;
-import org.slavicmyths.desert.SolarBurnEffect;
+import org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect;
 import org.slavicmyths.combat.MythDamageSources;
 
 /** Independent native-duration marks; never consume unrelated slowness or vanilla fire. */

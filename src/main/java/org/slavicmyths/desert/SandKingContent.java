@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.encounter.SandKingQuicksand;
 
 import org.slavicmyths.entity.registry.DesertEntityRegistry;
 

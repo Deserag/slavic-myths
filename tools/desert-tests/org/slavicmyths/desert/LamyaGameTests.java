@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect;
 import org.slavicmyths.entity.boss.desert.geometry.LamyaGeometry;
 import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;

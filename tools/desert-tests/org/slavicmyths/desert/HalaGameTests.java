@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect;
 import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
 import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;

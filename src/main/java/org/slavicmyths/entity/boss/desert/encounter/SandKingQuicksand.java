@@ -1,4 +1,5 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.encounter;
+import org.slavicmyths.desert.DesertBlocks;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

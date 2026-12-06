@@ -1,6 +1,6 @@
 package org.slavicmyths.entity.boss.desert;
 
-import org.slavicmyths.desert.LamyaDroughtEffect;
+import org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect;
 import org.slavicmyths.entity.boss.desert.geometry.LamyaGeometry;
 import org.slavicmyths.entity.boss.desert.sound.LamyaSounds;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;

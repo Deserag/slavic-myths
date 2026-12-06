@@ -1,4 +1,4 @@
-package org.slavicmyths.desert;
+package org.slavicmyths.entity.boss.desert.effect;
 
 import org.slavicmyths.entity.boss.desert.LamyaEntity;
 

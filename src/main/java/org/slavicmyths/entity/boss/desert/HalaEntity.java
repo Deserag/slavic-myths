@@ -3,7 +3,7 @@ package org.slavicmyths.entity.boss.desert;
 import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
 import org.slavicmyths.entity.boss.desert.rules.HalaRules;
 import org.slavicmyths.entity.boss.desert.sound.HalaSounds;
-import org.slavicmyths.desert.SolarBurnEffect;
+import org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;
