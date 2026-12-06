@@ -178,7 +178,9 @@ public final class CommandCatalogOffline {
    check(java.util.regex.Pattern.compile("@(?:[\\w.]+\\.)?SubscribeEvent\\b").matcher(source).find(),"Empty automatic subscriber: "+path);
    if(java.util.regex.Pattern.compile("(?:org\\.slavicmyths\\.commands\\.)?CommandTree\\s+tree\\s*\\)").matcher(source).find()||path.endsWith("SlavicCommands.java")){
     String name=Path.of("src/main/java").relativize(path).toString().replace('\\','.').replace('/','.').replaceAll("\\.java$", "");
-    registrationBus.register(Class.forName(name));automatic++;check(true,"Native bus registration "+name);
+    for (Class<?> subscriber : subscriberClasses(Class.forName(name))) {
+     registrationBus.register(subscriber);automatic++;check(true,"Native bus registration "+subscriber.getName());
+    }
    }
   }}
   check(automatic>=1,"Central registrar has a valid native event subscription");
@@ -187,6 +189,12 @@ public final class CommandCatalogOffline {
   report.put("tests","Real builders/Brigadier OP0-4, player/console identity, callback identity, bounds/UUID, class/help completion, one-action parsing spies");
   report.put("not_run","Server event bus; real player selectors/world-backed suggestions; gameplay/text display; 0 clients/servers/GameTests");
   Files.writeString(OUT.resolve("checks.json"),JSON.toJson(report)+"\n");System.out.println("COMMANDS_OFFLINE PASS checks="+checks+" nodes="+rows.size());
+ }
+ private static List<Class<?>> subscriberClasses(Class<?> type) {
+  var result=new ArrayList<Class<?>>();
+  if(type.isAnnotationPresent(net.neoforged.fml.common.EventBusSubscriber.class))result.add(type);
+  for(var nested:type.getDeclaredClasses())result.addAll(subscriberClasses(nested));
+  return result;
  }
  private static void originals(CommandNode<CommandSourceStack> n,String path,Predicate<CommandSourceStack> ancestors,List<Original> rows) {
   var allowed=ancestors.and(n.getRequirement());rows.add(new Original(path,n,allowed));
