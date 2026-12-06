@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -210,18 +211,7 @@ public final class CopperMistress extends Monster {
         p.setDeltaMovement(p.getDeltaMovement().add(v).multiply(.83,1,.83));p.hurtMarked=true;
         fx(w,ParticleTypes.HAPPY_VILLAGER,p.position().add(0,1,0),3,.25);
     }
-    private void summon(ServerLevel w){
-        summons.removeIf(id->!(w.getEntity(id) instanceof CopperTrialGolem g)||!g.isAlive());
-        int limit=phase()+1;
-        for(int i=0;i<limit&&summons.size()<limit;i++){
-            double a=2*Math.PI*i/limit+random.nextDouble()*.4;
-            BlockPos pos=BlockPos.containing(position().add(Math.cos(a)*3,0,Math.sin(a)*3));
-            if(!w.hasChunkAt(pos)||!w.getBlockState(pos.below()).isSolidRender(w,pos.below()))continue;
-            var g=org.slavicmyths.registry.ModEntities.COPPER_TRIAL_GOLEM.get().create(w);if(g==null)continue;
-            g.bind(getUUID(),w.getGameTime()+600);g.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,getYRot(),0);
-            if(w.noCollision(g)&&w.addFreshEntity(g)){summons.add(g.getUUID());fx(w,ore(),g.position(),20,.4);}
-        }
-    }
+    private void summon(ServerLevel w){BadlandsSummons.summonCopper(this,w,summons,this::phase,random::nextDouble,g->fx(w,ore(),g.position(),20,.4));}
     private void cast(ServerLevel w,ServerPlayer p){
         int t=age();Skill a=skill();ServerPlayer chosen=player(w,marked),other=player(w,linked);
         if(t<26&&t%5==0)ring(w,position(),a==Skill.WAVE?5:1.7,ParticleTypes.HAPPY_VILLAGER);

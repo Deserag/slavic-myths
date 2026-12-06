@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.ClayGolemAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -243,12 +244,7 @@ public final class ClayGolem extends Monster {
   }
  }
  public boolean patchArmor(){if(!isAlive()||phase()!=1)return false;for(int i=0;i<7;i++)if(i!=CORE&&intact(mask(),i)&&partDamage[i]>0){partDamage[i]=Math.max(0,partDamage[i]-35);return true;}return false;}
- private void minions(ServerLevel w){
-  long existing=w.getEntitiesOfClass(ClayGolemMinion.class,getBoundingBox().inflate(64),m->m.belongsTo(getUUID())).size();
-  int count=(int)Math.min(4,Math.max(0,6-existing));
-  for(int i=0;i<count;i++){double a=i*Math.PI/2;Vec3 v=position().add(Math.cos(a)*4,0,Math.sin(a)*4);if(!w.hasChunkAt(BlockPos.containing(v)))continue;
-   var m=ModEntities.CLAY_GOLEM_MINION.get().create(w);if(m==null)continue;m.bind(this);m.moveTo(v.x,v.y,v.z,getYRot(),0);if(w.noCollision(m,m.getBoundingBox()))w.addFreshEntity(m);}
- }
+ private void minions(ServerLevel w){BadlandsSummons.summonClay(this,w);}
  @Override public void tick(){
   super.tick();if(level().isClientSide){advanceClientAnimation();updateSections();return;}updateSections();if(!(level() instanceof ServerLevel w))return;
   if(!isAlive()){bar.removeAllPlayers();return;}if(home==null)home=position();bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.BasiliskAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -152,12 +153,7 @@ public final class Basilisk extends Monster {
   puddles.removeIf(p->w.getGameTime()>=p.until);
   if(tickCount%10==0)for(Puddle q:puddles){ring(w,q.position,3);for(var p:players(w))if(flat(p.position().subtract(q.position)).lengthSqr()<9&&Math.abs(p.getY()-q.position.y)<2&&los(w,q.position.add(0,.15,0),p))poison(p,60);}
  }
- private void summon(ServerLevel w){
-  int count=w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())).size(),want=Math.min(MAX_GUARDS-count,2+random.nextInt(2));
-  for(int i=0;i<24&&want>0;i++){double a=i*Math.PI/6;Vec3 p=position().add(Math.cos(a)*5,0,Math.sin(a)*5);if(!w.hasChunkAt(BlockPos.containing(p)))continue;
-   var g=ModEntities.BASILISK_GUARD.get().create(w);if(g==null)continue;g.moveTo(p.x,p.y,p.z,getYRot(),0);BlockPos pos=BlockPos.containing(p);if(!w.noCollision(g,g.getBoundingBox())||!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP))continue;g.bind(this);if(w.addFreshEntity(g))want--;
-  }
- }
+ private void summon(ServerLevel w){BadlandsSummons.summonBasilisk(this,w,random::nextInt);}
  private void advance(ServerLevel w,ServerPlayer target){
   int n=age();Attack a=attack();if(action()==TRANSITION){stop();if(n%5==0)w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+3,getZ(),12,1,1,1,.04);if(n>=68)finish();return;}
   if(a==null){finish();return;}

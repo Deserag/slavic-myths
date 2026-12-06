@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.encounter.GriffonFlockEncounter;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.GriffonBossAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -146,28 +147,10 @@ public final class GriffonBoss extends PathfinderMob {
         }
         return success;
     }
-    private List<GriffonVulture> flock(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(96),v->v.isAlive()&&v.belongsTo(getUUID()));}
-    private void orderFlock(ServerLevel w,ServerPlayer p){for(var v:flock(w))v.bossOrder(p,w.getGameTime()+600);}
-    private boolean spawnFlock(ServerLevel w,int count){
-        if(count<=0)return true;
-        List<GriffonVulture> made=new ArrayList<>();
-        Vec3 center=home==null?position():home;
-        for(int i=0;i<36&&made.size()<count;i++){
-            double a=i*Math.PI/6,rad=4+(i/12)*2;
-            Vec3 pos=center.add(Math.cos(a)*rad,4+(i/12)*2,Math.sin(a)*rad);
-            BlockPos bp=BlockPos.containing(pos);
-            if(!w.hasChunkAt(bp)||pos.y>w.getMaxBuildHeight()-3||!w.getFluidState(bp).isEmpty())continue;
-            var v=ModEntities.GRIFFON_VULTURE.get().create(w);if(v==null)continue;
-            v.moveTo(pos.x,pos.y,pos.z,getYRot(),0);
-            if(!w.noCollision(v,v.getBoundingBox())||made.stream().anyMatch(x->x.getBoundingBox().intersects(v.getBoundingBox())))continue;
-            v.bindBoss(this);made.add(v);
-        }
-        if(made.size()!=count)return false;
-        List<GriffonVulture> added=new ArrayList<>();
-        for(var v:made){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}
-        return true;
-    }
-    private void releaseFlock(ServerLevel w){for(var v:flock(w)){if(org.slavicmyths.dungeon.DungeonGuardians.guardian(this))v.discard();else v.releaseBoss();}}
+    private List<GriffonVulture> flock(ServerLevel w){return GriffonFlockEncounter.flock(this,w);}
+    private void orderFlock(ServerLevel w,ServerPlayer p){GriffonFlockEncounter.orderFlock(this,w,p);}
+    private boolean spawnFlock(ServerLevel w,int count){return GriffonFlockEncounter.spawnFlock(this,w,count,home);}
+    private void releaseFlock(ServerLevel w){GriffonFlockEncounter.releaseFlock(this,w);}
     private ServerPlayer player(ServerLevel w,UUID id){return id==null?null:w.getServer().getPlayerList().getPlayer(id);}
     private ServerPlayer select(ServerLevel w){
         long now=w.getGameTime();threats.entrySet().removeIf(x->x.getValue()<=now);

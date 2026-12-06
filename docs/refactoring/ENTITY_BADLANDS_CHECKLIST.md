@@ -158,3 +158,13 @@ Its IronGolem builder uses unchanged SPEED/DAMAGE constants. Thus the family
 registrar owns 12 factories and 11 attribute callbacks; CopperTrialVisual has
 no living attributes. Catalog covers ten native attributes() builders plus guard.
 Existing ModEntities registration order and independent guard init are preserved.
+
+### Summon and flock encounter ownership
+
+BadlandsSummons owns Basilisk guard, clay minion and Copper trial golem spawning.
+GriffonFlockEncounter owns member search, orders, all-or-nothing creation and
+release (discard in dungeon, otherwise release natural flock). Separate caps,
+placement and collision predicates, binding order, RNG order and rollback retained.
+Copper phase evaluated after pruning; particle callback stays at successful add.
+Existing structure reservation/overlap/plan and worldgen-owned records remain in
+site packages. Seven explicit original-source reconstruction slices added.

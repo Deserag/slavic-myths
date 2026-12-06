@@ -1,0 +1,64 @@
+{
+  "baseline": "2473bc3b3181525523cd1fe73fbcc37f9fdd4bef",
+  "entities": {
+    "org.slavicmyths.entity.boss.badlands.Basilisk": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/Basilisk.java",
+      "rewrites": [
+        {
+          "old": "private void summon(ServerLevel w){\n  int count=w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())).size(),want=Math.min(MAX_GUARDS-count,2+random.nextInt(2));\n  for(int i=0;i<24&&want>0;i++){double a=i*Math.PI/6;Vec3 p=position().add(Math.cos(a)*5,0,Math.sin(a)*5);if(!w.hasChunkAt(BlockPos.containing(p)))continue;\n   var g=ModEntities.BASILISK_GUARD.get().create(w);if(g==null)continue;g.moveTo(p.x,p.y,p.z,getYRot(),0);BlockPos pos=BlockPos.containing(p);if(!w.noCollision(g,g.getBoundingBox())||!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP))continue;g.bind(this);if(w.addFreshEntity(g))want--;\n  }\n }",
+          "canonical": "public static void summonBasilisk(Basilisk boss,ServerLevel w,IntUnaryOperator roll){\n  int count=w.getEntitiesOfClass(BasiliskGuard.class,boss.getBoundingBox().inflate(64),g->g.belongsTo(boss.getUUID())).size(),want=Math.min(MAX_GUARDS-count,2+roll.applyAsInt(2));\n  for(int i=0;i<24&&want>0;i++){double a=i*Math.PI/6;Vec3 p=boss.position().add(Math.cos(a)*5,0,Math.sin(a)*5);if(!w.hasChunkAt(BlockPos.containing(p)))continue;\n   var g=ModEntities.BASILISK_GUARD.get().create(w);if(g==null)continue;g.moveTo(p.x,p.y,p.z,boss.getYRot(),0);BlockPos pos=BlockPos.containing(p);if(!w.noCollision(g,g.getBoundingBox())||!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP))continue;g.bind(boss);if(w.addFreshEntity(g))want--;\n  }\n }",
+          "replacement": "private void summon(ServerLevel w){BadlandsSummons.summonBasilisk(this,w,random::nextInt);}"
+        }
+      ],
+      "canonicalPath": "src/main/java/org/slavicmyths/entity/boss/badlands/encounter/BadlandsSummons.java"
+    },
+    "org.slavicmyths.entity.boss.badlands.ClayGolem": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/ClayGolem.java",
+      "rewrites": [
+        {
+          "old": "private void minions(ServerLevel w){\n  long existing=w.getEntitiesOfClass(ClayGolemMinion.class,getBoundingBox().inflate(64),m->m.belongsTo(getUUID())).size();\n  int count=(int)Math.min(4,Math.max(0,6-existing));\n  for(int i=0;i<count;i++){double a=i*Math.PI/2;Vec3 v=position().add(Math.cos(a)*4,0,Math.sin(a)*4);if(!w.hasChunkAt(BlockPos.containing(v)))continue;\n   var m=ModEntities.CLAY_GOLEM_MINION.get().create(w);if(m==null)continue;m.bind(this);m.moveTo(v.x,v.y,v.z,getYRot(),0);if(w.noCollision(m,m.getBoundingBox()))w.addFreshEntity(m);}\n }",
+          "canonical": "public static void summonClay(ClayGolem boss,ServerLevel w){\n  long existing=w.getEntitiesOfClass(ClayGolemMinion.class,boss.getBoundingBox().inflate(64),m->m.belongsTo(boss.getUUID())).size();\n  int count=(int)Math.min(4,Math.max(0,6-existing));\n  for(int i=0;i<count;i++){double a=i*Math.PI/2;Vec3 v=boss.position().add(Math.cos(a)*4,0,Math.sin(a)*4);if(!w.hasChunkAt(BlockPos.containing(v)))continue;\n   var m=ModEntities.CLAY_GOLEM_MINION.get().create(w);if(m==null)continue;m.bind(boss);m.moveTo(v.x,v.y,v.z,boss.getYRot(),0);if(w.noCollision(m,m.getBoundingBox()))w.addFreshEntity(m);}\n }",
+          "replacement": "private void minions(ServerLevel w){BadlandsSummons.summonClay(this,w);}"
+        }
+      ],
+      "canonicalPath": "src/main/java/org/slavicmyths/entity/boss/badlands/encounter/BadlandsSummons.java"
+    },
+    "org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/CopperMistress.java",
+      "rewrites": [
+        {
+          "old": "private void summon(ServerLevel w){\n        summons.removeIf(id->!(w.getEntity(id) instanceof CopperTrialGolem g)||!g.isAlive());\n        int limit=phase()+1;\n        for(int i=0;i<limit&&summons.size()<limit;i++){\n            double a=2*Math.PI*i/limit+random.nextDouble()*.4;\n            BlockPos pos=BlockPos.containing(position().add(Math.cos(a)*3,0,Math.sin(a)*3));\n            if(!w.hasChunkAt(pos)||!w.getBlockState(pos.below()).isSolidRender(w,pos.below()))continue;\n            var g=org.slavicmyths.registry.ModEntities.COPPER_TRIAL_GOLEM.get().create(w);if(g==null)continue;\n            g.bind(getUUID(),w.getGameTime()+600);g.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,getYRot(),0);\n            if(w.noCollision(g)&&w.addFreshEntity(g)){summons.add(g.getUUID());fx(w,ore(),g.position(),20,.4);}\n        }\n    }",
+          "canonical": "public static void summonCopper(CopperMistress boss,ServerLevel w,List<UUID> summons,IntSupplier phase,DoubleSupplier roll,Consumer<CopperTrialGolem> onSpawn){\n        summons.removeIf(id->!(w.getEntity(id) instanceof CopperTrialGolem g)||!g.isAlive());\n        int limit=phase.getAsInt()+1;\n        for(int i=0;i<limit&&summons.size()<limit;i++){\n            double a=2*Math.PI*i/limit+roll.getAsDouble()*.4;\n            BlockPos pos=BlockPos.containing(boss.position().add(Math.cos(a)*3,0,Math.sin(a)*3));\n            if(!w.hasChunkAt(pos)||!w.getBlockState(pos.below()).isSolidRender(w,pos.below()))continue;\n            var g=org.slavicmyths.registry.ModEntities.COPPER_TRIAL_GOLEM.get().create(w);if(g==null)continue;\n            g.bind(boss.getUUID(),w.getGameTime()+600);g.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,boss.getYRot(),0);\n            if(w.noCollision(g)&&w.addFreshEntity(g)){summons.add(g.getUUID());onSpawn.accept(g);}\n        }\n    }",
+          "replacement": "private void summon(ServerLevel w){BadlandsSummons.summonCopper(this,w,summons,this::phase,random::nextDouble,g->fx(w,ore(),g.position(),20,.4));}"
+        }
+      ],
+      "canonicalPath": "src/main/java/org/slavicmyths/entity/boss/badlands/encounter/BadlandsSummons.java"
+    },
+    "org.slavicmyths.entity.boss.badlands.GriffonBoss": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/GriffonBoss.java",
+      "rewrites": [
+        {
+          "old": "private List<GriffonVulture> flock(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(96),v->v.isAlive()&&v.belongsTo(getUUID()));}",
+          "canonical": "public static List<GriffonVulture> flock(GriffonBoss boss,ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,boss.getBoundingBox().inflate(96),v->v.isAlive()&&v.belongsTo(boss.getUUID()));}",
+          "replacement": "private List<GriffonVulture> flock(ServerLevel w){return GriffonFlockEncounter.flock(this,w);}"
+        },
+        {
+          "old": "private void orderFlock(ServerLevel w,ServerPlayer p){for(var v:flock(w))v.bossOrder(p,w.getGameTime()+600);}",
+          "canonical": "public static void orderFlock(GriffonBoss boss,ServerLevel w,ServerPlayer p){for(var v:flock(boss,w))v.bossOrder(p,w.getGameTime()+600);}",
+          "replacement": "private void orderFlock(ServerLevel w,ServerPlayer p){GriffonFlockEncounter.orderFlock(this,w,p);}"
+        },
+        {
+          "old": "private boolean spawnFlock(ServerLevel w,int count){\n        if(count<=0)return true;\n        List<GriffonVulture> made=new ArrayList<>();\n        Vec3 center=home==null?position():home;\n        for(int i=0;i<36&&made.size()<count;i++){\n            double a=i*Math.PI/6,rad=4+(i/12)*2;\n            Vec3 pos=center.add(Math.cos(a)*rad,4+(i/12)*2,Math.sin(a)*rad);\n            BlockPos bp=BlockPos.containing(pos);\n            if(!w.hasChunkAt(bp)||pos.y>w.getMaxBuildHeight()-3||!w.getFluidState(bp).isEmpty())continue;\n            var v=ModEntities.GRIFFON_VULTURE.get().create(w);if(v==null)continue;\n            v.moveTo(pos.x,pos.y,pos.z,getYRot(),0);\n            if(!w.noCollision(v,v.getBoundingBox())||made.stream().anyMatch(x->x.getBoundingBox().intersects(v.getBoundingBox())))continue;\n            v.bindBoss(this);made.add(v);\n        }\n        if(made.size()!=count)return false;\n        List<GriffonVulture> added=new ArrayList<>();\n        for(var v:made){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}\n        return true;\n    }",
+          "canonical": "public static boolean spawnFlock(GriffonBoss boss,ServerLevel w,int count,Vec3 home){\n        if(count<=0)return true;\n        List<GriffonVulture> made=new ArrayList<>();\n        Vec3 center=home==null?boss.position():home;\n        for(int i=0;i<36&&made.size()<count;i++){\n            double a=i*Math.PI/6,rad=4+(i/12)*2;\n            Vec3 pos=center.add(Math.cos(a)*rad,4+(i/12)*2,Math.sin(a)*rad);\n            BlockPos bp=BlockPos.containing(pos);\n            if(!w.hasChunkAt(bp)||pos.y>w.getMaxBuildHeight()-3||!w.getFluidState(bp).isEmpty())continue;\n            var v=ModEntities.GRIFFON_VULTURE.get().create(w);if(v==null)continue;\n            v.moveTo(pos.x,pos.y,pos.z,boss.getYRot(),0);\n            if(!w.noCollision(v,v.getBoundingBox())||made.stream().anyMatch(x->x.getBoundingBox().intersects(v.getBoundingBox())))continue;\n            v.bindBoss(boss);made.add(v);\n        }\n        if(made.size()!=count)return false;\n        List<GriffonVulture> added=new ArrayList<>();\n        for(var v:made){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}\n        return true;\n    }",
+          "replacement": "private boolean spawnFlock(ServerLevel w,int count){return GriffonFlockEncounter.spawnFlock(this,w,count,home);}"
+        },
+        {
+          "old": "private void releaseFlock(ServerLevel w){for(var v:flock(w)){if(org.slavicmyths.dungeon.DungeonGuardians.guardian(this))v.discard();else v.releaseBoss();}}",
+          "canonical": "public static void releaseFlock(GriffonBoss boss,ServerLevel w){for(var v:flock(boss,w)){if(org.slavicmyths.dungeon.DungeonGuardians.guardian(boss))v.discard();else v.releaseBoss();}}",
+          "replacement": "private void releaseFlock(ServerLevel w){GriffonFlockEncounter.releaseFlock(this,w);}"
+        }
+      ],
+      "canonicalPath": "src/main/java/org/slavicmyths/entity/boss/badlands/encounter/GriffonFlockEncounter.java"
+    }
+  }
+}
