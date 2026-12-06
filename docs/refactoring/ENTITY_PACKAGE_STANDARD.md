@@ -12,6 +12,10 @@ and packets. Equipment remains Codex-owned. No automatic branch merging.
 | entity/boss/<family> | Entity facade, native overrides, multipart lifecycle, family-specific projectiles and actors |
 | entity/boss/<family>/rules | Family-only immutable stats, phase/attack definitions, pure rules; one source of truth |
 | entity/boss/<family>/ai | Family-specific decision logic and attack execution where separation is justified |
+| entity/boss/<family>/geometry | Shared collision/pose data and server-safe geometry; client renderer stays outside |
+| entity/boss/<family>/sound | Entity-owned sound holders and keys; client audio presentation stays client-side |
+| entity/boss/<family>/effect | Family-specific status effects and hooks with stable event contracts |
+| entity/boss/<family>/combat | Cohesive native combat helpers and damage contracts |
 | entity/boss/<family>/encounter | Encounter lifecycle, summoning, participants, completion and rewards orchestration via existing item facades |
 | entity/boss/<family>/persistence | Family-specific save/load adapter when needed; exact key/type/version compatibility |
 | entity/boss/<family>/network | Family-specific packets and server sync; client presentation stays client-side |
@@ -70,3 +74,7 @@ is already extracted. All regional groups beyond the implemented shared targetin
 slice require migration. See ENTITY_RESPONSIBILITY_CHECKLIST.md and
 ENTITY_COMBAT_CONTRACT_MAP.md. Do not mark the architecture complete before all
 families, registry and side/persistence boundaries have been reviewed.
+
+## First full family reference
+
+See [ENTITY_DESERT_CHECKLIST.md](ENTITY_DESERT_CHECKLIST.md) for the concrete desert implementation, compatibility boundaries and verification status. Keep native sync slot definitions with their owning classes. Structure-owned encounter records remain with the structure until a separate shared contract is justified.

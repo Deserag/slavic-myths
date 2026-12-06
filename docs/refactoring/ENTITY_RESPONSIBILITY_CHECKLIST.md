@@ -227,3 +227,14 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   queen retains the original local candidate. Search radii 24/32/34, ten-tick
   cadence, LOS and nearest-distance ordering unchanged. Sand King retreating
   and owner-bound ant minion targeting deliberately retain their own policies.
+
+## Desert architecture handoff
+
+Dedicated per-family checklist: [ENTITY_DESERT_CHECKLIST.md](ENTITY_DESERT_CHECKLIST.md).
+All listed structural components are implemented in code at f39d8de. Static,
+Java 21 clean build and desert source compilation PASS through c071f5f;
+280000 AI decision/callback assertions, 24 NBT assertions, 189 migration bodies,
+47 registration bodies, 21 native sync slots. Final target-acquisition slice CI
+47630787788 remains pending at this checkpoint. Stateful native combat execution
+and runtime acceptance explicitly remain open; no false claim of complete
+behavioral verification. Do not start the next family until final desert gate.
