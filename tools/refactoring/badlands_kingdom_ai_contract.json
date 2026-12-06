@@ -1,0 +1,29 @@
+{
+  "baseline": "81cc11bd3e5361648042339bef64b3cfafd7aa0b",
+  "entities": {
+    "org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/CopperMistress.java",
+      "rewrites": [
+        {
+          "old": "    private void choose(ServerLevel w,ServerPlayer p){\n        var options=new ArrayList<Skill>();\n        int count=targets(w).size();\n        for(Skill s:Skill.values()){\n            if(s==Skill.IDLE||s==Skill.YIELD||s.phase>phase()||ready[s.ordinal()]>w.getGameTime())continue;\n            if(s==Skill.LINK&&count<2||s==Skill.PICK&&distanceToSqr(p)>9*9||s==Skill.REPEL&&distanceToSqr(p)>6*6)continue;\n            if(s==Skill.GOLEMS&&summons.size()>=4)continue;\n            options.add(s);\n        }\n        if(!options.isEmpty())begin(options.get(random.nextInt(options.size())),p,w);\n    }",
+          "replacement": "    private void choose(ServerLevel w,ServerPlayer p){\n        Skill selected=CopperMistressAttackAI.choose(Skill.values(),Skill.IDLE,Skill.YIELD,Skill.LINK,Skill.PICK,Skill.REPEL,Skill.GOLEMS,skill->skill.phase,this::phase,ready,w::getGameTime,()->targets(w).size(),()->distanceToSqr(p),summons::size,random::nextInt);\n        if(selected!=null)begin(selected,p,w);\n    }"
+        },
+        {
+          "old": "next!=null&&ready[next.ordinal()]<=w.getGameTime()&&(next!=Skill.PICK||distanceToSqr(p)<=81)&&(next!=Skill.GOLEMS||summons.size()<4)",
+          "replacement": "CopperMistressAttackAI.canQueue(next,Skill.PICK,Skill.GOLEMS,ready,w::getGameTime,()->distanceToSqr(p),summons::size)"
+        }
+      ]
+    },
+    "org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/MalachiteGuard.java",
+      "rewrites": [
+        {
+          "old": "new MineGoal()",
+          "replacement": "new MalachiteMineGoal(this)"
+        }
+      ],
+      "removed": "    private boolean mineable(ServerLevel w,BlockPos p){\n        if(!w.hasChunkAt(p))return false;\n        var s=w.getBlockState(p);\n        return s.is(MountainMineBlocks.get(\"malachite_ore\"))||s.is(MountainMineBlocks.get(\"jasper_ore\"))||s.is(MountainMineBlocks.get(\"agate_ore\"));\n    }\n    private final class MineGoal extends Goal {\n        BlockPos ore,stand;int elapsed;long next;\n        MineGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}\n        private boolean permitted(ServerLevel w){return getTarget()==null&&getPersistentData().contains(\"SlavicMalachiteOrigin\")\n            &&w.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);}\n        @Override public boolean canUse(){\n            if(!(level() instanceof ServerLevel w)||w.getGameTime()<next||!permitted(w))return false;\n            next=w.getGameTime()+80;ore=null;stand=null;\n            BlockPos o=BlockPos.of(getPersistentData().getLong(\"SlavicMalachiteOrigin\"));\n            double best=12*12;\n            // Only authored mineral faces in the two kingdom mines; never strip arbitrary player terrain.\n            for(int cx:new int[]{50,132})for(int sign:new int[]{-1,1})for(int z=65;z<=75;z+=2)for(int y=2;y<=4;y++){\n                BlockPos candidate=o.offset(cx+sign*11,y,z),feet=o.offset(cx+sign*10,1,z);\n                double d=distanceToSqr(feet.getX()+.5,feet.getY(),feet.getZ()+.5);\n                if(d>=best||!mineable(w,candidate)||!w.hasChunkAt(feet)||!org.slavicmyths.badlands.StructureBossSpawn.air(w,feet)\n                    ||!org.slavicmyths.badlands.StructureBossSpawn.air(w,feet.above()))continue;\n                best=d;ore=candidate;stand=feet;\n            }\n            return ore!=null;\n        }\n        @Override public void start(){elapsed=0;getNavigation().moveTo(stand.getX()+.5,stand.getY(),stand.getZ()+.5,1.05);}\n        @Override public boolean canContinueToUse(){return level() instanceof ServerLevel w&&permitted(w)&&ore!=null&&elapsed<200&&mineable(w,ore);}\n        @Override public void tick(){\n            if(!(level() instanceof ServerLevel w)||ore==null)return;\n            elapsed++;\n            if(distanceToSqr(stand.getX()+.5,stand.getY(),stand.getZ()+.5)>1.5){\n                if(elapsed%20==0)getNavigation().moveTo(stand.getX()+.5,stand.getY(),stand.getZ()+.5,1.05);\n                return;\n            }\n            getNavigation().stop();getLookControl().setLookAt(ore.getX()+.5,ore.getY()+.5,ore.getZ()+.5);\n            if(elapsed%15==0)swing(InteractionHand.MAIN_HAND);\n            if(elapsed>=60&&mineable(w,ore)&&permitted(w)){\n                w.destroyBlock(ore,true,MalachiteGuard.this);ore=null;next=w.getGameTime()+600;\n            }\n        }\n        @Override public void stop(){getNavigation().stop();ore=null;stand=null;}\n    }",
+      "anchor": "    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putBoolean(\"MalachiteMinerV1\",true);}\n"
+    }
+  }
+}

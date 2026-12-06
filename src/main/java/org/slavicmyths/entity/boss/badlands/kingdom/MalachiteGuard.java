@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.ai.MalachiteMineGoal;
 import org.slavicmyths.entity.registry.BadlandsEntityRegistry;
 
 import java.util.EnumSet;
@@ -30,7 +31,7 @@ public final class MalachiteGuard extends IronGolem {
         bus.addListener((EntityAttributeCreationEvent e)->BadlandsEntityRegistry.malachiteGuardAttributes(e,TYPE));
     }
     @Override protected void registerGoals(){
-        super.registerGoals();goalSelector.addGoal(3,new MineGoal());
+        super.registerGoals();goalSelector.addGoal(3,new MalachiteMineGoal(this));
     }
     @Override public void readAdditionalSaveData(CompoundTag n){
         super.readAdditionalSaveData(n);
@@ -44,46 +45,5 @@ public final class MalachiteGuard extends IronGolem {
         }
     }
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putBoolean("MalachiteMinerV1",true);}
-    private boolean mineable(ServerLevel w,BlockPos p){
-        if(!w.hasChunkAt(p))return false;
-        var s=w.getBlockState(p);
-        return s.is(MountainMineBlocks.get("malachite_ore"))||s.is(MountainMineBlocks.get("jasper_ore"))||s.is(MountainMineBlocks.get("agate_ore"));
-    }
-    private final class MineGoal extends Goal {
-        BlockPos ore,stand;int elapsed;long next;
-        MineGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
-        private boolean permitted(ServerLevel w){return getTarget()==null&&getPersistentData().contains("SlavicMalachiteOrigin")
-            &&w.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);}
-        @Override public boolean canUse(){
-            if(!(level() instanceof ServerLevel w)||w.getGameTime()<next||!permitted(w))return false;
-            next=w.getGameTime()+80;ore=null;stand=null;
-            BlockPos o=BlockPos.of(getPersistentData().getLong("SlavicMalachiteOrigin"));
-            double best=12*12;
-            // Only authored mineral faces in the two kingdom mines; never strip arbitrary player terrain.
-            for(int cx:new int[]{50,132})for(int sign:new int[]{-1,1})for(int z=65;z<=75;z+=2)for(int y=2;y<=4;y++){
-                BlockPos candidate=o.offset(cx+sign*11,y,z),feet=o.offset(cx+sign*10,1,z);
-                double d=distanceToSqr(feet.getX()+.5,feet.getY(),feet.getZ()+.5);
-                if(d>=best||!mineable(w,candidate)||!w.hasChunkAt(feet)||!org.slavicmyths.badlands.StructureBossSpawn.air(w,feet)
-                    ||!org.slavicmyths.badlands.StructureBossSpawn.air(w,feet.above()))continue;
-                best=d;ore=candidate;stand=feet;
-            }
-            return ore!=null;
-        }
-        @Override public void start(){elapsed=0;getNavigation().moveTo(stand.getX()+.5,stand.getY(),stand.getZ()+.5,1.05);}
-        @Override public boolean canContinueToUse(){return level() instanceof ServerLevel w&&permitted(w)&&ore!=null&&elapsed<200&&mineable(w,ore);}
-        @Override public void tick(){
-            if(!(level() instanceof ServerLevel w)||ore==null)return;
-            elapsed++;
-            if(distanceToSqr(stand.getX()+.5,stand.getY(),stand.getZ()+.5)>1.5){
-                if(elapsed%20==0)getNavigation().moveTo(stand.getX()+.5,stand.getY(),stand.getZ()+.5,1.05);
-                return;
-            }
-            getNavigation().stop();getLookControl().setLookAt(ore.getX()+.5,ore.getY()+.5,ore.getZ()+.5);
-            if(elapsed%15==0)swing(InteractionHand.MAIN_HAND);
-            if(elapsed>=60&&mineable(w,ore)&&permitted(w)){
-                w.destroyBlock(ore,true,MalachiteGuard.this);ore=null;next=w.getGameTime()+600;
-            }
-        }
-        @Override public void stop(){getNavigation().stop();ore=null;stand=null;}
-    }
+
 }

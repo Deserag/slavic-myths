@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -188,15 +189,8 @@ public final class CopperMistress extends Monster {
         face(aim);stop();
     }
     private void choose(ServerLevel w,ServerPlayer p){
-        var options=new ArrayList<Skill>();
-        int count=targets(w).size();
-        for(Skill s:Skill.values()){
-            if(s==Skill.IDLE||s==Skill.YIELD||s.phase>phase()||ready[s.ordinal()]>w.getGameTime())continue;
-            if(s==Skill.LINK&&count<2||s==Skill.PICK&&distanceToSqr(p)>9*9||s==Skill.REPEL&&distanceToSqr(p)>6*6)continue;
-            if(s==Skill.GOLEMS&&summons.size()>=4)continue;
-            options.add(s);
-        }
-        if(!options.isEmpty())begin(options.get(random.nextInt(options.size())),p,w);
+        Skill selected=CopperMistressAttackAI.choose(Skill.values(),Skill.IDLE,Skill.YIELD,Skill.LINK,Skill.PICK,Skill.REPEL,Skill.GOLEMS,skill->skill.phase,this::phase,ready,w::getGameTime,()->targets(w).size(),()->distanceToSqr(p),summons::size,random::nextInt);
+        if(selected!=null)begin(selected,p,w);
     }
     private void pull(ServerLevel w,ServerPlayer p,Vec3 to){
         if(p==null||!CombatTargeting.canControl(this,p)||!clear(w,p.getEyePosition(),to.add(0,1,0)))return;
@@ -292,7 +286,7 @@ public final class CopperMistress extends Monster {
         else stop();
         if(rest==0){
             Skill next=queuedCombo;queuedCombo=null;
-            if(next!=null&&ready[next.ordinal()]<=w.getGameTime()&&(next!=Skill.PICK||distanceToSqr(p)<=81)&&(next!=Skill.GOLEMS||summons.size()<4)){
+            if(CopperMistressAttackAI.canQueue(next,Skill.PICK,Skill.GOLEMS,ready,w::getGameTime,()->distanceToSqr(p),summons::size)){
                 comboCast=true;begin(next,p,w);
             }else choose(w,p);
         }

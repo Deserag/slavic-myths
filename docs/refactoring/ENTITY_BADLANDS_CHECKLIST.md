@@ -189,3 +189,13 @@ stateful execution, Copper-specific Skill selection, neutral-flock/miner native 
 and shared structure encounter boundaries. Do not mark the entire family or
 runtime accepted until these are reviewed. Keep native accessor ownership and
 structure reservation with their original owners. No game launch.
+
+### Kingdom AI follow-up
+
+CopperMistressAttackAI now owns skill selection and queued-combo eligibility,
+retaining the original Skill enum ordinal identity, native phase/cooldown lookup,
+target count, range predicates and single RNG call after option collection.
+MalachiteMineGoal is now an independent native Goal; original priority 3, flags,
+authored mineral face traversal, griefing/target checks, movement and destruction
+order preserved. No production visibility widening. Exact call-site reconstruction
+added. Latest clean build still pending; runtime not run.
