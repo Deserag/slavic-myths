@@ -18,7 +18,7 @@ def main():
  verify_project()
  from audio_groups_61 import EVENTS as PROJECT_EVENTS
  from audio_groups_61_plan import NEW as PROJECT_NEW
- receipt_path=R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json';receipt_before=receipt_path.read_bytes()
+ receipt_path=R/'history/implementation/audio-60/POLYMC_INSTALLATION.json';receipt_before=receipt_path.read_bytes()
  rows=json.loads((P/'selection.json').read_text(encoding='utf-8'))
  check(len(rows)==11 and len(EVENTS)==9,'Eleven recorded clips, nine existing events')
  before={(A/'sounds'/r['file']):digest((A/'sounds'/r['file']).read_bytes()) for r in rows}

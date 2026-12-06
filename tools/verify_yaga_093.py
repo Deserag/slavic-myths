@@ -4,7 +4,7 @@ import re,json,zipfile,hashlib
 R=Path(__file__).resolve().parents[1];J=R/'src/main/java/org/slavicmyths';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths'
 def read(p):return json.loads(p.read_text('utf-8'))
 def source(p):return (J/p).read_text('utf-8')
-m=read(R/'docs/verification/yaga-0.9.3.json');lang=[read(A/'lang'/f'{l}.json') for l in ['ru_ru','en_us']]
+m=read(R/'tests/verification/yaga-0.9.3.json');lang=[read(A/'lang'/f'{l}.json') for l in ['ru_ru','en_us']]
 items=set(re.findall(r'(?:register|food|stew|egg)\(\s*"([a-z_]+)"',source('registry/ModItems.java')))
 assert set(m['items'])<=items
 s=source('yaga/YagaServices.java');entries=re.findall(r'new Entry\("([^"]+)",(\d+),"([^"]+)",(\d+)((?:,n\("[^"]+",\d+\))*)\)',s)
@@ -28,7 +28,7 @@ for id in m['world_only_blocks']:
 assert len(read(A/'blockstates/yaga_chicken_leg.json')['variants'])==28
 model=source('client/BabaYagaModel.java');assert 'extends EntityModel<BabaYaga>' in model and 'WitchModel' not in model
 assert all(name in model for name in ['boneFoot','boneKnee','noseHook','amberL','pupilL','finger','cane','scarf','bonePendant'])
-geometry=read(R/'docs/verification/yaga-0.9.3/baba-yaga-geometry.json');assert len(geometry)==79
+geometry=read(R/'tests/verification/yaga-0.9.3/baba-yaga-geometry.json');assert len(geometry)==79
 for node in geometry:
  if node['box']:
   x,y,z,w,h,d=node['box'];assert w>0 and h>0 and d>0
@@ -73,5 +73,5 @@ with zipfile.ZipFile(jar) as z:
  assert 'version="0.9.3"' in z.read('META-INF/mods.toml').decode('utf-8')
  for path in (J/'yaga').glob('*.java'):
   assert path.stat().st_mtime<=jar.stat().st_mtime,'Stale production class: '+path.name
-(R/'docs/verification/yaga-0.9.3/services.json').write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n','utf-8')
+(R/'tests/verification/yaga-0.9.3/services.json').write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n','utf-8')
 print('PASS: 21 shared service entries, exact ingredients/outputs, unique trophy preservation, 79 native parts/UVs, 28 leg states, server gates, optional JEI, 6 advancements, 10 localized vanilla fallback sounds and production packaging. Minecraft launches: 0.')

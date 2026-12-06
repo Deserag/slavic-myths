@@ -3,7 +3,7 @@ from pathlib import Path
 import copy, json
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT/'docs/implementation/advancements-v3'
+OUT = ROOT/'history/implementation/advancements-v3'
 # id | parent | RU | EN | icon | frame. Each branch begins with an actual event.
 ROWS = '''root||Славянские мифы|Slavic Myths|lore_book|task
 first_neighbors|root|Первые соседи|First neighbors|birch_bark|task
@@ -108,7 +108,7 @@ EVENTS = {
 }
 
 def tree():
-    old={n['id']:n for n in json.loads((ROOT/'docs/implementation/advancements-redesign/TREE.json').read_text('utf8'))}
+    old={n['id']:n for n in json.loads((ROOT/'history/implementation/advancements-redesign/TREE.json').read_text('utf8'))}
     result=[]
     for line in ROWS.splitlines():
         key,parent,ru,en,icon,frame=line.split('|')
@@ -127,7 +127,7 @@ def location(structures):
 def apply(root=ROOT):
     res=root/'src/main/resources'; dest=res/'data/slavicmyths/advancement'
     base=json.loads((OUT/'BASE_PR40.json').read_text('utf8')); nodes=copy.deepcopy(base)
-    original={n['id'].split(':',1)[-1]:n['resource'] for n in json.loads((ROOT/'docs/implementation/advancements-redesign/SOURCE.json').read_text('utf8'))['nodes']}
+    original={n['id'].split(':',1)[-1]:n['resource'] for n in json.loads((ROOT/'history/implementation/advancements-redesign/SOURCE.json').read_text('utf8'))['nodes']}
     locales={l:json.loads((res/f'assets/slavicmyths/lang/{l}.json').read_text('utf8')) for l in ('ru_ru','en_us')}
     specs=tree();visible={s['id']:s for s in specs}
     for key,n in nodes.items():

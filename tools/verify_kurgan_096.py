@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,collections,hashlib,io,json,re,zipfile
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'docs/verification/kurgan-0.9.6';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'tests/verification/kurgan-0.9.6';OUT.mkdir(parents=True,exist_ok=True)
 def require(ok,message):
  if not ok:raise AssertionError(message)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -68,7 +68,7 @@ for row in stones:
  if file.exists():
   expected={'variants':{key:{**value,'model':value['model'].replace('minecraft:block/stone_brick_stairs','slavicmyths:block/'+name)} for key,value in native['variants'].items()}}
   require(json.loads(file.read_text(encoding='utf-8'))==expected,'Stair rotation differs from real Minecraft 1.21.1 '+name)
-additions=json.loads((ROOT/'docs/kurgan/registry-additions-0.9.6.json').read_text(encoding='utf-8'))['entries'];require(len(additions)==52 and len({(r['kind'],r['target_id']) for r in additions})==52,'New IDs drift')
+additions=json.loads((ROOT/'design/kurgan/registry-additions-0.9.6.json').read_text(encoding='utf-8'))['entries'];require(len(additions)==52 and len({(r['kind'],r['target_id']) for r in additions})==52,'New IDs drift')
 for row in additions:
  ns,name=row['target_id'].split(':');folder='blockstates' if row['kind']=='block' else 'models/item';require((RES/'assets'/ns/folder/(name+'.json')).exists(),'No model for '+row['target_id'])
 for locale in ['en_us','ru_ru']:

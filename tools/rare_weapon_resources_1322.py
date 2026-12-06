@@ -81,7 +81,7 @@ def historical_main():
   im.save(RES/f'assets/slavicmyths/textures/mob_effect/{id}.png')
  sheet=Image.new('RGBA',(5*120,135),'#d4c2a2');d=ImageDraw.Draw(sheet)
  for n,id in enumerate(NAMES):sheet.alpha_composite(icon(id).resize((96,96),Image.Resampling.NEAREST),(n*120+12,8));d.text((n*120+4,112),id,fill='#201b22')
- sheet.save(ROOT/'docs/media/rare-weapons-1322.png')
+ sheet.save(ROOT/'art/media/rare-weapons-1322.png')
  print('Rare weapon resources generated: 5 items, 4 bench recipes, 2 effects.')
  # Preserve the current combat/model overlay when regenerating historical resources.
  import combat_fix_resources_1344

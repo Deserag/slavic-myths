@@ -6,7 +6,7 @@ import ctypes as C,json,zipfile,math,hashlib,io
 import sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/rune-glow-104-revision'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/rune-glow-104-revision'
 def render(proc,functions,glow,GL,result):
  u=C.c_uint;i=C.c_int;f=C.c_float;p=C.c_void_p
  genVAO=proc('glGenVertexArrays',None,i,C.POINTER(u));bindVAO=proc('glBindVertexArray',None,u);delVAO=proc('glDeleteVertexArrays',None,i,C.POINTER(u));genBuffer=proc('glGenBuffers',None,i,C.POINTER(u));bindBuffer=proc('glBindBuffer',None,u,u);bufferData=proc('glBufferData',None,u,C.c_ssize_t,p,u);delBuffer=proc('glDeleteBuffers',None,i,C.POINTER(u))
@@ -38,7 +38,7 @@ def render(proc,functions,glow,GL,result):
      turns=face.get('rotation',0)//90;uvs=uvs[-turns:]+uvs[:-turns] if turns else uvs
      faces.append([[px/16,py/16,pz/16,U,V] for (px,py,pz),(U,V) in zip(points,uvs)])
    models.append(dict(id='slavicmyths:perunite_sword',faces=faces,texture=tex(Image.open(R/'src/main/resources/assets/slavicmyths/textures/item/perunite_sword.png')),armor=False))
-   for row in json.loads((R/'docs/implementation/rune-glow-104/native-armor-source.json').read_text()):
+   for row in json.loads((R/'history/implementation/rune-glow-104/native-armor-source.json').read_text()):
     texture=Image.open(io.BytesIO(z.read('assets/minecraft/'+row['texture'].split(':',1)[1]))) if row['texture'].startswith('minecraft:') else Image.open(R/'src/main/resources/assets/slavicmyths'/row['texture'])
     faces=[[[a/16,b/16,c/16,U,V] for a,b,c,U,V in face] for face in row['faces']]
     models.append(dict(id=row['id'],faces=faces,texture=tex(texture),armor=True))

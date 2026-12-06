@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/trophy111-refinement'
+OUT=ROOT/'history/implementation/trophy111-refinement'
 CLIENT=Path('C:/Users/pavel/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
 
 def rotation(values):

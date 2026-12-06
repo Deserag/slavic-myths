@@ -37,7 +37,7 @@ public final class IslandsOceanAudit {
   }
   if(total==0||land==0)throw new AssertionError("Audit needs real counterexamples");
   report.addProperty("scope","Offline native base columns + hypothetical climate append, NOT actual generated hell worlds or ocean coverage");report.addProperty("status","BLOCKED_OCEAN_BIOME_ARCHITECTURE");report.addProperty("productionSelectorChanged",false);report.add("seeds",rows);
-  Files.writeString(Path.of("docs/implementation/burning-islands-205/ocean-architecture-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+  Files.writeString(Path.of("history/implementation/burning-islands-205/ocean-architecture-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
   System.out.println("Climate-only candidate: "+land+" of "+total+" samples lack lava at sea; five native noise seeds, zero game launches. NOT ocean-only.");
  }
  private static ResourceKey<Biome> key(String id){return ResourceKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths",id));}

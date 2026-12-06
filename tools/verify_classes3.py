@@ -3,7 +3,7 @@ from pathlib import Path
 import ast,csv,hashlib,json,re,runpy,zipfile
 from PIL import Image
 
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'docs/implementation/classes3';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';OUT=ROOT/'history/implementation/classes3';OUT.mkdir(parents=True,exist_ok=True)
 checks=0
 def check(condition,message):
  global checks

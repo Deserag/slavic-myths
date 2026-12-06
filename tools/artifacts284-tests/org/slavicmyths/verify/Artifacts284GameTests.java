@@ -48,7 +48,7 @@ public final class Artifacts284GameTests {
         try{action.run();}finally{NeoForge.EVENT_BUS.unregister(block);}
     }
     @GameTest(template="empty") public static void all34RegistryAndAcquisitionRecipes(GameTestHelper t)throws Exception{
-        var catalog=com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(java.nio.file.Path.of("../docs/implementation/artifacts284-20261025/catalog.json"))).getAsJsonObject();
+        var catalog=com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(java.nio.file.Path.of("../history/implementation/artifacts284-20261025/catalog.json"))).getAsJsonObject();
         int count=0,recipes=0;for(var value:catalog.getAsJsonArray("items")){var e=value.getAsJsonObject();var id=e.get("id").getAsString();t.assertTrue(item(id)!=Items.AIR,"missing registry "+id);for(var path:e.getAsJsonArray("recipes")){String file=path.getAsString(),key=file.substring(file.indexOf("/recipe/")+8,file.length()-5);t.assertTrue(t.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("slavicmyths",key)).isPresent(),"unloaded recipe "+key);recipes++;}count++;}
         t.assertTrue(count==34&&recipes>10,"catalog size/recipes "+count+"/"+recipes);t.succeed();
     }

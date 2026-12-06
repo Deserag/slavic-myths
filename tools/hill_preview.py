@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/serpent-hill-1.9.5';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/serpent-hill-1.9.5';A=R/'src/main/resources/assets/slavicmyths'
 def color(state):
  if state=='minecraft:air':return '#14151C'
  if 'defiled' in state or 'mor_' in state:return '#A6274B'

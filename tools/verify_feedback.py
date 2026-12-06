@@ -1,7 +1,7 @@
 """Feedback gates: real files, deterministic resources, source/JAR parity and test exclusion."""
 import hashlib,json,subprocess,sys,zipfile
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources';O=R/'docs/implementation/feedback-20261024'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources';O=R/'history/implementation/feedback-20261024'
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def resources():return {p.relative_to(A).as_posix():digest(p) for p in A.rglob('*') if p.is_file()}
 before=resources();subprocess.run([sys.executable,str(R/'tools/feedback_resources.py')],check=True);after=resources();assert before==after,'Scoped generator is not idempotent'

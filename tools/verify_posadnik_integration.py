@@ -5,7 +5,7 @@ from pathlib import Path
 from collections import deque
 
 ROOT=Path(__file__).resolve().parents[1]
-SRC=ROOT/"docs/concepts/nether-settlement-2.2/posadnik-terem"
+SRC=ROOT/"design/concepts/nether-settlement-2.2/posadnik-terem"
 base=json.loads((SRC/"posadnik_terem_A_proposal.json").read_text("utf-8"))
 delta=json.loads((SRC/"posadnik_terem_Aplus_delta.json").read_text("utf-8"))
 assert base["block_count"]==delta["baseline_blocks"]==1259

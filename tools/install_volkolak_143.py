@@ -1,7 +1,7 @@
 """Install the verified release into the existing 1.21.1 testing instance, preserving all other files."""
 from pathlib import Path
 import datetime,hashlib,json,shutil
-ROOT=Path(__file__).resolve().parents[1];REPORT=ROOT/'docs/verification/volkolak_1.4.3';receipt=json.loads((REPORT/'resource_gates.json').read_text(encoding='utf-8'))
+ROOT=Path(__file__).resolve().parents[1];REPORT=ROOT/'tests/verification/volkolak_1.4.3';receipt=json.loads((REPORT/'resource_gates.json').read_text(encoding='utf-8'))
 INSTANCE=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing');MODS=INSTANCE/'.minecraft/mods';source=Path(receipt['jar']);target=MODS/source.name
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert receipt['status']=='PASS'and receipt['version']=='1.4.3'and sha(source)==receipt['sha256']

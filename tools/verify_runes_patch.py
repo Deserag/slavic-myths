@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,re,hashlib,zipfile,subprocess,sys
 from PIL import Image
-R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';J=R/'src/main/java/org/slavicmyths';O=R/'docs/implementation/runes-patch'
+R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';J=R/'src/main/java/org/slavicmyths';O=R/'history/implementation/runes-patch'
 checks=[]
 def require(ok,label):
  if not ok:raise AssertionError(label)

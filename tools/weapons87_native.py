@@ -76,10 +76,10 @@ for(String line:Files.readAllLines(Path.of("src/main/resources/assets/slavicmyth
  row.addProperty("measurement","native production constructors/components; no entities/world/client; not measured combat DPS");rows.add(row);
 }
 if(rows.size()!=68)throw new AssertionError(rows.size());
-Files.writeString(Path.of("docs/implementation/weapons87/"+(after?"native-attributes-after.json":"native-attributes.json")),new GsonBuilder().setPrettyPrinting().create().toJson(rows));
+Files.writeString(Path.of("history/implementation/weapons87/"+(after?"native-attributes-after.json":"native-attributes.json")),new GsonBuilder().setPrettyPrinting().create().toJson(rows));
 System.out.println("WEAPONS87_NATIVE: 68 production constructor attributes exported; no game launches");
 }}
 '''.replace('FACTORIES','\n'.join(cases))
 (out/'Weapons87Native.java').write_text(java,encoding='utf-8')
-(R/'docs/implementation/weapons87/native-factory-provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
+(R/'history/implementation/weapons87/native-factory-provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
 print('Generated 68 offline factories, source provenance recorded')

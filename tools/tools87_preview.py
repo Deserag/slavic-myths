@@ -5,7 +5,7 @@ from pathlib import Path
 import json,math
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/tools87'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/tools87'
 V=json.loads((O/'vanilla-display-source.json').read_text());IDS=['perunite_pickaxe','perunite_shovel','perunite_hoe']
 def render(im,display,yaw):
  cfg=V['handheld']['display'].get(display,{})

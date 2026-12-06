@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/2026-10-29-hell-remaining';base=Path.home()/'AppData/Roaming/PolyMC/instances/Slavic-Myths-2.0.8-HELL-Testing/.minecraft/mods'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/2026-10-29-hell-remaining';base=Path.home()/'AppData/Roaming/PolyMC/instances/Slavic-Myths-2.0.8-HELL-Testing/.minecraft/mods'
 installed=list(base.glob('slavicmyths*.jar'));current=R/'build/libs/slavicmyths-2.0.10-HELL.jar';report={'scope':'READ_ONLY actual installed JAR; no launch or replacement','installed_paths':[str(p.resolve()) for p in installed],'single_slavicmyths_jar':len(installed)==1,'candidate_installed':False,'runtime':'NOT_RUN','installed':[]}
 for p in installed:
  with zipfile.ZipFile(p) as old,zipfile.ZipFile(current) as new:

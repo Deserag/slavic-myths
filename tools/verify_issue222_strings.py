@@ -15,5 +15,5 @@ for bow in m.CROSSBOWS:
    assert rope[15]['from'][2]-rope[0]['from'][2]>2.9
    assert actual['elements'][7:39]==json.loads((m.A/'models/item'/(bow+'_pulling_2.json')).read_text())['elements'][7:39]
   rows.append(dict(model=name,segments=n,thickness=.3,cocked=suffix in ['_arrow','_firework']))
-out=m.R/'docs/implementation/weapons87/issue217/crossbow-string-source.json';out.write_text(json.dumps(rows,indent=2)+'\n')
+out=m.R/'history/implementation/weapons87/issue217/crossbow-string-source.json';out.write_text(json.dumps(rows,indent=2)+'\n')
 print('PASS 12 crossbow states: exact rope-only changes, constant .3 thickness, full draw persists into arrow/firework; no mechanics or PNG changes')

@@ -1,7 +1,7 @@
 """Source calculation parity + current artifact isolation; no game launch."""
 from pathlib import Path
 import re,json,subprocess,zipfile,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/performance-20261024'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/performance-20261024'
 before=(O/'before/EarthCamera.java').read_text();after=(R/'src/main/java/org/slavicmyths/client/EarthCamera.java').read_text()
 def norm(s):return re.sub(r"\s+","",s)
 checks={}
@@ -23,6 +23,6 @@ jar=R/'build/libs'/('slavicmyths-'+props['mod_version']+'.jar')
 with zipfile.ZipFile(jar)as z:
  checks['no_offline_harness_in_jar']=not any('CameraQueryChecks'in n for n in z.namelist())
 checks['main_equals_origin']=subprocess.check_output(['git','rev-parse','main'],cwd=R,text=True).strip()==subprocess.check_output(['git','rev-parse','origin/main'],cwd=R,text=True).strip()
-checks['installed_main_jar_unchanged']=hashlib.sha256(Path(json.loads((R/'docs/implementation/polymc-19762/installed.json').read_text())['installed_jar']).read_bytes()).hexdigest()==json.loads((R/'docs/implementation/polymc-19762/installed.json').read_text())['sha256']
+checks['installed_main_jar_unchanged']=hashlib.sha256(Path(json.loads((R/'history/implementation/polymc-19762/installed.json').read_text())['installed_jar']).read_bytes()).hexdigest()==json.loads((R/'history/implementation/polymc-19762/installed.json').read_text())['sha256']
 (O/'source-checks.json').write_text(json.dumps(checks,indent=2)+'\n')
 print(json.dumps(checks,indent=2));assert all(checks.values())

@@ -115,6 +115,6 @@ for(String line:Files.readAllLines(Path.of("src/main/resources/assets/slavicmyth
 }
 if(rows.size()!=68)throw new AssertionError(rows.size());
 if(after)for(var raw:rows){var row=raw.getAsJsonObject();if(org.slavicmyths.combat.WeaponDefaults.REACH_ITEMS.contains(row.get("id").getAsString())&&Math.abs(row.get("reach_total").getAsDouble()-4.25)>1e-9)throw new AssertionError("Wrong approved spear reach");}
-Files.writeString(Path.of(System.getProperty("weapons87NativeOutput","docs/implementation/weapons87/"+(after?"native-attributes-after.json":"native-attributes.json"))),new GsonBuilder().setPrettyPrinting().create().toJson(rows));
+Files.writeString(Path.of(System.getProperty("weapons87NativeOutput","history/implementation/weapons87/"+(after?"native-attributes-after.json":"native-attributes.json"))),new GsonBuilder().setPrettyPrinting().create().toJson(rows));
 System.out.println("WEAPONS87_NATIVE: 68 production constructor attributes exported; no game launches");
 }}

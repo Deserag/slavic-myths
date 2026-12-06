@@ -263,7 +263,7 @@ def camps():
     cart=blue.poi(1);cart.name='cart'
     for state,nbt in cart.blocks.values():
         if nbt and nbt.get('metadata','').startswith('loot:'):nbt['metadata']='loot:camp'
-    try:write(R/'docs/verification/camps-0.8.0.json',{b.name:b.save() for b in [tent(n) for n in ['sleeping','storage_tent','senior','leader']]+[warehouse(),watch(),canopy(),yard(False),yard(True),cart]})
+    try:write(R/'tests/verification/camps-0.8.0.json',{b.name:b.save() for b in [tent(n) for n in ['sleeping','storage_tent','senior','leader']]+[warehouse(),watch(),canopy(),yard(False),yard(True),cart]})
     finally:blue.OUT=original
 
 

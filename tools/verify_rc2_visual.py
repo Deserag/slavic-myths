@@ -3,7 +3,7 @@ from pathlib import Path
 import json, math, hashlib
 from PIL import Image, ImageDraw
 ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths'
-OUT=ROOT/'docs/verification/rc2-ui-visual';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'tests/verification/rc2-ui-visual';OUT.mkdir(parents=True,exist_ok=True)
 models={};checks=[]
 for name in ['club','battle_axe','retainer_shield','retainer_shield_body','retainer_shield_blocking']:
  m=json.loads((A/'models/item'/f'{name}.json').read_text());models[name]=m

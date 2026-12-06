@@ -62,5 +62,5 @@ def main():
  hashes={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in generated};overlay.main()
  for p,d in hashes.items():check(hashlib.sha256(p.read_bytes()).hexdigest()==d,'reproducible '+p.name)
  result={'version':'1.3.4.2','resource_checks':checks,'preserved_old_resources':preserved,'changed_old_classes':changed,'rune_offline_checks':355,'armor_offline_checks':147,'foundation_offline_checks':75064,'real_client_runs':0,'real_server_runs':0,'runtime_verified':False,'jar_bytes':jar.stat().st_size,'jar_sha256':hashlib.sha256(jar.read_bytes()).hexdigest()}
- out=ROOT/'docs/verification/runes-rework-1.3.4.2.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
+ out=ROOT/'tests/verification/runes-rework-1.3.4.2.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -1,7 +1,8 @@
 """Record actual source/build evidence without declaring owner acceptance."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,subprocess,hashlib
-R=Path(__file__).resolve().parents[1];D=R/'docs/implementation/navya-grove'
+R=Path(__file__).resolve().parents[1];D=R/'history/implementation/navya-grove'
 def main():
  build=json.loads((R/'build/current-resources.json').read_text());gates=json.loads((D/'gates.json').read_text())
  project=json.loads(subprocess.check_output(['gh','project','item-list','9','--owner','Deserag','--format','json','--limit','200'],cwd=R).decode('utf-8'))
@@ -54,7 +55,7 @@ def main():
 
 ## Утверждения владельца и доступные референсы
 
-Параметры soul loot приняты явным ответом «Да, эти параметры». Оригинальные PNG повторно искались в рабочих и архивных Issues/проекте; доступных файлов нет, комментариев/ZIP нет. #257 прямо документирует отсутствие исходных изображений в GitHub. По направлению владельца «смотри в задачах» использованы production markdown и SVG из docs/concepts/navya-grove. Нельзя выдавать это за визуальное сравнение с отсутствующими PNG.
+Параметры soul loot приняты явным ответом «Да, эти параметры». Оригинальные PNG повторно искались в рабочих и архивных Issues/проекте; доступных файлов нет, комментариев/ZIP нет. #257 прямо документирует отсутствие исходных изображений в GitHub. По направлению владельца «смотри в задачах» использованы production markdown и SVG из design/concepts/navya-grove. Нельзя выдавать это за визуальное сравнение с отсутствующими PNG.
 
 ## Что реализовано
 
@@ -85,7 +86,7 @@ def main():
 
 '''
  for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
-  path=R/'docs'/name;old=path.read_text(encoding='utf-8');marker='## 24.10.2026 — HELL'
+  path=documentation_path(R, name);old=path.read_text(encoding='utf-8');marker='## 24.10.2026 — HELL'
   index=old.find(marker)
   if old.startswith('## 24.10.2026 — Навья роща') and index>=0:old=old[index:]
   if old.startswith('## 25.10.2026 — Навья роща'):

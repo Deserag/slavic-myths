@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/weapons87'
+OUT=ROOT/'history/implementation/weapons87'
 SRC=ROOT/'src/main/java'
 RES=ROOT/'src/main/resources'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()

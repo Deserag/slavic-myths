@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import json,math,subprocess,io
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/rusalka-49';OUT.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/rusalka-49';OUT.mkdir(parents=True,exist_ok=True)
 def render(faces,texture,yaw=0,size=(330,420),silhouette=False):
  im=Image.new('RGB',size,'#1C292D');draw=ImageDraw.Draw(im);w,h=size;angle=math.radians(yaw);pitch=math.radians(6);scale=min(w/34,h/40)
  def project(v):

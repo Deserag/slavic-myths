@@ -25,7 +25,7 @@ for name in new.namelist():
  if name.endswith('.class'):need(int.from_bytes(new.read(name)[6:8],'big')==65,'Java21 '+name)
 for name in ['firebird_feather','smoldering_feather','firebird_down']:
  p=R/f'src/main/resources/assets/slavicmyths/textures/item/{name}.png';need(Image.open(p).size==(64,64),'icon '+name);need(new.read(f'assets/slavicmyths/textures/item/{name}.png')==p.read_bytes(),'packaged icon')
-manifest=json.loads((R/'docs/firebird/audio-manifest.json').read_text());need(len(manifest)==28,'28 variants')
+manifest=json.loads((R/'design/firebird/audio-manifest.json').read_text());need(len(manifest)==28,'28 variants')
 for entry in manifest:
  p=R/'src/main/resources/assets/slavicmyths'/entry['file'];need(sha(p)==entry['sha256'],'audio hash')
  info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]));stream=info['streams'][0];need(stream['codec_name']=='vorbis' and stream['channels']==1 and stream['sample_rate']=='44100','audio encoding')
@@ -37,4 +37,4 @@ for p in (R/'src/main/resources').rglob('*'):
 damage=json.loads(new.read('data/minecraft/tags/damage_type/bypasses_armor.json'));need('slavicmyths:firebird_retaliation' in damage['values'],'armor bypass tag')
 need(not any('firebird' in n and '/recipe/' in n for n in new.namelist()),'no recipes');need(not any('firebird_spawn_egg' in n for n in new.namelist()),'no egg')
 report={'version':'1.6.1','checks':checks,'clean_build':'PASS','offline_assertions':200020,'baseline_preserved':counts,'audio_variants':28,'jar':str(J),'sha256':sha(J),'client_launches':0,'server_launches':0,'runtime':'NOT TESTED'}
-p=R/'docs/verification/firebird-1.6.1/resource-gates.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+p=R/'tests/verification/firebird-1.6.1/resource-gates.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

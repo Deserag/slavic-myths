@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import inspect,textwrap,json,shutil
 import bogatyr_assets as base
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/verification/kalin-1.7.5';S=R/'docs/specs/1.7.5';base.O=O
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'tests/verification/kalin-1.7.5';S=R/'specifications/versions/1.7.5';base.O=O
 base.PALETTE.update({'black':('29292D','16171C','4A494D'),'crimson':('8C2635','551D28','B64142'),'gold':('C19B50','806331','E1C37D'),'steel':('757A82','424750','AFB2B4')})
 classes={'kalin_tsar':'KalinMesh','kalin_war_horse':'WarHorseMesh','kalin_common_soldier':'CommonSoldierMesh','kalin_elite_soldier':'EliteSoldierMesh'}
 s=textwrap.dedent(inspect.getsource(base.Rig.emit)).replace("cls='IlyaMesh' if self.name=='ilya_muromets' else 'IdolishcheMesh'","cls=classes[self.name]").replace("'height':40 if self.scale==1 else 144","'height':max(b['center'][1]+b['size'][1]/2 for b in self.boxes)")

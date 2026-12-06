@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/karachun-1.9.2';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/karachun-1.9.2';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  out=Image.new('RGB',(1500,900),'#191924');d=ImageDraw.Draw(out);d.text((20,14),'KARACHUN 1.9.2 - OFFLINE CUBOID/UV PREVIEW - NOT GAME QA',fill='#BAC4D8')
  for panel,side in enumerate(['front','side','back']):

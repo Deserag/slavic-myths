@@ -5,7 +5,7 @@ from accessories148_audit import FACTS
 
 R = Path(__file__).resolve().parents[1]
 RES = R/'src/main/resources'
-OUT = R/'docs/implementation/accessories278-20261025'
+OUT = R/'history/implementation/accessories278-20261025'
 OUT.mkdir(parents=True, exist_ok=True)
 facts = dict(FACTS)
 extra = {

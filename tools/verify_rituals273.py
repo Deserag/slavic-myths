@@ -44,5 +44,5 @@ if __name__=='__main__':
   for p in OWNED:assert 'org/slavicmyths/'+p.replace('.java','.class') in z.namelist(),p
   for p in LANG:assert z.read(p.removeprefix('src/main/resources/'))==(R/p).read_bytes()
  receipt={'baseline':BASE,'branch':'hell','version':version,'jar':str(jar),'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'production_sources':{J+p:hashlib.sha256((R/J/p).read_bytes()).hexdigest() for p in OWNED},'minecraft_launches':0,'runtime':'NOT_RUN','polymc':'POLYMC_NOT_INSTALLED','issue':'OPEN / IN_PROGRESS / OWNER_PENDING'}
- (R/'docs/implementation/rituals273-20261025/receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+ (R/'history/implementation/rituals273-20261025/receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
  print('RITUALS273_SOURCE_JAR_PASS',receipt['sha256'],'GAMEPLAY_NOT_RUN')

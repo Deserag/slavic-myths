@@ -207,7 +207,7 @@ def rigs():
    path=out/(name+suffix+'.png')
    if not path.exists() or Image.open(path).convert('RGBA').tobytes()!=image.tobytes():image.save(path)
   write(A/f'cinder_rigs/{name}.json',{'atlas':atlas,'parts':parts});allrigs[name]=parts
- write(R/'docs/implementation/black-cinder-production/rig-ledger.json',allrigs)
+ write(R/'history/implementation/black-cinder-production/rig-ledger.json',allrigs)
 
 def main():
  names=blocks();rigs()
@@ -276,7 +276,7 @@ def main():
  im=Image.new('RGBA',(64,64),'#332b2a');dr=ImageDraw.Draw(im)
  for x in (4,17,31,48,59):dr.line((x,0,x+3,20,x-2,44,x,63),fill='#d96b26',width=2)
  im.save(A/'textures/entity/cinder_effect.png')
- write(R/'docs/implementation/black-cinder-production/asset-manifest.json',{'blocks':names,'residents':list(MOBS)[:4],'boss':'zharenitsa','attack_entities':['cinder_coal','cinder_ash_spike'],'items':list(materials),'original_compare':'ART_ORIGINAL_COMPARE_NOT_RUN','source':'RECOVERED_VISUAL_SPEC_2.0.3.md'})
+ write(R/'history/implementation/black-cinder-production/asset-manifest.json',{'blocks':names,'residents':list(MOBS)[:4],'boss':'zharenitsa','attack_entities':['cinder_coal','cinder_ash_spike'],'items':list(materials),'original_compare':'ART_ORIGINAL_COMPARE_NOT_RUN','source':'RECOVERED_VISUAL_SPEC_2.0.3.md'})
  print('Black Cinder: scoped assets,',len(names),'blocks, five distinct rigs; original compare NOT_RUN')
 if __name__=='__main__':
  main()

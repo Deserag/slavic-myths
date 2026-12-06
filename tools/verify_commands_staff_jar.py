@@ -1,7 +1,7 @@
 """Current production JAR parity and scoped source gate. No game/audio generation."""
 from pathlib import Path
 import hashlib,json,re,subprocess,tomllib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/commands-74'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/commands-74'
 BASE='09d1d844'
 
 def main():

@@ -114,7 +114,7 @@ for lang,index,names,effects in [('ru_ru',0,RU_NAMES,RU_E),('en_us',1,EN_NAMES,E
  out(p,loc)
 for id,*_ in advs:
  parent={'find_the_hut':'root','not_empty_handed':'find_the_hut','guest_of_yaga':'not_empty_handed','follow_the_thread':'guest_of_yaga','trusted_by_yaga':'follow_the_thread','cauldron_service':'follow_the_thread'}[id];out(D/f'advancements/{id}.json',{'parent':'slavicmyths:'+parent,'display':{'icon':{'item':'slavicmyths:'+('putevodny_klubok' if id=='follow_the_thread' else 'svyazka_trav_yagi')},'title':{'translate':f'advancements.slavicmyths.{id}.title'},'description':{'translate':f'advancements.slavicmyths.{id}.description'},'frame':'task','show_toast':True,'announce_to_chat':False,'hidden':False},'criteria':{'event':{'trigger':'minecraft:impossible'}}})
-out(ROOT/'docs/verification/yaga-0.9.3.json',{'version':'0.9.3','items':ITEMS,'world_only_blocks':BLOCKS,'entities':['baba_yaga'],'advancements':[x[0] for x in advs],'png_sizes':{'textures/item/'+id+'.png':([512,512] if id==ITEMS[0] else [256,256]) for id in ITEMS}|{'textures/entity/baba_yaga.png':[512,512],'textures/gui/yaga.png':[512,256]}|{'textures/block/'+id+'.png':[64,64] for id in colors},'minecraft_launches':0,'runtime_verified':False})
+out(ROOT/'tests/verification/yaga-0.9.3.json',{'version':'0.9.3','items':ITEMS,'world_only_blocks':BLOCKS,'entities':['baba_yaga'],'advancements':[x[0] for x in advs],'png_sizes':{'textures/item/'+id+'.png':([512,512] if id==ITEMS[0] else [256,256]) for id in ITEMS}|{'textures/entity/baba_yaga.png':[512,512],'textures/gui/yaga.png':[512,256]}|{'textures/block/'+id+'.png':[64,64] for id in colors},'minecraft_launches':0,'runtime_verified':False})
 print('Generated scoped 0.9.3 assets: 8 items, 4 world-only blocks, NPC atlas, GUI, 6 advancements, RU/EN.')
 
 # Semantic sound IDs use vanilla event fallbacks, with our own localized context.
@@ -159,4 +159,4 @@ for lang,i in [('ru_ru',0),('en_us',1)]:
  loc['yaga.site.planned']=['Место будущей избушки: X=%s, Z=%s. Дом ещё не размещён; подойди по поверхности.','Planned hut site: X=%s, Z=%s. The hut is not placed yet; approach along the surface.'][i]
  loc['yaga.generation.failed']=['Избушка не создана: %s Место: %s','Hut not generated: %s Site: %s'][i]
  loc.update({'yaga.generation.reason.'+key:v[i] for key,v in reasons.items()});out(p,loc)
-p=ROOT/'docs/verification/yaga-0.9.3.json';m=json.loads(p.read_text('utf-8'));m['items'].append(egg);m['placement_hotfix']=True;out(p,m)
+p=ROOT/'tests/verification/yaga-0.9.3.json';m=json.loads(p.read_text('utf-8'));m['items'].append(egg);m['placement_hotfix']=True;out(p,m)

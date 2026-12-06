@@ -5,9 +5,9 @@ on:
     paths:
       - 'tools/generate_posad_buildings.py'
       - 'tools/posad-tests/verify_generated_building_nbt.py'
-      - 'docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py'
-      - 'docs/concepts/nether-settlement-2.2/communal-house-2.2.3/2.2_COMMUNAL_HOUSE_MODEL_R1.json'
-      - 'docs/concepts/nether-settlement-2.2/communal-house-2.2.3/loot_drafts/**'
+      - 'design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py'
+      - 'design/concepts/nether-settlement-2.2/communal-house-2.2.3/2.2_COMMUNAL_HOUSE_MODEL_R1.json'
+      - 'design/concepts/nether-settlement-2.2/communal-house-2.2.3/loot_drafts/**'
       - '.github/workflows/posad-nbt-assets.yml'
   workflow_dispatch:
 permissions:
@@ -62,9 +62,9 @@ jobs:
             git fetch origin hell
             if ! git diff --quiet "$original_base" origin/hell -- \
               tools/generate_posad_buildings.py \
-              docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py \
-              docs/concepts/nether-settlement-2.2/communal-house-2.2.3/2.2_COMMUNAL_HOUSE_MODEL_R1.json \
-              docs/concepts/nether-settlement-2.2/communal-house-2.2.3/loot_drafts; then
+              design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py \
+              design/concepts/nether-settlement-2.2/communal-house-2.2.3/2.2_COMMUNAL_HOUSE_MODEL_R1.json \
+              design/concepts/nether-settlement-2.2/communal-house-2.2.3/loot_drafts; then
               echo 'FAIL: approved source changed during generation; refuse stale asset publication'
               exit 1
             fi

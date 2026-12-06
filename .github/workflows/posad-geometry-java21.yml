@@ -9,7 +9,7 @@ on:
       - 'src/main/resources/data/slavicmyths/loot_table/chests/nether_communal_*.json'
       - 'src/main/resources/data/slavicmyths/structure/posad/**'
       - 'src/main/resources/data/slavicmyths/loot_table/chests/posad_zeleynaya_*.json'
-      - 'docs/concepts/nether-settlement-2.2/zeleynaya-izba-2.2.7/MODEL_R1.json'
+      - 'design/concepts/nether-settlement-2.2/zeleynaya-izba-2.2.7/MODEL_R1.json'
       - '.github/workflows/posad-geometry-java21.yml'
   workflow_dispatch:
 jobs:

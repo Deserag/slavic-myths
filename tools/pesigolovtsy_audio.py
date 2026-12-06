@@ -45,5 +45,5 @@ for lang in ['ru_ru','en_us']:
  p=A/'lang'/f'{lang}.json';v=json.loads(p.read_text(encoding='utf8'))
  for row in rows:v['subtitles.slavicmyths.doghead.'+row['role']+'.'+row['event']]=ru[row['event']] if lang=='ru_ru' else 'Dog-headed folk: '+row['event'].replace('_',' ')
  v['entity.slavicmyths.doghead_arrow']='Стрела песиголовца' if lang=='ru_ru' else 'Dog-headed Archer’s Arrow';p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-(R/'docs/pesigolovtsy/source/audio-manifest.json').write_text(json.dumps({'provenance':'Original seeded glottal/formant/noise DSP; no external samples. Game audition NOT RUN.','files':report},indent=2)+'\n')
+(R/'design/pesigolovtsy/source/audio-manifest.json').write_text(json.dumps({'provenance':'Original seeded glottal/formant/noise DSP; no external samples. Game audition NOT RUN.','files':report},indent=2)+'\n')
 print('70 original mono Vorbis cues validated: unique files, decoded peaks <= -1 dBFS, nonzero RMS.')

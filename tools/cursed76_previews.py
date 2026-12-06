@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip,json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/volkolak-76'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/volkolak-76'
 
 def load(label):return json.loads(gzip.decompress((O/label/'native-poses.json.gz').read_bytes()))
 

@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 import hashlib,json,random,math,zipfile,re
-ROOT=Path(__file__).resolve().parent.parent;RES=ROOT/'src/main/resources';OUT=ROOT/'docs/verification/industry-1.5.4';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parent.parent;RES=ROOT/'src/main/resources';OUT=ROOT/'tests/verification/industry-1.5.4';OUT.mkdir(parents=True,exist_ok=True)
 jar=ROOT/'build/libs/slavicmyths-1.5.4.jar';baseline=Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing/.minecraft/mods/slavicmyths-1.5.3.1.jar')
 if not baseline.exists():baseline=Path(json.loads((OUT/'polymc-installation.json').read_text(encoding='utf-8'))['previous_jars'][0]['backup'])
 checks=0

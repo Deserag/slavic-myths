@@ -391,7 +391,7 @@ def generate():
     buildings += [causeway('causeway_' + str(i), bool(i)) for i in range(2)]
     buildings += [shrine(i) for i in range(2)] + [camp(i) for i in range(2)]
     buildings += [ruin(i) for i in range(3)] + [poi(i) for i in range(4)]
-    write(ROOT / 'docs/verification/structures-0.7.3.json', {b.name: b.save() for b in buildings})
+    write(ROOT / 'tests/verification/structures-0.7.3.json', {b.name: b.save() for b in buildings})
     resources()
 
 

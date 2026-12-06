@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import gzip,json,math,io,subprocess
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/grey-wolf-54'
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/grey-wolf-54'
 def draw(faces,texture,yaw,size=(500,420),silhouette=False,scale=4,view_pitch=7,center_y=185):
  im=Image.new('RGB',size,'#202B30');d=ImageDraw.Draw(im);w,h=size;angle=math.radians(yaw);pitch=math.radians(view_pitch)
  def project(v):

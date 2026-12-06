@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import json,gzip,io,subprocess,math
 from grey_wolf_54_previews import draw
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/tugarin-56'
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/tugarin-56'
 def main():
  before=json.loads(gzip.decompress((OUT/'before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/tugarin-56/after-native.json.gz').read_bytes()))
  tex={}

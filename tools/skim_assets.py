@@ -11,7 +11,7 @@ from pathlib import Path
 import inspect,textwrap,json,shutil,hashlib,math,re
 from PIL import Image,ImageDraw
 import bogatyr_assets as base
-R=Path(__file__).resolve().parents[1];S=R/'docs/specs/1.7.3';O=R/'docs/verification/skim-1.7.3';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];S=R/'specifications/versions/1.7.3';O=R/'tests/verification/skim-1.7.3';O.mkdir(parents=True,exist_ok=True)
 base.O=O
 base.PALETTE.update({'blond':['D7AE54','A77836','F5D981'],'blue':['2C83C9','174F84','79CBF5'],'skin':['E8B38C','BD7F5C','FFD7B1'],'cream':['E9D6BC','BFA78C','FFF0D8'],'red':['982D2B','5C1F22','C85A46'],'leather':['8A5D38','563822','BC8652'],'boots':['453026','251D1A','74513A'],'steel':['C8D0D6','727E8E','EDF5FC'],'gold':['CBA044','906626','F0CC70'],'coat':['4F3830','211E1C','80614B','654234'],'mane':['282122','211E1C','654234'],'scar':['872C2B','5C2525','D35B38'],'bone':['D5C29E','9B896A','E0DBC0'],'eye':['F4B73D','B9492E','FFD772']})
 classes={'alyosha_popovich':'AlyoshaMesh','skim_beast':'SkimMesh'}

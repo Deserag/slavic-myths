@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/stabilization269-205-20261026'
+OUT=ROOT/'history/implementation/stabilization269-205-20261026'
 def read(path): return json.loads(path.read_text(encoding='utf-8-sig'))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 rows=[]

@@ -52,7 +52,7 @@ patch.write_text(json.dumps(patched,indent=2)+'\n',encoding='utf-8')
 report={'status':'FILES_AND_CHECKSUMS_REPAIRED','cause':'PolyMC component SHA-1 differs from official Maven for installer and universal; launcher rejected downloads, leaving installer absent.',
     'instance_patch':patch.as_posix(),'minecraft_launched_by_agent':False,'artifacts':repairs,
     'launcher_cache_unchanged':True,'legacy_instances_unchanged':True}
-(ROOT/'docs/port/launcher-repair-0.9.4.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+(ROOT/'maintenance/porting/launcher-repair-0.9.4.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 lock['launcherChecksumRepair']=report
 lock_path.write_text(json.dumps(lock,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('Repaired two official NeoForge artifacts and instance-local component checksums. No Minecraft launch.')

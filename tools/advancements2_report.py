@@ -3,8 +3,8 @@ from pathlib import Path
 import json,hashlib,xml.etree.ElementTree as ET,textwrap
 ROOT=Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
-DESIGN=ROOT/'docs/implementation/advancements-redesign'
-OUT=ROOT/'docs/implementation/advancements-2-implementation'
+DESIGN=ROOT/'history/implementation/advancements-redesign'
+OUT=ROOT/'history/implementation/advancements-2-implementation'
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 source=read(DESIGN/'SOURCE.json');tree=read(DESIGN/'TREE.json');visible={n['id']:n for n in tree}
 decisions={n['id']:n for n in read(DESIGN/'DECISIONS.json')}

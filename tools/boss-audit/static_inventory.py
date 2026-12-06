@@ -1,7 +1,7 @@
 """Evidence index only: extraction is not gameplay/visual acceptance."""
 from pathlib import Path
 import json,re,csv,subprocess
-R=Path(__file__).resolve().parents[2];S=R/'src/main/java';OUT=R/'docs/qa/boss-audit-20261106';OUT.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[2];S=R/'src/main/java';OUT=R/'tests/manual/audits/boss-audit-20261106';OUT.mkdir(parents=True,exist_ok=True)
 registry=R/'work/boss-audit/evidence/registry.json'
 if not registry.exists():registry=OUT/'REGISTRY.json'
 raw=json.loads(registry.read_text(encoding='utf-8'))

@@ -1,7 +1,8 @@
 """Report actual implementation/gates/installation without claiming gameplay validation."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,re,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/serpent-hill-1.9.5'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/serpent-hill-1.9.5'
 g=json.loads((O/'resource-gates.json').read_text(encoding='utf-8'));i=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
 assert g['status']==i['status']=='PASS' and g['sha256']==i['sha256']
 intro=f"""## Змеиная гора — 1.9.5, 2026-10-13
@@ -14,11 +15,11 @@ intro=f"""## Змеиная гора — 1.9.5, 2026-10-13
 
 """
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;old=p.read_text(encoding='utf-8')
+ p=documentation_path(R, name);old=p.read_text(encoding='utf-8')
  if not old.startswith('## Змеиная гора — 1.9.5'):p.write_text(intro+old,encoding='utf-8')
 report=f"""# Змеиная гора — 1.9.5
 
-Статус реализации: **Complete; игровая приёмка NOT_RUN**. Реализовано ТЗ из docs/specs/1.9.5. Шесть reference PNG прочитаны как художественные ориентиры, не как готовые текстуры или буквальные NBT. Target: Minecraft 1.21.1, NeoForge 21.1.255, Java 21, official mappings, modid slavicmyths.
+Статус реализации: **Complete; игровая приёмка NOT_RUN**. Реализовано ТЗ из specifications/versions/1.9.5. Шесть reference PNG прочитаны как художественные ориентиры, не как готовые текстуры или буквальные NBT. Target: Minecraft 1.21.1, NeoForge 21.1.255, Java 21, official mappings, modid slavicmyths.
 
 ## Структура
 
@@ -73,9 +74,9 @@ PolyMC Testing обновлён после gates: установлен один 
 5. Измерить генерацию/нагрузку и проверить runtime logs. Не заменять пользовательские миры тестовыми.
 """
 (O/'REPORT.md').write_text(report,encoding='utf-8');(O/'03_REPORT.md').write_text(report,encoding='utf-8')
-(O/'CHECKLIST.md').write_text("# Приёмка 1.9.5\n\n- [x] Единый native complex / программная геометрия, два входа и интерьеры.\n- [x] Ограниченная операторская команда, height/border/bedrock guards, persisted cursor.\n- [x] 11 блоков/рецептов, световые свойства, реальные модели/PNG/OGG/lang/loot.\n- [x] Персональная aura check с существующим mor_ward, без будущего босса/амулета.\n- [x] Clean build, восемь offline suites, resource/JAR gates, установка PolyMC.\n- [ ] Реальные superflat command, natural seeds, MP/ward effects и restart.\n- [ ] Runtime visual/light/audio/physics и измеренные MSPT/FPS.\n\nРеальных запусков 0. Матрица: docs/specs/1.9.5/04_ACCEPTANCE.md. Подробнее REPORT.md.\n",encoding='utf-8')
-(O/'CONTINUE.md').write_text("# Продолжение\n\nСначала ручная приёмка по REPORT.md и docs/specs/1.9.5/04_ACCEPTANCE.md на отдельном superflat/test world. Relevant code: serpenthill/, HillPlan shared by native and command, generator hill_assets.py, tests hill-tests/. Не повторять полный аудит. Не считать статический cell graph игровой проверкой. Горыныча/финальный амулет/бой добавлять только по следующему отдельному ТЗ.\n",encoding='utf-8')
-p=R/'README.md';s=p.read_text(encoding='utf-8');s=re.sub(r'\*\*Версия \d+\.\d+\.\d+ ·','**Версия 1.9.5 ·',s,count=1);s+="\n\n1.9.5: единая Змеиная гора с крепостью, двумя входами, интерьерами, 11 блоками/рецептами и опасной аурой. Команда: /slavicmyths generate_serpent_hill [x y z] [rotation]. PolyMC Testing обновлён; игровых запусков 0. [Отчёт](docs/verification/serpent-hill-1.9.5/REPORT.md).\n";p.write_text(s,encoding='utf-8')
+(O/'CHECKLIST.md').write_text("# Приёмка 1.9.5\n\n- [x] Единый native complex / программная геометрия, два входа и интерьеры.\n- [x] Ограниченная операторская команда, height/border/bedrock guards, persisted cursor.\n- [x] 11 блоков/рецептов, световые свойства, реальные модели/PNG/OGG/lang/loot.\n- [x] Персональная aura check с существующим mor_ward, без будущего босса/амулета.\n- [x] Clean build, восемь offline suites, resource/JAR gates, установка PolyMC.\n- [ ] Реальные superflat command, natural seeds, MP/ward effects и restart.\n- [ ] Runtime visual/light/audio/physics и измеренные MSPT/FPS.\n\nРеальных запусков 0. Матрица: specifications/versions/1.9.5/04_ACCEPTANCE.md. Подробнее REPORT.md.\n",encoding='utf-8')
+(O/'CONTINUE.md').write_text("# Продолжение\n\nСначала ручная приёмка по REPORT.md и specifications/versions/1.9.5/04_ACCEPTANCE.md на отдельном superflat/test world. Relevant code: serpenthill/, HillPlan shared by native and command, generator hill_assets.py, tests hill-tests/. Не повторять полный аудит. Не считать статический cell graph игровой проверкой. Горыныча/финальный амулет/бой добавлять только по следующему отдельному ТЗ.\n",encoding='utf-8')
+p=R/'README.md';s=p.read_text(encoding='utf-8');s=re.sub(r'\*\*Версия \d+\.\d+\.\d+ ·','**Версия 1.9.5 ·',s,count=1);s+="\n\n1.9.5: единая Змеиная гора с крепостью, двумя входами, интерьерами, 11 блоками/рецептами и опасной аурой. Команда: /slavicmyths generate_serpent_hill [x y z] [rotation]. PolyMC Testing обновлён; игровых запусков 0. [Отчёт](tests/verification/serpent-hill-1.9.5/REPORT.md).\n";p.write_text(s,encoding='utf-8')
 p=R/'CHANGELOG.md';p.write_text("# 1.9.5 — Змеиная гора\n\nЕдиный редкий Overworld complex, два входа и связанные интерьеры, операторская очередь генерации, 11 блоков/рецептов, свет/звук и индивидуальная опасная аура с существующим mor_ward. Build/offline/resource gates PASS; PolyMC Testing обновлён. Игровых запусков 0.\n\n"+p.read_text(encoding='utf-8'),encoding='utf-8')
-spec=R/'docs/specs/1.9.5';write={p.relative_to(spec).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in spec.rglob('*') if p.is_file()};(O/'spec-sha256.json').write_text(json.dumps(write,indent=2)+'\n',encoding='utf-8')
+spec=R/'specifications/versions/1.9.5';write={p.relative_to(spec).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in spec.rglob('*') if p.is_file()};(O/'spec-sha256.json').write_text(json.dumps(write,indent=2)+'\n',encoding='utf-8')
 print('HILL_DOCUMENTATION_PASS')

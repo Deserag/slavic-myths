@@ -414,7 +414,7 @@ def main():
   write('data/slavicmyths/loot_table/chests/village/'+kind+'.json',{'type':'minecraft:chest','pools':pools})
  write('data/slavicmyths/worldgen/processor_list/village_foundation.json',{'processors':[{'processor_type':'slavicmyths:village_foundation'}]})
  write('data/slavicmyths/village/catalog.json',{'build':'1.2.4','structures':catalog})
- (ROOT/'docs/verification/village-1.2.4-mapping.json').write_text(json.dumps(audit,indent=2)+'\n')
+ (ROOT/'tests/verification/village-1.2.4-mapping.json').write_text(json.dumps(audit,indent=2)+'\n')
  print('Village 1.2.4:',len(catalog),'showcase templates,',len(audit),'vanilla replacements')
  from gorodishche_resources import main as city_resources
  city_resources()

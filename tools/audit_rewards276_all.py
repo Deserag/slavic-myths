@@ -21,7 +21,7 @@ def read_nbt(raw):
         if kind in [11,12]:return [number('i' if kind==11 else 'q') for _ in range(number('i'))]
         raise AssertionError(kind)
     assert number('B')==10;string();out=value(10);assert not stream.read();return out
-R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/slavicmyths';J=R/'src/main/java/org/slavicmyths';O=R/'docs/implementation/loot276-all-20261026'
+R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/slavicmyths';J=R/'src/main/java/org/slavicmyths';O=R/'history/implementation/loot276-all-20261026'
 def run():
     O.mkdir(parents=True,exist_ok=True);templates={}
     for p in (D/'structure').rglob('*.nbt'):

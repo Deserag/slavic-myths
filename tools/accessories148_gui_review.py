@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib
 from PIL import Image,ImageDraw
 from accessories148_art import NEW,OLD
-ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';O=ROOT/'docs/implementation/accessories-148';B=O/'before'
+ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths';O=ROOT/'history/implementation/accessories-148';B=O/'before'
 ids=list(json.loads((O/'audit/population.json').read_text())['curios'])+list(NEW)
 rows=[];sheet=Image.new('RGB',(720,42+len(ids)*84),'#293039');draw=ImageDraw.Draw(sheet);draw.text((8,7),'ACTUAL GUI SOURCES / BEFORE x1 x4 | AFTER x1 x4 / NEW = no before',fill='white')
 def gui(id):

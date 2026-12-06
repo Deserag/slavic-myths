@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/verification/chud-1.5.2/previews'
+OUT = ROOT / 'tests/verification/chud-1.5.2/previews'
 OUT.mkdir(parents=True, exist_ok=True)
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 25)
 small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 17)

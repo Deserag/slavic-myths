@@ -23,20 +23,20 @@ V3/75 карточек и баланс #27 в интеграцию не вклю
 [Фактические результаты, архивы, ограничения и путь main/master](maintenance/issue-43/REPORT.md).
 
 '''
-for path in ['docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md']:
+for path in ['history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md']:
     p=R/path;text=p.read_text('utf-8-sig');at=text.find('\n## ',1)
     assert at>0;write(path,summary+text[at+1:])
 data=json.loads((B/'FINAL_LOCAL_RESULTS.json').read_text('utf8'))
-checks=json.loads((R/'docs/maintenance/issue-43/FINAL_GATES.json').read_text('utf8'))
-totals=json.loads((R/'docs/maintenance/issue-43/CLEANUP_TOTALS.json').read_text('utf8'))
+checks=json.loads((R/'maintenance/archive/issue-43/FINAL_GATES.json').read_text('utf8'))
+totals=json.loads((R/'maintenance/archive/issue-43/CLEANUP_TOTALS.json').read_text('utf8'))
 totals['previous_plan_actual_freed_bytes']=totals.pop('actual_freed_bytes',0)
 totals['actual_safe_removed_bytes']=sum(x['bytes'] for x in data['safe_directories_removed'])
 totals['actual_worktrees_removed']=len(data['worktrees_removed'])
 totals['actual_net_free_bytes_before_final_checkout']=data['net_free_bytes_including_new_archives']
 totals['new_unique_archives_bytes']=data['new_unique_archives_bytes']
 totals['publish_clone_removed']=False
-write('docs/maintenance/issue-43/CLEANUP_TOTALS.json',json.dumps(totals,ensure_ascii=False,indent=2)+'\n')
-csvpath=R/'docs/maintenance/issue-43/LOCAL_SIZES_BEFORE_AFTER.csv'
+write('maintenance/archive/issue-43/CLEANUP_TOTALS.json',json.dumps(totals,ensure_ascii=False,indent=2)+'\n')
+csvpath=R/'maintenance/archive/issue-43/LOCAL_SIZES_BEFORE_AFTER.csv'
 rows=list(csv.DictReader(io.StringIO(csvpath.read_text('utf-8-sig'))))
 for row in rows:
     row['actual_state']='REMOVED' if not Path(row['path']).exists() else 'KEPT'
@@ -102,9 +102,9 @@ Java21 `gradlew.bat clean build` **PASS**; compileJava FROM-CACHE честно �
 
 JAR: `slavicmyths-1.9.7.5.jar`, SHA256 `aee4b68b26010cdef3f9a67b7a35f3c0d53178195d01f77752a18111b60e49ca`. [FINAL_GATES.json](FINAL_GATES.json). Игра/сервер/GameTest: **0 запусков**. Новая приёмка моделей, звука, GUI, истории, MP, FPS/MSPT не выполнялась. Никакой 2.0 или новой GitHub Release не опубликовано.
 '''
-write('docs/maintenance/issue-43/REPORT.md',report)
+write('maintenance/archive/issue-43/REPORT.md',report)
 for name in ['LOCAL_CLEANUP_MANIFEST.md','LARGE_FILES_AND_EXTENSIONS.md','DIRECTORY_DETAILS.md','MASTER_PLAN.md','PR_MATRIX.md']:
-    p=R/'docs/maintenance/issue-43'/name
+    p=R/'maintenance/archive/issue-43'/name
     if not p.exists():continue
     text=p.read_text('utf-8-sig')
     if not text.startswith('> Исторический'):

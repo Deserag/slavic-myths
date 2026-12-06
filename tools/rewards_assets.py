@@ -3,7 +3,7 @@ from pathlib import Path
 import json, shutil, hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-SPEC=ROOT/'docs/specs/1.7.6'
+SPEC=ROOT/'specifications/versions/1.7.6'
 RES=ROOT/'src/main/resources'
 TEMPLATE=SPEC/'10_Ready_Resource_Templates'
 def merge(path, incoming):

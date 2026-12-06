@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, json, re, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/verification/chud-1.5.2'
+OUT = ROOT / 'tests/verification/chud-1.5.2'
 parser = argparse.ArgumentParser()
 parser.add_argument('--log', type=Path, required=True)
 options = parser.parse_args()

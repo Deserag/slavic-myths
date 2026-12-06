@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,zipfile,hashlib,struct,tomllib,subprocess
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/rune-glow-fix-44'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/rune-glow-fix-44'
 RES=R/'src/main/resources'
 vanilla=zipfile.ZipFile('C:/Users/pavel/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
 def tag(key,chain=()):

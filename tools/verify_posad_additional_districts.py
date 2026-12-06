@@ -9,7 +9,7 @@ SOURCES = (
     ("granary_2_2_8", "gryadki-zhitnitsa-2.2.8", 1349, (76, 12), (25, 11, 28)),
 )
 for ident, folder, expected, origin, size in SOURCES:
-    raw = json.loads((ROOT / "docs/concepts/nether-settlement-2.2" / folder / "MODEL_R1.json").read_text(encoding="utf-8"))
+    raw = json.loads((ROOT / "design/concepts/nether-settlement-2.2" / folder / "MODEL_R1.json").read_text(encoding="utf-8"))
     compact = json.loads((ROOT / "src/main/resources/data/slavicmyths/posad" / (ident + ".json")).read_text(encoding="utf-8"))
     assert compact["origin"] == list(origin) and compact["size"] == list(size), ident
     assert len(raw["blocks"]) == len(compact["blocks"]) == expected, ident

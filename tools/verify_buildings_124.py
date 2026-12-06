@@ -43,7 +43,7 @@ for f in (R/'data/minecraft/worldgen/template_pool/village').rglob('*.json'):
   if isinstance(processors,str):
    ns,path=processors.split(':');ref=f'data/{ns}/worldgen/processor_list/{path}.json';check((R/ref).exists() or ref in vanilla.namelist(),'Processors '+processors)
  before=[]
-for row in json.loads((v.ROOT/'docs/verification/village-1.2.4-mapping.json').read_text()):check(row['new'].startswith('slavicmyths:village/'),'Mapped '+row['old'])
+for row in json.loads((v.ROOT/'tests/verification/village-1.2.4-mapping.json').read_text()):check(row['new'].startswith('slavicmyths:village/'),'Mapped '+row['old'])
 before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in R.rglob('*') if f.is_file()};v.main();after={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in R.rglob('*') if f.is_file()};check(before==after,'All resources byte reproducible')
 if a.jar:
  with zipfile.ZipFile(a.jar) as z:
@@ -53,4 +53,4 @@ if a.jar:
     rel=f.relative_to(R).as_posix();check(rel in z.namelist(),'Bundled '+rel)
     if rel!='META-INF/neoforge.mods.toml':check(z.read(rel)==f.read_bytes(),'Production bytes '+rel)
 report={'version':version,'static_checks':checks,'showcase_per_palette':34,'catalog_templates':102,'total_nbt':len(list((R/'data/slavicmyths/structure/village').rglob('*.nbt'))),'mapped_elements':334,'client_launches':0,'jar':str(a.jar) if a.jar else None}
-(v.ROOT/f'docs/verification/village-{version}-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+(v.ROOT/f'tests/verification/village-{version}-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

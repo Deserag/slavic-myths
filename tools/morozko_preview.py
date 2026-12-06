@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/morozko-1.9.1';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/morozko-1.9.1';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  rig=json.loads((O/'morozko-rig.json').read_text());atlas=Image.open(A/'textures/entity/morozko.png');out=Image.new('RGB',(1200,750),'#142334');d=ImageDraw.Draw(out);d.text((20,15),'MOROZKO 1.9.1 - OFFLINE UV / CUBOID PREVIEW (NOT GAME QA)',fill='#DDE7EF')
  for panel,back in enumerate([False,True]):

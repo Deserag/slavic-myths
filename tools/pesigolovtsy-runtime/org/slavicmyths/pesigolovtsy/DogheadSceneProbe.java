@@ -19,7 +19,7 @@ import org.slavicmyths.pesigolovtsy.DogheadRules.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class DogheadSceneProbe {
  static boolean opened,started,finished;static int time,stage=-1,shot=-1;static DogheadEntity actor;static net.minecraft.world.entity.animal.Cow prey;
- static final Path OUT=Path.of("D:/slavic-myths/docs/verification/pesigolovtsy-1.6.5/client-frames");
+ static final Path OUT=Path.of("D:/slavic-myths/tests/verification/pesigolovtsy-1.6.5/client-frames");
  @SubscribeEvent public static void tick(ClientTickEvent.Post e){
   var mc=Minecraft.getInstance();mc.options.tutorialStep=net.minecraft.client.tutorial.TutorialSteps.NONE;
   if(!opened&&mc.screen instanceof TitleScreen&&System.getProperty("doghead.relog")!=null){opened=true;mc.createWorldOpenFlows().openWorld(System.getProperty("doghead.relog"),()->{});return;}

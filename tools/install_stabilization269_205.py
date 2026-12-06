@@ -9,7 +9,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/implementation/stabilization269-205-20261026'
+OUT = ROOT / 'history/implementation/stabilization269-205-20261026'
 VERSION = '2.0.5-HELL'
 MODS = Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-2.0.0-HELL/.minecraft/mods')
 JAR = ROOT / f'build/libs/slavicmyths-{VERSION}.jar'

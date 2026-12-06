@@ -53,7 +53,7 @@ report={'status':'PASS','instance':instance.as_posix(),'jar_count':7,'sha256_ver
         'manual_gameplay_verified':False,'official_component_metadata_verified':True,
         'official_neoforge_artifacts_checked':bool(repair)}
 import sys
-output=ROOT/('docs/verification/swamp-0.9.7/deployment-check.json' if '--swamp-rework' in sys.argv else 'docs/verification/kurgan-0.9.6/deployment-check.json' if '--kurgan-rework' in sys.argv else 'docs/verification/navigation-0.9.5/deployment-check.json' if '--navigation' in sys.argv else 'docs/port/deployment-check.json')
+output=ROOT/('tests/verification/swamp-0.9.7/deployment-check.json' if '--swamp-rework' in sys.argv else 'tests/verification/kurgan-0.9.6/deployment-check.json' if '--kurgan-rework' in sys.argv else 'tests/verification/navigation-0.9.5/deployment-check.json' if '--navigation' in sys.argv else 'maintenance/porting/deployment-check.json')
 output.parent.mkdir(parents=True,exist_ok=True)
 output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print('PASS: 7 installed JAR hashes, official PolyMC components, Java 21 override and unchanged legacy fallback. Client not launched.')

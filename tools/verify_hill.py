@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import json,zipfile,hashlib,struct,re,subprocess
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/serpent-hill-1.9.5';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.5.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/serpent-hill-1.9.5';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.5.jar';checks=0
 def need(ok,why):
  global checks;checks+=1
  if not ok:raise AssertionError(why)

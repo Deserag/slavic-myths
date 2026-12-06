@@ -6,7 +6,7 @@ R=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(R/'.tools/audio-libs'))
 import numpy as np
 import soundfile as sf
-A=R/'src/main/resources/assets/slavicmyths'; O=R/'docs/audio-review'; O.mkdir(exist_ok=True)
+A=R/'src/main/resources/assets/slavicmyths'; O=R/'art/audio/review'; O.mkdir(exist_ok=True)
 def sha(b): return hashlib.sha256(b).hexdigest()
 def write(name, rows, fields):
  with (O/name).open('w',encoding='utf-8-sig',newline='') as f:
@@ -74,7 +74,7 @@ def main():
    if 'EntityType.Builder' in decl:registered['slavicmyths:'+m[1]]=f'{p}:{s.count(chr(10),0,m.start())+1}'
   if p.endswith('/ModEntities.java'):
    for m in re.finditer(r'=\s*wildlife\("([a-z_]+)"',s):registered['slavicmyths:'+m[1]]=f'{p}:{s.count(chr(10),0,m.start())+1}'
- old=list(csv.DictReader((R/'docs/audit/creatures-1.9.8.1/CREATURES.csv').open(encoding='utf-8-sig')))
+ old=list(csv.DictReader((R/'history/audit/creatures-1.9.8.1/CREATURES.csv').open(encoding='utf-8-sig')))
  coverage=[]
  for entity in old:
   impl=entity['implementation'].split('.')[-1];chain=[];seen=set()

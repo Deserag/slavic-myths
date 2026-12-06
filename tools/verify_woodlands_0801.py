@@ -15,7 +15,7 @@ def png_pixels(p):
 
 def run():
  before=snapshot();generate();assert before==snapshot(),'Non-reproducible woodland resources'
- manifest=read(ROOT/'docs/verification/woodlands-0.8.0.1.json');assert len(manifest['blocks'])==69 and len(manifest['items'])==66
+ manifest=read(ROOT/'tests/verification/woodlands-0.8.0.1.json');assert len(manifest['blocks'])==69 and len(manifest['items'])==66
  java=(ROOT/'src/main/java/org/slavicmyths/wood/Woodlands.java').read_text()
  for k in KINDS:
   assert ('add("'+k+'"')in java or ('blocks.put("'+k+'"')in java,k

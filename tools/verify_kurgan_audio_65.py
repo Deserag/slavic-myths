@@ -59,7 +59,7 @@ def main():
    entry='org/slavicmyths/'+cls+'.class';check(z.read(entry)==(R/'build/classes/java/main'/entry).read_bytes(),'Compiled real dispatch parity '+cls)
   check(z.read('assets/slavicmyths/audio_licenses/kurgan-65.txt')==(A/'audio_licenses/kurgan-65.txt').read_bytes(),'Source attribution packaged')
   check(not any(n.startswith('art/') or n.startswith('tools/smoke/') for n in z.namelist()),'Review sources / test fixtures excluded from runtime JAR')
- receipt=json.loads((R/'docs/implementation/audio-60/POLYMC_INSTALLATION.json').read_text());check(sha(Path(receipt['installed_jar']))==receipt['sha256'],'Previously installed PolyMC JAR preserved')
+ receipt=json.loads((R/'history/implementation/audio-60/POLYMC_INSTALLATION.json').read_text());check(sha(Path(receipt['installed_jar']))==receipt['sha256'],'Previously installed PolyMC JAR preserved')
  report=dict(status='IN_PROGRESS_OWNER_PENDING',source_base=BASE,checks=len(checks),new_files=len(rows),existing_events_changed=41,existing_events_kept=6,new_contact_events=6,covered_types=KINDS,jar_sha256=sha(jar),runtime_launches=0,poly_mc_installed=False,hearing='NOT_LISTENED',owner_accepted=False,results=checks)
  (P/'gates.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:v for k,v in report.items() if k!='results'},indent=2))
 if __name__=='__main__':main()

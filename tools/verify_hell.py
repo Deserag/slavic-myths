@@ -57,7 +57,7 @@ def main():
         assert not extra or args.with_navya and all(n.startswith('tags/') for n in extra), ('Unexpected vanilla override', extra)
         allowed=set()
         if args.with_navya:
-            manifest=json.loads((ROOT/'docs/implementation/navya-grove/asset-manifest.json').read_text())
+            manifest=json.loads((ROOT/'history/implementation/navya-grove/asset-manifest.json').read_text())
             allowed={'slavicmyths:'+n for group in ['geology','wood','flora'] for n in manifest[group]} | {'slavicmyths:navya_grove','#slavicmyths:navya_logs','slavicmyths:navya_wall_sign','slavicmyths:navya_wall_hanging_sign'}
         for name in extra:
             data=json.loads((RES/name).read_text());assert data.get('replace') is False and all(v in allowed for v in data['values']),('Unexpected additive Navya tag',name)
@@ -79,7 +79,7 @@ def main():
                 assert not any('HellColumns' in n or n.startswith('org/slavicmyths/verify/') for n in artifact.namelist())
             receipt['jar'] = str(args.jar.resolve())
             receipt['jarSha256'] = hashlib.sha256(args.jar.read_bytes()).hexdigest()
-        out=ROOT/'docs/implementation/hell-patch1/resource-check.json'
+        out=ROOT/'history/implementation/hell-patch1/resource-check.json'
         out.parent.mkdir(parents=True,exist_ok=True)
         out.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(receipt,indent=2))

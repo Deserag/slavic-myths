@@ -8,7 +8,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 java = root / "src/main/java/org/slavicmyths/posad"
-source = root / "docs/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/2.2_KUZNECHNY_DVOR_MODEL_R1.json"
+source = root / "design/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/2.2_KUZNECHNY_DVOR_MODEL_R1.json"
 forge = json.loads(source.read_text(encoding="utf-8"))
 assert forge["placed_blocks"] == len(forge["voxels"]) == 1901
 assert len(forge["chests"]) == 5

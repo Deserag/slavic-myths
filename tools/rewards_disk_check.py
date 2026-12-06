@@ -1,7 +1,7 @@
 """Read actual vanilla PlayerDataStorage output; not a claim of real client relog."""
 from pathlib import Path
 import gzip,struct,re,json,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/rewards-1.7.6'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/rewards-1.7.6'
 log=(O/'runtime-final.log').read_text(encoding='utf-8',errors='replace')
 owner=re.search(r'REWARDS_PLAYER_SAVE ([0-9a-f-]+)',log).group(1)
 run=json.loads((O/'runtime-selection.json').read_text())['run']

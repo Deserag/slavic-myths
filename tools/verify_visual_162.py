@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, zipfile, hashlib
 from PIL import Image
-R=Path(__file__).resolve().parents[1];J=R/'build/libs/slavicmyths-1.6.2.jar';out=R/'docs/verification/visual-1.6.2';out.mkdir(parents=True,exist_ok=True);checks=0
+R=Path(__file__).resolve().parents[1];J=R/'build/libs/slavicmyths-1.6.2.jar';out=R/'tests/verification/visual-1.6.2';out.mkdir(parents=True,exist_ok=True);checks=0
 def need(b,s):
  global checks;checks+=1
  if not b:raise AssertionError(s)

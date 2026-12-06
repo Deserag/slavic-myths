@@ -8,7 +8,7 @@ import java.nio.file.*;
 import java.util.*;
 public final class Weapons87Thrown {
  public static void main(String[] args)throws Exception {
-  var gson=new GsonBuilder().registerTypeAdapter(ItemTransform.class,new ItemTransform.Deserializer()).setPrettyPrinting().create();var rows=JsonParser.parseString(Files.readString(Path.of("docs/implementation/weapons87/thrown-native-inputs.json"))).getAsJsonArray();var output=new JsonArray();int checks=0;
+  var gson=new GsonBuilder().registerTypeAdapter(ItemTransform.class,new ItemTransform.Deserializer()).setPrettyPrinting().create();var rows=JsonParser.parseString(Files.readString(Path.of("history/implementation/weapons87/thrown-native-inputs.json"))).getAsJsonArray();var output=new JsonArray();int checks=0;
   for(var raw:rows){var row=raw.getAsJsonObject();boolean knife=row.get("family").getAsString().equals("throwing_knife");
    for(float yaw:new float[]{0,45,90,180,-135})for(float pitch:new float[]{-45,0,35})for(boolean after:new boolean[]{false,true}){
     var pose=new PoseStack();if(after)WeaponProjectileRenderer.flightPose(pose,yaw,pitch,knife);else{pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yaw-90));pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(pitch-45));}
@@ -19,6 +19,6 @@ public final class Weapons87Thrown {
     var sample=new JsonObject();sample.add("id",row.get("id"));sample.addProperty("yaw",yaw);sample.addProperty("pitch",pitch);sample.addProperty("after",after);sample.addProperty("direction_dot",dot);sample.add("matrix",gson.toJsonTree(pose.last().pose().get(new float[16])));output.add(sample);checks++;
    }
   }
-  if(rows.size()!=14||checks!=420)throw new AssertionError("Missing thrown coverage");Files.writeString(Path.of("docs/implementation/weapons87/continuation53/thrown-native.json"),gson.toJson(output));System.out.println("PASS:14 IDs x15 actual flight poses x2 contexts; BEFORE axis perpendicular, AFTER tip follows velocity; no world/entity/game created.");
+  if(rows.size()!=14||checks!=420)throw new AssertionError("Missing thrown coverage");Files.writeString(Path.of("history/implementation/weapons87/continuation53/thrown-native.json"),gson.toJson(output));System.out.println("PASS:14 IDs x15 actual flight poses x2 contexts; BEFORE axis perpendicular, AFTER tip follows velocity; no world/entity/game created.");
  }
 }

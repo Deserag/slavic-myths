@@ -4,13 +4,13 @@ Nature/trait tags integrate with existing CreatureProperties; tier budgets stay 
 from pathlib import Path
 import csv,json,re,hashlib
 import creatures79_inventory as old_inventory
-R=Path(__file__).resolve().parents[1];D=R/'docs/implementation/nether-creature-balance';T=R/'src/main/resources/data/slavicmyths/tags/entity_type'
+R=Path(__file__).resolve().parents[1];D=R/'history/implementation/nether-creature-balance';T=R/'src/main/resources/data/slavicmyths/tags/entity_type'
 ALIASES={'UNCONFIRMED:whisperer':'sheptun','UNCONFIRMED:shardling':'oskolnik','UNCONFIRMED:glowbat':'gulokryl','UNCONFIRMED:echo_beast':'ekhovik','UNCONFIRMED:sporeling':'griboshmyg','UNCONFIRMED:posten':'posten'}
 FIX={'rootling':('PLANT',['EARTH_AFFINITY']),'pekelnik':('ELEMENTAL',['FIRE_AFFINITY']),'ekhovik':('MYTHICAL_BEAST',[]),'griboshmyg':('PLANT',[])}
 
 def main():
- D.mkdir(parents=True,exist_ok=True);historical=R/'docs/audit/creatures-1.9.8.1/CREATURES.csv';historic_sha=hashlib.sha256(historical.read_bytes()).hexdigest()
- rows=list(csv.DictReader((R/'docs/balance/NETHER_CREATURES_2.0_X_DRAFT.csv').open(encoding='utf-8-sig')))
+ D.mkdir(parents=True,exist_ok=True);historical=R/'history/audit/creatures-1.9.8.1/CREATURES.csv';historic_sha=hashlib.sha256(historical.read_bytes()).hexdigest()
+ rows=list(csv.DictReader((R/'specifications/balance/NETHER_CREATURES_2.0_X_DRAFT.csv').open(encoding='utf-8-sig')))
  source={r['id']:r for r in old_inventory.inventory()};new=[]
  for r in rows:
   if r['entity_id'] in ALIASES:r['entity_id']='slavicmyths:'+ALIASES[r['entity_id']]
@@ -48,7 +48,7 @@ def main():
   entry=merged[r['entity_id']];entry.update(name=r['display_name_ru'],group=r['combat_role'],danger_level=r['proposed_danger_level'],danger_status='OWNER_REVIEW_PROPOSED',current_max_health=r['current_hp_source_or_contract'],current_base_damage=r['current_attack_damage_attribute'],base_damage_status='SOURCE_ONLY;NOT_REBALANCED',types_status='SOURCE_TAGGED;RUNTIME_NOT_RUN',registry_source=r['source'],forms_reference='Sheptun: variants0..3 in one EntityType' if r['entity_id'].endswith(':sheptun') else '')
  for id,r in merged.items():
   if id not in source:r['source_registry_status']='HISTORICAL_ONLY_NOT_MATCHED'
- with (R/'docs/balance/CREATURES_2.0.csv').open('w',newline='',encoding='utf-8') as f:
+ with (R/'specifications/balance/CREATURES_2.0.csv').open('w',newline='',encoding='utf-8') as f:
   writer=csv.DictWriter(f,fields);writer.writeheader();writer.writerows(merged[id] for id in sorted(merged))
  # Exhaustive source callsite ledger; unresolved expressions remain explicit, never fake target budgets.
  actions=[]
@@ -56,7 +56,7 @@ def main():
   for p in (R/'src/main/java/org/slavicmyths'/folder).glob('*.java'):
    for line,s in enumerate(p.read_text(encoding='utf-8').splitlines(),1):
     if '.hurt(' in s or 'Action(int release' in s or re.search(r'(CLAWS|FRACTURE|ERUPTION)\(\d',s):actions.append({'source':p.relative_to(R).as_posix()+':'+str(line),'source_expression':s.strip(),'target_budget':'NOT_APPLIED;OWNER_REVIEW_PROPOSED','runtime':'NOT_RUN'})
- with (R/'docs/balance/ATTACKS_2.0.csv').open('w',newline='',encoding='utf-8') as f:
+ with (R/'specifications/balance/ATTACKS_2.0.csv').open('w',newline='',encoding='utf-8') as f:
   writer=csv.DictWriter(f,list(actions[0]));writer.writeheader();writer.writerows(actions)
  with (D/'TARGET_COMBAT_PROFILE.tsv').open('w',newline='',encoding='utf-8') as f:
   fields=['entity_id','proposed_danger_level','approved_scale_A4_for_level']+['A'+str(i) for i in range(1,8)]+['status'];wr=csv.DictWriter(f,fields,delimiter='\t');wr.writeheader()

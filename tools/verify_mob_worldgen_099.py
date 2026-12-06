@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
-OUT = ROOT / 'docs/verification/mob-worldgen-0.9.9'
+OUT = ROOT / 'tests/verification/mob-worldgen-0.9.9'
 parser = argparse.ArgumentParser()
 parser.add_argument('--jar', type=Path)
 args = parser.parse_args()

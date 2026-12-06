@@ -17,7 +17,7 @@ public final class FinistModelOffline {
   if(cubes!=17)throw new AssertionError("Quiver pieces="+cubes);checks++;
   var definitions=org.slavicmyths.military.WolfStoryDefinition.ALL;
   if(definitions.size()!=4||!definitions.get(3).rewardPolicy().equals("FUTURE_LOCKED"))throw new AssertionError("Story definitions");checks+=2;
-  java.nio.file.Path out=java.nio.file.Path.of("docs/verification/grey_wolf_1.4.2/previews/quiver-native-geometry.json");java.nio.file.Files.createDirectories(out.getParent());java.nio.file.Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(geometry));
+  java.nio.file.Path out=java.nio.file.Path.of("tests/verification/grey_wolf_1.4.2/previews/quiver-native-geometry.json");java.nio.file.Files.createDirectories(out.getParent());java.nio.file.Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(geometry));
   System.out.println("FINIST_NATIVE_MODEL_OFFLINE PASS checks="+checks+" cubes="+cubes+"; no client/server launched");
  }
 }

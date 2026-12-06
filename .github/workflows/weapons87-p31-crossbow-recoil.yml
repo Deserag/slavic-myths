@@ -39,7 +39,7 @@ jobs:
         with:
           name: weapons87-p31-client-recoil-source-and-jar
           path: |
-            docs/implementation/weapons87/blueprints/p31-crossbow-recoil/*.png
-            docs/implementation/weapons87/blueprints/p31-crossbow-recoil/*.json
+            history/implementation/weapons87/blueprints/p31-crossbow-recoil/*.png
+            history/implementation/weapons87/blueprints/p31-crossbow-recoil/*.json
             build/libs/slavicmyths-*.jar
           retention-days: 14

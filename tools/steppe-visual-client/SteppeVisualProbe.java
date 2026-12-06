@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.event.*;
 public final class SteppeVisualProbe {
  private static final String[] IDS=System.getProperty("steppe.visual.ids", "polkan_spear,polkan_bow,polkan_axe,skarapeya_blade,skarapeya_gusli,skarapeya_whip,skarapeya_needle,steppe_sword,steppe_axe,steppe_mace,steppe_halberd,steppe_scythe,steppe_spear,steppe_bow,steppe_crossbow").split(",");
  private static boolean opened,ready,requested;private static int ticks=-40,scene=-1;private static final Set<String> frames=new HashSet<>();
- private static final Path OUT=Path.of("docs/technical-audit/steppe-visual-captures");
+ private static final Path OUT=Path.of("history/technical-audit/steppe-visual-captures");
  @SubscribeEvent public static void tick(ClientTickEvent.Post e){var mc=Minecraft.getInstance();try{
   mc.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).set(.1D);
   if(mc.screen!=null&&mc.screen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")){mc.setScreen(new TitleScreen());return;}

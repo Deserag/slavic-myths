@@ -16,7 +16,7 @@ public final class IslandsOffline {
  public static void main(String[] args)throws Exception {
   net.neoforged.fml.loading.LoadingModList.of(List.of(),List.of(),List.of(),List.of(),Map.of());
   net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();
-  var output=Path.of("docs/implementation/burning-islands-205");Files.createDirectories(output);
+  var output=Path.of("history/implementation/burning-islands-205");Files.createDirectories(output);
   var rigs=new JsonObject();int frames=0;
   for(var kind:IslandsContent.Kind.values()){
    String name=kind.name().toLowerCase(Locale.ROOT);

@@ -68,4 +68,4 @@ for (ka,a),(kb,b) in itertools.combinations(recipes.items(),2):
   overlap=all(any(x&y for y in bb) for x in aa) and all(any(y&x for x in aa) for y in bb)
  if overlap:process_conflicts.append([ka,kb])
 report={'recipes':len(recipes),'supported':len(supported),'conflicts':conflicts,'process_overlap_candidates':process_conflicts,'unresolved_tags':sorted(unresolved),'other_serializers':sorted({r.get('type','') for k,r in recipes.items() if k.startswith('slavicmyths:') and k not in supported})}
-p=ROOT/'docs/implementation/feedback-20261024/recipe-audit.json';p.write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+p=ROOT/'history/implementation/feedback-20261024/recipe-audit.json';p.write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

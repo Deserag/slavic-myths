@@ -64,4 +64,4 @@ if args.jar:
   for p in R.rglob('*'):
    if p.is_file() and p.relative_to(R).as_posix()!='META-INF/neoforge.mods.toml':check(jar.read(p.relative_to(R).as_posix())==p.read_bytes(),'exact packaged resource '+str(p))
  report.update(sha256=hashlib.sha256(args.jar.read_bytes()).hexdigest(),jar=str(args.jar))
-report['checks']=checks;(v.ROOT/f'docs/verification/gorodishche-{version}-static.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+report['checks']=checks;(v.ROOT/f'tests/verification/gorodishche-{version}-static.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

@@ -23,7 +23,7 @@ import org.slavicmyths.yaga.*;
 import org.slavicmyths.tales.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class FeedbackProbe {
- static boolean enabled,opened,working,done,reload,painted;static volatile boolean ready;static int phase,age,attempt,giver;static long started;static UUID yaga,cat;static Vec3 home;static final List<String> rows=new ArrayList<>();static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/feedback19765/client");
+ static boolean enabled,opened,working,done,reload,painted;static volatile boolean ready;static int phase,age,attempt,giver;static long started;static UUID yaga,cat;static Vec3 home;static final List<String> rows=new ArrayList<>();static final Path OUT=Path.of("D:/slavic-myths/history/implementation/feedback19765/client");
  public static void begin(){enabled=true;}
  static void record(String line){rows.add(line);System.out.println("FEEDBACK65 "+line);}
  static void save()throws Exception{Files.writeString(OUT.resolve("research-results.txt"),String.join("\n",rows)+"\n");}
@@ -36,7 +36,7 @@ public final class FeedbackProbe {
  }
  @SubscribeEvent public static void tick(ClientTickEvent.Post e)throws Exception{
   if(!enabled||done||working)return;var mc=Minecraft.getInstance();if(mc.screen!=null&&mc.screen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")){mc.setScreen(new TitleScreen());return;}
-  if(!opened&&mc.screen instanceof TitleScreen){opened=true;Files.createDirectories(OUT);mc.options.pauseOnLostFocus=false;mc.options.guiScale().set(2);mc.options.framerateLimit().set(120);mc.resizeDisplay();String name=Files.readString(Path.of("D:/slavic-myths/docs/implementation/guides236/normal-world/world.txt")).trim();mc.createWorldOpenFlows().openWorld(name,()->{});return;}
+  if(!opened&&mc.screen instanceof TitleScreen){opened=true;Files.createDirectories(OUT);mc.options.pauseOnLostFocus=false;mc.options.guiScale().set(2);mc.options.framerateLimit().set(120);mc.resizeDisplay();String name=Files.readString(Path.of("D:/slavic-myths/history/implementation/guides236/normal-world/world.txt")).trim();mc.createWorldOpenFlows().openWorld(name,()->{});return;}
   if(mc.player==null||mc.level==null||mc.getSingleplayerServer()==null)return;
   if(phase>=50){visual(mc);return;}if(++age%20!=0)return;working=true;
   mc.getSingleplayerServer().execute(()->{try{

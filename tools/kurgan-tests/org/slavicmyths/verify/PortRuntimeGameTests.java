@@ -69,7 +69,7 @@ public final class PortRuntimeGameTests {
     }
     @GameTest(template="port_empty",timeoutTicks=100)
     public static void registries(GameTestHelper test)throws Exception{
-        var baseline=com.google.gson.JsonParser.parseString(Files.readString(root().resolve("docs/port/registry-parity-0.9.4.json"))).getAsJsonObject();
+        var baseline=com.google.gson.JsonParser.parseString(Files.readString(root().resolve("maintenance/porting/registry-parity-0.9.4.json"))).getAsJsonObject();
         int checked=0;
         for(var raw:baseline.getAsJsonArray("entries")){
             var row=raw.getAsJsonObject();String kind=row.get("kind").getAsString();

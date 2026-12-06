@@ -3,7 +3,7 @@ from pathlib import Path
 import datetime, hashlib, json, shutil, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'docs/verification/combat-feedback-2026-10-09'
+REPORT = ROOT / 'tests/verification/combat-feedback-2026-10-09'
 INSTANCE = Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing').resolve()
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def is_mod(path):

@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/pesigolovtsy/meshes.json').read_text());out=R/'docs/verification/pesigolovtsy-1.6.5';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];data=json.loads((R/'work/pesigolovtsy/meshes.json').read_text());out=R/'tests/verification/pesigolovtsy-1.6.5';out.mkdir(parents=True,exist_ok=True)
 def sheet(panels,name):
  canvas=Image.new('RGB',(1600,550*math.ceil(len(panels)/4)),(35,41,50));draw=ImageDraw.Draw(canvas)
  for i,(role,state,rotation) in enumerate(panels):

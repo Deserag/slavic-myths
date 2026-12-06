@@ -1,13 +1,13 @@
 """Production/UI gates against the installed 1.7.7 release; no historical claims reused."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import json,zipfile,hashlib,struct,re
 from PIL import Image
 from check_event_subscribers import check as check_subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/ui-1.7.8';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/ui-1.7.8';O.mkdir(parents=True,exist_ok=True)
 checks=0
 def check(value,label):
  global checks

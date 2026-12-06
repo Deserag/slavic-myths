@@ -90,7 +90,7 @@ public final class HellColumns {
                 System.out.println(name+" seed="+seed+" x="+origin[0]+" z="+origin[1]+" open48="+openColumns+" maxGap="+maxGap);
             }
         }
-        Path out = Path.of("docs/implementation/hell-patch1/"+name+"-columns.json");
+        Path out = Path.of("history/implementation/hell-patch1/"+name+"-columns.json");
         Files.createDirectories(out.getParent());
         Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(rows));
         System.out.println("Native base-column sample complete: "+out+". Surface/features/structures/portals/MSPT NOT_RUN; game/server launches 0.");

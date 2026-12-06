@@ -12,7 +12,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CONCEPT = ROOT / "docs/concepts/nether-settlement-2.2"
+CONCEPT = ROOT / "design/concepts/nether-settlement-2.2"
 STRUCTURES = ROOT / "src/main/resources/data/slavicmyths/structure/posad"
 
 

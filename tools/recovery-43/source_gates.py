@@ -41,13 +41,13 @@ def main():
     changed=git('diff','--name-only',BASE,'--','src/main/java').decode().splitlines()
     need(set(changed)=={'src/main/java/org/slavicmyths/poloz/PolozEvents.java','src/main/java/org/slavicmyths/client/GuardianClient.java'},'only two production Java changes')
     need(not git('diff','--name-only',BASE,'--','src/main/resources','art'),'resources/art unchanged')
-    for path in ['README.md','CHANGELOG.md','docs/VERSIONING.md','docs/CONTENT_CATALOG.md','docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md']:
+    for path in ['README.md','CHANGELOG.md','maintenance/VERSIONING.md','specifications/systems/CONTENT_CATALOG.md','maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md']:
         p=R/path;body=p.read_text('utf8')
         for target in re.findall(r'\]\(([^)]+)\)',body):
             if '://' in target or target.startswith('#'):continue
             clean=target.split('#')[0];need((p.parent/clean).exists(),'broken link '+path+' -> '+target);checks['links']+=1
     need(not re.search(r'(?<![A-Za-z])[A-Za-z]:[/\\]|pavel|token=',(R/'README.md').read_text('utf8'),re.I),'no private absolute paths in README')
-    manifest=json.loads((R/'docs/maintenance/issue-43/TRACKED_ARTIFACTS.json').read_text('utf8'))
+    manifest=json.loads((R/'maintenance/archive/issue-43/TRACKED_ARTIFACTS.json').read_text('utf8'))
     tracked=set(git('ls-files','-z').decode().split('\0'))
     for row in manifest['files']:
         if row['category']!='historical_tool':need(row['path'] not in tracked,'junk still tracked '+row['path']);continue
@@ -63,6 +63,6 @@ def main():
     need('BUILD SUCCESSFUL' in log and '> Task :clean' in log,'actual clean build')
     need(not re.search(r'^> Task :\S*(?:runClient|runServer|gameTest|GameTest)',log,re.M),'no game task')
     report={'status':'PASS','source_version':version,'checks':checks,'jar_sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'jar_bytes':jar.stat().st_size,'minecraft_launches':0,'server_launches':0,'gametest_launches':0,'runtime_acceptance':'NOT_RUN','build_compileJava':'FROM-CACHE' if '> Task :compileJava FROM-CACHE' in log else 'EXECUTED'}
-    (R/'docs/maintenance/issue-43/FINAL_GATES.json').write_text(json.dumps(report,indent=2)+'\n','utf8');print(json.dumps(report))
+    (R/'maintenance/archive/issue-43/FINAL_GATES.json').write_text(json.dumps(report,indent=2)+'\n','utf8');print(json.dumps(report))
 
 if __name__=='__main__':main()

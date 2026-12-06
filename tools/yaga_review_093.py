@@ -3,7 +3,7 @@ from pathlib import Path
 import json,re,sys
 from PIL import Image,ImageDraw
 import world_boss_models_092 as review
-R=Path(__file__).resolve().parents[1];review.OUT=R/'docs/verification/yaga-0.9.3';review.OUT.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];review.OUT=R/'tests/verification/yaga-0.9.3';review.OUT.mkdir(exist_ok=True)
 review.PAL=['#b8a785','#ae9b54','#827a70','#3e3433','#6d382f','#614835','#c1b498','#71483b','#cebd94','#292420']
 s=(R/'src/main/java/org/slavicmyths/client/BabaYagaModel.java').read_text('utf-8')
 pat=r'a\("([^"\n]+)","([^"\n]*)",([^;\n]+)\);'

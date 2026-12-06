@@ -1,7 +1,7 @@
 """Scope/compatibility and pure rules gates for the current package; no generators."""
 from pathlib import Path
 import subprocess,json,zipfile,hashlib,re
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/items286-20261026';B=R/'build/items286-rules';B.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/items286-20261026';B=R/'build/items286-rules';B.mkdir(parents=True,exist_ok=True)
 BASE='79ff212c447080a6c333cb85d5f0e24956d89101'
 allowed={'src/main/java/org/slavicmyths/farming/WateringCanItem.java','src/main/java/org/slavicmyths/yaga/YagaUtilityItem.java'}
 def git(*args):return subprocess.check_output(['git',*args],cwd=R)

@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw
 from hero_visual_style import prepare, pixel, face
 R=Path(__file__).resolve().parents[1]
 A=R/'src/main/resources/assets/slavicmyths'
-O=R/'docs/verification/bogatyr-1.7.1';O.mkdir(parents=True,exist_ok=True)
-S=R/'docs/specs/1.7.1'
+O=R/'tests/verification/bogatyr-1.7.1';O.mkdir(parents=True,exist_ok=True)
+S=R/'specifications/versions/1.7.1'
 PALETTE={'steel':('92969D','454B55','B3B4B2'),'red':('A63C36','6C282B','C39A56'),
  'fur':('AEA79B','756F6A','D4CBBF'),'leather':('6C4531','39281F','9C7452'),
  'skin':('C99773','895F47','E0B293'),'hair':('493125','2D211B','72513C'),

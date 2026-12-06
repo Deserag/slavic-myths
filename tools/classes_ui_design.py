@@ -7,7 +7,7 @@ from collections import defaultdict
 import csv,io,json,math,re,hashlib,zipfile
 from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/media/classes-ui-redesign';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'art/media/classes-ui-redesign';OUT.mkdir(parents=True,exist_ok=True)
 ASSETS=ROOT/'src/main/resources/assets/slavicmyths'
 MC=Path('C:/Users/pavel/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
 C={'bg':'#17120F','tree':'#201914','panel':'#2B2119','button':'#463022','hover':'#5C4029','gold':'#D5B16D','bronze':'#8A6745','text':'#F2E8D8','muted':'#CBBBA4','disabled':'#988A7A','error':'#F09B91','available':'#DCC37D','learned':'#A8BF82'}

@@ -30,7 +30,7 @@ def main():
    assert row['seconds']/.94<24/20
    assert hashlib.sha256((R/'src/main/resources/assets/slavicmyths/sounds'/row['file']).read_bytes()).hexdigest()==row['sha256']
  report=dict(status='PASS_OFFLINE',scripts=['morozko_assets.py --audio-only','karachun_assets.py --audio-only'],production_files=len(before),production_unchanged=True,legacy_synthesis_executed=False,geometry_generators_executed=False,duration_budgets='PASS_DECODED_FILES_NOT_RUNTIME',runtime='NOT_RUN',owner_accepted=False)
- (R/'docs/audio-review/FROST_RESTORER_GATES.json').write_text(json.dumps(report,indent=2)+'\n')
+ (R/'art/audio/review/FROST_RESTORER_GATES.json').write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps(report,indent=2))
 
 if __name__=='__main__':main()

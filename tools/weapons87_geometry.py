@@ -3,7 +3,7 @@ from pathlib import Path
 import copy,functools,io,json,math,zipfile
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets';O=R/'docs/implementation/weapons87';Z=zipfile.ZipFile(Path.home()/'.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets';O=R/'history/implementation/weapons87';Z=zipfile.ZipFile(Path.home()/'.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar')
 def rotation(a):
  x,y,z=np.radians(a);cx,sx=np.cos(x),np.sin(x);cy,sy=np.cos(y),np.sin(y);cz,sz=np.cos(z),np.sin(z)
  return np.array([[1,0,0],[0,cx,-sx],[0,sx,cx]])@np.array([[cy,0,sy],[0,1,0],[-sy,0,cy]])@np.array([[cz,-sz,0],[sz,cz,0],[0,0,1]])

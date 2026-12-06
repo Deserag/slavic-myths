@@ -108,7 +108,7 @@ public final class Tugarin56Offline {
     }
    }
   }
-  var path=Path.of(System.getProperty("slavicmyths.tugarin56Output",baseline?"docs/implementation/tugarin-56/before-native.json.gz":"build/tugarin-56/after-native.json.gz"));Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+  var path=Path.of(System.getProperty("slavicmyths.tugarin56Output",baseline?"history/implementation/tugarin-56/before-native.json.gz":"build/tugarin-56/after-native.json.gz"));Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   System.out.println("TUGARIN_56_NATIVE "+(baseline?"BASELINE":"PASS")+" checks="+checks+" forms=4 poses="+keys.size()+"; no world/bootstrap");
  }
 }

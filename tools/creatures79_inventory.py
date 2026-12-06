@@ -1,7 +1,7 @@
 """Current source registration + resolved static tag inventory, not a launched runtime registry."""
 from pathlib import Path
 import csv,json,re,hashlib,zipfile
-R=Path(__file__).resolve().parents[1];J=R/'src/main/java/org/slavicmyths';O=R/'docs/implementation/creatures-79';T=R/'src/main/resources/data/slavicmyths/tags/entity_type'
+R=Path(__file__).resolve().parents[1];J=R/'src/main/java/org/slavicmyths';O=R/'history/implementation/creatures-79';T=R/'src/main/resources/data/slavicmyths/tags/entity_type'
 LEGACY=['bleed_immune','class_bloodless','silver_vulnerable','class_mythical','class_control_resistant','control_immune','combat_protected','village_hostiles','ominous_aura_immune']
 def inventory():
  rows=[]
@@ -44,7 +44,7 @@ def validation_error(id,natures,traits,expected=None,is_new=False):
  return None
 
 def main():
- rows=inventory();resolved=tags();old={r['entity_type']:r for r in csv.DictReader((R/'docs/audit/creatures-1.9.8.1/CREATURES.csv').open(encoding='utf-8-sig'))};approved=json.loads((O/'approved-primary.json').read_text(encoding='utf-8'));primary={"slavicmyths:"+i:n for n,ids in approved.items() for i in ids};assert len(primary)==69
+ rows=inventory();resolved=tags();old={r['entity_type']:r for r in csv.DictReader((R/'history/audit/creatures-1.9.8.1/CREATURES.csv').open(encoding='utf-8-sig'))};approved=json.loads((O/'approved-primary.json').read_text(encoding='utf-8'));primary={"slavicmyths:"+i:n for n,ids in approved.items() for i in ids};assert len(primary)==69
  assert not(set(old)-{r['id'] for r in rows}),'Old registration missing'
  typed=[];fail=[]
  for row in rows:

@@ -18,5 +18,5 @@ report={'kind':'working source export, NOT remote release clone','source_directo
         'original_sha256':hashlib.sha256(original.read_bytes()).hexdigest(),
         'rebuilt_sha256':hashlib.sha256(rebuilt.read_bytes()).hexdigest(),
         'remote_release_clone':'NOT RUN: no authorized release commit/branch yet'}
-(ROOT/'docs/maintenance/clean-source-verification-1.2.5.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+(ROOT/'maintenance/archive/clean-source-verification-1.2.5.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(report))

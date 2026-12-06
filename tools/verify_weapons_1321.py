@@ -51,10 +51,10 @@ with zipfile.ZipFile(jar) as archive:
   check('org/slavicmyths/'+cls+'.class' in names,'Missing class '+cls)
 
 # The installed 1.3.1 receipt is a verified local baseline; it is read, never modified here.
-receipt=json.loads((ROOT/'docs/verification/polymc-1.3.1-installation.json').read_text())
+receipt=json.loads((ROOT/'tests/verification/polymc-1.3.1-installation.json').read_text())
 baseline=Path(receipt['installed'])
 if not baseline.exists():
- installation=json.loads((ROOT/'docs/verification/polymc-1.3.2.1-installation.json').read_text())
+ installation=json.loads((ROOT/'tests/verification/polymc-1.3.2.1-installation.json').read_text())
  baseline=Path(installation['previous_jar'])
 check(hashlib.sha256(baseline.read_bytes()).hexdigest()==receipt['sha256'],'Legacy baseline changed')
 legacy=0
@@ -65,5 +65,5 @@ with zipfile.ZipFile(baseline) as old:
 report={'version':version,'checks':checks,'new_item_ids':sorted(ids),'new_items':len(ids),'weapon_forms':30,'materials':7,'bench_recipes':36,'part_recipes':23,
         'legacy_resources_preserved':legacy,'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'bytes':jar.stat().st_size,'jar':str(jar),
         'client_launches':0,'client_visual_acceptance':False,'performance_measured':False}
-(ROOT/'docs/verification/weapons-1.3.2.1-resources.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(ROOT/'tests/verification/weapons-1.3.2.1-resources.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in report.items() if k!='new_item_ids'}))

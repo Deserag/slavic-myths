@@ -5617,7 +5617,7 @@
   "command.slavicmyths.help.title": "Commands: %s",
   "command.slavicmyths.help.usage": "  %s",
   "command.slavicmyths.help.unknown": "Category not found or unavailable. Use /slavicmyths help.",
-  "command.slavicmyths.help.more": "More: /slavicmyths help %s. Full reference: docs/COMMANDS.md.",
+  "command.slavicmyths.help.more": "More: /slavicmyths help %s. Full reference: guides/COMMANDS.md.",
   "command.slavicmyths.player_required": "This command must be run by a player.",
   "frost191.icicles_status": "Icicles [%s]: %s",
   "frost191.wave_status": "Frost wave [%s]: %s",

@@ -4,7 +4,7 @@ import sys,json,functools,io
 import numpy as np
 from PIL import Image,ImageDraw
 import armor88_preview as paint
-R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-full'
+R=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-full'
 @functools.lru_cache(maxsize=256)
 def tex(n,before):
  if n.startswith('minecraft:'):return np.array(Image.open(io.BytesIO(paint.Z.read('assets/minecraft/'+n.split(':')[1]))).convert('RGBA'))

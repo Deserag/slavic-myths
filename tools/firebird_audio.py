@@ -31,5 +31,5 @@ for k,(name,count,duration) in enumerate(zip(names,counts,durations)):
   manifest.append({'file':str(ogg.relative_to(assets)),'duration':length,'channels':1,'sample_rate':sr,'sha256':hashlib.sha256(ogg.read_bytes()).hexdigest(),'source':'original deterministic synthesis; tools/firebird_audio.py'})
  sounds['firebird_'+name]={'sounds':entries}
 (assets/'sounds.json').write_text(json.dumps(sounds,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-p=ROOT/'docs/firebird/audio-manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
+p=ROOT/'design/firebird/audio-manifest.json';p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
 print(len(manifest),'original mono Vorbis variants')

@@ -4,7 +4,7 @@ Offline source evidence, never starts Minecraft or substitutes concept renders.
 from pathlib import Path
 import json
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/boss-runes-103'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/boss-runes-103'
 def main():
  rows=json.loads((O/'inventory.json').read_text(encoding='utf-8'))[:10]
  font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',13)

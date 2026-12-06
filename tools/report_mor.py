@@ -1,7 +1,7 @@
 """Final evidence report; retain prior status/history and parallel installation reports."""
 from pathlib import Path
 import json,hashlib
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/mor-1.8.1'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/mor-1.8.1'
 g=json.loads((O/'resource-gates.json').read_text());i=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
 assert g['status']==i['status']=='PASS' and g['sha256']==i['sha256']
 assert hashlib.sha256((R/'build/libs/slavicmyths-1.8.1.jar').read_bytes()).hexdigest()==g['sha256']
@@ -114,11 +114,11 @@ status=f'''## Мор — финальная реализация 1.8.1, 2026-10-
 Четыре старых entity IDs получили сохраняемые/synced моровые формы:50tick transition, fraction-preserving HP modifiers,9 спецприёмов включая одноразовых двух двойников змея30HP, rare natural4% day8/>160/Overworld, creative Склянка мора и одна existing Book discovery. Четыре native mor rigs/atlases/action poses, реальные vanilla sounds; ordinary geometry/assets/IDs сохранены. Bossbar/Jade HP скрываются на время двойников, configs не меняются. Будущие1.8.0 макеты/системы не переносились.
 
 Final clean build PASS;{g['offline_assertions']} offline assertions/{g['native_profiles']} native profiles,71 UI helpers,{g['checks']} production/resource checks и174 subscribers PASS. Это не игровые тесты: Codex client/server starts0/0; visual/audio/combat/MP/rejoin/MSPT REQUIRES_MANUAL_QA/NOT_RUN. Финальный SHA `{g['sha256']}` установлен в PolyMC Testing с backup промежуточной1.8.1;{i['other_files_preserved']} прочих файлов сохранены. Миры/1.16.5 не менялись; commit нет. [Отчёт](verification/mor-1.8.1/REPORT.md), [установка](verification/mor-1.8.1/POLYMC_INSTALLATION.md). Старые записи ниже описывают свои, в том числе промежуточные, артефакты.'''
-prepend('docs/PROJECT_STATUS.md',status)
-prepend('docs/ROADMAP.md',f'''## Мор 1.8.1 — реализация завершена, ручная приёмка ожидается
+prepend('history/reports/PROJECT_STATUS.md',status)
+prepend('specifications/systems/ROADMAP.md',f'''## Мор 1.8.1 — реализация завершена, ручная приёмка ожидается
 
 Пакет четырёх моровых существ/Flask/Book внедрён и финальная сборка установлена в существующий PolyMC Testing. Build, offline policy/NBT/native geometry, UI и production gates PASS; реальные client/server starts Codex0/0. Следующий шаг — пользовательская приёмка transform/боёв/двойников/сохранения/natural spawn/рендера/звука; FPS/MSPT не измерены. Ранее согласованные макеты1.8.0 и будущие1.8.2+ не реализованы этой задачей. [Финальная доказательная матрица](verification/mor-1.8.1/REPORT.md).''')
-prepend('docs/ARCHITECTURE.md','''## Мор 1.8.1 — entity-local controller и отдельный client visual path
+prepend('specifications/systems/ARCHITECTURE.md','''## Мор 1.8.1 — entity-local controller и отдельный client visual path
 
 `LandSpiritEntity` владеет optional synced mor state/remaining/skill-clock/clone/concealment и одним `MorController`; NORMAL пропускает mor schedule. `MorGoal` блокирует прежние MOVE/LOOK/JUMP только в моровых состояниях. Четыре `MorLeshy/Poludnitsa/Kikimora/Serpent` разделяют реальные move sets; общие focus/cooldown/save/navigation guards не копируются. `MorRules` — production policy/timings; `MorSnapshot` — namespaced NBT schema без повторной сериализации vanilla identity/equipment. MAX_HEALTH/damage/speed permanent modifiers имеют stable ResourceLocation IDs; movement freeze transient. Копии используют старый fire_serpent type, persistent parent/created count/age и отдельный death path без kill credit; bossbar concealment не меняет здоровье.
 

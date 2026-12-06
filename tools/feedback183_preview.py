@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/feedback-1.8.3'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/feedback-1.8.3'
 meshes=json.loads((R/'work/feedback-1.8.3/meshes.json').read_text())
 s=(R/'tools/finist_preview.py').read_text();fn=s[s.index('def render('):s.index("for who in ['finist'")]
 lines=fn.splitlines();lines[1]=" tex=np.asarray(Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity'/({'ilya':'ilya_muromets.png','alyosha':'alyosha_popovich.png','dobrynya':'dobrynya_nikitich.png','finist':'finist.png'}[key.split('_')[0]])))";exec('\n'.join(lines))

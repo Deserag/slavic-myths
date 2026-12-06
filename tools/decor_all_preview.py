@@ -7,7 +7,7 @@ from decor106_preview import Sources,prepare
 from trophy111_source_preview import render
 from decor_all_woods import ROOT,TEXTURES,WOODS,base,name,raw,targets
 
-OUT=ROOT/'docs/implementation/decor106-all-woods'
+OUT=ROOT/'history/implementation/decor106-all-woods'
 class WoodSources(Sources):
  def texture(self,ref):
   ns,path=ref.split(':',1);rel=path+'.png'

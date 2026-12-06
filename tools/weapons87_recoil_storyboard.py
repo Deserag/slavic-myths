@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT/'tools'))
 import weapons87_geometry as g
 from PIL import Image,ImageDraw
 ASSET=ROOT/'src/main/resources/assets/slavicmyths/models/item'
-OUT=ROOT/'docs/implementation/weapons87/blueprints/p31-crossbow-recoil'
+OUT=ROOT/'history/implementation/weapons87/blueprints/p31-crossbow-recoil'
 OUT.mkdir(parents=True,exist_ok=True)
 STEPS=[('PREP / LOADED',0,True),('IMPACT / 3 TICKS',3,False),('RECOVERY / 5 TICKS',5,False),('IDLE / 7 TICKS',7,False)]
 def amplitude(t):

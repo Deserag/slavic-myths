@@ -1,7 +1,7 @@
 """Join real registry census with static source routes; absence of a route is never a gameplay FAIL."""
 import collections,json,re
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/stabilization269-20261026';J=R/'src/main/java'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/stabilization269-20261026';J=R/'src/main/java'
 census=json.loads((O/'census-results.json').read_text(encoding='utf-8-sig'));index=json.loads((O/'mechanics-inventory.json').read_text(encoding='utf-8-sig'))
 catalog={x['registry_path']:x for x in index['creative_catalog']};sources={p:p.read_text(encoding='utf-8') for p in J.rglob('*.java')}
 inputs=collections.defaultdict(set);outputs=collections.defaultdict(set);loot=collections.defaultdict(set)

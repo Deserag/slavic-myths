@@ -194,5 +194,5 @@ def generate():
  old=blue.OUT;blue.OUT=D/'structures/stronghold'
  try:buildings();towers();yards()
  finally:blue.OUT=old
- data();write(ROOT/'docs/verification/stronghold-0.8.1.json',MANIFEST)
+ data();write(ROOT/'tests/verification/stronghold-0.8.1.json',MANIFEST)
 if __name__=='__main__':generate()

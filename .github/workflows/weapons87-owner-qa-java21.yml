@@ -39,6 +39,6 @@ jobs:
         with:
           name: weapons87-owner-feedback-crossbow-kalin-thunder
           path: |
-            docs/implementation/weapons87/owner-qa-20261022/ci-source-views/*.png
+            history/implementation/weapons87/owner-qa-20261022/ci-source-views/*.png
             build/libs/slavicmyths-*.jar
           retention-days: 14

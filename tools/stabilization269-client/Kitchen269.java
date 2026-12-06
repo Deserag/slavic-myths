@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;import net.minecraft.core.*;import net.min
 import org.slavicmyths.kitchen.*;import org.slavicmyths.registry.ModBlocks;import org.slavicmyths.block.KitchenTableBlock;
 /** Actual block-entity ticks and native client menu packets, supplied ingredients in one QA world. */
 public final class Kitchen269 {
- static final boolean VISUAL=Boolean.getBoolean("slavicmyths.qa269.kitchenVisual");static final boolean RESTART=Boolean.getBoolean("slavicmyths.qa269.kitchenRestart");static final Path OUT=Path.of("../../docs/implementation/stabilization269-kitchen-20261026");
+ static final boolean VISUAL=Boolean.getBoolean("slavicmyths.qa269.kitchenVisual");static final boolean RESTART=Boolean.getBoolean("slavicmyths.qa269.kitchenRestart");static final Path OUT=Path.of("../../history/implementation/stabilization269-kitchen-20261026");
  static final BlockPos R=new BlockPos(1000,201,4),P=new BlockPos(1004,201,4);static final List<Map<String,Object>> checks=new ArrayList<>();static final Map<String,Object> out=new LinkedHashMap<>();static final AtomicBoolean queued=new AtomicBoolean();static final Set<String> shots=new HashSet<>();
  static boolean started,done;static int t,stage,wait,seen;static volatile int action;static long born=System.nanoTime(),lastGameTick=Long.MIN_VALUE;static KitchenTile rolling,pot;
  static Item item(String s){return KitchenII.item(s);}static void check(boolean ok,String text){checks.add(Map.of("status",ok?"PASS":"FAIL","test",text));System.out.println("QA269_KITCHEN "+(ok?"PASS ":"FAIL ")+text);if(!ok)throw new IllegalStateException(text);}

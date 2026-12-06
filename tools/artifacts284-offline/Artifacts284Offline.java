@@ -22,7 +22,7 @@ public final class Artifacts284Offline {
         check(MorRules.flaskRange(9)&&!MorRules.flaskRange(9.00001),"flask inclusive3 radius");
         check(!MorRules.canApply(1,0,true,true)&&MorRules.canApply(1,0,true,false),"protected target policy");
         String json="{\"checks\":"+checks+",\"game_launches\":0,\"scope\":\"actual HeroLease/SanctuaryRules/MorRules only; not gameplay\"}\n";
-        java.nio.file.Files.writeString(java.nio.file.Path.of("docs/implementation/artifacts284-20261025/offline.json"),json);
+        java.nio.file.Files.writeString(java.nio.file.Path.of("history/implementation/artifacts284-20261025/offline.json"),json);
         System.out.println("ARTIFACTS284_OFFLINE PASS checks="+checks+" game launches=0");
     }
 }

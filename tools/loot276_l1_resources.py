@@ -4,7 +4,7 @@ the listed new rewards276 tables. Never imports legacy resource/audio generators
 from pathlib import Path
 import copy,json,subprocess,sys
 R=Path(__file__).resolve().parents[1];L=R/'src/main/resources/data/slavicmyths/loot_table'
-O=R/'docs/implementation/loot276-l1-20261026';BASE='fe3d2752318ed40a00fbfdd79cf050a2b3c99c4b'
+O=R/'history/implementation/loot276-l1-20261026';BASE='fe3d2752318ed40a00fbfdd79cf050a2b3c99c4b'
 CRAFT_I=['rune_strength','rune_speed','rune_resilience','rune_heat']
 CRAFT_II=['rune_crushing','rune_wind','rune_blood','rune_fortitude']
 FRAGMENTS=['rune_flight_fragment','rune_rare_protection_fragment']

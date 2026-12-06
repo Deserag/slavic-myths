@@ -35,7 +35,7 @@ dependencies {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
     // The official A + A+ voxel authoring files are copied unchanged into the production JAR.
-    from('docs/concepts/nether-settlement-2.2/posadnik-terem') {
+    from('design/concepts/nether-settlement-2.2/posadnik-terem') {
         include 'posadnik_terem_A_proposal.json', 'posadnik_terem_Aplus_delta.json'
         into 'data/slavicmyths/posad'
     }
@@ -293,7 +293,7 @@ tasks.register('verifyPortData', JavaExec) {
     dependsOn 'portCoreClasses'
     classpath = sourceSets.portCore.runtimeClasspath
     mainClass = 'org.slavicmyths.verify.PortDataHeadless'
-    args file('docs/verification/yaga-0.9.3/hut-plan.json').absolutePath
+    args file('tests/verification/yaga-0.9.3/hut-plan.json').absolutePath
 }
 tasks.register('verifyPortCore') { dependsOn 'verifyKurgan', 'verifyHunt', 'verifyPortData' }
 tasks.register('verifyKurganRework', JavaExec) {

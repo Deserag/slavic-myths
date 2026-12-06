@@ -14,7 +14,7 @@ import org.slavicmyths.kurgan.*;import org.slavicmyths.bandit.*;import org.slavi
 public final class Loot276Runtime {
  static ServerLevel w;static boolean done;static long born;static int ticks,index,depthTicks;static final List<Map<String,Object>> checks=new ArrayList<>();
  static final List<Site> sites=new ArrayList<>();static final ArrayDeque<Runnable> queue=new ArrayDeque<>();static final List<Map<String,Object>> witnesses=new ArrayList<>();
- static final Path OUT=Path.of(System.getProperty("loot276.out","../../docs/implementation/loot276-runtime-20261026"));static final Gson G=new GsonBuilder().setPrettyPrinting().create();
+ static final Path OUT=Path.of(System.getProperty("loot276.out","../../history/implementation/loot276-runtime-20261026"));static final Gson G=new GsonBuilder().setPrettyPrinting().create();
  static ServerPlayer a,b;static String current="bootstrap";static final Map<String,Object> report=new LinkedHashMap<>();
  static final class Site {String name;List<StructurePiece> pieces=new ArrayList<>();List<RandomizableContainerBlockEntity> containers=new ArrayList<>();UUID id;boolean spring;Site(String n){name=n;id=UUID.nameUUIDFromBytes(n.getBytes(java.nio.charset.StandardCharsets.UTF_8));}}
  static final Set<String> stackChecks=new HashSet<>();static long stackAssertions;

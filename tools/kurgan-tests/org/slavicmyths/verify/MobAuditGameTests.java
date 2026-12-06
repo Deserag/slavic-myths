@@ -38,7 +38,7 @@ public final class MobAuditGameTests {
    }
    row.add("naturalSpawns",spawns);report.add(row);
   }
-  var root=Path.of(System.getProperty("slavicmyths.portRoot"));var dir=root.resolve("docs/verification/mob-worldgen-0.9.9");Files.createDirectories(dir);
+  var root=Path.of(System.getProperty("slavicmyths.portRoot"));var dir=root.resolve("tests/verification/mob-worldgen-0.9.9");Files.createDirectories(dir);
   Files.writeString(dir.resolve("loaded-mob-registry.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report)+"\n");
   System.out.println("MOB_RUNTIME_REGISTRY_AUDIT_PASS entries="+report.size());test.succeed();
  }

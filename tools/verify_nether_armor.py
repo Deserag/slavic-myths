@@ -13,5 +13,5 @@ def main():
  rig=json.loads((A/'nether_armor_rigs/infernal_king.json').read_text(encoding='utf-8'));used=set()
  for p in rig['parts']:
   u,v=p['uv'];w,h=p['rect'];pixels={(x,y) for x in range(u,u+w) for y in range(v,v+h)};assert not pixels&used and max(x for x,y in pixels)<rig['atlas'] and max(y for x,y in pixels)<rig['atlas'];used|=pixels;checks+=1
- report={'status':'SOURCE_PASS','checks':checks,'scope':'exact recipes/components declared,32 negatives,native atlas packing and resource files; no recipe menu/equip/runtime/art acceptance'};(R/'docs/implementation/2026-10-29-hell-remaining/g1-source.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(report)
+ report={'status':'SOURCE_PASS','checks':checks,'scope':'exact recipes/components declared,32 negatives,native atlas packing and resource files; no recipe menu/equip/runtime/art acceptance'};(R/'history/implementation/2026-10-29-hell-remaining/g1-source.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(report)
 if __name__=='__main__':main()

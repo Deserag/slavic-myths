@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[1];V='0.9.10-rc2';pack_path=R/'packaging/test
 instance=Path(pack['installedInstancePath']).resolve();mods=(instance/'.minecraft/mods').resolve()
 assert instance.name=='Slavic-Myths-1.21.1-Testing' and mods.is_relative_to(instance)
 components={c['uid']:c['version'] for c in json.loads((instance/'mmc-pack.json').read_text(encoding='utf-8'))['components']};assert components['net.minecraft']=='1.21.1' and components['net.neoforged.neoforge']=='21.1.255'
-report=R/'docs/verification/playtest-0.9.10-rc2';gates=json.loads((report/'acceptance.json').read_text(encoding='utf-8'));assert gates['build']=='PASS' and gates['regressionTests']=='27/27 PASS' and gates['hotfixAndWorkstationTests']=='9/9 PASS'
+report=R/'tests/verification/playtest-0.9.10-rc2';gates=json.loads((report/'acceptance.json').read_text(encoding='utf-8'));assert gates['build']=='PASS' and gates['regressionTests']=='27/27 PASS' and gates['hotfixAndWorkstationTests']=='9/9 PASS'
 jar=R/'build/libs'/('slavicmyths-'+V+'.jar')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(jar)==gates['sha256']

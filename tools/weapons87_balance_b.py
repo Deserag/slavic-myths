@@ -1,7 +1,7 @@
 """Approved22.10 packageB tooltip overlay; no art generation or arbitrary balance edits."""
 from pathlib import Path
 import argparse,hashlib,json,zipfile
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/balance-b'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/balance-b'
 TEXT={
  'ru_ru':{'tooltip.slavicmyths.weapon.perunite_mace':'Тяжёлые перунитовые сегменты. Медленные удары.','tooltip.slavicmyths.weapon.storm_staff':'Базовый разряд: 6 магического урона. Перезарядка: 3 с.'},
  'en_us':{'tooltip.slavicmyths.weapon.perunite_mace':'Heavy perunite segments. Slow strikes.','tooltip.slavicmyths.weapon.storm_staff':'Base pulse: 6 magic damage. Cooldown: 3 s.'}}
@@ -12,7 +12,7 @@ def main(apply=False):
  if not apply:
   archive=O/'before-balance-b.zip'
   if archive.exists():raise RuntimeError('Preserve beforeB source')
-  paths=['src/main/java/org/slavicmyths/registry/ModItems.java','src/main/java/org/slavicmyths/item/StormStaffItem.java']+['src/main/resources/assets/slavicmyths/lang/'+lang+'.json' for lang in TEXT]+['docs/implementation/weapons87/native-attributes-after.json']
+  paths=['src/main/java/org/slavicmyths/registry/ModItems.java','src/main/java/org/slavicmyths/item/StormStaffItem.java']+['src/main/resources/assets/slavicmyths/lang/'+lang+'.json' for lang in TEXT]+['history/implementation/weapons87/native-attributes-after.json']
   with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
    for p in paths:z.write(R/p,p)
  manifest={}

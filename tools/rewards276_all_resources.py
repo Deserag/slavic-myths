@@ -4,7 +4,7 @@ No existing tables, coins, trades, story rewards or L1 tables are rewritten.
 from pathlib import Path
 import copy,json,subprocess,sys,argparse
 from loot276_l1_resources import item,pool,enchant,uniform,reference,CRAFT_I,CRAFT_II
-R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/slavicmyths';L=D/'loot_table';O=R/'docs/implementation/loot276-all-20261026'
+R=Path(__file__).resolve().parents[1];D=R/'src/main/resources/data/slavicmyths';L=D/'loot_table';O=R/'history/implementation/loot276-all-20261026'
 BASE='5ffe64764cb10c80385de10cd8eed50836911947';PREFIX='rewards276/overworld/'
 III=['rune_counterstrike_iii','rune_hunter_iii','rune_last_stand_iii','rune_depths_iii']
 IV=['rune_unbreakable_iv','rune_perun_rage_iv','rune_forest_spirit_iv','rune_mastery_iv']

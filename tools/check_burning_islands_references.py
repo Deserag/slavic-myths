@@ -3,7 +3,7 @@ No extraction/overwrite; report only matching approved sources, not unrelated fi
 """
 from pathlib import Path
 import hashlib,json,struct,subprocess,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/burning-islands-205'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/burning-islands-205'
 EXPECTED={
 'BURNING_ISLANDS_205_BIOME_CONCEPT.png':'a770acc9cb8401baa8199994f73cf28ee1fb3d43eff25fe0fd5bdbff92fbf605',
 'BURNING_ISLANDS_205_CREATURES_CONCEPT.png':'a06f8d7730e43f93003a0a9c465c806e6e28a41260e7a61640d1f336924651d1',

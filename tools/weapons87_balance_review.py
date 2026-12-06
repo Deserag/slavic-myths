@@ -1,7 +1,7 @@
 """ApprovedB exact production delta and preservation gates, independent of runtime."""
 import hashlib,json,zipfile
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87'
 
 def main():
  archive=zipfile.ZipFile(O/'before-balance-b.zip');normalize=lambda b:b.decode('utf-8').replace('\r\n','\n');mod='src/main/java/org/slavicmyths/registry/ModItems.java';staff='src/main/java/org/slavicmyths/item/StormStaffItem.java'

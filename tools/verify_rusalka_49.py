@@ -64,5 +64,5 @@ def main():
   for name in ['client/RusalkaModel','client/RusalkaRenderer','client/RusalkaSound','water/RusalkaEntity','water/RusalkaActions']:
    data=z.read('org/slavicmyths/'+name+'.class');check(struct.unpack('>H',data[6:8])[0]==65,'Java 21 class '+name)
  report=dict(status='PARTIAL_NEEDS_AUDIO_SOURCE',checks=len(checks),source_checks='STATIC, NOT LIVE CLIENT ACCEPTANCE',jar=jars[0].name,jar_sha256=hashlib.sha256(jars[0].read_bytes()).hexdigest(),atlas_sha256=digest,audio=audio,legacy_loop_endpoint_delta=loopgap,runtime_launches=0,manual_playback='NOT_RUN',vocal='NEEDS_AUDIO_SOURCE')
- out=R/'docs/implementation/rusalka-49/offline-gates.json';out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+ out=R/'history/implementation/rusalka-49/offline-gates.json';out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

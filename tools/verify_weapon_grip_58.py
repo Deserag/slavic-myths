@@ -45,5 +45,5 @@ def main():
    for p in (R/'build/classes/java/main/org/slavicmyths/client').glob(owner+'*.class'):
     k=p.relative_to(R/'build/classes/java/main').as_posix();check(z.read(k)==p.read_bytes(),'Compiled class parity '+k)
  report=dict(status='IN_PROGRESS',checks=len(checks),source_poses=counts,grip_and_torso_sweep_ticks_per_action=65,server_unchanged=True,held_and_icon_unchanged=True,texture_and_glow_unchanged=True,audio='FAIL: real new foley/listening not completed; no replacements',owner_accepted=False,runtime_launches=0,poly_mc='NOT_INSTALLED',jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest())
- (R/'docs/implementation/weapon-grip-58/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'history/implementation/weapon-grip-58/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

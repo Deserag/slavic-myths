@@ -17,7 +17,7 @@ def main():
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic model-only generation '+p)
  for suffix in ['', '_eyes']:
   im=Image.open(R/('src/main/resources/assets/slavicmyths/textures/entity/cursed_volkolak'+suffix+'.png'));im.load();check(im.size==(512,512),'Authored atlas dimensions '+suffix)
- after=json.loads(gzip.decompress((R/'build/cursed-55/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress((R/'docs/implementation/cursed-volkolak-55/before-native.json.gz').read_bytes()));check(set(after)==set(before) and len(after)==37,'Same native 37 pose samples before/after')
+ after=json.loads(gzip.decompress((R/'build/cursed-55/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress((R/'history/implementation/cursed-volkolak-55/before-native.json.gz').read_bytes()));check(set(after)==set(before) and len(after)==37,'Same native 37 pose samples before/after')
  def bounds(faces,depth):
   vertices=[v for f in faces for v in f];return [[min(v[i] for v in vertices)*(depth if i==2 else 1)/16,max(v[i] for v in vertices)*(depth if i==2 else 1)/16] for i in range(3)]
  b={k:bounds(after[k],.68) for k in ['quad','upright','escape_19','escape_49','escape_87']}
@@ -39,5 +39,5 @@ def main():
     if key!='META-INF/neoforge.mods.toml':check(z.read(key)==p.read_bytes(),'Production parity '+key)
   check(not any('org/slavicmyths/verify/' in n for n in z.namelist()),'Offline fixtures excluded from production')
  report=dict(status='IN_PROGRESS',checks=len(checks),native_poses=37,parts=92,before_bounds_blocks={k:bounds(before[k],.85) for k in ['quad','upright','escape_19']},after_bounds_blocks=b,renderer_depth_before=.85,renderer_depth_after=.68,hitbox_quad=[1.65,1.9],hitbox_upright=[1.65,2.8],jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),runtime_launches=0,visual_acceptance='NOT_RUN',owner_accepted=False,audio_acceptance='NOT_RUN',legacy_procedural_foley='FAIL: retained unchanged; recorded replacements required')
- (R/'docs/implementation/cursed-volkolak-55/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'history/implementation/cursed-volkolak-55/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

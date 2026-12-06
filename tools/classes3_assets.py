@@ -79,7 +79,7 @@ for i,row in enumerate(names):
 for i,row in enumerate(passives):icon(12+i).save(out/(row[0]+'.png'))
 preview=Image.new('RGBA',(6*128,5*128),'#24252a')
 for i,p in enumerate([out/(row[1]+'.png') for row in names]+[out/(row[0]+'.png') for row in names]+[out/(row[0]+'.png') for row in passives]):preview.paste(Image.open(p).resize((96,96),Image.Resampling.NEAREST),(i%6*128+16,i//6*128+16),Image.open(p).resize((96,96),Image.Resampling.NEAREST))
-dest=ROOT/'docs/implementation/classes3';dest.mkdir(parents=True,exist_ok=True);preview.save(dest/'icons.png')
+dest=ROOT/'history/implementation/classes3';dest.mkdir(parents=True,exist_ok=True);preview.save(dest/'icons.png')
 print('Classes 3.0: 30 icons and RU/EN keys generated')
 tag=ROOT/'src/main/resources/data/slavicmyths/tags/entity_type/class_bloodless.json'
 tag.parent.mkdir(parents=True,exist_ok=True)

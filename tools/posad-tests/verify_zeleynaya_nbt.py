@@ -12,7 +12,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = ROOT / "docs/concepts/nether-settlement-2.2/zeleynaya-izba-2.2.7/MODEL_R1.json"
+MODEL = ROOT / "design/concepts/nether-settlement-2.2/zeleynaya-izba-2.2.7/MODEL_R1.json"
 NBT = ROOT / "src/main/resources/data/slavicmyths/structure/posad/zeleynaya_2_2_7.nbt"
 LOOT = ROOT / "src/main/resources/data/slavicmyths/loot_table/chests"
 ITEMS = ROOT / "src/main/java/org/slavicmyths/registry/ModItems.java"

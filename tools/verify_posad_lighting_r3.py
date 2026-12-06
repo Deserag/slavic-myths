@@ -5,7 +5,7 @@ import runpy
 
 root=Path(__file__).resolve().parents[1]
 java=root/"src/main/java/org/slavicmyths/posad"
-r1=runpy.run_path(str(root/"docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))["decode"]()
+r1=runpy.run_path(str(root/"design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"))["decode"]()
 src={(b["u"],b["y"],b["v"]):b["symbol"] for b in r1}
 assert len(r1)==3598
 hall=[(9,1,18),(17,1,18),(8,1,11),(18,1,11),(10,1,8),(16,1,8),(10,1,5),(16,1,5),(10,7,5),(16,7,5)]

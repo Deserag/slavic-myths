@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math,copy
 from PIL import Image,ImageDraw
 from navya_entity_assets import render
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/burning-islands-205';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/burning-islands-205';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  rigs=json.loads((O/'native-rigs.json').read_text());sheet=Image.new('RGB',(360*4,390*4),'#18171f')
  for row,(name,rig) in enumerate(rigs.items()):

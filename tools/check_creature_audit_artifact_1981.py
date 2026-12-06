@@ -25,6 +25,6 @@ with zipfile.ZipFile(jar) as archive:
         checks += 1
 result = {'status': 'PASS', 'scope': 'ZIP CRC, production metadata/test exclusion, source resource presence, assets/data byte parity, JSON syntax; not runtime loading or balance',
           'resources_checked': checks, 'jar': str(jar), 'sha256': hashlib.sha256(jar.read_bytes()).hexdigest(), 'game_starts': 0}
-out = root / 'docs/audit/creatures-1.9.8.1/artifact-checks.json'
+out = root / 'history/audit/creatures-1.9.8.1/artifact-checks.json'
 out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, ensure_ascii=False))

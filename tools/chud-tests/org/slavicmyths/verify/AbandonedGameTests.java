@@ -41,7 +41,7 @@ public final class AbandonedGameTests {
         for(int n=0;n<24;n++)t.assertTrue(pa.getPotentialStructureChunk(151,n*256,0).equals(pb.getPotentialStructureChunk(151,n*256,0)),"candidate grids diverge");
         t.succeed();
     }
-    private static void write(com.google.gson.JsonArray report)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"docs/verification/chud-1.5.2/geometry.json");java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));}
+    private static void write(com.google.gson.JsonArray report)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"tests/verification/chud-1.5.2/geometry.json");java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));}
     private static void export(String name,AbandonedPlan p)throws Exception{
         var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"work/chud-152/preview-"+name+".csv.gz");java.nio.file.Files.createDirectories(path.getParent());
         try(var writer=new java.io.PrintWriter(new java.util.zip.GZIPOutputStream(java.nio.file.Files.newOutputStream(path)))){for(var fill:AbandonedGeometry.build(p)){var b=fill.box();writer.println(b.minX()+","+b.minY()+","+b.minZ()+","+b.maxX()+","+b.maxY()+","+b.maxZ()+","+net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(fill.state().getBlock()));}}

@@ -86,7 +86,7 @@ public final class Cursed76Native {
   var wolf=new org.slavicmyths.client.GreyWolfModel();wolf.sample(org.slavicmyths.wolf.WolfTimeline.State.TRIAL_ACTIVE,org.slavicmyths.wolf.WolfTimeline.Move.NONE,20,false,0,0,0,20,0,0);
   var wp=(Map<String,ModelPart>)field(wolf,"parts");var wn=new IdentityHashMap<ModelPart,String>();wp.forEach((n,p)->wn.put(p,n));
   var wf=new JsonArray();var wj=new JsonObject();mesh("root",wp.get("root"),new PoseStack(),wf,wj,wn);var wo=new JsonObject();wo.add("faces",wf);wo.add("joints",wj);poses.add("greywolf_reference",wo);
-  export.add("poses",poses);var dir=Path.of("docs/implementation/volkolak-76/"+label);Files.createDirectories(dir);var file=dir.resolve("native-poses.json.gz");if(baseline&&Files.exists(file))throw new AssertionError("preserve baseline");
+  export.add("poses",poses);var dir=Path.of("history/implementation/volkolak-76/"+label);Files.createDirectories(dir);var file=dir.resolve("native-poses.json.gz");if(baseline&&Files.exists(file))throw new AssertionError("preserve baseline");
   try(var stream=new GZIPOutputStream(Files.newOutputStream(file))){stream.write(new Gson().toJson(export).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   var timings=new JsonObject();
   for(var move:new Move[]{Move.IDLE,Move.RISE,Move.GRAB,Move.ESCAPE}){

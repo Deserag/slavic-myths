@@ -1,7 +1,8 @@
 """Record factual build/deployment state without changing prior feature reports."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json,shutil
-root=Path('.');out=root/'docs/verification/farming-1.1.0'
+root=Path('.');out=root/'tests/verification/farming-1.1.0'
 static=json.loads((out/'static-checks.json').read_text());install=json.loads((out/'polymc-installation.json').read_text(encoding='utf-8-sig'))
 sections={
 'PROJECT_STATUS.md':'''## 1.1.0 Земледелие — реализовано локально, установлено в PolyMC (2026-10-07)
@@ -16,7 +17,7 @@ sections={
 - `gradlew.bat clean build`: PASS (43 s). Финальная перепаковка исправленных JSON `processResources jar`: PASS (19 s), compileJava UP-TO-DATE. Static acceptance: 4740 проверок, 2075 JSON, 4225 ссылок; 166 production JAR checks.
 - PolyMC testing: `slavicmyths-1.1.0.jar` установлен; предыдущий RC2 вынесен в backup; companion mods сохранены. Minecraft не запускался: 0 запусков. Ручная игровая/визуальная приёмка остаётся пользователю.
 - Git: текущая `main`; автоматический commit/push не выполнен по прямому правилу AGENTS.md. Вложенный пункт Git finish не отменяет это правило; изменения сохранены локально, релизные ветки/tags/releases не менялись.
-- Отчёт: `docs/verification/farming-1.1.0/REPORT.md`; манифест файлов, static checks, installation receipt и offline contact sheet рядом.
+- Отчёт: `tests/verification/farming-1.1.0/REPORT.md`; манифест файлов, static checks, installation receipt и offline contact sheet рядом.
 
 ''',
 'ROADMAP.md':'''## 1.1.0 Земледелие — локальная реализация завершена (2026-10-07)
@@ -43,7 +44,7 @@ sections={
 
 '''}
 for name,section in sections.items():
-    p=root/'docs'/name;s=p.read_text(encoding='utf-8');heading=s.find('\n')+1
+    p=documentation_path(root, name);s=p.read_text(encoding='utf-8');heading=s.find('\n')+1
     if section.split('\n')[0] not in s:s=s[:heading]+'\n'+section+s[heading:]
     p.write_text(s,encoding='utf-8')
 lockpath=root/'packaging/test-pack-lock.json';lock=json.loads(lockpath.read_text(encoding='utf-8'))
@@ -98,7 +99,7 @@ ZIP прочитан целиком: README, farming specification и overview i
 for source,target in [('work/farming-1.1.0-clean-build.log','clean-build.log'),('work/farming-1.1.0-resource-packaging.log','resource-packaging.log')]:shutil.copy2(source,out/target)
 files=[]
 files.extend(root.glob('src/main/java/org/slavicmyths/farming/*.java'))
-for p in ['gradle.properties','src/main/java/org/slavicmyths/SlavicMyths.java','src/main/java/org/slavicmyths/client/ClientSetup.java','src/main/java/org/slavicmyths/item/ItemState.java','src/main/java/org/slavicmyths/registry/ModItems.java','src/main/java/org/slavicmyths/registry/ModBlocks.java','src/main/java/org/slavicmyths/registry/ModLoot.java','src/main/java/org/slavicmyths/registry/ModItemGroup.java','packaging/test-pack-lock.json']+[f'docs/{n}' for n in sections]+['tools/farming_integration.py','tools/farming_resources.py','tools/verify_farming.py','tools/farming_finish_docs.py']:files.append(root/p)
+for p in ['gradle.properties','src/main/java/org/slavicmyths/SlavicMyths.java','src/main/java/org/slavicmyths/client/ClientSetup.java','src/main/java/org/slavicmyths/item/ItemState.java','src/main/java/org/slavicmyths/registry/ModItems.java','src/main/java/org/slavicmyths/registry/ModBlocks.java','src/main/java/org/slavicmyths/registry/ModLoot.java','src/main/java/org/slavicmyths/registry/ModItemGroup.java','packaging/test-pack-lock.json']+[str(documentation_path(root, n).relative_to(root)) for n in sections]+['tools/farming_integration.py','tools/farming_resources.py','tools/verify_farming.py','tools/farming_finish_docs.py']:files.append(root/p)
 res=root/'src/main/resources'
 crops=['rye','barley','oat','turnip','cabbage','pea','flax'];ids=[c+'_seeds' for c in crops]+['rye_grain','barley_grain','oat_grain','turnip','cabbage','pea_pod','flax_stalk','sickle','field_hoe','watering_can','organic_fertilizer']
 for c in crops:

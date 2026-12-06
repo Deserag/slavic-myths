@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, math, zipfile
 from PIL import Image,ImageDraw,ImageChops,ImageEnhance
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/beer-84-85-v2'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/beer-84-85-v2'
 BEERS=['light_beer','dark_beer','hopped_beer','honey_beer','forest_beer','thunder_beer','veles_dark_beer','witch_berry_beer']
 V=R/'build/moddev/artifacts/neoforge-21.1.255-client-extra-aka-minecraft-resources.jar'
 

@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import json,hashlib,zipfile,io
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/trophy114'
+OUT=ROOT/'history/implementation/trophy114'
 A=ROOT/'src/main/resources/assets/slavicmyths'
 SHA=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 

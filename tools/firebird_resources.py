@@ -75,7 +75,7 @@ lines+=['return LayerDefinition.create(mesh,256,256).bakeRoot();}', 'public stat
 for b in bones:lines.append(f'map.put("{b["name"]}",map.get("{b["parent"]}").getChild("{b["name"]}"));')
 lines+=['return map;}}']
 write(ROOT/'src/main/java/org/slavicmyths/client/FirebirdMesh.java','\n'.join(lines))
-data(ROOT/'docs/firebird/source/native-rig.json',{'units':'16 model units per block, Y down, root at feet','bones':bones})
+data(ROOT/'design/firebird/source/native-rig.json',{'units':'16 model units per block, Y down, root at feet','bones':bones})
 for idx,name in enumerate(['firebird_feather','smoldering_feather','firebird_down']):
  im=Image.new('RGBA',(64,64));dr=ImageDraw.Draw(im)
  if idx<2:

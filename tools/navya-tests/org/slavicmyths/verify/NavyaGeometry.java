@@ -30,6 +30,6 @@ public final class NavyaGeometry {
             }
         }
         String result="Tree topology PASS: 1500 plans, all face-connected; logs small="+min[0]+".."+max[0]+", normal="+min[1]+".."+max[1]+", giant="+min[2]+".."+max[2]+"; maxSize100/maxScan500. Actual FallingTree gameplay NOT_RUN.\n";
-        var out=Path.of("docs/implementation/navya-grove/tree-topology.txt");Files.createDirectories(out.getParent());Files.writeString(out,result);System.out.print(result);
+        var out=Path.of("history/implementation/navya-grove/tree-topology.txt");Files.createDirectories(out.getParent());Files.writeString(out,result);System.out.print(result);
     }
 }

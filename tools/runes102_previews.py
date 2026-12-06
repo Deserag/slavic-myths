@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/runes-102-full'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/runes-102-full'
 F=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',12)
 def main():
  rows=json.loads((O/'inventory.json').read_text(encoding='utf-8'))

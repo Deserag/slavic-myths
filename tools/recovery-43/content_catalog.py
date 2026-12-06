@@ -83,7 +83,7 @@ def main():
       'Сохранены прежние mod/registry ID и реальные assets. Этот каталог воспроизводится без мира и без загрузки Minecraft. '+
       'Модели, анимации, звук, естественная встречаемость, прохождение и баланс требуют отдельной игровой проверки. '+
       'Исторические отчёты и будущие спецификации не использованы как доказательство реализации.','']
-    (R/'docs/CONTENT_CATALOG.md').write_text('\n'.join(lines),'utf8')
+    (R/'specifications/systems/CONTENT_CATALOG.md').write_text('\n'.join(lines),'utf8')
     print('CATALOG',len(lines),'lines')
 
 if __name__=='__main__':main()

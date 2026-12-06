@@ -15,7 +15,7 @@ def main():
  snap={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in expected if not any(n in p for n in ['NightingaleModel','NightingalePoses'])}
  subprocess.run([sys.executable,str(R/'tools/boss_reimplementation_resources.py'),'--nightingale-model-only'],cwd=R,check=True,capture_output=True)
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic generator '+p)
- before=json.loads(gzip.decompress((R/'docs/implementation/nightingale-57/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/nightingale-57/after-native.json.gz').read_bytes()))
+ before=json.loads(gzip.decompress((R/'history/implementation/nightingale-57/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/nightingale-57/after-native.json.gz').read_bytes()))
  check(before['tugarin_controls']==after['tugarin_controls'],'Exact six native Tugarin control samples unchanged')
  bounds={}
  for form in ['first','second']:
@@ -42,5 +42,5 @@ def main():
    for compiled in (R/'build/classes/java/main/org/slavicmyths/client').glob(owner+'*.class'):
     k=compiled.relative_to(R/'build/classes/java/main').as_posix();check(z.read(k)==compiled.read_bytes(),'Actual compiled class parity '+k)
  report=dict(status='IN_PROGRESS',checks=len(checks),forms=2,native_poses_per_form=58,tugarin_control_parity=True,idle_bounds_blocks=bounds,physical_hitbox=[.95,1.85],weapons_and_cloak_full_footprint_fit=False,jar_sha256=hashlib.sha256(jar.read_bytes()).hexdigest(),audio='FAIL: no new accepted real whistle/wind/foley; old assets unchanged',runtime_launches=0,owner_accepted=False,poly_mc='NOT_INSTALLED')
- (R/'docs/implementation/nightingale-57/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
+ (R/'history/implementation/nightingale-57/gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

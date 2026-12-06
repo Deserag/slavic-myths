@@ -20,7 +20,7 @@ public final class Weapons87FirstPerson {
     }
     static JsonObject row(String id,boolean left,String body,String frame,boolean after,PoseStack item,JsonArray arm,String model){var row=new JsonObject();row.addProperty("id",id);row.addProperty("left",left);row.addProperty("body",body);row.addProperty("frame",frame);row.addProperty("after",after);row.addProperty("model",model);row.add("matrix",matrix(item));row.add("arm_faces",arm);return row;}
     public static void main(String[] args)throws Exception{
-        var inputs=JsonParser.parseString(Files.readString(Path.of("docs/implementation/weapons87/fp-inputs.json"))).getAsJsonArray();var samples=new JsonArray();
+        var inputs=JsonParser.parseString(Files.readString(Path.of("history/implementation/weapons87/fp-inputs.json"))).getAsJsonArray();var samples=new JsonArray();
         for(var input:inputs){var in=input.getAsJsonObject();String id=in.get("id").getAsString(),custom=in.get("custom").getAsString();boolean left=in.get("left").getAsBoolean();int sign=left?-1:1;
             if(custom.equals("standard")){
                 // Installed ItemInHandRenderer.applyItemArmTransform at idle/equip=0.
@@ -54,6 +54,6 @@ public final class Weapons87FirstPerson {
                 }
             }
         }
-        Files.writeString(Path.of("docs/implementation/weapons87/fp-native.json"),new GsonBuilder().create().toJson(samples));System.out.println("WEAPONS87_FIRST_PERSON: "+samples.size()+" native transforms/actual hand meshes; all68 IDs,4 custom paths; no game launches");
+        Files.writeString(Path.of("history/implementation/weapons87/fp-native.json"),new GsonBuilder().create().toJson(samples));System.out.println("WEAPONS87_FIRST_PERSON: "+samples.size()+" native transforms/actual hand meshes; all68 IDs,4 custom paths; no game launches");
     }
 }

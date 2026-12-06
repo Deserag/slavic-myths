@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,zipfile,subprocess
 from PIL import Image
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/boss331-rework'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/boss331-rework'
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 def main():
  rigs={}

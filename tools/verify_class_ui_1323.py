@@ -46,6 +46,6 @@ def main():
  before={str(p):digest(p) for p in paths};art.main()
  for p in paths:check(digest(p)==before[str(p)],'Generator drift '+str(p))
  report={'version':'1.3.2.3','resource_and_packaging_checks':checks,**rules,'jar':str(jar),'sha256':digest(jar),'bytes':jar.stat().st_size,'build':'clean build PASS','runtime_testing':False,'visual_runtime_testing':False}
- (ROOT/'docs/verification/classes-ui-1.3.2.3.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ (ROOT/'tests/verification/classes-ui-1.3.2.3.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

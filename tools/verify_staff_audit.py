@@ -1,7 +1,7 @@
 """Final staff gate: real runtime logs, client captures, source/JAR parity, replay."""
 from pathlib import Path
 import hashlib,json,subprocess,sys,zipfile,re
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources';O=R/'docs/implementation/staff-audit-20261024'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources';O=R/'history/implementation/staff-audit-20261024'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def resources():return {p.relative_to(A).as_posix():sha(p) for p in A.rglob('*') if p.is_file()}
 before=resources();subprocess.run([sys.executable,str(R/'tools/staff_resources.py')],check=True);assert resources()==before,'staff generator drift'

@@ -1,7 +1,8 @@
 """Final documentation uses verified build and installation receipts."""
+from documentation_path import documentation_path
 from pathlib import Path
 import json
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/sanctuaries-1.9.3'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/sanctuaries-1.9.3'
 g=json.loads((O/'resource-gates.json').read_text(encoding='utf-8'))
 i=json.loads((O/'polymc-installation.json').read_text(encoding='utf-8-sig'))
 assert g['status']==i['status']=='PASS' and g['sha256']==i['sha256']
@@ -13,11 +14,11 @@ intro=f"""## Две древние святыни — 1.9.3, 2026-10-13
 
 """
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;old=p.read_text(encoding='utf-8')
+ p=documentation_path(R, name);old=p.read_text(encoding='utf-8')
  if not old.startswith('## Две древние святыни — 1.9.3'):p.write_text(intro+old,encoding='utf-8')
 report=f"""# Две древние святыни — 1.9.3
 
-Реализовано ТЗ из docs/specs/1.9.3; SHA256 всех 47 файлов архива проверены. Предыдущие исправления призыва Полоза/Морозко и рендерера Полоза сохранены.
+Реализовано ТЗ из specifications/versions/1.9.3; SHA256 всех 47 файлов архива проверены. Предыдущие исправления призыва Полоза/Морозко и рендерера Полоза сохранены.
 
 ## Реализация
 
@@ -57,5 +58,5 @@ PolyMC Testing обновлён на 1.9.3, установлен один JAR м
 """
 (O/'REPORT.md').write_text(report,encoding='utf-8')
 (O/'CONTINUE.md').write_text("# Продолжение\n\nСначала ручная проверка новых чанков и ритуалов по REPORT.md и исходному QA, затем MP/перезаход/производительность. Offline проверки не являются игровой приёмкой. 1.9.4 реализовывать только по отдельному заданию; пустые арены не содержат боссов или сюжетных наград.\n",encoding='utf-8')
-p=R/'CHANGELOG.md';p.write_text("# 1.9.3 — Две древние святыни\n\nДве естественные святыни Overworld, локальные ритуалы, девять предметов, семь рецептов, тематический лут и предания. PolyMC Testing обновлён после успешных gates; игровых запусков 0. Отчёт: docs/verification/sanctuaries-1.9.3/REPORT.md.\n\n"+p.read_text(encoding='utf-8'),encoding='utf-8')
+p=R/'CHANGELOG.md';p.write_text("# 1.9.3 — Две древние святыни\n\nДве естественные святыни Overworld, локальные ритуалы, девять предметов, семь рецептов, тематический лут и предания. PolyMC Testing обновлён после успешных gates; игровых запусков 0. Отчёт: tests/verification/sanctuaries-1.9.3/REPORT.md.\n\n"+p.read_text(encoding='utf-8'),encoding='utf-8')
 print('SANCTUARY_DOCUMENTATION_PASS')

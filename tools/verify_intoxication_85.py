@@ -1,7 +1,7 @@
 """#85 production resource/JAR parity and dose routing; never launches the game."""
 from pathlib import Path
 import ast, hashlib, json, re, subprocess, tomllib, zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/intoxication-85'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/intoxication-85'
 
 def main():
  props=dict(l.split('=',1) for l in (R/'gradle.properties').read_text().splitlines() if '=' in l)

@@ -1,7 +1,7 @@
 """Write final evidence from gates; never upgrades an unrun client case to PASS."""
 from pathlib import Path
 import hashlib,json,re,subprocess
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/bayun-book-final'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/bayun-book-final'
 gate=json.loads((O/'resource-gates.json').read_text(encoding='utf8'))
 log=(R/'work/bayun/gates-final.log').read_text(encoding='utf8')
 measure=re.search(r'BAYUN_SNAPSHOT_MEASURE total100Ms=([\d.]+) averageMs=([\d.]+)',log)
@@ -33,7 +33,7 @@ SHA256: `{gate['sha256']}`. Resource/JAR checks: **{gate['checks']} PASS**; 19 O
 
 Ручная проверка коротко: в отдельном мире получить/потерять книгу и перезайти; открыть все разделы на русском при GUI scale 2/3/4; поставить Баюна яйцом или `/slavicmyths dev bayun generate` на подходящей площадке, проверить молоко/рыбу/отход/стену/уклонение, сон и звучание. В новом обычном мире проверить естественную поляну. Затем проверить двух настоящих клиентов и старое поручение Яги. Тестовые миры находятся только под `work/bayun`; игровые миры пользователя не менялись. Commit/push не выполнялись.
 ''')
-matrix=(R/'docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/07_QA/TEST_MATRIX.md').read_text(encoding='utf8')
+matrix=(R/'design/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/07_QA/TEST_MATRIX.md').read_text(encoding='utf8')
 cases=[]
 for line in matrix.splitlines():
  if re.match(r'\| (BK|BA|AD|YG|RU|RE)-\d+',line):
@@ -115,12 +115,12 @@ Native geometry143bones254cubes3048triangles; paw grounding32 corners, не об
 audio=json.loads((O/'audio-qa.json').read_text(encoding='utf8'))
 write('ASSET_MANIFEST.md','''# Ресурсы 1.6.9
 
-Оригинальный архив проверен по 51 SHA256 entry (`archive-integrity.json`). Изображения references служат направлениями дизайна и не выданы за готовые игровые ресурсы. Источник звука — `docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/09_ASSETS/audio`; права/характер источников описаны в `10_SOURCES/RIGHTS_AND_TECH.md` и `AUDIO_MANIFEST.csv` этого пакета. Все 19 samples — оригинальные синтезированные прототипы, не live cat recordings и не голос из мультфильма.
+Оригинальный архив проверен по 51 SHA256 entry (`archive-integrity.json`). Изображения references служат направлениями дизайна и не выданы за готовые игровые ресурсы. Источник звука — `design/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/09_ASSETS/audio`; права/характер источников описаны в `10_SOURCES/RIGHTS_AND_TECH.md` и `AUDIO_MANIFEST.csv` этого пакета. Все 19 samples — оригинальные синтезированные прототипы, не live cat recordings и не голос из мультфильма.
 
-- `docs/bayun/kot_bayun.bbmodel`: редактируемые 143 bone groups/254 cuboids, embedded 256 skin, 17 imported CSV animations. Runtime IK, grounding, переходы и наследование curled sleep pose реализованы дополнительно в native renderer, не выдаются за полную автономную функциональность Blockbench playback.
-- `docs/bayun/rig.json` + `tools/bayun_assets.py`: воспроизводимые native geometry/UV/Java animation curves, 225 CSV keys, 17 timelines.
+- `design/bayun/kot_bayun.bbmodel`: редактируемые 143 bone groups/254 cuboids, embedded 256 skin, 17 imported CSV animations. Runtime IK, grounding, переходы и наследование curled sleep pose реализованы дополнительно в native renderer, не выдаются за полную автономную функциональность Blockbench playback.
+- `design/bayun/rig.json` + `tools/bayun_assets.py`: воспроизводимые native geometry/UV/Java animation curves, 225 CSV keys, 17 timelines.
 - `assets/slavicmyths/textures/entity/kot_bayun/skin.png`: 256×256, body16px/block, face64px/block, два отдельных eye islands12×8 с pupils/highlights; только eyes fullbright, eyelids независимы.
-- `assets/slavicmyths/textures/gui/tales/`: восемь разных 32px category icons; `docs/bayun/category-icons.png` contact sheet.
+- `assets/slavicmyths/textures/gui/tales/`: восемь разных 32px category icons; `design/bayun/category-icons.png` contact sheet.
 - `assets/slavicmyths/textures/item/lore_book.png`:64×64 предмет; прежний registry ID.
 - `BayunMesh`/`BayunClient`: native model, отдельные jaw/ears/eyelids/claws/tail/2-joint legs; сон наследует сложенную позу, не поворачивает стоящую модель на90°.
 - `native-model-preview.png`: статическая проекция реальной native geometry/UV, **не игровой скриншот**. Все 17 native poses проверены offline; реальное in-game видео/GIF NOT_RUN.
@@ -136,11 +136,11 @@ write('RUSSIAN_QA.md',f'''# Русский язык
 
 Новые строки UTF-8 JSON parse, RU/EN key parity, no U+FFFD, CP1251→UTF8 mojibake check: PASS. Новых ключей: {gate['new_locale_keys']}. Проверка production JAR, не только source. «Книга сказаний», «Кот Баюн», восемь названий разделов и четыре уровня знаний используют native Minecraft font; текст не вшит в PNG. Заголовки и описания из actual Components, перенос через font metrics; scissor/scroll для длинной страницы. EN — краткое механическое описание каждого нового ключа.
 
-Четыре ранее повреждённых ключа исправлены ровно обратным CP1251→UTF8 преобразованием: `entity.slavicmyths.podzemnik`, `podzemnik_miner`, `kladovik`, `large_podzemnik`. Другие прежние locale значения побайтно/по ключам сохраняются. Кузя остаётся «Домовёнок Кузя», его пять оригинальных мультфильмовых файлов не изменены. Русские названия vanilla loot взяты из локального установленного asset index17; минимальный used-name snapshot в `docs/bayun/vanilla-ru-1.21.json`.
+Четыре ранее повреждённых ключа исправлены ровно обратным CP1251→UTF8 преобразованием: `entity.slavicmyths.podzemnik`, `podzemnik_miner`, `kladovik`, `large_podzemnik`. Другие прежние locale значения побайтно/по ключам сохраняются. Кузя остаётся «Домовёнок Кузя», его пять оригинальных мультфильмовых файлов не изменены. Русские названия vanilla loot взяты из локального установленного asset index17; минимальный used-name snapshot в `design/bayun/vanilla-ru-1.21.json`.
 
 58 индивидуальных RU living profiles: density PASS (`content-density.json`). Body — игровая интерпретация; сведения об API/loot/HP взяты из actual classes/registry/recipe manager. Technical actors описаны у владельца и не названы новой мифологией.
 
-**Реальные скриншоты русский GUI 1366×768 scale2/3/4: NOT_RUN.** Клиент автоматически не запускался по прямому отказу пользователя. Папка для ручных captures: `docs/verification/bayun-book-final/screenshots/` (пока пустая). Русский текст в коде проверен, его реальный рендер и читаемость на этих размерах не приняты. Поэтому status кандидата не объявляется окончательным release complete.
+**Реальные скриншоты русский GUI 1366×768 scale2/3/4: NOT_RUN.** Клиент автоматически не запускался по прямому отказу пользователя. Папка для ручных captures: `tests/verification/bayun-book-final/screenshots/` (пока пустая). Русский текст в коде проверен, его реальный рендер и читаемость на этих размерах не приняты. Поэтому status кандидата не объявляется окончательным release complete.
 ''')
 (O/'screenshots').mkdir(exist_ok=True)
 for name in ('restart-write2','restart-read3'):

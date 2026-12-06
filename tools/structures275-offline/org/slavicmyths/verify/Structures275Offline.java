@@ -109,7 +109,7 @@ public final class Structures275Offline {
     }
    }
   }
-  Files.writeString(Path.of("docs/implementation/structures275-20261025/candidates-5seeds.tsv"),output);
+  Files.writeString(Path.of("history/implementation/structures275-20261025/candidates-5seeds.tsv"),output);
  }
  public static void main(String[] args)throws Exception{
   net.neoforged.fml.loading.LoadingModList.of(List.of(),List.of(),List.of(),List.of(),Map.of());

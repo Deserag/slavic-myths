@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 import design_review_180 as base
 
-R=base.R;O=R/'docs/design-review/1.8.0-proposal/revision-2';O.mkdir(parents=True,exist_ok=True)
+R=base.R;O=R/'art/review/design/1.8.0-proposal/revision-2';O.mkdir(parents=True,exist_ok=True)
 FILES={'ilya':'work/bogatyr/meshes.json','alyosha':'work/skim/meshes.json','dobrynya':'work/marinka/meshes.json','finist':'work/finist/meshes.json'}
 TEXTURES={'ilya':'ilya_muromets.png','alyosha':'alyosha_popovich.png','dobrynya':'dobrynya_nikitich.png','finist':'finist.png'}
 def transform(cube,pivot,axis,degrees):

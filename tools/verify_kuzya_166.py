@@ -1,12 +1,12 @@
 """Verify shipped resources, decoded supplied audio, preservation and production isolation."""
 
 if __name__ == "__main__":
-    raise SystemExit('ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
+    raise SystemExit('ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.')
 
 from pathlib import Path
 import json,zipfile,hashlib,io,csv,subprocess,array,math,re
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/kuzya-1.6.6';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/kuzya-1.6.6';O.mkdir(parents=True,exist_ok=True)
 J=R/'build/libs/slavicmyths-1.6.6.jar';checks=0
 def need(b,s):
  global checks;checks+=1
@@ -51,7 +51,7 @@ for cue,value in cues.items():
  for s in value['sounds']:
   path='assets/slavicmyths/sounds/'+s['name'].split(':')[1]+'.ogg';need(path in names and new.read(path)[:4]==b'OggS','physical audio '+path);audiofiles.append(path)
 need(len(set(audiofiles))==48,'48 ready OGGs')
-S=R/'docs/kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ';audio=[]
+S=R/'design/kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ';audio=[]
 for relative in sorted(set(audiofiles)):
  p=R/'src/main/resources'/relative;original=S/'resources_overlay'/relative;need(p.read_bytes()==original.read_bytes(),'supplied audio preserved '+relative)
  raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-f','s16le','-ac','1','-ar','22050','-']);v=array.array('h',raw);rms=math.sqrt(sum(x*x for x in v)/len(v));need(len(v)>200 and rms>1,'decoded non-silent '+relative);audio.append({'file':relative,'seconds':len(v)/22050,'rms':rms})

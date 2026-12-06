@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import gzip,json,math
 from grey_wolf_54_previews import draw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapon-grip-58'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapon-grip-58'
 def main():
  before=json.loads(gzip.decompress((O/'before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/weapon-grip-58/after-native.json.gz').read_bytes()))
  for mob in ['karachun','morozko']:

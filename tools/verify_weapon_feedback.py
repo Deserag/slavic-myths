@@ -5,7 +5,7 @@ from PIL import Image
 from check_event_subscribers import check
 from weapon_feedback_assets import apply,GRIPS
 from weapon_patch_assets import main as overlay
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapon-feedback';J=R/'build/libs/slavicmyths-1.9.7.2.jar'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapon-feedback';J=R/'build/libs/slavicmyths-1.9.7.2.jar'
 checks=0
 def need(value,label):
  global checks

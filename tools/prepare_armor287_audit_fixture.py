@@ -5,6 +5,6 @@ ids = ["linen_headscarf","linen_shirt","linen_ports","bast_shoes","sarafan","lin
 root=Path(__file__).resolve().parents[1]
 known={line.split("\t")[0] for line in (root/"src/main/resources/assets/slavicmyths/creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")}
 assert len(set(ids))==34 and set(ids)<=known
-out=root/"docs/implementation/armor287-20261026"
+out=root/"history/implementation/armor287-20261026"
 out.mkdir(parents=True,exist_ok=True)
 (out/"catalog.json").write_text(json.dumps({"items":[{"id":i} for i in ids]},indent=2),encoding="utf-8")

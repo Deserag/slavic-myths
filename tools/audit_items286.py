@@ -6,7 +6,7 @@ dynamic family). Runtime registry/effect/acquisition is deliberately NOT asserte
 from pathlib import Path
 import csv,json,re,collections,hashlib,subprocess
 R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';J=R/'src/main/java/org/slavicmyths'
-OUT=R/'docs/implementation/items286-20261026'
+OUT=R/'history/implementation/items286-20261026'
 def write_tsv(name,rows):
     with (OUT/name).open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='\t');w.writeheader();w.writerows(rows)
@@ -57,7 +57,7 @@ def run():
         return out
     expanded_tags={t:expand(t) for t in tags}
     delegated=set()
-    artifact_file=R/'docs/implementation/artifacts284-20261025/registry.json'
+    artifact_file=R/'history/implementation/artifacts284-20261025/registry.json'
     # This module is read as data; importing it does not run its audit.
     import importlib.util
     spec=importlib.util.spec_from_file_location('artifacts284',R/'tools/audit_artifacts284.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);delegated.update(module.FACTS)

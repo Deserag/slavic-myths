@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,sys,zipfile
 import weapons87_thrown_family as family
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87/continuation53';RES=R/'src/main/resources'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87/continuation53';RES=R/'src/main/resources'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     baseline=json.loads((O/'production-baseline.json').read_text());current={p.relative_to(R).as_posix():sha(p) for p in (R/'src/main').rglob('*') if p.is_file()};current['gradle.properties']=sha(R/'gradle.properties')

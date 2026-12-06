@@ -1,7 +1,7 @@
 """Exact scope and unchanged combat handlers, not a gameplay substitute."""
 from pathlib import Path
 import subprocess,json,hashlib,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/prince277-20261026';checks=[]
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/prince277-20261026';checks=[]
 def git(*args):return subprocess.check_output(['git',*args],cwd=R)
 def check(ok,what):
  if not ok:raise AssertionError(what)

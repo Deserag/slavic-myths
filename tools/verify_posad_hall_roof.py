@@ -5,7 +5,7 @@ from pathlib import Path
 import runpy
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "docs/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"
+MODEL = ROOT / "design/concepts/nether-settlement-2.2/2.2_VECHE_HALL_VOXELS_R1.py"
 JAVA = ROOT / "src/main/java/org/slavicmyths/posad"
 decoded = runpy.run_path(str(MODEL))["decode"]()
 assert len(decoded) == 3598

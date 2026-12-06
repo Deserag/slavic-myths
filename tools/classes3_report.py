@@ -1,6 +1,7 @@
+from documentation_path import documentation_path
 from pathlib import Path
 import ast,csv,json,shutil,subprocess
-R=Path(__file__).resolve().parents[1];W=Path(r'C:\Users\pavel\.codex\worktrees\classes-3-review\slavic-myths');rel=Path('docs/implementation/classes3')
+R=Path(__file__).resolve().parents[1];W=Path(r'C:\Users\pavel\.codex\worktrees\classes-3-review\slavic-myths');rel=Path('history/implementation/classes3')
 for p in (W/rel).glob('isolated-*.log'):shutil.copy2(p,R/rel/p.name)
 shutil.copy2(W/rel/'RESOURCE_JAR_CHECKS.json',R/rel/'ISOLATED_RESOURCE_JAR_CHECKS.json')
 shutil.copy2(R/rel/'RESOURCE_JAR_CHECKS.json',W/rel/'INTEGRATED_RESOURCE_JAR_CHECKS.json')
@@ -96,11 +97,11 @@ for base in [R,W]:
 
 '''
  for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
-  p=base/'docs'/name;body=p.read_text(encoding='utf-8');p.write_text(summary+body,encoding='utf-8')
- arch=base/'docs/ARCHITECTURE.md';body=arch.read_text(encoding='utf-8');body=body.replace(summary,summary+'''ClassState сохраняет прежний Class2 compound и ключ Passive; Passive2 включается только валидным First→Second. ClassUltimates — отдельные immutable definitions, Third/Ultimate не занимают Active0..2. ClassTrialService слушает подтверждённые события, Trials/ledger/cooldowns остаются persisted, transient actions чистятся отдельно. ClassUltimateRuntime: один конечный action/owner, bounded local queries/target limits, логический swept shadow projectile и помеченный vanilla decoy. Старый player tick обслуживает только конкретные активные действия; GuardBehavior использует свой прежний40-tick decision cadence. Payload Classes3 отделён версией; server/Common не импортирует client. Presentation не отправляет XpLedger. Генератор classes3_assets воспроизводит30 иконок/RU-EN и bloodless tag, исторический class resource generator вызывает его последним.
+  p=documentation_path(base, name);body=p.read_text(encoding='utf-8');p.write_text(summary+body,encoding='utf-8')
+ arch=base/'specifications/systems/ARCHITECTURE.md';body=arch.read_text(encoding='utf-8');body=body.replace(summary,summary+'''ClassState сохраняет прежний Class2 compound и ключ Passive; Passive2 включается только валидным First→Second. ClassUltimates — отдельные immutable definitions, Third/Ultimate не занимают Active0..2. ClassTrialService слушает подтверждённые события, Trials/ledger/cooldowns остаются persisted, transient actions чистятся отдельно. ClassUltimateRuntime: один конечный action/owner, bounded local queries/target limits, логический swept shadow projectile и помеченный vanilla decoy. Старый player tick обслуживает только конкретные активные действия; GuardBehavior использует свой прежний40-tick decision cadence. Payload Classes3 отделён версией; server/Common не импортирует client. Presentation не отправляет XpLedger. Генератор classes3_assets воспроизводит30 иконок/RU-EN и bloodless tag, исторический class resource generator вызывает его последним.
 
 ''',1);arch.write_text(body,encoding='utf-8')
  changed=subprocess.check_output(['git','diff','--name-only','2389b876'],cwd=W).decode().splitlines()+subprocess.check_output(['git','diff','--name-only','2389b876','HEAD'],cwd=W).decode().splitlines()
- changed+=['docs/implementation/classes3/'+p.name for p in out.iterdir() if p.is_file()]
+ changed+=['history/implementation/classes3/'+p.name for p in out.iterdir() if p.is_file()]
  (out/'CHANGED_FILES.txt').write_text('\n'.join(sorted(set(changed)))+'\n',encoding='utf-8')
  print('Reports written:',base)

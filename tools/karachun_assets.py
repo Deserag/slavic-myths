@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import math,json,random,wave,struct,subprocess,shutil
 from morozko_assets import Rig,write,merge,add_tag
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/karachun-1.9.2'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/karachun-1.9.2'
 PAL={'cloth':['10121B','242735','313441'],'fur':['42404A','34333D','53515E'],'skin':['7A7B84','555760','A2A6B2'],'hair':['8A8B94','676974','B4B8C4'],'bone':['BAC4D8','7B8291','D0D3DE'],'wood':['252025','17151C','44323C'],'metal':['242331','14131F','464255'],'ice':['6A70A1','434B76','A9C6EE'],'glow':['6F49BC','8E68DC','C5ABFF']}
 def scythe(r,n,x,y,z):
  r.box(n,x,y,z,2,42,2,'wood')

@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "docs/concepts/nether-settlement-2.2"
+DOC = ROOT / "design/concepts/nether-settlement-2.2"
 OUT = ROOT / "src/main/resources/data/slavicmyths/structure/posad"
 VE = DOC / "2.2_VECHE_HALL_VOXELS_R1.py"
 HOUSE = DOC / "communal-house-2.2.3/2.2_COMMUNAL_HOUSE_MODEL_R1.json"

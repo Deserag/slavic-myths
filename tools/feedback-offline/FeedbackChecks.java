@@ -31,7 +31,7 @@ public final class FeedbackChecks {
   }return result;
  }
  public static void main(String[] args)throws Exception{
-  var out=Path.of(System.getProperty("slavicmyths.feedbackOutput","docs/implementation/feedback-20261024"));Files.createDirectories(out);var poses=new JsonObject();
+  var out=Path.of(System.getProperty("slavicmyths.feedbackOutput","history/implementation/feedback-20261024"));Files.createDirectories(out);var poses=new JsonObject();
   var model=CarcassRenderer.createBundle();for(float size:new float[]{1,.9F,.8F,.55F,.5F,.35F}){
    poses.add("before_"+size,capture(model,size/16));poses.add("after_"+size,capture(model,size));
   }

@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/skim-1.7.3'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/skim-1.7.3'
 meshes=json.loads((R/'work/skim/meshes.json').read_text())
 def render(key,angle):
  tex=np.asarray(Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity'/({'alyosha':'alyosha_popovich.png','skim':'skim_beast.png'}[key.split('_')[0]])))

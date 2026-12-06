@@ -56,7 +56,7 @@ public final class ChudGameTests {
         write("natural-candidates.json",report);
         t.assertTrue(totalAccepted>0,"No naturally accepted city in measured mountain candidates");t.succeed();
     }
-    private static void write(String name,com.google.gson.JsonElement data)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"docs/verification/chud-1.5.1",name);java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data));}
+    private static void write(String name,com.google.gson.JsonElement data)throws Exception{var path=java.nio.file.Path.of(System.getProperty("slavicmyths.chudRoot"),"tests/verification/chud-1.5.1",name);java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.writeString(path,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data));}
     @GameTest(template="empty",timeoutTicks=200) public static void plansPersistenceAndSpacing(GameTestHelper t){
         int n=0;
         for(long seed=0;seed<12;seed++)for(int variant=0;variant<3;variant++)for(int rotation=0;rotation<4;rotation++){

@@ -54,7 +54,7 @@ public final class Navigation296Offline {
    }
    check(58+9<=height-78&&height-68+20<height-43,"marker actions overlap text");
   }
-  var output=Path.of("docs/implementation/navigation296-20261025/offline-examples.json");Files.writeString(output,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(examples));
+  var output=Path.of("history/implementation/navigation296-20261025/offline-examples.json");Files.writeString(output,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(examples));
   System.out.println("PASS "+checks+" native offline checks; no Minecraft client/server/world. Visual, relog and MP NOT_RUN.");
  }
 }

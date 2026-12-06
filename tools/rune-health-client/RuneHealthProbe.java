@@ -26,7 +26,7 @@ public final class RuneHealthProbe {
  static final String[] PART={"helmet","chestplate","leggings","boots"};
  static final String[] SCENES={"iron-day","poloz-day","perunite-day","dragon-day","linen-day","iron-night","poloz-night","vanilla-enchantment-reference","poloz-enchant-and-runes","poloz-inventory","poloz-back","poloz-side"};
  static final List<Entity> ACTORS=new ArrayList<>();
- static Path out(){return Path.of("../../docs/implementation/armor-health-48/game-frames");}
+ static Path out(){return Path.of("../../history/implementation/armor-health-48/game-frames");}
  static ItemStack piece(String prefix,int i,int count,boolean enchanted,ServerPlayer p){
   var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(prefix+PART[i]));var stack=new ItemStack(item);
   if(count>0)Runes.write(stack,3,List.of("protection","resilience","fortitude").subList(0,count));

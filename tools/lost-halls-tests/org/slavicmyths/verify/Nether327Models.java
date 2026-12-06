@@ -44,7 +44,7 @@ public final class Nether327Models {
     for(var v:cap.vertices){if(v[0]<-.001||v[0]>1.001||v[1]<-.001||v[1]>1.001||v[2]<-.001||v[2]>1.001)throw new AssertionError("Head rotated bounds: "+kind+" "+degrees+" "+Arrays.toString(v));headChecks++;}
    }
   }System.out.println("New trophy native rotated vertex checks: "+headChecks);
-  String label=args.length==0?"after":args[0];Path dir=Path.of("docs/implementation/p0-bosses-327/native-"+label);Files.createDirectories(dir);Files.writeString(dir.resolve("models.json"),new Gson().toJson(data));
+  String label=args.length==0?"after":args[0];Path dir=Path.of("history/implementation/p0-bosses-327/native-"+label);Files.createDirectories(dir);Files.writeString(dir.resolve("models.json"),new Gson().toJson(data));
   for(var r:data.entrySet()){var texture=Path.of("src/main/resources/assets/slavicmyths/"+r.getValue().getAsJsonObject().get("texture").getAsString());Files.copy(texture,dir.resolve(r.getKey()+".png"),StandardCopyOption.REPLACE_EXISTING);}
   System.out.println("Native meshes exported: "+data.size()+"; finite vertices/UV PASS; gameplay/ART original match NOT_RUN.");
  }

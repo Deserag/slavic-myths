@@ -19,11 +19,11 @@ icons.append(icon('quests',lambda d:(d.rectangle((8,4,24,27),fill=paper),d.ellip
 icons.append(icon('deeds',lambda d:(d.rectangle((3,22,9,29),fill=ink),d.rectangle((23,22,29,29),fill=ink),d.line([(6,24),(16,13),(26,24)],fill=gold,width=2),d.polygon([(16,2),(20,9),(27,10),(22,15),(23,23),(16,19),(9,23),(10,15),(5,10),(12,9)],fill=gold),d.rectangle((14,10,18,15),fill=red))))
 sheet=Image.new('RGBA',(256,32),(235,217,176,255))
 for i,im in enumerate(icons):sheet.alpha_composite(im,(i*32,0))
-(ROOT/'docs/bayun').mkdir(parents=True,exist_ok=True);sheet.save(ROOT/'docs/bayun/category-icons.png')
+(ROOT/'design/bayun').mkdir(parents=True,exist_ok=True);sheet.save(ROOT/'design/bayun/category-icons.png')
 
 # Editable Blockbench source uses the same authored boxes/pivots as BayunMesh.
 # Per-face UV sizes use each native cube's unit (64 for dense face children).
-rig=json.loads((ROOT/'docs/bayun/rig.json').read_text(encoding='utf8'))
+rig=json.loads((ROOT/'design/bayun/rig.json').read_text(encoding='utf8'))
 elements=[];groups={};byname={n['name']:n for n in rig}
 for n in rig:
  group={'name':n['name'],'origin':[v*16 for v in n['pivot']],'rotation':[0,0,0],'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'slavicmyths/bayun/bone/'+n['name'])),'children':[]}
@@ -37,7 +37,7 @@ for n in rig:
  if n['parent']:groups[n['parent']]['children'].append(groups[n['name']])
 skin=ROOT/'src/main/resources/assets/slavicmyths/textures/entity/kot_bayun/skin.png'
 animations={}
-animation_source=ROOT/'docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/09_ASSETS/animation/BAYUN_KEYFRAMES.csv'
+animation_source=ROOT/'design/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/09_ASSETS/animation/BAYUN_KEYFRAMES.csv'
 for row in csv.DictReader(animation_source.open(encoding='utf-8-sig')):
     clip=row['clip'];bone=row['bone'];bone_id=groups[bone]['uuid']
     animation=animations.setdefault(clip,{'name':clip,'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'slavicmyths/bayun/animation/'+clip)),
@@ -49,5 +49,5 @@ for row in csv.DictReader(animation_source.open(encoding='utf-8-sig')):
         animator['keyframes'].append({'channel':channel,'time':int(row['key_tick'])/20,'interpolation':'catmullrom',
                                      'data_points':[{axis:float(row[field])*sign*scale for axis,field,sign in zip(('x','y','z'),fields,signs)}]})
 bb=dict(meta={'format_version':'4.10','model_format':'free','box_uv':False},name='Kot Bayun native rig',resolution={'width':256,'height':256},elements=elements,outliner=[groups['root']],animations=list(animations.values()),textures=[{'name':'skin.png','width':256,'height':256,'uv_width':256,'uv_height':256,'id':'0','source':'data:image/png;base64,'+base64.b64encode(skin.read_bytes()).decode('ascii')}])
-(ROOT/'docs/bayun/kot_bayun.bbmodel').write_text(json.dumps(bb,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+(ROOT/'design/bayun/kot_bayun.bbmodel').write_text(json.dumps(bb,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print('Eight distinct 32px category icons; editable native-geometry Blockbench source:',len(elements),'cubes.')

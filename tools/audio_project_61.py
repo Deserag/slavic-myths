@@ -5,7 +5,7 @@ dispatch remains explicit rather than being silently converted into COVERED.
 """
 from pathlib import Path
 import csv,json,re,hashlib,subprocess,zipfile,collections
-R=Path(__file__).resolve().parents[1];O=R/'docs/audio-review';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'art/audio/review';A=R/'src/main/resources/assets/slavicmyths'
 def readcsv(name):return list(csv.DictReader((O/name).open(encoding='utf-8-sig')))
 def write(name,rows):
  fields=list(dict.fromkeys(k for row in rows for k in row))

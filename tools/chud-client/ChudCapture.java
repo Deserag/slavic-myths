@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.slavicmyths.industry.ChudTools;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class ChudCapture {
- static boolean opened,setup,ready,done;static int age,scene=-1,shot=-1;static volatile boolean failed;static final Path OUT=Path.of("D:/slavic-myths/docs/implementation/chud258/client");
+ static boolean opened,setup,ready,done;static int age,scene=-1,shot=-1;static volatile boolean failed;static final Path OUT=Path.of("D:/slavic-myths/history/implementation/chud258/client");
  static Item[] items(){return new Item[]{ChudTools.LANTERN.get(),ChudTools.PICKAXE.get(),ChudTools.AXE.get(),ChudTools.MULTI_PICK.get(),ChudTools.SHOVEL.get(),ChudTools.LIFT.get()};}
  @SubscribeEvent public static void tick(ClientTickEvent.Post event)throws Exception{
   if(done)return;var mc=Minecraft.getInstance();if(mc.screen!=null&&mc.screen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")){mc.setScreen(new TitleScreen());return;}

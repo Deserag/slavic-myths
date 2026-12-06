@@ -5,7 +5,7 @@ from pathlib import Path
 import json, math, random
 from PIL import Image, ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
-REPORT=ROOT/'docs/implementation/navya-grove'
+REPORT=ROOT/'history/implementation/navya-grove'
 OUT=ROOT/'src/main/resources/assets/slavicmyths/textures/entity'
 PALETTE={'cloth':(66,65,76),'pale':(161,167,170),'hair':(34,31,45),
  'bone':(180,166,135),'bone_dark':(103,94,77),'violet':(154,95,195),

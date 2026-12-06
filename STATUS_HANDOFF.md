@@ -4,9 +4,9 @@
 
 Реализованы четыре самостоятельные модели/текстуры, две фазы и атаки обоих боссов, village targeting, яйцо Соловья, волна кинжала и 39 звуковых событий. Последние исправления челюсти Тугарина и спуска Соловья с платформы включены.
 
-В изолированной сборке 1.3.4.5.3: clean build PASS, 40/40 boss + 63/63 combat GameTests, 9176 native model checks, 20491 rune checks и resource/JAR gates PASS. 16 реальных headless запусков / 0 клиентов. Установленная параллельной задачей 1.3.4.5.5 содержит побайтно те же 37 файлов кода/ресурсов боссов и 39 звуковых событий; production JAR совпадает с build/libs. Новая версия не откатывалась, файлы снаряжения не изменялись этой задачей. Подробности: [отчёт](docs/IMPLEMENTATION_REPORT.md), [gates](docs/verification/boss-reimplementation/gates.json), [интеграция](docs/verification/boss-reimplementation/integration-1.3.4.5.5.json). Визуальная/звуковая клиентская приёмка остаётся ручной. Commit/push не выполнялись.
+В изолированной сборке 1.3.4.5.3: clean build PASS, 40/40 boss + 63/63 combat GameTests, 9176 native model checks, 20491 rune checks и resource/JAR gates PASS. 16 реальных headless запусков / 0 клиентов. Установленная параллельной задачей 1.3.4.5.5 содержит побайтно те же 37 файлов кода/ресурсов боссов и 39 звуковых событий; production JAR совпадает с build/libs. Новая версия не откатывалась, файлы снаряжения не изменялись этой задачей. Подробности: [отчёт](docs/IMPLEMENTATION_REPORT.md), [gates](tests/verification/boss-reimplementation/gates.json), [интеграция](tests/verification/boss-reimplementation/integration-1.3.4.5.5.json). Визуальная/звуковая клиентская приёмка остаётся ручной. Commit/push не выполнялись.
 
-Осталось: ручная клиентская оценка моделей, анимаций и звуков по docs/MANUAL_TEST_COMMANDS.md и docs/AUDIO_REPLACEMENT_NOTES.md. Клиент автоматически не запускать.
+Осталось: ручная клиентская оценка моделей, анимаций и звуков по tests/manual/guides/MANUAL_TEST_COMMANDS.md и art/guides/AUDIO_REPLACEMENT_NOTES.md. Клиент автоматически не запускать.
 
 ## История предыдущего этапа (не текущие указания)
 
@@ -21,9 +21,9 @@
 - `nightingale_dagger`: прежние melee10,700durability,2attacks/s,SPEAR не менялись повторно. Wind range3.5→6.5, base impulse damage2→4 с прежними falloff/cover/boss immunity;18tick charge/CD140 неизменны. Particle arcs2/4/6 и release swing; tooltipRU/EN.
 -39stable SoundEvent keys в ModSounds.BOSS_PROFILES и event aliases в sounds.json. Текущий Тугарин/прежние звуки Соловья/weapon используют соответствующиеkeys. Phase2Night keys зарегистрированы по прямомуТЗ, но новая фаза пока не реализована. IdleТугарина400ticks. Существующие авторскиеOGG/vanilla источники, новых аудиофайлов нет.
 - `boss_sound_profiles_13452.json`, `boss_weapon_text_13452.json`, `boss_resources_13452.py`: актуальный additiveoverlay подключён вcombat_fix_resources_1344.apply послеtugarin_resources_13451.
--63/63GameTests: прежние61 + Native extendedwind/cooldown/SPEAR/melee10 + sound registry39. Один реальный server/0clients. CleanbuildPASS,20491pure rune,13503resource gates. Логиdocs/verification/boss-stage1-1.3.4.5.2.
+-63/63GameTests: прежние61 + Native extendedwind/cooldown/SPEAR/melee10 + sound registry39. Один реальный server/0clients. CleanbuildPASS,20491pure rune,13503resource gates. Логиtests/verification/boss-stage1-1.3.4.5.2.
 - JARbuild/libs/slavicmyths-1.3.4.5.2.jar установлен вSlavic-Myths-1.21.1-Testing без запускаlauncher/client, предыдущая1.3.4.5.1 вbackup;765прочих файлов/миры/настройки сохранены. Старый1.16.5 не затронут.
-- Созданыdocs/MANUAL_CHECK_BOSSES.md иdocs/SOUND_PRODUCTION_NOTES.md;3statusdocs обновлены. Клиентские визуал/звук/ощущениебоя REQUIRES_MANUAL_CLIENT_CHECK.
+- Созданыtests/manual/guides/MANUAL_CHECK_BOSSES.md иart/guides/SOUND_PRODUCTION_NOTES.md;3statusdocs обновлены. Клиентские визуал/звук/ощущениебоя REQUIRES_MANUAL_CLIENT_CHECK.
 
 ## Актуальный аудит для продолжения
 

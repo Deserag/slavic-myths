@@ -1,12 +1,12 @@
 """Read-only shared47 JAR gate against frozen armor46 and the other agent build snapshot."""
 from pathlib import Path
 import json,hashlib,zipfile,tomllib,struct,shutil
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-full'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-full'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  prior=json.loads((O/'build-source-sha256.json').read_text());scope=json.loads((O/'integration-scope.json').read_text());assert all(sha(R/n)==prior[n] for n in scope['changed']+scope['added'])
  changed=[n for n,h in prior.items() if sha(R/n)!=h];assert set(changed)=={'gradle.properties','src/main/resources/assets/slavicmyths/shaders/core/rune_glint.fsh','src/main/java/org/slavicmyths/client/runeglow/RuneGlowRenderTypes.java','src/main/java/org/slavicmyths/client/runeglow/RuneGlowStyle.java'}
- other=R/'docs/implementation/rune-glow-visible-47';built=json.loads((other/'source-before.json').read_text());assert all(sha(R/n)==h for n,h in built.items());assert 'BUILD SUCCESSFUL' in (other/'build.log').read_text(encoding='utf-8-sig')
+ other=R/'history/implementation/rune-glow-visible-47';built=json.loads((other/'source-before.json').read_text());assert all(sha(R/n)==h for n,h in built.items());assert 'BUILD SUCCESSFUL' in (other/'build.log').read_text(encoding='utf-8-sig')
  jar=R/'build/libs/slavicmyths-1.9.7.47.jar';nr=nc=0
  with zipfile.ZipFile(jar) as z:
   assert z.testzip() is None;meta=tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode());assert any(m['version']=='1.9.7.47' for m in meta['mods'])

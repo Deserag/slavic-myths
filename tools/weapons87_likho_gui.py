@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,copy,hashlib,json,zipfile
 from PIL import Image,ImageDraw
 from weapons87_grips import centered
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'docs/implementation/weapons87';D=O/'blueprints/likho-staff';KEY='models/item/likho_staff.json'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';O=R/'history/implementation/weapons87';D=O/'blueprints/likho-staff';KEY='models/item/likho_staff.json'
 
 def proposal():
  model=json.loads((A/KEY).read_text(encoding='utf-8'));model['gui_light']='front';model['display']['gui']=centered([8.5,11.5,8],[0,180,30],[.5]*3);return model

@@ -168,7 +168,7 @@ def migrate():
     pack = json.loads((RES/'pack.mcmeta').read_text())
     pack['pack']['pack_format'] = 34
     (RES/'pack.mcmeta').write_text(json.dumps(pack,ensure_ascii=False)+'\n',encoding='utf-8')
-    report = ROOT/'docs/port/resource-migration.json'
+    report = ROOT/'maintenance/porting/resource-migration.json'
     old = json.loads(report.read_text()) if report.exists() else {'paths':{},'schema_updates':[]}
     old['paths'].update(mappings)
     old['schema_updates'] = sorted(set(old['schema_updates'])|set(changed))

@@ -38,7 +38,7 @@ def main():
   assert len({int(v[2])for v in spawn})==len(spawn)
  assert len({template_hashes['perimeter_'+s]for s in ['forest','plains','hill']})==3
  for variants in [('barracks_porch','barracks_side'),('forge_open','forge_closed'),('warehouse_long','warehouse_square')]:assert template_hashes[variants[0]]!=template_hashes[variants[1]]
- manifest=read(ROOT/'docs/verification/furniture-0.8.1.json');assert len(manifest['blocks'])==21
+ manifest=read(ROOT/'tests/verification/furniture-0.8.1.json');assert len(manifest['blocks'])==21
  for name in manifest['blocks']:
   assert(D/f'recipes/{name}.json').exists();assert(D/f'loot_tables/blocks/{name}.json').exists()
   bs=read(A/f'blockstates/{name}.json');assert len(bs['variants'])==(8 if name.endswith('wardrobe')else 4)

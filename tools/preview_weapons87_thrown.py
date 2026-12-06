@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json
 from PIL import Image,ImageDraw
 import weapons87_geometry as g
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87/continuation53';D=O/'thrown';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87/continuation53';D=O/'thrown';A=R/'src/main/resources/assets/slavicmyths'
 def main():
     records=[]
     for material in ('stone','gold','iron','silver','diamond','perunite','netherite'):

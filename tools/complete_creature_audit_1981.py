@@ -7,7 +7,7 @@ from pathlib import Path
 import csv, json, re, hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/audit/creatures-1.9.8.1'
+OUT=ROOT/'history/audit/creatures-1.9.8.1'
 INDEX=json.loads((OUT/'registry-source-index.json').read_text(encoding='utf-8'))
 E={}
 for block in re.split(r'^## ',(OUT/'SOURCE_EVIDENCE.md').read_text(encoding='utf-8'),flags=re.M)[1:]:

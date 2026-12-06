@@ -5612,7 +5612,7 @@
   "command.slavicmyths.help.title": "Команды: %s",
   "command.slavicmyths.help.usage": "  %s",
   "command.slavicmyths.help.unknown": "Раздел не найден или недоступен. Используйте /slavicmyths help.",
-  "command.slavicmyths.help.more": "Подробнее: /slavicmyths help %s. Полный справочник: docs/COMMANDS.md.",
+  "command.slavicmyths.help.more": "Подробнее: /slavicmyths help %s. Полный справочник: guides/COMMANDS.md.",
   "command.slavicmyths.player_required": "Эту команду должен выполнять игрок.",
   "frost191.icicles_status": "Сосульки [%s]: %s",
   "frost191.wave_status": "Морозная волна [%s]: %s",

@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,copy,hashlib,json,math
 from PIL import Image,ImageDraw
 import numpy as np
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87';D=O/'blueprints/flails';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87';D=O/'blueprints/flails';A=R/'src/main/resources/assets/slavicmyths'
 PALETTES={
  'wood':['#3e2b1e','#62422c','#8a623d','#ac8051'],
  'leather':['#30221b','#4c3228','#6e4b36','#927052'],

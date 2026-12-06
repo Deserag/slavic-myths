@@ -5,7 +5,7 @@ from pathlib import Path
 import inspect,json,hashlib,shutil,textwrap
 from PIL import Image,ImageDraw
 import bogatyr_assets as base
-R=Path(__file__).resolve().parents[1];S=R/'docs/specs/1.7.2';O=R/'docs/verification/marinka-1.7.2';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];S=R/'specifications/versions/1.7.2';O=R/'tests/verification/marinka-1.7.2';O.mkdir(parents=True,exist_ok=True)
 base.O=O
 base.PALETTE.update({'steel':['818890','B5B8B7','565B60'],'white':['E3E3DD','F5F4E9','AFB4BA'],'stubble':['B9BCBB','CDD0CE','AFB4BA'],'eye':['44769E','78A2BC','24262B'],'skin':['DCA88B','E4B398','AD7561'],'red':['7F262D','9A363D','4D1C25'],'gold':['B58B41','D2C9AC','7C5A33'],'black':['21191F','33252E','141117'],'wine':['52222A','7C202C','321921'],'hair':['272124','4B3434','1B181C'],'ruby':['B52A47','F85B59','7E2A35'],'witchskin':['E0B49E','EDC5AF','A97772'],'witcheye':['9B3245','C66B78','272124'],'umber':['3A2920','5B3F2D','271E18'],'beige':['BCAA8D','D4C3A4','8F7C65']})
 classes={'dobrynya_nikitich':'DobrynyaMesh','marinka':'MarinkaMesh','dobrynya_aurochs':'AurochsMesh','marinka_magpie':'MagpieMesh','marinka_hex_focus':'HexFocusMesh'}

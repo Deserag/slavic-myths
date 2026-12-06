@@ -4,7 +4,7 @@ import ast,hashlib,json,zipfile,tempfile
 from PIL import Image,ImageDraw
 from trophy111_art import IDS,FIX,KEEP,BLOCKED,sprite,ROOT
 
-A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'docs/implementation/trophy111-refinement'
+A=ROOT/'src/main/resources/assets/slavicmyths';OUT=ROOT/'history/implementation/trophy111-refinement'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 checks=[]
 def check(ok,label):
@@ -31,7 +31,7 @@ def execute(nodes,ns):exec(compile(ast.Module(body=nodes,type_ignores=[]),'isola
 def main():
     baseline=json.loads((OUT/'workspace-before.json').read_text());changed=[]
     tools=['trophy111_art','verify_trophy111','water_070']
-    allowed={f'tools/{n}.py' for n in tools}|{f'src/main/resources/assets/slavicmyths/textures/item/{n}.png' for n in ['pearl_fragment','ataman_sign','serpent_seal']}|{'src/main/resources/assets/slavicmyths/models/item/pearl_fragment.json','docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md'}
+    allowed={f'tools/{n}.py' for n in tools}|{f'src/main/resources/assets/slavicmyths/textures/item/{n}.png' for n in ['pearl_fragment','ataman_sign','serpent_seal']}|{'src/main/resources/assets/slavicmyths/models/item/pearl_fragment.json','history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md'}
     for p,h in baseline.items():
         file=ROOT/p
         if not file.is_file() or sha(file.read_bytes())!=h:changed.append(p)
@@ -47,7 +47,7 @@ def main():
         if n in FIX:
             check(im.tobytes()==sprite(n).tobytes(),n+' exact canonical master')
             check(set(im.getchannel('A').getdata())=={0,255},n+' no blur/partial alpha')
-            original=ROOT/'docs/implementation/trophy111/before'/path.name
+            original=ROOT/'history/implementation/trophy111/before'/path.name
             check(path.read_bytes()!=original.read_bytes(),n+' production differs from original pre-T2 baseline')
         else:check(path.read_bytes()==old.read_bytes(),n+' KEEP/BLOCKED exact baseline')
         manifest.append({'id':n,'action':'KEEP' if n in KEEP else 'REFINE' if n in ['ataman_sign','serpent_seal'] else 'FIX' if n=='pearl_fragment' else 'RETAIN_PRIOR_FIX','model':model.relative_to(ROOT).as_posix(),'texture':path.relative_to(ROOT).as_posix(),'size':im.size,'sha_old':sha(old.read_bytes()),'sha_new':sha(path.read_bytes())})
@@ -97,7 +97,7 @@ def main():
         check(not any(n.startswith(('tools/','org/slavicmyths/verify/')) for n in z.namelist()),'no smoke/tools fixtures in JAR')
     for label,names in [('T2-A',IDS[:3]),('T2-B',IDS[3:6]),('T2-C',IDS[6:])]:preview(names,OUT/f'{label}.png')
     preview(IDS,OUT/'before-after.png')
-    preview(IDS,OUT/'original-before-after.png',ROOT/'docs/implementation/trophy111/before')
+    preview(IDS,OUT/'original-before-after.png',ROOT/'history/implementation/trophy111/before')
     data={'assets':manifest,'checks':checks,'resources':resource_count,'json':json_count,'png':png_count,'jar':{'path':str(jar),'bytes':jar.stat().st_size,'sha256':sha(jar.read_bytes())},'minecraft_launches':0,'issue_status':'OWNER_IN_GAME_PENDING','recommended_project_status':'Тестирование','blocked':list(BLOCKED)}
     (OUT/'verification.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8');print(json.dumps({k:v for k,v in data.items() if k not in ['checks','assets']},indent=2))
 

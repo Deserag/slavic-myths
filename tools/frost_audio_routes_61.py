@@ -47,7 +47,7 @@ def main():
   recordings=[r for r in selection if r['event']==event]
   rows.append(dict(event=event,callsite=path,line=found[0],source_sha256=hashlib.sha256(raw).hexdigest(),trigger=guard,files=';'.join(r['file'] for r in recordings),seconds=';'.join(str(r['seconds']) for r in recordings),active=bool(maps[event]['sounds']),status='SOURCE_REVIEWED' if recordings else 'BLOCKED_NEEDS_AUDIO_SOURCE',runtime='NOT_RUN',hearing='NOT_LISTENED'))
  assert len(rows)==36 and len({r['event'] for r in rows})==36
- p=R/'docs/audio-review/FROST_NIGHT_ROUTES.csv'
+ p=R/'art/audio/review/FROST_NIGHT_ROUTES.csv'
  with p.open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
  print('36 manually reviewed event routes;35 active,1 source gap; no runtime claim')

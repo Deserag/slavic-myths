@@ -10,7 +10,7 @@ import argparse,hashlib,json,shutil,subprocess,sys,tempfile
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'src/main/resources'
-DOC=ROOT/'docs/implementation/weapons87'
+DOC=ROOT/'history/implementation/weapons87'
 IDS=('serpent_crossbow','three_breath_crossbow')
 STATES=('','_pulling_0','_pulling_1','_pulling_2','_arrow','_firework')
 PROTECTED=set()
@@ -66,7 +66,7 @@ def main(output:Path,entrypoint='weapons87_flails.py'):
         # Replay consumes authored JSON drafts, not historical game captures,
         # frozen JARs or render archives (over 600 MB). Keep inputs explicit.
         for source in (DOC/'blueprints').rglob('*.json'):
-            target=workspace/'docs/implementation/weapons87'/source.relative_to(DOC)
+            target=workspace/'history/implementation/weapons87'/source.relative_to(DOC)
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copy2(source,target)
         (workspace/'tools').mkdir(parents=True)

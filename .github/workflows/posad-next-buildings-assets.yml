@@ -4,10 +4,10 @@ on:
     branches: [hell]
     paths:
       - 'tools/generate_posad_next_buildings.py'
-      - 'docs/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json'
-      - 'docs/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/loot_drafts/**'
-      - 'docs/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/2.2_KUZNECHNY_DVOR_MODEL_R1.json'
-      - 'docs/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/loot_drafts/**'
+      - 'design/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/2.2_DRUZHINNY_DVOR_MODEL_R1.json'
+      - 'design/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4/loot_drafts/**'
+      - 'design/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/2.2_KUZNECHNY_DVOR_MODEL_R1.json'
+      - 'design/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5/loot_drafts/**'
       - '.github/workflows/posad-next-buildings-assets.yml'
   workflow_dispatch:
 permissions:
@@ -52,8 +52,8 @@ jobs:
             git fetch origin hell
             if ! git diff --quiet "$baseline" origin/hell -- \
               tools/generate_posad_next_buildings.py \
-              docs/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4 \
-              docs/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5; then
+              design/concepts/nether-settlement-2.2/druzhinny-dvor-2.2.4 \
+              design/concepts/nether-settlement-2.2/kuznechny-dvor-2.2.5; then
               echo 'FAIL: an approved source changed; do not publish stale resources'
               exit 1
             fi

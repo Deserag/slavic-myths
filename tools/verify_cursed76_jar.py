@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,tomllib,zipfile,subprocess
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/volkolak-76'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/volkolak-76'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 props=dict(l.split('=',1) for l in (R/'gradle.properties').read_text(encoding='utf-8-sig').splitlines() if '=' in l)
 jar=R/f"build/libs/slavicmyths-{props['mod_version']}.jar";resources=classes=pngs=0

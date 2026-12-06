@@ -2,9 +2,9 @@
 from pathlib import Path
 import json,subprocess,hashlib,math
 import numpy as np
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';out=R/'docs/verification/nochnitsa-1.6.4';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';out=R/'tests/verification/nochnitsa-1.6.4';out.mkdir(parents=True,exist_ok=True)
 results=[];hashes=set();families={};decoded={}
-for row in json.loads((R/'docs/nochnitsa/audio-manifest.json').read_text()):
+for row in json.loads((R/'design/nochnitsa/audio-manifest.json').read_text()):
  p=A/row['file'];probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]));stream=probe['streams'][0]
  assert stream['codec_name']=='vorbis' and stream['channels']==1 and int(stream['sample_rate']) in [44100,48000]
  pcm=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-acodec','pcm_f32le','-']);a=np.frombuffer(pcm,dtype='<f4');assert len(a) and np.isfinite(a).all();duration=len(a)/int(stream['sample_rate']);peak=20*math.log10(float(np.max(np.abs(a))));rms=20*math.log10(float(np.sqrt(np.mean(a*a))));assert row['min']-.01<=duration<=row['max']+.01,(p,duration)

@@ -3,7 +3,7 @@ import java.nio.file.*;import java.util.*;import java.util.concurrent.*;
 import net.minecraft.client.*;import net.minecraft.client.gui.screens.inventory.InventoryScreen;import net.minecraft.resources.ResourceLocation;import net.minecraft.core.registries.BuiltInRegistries;import net.minecraft.world.item.ItemStack;import net.minecraft.world.level.GameType;
 /** Disposable resource-pack preview, no production assets or mechanics are changed. */
 public final class Art298 {
- static final Path OUT=Path.of("../../docs/implementation/chud298-preview-20261027");
+ static final Path OUT=Path.of("../../history/implementation/chud298-preview-20261027");
  static final String[] IDS={"chud_master_pickaxe","chud_multitool_pickaxe","chud_multitool_axe","chud_multitool_shovel"};
  static int step=-1,shot=-1;static long at,born=System.nanoTime();static boolean started,done;static CompletableFuture<Void> reload,setup;static final List<String> images=new ArrayList<>();
  static void finish(Minecraft mc,Throwable ex){if(done)return;done=true;try{Files.createDirectories(OUT);Files.writeString(OUT.resolve("runtime-receipt.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of("status",ex==null?"PASS_CAPTURE_ONLY":"FAIL","error",ex==null?"":ex.toString(),"images",images,"resource_packs",mc.getResourcePackRepository().getSelectedIds(),"master_volume",mc.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.MASTER).get(),"scope","actual dev-client screenshots; preview pack only, owner visual approval pending")));}catch(Exception e){e.printStackTrace();}if(ex!=null)ex.printStackTrace();mc.stop();}

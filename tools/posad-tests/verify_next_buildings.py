@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "docs/concepts/nether-settlement-2.2"
+BASE = ROOT / "design/concepts/nether-settlement-2.2"
 RUNTIME = ROOT / "src/main/resources/data/slavicmyths"
 spec = importlib.util.spec_from_file_location("previous_nbt_audit", ROOT / "tools/posad-tests/verify_generated_building_nbt.py")
 module = importlib.util.module_from_spec(spec)

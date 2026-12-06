@@ -68,7 +68,7 @@ public final class Nightingale57Offline {
    var model=new WorldBossModel(false,serpent);var parts=(Map<String,ModelPart>)field(model,"parts");var poses=new JsonObject();
    for(var m:new Move[]{Move.IDLE,Move.SPIN,Move.BREATH}){model.sample(m,18,Move.IDLE,0,0,0,0,0,0,20,0,0);var polygons=new JsonArray();mesh(parts.get("root"),new PoseStack(),polygons);poses.add(m.name(),polygons);}controls.add(serpent?"serpent":"warrior",poses);
   }output.add("tugarin_controls",controls);
-  var path=Path.of(baseline?"docs/implementation/nightingale-57/before-native.json.gz":"build/nightingale-57/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+  var path=Path.of(baseline?"history/implementation/nightingale-57/before-native.json.gz":"build/nightingale-57/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve existing baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   System.out.println("NIGHTINGALE_57_NATIVE "+(baseline?"BASELINE":"PASS")+" checks="+checks+" forms=2 poses="+keys.size()+" + 6 Tugarin controls; no world/bootstrap");
  }
 }

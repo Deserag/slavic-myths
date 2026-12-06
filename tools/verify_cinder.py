@@ -4,7 +4,7 @@ No game/server/world launch. Source checks never substitute for behavioral QA.
 from pathlib import Path
 import hashlib,json,zipfile,subprocess
 from PIL import Image
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';RES=R/'src/main/resources';O=R/'docs/implementation/black-cinder-production'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';RES=R/'src/main/resources';O=R/'history/implementation/black-cinder-production'
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():

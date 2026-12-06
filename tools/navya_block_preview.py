@@ -4,7 +4,7 @@ import json
 from PIL import Image, ImageDraw
 
 ROOT=Path(__file__).resolve().parents[1];A=ROOT/'src/main/resources/assets/slavicmyths'
-report=ROOT/'docs/implementation/navya-grove'
+report=ROOT/'history/implementation/navya-grove'
 names=json.loads((report/'asset-manifest.json').read_text())['geology']
 canvas=Image.new('RGB',(640,444),'#202128');draw=ImageDraw.Draw(canvas)
 draw.text((10,4),'ACTUAL BLOCK JSON + PNG / OFFLINE / NOT MINECRAFT',fill='#e6dfd1')

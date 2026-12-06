@@ -9,7 +9,7 @@ def check(ok,message):
  checks+=1
  if not ok:raise AssertionError(message)
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-parser=argparse.ArgumentParser();parser.add_argument('--expected-version',default='1.3.4.5.3');parser.add_argument('--output',default='docs/verification/unique-equipment.json');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--expected-version',default='1.3.4.5.3');parser.add_argument('--output',default='tests/verification/unique-equipment.json');args=parser.parse_args()
 version=dict(line.split('=',1)for line in (ROOT/'gradle.properties').read_text().splitlines()if '='in line)['mod_version']
 check(version==args.expected_version,'Version differs from requested gate')
 jar=ROOT/f'build/libs/slavicmyths-{version}.jar';check(jar.exists(),'production jar')

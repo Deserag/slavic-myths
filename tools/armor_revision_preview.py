@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from armor_revision_assets import IDS, A, ROOT
 
-OUT=ROOT/'docs/armor-revision'
+OUT=ROOT/'design/armor-revision'
 
 def texture(path,old=False):
     if old:

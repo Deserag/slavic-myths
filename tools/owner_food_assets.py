@@ -4,7 +4,7 @@ import json,hashlib
 from PIL import Image
 R=Path(__file__).resolve().parents[1]; A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths'
 def write(p,d):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-source=R/'docs/concepts/nether-settlement-2.2/food-expansion-2.2.9/art'
+source=R/'design/concepts/nether-settlement-2.2/food-expansion-2.2.9/art'
 raw=(source/'approved_16x_atlas_lossless.webp').read_bytes();assert hashlib.sha256(raw).hexdigest()=='47fb7ac006ae975b5600e5c27d4da63767513497fba6fa4cd5df4eea097c0fff'
 atlas=Image.open(source/'approved_16x_atlas_lossless.webp').convert('RGBA')
 for row in (source/'ATLAS_MANIFEST.tsv').read_text(encoding='utf-8').splitlines():

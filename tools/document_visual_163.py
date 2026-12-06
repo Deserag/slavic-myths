@@ -1,6 +1,7 @@
+from documentation_path import documentation_path
 from pathlib import Path
 import json,shutil
-R=Path(__file__).resolve().parents[1];out=R/'docs/verification/visual-1.6.3';out.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];out=R/'tests/verification/visual-1.6.3';out.mkdir(parents=True,exist_ok=True)
 g=json.loads((out/'resource-gates.json').read_text());assert g['status']=='PASS'
 shutil.copy2(R/'work/visual-163/build.log',out/'build.log');shutil.copy2(R/'work/earth/native-preview.png',out/'earth-static-preview.png')
 body='''# Исправления 1.6.3 — 2026-10-10
@@ -57,5 +58,5 @@ Clean build PASS (31s), Earth6186/Sivka7107/Firebird200020/Visual15 и resource/
 
 '''
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;s=p.read_text(encoding='utf8');assert not s.startswith('## Исправления боя и визуала 1.6.3');p.write_text(note+s,encoding='utf8')
+ p=documentation_path(R, name);s=p.read_text(encoding='utf8');assert not s.startswith('## Исправления боя и визуала 1.6.3');p.write_text(note+s,encoding='utf8')
 print(out/'REPORT.md')

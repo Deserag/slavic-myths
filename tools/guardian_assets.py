@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import json,math,random,wave,struct,subprocess,shutil
 from morozko_assets import Rig,write,merge
 import karachun_assets as export
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/guardians-1.9.4'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/guardians-1.9.4'
 FIRE={'wood':['65432D','3B2622','815C3A'],'bark':['241C19','3B2622','4F3329'],'mor':['721D25','211E29','C1392B'],'cloth':['A64B38','653024','D6C099'],'rune':['D6C099','AA803D','FFCB55'],'glow':['FFB43B','ED641F','FFF1B0'],'eye':['FA6732','C1392B','FFCB55'],'metal':['584533','33291F','A8884B']}
 WATER={'skin':['C8D8D6','8CABB0','E0E5DC'],'cloth':['B3CCD0','779EAD','E0E5DC'],'hair':['1D444B','28585D','236C7A'],'weed':['526746','354839','798250'],'rune':['B49D65','897543','D6C099'],'water':['39B6DC','236C7A','9AE8FF'],'mor':['58192F','211E29','BD2544'],'morcloth':['58192F','211E29','F04B62'],'morskin':['58192F','211E29','BD2544'],'glow':['9AE8FF','39B6DC','E0E5DC'],'red_eye':['F04B62','BD2544','FFBAC9']}
 def fire():

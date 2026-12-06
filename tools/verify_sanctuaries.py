@@ -4,7 +4,7 @@ from PIL import Image
 import json,zipfile,hashlib,struct,re,random,subprocess
 from nbtlib import load
 from check_event_subscribers import check as subscribers
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/sanctuaries-1.9.3';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.3.jar';checks=0
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/sanctuaries-1.9.3';A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';J=R/'build/libs/slavicmyths-1.9.3.jar';checks=0
 def need(ok,msg):
  global checks;checks+=1
  if not ok:raise AssertionError(msg)

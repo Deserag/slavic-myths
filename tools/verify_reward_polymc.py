@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,zipfile
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/reward-polymc-update'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/reward-polymc-update'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 base=json.loads((O/'BASELINE_HASHES.json').read_text());checks=0
 allowed={f'src/main/java/org/slavicmyths/{p}' for p in ['client/FrostClient.java','morozko/FrostStaff.java','morozko/FrostSkills.java','morozko/FrostNetwork.java','morozko/FrostRules.java','gorynych/GorynychContent.java','gorynych/GorynychEquipment.java','gorynych/SerpentCrossbow.java','gorynych/CrossbowVolley.java']}

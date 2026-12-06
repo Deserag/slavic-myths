@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 import json,math,random,wave,struct,subprocess,shutil
 from morozko_assets import Rig,write,merge
 import karachun_assets as exporter
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'docs/verification/gorynych-1.9.6'
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data/slavicmyths';O=R/'tests/verification/gorynych-1.9.6'
 PAL={'scale':['28272D','131519','555158'],'belly':['514049','2B252D','78666A'],'horn':['88847F','41414A','B4ACA1'],'mor':['5A147D','A42FF4','D352EE'],'fire':['A52918','FF6D19','FFB43E'],'predator':['211F23','7C2024','F54B4F'],'glow':['D52B37','68131C','FB5760'],'membrane':['481C28','211922','68131C'],'tooth':['DAD3C0','928D83','F5EEDC']}
 PAL.update({'mor_eye':['A42FF4','D352EE','EDBAFF'],'fire_eye':['FF6D19','FFB43E','FFF4C4'],'predator_eye':['F54B4F','D52B37','FFD4D5']})
 def rig():

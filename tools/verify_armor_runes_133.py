@@ -40,6 +40,6 @@ def main():
  before={p:digest(p) for p in paths};overlay.main()
  for p in paths:check(digest(p)==before[p],'Generator drift')
  report={'version':'1.3.3','resource_and_jar_checks':checks,'offline_rule_and_codec_checks':147,'preserved_resources':preserved_resources,'changed_production_classes':changed_classes,'new_registry_ids':[],'jar':str(jar),'bytes':jar.stat().st_size,'sha256':digest(jar),'build':'clean build PASS','client_launches':0,'server_launches':0,'runtime_tested':False,'native_itemstack_checks':'Not run: offline registry bootstrap requires NeoForge loader; diagnostic .tools/armor-133-native-probe.log','persistence_checks':'RuneState JSON/NBT/packet roundtrip; lifecycle and real ItemStack gameplay not tested','polymc_installed':False}
- (ROOT/'docs/verification/armor-runes-1.3.3.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ (ROOT/'tests/verification/armor-runes-1.3.3.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':main()

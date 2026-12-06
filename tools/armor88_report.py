@@ -1,7 +1,7 @@
 # Per-child source evidence; no runtime/acceptance claims.
 from pathlib import Path
 import json,hashlib,shutil
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-full'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-full'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  v=json.loads((O/'verification.json').read_text());base=json.loads((O/'baseline-sha256.json').read_text());samples=json.loads((O/'after-native.json').read_text());ids=v['ids']

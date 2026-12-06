@@ -5,7 +5,7 @@ from PIL import Image
 from check_event_subscribers import check
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / 'docs/verification/quest-1.8.5-final'
+REPORT = ROOT / 'tests/verification/quest-1.8.5-final'
 REPORT.mkdir(parents=True, exist_ok=True)
 jar = ROOT / 'build/libs/slavicmyths-1.8.5.jar'
 baseline = Path('C:/Users/pavel/AppData/Roaming/PolyMC/instances/Slavic-Myths-1.21.1-Testing/.minecraft/mods/slavicmyths-1.8.3.2.jar')

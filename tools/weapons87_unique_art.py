@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,base64,hashlib,json,struct,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/slavicmyths'
-DOCS=ROOT/'docs/implementation/weapons87/blueprints/uniques-p20-p25'
+DOCS=ROOT/'history/implementation/weapons87/blueprints/uniques-p20-p25'
 IDS=('trophy_kalin_sabre','victor_spear','pool_spear')
 TEXTURE='textures/item/kalin_sabre_87.png'
 PNG=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR4nGOQVtb5H5SY/f/8PJf/Lw6V/J8iq/Tf01L3f2Fj138GIgATMYpGDRg1YNSAoWAAAIifD205yZqpAAAAAElFTkSuQmCC')

@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json,math
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/gorynych-1.9.6';A=R/'src/main/resources/assets/slavicmyths'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/gorynych-1.9.6';A=R/'src/main/resources/assets/slavicmyths'
 def main():
  rig=json.loads((O/'zmey_gorynych_corrupted-rig.json').read_text(encoding='utf-8'));out=Image.new('RGB',(1800,1250),'#161922');draw=ImageDraw.Draw(out);draw.text((20,12),'GORYNYCH 1.9.6 - ACTUAL AUTHORED CUBOIDS / ATLAS - OFFLINE, NOT A GAME SCREENSHOT',fill='#D9D7D0')
  for panel,(label,wings,clean,angle) in enumerate([('GROUND - NO WINGS',False,False,.9),('AIR - UNFOLDED WINGS',True,False,.3),('PURIFIED - SAME RIG',True,True,.65)]):

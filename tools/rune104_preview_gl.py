@@ -5,7 +5,7 @@ from pathlib import Path
 import ctypes as C,json,zipfile,math,hashlib,io
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/rune-glow-104'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/rune-glow-104'
 def render(proc,functions,glow,GL,result):
  u=C.c_uint;i=C.c_int;f=C.c_float;p=C.c_void_p
  genVAO=proc('glGenVertexArrays',None,i,C.POINTER(u));bindVAO=proc('glBindVertexArray',None,u);delVAO=proc('glDeleteVertexArrays',None,i,C.POINTER(u));genBuffer=proc('glGenBuffers',None,i,C.POINTER(u));bindBuffer=proc('glBindBuffer',None,u,u);bufferData=proc('glBufferData',None,u,C.c_ssize_t,p,u);delBuffer=proc('glDeleteBuffers',None,i,C.POINTER(u))

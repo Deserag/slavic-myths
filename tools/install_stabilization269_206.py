@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 from zipfile import ZipFile
 import json,hashlib,subprocess,shutil,os
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/implementation/stabilization269-kitchen-20261026'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/implementation/stabilization269-kitchen-20261026'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,stderr=subprocess.DEVNULL)
 assert git('branch','--show-current').decode().strip()=='hell'

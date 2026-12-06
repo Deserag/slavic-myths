@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import gzip,json,io,subprocess
 from grey_wolf_54_previews import draw
-R=Path(__file__).resolve().parents[1];OUT=R/'docs/implementation/cursed-volkolak-55'
+R=Path(__file__).resolve().parents[1];OUT=R/'history/implementation/cursed-volkolak-55'
 def load(path,depth):
  data=json.loads(gzip.decompress(path.read_bytes()))
  # Exact renderer depth scale, both old and new renderer remain 0.85.

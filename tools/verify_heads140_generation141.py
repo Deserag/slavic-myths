@@ -4,7 +4,7 @@ import hashlib,json,tempfile,zipfile
 from PIL import Image
 from trophy140_resources import ROOT,HEADS,apply
 
-OUT=ROOT/'docs/implementation/heads140-generation141'
+OUT=ROOT/'history/implementation/heads140-generation141'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  checks=[]
@@ -22,7 +22,7 @@ def main():
    else:check(actual.read_bytes()==p.read_bytes(),'canonical head resource '+str(rel))
  baseline=json.loads((OUT/'baseline.json').read_text())
  changed=[p for p,h in baseline.items() if not (ROOT/p).is_file() or sha(ROOT/p)!=h]
- allowed={'gradle.properties','docs/PROJECT_STATUS.md','docs/ROADMAP.md','docs/ARCHITECTURE.md','src/main/java/org/slavicmyths/SlavicMyths.java','src/main/java/org/slavicmyths/client/WorldBossModel.java','src/main/java/org/slavicmyths/client/CursedVolkolakModel.java','src/main/java/org/slavicmyths/commands/CommandTree.java','tools/command_reference.py','tools/command-tests/org/slavicmyths/verify/CommandCatalogOffline.java','tools/create_resources.py','src/main/resources/assets/slavicmyths/creative_catalog.tsv','src/main/resources/assets/slavicmyths/lang/ru_ru.json','src/main/resources/assets/slavicmyths/lang/en_us.json'}
+ allowed={'gradle.properties','history/reports/PROJECT_STATUS.md','specifications/systems/ROADMAP.md','specifications/systems/ARCHITECTURE.md','src/main/java/org/slavicmyths/SlavicMyths.java','src/main/java/org/slavicmyths/client/WorldBossModel.java','src/main/java/org/slavicmyths/client/CursedVolkolakModel.java','src/main/java/org/slavicmyths/commands/CommandTree.java','tools/command_reference.py','tools/command-tests/org/slavicmyths/verify/CommandCatalogOffline.java','tools/create_resources.py','src/main/resources/assets/slavicmyths/creative_catalog.tsv','src/main/resources/assets/slavicmyths/lang/ru_ru.json','src/main/resources/assets/slavicmyths/lang/en_us.json'}
  check(set(changed)<=allowed,'all unrelated existing source/resources/tools preserved')
  (OUT/'changed-existing.json').write_text(json.dumps(changed,indent=2)+'\n')
  jar=ROOT/'build/libs/slavicmyths-1.9.7.51.jar';resources=jsons=pngs=0

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, math
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];bones=json.loads((R/'docs/firebird/source/native-rig.json').read_text())['bones']
+R=Path(__file__).resolve().parents[1];bones=json.loads((R/'design/firebird/source/native-rig.json').read_text())['bones']
 def rotate(p,r):
  x,y,z=p
  for axis,a in enumerate(r):

@@ -165,7 +165,7 @@ def generate():
  write(A/'sounds.json',sounds)
  for key,(ru,en) in messages.items():langs['ru_ru'][key]=ru;langs['en_us'][key]=en
  for l,data in langs.items():write(A/f'lang/{l}.json',data)
- write(R/'docs/verification/hunt-0.9.0.json',{'version':'0.9.0','items':list(ITEMS),'ingredient_resolution':256,'equipment_resolution':512,'entities':['ovinnik','volkolak'],'recipes':list(recipes),'fallbacks':fallback,'minecraft_launches':0})
+ write(R/'tests/verification/hunt-0.9.0.json',{'version':'0.9.0','items':list(ITEMS),'ingredient_resolution':256,'equipment_resolution':512,'entities':['ovinnik','volkolak'],'recipes':list(recipes),'fallbacks':fallback,'minecraft_launches':0})
 if __name__=='__main__':generate()
 
 if __name__ == "__main__":

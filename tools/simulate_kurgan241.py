@@ -4,7 +4,7 @@ No worldgen, chest or save PASS is inferred from this simulation.
 from pathlib import Path
 import collections, json, random, subprocess
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/implementation/kurgan241'
+OUT=ROOT/'history/implementation/kurgan241'
 TABLES=ROOT/'src/main/resources/data/slavicmyths/loot_table'
 TRACK=['slavicmyths:soul','slavicmyths:soul_fragment','slavicmyths:blank_rune_1','ready_rune_I','minecraft:diamond','minecraft:emerald']
 

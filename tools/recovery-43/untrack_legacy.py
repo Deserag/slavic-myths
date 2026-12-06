@@ -31,10 +31,10 @@ def main():
     manifest={'archive':archive.name,'archive_sha256':sha(archive.read_bytes()),'files':rows,
               'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
               'removed_from_index':len(paths),'local_files':'kept; unique source/audio/art remain in verified archive and Git history'}
-    (ROOT/'docs/maintenance/issue-43/TRACKED_ARTIFACTS.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf8')
+    (ROOT/'maintenance/archive/issue-43/TRACKED_ARTIFACTS.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf8')
     for rel in historical:
         p=ROOT/rel; text=p.read_text('utf-8-sig')
-        message='ARCHIVED historical tool. See docs/maintenance/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
+        message='ARCHIVED historical tool. See maintenance/archive/issue-43/HISTORICAL_ARTIFACTS.md; restore its original revision and verified inputs in a separate historical checkout. Current source is not its baseline.'
         if p.suffix=='.py':
             tree=ast.parse(text); at=0
             if tree.body and isinstance(tree.body[0],ast.Expr) and isinstance(tree.body[0].value,ast.Constant) and isinstance(tree.body[0].value.value,str): at=tree.body[0].end_lineno

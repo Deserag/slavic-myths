@@ -23,5 +23,5 @@ edit(p,'n.putInt("DogheadAttackNonce",clock.nonce);','n.putInt("DogheadAttackNon
 edit(p,'tracked=null;lastSeen=null;interestUntil=0;}','switchAfter=now+Math.clamp(n.getInt("DogheadSwitchCooldown"),0,20);dodgeAfter=now+Math.clamp(n.getInt("DogheadDodgeCooldown"),0,160);tracked=null;lastSeen=null;interestUntil=0;}')
 p='src/main/java/org/slavicmyths/pesigolovtsy/DogheadContent.java'
 edit(p,'p.distSqr(w.getLevel().getSharedSpawnPos())<96*96','p.distToLowCornerSqr(w.getLevel().getSharedSpawnPos().getX(),p.getY(),w.getLevel().getSharedSpawnPos().getZ())<96*96')
-p='docs/pesigolovtsy/DESIGN.md';edit(p,'древко 1.85 блока','древко 2.0 блока')
+p='design/pesigolovtsy/DESIGN.md';edit(p,'древко 1.85 блока','древко 2.0 блока')
 print('Exact refinements applied.')

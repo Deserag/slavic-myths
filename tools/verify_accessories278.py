@@ -5,7 +5,7 @@ import accessories278_resources as overlay
 
 R=Path(__file__).resolve().parents[1]
 RES=R/'src/main/resources'
-OUT=R/'docs/implementation/accessories278-20261025'
+OUT=R/'history/implementation/accessories278-20261025'
 checks=[]
 def check(ok,label):
     if not ok: raise AssertionError(label)

@@ -1,7 +1,7 @@
 """Local vanilla OLD playback, licensed NEW candidates. No mod/profile writes."""
 from pathlib import Path
 import json, subprocess, hashlib, html, csv
-R=Path(__file__).resolve().parents[1];O=R/'docs/audio-review'
+R=Path(__file__).resolve().parents[1];O=R/'art/audio/review'
 P=Path('C:/Users/pavel/AppData/Roaming/PolyMC');cache=R/'.tools/audio-review-62-local';cache.mkdir(exist_ok=True)
 assets=json.loads((P/'assets/indexes/17.json').read_text())['objects']
 def object_path(key):

@@ -5,7 +5,7 @@ from pathlib import Path
 from io import BytesIO
 import json,math,hashlib,subprocess,tomllib,zipfile
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/hero-hud-90-v3';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/hero-hud-90-v3';JDK=Path('C:/Program Files/Java/jdk-21.0.12/bin')
 
 def font(z):
  glyphs={};advance={32:4}

@@ -6,7 +6,7 @@ from rusalka_preview import render
 R=Path(__file__).resolve().parents[1]
 def main():
  data=json.loads((R/'build/quality-corrections/meshes.json').read_text());anchors=json.loads((R/'build/quality-corrections/anchors.json').read_text())
- out=R/'docs/implementation/quality-59-53';out.mkdir(parents=True,exist_ok=True)
+ out=R/'history/implementation/quality-59-53';out.mkdir(parents=True,exist_ok=True)
  tex=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/rusalka.png').convert('RGB');im=Image.new('RGB',(1500,450),'#1C292D');d=ImageDraw.Draw(im)
  for i,(key,label) in enumerate([(2,'SONG INTRO'),(3,'CALM LURE'),(9,'INTENSE'),(10,'CLOSE WARNING'),(4,'BREAK')]):
   im.paste(render(data['rusalka_'+str(key)],tex,-25,(300,420)),(i*300,20));d.text((i*300+12,5),label,fill='#E8E3D6')

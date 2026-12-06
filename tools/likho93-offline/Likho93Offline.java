@@ -58,7 +58,7 @@ public final class Likho93Offline {
   }
   check(HigherRules.MAX_ZONES==12&&HigherRules.life(false)==180&&HigherRules.life(true)==120,"unchanged zone limits");
   var output=Map.of("checks",checks,"production_policy_scenarios",scenarios,"exposure",zoneResults,"runtime_launches",0,"combat_runtime","NOT_RUN / OWNER_PENDING","entity_policy_adapter","source-audited separately; no entity/world instantiated");
-  Files.writeString(Path.of("docs/implementation/likho93/offline.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(output)+"\n");
+  Files.writeString(Path.of("history/implementation/likho93/offline.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(output)+"\n");
   System.out.println("LIKHO93_OFFLINE PASS checks="+checks+"; production choice/exposure policies only, runtime NOT_RUN");
  }
 }

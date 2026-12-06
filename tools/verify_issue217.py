@@ -3,10 +3,10 @@ from pathlib import Path
 import hashlib,json,sys,tempfile,zipfile
 from PIL import Image
 import issue217_models as models
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87/issue217';RES=R/'src/main/resources'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87/issue217';RES=R/'src/main/resources'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
- baseline=json.loads((R/'docs/implementation/weapons87/continuation53/source-manifest.json').read_text())['files']
+ baseline=json.loads((R/'history/implementation/weapons87/continuation53/source-manifest.json').read_text())['files']
  current={p.relative_to(R).as_posix():sha(p) for p in (R/'src/main').rglob('*') if p.is_file()}
  for name in ['gradle.properties','build.gradle','settings.gradle']:current[name]=sha(R/name)
  java=['client/ThirdPersonWeaponMotion','client/WhipClient','client/WhipMotion','rpg/RuneEffects','finist/FinistArrow','finist/FinistBow','client/WolfStoryClient'] # #223/marker: explicit owner instructions

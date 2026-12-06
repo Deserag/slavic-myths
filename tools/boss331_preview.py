@@ -3,9 +3,9 @@ from pathlib import Path
 import json,math
 from PIL import Image,ImageDraw
 from nether327_preview import view
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/boss331-rework'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/boss331-rework'
 def main():
- after=R/'docs/implementation/p0-bosses-327/native-331-after'
+ after=R/'history/implementation/p0-bosses-327/native-331-after'
  a=json.loads((after/'models.json').read_text());b=json.loads((O/'before/models.json').read_text())
  for name,scale in [('grove_guardian',2.8),('zharenitsa',3.6),('magma_lord',3.2)]:
   sheet=Image.new('RGB',(1440,800),'#18171f')

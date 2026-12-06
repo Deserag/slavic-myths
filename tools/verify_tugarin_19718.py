@@ -1,7 +1,7 @@
 """Scoped #56 native pose, protected server and production JAR evidence."""
 from pathlib import Path
 import json,gzip,subprocess,hashlib,zipfile,tomllib,math,shutil
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/tugarin-56';BASE='59a279a4';checks=[]
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/tugarin-56';BASE='59a279a4';checks=[]
 def check(ok,why):
  assert ok,why
  checks.append(why)

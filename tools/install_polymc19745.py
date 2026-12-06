@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,shutil,subprocess,datetime
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/polymc-19745'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/polymc-19745'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  check=json.loads((O/'jar-check.json').read_text());assert check['status']=='PASS';jar=Path(check['jar']);assert sha(jar)==check['sha256']

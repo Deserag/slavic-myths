@@ -4,7 +4,7 @@ from collections import defaultdict
 import argparse, hashlib, json, os, subprocess, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/maintenance'
+OUT = ROOT / 'maintenance/archive'
 
 def git(*args):
     p = subprocess.run(['git', *args], cwd=ROOT, capture_output=True, encoding='utf-8', errors='replace')
@@ -36,7 +36,7 @@ def disk(phase):
              '## 20 largest directories', '', '| Directory | Bytes |', '|---|---:|']
     lines += [f'| `{p}` | {s:,} |' for p,s in sorted(dirs.items(),key=lambda x:x[1],reverse=True) if p!='.'][:20]
     lines += ['', '## Categories', '', '| Directory | Bytes |', '|---|---:|']
-    names = ['.git','.gradle','build','run','run/logs','run/crash-reports','run/saves','run/screenshots','run/mods','generated','src/generated/resources','.idea','.vscode','.cache','out','src/main/java','src/main/resources','docs','art','.tools','work','future','release']
+    names = ['.git','.gradle','build','run','run/logs','run/crash-reports','run/saves','run/screenshots','run/mods','generated','src/generated/resources','.idea','.vscode','.cache','out','src/main/java','src/main/resources','specifications','design','guides','maintenance','history','tests','art','.tools','work','future','release']
     lines += [f'| `{p}` | {dirs.get(p,0):,} |' for p in names]
     lines += ['', '## Runtime directories', '', '| Directory | Bytes |', '|---|---:|']
     lines += [f'| `{p}` | {s:,} |' for p,s in sorted(dirs.items()) if '/' not in p and p.startswith('run')]

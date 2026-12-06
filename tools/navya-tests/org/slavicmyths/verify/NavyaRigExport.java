@@ -30,7 +30,7 @@ public final class NavyaRigExport {
         }
         rootEntry.add("frames",rootFrames);data.add("navya_roots",rootEntry);
         for(int mode=0;mode<3;mode++){var rig=NavyaMesh.projectile(mode);var entry=metadata(rig);var frames=new JsonArray();frames.add(frame(rig,"FLIGHT",0));entry.add("frames",frames);data.add("navya_shot_"+mode,entry);}
-        var out=Path.of("docs/implementation/navya-grove/native-rigs.json");Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(data));
+        var out=Path.of("history/implementation/navya-grove/native-rigs.json");Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(data));
         System.out.println("Native ModelPart UV/finite pose export PASS, 9 rigs; no Minecraft client/server/world.");
     }
     private static JsonObject metadata(NavyaMesh.Rig rig){var object=new JsonObject();object.addProperty("atlas",rig.atlas());object.add("boxes",new Gson().toJsonTree(rig.boxes()));return object;}

@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
 import math,json,random,copy
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';J=R/'src/main/java/org/slavicmyths/client';OUT=R/'docs/verification/world-bosses-0.9.2';OUT.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';J=R/'src/main/java/org/slavicmyths/client';OUT=R/'tests/verification/world-bosses-0.9.2';OUT.mkdir(parents=True,exist_ok=True)
 PAL=['#C9BAA5','#81766A','#171719','#302622','#632126','#C2AF8B','#241713','#D5C59B','#B94B26','#D7692F','#3C2822','#A9792F','#CB9B42','#C47C56','#DD956C','#94553F','#6C2026','#842B2D','#47191D','#25272B','#6D3A31','#5A392B']
 N=[]
 def group(name,parent='root',pivot=(0,0,0)):

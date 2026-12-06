@@ -70,7 +70,7 @@
         "#E0B761"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/strength.svg"
+    "concept": "design/systems/craft-runes/blueprints/strength.svg"
   },
   {
     "id": "rune_speed",
@@ -198,7 +198,7 @@
         "#6BC4F7"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/speed.svg"
+    "concept": "design/systems/craft-runes/blueprints/speed.svg"
   },
   {
     "id": "rune_resilience",
@@ -296,7 +296,7 @@
         "#77C5A0"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/resilience.svg"
+    "concept": "design/systems/craft-runes/blueprints/resilience.svg"
   },
   {
     "id": "rune_heat",
@@ -444,7 +444,7 @@
         "#F47D46"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/heat.svg"
+    "concept": "design/systems/craft-runes/blueprints/heat.svg"
   },
   {
     "id": "rune_crushing",
@@ -597,7 +597,7 @@
         "#ED865B"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/crushing.svg"
+    "concept": "design/systems/craft-runes/blueprints/crushing.svg"
   },
   {
     "id": "rune_wind",
@@ -710,7 +710,7 @@
         "#84D8F5"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/wind.svg"
+    "concept": "design/systems/craft-runes/blueprints/wind.svg"
   },
   {
     "id": "rune_blood",
@@ -863,7 +863,7 @@
         "#D34E60"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/blood.svg"
+    "concept": "design/systems/craft-runes/blueprints/blood.svg"
   },
   {
     "id": "rune_fortitude",
@@ -1046,7 +1046,7 @@
         "#DCC083"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/fortitude.svg"
+    "concept": "design/systems/craft-runes/blueprints/fortitude.svg"
   },
   {
     "id": "rune_counterstrike_iii",
@@ -1194,7 +1194,7 @@
         "#F08755"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/counterstrike_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/counterstrike_iii.svg"
   },
   {
     "id": "rune_hunter_iii",
@@ -1322,7 +1322,7 @@
         "#F0C075"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/hunter_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/hunter_iii.svg"
   },
   {
     "id": "rune_last_stand_iii",
@@ -1465,7 +1465,7 @@
         "#E2707B"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/last_stand_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/last_stand_iii.svg"
   },
   {
     "id": "rune_depths_iii",
@@ -1578,7 +1578,7 @@
         "#73C5D0"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/depths_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/depths_iii.svg"
   },
   {
     "id": "rune_miner_iii",
@@ -1656,7 +1656,7 @@
         "#D6A858"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/miner_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/miner_iii.svg"
   },
   {
     "id": "rune_excavator_iii",
@@ -1739,7 +1739,7 @@
         "#BE925D"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/excavator_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/excavator_iii.svg"
   },
   {
     "id": "rune_farmer_iii",
@@ -1842,7 +1842,7 @@
         "#78C77A"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/farmer_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/farmer_iii.svg"
   },
   {
     "id": "rune_lumberjack_iii",
@@ -1950,7 +1950,7 @@
         "#85B874"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/lumberjack_iii.svg"
+    "concept": "design/systems/craft-runes/blueprints/lumberjack_iii.svg"
   },
   {
     "id": "rune_unbreakable_iv",
@@ -2113,7 +2113,7 @@
         "#BD9BFC"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/unbreakable_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/unbreakable_iv.svg"
   },
   {
     "id": "rune_perun_rage_iv",
@@ -2231,7 +2231,7 @@
         "#6BB9FC"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/perun_rage_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/perun_rage_iv.svg"
   },
   {
     "id": "rune_forest_spirit_iv",
@@ -2364,7 +2364,7 @@
         "#74D5A1"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/forest_spirit_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/forest_spirit_iv.svg"
   },
   {
     "id": "rune_mastery_iv",
@@ -2527,7 +2527,7 @@
         "#EBC374"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/mastery_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/mastery_iv.svg"
   },
   {
     "id": "rune_miner_iv",
@@ -2635,7 +2635,7 @@
         "#D6A858"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/miner_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/miner_iv.svg"
   },
   {
     "id": "rune_excavator_iv",
@@ -2758,7 +2758,7 @@
         "#BE925D"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/excavator_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/excavator_iv.svg"
   },
   {
     "id": "rune_farmer_iv",
@@ -2901,7 +2901,7 @@
         "#78C77A"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/farmer_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/farmer_iv.svg"
   },
   {
     "id": "rune_lumberjack_iv",
@@ -3029,7 +3029,7 @@
         "#85B874"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/lumberjack_iv.svg"
+    "concept": "design/systems/craft-runes/blueprints/lumberjack_iv.svg"
   },
   {
     "id": "blank_rune_1",
@@ -3117,7 +3117,7 @@
         "#9A9D9D"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/blank_rune_1.svg"
+    "concept": "design/systems/craft-runes/blueprints/blank_rune_1.svg"
   },
   {
     "id": "blank_rune_2",
@@ -3245,7 +3245,7 @@
         "#D8AD75"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/blank_rune_2.svg"
+    "concept": "design/systems/craft-runes/blueprints/blank_rune_2.svg"
   },
   {
     "id": "blank_rune_3",
@@ -3373,7 +3373,7 @@
         "#87BEE6"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/blank_rune_3.svg"
+    "concept": "design/systems/craft-runes/blueprints/blank_rune_3.svg"
   },
   {
     "id": "blank_rune_4",
@@ -3561,6 +3561,6 @@
         "#DCC47D"
       ]
     ],
-    "concept": "docs/design/craft-runes/blueprints/blank_rune_4.svg"
+    "concept": "design/systems/craft-runes/blueprints/blank_rune_4.svg"
   }
 ]

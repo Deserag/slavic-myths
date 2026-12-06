@@ -3,7 +3,7 @@ from pathlib import Path
 import json,math
 import numpy as np
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];O=R/'docs/verification/bogatyr-1.7.1'
+R=Path(__file__).resolve().parents[1];O=R/'tests/verification/bogatyr-1.7.1'
 meshes=json.loads((R/'work/bogatyr/meshes.json').read_text())
 def render(key,angle):
  tex=np.asarray(Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity'/('ilya_muromets.png' if key.startswith('ilya') else 'idolishche_poganoe.png')))

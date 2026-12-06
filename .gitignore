@@ -56,11 +56,11 @@ Thumbs.db
 /.codex-input/
 
 # Generated documentation, QA snapshots and historic reports.
-/docs/implementation/
-/docs/qa-handoff/
-/docs/verification/
-/docs/maintenance/
-/docs/audit/
+/history/implementation/
+/tests/manual/handoff/
+/tests/verification/
+/maintenance/archive/
+/history/audit/
 
 # Compiled IDE output and generated root diagnostics; never source-of-truth.
 /bin/

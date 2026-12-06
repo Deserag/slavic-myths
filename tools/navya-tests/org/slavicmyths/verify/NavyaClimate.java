@@ -41,7 +41,7 @@ public final class NavyaClimate {
         }
         var report=new JsonObject();report.addProperty("scope","Native climate classification, step64, xz=-4096..4032; no worlds/biome injection/features/spawns");
         report.addProperty("candidateOnly",true);report.addProperty("temperature",-.3);report.addProperty("humidity",.4);report.addProperty("offset",.175);report.add("seeds",rows);
-        var path=Path.of("docs/implementation/navya-grove/climate-proposal.json");Files.createDirectories(path.getParent());Files.writeString(path,new GsonBuilder().setPrettyPrinting().create().toJson(report));
+        var path=Path.of("history/implementation/navya-grove/climate-proposal.json");Files.createDirectories(path.getParent());Files.writeString(path,new GsonBuilder().setPrettyPrinting().create().toJson(report));
     }
     private static int component(int[][] grid) {
         boolean[][] seen=new boolean[128][128];int max=0;

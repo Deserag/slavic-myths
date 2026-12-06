@@ -46,7 +46,7 @@ jobs:
         with:
           name: weapons87-unique-p20-p25-source-and-jar
           path: |
-            docs/implementation/weapons87/blueprints/uniques-p20-p25/ci-source-views/*.png
+            history/implementation/weapons87/blueprints/uniques-p20-p25/ci-source-views/*.png
             build/libs/slavicmyths-*.jar
           if-no-files-found: error
           retention-days: 14

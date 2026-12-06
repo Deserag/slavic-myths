@@ -74,7 +74,7 @@ public final class Accessories148Offline {
    var anchors=new JsonObject();for(String bone:List.of("body","head")){var part=bone.equals("body")?p.body:p.head;var a=new JsonArray();for(float f:new float[]{part.x,part.y,part.z,part.xRot,part.yRot,part.zRot})a.add(f);anchors.add(bone,a);}sample.add("anchors",anchors);samples.add(sample);
   }
   var result=new JsonObject();result.addProperty("checks",checks);result.addProperty("game_launches",0);result.addProperty("limitations","Fixed source poses, no animation engine/world/player entity; held_item is arm pose only; runtime owner pending");result.add("samples",samples);
-  var output=Path.of("docs/implementation/accessories-148/native-worn.json");Files.writeString(output,new GsonBuilder().setPrettyPrinting().create().toJson(result));
+  var output=Path.of("history/implementation/accessories-148/native-worn.json");Files.writeString(output,new GsonBuilder().setPrettyPrinting().create().toJson(result));
   System.out.println("ACCESSORIES148_OFFLINE PASS: shared production rules, 9 native ModelPart accessories, Steve/Alex x4 source poses x2 armor states x A/B; checks="+checks+"; game launches0");
  }
 }

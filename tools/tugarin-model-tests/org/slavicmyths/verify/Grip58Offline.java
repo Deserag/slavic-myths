@@ -69,7 +69,7 @@ public final class Grip58Offline {
    }
    output.add(frost?"morozko":"karachun",poses);allMarkers.add(frost?"morozko":"karachun",markerPoses);
   }
-  var path=Path.of(baseline?"docs/implementation/weapon-grip-58/before-native.json.gz":"build/weapon-grip-58/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+  var path=Path.of(baseline?"history/implementation/weapon-grip-58/before-native.json.gz":"build/weapon-grip-58/after-native.json.gz");Files.createDirectories(path.getParent());if(baseline&&Files.exists(path))throw new AssertionError("Preserve baseline");try(var out=new GZIPOutputStream(Files.newOutputStream(path))){out.write(new Gson().toJson(output).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
   if(!baseline)Files.writeString(Path.of("build/weapon-grip-58/contact-points.json"),new Gson().toJson(allMarkers));
   System.out.println("GRIP_58_NATIVE "+(baseline?"BASELINE":"PASS")+" checks="+checks+" no game/world launch");
  }

@@ -41,4 +41,4 @@ with zipfile.ZipFile(jar) as z:
     for cls in ('ClassState','ClassDefinitions','ClassRuntime','ClassEvents','ClassNetwork','ClassBalance','ClassControl','ClassCommands'):check(f'org/slavicmyths/rpg/classes/{cls}.class' in names,'Missing production module '+cls)
     for cls in ('ClassClient','ClassScreen'):check(f'org/slavicmyths/client/{cls}.class' in names,'Missing client module '+cls)
 report={'version':version,'checks':checks,'skills':len(skills),'base_classes':3,'branches':18,'sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'size':jar.stat().st_size,'client_launches':0,'client_gameplay_verified':False,'jar':str(jar)}
-(ROOT/'docs/verification/classes-1.3.1-resources.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))
+(ROOT/'tests/verification/classes-1.3.1-resources.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))

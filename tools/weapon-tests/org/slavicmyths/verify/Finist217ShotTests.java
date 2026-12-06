@@ -38,7 +38,7 @@ public final class Finist217ShotTests {
    t.assertTrue(FinistMarks.target(p)==target,"Native first hit did not establish/retain target mark shot="+shot);
    t.assertTrue(hit,"Marked shot missed at draw="+draw+" angle="+angle+" distance="+distance);
   }
-  Path out=Path.of("../../..", "docs/implementation/weapons87/issue217/finist-91-shots-after223.json").normalize();Files.createDirectories(out.getParent());Files.writeString(out,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
+  Path out=Path.of("../../..", "history/implementation/weapons87/issue217/finist-91-shots-after223.json").normalize();Files.createDirectories(out.getParent());Files.writeString(out,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
   // Shift/manual aim must still opt out of the existing mark.
   quiver.set(ItemState.FINIST_QUIVER.get(),new ItemState.QuiverState(12,0,"qa217"));p.setShiftKeyDown(true);p.setYRot(90);p.startUsingItem(InteractionHand.MAIN_HAND);bow.getItem().releaseUsing(bow,w,p,bow.getUseDuration(p)-30);p.stopUsingItem();var manual=w.getEntitiesOfClass(FinistArrow.class,p.getBoundingBox().inflate(4)).getFirst();t.assertTrue(manual.guide()==null&&manual.getPersistentData().getBoolean("FinistManual"),"Manual aim acquired guide despite Shift");manual.discard();p.setShiftKeyDown(false);
   // A marked enemy behind a solid wall must not be hit through native block collision.

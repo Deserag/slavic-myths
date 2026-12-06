@@ -2,7 +2,7 @@
 from pathlib import Path
 from collections import Counter
 import csv,hashlib,json,math,zipfile
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/weapons87'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/weapons87'
 def load(n):return json.loads((O/n).read_text(encoding='utf-8'))
 def dump(n,v):(O/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 SPECIAL={

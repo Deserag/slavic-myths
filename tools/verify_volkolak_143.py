@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image
 import hashlib,json,re,subprocess,zipfile
-ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'docs/verification/volkolak_1.4.3';OUT.mkdir(parents=True,exist_ok=True);checks=0
+ROOT=Path(__file__).resolve().parents[1];RES=ROOT/'src/main/resources';A=RES/'assets/slavicmyths';OUT=ROOT/'tests/verification/volkolak_1.4.3';OUT.mkdir(parents=True,exist_ok=True);checks=0
 def check(ok,message):
  global checks
  checks+=1

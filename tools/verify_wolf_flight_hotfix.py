@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,zipfile
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
-RES=ROOT/'src/main/resources';OUT=ROOT/'docs/verification/wolf-flight-hotfix'
+RES=ROOT/'src/main/resources';OUT=ROOT/'tests/verification/wolf-flight-hotfix'
 version=next(line.split('=',1)[1] for line in (ROOT/'gradle.properties').read_text().splitlines() if line.startswith('mod_version='))
 checks=0
 def check(ok,label):

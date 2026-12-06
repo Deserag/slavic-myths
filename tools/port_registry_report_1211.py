@@ -3,7 +3,7 @@ from pathlib import Path
 import copy, json
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/port'
+OUT=ROOT/'maintenance/porting'
 baseline=json.loads((OUT/'baseline-0.9.3.json').read_text(encoding='utf-8'))
 entries=copy.deepcopy(baseline['entries'])
 helper=json.loads((OUT/'baseline-helper-entries-0.9.3.json').read_text(encoding='utf-8'))

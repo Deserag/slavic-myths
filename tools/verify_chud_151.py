@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
-OUT = ROOT / 'docs/verification/chud-1.5.1'
+OUT = ROOT / 'tests/verification/chud-1.5.1'
 args = argparse.ArgumentParser()
 args.add_argument('--jar', type=Path, required=True)
 args.add_argument('--version', required=True)

@@ -1,7 +1,8 @@
+from documentation_path import documentation_path
 from pathlib import Path
 import json, shutil, re
-R=Path(__file__).resolve().parents[1];out=R/'docs/verification/firebird-1.6.1';gate=json.loads((out/'resource-gates.json').read_text());log=(R/'work/firebird/build.log').read_text(encoding='utf8',errors='replace')
-shutil.copy2(R/'work/firebird/build.log',out/'build.log');shutil.copy2(R/'work/firebird/native-preview.png',out/'native-preview.png');shutil.copy2(R/'docs/firebird/audio-manifest.json',out/'audio-manifest.json')
+R=Path(__file__).resolve().parents[1];out=R/'tests/verification/firebird-1.6.1';gate=json.loads((out/'resource-gates.json').read_text());log=(R/'work/firebird/build.log').read_text(encoding='utf8',errors='replace')
+shutil.copy2(R/'work/firebird/build.log',out/'build.log');shutil.copy2(R/'work/firebird/native-preview.png',out/'native-preview.png');shutil.copy2(R/'design/firebird/audio-manifest.json',out/'audio-manifest.json')
 duration=re.search(r'BUILD SUCCESSFUL in (.*)',log).group(1)
 report=f'''# Жар-птица 1.6.1 — результат 2026-10-10
 
@@ -29,5 +30,5 @@ Clean build PASS ({duration}), 200020 offline assertions, {gate['checks']} resou
 
 '''
 for name in ['PROJECT_STATUS.md','ROADMAP.md','ARCHITECTURE.md']:
- p=R/'docs'/name;s=p.read_text(encoding='utf8');p.write_text(text+s,encoding='utf8')
+ p=documentation_path(R, name);s=p.read_text(encoding='utf8');p.write_text(text+s,encoding='utf8')
 print('Reports and three project documents updated; runtime remains open.')

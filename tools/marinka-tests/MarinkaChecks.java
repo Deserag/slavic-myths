@@ -27,7 +27,7 @@ public final class MarinkaChecks {
             }
             if(form==0){model.pose(WitchAction.DRINK,24,0,0,0,0,0);check(model.nodes.get("bottle").visible&&!model.nodes.get("spear").visible,"Drinking equipment");}
         }
-        var rig=new com.google.gson.Gson().fromJson(Files.readString(Path.of("docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json")),com.google.gson.JsonObject.class);double min=1000,max=-1000;for(var elem:rig.getAsJsonArray("boxes")){var box=elem.getAsJsonObject();if(!box.get("bone").getAsString().equals("spear"))continue;double y=box.getAsJsonArray("center").get(1).getAsDouble(),h=box.getAsJsonArray("size").get(1).getAsDouble();min=Math.min(min,y-h/2);max=Math.max(max,y+h/2);}check(Math.abs((max-min)/16-3.6)<.00001,"Spear3.6");
+        var rig=new com.google.gson.Gson().fromJson(Files.readString(Path.of("tests/verification/marinka-1.7.2/dobrynya_nikitich-rig.json")),com.google.gson.JsonObject.class);double min=1000,max=-1000;for(var elem:rig.getAsJsonArray("boxes")){var box=elem.getAsJsonObject();if(!box.get("bone").getAsString().equals("spear"))continue;double y=box.getAsJsonArray("center").get(1).getAsDouble(),h=box.getAsJsonArray("size").get(1).getAsDouble();min=Math.min(min,y-h/2);max=Math.max(max,y+h/2);}check(Math.abs((max-min)/16-3.6)<.00001,"Spear3.6");
         Files.createDirectories(Path.of("work/marinka"));Files.writeString(Path.of("work/marinka/meshes.json"),new com.google.gson.Gson().toJson(output));System.out.println("MARINKA OFFLINE PASS checks="+checks+" clips="+output.size()+" NOT_GAME_RENDERING");
     }
 }

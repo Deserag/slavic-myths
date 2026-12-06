@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,zipfile,tomllib,struct,subprocess
 from PIL import Image
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/armor88-linen'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/armor88-linen'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  base=json.loads((O/'baseline-source-sha256.json').read_text());current={p.relative_to(R).as_posix() for root in ['src/main/java','src/main/resources'] for p in (R/root).rglob('*') if p.is_file()}|{'gradle.properties'}

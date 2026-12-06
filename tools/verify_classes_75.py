@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,re,subprocess,tomllib,zipfile
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/classes-75'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/classes-75'
 JAVA=Path('C:/Program Files/Java/jdk-21.0.12/bin');T=R/'.tools/class-ui-checks'
 def main():
  O.mkdir(parents=True,exist_ok=True);T.mkdir(parents=True,exist_ok=True)

@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,zipfile,tomllib,struct,ast
 from PIL import Image
 import plants82_assets as art
-R=Path(__file__).resolve().parents[1];O=R/'docs/implementation/plants-82'
+R=Path(__file__).resolve().parents[1];O=R/'history/implementation/plants-82'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  baseline=json.loads((O/'baseline-source-sha256.json').read_text(encoding='utf-8'))

@@ -8,7 +8,7 @@ import collections, hashlib, json, re, subprocess
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'docs/implementation/navya252-20261027'
+OUT = ROOT / 'history/implementation/navya252-20261027'
 RES = ROOT / 'src/main/resources'
 JAVA = 'src/main/java/org/slavicmyths/navya/'
 BASE = ['navya_soil', 'mossy_navya_soil', 'navya_stone',

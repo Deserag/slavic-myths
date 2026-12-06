@@ -4,7 +4,7 @@ import hashlib,json,zipfile,tomllib,struct,subprocess
 from PIL import Image
 import tools87_assets as art
 R=Path(__file__).resolve().parents[1]
-O=R/'docs/implementation/tools87'
+O=R/'history/implementation/tools87'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  baseline=json.loads((O/'baseline-source-sha256.json').read_text(encoding='utf-8'))

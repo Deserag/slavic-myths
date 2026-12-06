@@ -1,7 +1,7 @@
 """Stage-specific source contracts and current JAR/resources; no historical baseline rewrite."""
 from pathlib import Path
 import hashlib,json,zipfile,re
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/implementation/creatures-1.9.8.2';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'history/implementation/creatures-1.9.8.2';OUT.mkdir(parents=True,exist_ok=True)
 checks=[]
 def require(ok,label):
     if not ok:raise AssertionError(label)
