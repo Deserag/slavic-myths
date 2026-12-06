@@ -48,6 +48,9 @@ GROUPS = {
  "underground": ("underground", "EncounterMob RoomBoss Kladovik LargePodzemnik Podzemnik StoneSpike ThrownStone"),
  "volkolak": ("hunt", "CursedVolkolak"),
  "winterboss": ("winter", "ShipCaptain ShipCaptainAxe"),
+ "wolf": ("story", "GreyWolf"),
+ "mor": ("mor", "HigherMor HigherRules HigherSnapshot MorPresence MorPresenceRules"),
+ "combat": ("shared", "CreatureBossBar BossBarPalette"),
 }
 PACKAGE=re.compile(r"(?m)^\s*package\s+([\w.]+)\s*;")
 IMPORT=re.compile(r"(?m)^\s*import\s+(static\s+)?([\w.*]+)\s*;")
