@@ -60,6 +60,7 @@ from agneya_combat_contract import restore_agneya_combat
 from sisters_attack_selection_contract import restore_sisters_selection
 from sister_pair_ai_contract import restore_sister_pair_ai
 from sisters_hazards_contract import restore_sisters_hazards
+from underground_registry_persistence_contract import restore_underground
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -163,6 +164,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_underground(new, current)
         current = restore_sisters_hazards(new, current)
         current = restore_sister_pair_ai(new, current)
         current = restore_sisters_selection(new, current)
@@ -222,6 +224,7 @@ def main():
         after = restore_poloz_registry(path, after)
         after = restore_gorynych(path, after)
         after = restore_sisters_registry(path, after)
+        after = restore_underground(path, after)
         assert normalized(before, renames) == normalized(after, renames), f"Registration body/order changed: {path}"
     visibility = sum(len(row.get("visibility_changes", [])) for row in rows)
     print(f"PASS entity migration contract: {len(rows)} class bodies, {visibility} explicit visibility widenings, and {len(manifest['registration_baselines'])} registration bodies")

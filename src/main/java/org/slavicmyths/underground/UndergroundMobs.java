@@ -19,11 +19,11 @@ import net.neoforged.neoforge.registries.*;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import org.slavicmyths.registry.*;
 public final class UndergroundMobs {
- public static final DeferredHolder<EntityType<?>,EntityType<Podzemnik>> PODZEMNIK=ModEntities.ENTITIES.register("podzemnik",()->EntityType.Builder.of(Podzemnik::new,MobCategory.MONSTER).sized(.68F,1.68F).clientTrackingRange(10).build("slavicmyths:podzemnik"));
- public static final DeferredHolder<EntityType<?>,EntityType<Kladovik>> KLADOVIK=ModEntities.ENTITIES.register("kladovik",()->EntityType.Builder.of(Kladovik::new,MobCategory.MONSTER).sized(.82F,1.4F).clientTrackingRange(12).build("slavicmyths:kladovik"));
- public static final DeferredHolder<EntityType<?>,EntityType<LargePodzemnik>> LARGE=ModEntities.ENTITIES.register("large_podzemnik",()->EntityType.Builder.of(LargePodzemnik::new,MobCategory.MONSTER).sized(1.45F,2.8F).clientTrackingRange(14).build("slavicmyths:large_podzemnik"));
- public static final DeferredHolder<EntityType<?>,EntityType<ThrownStone>> STONE=ModEntities.ENTITIES.register("kladovik_stone",()->EntityType.Builder.<ThrownStone>of(ThrownStone::new,MobCategory.MISC).sized(.35F,.35F).clientTrackingRange(8).updateInterval(1).build("slavicmyths:kladovik_stone"));
- public static final DeferredHolder<EntityType<?>,EntityType<StoneSpike>> SPIKE=ModEntities.ENTITIES.register("kladovik_spike",()->EntityType.Builder.<StoneSpike>of(StoneSpike::new,MobCategory.MISC).sized(.5F,1.1F).clientTrackingRange(8).updateInterval(1).build("slavicmyths:kladovik_spike"));
+ public static final DeferredHolder<EntityType<?>,EntityType<Podzemnik>> PODZEMNIK=org.slavicmyths.entity.registry.UndergroundEntityRegistry.podzemnik(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<Kladovik>> KLADOVIK=org.slavicmyths.entity.registry.UndergroundEntityRegistry.kladovik(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<LargePodzemnik>> LARGE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.large(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<ThrownStone>> STONE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.stone(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<StoneSpike>> SPIKE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.spike(ModEntities.ENTITIES);
  public static final DeferredRegister<MobEffect> EFFECTS=DeferredRegister.create(Registries.MOB_EFFECT,"slavicmyths");
  public static final DeferredHolder<MobEffect,MobEffect> KNOCKDOWN=EFFECTS.register("underground_knockdown",()->new MobEffect(MobEffectCategory.HARMFUL,0x615d57){}.addAttributeModifier(Attributes.MOVEMENT_SPEED,id("knockdown"),-.95,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
  public static final DeferredHolder<Item,Item> RUNE=ModItems.ITEMS.register("rune_ominous_aura",()->new org.slavicmyths.industry.IndustryItem(new Item.Properties(),"rune_ominous_aura"));
