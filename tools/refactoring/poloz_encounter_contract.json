@@ -1,0 +1,36 @@
+{
+  "baseline": "5c8fd9b2c817f87643d0805e9d7f433b696402cb",
+  "path": "src/main/java/org/slavicmyths/poloz/PolozEvent.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;",
+      "new": "import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;\nimport org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozSpawnSearch;\nimport org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozChunkTickets;"
+    },
+    {
+      "old": "  BlockPos selected=null;float angle=0;\n  for(int i=0;i<32;i++){double a=w.random.nextDouble()*Math.PI*2,r=200+w.random.nextDouble()*100;BlockPos q=altar.offset((int)(Math.cos(a)*r),0,(int)(Math.sin(a)*r));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q.getX(),q.getZ());q=new BlockPos(q.getX(),y,q.getZ());if(y<w.getMinBuildHeight()+5||y>w.getMaxBuildHeight()-6)continue;boolean safe=true;for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int h=0;h<5;h++){var pos=q.offset(x,h,z);if(!w.hasChunkAt(pos)||w.getBlockState(pos).getDestroySpeed(w,pos)<0||w.getBlockEntity(pos)!=null){safe=false;break;}}if(safe){selected=q;angle=(float)(a*180/Math.PI+90);break;}}\n  if(selected==null){for(int radius:new int[]{64,48,32,24}){for(int i=0;i<8;i++){double a=Math.toRadians(player.getYRot())+i*Math.PI/4;BlockPos q=altar.offset((int)(-Math.sin(a)*radius),0,(int)(Math.cos(a)*radius));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(q.getY()<w.getMinBuildHeight()+5||q.getY()>w.getMaxBuildHeight()-6||!w.getFluidState(q).isEmpty()||w.getBlockEntity(q)!=null||w.getBlockEntity(q.below())!=null)continue;selected=q;angle=(float)(a*180/Math.PI+90);break;}if(selected!=null)break;}}\n",
+      "new": "  var candidate=PolozSpawnSearch.find(w,player,altar);BlockPos selected=candidate.position();float angle=candidate.yaw();\n"
+    },
+    {
+      "old": "private static final TicketType<Long> TICKET=TicketType.create(\"slavicmyths_poloz\",Long::compare);\n private final Set<ChunkPos> tickets=new HashSet<>();",
+      "new": "private final PolozChunkTickets chunkTickets=new PolozChunkTickets();"
+    },
+    {
+      "old": "private void hold(ServerLevel w,Set<ChunkPos> wanted){for(var p:new ArrayList<>(tickets))if(!wanted.contains(p)){w.getChunkSource().removeRegionTicket(TICKET,p,2,p.toLong());tickets.remove(p);}for(var p:wanted)if(tickets.size()<16&&tickets.add(p))w.getChunkSource().addRegionTicket(TICKET,p,2,p.toLong());}",
+      "new": "private void hold(ServerLevel w,Set<ChunkPos> wanted){chunkTickets.hold(w,wanted);}"
+    },
+    {
+      "old": "private void release(ServerLevel w){hold(w,Set.of());}",
+      "new": "private void release(ServerLevel w){chunkTickets.release(w);}"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/encounter/PolozSpawnSearch.java": [
+      "public static Candidate find(ServerLevel w,ServerPlayer player,BlockPos altar){\n  BlockPos selected=null;float angle=0;\n  for(int i=0;i<32;i++){double a=w.random.nextDouble()*Math.PI*2,r=200+w.random.nextDouble()*100;BlockPos q=altar.offset((int)(Math.cos(a)*r),0,(int)(Math.sin(a)*r));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q.getX(),q.getZ());q=new BlockPos(q.getX(),y,q.getZ());if(y<w.getMinBuildHeight()+5||y>w.getMaxBuildHeight()-6)continue;boolean safe=true;for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int h=0;h<5;h++){var pos=q.offset(x,h,z);if(!w.hasChunkAt(pos)||w.getBlockState(pos).getDestroySpeed(w,pos)<0||w.getBlockEntity(pos)!=null){safe=false;break;}}if(safe){selected=q;angle=(float)(a*180/Math.PI+90);break;}}\n  if(selected==null){for(int radius:new int[]{64,48,32,24}){for(int i=0;i<8;i++){double a=Math.toRadians(player.getYRot())+i*Math.PI/4;BlockPos q=altar.offset((int)(-Math.sin(a)*radius),0,(int)(Math.cos(a)*radius));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(q.getY()<w.getMinBuildHeight()+5||q.getY()>w.getMaxBuildHeight()-6||!w.getFluidState(q).isEmpty()||w.getBlockEntity(q)!=null||w.getBlockEntity(q.below())!=null)continue;selected=q;angle=(float)(a*180/Math.PI+90);break;}if(selected!=null)break;}}\n  return new Candidate(selected,angle);\n }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/encounter/PolozChunkTickets.java": [
+      "private static final TicketType<Long> TICKET=TicketType.create(\"slavicmyths_poloz\",Long::compare);\n private final Set<ChunkPos> tickets=new HashSet<>();",
+      "public void hold(ServerLevel w,Set<ChunkPos> wanted){for(var p:new ArrayList<>(tickets))if(!wanted.contains(p)){w.getChunkSource().removeRegionTicket(TICKET,p,2,p.toLong());tickets.remove(p);}for(var p:wanted)if(tickets.size()<16&&tickets.add(p))w.getChunkSource().addRegionTicket(TICKET,p,2,p.toLong());}",
+      "public void release(ServerLevel w){hold(w,Set.of());}"
+    ]
+  }
+}

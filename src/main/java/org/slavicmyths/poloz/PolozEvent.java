@@ -1,6 +1,8 @@
 package org.slavicmyths.poloz;
 
 import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozSpawnSearch;
+import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozChunkTickets;
 
 import java.util.*;
 import net.minecraft.core.*;
@@ -15,8 +17,7 @@ import net.minecraft.network.chat.Component;
 public final class PolozEvent extends SavedData {
  public enum State{IDLE,PREPARING,ACTIVE,PAUSED,DEFEATED,FAILED}
  public State state=State.IDLE;public UUID event,boss,owner,token;public BlockPos ritual=BlockPos.ZERO,spawn=BlockPos.ZERO;public long cooldownUntil;public int elapsed,emptyTicks;public int cost;public boolean previousHorn,refundPending;private float yaw;
- private static final TicketType<Long> TICKET=TicketType.create("slavicmyths_poloz",Long::compare);
- private final Set<ChunkPos> tickets=new HashSet<>();
+ private final PolozChunkTickets chunkTickets=new PolozChunkTickets();
  public final Set<UUID> participants=new HashSet<>();
  public final Map<UUID,Boolean> hornRefunds=new HashMap<>();
  public static PolozEvent get(ServerLevel w){return w.getServer().overworld().getDataStorage().computeIfAbsent(new Factory<>(PolozEvent::new,PolozEvent::load),"slavicmyths_poloz_1832");}
@@ -26,17 +27,15 @@ public final class PolozEvent extends SavedData {
  public GreatPoloz loaded(ServerLevel w){return boss!=null&&w.getEntity(boss) instanceof GreatPoloz p?p:null;}
  public boolean commit(ServerPlayer player,net.minecraft.world.item.ItemStack horn,BlockPos altar){var w=player.serverLevel();if(w.dimension()!=Level.OVERWORLD||!canStart(state)||!horn.is(PolozContent.HORN.get()))return false;
   boolean used=MorHorn.used(horn);int required=0;
-  BlockPos selected=null;float angle=0;
-  for(int i=0;i<32;i++){double a=w.random.nextDouble()*Math.PI*2,r=200+w.random.nextDouble()*100;BlockPos q=altar.offset((int)(Math.cos(a)*r),0,(int)(Math.sin(a)*r));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q.getX(),q.getZ());q=new BlockPos(q.getX(),y,q.getZ());if(y<w.getMinBuildHeight()+5||y>w.getMaxBuildHeight()-6)continue;boolean safe=true;for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int h=0;h<5;h++){var pos=q.offset(x,h,z);if(!w.hasChunkAt(pos)||w.getBlockState(pos).getDestroySpeed(w,pos)<0||w.getBlockEntity(pos)!=null){safe=false;break;}}if(safe){selected=q;angle=(float)(a*180/Math.PI+90);break;}}
-  if(selected==null){for(int radius:new int[]{64,48,32,24}){for(int i=0;i<8;i++){double a=Math.toRadians(player.getYRot())+i*Math.PI/4;BlockPos q=altar.offset((int)(-Math.sin(a)*radius),0,(int)(Math.cos(a)*radius));if(!w.hasChunkAt(q)||!w.getWorldBorder().isWithinBounds(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(q.getY()<w.getMinBuildHeight()+5||q.getY()>w.getMaxBuildHeight()-6||!w.getFluidState(q).isEmpty()||w.getBlockEntity(q)!=null||w.getBlockEntity(q.below())!=null)continue;selected=q;angle=(float)(a*180/Math.PI+90);break;}if(selected!=null)break;}}
+  var candidate=PolozSpawnSearch.find(w,player,altar);BlockPos selected=candidate.position();float angle=candidate.yaw();
   if(selected==null){player.displayClientMessage(Component.translatable("poloz.no_spawn"),false);return false;}
   participants.clear();participants.add(player.getUUID());event=UUID.randomUUID();token=UUID.randomUUID();boss=UUID.randomUUID();owner=player.getUUID();ritual=altar.immutable();spawn=selected;cost=required;previousHorn=used;refundPending=false;yaw=angle;elapsed=0;emptyTicks=0;state=State.PREPARING;setDirty();
   MorHorn.consume(player,required);MorHorn.mark(horn,true,token);
   w.playSound(null,altar,PolozContent.sound("mor_horn_call"),net.minecraft.sounds.SoundSource.PLAYERS,10,1);
   for(var p:w.players()){p.displayClientMessage(Component.translatable("poloz.awakened"),false);org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:great_poloz",2,false);}hold(w,Set.of(new ChunkPos(spawn)));return true;
  }
- private void hold(ServerLevel w,Set<ChunkPos> wanted){for(var p:new ArrayList<>(tickets))if(!wanted.contains(p)){w.getChunkSource().removeRegionTicket(TICKET,p,2,p.toLong());tickets.remove(p);}for(var p:wanted)if(tickets.size()<16&&tickets.add(p))w.getChunkSource().addRegionTicket(TICKET,p,2,p.toLong());}
- private void release(ServerLevel w){hold(w,Set.of());}
+ private void hold(ServerLevel w,Set<ChunkPos> wanted){chunkTickets.hold(w,wanted);}
+ private void release(ServerLevel w){chunkTickets.release(w);}
  public void tick(ServerLevel w){if(!running()){release(w);refund(w);return;}if(w.players().isEmpty())emptyTicks++;else emptyTicks=0;if(emptyTicks>=6000){state=State.PAUSED;release(w);setDirty();return;}if(state==State.PAUSED){state=State.ACTIVE;setDirty();}
   var entity=loaded(w);Set<ChunkPos> wanted=new HashSet<>();if(entity!=null){wanted.add(new ChunkPos(entity.blockPosition()));for(var part:entity.parts)wanted.add(new ChunkPos(part.blockPosition()));Vec3 forward=Vec3.directionFromRotation(0,entity.getYRot()).scale(8);wanted.add(new ChunkPos(BlockPos.containing(entity.position().add(forward))));spawn=entity.blockPosition();}else wanted.add(new ChunkPos(spawn));hold(w,wanted);
   if(state==State.PREPARING){elapsed++;setDirty();if(elapsed==120){w.playSound(null,spawn,PolozContent.sound("poloz_distant_reply"),net.minecraft.sounds.SoundSource.HOSTILE,10,1);w.playSound(null,ritual,PolozContent.sound("poloz_earth_rumble"),net.minecraft.sounds.SoundSource.BLOCKS,5,1);}if(elapsed>=180){if(entity==null){var p=PolozContent.BOSS.get().create(w);if(p==null){fail(w);return;}p.setUUID(boss);p.moveTo(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5,yaw,0);p.setHealth(3000);p.initializeBody();if(!w.addFreshEntity(p)){fail(w);return;}}state=State.ACTIVE;setDirty();}}

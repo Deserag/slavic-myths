@@ -39,3 +39,5 @@ CI pending for first slice. No game launched.
 - Extracted transient hit deduplication, ordinary-mob damage windows and bounded NBT collections/cooldown schema; scalar sync and superclass damage remain in original order. Added standalone damage-ledger boundary test.
 
 - Extracted six native attack-effect branches, melee/tail area execution, rain volley cap and summoned-spirit encounter. Action completion and synchronized counters stay in GreatPoloz, and lazy state reads and original RNG are retained.
+
+- Extracted encounter spawn search (random attempts and ordered fallback), and per-event chunk tickets. Original SavedData class/State enum, ID, ritual transaction, refund and phase transitions remain authoritative; item-owned behavior unchanged.

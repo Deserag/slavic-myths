@@ -50,6 +50,7 @@ jobs:
       - run: python tools/refactoring/poloz_geometry_ai_contract.py
       - run: python tools/refactoring/poloz_state_contract.py
       - run: python tools/refactoring/poloz_execution_contract.py
+      - run: python tools/refactoring/poloz_encounter_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
