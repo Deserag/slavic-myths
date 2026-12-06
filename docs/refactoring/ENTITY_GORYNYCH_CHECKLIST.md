@@ -15,3 +15,5 @@ Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/1
 - Extracted native grab victim and resistance/release state, and per-root breath shot/cloud ownership, capacity and cleanup. Public cloud/grab APIs and original event order remain in the native facade. Exact inverse and canonical method checks added. CI pending.
 
 - Extracted independent head attack execution and multipart track codec (original tag keys, sync cadence, interpolation consumers and native root arrays). No new allocations or change in head/target/attack order. CI pending.
+
+- Extracted seven body attack channels, body attack age/rest/aim and telegraph mark ownership into a single component. Native BODY/FLY transitions remain explicit callbacks; head track reads a read-only marks view. Original effect, RNG, movement and cancellation order retained. CI pending.

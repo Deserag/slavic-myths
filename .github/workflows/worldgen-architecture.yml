@@ -58,6 +58,7 @@ jobs:
       - run: python tools/refactoring/gorynych_rules_registry_contract.py
       - run: python tools/refactoring/gorynych_grab_breath_contract.py
       - run: python tools/refactoring/gorynych_head_contract.py
+      - run: python tools/refactoring/gorynych_body_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
