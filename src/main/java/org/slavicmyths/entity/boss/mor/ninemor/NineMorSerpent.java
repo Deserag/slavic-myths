@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.mor.ninemor;
 
 import org.slavicmyths.ninemor.NineMorRig;
+import org.slavicmyths.entity.boss.mor.ninemor.persistence.NineMorSaveData;
 
 
 import net.minecraft.core.particles.DustParticleOptions;
@@ -290,28 +291,21 @@ public final class NineMorSerpent extends Monster {
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("RitualAge", ritualAge());
-        tag.putBoolean("Ritual", ritual);
-        tag.putInt("NextFlight", flightController.nextFlight());
-        tag.putInt("NextHead", heads.nextHead());
-        for (int i = 0; i < 9; i++) {
-            tag.putInt("Head"+i, entityData.get(HEADS[i]));
-            tag.putInt("HeadCooldown"+i, heads.cooldown(i));
-        }
-        for (int i = 0; i < 3; i++) tag.putInt("TailCooldown"+i, tails.cooldown(i));
+        NineMorSaveData.write(tag, ritualAge(), ritual, flightController.nextFlight(), heads.nextHead(),
+            i -> entityData.get(HEADS[i]), heads::cooldown, tails::cooldown);
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        entityData.set(RITUAL_AGE, tag.getInt("RitualAge"));
-        ritual = tag.getBoolean("Ritual");
-        flightController.nextFlight(Math.max(100, tag.getInt("NextFlight")));
-        heads.nextHead(Math.floorMod(tag.getInt("NextHead"), 9));
+        entityData.set(RITUAL_AGE, NineMorSaveData.ritualAge(tag));
+        ritual = NineMorSaveData.ritual(tag);
+        flightController.nextFlight(NineMorSaveData.nextFlight(tag));
+        heads.nextHead(NineMorSaveData.nextHead(tag));
         for (int i = 0; i < 9; i++) {
             heads.clearHead(i,0);
-            heads.cooldown(i,Math.max(5, tag.getInt("HeadCooldown"+i)));
+            heads.cooldown(i,NineMorSaveData.headCooldown(tag,i));
         }
-        for (int i = 0; i < 3; i++) tails.cooldown(i,Math.max(25, tag.getInt("TailCooldown"+i)));
+        for (int i = 0; i < 3; i++) tails.cooldown(i,NineMorSaveData.tailCooldown(tag,i));
         flight(0);
         setNoGravity(false);
     }

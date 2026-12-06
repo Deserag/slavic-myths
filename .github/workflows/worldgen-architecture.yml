@@ -91,6 +91,7 @@ jobs:
       - run: python tools/refactoring/higher_mor_rules_contract.py
       - run: python tools/refactoring/morovoy_registry_rules_contract.py
       - run: python tools/refactoring/ninemor_rules_registry_contract.py
+      - run: python tools/refactoring/ninemor_sync_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -257,6 +258,8 @@ jobs:
         run: ./gradlew --no-daemon -I tools/refactoring/higher_mor_offline.init.gradle higherMorPersistenceOffline higherMorLikho193Offline higherMorLikho93Offline --console=plain
       - name: Morovoy actual NBT and hazard schema checks (no game launch)
         run: ./gradlew --no-daemon -I tools/refactoring/morovoy_offline.init.gradle morovoyPersistenceOffline --console=plain
+      - name: Nine Mor actual NBT schema checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/ninemor_offline.init.gradle nineMorPersistenceOffline --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4

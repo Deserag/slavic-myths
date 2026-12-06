@@ -4,7 +4,7 @@ Read-only inventory at 726d4961f06ac65cd9fd33ebd3ee1bd43e6ec17c. Preserve existi
 
 - [x] Inventory all 13 Java files under entity/boss/mor (three existing subfamilies); identify higher form cross-owner interfaces and test tooling.
 - [x] Higher forms (Likho / Ovinnik): canonical pure rules and persistence, distinct priority selector, target admission and refresh, attack/zone/presence execution, native sync and compatibility.
-- [ ] Morovoy Raven and Morovoy Fire Zmey: registry/attributes, attack clocks and geometry, projectiles/fields, owner/target/cancellation, native NBT and network order.
+- [x] Morovoy Raven and Morovoy Fire Zmey: registry/attributes, attack clocks and geometry, projectiles/fields, owner/target/cancellation, native NBT and network order.
 - [ ] NineMorSerpent: canonical phase and attacks, native execution, multipart/model contracts, persistence and reward boundary.
 - [ ] Confirm remaining Mor registry/zone ownership; never move item/projectile registrations belonging to equipment or ordinary transformation as a side effect.
 - [ ] Java 21 full build, historical offline Mor and Likho fixtures, exact original source contracts; runtime NOT_RUN.
@@ -55,3 +55,5 @@ Nine Mor first slice: boss-only entity factory extracted from NineMorContent; ke
 Nine Mor: separated per-instance head and tail schedulers with independent victim/mark/cooldown ownership; native entity retains tracked allocation/define order and writes via package-local callbacks. Retained head assignment iteration, cap, lazy LOS, random consumption, action release order, tail cooldown/swing and native load reset order. Attack execution still native pending next slice. CI pending.
 
 Nine Mor: native attack execution (grab, area, beam, projectile, ambient and elemental application) and flight ownership extracted. Public elemental and rig facades retained; synced phase/age writes remain native. No shared weapon projectile or item changes. CI pending.
+
+Morovoy final structural gate: CI 47657400340 both jobs SUCCESS, including full Java 21 build, Raven attack-window rules and actual CompoundTag fixture. Nine Mor: original NBT schema extracted into NineMorSaveData; saved head states retained on write but intentionally not restored, original load resets/legacy clamps preserved. Added actual CompoundTag regression and 43-slot native sync guard. Nine Mor final integrated gate pending; review remaining mixed MorContent/zone registry ownership after CI. Runtime NOT_RUN.
