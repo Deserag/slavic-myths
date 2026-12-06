@@ -1,0 +1,72 @@
+{
+  "baseline": "7873aafb19f77f69a349a94accfe5ca00c05cf37",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/ViyBoss.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+      "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.combat.ViyGaze;\nimport org.slavicmyths.entity.boss.sisters.combat.ViyHold;"
+    },
+    {
+      "old": "private final Map<UUID,GazeMeter> meters=new HashMap<>();",
+      "new": "private final ViyGaze gaze=new ViyGaze();"
+    },
+    {
+      "old": "private UUID heldPlayer;",
+      "new": "private final ViyHold hold=new ViyHold();"
+    },
+    {
+      "old": "private static final class GazeMeter {\n        int on,off;\n        long lastContact;\n        final ArrayDeque<Long> glances=new ArrayDeque<>();\n    }\n    public ViyBoss(EntityType<? extends ViyBoss> type,Level level){",
+      "new": "\n    public ViyBoss(EntityType<? extends ViyBoss> type,Level level){"
+    },
+    {
+      "old": "private Vec3 faceCenter(){\n        Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();\n        return position().add(0,3.14,0).add(forward.scale(1.05));\n    }",
+      "new": "private Vec3 faceCenter(){return ViyGaze.faceCenter(this);}"
+    },
+    {
+      "old": "private boolean seesEye(ServerLevel world,ServerPlayer p){\n        if(!eyesOpen()||!valid(p))return false;\n        Vec3 start=p.getEyePosition(),end=faceCenter(),delta=end.subtract(start);\n        double distance=delta.length();\n        if(distance<1.5||distance>24)return false;\n        if(p.getViewVector(1.0F).normalize().dot(delta.scale(1.0/distance))<1.0-0.30/distance)return false;\n        return world.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()==HitResult.Type.MISS;\n    }",
+      "new": "private boolean seesEye(ServerLevel world,ServerPlayer p){return ViyGaze.seesEye(this,world,p,this::valid);}"
+    },
+    {
+      "old": "private void curse(ServerPlayer p){\n        var previous=p.getEffect(ModEffects.VIY_GAZE);\n        int oldStage=previous==null?0:previous.getAmplifier()+1,stage=Math.min(5,oldStage+1);\n        p.addEffect(new MobEffectInstance(ModEffects.VIY_GAZE,GAZE_MEMORY,stage-1,false,true,true));\n        if(stage==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,1));\n        if(stage==2){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,2));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,1));\n            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,240,1));\n        }\n        if(stage==3){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,3));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,2));\n            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,160,0));\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0));\n        }\n        if(stage==4){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,4));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,3));\n            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,240,0));\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));\n        }\n        if(stage==5&&oldStage<5){\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));\n            p.getPersistentData().putLong(\"SlavicViyPetrifiedUntil\",p.level().getGameTime()+60);\n            p.hurt(damageSources().magic(),16F);\n        }\n        playSound(SoundEvents.ELDER_GUARDIAN_CURSE,.9F,.9F+stage*.12F);\n    }",
+      "new": "private void curse(ServerPlayer p){ViyGaze.curse(this,p);}"
+    },
+    {
+      "old": "private void processLooks(ServerLevel world){\n        long now=world.getGameTime();\n        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(25,7,25),this::valid)){\n            GazeMeter meter=meters.computeIfAbsent(p.getUUID(),id->new GazeMeter());\n            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();\n            if(heldPlayer!=null&&heldPlayer.equals(p.getUUID()))continue;\n            boolean looking=seesEye(world,p);\n            if(looking){\n                meter.lastContact=now;meter.off=0;meter.on++;\n                if(meter.on>=LOOK_TICKS){curse(p);meter.on=0;meter.glances.clear();}\n            }else{\n                meter.off++;\n                if(meter.off==3){\n                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);\n                    meter.on=0;\n                    if(meter.glances.size()>=GLANCE_COUNT){curse(p);meter.glances.clear();}\n                }\n            }\n        }\n        if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);\n    }",
+      "new": "private void processLooks(ServerLevel world){gaze.processLooks(this,world,this::valid,hold::holds,this::curse);}"
+    },
+    {
+      "old": "private void reachAndHold(ServerLevel world){\n        if(heldPlayer!=null)return;\n        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(5,3,5),this::valid)){\n            if(!facing(p,5)||p.isBlocking()||!getSensing().hasLineOfSight(p)||!org.slavicmyths.combat.CombatTargeting.canControl(this,p))continue;\n            heldPlayer=p.getUUID();\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,76,6,false,false,false));\n            break;\n        }\n    }",
+      "new": "private void reachAndHold(ServerLevel world){hold.reachAndHold(this,world,this::valid,this::facing);}"
+    },
+    {
+      "old": "private ServerPlayer captive(ServerLevel world){\n        if(heldPlayer==null)return null;\n        ServerPlayer p=world.getServer().getPlayerList().getPlayer(heldPlayer);\n        return p!=null&&p.level()==world&&valid(p)?p:null;\n    }",
+      "new": "private ServerPlayer captive(ServerLevel world){return hold.captive(world,this::valid);}"
+    },
+    {
+      "old": "private void maintainHold(ServerLevel world,int frame){\n        ServerPlayer p=captive(world);\n        if(p==null){heldPlayer=null;return;}\n        Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();\n        Vec3 place=position().add(forward.scale(3.2)).add(0,.2,0);\n        Vec3 toEye=faceCenter().subtract(place.add(0,p.getEyeHeight(),0));\n        float yaw=(float)(-Math.toDegrees(Math.atan2(toEye.x,toEye.z)));\n        float pitch=(float)(-Math.toDegrees(Math.atan2(toEye.y,Math.sqrt(toEye.x*toEye.x+toEye.z*toEye.z))));\n        if(!world.hasChunkAt(net.minecraft.core.BlockPos.containing(place))||!world.noCollision(p,p.getBoundingBox().move(place.subtract(p.position())))||!getSensing().hasLineOfSight(p)){heldPlayer=null;return;}\n        if(frame%5==0)p.connection.teleport(place.x,place.y,place.z,yaw,pitch);\n        p.setDeltaMovement(Vec3.ZERO);\n        if(frame==64)curse(p);\n        if(frame==76){\n            p.hurt(damageSources().mobAttack(this),14F);\n            p.push(forward.x*.85,.28,forward.z*.85);\n            heldPlayer=null;\n        }\n    }",
+      "new": "private void maintainHold(ServerLevel world,int frame){hold.maintainHold(this,world,frame,this::valid,this::curse);}"
+    },
+    {
+      "old": "if(heldPlayer!=null)heldPlayer=null;",
+      "new": "hold.clear();"
+    },
+    {
+      "old": "frame>=25&&frame<=76&&heldPlayer!=null",
+      "new": "frame>=25&&frame<=76&&hold.holding()"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/ViyGaze.java": [
+      "private static final class GazeMeter {\n        int on,off;\n        long lastContact;\n        final ArrayDeque<Long> glances=new ArrayDeque<>();\n    }",
+      "public static Vec3 faceCenter(ViyBoss boss){\n        Vec3 forward=Vec3.directionFromRotation(0,boss.getYRot()).multiply(1,0,1).normalize();\n        return boss.position().add(0,3.14,0).add(forward.scale(1.05));\n    }",
+      "public static boolean seesEye(ViyBoss boss,ServerLevel world,ServerPlayer p,Predicate<LivingEntity> valid){\n        if(!boss.eyesOpen()||!valid.test(p))return false;\n        Vec3 start=p.getEyePosition(),end=faceCenter(boss),delta=end.subtract(start);\n        double distance=delta.length();\n        if(distance<1.5||distance>24)return false;\n        if(p.getViewVector(1.0F).normalize().dot(delta.scale(1.0/distance))<1.0-0.30/distance)return false;\n        return world.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()==HitResult.Type.MISS;\n    }",
+      "public static void curse(ViyBoss boss,ServerPlayer p){\n        var previous=p.getEffect(ModEffects.VIY_GAZE);\n        int oldStage=previous==null?0:previous.getAmplifier()+1,stage=Math.min(5,oldStage+1);\n        p.addEffect(new MobEffectInstance(ModEffects.VIY_GAZE,GAZE_MEMORY,stage-1,false,true,true));\n        if(stage==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,1));\n        if(stage==2){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,2));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,1));\n            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,240,1));\n        }\n        if(stage==3){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,3));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,2));\n            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,160,0));\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0));\n        }\n        if(stage==4){\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,4));\n            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,3));\n            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,240,0));\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));\n        }\n        if(stage==5&&oldStage<5){\n            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));\n            p.getPersistentData().putLong(\"SlavicViyPetrifiedUntil\",p.level().getGameTime()+60);\n            p.hurt(boss.damageSources().magic(),16F);\n        }\n        boss.playSound(SoundEvents.ELDER_GUARDIAN_CURSE,.9F,.9F+stage*.12F);\n    }",
+      "public void processLooks(ViyBoss boss,ServerLevel world,Predicate<LivingEntity> valid,Predicate<UUID> held,Consumer<ServerPlayer> curse){\n        long now=world.getGameTime();\n        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,boss.getBoundingBox().inflate(25,7,25),valid::test)){\n            GazeMeter meter=meters.computeIfAbsent(p.getUUID(),id->new GazeMeter());\n            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();\n            if(held.test(p.getUUID()))continue;\n            boolean looking=seesEye(boss,world,p,valid);\n            if(looking){\n                meter.lastContact=now;meter.off=0;meter.on++;\n                if(meter.on>=LOOK_TICKS){curse.accept(p);meter.on=0;meter.glances.clear();}\n            }else{\n                meter.off++;\n                if(meter.off==3){\n                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);\n                    meter.on=0;\n                    if(meter.glances.size()>=GLANCE_COUNT){curse.accept(p);meter.glances.clear();}\n                }\n            }\n        }\n        if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);\n    }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/ViyHold.java": [
+      "public void reachAndHold(ViyBoss boss,ServerLevel world,Predicate<LivingEntity> valid,Facing facing){\n        if(heldPlayer!=null)return;\n        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,boss.getBoundingBox().inflate(5,3,5),valid::test)){\n            if(!facing.test(p,5)||p.isBlocking()||!boss.getSensing().hasLineOfSight(p)||!org.slavicmyths.combat.CombatTargeting.canControl(boss,p))continue;\n            heldPlayer=p.getUUID();\n            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,76,6,false,false,false));\n            break;\n        }\n    }",
+      "public ServerPlayer captive(ServerLevel world,Predicate<LivingEntity> valid){\n        if(heldPlayer==null)return null;\n        ServerPlayer p=world.getServer().getPlayerList().getPlayer(heldPlayer);\n        return p!=null&&p.level()==world&&valid.test(p)?p:null;\n    }",
+      "public void maintainHold(ViyBoss boss,ServerLevel world,int frame,Predicate<LivingEntity> valid,Consumer<ServerPlayer> curse){\n        ServerPlayer p=captive(world,valid);\n        if(p==null){heldPlayer=null;return;}\n        Vec3 forward=Vec3.directionFromRotation(0,boss.getYRot()).multiply(1,0,1).normalize();\n        Vec3 place=boss.position().add(forward.scale(3.2)).add(0,.2,0);\n        Vec3 toEye=ViyGaze.faceCenter(boss).subtract(place.add(0,p.getEyeHeight(),0));\n        float yaw=(float)(-Math.toDegrees(Math.atan2(toEye.x,toEye.z)));\n        float pitch=(float)(-Math.toDegrees(Math.atan2(toEye.y,Math.sqrt(toEye.x*toEye.x+toEye.z*toEye.z))));\n        if(!world.hasChunkAt(net.minecraft.core.BlockPos.containing(place))||!world.noCollision(p,p.getBoundingBox().move(place.subtract(p.position())))||!boss.getSensing().hasLineOfSight(p)){heldPlayer=null;return;}\n        if(frame%5==0)p.connection.teleport(place.x,place.y,place.z,yaw,pitch);\n        p.setDeltaMovement(Vec3.ZERO);\n        if(frame==64)curse.accept(p);\n        if(frame==76){\n            p.hurt(boss.damageSources().mobAttack(boss),14F);\n            p.push(forward.x*.85,.28,forward.z*.85);\n            heldPlayer=null;\n        }\n    }"
+    ]
+  }
+}

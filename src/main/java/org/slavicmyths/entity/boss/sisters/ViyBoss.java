@@ -1,6 +1,8 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.combat.ViyGaze;
+import org.slavicmyths.entity.boss.sisters.combat.ViyHold;
 
 import java.util.ArrayDeque;
 import java.util.EnumSet;
@@ -48,16 +50,12 @@ public final class ViyBoss extends Monster {
     private static final EntityDataAccessor<Boolean> EYES_OPEN=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> EYE_PROGRESS=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.INT);
     private final ServerBossEvent bossBar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.viy"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
-    private final Map<UUID,GazeMeter> meters=new HashMap<>();
-    private UUID heldPlayer;
+    private final ViyGaze gaze=new ViyGaze();
+    private final ViyHold hold=new ViyHold();
     private int cooldown=48,attackIndex,verdictCooldown=520,summonCooldown=120;
     private Vec3 lockedTarget=Vec3.ZERO;
     private boolean changedPhase;
-    private static final class GazeMeter {
-        int on,off;
-        long lastContact;
-        final ArrayDeque<Long> glances=new ArrayDeque<>();
-    }
+    
     public ViyBoss(EntityType<? extends ViyBoss> type,Level level){
         super(type,level);
         setPersistenceRequired();
@@ -97,75 +95,17 @@ public final class ViyBoss extends Monster {
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));
     }
     private boolean valid(LivingEntity p){return p!=null&&p.isAlive()&&org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
-    private Vec3 faceCenter(){
-        Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        return position().add(0,3.14,0).add(forward.scale(1.05));
-    }
-    private boolean seesEye(ServerLevel world,ServerPlayer p){
-        if(!eyesOpen()||!valid(p))return false;
-        Vec3 start=p.getEyePosition(),end=faceCenter(),delta=end.subtract(start);
-        double distance=delta.length();
-        if(distance<1.5||distance>24)return false;
-        if(p.getViewVector(1.0F).normalize().dot(delta.scale(1.0/distance))<1.0-0.30/distance)return false;
-        return world.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()==HitResult.Type.MISS;
-    }
-    private void curse(ServerPlayer p){
-        var previous=p.getEffect(ModEffects.VIY_GAZE);
-        int oldStage=previous==null?0:previous.getAmplifier()+1,stage=Math.min(5,oldStage+1);
-        p.addEffect(new MobEffectInstance(ModEffects.VIY_GAZE,GAZE_MEMORY,stage-1,false,true,true));
-        if(stage==1)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,1));
-        if(stage==2){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,2));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,1));
-            p.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN,240,1));
-        }
-        if(stage==3){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,3));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,2));
-            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,160,0));
-            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,0));
-        }
-        if(stage==4){
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,240,4));
-            p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,240,3));
-            p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,240,0));
-            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));
-        }
-        if(stage==5&&oldStage<5){
-            p.addEffect(new MobEffectInstance(MobEffects.WITHER,200,1));
-            p.getPersistentData().putLong("SlavicViyPetrifiedUntil",p.level().getGameTime()+60);
-            p.hurt(damageSources().magic(),16F);
-        }
-        playSound(SoundEvents.ELDER_GUARDIAN_CURSE,.9F,.9F+stage*.12F);
-    }
-    private void processLooks(ServerLevel world){
-        long now=world.getGameTime();
-        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(25,7,25),this::valid)){
-            GazeMeter meter=meters.computeIfAbsent(p.getUUID(),id->new GazeMeter());
-            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();
-            if(heldPlayer!=null&&heldPlayer.equals(p.getUUID()))continue;
-            boolean looking=seesEye(world,p);
-            if(looking){
-                meter.lastContact=now;meter.off=0;meter.on++;
-                if(meter.on>=LOOK_TICKS){curse(p);meter.on=0;meter.glances.clear();}
-            }else{
-                meter.off++;
-                if(meter.off==3){
-                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);
-                    meter.on=0;
-                    if(meter.glances.size()>=GLANCE_COUNT){curse(p);meter.glances.clear();}
-                }
-            }
-        }
-        if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);
-    }
+    private Vec3 faceCenter(){return ViyGaze.faceCenter(this);}
+    private boolean seesEye(ServerLevel world,ServerPlayer p){return ViyGaze.seesEye(this,world,p,this::valid);}
+    private void curse(ServerPlayer p){ViyGaze.curse(this,p);}
+    private void processLooks(ServerLevel world){gaze.processLooks(this,world,this::valid,hold::holds,this::curse);}
     private void start(int move,LivingEntity target){
         entityData.set(MOVE,move);entityData.set(FRAME,0);
         lockedTarget=target.position();getNavigation().stop();
         playSound(SoundEvents.IRON_GOLEM_ATTACK,.9F,.65F);
     }
     private void finish(){
-        if(heldPlayer!=null)heldPlayer=null;
+        hold.clear();
         entityData.set(MOVE,IDLE);entityData.set(FRAME,0);
         cooldown=phaseTwo()?21:34;
     }
@@ -193,38 +133,9 @@ public final class ViyBoss extends Monster {
             world.sendParticles(ParticleTypes.ASH,center.x+Math.cos(a)*radius,center.y+.15,center.z+Math.sin(a)*radius,1,.1,.01,.1,.01);
         }
     }
-    private void reachAndHold(ServerLevel world){
-        if(heldPlayer!=null)return;
-        for(ServerPlayer p:world.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(5,3,5),this::valid)){
-            if(!facing(p,5)||p.isBlocking()||!getSensing().hasLineOfSight(p)||!org.slavicmyths.combat.CombatTargeting.canControl(this,p))continue;
-            heldPlayer=p.getUUID();
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,76,6,false,false,false));
-            break;
-        }
-    }
-    private ServerPlayer captive(ServerLevel world){
-        if(heldPlayer==null)return null;
-        ServerPlayer p=world.getServer().getPlayerList().getPlayer(heldPlayer);
-        return p!=null&&p.level()==world&&valid(p)?p:null;
-    }
-    private void maintainHold(ServerLevel world,int frame){
-        ServerPlayer p=captive(world);
-        if(p==null){heldPlayer=null;return;}
-        Vec3 forward=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        Vec3 place=position().add(forward.scale(3.2)).add(0,.2,0);
-        Vec3 toEye=faceCenter().subtract(place.add(0,p.getEyeHeight(),0));
-        float yaw=(float)(-Math.toDegrees(Math.atan2(toEye.x,toEye.z)));
-        float pitch=(float)(-Math.toDegrees(Math.atan2(toEye.y,Math.sqrt(toEye.x*toEye.x+toEye.z*toEye.z))));
-        if(!world.hasChunkAt(net.minecraft.core.BlockPos.containing(place))||!world.noCollision(p,p.getBoundingBox().move(place.subtract(p.position())))||!getSensing().hasLineOfSight(p)){heldPlayer=null;return;}
-        if(frame%5==0)p.connection.teleport(place.x,place.y,place.z,yaw,pitch);
-        p.setDeltaMovement(Vec3.ZERO);
-        if(frame==64)curse(p);
-        if(frame==76){
-            p.hurt(damageSources().mobAttack(this),14F);
-            p.push(forward.x*.85,.28,forward.z*.85);
-            heldPlayer=null;
-        }
-    }
+    private void reachAndHold(ServerLevel world){hold.reachAndHold(this,world,this::valid,this::facing);}
+    private ServerPlayer captive(ServerLevel world){return hold.captive(world,this::valid);}
+    private void maintainHold(ServerLevel world,int frame){hold.maintainHold(this,world,frame,this::valid,this::curse);}
     private void summon(ServerLevel world,LivingEntity target){
         int alive=world.getEntitiesOfClass(ViyServant.class,getBoundingBox().inflate(64,20,64),
             s->s.isAlive()&&getUUID().equals(s.ownerId())).size();
@@ -262,7 +173,7 @@ public final class ViyBoss extends Monster {
             }
             case IRON_HAND->{
                 if(frame==24)reachAndHold(world);
-                if(frame>=25&&frame<=76&&heldPlayer!=null)maintainHold(world,frame);
+                if(frame>=25&&frame<=76&&hold.holding())maintainHold(world,frame);
             }
             case OPEN_EYES->{if(frame==20)entityData.set(EYES_OPEN,true);}
             case SUMMON->{if(frame==33)summon(world,target);}
