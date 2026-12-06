@@ -1,4 +1,6 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;
+import org.slavicmyths.entity.boss.targeting.BossThreat;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.*;

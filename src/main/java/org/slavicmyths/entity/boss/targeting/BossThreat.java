@@ -1,4 +1,5 @@
-package org.slavicmyths.combat;
+package org.slavicmyths.entity.boss.targeting;
+import org.slavicmyths.combat.CombatTargeting;
 
 import java.util.*;
 import net.minecraft.server.level.ServerPlayer;

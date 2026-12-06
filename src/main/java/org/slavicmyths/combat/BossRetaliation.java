@@ -1,4 +1,5 @@
 package org.slavicmyths.combat;
+import org.slavicmyths.entity.boss.targeting.BossThreat;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

@@ -1,7 +1,7 @@
 package org.slavicmyths.entity.boss;
 
 import net.minecraft.world.entity.Mob;
-import org.slavicmyths.combat.LivingThreatBoss;
+import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;
 
 /** Compatibility adapters for bosses that do not yet implement the common threat contract.
  * Order matters: the explicit contract takes precedence over swing and legacy action state.
