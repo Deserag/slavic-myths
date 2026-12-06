@@ -124,3 +124,11 @@ Four complete save/read schemas moved to persistence/BadlandsMinionPersistence
 UUID behavior, lifetime clamps, flock/owner bindings and native motion reset
 preserved. Added actual CompoundTag offline round-trip and legacy-default tests.
 Boss persistence and worldgen-linked state remain next; CI pending.
+
+### Offline AI differential
+
+Added standalone BadlandsAttackSelectionOffline (20,000 seeded cases, five
+selectors, 200,000 decision and callback-order assertions), with signed sequence
+wraparound, exact/adjacent range boundaries, cooldown boundaries and lazy phase,
+mask, time, LOS, airborne and geometry evaluation. It compiles only the pure
+AI and rule classes, not Minecraft. Result pending.

@@ -90,6 +90,10 @@ jobs:
           java -cp build/refactoring/badlands-rules GoldLizardRulesTest
           java -cp build/refactoring/badlands-rules GriffonBossRulesTest
           java -cp build/refactoring/badlands-rules org.slavicmyths.badlands.BasiliskContractTest
+      - name: Badlands attack selection differential regression
+        run: |
+          javac --release 21 -cp build/refactoring/badlands-rules -d build/refactoring/badlands-rules src/main/java/org/slavicmyths/entity/boss/badlands/ai/*.java tools/refactoring/BadlandsAttackSelectionOffline.java
+          java -cp build/refactoring/badlands-rules org.slavicmyths.refactoring.BadlandsAttackSelectionOffline
       - name: Boss threat scoring differential regression
         run: |
           mkdir -p build/refactoring/threat-scoring
