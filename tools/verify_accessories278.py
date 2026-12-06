@@ -37,7 +37,7 @@ expected=old(path).replace('if (!(event.getEntity() instanceof Player)) return;'
 for id in overlay.IDS:
     expected=expected.replace('player.getOffhandItem().getItem() == ModItems.'+id.upper()+'.get()', 'PassiveCharm.protects(player, ModItems.'+id.upper()+'.get())')
 check(expected==(R/path).read_text(),'all damage types, talent and armor multipliers preserved exactly')
-source=(R/'src/main/java/org/slavicmyths/item/PassiveCharm.java').read_text()
+source=(R/'src/main/java/org/slavicmyths/content/accessories/PassiveCharm.java').read_text()
 check('if (entity.getOffhandItem().is(item)) return true;' in source and 'inventory.isSlotActive(slot, index)' in source and 'findCurios(' not in source,'single boolean protection, current active slots without item search cache')
 for path in ['item/PassiveCharm.java','item/StormProtection.java']:
     check('net.minecraft.client' not in (R/'src/main/java/org/slavicmyths'/path).read_text(),'common client isolation '+path)

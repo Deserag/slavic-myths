@@ -1,0 +1,32 @@
+name: Equipment relocation verification
+on:
+  push:
+    branches: [refactor/weapon-architecture]
+    paths:
+      - 'src/main/java/**'
+      - 'src/main/resources/**'
+      - 'tools/refactoring/equipment_relocation_check.py'
+      - 'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json'
+      - 'build.gradle'
+      - '.github/workflows/equipment-relocation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r tools/sand_king/requirements.txt Pillow
+      - run: python tools/refactoring/equipment_relocation_check.py
+      - run: chmod +x gradlew && ./gradlew clean build -PruneReworkOfflineCheck -PruneFoundationOfflineCheck -ParmorOfflineCheck -PrareRuneOfflineCheck verifyRuneRework verifyRuneFoundation verifyArmorRunes verifyRareRunes --console=plain
+      - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava --console=plain

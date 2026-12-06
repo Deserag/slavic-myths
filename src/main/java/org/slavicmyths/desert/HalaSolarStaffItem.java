@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.content.accessories.desert.RegionalDesertAccessories;
 
 import java.util.List;
 import java.util.LinkedHashSet;

@@ -19,7 +19,7 @@ public final class CinderMantle extends Item {
  @SubscribeEvent public static void damage(LivingIncomingDamageEvent event){
   var wearer=event.getEntity();if(wearer.level().isClientSide)return;var data=wearer.getPersistentData();
   if(data.getLong("CinderMantleUntil")<=wearer.level().getGameTime()&&data.getLong("CinderMantleReady")<=wearer.level().getGameTime()&&event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)){
-   boolean installed=false;for(var stack:wearer.getArmorSlots())if(org.slavicmyths.rpg.Runes.has(stack,"ash_mantle")){installed=true;break;}
+   boolean installed=false;for(var stack:wearer.getArmorSlots())if(org.slavicmyths.content.runes.Runes.has(stack,"ash_mantle")){installed=true;break;}
    if(installed){data.putLong("CinderMantleUntil",wearer.level().getGameTime()+160);data.putLong("CinderMantleReady",wearer.level().getGameTime()+600);data.putBoolean("CinderMantlePulse",true);wearer.playSound(CinderSounds.get("mantle"),.6F,1);}
   }
   if(data.getLong("CinderMantleUntil")<=wearer.level().getGameTime())return;

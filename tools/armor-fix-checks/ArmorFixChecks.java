@@ -1,4 +1,4 @@
-import org.slavicmyths.sisters.SistersArmorRules;
+import org.slavicmyths.content.armor.sisters.SistersArmorRules;
 public final class ArmorFixChecks {
  static int checks;
  static void check(boolean value,String message){checks++;if(!value)throw new AssertionError(message);}

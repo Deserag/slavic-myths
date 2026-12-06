@@ -30,7 +30,7 @@ public final class CinderOffline {
    var sealed=ZharenitsaSeals.seal(source);if(sealed.isEmpty()||sealed.getItem()!=source.getItem()||sealed.getDamageValue()!=37||ZharenitsaSeals.upgraded(source)||!ZharenitsaSeals.upgraded(sealed)||!sealed.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag().getString("ExistingMetadata").equals("preserved")||!ZharenitsaSeals.seal(sealed).isEmpty()||!sealed.getEnchantments().equals(source.getEnchantments())||!sealed.get(net.minecraft.core.component.DataComponents.TRIM).equals(source.get(net.minecraft.core.component.DataComponents.TRIM)))throw new AssertionError("seal preserves stack/enchants/trim and rejects duplicates");
   }
   for(var item:List.of(net.minecraft.world.item.Items.GOLDEN_HELMET,net.minecraft.world.item.Items.NETHERITE_HELMET,net.minecraft.world.item.Items.LEATHER_BOOTS))if(!ZharenitsaSeals.seal(new net.minecraft.world.item.ItemStack(item)).isEmpty())throw new AssertionError("unsupported armor");
-  var ids=Set.of("ash_mantle");if(!Arrays.asList(org.slavicmyths.rpg.Runes.IDS).containsAll(ids))throw new AssertionError("rune integration");
+  var ids=Set.of("ash_mantle");if(!Arrays.asList(org.slavicmyths.content.runes.Runes.IDS).containsAll(ids))throw new AssertionError("rune integration");
   var journal=new CinderEncounters();var owner=UUID.randomUUID();
   if(journal.claim(999999,owner) || journal.claim(999999,null))throw new AssertionError("missing arena can never claim reward");
   if(!journal.register(203,owner)||journal.register(203,UUID.randomUUID())||journal.claim(203,UUID.randomUUID())

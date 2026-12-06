@@ -91,13 +91,13 @@ public final class MarineNewWeaponGameTests {
   String[] categories={"spear","spear","heavy","staff","shield"};
   for(int i=0;i<items.length;i++){
    var stack=new ItemStack(items[i]);
-   t.assertTrue(org.slavicmyths.rpg.Runes.capacity(stack)==3,"Marine weapon must support three sockets: "+stack);
-   t.assertTrue(org.slavicmyths.rpg.Runes.category(stack).equals(categories[i]),"Wrong rune category: "+stack);
-   String rune=java.util.Arrays.stream(org.slavicmyths.rpg.Runes.IDS).filter(id->org.slavicmyths.rpg.Runes.compatible(stack,id)).findFirst().orElseThrow();
-   t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,3,3,List.of(),rune,true).isEmpty(),"Existing installation rejected rune");
-   org.slavicmyths.rpg.Runes.write(stack,3,List.of(rune));
-   t.assertTrue(org.slavicmyths.rpg.Runes.has(stack.copy(),rune),"Copied weapon lost rune state");
-   t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,3,3,List.of(rune,rune,rune),rune,true).length()>0,"Full sockets accepted another rune");
+   t.assertTrue(org.slavicmyths.content.runes.Runes.capacity(stack)==3,"Marine weapon must support three sockets: "+stack);
+   t.assertTrue(org.slavicmyths.content.runes.Runes.category(stack).equals(categories[i]),"Wrong rune category: "+stack);
+   String rune=java.util.Arrays.stream(org.slavicmyths.content.runes.Runes.IDS).filter(id->org.slavicmyths.content.runes.Runes.compatible(stack,id)).findFirst().orElseThrow();
+   t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,3,3,List.of(),rune,true).isEmpty(),"Existing installation rejected rune");
+   org.slavicmyths.content.runes.Runes.write(stack,3,List.of(rune));
+   t.assertTrue(org.slavicmyths.content.runes.Runes.has(stack.copy(),rune),"Copied weapon lost rune state");
+   t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,3,3,List.of(rune,rune,rune),rune,true).length()>0,"Full sockets accepted another rune");
   }
   t.succeed();
  }

@@ -18,16 +18,16 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 
 /** Server-authoritative bounded reward effects, triggered by equipment and accepted hits. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class PolozRewardEvents {
  @SubscribeEvent public static void attack(AttackEntityEvent e){if(e.getEntity() instanceof ServerPlayer p&&p.getMainHandItem().is(PolozRewards.WHIP.get())){p.getPersistentData().putLong("PolozPrimaryAt",p.server.overworld().getGameTime());p.getPersistentData().putBoolean("PolozPrimaryCharged",p.getAttackStrengthScale(.5f)>.85f);}}
- @SubscribeEvent public static void tooltip(ItemTooltipEvent e){String setKey=org.slavicmyths.item.ArmorSetHealth.tooltip(e.getItemStack());if(setKey!=null)e.getToolTip().add(Component.translatable(setKey));if(PolozRewards.upgrade(e.getItemStack())!=null)e.getToolTip().add(Component.translatable("poloz.upgrade_help"));}
+ @SubscribeEvent public static void tooltip(ItemTooltipEvent e){String setKey=org.slavicmyths.content.armor.ArmorSetHealth.tooltip(e.getItemStack());if(setKey!=null)e.getToolTip().add(Component.translatable(setKey));if(PolozRewards.upgrade(e.getItemStack())!=null)e.getToolTip().add(Component.translatable("poloz.upgrade_help"));}
  public static boolean secondary(ServerPlayer p){return EFFECT.contains(p.getUUID());}
  private static final Set<UUID> EFFECT=new HashSet<>();
- public static void refresh(LivingEntity e){if(e.level().isClientSide)return;org.slavicmyths.item.ArmorSetHealth.refresh(e);apply(e,Attributes.KNOCKBACK_RESISTANCE,"poloz_set_knockback",PolozRewards.knockback(e));if(e.getHealth()>e.getMaxHealth())e.setHealth(e.getMaxHealth());}
+ public static void refresh(LivingEntity e){if(e.level().isClientSide)return;org.slavicmyths.content.armor.ArmorSetHealth.refresh(e);apply(e,Attributes.KNOCKBACK_RESISTANCE,"poloz_set_knockback",PolozRewards.knockback(e));if(e.getHealth()>e.getMaxHealth())e.setHealth(e.getMaxHealth());}
  private static void apply(LivingEntity e,net.minecraft.core.Holder<Attribute> attr,String name,double value){var a=e.getAttribute(attr);if(a==null)return;var id=PolozContent.id(name);a.removeModifier(id);if(value>0)a.addTransientModifier(new AttributeModifier(id,value,AttributeModifier.Operation.ADD_VALUE));}
  @SubscribeEvent public static void equip(LivingEquipmentChangeEvent e){refresh(e.getEntity());}
  @SubscribeEvent public static void join(EntityJoinLevelEvent e){if(e.getEntity() instanceof LivingEntity l)refresh(l);}
@@ -51,7 +51,7 @@ public final class PolozRewardEvents {
   if(target==p||target.isAlliedTo(p)||p.getUUID().equals(org.slavicmyths.kalin.KalinParty.owner(target)))return;
   if(s.is(PolozRewards.WHIP.get()))s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
   if(s.is(PolozRewards.WHIP.get())&&data.getLong("PolozPrimaryAt")==now&&data.getBoolean("PolozPrimaryCharged")&&now>=data.getLong("PolozSweepAt")){data.putLong("PolozSweepAt",now+20);var look=p.getLookAngle().multiply(1,0,1).normalize();EFFECT.add(p.getUUID());try{int hits=0;for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(6,2,6),t->t!=target&&eligible(p,t))){var delta=t.position().subtract(p.position()).multiply(1,0,1);if(delta.lengthSqr()>36||delta.normalize().dot(look)<.25||!sight(p,t))continue;if(hits++>=3)break;t.hurt(p.damageSources().playerAttack(p),27);}}finally{EFFECT.remove(p.getUUID());}p.serverLevel().sendParticles(ParticleTypes.CRIT,p.getX()+look.x*1.5,p.getY()+1.0,p.getZ()+look.z*1.5,24,1.0,.35,1.0,.12);p.serverLevel().sendParticles(new DustParticleOptions(new org.joml.Vector3f(.85f,.55f,.12f),1.2f),p.getX()+look.x*2,p.getY()+.8,p.getZ()+look.z*2,32,1.2,.45,1.2,.05);p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.PLAYER_ATTACK_SWEEP,SoundSource.PLAYERS,.8f,.65f);}
-  if(!org.slavicmyths.rpg.AdvancedRunes.active(s,"earth_lord_iv"))return;
+  if(!org.slavicmyths.content.runes.AdvancedRunes.active(s,"earth_lord_iv"))return;
   // Only one accepted primary strike per tick, including multipart or broad attacks.
   if(data.getLong("PolozRuneHitAt")==now&&data.contains("PolozRuneHitAt"))return;data.putLong("PolozRuneHitAt",now);
   int count=(data.getInt("PolozRuneHits")+1)%4;data.putInt("PolozRuneHits",count);if(count!=0||now<data.getLong("PolozRuneReady"))return;data.putLong("PolozRuneReady",now+400);

@@ -15,8 +15,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import org.slavicmyths.regionalarmor.RegionalArmor;
-import org.slavicmyths.regionalarmor.RegionalArmor.SetKind;
+import org.slavicmyths.content.armor.regional.RegionalArmor;
+import org.slavicmyths.content.armor.regional.RegionalArmor.SetKind;
 
 /** Independent, articulated regional armor models for both player skin types. */
 public final class RegionalArmorModel implements IClientItemExtensions {

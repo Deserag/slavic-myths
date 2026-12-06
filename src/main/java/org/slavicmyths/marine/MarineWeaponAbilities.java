@@ -21,7 +21,7 @@ import org.slavicmyths.rpg.Abilities;
 public final class MarineWeaponAbilities {
  static final String PREFIX=MarineWeaponState.PREFIX;
  static void wear(ServerPlayer p,int amount){p.getMainHandItem().hurtAndBreak(amount,p,EquipmentSlot.MAINHAND);}
- static boolean ready(ServerPlayer p,String name,int cooldown){var data=p.getPersistentData();long now=p.serverLevel().getGameTime();if(data.getLong(PREFIX+name)>now)return false;if(Set.of("staffShot","bubble","vortex","wave","slam","anchor").contains(name))cooldown=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"marine_"+name,Set.of("staffShot","bubble","vortex").contains(name),cooldown);data.putLong(PREFIX+name,now+cooldown);return true;}
+ static boolean ready(ServerPlayer p,String name,int cooldown){var data=p.getPersistentData();long now=p.serverLevel().getGameTime();if(data.getLong(PREFIX+name)>now)return false;if(Set.of("staffShot","bubble","vortex","wave","slam","anchor").contains(name))cooldown=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"marine_"+name,Set.of("staffShot","bubble","vortex").contains(name),cooldown);data.putLong(PREFIX+name,now+cooldown);return true;}
  static LivingEntity aim(ServerPlayer p,double range){
   Vec3 eye=p.getEyePosition(),end=eye.add(p.getLookAngle().scale(range));LivingEntity best=null;double distance=range*range;
   for(var candidate:p.serverLevel().getEntitiesOfClass(LivingEntity.class,new AABB(eye,end).inflate(1),e->e!=p&&e.isAlive()&&Abilities.canHit(p,e)&&p.hasLineOfSight(e))){

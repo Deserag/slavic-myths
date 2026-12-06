@@ -30,7 +30,7 @@ public final class YagaPlacement {
   for(int i=0;i<48&&y>=w.getMinBuildHeight();i++,y--){BlockPos p=new BlockPos(x,y,z);BlockState s=w.getBlockState(p);if(s.liquid()){if(reshape)continue;return WATER;}if(s.isSolidRender(w,p)&&!s.is(BlockTags.LOGS)&&!(s.getBlock() instanceof LeavesBlock))return y;}return NO_SURFACE;
  }
  private static boolean soil(BlockState s){Block b=s.getBlock();return b==Blocks.GRASS_BLOCK||b==Blocks.DIRT||b==Blocks.COARSE_DIRT||b==Blocks.PODZOL;}
- private static String unsafe(LevelAccessor w,BlockPos p,BlockState s){if(w.getBlockEntity(p)!=null)return "container";if(w instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.rpg.tools.ToolLogOrigins.get(level).blocked(p))return "protected";if(s.liquid())return "water";
+ private static String unsafe(LevelAccessor w,BlockPos p,BlockState s){if(w.getBlockEntity(p)!=null)return "container";if(w instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.content.runes.tools.ToolLogOrigins.get(level).blocked(p))return "protected";if(s.liquid())return "water";
   if(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getNamespace().equals("slavicmyths")&&!s.canBeReplaced())return "protected";
   return s.isAir()||s.canBeReplaced()||s.is(BlockTags.LOGS)||s.getBlock() instanceof LeavesBlock||soil(s)?null:"obstruction";
  }
@@ -56,7 +56,7 @@ public final class YagaPlacement {
  public static BlockPos maxCorner(BlockPos p){return p.offset(TERRACE_MAX_X,0,TERRACE_MAX_Z);}
  private static boolean terrainAllowed(LevelAccessor w,BlockPos p,BlockState old){
   if(w.getBlockEntity(p)!=null||old.is(Blocks.BEDROCK)||old.is(Blocks.NETHER_PORTAL)||old.is(Blocks.END_PORTAL)||old.is(Blocks.END_PORTAL_FRAME)||old.is(Blocks.END_GATEWAY))return false;
-  if(w instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.rpg.tools.ToolLogOrigins.get(level).blocked(p))return false;
+  if(w instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.content.runes.tools.ToolLogOrigins.get(level).blocked(p))return false;
   return !old.liquid()&&org.slavicmyths.worldgen.ManualStructureJobs.natural(old);
  }
  private static boolean desired(Site site,LevelAccessor w,BlockPos p,BlockState next){

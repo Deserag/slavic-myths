@@ -6,8 +6,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.slavicmyths.sisters.SistersArmor;
-import org.slavicmyths.sisters.SistersArmorNetwork;
+import org.slavicmyths.content.armor.sisters.SistersArmor;
+import org.slavicmyths.content.armor.sisters.SistersArmorNetwork;
 
 /** One main-hand intent works on blocks and in air without activating twice. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)

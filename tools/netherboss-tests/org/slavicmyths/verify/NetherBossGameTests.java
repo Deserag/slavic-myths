@@ -53,12 +53,12 @@ public final class NetherBossGameTests {
  public static void runicCompatibility(GameTestHelper t){
   var sword=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
   var chest=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
-  t.assertTrue(org.slavicmyths.rpg.Runes.compatible(sword,"morova_lingering"),"Weapon rune rejected");
-  t.assertTrue(!org.slavicmyths.rpg.Runes.compatible(chest,"morova_lingering"),"Weapon rune on armor");
-  t.assertTrue(org.slavicmyths.rpg.Runes.compatible(chest,"trizna_ember_ward"),"Chest rune rejected");
-  t.assertTrue(!org.slavicmyths.rpg.Runes.compatible(sword,"trizna_ember_ward"),"Chest rune on weapon");
-  org.slavicmyths.rpg.Runes.write(sword,1,java.util.List.of("morova_lingering"));
-  t.assertTrue(org.slavicmyths.rpg.Runes.has(sword,"morova_lingering"),"Existing RuneState lost ID");t.succeed();
+  t.assertTrue(org.slavicmyths.content.runes.Runes.compatible(sword,"morova_lingering"),"Weapon rune rejected");
+  t.assertTrue(!org.slavicmyths.content.runes.Runes.compatible(chest,"morova_lingering"),"Weapon rune on armor");
+  t.assertTrue(org.slavicmyths.content.runes.Runes.compatible(chest,"trizna_ember_ward"),"Chest rune rejected");
+  t.assertTrue(!org.slavicmyths.content.runes.Runes.compatible(sword,"trizna_ember_ward"),"Chest rune on weapon");
+  org.slavicmyths.content.runes.Runes.write(sword,1,java.util.List.of("morova_lingering"));
+  t.assertTrue(org.slavicmyths.content.runes.Runes.has(sword,"morova_lingering"),"Existing RuneState lost ID");t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=200)
  public static void componentLoot(GameTestHelper t){

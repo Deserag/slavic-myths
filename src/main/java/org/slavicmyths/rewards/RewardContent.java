@@ -19,7 +19,7 @@ public final class RewardContent {
   register("gift_ilya_shield",()->new ShieldItem(new Item.Properties().durability(672).rarity(Rarity.EPIC)){
    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,List<Component> l,TooltipFlag f){l.add(Component.translatable(getDescriptionId()+".desc"));}
   });
-  for(String id:List.of("gift_dobrynya_ring","gift_alyosha_belt","gift_finist_amulet","trophy_skim_necklace"))register(id,()->new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE),id.contains("ring")?"ring":id.contains("belt")?"belt":"necklace"));
+  for(String id:List.of("gift_dobrynya_ring","gift_alyosha_belt","gift_finist_amulet","trophy_skim_necklace"))register(id,()->new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE),id.contains("ring")?"ring":id.contains("belt")?"belt":"necklace"));
   for(String id:List.of("trophy_idol_chest","trophy_marinka_cloak","trophy_kartaus_mantle"))register(id,()->new ArmorItem(id.equals("trophy_idol_chest")?ArmorMaterials.DIAMOND:ArmorMaterials.LEATHER,ArmorItem.Type.CHESTPLATE,new Item.Properties().durability(id.equals("trophy_idol_chest")?528:240).rarity(Rarity.RARE)){
    @Override public ResourceLocation getArmorTexture(ItemStack s,net.minecraft.world.entity.Entity e,net.minecraft.world.entity.EquipmentSlot slot,ArmorMaterial.Layer layer,boolean inner){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/models/armor/"+id+".png");}
    @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,List<Component> l,TooltipFlag f){l.add(Component.translatable(getDescriptionId()+".desc"));}

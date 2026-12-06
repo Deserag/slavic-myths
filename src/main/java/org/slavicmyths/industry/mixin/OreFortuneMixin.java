@@ -6,7 +6,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
-import org.slavicmyths.industry.IndustryAccessories;
+import org.slavicmyths.content.accessories.industry.IndustryAccessories;
 /** Adjust only the existing apply_bonus level for ore; never rolls a second loot table or rewrites the tool. */
 @Mixin(ApplyBonusCount.class)
 public abstract class OreFortuneMixin {

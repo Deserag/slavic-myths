@@ -1,4 +1,6 @@
 package org.slavicmyths.sisters;
+import org.slavicmyths.content.runes.sisters.SisterRunes;
+import org.slavicmyths.content.runes.sisters.TremorRune;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -92,11 +94,11 @@ public final class BossLootV25 {
         } else if (type == SistersContent.GLUHEYA.get()) {
             add(event, world, SisterRunes.item(SisterRunes.SILENCE), 1);
         } else if (type == org.slavicmyths.maslenitsa.MaslenitsaContent.BOSS.get()) {
-            add(event, world, org.slavicmyths.rpg.RitualRunes.item("eternal_flame"), 1);
+            add(event, world, org.slavicmyths.content.runes.RitualRunes.item("eternal_flame"), 1);
         } else if (type == org.slavicmyths.kupala.KupalaContent.BOSS.get()) {
-            add(event, world, org.slavicmyths.rpg.RitualRunes.item("elemental_union"), 1);
+            add(event, world, org.slavicmyths.content.runes.RitualRunes.item("elemental_union"), 1);
         } else if (type == org.slavicmyths.dozhinnik.DozhinnikContent.BOSS.get()) {
-            add(event, world, org.slavicmyths.rpg.RitualRunes.item("unyielding"), 1);
+            add(event, world, org.slavicmyths.content.runes.RitualRunes.item("unyielding"), 1);
         } else if (type == ViyContent.VIY.get()) {
             add(event, world, SisterRunes.item(SisterRunes.GAZE), 1);
             add(event, world, ViyContent.VIY_EYE.get(), 1);

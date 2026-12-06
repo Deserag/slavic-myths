@@ -99,8 +99,8 @@ public final class ArmorRevisionMeshes {
             for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
                 String id = "zhara_" + switch (slot) { case HEAD -> "helmet"; case CHEST -> "chestplate"; case LEGS -> "leggings"; default -> "boots"; };
                 String texture = "textures/armor/nether/" + id + ".png";
-                add(id,texture,slot,org.slavicmyths.nethersmithing.client.ZharaArmor.create(slot));
-                add(id+"_slim",texture,slot,org.slavicmyths.nethersmithing.client.ZharaArmor.create(slot,true));
+                add(id,texture,slot,org.slavicmyths.client.armor.nethersmithing.ZharaArmor.create(slot));
+                add(id+"_slim",texture,slot,org.slavicmyths.client.armor.nethersmithing.ZharaArmor.create(slot,true));
             }
         }
         if (java.util.Arrays.asList(args).contains("snow")) {
@@ -115,8 +115,8 @@ public final class ArmorRevisionMeshes {
             for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
                 String id = switch (slot) { case HEAD -> "ledeya_helmet"; case CHEST -> "gneteya_chestplate"; case LEGS -> "agneya_leggings"; default -> "tryaseya_boots"; };
                 String texture = "textures/armor/sisters/" + id + ".png";
-                add(id,texture,slot,org.slavicmyths.sisters.client.SistersArmorClient.create(slot,false));
-                add(id+"_slim",texture,slot,org.slavicmyths.sisters.client.SistersArmorClient.create(slot,true));
+                add(id,texture,slot,org.slavicmyths.client.armor.sisters.SistersArmorClient.create(slot,false));
+                add(id+"_slim",texture,slot,org.slavicmyths.client.armor.sisters.SistersArmorClient.create(slot,true));
             }
         }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());

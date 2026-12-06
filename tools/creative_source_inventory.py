@@ -122,7 +122,7 @@ def inventory():
     family(file,['for(String id:MATERIALS)','"zhara_"+form'],string_list(file,'MATERIALS')+['zhara_'+f for f in string_list(file,'FORMS')])
     family('nethersmithing/NetherArmor.java',['NetherArmorRules.id(king,type)','new Piece(king,type)'],string_list('nethersmithing/NetherArmorRules.java','IDS'))
     family('burningislands/IslandsContent.java',['tier<=2','String id="rune_magma_"+tier','ModItems.ITEMS.register(id'],['rune_magma_1','rune_magma_2'])
-    family('rpg/RuneRework.java',['org.slavicmyths.rpg.tools.ToolRuneRules.IDS'],['rune_'+s for s in string_list('rpg/tools/ToolRuneRules.java','IDS')])
+    family('rpg/RuneRework.java',['org.slavicmyths.content.runes.tools.ToolRuneRules.IDS'],['rune_'+s for s in string_list('rpg/tools/ToolRuneRules.java','IDS')])
     code=(JAVA/'trophy/TrophyHeads.java').read_text(encoding='utf-8')
     family('trophy/TrophyHeads.java',['ModItems.ITEMS.register(k.id'],re.findall(r'\w+\("([a-z_]+)",\d\)',code.split('public enum Kind {')[1].split(';')[0]))
     family('rpg/RuneRework.java', ['AdvancedRuneRules.IDS','RuneBalance.DEFINITIONS','"rune_"+id'], ['rune_'+s for s in re.findall(r'"([a-z_]+)"',(JAVA/'rpg/AdvancedRuneRules.java').read_text().split('IDS=')[1].split(';')[0])] + ['rune_'+s for s in ['strength','speed','resilience','crushing','blood','fortitude']])

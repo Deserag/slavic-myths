@@ -33,7 +33,7 @@ public final class HeroIntroductions {
  public static boolean mayCall(ServerPlayer p,String hero){if(unlocked(p,hero))return true;msg(p,"locked");return false;}
  private static void msg(ServerPlayer p,String key,Object...args){p.displayClientMessage(Component.translatable("hero_intro."+key,args),false);}
  private static Item token(String hero){return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",TOKENS[IDS.indexOf(hero)]));}
- private static void deliver(ServerPlayer p,String hero){var n=state(p,hero);if(!n.getBoolean("RewardPending"))return;var item=token(hero);if(org.slavicmyths.rpg.Runes.inventoryCount(p,item)==0)org.slavicmyths.yaga.YagaServices.give(p,new ItemStack(item));n.remove("RewardPending");TaleData.get(p.serverLevel()).setDirty();TaleService.promote(p,entry(hero),4,false);org.slavicmyths.progression.Knowledge.award(p,"recipes/"+TOKENS[IDS.indexOf(hero)]);org.slavicmyths.progression.AdvancementJourney.award(p,hero.equals(IDS.getFirst())?"ilya_friendship":hero+"_friendship");TaleNetwork.send(p,TaleService.snapshot(p),false,true);msg(p,"helped");}
+ private static void deliver(ServerPlayer p,String hero){var n=state(p,hero);if(!n.getBoolean("RewardPending"))return;var item=token(hero);if(org.slavicmyths.content.runes.Runes.inventoryCount(p,item)==0)org.slavicmyths.yaga.YagaServices.give(p,new ItemStack(item));n.remove("RewardPending");TaleData.get(p.serverLevel()).setDirty();TaleService.promote(p,entry(hero),4,false);org.slavicmyths.progression.Knowledge.award(p,"recipes/"+TOKENS[IDS.indexOf(hero)]);org.slavicmyths.progression.AdvancementJourney.award(p,hero.equals(IDS.getFirst())?"ilya_friendship":hero+"_friendship");TaleNetwork.send(p,TaleService.snapshot(p),false,true);msg(p,"helped");}
  private static void reward(ServerLevel w,UUID player,String hero){var data=TaleData.get(w);var n=state(data,player,hero);if(n.getBoolean("Helped"))return;n.putBoolean("Helped",true);n.putBoolean("RewardPending",true);data.setDirty();var online=w.getServer().getPlayerList().getPlayer(player);if(online!=null)deliver(online,hero);}
  public static boolean offer(ServerPlayer p,String giver,String hero){
   if(!IDS.contains(hero)||!p.isAlive()||p.isSpectator()||p.level().dimension()!=Level.OVERWORLD)return false;
@@ -67,7 +67,7 @@ public final class HeroIntroductions {
   var held=p.getMainHandItem();var chosen=held.isEmpty()?null:held.getItem();
   for(int i=0;i<SUPPLIES.length;i++){
    if(chosen!=null&&chosen!=SUPPLIES[i])continue;
-   int need=REQUIRED[i]-shared.getInt("Item"+i);int available=chosen==null?org.slavicmyths.rpg.Runes.inventoryCount(p,SUPPLIES[i]):held.getCount();int take=Math.min(need,available);if(take<=0)continue;
+   int need=REQUIRED[i]-shared.getInt("Item"+i);int available=chosen==null?org.slavicmyths.content.runes.Runes.inventoryCount(p,SUPPLIES[i]):held.getCount();int take=Math.min(need,available);if(take<=0)continue;
    consume(p,SUPPLIES[i],take);shared.putInt("Item"+i,shared.getInt("Item"+i)+take);given+=take;if(i==1)org.slavicmyths.yaga.YagaServices.give(p,new ItemStack(Items.GLASS_BOTTLE,take));
   }
   if(given>0)scores.putInt(p.getUUID().toString(),scores.getInt(p.getUUID().toString())+given);

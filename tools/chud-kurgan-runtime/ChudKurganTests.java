@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.runes.RuneFoundationLoot;
+import org.slavicmyths.content.runes.Runes;
 import java.util.*;
 import java.nio.file.*;
 import net.minecraft.core.*;
@@ -78,7 +80,7 @@ public final class ChudKurganTests {
   p.moveTo(root.getX()+3.5,root.getY(),root.getZ()+.5,90,0);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ChudTools.AXE.get()));Runes.write(p.getMainHandItem(),2,List.of("lumberjack_iii"));p.setShiftKeyDown(false);
   p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE).setBaseValue(4.5);var aim=Vec3.atCenterOf(root.above()).subtract(p.getEyePosition());p.setYRot((float)Math.toDegrees(Math.atan2(-aim.x,aim.z)));p.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.hypot(aim.x,aim.z))));p.setYHeadRot(p.getYRot());var hit=(net.minecraft.world.phys.BlockHitResult)p.pick(p.blockInteractionRange(),1,false);System.out.println("TREE_RAY range="+p.blockInteractionRange()+" eye="+p.getEyePosition()+" aim="+aim+" hit="+hit.getType()+" pos="+hit.getBlockPos()+" state="+w.getBlockState(hit.getBlockPos()));check(t,w.getBlockState(hit.getBlockPos()).is(Blocks.OAK_LOG),"server ray selects natural trunk");
   var event=new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock(p,hit.getBlockPos(),hit.getDirection(),net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.Action.START);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);check(t,p.gameMode.destroyBlock(hit.getBlockPos()),"origin destroyed through native game mode");
-  for(int tick=1;tick<=70;tick++)t.runAfterDelay(tick,()->org.slavicmyths.rpg.tools.ToolRuneRuntime.tick(p));
+  for(int tick=1;tick<=70;tick++)t.runAfterDelay(tick,()->org.slavicmyths.content.runes.tools.ToolRuneRuntime.tick(p));
   t.runAfterDelay(80,()->{for(int y=0;y<6;y++)check(t,w.getBlockState(root.above(y)).isAir(),"one built-in queue clears trunk"+y);check(t,w.getBlockState(root.offset(1,4,0)).isAir(),"connected branch included");check(t,p.getMainHandItem().getDamageValue()==7,"seven logs charge exactly seven durability");check(t,w.getBlockState(root.offset(2,5,0)).is(Blocks.OAK_LEAVES),"leaves left to vanilla decay");t.succeed();});
  }
  @GameTest(template="empty",timeoutTicks=400) public static void native_layout_population_samples(GameTestHelper t)throws Exception{

@@ -137,7 +137,7 @@ public final class PosadCommands {
         if(!org.slavicmyths.worldgen.ManualStructureRecords.get(world).overlapping(bounds).isEmpty()){source.sendFailure(Component.literal("Область уже занята постройкой."));return 0;}
         for(var at:net.minecraft.core.BlockPos.betweenClosed(pos,end)) {
             var old=world.getBlockState(at);
-            if(old.hasBlockEntity()||old.is(net.minecraft.world.level.block.Blocks.BEDROCK)||org.slavicmyths.rpg.tools.ToolLogOrigins.get(world).blocked(at)||!(org.slavicmyths.worldgen.ManualStructureJobs.natural(old))) {
+            if(old.hasBlockEntity()||old.is(net.minecraft.world.level.block.Blocks.BEDROCK)||org.slavicmyths.content.runes.tools.ToolLogOrigins.get(world).blocked(at)||!(org.slavicmyths.worldgen.ManualStructureJobs.natural(old))) {
                 source.sendFailure(Component.literal("Площадка занята: "+at.toShortString()+" "+old));return 0;
             }
         }

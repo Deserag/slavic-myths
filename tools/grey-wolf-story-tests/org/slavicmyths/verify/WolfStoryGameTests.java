@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
+import org.slavicmyths.content.runes.RuneBalance;
+import org.slavicmyths.content.runes.RuneFoundation;
+import org.slavicmyths.content.runes.Runes;
 
 import java.util.*;
 import net.minecraft.core.*;

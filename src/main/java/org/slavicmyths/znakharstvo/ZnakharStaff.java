@@ -71,7 +71,7 @@ public final class ZnakharStaff extends Item {
             for(Player p:targets)if(p!=player){apply(p);used=true;}
             if(!used)return InteractionResultHolder.fail(staff);
             if(!player.getAbilities().instabuild)setCharges(staff,charges(staff)-1);
-            int duration=player instanceof net.minecraft.server.level.ServerPlayer serverPlayer?org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"znakhar_staff_"+kind.id,true,100):100;
+            int duration=player instanceof net.minecraft.server.level.ServerPlayer serverPlayer?org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"znakhar_staff_"+kind.id,true,100):100;
             player.getCooldowns().addCooldown(this,duration);
         }
         return InteractionResultHolder.sidedSuccess(staff,level.isClientSide);

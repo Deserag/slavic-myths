@@ -42,10 +42,10 @@ public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem
                             (e.getBoundingBox().clip(start,start.add(look.scale(7))).isPresent() || e.getBoundingBox().getCenter().subtract(start).normalize().dot(look) > 0.93));
             var selected = targets.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(player)));
             selected.ifPresent(e -> {
-                if(e.hurt(player.damageSources().indirectMagic(player,player),pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.rpg.Runes.has(stack,"thunder")))){
+                if(e.hurt(player.damageSources().indirectMagic(player,player),pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.content.runes.Runes.has(stack,"thunder")))){
                     ServerLevel level=(ServerLevel)world;
                     level.sendParticles(ParticleTypes.ELECTRIC_SPARK,e.getX(),e.getY()+e.getBbHeight()*.5,e.getZ(),12,.22,.25,.22,.02);
-                    org.slavicmyths.rpg.RuneEffects.staff(player,stack,e);
+                    org.slavicmyths.content.runes.RuneEffects.staff(player,stack,e);
                 }
             });
             ServerLevel server = (ServerLevel) world;
@@ -59,8 +59,8 @@ public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem
             var bolt=net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(server);
             if(bolt!=null){bolt.setVisualOnly(true);bolt.setPos(impact.x,impact.y,impact.z);server.addFreshEntity(bolt);}
             world.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1F, .9F);
-            int duration=cooldownTicks((org.slavicmyths.rpg.Runes.has(stack,"midday") && org.slavicmyths.rpg.RuneEffects.day(player)) || (org.slavicmyths.rpg.Runes.has(stack,"shadow") && org.slavicmyths.rpg.RuneEffects.dark(player)));
-            if(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)duration=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"storm_staff_pulse",true,duration);
+            int duration=cooldownTicks((org.slavicmyths.content.runes.Runes.has(stack,"midday") && org.slavicmyths.content.runes.RuneEffects.day(player)) || (org.slavicmyths.content.runes.Runes.has(stack,"shadow") && org.slavicmyths.content.runes.RuneEffects.dark(player)));
+            if(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)duration=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"storm_staff_pulse",true,duration);
             player.getCooldowns().addCooldown(this,duration);
             player.swing(hand,true);
             if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));

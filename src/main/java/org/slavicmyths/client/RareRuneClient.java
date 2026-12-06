@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.runes.RareRuneNetwork;
+import org.slavicmyths.content.runes.RareRuneRules;
+import org.slavicmyths.content.runes.RareRuneRuntime;
+import org.slavicmyths.content.runes.RareRunes;
 
 import net.minecraft.client.*;
 import net.minecraft.network.chat.Component;

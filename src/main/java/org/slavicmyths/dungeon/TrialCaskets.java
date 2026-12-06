@@ -39,7 +39,7 @@ public final class TrialCaskets {
   // Prepare all independent pools before claiming the one-use block.
   List<ItemStack> drops=new ArrayList<>();
   for(var r:rewards)drops.add(new ItemStack(TrialRegionalLoot.item(r.id())));
-  drops.addAll(org.slavicmyths.rpg.TrialRunes.rewards(tier,luck,random));
+  drops.addAll(org.slavicmyths.content.runes.TrialRunes.rewards(tier,luck,random));
   drops.addAll(extras(region,tier,luck,random));
   drops.addAll(TrialGearLoot.rewards(w,region,tier,random));
   if(!records.consumeCasket(w,e.getPos(),tier))return;

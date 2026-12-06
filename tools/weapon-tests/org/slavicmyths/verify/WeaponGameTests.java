@@ -21,7 +21,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.item.ItemState;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.armorer.*;
 
 @GameTestHolder("slavicmyths_weapons") @PrefixGameTestTemplate(false)
@@ -170,7 +170,7 @@ public final class WeaponGameTests {
         var menu=new net.minecraft.world.inventory.AnvilMenu(1,p.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(t.getLevel(),p.blockPosition()));
         menu.getSlot(0).set(input.copy());menu.getSlot(1).set(new ItemStack(Items.DIAMOND));menu.createResult();ItemStack repaired=menu.getSlot(2).getItem();
         t.assertTrue(!repaired.isEmpty()&&repaired.getDamageValue()<100&&ItemState.runes(repaired).equals(ItemState.runes(input))&&repaired.get(DataComponents.ENCHANTMENTS).equals(input.get(DataComponents.ENCHANTMENTS)),"Native anvil lost runes/enchantments");
-        var crafting=t.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream().filter(h->h.id().toString().equals("minecraft:repair_item")).findFirst().orElseThrow().value();t.assertTrue(crafting instanceof org.slavicmyths.rpg.RuneRepair,"Native repair recipe not replaced safely");ItemStack other=new ItemStack(input.getItem());other.setDamageValue(120);
+        var crafting=t.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream().filter(h->h.id().toString().equals("minecraft:repair_item")).findFirst().orElseThrow().value();t.assertTrue(crafting instanceof org.slavicmyths.content.runes.RuneRepair,"Native repair recipe not replaced safely");ItemStack other=new ItemStack(input.getItem());other.setDamageValue(120);
         var grid=CraftingInput.of(2,1,List.of(input,other));t.assertTrue(crafting.matches(grid,t.getLevel())&&ItemState.runes(crafting.assemble(grid,t.getLevel().registryAccess())).equals(ItemState.runes(input)),"Craft repair lost rune state");
         ItemState.runes(other,1,List.of("wind"));t.assertTrue(!crafting.matches(grid,t.getLevel()),"Conflicting runes silently consumed");
         var grind=new net.minecraft.world.inventory.GrindstoneMenu(1,p.getInventory());grind.getSlot(0).set(input.copy());ItemStack ground=grind.getSlot(2).getItem();t.assertTrue(!ground.isEmpty()&&ItemState.runes(ground).equals(ItemState.runes(input)),"Native grindstone erased runes");

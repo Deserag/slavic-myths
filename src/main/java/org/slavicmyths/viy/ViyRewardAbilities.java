@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import org.slavicmyths.item.PassiveCharm;
+import org.slavicmyths.content.accessories.PassiveCharm;
 import org.slavicmyths.nochnitsa.NochnitsaContent;
 
 @EventBusSubscriber(modid="slavicmyths")

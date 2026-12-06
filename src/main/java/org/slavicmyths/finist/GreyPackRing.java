@@ -8,7 +8,7 @@ import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.slavicmyths.entity.WildlifeEntity;
-import org.slavicmyths.item.FolkAccessoryItem;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 import org.slavicmyths.military.GreyWolfStory;
 import org.slavicmyths.rpg.PathData;
 import top.theillusivec4.curios.api.*;

@@ -8,7 +8,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-JAVA = ROOT / "src/main/java/org/slavicmyths/sisters/client/SistersArmorClient.java"
+JAVA = ROOT / "src/main/java/org/slavicmyths/client/armor/sisters/SistersArmorClient.java"
 SLOTS = ("HEAD", "CHEST", "LEGS", "FEET")
 COLORS = {
     "HEAD": ("#97b2c5", "#c2d8e5", "#71bcf4"),

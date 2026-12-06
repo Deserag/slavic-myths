@@ -17,7 +17,7 @@ public final class ManualTerrain {
     var at=new BlockPos(x,min.getY()-depth,z);
     if(at.getY()<world.getMinBuildHeight())break;
     var old=world.getBlockState(at);
-    if(old.hasBlockEntity()||org.slavicmyths.rpg.tools.ToolLogOrigins.get(world).blocked(at)||!ManualStructureJobs.natural(old)&&old.getFluidState().isEmpty())throw new IllegalArgumentException("Защищённое основание: "+at.toShortString());
+    if(old.hasBlockEntity()||org.slavicmyths.content.runes.tools.ToolLogOrigins.get(world).blocked(at)||!ManualStructureJobs.natural(old)&&old.getFluidState().isEmpty())throw new IllegalArgumentException("Защищённое основание: "+at.toShortString());
     if(!old.isAir()&&old.getFluidState().isEmpty()&&!LandTerrain.vegetation(old)){supported=true;break;}
     changes.put(at,fill);
    }

@@ -65,7 +65,7 @@ class AuditTests(unittest.TestCase):
             text = original(path, *args, **kwargs)
             if path.name == 'GuardianLedger.java':
                 text = text.replace('org.slavicmyths.progression.Knowledge.award(p,spring?',
-                                    'org.slavicmyths.item.FolkAccessoryItem.award(p,spring?')
+                                    'org.slavicmyths.content.accessories.FolkAccessoryItem.award(p,spring?')
             return text
         with patch.object(verifier.Path, 'read_text', broken), self.assertRaisesRegex(AssertionError, 'helper criterion mismatch'):
             verifier.audit()

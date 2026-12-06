@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.accessories.industry.IndustryAccessories;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.*;

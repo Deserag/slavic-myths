@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import org.slavicmyths.storage.DryingRecipe;
-import org.slavicmyths.rpg.RuneFoundation;
+import org.slavicmyths.content.runes.RuneFoundation;
 
 @JeiPlugin public final class JeiCraftProcesses implements IModPlugin {
     public record Process(Ingredient input,int count,ItemStack output,String station,int seconds,String hint){}

@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.runes.RareRuneNetwork;
+import org.slavicmyths.content.runes.RareRuneRules;
+import org.slavicmyths.content.runes.Runes;
 
 import java.util.*;
 import org.slavicmyths.rpg.*;

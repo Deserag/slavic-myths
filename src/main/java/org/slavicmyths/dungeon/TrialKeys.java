@@ -26,7 +26,7 @@ public final class TrialKeys {
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
   if(!TrialRegionalLoot.ENABLED)return;
   if(e.isCanceled()||!(e.getEntity().level() instanceof ServerLevel w)||!w.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
-  var p=org.slavicmyths.accessories.PeacefulAccessories.lootOwner(e.getEntity(),e.getSource(),e.isRecentlyHit());
+  var p=org.slavicmyths.content.accessories.PeacefulAccessories.lootOwner(e.getEntity(),e.getSource(),e.isRecentlyHit());
   if(p==null||p.isCreative()||p.isSpectator()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||p.level()!=w)return;
   var mob=e.getEntity();var tag=mob.getPersistentData();if(tag.getBoolean(PAID))return;
   var enemy=DungeonRecords.get(w).keyEnemy(mob);if(enemy==null)return;

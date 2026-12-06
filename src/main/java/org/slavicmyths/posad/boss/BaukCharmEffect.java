@@ -6,7 +6,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import org.slavicmyths.item.FolkAccessoryItem;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 import org.slavicmyths.registry.ModItems;
 
 /** First physical hit crossing <=35% HP activates Resistance I for 5s; 60s server cooldown. */

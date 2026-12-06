@@ -1,5 +1,8 @@
 package org.slavicmyths.hellqa;
-import java.util.*;import java.nio.file.*;import net.minecraft.core.*;import net.minecraft.core.registries.*;import net.minecraft.gametest.framework.*;import net.minecraft.server.level.*;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.ai.attributes.Attributes;import net.minecraft.world.item.*;import net.minecraft.world.item.crafting.*;import net.minecraft.world.level.block.*;import net.minecraft.world.phys.*;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.nethersmithing.*;import org.slavicmyths.infernalfurnace.*;import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.armor.nethersmithing.NetherArmor;
+import org.slavicmyths.content.armor.nethersmithing.NetherArmorEffects;
+import org.slavicmyths.content.armor.nethersmithing.NetherArmorRules;
+import java.util.*;import java.nio.file.*;import net.minecraft.core.*;import net.minecraft.core.registries.*;import net.minecraft.gametest.framework.*;import net.minecraft.server.level.*;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.ai.attributes.Attributes;import net.minecraft.world.item.*;import net.minecraft.world.item.crafting.*;import net.minecraft.world.level.block.*;import net.minecraft.world.phys.*;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.nethersmithing.*;import org.slavicmyths.infernalfurnace.*;import org.slavicmyths.content.runes.Runes;
 @GameTestHolder("slavicmyths_hellqa") @PrefixGameTestTemplate(false)
 public final class HellQaTests {
  static final class Connection extends net.minecraft.network.Connection {private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();Connection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}@Override public io.netty.channel.Channel channel(){return channel;}}

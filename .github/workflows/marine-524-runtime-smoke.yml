@@ -5,8 +5,8 @@ on:
     paths:
       - '.github/workflows/marine-524-runtime-smoke.yml'
       - 'src/main/java/org/slavicmyths/marine/**'
-      - 'src/main/java/org/slavicmyths/rpg/Runes.java'
-      - 'src/main/java/org/slavicmyths/rpg/RuneRework.java'
+      - 'src/main/java/org/slavicmyths/content/runes/Runes.java'
+      - 'src/main/java/org/slavicmyths/content/runes/RuneRework.java'
       - 'src/main/java/org/slavicmyths/SlavicMyths.java'
   workflow_dispatch:
 permissions:

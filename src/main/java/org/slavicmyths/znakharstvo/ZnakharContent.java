@@ -1,4 +1,5 @@
 package org.slavicmyths.znakharstvo;
+import org.slavicmyths.content.accessories.znakharstvo.ZnakharJewelry;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

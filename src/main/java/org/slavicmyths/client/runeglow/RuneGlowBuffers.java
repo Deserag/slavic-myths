@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import org.joml.Matrix4f;
 import org.slavicmyths.client.runeglow.mixin.RuneBufferAccess;
 

@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 @EventBusSubscriber(modid="slavicmyths")
 public final class OminousAura {
  public static final TagKey<EntityType<?>> IMMUNE=TagKey.create(Registries.ENTITY_TYPE,UndergroundMobs.id("ominous_aura_immune"));

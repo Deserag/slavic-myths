@@ -1,4 +1,5 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 
 import java.util.*;
 import net.minecraft.gametest.framework.*;
@@ -88,8 +89,8 @@ public final class Accessories278GameTests {
     @GameTest(template="empty") public static void runeActualDebtSeriesAndHungerHealing(GameTestHelper t){
         var p=player(t);var z=runeTarget(t,p);var w=runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"unpaid_debt");
         for(int n=0;n<6;n++)near(t,runeHit(p,z,10),10*(1+.08*n),"native debt hit "+n);
-        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.debtMarks(p),0,"sixth hit clears debt");near(t,runeHit(p,z,10),10,"debt cooldown suppresses bonus");
-        var q=player(t);var a=runeTarget(t,q);runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"unpaid_debt");runeHit(q,a,10);near(t,org.slavicmyths.netherboss.NetherProgressionRunes.debtMarks(q),1,"first debt mark");var b=runeTarget(t,q);near(t,runeHit(q,b,10),10,"new target resets debt bonus");runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"unpaid_debt");near(t,runeHit(q,b,10),10,"new weapon resets debt bonus");
+        near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.debtMarks(p),0,"sixth hit clears debt");near(t,runeHit(p,z,10),10,"debt cooldown suppresses bonus");
+        var q=player(t);var a=runeTarget(t,q);runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"unpaid_debt");runeHit(q,a,10);near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.debtMarks(q),1,"first debt mark");var b=runeTarget(t,q);near(t,runeHit(q,b,10),10,"new target resets debt bonus");runeGear(q,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"unpaid_debt");near(t,runeHit(q,b,10),10,"new weapon resets debt bonus");
         var h=player(t);var prey=runeTarget(t,h);runeGear(h,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"beast_hunger");equip(h,"necklace",0,new ItemStack(item("longevity_necklace")));h.setHealth(10);runeHit(h,prey,20);near(t,h.getHealth(),13,"actual two HP hunger healing multiplied by longevity once");runeHit(h,prey,20);near(t,h.getHealth(),13,"hunger cooldown prevents repeat heal");
         var low=player(t);runeGear(low,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"beast_hunger");low.setHealth(5);var dying=runeTarget(t,low);dying.setHealth(3);runeHit(low,dying,100);near(t,low.getHealth(),5.6,"overkill healing bounded by actual three HP at low health");
         z.discard();a.discard();b.discard();prey.discard();dying.discard();t.succeed();
@@ -103,7 +104,7 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void runeActualSisterPressureSilenceHarvest(GameTestHelper t){
         var p=player(t);runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_AXE,"crushing_pressure");var z=runeTarget(t,p);for(int n=0;n<2;n++)runeHit(p,z,1);t.assertTrue(!z.hasEffect(org.slavicmyths.registry.ModEffects.RUNE_PRESSURE),"pressure waits for third hit");runeHit(p,z,1);t.assertTrue(z.hasEffect(org.slavicmyths.registry.ModEffects.RUNE_PRESSURE),"third native hit pressure");near(t,z.getEffect(org.slavicmyths.registry.ModEffects.RUNE_PRESSURE).getDuration(),120,"pressure duration");z.removeEffect(org.slavicmyths.registry.ModEffects.RUNE_PRESSURE);for(int n=0;n<3;n++)runeHit(p,z,1);t.assertTrue(!z.hasEffect(org.slavicmyths.registry.ModEffects.RUNE_PRESSURE),"pressure cooldown");
-        runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"silence");for(int n=0;n<4;n++)runeHit(p,z,1);t.assertTrue(org.slavicmyths.sisters.SisterRunes.silenced(z)&&z.getEffect(net.minecraft.world.effect.MobEffects.WEAKNESS).getAmplifier()==2,"four actual hits silence and weakness III");
+        runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"silence");for(int n=0;n<4;n++)runeHit(p,z,1);t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.silenced(z)&&z.getEffect(net.minecraft.world.effect.MobEffects.WEAKNESS).getAmplifier()==2,"four actual hits silence and weakness III");
         runeGear(p,EquipmentSlot.MAINHAND,Items.DIAMOND_SWORD,"deadly_harvest");for(int n=0;n<5;n++)runeHit(p,z,1);t.assertTrue(z.hasEffect(org.slavicmyths.registry.ModEffects.RUNE_HARVEST),"fifth hit marks harvest");near(t,runeHit(p,z,10),12,"marked native hit boosted twenty percent");z.setHealth(79);runeHit(p,z,1);t.assertTrue(!z.isAlive(),"below eight percent harvest executes ordinary hostile");z.discard();t.succeed();
     }
     @GameTest(template="empty") public static void runeActualTrialArmorMatrixAndEpicSelection(GameTestHelper t){
@@ -176,16 +177,16 @@ public final class Accessories278GameTests {
         t.succeed();
     }
     @GameTest(template="empty") public static void peacefulAccessoriesRegistry(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.accessories.PeacefulAccessories.SPECS;
+        var p=player(t);var specs=org.slavicmyths.content.accessories.PeacefulAccessories.SPECS;
         t.assertTrue(specs.size()==13,"all peaceful accessories");
         for(var spec:specs){
-            var s=new ItemStack(org.slavicmyths.accessories.PeacefulAccessories.item(spec.id()));
+            var s=new ItemStack(org.slavicmyths.content.accessories.PeacefulAccessories.item(spec.id()));
             t.assertTrue(s.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),s),"slot "+spec.id());
             equip(p,spec.slot(),0,s);
-            t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.wears(p,spec.id()),"wearing "+spec.id());
+            t.assertTrue(org.slavicmyths.content.accessories.PeacefulAccessories.wears(p,spec.id()),"wearing "+spec.id());
             equip(p,spec.slot(),0,ItemStack.EMPTY);
-            t.assertTrue(!org.slavicmyths.accessories.PeacefulAccessories.wears(p,spec.id()),"removed "+spec.id());
+            t.assertTrue(!org.slavicmyths.content.accessories.PeacefulAccessories.wears(p,spec.id()),"removed "+spec.id());
         }
         t.succeed();
     }
@@ -195,8 +196,8 @@ public final class Accessories278GameTests {
         var offer=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.EMERALD,20),new ItemStack(Items.BREAD),5,1,.05F);
         var sell=new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.trading.ItemCost(Items.WHEAT,20),new ItemStack(Items.EMERALD),5,1,.05F);
         v.getOffers().clear();v.getOffers().add(offer);v.getOffers().add(sell);
-        org.slavicmyths.accessories.PeacefulAccessories.raidVictory(p);
-        org.slavicmyths.accessories.PeacefulAccessories.raidVictory(p);
+        org.slavicmyths.content.accessories.PeacefulAccessories.raidVictory(p);
+        org.slavicmyths.content.accessories.PeacefulAccessories.raidVictory(p);
         t.assertTrue(p.getInventory().countItem(item("defender_amulet"))==1,"one raid reward");
         equip(p,"charm",0,new ItemStack(item("merchant_charm")));
         v.setTradingPlayer(p);
@@ -209,19 +210,19 @@ public final class Accessories278GameTests {
         near(t,sell.getCostA().getCount(),20,"sell offer untouched");
         menu.removed(p);near(t,offer.getCostA().getCount(),20,"defender reset");
         equip(p,"ring",0,ItemStack.EMPTY);equip(p,"charm",0,ItemStack.EMPTY);
-        near(t,org.slavicmyths.accessories.PeacefulAccessories.discount(p),0,"unequipped discount");
+        near(t,org.slavicmyths.content.accessories.PeacefulAccessories.discount(p),0,"unequipped discount");
         t.succeed();
     }
     @GameTest(template="empty") public static void peacefulMilitiaRewardsAndMaterials(GameTestHelper t){
         var p=player(t);
-        org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
+        org.slavicmyths.content.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
         t.assertTrue(p.getInventory().countItem(item("voivode_belt"))==0,"requires earlier reward");
-        for(int i=0;i<2;i++)org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"bandit_threat");
-        for(int i=0;i<2;i++)org.slavicmyths.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
+        for(int i=0;i<2;i++)org.slavicmyths.content.accessories.MilitiaAccessories.questReward(p,"bandit_threat");
+        for(int i=0;i<2;i++)org.slavicmyths.content.accessories.MilitiaAccessories.questReward(p,"defend_settlement");
         t.assertTrue(p.getInventory().countItem(item("loyal_companion_belt"))==1&&p.getInventory().countItem(item("voivode_belt"))==1,"one of each quest reward");
-        t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(Items.BEEF)),"food");
-        t.assertTrue(org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(item("black_hyena_fang"))),"repeatable trophy");
-        t.assertTrue(!org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(Items.DIAMOND_SWORD)),"no weapon duplicate");
+        t.assertTrue(org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(Items.BEEF)),"food");
+        t.assertTrue(org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(item("black_hyena_fang"))),"repeatable trophy");
+        t.assertTrue(!org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(Items.DIAMOND_SWORD)),"no weapon duplicate");
         t.succeed();
     }
     @GameTest(template="empty") public static void earlyKurganRewards(GameTestHelper t){
@@ -241,26 +242,26 @@ public final class Accessories278GameTests {
     @GameTest(template="empty") public static void earlyJewelryDamageAndHealing(GameTestHelper t){
         var p=player(t);var cow=EntityType.COW.create(t.getLevel());t.assertTrue(cow!=null,"cow");
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_SWORD));
-        t.assertTrue(org.slavicmyths.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"melee sword");
+        t.assertTrue(org.slavicmyths.content.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"melee sword");
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.BOW));
-        t.assertTrue(!org.slavicmyths.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"bow excluded");
+        t.assertTrue(!org.slavicmyths.content.accessories.EarlyAccessories.melee(p.damageSources().playerAttack(p),p),"bow excluded");
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_SWORD));
         float old=cow.getHealth();cow.hurt(p.damageSources().playerAttack(p),4);float base=old-cow.getHealth();
         cow.setHealth(old);cow.invulnerableTime=0;
-        equip(p,"ring",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("iron_ring")));
+        equip(p,"ring",0,new ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item("iron_ring")));
         cow.hurt(p.damageSources().playerAttack(p),4);near(t,old-cow.getHealth(),base+1,"iron ring actual damage");
-        equip(p,"necklace",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("amber_beads")));
+        equip(p,"necklace",0,new ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item("amber_beads")));
         p.setHealth(10);p.heal(5);near(t,p.getHealth(),16,"amber heal");
         equip(p,"necklace",0,ItemStack.EMPTY);p.setHealth(10);p.heal(5);near(t,p.getHealth(),15,"heal unequip");
         t.succeed();
     }
     @GameTest(template="empty") public static void earlyJewelryAttributes(GameTestHelper t){
         var p=player(t);var attr=net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
-        double base=p.getAttributeValue(attr);var ring=org.slavicmyths.accessories.EarlyAccessories.item("copper_ring");
+        double base=p.getAttributeValue(attr);var ring=org.slavicmyths.content.accessories.EarlyAccessories.item("copper_ring");
         equip(p,"ring",0,new ItemStack(ring));near(t,p.getAttributeValue(attr),base+2,"copper health");
         equip(p,"ring",1,new ItemStack(ring));near(t,p.getAttributeValue(attr),base+2,"duplicate does not stack");
-        equip(p,"ring",1,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("blood_sacrifice_ring")));near(t,p.getAttributeValue(attr),base-2,"blood penalty");
-        equip(p,"head",0,new ItemStack(org.slavicmyths.accessories.EarlyAccessories.item("copper_headband")));near(t,p.getAttributeValue(attr),base,"head health");
+        equip(p,"ring",1,new ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item("blood_sacrifice_ring")));near(t,p.getAttributeValue(attr),base-2,"blood penalty");
+        equip(p,"head",0,new ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item("copper_headband")));near(t,p.getAttributeValue(attr),base,"head health");
         equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);near(t,p.getAttributeValue(attr),base,"removed all effects");t.succeed();
     }
     @GameTest(template="empty") public static void allNativeSlotValidatorsAndCapacity(GameTestHelper t)throws Exception{
@@ -357,7 +358,7 @@ public final class Accessories278GameTests {
                     var map=new HashMap<Item,Integer>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(4))){map.merge(drop.getItem().getItem(),drop.getItem().getCount(),Integer::sum);drop.discard();}counts.add(map);mob.discard();
                 }
                 t.assertTrue(!counts.get(0).isEmpty(),"native repeatable trophy drop exists "+id);
-                for(var entry:counts.get(0).entrySet()){int factor=org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(entry.getKey()))?2:1;near(t,counts.get(1).getOrDefault(entry.getKey(),0),entry.getValue()*factor,"actual final native trophy count "+id+" "+entry.getKey());}
+                for(var entry:counts.get(0).entrySet()){int factor=org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(entry.getKey()))?2:1;near(t,counts.get(1).getOrDefault(entry.getKey(),0),entry.getValue()*factor,"actual final native trophy count "+id+" "+entry.getKey());}
                 if(id.equals("black_hyena"))t.assertTrue(counts.get(0).getOrDefault(item("black_hyena_fang"),0)>0,"native fang comes from SteppeDrops");
             }
             equip(p,"necklace",0,new ItemStack(item("butcher_amulet")));rule.set(false,p.getServer());var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.position());t.getLevel().addFreshEntity(cow);cow.hurt(p.damageSources().playerAttack(p),10000);
@@ -427,7 +428,7 @@ public final class Accessories278GameTests {
         var combinations=List.of(List.of("mining_1","depths_iii"),List.of("mining_2","depths_iii"),List.of("mastery_iv","depths_iii"),List.of("mining_2","depths_iii","mastery_iv"));
         for(int i=0;i<combinations.size();i++){
             org.slavicmyths.item.ItemState.runes(pick,4,combinations.get(i));equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);p.setOnGround(true);double factor=i<2?1.30:1.35;near(t,p.getDigSpeed(state,ore),34*factor,"actual Depths native multiplicative cap");
-            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.industry.IndustryAccessories.RING.get()));p.setOnGround(true);near(t,p.getDigSpeed(state,ore),34*factor*1.25*1.12,"actual Depths cap with worker and prospector");
+            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.content.accessories.industry.IndustryAccessories.RING.get()));p.setOnGround(true);near(t,p.getDigSpeed(state,ore),34*factor*1.25*1.12,"actual Depths cap with worker and prospector");
         }
         t.succeed();
     }
@@ -440,7 +441,7 @@ public final class Accessories278GameTests {
             for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)for(int y=-1;y<=2;y++)t.getLevel().setBlockAndUpdate(pos.offset(x,y,z),(water?net.minecraft.world.level.block.Blocks.WATER:net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
             p.moveTo(pos.getCenter());org.slavicmyths.item.ItemState.runes(pick,4,combinations.get(runes));equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);p.tick();p.doTick();p.setOnGround(ground);
             t.assertTrue(p.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)==water,"native eye fluid status matches water fixture");double vanilla=34*(water?.2:1)*(ground?1:.2);double runeFactor=new double[]{1.10,1.20,1.25,1.35}[runes];near(t,p.getDigSpeed(state,ore),vanilla*runeFactor,"native surface rune cap without jewelry");
-            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.industry.IndustryAccessories.RING.get()));p.setOnGround(ground);near(t,p.getDigSpeed(state,ore),vanilla*runeFactor*1.25*1.12,"native water/flight/rune cap and both accessory multipliers");
+            equip(p,"ring",0,new ItemStack(item("worker_ring")));equip(p,"ring",1,new ItemStack(org.slavicmyths.content.accessories.industry.IndustryAccessories.RING.get()));p.setOnGround(ground);near(t,p.getDigSpeed(state,ore),vanilla*runeFactor*1.25*1.12,"native water/flight/rune cap and both accessory multipliers");
         }
         t.succeed();
     }
@@ -459,18 +460,18 @@ public final class Accessories278GameTests {
     @GameTest(template="empty") public static void workerActualEnchantmentsAndEffects(GameTestHelper t){
         var p=player(t);var blocks=List.of(net.minecraft.world.level.block.Blocks.STONE,net.minecraft.world.level.block.Blocks.OAK_LOG,net.minecraft.world.level.block.Blocks.DIRT,net.minecraft.world.level.block.Blocks.HAY_BLOCK);
         var tools=new ArrayList<Item>(List.of(Items.IRON_PICKAXE,Items.IRON_AXE,Items.IRON_SHOVEL,Items.IRON_HOE,Items.WOODEN_PICKAXE,Items.STICK));
-        for(var candidate:BuiltInRegistries.ITEM)if(BuiltInRegistries.ITEM.getKey(candidate).getNamespace().equals("slavicmyths")&&org.slavicmyths.accessories.PeacefulAccessories.workingTool(new ItemStack(candidate)))tools.add(candidate);
+        for(var candidate:BuiltInRegistries.ITEM)if(BuiltInRegistries.ITEM.getKey(candidate).getNamespace().equals("slavicmyths")&&org.slavicmyths.content.accessories.PeacefulAccessories.workingTool(new ItemStack(candidate)))tools.add(candidate);
         var efficiency=p.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.EFFICIENCY);
         for(var type:tools)for(var block:blocks)for(int enchant:new int[]{0,1,5})for(int effect=0;effect<4;effect++){
             var tool=new ItemStack(type);if(enchant>0&&type!=Items.STICK)tool.enchant(efficiency,enchant);p.setItemSlot(EquipmentSlot.MAINHAND,tool);p.removeAllEffects();
             if(effect>0)p.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect==3?net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN:net.minecraft.world.effect.MobEffects.DIG_SPEED,200,effect==2?1:0));
             equip(p,"ring",0,ItemStack.EMPTY);p.setOnGround(true);double base=p.getDestroySpeed(block.defaultBlockState());
-            equip(p,"ring",0,new ItemStack(item("worker_ring")));p.setOnGround(true);double factor=org.slavicmyths.accessories.PeacefulAccessories.workingTool(tool)&&tool.getDestroySpeed(block.defaultBlockState())>1?1.25:1;
+            equip(p,"ring",0,new ItemStack(item("worker_ring")));p.setOnGround(true);double factor=org.slavicmyths.content.accessories.PeacefulAccessories.workingTool(tool)&&tool.getDestroySpeed(block.defaultBlockState())>1?1.25:1;
             near(t,p.getDestroySpeed(block.defaultBlockState()),base*factor,"native tool enchant/effect mining "+type+" "+block+" "+enchant+" "+effect);
         }
         p.removeAllEffects();var pick=new ItemStack(Items.DIAMOND_PICKAXE);pick.enchant(efficiency,5);p.setItemSlot(EquipmentSlot.MAINHAND,pick);p.tick();p.doTick();p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SPEED,200,1));p.setOnGround(true);
         near(t,p.getDestroySpeed(net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()),59.5,"actual Efficiency V Haste II worker formula");
-        equip(p,"ring",1,new ItemStack(org.slavicmyths.industry.IndustryAccessories.RING.get()));p.setOnGround(true);near(t,p.getDestroySpeed(net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState()),66.64,"actual prospector and worker multiply");
+        equip(p,"ring",1,new ItemStack(org.slavicmyths.content.accessories.industry.IndustryAccessories.RING.get()));p.setOnGround(true);near(t,p.getDestroySpeed(net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState()),66.64,"actual prospector and worker multiply");
         org.slavicmyths.item.ItemState.runes(pick,4,List.of("mining_1","mining_2","mastery_iv"));p.setOnGround(true);near(t,p.getDestroySpeed(net.minecraft.world.level.block.Blocks.DIAMOND_ORE.defaultBlockState()),89.964,"actual combined mining rune cap");t.succeed();
     }
     @GameTest(template="empty",timeoutTicks=200) public static void defenderActualBanditRaidVictory(GameTestHelper t)throws Exception{
@@ -516,11 +517,11 @@ public final class Accessories278GameTests {
         var rule=t.getLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY);boolean prior=rule.get();
         try{
             for(boolean keep:new boolean[]{false,true}){
-                rule.set(keep,t.getLevel().getServer());var old=player(t);equip(old,"ring",0,new ItemStack(item("weapon_master_ring")));equip(old,"belt",0,new ItemStack(item("vitality_belt")));equip(old,"charm",0,new ItemStack(item("second_wind_charm")));org.slavicmyths.accessories.PeacefulAccessories.raidVictory(old);
+                rule.set(keep,t.getLevel().getServer());var old=player(t);equip(old,"ring",0,new ItemStack(item("weapon_master_ring")));equip(old,"belt",0,new ItemStack(item("vitality_belt")));equip(old,"charm",0,new ItemStack(item("second_wind_charm")));org.slavicmyths.content.accessories.PeacefulAccessories.raidVictory(old);
                 old.invulnerableTime=0;old.hurt(old.damageSources().generic(),10000);t.assertTrue(old.isAlive(),"native second wind triggers before clone fixture");long cooldown=org.slavicmyths.rpg.PathData.data(old).getLong("ExchangeAccessorySecondWind");t.assertTrue(cooldown>t.getLevel().getGameTime(),"native second wind stores real persistent cooldown");equip(old,"charm",0,ItemStack.EMPTY);old.invulnerableTime=0;old.hurt(old.damageSources().generic(),10000);t.assertTrue(old.isDeadOrDying(),"actual lethal native hit reaches death");
                 var restored=new ServerPlayer(old.getServer(),old.serverLevel(),old.getGameProfile(),ClientInformation.createDefault());restored.connection=new Listener(restored);restored.moveTo(old.position());restored.setNoGravity(true);restored.restoreFrom(old,false);for(int i=0;i<61;i++){restored.tick();restored.doTick();}
-                near(t,restored.getMaxHealth(),keep?26:20,"native clone reapplies only retained health accessory");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),keep?5:4,"native clone has no orphan attack-speed modifier");t.assertTrue(org.slavicmyths.item.FolkAccessoryItem.equipped(restored,item("vitality_belt")).isEmpty()!=keep,"Curios native death/clone obeys keepInventory");
-                near(t,org.slavicmyths.rpg.PathData.data(restored).getLong("ExchangeAccessorySecondWind"),cooldown,"native clone cannot reset second wind cooldown");t.assertTrue(org.slavicmyths.military.MilitaryQuests.state(restored).getBoolean("DefenderAccessoryGranted"),"native clone retains one-time raid reward flag");int rewards=restored.getInventory().countItem(item("defender_amulet"));org.slavicmyths.accessories.PeacefulAccessories.raidVictory(restored);near(t,restored.getInventory().countItem(item("defender_amulet")),rewards,"death and native clone cannot duplicate raid reward");
+                near(t,restored.getMaxHealth(),keep?26:20,"native clone reapplies only retained health accessory");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),keep?5:4,"native clone has no orphan attack-speed modifier");t.assertTrue(org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(restored,item("vitality_belt")).isEmpty()!=keep,"Curios native death/clone obeys keepInventory");
+                near(t,org.slavicmyths.rpg.PathData.data(restored).getLong("ExchangeAccessorySecondWind"),cooldown,"native clone cannot reset second wind cooldown");t.assertTrue(org.slavicmyths.military.MilitaryQuests.state(restored).getBoolean("DefenderAccessoryGranted"),"native clone retains one-time raid reward flag");int rewards=restored.getInventory().countItem(item("defender_amulet"));org.slavicmyths.content.accessories.PeacefulAccessories.raidVictory(restored);near(t,restored.getInventory().countItem(item("defender_amulet")),rewards,"death and native clone cannot duplicate raid reward");
                 equip(restored,"ring",0,ItemStack.EMPTY);equip(restored,"belt",0,ItemStack.EMPTY);near(t,restored.getMaxHealth(),20,"unequip after native clone removes retained health bonus");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),4,"unequip after native clone removes retained attack-speed bonus");
             }
         }finally{rule.set(prior,t.getLevel().getServer());}t.succeed();
@@ -532,7 +533,7 @@ public final class Accessories278GameTests {
         @SuppressWarnings("unchecked") var players=(Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
         try{
             var moved=p.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(level,pos.getBottomCenter(),Vec3.ZERO,0,0,net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));t.assertTrue(moved==p&&p.level()==level,"native player dimension transition completed");for(int i=0;i<61;i++){p.tick();p.doTick();}
-            t.assertTrue(!org.slavicmyths.item.FolkAccessoryItem.equipped(p,item("weapon_master_ring")).isEmpty(),"native dimension transfer retains Curios equipment");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),5,"dimension transfer does not stack attack-speed bonus");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),5.5,"dimension transfer retains one placement range bonus");near(t,org.slavicmyths.rpg.PathData.data(p).getLong("ExchangeAccessorySecondWind"),cooldown,"dimension transfer preserves global second-wind deadline");
+            t.assertTrue(!org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(p,item("weapon_master_ring")).isEmpty(),"native dimension transfer retains Curios equipment");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),5,"dimension transfer does not stack attack-speed bonus");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),5.5,"dimension transfer retains one placement range bonus");near(t,org.slavicmyths.rpg.PathData.data(p).getLong("ExchangeAccessorySecondWind"),cooldown,"dimension transfer preserves global second-wind deadline");
             equip(p,"ring",0,ItemStack.EMPTY);equip(p,"belt",0,ItemStack.EMPTY);near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),4,"unequip after dimension transfer removes attack speed");near(t,p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),4.5,"unequip after dimension transfer removes placement reach");t.succeed();
         }finally{players.remove(p.getUUID());p.serverLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
     }
@@ -542,7 +543,7 @@ public final class Accessories278GameTests {
         t.assertTrue(health>4&&reach>4.5,"equipped native attributes before player save");
         var saved=original.saveWithoutId(new net.minecraft.nbt.CompoundTag());var restored=player(t);restored.load(saved);
         for(int i=0;i<80;i++){restored.tick();restored.doTick();}
-        t.assertTrue(!org.slavicmyths.item.FolkAccessoryItem.equipped(restored,item("weapon_master_ring")).isEmpty(),"native player save reload retains Curios ring");
+        t.assertTrue(!org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(restored,item("weapon_master_ring")).isEmpty(),"native player save reload retains Curios ring");
         near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),health,"player reload does not stack attack speed modifier");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),reach,"player reload does not stack reach modifier");
         equip(restored,"ring",0,ItemStack.EMPTY);equip(restored,"belt",0,ItemStack.EMPTY);
         near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED),4,"unequip after reload clears attack speed modifier");near(t,restored.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.BLOCK_INTERACTION_RANGE),4.5,"unequip after reload clears reach modifier");
@@ -736,7 +737,7 @@ public final class Accessories278GameTests {
         var p=player(t);equip(p,"belt",0,new ItemStack(item("commander_belt")));
         var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
         @SuppressWarnings("unchecked") var players=(java.util.Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
-        var ally=EntityType.ZOMBIE.create(t.getLevel());ally.setNoAi(true);ally.moveTo(p.position().add(2,0,0));ally.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));ally.setHealth(10);ally.getPersistentData().putUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER,p.getUUID());ally.getPersistentData().putLong("MilitiaAccessoryUntil",t.getLevel().getGameTime()+5000);t.getLevel().addFreshEntity(ally);
+        var ally=EntityType.ZOMBIE.create(t.getLevel());ally.setNoAi(true);ally.moveTo(p.position().add(2,0,0));ally.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));ally.setHealth(10);ally.getPersistentData().putUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER,p.getUUID());ally.getPersistentData().putLong("MilitiaAccessoryUntil",t.getLevel().getGameTime()+5000);t.getLevel().addFreshEntity(ally);
         var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.setNoAi(true);enemy.moveTo(p.position().add(4,0,0));enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);t.getLevel().addFreshEntity(enemy);
         t.runAfterDelay(22,()->{
             near(t,ally.getMaxHealth(),26,"commander increases actual owned summon maximum health");near(t,ally.getHealth(),13,"summon keeps health fraction instead of receiving free full heal");
@@ -848,7 +849,7 @@ public final class Accessories278GameTests {
                 long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.25F)seed++;p.getRandom().setSeed(seed);
                 float hp=p.getHealth(),casterHp=caster.getHealth();
                 for(int i=0;i<16&&!bolt.isRemoved();i++)bolt.tick();
-                t.assertTrue(org.slavicmyths.accessories.ExchangeAccessories.reflected(bolt)&&bolt.getOwner()==p,"native collision changes projectile owner once");
+                t.assertTrue(org.slavicmyths.content.accessories.ExchangeAccessories.reflected(bolt)&&bolt.getOwner()==p,"native collision changes projectile owner once");
                 near(t,p.getHealth(),hp,"reflected projectile does not damage wearer");
                 near(t,casterHp-caster.getHealth(),3,"reflected projectile hits original caster without lucky recursion");t.succeed();
             }finally{bolt.discard();caster.discard();t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
@@ -891,7 +892,7 @@ public final class Accessories278GameTests {
         t.assertTrue(org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady")>t.getLevel().getGameTime(),"actual hostile hit starts shared cooldown");
         final long ready=org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady");
         t.runAfterDelay(2,()->{
-            var group=t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(32),e->org.slavicmyths.accessories.MilitiaAccessories.summoned(e)&&p.getUUID().equals(e.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER)));
+            var group=t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(32),e->org.slavicmyths.content.accessories.MilitiaAccessories.summoned(e)&&p.getUUID().equals(e.getPersistentData().getUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER)));
             t.assertTrue(group.size()==(rare?4:2),"complete actual summoned group");
             float hp=p.getHealth();p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(group.get(0)),1);near(t,p.getHealth(),hp,"guard cannot damage owner");
             equip(p,"belt",0,new ItemStack(item("voivode_belt")));p.invulnerableTime=0;p.getRandom().setSeed(chanceSeed);p.hurt(p.damageSources().mobAttack(zombie),1);
@@ -900,7 +901,7 @@ public final class Accessories278GameTests {
         });
         t.runAfterDelay(rare?905:605,()->{
             try{
-                t.assertTrue(t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(48),e->org.slavicmyths.accessories.MilitiaAccessories.summoned(e)&&p.getUUID().equals(e.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER))).isEmpty(),"actual summoned group expires after thirty seconds despite belt swap");t.succeed();
+                t.assertTrue(t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(48),e->org.slavicmyths.content.accessories.MilitiaAccessories.summoned(e)&&p.getUUID().equals(e.getPersistentData().getUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER))).isEmpty(),"actual summoned group expires after thirty seconds despite belt swap");t.succeed();
             }finally{players.remove(p.getUUID());zombie.discard();t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
         });
     }
@@ -914,12 +915,12 @@ public final class Accessories278GameTests {
             var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.moveTo(p.position().add(3,0,0));enemy.setNoAi(true);enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);enemy.setHealth(1000);t.getLevel().addFreshEntity(enemy);enemies.add(enemy);p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(enemy),1);
         }
         t.runAfterDelay(2,()->{
-            for(var owner:owners)t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID())).size()==2,"each native owner has separate two-person group owner="+owner.getUUID()+" ready="+org.slavicmyths.military.MilitaryQuests.state(owner).getLong("MilitiaAccessoryReady")+" alive="+owner.isAlive()+" mobs="+t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(40)).stream().map(m->m.getType()+":"+m.getPersistentData()).toList());
+            for(var owner:owners)t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.content.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID())).size()==2,"each native owner has separate two-person group owner="+owner.getUUID()+" ready="+org.slavicmyths.military.MilitaryQuests.state(owner).getLong("MilitiaAccessoryReady")+" alive="+owner.isAlive()+" mobs="+t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(40)).stream().map(m->m.getType()+":"+m.getPersistentData()).toList());
             players.remove(owners.get(0).getUUID());
         });
         t.runAfterDelay(4,()->{
             try{
-                for(int index=0;index<2;index++){var owner=owners.get(index);var group=t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID()));t.assertTrue(group.size()==(index==0?0:2),"disconnect removes only that owner's actual group");group.forEach(Entity::discard);}t.succeed();
+                for(int index=0;index<2;index++){var owner=owners.get(index);var group=t.getLevel().getEntitiesOfClass(Mob.class,owner.getBoundingBox().inflate(12),mob->org.slavicmyths.content.accessories.MilitiaAccessories.summoned(mob)&&mob.getPersistentData().getUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER).equals(owner.getUUID()));t.assertTrue(group.size()==(index==0?0:2),"disconnect removes only that owner's actual group");group.forEach(Entity::discard);}t.succeed();
             }finally{for(var owner:owners){players.remove(owner.getUUID());t.getLevel().removePlayerImmediately(owner,Entity.RemovalReason.DISCARDED);}enemies.forEach(Entity::discard);}
         });
     }
@@ -957,7 +958,7 @@ public final class Accessories278GameTests {
         var wolf=EntityType.WOLF.create(t.getLevel());wolf.tame(p);p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(wolf),1);near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"tamed pet hit does not summon militia");
         for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)for(int y=-1;y<=2;y++)t.getLevel().setBlockAndUpdate(pos.offset(x,y,z),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         t.getLevel().setBlockAndUpdate(pos.offset(2,-1,0),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(enemy),1);
-        t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(10),org.slavicmyths.accessories.MilitiaAccessories::summoned).isEmpty(),"one available spawn point cannot leave partial native militia group");near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"failed native group does not spend shared cooldown");
+        t.assertTrue(t.getLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(10),org.slavicmyths.content.accessories.MilitiaAccessories::summoned).isEmpty(),"one available spawn point cannot leave partial native militia group");near(t,org.slavicmyths.military.MilitaryQuests.state(p).getLong("MilitiaAccessoryReady"),0,"failed native group does not spend shared cooldown");
         enemy.discard();t.succeed();
     }
     @GameTest(template="empty") public static void cookActualKitchenApplicability(GameTestHelper t){
@@ -1206,15 +1207,15 @@ public final class Accessories278GameTests {
         equip(p,"ring",0,ItemStack.EMPTY);equip(p,"necklace",0,new ItemStack(item("dream_necklace")));
         long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.25F)seed++;
         zombie.invulnerableTime=0;p.getRandom().setSeed(seed);zombie.hurt(p.damageSources().playerAttack(p),1);
-        t.assertTrue(org.slavicmyths.accessories.ExchangeAccessories.asleep(zombie),"successful actual hit sleeps hostile mob");
+        t.assertTrue(org.slavicmyths.content.accessories.ExchangeAccessories.asleep(zombie),"successful actual hit sleeps hostile mob");
         zombie.invulnerableTime=0;zombie.hurt(p.damageSources().playerAttack(p),1);
-        t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessories.asleep(zombie),"next hit wakes without reapplying sleep");t.succeed();
+        t.assertTrue(!org.slavicmyths.content.accessories.ExchangeAccessories.asleep(zombie),"next hit wakes without reapplying sleep");t.succeed();
     }
     @GameTest(template="empty") public static void exchangeActualPaymentAndDuplicateRequest(GameTestHelper t){
         var p=player(t);var v=EntityType.VILLAGER.create(t.getLevel());v.moveTo(p.position());
         v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.CLERIC).setLevel(3));
         t.getLevel().addFreshEntity(v);
-        var menu=new org.slavicmyths.accessories.ExchangeAccessoryMenu(17,p.getInventory(),v.getId(),2);
+        var menu=new org.slavicmyths.content.accessories.ExchangeAccessoryMenu(17,p.getInventory(),v.getId(),2);
         p.getInventory().setItem(0,new ItemStack(item("ovinnaya_zola"),8));
         t.assertTrue(menu.clickMenuButton(p,0),"valid exchange succeeds");
         near(t,p.getInventory().countItem(item("ovinnaya_zola")),4,"actual resources consumed");
@@ -1222,7 +1223,7 @@ public final class Accessories278GameTests {
         t.assertTrue(!menu.clickMenuButton(p,0),"duplicate immediate request rejected");
         near(t,p.getInventory().countItem(item("ovinnaya_zola")),4,"duplicate does not consume resources");
         t.assertTrue(!menu.clickMenuButton(p,99),"invalid offer rejected");
-        var forged=new org.slavicmyths.accessories.ExchangeAccessoryMenu(18,p.getInventory(),v.getId(),3);
+        var forged=new org.slavicmyths.content.accessories.ExchangeAccessoryMenu(18,p.getInventory(),v.getId(),3);
         t.assertTrue(!forged.clickMenuButton(p,0),"wrong vendor packet rejected");t.succeed();
     }
     @GameTest(template="empty") public static void butcherActualAnvilKillCredit(GameTestHelper t){
@@ -1252,7 +1253,7 @@ public final class Accessories278GameTests {
             var carcasses=t.getLevel().getEntitiesOfClass(org.slavicmyths.textile.Carcass.class,cow.getBoundingBox().inflate(2));t.assertTrue(carcasses.size()==1,"native player-credited fire kill creates real carcass");var carcass=carcasses.get(0);p.moveTo(carcass.position().add(1,0,0));carcass.getRandom().setSeed(555);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item("butchering_knife")));carcass.interact(p,net.minecraft.world.InteractionHand.MAIN_HAND);
             var map=new HashMap<Item,Integer>();for(var drop:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,cow.getBoundingBox().inflate(3))){map.merge(drop.getItem().getItem(),drop.getItem().getCount(),Integer::sum);drop.discard();}counts.add(map);cow.discard();
         }
-        t.assertTrue(counts.get(0).getOrDefault(Items.COOKED_BEEF,0)>0,"actual Fire Aspect carcass supplies cooked meat");near(t,counts.get(1).getOrDefault(Items.COOKED_BEEF,0),counts.get(0).get(Items.COOKED_BEEF)*2,"butcher doubles rightful native Fire Aspect cooked meat");for(var entry:counts.get(0).entrySet()){int factor=org.slavicmyths.accessories.PeacefulAccessories.loot(new ItemStack(entry.getKey()))?2:1;near(t,counts.get(1).getOrDefault(entry.getKey(),0),entry.getValue()*factor,"rightful native fire-kill whitelist material "+entry.getKey());}t.assertTrue(counts.get(2).equals(counts.get(0)),"unequip before native fire death removes all butcher bonus");t.succeed();
+        t.assertTrue(counts.get(0).getOrDefault(Items.COOKED_BEEF,0)>0,"actual Fire Aspect carcass supplies cooked meat");near(t,counts.get(1).getOrDefault(Items.COOKED_BEEF,0),counts.get(0).get(Items.COOKED_BEEF)*2,"butcher doubles rightful native Fire Aspect cooked meat");for(var entry:counts.get(0).entrySet()){int factor=org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(entry.getKey()))?2:1;near(t,counts.get(1).getOrDefault(entry.getKey(),0),entry.getValue()*factor,"rightful native fire-kill whitelist material "+entry.getKey());}t.assertTrue(counts.get(2).equals(counts.get(0)),"unequip before native fire death removes all butcher bonus");t.succeed();
     }
     @GameTest(template="empty") public static void butcherActualGooseDrops(GameTestHelper t){
         var p=player(t);int[] counts=new int[2];
@@ -1327,13 +1328,13 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void bossAccessoriesSlotsAndEffects(GameTestHelper t){
         var p=player(t);
-        for(var spec:org.slavicmyths.accessories.BossAccessories.SPECS){
+        for(var spec:org.slavicmyths.content.accessories.BossAccessories.SPECS){
             var stack=new ItemStack(item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"boss rarity "+spec.id());
             equip(p,spec.slot(),0,stack);
-            t.assertTrue(org.slavicmyths.accessories.BossAccessories.wears(p,spec.id()),"boss equipped "+spec.id());
+            t.assertTrue(org.slavicmyths.content.accessories.BossAccessories.wears(p,spec.id()),"boss equipped "+spec.id());
             equip(p,spec.slot(),0,ItemStack.EMPTY);
-            t.assertTrue(!org.slavicmyths.accessories.BossAccessories.wears(p,spec.id()),"boss removed "+spec.id());
+            t.assertTrue(!org.slavicmyths.content.accessories.BossAccessories.wears(p,spec.id()),"boss removed "+spec.id());
         }
         equip(p,"necklace",0,new ItemStack(item("swamp_guard_necklace")));
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,200));
@@ -1345,11 +1346,11 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void earlyInactiveSlots(GameTestHelper t){
         var p=player(t);var inv=CuriosApi.getCuriosInventory(p).orElseThrow();
-        for(var entry:org.slavicmyths.accessories.Accessories.SLOTS.entrySet()){
+        for(var entry:org.slavicmyths.content.accessories.Accessories.SLOTS.entrySet()){
             equip(p,entry.getValue(),0,new ItemStack(item(entry.getKey())));
-            t.assertTrue(org.slavicmyths.accessories.Accessories.wears(p,entry.getKey()),"active "+entry.getKey());
+            t.assertTrue(org.slavicmyths.content.accessories.Accessories.wears(p,entry.getKey()),"active "+entry.getKey());
             inv.setSlotActive(entry.getValue(),0,false);
-            t.assertTrue(!org.slavicmyths.accessories.Accessories.wears(p,entry.getKey()),"inactive "+entry.getKey());
+            t.assertTrue(!org.slavicmyths.content.accessories.Accessories.wears(p,entry.getKey()),"inactive "+entry.getKey());
             inv.setSlotActive(entry.getValue(),0,true);equip(p,entry.getValue(),0,ItemStack.EMPTY);
         }
         t.succeed();
@@ -1369,27 +1370,27 @@ public final class Accessories278GameTests {
         t.succeed();
     }
     @GameTest(template="empty") public static void exchangeCatalogAndNativeSlots(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.accessories.ExchangeAccessories.SPECS;
-        var catalog=org.slavicmyths.accessories.ExchangeAccessoryMenu.CATALOG;
+        var p=player(t);var specs=org.slavicmyths.content.accessories.ExchangeAccessories.SPECS;
+        var catalog=org.slavicmyths.content.accessories.ExchangeAccessoryMenu.CATALOG;
         t.assertTrue(specs.size()==16&&catalog.size()==4,"sixteen accessories and four vendors");
         t.assertTrue(catalog.stream().map(List::size).toList().equals(List.of(4,4,5,3)),"approved vendor distribution");
         var ids=new HashSet<String>();int epic=0;
         for(var spec:specs){
             t.assertTrue(ids.add(spec.id()),"unique spec "+spec.id());
-            var stack=new ItemStack(org.slavicmyths.accessories.ExchangeAccessories.item(spec.id()));
+            var stack=new ItemStack(org.slavicmyths.content.accessories.ExchangeAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             if(spec.rarity()==Rarity.EPIC)epic++;else t.assertTrue(spec.rarity()==Rarity.RARE,"rare "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
             equip(p,spec.slot(),0,stack);
-            t.assertTrue(org.slavicmyths.accessories.ExchangeAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            t.assertTrue(org.slavicmyths.content.accessories.ExchangeAccessories.wears(p,spec.id()),"equipped "+spec.id());
             equip(p,spec.slot(),0,ItemStack.EMPTY);
-            t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            t.assertTrue(!org.slavicmyths.content.accessories.ExchangeAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var offers=new HashSet<String>();
         for(var vendor:catalog)for(var offer:vendor){
             t.assertTrue(offers.add(offer.id()),"unique exchange "+offer.id());
             t.assertTrue(offer.output().is(item(offer.id()))&&offer.needs().length>0,"exchange output and price "+offer.id());
-            t.assertTrue(!org.slavicmyths.accessories.ExchangeAccessoryMenu.canBuyMaterials(p,offer),"empty inventory cannot purchase "+offer.id());
+            t.assertTrue(!org.slavicmyths.content.accessories.ExchangeAccessoryMenu.canBuyMaterials(p,offer),"empty inventory cannot purchase "+offer.id());
         }
         t.assertTrue(epic==2&&offers.equals(ids),"exact catalog and rarity coverage");t.succeed();
     }
@@ -1430,41 +1431,41 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void exchangeSkillCooldownAndRetry(GameTestHelper t){
         var p=player(t);
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"probe",true,100),100,"base cooldown");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"probe",true,100),100,"base cooldown");
         equip(p,"head",0,new ItemStack(item("spellcaster_headband")));
         equip(p,"ring",0,new ItemStack(item("weapon_master_ring")));
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"magic",true,100),75,"spellcaster active cooldown");
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"physical",false,100),85,"weapon master active cooldown");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"magic",true,100),75,"spellcaster active cooldown");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"physical",false,100),85,"weapon master active cooldown");
         equip(p,"ring",1,new ItemStack(item("timeless_ring")));
         long seed=0;while(net.minecraft.util.RandomSource.create(seed).nextFloat()>=.20F)seed++;
         p.getRandom().setSeed(seed);
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),0,"timeless grants immediate retry");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),0,"timeless grants immediate retry");
         p.getRandom().setSeed(seed);
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),75,"retry cannot recursively reset itself");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"retry",true,100),75,"retry cannot recursively reset itself");
         p.getRandom().setSeed(seed);
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"different",true,100),0,"retry scoped by skill");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"different",true,100),0,"retry scoped by skill");
         equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
-        near(t,org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"unequipped",true,100),100,"no unequipped bonus");
+        near(t,org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"unequipped",true,100),100,"no unequipped bonus");
         t.succeed();
     }
 
     @GameTest(template="empty") public static void netherAccessoryRegistryAndRewards(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.accessories.NetherAccessories.SPECS;var ids=new HashSet<String>();
+        var p=player(t);var specs=org.slavicmyths.content.accessories.NetherAccessories.SPECS;var ids=new HashSet<String>();
         t.assertTrue(specs.size()==13,"all Nether accessories");
         for(var spec:specs){
             t.assertTrue(ids.add(spec.id()),"unique Nether item "+spec.id());
-            var stack=new ItemStack(org.slavicmyths.accessories.NetherAccessories.item(spec.id()));
+            var stack=new ItemStack(org.slavicmyths.content.accessories.NetherAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.accessories.NetherAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.accessories.NetherAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.content.accessories.NetherAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.content.accessories.NetherAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);
         for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
-        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("posten")==item("four_faces_accessory_crown"),"Posten reward");
-        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("magma")==item("volcanic_heart_ring"),"Magma reward");
-        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("guardian_head")==item("living_roots_belt"),"Guardian reward");
-        t.assertTrue(org.slavicmyths.accessories.NetherAccessories.bossReward("zharenitsa_head")==item("absorbed_flame_necklace"),"Zharenitsa reward");
+        t.assertTrue(org.slavicmyths.content.accessories.NetherAccessories.bossReward("posten")==item("four_faces_accessory_crown"),"Posten reward");
+        t.assertTrue(org.slavicmyths.content.accessories.NetherAccessories.bossReward("magma")==item("volcanic_heart_ring"),"Magma reward");
+        t.assertTrue(org.slavicmyths.content.accessories.NetherAccessories.bossReward("guardian_head")==item("living_roots_belt"),"Guardian reward");
+        t.assertTrue(org.slavicmyths.content.accessories.NetherAccessories.bossReward("zharenitsa_head")==item("absorbed_flame_necklace"),"Zharenitsa reward");
         t.succeed();
     }
     @GameTest(template="empty") public static void salamanderActualEnvironmentalDamage(GameTestHelper t){
@@ -1510,14 +1511,14 @@ public final class Accessories278GameTests {
         t.succeed();
     }
     @GameTest(template="empty") public static void winterRegionalAccessoriesRegistry(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.winter.RegionalWinterAccessories.SPECS;var ids=new HashSet<String>();
+        var p=player(t);var specs=org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.SPECS;var ids=new HashSet<String>();
         t.assertTrue(specs.size()==12,"all twelve regional winter items");
         for(var spec:specs){
-            t.assertTrue(ids.add(spec.id()),"unique winter item "+spec.id());var stack=new ItemStack(org.slavicmyths.winter.RegionalWinterAccessories.item(spec.id()));
+            t.assertTrue(ids.add(spec.id()),"unique winter item "+spec.id());var stack=new ItemStack(org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.winter.RegionalWinterAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.winter.RegionalWinterAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
         t.succeed();
@@ -1526,10 +1527,10 @@ public final class Accessories278GameTests {
         var p=player(t);float base=damage(p,p.damageSources().freeze());
         equip(p,"necklace",0,new ItemStack(item("ice_crystal_necklace")));near(t,damage(p,p.damageSources().freeze()),base*.7,"cold resistance");
         equip(p,"head",0,new ItemStack(item("northern_traveler_headband")));near(t,damage(p,p.damageSources().freeze()),0,"freeze immunity");
-        equip(p,"head",0,new ItemStack(item("auka_crown")));near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDuration(p,120),180,"frost duration");near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDamage(p,10),13.5,"frost damage");
-        equip(p,"necklace",0,new ItemStack(item("eternal_winter_necklace")));near(t,org.slavicmyths.winter.RegionalWinterAccessories.scaleRadius(p,8),10,"ice radius");t.assertTrue(org.slavicmyths.winter.RegionalWinterAccessories.longShot(p),"ice range");
+        equip(p,"head",0,new ItemStack(item("auka_crown")));near(t,org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.frostDuration(p,120),180,"frost duration");near(t,org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.frostDamage(p,10),13.5,"frost damage");
+        equip(p,"necklace",0,new ItemStack(item("eternal_winter_necklace")));near(t,org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.scaleRadius(p,8),10,"ice radius");t.assertTrue(org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.longShot(p),"ice range");
         equip(p,"head",0,ItemStack.EMPTY);equip(p,"necklace",0,ItemStack.EMPTY);
-        near(t,org.slavicmyths.winter.RegionalWinterAccessories.frostDuration(p,120),120,"duration after unequip");near(t,org.slavicmyths.winter.RegionalWinterAccessories.scaleRadius(p,8),8,"radius after unequip");
+        near(t,org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.frostDuration(p,120),120,"duration after unequip");near(t,org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.scaleRadius(p,8),8,"radius after unequip");
         t.succeed();
     }
     @GameTest(template="empty") public static void trialKeyAndCasketRules(GameTestHelper t){
@@ -1546,14 +1547,14 @@ public final class Accessories278GameTests {
         t.succeed();
     }
     @GameTest(template="empty") public static void regionalDesertRegistryAndResistance(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.desert.RegionalDesertAccessories.SPECS;var ids=new HashSet<String>();
+        var p=player(t);var specs=org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.SPECS;var ids=new HashSet<String>();
         t.assertTrue(specs.size()==16,"all desert accessories");
         for(var spec:specs){
-            t.assertTrue(ids.add(spec.id()),"unique desert item "+spec.id());var stack=new ItemStack(org.slavicmyths.desert.RegionalDesertAccessories.item(spec.id()));
+            t.assertTrue(ids.add(spec.id()),"unique desert item "+spec.id());var stack=new ItemStack(org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.desert.RegionalDesertAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.desert.RegionalDesertAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
         t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("desert"),"all desert catalog IDs registered");
@@ -1568,8 +1569,8 @@ public final class Accessories278GameTests {
         t.assertTrue(p.getEffect(net.minecraft.world.effect.MobEffects.POISON).getDuration()==70,"30% poison duration");
         p.removeEffect(net.minecraft.world.effect.MobEffects.POISON);equip(p,"necklace",0,ItemStack.EMPTY);
         equip(p,"necklace",0,new ItemStack(item("scorching_sun_necklace")));
-        near(t,org.slavicmyths.desert.RegionalDesertAccessories.solarRadius(p,5),6.5,"solar radius");
-        near(t,org.slavicmyths.desert.RegionalDesertAccessories.solarSkill(p,10),13.5,"solar skill");
+        near(t,org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.solarRadius(p,5),6.5,"solar radius");
+        near(t,org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.solarSkill(p,10),13.5,"solar skill");
         t.succeed();
     }
     @GameTest(template="empty") public static void regionalDesertPoisonAttribution(GameTestHelper t){
@@ -1584,42 +1585,42 @@ public final class Accessories278GameTests {
             var poison=net.minecraft.world.effect.MobEffects.POISON;
             t.assertTrue(target.addEffect(new net.minecraft.world.effect.MobEffectInstance(poison,100),p),"player poison application");
             t.assertTrue(target.getEffect(poison).getDuration()==150,"player poison duration bonus");
-            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.15,"one toxicity level");
+            near(t,org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.15,"one toxicity level");
             for(int i=1;i<=5;i++)target.addEffect(new net.minecraft.world.effect.MobEffectInstance(poison,100+i*20),p);
-            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.75,"toxicity cap");
+            near(t,org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1.3*1.35*1.75,"toxicity cap");
             target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
             t.assertTrue(target.hurt(target.damageSources().magic(),1),"native poison damage");
             t.assertTrue(target.getMaxHealth()-target.getHealth()>2,"native poison receives source-tracked bonus");
             equip(p,"head",0,ItemStack.EMPTY);equip(p,"ring",0,ItemStack.EMPTY);equip(p,"necklace",0,ItemStack.EMPTY);
-            near(t,org.slavicmyths.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1,"poison bonus removed");
+            near(t,org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.poisonMultiplier(p,target),1,"poison bonus removed");
         }finally{target.discard();p.discard();}
         t.succeed();
     }
 
     @GameTest(template="empty") public static void regionalSavannaRegistryAndTradeoffs(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.savanna.RegionalSavannaAccessories.SPECS;
+        var p=player(t);var specs=org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.SPECS;
         t.assertTrue(specs.size()==14,"all original savanna accessories");
         var ids=new HashSet<String>();
         for(var spec:specs){
-            t.assertTrue(ids.add(spec.id()),"unique savanna item "+spec.id());var stack=new ItemStack(org.slavicmyths.savanna.RegionalSavannaAccessories.item(spec.id()));
+            t.assertTrue(ids.add(spec.id()),"unique savanna item "+spec.id());var stack=new ItemStack(org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
+        org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.refresh(p);
         double health=p.getMaxHealth();
         equip(p,"necklace",0,new ItemStack(item("fragile_might_necklace")));
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
-        near(t,p.getMaxHealth(),health*.60,"fragile might health");near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.damageBonus(p),1,"fragile might damage");
-        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);near(t,p.getMaxHealth(),health,"health restored");
+        org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.refresh(p);
+        near(t,p.getMaxHealth(),health*.60,"fragile might health");near(t,org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.damageBonus(p),1,"fragile might damage");
+        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.refresh(p);near(t,p.getMaxHealth(),health,"health restored");
         equip(p,"belt",0,new ItemStack(item("saiga_belt")));
-        near(t,org.slavicmyths.savanna.RegionalSavannaAccessories.exhaustion(p,4),3,"25 percent less exhaustion");
+        near(t,org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.exhaustion(p,4),3,"25 percent less exhaustion");
         equip(p,"belt",0,ItemStack.EMPTY);
         equip(p,"ring",0,new ItemStack(item("swift_strike_ring")));equip(p,"ring",1,new ItemStack(item("swift_strike_ring")));
         var attr=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED);
-        org.slavicmyths.savanna.RegionalSavannaAccessories.refresh(p);
+        org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.refresh(p);
         near(t,attr.getModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","savanna_attack")).amount(),.20,"duplicate ring not stacked");
         equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
         t.assertTrue(org.slavicmyths.dungeon.TrialRegionalLoot.catalogReady("savanna"),"all savanna reward IDs registered");
@@ -1628,27 +1629,27 @@ public final class Accessories278GameTests {
     }
 
     @GameTest(template="empty") public static void regionalBadlandsRegistryAndDefense(GameTestHelper t){
-        var p=player(t);var specs=org.slavicmyths.badlands.RegionalBadlandsAccessories.SPECS;
+        var p=player(t);var specs=org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.SPECS;
         t.assertTrue(specs.size()==16,"all agreed badlands accessories");
         var ids=new HashSet<String>();
         for(var spec:specs){
-            t.assertTrue(ids.add(spec.id()),"unique badlands item "+spec.id());var stack=new ItemStack(org.slavicmyths.badlands.RegionalBadlandsAccessories.item(spec.id()));
+            t.assertTrue(ids.add(spec.id()),"unique badlands item "+spec.id());var stack=new ItemStack(org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.item(spec.id()));
             t.assertTrue(stack.getRarity()==spec.rarity(),"rarity "+spec.id());
             t.assertTrue(CuriosApi.isStackValid(new SlotContext(spec.slot(),p,0,false,true),stack),"correct slot "+spec.id());
-            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"equipped "+spec.id());
-            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"unequipped "+spec.id());
+            equip(p,spec.slot(),0,stack);t.assertTrue(org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"equipped "+spec.id());
+            equip(p,spec.slot(),0,ItemStack.EMPTY);t.assertTrue(!org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.wears(p,spec.id()),"unequipped "+spec.id());
         }
         var groups=org.slavicmyths.registry.ModItemGroup.items(10);for(var id:ids)t.assertTrue(groups.contains(item(id)),"creative "+id);
-        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);
+        org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.refresh(p);
         double hp=p.getMaxHealth();var armor=p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
         double base=armor.getValue();
         equip(p,"ring",0,new ItemStack(item("malachite_signet")));equip(p,"ring",1,new ItemStack(item("malachite_signet")));
-        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,armor.getValue(),base+4,"duplicate ring not stacked");
+        org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.refresh(p);near(t,armor.getValue(),base+4,"duplicate ring not stacked");
         equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);
         equip(p,"necklace",0,new ItemStack(item("jasper_necklace")));
-        org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp+4,"jasper health");
-        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp,"health restored");
-        equip(p,"belt",0,new ItemStack(item("stone_step_belt")));near(t,org.slavicmyths.badlands.RegionalBadlandsAccessories.physicalReduction(p),.15,"stone step protection");
+        org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp+4,"jasper health");
+        equip(p,"necklace",0,ItemStack.EMPTY);org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.refresh(p);near(t,p.getMaxHealth(),hp,"health restored");
+        equip(p,"belt",0,new ItemStack(item("stone_step_belt")));near(t,org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.physicalReduction(p),.15,"stone step protection");
         equip(p,"belt",0,ItemStack.EMPTY);
         equip(p,"charm",0,new ItemStack(item("mountain_wanderer_charm")));
         near(t,damage(p,p.damageSources().fall()),3,"fall damage reduced 70 percent");
@@ -1660,23 +1661,23 @@ public final class Accessories278GameTests {
 
     @GameTest(template="empty") public static void netherProgressionRuneContracts(GameTestHelper t){
         var boots=new ItemStack(Items.DIAMOND_BOOTS);var sword=new ItemStack(Items.DIAMOND_SWORD);var bow=new ItemStack(Items.BOW);
-        for(String id:org.slavicmyths.netherboss.NetherProgressionRunes.IDS){
-            var rune=new ItemStack(org.slavicmyths.netherboss.NetherProgressionRunes.item(id));
-            t.assertTrue(org.slavicmyths.rpg.Runes.rune(rune).equals(id),"registered "+id);
-            t.assertTrue(org.slavicmyths.rpg.RuneDefinition.ALL.containsKey(id),"definition "+id);
+        for(String id:org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.IDS){
+            var rune=new ItemStack(org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.item(id));
+            t.assertTrue(org.slavicmyths.content.runes.Runes.rune(rune).equals(id),"registered "+id);
+            t.assertTrue(org.slavicmyths.content.runes.RuneDefinition.ALL.containsKey(id),"definition "+id);
             t.assertTrue(rune.getRarity()==(id.equals("navya_roots")?Rarity.RARE:Rarity.EPIC),"rarity "+id);
-            t.assertTrue(org.slavicmyths.rpg.Runes.compatible(boots,id)==id.equals("navya_roots"),"boots "+id);
-            t.assertTrue(org.slavicmyths.rpg.Runes.compatible(sword,id)!=id.equals("navya_roots"),"melee "+id);
-            t.assertTrue(!org.slavicmyths.rpg.Runes.compatible(bow,id),"not bow "+id);
-            t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
+            t.assertTrue(org.slavicmyths.content.runes.Runes.compatible(boots,id)==id.equals("navya_roots"),"boots "+id);
+            t.assertTrue(org.slavicmyths.content.runes.Runes.compatible(sword,id)!=id.equals("navya_roots"),"melee "+id);
+            t.assertTrue(!org.slavicmyths.content.runes.Runes.compatible(bow,id),"not bow "+id);
+            t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
         }
-        for(int marks=0;marks<=5;marks++)near(t,org.slavicmyths.netherboss.NetherProgressionRunes.debtBonus(marks),.08*marks,"debt "+marks);
-        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(20,15,20),2,"normal hunger");
-        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(100,15,20),4,"normal cap");
-        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(20,5,20),4,"low health hunger");
-        near(t,org.slavicmyths.netherboss.NetherProgressionRunes.hungerHeal(100,5,20),6,"low health cap");
-        near(t,.85*(1+org.slavicmyths.netherboss.NetherProgressionRunes.slowCorrection(0)),.925,"half slowness I");
-        near(t,.70*(1+org.slavicmyths.netherboss.NetherProgressionRunes.slowCorrection(1)),.85,"half slowness II");
+        for(int marks=0;marks<=5;marks++)near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.debtBonus(marks),.08*marks,"debt "+marks);
+        near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.hungerHeal(20,15,20),2,"normal hunger");
+        near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.hungerHeal(100,15,20),4,"normal cap");
+        near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.hungerHeal(20,5,20),4,"low health hunger");
+        near(t,org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.hungerHeal(100,5,20),6,"low health cap");
+        near(t,.85*(1+org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.slowCorrection(0)),.925,"half slowness I");
+        near(t,.70*(1+org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.slowCorrection(1)),.85,"half slowness II");
         t.succeed();
     }
 
@@ -1684,27 +1685,27 @@ public final class Accessories278GameTests {
         var sword=new ItemStack(Items.DIAMOND_SWORD);var axe=new ItemStack(Items.DIAMOND_AXE);var bow=new ItemStack(Items.BOW);
         var crossbow=new ItemStack(Items.CROSSBOW);var shield=new ItemStack(Items.SHIELD);var helmet=new ItemStack(Items.DIAMOND_HELMET);
         var boots=new ItemStack(Items.DIAMOND_BOOTS);
-        var ids=org.slavicmyths.sisters.SisterRunes.IDS;
+        var ids=org.slavicmyths.content.runes.sisters.SisterRunes.IDS;
         t.assertTrue(ids.size()==7&&new HashSet<>(ids).size()==7,"seven new runes");
         for(String id:ids){
-            var rune=new ItemStack(org.slavicmyths.sisters.SisterRunes.item(id));
-            t.assertTrue(org.slavicmyths.rpg.Runes.rune(rune).equals(id),"registered "+id);
-            t.assertTrue(org.slavicmyths.rpg.RuneDefinition.ALL.containsKey(id),"definition "+id);
+            var rune=new ItemStack(org.slavicmyths.content.runes.sisters.SisterRunes.item(id));
+            t.assertTrue(org.slavicmyths.content.runes.Runes.rune(rune).equals(id),"registered "+id);
+            t.assertTrue(org.slavicmyths.content.runes.RuneDefinition.ALL.containsKey(id),"definition "+id);
             t.assertTrue(rune.getRarity()==(Set.of("crushing_pressure","icy_fever","fiery_retribution").contains(id)?Rarity.RARE:Rarity.EPIC),"rarity "+id);
             for(var stack:List.of(sword,axe,bow,crossbow,shield,helmet,boots)){
-                boolean supported=org.slavicmyths.sisters.SisterRunes.supports(stack,id);
-                t.assertTrue(org.slavicmyths.rpg.Runes.compatible(stack,id)==(supported&&org.slavicmyths.rpg.Runes.capacity(stack)>0),"compatibility "+id);
+                boolean supported=org.slavicmyths.content.runes.sisters.SisterRunes.supports(stack,id);
+                t.assertTrue(org.slavicmyths.content.runes.Runes.compatible(stack,id)==(supported&&org.slavicmyths.content.runes.Runes.capacity(stack)>0),"compatibility "+id);
             }
-            t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
+            t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,2,2,List.of(id),id,true).equals("duplicate_rune"),"no duplicate "+id);
         }
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(axe,"fracture"),"axe fracture");
-        t.assertTrue(!org.slavicmyths.sisters.SisterRunes.supports(sword,"fracture"),"not sword fracture");
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(bow,"icy_fever")&&org.slavicmyths.sisters.SisterRunes.supports(crossbow,"icy_fever"),"ranged fever");
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(shield,"fiery_retribution"),"shield wave");
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.supports(helmet,"cursed_gaze")&&!org.slavicmyths.sisters.SisterRunes.supports(boots,"cursed_gaze"),"helmet gaze");
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.nextFracture(-1)==0&&org.slavicmyths.sisters.SisterRunes.nextFracture(0)==1&&org.slavicmyths.sisters.SisterRunes.nextFracture(1)==2&&org.slavicmyths.sisters.SisterRunes.nextFracture(2)==2,"fracture tiers");
-        t.assertTrue(org.slavicmyths.sisters.SisterRunes.belowHarvestThreshold(7,100)&&!org.slavicmyths.sisters.SisterRunes.belowHarvestThreshold(8,100),"strict eight percent threshold");
-        t.assertTrue(org.slavicmyths.sisters.TremorRune.ITEM.get().getDefaultInstance().getRarity()==Rarity.EPIC,"original tremor rarity retained");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.supports(axe,"fracture"),"axe fracture");
+        t.assertTrue(!org.slavicmyths.content.runes.sisters.SisterRunes.supports(sword,"fracture"),"not sword fracture");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.supports(bow,"icy_fever")&&org.slavicmyths.content.runes.sisters.SisterRunes.supports(crossbow,"icy_fever"),"ranged fever");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.supports(shield,"fiery_retribution"),"shield wave");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.supports(helmet,"cursed_gaze")&&!org.slavicmyths.content.runes.sisters.SisterRunes.supports(boots,"cursed_gaze"),"helmet gaze");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.nextFracture(-1)==0&&org.slavicmyths.content.runes.sisters.SisterRunes.nextFracture(0)==1&&org.slavicmyths.content.runes.sisters.SisterRunes.nextFracture(1)==2&&org.slavicmyths.content.runes.sisters.SisterRunes.nextFracture(2)==2,"fracture tiers");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.SisterRunes.belowHarvestThreshold(7,100)&&!org.slavicmyths.content.runes.sisters.SisterRunes.belowHarvestThreshold(8,100),"strict eight percent threshold");
+        t.assertTrue(org.slavicmyths.content.runes.sisters.TremorRune.ITEM.get().getDefaultInstance().getRarity()==Rarity.EPIC,"original tremor rarity retained");
         t.succeed();
     }
 }

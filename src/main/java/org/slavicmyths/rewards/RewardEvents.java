@@ -1,4 +1,5 @@
 package org.slavicmyths.rewards;
+import org.slavicmyths.content.runes.rewards.RewardRunes;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import org.slavicmyths.item.FolkAccessoryItem;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 
 /** Equipment-triggered server hooks. No world traversal or globally polled entity list. */
 @EventBusSubscriber(modid="slavicmyths")
@@ -52,7 +53,7 @@ public final class RewardEvents {
  }amount=Math.max(0,amount-p.getAbsorptionAmount());if(amount>=6&&source.getEntity() instanceof LivingEntity attacker&&hostile(attacker,p)&&!source.is(DamageTypeTags.BYPASSES_ARMOR)&&!source.is(DamageTypeTags.IS_FIRE)&&!source.is(DamageTypeTags.IS_EXPLOSION)){if(wears(p,"trophy_idol_chest"))amount*=.9F;if(RewardRunes.active(p,"battle_line")&&ready(p,"LineReady")&&allies(p)>=2)amount*=.85F;}return amount;}
  /** Called by the existing accepted-block mixin, after every block event subscriber. */
  public static void blocked(LivingEntity defender,LivingShieldBlockEvent event){if(!(defender instanceof ServerPlayer p)||!event.getBlocked()||event.getDamageContainer().getBlockedDamage()<=0)return;var source=event.getDamageSource();if(!(source.getEntity() instanceof LivingEntity attacker)||!hostile(attacker,p)||source.getMsgId().equals("reward_reflection"))return;
-  org.slavicmyths.accessories.EarlyAccessories.blocked(p);
+  org.slavicmyths.content.accessories.EarlyAccessories.blocked(p);
   if(wears(p,"gift_dobrynya_ring")&&ready(p,"CounterReady")){state(p).putLong("CounterUntil",now(p)+80);fx(p,"gift_dobrynya_ring_ready");}
   if(p.getUseItem().is(RewardContent.item("gift_ilya_shield"))&&ready(p,"ShieldReady")){
    float damage=potential(p,source,event.getDamageContainer().getBlockedDamage())*REFLECTION;if(damage<=0)return;cooldown(p,"ShieldReady",700);

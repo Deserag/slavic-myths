@@ -37,7 +37,7 @@ public final class BayunPlacement {
     private static void put(LevelAccessor world,YagaPlacement.Site site,BlockPos pos,BlockState next){
         if(site.failure!=null)return;
         var old=world.getBlockState(pos);
-        boolean knownPlacedLog=world instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.rpg.tools.ToolLogOrigins.get(level).blocked(pos);
+        boolean knownPlacedLog=world instanceof net.minecraft.server.level.ServerLevel level&&org.slavicmyths.content.runes.tools.ToolLogOrigins.get(level).blocked(pos);
         boolean natural=org.slavicmyths.worldgen.ManualStructureJobs.natural(old)||old.is(Blocks.DIRT)||old.is(Blocks.COARSE_DIRT)||old.is(Blocks.PODZOL)||old.is(Blocks.STONE)||old.is(Blocks.DEEPSLATE);
         if(world.getBlockEntity(pos)!=null||knownPlacedLog||old.is(Blocks.BEDROCK)||old.is(Blocks.NETHER_PORTAL)||old.is(Blocks.END_PORTAL)||old.is(Blocks.END_GATEWAY)||old.is(Blocks.END_PORTAL_FRAME)||!natural){fail(site,"protected",pos);return;}
         site.old.putIfAbsent(pos.immutable(),old);site.desired.put(pos.immutable(),next);

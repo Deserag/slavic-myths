@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.slavicmyths.furniture.FurnitureBlock;
-import org.slavicmyths.rpg.tools.ToolLogOrigins;
+import org.slavicmyths.content.runes.tools.ToolLogOrigins;
 import org.slavicmyths.worldgen.ManualStructureJobs;
 import org.slavicmyths.worldgen.ManualStructureRecords;
 import org.slavicmyths.worldgen.ManualTerrain;

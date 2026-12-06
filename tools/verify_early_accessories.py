@@ -3,7 +3,7 @@ import json, pathlib, re, struct, zlib
 root=pathlib.Path("src/main/resources")
 assets=root/"assets/slavicmyths"
 data=root/"data/slavicmyths"
-src=pathlib.Path("src/main/java/org/slavicmyths/accessories/EarlyAccessories.java").read_text()
+src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/EarlyAccessories.java").read_text()
 specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",(true|false)\)',src)
 assert len(specs)==14 and sum(s[2]=="true" for s in specs)==3
 def read(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -52,12 +52,12 @@ print("PASS: 14 item models/textures, wearable atlas, Curios tags, RU/EN names, 
 
 # The approved exchange catalogue must stay complete across code, item resources,
 # native Curios tags, creative inventory and both supported languages.
-exchange_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/ExchangeAccessories.java").read_text(encoding="utf-8")
+exchange_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/ExchangeAccessories.java").read_text(encoding="utf-8")
 exchange_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(RARE|EPIC)\)',exchange_src)
 assert len(exchange_specs)==16 and sum(rank=="EPIC" for _,_,rank in exchange_specs)==2
 exchange_ids={item for item,_,_ in exchange_specs}
 assert len(exchange_ids)==16
-menu_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/ExchangeAccessoryMenu.java").read_text(encoding="utf-8")
+menu_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/ExchangeAccessoryMenu.java").read_text(encoding="utf-8")
 offers=re.findall(r'offer\("([^"]+)","([^"]*)"',menu_src)
 assert len(offers)==16 and {item for item,_ in offers}==exchange_ids
 for item,slot,rank in exchange_specs:
@@ -85,7 +85,7 @@ for lang in (ru,en):
 print("PASS: 16 exchange items, unique offers, rarity counts, exclusive slots, PNGs, models, RU/EN effects and gate labels.")
 
 # Nether catalogue integrity and distinct inventory art.
-nether_src=pathlib.Path("src/main/java/org/slavicmyths/accessories/NetherAccessories.java").read_text(encoding="utf-8")
+nether_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/NetherAccessories.java").read_text(encoding="utf-8")
 nether_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',nether_src)
 assert len(nether_specs)==13 and len({item for item,_,_ in nether_specs})==13
 from collections import Counter
@@ -111,7 +111,7 @@ with Image.open(assets/"textures/entity/nether_accessories.png") as atlas:
     atlas.verify()
 print("PASS: thirteen Nether item sprites, models, slots, ranks, localizations and wearable atlas.")
 
-winter_src=pathlib.Path("src/main/java/org/slavicmyths/winter/RegionalWinterAccessories.java").read_text(encoding="utf-8")
+winter_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/winter/RegionalWinterAccessories.java").read_text(encoding="utf-8")
 winter_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',winter_src)
 assert len(winter_specs)==12 and len({item for item,_,_ in winter_specs})==12
 assert Counter(slot for _,slot,_ in winter_specs)=={"head":3,"ring":2,"necklace":2,"belt":2,"charm":3}
@@ -133,7 +133,7 @@ assert len(pixels)==12
 png(assets/"textures/entity/winter_accessories_new.png",(128,128))
 print("PASS: twelve new winter accessories, sprites, ranks, slots, translations and wearable atlas.")
 
-desert_src=pathlib.Path("src/main/java/org/slavicmyths/desert/RegionalDesertAccessories.java").read_text(encoding="utf-8")
+desert_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/desert/RegionalDesertAccessories.java").read_text(encoding="utf-8")
 desert_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',desert_src)
 assert len(desert_specs)==16 and len({item for item,_,_ in desert_specs})==16
 assert Counter(slot for _,slot,_ in desert_specs)=={"head":4,"ring":3,"necklace":4,"belt":2,"charm":3}
@@ -158,7 +158,7 @@ for item in ("dune_belt","chitin_necklace","scorching_sand_charm","venom_blood_r
 print("PASS: sixteen desert accessories and six crafting recipes.")
 
 # Fourteen original savanna ornaments. PNGs are indexed with an explicit transparent palette entry.
-savanna_src=pathlib.Path("src/main/java/org/slavicmyths/savanna/RegionalSavannaAccessories.java").read_text(encoding="utf-8")
+savanna_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/savanna/RegionalSavannaAccessories.java").read_text(encoding="utf-8")
 savanna_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',savanna_src)
 assert len(savanna_specs)==14 and len({i for i,_,_ in savanna_specs})==14
 assert Counter(rank for _,_,rank in savanna_specs)=={"UNCOMMON":5,"RARE":5,"EPIC":4}
@@ -188,7 +188,7 @@ assert 'ENABLED=Boolean.parseBoolean(System.getProperty("slavicmyths.trialCasket
 print("PASS: original fourteen savanna accessories and five crafting recipes.")
 
 # Sixteen agreed badlands accessories, including cropped approved pixel-art icons.
-badlands_src=pathlib.Path("src/main/java/org/slavicmyths/badlands/RegionalBadlandsAccessories.java").read_text(encoding="utf-8")
+badlands_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/badlands/RegionalBadlandsAccessories.java").read_text(encoding="utf-8")
 badlands_specs=re.findall(r'new Spec\("([^"]+)","([^"]+)",Rarity\.(UNCOMMON|RARE|EPIC)\)',badlands_src)
 assert len(badlands_specs)==16 and len({i for i,_,_ in badlands_specs})==16
 assert Counter(rank for _,_,rank in badlands_specs)=={"UNCOMMON":5,"RARE":6,"EPIC":5}
@@ -216,7 +216,7 @@ assert 'ENABLED=Boolean.parseBoolean(System.getProperty("slavicmyths.trialCasket
 print("PASS: sixteen badlands accessories, six recipes and approved sprite assets.")
 
 # Marine audit only replaces the six existing inventory textures.
-marine_src=pathlib.Path("src/main/java/org/slavicmyths/marine/MarineAccessories.java").read_text(encoding="utf-8")
+marine_src=pathlib.Path("src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessories.java").read_text(encoding="utf-8")
 marine_specs={"tide_ring":"ring","abyss_necklace":"necklace","storm_bracelet":"charm","tailwind_feather":"charm","tsar_pike_belt":"belt","zhelva_amulet":"charm"}
 assert set(re.findall(r'register\("([^"]+)"\)',marine_src))==set(marine_specs)
 pixels=set()
@@ -237,8 +237,8 @@ print("PASS: six redesigned marine inventory icons and original model references
 
 # Three approved Nether boss rune inventory assets and installation definitions.
 rune_ids=("navya_roots","unpaid_debt","beast_hunger")
-rune_source=pathlib.Path("src/main/java/org/slavicmyths/rpg/Runes.java").read_text(encoding="utf-8")
-definition=pathlib.Path("src/main/java/org/slavicmyths/rpg/RuneDefinition.java").read_text(encoding="utf-8")
+rune_source=pathlib.Path("src/main/java/org/slavicmyths/content/runes/Runes.java").read_text(encoding="utf-8")
+definition=pathlib.Path("src/main/java/org/slavicmyths/content/runes/RuneDefinition.java").read_text(encoding="utf-8")
 pixels=set()
 for rune in rune_ids:
     item="rune_"+rune
@@ -260,8 +260,8 @@ print("PASS: three approved Nether rune sprites, localization and installation I
 
 # Sisters and Viy: seven new rune registrations plus the approved replacement Tremor sprite.
 sister_ids=("crushing_pressure","icy_fever","fiery_retribution","silence","fracture","deadly_harvest","cursed_gaze")
-rune_source=pathlib.Path("src/main/java/org/slavicmyths/rpg/Runes.java").read_text(encoding="utf-8")
-definition=pathlib.Path("src/main/java/org/slavicmyths/rpg/RuneDefinition.java").read_text(encoding="utf-8")
+rune_source=pathlib.Path("src/main/java/org/slavicmyths/content/runes/Runes.java").read_text(encoding="utf-8")
+definition=pathlib.Path("src/main/java/org/slavicmyths/content/runes/RuneDefinition.java").read_text(encoding="utf-8")
 pixels=set()
 for rune in (*sister_ids,"tremor_iii"):
     item="rune_"+rune

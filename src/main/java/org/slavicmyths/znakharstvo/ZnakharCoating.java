@@ -20,7 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import org.slavicmyths.rpg.Abilities;
-import org.slavicmyths.rpg.RuneRework;
+import org.slavicmyths.content.runes.RuneRework;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class ZnakharCoating extends Item {

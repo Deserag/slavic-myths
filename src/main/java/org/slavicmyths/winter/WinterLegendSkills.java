@@ -1,4 +1,5 @@
 package org.slavicmyths.winter;
+import org.slavicmyths.content.accessories.winter.RegionalWinterAccessories;
 
 import static org.slavicmyths.winter.WinterAbilityTuning.*;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
@@ -37,7 +38,7 @@ final class WinterLegendSkills {
     private static String key(boolean queen,Action action,boolean staff){return spec(queen).cooldownKey(action.spec(),staff);}
     private static boolean ready(boolean queen,ServerPlayer p,Action action,boolean staff){return PathData.data(p).getLong(key(queen,action,staff))<=now(p);}
     private static void charge(boolean queen,ServerPlayer p,ItemStack stack,Action action,boolean staff){
-        int ticks=org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,key(queen,action,staff),staff,spec(queen).cooldownTicks(action.spec(),staff));
+        int ticks=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,key(queen,action,staff),staff,spec(queen).cooldownTicks(action.spec(),staff));
         PathData.data(p).putLong(key(queen,action,staff),now(p)+ticks);
         if(!p.hasInfiniteMaterials())stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         p.swing(InteractionHand.MAIN_HAND,true);

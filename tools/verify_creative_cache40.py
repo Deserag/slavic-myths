@@ -8,7 +8,7 @@ O=R/'docs/implementation/creative-cache-40'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
  baseline=json.loads((O/'baseline-source-sha256.json').read_text(encoding='utf-8'))
- paths=['src/main/java/org/slavicmyths/rpg/RuneFoundation.java','src/main/resources/assets/slavicmyths/models/item/sanctuary_ritual_cache.json','src/main/resources/assets/slavicmyths/textures/item/sanctuary_ritual_cache.png']
+ paths=['src/main/java/org/slavicmyths/content/runes/RuneFoundation.java','src/main/resources/assets/slavicmyths/models/item/sanctuary_ritual_cache.json','src/main/resources/assets/slavicmyths/textures/item/sanctuary_ritual_cache.png']
  current={p.relative_to(R).as_posix() for root in ['src/main/java','src/main/resources'] for p in (R/root).rglob('*') if p.is_file()}|{'gradle.properties'}
  assert current-set(baseline)=={paths[2]} and not set(baseline)-current
  assert {n for n,h in baseline.items() if sha(R/n)!=h}==set(paths[:2])|{'gradle.properties'}

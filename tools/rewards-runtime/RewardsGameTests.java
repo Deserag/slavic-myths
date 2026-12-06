@@ -1,5 +1,5 @@
 package org.slavicmyths.verify;
-import java.util.*;import net.minecraft.core.BlockPos;import net.minecraft.gametest.framework.*;import net.minecraft.nbt.*;import net.minecraft.server.level.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.monster.Zombie;import net.minecraft.world.item.*;import net.minecraft.world.level.GameType;import net.minecraft.world.level.block.Blocks;import net.minecraft.world.phys.Vec3;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.rewards.*;import org.slavicmyths.rpg.Runes;
+import java.util.*;import net.minecraft.core.BlockPos;import net.minecraft.gametest.framework.*;import net.minecraft.nbt.*;import net.minecraft.server.level.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.monster.Zombie;import net.minecraft.world.item.*;import net.minecraft.world.level.GameType;import net.minecraft.world.level.block.Blocks;import net.minecraft.world.phys.Vec3;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.rewards.*;import org.slavicmyths.content.runes.Runes;
 @GameTestHolder("slavicmyths_rewards") @PrefixGameTestTemplate(false)
 public final class RewardsGameTests {
  private static final class Connection extends net.minecraft.network.Connection {

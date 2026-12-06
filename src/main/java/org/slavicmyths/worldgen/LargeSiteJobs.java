@@ -64,7 +64,7 @@ public final class LargeSiteJobs {
    if(phase==1){chunks.prefetch(footprint,chunk);if(!chunks.ready(footprint.get(chunk)))return;phase=2;return;}
    if(phase==2){long until=System.nanoTime()+2_000_000;int ops=0;
     while(chunk<footprint.size()&&ops++<16384&&System.nanoTime()<until){var cp=footprint.get(chunk);if(y==Integer.MIN_VALUE)y=box.minY();int x=cp.getMinBlockX()+(index&15),z=cp.getMinBlockZ()+(index>>4);var p=new BlockPos(x,y,z);var old=w.getBlockState(p);
-     if(box.isInside(p)&&(w.getBlockEntity(p)!=null||org.slavicmyths.rpg.tools.ToolLogOrigins.get(w).blocked(p)||!ManualStructureJobs.natural(old)&&!(old.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)))throw new IllegalStateException("Защищённая постройка: "+p.toShortString()+" / "+old);
+     if(box.isInside(p)&&(w.getBlockEntity(p)!=null||org.slavicmyths.content.runes.tools.ToolLogOrigins.get(w).blocked(p)||!ManualStructureJobs.natural(old)&&!(old.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)))throw new IllegalStateException("Защищённая постройка: "+p.toShortString()+" / "+old);
      if(++index==256){index=0;if(++y>box.maxY()){chunk++;y=Integer.MIN_VALUE;break;}}
     }
     if(chunk==footprint.size()){if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка занята другим заданием во время подготовки");ManualStructureRecords.get(w).add(token,"construction",0,arrival,box);reserved=true;phase=3;chunk=piece=0;y=box.minY();}else if(y==Integer.MIN_VALUE)phase=1;return;

@@ -73,7 +73,7 @@ public final class Rituals {
         }
     }
     public static ItemStack result(int rite) {
-        if(rite>=9 && rite<COUNT)return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","rune_"+org.slavicmyths.rpg.Runes.IDS[rite-9])));
+        if(rite>=9 && rite<COUNT)return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","rune_"+org.slavicmyths.content.runes.Runes.IDS[rite-9])));
         switch (rite) {
             case EMBER_AXE: return new ItemStack(ModItems.THUNDER_AXE.get());
             case THUNDER_SPEAR: return new ItemStack(ModItems.THUNDER_SPEAR.get());

@@ -1,4 +1,6 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.armor.marine.MarineArmor;
+import org.slavicmyths.content.armor.marine.MarineArmorEffects;
 import java.util.UUID;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;

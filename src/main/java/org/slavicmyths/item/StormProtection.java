@@ -1,4 +1,5 @@
 package org.slavicmyths.item;
+import org.slavicmyths.content.accessories.PassiveCharm;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.EquipmentSlot;

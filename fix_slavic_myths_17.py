@@ -10,12 +10,12 @@ ITEM_REGISTRATIONS = {
     "MYTAR_SEAL": ('mytar_seal', 'public static final DeferredHolder<Item, Item> MYTAR_SEAL = ITEMS.register("mytar_seal", () -> new Item(properties().rarity(Rarity.RARE).stacksTo(1)));'),
     "MYTAR_CHAIN": ('mytar_chain', 'public static final DeferredHolder<Item, Item> MYTAR_CHAIN = ITEMS.register("mytar_chain", () -> new Item(properties().rarity(Rarity.RARE)));'),
     "MYTAR_SICKLE": ('mytar_sickle', 'public static final DeferredHolder<Item, Item> MYTAR_SICKLE = ITEMS.register("mytar_sickle", () -> new Item(properties().rarity(Rarity.RARE)));'),
-    "MYTAR_PURSE": ('mytar_purse', 'public static final DeferredHolder<Item, Item> MYTAR_PURSE = ITEMS.register("mytar_purse", () -> new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE), "belt"));'),
+    "MYTAR_PURSE": ('mytar_purse', 'public static final DeferredHolder<Item, Item> MYTAR_PURSE = ITEMS.register("mytar_purse", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE), "belt"));'),
     "BAUK_FANG": ('bauk_fang', 'public static final DeferredHolder<Item, Item> BAUK_FANG = ITEMS.register("bauk_fang", () -> new Item(properties().rarity(Rarity.RARE).stacksTo(1)));'),
     "BAUK_HIDE": ('bauk_hide', 'public static final DeferredHolder<Item, Item> BAUK_HIDE = ITEMS.register("bauk_hide", () -> new Item(properties().rarity(Rarity.RARE)));'),
     "BAUK_CLAW": ('bauk_claw', 'public static final DeferredHolder<Item, Item> BAUK_CLAW = ITEMS.register("bauk_claw", () -> new Item(properties().rarity(Rarity.RARE)));'),
     "BAUK_HEAD_ITEM": ('bauk_head', 'public static final DeferredHolder<Item, Item> BAUK_HEAD_ITEM = ITEMS.register("bauk_head", () -> new BlockItem(ModBlocks.BAUK_HEAD.get(), properties().stacksTo(1).rarity(Rarity.EPIC)));'),
-    "BAUK_HIDE_CHARM_ITEM": ('bauk_hide_charm', 'public static final DeferredHolder<Item, Item> BAUK_HIDE_CHARM_ITEM = ITEMS.register("bauk_hide_charm", () -> new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.EPIC), "charm"));'),
+    "BAUK_HIDE_CHARM_ITEM": ('bauk_hide_charm', 'public static final DeferredHolder<Item, Item> BAUK_HIDE_CHARM_ITEM = ITEMS.register("bauk_hide_charm", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.EPIC), "charm"));'),
 }
 
 ENTITY_REGISTRATIONS = {

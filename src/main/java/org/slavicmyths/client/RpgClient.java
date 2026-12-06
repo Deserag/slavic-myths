@@ -1,4 +1,10 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.runes.RareRuneRules;
+import org.slavicmyths.content.runes.RareRunes;
+import org.slavicmyths.content.runes.RuneDefinition;
+import org.slavicmyths.content.runes.RuneRework;
+import org.slavicmyths.content.runes.RuneRuntime;
+import org.slavicmyths.content.runes.Runes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
@@ -20,7 +26,7 @@ public final class RpgClient {
   if(e.getEntity()!=null)for(String id:Runes.list(e.getItemStack()))if(RareRunes.rare(id)&&RareRunes.equippedCopies(e.getEntity(),id)>1)e.getToolTip().add(RareRunes.text("conflict"));
   if(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).getPath().matches("rune_(flight|rare_protection|death|berserker)_fragment"))e.getToolTip().add(RareRunes.text("fragment"));
   String rune=Runes.rune(e.getItemStack());if(!rune.isEmpty()){var d=RuneDefinition.ALL.get(rune);e.getToolTip().addAll(d.tooltip());e.getToolTip().add(d.compatible());if(RareRuneRules.ACTIVE.contains(rune))e.getToolTip().add(RareRunes.text("activation",RareRuneClient.USE.getTranslatedKeyMessage()));}
-  if(Runes.max(e.getItemStack())>0){boolean compact=e.getItemStack().getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece
+  if(Runes.max(e.getItemStack())>0){boolean compact=e.getItemStack().getItem() instanceof org.slavicmyths.content.armor.sisters.SistersArmor.Piece
    ||e.getItemStack().getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff
    ||e.getItemStack().getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow;
   if(compact) e.getToolTip().add(Component.literal("Руны: "+Runes.occupied(e.getItemStack())+" установлено • гнёзда: "+Runes.slots(e.getItemStack())+"/"+Runes.max(e.getItemStack())).withStyle(net.minecraft.ChatFormatting.DARK_AQUA));

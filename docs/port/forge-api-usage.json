@@ -27,7 +27,7 @@
     "src/main/java/org/slavicmyths/item/SilverCombat.java",
     "src/main/java/org/slavicmyths/item/StormProtection.java",
     "src/main/java/org/slavicmyths/item/ThunderSpearCombat.java",
-    "src/main/java/org/slavicmyths/kurgan/BurialAccessories.java",
+    "src/main/java/org/slavicmyths/content/accessories/kurgan/BurialAccessories.java",
     "src/main/java/org/slavicmyths/kurgan/KurganCommands.java",
     "src/main/java/org/slavicmyths/kurgan/KurganCurse.java",
     "src/main/java/org/slavicmyths/kurgan/KurganDisturbance.java",
@@ -147,7 +147,7 @@
     "src/main/java/org/slavicmyths/item/SilverCombat.java",
     "src/main/java/org/slavicmyths/item/StormProtection.java",
     "src/main/java/org/slavicmyths/item/ThunderSpearCombat.java",
-    "src/main/java/org/slavicmyths/kurgan/BurialAccessories.java",
+    "src/main/java/org/slavicmyths/content/accessories/kurgan/BurialAccessories.java",
     "src/main/java/org/slavicmyths/kurgan/KurganCommands.java",
     "src/main/java/org/slavicmyths/kurgan/KurganCurse.java",
     "src/main/java/org/slavicmyths/kurgan/KurganDisturbance.java",
@@ -267,15 +267,15 @@
   "net.minecraftforge.event.entity.player.ItemTooltipEvent": [
     "src/main/java/org/slavicmyths/client/RpgClient.java",
     "src/main/java/org/slavicmyths/client/WeaponTooltips.java",
-    "src/main/java/org/slavicmyths/kurgan/BurialAccessories.java"
+    "src/main/java/org/slavicmyths/content/accessories/kurgan/BurialAccessories.java"
   ],
   "net.minecraftforge.event.entity.living.LivingHurtEvent": [
     "src/main/java/org/slavicmyths/combat/CombatEquipment.java",
     "src/main/java/org/slavicmyths/item/SilverCombat.java",
     "src/main/java/org/slavicmyths/item/StormProtection.java",
     "src/main/java/org/slavicmyths/item/ThunderSpearCombat.java",
-    "src/main/java/org/slavicmyths/kurgan/BurialAccessories.java",
-    "src/main/java/org/slavicmyths/rpg/RuneEffects.java"
+    "src/main/java/org/slavicmyths/content/accessories/kurgan/BurialAccessories.java",
+    "src/main/java/org/slavicmyths/content/runes/RuneEffects.java"
   ],
   "net.minecraftforge.common.ForgeConfigSpec": [
     "src/main/java/org/slavicmyths/combat/CombatHudConfig.java"
@@ -326,10 +326,10 @@
     "src/main/java/org/slavicmyths/world/WildlifeSpawns.java"
   ],
   "net.minecraftforge.fml.InterModComms": [
-    "src/main/java/org/slavicmyths/item/FolkAccessoryItem.java"
+    "src/main/java/org/slavicmyths/content/accessories/FolkAccessoryItem.java"
   ],
   "net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent": [
-    "src/main/java/org/slavicmyths/item/FolkAccessoryItem.java"
+    "src/main/java/org/slavicmyths/content/accessories/FolkAccessoryItem.java"
   ],
   "net.minecraftforge.event.world.BlockEvent": [
     "src/main/java/org/slavicmyths/kurgan/KurganDisturbance.java"

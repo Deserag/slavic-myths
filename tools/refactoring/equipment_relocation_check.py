@@ -1,0 +1,29 @@
+"""Guard equipment relocation against body, registry-resource and mixin wiring changes."""
+import hashlib,json,re
+from pathlib import Path
+def digest(data):
+ try:
+  data.decode('utf8')
+  if b'\0' not in data: data=data.replace(b'\r\n',b'\n')
+ except UnicodeDecodeError: pass
+ return hashlib.sha256(data).hexdigest()
+root=Path(__file__).resolve().parents[2]
+m=json.loads((root/'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json').read_text(encoding='utf8'))
+java=root/'src/main/java'
+inverse=sorted(((b,a) for a,b in m['classes'].items()),key=lambda x:-len(x[0]))
+for old,new in m['classes'].items():
+ p=java/(new.replace('.','/')+'.java')
+ assert p.is_file(),new
+ assert not (java/(old.replace('.','/')+'.java')).exists(),old
+ s=p.read_text(encoding='utf8');body=s[s.index('public '):]
+ for a,b in inverse:body=body.replace(a,b).replace(a.removeprefix('org.slavicmyths.'),b.removeprefix('org.slavicmyths.'))
+ if old.endswith('ZnakharJewelry'):body=body.replace('public static void register(', 'static void register(')
+ assert body==m['bodies'][old].replace('\r\n','\n'),old+' body changed'
+for p in (root/'src/main/resources').glob('*mixins.json'):
+ cfg=json.loads(p.read_text(encoding='utf8'))
+ for name in cfg.get('mixins',[])+cfg.get('client',[])+cfg.get('server',[]):
+  target=cfg.get('package','')+'.'+name
+  assert (java/(target.replace('.','/')+'.java')).is_file(),str(p)+': '+target
+for rel,expected in m.get('resource_sha256',{}).items():
+ assert digest((root/rel).read_bytes())==expected,rel
+print(f"Equipment relocation PASS: {len(m['classes'])} class bodies, mixin targets and {len(m.get('resource_sha256',{}))} resource snapshots")

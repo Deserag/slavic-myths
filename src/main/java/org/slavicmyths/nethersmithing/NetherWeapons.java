@@ -1,4 +1,5 @@
 package org.slavicmyths.nethersmithing;
+import org.slavicmyths.content.armor.nethersmithing.NetherArmor;
 import org.slavicmyths.nethersmithing.NetherWeaponSpec.Effects;
 import java.util.*;import net.minecraft.world.level.Level;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.player.Player;import net.minecraft.server.level.*;import net.minecraft.world.item.*;import net.minecraft.world.item.crafting.Ingredient;import net.minecraft.resources.ResourceLocation;import net.minecraft.core.component.DataComponents;
 import org.slavicmyths.combat.*;import org.slavicmyths.registry.ModItems;

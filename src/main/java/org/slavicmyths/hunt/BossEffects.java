@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import java.util.UUID;

@@ -1,4 +1,5 @@
 package org.slavicmyths.combat;
+import org.slavicmyths.content.runes.RuneEffects;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
@@ -36,7 +37,7 @@ public final class LikhoStaffItem extends SwordItem {
         if(target==null){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.no_target"),true);return InteractionResultHolder.fail(stack);}
         if(!CombatTargeting.canControl(player,target)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.morok_immune"),true);return InteractionResultHolder.fail(stack);}
         if(PathData.data(player).getLong("CD_rare_likho")>RareCombat.now(player)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.cooldown",(PathData.data(player).getLong("CD_rare_likho")-RareCombat.now(player)+19)/20),true);return InteractionResultHolder.fail(stack);}
-        int duration=player instanceof ServerPlayer p?org.slavicmyths.accessories.ExchangeAccessories.skillCooldown(p,"weapon_likho_staff",true,COOLDOWN):COOLDOWN;
+        int duration=player instanceof ServerPlayer p?org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"weapon_likho_staff",true,COOLDOWN):COOLDOWN;
         PathData.data(player).putLong("CD_rare_likho",RareCombat.now(player)+duration);
         var data=target.getPersistentData();data.putUUID("RareMorokOwner",player.getUUID());data.putLong("RareStunUntil",RareCombat.now(player)+(CombatTargeting.controlResistant(target)?0:STUN));
         if(CombatTargeting.controlResistant(target)){target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,MOROK,1,false,true,true),player);target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,MOROK,1,false,true,true),player);}

@@ -407,7 +407,7 @@ public final class WinterPalace {
         var s=w.getBlockState(p);
         var id=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         return w.getBlockEntity(p)==null&&!s.is(Blocks.BEDROCK)
-            &&!org.slavicmyths.rpg.tools.ToolLogOrigins.get(w).blocked(p)
+            &&!org.slavicmyths.content.runes.tools.ToolLogOrigins.get(w).blocked(p)
             &&(ManualStructureJobs.natural(s)||!s.getFluidState().isEmpty()
                 ||id.getNamespace().equals("slavicmyths")&&NATURAL_WINTER.contains(id.getPath()));
     }

@@ -425,7 +425,7 @@ if (project.hasProperty('armorOfflineCheck')) {
         dependsOn 'armorOfflineClasses'
         classpath = sourceSets.armorOffline.runtimeClasspath
         mainClass = 'org.slavicmyths.verify.ArmorRunesOffline'
-        workingDir = file('.tools')
+        workingDir = project.projectDir
     }
 }
 

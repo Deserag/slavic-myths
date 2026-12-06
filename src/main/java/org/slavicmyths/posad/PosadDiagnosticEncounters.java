@@ -51,7 +51,7 @@ public final class PosadDiagnosticEncounters {
   var box=new BoundingBox(minX,feet-1,minZ,maxX,top,maxZ);
   if(!org.slavicmyths.worldgen.ManualStructureRecords.get(world).overlapping(box).isEmpty())return false;
   for(var pos:BlockPos.betweenClosed(minX,feet-1,minZ,maxX,top,maxZ)){
-   if(org.slavicmyths.rpg.tools.ToolLogOrigins.get(world).blocked(pos))return false;var state=world.getBlockState(pos);
+   if(org.slavicmyths.content.runes.tools.ToolLogOrigins.get(world).blocked(pos))return false;var state=world.getBlockState(pos);
    if(pos.getY()==feet-1){
     if(state.hasBlockEntity()||!state.isFaceSturdy(world,pos,Direction.UP)||!(state.is(BlockTags.BASE_STONE_NETHER)||state.is(BlockTags.BASE_STONE_OVERWORLD)||state.is(BlockTags.DIRT)||state.is(Blocks.CRIMSON_NYLIUM)||state.is(Blocks.WARPED_NYLIUM)||state.is(Blocks.SOUL_SOIL)||state.is(Blocks.SOUL_SAND)))return false;
    }else if(!state.isAir())return false;

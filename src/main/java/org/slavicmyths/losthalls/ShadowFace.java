@@ -1,4 +1,6 @@
 package org.slavicmyths.losthalls;
+import org.slavicmyths.content.runes.RareRuneRuntime;
+import org.slavicmyths.content.runes.Runes;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.*;

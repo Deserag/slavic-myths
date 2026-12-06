@@ -21,14 +21,14 @@ allowed|={'tools/create_resources.py','tools/creative_tab_names.py','tools/acces
 changed=[n for n,h in base.items() if not (ROOT/n).exists() or sha(ROOT/n)!=h]
 require(set(changed)<=allowed,'exact scope whitelist preserves earlier dirty work, loot, bosses, HP, weapons, runes and armor art')
 added={p.relative_to(ROOT).as_posix() for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in base}
-expected_added={f'src/main/java/org/slavicmyths/accessories/{n}.java' for n in ['Accessories','AccessoryRules','AccessoryEvents']}|{f'src/main/java/org/slavicmyths/client/{n}.java' for n in ['AccessoryBodyFit','NewAccessoryRenderer']}
+expected_added={f'src/main/java/org/slavicmyths/content/accessories/{n}.java' for n in ['Accessories','AccessoryRules','AccessoryEvents']}|{f'src/main/java/org/slavicmyths/client/{n}.java' for n in ['AccessoryBodyFit','NewAccessoryRenderer']}
 expected_added|={f'src/main/resources/assets/slavicmyths/models/item/{id}_held148.json' for id in oldids}
 expected_added|={f'src/main/resources/assets/slavicmyths/models/item/{id}.json' for id in newids}
 expected_added|={f'src/main/resources/assets/slavicmyths/textures/item/{id}.png' for id in oldids|newids if f'src/main/resources/assets/slavicmyths/textures/item/{id}.png' not in base}
 expected_added|={'src/main/resources/assets/slavicmyths/textures/entity/accessories148.png'}
 expected_added|={f'src/main/resources/data/slavicmyths/recipe/{id}.json' for id in newids}
 require(added==expected_added,'only six complete new items and exact approved client/held files; no placeholders')
-for p in (ROOT/'src/main/java/org/slavicmyths/accessories').glob('*.java'):require('net.minecraft.client' not in p.read_text(),'common/server client isolation '+p.name)
+for p in (ROOT/'src/main/java/org/slavicmyths/content/accessories').glob('*.java'):require('net.minecraft.client' not in p.read_text(),'common/server client isolation '+p.name)
 old=rows(BEFORE/'src/main/resources/assets/slavicmyths/creative_catalog.tsv');new=rows(A/'creative_catalog.tsv')
 require(set(new)==set(old)|newids,'all legacy item IDs plus only six additions')
 require({k for k in old if old[k]!=new[k]}==set(presentation.TRANSFERS),'exactly 34 old category moves')

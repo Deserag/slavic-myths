@@ -162,7 +162,7 @@ public final class WildlifeEntity extends PathfinderMob {
   if(player==null||getTarget()!=null||fleeTicks>0)return;
   if(kind==Kind.DOE||kind==Kind.STAG){
    if(veles&&distanceToSqr(player)>=14*14*.55*.55)return;
-   org.slavicmyths.item.FolkAccessoryItem.award(player,"wildlife_encounter");
+   org.slavicmyths.content.accessories.FolkAccessoryItem.award(player,"wildlife_encounter");
    danger=player;alertTicks=20;fleeTicks=140;herdEscape=position().subtract(player.position()).multiply(1,0,1).normalize();
    for(var ally:level().getEntitiesOfClass(WildlifeEntity.class,getBoundingBox().inflate(12),a->a!=this&&(a.kind==Kind.STAG||a.kind==Kind.DOE))){ally.danger=player;ally.herdEscape=herdEscape;ally.alertTicks=5+ally.getId()%12;ally.fleeTicks=140;}
    voice("alert",.4F);return;
@@ -223,7 +223,7 @@ public final class WildlifeEntity extends PathfinderMob {
   if(knock>0)target.knockback(knock,getX()-target.getX(),getZ()-target.getZ());
   boolean blocking=target instanceof net.minecraft.server.level.ServerPlayer&&((net.minecraft.server.level.ServerPlayer)target).getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_BLOCKED_BY_SHIELD))>blockedBefore;
   if(blocking&&kind==Kind.BOAR&&target instanceof Player){
-   org.slavicmyths.item.FolkAccessoryItem.award(target,"boar_charge_block");
+   org.slavicmyths.content.accessories.FolkAccessoryItem.award(target,"boar_charge_block");
    Player p=(Player)target;
    p.getCooldowns().addCooldown(p.getUseItem().getItem(),30);p.stopUsingItem();voice("impact",.75F);
   }

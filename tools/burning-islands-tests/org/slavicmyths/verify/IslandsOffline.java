@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.runes.burningislands.MagmaRuneRules;
+import org.slavicmyths.content.runes.burningislands.MagmaRunes;
 import java.util.*;
 import java.nio.file.*;
 import com.google.gson.*;
@@ -65,7 +67,7 @@ public final class IslandsOffline {
   check(!MagmaRuneRules.conflict(List.of("heat"),"magma_1"),"existing heat rune unaffected");
   for(var item:List.of(net.minecraft.world.item.Items.IRON_CHESTPLATE,net.minecraft.world.item.Items.DIAMOND_CHESTPLATE,net.minecraft.world.item.Items.NETHERITE_CHESTPLATE))check(MagmaRunes.supports(new net.minecraft.world.item.ItemStack(item)),"native chestplate support");
   check(!MagmaRunes.supports(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET)),"helmet rejected");
-  check(!org.slavicmyths.rpg.Runes.installationReason(1,2,2,List.of("magma_1"),"magma_2",true).isEmpty(),"forge conflict integration");
+  check(!org.slavicmyths.content.runes.Runes.installationReason(1,2,2,List.of("magma_1"),"magma_2",true).isEmpty(),"forge conflict integration");
   for(int wins=1;wins<=200;wins++)for(int extra=0;extra<=2*wins;extra++){
    int cores=4*wins+extra;int first=MagmaRewardRules.nextCores(wins,cores);
    check(first>=4&&first<=6,"aggregate delivers legal bundle");

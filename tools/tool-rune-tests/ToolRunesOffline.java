@@ -4,7 +4,7 @@ import net.minecraft.core.*;
 import net.minecraft.nbt.*;
 import net.minecraft.world.item.*;
 import org.slavicmyths.rpg.*;
-import org.slavicmyths.rpg.tools.*;
+import org.slavicmyths.content.runes.tools.*;
 import org.slavicmyths.item.ItemState.RuneState;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.network.codec.ByteBufCodecs;

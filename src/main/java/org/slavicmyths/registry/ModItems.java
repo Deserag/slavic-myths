@@ -67,13 +67,13 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> ICE_CAPTAIN_AXES = ITEMS.register("ice_captain_axes", () -> new org.slavicmyths.winter.WinterPairItem(true));
     public static final DeferredHolder<Item, Item> SNOW_WANDERER_HAMMERS = ITEMS.register("snow_wanderer_hammers", () -> new org.slavicmyths.winter.WinterPairItem(false));
     public static final DeferredHolder<Item, Item> AUKA_FROST_CORE = ITEMS.register("auka_frost_core", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredHolder<Item, Item> FROST_PERMAFROST_RING = ITEMS.register("frost_permafrost_ring", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "ring"));
-    public static final DeferredHolder<Item, Item> WINTER_OWL_FEATHER = ITEMS.register("winter_owl_feather", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "charm"));
-    public static final DeferredHolder<Item, Item> NORTHERN_WOLVERINE_FANG = ITEMS.register("northern_wolverine_fang", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "necklace"));
-    public static final DeferredHolder<Item, Item> ICE_CAPTAIN_BELT = ITEMS.register("ice_captain_belt", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "belt"));
-    public static final DeferredHolder<Item, Item> SNOW_QUEEN_HEART = ITEMS.register("snow_queen_heart", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "necklace"));
-    public static final DeferredHolder<Item, Item> SILENCE_RING = ITEMS.register("silence_ring", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "ring"));
-    public static final DeferredHolder<Item, Item> ICE_CROWN = ITEMS.register("ice_crown", () -> new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.EPIC), "head"));
+    public static final DeferredHolder<Item, Item> FROST_PERMAFROST_RING = ITEMS.register("frost_permafrost_ring", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "ring"));
+    public static final DeferredHolder<Item, Item> WINTER_OWL_FEATHER = ITEMS.register("winter_owl_feather", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "charm"));
+    public static final DeferredHolder<Item, Item> NORTHERN_WOLVERINE_FANG = ITEMS.register("northern_wolverine_fang", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "necklace"));
+    public static final DeferredHolder<Item, Item> ICE_CAPTAIN_BELT = ITEMS.register("ice_captain_belt", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "belt"));
+    public static final DeferredHolder<Item, Item> SNOW_QUEEN_HEART = ITEMS.register("snow_queen_heart", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "necklace"));
+    public static final DeferredHolder<Item, Item> SILENCE_RING = ITEMS.register("silence_ring", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.RARE), "ring"));
+    public static final DeferredHolder<Item, Item> ICE_CROWN = ITEMS.register("ice_crown", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(new Item.Properties().rarity(Rarity.EPIC), "head"));
     public static final DeferredHolder<Item, Item> CRIMSON_PEPPER = ITEMS.register("crimson_pepper",()->new ItemNameBlockItem(ModBlocks.CRIMSON_PEPPER_CROP.get(),properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(.1F).build())));
     public static final DeferredHolder<Item, Item> GARLIC_CLOVE = ITEMS.register("garlic_clove", () -> new ItemNameBlockItem(ModBlocks.GARLIC_CROP.get(), properties()));
     public static final DeferredHolder<Item, Item> HORSERADISH_CUTTING = ITEMS.register("horseradish_cutting", () -> new ItemNameBlockItem(ModBlocks.HORSERADISH_CROP.get(), properties()));
@@ -105,14 +105,14 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> MYTAR_CHAIN = ITEMS.register("mytar_chain", () -> new Item(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> MYTAR_SICKLE = ITEMS.register("mytar_sickle", () -> new SwordItem(net.minecraft.world.item.Tiers.NETHERITE, properties().durability(1150).rarity(Rarity.RARE).attributes(SwordItem.createAttributes(net.minecraft.world.item.Tiers.NETHERITE,15,-2.4F))));
     public static final DeferredHolder<Item, Item> MYTAR_SHACKLED_SICKLE = ITEMS.register("mytar_shackled_sickle", () -> new org.slavicmyths.posad.boss.ShackledSickleItem(net.minecraft.world.item.Tiers.NETHERITE,properties().durability(1500).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(net.minecraft.world.item.Tiers.NETHERITE,20,-2.7F))));
-    public static final DeferredHolder<Item, Item> MYTAR_PURSE = ITEMS.register("mytar_purse", () -> new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE), "belt"));
+    public static final DeferredHolder<Item, Item> MYTAR_PURSE = ITEMS.register("mytar_purse", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE), "belt"));
     public static final DeferredHolder<Item, Item> BAUK_FANG = ITEMS.register("bauk_fang", () -> new Item(properties().rarity(Rarity.RARE).stacksTo(1)));
     public static final DeferredHolder<Item, Item> BAUK_HIDE = ITEMS.register("bauk_hide", () -> new Item(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> BAUK_WOOL = ITEMS.register("bauk_wool", () -> new Item(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> BAUK_CLOAK = ITEMS.register("bauk_cloak", () -> new org.slavicmyths.posad.boss.BaukCloakItem(properties().rarity(Rarity.EPIC)));
     public static final DeferredHolder<Item, Item> BAUK_CLAW = ITEMS.register("bauk_claw", () -> new Item(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> BAUK_HEAD_ITEM = ITEMS.register("bauk_head", () -> new BlockItem(ModBlocks.BAUK_HEAD.get(), properties().stacksTo(1).rarity(Rarity.EPIC)) { @Override public net.minecraft.network.chat.Component getName(ItemStack stack) { return net.minecraft.network.chat.Component.translatableWithFallback("block.slavicmyths.bauk_head", "Голова Баука"); } });
-    public static final DeferredHolder<Item, Item> BAUK_HIDE_CHARM_ITEM = ITEMS.register("bauk_hide_charm", () -> new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.EPIC), "charm"));
+    public static final DeferredHolder<Item, Item> BAUK_HIDE_CHARM_ITEM = ITEMS.register("bauk_hide_charm", () -> new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.EPIC), "charm"));
     public static final DeferredHolder<Item,Item> SILVER_BLOCK=ITEMS.register("silver_block",()->new BlockItem(ModBlocks.SILVER_BLOCK.get(),properties()));
     public static final DeferredHolder<Item,Item> MOR_FLASK=ITEMS.register("mor_flask",()->new org.slavicmyths.mor.MorFlaskItem(properties()));
     public static final DeferredHolder<Item,Item> ANCIENT_DEPTHS_MAP=ITEMS.register("ancient_depths_map",()->new org.slavicmyths.depths.DepthsMapItem(properties()));
@@ -215,14 +215,14 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> HONEY_BAKED_APPLE = ITEMS.register("honey_baked_apple", () -> new Item(properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.5F).build())));
     public static final DeferredHolder<Item, Item> RITUAL_BOWL = ITEMS.register("ritual_bowl", () -> new Item(properties()));
     public static final DeferredHolder<Item, Item> THUNDER_AXE = ITEMS.register("thunder_axe", () -> new org.slavicmyths.item.ThunderAxeItem(ModGear.PERUNITE, properties().rarity(Rarity.RARE)));
-    public static final DeferredHolder<Item, Item> PERUN_CHARM = ITEMS.register("perun_charm", () -> new org.slavicmyths.item.PerunCharmItem(properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredHolder<Item, Item> PERUN_CHARM = ITEMS.register("perun_charm", () -> new org.slavicmyths.content.accessories.PerunCharmItem(properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> CARVED_OAK_PILLAR = ITEMS.register("carved_oak_pillar", () -> new BlockItem(ModBlocks.CARVED_OAK_PILLAR.get(), properties()));
     public static final DeferredHolder<Item, Item> CARVED_BIRCH_PLANKS = ITEMS.register("carved_birch_planks", () -> new BlockItem(ModBlocks.CARVED_BIRCH_PLANKS.get(), properties()));
     public static final DeferredHolder<Item, Item> CARVED_OAK_BLOCK = ITEMS.register("carved_oak_block", () -> new BlockItem(ModBlocks.CARVED_OAK_BLOCK.get(), properties()));
     public static final DeferredHolder<Item, Item> STRAW_BLOCK = ITEMS.register("straw_block", () -> new BlockItem(ModBlocks.STRAW_BLOCK.get(), properties()));
     public static final DeferredHolder<Item, Item> AMBER = ITEMS.register("amber", () -> new Item(properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> AMBER_BLOCK = ITEMS.register("amber_block", () -> new BlockItem(ModBlocks.AMBER_BLOCK.get(), properties()));
-    public static final DeferredHolder<Item, Item> AMBER_CHARM = ITEMS.register("amber_charm", () -> new org.slavicmyths.item.AmberCharmItem(properties()));
+    public static final DeferredHolder<Item, Item> AMBER_CHARM = ITEMS.register("amber_charm", () -> new org.slavicmyths.content.accessories.AmberCharmItem(properties()));
     public static final DeferredHolder<Item, Item> CARVED_STAFF = ITEMS.register("carved_staff", () -> new SwordItem(Tiers.WOOD, properties().attributes(SwordItem.createAttributes(Tiers.WOOD, 2, -2.8F))));
     public static final DeferredHolder<Item, Item> STORM_STAFF = ITEMS.register("storm_staff", () -> new org.slavicmyths.item.StormStaffItem(properties().stacksTo(1).durability(240).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> CLUB = ITEMS.register("club", () -> new org.slavicmyths.item.ClubItem(properties()));
@@ -235,9 +235,9 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> BERRY_MORS = ITEMS.register("berry_mors", () -> new org.slavicmyths.item.BerryMorsItem(properties().stacksTo(1).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).alwaysEdible().build())));
     public static final DeferredHolder<Item, Item> FOREST_MIX = ITEMS.register("forest_mix", () -> new Item(properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build())));
     public static final DeferredHolder<Item, Item> WALL_CARVING = ITEMS.register("wall_carving", () -> new BlockItem(ModBlocks.WALL_CARVING.get(), properties()));
-    public static final DeferredHolder<Item, Item> FOREST_CHARM = ITEMS.register("forest_charm", () -> new org.slavicmyths.item.SimpleCharmItem("forest_charm", properties()));
-    public static final DeferredHolder<Item, Item> HUNTER_CHARM = ITEMS.register("hunter_charm", () -> new org.slavicmyths.item.SimpleCharmItem("hunter_charm", properties()));
-    public static final DeferredHolder<Item, Item> TRAVELER_CHARM = ITEMS.register("traveler_charm", () -> new org.slavicmyths.item.SimpleCharmItem("traveler_charm", properties()));
+    public static final DeferredHolder<Item, Item> FOREST_CHARM = ITEMS.register("forest_charm", () -> new org.slavicmyths.content.accessories.SimpleCharmItem("forest_charm", properties()));
+    public static final DeferredHolder<Item, Item> HUNTER_CHARM = ITEMS.register("hunter_charm", () -> new org.slavicmyths.content.accessories.SimpleCharmItem("hunter_charm", properties()));
+    public static final DeferredHolder<Item, Item> TRAVELER_CHARM = ITEMS.register("traveler_charm", () -> new org.slavicmyths.content.accessories.SimpleCharmItem("traveler_charm", properties()));
     public static final DeferredHolder<Item, Item> RETAINER_SHIELD = ITEMS.register("retainer_shield", () -> new org.slavicmyths.item.MythShieldItem(properties().durability(280)));
     public static final DeferredHolder<Item, Item> PERUNITE_SHIELD = ITEMS.register("perunite_shield", () -> new org.slavicmyths.item.MythShieldItem(properties().durability(420).rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> THUNDER_SPEAR = ITEMS.register("thunder_spear", () -> new org.slavicmyths.item.HeavyWeaponItem(ModGear.PERUNITE, 6, -2.9F, 0.18, properties().rarity(Rarity.RARE)));
@@ -331,12 +331,12 @@ public final class ModItems {
     private static DeferredHolder<Item, Item> food(String id,int nutrition,float saturation){return ITEMS.register(id,()->new Item(properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build())));}
     private static DeferredHolder<Item, Item> stew(String id,int nutrition,float saturation){return ITEMS.register(id,()->new Item(properties().stacksTo(1).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).usingConvertsTo(Items.BOWL).build())));}
     private static DeferredHolder<Item, Item> egg(String id,java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> type,int primary,int secondary){return ITEMS.register(id,()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(type,primary,secondary,properties()));}
-    public static final DeferredHolder<Item, Item> INVISIBILITY_CAP=ITEMS.register("invisibility_cap",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"head"));
-    public static final DeferredHolder<Item, Item> RETRIBUTION_CHARM=ITEMS.register("retribution_charm",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"charm"));
-    public static final DeferredHolder<Item, Item> PERUN_RING=ITEMS.register("perun_ring",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"ring"));
-    public static final DeferredHolder<Item, Item> VELES_AMULET=ITEMS.register("veles_amulet",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
-    public static final DeferredHolder<Item, Item> HUNTER_BELT=ITEMS.register("hunter_belt",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"belt"));
-    public static final DeferredHolder<Item, Item> RESIN_RING=ITEMS.register("resin_ring",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"ring"));
+    public static final DeferredHolder<Item, Item> INVISIBILITY_CAP=ITEMS.register("invisibility_cap",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"head"));
+    public static final DeferredHolder<Item, Item> RETRIBUTION_CHARM=ITEMS.register("retribution_charm",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"charm"));
+    public static final DeferredHolder<Item, Item> PERUN_RING=ITEMS.register("perun_ring",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"ring"));
+    public static final DeferredHolder<Item, Item> VELES_AMULET=ITEMS.register("veles_amulet",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
+    public static final DeferredHolder<Item, Item> HUNTER_BELT=ITEMS.register("hunter_belt",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"belt"));
+    public static final DeferredHolder<Item, Item> RESIN_RING=ITEMS.register("resin_ring",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"ring"));
     public static final DeferredHolder<Item, Item> SEVEN_LEAGUE_BOOTS=ITEMS.register("seven_league_boots",()->new org.slavicmyths.item.SevenLeagueBoots(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> KITCHEN_TABLE=ITEMS.register("kitchen_table",()->new BlockItem(ModBlocks.KITCHEN_TABLE.get(),properties()));
     public static final DeferredHolder<Item, Item> ROLLING_PIN=ITEMS.register("rolling_pin",()->new Item(properties().stacksTo(1)));
@@ -368,7 +368,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> POOL_PEARL=ITEMS.register("pool_pearl",()->new Item(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> ANCIENT_WATER_SIGN=ITEMS.register("ancient_water_sign",()->new org.slavicmyths.depth.WaterSignItem(properties().rarity(Rarity.UNCOMMON)));
     public static final DeferredHolder<Item, Item> POOL_SPEAR=ITEMS.register("pool_spear",()->new org.slavicmyths.depth.PoolSpear(properties().rarity(Rarity.RARE)));
-    public static final DeferredHolder<Item, Item> DEPTH_AMULET=ITEMS.register("depth_amulet",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
+    public static final DeferredHolder<Item, Item> DEPTH_AMULET=ITEMS.register("depth_amulet",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
     public static final DeferredHolder<Item, Item> VODYANOY_NET=ITEMS.register("vodyanoy_net",()->new org.slavicmyths.depth.VodyanoyNetItem(properties().rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> POOL_STONE=ITEMS.register("pool_stone",()->new BlockItem(ModBlocks.POOL_STONE.get(),properties()));
     public static final DeferredHolder<Item, Item> ELDER_VODYANOY_SPAWN_EGG=egg("elder_vodyanoy_spawn_egg",ModEntities.ELDER_VODYANOY,0x3f5149,0x889273);
@@ -398,9 +398,9 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> RESTORED_SPEAR=ITEMS.register("restored_spear",()->new org.slavicmyths.kurgan.BurialWeapon(true,false,properties()));
     public static final DeferredHolder<Item, Item> ANCIENT_CHEKAN=ITEMS.register("ancient_chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.STONE,5,1.2F,.22F,.12F,properties().durability(90)));
     public static final DeferredHolder<Item, Item> CHEKAN=ITEMS.register("chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.IRON,6,1.3F,.3F,.15F,properties().durability(400)));
-    public static final DeferredHolder<Item, Item> LUNULA=ITEMS.register("lunula",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
-    public static final DeferredHolder<Item, Item> GRIVNA=ITEMS.register("grivna",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
-    public static final DeferredHolder<Item, Item> GRAVE_WARD=ITEMS.register("grave_ward",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"charm"));
+    public static final DeferredHolder<Item, Item> LUNULA=ITEMS.register("lunula",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
+    public static final DeferredHolder<Item, Item> GRIVNA=ITEMS.register("grivna",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"necklace"));
+    public static final DeferredHolder<Item, Item> GRAVE_WARD=ITEMS.register("grave_ward",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.UNCOMMON),"charm"));
     public static final DeferredHolder<Item, Item> ANCIENT_FIBULA=ITEMS.register("ancient_fibula",()->new Item(properties()));
     public static final DeferredHolder<Item, Item> ANCIENT_COMB=ITEMS.register("ancient_comb",()->new Item(properties()));
     public static final DeferredHolder<Item, Item> ANCIENT_BEADS=ITEMS.register("ancient_beads",()->new Item(properties()));
@@ -430,11 +430,11 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> OHOTNICHIY_ROG=ITEMS.register("ohotnichiy_rog",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(1),org.slavicmyths.hunt.HuntItems.Role.HORN));
     public static final DeferredHolder<Item, Item> MESHOCHEK_TROFEEV=ITEMS.register("meshochek_trofeev",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(1),org.slavicmyths.hunt.HuntItems.Role.POUCH));
     public static final DeferredHolder<Item, Item> PUSTOY_RITUALNY_SOSUD=ITEMS.register("pustoy_ritualny_sosud",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(16).rarity(Rarity.UNCOMMON),org.slavicmyths.hunt.HuntItems.Role.VESSEL));
-    public static final DeferredHolder<Item, Item> ZOLNY_OBEREG=ITEMS.register("zolny_obereg",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
-    public static final DeferredHolder<Item, Item> VOLCHIY_POYAS=ITEMS.register("volchiy_poyas",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"belt"));
+    public static final DeferredHolder<Item, Item> ZOLNY_OBEREG=ITEMS.register("zolny_obereg",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
+    public static final DeferredHolder<Item, Item> VOLCHIY_POYAS=ITEMS.register("volchiy_poyas",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"belt"));
     public static final DeferredHolder<Item, Item> PYLAYUSCHAYA_CHESHUYA=ITEMS.register("pylayuschaya_cheshuya",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(32),org.slavicmyths.hunt.HuntItems.Role.ASH));
     public static final DeferredHolder<Item, Item> OGNENNOE_PERO=ITEMS.register("ognennoe_pero",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(16).rarity(Rarity.UNCOMMON),org.slavicmyths.hunt.HuntItems.Role.SPARK));
-    public static final DeferredHolder<Item, Item> OBEREG_PADAYUSCHEY_ZVEZDY=ITEMS.register("obereg_padayuschey_zvezdy",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
+    public static final DeferredHolder<Item, Item> OBEREG_PADAYUSCHEY_ZVEZDY=ITEMS.register("obereg_padayuschey_zvezdy",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.RARE),"necklace"));
     public static final DeferredHolder<Item, Item> UZEL_PODVEYA=ITEMS.register("uzel_podveya",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(16).rarity(Rarity.UNCOMMON),org.slavicmyths.hunt.HuntItems.Role.FANG));
     public static final DeferredHolder<Item, Item> VIHREVAYA_NIT=ITEMS.register("vihrevaya_nit",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(32),org.slavicmyths.hunt.HuntItems.Role.CLAW));
     public static final DeferredHolder<Item, Item> VETROVOY_UZEL=ITEMS.register("vetrovoy_uzel",()->new org.slavicmyths.hunt.WindKnotItem(properties().stacksTo(1).rarity(Rarity.RARE)));
@@ -451,8 +451,8 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> NABOYKA_TUGARINA=ITEMS.register("naboyka_tugarina",()->new org.slavicmyths.hunt.HuntItems(properties().stacksTo(8).rarity(Rarity.UNCOMMON),org.slavicmyths.hunt.HuntItems.Role.FANG));
     public static final DeferredHolder<Item, Item> UZEL_DURNOY_DOLI=ITEMS.register("uzel_durnoy_doli",()->new org.slavicmyths.hunt.BossRitualItem(properties().stacksTo(1).rarity(Rarity.EPIC),org.slavicmyths.hunt.BossKind.LIKHO));
     public static final DeferredHolder<Item, Item> STEPNOY_SHTANDART=ITEMS.register("stepnoy_shtandart",()->new org.slavicmyths.hunt.BossRitualItem(properties().stacksTo(1).rarity(Rarity.EPIC),org.slavicmyths.hunt.BossKind.TUGARIN));
-    public static final DeferredHolder<Item, Item> ODNOGLAZYY_OBEREG=ITEMS.register("odnoglazyy_obereg",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.EPIC),"necklace"));
-    public static final DeferredHolder<Item, Item> POYAS_TUGARINA=ITEMS.register("poyas_tugarina",()->new org.slavicmyths.item.FolkAccessoryItem(properties().rarity(Rarity.EPIC),"belt"));
+    public static final DeferredHolder<Item, Item> ODNOGLAZYY_OBEREG=ITEMS.register("odnoglazyy_obereg",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.EPIC),"necklace"));
+    public static final DeferredHolder<Item, Item> POYAS_TUGARINA=ITEMS.register("poyas_tugarina",()->new org.slavicmyths.content.accessories.FolkAccessoryItem(properties().rarity(Rarity.EPIC),"belt"));
     public static final DeferredHolder<Item, Item> LIKHO_ONE_EYED_SPAWN_EGG=egg("likho_one_eyed_spawn_egg",ModEntities.LIKHO_ONE_EYED,0x1E1B1D,0xC7A77A);
     public static final DeferredHolder<Item, Item> TUGARIN_ZMEY_SPAWN_EGG=egg("tugarin_zmey_spawn_egg",ModEntities.TUGARIN_ZMEY,0x8F3D2F,0xC99B45);
     private ModItems() { }

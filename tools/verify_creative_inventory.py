@@ -62,7 +62,7 @@ sequence(['blank_rune_1','blank_rune_2','blank_rune_3','rune_earth_lord_iv','run
 require(all(catalog[id]['category']=='weapons' for id in ['karachun_scythe','noon_sickle','morozko_staff','poloz_whip']),'all unique combat items')
 require(all(catalog[id]['category']=='tools' for id in ['sickle','field_hoe','butchering_knife','perunite_axe','rune_chisel']),'working tools separated')
 # Compare numeric rune tiers to actual shared definitions and typed recipe substrates.
-balance=(ROOT/'src/main/java/org/slavicmyths/rpg/RuneBalance.java').read_text()
+balance=(ROOT/'src/main/java/org/slavicmyths/content/runes/RuneBalance.java').read_text()
 for id,tier in re.findall(r'new Definition\("([a-z_]+)",(\d),',balance):
     require(catalog['rune_'+id]['group']=='runes_'+('I' if tier=='1' else 'II'),'actual shared rune tier '+id)
 for path in (RES/'data/slavicmyths/recipe').glob('*.json'):

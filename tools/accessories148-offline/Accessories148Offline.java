@@ -8,7 +8,7 @@ import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.world.entity.LivingEntity;
-import org.slavicmyths.accessories.AccessoryRules;
+import org.slavicmyths.content.accessories.AccessoryRules;
 import org.joml.Matrix4f;
 
 /** Native mesh/UV and shared production policies only. No entity, world or game creation. */

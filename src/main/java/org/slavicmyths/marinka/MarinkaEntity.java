@@ -1,4 +1,5 @@
 package org.slavicmyths.marinka;
+import org.slavicmyths.content.runes.marinka.WitchRune;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
