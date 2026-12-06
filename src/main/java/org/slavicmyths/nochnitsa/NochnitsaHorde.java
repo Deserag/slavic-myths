@@ -1,5 +1,7 @@
 package org.slavicmyths.nochnitsa;
 
+import org.slavicmyths.entity.creatures.spirits.NochnitsaEntity;
+
 import java.util.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;

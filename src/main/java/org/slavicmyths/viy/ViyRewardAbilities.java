@@ -184,7 +184,7 @@ public final class ViyRewardAbilities {
         LivingEntity target=choice(owner);
         if(target!=null&&mob.distanceToSqr(target)<=32*32){
             if(mob.getTarget()!=target)mob.setTarget(target);
-            if(mob instanceof org.slavicmyths.nochnitsa.NochnitsaEntity)mob.getNavigation().moveTo(target,1.2);
+            if(mob instanceof org.slavicmyths.entity.creatures.spirits.NochnitsaEntity)mob.getNavigation().moveTo(target,1.2);
         }else{
             mob.setTarget(null);
             if(mob.distanceToSqr(owner)>16)mob.getNavigation().moveTo(owner,1.15);

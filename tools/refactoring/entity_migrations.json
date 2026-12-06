@@ -155,6 +155,16 @@
       "old": "org.slavicmyths.wolverine.NorthernWolverine",
       "new": "org.slavicmyths.entity.boss.winter.NorthernWolverine",
       "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
+    },
+    {
+      "old": "org.slavicmyths.swamp.BolotnikEntity",
+      "new": "org.slavicmyths.entity.creatures.water.BolotnikEntity",
+      "baseline": "70a5eb138cd714863326a8fb40cb0948e4410451"
+    },
+    {
+      "old": "org.slavicmyths.nochnitsa.NochnitsaEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.NochnitsaEntity",
+      "baseline": "70a5eb138cd714863326a8fb40cb0948e4410451"
     }
   ],
   "registration_baselines": [
@@ -173,6 +183,10 @@
     {
       "path": "src/main/java/org/slavicmyths/wolverine/WolverineContent.java",
       "baseline": "92e7d7ecdd2343df734066801f207af4b9d574b4"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/nochnitsa/NochnitsaContent.java",
+      "baseline": "70a5eb138cd714863326a8fb40cb0948e4410451"
     }
   ]
 }

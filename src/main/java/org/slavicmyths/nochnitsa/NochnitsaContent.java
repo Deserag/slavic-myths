@@ -1,5 +1,7 @@
 package org.slavicmyths.nochnitsa;
 
+import org.slavicmyths.entity.creatures.spirits.NochnitsaEntity;
+
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import java.util.*;
 import com.mojang.serialization.MapCodec;

@@ -1,4 +1,9 @@
-package org.slavicmyths.nochnitsa;
+package org.slavicmyths.entity.creatures.spirits;
+
+import org.slavicmyths.nochnitsa.NochnitsaRules;
+import org.slavicmyths.nochnitsa.NochnitsaConfig;
+import org.slavicmyths.nochnitsa.NochnitsaContent;
+import org.slavicmyths.nochnitsa.NochnitsaHorde;
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
