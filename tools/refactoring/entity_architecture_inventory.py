@@ -9,39 +9,8 @@ from collections import Counter, defaultdict
 ROOT = Path(__file__).resolve().parents[2]
 JAVA = ROOT / "src/main/java/org/slavicmyths"
 PREFIX = "org.slavicmyths."
-MOVED = {
-    "AttackTimeline": PREFIX + "entity.ai.AttackTimeline",
-    "WildlifeFamilyPlan": PREFIX + "entity.spawn.WildlifeFamilyPlan",
-    "HotStoneEntity": PREFIX + "entity.projectile.HotStoneEntity",
-    "OvinnikEntity": PREFIX + "entity.boss.hunt.OvinnikEntity",
-    "VolkolakEntity": PREFIX + "entity.boss.hunt.VolkolakEntity",
-    "LandSpiritEntity": PREFIX + "entity.creatures.spirits.LandSpiritEntity",
-    "BannikEntity": PREFIX + "entity.creatures.spirits.BannikEntity",
-    "DomovoyEntity": PREFIX + "entity.creatures.spirits.DomovoyEntity",
-    "IgoshaEntity": PREFIX + "entity.creatures.spirits.IgoshaEntity",
-    "KikimoraEntity": PREFIX + "entity.creatures.spirits.KikimoraEntity",
-    "LeshyEntity": PREFIX + "entity.creatures.spirits.LeshyEntity",
-    "PolevikEntity": PREFIX + "entity.creatures.spirits.PolevikEntity",
-    "PoludnitsaEntity": PREFIX + "entity.creatures.spirits.PoludnitsaEntity",
-    "WildlifeEntity": PREFIX + "entity.creatures.wildlife.WildlifeEntity",
-}
-MOVED_WATER = {
-    "WaterSpirit": PREFIX + "entity.creatures.water.WaterSpirit",
-    "RusalkaEntity": PREFIX + "entity.creatures.water.RusalkaEntity",
-    "VodyanoyEntity": PREFIX + "entity.creatures.water.VodyanoyEntity",
-    "RiverFish": PREFIX + "entity.creatures.wildlife.RiverFish",
-}
-MOVED.update(MOVED_WATER)
-MOVED_COMBAT = {
-    "BossThreat": PREFIX + "entity.boss.targeting.BossThreat",
-    "LivingThreatBoss": PREFIX + "entity.boss.targeting.LivingThreatBoss",
-}
-MOVED.update(MOVED_COMBAT)
-MOVED_AUKA = {
-    "AukaBoss": PREFIX + "entity.boss.auka.AukaBoss",
-    "AukaMinion": PREFIX + "entity.boss.auka.AukaMinion",
-}
-MOVED.update(MOVED_AUKA)
+MANIFEST = json.loads((ROOT / "tools/refactoring/entity_migrations.json").read_text(encoding="utf-8"))
+MOVED = {row["old"]: row["new"] for row in MANIFEST["migrations"]}
 DECLARATION = re.compile(r"\b(?:class|record|interface|enum)\s+(\w+)\s*(?:<[^>{}]+>)?\s*(?:extends\s+([\w.]+))?")
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;", re.M)
 PACKAGE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
@@ -55,7 +24,7 @@ def main():
     errors = []
     layout_candidates = []
     symbol_references = defaultdict(list)
-    references = {name: [] for name in MOVED}
+    references = {legacy: [] for legacy in MOVED}
     for path in tracked:
         if not path or not path.startswith(ACTIVE):
             continue
@@ -63,16 +32,16 @@ def main():
         if file.suffix not in (".java", ".json", ".gradle", ".py", ".yml", ".yaml", ".toml"):
             continue
         content = file.read_text(encoding="utf-8", errors="replace")
-        if path != "tools/refactoring/entity_architecture_inventory.py":
-            for name, new in MOVED.items():
-                legacy = PREFIX + ("water." if name in MOVED_WATER else "combat." if name in MOVED_COMBAT else "auka." if name in MOVED_AUKA else "entity.") + name
+        if path not in ("tools/refactoring/entity_architecture_inventory.py", "tools/refactoring/entity_migrations.json", "tools/refactoring/entity_migration_contract.py"):
+            for legacy, new in MOVED.items():
+                name = legacy.rsplit(".", 1)[-1]
                 if legacy in content or legacy.replace(".", "/") + ".java" in content:
                     if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
                         errors.append("stale migrated reference: " + path + " -> " + legacy)
                     else:
                         layout_candidates.append("historical tool reference: " + path + " -> " + legacy)
                 if re.search(r"\b" + name + r"\b", content):
-                    references[name].append(path)
+                    references[legacy].append(path)
         if file.suffix == ".java" and file.is_relative_to(JAVA):
             sources[path] = content
             for symbol in set(re.findall(r"\b[A-Za-z_$][\w$]*\b", content)):
@@ -83,7 +52,7 @@ def main():
                 expected = expected[:-1]
             if not package or package[1] != expected:
                 layout_candidates.append("package/path mismatch: " + path)
-                if file.stem in MOVED:
+                if any(file.stem == new.rsplit('.', 1)[-1] for new in MOVED.values()):
                     errors.append("migrated " + layout_candidates[-1])
     rows = []
     for path, content in sources.items():

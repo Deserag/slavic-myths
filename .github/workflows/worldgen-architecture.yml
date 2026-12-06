@@ -17,6 +17,7 @@ jobs:
           python-version: '3.12'
       - run: python tools/refactoring/command_registration_audit.py
       - run: python tools/refactoring/entity_architecture_inventory.py
+      - run: python tools/refactoring/entity_migration_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py

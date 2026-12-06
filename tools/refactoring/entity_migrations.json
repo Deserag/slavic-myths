@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "migrations": [
+    {
+      "old": "org.slavicmyths.entity.AttackTimeline",
+      "new": "org.slavicmyths.entity.ai.AttackTimeline",
+      "baseline": "0ec2a3f3501ac324e32fa48f50359781fe0eeaf5"
+    },
+    {
+      "old": "org.slavicmyths.entity.WildlifeFamilyPlan",
+      "new": "org.slavicmyths.entity.spawn.WildlifeFamilyPlan",
+      "baseline": "6b51764c0a47c1aeaff79acac89dc0f4a0539e2a"
+    },
+    {
+      "old": "org.slavicmyths.entity.HotStoneEntity",
+      "new": "org.slavicmyths.entity.projectile.HotStoneEntity",
+      "baseline": "1d0b5701f26aec01063dc120191eb511a72c0d37"
+    },
+    {
+      "old": "org.slavicmyths.entity.OvinnikEntity",
+      "new": "org.slavicmyths.entity.boss.hunt.OvinnikEntity",
+      "baseline": "1d0b5701f26aec01063dc120191eb511a72c0d37"
+    },
+    {
+      "old": "org.slavicmyths.entity.VolkolakEntity",
+      "new": "org.slavicmyths.entity.boss.hunt.VolkolakEntity",
+      "baseline": "1d0b5701f26aec01063dc120191eb511a72c0d37"
+    },
+    {
+      "old": "org.slavicmyths.entity.LandSpiritEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.LandSpiritEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.BannikEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.BannikEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.DomovoyEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.DomovoyEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.IgoshaEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.IgoshaEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.KikimoraEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.KikimoraEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.LeshyEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.LeshyEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.PolevikEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.PolevikEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.PoludnitsaEntity",
+      "new": "org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity",
+      "baseline": "83d602940b99e01fe52f965d3597923ea29cb7e0"
+    },
+    {
+      "old": "org.slavicmyths.entity.WildlifeEntity",
+      "new": "org.slavicmyths.entity.creatures.wildlife.WildlifeEntity",
+      "baseline": "4bba413e07d3b4aac4565986d948ce2dd67e41fd"
+    },
+    {
+      "old": "org.slavicmyths.water.WaterSpirit",
+      "new": "org.slavicmyths.entity.creatures.water.WaterSpirit",
+      "baseline": "dba561c3547ceba84e9342e7306fa644c0500067"
+    },
+    {
+      "old": "org.slavicmyths.water.RusalkaEntity",
+      "new": "org.slavicmyths.entity.creatures.water.RusalkaEntity",
+      "baseline": "dba561c3547ceba84e9342e7306fa644c0500067"
+    },
+    {
+      "old": "org.slavicmyths.water.VodyanoyEntity",
+      "new": "org.slavicmyths.entity.creatures.water.VodyanoyEntity",
+      "baseline": "dba561c3547ceba84e9342e7306fa644c0500067"
+    },
+    {
+      "old": "org.slavicmyths.water.RiverFish",
+      "new": "org.slavicmyths.entity.creatures.wildlife.RiverFish",
+      "baseline": "dba561c3547ceba84e9342e7306fa644c0500067"
+    },
+    {
+      "old": "org.slavicmyths.combat.BossThreat",
+      "new": "org.slavicmyths.entity.boss.targeting.BossThreat",
+      "baseline": "d221a1390cbafd1e5f56d9e82f0a7dcfa8c97da1"
+    },
+    {
+      "old": "org.slavicmyths.combat.LivingThreatBoss",
+      "new": "org.slavicmyths.entity.boss.targeting.LivingThreatBoss",
+      "baseline": "d221a1390cbafd1e5f56d9e82f0a7dcfa8c97da1"
+    },
+    {
+      "old": "org.slavicmyths.auka.AukaBoss",
+      "new": "org.slavicmyths.entity.boss.auka.AukaBoss",
+      "baseline": "6e19d7a0716034162368ed7b54087dcad922dcd7"
+    },
+    {
+      "old": "org.slavicmyths.auka.AukaMinion",
+      "new": "org.slavicmyths.entity.boss.auka.AukaMinion",
+      "baseline": "6e19d7a0716034162368ed7b54087dcad922dcd7"
+    }
+  ],
+  "registration_baselines": [
+    {
+      "path": "src/main/java/org/slavicmyths/registry/ModEntities.java",
+      "baseline": "1d0b5701f26aec01063dc120191eb511a72c0d37"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/auka/AukaContent.java",
+      "baseline": "6e19d7a0716034162368ed7b54087dcad922dcd7"
+    }
+  ]
+}
