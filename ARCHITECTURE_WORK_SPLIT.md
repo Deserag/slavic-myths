@@ -114,3 +114,7 @@ classification (including ammunition/service variants) before further migration.
 Recommended next Codex coding slice: classify that remaining coverage, then one native
 weapon family. Global dependency/system audit and combined-branch/runtime acceptance
 remain distinct open work; no game launch or performance claim in this synchronization.
+
+Legacy weapon continuation started: complete 100-ID reference inventory recorded in
+tools/refactoring/fixtures/legacy-weapon-inventory.json. Current checkpoint and next
+implementation: docs/refactoring/LEGACY_WEAPON_CONTINUATION.md.
