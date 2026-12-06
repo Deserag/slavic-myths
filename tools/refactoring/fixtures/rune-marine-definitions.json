@@ -1,0 +1,84 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/marine/MarineRunes.java",
+    "pairs": [
+      [
+        "register(MarineRuneDefinition.TIDE.id())",
+        "register(\"tide\")"
+      ],
+      [
+        "register(MarineRuneDefinition.ABYSS.id())",
+        "register(\"abyss\")"
+      ],
+      [
+        "register(MarineRuneDefinition.STORM.id())",
+        "register(\"storm\")"
+      ],
+      [
+        "MarineRuneDefinition.WALK_MODIFIER",
+        "\"rune_tide_walk\""
+      ],
+      [
+        "MarineRuneDefinition.SWIM_MODIFIER",
+        "\"rune_tide_swim\""
+      ],
+      [
+        "MarineRuneDefinition.VISION_KEY",
+        "\"SlavicMarineRuneAbyssNightVision\""
+      ],
+      [
+        "MarineRuneDefinition.STORM_READY_KEY",
+        "\"SlavicMarineRuneStormReady\""
+      ],
+      [
+        "VISION_TICKS = MarineRuneDefinition.VISION_TICKS",
+        "VISION_TICKS = 260"
+      ],
+      [
+        "STORM_TICKS = MarineRuneDefinition.STORM_COOLDOWN_TICKS",
+        "STORM_TICKS = 160"
+      ],
+      [
+        "return MarineRuneDefinition.contains(id);",
+        "return id.equals(\"tide\") || id.equals(\"abyss\") || id.equals(\"storm\");"
+      ],
+      [
+        "WALK, tide, MarineRuneDefinition.WALK_BONUS",
+        "WALK, tide, .10D"
+      ],
+      [
+        "SWIM, tide, MarineRuneDefinition.SWIM_BONUS",
+        "SWIM, tide, .15D"
+      ],
+      [
+        "active.getDuration() < MarineRuneDefinition.VISION_REFRESH_BELOW",
+        "active.getDuration() < 220"
+      ],
+      [
+        "getBoundingBox().inflate(MarineRuneDefinition.CHAIN_RADIUS)",
+        "getBoundingBox().inflate(2D)"
+      ],
+      [
+        "damageSources().magic(), MarineRuneDefinition.CHAIN_DAMAGE",
+        "damageSources().magic(), 1F"
+      ],
+      [
+        "++jumped >= MarineRuneDefinition.CHAIN_TARGET_LIMIT",
+        "++jumped >= 2"
+      ],
+      [
+        "e.getNewDamage() + MarineRuneDefinition.DIRECT_DAMAGE",
+        "e.getNewDamage() + 2F"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RuneDefinition.java",
+    "pairs": [
+      [
+        "for(String id:org.slavicmyths.content.runes.marine.MarineRuneDefinition.IDS)ALL.put(id,new RuneDefinition(id,Map.of(),org.slavicmyths.content.runes.marine.MarineRuneDefinition.LEGACY_CATEGORIES))",
+        "for(String id:List.of(\"tide\",\"abyss\",\"storm\"))ALL.put(id,new RuneDefinition(id,Map.of(),Set.of(\"armor\",\"spear\")))"
+      ]
+    ]
+  }
+]

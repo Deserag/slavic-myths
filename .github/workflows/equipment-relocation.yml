@@ -31,6 +31,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: python -m pip install -r tools/sand_king/requirements.txt Pillow
       - run: python tools/refactoring/equipment_architecture_contract.py
+      - run: python tools/refactoring/rune_architecture_contract.py
       - run: python tools/refactoring/equipment_relocation_check.py
       - run: chmod +x gradlew && ./gradlew clean build -PruneReworkOfflineCheck -PruneFoundationOfflineCheck -ParmorOfflineCheck -PrareRuneOfflineCheck verifyRuneRework verifyRuneFoundation verifyArmorRunes verifyRareRunes --console=plain
       - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check -PweaponRuntimeCheck -PweaponArchitectureOnly -PnetherBossCheck -I tools/winters-offline.gradle compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava compileWeaponCheckJava compileNetherBossCheckJava wintersOfflineChecks --console=plain
@@ -61,3 +62,9 @@ jobs:
           mkdir -p build/refactoring/equipment-definitions
           javac --release 21 -encoding UTF-8 -d build/refactoring/equipment-definitions src/main/java/org/slavicmyths/content/accessories/AccessoryDefinitions.java src/main/java/org/slavicmyths/content/armor/ArmorDefinitions.java src/main/java/org/slavicmyths/content/accessories/znakharstvo/JewelryDefinition.java src/main/java/org/slavicmyths/content/accessories/sisters/SisterArtifactDefinitions.java src/main/java/org/slavicmyths/content/accessories/industry/IndustryAccessoryDefinition.java tools/refactoring/EquipmentDefinitionsOffline.java
           java -cp build/refactoring/equipment-definitions org.slavicmyths.refactoring.EquipmentDefinitionsOffline
+      - name: Marine rune immutable bootstrap baseline
+        run: |
+          mkdir -p build/refactoring/marine-runes
+          javac --release 21 -encoding UTF-8 -d build/refactoring/marine-runes src/main/java/org/slavicmyths/content/runes/marine/MarineRuneDefinition.java tools/refactoring/MarineRuneDefinitionOffline.java
+          java -cp build/refactoring/marine-runes org.slavicmyths.refactoring.MarineRuneDefinitionOffline
+      - run: python tools/refactoring/rune_inventory.py --output build/reports/refactoring/runes.json

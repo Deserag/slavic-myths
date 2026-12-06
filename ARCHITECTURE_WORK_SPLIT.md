@@ -83,3 +83,14 @@ Checklist: docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
 The earlier rune relocation/regressions remain; no new rune mechanics project is
 implicitly included in the owner's final armor/accessory assignment.
 ChatGPT next slice: entity dependency map, then the first justified shared contract.
+
+## Codex active continuation — runes, 2026-12-06
+
+Owner requested the next existing assignment after equipment closure. Continue the
+open P0 rune architecture item in docs/refactoring/CHECKLIST.md, within the already
+owned content/runes area. Baseline 965a7d757, same branch and checkout. First bounded
+slice: marine rune bootstrap definitions and server execution boundary. Next: mining
+rune bootstrap metadata, then remaining regional families and installation/stacking
+provenance. Do not silently include new gameplay, runtime reload or boss implementation.
+Current checklist/dependency map: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
+Armor/jewelry/accessory stage remains closed; game acceptance is still NOT_RUN.

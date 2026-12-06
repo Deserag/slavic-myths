@@ -33,7 +33,7 @@ def family_sources():
  def current(rel):
   if rel not in virtual:virtual[rel]=(ROOT/rel).read_text(encoding='utf8')
   return virtual[rel]
- rows=load('equipment-family-separation.json')
+ rows=load('equipment-family-separation.json')+load('rune-family-separation.json')
  for row in reversed(rows):
   rel=row['file']
   assert matches(rel,current(rel),row['after']),rel+' subscriber/facade differs'
@@ -49,6 +49,9 @@ def canonical_source(path):
  path=Path(path);rel=path.resolve().relative_to(ROOT).as_posix()
  virtual=family_sources();text=virtual.get(rel)
  if text is None:text=reverse_aux(rel,path.read_text(encoding='utf8'))
+ for row in load('rune-marine-definitions.json'):
+  if row['file']==rel:
+   for new,old in reversed(row['pairs']):text=text.replace(new,old)
  for row in load('accessory-family-extractions.json'):
   if row['file']==rel:text=text.replace(row['new'],row['old'])
  for row in load('armor-family-extractions.json'):

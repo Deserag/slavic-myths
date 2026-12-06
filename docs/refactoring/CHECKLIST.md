@@ -22,8 +22,8 @@
 - [x] Начальная карта оставшихся ledger families / clocks: [WEAPON_COOLDOWN_LEDGER_MAP.md](WEAPON_COOLDOWN_LEDGER_MAP.md). Проверены ключевые writers/readers; полное покрытие всех игровых навыков ещё открыто.
 - [ ] Единый WeaponDefinition / AbilityDefinition: покрыть 4 input, существующие обработчики, cooldown provenance, tooltips/HUD, sound/animation hooks; миграция по семействам.
 - [ ] Боссы: общие атрибуты, фазовые контракты, targeting, damage, здоровье и multiplayer scaling; начать с AspidRules как положительного образца, сравнить GreatPoloz.
-- [ ] Руны: RuneDefinition, RuneBalance, Runes и региональные реализации; единый источник данных с тестами совместимости и stacking.
-- [ ] Броня/украшения: единая схема метаданных, правила эффектов, получение; не ребалансировать.
+- [ ] Руны: RuneDefinition, RuneBalance, Runes и региональные реализации; единый источник данных с тестами совместимости и stacking. ACTIVE Codex после экипировки: [карта и чек-лист](RUNE_ARCHITECTURE_CHECKLIST.md).
+- [x] Броня/украшения: кодовый архитектурный этап завершён без ребаланса; [отчёт](EQUIPMENT_OWNERSHIP_COMPLETION.md), CI 47649740699 PASS. Игровая приёмка NOT_RUN.
 
 ## P1. Системы и организация
 - [x] Storage pilot 1: централизовать предикат меню/контейнерного доступа и лимит стека в Household.Kind; выделить tickFermentation и tickDrying в StorageTile. Исходные Kind IDs, capacity и tag сверены; строки save/load/drop/interact не изменены. Это частичный срез, не полная миграция.
@@ -126,3 +126,16 @@
   on that exact code. Production JAR relocation/fixture exclusion check PASS.
   Automatically triggered ship workflow 47649740812 cancelled; headless server step
   SKIPPED, preserving the no-game-launch scope. No other branch integrated.
+
+- 2026-12-06 — owner continuation after armor/accessory closure: Codex started the
+  existing open P0 rune architecture item. Added reproducible lexical ownership map
+  (40 original sources, 42 after this slice), pure MarineRuneDefinition and a package
+  private MarineRuneEffects executor behind unchanged public/subscriber facade.
+  17 execution/state members moved with token-preservation proof; actual item eligibility,
+  persisted keys, clocks, vision provenance and chain ordering retained. Central
+  RuneDefinition marine IDs/categories read the same pure bootstrap catalog.
+  Independent 35 baseline checks, source/resource gates PASS. Clean Java 21 build
+  6m43s, four existing offline suites 96,128 checks and three fixture source-set
+  compilations PASS. Final build/CI publication recorded in the
+  [active rune checklist](RUNE_ARCHITECTURE_CHECKLIST.md). Whole rune stage remains
+  OPEN; next small slice is mining bootstrap metadata. No game launch.
