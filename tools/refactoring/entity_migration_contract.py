@@ -44,6 +44,57 @@ def expected_body(source, row, renames):
     return normalized(source, renames)
 
 
+def restore_boss_threat_slice(source):
+    # Explicit inverse of the reviewed ledger/scoring extraction. The original
+    # package-migration baseline remains authoritative for all other code.
+    rewrites = [
+        [
+            " private static final BossThreatLedger<Mob> ENCOUNTERS=new BossThreatLedger<>();",
+            " private static final Map<Mob,Encounter> ENCOUNTERS=new WeakHashMap<>();\n private static final class Threat {double score; long active,last; Threat(long now){active=last=now;} }\n private static final class Encounter {final Map<UUID,Threat> players=new HashMap<>();UUID focus;long switched,diverted;}",
+            1
+        ],
+        [
+            "ENCOUNTERS.getOrCreate(b)",
+            "ENCOUNTERS.computeIfAbsent(b,x->new Encounter())",
+            3
+        ],
+        [
+            "t.score=BossThreatScoring.decay(t.score,now,t.last)",
+            "t.score*=Math.pow(.5,Math.max(0,now-t.last)/160D)",
+            1
+        ],
+        [
+            "BossThreatScoring.livingDamage(threat.score,event.getNewDamage(),event.getSource().is(DamageTypeTags.IS_PROJECTILE))",
+            "Math.min(100000,threat.score+event.getNewDamage()*(event.getSource().is(DamageTypeTags.IS_PROJECTILE)?1.5:1))",
+            1
+        ],
+        [
+            "BossThreatScoring.credit(t.score,event.getNewDamage())",
+            "Math.min(100000,t.score+event.getNewDamage())",
+            1
+        ],
+        [
+            "BossThreatScoring.credit(currentThreat.score,current.isBlocking()?5:2)",
+            "Math.min(100000,currentThreat.score+(current.isBlocking()?5:2))",
+            1
+        ],
+        [
+            "BossThreatScoring.exceedsLivingSwitch(highest,baseline)",
+            "highest>Math.max(4,baseline*1.3+2)",
+            1
+        ],
+        [
+            "BossThreatScoring.exceedsPlayerSwitch(highest,currentThreat.score)",
+            "highest>Math.max(12,currentThreat.score*1.3+5)",
+            1
+        ]
+    ]
+    for after, before, count in rewrites:
+        assert source.count(after) == count, ("Threat extraction changed", after)
+        source = source.replace(after, before)
+    return source
+
+
 def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = manifest["migrations"]
@@ -58,6 +109,8 @@ def main():
         package = row["new"].rsplit(".", 1)[0]
         assert re.search(r"^package\s+" + re.escape(package) + r"\s*;", current, re.M), new
         before = original(row["baseline"], old)
+        if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
+            current = restore_boss_threat_slice(current)
         assert expected_body(before, row, renames) == normalized(current, renames), f"Moved class body changed: {new}"
     for row in manifest["registration_baselines"]:
         path = row["path"]

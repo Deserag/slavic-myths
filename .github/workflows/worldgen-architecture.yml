@@ -67,8 +67,9 @@ jobs:
       - name: Boss threat scoring differential regression
         run: |
           mkdir -p build/refactoring/threat-scoring
-          javac --release 21 -d build/refactoring/threat-scoring src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatScoring.java tools/refactoring/BossThreatScoringOffline.java
+          javac --release 21 -d build/refactoring/threat-scoring src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatScoring.java tools/refactoring/BossThreatScoringOffline.java src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatLedger.java tools/refactoring/BossThreatLedgerOffline.java
           java -cp build/refactoring/threat-scoring org.slavicmyths.entity.boss.targeting.BossThreatScoringOffline
+          java -cp build/refactoring/threat-scoring org.slavicmyths.entity.boss.targeting.BossThreatLedgerOffline
       - name: Dungeon baseline and offline regression
         run: python tools/refactoring/dungeon_architecture_contract.py --offline
       - name: Terrain sampling regression

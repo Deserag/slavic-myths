@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
@@ -19,7 +20,7 @@ public final class LamyaGameTests {
  @GameTest(template="empty") public static void lamyaTargetLock(GameTestHelper h){
   var w=h.getLevel();Vec3 p=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,2,2)));var q=LamyaContent.BOSS.get().create(w);var a=EntityType.SKELETON.create(w);var b=EntityType.ZOMBIE.create(w);
   h.assertTrue(q!=null&&a!=null&&b!=null,"spawn");q.moveTo(p);a.moveTo(p.add(0,0,5));b.moveTo(p.add(5,0,0));q.setNoAi(true);a.setNoAi(true);b.setNoAi(true);w.addFreshEntity(q);w.addFreshEntity(a);w.addFreshEntity(b);
-  h.assertTrue(q.hurt(w.damageSources().mobAttack(a),20),"damage");h.assertTrue(q.getTarget()==a,"retaliation");q.begin(FIRE,a);q.setTarget(b);h.assertTrue(q.getTarget()==a&&q.threatAttackLocked(),"target lock");q.discard();a.discard();b.discard();h.succeed();
+  h.assertTrue(q.hurt(w.damageSources().mobAttack(a),20),"damage");h.assertTrue(q.getTarget()==a,"retaliation");DesertTestAccess.begin(q,FIRE,a);q.setTarget(b);h.assertTrue(q.getTarget()==a&&q.threatAttackLocked(),"target lock");q.discard();a.discard();b.discard();h.succeed();
  }
 
  @GameTest(template="empty") public static void lamyaDroughtHealing(GameTestHelper h){
@@ -36,7 +37,7 @@ public final class LamyaGameTests {
   q.moveTo(p);q.setNoGravity(true);t.moveTo(p.add(0,0,8));t.setNoAi(true);t.setNoGravity(true);
   w.addFreshEntity(q);w.addFreshEntity(t);
   t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);t.setHealth(100);
-  h.assertTrue(q.hurt(w.damageSources().mobAttack(t),20),"retaliation damage");h.assertTrue(q.getTarget()==t,"retaliation target");q.begin(FIRE,t);
+  h.assertTrue(q.hurt(w.damageSources().mobAttack(t),20),"retaliation damage");h.assertTrue(q.getTarget()==t,"retaliation target");DesertTestAccess.begin(q,FIRE,t);
   h.runAfterDelay(72,()->{h.assertTrue(t.getHealth()<100,"native fire must hit stationary hostile");q.discard();t.discard();h.succeed();});
  }
 }

@@ -108,3 +108,22 @@ javac/java test PASS 801914 differential assertions (100000 random raw-bit cases
 boundaries). CI added the same test. Previous full Gradle build still in progress at
 inspection; no new gameplay calls until confirmed. Next: review CI, then wire exact
 scoring formulas without changing state or callback order. Runtime tests NOT_RUN.
+
+## 2026-12-06 — package standard and actual targeting responsibility split
+
+Owner clarification: architecture and organization are the goal; retain the existing
+180-class family hierarchy rather than redesigning it. ENTITY_PACKAGE_STANDARD.md
+now defines family/local vs shared responsibilities and coherent migration order.
+Run 47627875004: worldgen-contract SUCCESS, Java 21 clean build SUCCESS, threat
+scoring differential SUCCESS. Desert source compilation failed on seven inaccessible
+methods after the earlier relocation. Added a test-only package-local access bridge;
+five original test classes retain their FQNs, methods, annotations and assertions.
+No production visibility widening. New compilation not yet confirmed.
+BossThreatLedger now owns WeakHashMap encounter storage and per-encounter UUID state.
+BossThreat actually delegates five numerical expressions to BossThreatScoring and
+three computeIfAbsent calls to the ledger. Exact original source restored in patch
+construction; migration CI preserves original historical source with explicit inverse
+edits, plus an offline state/identity regression. No gameplay events or callbacks moved.
+New CI pending; no Minecraft or GameTest runtime. Next: review build and test-source
+compilation, then migrate the complete desert family rules/definitions with all
+consumers; continue family by family, not by isolated numerical formula.
