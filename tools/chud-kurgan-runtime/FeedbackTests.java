@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;

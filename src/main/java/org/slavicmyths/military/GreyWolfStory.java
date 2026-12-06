@@ -1,4 +1,8 @@
 package org.slavicmyths.military;
+
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import java.util.*;

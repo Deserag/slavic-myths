@@ -46,7 +46,7 @@ public final class OceanZmeyEntity extends Monster {
         SynchedEntityData.defineId(OceanZmeyEntity.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> AIRBORNE=
         SynchedEntityData.defineId(OceanZmeyEntity.class,EntityDataSerializers.BOOLEAN);
-    private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
+    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.ocean_zmey","Змей морских бурь"),
         BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     private final Set<UUID> hit=new HashSet<>();

@@ -1,4 +1,9 @@
 package org.slavicmyths.finist;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.BannerEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+
 import net.minecraft.commands.Commands;import net.minecraft.server.level.ServerLevel;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.entity.*;import net.minecraft.world.entity.monster.Monster;import net.minecraft.world.entity.ai.goal.Goal;import net.neoforged.bus.api.SubscribeEvent;import net.neoforged.fml.common.EventBusSubscriber;import net.neoforged.neoforge.event.*;import net.neoforged.neoforge.event.entity.*;import net.neoforged.neoforge.event.entity.living.*;import org.slavicmyths.skim.HeroCalls;
 @EventBusSubscriber(modid="slavicmyths")
 public final class FinistEvents {

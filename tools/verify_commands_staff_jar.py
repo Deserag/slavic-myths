@@ -11,8 +11,8 @@ def main():
     allowed={r['file'] for r in registrars}|{
         'src/main/java/org/slavicmyths/client/FrostClient.java',
         'src/main/java/org/slavicmyths/morozko/FrostSkills.java',
-        'src/main/java/org/slavicmyths/morozko/FrostShard.java',
-        'src/main/java/org/slavicmyths/morozko/FrostHazard.java',
+        'src/main/java/org/slavicmyths/entity/boss/winter/morozko/FrostShard.java',
+        'src/main/java/org/slavicmyths/entity/boss/winter/morozko/FrostHazard.java',
         'src/main/java/org/slavicmyths/morozko/FrostEvents.java',
         'src/main/java/org/slavicmyths/morozko/FrostStaffTargeting.java',
         'src/main/java/org/slavicmyths/commands/CommandTree.java',

@@ -38,7 +38,7 @@ public final class NorthernWolverine extends Monster {
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CLOCK=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PHASE_TWO=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.BOOLEAN);
-    private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this, Component.translatable("entity.slavicmyths.northern_wolverine"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
+    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this, Component.translatable("entity.slavicmyths.northern_wolverine"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     private int attackCooldown=35,roarCooldown=120,buffTicks=0;
     private boolean hitA,hitB;
     private Vec3 burrowDestination=Vec3.ZERO;

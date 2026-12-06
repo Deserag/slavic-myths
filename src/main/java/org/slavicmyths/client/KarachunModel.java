@@ -2,7 +2,7 @@ package org.slavicmyths.client;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import org.slavicmyths.karachun.Karachun;
+import org.slavicmyths.entity.boss.winter.karachun.Karachun;
 public final class KarachunModel extends EntityModel<Karachun> {
  public final ModelPart root=KarachunMesh.create(),pelvis=root.getChild("pelvis"),torso=pelvis.getChild("torso"),head=torso.getChild("head"),right=torso.getChild("arm_right"),left=torso.getChild("arm_left");
  @Override public void setupAnim(Karachun e,float walk,float speed,float time,float yaw,float pitch){sample(e.action(),e.age(),e.phase(),e.tickCount,e.hurtTime,e.deathTime,false,walk,speed,time,yaw,pitch);}

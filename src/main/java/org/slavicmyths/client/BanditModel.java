@@ -2,7 +2,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.InteractionHand;
-import org.slavicmyths.bandit.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
 /** Standard 8x8 head, 8x12 torso, 4x12 limbs; added clothing remains child geometry. */
 public final class BanditModel extends HumanoidModel<BanditEntity> {
     private final ModelPart apron;

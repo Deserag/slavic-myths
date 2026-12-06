@@ -1,5 +1,8 @@
 package org.slavicmyths.hellvisualqa;
 
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+
+
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
@@ -67,17 +70,17 @@ public final class HellVisualCapture {
         // Production JAR, actual framebuffer: frozen AI phases only for visual geometry QA.
         // This does NOT simulate a fight, network behavior, or owner acceptance.
         if(System.getProperty("hellvisual.scope","").equals("morovoy")){
-            int[] states={org.slavicmyths.morovoy.MorovoyRaven.GROUND_IDLE,org.slavicmyths.morovoy.MorovoyRaven.TAKEOFF,
-                org.slavicmyths.morovoy.MorovoyRaven.CIRCLE,org.slavicmyths.morovoy.MorovoyRaven.HOVER,
-                org.slavicmyths.morovoy.MorovoyRaven.DIVE,org.slavicmyths.morovoy.MorovoyRaven.BEAK,
-                org.slavicmyths.morovoy.MorovoyRaven.CLAWS,org.slavicmyths.morovoy.MorovoyRaven.WING,
-                org.slavicmyths.morovoy.MorovoyRaven.PROJECTILE,org.slavicmyths.morovoy.MorovoyRaven.SUMMON,
-                org.slavicmyths.morovoy.MorovoyRaven.PLAGUE,org.slavicmyths.morovoy.MorovoyRaven.LANDING};
+            int[] states={org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.GROUND_IDLE,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.TAKEOFF,
+                org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.CIRCLE,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.HOVER,
+                org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.DIVE,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.BEAK,
+                org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.CLAWS,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.WING,
+                org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.PROJECTILE,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.SUMMON,
+                org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.PLAGUE,org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.LANDING};
             String[] names={"ground-idle","takeoff","circle-flight","hover","dive","beak","claws","wing-sweep","projectile","summon","plague","landing"};
             for(int n=0;n<states.length;n++){
                 var boss=org.slavicmyths.morovoy.MorovoyRavenContent.BOSS.get().create(w);
                 var tag=new net.minecraft.nbt.CompoundTag();boss.addAdditionalSaveData(tag);
-                tag.putInt("Pose",states[n]);tag.putInt("PhaseTicks",states[n]==org.slavicmyths.morovoy.MorovoyRaven.WING?21:15);
+                tag.putInt("Pose",states[n]);tag.putInt("PhaseTicks",states[n]==org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven.WING?21:15);
                 boss.readAdditionalSaveData(tag);
                 String label="morovoy-raven-"+names[n];
                 spawn(w,boss,i++,label);

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import org.slavicmyths.badlands.GriffonBoss;
+import org.slavicmyths.entity.boss.badlands.GriffonBoss;
 import org.slavicmyths.badlands.GriffonBossPose;
 import static org.slavicmyths.badlands.GriffonBossRules.*;
 

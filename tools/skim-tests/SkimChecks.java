@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimActor;
+
 import java.util.*;
 import java.nio.file.*;
 import java.lang.reflect.*;

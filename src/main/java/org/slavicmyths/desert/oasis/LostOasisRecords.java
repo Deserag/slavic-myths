@@ -15,7 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.slavicmyths.desert.LamyaContent;
-import org.slavicmyths.desert.LamyaEntity;
+import org.slavicmyths.entity.boss.desert.LamyaEntity;
 import static org.slavicmyths.desert.oasis.LostOasisPlan.*;
 @EventBusSubscriber(modid="slavicmyths")
 public final class LostOasisRecords extends SavedData {

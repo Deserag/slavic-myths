@@ -1,5 +1,10 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyZmeyBolt;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyZmeyField;
+
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;

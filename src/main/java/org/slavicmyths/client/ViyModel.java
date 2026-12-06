@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.ViyBoss;
+import org.slavicmyths.entity.boss.sisters.ViyBoss;
 
 /** Actual articulated 64-unit = four-block cuboid model, based on approved procedural 3D prototype. */
 public final class ViyModel extends EntityModel<ViyBoss> {

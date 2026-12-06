@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.underground.EncounterMob;
+import org.slavicmyths.entity.boss.underground.Podzemnik;
+import org.slavicmyths.entity.boss.underground.StoneSpike;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.*;

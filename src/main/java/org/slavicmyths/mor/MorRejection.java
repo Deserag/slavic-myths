@@ -1,4 +1,7 @@
 package org.slavicmyths.mor;
+
+import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.*;

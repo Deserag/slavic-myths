@@ -1,5 +1,8 @@
 package org.slavicmyths.badlands;
 
+import org.slavicmyths.entity.boss.badlands.GriffonBoss;
+
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
@@ -7,7 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.ModEntities;
-import org.slavicmyths.combat.BossBarPalette;
+import org.slavicmyths.entity.boss.shared.BossBarPalette;
 
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)

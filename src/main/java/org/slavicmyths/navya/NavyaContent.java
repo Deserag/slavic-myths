@@ -1,5 +1,10 @@
 package org.slavicmyths.navya;
 
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+import org.slavicmyths.entity.boss.nether.navya.NavyaRoots;
+import org.slavicmyths.entity.boss.nether.navya.NavyaShot;
+
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;

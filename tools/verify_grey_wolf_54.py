@@ -23,7 +23,7 @@ def main():
  check(extent[0]<=2.2 and extent[1]<=3.5,'Width/height stay within unchanged hitbox')
  # Long-axis mismatch pre-exists; report explicitly rather than silently changing collision dimensions.
  depth_fits=extent[2]<=2.2
- for path in ['src/main/java/org/slavicmyths/wolf/WolfTimeline.java','src/main/java/org/slavicmyths/wolf/GreyWolf.java','src/main/java/org/slavicmyths/registry/ModEntities.java','src/main/resources/data/slavicmyths/wolf_story/quests.json']:
+ for path in ['src/main/java/org/slavicmyths/wolf/WolfTimeline.java','src/main/java/org/slavicmyths/entity/boss/story/wolf/GreyWolf.java','src/main/java/org/slavicmyths/registry/ModEntities.java','src/main/resources/data/slavicmyths/wolf_story/quests.json']:
   baseline=subprocess.check_output(['git','show',BASE+':'+path],cwd=R);check((R/path).read_bytes().replace(b'\r\n',b'\n')==baseline.replace(b'\r\n',b'\n'),'Preserved '+path)
  model=(R/'src/main/java/org/slavicmyths/client/GreyWolfModel.java').read_text(encoding='utf-8');check('new WeakHashMap<>()' in model and 'blend(e,age)' in model,'Existing per-entity state/move blending preserved');check('getTarget()' not in model,'No client target inference')
  jar=R/'build/libs/slavicmyths-1.9.7.8.jar'

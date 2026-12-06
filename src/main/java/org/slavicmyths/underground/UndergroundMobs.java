@@ -1,4 +1,12 @@
 package org.slavicmyths.underground;
+
+import org.slavicmyths.entity.boss.underground.EncounterMob;
+import org.slavicmyths.entity.boss.underground.Kladovik;
+import org.slavicmyths.entity.boss.underground.LargePodzemnik;
+import org.slavicmyths.entity.boss.underground.Podzemnik;
+import org.slavicmyths.entity.boss.underground.StoneSpike;
+import org.slavicmyths.entity.boss.underground.ThrownStone;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;

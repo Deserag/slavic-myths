@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.sisters.ViyBoss;
+import org.slavicmyths.entity.boss.sisters.ViyBoss;
 
 public final class ViyRenderer extends MobRenderer<ViyBoss,ViyModel>{
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/viy.png");

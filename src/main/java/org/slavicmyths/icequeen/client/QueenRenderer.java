@@ -1,4 +1,7 @@
 package org.slavicmyths.icequeen.client;
+
+import org.slavicmyths.entity.boss.winter.icequeen.IceQueen;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;

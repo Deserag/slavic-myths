@@ -1,4 +1,7 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.entity.boss.desert.HalaEntity;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;

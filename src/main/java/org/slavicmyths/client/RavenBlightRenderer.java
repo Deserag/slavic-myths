@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.morovoy.RavenBlightBolt;
+import org.slavicmyths.entity.boss.mor.morovoy.RavenBlightBolt;
 import org.slavicmyths.morovoy.MorovoyRavenContent;
 
 /** Pixel quad and a server-side moving projectile; particles are decorative only. */

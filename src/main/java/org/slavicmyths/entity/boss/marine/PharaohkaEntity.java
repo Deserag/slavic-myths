@@ -53,7 +53,7 @@ public final class PharaohkaEntity extends Monster {
     private static final EntityDataAccessor<Integer> ACTION_STARTED =
         SynchedEntityData.defineId(PharaohkaEntity.class, EntityDataSerializers.INT);
 
-    private final ServerBossEvent bossBar = new org.slavicmyths.combat.CreatureBossBar(this,
+    private final ServerBossEvent bossBar = new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatable("entity.slavicmyths.pharaohka_leader"),
         BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     private int dryTicks, meleeCooldown, dashCooldown=55, summonCooldown=170, currentCooldown=95, shieldCooldown=70;

@@ -1,5 +1,9 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.entity.boss.winter.morozko.FrostHazard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
+
+
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;

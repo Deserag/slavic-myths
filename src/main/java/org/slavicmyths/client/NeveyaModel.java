@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.NeveyaBoss;
+import org.slavicmyths.entity.boss.sisters.NeveyaBoss;
 
 /** Procedural 2.5.2 voxel geometry. One optimized 3D skirt, body, separate hair and a straight two-ended scythe. */
 public final class NeveyaModel extends EntityModel<NeveyaBoss>{

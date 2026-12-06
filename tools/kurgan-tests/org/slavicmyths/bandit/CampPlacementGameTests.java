@@ -1,4 +1,7 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

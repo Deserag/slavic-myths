@@ -1,5 +1,8 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptain;
+
+
 import java.io.*;
 import java.util.*;
 import java.util.zip.*;

@@ -1,5 +1,8 @@
 package org.slavicmyths.rpg;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
+
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;

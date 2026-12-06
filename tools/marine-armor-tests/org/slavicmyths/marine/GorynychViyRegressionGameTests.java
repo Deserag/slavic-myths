@@ -1,4 +1,7 @@
 package org.slavicmyths.marine;
+
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
 import net.minecraft.gametest.framework.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

@@ -12,10 +12,10 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.sisters.BoneBarrier;
-import org.slavicmyths.sisters.FeverSpirit;
-import org.slavicmyths.sisters.SisterBolt;
-import org.slavicmyths.sisters.SistersZone;
+import org.slavicmyths.entity.boss.sisters.BoneBarrier;
+import org.slavicmyths.entity.boss.sisters.FeverSpirit;
+import org.slavicmyths.entity.boss.sisters.SisterBolt;
+import org.slavicmyths.entity.boss.sisters.SistersZone;
 
 /** Separate original fever sprite rig, real bone-block-looking segments and magic effects. */
 public final class SistersVisuals {

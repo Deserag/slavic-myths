@@ -1,4 +1,8 @@
 package org.slavicmyths.underground;
+
+import org.slavicmyths.entity.boss.underground.EncounterMob;
+import org.slavicmyths.entity.boss.underground.Podzemnik;
+
 import net.minecraft.commands.*;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;

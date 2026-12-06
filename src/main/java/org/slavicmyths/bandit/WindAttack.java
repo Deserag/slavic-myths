@@ -1,5 +1,9 @@
 package org.slavicmyths.bandit;
 
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+
+
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;

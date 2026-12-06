@@ -1,4 +1,7 @@
 package org.slavicmyths.wolf;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;

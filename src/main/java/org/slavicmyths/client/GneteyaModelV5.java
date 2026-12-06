@@ -11,7 +11,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import org.slavicmyths.sisters.SisterBoss;
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
 
 /** Gneteya V5: articulated Minecraft model using the same cuboids as the Java/Python preview. */
 public final class GneteyaModelV5 extends EntityModel<SisterBoss> {

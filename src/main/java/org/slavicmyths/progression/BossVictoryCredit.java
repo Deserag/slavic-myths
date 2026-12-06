@@ -21,7 +21,7 @@ public final class BossVictoryCredit {
   return null;
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
-  var boss=e.getEntity();if(!(boss instanceof org.slavicmyths.entity.boss.hunt.WorldBoss||boss instanceof org.slavicmyths.bandit.NightingaleEntity)||!(boss.level() instanceof ServerLevel w)||!Float.isFinite(e.getNewDamage())||e.getNewDamage()<=0)return;
+  var boss=e.getEntity();if(!(boss instanceof org.slavicmyths.entity.boss.hunt.WorldBoss||boss instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity)||!(boss.level() instanceof ServerLevel w)||!Float.isFinite(e.getNewDamage())||e.getNewDamage()<=0)return;
   var p=owner(e.getSource());if(p==null)return;
   if(AdvancementMilestones.eligible(p)&&AdvancementMilestones.combatDeath(e.getSource()))remember(boss.getPersistentData(),p.getUUID(),w.getGameTime());else boss.getPersistentData().remove(KEY);
  }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.levelgen.Heightmap;
-import org.slavicmyths.bandit.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
 import org.slavicmyths.registry.ModEntities;
 /** Small persistent combat events; only loaded camp leaders and active parties are scheduled. */
 public final class BanditRaids extends SavedData {

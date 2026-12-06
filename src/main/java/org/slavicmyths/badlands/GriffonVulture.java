@@ -1,5 +1,8 @@
 package org.slavicmyths.badlands;
 
+import org.slavicmyths.entity.boss.badlands.GriffonBoss;
+
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 
 import java.util.*;

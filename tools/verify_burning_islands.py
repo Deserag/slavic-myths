@@ -31,7 +31,7 @@ def main():
   data=json.loads((D/f'recipe/{name}.json').read_text());assert [x['item'] for x in data['ingredients']]==['slavicmyths:'+i for i in ingredients];assert data['result']['id']=='slavicmyths:'+name
  assert 'if(!org.slavicmyths.burningislands.MagmaRuneRules.rune(id))runes.add' in (R/'src/main/java/org/slavicmyths/compat/JeiRituals.java').read_text(encoding='utf-8'),'no fake magma altar recipe'
  assert 'MagmaRuneRules.rune(id)){out.addAll(RuneDefinition.ALL.get(id).tooltip())' in (R/'src/main/java/org/slavicmyths/rpg/RuneRework.java').read_text(encoding='utf-8'),'magma armor tooltip has active-family branch'
- mob=(R/'src/main/java/org/slavicmyths/burningislands/IslandsMob.java').read_text()
+ mob=(R/'src/main/java/org/slavicmyths/entity/boss/nether/islands/IslandsMob.java').read_text()
  assert 'addFreshEntity' not in mob and 'new IslandsMob' not in mob,'alarm must never spawn'
  runes=(R/'src/main/java/org/slavicmyths/burningislands/MagmaRunes.java').read_text()
  assert not any(x in runes for x in ['setBlock(', 'setBlockAndUpdate(', 'getChunk(']),'temporary magma must remain fail-closed'
@@ -40,7 +40,7 @@ def main():
  selector=(R/'src/main/java/org/slavicmyths/navya/mixin/NetherParametersMixin.java').read_text();assert 'burning_islands' not in selector and 'IslandsContent' not in selector,'no unproved climate append'
  jar=R/'build/libs/slavicmyths-2.0.8-HELL.jar'
  with zipfile.ZipFile(jar) as z:
-  names=z.namelist();assert 'org/slavicmyths/burningislands/IslandsMob.class' in names
+  names=z.namelist();assert 'org/slavicmyths/entity/boss/nether/islands/IslandsMob.class' in names
   assert not any('/verify/' in n or 'IslandsOffline' in n or 'OceanAudit' in n or 'Heads140Offline' in n for n in names)
   for n in names:
    if n.startswith('org/slavicmyths/burningislands/') and '/client/' not in n and n.endswith('.class'):

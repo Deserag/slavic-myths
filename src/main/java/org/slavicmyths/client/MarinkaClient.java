@@ -1,4 +1,12 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.HexAnchor;
+import org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.TurMinion;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchBolt;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchRune;
+
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;

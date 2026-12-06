@@ -30,8 +30,8 @@ jobs:
             src/main/java/org/slavicmyths/hunt/BossRules.java \
             src/main/java/org/slavicmyths/hunt/LikhoCombatRules.java \
             src/main/java/org/slavicmyths/hunt/LikhoGazeRules.java \
-            src/main/java/org/slavicmyths/mor/MorPresenceRules.java \
-            src/main/java/org/slavicmyths/mor/HigherRules.java \
+            src/main/java/org/slavicmyths/entity/boss/mor/higher/MorPresenceRules.java \
+            src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherRules.java \
             src/main/java/org/slavicmyths/mor/MorExposure.java \
             tools/likho193-offline/Likho193Offline.java
           java -cp build/likho193-offline org.slavicmyths.verify.Likho193Offline

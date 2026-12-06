@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import org.slavicmyths.savanna.Skarapeya;
+import org.slavicmyths.entity.boss.savanna.Skarapeya;
 import static org.slavicmyths.savanna.SkarapeyaRules.*;
 
 /** Direct polygon rendering, matching the V3 prototype coordinate system.

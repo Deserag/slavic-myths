@@ -1,4 +1,7 @@
 package org.slavicmyths.mor;
+
+import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+
 import org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity;
 import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
 import org.slavicmyths.entity.creatures.spirits.KikimoraEntity;

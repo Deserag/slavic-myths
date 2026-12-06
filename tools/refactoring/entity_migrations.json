@@ -195,6 +195,741 @@
       "old": "org.slavicmyths.marine.ZhelvaEntity",
       "new": "org.slavicmyths.entity.boss.marine.ZhelvaEntity",
       "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "old": "org.slavicmyths.badlands.Aspid",
+      "new": "org.slavicmyths.entity.boss.badlands.Aspid",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.Basilisk",
+      "new": "org.slavicmyths.entity.boss.badlands.Basilisk",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.BasiliskGuard",
+      "new": "org.slavicmyths.entity.boss.badlands.BasiliskGuard",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.ClayGolem",
+      "new": "org.slavicmyths.entity.boss.badlands.ClayGolem",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.ClayGolemMinion",
+      "new": "org.slavicmyths.entity.boss.badlands.ClayGolemMinion",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GoldLizard",
+      "new": "org.slavicmyths.entity.boss.badlands.GoldLizard",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GriffonBoss",
+      "new": "org.slavicmyths.entity.boss.badlands.GriffonBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.kingdom.CopperMistress",
+      "new": "org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.kingdom.CopperTrialGolem",
+      "new": "org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.kingdom.CopperTrialVisual",
+      "new": "org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialVisual",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.badlands.kingdom.MalachiteGuard",
+      "new": "org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bandit.BanditEntity",
+      "new": "org.slavicmyths.entity.boss.bandits.BanditEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bandit.NightingaleEntity",
+      "new": "org.slavicmyths.entity.boss.bandits.NightingaleEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bayun.BayunEntity",
+      "new": "org.slavicmyths.entity.boss.story.bayun.BayunEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.blackcinder.CinderCoal",
+      "new": "org.slavicmyths.entity.boss.nether.cinder.CinderCoal",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.blackcinder.CinderMob",
+      "new": "org.slavicmyths.entity.boss.nether.cinder.CinderMob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.blackcinder.CinderSpike",
+      "new": "org.slavicmyths.entity.boss.nether.cinder.CinderSpike",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bogatyr.CombatEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.core.CombatEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bogatyr.IdolishcheEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bogatyr.IdolishcheHand",
+      "new": "org.slavicmyths.entity.boss.bogatyr.core.IdolishcheHand",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.bogatyr.IlyaEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.burningislands.IslandsMob",
+      "new": "org.slavicmyths.entity.boss.nether.islands.IslandsMob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.combat.BossBarPalette",
+      "new": "org.slavicmyths.entity.boss.shared.BossBarPalette",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.combat.CreatureBossBar",
+      "new": "org.slavicmyths.entity.boss.shared.CreatureBossBar",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.depth.ElderVodyanoy",
+      "new": "org.slavicmyths.entity.boss.water.ElderVodyanoy",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.AntEntity",
+      "new": "org.slavicmyths.entity.boss.desert.AntEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.AntMinionEntity",
+      "new": "org.slavicmyths.entity.boss.desert.AntMinionEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.AntQueenEntity",
+      "new": "org.slavicmyths.entity.boss.desert.AntQueenEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.HalaEntity",
+      "new": "org.slavicmyths.entity.boss.desert.HalaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.IndrikEntity",
+      "new": "org.slavicmyths.entity.boss.desert.IndrikEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.LamyaEntity",
+      "new": "org.slavicmyths.entity.boss.desert.LamyaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.SandKingEntity",
+      "new": "org.slavicmyths.entity.boss.desert.SandKingEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.desert.StormIdolEntity",
+      "new": "org.slavicmyths.entity.boss.desert.StormIdolEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.dozhinnik.DozhinnikBoss",
+      "new": "org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.dozhinnik.DozhinnikRoot",
+      "new": "org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikRoot",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.earth.EarthActor",
+      "new": "org.slavicmyths.entity.boss.elemental.EarthActor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.earth.EarthServant",
+      "new": "org.slavicmyths.entity.boss.elemental.EarthServant",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.earth.EarthSpirit",
+      "new": "org.slavicmyths.entity.boss.elemental.EarthSpirit",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.finist.BannerEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.finist.BannerEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.finist.FalconActor",
+      "new": "org.slavicmyths.entity.boss.bogatyr.finist.FalconActor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.finist.FinistEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.finist.KartausEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.firebird.FirebirdEntity",
+      "new": "org.slavicmyths.entity.boss.story.firebird.FirebirdEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.gorynych.BreathCloud",
+      "new": "org.slavicmyths.entity.boss.serpent.gorynych.BreathCloud",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.gorynych.BreathShot",
+      "new": "org.slavicmyths.entity.boss.serpent.gorynych.BreathShot",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.gorynych.Gorynych",
+      "new": "org.slavicmyths.entity.boss.serpent.gorynych.Gorynych",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.gorynych.GorynychHead",
+      "new": "org.slavicmyths.entity.boss.serpent.gorynych.GorynychHead",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.guardians.FireGuardian",
+      "new": "org.slavicmyths.entity.boss.guardians.FireGuardian",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.guardians.GuardianEntity",
+      "new": "org.slavicmyths.entity.boss.guardians.GuardianEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.guardians.SpringKeeper",
+      "new": "org.slavicmyths.entity.boss.guardians.SpringKeeper",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.guardians.WaterEcho",
+      "new": "org.slavicmyths.entity.boss.guardians.WaterEcho",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.guardians.WaterPrison",
+      "new": "org.slavicmyths.entity.boss.guardians.WaterPrison",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.icequeen.IceQueen",
+      "new": "org.slavicmyths.entity.boss.winter.icequeen.IceQueen",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.icequeen.QueenMinion",
+      "new": "org.slavicmyths.entity.boss.winter.icequeen.QueenMinion",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.kalin.KalinEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.kalin.KalinSoldier",
+      "new": "org.slavicmyths.entity.boss.bogatyr.kalin.KalinSoldier",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.kalin.WarHorse",
+      "new": "org.slavicmyths.entity.boss.bogatyr.kalin.WarHorse",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.karachun.Karachun",
+      "new": "org.slavicmyths.entity.boss.winter.karachun.Karachun",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.karachun.NightBlade",
+      "new": "org.slavicmyths.entity.boss.winter.karachun.NightBlade",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.karachun.NightRaven",
+      "new": "org.slavicmyths.entity.boss.winter.karachun.NightRaven",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.kupala.KupalaBoss",
+      "new": "org.slavicmyths.entity.boss.seasonal.kupala.KupalaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.kurgan.KurganCreature",
+      "new": "org.slavicmyths.entity.boss.kurgan.KurganCreature",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.losthalls.PostenMob",
+      "new": "org.slavicmyths.entity.boss.nether.halls.PostenMob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.losthalls.ShadowDecoy",
+      "new": "org.slavicmyths.entity.boss.nether.halls.ShadowDecoy",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.DobrynyaEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.HexAnchor",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.HexAnchor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.MarinkaEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.TurMinion",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.TurMinion",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.WitchActor",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.WitchActor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.WitchBolt",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.WitchBolt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.marinka.WitchRune",
+      "new": "org.slavicmyths.entity.boss.bogatyr.marinka.WitchRune",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.maslenitsa.MaslenitsaBoss",
+      "new": "org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.maslenitsa.MaslenitsaPreview",
+      "new": "org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaPreview",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.mor.HigherMor",
+      "new": "org.slavicmyths.entity.boss.mor.higher.HigherMor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.mor.HigherRules",
+      "new": "org.slavicmyths.entity.boss.mor.higher.HigherRules",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.mor.HigherSnapshot",
+      "new": "org.slavicmyths.entity.boss.mor.higher.HigherSnapshot",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.mor.MorPresence",
+      "new": "org.slavicmyths.entity.boss.mor.higher.MorPresence",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.mor.MorPresenceRules",
+      "new": "org.slavicmyths.entity.boss.mor.higher.MorPresenceRules",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.MorovoyFireZmey",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.MorovoyRaven",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.MorovoyZmeyBolt",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.MorovoyZmeyBolt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.MorovoyZmeyField",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.MorovoyZmeyField",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.RavenBlightBolt",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.RavenBlightBolt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.RavenMiasma",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.RavenMiasma",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morovoy.ZmeyBreathAttackGoal",
+      "new": "org.slavicmyths.entity.boss.mor.morovoy.ZmeyBreathAttackGoal",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morozko.FrostHazard",
+      "new": "org.slavicmyths.entity.boss.winter.morozko.FrostHazard",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morozko.FrostShard",
+      "new": "org.slavicmyths.entity.boss.winter.morozko.FrostShard",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morozko.IceDouble",
+      "new": "org.slavicmyths.entity.boss.winter.morozko.IceDouble",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morozko.Morozko",
+      "new": "org.slavicmyths.entity.boss.winter.morozko.Morozko",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.morozko.PlayerDouble",
+      "new": "org.slavicmyths.entity.boss.winter.morozko.PlayerDouble",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.navya.NavyaMob",
+      "new": "org.slavicmyths.entity.boss.nether.navya.NavyaMob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.navya.NavyaRoots",
+      "new": "org.slavicmyths.entity.boss.nether.navya.NavyaRoots",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.navya.NavyaShot",
+      "new": "org.slavicmyths.entity.boss.nether.navya.NavyaShot",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.netherboss.NetherRetainer",
+      "new": "org.slavicmyths.entity.boss.nether.ritual.NetherRetainer",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.netherboss.NetherSummonBoss",
+      "new": "org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.ninemor.NineMorSerpent",
+      "new": "org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.poloz.GreatPoloz",
+      "new": "org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.poloz.PolozGlob",
+      "new": "org.slavicmyths.entity.boss.serpent.poloz.PolozGlob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.poloz.PolozPart",
+      "new": "org.slavicmyths.entity.boss.serpent.poloz.PolozPart",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.poloz.PolozStoneSpike",
+      "new": "org.slavicmyths.entity.boss.serpent.poloz.PolozStoneSpike",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.posad.boss.PosadBoss",
+      "new": "org.slavicmyths.entity.boss.nether.posad.PosadBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.CooperativeHunt",
+      "new": "org.slavicmyths.entity.boss.savanna.CooperativeHunt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.Div",
+      "new": "org.slavicmyths.entity.boss.savanna.Div",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.DivCurse",
+      "new": "org.slavicmyths.entity.boss.savanna.DivCurse",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5",
+      "visibility_changes": [
+        {
+          "before": "static long[] active(LivingEntity x){",
+          "after": "public static long[] active(LivingEntity x){"
+        },
+        {
+          "before": "static boolean owned(LivingEntity x,UUID id){",
+          "after": "public static boolean owned(LivingEntity x,UUID id){"
+        },
+        {
+          "before": "static int add(LivingEntity x,UUID owner){",
+          "after": "public static int add(LivingEntity x,UUID owner){"
+        },
+        {
+          "before": "static void clear(LivingEntity x){",
+          "after": "public static void clear(LivingEntity x){"
+        }
+      ]
+    },
+    {
+      "old": "org.slavicmyths.savanna.HyenaPacks",
+      "new": "org.slavicmyths.entity.boss.savanna.HyenaPacks",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5",
+      "visibility_changes": [
+        {
+          "before": "boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){",
+          "after": "public boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){"
+        }
+      ]
+    },
+    {
+      "old": "org.slavicmyths.savanna.JackalPacks",
+      "new": "org.slavicmyths.entity.boss.savanna.JackalPacks",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5",
+      "visibility_changes": [
+        {
+          "before": "boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){",
+          "after": "public boolean spawn(SavannaAnimal seed,ServerLevel w,ServerPlayer summoner){"
+        }
+      ]
+    },
+    {
+      "old": "org.slavicmyths.savanna.Polkan",
+      "new": "org.slavicmyths.entity.boss.savanna.Polkan",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.PolkanHerd",
+      "new": "org.slavicmyths.entity.boss.savanna.PolkanHerd",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.PolkanMissile",
+      "new": "org.slavicmyths.entity.boss.savanna.PolkanMissile",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.SavannaAnimal",
+      "new": "org.slavicmyths.entity.boss.savanna.SavannaAnimal",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.Skarapeya",
+      "new": "org.slavicmyths.entity.boss.savanna.Skarapeya",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.SkarapeyaPoison",
+      "new": "org.slavicmyths.entity.boss.savanna.SkarapeyaPoison",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.savanna.SteppeDrops",
+      "new": "org.slavicmyths.entity.boss.savanna.SteppeDrops",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.AgneyaBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.AgneyaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.BoneBarrier",
+      "new": "org.slavicmyths.entity.boss.sisters.BoneBarrier",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.FeverSpirit",
+      "new": "org.slavicmyths.entity.boss.sisters.FeverSpirit",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.GluheyaBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.GluheyaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.LedeyaBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.LedeyaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.LomeyaBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.LomeyaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.NeveyaBolt",
+      "new": "org.slavicmyths.entity.boss.sisters.NeveyaBolt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.NeveyaBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.NeveyaBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.SisterBolt",
+      "new": "org.slavicmyths.entity.boss.sisters.SisterBolt",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.SisterBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.SisterBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.SistersZone",
+      "new": "org.slavicmyths.entity.boss.sisters.SistersZone",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.ViyBoss",
+      "new": "org.slavicmyths.entity.boss.sisters.ViyBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.sisters.ViyServant",
+      "new": "org.slavicmyths.entity.boss.sisters.ViyServant",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.skim.AlyoshaArrow",
+      "new": "org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaArrow",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.skim.AlyoshaEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.skim.SkimActor",
+      "new": "org.slavicmyths.entity.boss.bogatyr.skim.SkimActor",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.skim.SkimBeastEntity",
+      "new": "org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.EncounterMob",
+      "new": "org.slavicmyths.entity.boss.underground.EncounterMob",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.Kladovik",
+      "new": "org.slavicmyths.entity.boss.underground.Kladovik",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.LargePodzemnik",
+      "new": "org.slavicmyths.entity.boss.underground.LargePodzemnik",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.Podzemnik",
+      "new": "org.slavicmyths.entity.boss.underground.Podzemnik",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.RoomBoss",
+      "new": "org.slavicmyths.entity.boss.underground.RoomBoss",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.StoneSpike",
+      "new": "org.slavicmyths.entity.boss.underground.StoneSpike",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.underground.ThrownStone",
+      "new": "org.slavicmyths.entity.boss.underground.ThrownStone",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.volkolak.CursedVolkolak",
+      "new": "org.slavicmyths.entity.boss.hunt.CursedVolkolak",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.winterboss.ShipCaptain",
+      "new": "org.slavicmyths.entity.boss.winter.captain.ShipCaptain",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.winterboss.ShipCaptainAxe",
+      "new": "org.slavicmyths.entity.boss.winter.captain.ShipCaptainAxe",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "old": "org.slavicmyths.wolf.GreyWolf",
+      "new": "org.slavicmyths.entity.boss.story.wolf.GreyWolf",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
     }
   ],
   "registration_baselines": [
@@ -241,6 +976,150 @@
     {
       "path": "src/main/java/org/slavicmyths/marine/ZhelvaContent.java",
       "baseline": "d570b8a7e0ca0828e229574fc52c05987cdab44b"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/SlavicMyths.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/bayun/BayunContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/blackcinder/CinderContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/blackcinder/CinderWorldgen.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/bogatyr/BogatyrContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/burningislands/IslandsContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/AntContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/HalaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/IndrikContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/LamyaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/SandKingContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/desert/StormIdolContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/dozhinnik/DozhinnikContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/earth/EarthContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/finist/FinistContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/firebird/FirebirdContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/gorynych/GorynychContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/guardians/GuardianContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/icequeen/QueenContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/kalin/KalinContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/karachun/NightContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/kupala/KupalaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/marinka/MarinkaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/maslenitsa/MaslenitsaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/morovoy/MorovoyFireZmeyContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/morovoy/MorovoyRavenContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/morozko/FrostContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/navya/NavyaContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/ninemor/NineMorContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/poloz/PolozContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/quest185/Quest185Content.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/sisters/SistersContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/skim/SkimContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/underground/UndergroundMobs.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/viy/ViyContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
+    },
+    {
+      "path": "src/main/java/org/slavicmyths/winterboss/ShipCaptainContent.java",
+      "baseline": "fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
     }
   ]
 }

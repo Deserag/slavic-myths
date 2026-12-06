@@ -1,5 +1,18 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.entity.boss.sisters.AgneyaBoss;
+import org.slavicmyths.entity.boss.sisters.BoneBarrier;
+import org.slavicmyths.entity.boss.sisters.FeverSpirit;
+import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
+import org.slavicmyths.entity.boss.sisters.LedeyaBoss;
+import org.slavicmyths.entity.boss.sisters.LomeyaBoss;
+import org.slavicmyths.entity.boss.sisters.NeveyaBolt;
+import org.slavicmyths.entity.boss.sisters.NeveyaBoss;
+import org.slavicmyths.entity.boss.sisters.SisterBolt;
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
+import org.slavicmyths.entity.boss.sisters.SistersZone;
+
+
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

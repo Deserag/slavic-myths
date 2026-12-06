@@ -1,4 +1,11 @@
 package org.slavicmyths.guardians;
+
+import org.slavicmyths.entity.boss.guardians.FireGuardian;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.guardians.SpringKeeper;
+import org.slavicmyths.entity.boss.guardians.WaterEcho;
+import org.slavicmyths.entity.boss.guardians.WaterPrison;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;

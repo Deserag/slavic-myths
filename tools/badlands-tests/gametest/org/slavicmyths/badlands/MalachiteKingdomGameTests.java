@@ -1,4 +1,7 @@
 package org.slavicmyths.badlands;
+
+import org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard;
+
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;

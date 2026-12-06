@@ -7,7 +7,7 @@ base = root / "src/main"
 assets = base / "resources/assets/slavicmyths"
 raven = (base / "java/org/slavicmyths/morovoy/MorovoyRavenContent.java").read_text()
 zmey = (base / "java/org/slavicmyths/morovoy/MorovoyFireZmeyContent.java").read_text()
-boss = (base / "java/org/slavicmyths/morovoy/MorovoyFireZmey.java").read_text()
+boss = (base / "java/org/slavicmyths/entity/boss/mor/morovoy/MorovoyFireZmey.java").read_text()
 entrypoint = (base / "java/org/slavicmyths/SlavicMyths.java").read_text()
 catalog = (assets / "creative_catalog.tsv").read_text()
 for name, source, primary, secondary in (

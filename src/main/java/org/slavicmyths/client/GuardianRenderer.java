@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.guardians.FireGuardian;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+
 import org.slavicmyths.guardians.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;

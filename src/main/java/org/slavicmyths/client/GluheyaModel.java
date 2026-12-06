@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.GluheyaBoss;
+import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
 
 /**
  * 60-voxel (3.75-block) articulated model.

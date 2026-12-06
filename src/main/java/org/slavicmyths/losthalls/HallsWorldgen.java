@@ -1,5 +1,8 @@
 package org.slavicmyths.losthalls;
 
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+
+
 import org.slavicmyths.world.structures.WorldgenStructureGuard;
 
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;

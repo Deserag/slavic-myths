@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.desert.LamyaEntity;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;

@@ -1,4 +1,9 @@
 package org.slavicmyths.kalin;
+
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity;
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinSoldier;
+import org.slavicmyths.entity.boss.bogatyr.kalin.WarHorse;
+
 import net.minecraft.commands.Commands;import net.minecraft.server.level.ServerLevel;import net.minecraft.world.entity.*;import net.neoforged.bus.api.SubscribeEvent;import net.neoforged.fml.common.EventBusSubscriber;import net.neoforged.neoforge.event.RegisterCommandsEvent;import net.neoforged.neoforge.event.entity.living.*;
 @EventBusSubscriber(modid="slavicmyths")
 public final class KalinEvents {

@@ -1,4 +1,7 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.entity.boss.desert.IndrikEntity;
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;

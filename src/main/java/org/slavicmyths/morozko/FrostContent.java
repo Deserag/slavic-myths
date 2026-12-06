@@ -1,4 +1,11 @@
 package org.slavicmyths.morozko;
+
+import org.slavicmyths.entity.boss.winter.morozko.FrostHazard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+import org.slavicmyths.entity.boss.winter.morozko.Morozko;
+import org.slavicmyths.entity.boss.winter.morozko.PlayerDouble;
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;

@@ -1,5 +1,8 @@
 package org.slavicmyths.kurgan;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;

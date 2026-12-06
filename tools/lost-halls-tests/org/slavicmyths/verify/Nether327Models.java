@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+
 import java.nio.file.*;
 import java.util.*;
 import com.google.gson.*;

@@ -1,4 +1,9 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.entity.boss.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.Polkan;
+import org.slavicmyths.entity.boss.savanna.Skarapeya;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;

@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.winter.morozko.PlayerDouble;
+
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.*;

@@ -63,7 +63,7 @@ public final class PosadProofGameTests {
  @GameTest(template="empty",timeoutTicks=200,batch="proofs")
  public static void bothSistersRequiredForOneCertificate(GameTestHelper t){
   var w=t.getLevel();var p=PosadTestPlayers.create(w,"PairProofQA");p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);p.setNoGravity(true);p.setPos(t.absoluteVec(new net.minecraft.world.phys.Vec3(3,8,3)));w.addNewPlayer(p);
-  var g=(org.slavicmyths.sisters.SisterBoss)boss(w,"gneteya",p);var s=(org.slavicmyths.sisters.SisterBoss)boss(w,"tryaseya",p);var encounter=UUID.randomUUID();g.link(encounter,s.getUUID());s.link(encounter,g.getUUID());
+  var g=(org.slavicmyths.entity.boss.sisters.SisterBoss)boss(w,"gneteya",p);var s=(org.slavicmyths.entity.boss.sisters.SisterBoss)boss(w,"tryaseya",p);var encounter=UUID.randomUUID();g.link(encounter,s.getUUID());s.link(encounter,g.getUUID());
   kill(t,g,p);t.assertTrue(count(p,PosadTestProofs.PROOF.get())==0,"One sister counted as a completed pair");
   kill(t,s,p);t.assertTrue(count(p,PosadTestProofs.PROOF.get())==1,"Both legitimate sister kills did not yield one pair proof");
   PosadTestProofs.death(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(s,p.damageSources().playerAttack(p),new java.util.ArrayList<>(),true));

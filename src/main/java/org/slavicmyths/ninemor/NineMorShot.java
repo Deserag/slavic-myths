@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
+
 import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;

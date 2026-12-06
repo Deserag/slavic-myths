@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Zombie;

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import org.slavicmyths.badlands.Aspid;
+import org.slavicmyths.entity.boss.badlands.Aspid;
 import org.slavicmyths.badlands.AspidCombatPose;
 import org.slavicmyths.badlands.AspidCombatPose.Point;
 import org.slavicmyths.badlands.AspidRules.Attack;

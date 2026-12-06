@@ -1,4 +1,7 @@
 package org.slavicmyths.navya.client;
+
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.navya.*;

@@ -1,4 +1,10 @@
 package org.slavicmyths.mor;
+
+import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+import org.slavicmyths.entity.boss.mor.higher.HigherRules;
+import org.slavicmyths.entity.boss.mor.higher.MorPresence;
+import org.slavicmyths.entity.boss.mor.higher.MorPresenceRules;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;

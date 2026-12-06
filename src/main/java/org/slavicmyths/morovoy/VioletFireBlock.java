@@ -1,5 +1,8 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey;
+
+
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

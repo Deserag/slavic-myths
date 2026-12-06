@@ -1,5 +1,8 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
+
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

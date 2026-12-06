@@ -1,5 +1,8 @@
 package org.slavicmyths.burningislands;
 
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
+
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 
 import java.util.*;

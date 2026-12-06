@@ -1,5 +1,8 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.entity.boss.winter.icequeen.IceQueen;
+
+
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 
 import java.io.*;

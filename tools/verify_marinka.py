@@ -30,7 +30,7 @@ for n in old.namelist():
  a,b=old.read(n),new.read(n)
  if a==b:preserved+=1;continue
  changed.append(n)
- if n in ('META-INF/MANIFEST.MF','META-INF/neoforge.mods.toml','org/slavicmyths/SlavicMyths.class','org/slavicmyths/bogatyr/BogatyrLedger.class','org/slavicmyths/bogatyr/IlyaEntity.class','org/slavicmyths/bogatyr/IlyaEntity$1.class','org/slavicmyths/bogatyr/BogatyrNetwork.class','org/slavicmyths/client/BogatyrClient$HeroScreen.class'):continue
+ if n in ('META-INF/MANIFEST.MF','META-INF/neoforge.mods.toml','org/slavicmyths/SlavicMyths.class','org/slavicmyths/bogatyr/BogatyrLedger.class','org/slavicmyths/entity/boss/bogatyr/core/IlyaEntity.class','org/slavicmyths/bogatyr/IlyaEntity$1.class','org/slavicmyths/bogatyr/BogatyrNetwork.class','org/slavicmyths/client/BogatyrClient$HeroScreen.class'):continue
  need(n in ('assets/slavicmyths/lang/ru_ru.json','assets/slavicmyths/lang/en_us.json','assets/slavicmyths/sounds.json'),'unexpected old entry changed '+n)
  for k,v in json.loads(a).items():need(json.loads(b).get(k)==v,'old locale/sound changed '+k)
 for n in names:

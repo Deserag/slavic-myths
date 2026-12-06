@@ -7,7 +7,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.slavicmyths.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.Div;
 
 final class DivModel extends EntityModel<Div> {
     private static final int DARK=0,PURPLE=1,MID=2,LIGHT=3,RED=4,RED2=5,BONE=6,SKIN=7,CLAW=8,HAIR=9,Hock=10,Shin=11,Foot=12,Joint=13,Band=14;

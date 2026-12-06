@@ -69,7 +69,7 @@ def run(jar=None):
     ferm=sources['src/main/java/org/slavicmyths/brewing/Fermentation.java']
     assert 'JourneyStarter'in ferm and 'JourneyAwarded'in ferm and 'Arrays.asList(Brewing.BEERS).contains(beverage)'in ferm
     assert 'self_brewed_beer' not in sources['src/main/java/org/slavicmyths/brewing/BeverageItem.java']
-    assert 'trust(p)>=85'in sources['src/main/java/org/slavicmyths/bayun/BayunEntity.java']
+    assert 'trust(p)>=85'in sources['src/main/java/org/slavicmyths/entity/boss/story/bayun/BayunEntity.java']
     assert 'if(id==2&&(!YagaServices.killed(p,"name_your_misfortune")||!YagaServices.killed(p,"steppe_champion")))'in sources['src/main/java/org/slavicmyths/yaga/YagaMenu.java']
     assert [q['id'] for q in read(res/'data/slavicmyths/wolf_story/quests.json')]==['grey_wolf_bandits','grey_wolf_kurgan','grey_wolf_likho','grey_wolf_volkolak_future']
     assert 'HistoricalAdvancementImport' not in sources['src/main/java/org/slavicmyths/tales/TaleEvents.java']

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.savanna.SavannaAnimal;
+import org.slavicmyths.entity.boss.savanna.SavannaAnimal;
 /** V3: distinct UV islands, forward faces and shorter grounded limbs. */
 public final class SavannaAnimalModel extends EntityModel<SavannaAnimal>{
     private final FolkModelGeometry geometry=new FolkModelGeometry();

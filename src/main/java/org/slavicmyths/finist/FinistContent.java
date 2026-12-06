@@ -1,4 +1,9 @@
 package org.slavicmyths.finist;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.BannerEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;

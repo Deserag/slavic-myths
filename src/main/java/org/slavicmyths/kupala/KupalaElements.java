@@ -1,5 +1,8 @@
 package org.slavicmyths.kupala;
 
+import org.slavicmyths.entity.boss.seasonal.kupala.KupalaBoss;
+
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;

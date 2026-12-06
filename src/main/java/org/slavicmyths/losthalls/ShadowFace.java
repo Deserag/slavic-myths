@@ -1,4 +1,8 @@
 package org.slavicmyths.losthalls;
+
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+import org.slavicmyths.entity.boss.nether.halls.ShadowDecoy;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.*;

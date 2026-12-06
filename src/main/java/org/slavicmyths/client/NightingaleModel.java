@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import org.slavicmyths.bandit.NightingaleEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
 /** Independent stocky forest-bandit and lean whistle rigs with two curved blades. */
 public final class NightingaleModel extends EntityModel<NightingaleEntity> implements BossGeometrySink {
  private final boolean second;

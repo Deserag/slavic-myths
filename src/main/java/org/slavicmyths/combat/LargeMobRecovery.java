@@ -20,9 +20,9 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber(modid="slavicmyths")
 public final class LargeMobRecovery {
     private static boolean supported(Mob m) {
-        return m instanceof org.slavicmyths.gorynych.Gorynych
-            || m instanceof org.slavicmyths.morovoy.MorovoyRaven
-            || m instanceof org.slavicmyths.morovoy.MorovoyFireZmey
+        return m instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych
+            || m instanceof org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven
+            || m instanceof org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey
             || m instanceof org.slavicmyths.entity.boss.marine.OceanZmeyEntity
             || m instanceof org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity
             || m instanceof org.slavicmyths.entity.boss.marine.StratimBirdEntity
@@ -58,7 +58,7 @@ public final class LargeMobRecovery {
     }    public static boolean recover(Mob m) {
         if(m.level().isClientSide || !m.isAlive() || m.isRemoved() || m.noPhysics
                 || m.isPassenger() || m.isVehicle())return false;
-        if(m instanceof org.slavicmyths.gorynych.Gorynych g && !g.fighting()
+        if(m instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych g && !g.fighting()
                 && g.state()!=org.slavicmyths.gorynych.GorynychRules.PATROL)return false;
         var original=m.getBoundingBox().deflate(.001);
         if(!loaded(m,original))return false;

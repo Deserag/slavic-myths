@@ -1,4 +1,8 @@
 package org.slavicmyths.winterboss;
+
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptain;
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptainAxe;
+
 import net.minecraft.world.entity.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;

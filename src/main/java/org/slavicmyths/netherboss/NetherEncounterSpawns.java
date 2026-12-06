@@ -74,8 +74,8 @@ public final class NetherEncounterSpawns {
             if(!w.addFreshEntity(entity)){created.forEach(Entity::discard);return false;}
             created.add(entity);
         }
-        if(created.size()==2&&created.get(0) instanceof org.slavicmyths.sisters.SisterBoss a
-            &&created.get(1) instanceof org.slavicmyths.sisters.SisterBoss b){
+        if(created.size()==2&&created.get(0) instanceof org.slavicmyths.entity.boss.sisters.SisterBoss a
+            &&created.get(1) instanceof org.slavicmyths.entity.boss.sisters.SisterBoss b){
             UUID pair=UUID.nameUUIDFromBytes(encounter.key.getBytes(java.nio.charset.StandardCharsets.UTF_8));
             a.link(pair,b.getUUID());b.link(pair,a.getUUID());
         }

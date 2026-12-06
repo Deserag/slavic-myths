@@ -1,5 +1,8 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;

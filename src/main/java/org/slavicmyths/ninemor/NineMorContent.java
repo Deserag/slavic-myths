@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;

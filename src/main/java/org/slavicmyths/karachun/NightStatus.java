@@ -1,4 +1,7 @@
 package org.slavicmyths.karachun;
+
+import org.slavicmyths.entity.boss.winter.karachun.Karachun;
+
 import java.util.*;
 import net.minecraft.nbt.*;
 import net.minecraft.world.entity.*;
@@ -13,7 +16,7 @@ public final class NightStatus {
  private static void hysteresis(CompoundTag row,long now){double fear=row.getDouble("Fear");int tier=row.getInt("FearTier"),next=NightRules.tier(fear);if(next>tier){tier=next;row.remove("FearFallAt");}else if(next<tier&&fear<tier*25-8){if(!row.contains("FearFallAt"))row.putLong("FearFallAt",now);if(now-row.getLong("FearFallAt")>=40){tier=next;row.remove("FearFallAt");}}else row.remove("FearFallAt");row.putInt("FearTier",tier);}
  public static double visualFear(LivingEntity e){double result=0;var n=e.getPersistentData().getCompound(KEY);for(String k:n.getAllKeys()){var row=n.getCompound(k);result=Math.max(result,Math.max(row.getDouble("Fear"),row.getInt("FearTier")*25));}return result;}
  public static boolean night(LivingEntity e){long now=e.level().getGameTime();var n=e.getPersistentData().getCompound(KEY);return n.getAllKeys().stream().anyMatch(k->n.getCompound(k).getLong("Night")>now);}
- public static int tier(LivingEntity e){int t=NightRules.tier(value(e,"Waning"));return e instanceof org.slavicmyths.morozko.Morozko||e instanceof Karachun?Math.min(2,t):t;}
+ public static int tier(LivingEntity e){int t=NightRules.tier(value(e,"Waning"));return e instanceof org.slavicmyths.entity.boss.winter.morozko.Morozko||e instanceof Karachun?Math.min(2,t):t;}
  public static boolean offhand(LivingEntity e){return tier(e)>=3;}
  public static void reduceFear(LivingEntity e,UUID source){var n=e.getPersistentData().getCompound(KEY).getCompound(source.toString());long now=e.level().getGameTime();if(now>=n.getLong("HitReady")){n.putDouble("Fear",Math.max(0,n.getDouble("Fear")-6));n.putLong("HitReady",now+40);}}
  public static void clear(LivingEntity e,UUID source){var n=e.getPersistentData().getCompound(KEY);n.remove(source.toString());apply(e);if(n.isEmpty())e.getPersistentData().remove(KEY);}

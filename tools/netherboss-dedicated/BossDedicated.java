@@ -1,4 +1,8 @@
 package org.slavicmyths.bossdedicated;
+
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
+
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.server.MinecraftServer;

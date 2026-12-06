@@ -49,9 +49,9 @@ public final class DeepSeaSerpentEntity extends Monster {
     private static final int GRAB_COOLDOWN=210;
     private static final int VORTEX_COOLDOWN=270;
 
-    private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
+    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.deep_sea_serpent","Морской змей"),
-        org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
+        org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
     private int biteCooldown=20,grabCooldown=100,vortexCooldown=180;
     private int phaseTicks,wanderTicks,dryTicks,holdTicks;
     private float rescueDamage;

@@ -36,7 +36,7 @@ public final class WildlifeEntity extends PathfinderMob {
  private static final EntityDataAccessor<Integer> STYLE=SynchedEntityData.defineId(WildlifeEntity.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> MOTHER=SynchedEntityData.defineId(WildlifeEntity.class,EntityDataSerializers.BOOLEAN);
  private static final EntityDataAccessor<Boolean> FAWN=SynchedEntityData.defineId(WildlifeEntity.class,EntityDataSerializers.BOOLEAN);
- private final net.minecraft.server.level.ServerBossEvent motherBar=new net.minecraft.server.level.ServerBossEvent(net.minecraft.network.chat.Component.translatable("entity.slavicmyths.mother_bear"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),net.minecraft.world.BossEvent.BossBarColor.RED),net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
+ private final net.minecraft.server.level.ServerBossEvent motherBar=new net.minecraft.server.level.ServerBossEvent(net.minecraft.network.chat.Component.translatable("entity.slavicmyths.mother_bear"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),net.minecraft.world.BossEvent.BossBarColor.RED),net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
  private static final class HerdGroup implements SpawnGroupData {
   final UUID id;UUID babyParent;int babies;
   HerdGroup(UUID id){this.id=id;}
@@ -238,7 +238,7 @@ public final class WildlifeEntity extends PathfinderMob {
  private boolean greyWolfControl(){
   var d=getPersistentData();if(!d.getBoolean("summonedByGreyWolf")||!(level() instanceof ServerLevel w))return false;
   long now=w.getGameTime();var actor=d.hasUUID("greyWolfActor")?w.getEntity(d.getUUID("greyWolfActor")):null;var target=d.hasUUID("targetPlayerUUID")?(ServerPlayer)w.getPlayerByUUID(d.getUUID("targetPlayerUUID")):null;
-  boolean leaving=d.contains("greyWolfLeave")||now>=d.getLong("expireGameTime")||!(actor instanceof org.slavicmyths.wolf.GreyWolf wolf)||!wolf.ownsPack(d.getUUID("targetPlayerUUID"))||target==null||!target.isAlive()||target.level()!=level()||w.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL;
+  boolean leaving=d.contains("greyWolfLeave")||now>=d.getLong("expireGameTime")||!(actor instanceof org.slavicmyths.entity.boss.story.wolf.GreyWolf wolf)||!wolf.ownsPack(d.getUUID("targetPlayerUUID"))||target==null||!target.isAlive()||target.level()!=level()||w.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL;
   if(leaving){setTarget(null);actionTicks=fleeTicks=alertTicks=0;if(!d.contains("greyWolfLeave")){d.putLong("greyWolfLeave",now);getNavigation().stop();}long elapsed=now-d.getLong("greyWolfLeave");if(elapsed>=40){discard();return true;}if(elapsed%10==0&&actor!=null){var away=position().subtract(actor.position()).multiply(1,0,1).normalize().scale(6);getNavigation().moveTo(getX()+away.x,getY(),getZ()+away.z,1);}state(WALK);return true;}
   if(now<d.getLong("greyWolfActivate")){setTarget(null);getNavigation().stop();state(ALERT);return true;}
   setTarget(target);angerUntil=d.getLong("expireGameTime");territory=actor.blockPosition();return false;

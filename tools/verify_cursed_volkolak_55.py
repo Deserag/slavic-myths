@@ -27,7 +27,7 @@ def main():
  for k,faces in after.items():
   for face in faces:
    for v in face:check(len(v)==5 and all(-1e6<x<1e6 for x in v) and 0<=v[3]<=1 and 0<=v[4]<=1,'Native finite UV '+k)
- for path in ['src/main/java/org/slavicmyths/volkolak/CursedVolkolak.java','src/main/java/org/slavicmyths/registry/ModEntities.java','src/main/java/org/slavicmyths/wolf/GreyWolf.java']:
+ for path in ['src/main/java/org/slavicmyths/entity/boss/hunt/CursedVolkolak.java','src/main/java/org/slavicmyths/registry/ModEntities.java','src/main/java/org/slavicmyths/entity/boss/story/wolf/GreyWolf.java']:
   old=subprocess.check_output(['git','show',BASE+':'+path],cwd=R);check((R/path).read_bytes().replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n'),'Preserved gameplay '+path)
  model=(R/'src/main/java/org/slavicmyths/client/CursedVolkolakModel.java').read_text(encoding='utf-8');check('getTarget()' not in model,'Action comes from synced move, no client target inference');check('new WeakHashMap<>()' in model and 'blend(e,age)' in model,'Per-entity blend retained')
  jar=R/'build/libs/slavicmyths-1.9.7.8.jar'

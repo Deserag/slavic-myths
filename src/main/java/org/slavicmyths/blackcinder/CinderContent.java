@@ -1,4 +1,7 @@
 package org.slavicmyths.blackcinder;
+
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.posad.boss.PosadBoss;
+import org.slavicmyths.entity.boss.nether.posad.PosadBoss;
 
 /** Authored voxel bone hierarchy for Issue 389; generated from editable materials-and-cuboids rig sources. */
 public final class PosadBossModel extends EntityModel<PosadBoss> {

@@ -1,4 +1,7 @@
 package org.slavicmyths.depth;
+
+import org.slavicmyths.entity.boss.water.ElderVodyanoy;
+
 import java.util.UUID;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.nbt.*;

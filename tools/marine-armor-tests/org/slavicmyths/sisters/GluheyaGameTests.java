@@ -1,5 +1,8 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
+
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

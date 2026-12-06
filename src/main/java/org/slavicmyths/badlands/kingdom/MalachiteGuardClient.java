@@ -1,4 +1,7 @@
 package org.slavicmyths.badlands.kingdom;
+
+import org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard;
+
 import net.minecraft.client.model.IronGolemModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayers;

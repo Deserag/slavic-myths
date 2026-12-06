@@ -1,4 +1,8 @@
 package org.slavicmyths.finist;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+
 import java.util.*;import net.minecraft.core.*;import net.minecraft.nbt.*;import net.minecraft.server.level.*;import net.minecraft.world.entity.*;import net.minecraft.world.level.saveddata.SavedData;import net.minecraft.world.phys.*;import net.minecraft.world.level.ClipContext;import org.slavicmyths.skim.HeroCalls;
 /** Addressed transient encounters. Saved ACTIVE jobs reset; never acquire chunk tickets. */
 public final class KartausEncounter extends SavedData {

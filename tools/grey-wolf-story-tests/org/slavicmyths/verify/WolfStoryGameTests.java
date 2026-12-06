@@ -1,5 +1,9 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;

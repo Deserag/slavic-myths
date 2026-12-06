@@ -1,4 +1,7 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.entity.boss.desert.LamyaEntity;
+
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

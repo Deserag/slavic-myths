@@ -1,8 +1,8 @@
 """Exact audio-only repair; no gameplay random draws or action tick changes."""
-ALYOSHA='src/main/java/org/slavicmyths/skim/AlyoshaEntity.java'
-FINIST='src/main/java/org/slavicmyths/finist/FinistEntity.java'
-WITCH='src/main/java/org/slavicmyths/marinka/WitchActor.java'
-FALCON='src/main/java/org/slavicmyths/finist/FalconActor.java'
+ALYOSHA='src/main/java/org/slavicmyths/entity/boss/bogatyr/skim/AlyoshaEntity.java'
+FINIST='src/main/java/org/slavicmyths/entity/boss/bogatyr/finist/FinistEntity.java'
+WITCH='src/main/java/org/slavicmyths/entity/boss/bogatyr/marinka/WitchActor.java'
+FALCON='src/main/java/org/slavicmyths/entity/boss/bogatyr/finist/FalconActor.java'
 PATHS={ALYOSHA,FINIST,WITCH,FALCON}
 
 def edit(path,text):

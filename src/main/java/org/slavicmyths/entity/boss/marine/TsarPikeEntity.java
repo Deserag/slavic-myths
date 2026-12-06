@@ -46,8 +46,8 @@ public final class TsarPikeEntity extends Monster {
     private static final EntityDataAccessor<Float> OPEN =
         SynchedEntityData.defineId(TsarPikeEntity.class,EntityDataSerializers.FLOAT);
 
-    private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
-        Component.translatable("entity.slavicmyths.tsar_pike"),org.slavicmyths.combat.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),
+    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
+        Component.translatable("entity.slavicmyths.tsar_pike"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),
         BossEvent.BossBarOverlay.PROGRESS);
 
     private int biteCooldown=20, grabCooldown=140, tailCooldown=60, leapCooldown=80;

@@ -1,4 +1,9 @@
 package org.slavicmyths.gorynych;
+
+import org.slavicmyths.entity.boss.serpent.gorynych.BreathCloud;
+import org.slavicmyths.entity.boss.serpent.gorynych.BreathShot;
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;

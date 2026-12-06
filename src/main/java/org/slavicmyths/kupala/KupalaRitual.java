@@ -1,5 +1,8 @@
 package org.slavicmyths.kupala;
 
+import org.slavicmyths.entity.boss.seasonal.kupala.KupalaBoss;
+
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

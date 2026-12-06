@@ -26,7 +26,7 @@ public final class TrophyHeadDrops {
   var id=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());if(!id.getNamespace().equals("slavicmyths"))return;
   // Never invent a head-drop chance: normalize an already authorized Fire-Zmey head drop only.
   // Future loot tables may supply either variant as the successful head-drop trigger.
-  if(mob instanceof org.slavicmyths.morovoy.MorovoyFireZmey){
+  if(mob instanceof org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey){
    var fire=TrophyHeads.ITEMS.get(TrophyHeads.Kind.FIRE_SERPENT).get();
    var mor=TrophyHeads.ITEMS.get(TrophyHeads.Kind.MOR_SERPENT).get();
    boolean triggered=e.getDrops().stream().anyMatch(drop->drop.getItem().is(fire)||drop.getItem().is(mor));

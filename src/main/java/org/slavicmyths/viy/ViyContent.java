@@ -7,8 +7,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModEntities;
 import org.slavicmyths.registry.ModItems;
-import org.slavicmyths.sisters.ViyBoss;
-import org.slavicmyths.sisters.ViyServant;
+import org.slavicmyths.entity.boss.sisters.ViyBoss;
+import org.slavicmyths.entity.boss.sisters.ViyServant;
 
 /** Isolated Viy boss/weak servant registration; no natural spawn or automatic rewards. */
 public final class ViyContent {

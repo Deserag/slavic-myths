@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

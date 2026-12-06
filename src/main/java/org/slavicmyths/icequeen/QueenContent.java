@@ -1,4 +1,8 @@
 package org.slavicmyths.icequeen;
+
+import org.slavicmyths.entity.boss.winter.icequeen.IceQueen;
+import org.slavicmyths.entity.boss.winter.icequeen.QueenMinion;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.Item;

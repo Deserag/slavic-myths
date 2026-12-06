@@ -17,7 +17,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.SisterBoss;
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
 
 /**
  * Production voxel sisters: 644 cuboids authored with Python geometry and

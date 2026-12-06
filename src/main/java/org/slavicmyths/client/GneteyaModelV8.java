@@ -11,7 +11,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import org.slavicmyths.sisters.SisterBoss;
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
 
 /** Gneteya V8 preview NeoForge 1.21.1 articulated model.
  * ALL cubes come from the compilable pure Java GneteyaGeometryV8 class, also used for GLB/Python.

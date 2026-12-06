@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.minecraft.gametest.framework.GameTest;
-import org.slavicmyths.morovoy.MorovoyRaven;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven;
 import org.slavicmyths.morovoy.MorovoyRavenContent;
 
 /** Real gameTestServer tests against a production JAR. Not a GUI/MP/audio acceptance gate. */

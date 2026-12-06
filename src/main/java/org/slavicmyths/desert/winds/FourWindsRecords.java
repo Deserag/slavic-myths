@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.desert.StormIdolContent;
-import org.slavicmyths.desert.StormIdolEntity;
+import org.slavicmyths.entity.boss.desert.StormIdolEntity;
 import static org.slavicmyths.desert.winds.FourWindsPlan.*;
 
 @EventBusSubscriber(modid="slavicmyths")

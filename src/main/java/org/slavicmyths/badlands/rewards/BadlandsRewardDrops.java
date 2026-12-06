@@ -1,4 +1,11 @@
 package org.slavicmyths.badlands.rewards;
+
+import org.slavicmyths.entity.boss.badlands.Aspid;
+import org.slavicmyths.entity.boss.badlands.Basilisk;
+import org.slavicmyths.entity.boss.badlands.ClayGolem;
+import org.slavicmyths.entity.boss.badlands.GoldLizard;
+import org.slavicmyths.entity.boss.badlands.GriffonBoss;
+
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;

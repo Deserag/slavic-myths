@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+
 import java.nio.file.*;import java.util.*;import java.util.zip.GZIPOutputStream;
 import com.google.gson.*;import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;

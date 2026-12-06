@@ -1,5 +1,8 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
+
 import java.util.*;
 import java.nio.file.*;
 import net.minecraft.gametest.framework.*;

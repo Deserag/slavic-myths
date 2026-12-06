@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.*;

@@ -1,4 +1,8 @@
 package org.slavicmyths.karachun;
+
+import org.slavicmyths.entity.boss.winter.karachun.Karachun;
+import org.slavicmyths.entity.boss.winter.karachun.NightRaven;
+
 import java.util.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;

@@ -1,4 +1,9 @@
 package org.slavicmyths.poloz;
+
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+import org.slavicmyths.entity.boss.serpent.poloz.PolozGlob;
+import org.slavicmyths.entity.boss.serpent.poloz.PolozStoneSpike;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;

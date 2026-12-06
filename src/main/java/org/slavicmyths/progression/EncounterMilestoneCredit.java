@@ -17,7 +17,7 @@ public final class EncounterMilestoneCredit {
     private static final String KEY="slavicmyths:advancement2_contributors";
     @SubscribeEvent public static void damage(LivingDamageEvent.Post event){
         var mob=event.getEntity();
-        if(!(mob.level() instanceof ServerLevel)||!(mob instanceof org.slavicmyths.depth.ElderVodyanoy||mob instanceof org.slavicmyths.kurgan.KurganCreature||mob instanceof org.slavicmyths.underground.RoomBoss))return;
+        if(!(mob.level() instanceof ServerLevel)||!(mob instanceof org.slavicmyths.entity.boss.water.ElderVodyanoy||mob instanceof org.slavicmyths.entity.boss.kurgan.KurganCreature||mob instanceof org.slavicmyths.entity.boss.underground.RoomBoss))return;
         if(event.getNewDamage()<=0||!Float.isFinite(event.getNewDamage())||!AdvancementMilestones.combatDeath(event.getSource())||!(event.getSource().getEntity() instanceof ServerPlayer p)||!AdvancementMilestones.eligible(p))return;
         record(mob,p);
     }

@@ -1,4 +1,7 @@
 package org.slavicmyths.bogatyr;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;

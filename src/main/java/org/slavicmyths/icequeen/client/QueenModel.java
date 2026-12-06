@@ -1,5 +1,9 @@
 package org.slavicmyths.icequeen.client;
 
+import org.slavicmyths.entity.boss.winter.icequeen.IceQueen;
+import org.slavicmyths.entity.boss.winter.icequeen.QueenMinion;
+
+
 import java.util.*;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;

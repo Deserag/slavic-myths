@@ -13,7 +13,7 @@ def main():
  for event in audio['events']:
   if '.' in event:
    cue=event.split('.')[1];method={'idle':'getAmbientSound','hurt':'getHurtSound','death':'getDeathSound','step':'playStepSound','warn':'begin','strike':'impact'}[cue]
-   calls[event]='src/main/java/org/slavicmyths/navya/NavyaMob.java#'+method
+   calls[event]='src/main/java/org/slavicmyths/entity/boss/nether/navya/NavyaMob.java#'+method
   else:
    owner='NavyaRoots.java#tick' if event.startswith('roots_') else 'NavyaShot.java#onHit' if event in ['shot_hit','trunk_hit'] else 'NavyaMob.java#impact' if event=='trunk_throw' else 'NavyaMob.java#begin'
    calls[event]='src/main/java/org/slavicmyths/navya/'+owner

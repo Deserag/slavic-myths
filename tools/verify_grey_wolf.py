@@ -49,7 +49,7 @@ with zipfile.ZipFile(jar) as z:
  for n in names:
   if n.endswith('.class') and n.startswith('org/slavicmyths/'):
    check(int.from_bytes(z.read(n)[6:8],'big')==65,'Java21 class')
- required=['org/slavicmyths/wolf/GreyWolf.class','org/slavicmyths/client/GreyWolfRenderer.class','assets/slavicmyths/models/item/grey_wolf_spawn_egg.json','assets/slavicmyths/textures/mob_effect/wolf_cut.png']
+ required=['org/slavicmyths/entity/boss/story/wolf/GreyWolf.class','org/slavicmyths/client/GreyWolfRenderer.class','assets/slavicmyths/models/item/grey_wolf_spawn_egg.json','assets/slavicmyths/textures/mob_effect/wolf_cut.png']
  for n in required:check(n in names,'production '+n)
 report={'version':version,'checks':checks,'production_jar':str(jar),'sha256':digest(jar),'preserved_baseline_files':preserved,'changed_baseline_files':changed,'parts':len(geo['parts']),'cubes':len(geo['boxes']),'wolf_to_bear_visual_ratios':ratios,'audio':audio,'client_launches':0,'manual_qa_open':True}
 OUT.mkdir(parents=True,exist_ok=True);(OUT/'resource_gates.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))

@@ -3,7 +3,7 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.gametest.*;
-import org.slavicmyths.badlands.kingdom.MalachiteGuard;
+import org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard;
 import org.slavicmyths.badlands.kingdom.MalachitePlan;
 import org.slavicmyths.badlands.mine.*;
 import org.slavicmyths.registry.*;

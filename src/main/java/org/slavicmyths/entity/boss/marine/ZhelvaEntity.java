@@ -58,7 +58,7 @@ public final class ZhelvaEntity extends Monster {
         SynchedEntityData.defineId(ZhelvaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PHASE =
         SynchedEntityData.defineId(ZhelvaEntity.class, EntityDataSerializers.INT);
-    private final ServerBossEvent bar = new org.slavicmyths.combat.CreatureBossBar(this,
+    private final ServerBossEvent bar = new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.zhelva", "Желва Каменного Дна"),
         BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     private final Set<UUID> damagedThisAction = new HashSet<>();

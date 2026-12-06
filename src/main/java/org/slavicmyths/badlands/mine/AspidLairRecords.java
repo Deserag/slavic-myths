@@ -11,7 +11,7 @@ import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import org.slavicmyths.badlands.Aspid;
+import org.slavicmyths.entity.boss.badlands.Aspid;
 import org.slavicmyths.badlands.StructureBossSpawn;
 import org.slavicmyths.registry.ModEntities;
 

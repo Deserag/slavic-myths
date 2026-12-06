@@ -17,7 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.slavicmyths.bayun.BayunEntity;
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
 import org.slavicmyths.yaga.*;
 import org.slavicmyths.rewards.RewardLedger;
 import org.slavicmyths.rpg.RpgMenu;

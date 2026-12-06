@@ -1,4 +1,9 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.entity.boss.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.SavannaAnimal;
+import org.slavicmyths.entity.boss.savanna.Skarapeya;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;

@@ -79,9 +79,9 @@ public final class TrialCasketAuditGameTests {
  private static void defeat(GameTestHelper h,ServerLevel w,ServerPlayer p,DungeonRecords records,List<net.minecraft.world.entity.Mob> spawned,List<ItemStack> keyDrops,Set<TrialRewardRules.Enemy> seen,int floor){
   for(var mob:List.copyOf(spawned)){
    if(!mob.isAlive()||mob.getPersistentData().getInt(DungeonGuardians.FLOOR)!=floor)continue;var enemy=records.keyEnemy(mob);if(enemy==null)continue;
-   if(mob instanceof org.slavicmyths.savanna.Polkan polkan)h.assertTrue(polkan.spawnHerd(w,p),"native dungeon Polkan herd prepares underground");
-   if(mob instanceof org.slavicmyths.savanna.SavannaAnimal animal&&animal.hyenaRole()==org.slavicmyths.savanna.SavannaAnimal.HyenaRole.LEADER){mob.tick();h.assertTrue(!mob.isRemoved(),"native dungeon hyena pack persists underground");}
-   if(mob instanceof org.slavicmyths.savanna.Polkan||mob instanceof org.slavicmyths.savanna.SavannaAnimal)near(h,mob.getHealth(),mob.getMaxHealth(),.01,"native pack initialization preserves dungeon guardian health");
+   if(mob instanceof org.slavicmyths.entity.boss.savanna.Polkan polkan)h.assertTrue(polkan.spawnHerd(w,p),"native dungeon Polkan herd prepares underground");
+   if(mob instanceof org.slavicmyths.entity.boss.savanna.SavannaAnimal animal&&animal.hyenaRole()==org.slavicmyths.entity.boss.savanna.SavannaAnimal.HyenaRole.LEADER){mob.tick();h.assertTrue(!mob.isRemoved(),"native dungeon hyena pack persists underground");}
+   if(mob instanceof org.slavicmyths.entity.boss.savanna.Polkan||mob instanceof org.slavicmyths.entity.boss.savanna.SavannaAnimal)near(h,mob.getHealth(),mob.getMaxHealth(),.01,"native pack initialization preserves dungeon guardian health");
    seen.add(enemy);keyDrops.clear();p.moveTo(mob.position().add(0,0,2));p.getRandom().setSeed(5821);mob.setHealth(0);mob.die(p.damageSources().playerAttack(p));h.assertTrue(mob.getPersistentData().getBoolean("SlavicTrialKeyRollPaid"),"native death executes one key roll for "+enemy);
    h.assertTrue(keyDrops.stream().allMatch(stack->Arrays.stream(TrialRewardRules.Key.values()).anyMatch(key->stack.is(TrialKeys.item(key)))),"only valid native keys emitted");
   }

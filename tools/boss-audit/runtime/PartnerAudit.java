@@ -1,4 +1,7 @@
 package org.slavicmyths.bossaudit;
+
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
+
 import net.minecraft.gametest.framework.*;
 import net.neoforged.neoforge.gametest.*;
 import net.minecraft.core.BlockPos;

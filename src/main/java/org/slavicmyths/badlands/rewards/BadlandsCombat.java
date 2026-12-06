@@ -152,7 +152,7 @@ public final class BadlandsCombat {
         boolean ok=false;
         // Two at most per owner and type, with the old constructs removed before replacement.
         var w=p.serverLevel();
-        for(var e:w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(40),e->e.getPersistentData().hasUUID("BadlandsPlayerOwner")&&e.getPersistentData().getUUID("BadlandsPlayerOwner").equals(p.getUUID())&&(clay?e instanceof org.slavicmyths.badlands.ClayGolemMinion:e instanceof org.slavicmyths.badlands.kingdom.CopperTrialGolem)))e.discard();
+        for(var e:w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(40),e->e.getPersistentData().hasUUID("BadlandsPlayerOwner")&&e.getPersistentData().getUUID("BadlandsPlayerOwner").equals(p.getUUID())&&(clay?e instanceof org.slavicmyths.entity.boss.badlands.ClayGolemMinion:e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem)))e.discard();
         for(int i=0;i<2;i++){
             var at=p.position().add(i==0?1.8:-1.8,0,0);
             Mob m;if(clay){var g=org.slavicmyths.registry.ModEntities.CLAY_GOLEM_MINION.get().create(w);if(g==null)continue;g.bindPlayer(p);m=g;}else{var g=org.slavicmyths.registry.ModEntities.COPPER_TRIAL_GOLEM.get().create(w);if(g==null)continue;g.bindPlayer(p);m=g;}

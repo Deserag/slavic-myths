@@ -34,7 +34,7 @@ public final class StratimBirdEntity extends Monster {
     public static final int PATROL=0,CHASE=1,BEAK=2,TALONS=3,DIVE=4,GUST=5,STORM=6,RETURN=7;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
-    private final ServerBossEvent bar=new org.slavicmyths.combat.CreatureBossBar(this,
+    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.stratim_bird","Стратим-птица"),
         BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     private final Set<UUID> damaged=new HashSet<>();

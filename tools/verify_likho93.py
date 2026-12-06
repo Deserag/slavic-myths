@@ -17,7 +17,7 @@ def main():
  def check(ok,label):
   checks.append({'requirement':label,'status':'PASS' if ok else 'FAIL'});assert ok,label
  baseline=json.loads((OUT/'baseline.json').read_text())
- allowed={'gradle.properties','src/main/java/org/slavicmyths/hunt/WorldBoss.java','src/main/java/org/slavicmyths/mor/MorZone.java','src/main/java/org/slavicmyths/mor/HigherMor.java'}
+ allowed={'gradle.properties','src/main/java/org/slavicmyths/hunt/WorldBoss.java','src/main/java/org/slavicmyths/mor/MorZone.java','src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherMor.java'}
  changed=[p for p,h in baseline.items() if not (ROOT/p).is_file() or sha(ROOT/p)!=h]
  check(set(changed)<=allowed,'all existing unrelated source/resources/tools unchanged from post-140/141 snapshot')
  (OUT/'changed-existing.json').write_text(json.dumps(changed,indent=2)+'\n')
@@ -45,7 +45,7 @@ def main():
  target=(ROOT/'src/main/java/org/slavicmyths/hunt/LikhoTargets.java').read_text()
  check('CombatTargeting.canAttack(self,target,CombatTargeting.Context.AREA)' in target,'shared ally/creative/spectator/protected/story gate retained')
  check('target instanceof Enemy' in target and 'mob.getTarget()==self' in target and 'pet.isTame()' in target,'enemy/direct-attacker policy and tamed exclusion wired')
- old=(OUT/'before-HigherMor.java').read_text();higher=(ROOT/'src/main/java/org/slavicmyths/mor/HigherMor.java').read_text()
+ old=(OUT/'before-HigherMor.java').read_text();higher=(ROOT/'src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherMor.java').read_text()
  for signature in ['public static boolean enemy(','private void zone(','public void save(','public void load(']:check(body(old,signature)==body(higher,signature),'unchanged HigherMor '+signature)
  check('mob.mor.kind()!=5||mob.morSkill()==0' in higher,'phase interruption/retarget fix limited to Mor-Likho')
  zone=(ROOT/'src/main/java/org/slavicmyths/mor/MorZone.java').read_text();oldzone=(OUT/'before-MorZone.java').read_text()

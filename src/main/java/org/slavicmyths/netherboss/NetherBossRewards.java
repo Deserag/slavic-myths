@@ -1,5 +1,9 @@
 package org.slavicmyths.netherboss;
 
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
+
+
 import java.util.List;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;

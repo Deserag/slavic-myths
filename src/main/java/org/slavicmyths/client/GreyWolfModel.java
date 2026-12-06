@@ -4,7 +4,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.*;
-import org.slavicmyths.wolf.GreyWolf;
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
 import org.slavicmyths.wolf.WolfTimeline;
 /** Authored anatomy in 1/16 blocks; root y=24 is ground, -y up, -z nose. No render scale. */
 public final class GreyWolfModel extends EntityModel<GreyWolf> {

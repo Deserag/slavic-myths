@@ -1,4 +1,7 @@
 package org.slavicmyths.wolf;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import net.neoforged.bus.api.*;
 import net.neoforged.neoforge.event.entity.living.*;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")

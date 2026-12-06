@@ -41,7 +41,7 @@ public final class NavigationManager {
     public static String type(Entity entity){
         var key=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         if(!key.getNamespace().equals("slavicmyths")||!Set.of("ovinnik","volkolak","fire_serpent","podvey","likho_one_eyed","tugarin_zmey","nightingale").contains(key.getPath()))return null;
-        if(entity instanceof org.slavicmyths.bandit.NightingaleEntity)return "nightingale";
+        if(entity instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity)return "nightingale";
         if(entity instanceof WorldBoss boss)return boss.kind().id;
         if(entity instanceof HuntMob mob&&mob.huntTarget()!=null)return mob.huntTarget().id;
         return null;
@@ -49,7 +49,7 @@ public final class NavigationManager {
     public static void remember(Entity entity){
         if(!(entity.level() instanceof ServerLevel level)||!entity.isAlive())return;
         String type=type(entity);if(type==null)return;
-        if(entity instanceof org.slavicmyths.bandit.NightingaleEntity n){
+        if(entity instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity n){
             var data=NavigationRecords.get(level);var encounter=new NavigationRecords.Encounter(entity.getUUID(),level.dimension().location(),n.home==null?n.blockPosition():n.home,"nightingale",null);
             if(!encounter.equals(data.encounters.put(entity.getUUID(),encounter)))data.setDirty();return;
         }

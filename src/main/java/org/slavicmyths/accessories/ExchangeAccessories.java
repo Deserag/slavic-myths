@@ -142,7 +142,7 @@ public final class ExchangeAccessories {
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void projectile(ProjectileImpactEvent e){
         if(!(e.getRayTraceResult() instanceof EntityHitResult hit)||!(hit.getEntity() instanceof ServerPlayer p))return;
         Projectile pr=e.getProjectile();if(pr.level().isClientSide||reflected(pr)||!(pr.getOwner() instanceof LivingEntity caster))return;
-        if(!(pr instanceof org.slavicmyths.mor.MorBolt||pr instanceof org.slavicmyths.morozko.FrostShard))return;
+        if(!(pr instanceof org.slavicmyths.mor.MorBolt||pr instanceof org.slavicmyths.entity.boss.winter.morozko.FrostShard))return;
         if(pr instanceof org.slavicmyths.mor.MorBolt bolt&&bolt.root())return;
         if(!reflectionRoll(p,caster))return;
         Vec3 direction=caster.getEyePosition().subtract(hit.getLocation()).normalize();

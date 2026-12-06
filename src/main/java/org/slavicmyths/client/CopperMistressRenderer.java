@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress;
+import org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.IronGolemModel;
 import net.minecraft.client.model.geom.ModelLayers;

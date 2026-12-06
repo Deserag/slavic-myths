@@ -1,4 +1,7 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.entity.boss.desert.SandKingEntity;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;

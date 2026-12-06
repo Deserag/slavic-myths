@@ -1,4 +1,7 @@
 package org.slavicmyths.dozhinnik;
+
+import org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikBoss;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;

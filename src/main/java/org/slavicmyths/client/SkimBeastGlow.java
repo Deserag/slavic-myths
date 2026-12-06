@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.skim.SkimBeastEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
 /** Only the two eye UV islands and the existing red scars emit; no new particles, gameplay or sounds. */
 public final class SkimBeastGlow extends RenderLayer<SkimBeastEntity,SkimModel<SkimBeastEntity>> {
  private static final RenderType EYES=RenderType.eyes(ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/skim_beast_eyes.png"));

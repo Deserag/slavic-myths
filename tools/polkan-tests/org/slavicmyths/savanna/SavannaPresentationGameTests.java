@@ -4,7 +4,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.combat.CreatureBossBar;
+import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)
 public final class SavannaPresentationGameTests {

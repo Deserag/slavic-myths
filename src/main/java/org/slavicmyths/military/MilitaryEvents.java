@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.tick.*;
-import org.slavicmyths.bandit.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
 @EventBusSubscriber(modid="slavicmyths")
 public final class MilitaryEvents {
  @SubscribeEvent public static void join(EntityJoinLevelEvent e){if(e.getLevel() instanceof ServerLevel l&&e.getEntity() instanceof BanditEntity b&&b.getPersistentData().getBoolean("MilitaryRaider")&&!BanditRaids.get(l).active(b.getPersistentData().getLong("RaidAnchor"),b.getUUID())){b.getPersistentData().remove("MilitaryRaider");b.home=null;b.clearRestriction();}

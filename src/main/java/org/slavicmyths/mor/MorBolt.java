@@ -1,5 +1,8 @@
 package org.slavicmyths.mor;
 
+import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+
+
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;

@@ -1,5 +1,8 @@
 package org.slavicmyths.volkolak;
 
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
+
+
 import org.slavicmyths.world.biomes.BiomePolicies;
 import java.nio.charset.StandardCharsets;
 import java.util.*;

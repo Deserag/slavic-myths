@@ -1,5 +1,9 @@
 package org.slavicmyths.blackcinder;
 
+import org.slavicmyths.entity.boss.nether.cinder.CinderCoal;
+import org.slavicmyths.entity.boss.nether.cinder.CinderSpike;
+
+
 import org.slavicmyths.world.structures.StructureRegistry;
 
 import org.slavicmyths.world.biomes.NetherBiomeCatalog;

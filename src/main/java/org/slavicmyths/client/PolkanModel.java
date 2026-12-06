@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.savanna.Polkan;
+import org.slavicmyths.entity.boss.savanna.Polkan;
 import static org.slavicmyths.client.PolkanWeapons.*;
 
 /** Four independent horse legs, hierarchical knees/elbows and hand-mounted weapons. */

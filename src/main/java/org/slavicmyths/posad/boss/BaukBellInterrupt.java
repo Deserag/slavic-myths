@@ -1,5 +1,8 @@
 package org.slavicmyths.posad.boss;
 
+import org.slavicmyths.entity.boss.nether.posad.PosadBoss;
+
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;

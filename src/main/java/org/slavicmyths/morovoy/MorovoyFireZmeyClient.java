@@ -1,5 +1,9 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyZmeyBolt;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

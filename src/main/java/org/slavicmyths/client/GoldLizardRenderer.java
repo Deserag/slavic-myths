@@ -2,7 +2,7 @@ package org.slavicmyths.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.badlands.GoldLizard;
+import org.slavicmyths.entity.boss.badlands.GoldLizard;
 public final class GoldLizardRenderer extends MobRenderer<GoldLizard,GoldLizardModel>{
  private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/badlands/gold_lizard.png");
  public GoldLizardRenderer(EntityRendererProvider.Context ctx){super(ctx,new GoldLizardModel(),1.7F);}

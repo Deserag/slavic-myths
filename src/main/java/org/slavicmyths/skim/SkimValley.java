@@ -1,4 +1,8 @@
 package org.slavicmyths.skim;
+
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;

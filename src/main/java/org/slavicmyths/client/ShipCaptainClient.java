@@ -1,5 +1,9 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptain;
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptainAxe;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;

@@ -1,4 +1,8 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.entity.boss.savanna.DivCurse;
+import org.slavicmyths.entity.boss.savanna.SkarapeyaPoison;
+
 import java.util.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;

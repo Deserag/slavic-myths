@@ -11,7 +11,7 @@ import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import org.slavicmyths.badlands.ClayGolem;
+import org.slavicmyths.entity.boss.badlands.ClayGolem;
 import org.slavicmyths.badlands.light.BadlandsLights;
 import org.slavicmyths.registry.ModEntities;
 

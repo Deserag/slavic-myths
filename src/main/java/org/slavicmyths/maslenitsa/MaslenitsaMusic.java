@@ -1,5 +1,8 @@
 package org.slavicmyths.maslenitsa;
 
+import org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaBoss;
+
+
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;

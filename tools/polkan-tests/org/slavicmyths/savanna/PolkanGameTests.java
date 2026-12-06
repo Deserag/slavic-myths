@@ -1,4 +1,9 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.entity.boss.savanna.Polkan;
+import org.slavicmyths.entity.boss.savanna.PolkanHerd;
+import org.slavicmyths.entity.boss.savanna.SavannaAnimal;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

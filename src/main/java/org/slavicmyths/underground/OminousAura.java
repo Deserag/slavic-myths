@@ -1,4 +1,8 @@
 package org.slavicmyths.underground;
+
+import org.slavicmyths.entity.boss.underground.LargePodzemnik;
+import org.slavicmyths.entity.boss.underground.RoomBoss;
+
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;

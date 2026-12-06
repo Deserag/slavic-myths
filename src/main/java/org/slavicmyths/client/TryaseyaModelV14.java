@@ -12,7 +12,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import org.slavicmyths.sisters.SisterBoss;
+import org.slavicmyths.entity.boss.sisters.SisterBoss;
 
 /** Character V13. Articulated bone hierarchy, unchanged Gneteya, material atlas compatible with V10. */
 public final class TryaseyaModelV14 extends EntityModel<SisterBoss> {

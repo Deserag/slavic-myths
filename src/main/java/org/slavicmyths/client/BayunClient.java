@@ -1,5 +1,8 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
+
+
 import java.util.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;

@@ -1,4 +1,9 @@
 package org.slavicmyths.kalin;
+
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity;
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinSoldier;
+import org.slavicmyths.entity.boss.bogatyr.kalin.WarHorse;
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;

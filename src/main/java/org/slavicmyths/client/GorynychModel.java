@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
 import org.slavicmyths.gorynych.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;

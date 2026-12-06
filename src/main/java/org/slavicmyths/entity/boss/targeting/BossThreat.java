@@ -5,7 +5,7 @@ import java.util.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
-import org.slavicmyths.desert.SandKingEntity;
+import org.slavicmyths.entity.boss.desert.SandKingEntity;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,8 +21,8 @@ public final class BossThreat {
  private static final class Threat {double score; long active,last; Threat(long now){active=last=now;} }
  private static final class Encounter {final Map<UUID,Threat> players=new HashMap<>();UUID focus;long switched,diverted;}
  private static final net.minecraft.tags.TagKey<EntityType<?>> TYPES=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","boss_threat"));
- private static boolean boss(Mob b){return b.isAlive()&&!b.level().isClientSide&&(b.getType().is(TYPES)||b.getType().is(CombatTargeting.BOSS)||org.slavicmyths.mor.HigherMor.higher(b))&&CombatTargeting.bossMode(b);}
- private static boolean valid(Mob b,Player p){return (!(b instanceof org.slavicmyths.icequeen.IceQueen q)||q.participant(p))&&p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==b.level()&&b.distanceToSqr(p)<=48*48&&CombatTargeting.canAttack(b,p,CombatTargeting.Context.ACQUIRE);}
+ private static boolean boss(Mob b){return b.isAlive()&&!b.level().isClientSide&&(b.getType().is(TYPES)||b.getType().is(CombatTargeting.BOSS)||org.slavicmyths.entity.boss.mor.higher.HigherMor.higher(b))&&CombatTargeting.bossMode(b);}
+ private static boolean valid(Mob b,Player p){return (!(b instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)||q.participant(p))&&p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==b.level()&&b.distanceToSqr(p)<=48*48&&CombatTargeting.canAttack(b,p,CombatTargeting.Context.ACQUIRE);}
  private static Threat entry(Encounter e,Player p,long now){var t=e.players.computeIfAbsent(p.getUUID(),id->new Threat(now));decay(t,now);return t;}
  private static void decay(Threat t,long now){t.score*=Math.pow(.5,Math.max(0,now-t.last)/160D);t.last=now;}
  public static boolean attacking(Mob b){
