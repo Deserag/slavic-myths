@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slavicmyths.combat.WeaponInputHandler;
 
 /** Runs unchanged on the baseline and migrated source: actual server skill damage, not metadata. */
-@GameTestHolder("slavicmyths_weapons")
+@GameTestHolder("slavicmyths_weapon_architecture")
 @PrefixGameTestTemplate(false)
 public final class WinterArchitectureGameTests {
     @GameTest(template="empty")

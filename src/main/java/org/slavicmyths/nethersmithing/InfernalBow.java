@@ -1,5 +1,6 @@
 package org.slavicmyths.nethersmithing;
 
+import org.slavicmyths.nethersmithing.NetherWeaponSpec.Effects;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,7 +47,7 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
             empowered?"Усиленный адский лук":"Адский лук");
     }
     private String skillId() { return empowered?"empowered_infernal_bow":"infernal_bow"; }
-    @Override public int drawTicks() { return empowered?14:16; }
+    @Override public int drawTicks() { return NetherWeaponSpec.bowShot(empowered).drawTicks(); }
     @Override public float drawPower(int ticks) { if(ticks<4)return 0; return Math.min(1F,.5F+.5F*(ticks-4F)/(drawTicks()-4F)); }
 
     @Override public void releaseUsing(ItemStack stack,Level level,LivingEntity user,int remaining) {
@@ -72,7 +73,7 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
         Shot prior=SHOT.get(),quick=new Shot(player,stack,false,true);
         SHOT.set(quick);
         try {
-            shoot(player.serverLevel(),player,InteractionHand.MAIN_HAND,stack,list,empowered?3.2F:2.8F,.9F,false,null);
+            shoot(player.serverLevel(),player,InteractionHand.MAIN_HAND,stack,list,NetherWeaponSpec.bowShot(empowered).quickSpeed(),.9F,false,null);
         } finally {if(prior==null)SHOT.remove();else SHOT.set(prior);}
         if(!quick.committed)return false;
         player.awardStat(net.minecraft.stats.Stats.ITEM_USED.get(this));
@@ -97,12 +98,12 @@ public class InfernalBow extends org.slavicmyths.combat.FieldBowItem {
         Shot shot=SHOT.get();
         boolean quick=shot!=null&&shot.owner==owner&&shot.quick;
         boolean special=shot!=null&&shot.owner==owner&&shot.requested&&velocity>=3.599F;
-        float raw=quick?org.slavicmyths.combat.abilities.LegendaryAbilityTuning.infernalQuickDamage(empowered):(special?(empowered?42F:34F):(empowered?30F:24F)*Math.min(1F,velocity/3.6F));
-        arrow.getPersistentData().putFloat("InfernalRaw",raw);
-        arrow.getPersistentData().putBoolean("InfernalSkill",special);
-        arrow.getPersistentData().putBoolean("InfernalEmpowered",empowered);
+        float raw=quick?org.slavicmyths.combat.abilities.LegendaryAbilityTuning.infernalQuickDamage(empowered):(special?NetherWeaponSpec.bowShot(empowered).specialDamage():NetherWeaponSpec.bowShot(empowered).damage()*Math.min(1F,velocity/3.6F));
+        arrow.getPersistentData().putFloat(NetherWeaponState.INFERNAL_RAW,raw);
+        arrow.getPersistentData().putBoolean(NetherWeaponState.INFERNAL_SKILL,special);
+        arrow.getPersistentData().putBoolean(NetherWeaponState.INFERNAL_EMPOWERED,empowered);
         arrow.setBaseDamage(NetherWeaponRules.bowBase(raw,arrow.getDeltaMovement().length()));
-        arrow.igniteForSeconds(6);
+        arrow.igniteForSeconds(Effects.BOW_FIRE_SECONDS);
         if(quick)shot.committed=true;
         if(special&&!shot.committed){
             shot.special=true;shot.committed=true;

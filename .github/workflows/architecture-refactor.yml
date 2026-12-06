@@ -93,6 +93,8 @@ jobs:
           java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
       - name: Winter weapon tuning extraction regression
         run: python tools/refactoring/winter_tuning_check.py
+      - name: Exact infernal native callback regression
+        run: python tools/refactoring/nether_execution_check.py
       - name: Nether weapon definitions and saved keys
         run: |
           mkdir -p build/refactoring/nether
@@ -120,3 +122,5 @@ jobs:
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponHudCatalogOffline --console=plain
       - name: Full weapon definition membership regression
         run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponDefinitionCatalogOffline --console=plain
+      - name: Weapon architecture server regression
+        run: ./gradlew --no-daemon -PweaponRuntimeCheck -PweaponArchitectureOnly runWeaponChecks --console=plain

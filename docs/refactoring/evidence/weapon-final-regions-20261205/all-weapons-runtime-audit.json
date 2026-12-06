@@ -1,0 +1,2726 @@
+[
+  {
+    "id": "bone_knife",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Bone Knife",
+    "tooltip": [
+      "Bone Knife",
+      "",
+      "When in Main Hand:",
+      " 3 Attack Damage",
+      " 2.5 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A rough, worked-bone knife."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "silver_dagger",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Silver Dagger",
+    "tooltip": [
+      "Silver Dagger",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 2.5 Attack Speed",
+      "Silver: +1.5 direct damage against explicitly silver-vulnerable creatures",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A short, fast blade. Silver harms vulnerable spirits."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "nightingale_dagger",
+    "class": "org.slavicmyths.bandit.NightingaleDagger",
+    "name": "Nightingale\u0027s Dagger",
+    "tooltip": [
+      "Nightingale\u0027s Dagger",
+      "14 attack damage. RMB — instant wind slash: 12 damage, 8 blocks, strong knockback, 5s cooldown. Melee strikes also push targets.",
+      "",
+      "When in Main Hand:",
+      " 14 Attack Damage",
+      " 2 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.bandit.NightingaleDagger"
+  },
+  {
+    "id": "ancient_carolingian_sword",
+    "class": "org.slavicmyths.kurgan.BurialWeapon",
+    "name": "Ancient Carolingian Sword",
+    "tooltip": [
+      "Ancient Carolingian Sword",
+      "Ancient find. Restore at the Weapon Smith Table.",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "restored_carolingian_sword",
+    "class": "org.slavicmyths.kurgan.BurialWeapon",
+    "name": "Restored Carolingian Sword",
+    "tooltip": [
+      "Restored Carolingian Sword",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "silver_sword",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Silver Sword",
+    "tooltip": [
+      "Silver Sword",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.6 Attack Speed",
+      "Silver: +1.5 direct damage against explicitly silver-vulnerable creatures",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A long silver blade against vulnerable spirits."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "perunite_sword",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Perunite Sword",
+    "tooltip": [
+      "Perunite Sword",
+      "",
+      "When in Main Hand:",
+      " 8.5 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "A heavy blade veined with perunite."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "tugarin_sword",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Tugarin\u0027s Paired Blades",
+    "tooltip": [
+      "Tugarin\u0027s Paired Blades",
+      "",
+      "When in Main Hand:",
+      " 10 Attack Damage",
+      " 1.8 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "RMB — Cross slash: 12 damage to up to 3 targets, Bleeding II, 7s cooldown.",
+      "Shift+LMB — Serpent thrust: 16 damage, Bleeding II, slows for 2s, range 5 blocks, 8s cooldown.",
+      "Paired blades: 10 full melee damage, Bleeding II on every hit. Offhand item is stored until switching."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "trophy_kalin_sabre",
+    "class": "org.slavicmyths.rewards.KalinSabreCombo$Sabre",
+    "name": "Warlord Saber",
+    "tooltip": [
+      "Warlord Saber",
+      "RMB — Sweeping strike: 35 damage, 5.5-block range, 7 s cooldown.",
+      "Shift+RMB — Summon three sabres: 24 damage each, 12 s cooldown; last target within 16 blocks.",
+      "Shift+LMB — Tsar\u0027s thrust: 44 damage, up to 7 blocks, 8 s cooldown.",
+      "Passive — all attacks are critical (×1.5). Attack speed: 2.",
+      "",
+      "When in Main Hand:",
+      " 20 Attack Damage",
+      " 2 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "club",
+    "class": "org.slavicmyths.item.ClubItem",
+    "name": "Club",
+    "tooltip": [
+      "Club",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 0.9 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A rough wooden club with strong knockback."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "wooden_mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Wooden mace",
+    "tooltip": [
+      "Wooden mace",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 1.05 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "stone_mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Stone mace",
+    "tooltip": [
+      "Stone mace",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 0.85 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Iron mace",
+    "tooltip": [
+      "Iron mace",
+      "",
+      "When in Main Hand:",
+      " 8 Attack Damage",
+      " 0.9 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A flanged head. Slow strikes with knockback."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "silver_mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Silver mace",
+    "tooltip": [
+      "Silver mace",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 1 Attack Speed",
+      "Silver: +1.5 direct damage against explicitly silver-vulnerable creatures",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "perunite_mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Perunite Mace",
+    "tooltip": [
+      "Perunite Mace",
+      "",
+      "When in Main Hand:",
+      " 11.5 Attack Damage",
+      " 0.8 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Heavy perunite segments. Slow strikes."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ancient_chekan",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Ancient Chekan",
+    "tooltip": [
+      "Ancient Chekan",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Found in ancient burials"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "chekan",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Chekan",
+    "tooltip": [
+      "Chekan",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.3 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "battle_axe",
+    "class": "net.minecraft.world.item.AxeItem",
+    "name": "Battle Axe",
+    "tooltip": [
+      "Battle Axe",
+      "",
+      "When in Main Hand:",
+      " 11 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A heavy bearded axe. Slow, powerful strikes."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "thunder_axe",
+    "class": "org.slavicmyths.item.ThunderAxeItem",
+    "name": "Thunder Axe",
+    "tooltip": [
+      "Thunder Axe",
+      "",
+      "When in Main Hand:",
+      " 11.5 Attack Damage",
+      " 0.9 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "A storm-forged weapon veined with perunite."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "stone_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Stone Flail",
+    "tooltip": [
+      "Stone Flail",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "gold_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Golden Flail",
+    "tooltip": [
+      "Golden Flail",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Iron Flail",
+    "tooltip": [
+      "Iron Flail",
+      "",
+      "When in Main Hand:",
+      " 8 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "silver_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Silver Flail",
+    "tooltip": [
+      "Silver Flail",
+      "",
+      "When in Main Hand:",
+      " 8 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "diamond_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Diamond Flail",
+    "tooltip": [
+      "Diamond Flail",
+      "",
+      "When in Main Hand:",
+      " 10.35 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "perunite_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Perunite Flail",
+    "tooltip": [
+      "Perunite Flail",
+      "",
+      "When in Main Hand:",
+      " 11.48 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "netherite_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Netherite Flail",
+    "tooltip": [
+      "Netherite Flail",
+      "",
+      "When in Main Hand:",
+      " 13 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Slow strike, moderate armor pressure and shield disable. Hold for a charged strike."
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "ataman_flail",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Ataman\u0027s Flail",
+    "tooltip": [
+      "Ataman\u0027s Flail",
+      "",
+      "When in Main Hand:",
+      " 14 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Charged hits: up to 3 Swing stacks. Next hit: +35% damage, strong push and shield pressure. A 4 s pause resets the sequence."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ancient_spear",
+    "class": "org.slavicmyths.kurgan.BurialWeapon",
+    "name": "Ancient Spear",
+    "tooltip": [
+      "Ancient Spear",
+      "Ancient find. Restore at the Weapon Smith Table.",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "restored_spear",
+    "class": "org.slavicmyths.kurgan.BurialWeapon",
+    "name": "Restored Spear",
+    "tooltip": [
+      "Restored Spear",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Spear",
+    "tooltip": [
+      "Spear",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A long polearm. Pushes the target back."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "gold_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Golden Spear",
+    "tooltip": [
+      "Golden Spear",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Long shaft: +1.25 blocks melee reach."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "iron_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Iron Spear",
+    "tooltip": [
+      "Iron Spear",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Long shaft: +1.25 blocks melee reach."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "silver_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Silver Spear",
+    "tooltip": [
+      "Silver Spear",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Silver: +1.5 direct damage against explicitly silver-vulnerable creatures",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Its silver point is especially harmful to certain spirits."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "diamond_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Diamond Spear",
+    "tooltip": [
+      "Diamond Spear",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Long shaft: +1.25 blocks melee reach."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "perunite_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Perunite Spear",
+    "tooltip": [
+      "Perunite Spear",
+      "",
+      "When in Main Hand:",
+      " 8.5 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Long shaft: +1.25 blocks melee reach."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "netherite_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Netherite Spear",
+    "tooltip": [
+      "Netherite Spear",
+      "",
+      "When in Main Hand:",
+      " 10 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Long shaft: +1.25 blocks melee reach."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "pool_spear",
+    "class": "org.slavicmyths.depth.PoolSpear",
+    "name": "Pool spear",
+    "tooltip": [
+      "Pool spear",
+      "",
+      "When in Main Hand:",
+      " 11 Attack Damage",
+      " 1.2 Attack Speed",
+      "Water lunge: hold RMB for 0.8 s; 16 damage, 3-block range, 6 s cooldown. Only in water.",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.depth.PoolSpear"
+  },
+  {
+    "id": "thunder_spear",
+    "class": "org.slavicmyths.item.HeavyWeaponItem",
+    "name": "Thunder Spear",
+    "tooltip": [
+      "Thunder Spear",
+      "",
+      "When in Main Hand:",
+      " 9.5 Attack Damage",
+      " 1.1 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Storm in the point: +2 damage on a hit, 6 s cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "victor_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Victor\u0027s Spear",
+    "tooltip": [
+      "Victor\u0027s Spear",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Charged hit beyond 3 blocks from target bounds: repeat thrust at the same target without delay within 1.25 s; 8 s cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "berdysh",
+    "class": "org.slavicmyths.item.HeavyWeaponItem",
+    "name": "Berdysh",
+    "tooltip": [
+      "Berdysh",
+      "",
+      "When in Main Hand:",
+      " 11 Attack Damage",
+      " 0.7 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A heavy polearm with a long cutting blade."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "noon_sickle",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Noon Sickle",
+    "tooltip": [
+      "Noon Sickle",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.5 Attack Speed",
+      "Silver: +1.5 direct damage against explicitly silver-vulnerable creatures",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "karachun_scythe",
+    "class": "org.slavicmyths.karachun.NightScythe",
+    "name": "Karachun’s Scythe",
+    "tooltip": [
+      "Karachun’s Scythe",
+      "Attack: heavy 140° arc, 3.5-block reach. Full recovery: 1 second.",
+      "Every third hit on a target: Wither I for 4s. Heal up to 2 HP every 5s; undead: +25% damage, +3 HP per kill.",
+      "",
+      "When in Main Hand:",
+      " 30 Attack Damage",
+      " 1 Attack Speed",
+      "Shift + ЛКМ — Last Breath; Shift + ПКМ — Black Harvest; И — Black Wing",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "RMB — Shadow step: Speed II for 4 seconds and Resistance I for 2 seconds, 12 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "poloz_whip",
+    "class": "org.slavicmyths.poloz.PolozWhip",
+    "name": "Poloz Whip",
+    "tooltip": [
+      "Poloz Whip",
+      "27 melee damage; 6-block reach; cleaves nearby targets. RMB spikes: 36, 18s cooldown. Shift+RMB fissure: 40, up to 5 targets, Slowness II, 12s cooldown.",
+      "",
+      "When in Main Hand:",
+      " 27 Attack Damage",
+      " 1 Attack Speed",
+      "+3 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Shift+LMB — Serpent grasp: 32 damage and pulls an eligible target, range 8 blocks, 10 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.poloz.PolozWhip"
+  },
+  {
+    "id": "stone_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Stone Throwing Knife",
+    "tooltip": [
+      "Stone Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 3 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "gold_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Golden Throwing Knife",
+    "tooltip": [
+      "Golden Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 2 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "iron_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Iron Throwing Knife",
+    "tooltip": [
+      "Iron Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "silver_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Silver Throwing Knife",
+    "tooltip": [
+      "Silver Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "diamond_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Diamond Throwing Knife",
+    "tooltip": [
+      "Diamond Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "perunite_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Perunite Throwing Knife",
+    "tooltip": [
+      "Perunite Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 4.5 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "netherite_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Netherite Throwing Knife",
+    "tooltip": [
+      "Netherite Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 2.3 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Quick throw. A creature hit has a 25% loss chance. One durable knife, not a stack."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "stone_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Stone Sulitsa",
+    "tooltip": [
+      "Stone Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "gold_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Golden Sulitsa",
+    "tooltip": [
+      "Golden Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 3 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "iron_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Iron Sulitsa",
+    "tooltip": [
+      "Iron Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "silver_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Silver Sulitsa",
+    "tooltip": [
+      "Silver Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 5 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "diamond_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Diamond Sulitsa",
+    "tooltip": [
+      "Diamond Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "perunite_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Perunite Sulitsa",
+    "tooltip": [
+      "Perunite Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 5.5 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "netherite_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Netherite Sulitsa",
+    "tooltip": [
+      "Netherite Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Melee reach +0.5 blocks. Hold and release to throw; recover the sulitsa."
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "short_bow",
+    "class": "org.slavicmyths.combat.FieldBowItem",
+    "name": "Short Bow",
+    "tooltip": [
+      "Short Bow",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Full draw: 12 ticks. Faster and more mobile, but weaker than a normal bow."
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "heavy_bow",
+    "class": "org.slavicmyths.combat.FieldBowItem",
+    "name": "Heavy Bow",
+    "tooltip": [
+      "Heavy Bow",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "Full draw: 30 ticks. Slower, stronger and longer ranged; full draw slows movement further."
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "finist_bow",
+    "class": "org.slavicmyths.finist.FinistBow",
+    "name": "Finist Bow",
+    "tooltip": [
+      "Finist Bow",
+      "Full draw: about 24 damage before critical hits and target defenses.",
+      "Supports enchantments and runes",
+      "With the Finist Quiver, arrows seek the marked target",
+      "Target lock: 60 s",
+      "Sneak while firing to manually change target",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.finist.FinistBow"
+  },
+  {
+    "id": "bone_arrow",
+    "class": "net.minecraft.world.item.ArrowItem",
+    "name": "Bone Arrow",
+    "tooltip": [
+      "Bone Arrow"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "serpent_crossbow",
+    "class": "org.slavicmyths.gorynych.SerpentCrossbow",
+    "name": "Serpent Crossbow",
+    "tooltip": [
+      "Serpent Crossbow",
+      "Elder being • exceptional weapon",
+      "At least 32 damage per arrow before armor; +18% to normal bolt calculation.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.gorynych.SerpentCrossbow"
+  },
+  {
+    "id": "three_breath_crossbow",
+    "class": "org.slavicmyths.gorynych.SerpentCrossbow",
+    "name": "Three Breath Crossbow",
+    "tooltip": [
+      "Three Breath Crossbow",
+      "Elder being • exceptional weapon",
+      "Three arrows, at least 24 damage each before armor; 72 minimum combined if all three land. Shift + RMB: element; Shift + LMB: fan/burst.",
+      "Mor",
+      "Triple shot: fan",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.gorynych.SerpentCrossbow"
+  },
+  {
+    "id": "carved_staff",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Carved Staff",
+    "tooltip": [
+      "Carved Staff",
+      "",
+      "When in Main Hand:",
+      " 3 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/1",
+      "Rune sockets: 0 / 1",
+      "Free sockets: 0",
+      "A long staff of carved wood."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "storm_staff",
+    "class": "org.slavicmyths.item.StormStaffItem",
+    "name": "Storm Staff",
+    "tooltip": [
+      "Storm Staff",
+      "Strength and damage enchantments improve melee hits. Magic uses separate damage; bow Power does not apply.",
+      "RMB — Storm Pulse: 11 damage, 7-block range, 1.6 s cooldown.",
+      "Active rune: 1.4 s cooldown; damage bonuses apply separately.",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.item.StormStaffItem"
+  },
+  {
+    "id": "veles_staff",
+    "class": "org.slavicmyths.artifact.VelesStaffItem",
+    "name": "Staff of Veles",
+    "tooltip": [
+      "Staff of Veles",
+      "Strength and damage enchantments improve melee hits. Magic uses separate damage; bow Power does not apply.",
+      "ПКМ: случайный лесной призыв",
+      "Шанс усиленного призыва: 10%",
+      "",
+      "When in Main Hand:",
+      " 4 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.artifact.VelesStaffItem"
+  },
+  {
+    "id": "likho_staff",
+    "class": "org.slavicmyths.combat.LikhoStaffItem",
+    "name": "Likho Staff",
+    "tooltip": [
+      "Likho Staff",
+      "Right-click: confuse and briefly stun a living target within 12 blocks; powerful targets are only weakened; cooldown 22 s",
+      "",
+      "When in Main Hand:",
+      " 10 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "While held: +1 HP every 9 s. RMB — Morok within 12 blocks: 1.25 s stun, 6 s disorientation; 22 s cooldown."
+    ],
+    "useOwner": "org.slavicmyths.combat.LikhoStaffItem"
+  },
+  {
+    "id": "morozko_staff",
+    "class": "org.slavicmyths.morozko.FrostStaff",
+    "name": "Morozko’s Staff",
+    "tooltip": [
+      "Morozko’s Staff",
+      "Strength and damage enchantments improve melee hits. Magic uses separate damage; bow Power does not apply.",
+      "Left click a nearby entity for an 8 HP melee hit; left click air to fire a bolt. Hold right click for the frost stream. Shift+left click: five icicles; Shift+right click: frost wave.",
+      "Bolt 26 / 0.8s; stream 12 every 0.5s for up to 3s / 10s; five icicles at 24 each / 20s; wave 38 / 16s.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1.2 Attack Speed",
+      "Bolt 26; stream 12 per hit; icicle 24; wave 38.",
+      "Shift + ЛКМ: five icicles at last target; Shift + ПКМ: frost wave",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.morozko.FrostStaff"
+  },
+  {
+    "id": "zhara_sword",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Zhara Sword",
+    "tooltip": [
+      "Zhara Sword",
+      "",
+      "When in Main Hand:",
+      " 1.6 Attack Speed",
+      " 8.05 Attack Damage",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "zhara_axe",
+    "class": "net.minecraft.world.item.AxeItem",
+    "name": "Zhara Axe",
+    "tooltip": [
+      "Zhara Axe",
+      "",
+      "When in Main Hand:",
+      " 1 Attack Speed",
+      " 10.35 Attack Damage",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "zhara_spear",
+    "class": "org.slavicmyths.item.SpearItem",
+    "name": "Zhara Spear",
+    "tooltip": [
+      "Zhara Spear",
+      "",
+      "When in Main Hand:",
+      " 1.2 Attack Speed",
+      " 8.05 Attack Damage",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "zhara_sulitsa",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Zhara Sulitsa",
+    "tooltip": [
+      "Zhara Sulitsa",
+      "",
+      "When in Main Hand:",
+      " 1.5 Attack Speed",
+      " 6.9 Attack Damage",
+      "+0.5 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "zhara_throwing_knife",
+    "class": "org.slavicmyths.combat.ThrowingWeaponItem",
+    "name": "Zhara Throwing Knife",
+    "tooltip": [
+      "Zhara Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 2.3 Attack Speed",
+      " 5.75 Attack Damage",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.combat.ThrowingWeaponItem"
+  },
+  {
+    "id": "zhara_flail",
+    "class": "org.slavicmyths.combat.FlailItem",
+    "name": "Zhara Flail",
+    "tooltip": [
+      "Zhara Flail",
+      "",
+      "When in Main Hand:",
+      " 0.7 Attack Speed",
+      " 14.49 Attack Damage",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.combat.FlailItem"
+  },
+  {
+    "id": "navya_ostroga",
+    "class": "org.slavicmyths.nethersmithing.NetherWeapons$Ostroga",
+    "name": "Navya Ostroga",
+    "tooltip": [
+      "Navya Ostroga",
+      "",
+      "When in Main Hand:",
+      " 24 Attack Damage",
+      " 1.15 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "LMB 24; RMB: thrust 30, Slowness II, 0.5s charge, 12s cooldown.",
+      "Shift + LMB — Spectral sweep: 28 damage to up to 3 targets in front, 4.5-block range, knockback; 8 seconds cooldown.",
+      "Shift + RMB — Grave seal: 34 damage within 7 blocks; Slowness for 2 seconds, or Wither for 3 seconds against an already slowed target; 12 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.nethersmithing.NetherWeapons$Ostroga"
+  },
+  {
+    "id": "ashen_greatsword",
+    "class": "org.slavicmyths.nethersmithing.NetherWeapons$Greatsword",
+    "name": "Ashen Greatsword",
+    "tooltip": [
+      "Ashen Greatsword",
+      "",
+      "When in Main Hand:",
+      " 32 Attack Damage",
+      " 0.9 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "LMB 32 with empty offhand. Shift+RMB arc 44, up to three targets, 0.8s charge, 18s cooldown.",
+      "RMB — Ashen arc: 38 damage to up to 3 targets and fire for 2 seconds, 8 seconds cooldown.",
+      "Shift+LMB — Ember cut: 42 damage and fire for 4 seconds, range 6 blocks, 10 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.nethersmithing.NetherWeapons$Greatsword"
+  },
+  {
+    "id": "shadow_throwing_knife",
+    "class": "org.slavicmyths.nethersmithing.NetherWeapons$ShadowKnife",
+    "name": "Shadow Throwing Knife",
+    "tooltip": [
+      "Shadow Throwing Knife",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 2 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "LMB 18; RMB throw 22; Shift+RMB throw 32, weakness and armor debuff, 12s cooldown.",
+      "Shift + LMB — Shadow veil: Invisibility and Speed I for 3 seconds; 14 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.nethersmithing.NetherWeapons$ShadowKnife"
+  },
+  {
+    "id": "volcanic_heart_flail",
+    "class": "org.slavicmyths.nethersmithing.NetherWeapons$VolcanicFlail",
+    "name": "Volcanic Heart Flail",
+    "tooltip": [
+      "Volcanic Heart Flail",
+      "",
+      "When in Main Hand:",
+      " 29 Attack Damage",
+      " 0.9 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0",
+      "LMB 29; RMB charged strike; Shift+RMB pulse 40, 0.9s charge, 18s cooldown.",
+      "Shift + LMB — Molten lash: 36 damage within 6 blocks, fire for 3 seconds and knockback; 9 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.nethersmithing.NetherWeapons$VolcanicFlail"
+  },
+  {
+    "id": "infernal_bow",
+    "class": "org.slavicmyths.nethersmithing.InfernalBow",
+    "name": "Infernal Bow",
+    "tooltip": [
+      "Infernal Bow",
+      "Infernal Bow",
+      "Base arrow damage at full draw: 24; full draw: 16 ticks.",
+      "Passive — arrows ignite targets.",
+      "Shift+shot — Infernal Arrow: 34 damage, 10s cooldown.",
+      "Руны: 0 установлено • гнёзда: 0/2",
+      "Shift + LMB — Ember shot: quick shot without drawing, 20 base damage; standard arrow consumption; 6 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "empowered_infernal_bow",
+    "class": "org.slavicmyths.nethersmithing.InfernalBow$Empowered",
+    "name": "Empowered Infernal Bow",
+    "tooltip": [
+      "Empowered Infernal Bow",
+      "Empowered Infernal Bow",
+      "Base arrow damage at full draw: 30; full draw: 14 ticks.",
+      "Passive — ignition and Slowness I for 3 s.",
+      "Shift+shot — Empowered Arrow: 42 damage and second target, 13s cooldown.",
+      "Руны: 0 установлено • гнёзда: 0/3",
+      "Shift + LMB — Ash shot: quick shot without drawing, 26 base damage and the upgraded bow\u0027s Slowness; standard arrow consumption; 6 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "morovoy_staff",
+    "class": "org.slavicmyths.morovoy.MorovoyStaff$Staff",
+    "name": "Посох Мора",
+    "tooltip": [
+      "Посох Мора",
+      "Elder being • exceptional weapon",
+      "Element: Mor",
+      "RMB — Mor Bolt: 11 damage, Wither I for 4 s and Weakness I for 5 s.",
+      "Shift + LMB — Mor Flock: up to 3 ravens, 35 s cooldown.",
+      "LMB — elemental bolt; RMB — switch element.",
+      "",
+      "When in Main Hand:",
+      " 7 Attack Damage",
+      " 1.6 Attack Speed",
+      "Mor bolt 32, fire bolt 36, storm 48 direct damage; radius 5 blocks, up to 12 targets; burning and Wither, 20 s cooldown.",
+      "LMB — elemental bolt; RMB — switch element.",
+      "Shift + LMB — raven flock; Shift + RMB — storm.",
+      "Руны: 0 установлено • гнёзда: 0/3"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "nine_mor_spear",
+    "class": "org.slavicmyths.ninemor.NineMorNamedItems$Spear",
+    "name": "Spear of Nine Maws",
+    "tooltip": [
+      "Spear of Nine Maws",
+      "Passive: critical hit ×1.5 (does not stack with normal criticals).",
+      "RMB — Phantom Spears: four projectiles, 32 damage each before armor; actual combined damage depends on hit immunity.",
+      "Shift + RMB — Circular Sweep: 44 damage per affected enemy.",
+      "",
+      "When in Main Hand:",
+      " 32 Attack Damage",
+      " 1.4 Attack Speed",
+      "Runes: 0/4",
+      "Rune sockets: 0 / 4",
+      "Free sockets: 0",
+      "Shift+LMB — Piercing thrust: 42 damage to up to 3 targets in a line, 8 blocks, 8 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "nine_mor_axe",
+    "class": "org.slavicmyths.ninemor.NineMorNamedItems$Axe",
+    "name": "Axe of Doom",
+    "tooltip": [
+      "Axe of Doom",
+      "RMB — Mor Rift: 48 damage per hit and Wither.",
+      "Shift + RMB — Final Judgement: a phantom axe strikes targets at or below 35% health.",
+      "",
+      "When in Main Hand:",
+      " 41 Attack Damage",
+      " 1 Attack Speed",
+      "Runes: 0/4",
+      "Rune sockets: 0 / 4",
+      "Free sockets: 0",
+      "Shift+LMB — Bone guard: 8 absorption for 6 seconds, 14 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "nine_mor_shield",
+    "class": "org.slavicmyths.ninemor.NineMorNamedItems$Shield",
+    "name": "Shield of Nine Scales",
+    "tooltip": [
+      "Shield of Nine Scales",
+      "Passive — Ninth Barrier: temporary absorption on block.",
+      "Shift + RMB — Serpent Dome: a protective barrier for 6 s.",
+      "Runes: 0/4",
+      "Rune sockets: 0 / 4",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.ninemor.NineMorNamedItems$Shield"
+  },
+  {
+    "id": "pharaohka_trident",
+    "class": "org.slavicmyths.marine.PharaohkaTrident",
+    "name": "Pharaohka Trident",
+    "tooltip": [
+      "Pharaohka Trident",
+      "LMB 28; quick RMB throw 34; Bleeding II. Shift+RMB tidal split 32 (12s).",
+      "",
+      "When in Main Hand:",
+      " 28 Attack Damage",
+      " 1.35 Attack Speed",
+      "LMB: 28 damage. Shift + RMB: wave, 32 damage, 8 blocks, 12 s cooldown. Thrown trident impact: separate 22 damage wave against nearby targets.",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Water weapon: +35% damage against fire creatures.",
+      "Shift+LMB — Water lance: 30 damage and Slowness for 2 seconds, 8 blocks, 8 seconds cooldown."
+    ],
+    "useOwner": "net.minecraft.world.item.TridentItem"
+  },
+  {
+    "id": "zhelva_shield",
+    "class": "org.slavicmyths.marine.ZhelvaShield",
+    "name": "Zhelva Shield",
+    "tooltip": [
+      "Zhelva Shield",
+      "Shell guard ready",
+      "Block: completely absorb one incoming strike every 12s.",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Water weapon: +35% damage against fire creatures."
+    ],
+    "useOwner": "net.minecraft.world.item.ShieldItem"
+  },
+  {
+    "id": "storm_anchor",
+    "class": "org.slavicmyths.marine.MarineWeapons$Anchor",
+    "name": "Storm Anchor",
+    "tooltip": [
+      "Storm Anchor",
+      "Elder being • exceptional weapon",
+      "Use: chain strike and pull. Sneak + Use: stunning slam (12s).",
+      "",
+      "When in Main Hand:",
+      " 30 Attack Damage",
+      " 0.9 Attack Speed",
+      "LMB: 30 damage. RMB: hook, 34 damage, 12 blocks, 4 s cooldown. Shift + RMB: slam, 36 damage, 3 blocks, 12 s cooldown.",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Water weapon: +35% damage against fire creatures.",
+      "Shift+LMB — Anchor stance: Resistance II and Slowness I for 3 seconds, 12 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.marine.MarineWeapons$Anchor"
+  },
+  {
+    "id": "abyss_staff",
+    "class": "org.slavicmyths.marine.MarineWeapons$Staff",
+    "name": "Staff of the Abyss",
+    "tooltip": [
+      "Staff of the Abyss",
+      "Right click: water lance. Shift+right click: water tornado near water (25s). Shift+left click: protective bubble (20s).",
+      "ЛКМ — удар  •  ПКМ — снаряд  •  Shift+ЛКМ — пузырь  •  Shift+ПКМ — вихрь",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1.3 Attack Speed",
+      "LMB: 22 damage. Water shot: 26 damage, 2 s cooldown. Vortex: 8 damage per 0.5 s for 8 s after arrival, before target invulnerability; 25 s cooldown. Bubble: 6 absorption for 6 s.",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Water weapon: +35% damage against fire creatures."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "storm_harpoon",
+    "class": "org.slavicmyths.marine.MarineWeapons$Harpoon",
+    "name": "Storm Harpoon Master",
+    "tooltip": [
+      "Storm Harpoon Master",
+      "Elder being • exceptional weapon",
+      "LMB: 26 damage; quick release throw: 32 damage (35 in water), before modifiers. Throw consumes one harpoon. Recipe retains the original.",
+      "",
+      "When in Main Hand:",
+      " 26 Attack Damage",
+      " 1.4 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Hits: Bleeding I. After four hits, Sneak + Throw tethers the target for 7s.",
+      "Water weapon: +35% damage against fire creatures.",
+      "Shift+LMB — Piercing thrust: 34 damage to up to 2 targets in a line, range 5 blocks, 7 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.marine.MarineHarpoons$Ammo"
+  },
+  {
+    "id": "mytar_sickle",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Mytar Sickle",
+    "tooltip": [
+      "Mytar Sickle",
+      "",
+      "When in Main Hand:",
+      " 20 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "mytar_shackled_sickle",
+    "class": "org.slavicmyths.posad.boss.ShackledSickleItem",
+    "name": "Shackled Sickle",
+    "tooltip": [
+      "Shackled Sickle",
+      "RMB — Sickle Throw: 24 damage; the chain pulls the enemy.",
+      "Grab: targets up to 4 blocks tall and 22 blocks away.",
+      "Shift + RMB — Chain Rupture: 36 damage and a 14-damage wave.",
+      "The chain returns to its owner; cooldowns: 8.5 / 16 s.",
+      "Rune slots: 0 / 3",
+      "",
+      "When in Main Hand:",
+      " 25 Attack Damage",
+      " 1.3 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.posad.boss.ShackledSickleItem"
+  },
+  {
+    "id": "gneteya_great_hammer",
+    "class": "org.slavicmyths.sisters.GneteyaGreatHammer",
+    "name": "Gneteya Great Hammer",
+    "tooltip": [
+      "Gneteya Great Hammer",
+      "Two-handed weapon: your offhand must be empty.",
+      "Hold Shift + RMB for 1 s and release — Crush: 44 damage, 4-block radius, up to 6 targets; Weakness I for 4 s, Slowness II for 3 s. Cooldown 12 s.",
+      "Shift+ЛКМ — Костяной перелом: 40 HP, круг 5 блоков, 14 с.",
+      "ПКМ (удержание 0,7 с) — Приговор Гнетеи: 40–48 HP, 18 с.",
+      "",
+      "When in Main Hand:",
+      " 34 Attack Damage",
+      " 1 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.sisters.GneteyaGreatHammer"
+  },
+  {
+    "id": "ice_captain_axes",
+    "class": "org.slavicmyths.winter.WinterPairItem",
+    "name": "Ice Captain\u0027s Paired Axes",
+    "tooltip": [
+      "Ice Captain\u0027s Paired Axes",
+      "LMB 28 HP; RMB returning throw 36 HP (4s); Shift+LMB double crush 44 HP (12s); Shift+RMB ice vortex 6 × 12 HP (25s).",
+      "",
+      "When in Main Hand:",
+      " 28 Attack Damage",
+      " 1.5 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "snow_wanderer_hammers",
+    "class": "org.slavicmyths.winter.WinterPairItem",
+    "name": "Snow Wanderer\u0027s Paired Hammers",
+    "tooltip": [
+      "Snow Wanderer\u0027s Paired Hammers",
+      "LMB 25 HP; RMB frost shockwave 34 HP (6s); Shift+LMB crushing blow 38 HP (10s).",
+      "",
+      "When in Main Hand:",
+      " 25 Attack Damage",
+      " 1.05 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_queen_spear_staff",
+    "class": "org.slavicmyths.winter.WinterLegendItem",
+    "name": "Spear-Staff of Eternal Winter",
+    "tooltip": [
+      "Spear-Staff of Eternal Winter",
+      "Spear: LMB 32 damage; RMB switch form; Shift+LMB dash (48 damage); Shift+RMB circular strike (44 damage).",
+      "",
+      "When in Main Hand:",
+      " 32 Attack Damage",
+      " 1.2 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "absolute_silence_sword",
+    "class": "org.slavicmyths.winter.WinterLegendItem",
+    "name": "Sword of Absolute Silence",
+    "tooltip": [
+      "Sword of Absolute Silence",
+      "LMB 34 damage; RMB wave (36 damage, 6s); Shift+LMB seven blades (11 damage each, 20s); Shift+RMB marked-target execution (72 damage, 35s).",
+      "",
+      "When in Main Hand:",
+      " 34 Attack Damage",
+      " 1.5 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "silence_blades",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Silence Blades",
+    "tooltip": [
+      "Silence Blades",
+      "LMB 24 HP; RMB returning blade 32 HP; Shift+RMB strike from behind 42 HP.",
+      "",
+      "When in Main Hand:",
+      " 24 Attack Damage",
+      " 2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "northern_beast_claws",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Northern Beast Claws",
+    "tooltip": [
+      "Northern Beast Claws",
+      "LMB 19 HP; RMB pounce 30 HP; Shift+LMB flurry 3 × 16 HP.",
+      "",
+      "When in Main Hand:",
+      " 19 Attack Damage",
+      " 2.5 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_sword",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Ice Sword",
+    "tooltip": [
+      "Ice Sword",
+      "LMB 12 HP; RMB frost wave 14 HP.",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_axe",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Ice Axe",
+    "tooltip": [
+      "Ice Axe",
+      "LMB 16 HP; RMB splitting strike 22 HP.",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 1 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_mace",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Ice Mace",
+    "tooltip": [
+      "Ice Mace",
+      "LMB 18 HP; RMB ground smash 16 HP.",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 0.85 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_halberd",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Ice Halberd",
+    "tooltip": [
+      "Ice Halberd",
+      "LMB 14 HP; RMB circular strike 18 HP.",
+      "Shift+RMB — frost projectile: 20 damage, 7s cooldown.",
+      "",
+      "When in Main Hand:",
+      " 14 Attack Damage",
+      " 1.15 Attack Speed",
+      "+1.25 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "ice_scythe",
+    "class": "org.slavicmyths.winter.WinterMeleeItem",
+    "name": "Ice Scythe",
+    "tooltip": [
+      "Ice Scythe",
+      "LMB 13 HP; RMB sweeping strike 17 HP.",
+      "",
+      "When in Main Hand:",
+      " 13 Attack Damage",
+      " 1.25 Attack Speed",
+      "+0.75 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "winter_hunt_bow",
+    "class": "org.slavicmyths.winter.WinterRanged$Bow",
+    "name": "Winter Hunt Bow",
+    "tooltip": [
+      "Winter Hunt Bow",
+      "RMB — draw and normal shot. Shift+LMB — ice shot. Shift+RMB — volley of five arrows.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.winter.WinterRanged$Bow"
+  },
+  {
+    "id": "ice_crossbow",
+    "class": "org.slavicmyths.winter.WinterRanged$Crossbow",
+    "name": "Ice Crossbow",
+    "tooltip": [
+      "Ice Crossbow",
+      "RMB — normal loading and shot. Shift+RMB — load an ice bolt; Shift+LMB — fire it.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.winter.WinterRanged$Crossbow"
+  },
+  {
+    "id": "neveya_scythe",
+    "class": "org.slavicmyths.sisters.BossRewardWeapons$Weapon",
+    "name": "Neveya\u0027s Double-Edged Scythe",
+    "tooltip": [
+      "Neveya\u0027s Double-Edged Scythe",
+      "Passive — hits apply Wither II, Weakness and a soul mark.",
+      "A follow-up hit on a marked target deals +8 magic damage.",
+      "Hold and release RMB — Harvest: 48 damage, 5.4-block radius, 9 s cooldown.",
+      "Shift + RMB — Sever: 64 damage, 7-block range, 13 s cooldown.",
+      "Rune slots: 0 / 3",
+      "",
+      "When in Main Hand:",
+      " 34 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Shift+LMB — Mark rupture: 30 damage (50 on your own mark), range 6 blocks, 9 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.sisters.BossRewardWeapons$Weapon"
+  },
+  {
+    "id": "lomeya_hammer",
+    "class": "org.slavicmyths.sisters.BossRewardWeapons$Weapon",
+    "name": "Lomeya\u0027s Hammer",
+    "tooltip": [
+      "Lomeya\u0027s Hammer",
+      "Passive — hits inflict Slowness; players may suffer an arm injury.",
+      "Dual hammers + RMB — Wave: 48 damage, 5.6-block radius, 9.5 s cooldown.",
+      "Dual hammers + Shift + RMB — Fracture: 60 damage, 13 s cooldown.",
+      "Пассивный навык — второй молот отображается автоматически и усиливает заряженный удар.",
+      "Rune slots: 0 / 3",
+      "",
+      "When in Main Hand:",
+      " 28 Attack Damage",
+      " 1.4 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0",
+      "Shift+LMB — Crossed strike: 42 damage to up to 4 targets, knockback, 10 seconds cooldown."
+    ],
+    "useOwner": "org.slavicmyths.sisters.BossRewardWeapons$Weapon"
+  },
+  {
+    "id": "ice_healing_staff",
+    "class": "org.slavicmyths.desert.HealingStaffItem",
+    "name": "Ice Healing Staff",
+    "tooltip": [
+      "Ice Healing Staff",
+      "RMB: heal 4 hearts; immune to damage for 2 s (20 s cooldown).",
+      "Shift + RMB: 5-block field for 6 s; heal 2 hearts total, reduce damage by 10% (40 s cooldown).",
+      "Both staves share cooldowns per ability. Heals the caster and allies."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "fire_healing_staff",
+    "class": "org.slavicmyths.desert.HealingStaffItem",
+    "name": "Fire Healing Staff",
+    "tooltip": [
+      "Fire Healing Staff",
+      "RMB: heal 3 hearts now and 3 over 6 s (20 s cooldown).",
+      "Shift + RMB: 5-block field for 6 s; heal 3 hearts total (40 s cooldown).",
+      "Both staves share cooldowns per ability. Heals the caster and allies."
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "hala_solar_staff",
+    "class": "org.slavicmyths.desert.HalaSolarStaffItem",
+    "name": "Hala Solar Staff",
+    "tooltip": [
+      "Hala Solar Staff",
+      "ПКМ — солнечный луч: 36 HP, 8 сек.",
+      "Shift + ПКМ — солнечный взрыв: 46 HP, 15 сек.",
+      "",
+      "When in Main Hand:",
+      " 24 Attack Damage",
+      " 1.2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "scorpion_double_sting",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Scorpion Twin Stingers",
+    "tooltip": [
+      "Scorpion Twin Stingers",
+      "ПКМ — Двойной удар: 2 × 13 HP, 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 2.2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "stinger_dagger",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Stinger Dagger",
+    "tooltip": [
+      "Stinger Dagger",
+      "ПКМ — Метание кинжала: 24 HP, 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 2.2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "sand_sling",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Sand Sling",
+    "tooltip": [
+      "Sand Sling",
+      "ПКМ — Усиленный камень: 28 HP, 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_glass_blade",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Desert Glass Blade",
+    "tooltip": [
+      "Desert Glass Blade",
+      "ПКМ — Режущий выпад: 22 + 3 × 2 HP, 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 20 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "dune_mace",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Dune Mace",
+    "tooltip": [
+      "Dune Mace",
+      "ПКМ — Ударная волна: 38 HP, 8 сек.",
+      "Shift + ПКМ — Сокрушительный удар: 48 HP, 15 сек.",
+      "",
+      "When in Main Hand:",
+      " 28 Attack Damage",
+      " 0.85 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "mirage_bow",
+    "class": "org.slavicmyths.desert.MirageBowItem",
+    "name": "Mirage Bow",
+    "tooltip": [
+      "Mirage Bow",
+      "RMB — hold to draw; release to fire an arrow.",
+      "Shift + LMB — three mirage arrows: 3 × 12 HP, cooldown 8 s.",
+      "Shift + RMB — piercing arrow: 44 HP, cooldown 15 s.",
+      "",
+      "When in Main Hand:",
+      " 26 Attack Damage",
+      " 1.4 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "quicksand_whip",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Quicksand Whip",
+    "tooltip": [
+      "Quicksand Whip",
+      "ПКМ — Захват: 30 HP, 8 сек.",
+      "Shift + ПКМ — Круговой удар: 42 HP, 15 сек.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "colony_scepter",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Colony Scepter",
+    "tooltip": [
+      "Colony Scepter",
+      "ПКМ — Призыв 4 муравьёв на 30 сек.; урон каждого: 12 HP, откат 10 сек.",
+      "Shift + ПКМ — Нашествие роя: 60 HP, 20 сек.",
+      "Shift + ЛКМ — Массовая атака: 72 HP, 35 сек.",
+      "",
+      "When in Main Hand:",
+      " 32 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "four_winds_fists",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Fists of the Four Winds",
+    "tooltip": [
+      "Fists of the Four Winds",
+      "ПКМ — Каменный кулак: 48 HP, 10 сек.",
+      "Shift + ПКМ — Четыре удара: 4 × 15 HP, 20 сек.",
+      "Shift + ЛКМ — Гигантский кулак: 72 HP, 35 сек.",
+      "",
+      "When in Main Hand:",
+      " 28 Attack Damage",
+      " 1.7 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "lamya_weapon",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Lamya Polearm",
+    "tooltip": [
+      "Lamya Polearm",
+      "ПКМ — Огненная волна: 48 HP, 10 сек.",
+      "Shift + ПКМ — Солнечный луч: 60 HP, 20 сек.",
+      "Shift + ЛКМ — Песчаный вихрь: 72 HP, 35 сек.",
+      "",
+      "When in Main Hand:",
+      " 34 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "buried_hammer",
+    "class": "org.slavicmyths.desert.DesertWeaponItem",
+    "name": "Buried Hammer",
+    "tooltip": [
+      "Buried Hammer",
+      "ПКМ — Удар по земле: 48 HP, 10 сек.",
+      "Shift + ПКМ — Зыбучие пески: 4 × 15 HP, 20 сек.",
+      "Shift + ЛКМ — Песчаные столбы: 72 HP, 35 сек.",
+      "",
+      "When in Main Hand:",
+      " 36 Attack Damage",
+      " 0.85 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_sword",
+    "class": "net.minecraft.world.item.SwordItem",
+    "name": "Desert Sword",
+    "tooltip": [
+      "Desert Sword",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_axe",
+    "class": "net.minecraft.world.item.AxeItem",
+    "name": "Desert Axe",
+    "tooltip": [
+      "Desert Axe",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 1 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_mace",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Desert Mace",
+    "tooltip": [
+      "Desert Mace",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 0.85 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_halberd",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Desert Halberd",
+    "tooltip": [
+      "Desert Halberd",
+      "",
+      "When in Main Hand:",
+      " 14 Attack Damage",
+      " 1.15 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "desert_scythe",
+    "class": "org.slavicmyths.combat.MaceItem",
+    "name": "Desert Scythe",
+    "tooltip": [
+      "Desert Scythe",
+      "",
+      "When in Main Hand:",
+      " 13 Attack Damage",
+      " 1.25 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_veles_staff",
+    "class": "org.slavicmyths.artifact.VelesStaffItem",
+    "name": "Veles Staff — Lord of Beasts",
+    "tooltip": [
+      "Veles Staff — Lord of Beasts",
+      "Strength and damage enchantments improve melee hits. Magic uses separate damage; bow Power does not apply.",
+      "ПКМ: случайный лесной призыв",
+      "Shift+ЛКМ: шакалы или гиены",
+      "Shift+ПКМ: зарезервировано для летающих существ",
+      "Шанс усиленного призыва: 10%",
+      "",
+      "When in Main Hand:",
+      " 6 Attack Damage",
+      " 1.2 Attack Speed",
+      "Runes: 0/3",
+      "Rune sockets: 0 / 3",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.artifact.VelesStaffItem"
+  },
+  {
+    "id": "polkan_spear",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Polkan\u0027s Spear",
+    "tooltip": [
+      "Polkan\u0027s Spear",
+      "ПКМ — Возвратное копьё: 34 урона; перезарядка 4 сек.",
+      "Shift + ЛКМ — Размах: 25 урона, радиус 5 блоков; перезарядка 5 сек.",
+      "Shift + ПКМ — Три броска: 34 урона за попадание; перезарядка 20 сек.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1.35 Attack Speed",
+      "+1.5 Entity Interaction Range"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "polkan_bow",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Bow",
+    "name": "Polkan\u0027s Bow",
+    "tooltip": [
+      "Polkan\u0027s Bow",
+      "ПКМ — Выстрел: удерживайте и отпустите.",
+      "Shift + ЛКМ — Тройной залп: до трёх стрел по 20 урона; перезарядка 5 сек.",
+      "Shift + ПКМ — Руническая стрела: пробивающий выстрел, 34 урона; перезарядка 8 сек.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "div_claws",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Div\u0027s Claws",
+    "tooltip": [
+      "Div\u0027s Claws",
+      "ПКМ — Рывок: 28 урона; перезарядка 5 сек.",
+      "Shift + ЛКМ — Серия когтей: до четырёх ударов по 18 урона; перезарядка 9 сек.",
+      "Shift + ПКМ — Пикирование: 24 урона по области; перезарядка 11 сек.",
+      "Пассивная способность: накладывает проклятия Дива.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 2.1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "skarapeya_blade",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Skarapeya\u0027s Serpent Blade",
+    "tooltip": [
+      "Skarapeya\u0027s Serpent Blade",
+      "ПКМ — Змеиная волна: 36 урона, дальность 18 блоков; в разделённом режиме — бросок двух клинков.",
+      "Shift + ЛКМ — Круговой удар: 34 урона; в разделённом режиме — серия из трёх ударов.",
+      "Shift + ПКМ — Разделение: переключение формы клинка.",
+      "Пассивная способность: ядовитые удары.",
+      "Яд: Яд",
+      "Двусторонний клинок",
+      "",
+      "When in Main Hand:",
+      " 32 Attack Damage",
+      " 1.25 Attack Speed",
+      "+0.75 Entity Interaction Range"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "skarapeya_gusli",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Skarapeya\u0027s Gusli",
+    "tooltip": [
+      "Skarapeya\u0027s Gusli",
+      "ЛКМ — Звуковая волна: 27 урона; дальность 16 блоков.",
+      "ПКМ — Мелодия: пять волн по 24 урона; перезарядка 11 сек.",
+      "Shift + ЛКМ — Ядовитая зона: пять импульсов по 16 урона; радиус 4 блока.",
+      "Shift + ПКМ — Смена яда: семь видов.",
+      "Яд: Яд",
+      "",
+      "When in Main Hand:",
+      " 8 Attack Damage",
+      " 1.4 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "jackal_daggers",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Hunter\u0027s Daggers",
+    "tooltip": [
+      "Steppe Hunter\u0027s Daggers",
+      "ПКМ — Рывок: 18 урона; перезарядка 5 сек.",
+      "Shift + ЛКМ — Серия: до трёх ударов по 9 урона; перезарядка 9 сек.",
+      "Пассивная способность: +5 п.п. к критическому шансу.",
+      "",
+      "When in Main Hand:",
+      " 10 Attack Damage",
+      " 2.3 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "hyena_knuckles",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Black Hyena Knuckles",
+    "tooltip": [
+      "Black Hyena Knuckles",
+      "ПКМ — Удар хищника: 18 урона или 24 урона по цели с менее чем половиной здоровья.",
+      "Shift + ЛКМ — Серия: до трёх ударов по 9 урона; перезарядка 9 сек.",
+      "Пассивная способность: кровотечение и +20% обычного урона по раненым целям.",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "polkan_axe",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Prince\u0027s Axe",
+    "tooltip": [
+      "Steppe Prince\u0027s Axe",
+      "ПКМ — Рывок князя: 32 урона; перезарядка 7 сек.",
+      "Shift + ЛКМ — Размах: 25 урона; перезарядка 5 сек.",
+      "Shift + RMB — Prince\u0027s command: Resistance I for 3 seconds, Weakness II to eligible enemies within 5 blocks for 4 seconds; 12 seconds cooldown.",
+      "",
+      "When in Main Hand:",
+      " 23 Attack Damage",
+      " 0.95 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "div_staff",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Staff of Four Curses",
+    "tooltip": [
+      "Staff of Four Curses",
+      "ПКМ — Проклятая метка: 26 урона; дальность 24 блока.",
+      "Shift + ЛКМ — Веер проклятий: 26 урона; радиус 7 блоков.",
+      "Shift + ПКМ — Взрыв меток: 36 урона; требует четыре метки; перезарядка 6 сек.",
+      "",
+      "When in Main Hand:",
+      " 20 Attack Damage",
+      " 1.3 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "div_bow",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Bow",
+    "name": "Bow of Cursed Feathers",
+    "tooltip": [
+      "Bow of Cursed Feathers",
+      "ПКМ — Выстрел: удерживайте и отпустите.",
+      "Shift + ЛКМ — Веер перьев: до трёх стрел по 23 урона с проклятием; перезарядка 5 сек.",
+      "Shift + ПКМ — Пробивающее перо: 38 урона с проклятием; перезарядка 8 сек.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "skarapeya_whip",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Whip of Seven Serpents",
+    "tooltip": [
+      "Whip of Seven Serpents",
+      "ПКМ — Хлёсткий удар: 34 урона; дальность 12 блоков.",
+      "Shift + ЛКМ — Круговой удар: 28 урона; радиус 5 блоков.",
+      "Shift + ПКМ — Смена яда: семь видов.",
+      "Яд: Яд",
+      "",
+      "When in Main Hand:",
+      " 27 Attack Damage",
+      " 1.4 Attack Speed",
+      "+1.5 Entity Interaction Range"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "skarapeya_needle",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Skarapeya\u0027s Needle",
+    "tooltip": [
+      "Skarapeya\u0027s Needle",
+      "ЛКМ — Ядовитая игла: 24 урона, перезарядка 0,4 сек.",
+      "Shift + ЛКМ — Тройной выстрел: до трёх игл; перезарядка 3 сек.",
+      "Shift + ПКМ — Смена яда: семь видов.",
+      "Ограничение: расходует 1 прочность за иглу, не требует боеприпасов.",
+      "RMB — Venom thread: 30 damage and selected venom to up to 3 targets in a line within 12 blocks; 2 durability, 5 seconds cooldown.",
+      "Яд: Яд",
+      "",
+      "When in Main Hand:",
+      " 3 Attack Damage",
+      " 1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_sword",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Sword",
+    "tooltip": [
+      "Steppe Sword",
+      "ПКМ — Размашистый удар: 14 урона; перезарядка 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 1.6 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_axe",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Axe",
+    "tooltip": [
+      "Steppe Axe",
+      "ПКМ — Тяжёлый удар: 22 урона; перезарядка 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 1 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_mace",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Mace",
+    "tooltip": [
+      "Steppe Mace",
+      "ПКМ — Удар булавы: 20 урона по области; перезарядка 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 0.85 Attack Speed",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_halberd",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Halberd",
+    "tooltip": [
+      "Steppe Halberd",
+      "ПКМ / Shift + ЛКМ — Размах: 16 урона по области.",
+      "Shift + ПКМ — Волна: 18 урона, дальность 7 блоков; перезарядка 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 14 Attack Damage",
+      " 1.15 Attack Speed",
+      "+1.5 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_scythe",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Scythe",
+    "tooltip": [
+      "Steppe Scythe",
+      "ПКМ — Жатва: 15 урона по области; перезарядка 5 сек.",
+      "",
+      "When in Main Hand:",
+      " 13 Attack Damage",
+      " 1.25 Attack Speed",
+      "+0.75 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_spear",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Weapon",
+    "name": "Steppe Spear",
+    "tooltip": [
+      "Steppe Spear",
+      "ПКМ — Возвратное копьё: 16 урона; перезарядка 4 сек.",
+      "",
+      "When in Main Hand:",
+      " 12 Attack Damage",
+      " 1.5 Attack Speed",
+      "+0.75 Entity Interaction Range",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "steppe_bow",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$Bow",
+    "name": "Steppe Bow",
+    "tooltip": [
+      "Steppe Bow",
+      "ПКМ — Выстрел: удерживайте и отпустите.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.BowItem"
+  },
+  {
+    "id": "steppe_crossbow",
+    "class": "org.slavicmyths.savanna.SteppeWeapons$1",
+    "name": "Steppe Crossbow",
+    "tooltip": [
+      "Steppe Crossbow",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.CrossbowItem"
+  },
+  {
+    "id": "badlands_sword",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Sword",
+    "tooltip": [
+      "Malachite Sword",
+      "RMB — Sweep: 21 damage to enemies ahead, 3.5 blocks radius; cooldown 5 seconds.",
+      "",
+      "When in Main Hand:",
+      " 16 Attack Damage",
+      " 1.6 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_axe",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Axe",
+    "tooltip": [
+      "Malachite Axe",
+      "RMB — Heavy strike: 27 damage in front, 3.5 blocks radius; cooldown 5 seconds.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_spear",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Spear",
+    "tooltip": [
+      "Malachite Spear",
+      "RMB — Spear throw: ranged projectile, 25 damage; cooldown 4 seconds.",
+      "",
+      "When in Main Hand:",
+      " 17 Attack Damage",
+      " 1.3 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_berdysh",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Bardiche",
+    "tooltip": [
+      "Malachite Bardiche",
+      "RMB — Wide sweep: 25 damage within 5 blocks in front; cooldown 5 seconds.",
+      "",
+      "When in Main Hand:",
+      " 20 Attack Damage",
+      " 1.05 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_mace",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Mace",
+    "tooltip": [
+      "Malachite Mace",
+      "RMB — Ground slam: 28 damage around the player, 3.5 blocks radius; cooldown 5 seconds.",
+      "",
+      "When in Main Hand:",
+      " 23 Attack Damage",
+      " 0.85 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_scythe",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Scythe",
+    "tooltip": [
+      "Malachite Scythe",
+      "RMB — Harvest: 23 damage within 5 blocks in front; cooldown 5 seconds.",
+      "",
+      "When in Main Hand:",
+      " 18 Attack Damage",
+      " 1.25 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_bow",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Bow",
+    "name": "Malachite Bow",
+    "tooltip": [
+      "Malachite Bow",
+      "RMB — Aimed shot: hold to draw; increased arrow damage.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Bow"
+  },
+  {
+    "id": "badlands_crossbow",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Crossbow",
+    "name": "Malachite Crossbow",
+    "tooltip": [
+      "Malachite Crossbow",
+      "RMB — Heavy bolt: hold to load, then fire; increased bolt damage.",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "net.minecraft.world.item.CrossbowItem"
+  },
+  {
+    "id": "badlands_wind_horn",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Horn of Wild Winds",
+    "tooltip": [
+      "Horn of Wild Winds",
+      "RMB — Wind\u0027s voice: sound wave, 32 damage and knockback; cooldown 8 seconds.",
+      "Shift + LMB — Sky song: six moving wind pulses, 11 damage each and lift; cooldown 15 seconds.",
+      "Passive ability: reduces fall damage by 35% while held in the main hand.",
+      "",
+      "When in Main Hand:",
+      " 22 Attack Damage",
+      " 1.2 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_gold_tongs",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Golden Smith\u0027s Tongs",
+    "tooltip": [
+      "Golden Smith\u0027s Tongs",
+      "RMB — Golden trap: 40 damage, pull and slow a target within 6 blocks; cooldown 9 seconds.",
+      "Shift + LMB — Golden vein: seven sequential ground pulses, 25 damage each; cooldown 16 seconds.",
+      "Passive ability: hits temporarily reduce armor by 2 per stack, up to 3 stacks.",
+      "",
+      "When in Main Hand:",
+      " 24 Attack Damage",
+      " 1.05 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_clay_heart",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Heart of Living Clay",
+    "tooltip": [
+      "Heart of Living Clay",
+      "LMB — Ivanushka\u0027s fist: delayed strike at the aimed point, 38 damage; cooldown 5 seconds.",
+      "RMB — Clay burial: 28 damage, slowness, weakness and a breakable shell when space permits; cooldown 10 seconds.",
+      "Shift + LMB — Living clay: summons up to two clay golems; cooldown 20 seconds.",
+      "Shift + RMB — Ivanushka\u0027s incarnation: Resistance II, Strength II, Absorption III for 12 seconds; cooldown 35 seconds.",
+      "Passive ability: periodically restores absorption while held in the main hand.",
+      "",
+      "When in Main Hand:",
+      " 0 Attack Damage",
+      " 1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_great_bow",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Bow",
+    "name": "Great Bow of the Barren Earth",
+    "tooltip": [
+      "Great Bow of the Barren Earth",
+      "RMB — Stone spear: 2.5 seconds draw, up to 38 damage; cooldown 2 seconds.",
+      "LMB — Venomous sting: selects next shot, 42 damage and poison; cooldown 10 seconds.",
+      "Shift + LMB — Piercing death: selects piercing shot, 48 damage; cooldown 20 seconds.",
+      "Shift + RMB — Basilisk\u0027s curse: selects a volley of five spear arrows, 22 damage each; cooldown 35 seconds.",
+      "Passive ability: spear arrows leave a 3-block petrification zone for 8 seconds; maximum 3 zones. Special shots require full draw.",
+      "Selected ability: Stone spear",
+      "Runes: 0/2",
+      "Rune sockets: 0 / 2",
+      "Free sockets: 0"
+    ],
+    "useOwner": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Bow"
+  },
+  {
+    "id": "badlands_aspid_furnace",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Aspid\u0027s Forge",
+    "tooltip": [
+      "Aspid\u0027s Forge",
+      "LMB — Glowing nugget: fire projectile, 24 damage before heat bonus; cooldown 5 seconds.",
+      "RMB — Aspid\u0027s breath: eight fire pulses, 12 damage each before heat bonus; cooldown 10 seconds.",
+      "Shift + LMB — Copper shrapnel: seven fragments, 15 damage each before heat bonus; cooldown 20 seconds.",
+      "Shift + RMB — Furnace awakening: 47–67 damage within 7 blocks, consumes heat (minimum 20%); cooldown 35 seconds.",
+      "Passive ability: heat at 40% grants +15% damage, at 80% +30%. Overheating at 100% locks skills until heat falls to 40%.",
+      "Heat: 0%",
+      "",
+      "When in Main Hand:",
+      " 0 Attack Damage",
+      " 1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "badlands_malachite_gauntlets",
+    "class": "org.slavicmyths.badlands.rewards.BadlandsWeapons$Weapon",
+    "name": "Malachite Gauntlets",
+    "tooltip": [
+      "Malachite Gauntlets",
+      "LMB — Floating hammers: two delayed strikes, 25 damage each; cooldown 5 seconds.",
+      "RMB — Magic pickaxe: 45 damage in front within 6 blocks; cooldown 10 seconds.",
+      "Shift + LMB — Power over water: five water pulses, 16 damage each, slowness and push; cooldown 20 seconds.",
+      "Shift + RMB — Power over fire: five fire pulses, 23 damage each and burning; cooldown 35 seconds.",
+      "Passive ability: wearing the copper crown boosts each hammer strike to 30 damage.",
+      "",
+      "When in Main Hand:",
+      " 0 Attack Damage",
+      " 1 Attack Speed"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  },
+  {
+    "id": "basilisk_spear_arrow",
+    "class": "net.minecraft.world.item.Item",
+    "name": "Spear Arrow",
+    "tooltip": [
+      "Spear Arrow"
+    ],
+    "useOwner": "net.minecraft.world.item.Item"
+  }
+]

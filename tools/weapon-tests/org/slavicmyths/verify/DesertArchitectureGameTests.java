@@ -12,7 +12,7 @@ import org.slavicmyths.desert.DesertWeaponItem;
 import org.slavicmyths.rpg.PathData;
 
 /** Actual execution checks; also runnable against the original integration implementation. */
-@GameTestHolder("slavicmyths_weapons") @PrefixGameTestTemplate(false)
+@GameTestHolder("slavicmyths_weapon_architecture") @PrefixGameTestTemplate(false)
 public final class DesertArchitectureGameTests {
  @GameTest(template="empty") public static void desertDelayedHitAndItemSwap(GameTestHelper t) {
   var p=Issue217GameTests.player(t,"DesertPulse");p.setYRot(0);p.setXRot(0);

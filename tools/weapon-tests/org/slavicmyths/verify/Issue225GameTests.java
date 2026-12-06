@@ -39,7 +39,8 @@ public final class Issue225GameTests {
   var old=org.slavicmyths.item.ItemState.target(stack);p.setShiftKeyDown(true);stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
   t.assertTrue(org.slavicmyths.item.ItemState.target(stack)!=old,"Actual hunting horn did not cycle target");p.setShiftKeyDown(false);
   org.slavicmyths.item.ItemState.target(stack,org.slavicmyths.hunt.HuntTarget.FIRE_SERPENT);
-  long time=t.getLevel().getDayTime();try{t.getLevel().setDayTime(6000);stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);t.assertTrue(!org.slavicmyths.hunt.HuntRecords.get(t.getLevel()).active(p.getUUID()),"Horn ignored daytime restriction");t.assertTrue(stack.getCount()==1,"Horn consumed on failed call");}finally{t.getLevel().setDayTime(time);}
+  hornSurface(t,p);
+  long time=t.getLevel().getDayTime();try{t.getLevel().setDayTime(6000);stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);t.assertTrue(!org.slavicmyths.hunt.HuntRecords.get(t.getLevel()).active(p.getUUID()),"Horn ignored daytime restriction");t.assertTrue(stack.getCount()==1,"Horn consumed on failed call");}finally{t.getLevel().setDayTime(time);t.getLevel().updateSkyBrightness();}
   System.out.println("ISSUE225_ACTUAL_HUNT_HORN_SELECTION_DAY_GUARD_PASS");t.succeed();
  }
  @GameTest(template="empty") public static void sabreWallAndSixTargetLimit(GameTestHelper t){
@@ -51,14 +52,21 @@ public final class Issue225GameTests {
   org.slavicmyths.rewards.RewardEvents.sabreWave(p);t.assertTrue(target.getHealth()==target.getMaxHealth(),"Sabre wave penetrated wall");
   System.out.println("ISSUE225_SABRE_SIX_CAP_WALL_PASS");t.succeed();
  }
+ private static void hornSurface(GameTestHelper t,net.minecraft.server.level.ServerPlayer p){
+  // GameTest structures can be below the natural terrain; the horn requires open sky.
+  var surface=t.getLevel().getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.blockPosition());
+  p.moveTo(surface.getX()+.5,surface.getY()+1,surface.getZ()+.5);
+  t.assertTrue(t.getLevel().canSeeSky(p.blockPosition()),"Horn fixture must have open sky");
+ }
  @GameTest(template="empty") public static void huntingHornActualNightEncounter(GameTestHelper t){
   var p=Issue217GameTests.player(t,"NightHorn225");var stack=item("ohotnichiy_rog");p.setItemInHand(InteractionHand.MAIN_HAND,stack);org.slavicmyths.item.ItemState.target(stack,org.slavicmyths.hunt.HuntTarget.FIRE_SERPENT);
+  hornSurface(t,p);
   long time=t.getLevel().getDayTime();try{
    t.getLevel().setDayTime(18000);t.getLevel().updateSkyBrightness();System.out.println("ISSUE225_HORN_ENV day="+t.getLevel().isDay()+" difficulty="+t.getLevel().getDifficulty()+" sky="+t.getLevel().canSeeSky(p.blockPosition()));stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
    var records=org.slavicmyths.hunt.HuntRecords.get(t.getLevel());t.assertTrue(records.active(p.getUUID()),"Native hunting horn failed actual night encounter");
    var first=records.hunts.get(p.getUUID());stack.use(t.getLevel(),p,InteractionHand.MAIN_HAND);t.assertTrue(records.hunts.get(p.getUUID()).equals(first),"Horn duplicated active hunt");
    t.assertTrue(stack.getCount()==1,"Horn consumed on encounter");
-  }finally{t.getLevel().setDayTime(time);}
+  }finally{t.getLevel().setDayTime(time);t.getLevel().updateSkyBrightness();}
   System.out.println("ISSUE225_HUNT_HORN_NATIVE_NIGHT_ENCOUNTER_UNIQUE_PASS");t.succeed();
  }
  @GameTest(template="empty") public static void ironFlailCanonicalRecipeOnly(GameTestHelper t){

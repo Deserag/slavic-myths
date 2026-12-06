@@ -187,8 +187,8 @@ if (project.hasProperty('weaponRuntimeCheck')) {
     neoForge.mods.slavicmyths.sourceSet(sourceSets.weaponCheck)
     neoForge.runs { weaponChecks {
         type = 'gameTestServer'
-        gameDirectory = file('run-weapons-1321')
-        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_weapons'
+        gameDirectory = file(project.hasProperty('weaponArchitectureOnly') ? 'work/weapon-architecture-ci' : 'run-weapons-1321')
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('weaponArchitectureOnly') ? 'slavicmyths_weapon_architecture' : 'slavicmyths_weapons,slavicmyths_weapon_architecture'
         systemProperty 'slavicmyths.weaponRestartPhase', project.findProperty('weaponRestartPhase') ?: 'none'
     } }
 }

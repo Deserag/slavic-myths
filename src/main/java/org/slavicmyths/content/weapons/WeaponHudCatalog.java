@@ -142,16 +142,16 @@ public final class WeaponHudCatalog {
                 slot("nine_mor_spear_sweep", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,true))));
         add(result, "nine_mor_axe", List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),
                 slot("nine_mor_axe_execution", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,true))));
-        add(result, "ashen_greatsword", List.of(slot("ashen_greatsword_blow", "S+R", MAX_DEADLINE, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("ashen_greatsword"))));
+        add(result, "ashen_greatsword", List.of(slot("ashen_greatsword_blow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("ashen_greatsword"))));
         add(result, "volcanic_heart_flail", List.of(slot("shot", "R", NATIVE),
-                slot("volcanic_heart_strike", "S+R", MAX_DEADLINE, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail"))));
-        add(result, "navya_ostroga", List.of(slot("navya_ostroga_lunge", "R", MAX_DEADLINE, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("navya_ostroga"))));
+                slot("volcanic_heart_strike", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail"))));
+        add(result, "navya_ostroga", List.of(slot("navya_ostroga_lunge", "R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("navya_ostroga"))));
         add(result, "shadow_throwing_knife", List.of(slot("shot", "R", INDEPENDENT, IndependentCooldownState.key("shadow_throwing_knife",false)),
-                slot("shadow_throwing_knife_curse", "S+R", MAX_WITH_INDEPENDENT, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife"), IndependentCooldownState.key("shadow_throwing_knife",true))));
+                slot("shadow_throwing_knife_curse", "S+R", MAX_WITH_INDEPENDENT, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife"), IndependentCooldownState.key("shadow_throwing_knife",true))));
         add(result, "infernal_bow", List.of(slot("native_bow_draw", "R", NATIVE),
-                slot("infernal_bow_flame_arrow", "S+R", MAX_DEADLINE, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("infernal_bow"))));
+                slot("infernal_bow_flame_arrow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("infernal_bow"))));
         add(result, "empowered_infernal_bow", List.of(slot("native_bow_draw", "R", NATIVE),
-                slot("empowered_infernal_bow_chainfire", "S+R", MAX_DEADLINE, "NetherHudReady", NetherWeaponSpec.stackDeadlineKey("empowered_infernal_bow"))));
+                slot("empowered_infernal_bow_chainfire", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("empowered_infernal_bow"))));
         add(result, "storm_staff", List.of(slot("storm_staff_thunder_pulse", "R", NATIVE)));
         add(result, "veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
         add(result, "likho_staff", List.of(slot("likho_staff_morok_eye", "R", NATIVE)));

@@ -19,6 +19,25 @@ public final class NetherWeaponSpecOffline {
         for (var getter : List.<java.util.function.Function<String,Number>>of(NetherWeaponRules::raw,NetherWeaponRules::speed,NetherWeaponRules::durability,NetherWeaponRules::cooldown,NetherWeaponRules::charge)) {
             try {getter.apply(null);throw new AssertionError("null accepted");}catch(NullPointerException expected){checks++;}
         }
+        String[] attacks={"navya_ostroga","ashen_greatsword","volcanic_heart_flail","unknown","shadow_throwing_knife","infernal_bow",""};
+        double[][] profiles={{30,4.25,1,0,4},{44,3.5,3,.6F,5},{40,3.25,4,1.2F,4},
+                {44,3.5,3,.6F,4},{44,3.5,3,.6F,4},{44,3.5,3,.6F,4},{44,3.5,3,.6F,4}};
+        for(int i=0;i<attacks.length;i++) {
+            var p=NetherWeaponSpec.chargedAttack(attacks[i]);
+            double[] actual={p.damage(),p.range(),p.targets(),p.knockback(),p.wear()};
+            for(int j=0;j<actual.length;j++){if(actual[j]!=profiles[i][j])throw new AssertionError(attacks[i]+" skill "+j);checks++;}
+        }
+        float[][] bows={{16,24,34,2.8F},{14,30,42,3.2F}};
+        for(int i=0;i<2;i++) {
+            var p=NetherWeaponSpec.bowShot(i==1);float[] actual={p.drawTicks(),p.damage(),p.specialDamage(),p.quickSpeed()};
+            for(int j=0;j<actual.length;j++){if(actual[j]!=bows[i][j])throw new AssertionError("bow "+i+":"+j);checks++;}
+        }
+        if(NetherWeaponSpec.knifeProjectileDamage(false)!=22||NetherWeaponSpec.knifeProjectileDamage(true)!=32)throw new AssertionError("Knife projectile damage");
+        checks+=2;
+        var e=NetherWeaponSpec.Effects.class;
+        String[] names={"OSTROGA_PROC_CHANCE","KNIFE_PROC_CHANCE","PROC_COOLDOWN","OSTROGA_SLOW_TICKS","KNIFE_WEAKNESS_TICKS","KNIFE_SKILL_WEAKNESS_TICKS","KNIFE_ARMOR_TICKS","KNIFE_ARMOR_REDUCTION","GREATSWORD_ONE_HAND_PENALTY","GREATSWORD_KNOCKBACK","FLAIL_FIRE_TICKS","BOW_FIRE_SECONDS","BOW_FIRE_TICKS","BOW_SKILL_FIRE_TICKS","BOW_SLOW_TICKS","BOW_CHAIN_RADIUS","BOW_CHAIN_MAX_DAMAGE","BOW_CHAIN_FACTOR"};
+        double[] effects={.2,.2F,80,40,40,60,60,-2,-6,.35,160,6,100,160,60,2.5,6F,.55F};
+        for(int i=0;i<names.length;i++)try{if(((Number)e.getField(names[i]).get(null)).doubleValue()!=effects[i])throw new AssertionError(names[i]);checks++;}catch(ReflectiveOperationException ex){throw new AssertionError(ex);}
         System.out.println("Nether weapon contract PASS: "+checks+" value assertions; ID order and saved keys");
     }
 }

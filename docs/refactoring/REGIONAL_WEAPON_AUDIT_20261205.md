@@ -1,3 +1,6 @@
+Later catalogue/desert/infernal blocks are documented in WEAPON_CATALOG_STANDARD.md,
+DESERT_WEAPON_EXECUTION.md and NETHER_WEAPON_ARCHITECTURE.md. Counts below describe the earlier checkpoint.
+
 # Regional weapon architecture — verified checkpoint
 
 Baseline: 0e31bb992. Branch: refactor/weapon-architecture. Scope is weapons only.

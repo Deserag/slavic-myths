@@ -9,3 +9,5 @@ gradle.projectsEvaluated { def p=gradle.rootProject;p.neoForge.runs.client.gameD
 
 
 gradle.projectsEvaluated { def p=gradle.rootProject; p.neoForge.runs.client.systemProperty 'slavicmyths.weaponVisualFocused', p.findProperty('weaponVisualFocused') ?: 'false' }
+
+gradle.projectsEvaluated { def p=gradle.rootProject; p.neoForge.runs.client.systemProperty "slavicmyths.weaponVisualFinal", p.findProperty("weaponVisualFinal") ?: "false" }
