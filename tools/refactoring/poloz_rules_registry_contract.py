@@ -36,7 +36,8 @@ def verify():
     assert current(rules["canonical"]).replace("package org.slavicmyths.entity.boss.serpent.poloz.rules;","package org.slavicmyths.poloz;",1)==old(rules["old"])
     assert current(rules["old"])==rules["facade"]
     boss=M["boss"]
-    restored=restore_poloz_attributes(OWNER,current(boss["path"]))
+    from poloz_geometry_ai_contract import restore_poloz_geometry_ai
+    restored=restore_poloz_attributes(OWNER,restore_poloz_geometry_ai(OWNER,current(boss["path"])))
     restored=restored.replace("import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;\nimport org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;","import org.slavicmyths.poloz.PolozRules;",1)
     assert restored==old(boss["path"])
     assert current(boss["attributes"]).count(boss["attrBody"])==1

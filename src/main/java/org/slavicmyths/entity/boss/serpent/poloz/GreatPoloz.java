@@ -3,6 +3,9 @@ package org.slavicmyths.entity.boss.serpent.poloz;
 import org.slavicmyths.poloz.PolozContent;
 import org.slavicmyths.poloz.PolozEvent;
 import org.slavicmyths.poloz.PolozRewards;
+import org.slavicmyths.entity.boss.serpent.poloz.geometry.PolozBodyGeometry;
+import org.slavicmyths.entity.boss.serpent.poloz.network.PolozTrackCodec;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;
 import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;
 import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;
 import org.slavicmyths.poloz.PolozTrophy;
@@ -66,17 +69,15 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
  public int phase(){return entityData.get(PHASE);}public int action(){return entityData.get(ACTION);}public float actionAge(float partial){return Math.max(0,level().getGameTime()-entityData.get(CLOCK)+partial);}
  public float reveal(float partial){return (float)Math.clamp((level().getGameTime()-entityData.get(PHASE_START)+partial)/60,0,1);}
  public double headLift(float partial){float age=actionAge(partial);if(action()==0&&surfaceWater())return 1.2+.2*Math.sin((tickCount+partial)*.06);if(action()==3)return 4*Math.min(1,age/40)*Math.max(0,Math.min(1,(95-age)/15));if(action()==1)return age<30?3*age/30:Math.max(0,3-(age-30)*.15);if(action()==6)return Math.max(0,2*Math.sin(Math.PI*Math.min(age,50)/50));return 0;}
- private void headBox(){double a=Math.toRadians(getYRot()),sx=Math.abs(Math.cos(a)),sz=Math.abs(Math.sin(a));Vec3 forward=Vec3.directionFromRotation(0,getYRot());Vec3 center=position().add(forward.scale(.5625)).add(0,headLift(0),0);double x=(3.5*sx+5.625*sz)/2,z=(3.5*sz+5.625*sx)/2;setBoundingBox(new AABB(center.x-x,center.y,center.z-z,center.x+x,center.y+3,center.z+z));}
- public double nearestDistance(Vec3 point){double d=getBoundingBox().distanceToSqr(point);for(var part:parts)d=Math.min(d,part.getBoundingBox().distanceToSqr(point));return d;}
+ private void headBox(){PolozBodyGeometry.headBox(this);}
+ public double nearestDistance(Vec3 point){return PolozBodyGeometry.nearestDistance(this,point);}
  public void debugWeakpoints(){debugTicks=200;}
  public void setPhaseForTest(int phase){setHealth(phase==1?2700:phase==2?1500:600);entityData.set(PHASE,phase);entityData.set(PHASE_START,level().getGameTime());}
- public void initializeBody(){history.clear();Vec3 forward=Vec3.directionFromRotation(0,getYRot());for(int i=0;i<=240;i++)history.add(position().subtract(forward.scale(i*.2)));heading=getYRot();headBox();updateParts();syncTrack();}
+ public void initializeBody(){PolozBodyGeometry.initializeHistory(this,history);heading=getYRot();headBox();updateParts();syncTrack();}
  public float trackAlpha(float partial){return (float)Math.clamp((level().getGameTime()-trackReceived+partial)/4,0,1);}
- @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(TRACK)&&level().isClientSide&&parts!=null){trackReceived=level().getGameTime();var n=entityData.get(TRACK);for(int i=0;i<parts.length;i++)if(n.contains("x"+i)){var p=parts[i];boolean first=p.position().equals(Vec3.ZERO);p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();p.setPos(n.getDouble("x"+i),n.getDouble("y"+i),n.getDouble("z"+i));if(first){p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();}}}}
- private void syncTrack(){CompoundTag n=new CompoundTag();for(int i=0;i<parts.length;i++){var p=parts[i];n.putDouble("x"+i,p.getX());n.putDouble("y"+i,p.getY());n.putDouble("z"+i,p.getZ());}entityData.set(TRACK,n);}
- private void updateParts(){if(history.isEmpty())return;var points=new ArrayList<>(history);for(int i=0;i<24;i++){double remaining=PolozRules.offset(i);Vec3 at=points.getLast();for(int j=1;j<points.size();j++){double length=points.get(j-1).distanceTo(points.get(j));if(length>=remaining&&length>0){at=points.get(j-1).lerp(points.get(j),remaining/length);break;}remaining-=length;}var p=parts[i];p.setPos(at);Vec3 tangent=(i==0?position():parts[i-1].position()).subtract(at).multiply(1,0,1).normalize();double width=PolozRules.width(i),length=i<20?1.5:1;double x=(Math.abs(tangent.z)*width+Math.abs(tangent.x)*length)/2,z=(Math.abs(tangent.x)*width+Math.abs(tangent.z)*length)/2;double h=i<20?3:1.4;p.setBoundingBox(new AABB(at.x-x,at.y,at.z-z,at.x+x,at.y+h,at.z+z));}
-  for(int i=0;i<3;i++){var scar=parts[24+i];var body=parts[scar.segment];Vec3 tangent=(scar.segment==0?position():parts[scar.segment-1].position()).subtract(body.position()).normalize();Vec3 side=new Vec3(-tangent.z,0,tangent.x).scale(i==0?-1:1);Vec3 at=body.position().add(i==1?Vec3.ZERO:side.scale(PolozRules.width(scar.segment)/2+.15)).add(0,i==1?2.85:1.4,0);scar.setPos(at);}
- }
+ @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(TRACK)&&level().isClientSide&&parts!=null){trackReceived=level().getGameTime();PolozTrackCodec.apply(parts,entityData.get(TRACK));}}
+ private void syncTrack(){entityData.set(TRACK,PolozTrackCodec.encode(parts));}
+ private void updateParts(){PolozBodyGeometry.updateParts(this,history);}
  private boolean ally(LivingEntity entity){return entity==this||entity.getPersistentData().hasUUID("summonedByPolozUUID")&&getUUID().equals(entity.getPersistentData().getUUID("summonedByPolozUUID"));}
  @Override public boolean isAlliedTo(Entity e){return e instanceof LivingEntity living&&ally(living)||super.isAlliedTo(e);}
  public boolean rewardFissure(ServerPlayer p,float amount){if(!isAlive()||isAlliedTo(p)||nearestDistance(p.position())>36)return false;invulnerableTime=0;boolean hit=super.hurt(p.damageSources().playerAttack(p),amount);if(hit)updatePhase();return hit;}
@@ -148,8 +149,8 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
  private void pickTarget(ServerLevel w){deferredTarget=null;AABB area=getBoundingBox();for(var part:parts)area=area.minmax(part.getBoundingBox());
   setTarget(w.getEntitiesOfClass(LivingEntity.class,area.inflate(48),e->validVictim(e)&&nearestDistance(e.position())<=48*48&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(e->nearestDistance(e.position()))).orElse(null));
  }
- private int choose(){int pool=phase()==1?4:6,start=random.nextInt(pool);for(int k=0;k<pool;k++){int skill=1+(start+k)%pool;if(cooldowns[skill-1]>0)continue;if(skill==1&&getBoundingBox().distanceToSqr(getTarget().position())>36)continue;if(skill==4&&parts[23].getBoundingBox().distanceToSqr(getTarget().position())>81)continue;if(skill==5&&(!ringSpace()||getTarget().distanceTo(this)>20))continue;if(skill==6&&minions.size()+(phase()==3?6:4)>8)continue;return skill;}return 0;}
- private int windup(int skill){return switch(skill){case 1->30;case 2,3,5->40;default->24;};}
+ private int choose(){return PolozAttackAI.choose(this::phase,random::nextInt,cooldowns,()->getBoundingBox().distanceToSqr(getTarget().position()),()->parts[23].getBoundingBox().distanceToSqr(getTarget().position()),this::ringSpace,()->getTarget().distanceTo(this),minions::size);}
+ private int windup(int skill){return PolozAttackAI.windup(skill);}
  private boolean ringSpace(){if(getTarget()==null||isInWater())return false;Vec3 center=getTarget().position();for(int i=0;i<16;i++){double a=i*Math.PI/8;BlockPos p=BlockPos.containing(center.add(Math.cos(a)*9,0,Math.sin(a)*9));if(!level().hasChunkAt(p)||!level().getFluidState(p).isEmpty()||Math.abs(level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())-center.y)>2)return false;for(int y=0;y<4;y++)if(!level().getBlockState(p.above(y)).getCollisionShape(level(),p.above(y)).isEmpty())return false;}return true;}
  private void begin(int skill){entityData.set(ACTION,skill);entityData.set(CLOCK,(int)level().getGameTime());attackAge=0;attackHits.clear();if(skill==3)rainVolley=UUID.randomUUID();var target=getTarget();mark=target==null?position():target.position();aim=mark.subtract(position()).multiply(1,0,1).normalize();cooldowns[skill-1]=PolozRules.cooldown(skill,phase());playSound(PolozContent.sound(switch(skill){case 2->"poloz_burrow";case 3->"poloz_mor_rain";case 4->"poloz_tail_slam";case 6->"poloz_minion_call";default->"poloz_surface_roar";}),2,1);}
  private void attack(ServerLevel w){int skill=action();attackAge++;int wind=windup(skill);if(attackAge<wind)windupFx(w,skill);

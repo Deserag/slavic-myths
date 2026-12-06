@@ -33,3 +33,5 @@ unless a complete consumer/persistence plan proves a safe relocation. Horn/rewar
 facades are cross-owner boundaries, not candidates to rewrite.
 
 CI pending for first slice. No game launched.
+
+- Extracted multipart geometry, track encoding/interpolation and lazy attack selection; exact inverse/source contract and standalone differential trace test. Native synchronized fields and tick order remain in GreatPoloz.
