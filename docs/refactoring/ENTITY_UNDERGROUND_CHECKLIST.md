@@ -8,7 +8,7 @@ Baseline 081be37be314a890040b5868825606b9447993cc. Seven native classes, five re
 - [x] Extract common targeting/geometry and distinct combat selectors.
 - [x] Extract native attack execution for Kladovik, Podzemnik and LargePodzemnik.
 - [x] Review projectile, owner, terrain, variant and sync boundaries; compile and execute scoped offline fixtures.
-- [x] Java 21 build and source contracts verified on identical production source (runs 47647316043 and 47647423390). Runtime NOT_RUN.
+- [x] Final integrated Java 21 build and source contracts verified (47647423390 both jobs SUCCESS). Runtime NOT_RUN.
 
 - Extracted shared native-hunt target predicate, melee/area target queries, ring/dust particles and safe-position tests; native virtual dispatch, lazy home/leash and setter timing retained. Added exact baseline source contract, four-slot synchronization guard and actual CompoundTag offline fixture. See verified checkpoint below.
 
@@ -28,7 +28,7 @@ Checkpoint: static contracts PASS through `30d035eb` (47645568069). Integrated b
 
 ## Final structural checkpoint
 
-Production checkpoint `083dfc4978515685e7e7b666dcd719c1e9396a74`: Java 21 clean build and all offline regressions SUCCESS (CI 47647316043). A source contract omitted the inverse of the newly appended cleanup method; `c0ca109e66a138f678c91dab5ddccb8a14246e1a` fixes only that manifest, with exact recovered baseline verified and no production or test Java changes. Static job 47647423390 SUCCESS; its repeated build was in progress when recorded. Confirmed 909312 attack selection/callback assertions, 202 execution/cone assertions, 24 actual CompoundTag/stat assertions, 18 historical rule assertions, SavedData roundtrip and 2387 model geometry assertions. Four native sync sites preserved across two original owners.
+Production checkpoint `083dfc4978515685e7e7b666dcd719c1e9396a74`: Java 21 clean build and all offline regressions SUCCESS (CI 47647316043). A source contract omitted the inverse of the newly appended cleanup method; `c0ca109e66a138f678c91dab5ddccb8a14246e1a` fixes only that manifest, with exact recovered baseline verified and no production or test Java changes. Final integrated run 47647423390: both worldgen-contract and build SUCCESS. Confirmed 909312 attack selection/callback assertions, 202 execution/cone assertions, 24 actual CompoundTag/stat assertions, 18 historical rule assertions, SavedData roundtrip and 2387 model geometry assertions. Four native sync sites preserved across two original owners.
 
 | Owner | Boundary |
 | --- | --- |
