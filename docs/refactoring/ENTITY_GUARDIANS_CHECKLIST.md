@@ -9,4 +9,4 @@ Baseline 2a9ab1267799b9ecdfe1d4dc0aa8ab2c8c46077c. Five native classes, four reg
 - [ ] Review native NBT, sync and purification/ledger boundaries, add differential/offline fixtures and compile existing test sources.
 - [ ] Final Java 21 build and source contracts. Runtime NOT_RUN.
 
-Initial CI pending. Pursuit, target eligibility, fire crack and spring flood/whip/prison geometry extracted; exact-source inverse entries extended. Encounter lifecycle, attack execution and integrated CI remain open. No reward, equipment, block, worldgen or asset changes.
+Initial registry/rules CI SUCCESS (47648040000). Pursuit, target eligibility, fire crack and spring flood/whip/prison geometry extracted; exact-source inverse entries extended. Fire and spring per-instance attack executors extracted, including spring-owned prison/echo/valve lifecycle; native synchronization stays on SpringKeeper. Encounter lifecycle, offline fixtures and integrated CI remain open. No reward, equipment, block, worldgen or asset changes.
