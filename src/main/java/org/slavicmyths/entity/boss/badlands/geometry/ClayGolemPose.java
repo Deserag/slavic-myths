@@ -1,4 +1,5 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.geometry;
+import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
 
 /** Joint transforms follow the approved Python V1 keyframes; the same points drive rendering and hitboxes. */
 public record ClayGolemPose(float heavy,float light,float leftLeg,float rightLeg,float twist,float lean,float lift,float heavyYaw) {

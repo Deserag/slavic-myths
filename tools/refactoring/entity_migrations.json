@@ -1000,6 +1000,21 @@
       "old": "org.slavicmyths.badlands.BasiliskGeometry",
       "new": "org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry",
       "baseline": "ca1d67231190179b1b363b4174c0248f7d8d3651"
+    },
+    {
+      "old": "org.slavicmyths.badlands.ClayGolemRules",
+      "new": "org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules",
+      "baseline": "93d377dffe975939e856d45b94de3fadbf2d574b"
+    },
+    {
+      "old": "org.slavicmyths.badlands.ClayGolemGeometry",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.ClayGolemGeometry",
+      "baseline": "93d377dffe975939e856d45b94de3fadbf2d574b"
+    },
+    {
+      "old": "org.slavicmyths.badlands.ClayGolemPose",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.ClayGolemPose",
+      "baseline": "93d377dffe975939e856d45b94de3fadbf2d574b"
     }
   ],
   "registration_baselines": [

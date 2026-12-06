@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.rules;
 
 /** Server and renderer share the same tick clock; no global attribute limits are changed. */
 public final class ClayGolemRules {

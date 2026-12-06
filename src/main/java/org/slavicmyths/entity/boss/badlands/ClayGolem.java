@@ -2,9 +2,9 @@ package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.ClayGolemBurialPlan;
-import org.slavicmyths.badlands.ClayGolemGeometry;
-import org.slavicmyths.badlands.ClayGolemPose;
-import org.slavicmyths.badlands.ClayGolemRules;
+import org.slavicmyths.entity.boss.badlands.geometry.ClayGolemGeometry;
+import org.slavicmyths.entity.boss.badlands.geometry.ClayGolemPose;
+import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
 import org.slavicmyths.badlands.ClayTemporaryTile;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
@@ -30,7 +30,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.registry.*;
-import static org.slavicmyths.badlands.ClayGolemRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules.*;
 
 public final class ClayGolem extends Monster {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(ClayGolem.class,EntityDataSerializers.INT),

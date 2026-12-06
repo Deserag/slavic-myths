@@ -1,4 +1,5 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.geometry;
+import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
 
 /** 251 individual cuboids from the owner-approved Python V1. Units: 0.1 block. */
 public final class ClayGolemGeometry {

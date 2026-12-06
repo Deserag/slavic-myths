@@ -7,7 +7,7 @@ import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import org.slavicmyths.entity.boss.badlands.rules.AspidRules;
 import org.slavicmyths.entity.boss.badlands.rules.BasiliskRules;
-import org.slavicmyths.badlands.ClayGolemRules;
+import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
 import org.slavicmyths.badlands.GoldLizardRules;
 import org.slavicmyths.badlands.GriffonBossRules;
 import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress;

@@ -1,4 +1,5 @@
 package org.slavicmyths.badlands;
+import org.slavicmyths.entity.boss.badlands.geometry.ClayGolemGeometry;
 
 import org.slavicmyths.entity.boss.badlands.ClayGolem;
 
@@ -11,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.*;
 import org.slavicmyths.entity.boss.shared.BossBarPalette;
-import static org.slavicmyths.badlands.ClayGolemRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules.*;
 
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)
