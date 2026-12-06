@@ -219,6 +219,8 @@ jobs:
           mkdir -p build/refactoring/morovoy
           javac --release 21 -d build/refactoring/morovoy src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyZmeyCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyRavenRules.java src/main/java/org/slavicmyths/morovoy/MorovoyZmeyRules.java tools/refactoring/MorovoyRulesOffline.java
           java -cp build/refactoring/morovoy org.slavicmyths.refactoring.MorovoyRulesOffline
+          javac --release 21 -cp build/refactoring/morovoy -d build/refactoring/morovoy src/main/java/org/slavicmyths/entity/boss/mor/morovoy/ai/ZmeyAttackTimeline.java tools/refactoring/ZmeyAttackTimelineOffline.java
+          java -cp build/refactoring/morovoy org.slavicmyths.refactoring.ZmeyAttackTimelineOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity

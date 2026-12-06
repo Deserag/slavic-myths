@@ -24,7 +24,7 @@ public final class ZmeyBreathAttackGoal extends Goal {
     private boolean active() { return boss.action()==MorovoyFireZmey.MOR_BREATH || boss.action()==MorovoyFireZmey.FIRE_BREATH; }
     @Override public void tick() {
         int age=boss.actionAge();
-        if(age<18 || age>55 || age%4!=0 || !(boss.level() instanceof ServerLevel world))return;
+        if(!org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyZmeyCombatRules.breathWindow(age) || !(boss.level() instanceof ServerLevel world))return;
         LivingEntity target=boss.getTarget();
         if(target==null || !boss.canDamage(target))return;
         int element=boss.action()==MorovoyFireZmey.MOR_BREATH?0:1;

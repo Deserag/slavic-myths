@@ -16,7 +16,7 @@ public final class MorovoyZmeyCombatRules {
  public static boolean secondPhase(float health,float max){return max>0&&health>0&&health<=max*.5f;}
  public static boolean hitsAt(int action,int age){return switch(action){
   case MOR_BOLT,FIRE_BOLT->age==18;
-  case MOR_BREATH,FIRE_BREATH->age>=18&&age<=55&&age%4==0;
+  case MOR_BREATH,FIRE_BREATH->breathWindow(age);
   case DOUBLE_BOLT->age==20||age==30;
   case MOR_TAIL->age==22;
   case FIRE_TAIL->age==24;
@@ -27,5 +27,6 @@ public final class MorovoyZmeyCombatRules {
   default->false;
  };}
  public static int fieldLife(int requested){return Math.clamp(requested,20,120);}
+ public static boolean breathWindow(int age){return age>=18&&age<=55&&age%4==0;}
  private MorovoyZmeyCombatRules(){}
 }
