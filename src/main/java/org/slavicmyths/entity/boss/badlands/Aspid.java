@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.AspidAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose;
@@ -260,18 +261,8 @@ public final class Aspid extends Monster {
         if(a==LAND){forcedLanding=true;landingShock=true;landing=null;landAge=0;}
     }
     private Attack choose(ServerPlayer p){
-        Attack[] choices=airborne()?new Attack[]{DIVE,WING_PASS,SKY_WHIP,COPPER_DUST,BLADE_RAIN,VORTEX,ULTIMATE,LAND}:
-            new Attack[]{BITE,TAIL,BODY_WAVE,SLAM,COILS,COPPER_DUST,TAKEOFF};
-        double d=flat(p.position().subtract(position())).length();
-        for(int i=0;i<choices.length;i++){Attack a=choices[Math.floorMod(sequence+i,choices.length)];
-            if(!a.allowed(phase(),airborne(),cooling()>0)||ready[a.ordinal()]>level().getGameTime())continue;
-            if(airborne()&&a!=LAND&&a!=ULTIMATE&&airTicks+a.duration>maxFlight(phase()))continue;
-            if(a==COILS&&phase()==2||a==TAKEOFF&&groundTicks<minGround(phase())||a==ULTIMATE&&heat()>75||a==LAND&&airTicks<100)continue;
-            double range=switch(a){case BITE->7;case TAIL,SLAM,BODY_WAVE->30;case COILS->7;case COPPER_DUST->18;case TAKEOFF,LAND->96;default->48;};
-            if(d>range)continue;if(a==COILS&&d<2.8)continue;if(a==TAIL&&flat(p.position().subtract(tail())).length()>15)continue;
-            sequence+=i+1;return a;
-        }
-        return IDLE;
+        var choice=AspidAttackAI.choose(sequence,ready,airTicks,groundTicks,this::airborne,this::phase,this::cooling,()->level().getGameTime(),this::heat,()->flat(p.position().subtract(position())).length(),()->flat(p.position().subtract(tail())).length());
+        sequence+=choice.advance();return choice.attack();
     }
     private void tickAttack(ServerLevel w,ServerPlayer p){
         Attack a=action();int n=age();

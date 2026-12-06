@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.ClayGolemAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.ClayGolemBurialPlan;
@@ -257,12 +258,8 @@ public final class ClayGolem extends Monster {
   if(action()!=IDLE){entityData.set(AGE,actionAge()+1);advance(w,p);updateSections();return;}
   if(p==null){stop();if(position().distanceToSqr(home)>25)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(rest>0){rest--;stop();return;}
-  double d=flat(p.position().subtract(position())).length();int[] order={SLAM,SWEEP,SPIKES,THROW,GRAB,QUAKE,BURIAL,MINIONS,REBUILD,WALL,BURST};
-  for(int i=0;i<order.length;i++){
-   int a=order[Math.floorMod(sequence+i,order.length)];double reach=switch(a){case SLAM,SWEEP->7;case QUAKE->16;case BURST->12;case SPIKES->18;case GRAB->16;case THROW,WALL,BURIAL->32;case MINIONS,REBUILD->24;default->0;};
-   if(!allowed(a,phase(),mask(),rebuilds)||ready[a]>w.getGameTime()||d>reach||(!hasLineOfSight(p)&&a!=REBUILD&&a!=MINIONS)||a==THROW&&d<7||a==WALL&&d<10)continue;
-   if(!face(p.position())){stop();return;}sequence+=i+1;start(a,p,w);return;
-  }
+  double d=flat(p.position().subtract(position())).length();var choice=ClayGolemAttackAI.choose(sequence,d,this::phase,this::mask,rebuilds,ready,w::getGameTime,()->hasLineOfSight(p));
+  if(choice.advance()!=0){if(!face(p.position())){stop();return;}sequence+=choice.advance();start(choice.action(),p,w);return;}
   if(d>5)getNavigation().moveTo(p,1);else{face(p.position());stop();}
  }
  private void advance(ServerLevel w,ServerPlayer target){

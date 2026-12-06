@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.GriffonBossAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose;
@@ -269,13 +270,8 @@ public final class GriffonBoss extends PathfinderMob {
         double d=flat(p.position().subtract(position())).length();
         if(phase()==1&&groundWindow<=0&&!airborne()&&available(DIVE)&&d>5){start(FLIGHT,p);return;}
         if(airborne()){start(available(DIVE)?DIVE:LAND,p);return;}
-        int[] options=phase()==1?new int[]{PECK,WING,CALL,GRAB,DIVE}:new int[]{PECK,WING,DUST,CHARGE};
-        for(int i=0;i<options.length;i++){
-            int a=options[Math.floorMod(sequence+i,options.length)];
-            if(!available(a)||a==CALL&&callUsed||groundWindow>0&&(a==DIVE||a==GRAB))continue;
-            boolean close=a==PECK?d<=4.2:a==WING?d<=6:a==GRAB?d<=14:a==DUST?d<=8:a==CHARGE?d<=18:a==DIVE?d<=30:d<=26;
-            if(close&&Math.abs(p.getY()-getY())<12&&hasLineOfSight(p)){sequence+=i+1;face(p.position());start(a,p);return;}
-        }
+        var choice=GriffonBossAttackAI.choose(sequence,this::phase,groundWindow,callUsed,d,this::available,()->Math.abs(p.getY()-getY()),()->hasLineOfSight(p));
+        if(choice.advance()!=0){sequence+=choice.advance();face(p.position());start(choice.action(),p);return;}
         if(phase()==1&&groundWindow<=0&&available(DIVE)){start(FLIGHT,p);return;}
         getNavigation().moveTo(p,1.2);
     }

@@ -107,3 +107,12 @@ the canonical implementation. BasiliskNetwork relocated into network/ with the
 original Rescue payload type ID, codec, handler and registrar version; root listener
 and client adapter only change FQN. Existing source baseline and new exact effect
 facade gate validate this split. No client class imported by common effect/network.
+
+### AI selection ownership
+
+Five attack-selection loops extracted into ai/ (Aspid, Basilisk, Clay Golem,
+Gold Lizard, Griffon). Native target acquisition, movement, facing, attack starts
+and execution stay with the entity. Original choice order, floorMod, phase checks,
+range, readiness and lazy time/LOS/geometry predicates preserved. Sequence advances
+returned explicitly; Copper Mistress and flock/minion policies remain separate.
+Source reconstruction gate added; differential/offline and final build pending.

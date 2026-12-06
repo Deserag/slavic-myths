@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.GoldLizardAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules;
@@ -91,9 +92,8 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
   if(action()!=IDLE){entityData.set(AGE,actionAge()+1);advance(w,p);return;}
   if(p==null){stop();if(position().distanceToSqr(home)>25)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(rest>0){rest--;stop();return;}
-  double d=flat(p.position().subtract(position())).length();int[] order={BITE,TAIL,CHARGE,QUAKE,BURROW,SCALES,RIFT};
-  for(int i=0;i<order.length;i++){int a=order[Math.floorMod(sequence+i,order.length)];double reach=switch(a){case BITE->6;case TAIL->7;case CHARGE->24;case QUAKE->12;case BURROW->28;case SCALES->20;case RIFT->18;default->0;};
-   if(allowed(a,phase())&&ready[a]<=w.getGameTime()&&d<=reach&&(a==BURROW||hasLineOfSight(p))&&(a!=CHARGE||d>5)&&(a!=SCALES||d>6)){sequence+=i+1;start(a,p);return;}}
+  double d=flat(p.position().subtract(position())).length();var choice=GoldLizardAttackAI.choose(sequence,d,this::phase,ready,w::getGameTime,()->hasLineOfSight(p));
+  if(choice.advance()!=0){sequence+=choice.advance();start(choice.action(),p);return;}
   getNavigation().moveTo(p,speed(phase()));
  }
  private void advance(ServerLevel w,ServerPlayer p){

@@ -15,6 +15,7 @@ from desert_ai_contract import restore_ai
 from desert_encounter_contract import restore_encounter
 from desert_targeting_contract import restore_targeting
 from badlands_attribute_contract import restore_badlands_attributes
+from badlands_ai_contract import restore_badlands_ai
 from badlands_registry_contract import restore_badlands_registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -125,6 +126,7 @@ def main():
         current = restore_encounter(row["new"], current)
         current = restore_targeting(row["new"], current)
         current = restore_badlands_attributes(row["new"], current)
+        current = restore_badlands_ai(row["new"], current)
         assert expected_body(before, row, renames) == normalized(current, renames), f"Moved class body changed: {new}"
     for row in manifest["registration_baselines"]:
         path = row["path"]

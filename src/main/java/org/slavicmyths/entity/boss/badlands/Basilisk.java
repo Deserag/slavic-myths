@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.BasiliskAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
@@ -132,7 +133,7 @@ public final class Basilisk extends Monster {
  private void choose(ServerLevel w,ServerPlayer p){
   if(rest>0){rest--;stop();return;}
   if(flat(p.position().subtract(position())).normalize().dot(forward())<-.35&&ready(Attack.TAIL,p)){start(Attack.TAIL,p,false);return;}
-  for(int i=0;i<12;i++){Attack a=Attack.values()[Math.floorMod(sequence+i,12)];if(ready(a,p)){sequence+=i+1;start(a,p,true);return;}}
+  var choice=BasiliskAttackAI.choose(sequence,a->ready(a,p));if(choice!=null){sequence+=choice.advance();start(choice.attack(),p,true);return;}
   if(distanceToSqr(p)>9)getNavigation().moveTo(p,1);else stop();
  }
  private void shoot(Vec3 target){Vec3 o=mouth();Vec3 d=target.add(0,1,0).subtract(o).normalize();if(shots.size()<8)shots.add(new Shot(o,d.scale(.85)));}
