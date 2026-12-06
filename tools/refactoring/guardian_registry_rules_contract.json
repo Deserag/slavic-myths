@@ -107,6 +107,14 @@
       {
         "old": " public static AttributeSupplier.Builder attributes(boolean water){return createMobAttributes().add(Attributes.MAX_HEALTH,GuardianCombatRules.maximum(water)).add(Attributes.ARMOR,water?GuardianCombatRules.WATER_ARMOR:GuardianCombatRules.FIRE_ARMOR).add(Attributes.MOVEMENT_SPEED,water?GuardianCombatRules.WATER_SPEED:GuardianCombatRules.FIRE_SPEED).add(Attributes.ATTACK_DAMAGE,water?GuardianCombatRules.WATER_MELEE:GuardianCombatRules.FIRE_MELEE).add(Attributes.FOLLOW_RANGE,24).add(Attributes.KNOCKBACK_RESISTANCE,.8);}",
         "new": " public static AttributeSupplier.Builder attributes(boolean water){return org.slavicmyths.entity.boss.guardians.rules.GuardianAttributes.guardian(water);}"
+      },
+      {
+        "old": " @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new Goal(){ {setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK));} @Override public boolean canUse(){return fighting()&&state()==GuardianCombatRules.COMBAT&&getTarget()!=null;}@Override public boolean canContinueToUse(){return canUse()&&candidate(getTarget());}@Override public void tick(){var t=getTarget();getLookControl().setLookAt(t,30,30);if(tickCount%10==0&&arena().contains(t.position()))getNavigation().moveTo(t,1);}@Override public void stop(){getNavigation().stop();}});}",
+        "new": " @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new org.slavicmyths.entity.boss.guardians.ai.GuardianPursuitGoal(this));}"
+      },
+      {
+        "old": " public boolean candidate(LivingEntity e){if(e==null||!e.isAlive()||e==this||e.level()!=level()||org.slavicmyths.combat.CreatureSafety.protectedPlayer(e)||!arena().contains(e.position()))return false;if(org.slavicmyths.combat.BossRetaliation.recent(this,e))return true;if(NightOwners.owner(e)==null)return false;if(e instanceof ServerPlayer p)return !p.isCreative()&&!p.isSpectator()&&!p.hasDisconnected();return org.slavicmyths.bogatyr.HeroThreats.availableHero(e)||e instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble||e instanceof org.slavicmyths.quest185.WolfSupport||e instanceof net.minecraft.world.entity.TamableAnimal||e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied();}",
+        "new": " public boolean candidate(LivingEntity e){return org.slavicmyths.entity.boss.guardians.ai.GuardianTargeting.candidate(this,e);}"
       }
     ],
     "src/main/java/org/slavicmyths/entity/boss/guardians/WaterEcho.java": [
@@ -193,6 +201,10 @@
       {
         "old": "  if(s==GuardianRules.EXHAUSTED&&a>=GuardianRules.EXHAUST)state(GuardianRules.COMBAT);",
         "new": "  if(s==GuardianCombatRules.EXHAUSTED&&a>=GuardianCombatRules.EXHAUST)state(GuardianCombatRules.COMBAT);"
+      },
+      {
+        "old": " private boolean inCrack(Vec3 p){var delta=p.subtract(position());for(int i=-1;i<=1;i++){double angle=Math.toRadians(slamYaw+i*25),x=-Math.sin(angle),z=Math.cos(angle),along=delta.x*x+delta.z*z,side=Math.abs(delta.x*z-delta.z*x);if(along>=0&&along<=6&&side<.5)return true;}return false;}",
+        "new": " private boolean inCrack(Vec3 p){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.inCrack(position(),slamYaw,p);}"
       }
     ],
     "src/main/java/org/slavicmyths/entity/boss/guardians/SpringKeeper.java": [
@@ -239,6 +251,26 @@
       {
         "old": " @Override protected void clearHazards(){if(prison!=null){prison.discard();prison=null;}if(level() instanceof ServerLevel w){for(UUID id:echoes){var e=w.getEntity(id);if(e!=null)e.discard();}echoes.clear();if(instance!=null){var n=GuardianLedger.get(w).row(instance);n.remove(\"PendingValve0\");n.remove(\"PendingValve1\");n.putInt(\"Valves\",state()==GuardianRules.CLEANSED?3:0);n.remove(\"ValveBlockedUntil\");}}}",
         "new": " @Override protected void clearHazards(){if(prison!=null){prison.discard();prison=null;}if(level() instanceof ServerLevel w){for(UUID id:echoes){var e=w.getEntity(id);if(e!=null)e.discard();}echoes.clear();if(instance!=null){var n=GuardianLedger.get(w).row(instance);n.remove(\"PendingValve0\");n.remove(\"PendingValve1\");n.putInt(\"Valves\",state()==GuardianCombatRules.CLEANSED?3:0);n.remove(\"ValveBlockedUntil\");}}}"
+      },
+      {
+        "old": " public AABB[] floodRegions(){var regions=new AABB[2];for(int i=0;i<2;i++){var b=org.slavicmyths.sanctuary.SanctuaryGeometry.box(origin(),rotation(),72,1,i==0?13:24,86,1,i==0?17:27);regions[i]=new AABB(b.minX(),b.minY(),b.minZ(),b.maxX()+1,b.maxY()+1,b.maxZ()+1);}return regions;}",
+        "new": " public AABB[] floodRegions(){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.floodRegions(this);}"
+      },
+      {
+        "old": " public boolean floodDanger(double x,double z){var local=new Vec3(x-origin().getX(),0,z-origin().getZ()).yRot((float)Math.toRadians(switch(rotation()){case CLOCKWISE_90->90;case CLOCKWISE_180->180;case COUNTERCLOCKWISE_90->270;default->0;}));return local.z<18||local.z>=24;}",
+        "new": " public boolean floodDanger(double x,double z){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.floodDanger(this,x,z);}"
+      },
+      {
+        "old": " private int floodRegion(Vec3 p){var areas=floodRegions();for(int i=0;i<areas.length;i++)if(areas[i].inflate(0,5,0).contains(p))return i;return -1;}",
+        "new": " private int floodRegion(Vec3 p){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.floodRegion(floodRegions(),p);}"
+      },
+      {
+        "old": " private boolean arc(LivingEntity t,boolean second){Vec3 v=t.position().subtract(position());double length=v.horizontalDistance();if(length>6||length<.01||!hasLineOfSight(t))return false;double angle=Math.atan2(v.x,v.z)+Math.toRadians(getYRot()),center=Math.toRadians(second?-28:28);double diff=Math.atan2(Math.sin(angle-center),Math.cos(angle-center));return Math.abs(diff)<Math.toRadians(65);}",
+        "new": " private boolean arc(LivingEntity t,boolean second){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.whipArc(this,t,second);}"
+      },
+      {
+        "old": " private boolean safePrison(LivingEntity t){return arena().contains(t.position().add(-1,0,-1))&&arena().contains(t.position().add(1,2.7,1))&&level().noCollision(t,t.getBoundingBox().inflate(.6,.1,.6));}",
+        "new": " private boolean safePrison(LivingEntity t){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.safePrison(this,t);}"
       }
     ],
     "src/main/java/org/slavicmyths/guardians/GuardianContent.java": [
@@ -274,6 +306,24 @@
       " public static DeferredHolder<EntityType<?>,EntityType<SpringKeeper>> water(DeferredRegister<EntityType<?>> entities){return entities.register(\"defiled_spring_keeper\",()->EntityType.Builder.of(SpringKeeper::new,MobCategory.MONSTER).sized(1f,3f).clientTrackingRange(12).updateInterval(2).build(\"slavicmyths:defiled_spring_keeper\"));}",
       " public static DeferredHolder<EntityType<?>,EntityType<WaterEcho>> echo(DeferredRegister<EntityType<?>> entities){return entities.register(\"guardian_water_echo\",()->EntityType.Builder.of(WaterEcho::new,MobCategory.MONSTER).sized(.65f,1.4f).noSave().clientTrackingRange(10).build(\"slavicmyths:guardian_water_echo\"));}",
       " public static DeferredHolder<EntityType<?>,EntityType<WaterPrison>> prison(DeferredRegister<EntityType<?>> entities){return entities.register(\"guardian_water_prison\",()->EntityType.Builder.<WaterPrison>of(WaterPrison::new,MobCategory.MISC).sized(2f,2.8f).noSave().clientTrackingRange(10).updateInterval(2).build(\"slavicmyths:guardian_water_prison\"));}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/guardians/ai/GuardianPursuitGoal.java": [
+      " public GuardianPursuitGoal(GuardianEntity guardian){this.guardian=guardian;setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}",
+      " @Override public boolean canUse(){return guardian.fighting()&&guardian.state()==GuardianCombatRules.COMBAT&&guardian.getTarget()!=null;}",
+      " @Override public boolean canContinueToUse(){return canUse()&&guardian.candidate(guardian.getTarget());}",
+      " @Override public void tick(){var t=guardian.getTarget();guardian.getLookControl().setLookAt(t,30,30);if(guardian.tickCount%10==0&&guardian.arena().contains(t.position()))guardian.getNavigation().moveTo(t,1);}",
+      " @Override public void stop(){guardian.getNavigation().stop();}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/guardians/ai/GuardianTargeting.java": [
+      " public static boolean candidate(GuardianEntity guardian,LivingEntity e){if(e==null||!e.isAlive()||e==guardian||e.level()!=guardian.level()||org.slavicmyths.combat.CreatureSafety.protectedPlayer(e)||!guardian.arena().contains(e.position()))return false;if(org.slavicmyths.combat.BossRetaliation.recent(guardian,e))return true;if(NightOwners.owner(e)==null)return false;if(e instanceof ServerPlayer p)return !p.isCreative()&&!p.isSpectator()&&!p.hasDisconnected();return org.slavicmyths.bogatyr.HeroThreats.availableHero(e)||e instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble||e instanceof org.slavicmyths.quest185.WolfSupport||e instanceof net.minecraft.world.entity.TamableAnimal||e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied();}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/guardians/geometry/GuardianArenaGeometry.java": [
+      " public static boolean inCrack(Vec3 origin,float slamYaw,Vec3 p){var delta=p.subtract(origin);for(int i=-1;i<=1;i++){double angle=Math.toRadians(slamYaw+i*25),x=-Math.sin(angle),z=Math.cos(angle),along=delta.x*x+delta.z*z,side=Math.abs(delta.x*z-delta.z*x);if(along>=0&&along<=6&&side<.5)return true;}return false;}",
+      " public static AABB[] floodRegions(GuardianEntity guardian){var regions=new AABB[2];for(int i=0;i<2;i++){var b=org.slavicmyths.sanctuary.SanctuaryGeometry.box(guardian.origin(),guardian.rotation(),72,1,i==0?13:24,86,1,i==0?17:27);regions[i]=new AABB(b.minX(),b.minY(),b.minZ(),b.maxX()+1,b.maxY()+1,b.maxZ()+1);}return regions;}",
+      " public static boolean floodDanger(GuardianEntity guardian,double x,double z){var local=new Vec3(x-guardian.origin().getX(),0,z-guardian.origin().getZ()).yRot((float)Math.toRadians(switch(guardian.rotation()){case CLOCKWISE_90->90;case CLOCKWISE_180->180;case COUNTERCLOCKWISE_90->270;default->0;}));return local.z<18||local.z>=24;}",
+      " public static int floodRegion(AABB[] areas,Vec3 p){for(int i=0;i<areas.length;i++)if(areas[i].inflate(0,5,0).contains(p))return i;return -1;}",
+      " public static boolean whipArc(GuardianEntity guardian,LivingEntity t,boolean second){Vec3 v=t.position().subtract(guardian.position());double length=v.horizontalDistance();if(length>6||length<.01||!guardian.hasLineOfSight(t))return false;double angle=Math.atan2(v.x,v.z)+Math.toRadians(guardian.getYRot()),center=Math.toRadians(second?-28:28);double diff=Math.atan2(Math.sin(angle-center),Math.cos(angle-center));return Math.abs(diff)<Math.toRadians(65);}",
+      " public static boolean safePrison(GuardianEntity guardian,LivingEntity t){return guardian.arena().contains(t.position().add(-1,0,-1))&&guardian.arena().contains(t.position().add(1,2.7,1))&&guardian.level().noCollision(t,t.getBoundingBox().inflate(.6,.1,.6));}"
     ]
   }
 }

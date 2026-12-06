@@ -25,6 +25,6 @@ public final class FireGuardian extends GuardianEntity {
    if(a>=length*GuardianCombatRules.LOCK_WAVES){lockReady=now+GuardianCombatRules.LOCK_COOLDOWN;sound("fire_shield_break");state(GuardianCombatRules.EXHAUSTED);}return;}
   if(s==GuardianCombatRules.EXHAUSTED&&a>=GuardianCombatRules.EXHAUST)state(GuardianCombatRules.COMBAT);
  }
- private boolean inCrack(Vec3 p){var delta=p.subtract(position());for(int i=-1;i<=1;i++){double angle=Math.toRadians(slamYaw+i*25),x=-Math.sin(angle),z=Math.cos(angle),along=delta.x*x+delta.z*z,side=Math.abs(delta.x*z-delta.z*x);if(along>=0&&along<=6&&side<.5)return true;}return false;}
+ private boolean inCrack(Vec3 p){return org.slavicmyths.entity.boss.guardians.geometry.GuardianArenaGeometry.inCrack(position(),slamYaw,p);}
  private void cracks(boolean active){for(int i=-1;i<=1;i++){double angle=Math.toRadians(slamYaw+i*25);for(int j=1;j<=6;j++){var p=position().add(-Math.sin(angle)*j,.12,Math.cos(angle)*j);if(arena().contains(p))particle(active?ParticleTypes.FLAME:ParticleTypes.SMOKE,p,1);}}}
 }
