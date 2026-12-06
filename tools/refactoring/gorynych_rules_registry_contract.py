@@ -12,7 +12,8 @@ def restore_gorynych(path,source):
         source=source.replace(e["new"],e["old"],1)
     return source
 def verify():
-    for path in M["edits"]:assert restore_gorynych(path,read(path))==old(path),path
+    from gorynych_grab_breath_contract import restore_gorynych_grab_breath
+    for path in M["edits"]:assert restore_gorynych(path,restore_gorynych_grab_breath(path,read(path)))==old(path),path
     for row in M["canonical"]:
         assert read(row["new"]).replace("package "+row["package"]+";","package org.slavicmyths.gorynych;",1)==old(row["old"])
         assert read(row["old"])==row["facade"]

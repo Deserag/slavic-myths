@@ -1,0 +1,76 @@
+{
+  "baseline": "2b47918491bcbdbdaf0a1028851869dfb3d13e91",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/Gorynych.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;",
+      "new": "import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;\nimport org.slavicmyths.entity.boss.serpent.gorynych.combat.GorynychGrabAttack;\nimport org.slavicmyths.entity.boss.serpent.gorynych.effect.GorynychBreathEffects;"
+    },
+    {
+      "old": "private ServerPlayer grabbed;private int grabAge,grabHits;",
+      "new": "private final GorynychGrabAttack grabAttack=new GorynychGrabAttack();"
+    },
+    {
+      "old": "private final Set<UUID> effects=new HashSet<>();",
+      "new": "private final GorynychBreathEffects effects=new GorynychBreathEffects();"
+    },
+    {
+      "old": "private void grab(ServerPlayer p){if(p.isBlocking()||!org.slavicmyths.combat.CombatTargeting.canControl(this,p))return;releaseGrab();grabbed=p;headAction[2]=3;headAge[2]=0;grabAge=grabHits=0;sound(\"head_predator_grab\");}",
+      "new": "private void grab(ServerPlayer p){grabAttack.grab(this,p,headAction,headAge);}"
+    },
+    {
+      "old": "public void resistGrab(){if(grabbed!=null&&++grabHits>=3)releaseGrab();}",
+      "new": "public void resistGrab(){grabAttack.resist(this,headAction,headAge);}"
+    },
+    {
+      "old": "private void grabTick(){if(grabbed==null)return;if(!candidate(grabbed)||grabbed.hasDisconnected()||grabbed.distanceToSqr(this)>225||++grabAge>GorynychRules.GRAB_MAX){releaseGrab();return;}var p=parts[2].position();if(!visible(grabbed.position(),p)||!level().noCollision(grabbed,grabbed.getBoundingBox().move(p.subtract(grabbed.position())))){releaseGrab();return;}else{grabbed.connection.teleport(p.x,p.y,p.z,grabbed.getYRot(),grabbed.getXRot());grabbed.setDeltaMovement(Vec3.ZERO);grabbed.fallDistance=0;}if(grabAge%20==0)hit(grabbed,3,2);}",
+      "new": "private void grabTick(){grabAttack.tick(this,headAction,headAge,this::visible,this::hit);}"
+    },
+    {
+      "old": "private void releaseGrab(){if(grabbed!=null){grabbed.getPersistentData().putLong(\"GorynychGrabUntil\",level().getGameTime()+GorynychRules.GRAB_IMMUNITY);grabbed.fallDistance=0;grabbed=null;headAction[2]=4;headAge[2]=0;}grabAge=grabHits=0;}",
+      "new": "private void releaseGrab(){grabAttack.release(this,headAction,headAge);}"
+    },
+    {
+      "old": "if(grabbed==null){headAction[h]=4;headAge[h]=0;}",
+      "new": "if(!grabAttack.holding()){headAction[h]=4;headAge[h]=0;}"
+    },
+    {
+      "old": "if(grabbed==p)releaseGrab();",
+      "new": "if(grabAttack.holds(p))releaseGrab();"
+    },
+    {
+      "old": "public boolean grabbed(Player p){return grabbed==p;}",
+      "new": "public boolean grabbed(Player p){return grabAttack.holds(p);}"
+    },
+    {
+      "old": "private void shot(int type,Vec3 aim,Vec3 from){if(effects.size()>24)return;var shot=GorynychContent.SHOT.get().create(level());if(shot==null)return;shot.configure(this,type,from,aim);if(level().addFreshEntity(shot))effects.add(shot.getUUID());}",
+      "new": "private void shot(int type,Vec3 aim,Vec3 from){effects.shot(this,type,aim,from);}"
+    },
+    {
+      "old": "public void cloud(int type,Vec3 p,int uses){if(effects.size()>24)return;var w=(ServerLevel)level();BlockPos at=BlockPos.containing(p);for(int i=0;i<16&&w.hasChunkAt(at)&&w.getBlockState(at.below()).isAir();i++)at=at.below();if(!w.hasChunkAt(at))return;var cloud=GorynychContent.CLOUD.get().create(w);if(cloud==null)return;cloud.configure(this,type,Vec3.atBottomCenterOf(at),uses);if(w.addFreshEntity(cloud))effects.add(cloud.getUUID());}",
+      "new": "public void cloud(int type,Vec3 p,int uses){effects.cloud(this,type,p,uses);}"
+    },
+    {
+      "old": "for(UUID id:effects){var e=w.getEntity(id);if(e!=null)e.discard();}effects.clear();",
+      "new": "effects.clear(w);"
+    },
+    {
+      "old": "effects.removeIf(id->w.getEntity(id)==null);",
+      "new": "effects.prune(w);"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/combat/GorynychGrabAttack.java": [
+      "public void grab(Gorynych boss,ServerPlayer p,int[] headAction,int[] headAge){if(p.isBlocking()||!org.slavicmyths.combat.CombatTargeting.canControl(boss,p))return;release(boss,headAction,headAge);grabbed=p;headAction[2]=3;headAge[2]=0;grabAge=grabHits=0;boss.sound(\"head_predator_grab\");}",
+      "public void resist(Gorynych boss,int[] headAction,int[] headAge){if(grabbed!=null&&++grabHits>=3)release(boss,headAction,headAge);}",
+      "public void tick(Gorynych boss,int[] headAction,int[] headAge,Sight visible,Hit hit){if(grabbed==null)return;if(!boss.candidate(grabbed)||grabbed.hasDisconnected()||grabbed.distanceToSqr(boss)>225||++grabAge>GorynychRules.GRAB_MAX){release(boss,headAction,headAge);return;}var p=boss.parts[2].position();if(!visible.test(grabbed.position(),p)||!boss.level().noCollision(grabbed,grabbed.getBoundingBox().move(p.subtract(grabbed.position())))){release(boss,headAction,headAge);return;}else{grabbed.connection.teleport(p.x,p.y,p.z,grabbed.getYRot(),grabbed.getXRot());grabbed.setDeltaMovement(Vec3.ZERO);grabbed.fallDistance=0;}if(grabAge%20==0)hit.apply(grabbed,3,2);}",
+      "public void release(Gorynych boss,int[] headAction,int[] headAge){if(grabbed!=null){grabbed.getPersistentData().putLong(\"GorynychGrabUntil\",boss.level().getGameTime()+GorynychRules.GRAB_IMMUNITY);grabbed.fallDistance=0;grabbed=null;headAction[2]=4;headAge[2]=0;}grabAge=grabHits=0;}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/effect/GorynychBreathEffects.java": [
+      "public void shot(Gorynych boss,int type,Vec3 aim,Vec3 from){if(effects.size()>24)return;var shot=GorynychContent.SHOT.get().create(boss.level());if(shot==null)return;shot.configure(boss,type,from,aim);if(boss.level().addFreshEntity(shot))effects.add(shot.getUUID());}",
+      "public void cloud(Gorynych boss,int type,Vec3 p,int uses){if(effects.size()>24)return;var w=(ServerLevel)boss.level();BlockPos at=BlockPos.containing(p);for(int i=0;i<16&&w.hasChunkAt(at)&&w.getBlockState(at.below()).isAir();i++)at=at.below();if(!w.hasChunkAt(at))return;var cloud=GorynychContent.CLOUD.get().create(w);if(cloud==null)return;cloud.configure(boss,type,Vec3.atBottomCenterOf(at),uses);if(w.addFreshEntity(cloud))effects.add(cloud.getUUID());}",
+      "public void clear(ServerLevel w){for(UUID id:effects){var e=w.getEntity(id);if(e!=null)e.discard();}effects.clear();}",
+      "public void prune(ServerLevel w){effects.removeIf(id->w.getEntity(id)==null);}"
+    ]
+  }
+}
