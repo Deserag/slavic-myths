@@ -59,8 +59,6 @@ public final class NineMorSerpent extends Monster {
     @SuppressWarnings("unchecked") private static final EntityDataAccessor<Integer>[] HEAD_TARGETS=new EntityDataAccessor[9];
     @SuppressWarnings("unchecked") private static final EntityDataAccessor<Float>[] HEAD_YAWS=new EntityDataAccessor[9],HEAD_PITCHES=new EntityDataAccessor[9];
     static {for(int i=0;i<9;i++){HEAD_TARGETS[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.INT);HEAD_YAWS[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.FLOAT);HEAD_PITCHES[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.FLOAT);}}
-    private final java.util.UUID[] headVictims=new java.util.UUID[9];
-    private final Vec3[] headMarks=new Vec3[9];
     private double takeoffY;    private static final EntityDataAccessor<Integer> FLIGHT =
         SynchedEntityData.defineId(NineMorSerpent.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FLIGHT_AGE =
@@ -79,10 +77,8 @@ public final class NineMorSerpent extends Monster {
     private final ServerBossEvent bar = new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.literal("Моровой Змей — Насылатель Мора"),
         BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
-    private final int[] cooldown = new int[9];
-    private final int[] tailCooldown = {60, 95, 130};
-    private final int[] tailSwingAge = new int[3];
-    private int nextHead;
+    private final NineMorHeads heads=new NineMorHeads(this);
+    private final NineMorTails tails=new NineMorTails(this);
     private int nextFlight = 450;
     private boolean ritual = true;
 
@@ -90,7 +86,7 @@ public final class NineMorSerpent extends Monster {
         super(type, level);
         xpReward = 150;
         setPersistenceRequired();
-        Arrays.fill(cooldown, 20);
+        heads.initialize();
     }
 
     public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorAttributes.create(); }
@@ -119,12 +115,12 @@ public final class NineMorSerpent extends Monster {
     public int headAge(int head) { return org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.age(entityData.get(HEADS[head])); }
     public int headTargetId(int head){return entityData.get(HEAD_TARGETS[head]);}
     public LivingEntity headTarget(int head){
-        var entity=level() instanceof ServerLevel w&&headVictims[head]!=null?w.getEntity(headVictims[head]):level().getEntity(headTargetId(head));
+        var entity=level() instanceof ServerLevel w&&heads.victim(head)!=null?w.getEntity(heads.victim(head)):level().getEntity(headTargetId(head));
         return entity instanceof LivingEntity living?living:null;
     }
     public float headYaw(int head){return headMode(head)==0?aimYaw()*.45F:entityData.get(HEAD_YAWS[head]);}
     public float headPitch(int head){return headMode(head)==0?aimPitch()*.45F:entityData.get(HEAD_PITCHES[head]);}
-    private boolean validVictim(LivingEntity e){return e!=null&&e!=this&&!(e instanceof NineMorSerpent)&&e.isAlive()&&!e.isRemoved()&&e.level()==level()&&e.distanceToSqr(this)<=64*64&&org.slavicmyths.combat.CombatTargeting.canAttack(this,e,org.slavicmyths.combat.CombatTargeting.Context.DIRECT);}    public int flightPhase() { return entityData.get(FLIGHT); }
+    boolean validVictim(LivingEntity e){return e!=null&&e!=this&&!(e instanceof NineMorSerpent)&&e.isAlive()&&!e.isRemoved()&&e.level()==level()&&e.distanceToSqr(this)<=64*64&&org.slavicmyths.combat.CombatTargeting.canAttack(this,e,org.slavicmyths.combat.CombatTargeting.Context.DIRECT);}    public int flightPhase() { return entityData.get(FLIGHT); }
     public int flightAge() { return entityData.get(FLIGHT_AGE); }
     public int ritualAge() { return entityData.get(RITUAL_AGE); }
     public boolean isRitual() { return ritualAge() < 60; }
@@ -186,8 +182,8 @@ public final class NineMorSerpent extends Monster {
                 || target.distanceToSqr(this) > 80 * 80) target = null;
         trackNearbyPlayer(server, target);
         tickFlight(target);
-        tickHeads(target);
-        tickTails(target);
+        heads.tick(target);
+        tails.tick(target);
 
         // Move deliberately toward the opponent instead of random strolling,
         // and stop before the oversized body collides with the player.
@@ -273,56 +269,18 @@ public final class NineMorSerpent extends Monster {
         entityData.set(FLIGHT_AGE, 0);
     }
 
-    private void clearHead(int head,int rest){entityData.set(HEADS[head],0);entityData.set(HEAD_TARGETS[head],-1);headVictims[head]=null;headMarks[head]=null;cooldown[head]=rest;}
-    private void aimHead(int head,LivingEntity target){
+    void clearHeadSync(int head){entityData.set(HEADS[head],0);entityData.set(HEAD_TARGETS[head],-1);}
+    void setHeadPacked(int head,int packed){entityData.set(HEADS[head],packed);}
+    void setHeadTargetId(int head,int id){entityData.set(HEAD_TARGETS[head],id);}
+    void setTailMask(int mask){entityData.set(TAIL_MASK,mask);}
+    void aimHead(int head,LivingEntity target){
         Vec3 delta=target.getEyePosition().subtract(headMouth(head));
         float yaw=Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(delta.z,delta.x))-90-getYRot());
         float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
         entityData.set(HEAD_YAWS[head],Mth.approachDegrees(entityData.get(HEAD_YAWS[head]),Mth.clamp(yaw,-120,120),12));
         entityData.set(HEAD_PITCHES[head],Mth.approachDegrees(entityData.get(HEAD_PITCHES[head]),Mth.clamp(pitch,-35,65),8));
     }
-    private LivingEntity chooseHeadVictim(int head,LivingEntity primary){
-        var options=level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(64),p->validVictim(p)&&hasLineOfSight(p));
-        java.util.List<LivingEntity> candidates=new java.util.ArrayList<>(options);
-        if(validVictim(primary)&&hasLineOfSight(primary)&&!candidates.contains(primary))candidates.add(primary);
-        LivingEntity best=null;double score=Double.MAX_VALUE;
-        for(var p:candidates){
-            int assigned=0;for(int i=0;i<9;i++)if(headMode(i)!=0&&p.getUUID().equals(headVictims[i]))assigned++;
-            double s=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.assignmentScore(assigned,headMouth(head).distanceToSqr(p.getEyePosition()));
-            if(s<score){score=s;best=p;}
-        }
-        return best;
-    }
-    private void tickHeads(LivingEntity primary) {
-        int active=0;
-        for(int i=0;i<9;i++){
-            if(cooldown[i]>0)cooldown[i]--;
-            int mode=headMode(i),age=headAge(i);if(mode==0)continue;
-            LivingEntity victim=headTarget(i);
-            if(!validVictim(victim)||!hasLineOfSight(victim)){clearHead(i,org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_INVALID_REST);continue;}
-            active++;age++;entityData.set(HEADS[i],org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.pack(age,mode));aimHead(i,victim);
-            if(org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.telegraph(age)){
-                Vec3 from=headMouth(i),direction=victim.getEyePosition().subtract(from).normalize();
-                for(int k=0;k<4;k++)coloredParticle((ServerLevel)level(),i,from.add(direction.scale(k*.65)),2);
-                circle((ServerLevel)level(),i,victim.position(),1.1,12);
-            }
-            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_WARNING&&mode==AREA){headMarks[i]=victim.position();circle((ServerLevel)level(),i,headMarks[i],5.5,36);}
-            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_WARNING)sound(mode==GRAB?"head_predator_grab":mode==AREA?"ground_spikes_warn":mode==BEAM?"head_fire_breath":"head_mor_shot",.9F);
-            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_RELEASE)executeHead(i,mode,victim);
-            if(age>=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_RECOVERY){clearHead(i,org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.headRest(mode,bound->random.nextInt(bound)));active--;}
-        }
-        int start=nextHead;
-        for(int attempt=0;attempt<org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_COUNT&&active<org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.MAX_ACTIVE_HEADS;attempt++){
-            int index=(start+attempt)%9;
-            if(cooldown[index]>0||headMode(index)!=0)continue;
-            LivingEntity victim=chooseHeadVictim(index,primary);if(victim==null)continue;
-            int mode=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.chooseMode(index,bound->random.nextInt(bound));
-            if(mode==GRAB&&distanceToSqr(victim)>org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB_RANGE_SQUARED)continue;
-            headVictims[index]=victim.getUUID();headMarks[index]=null;entityData.set(HEAD_TARGETS[index],victim.getId());
-            entityData.set(HEADS[index],org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.pack(1,mode));aimHead(index,victim);active++;nextHead=(index+1)%9;
-        }
-    }
-    private void executeHead(int head, int mode, LivingEntity target) {
+    void executeHead(int head, int mode, LivingEntity target) {
         if (!validVictim(target)||!hasLineOfSight(target)) return;
         if (mode == GRAB) {
             if (distanceToSqr(target) <= org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB_RANGE_SQUARED && hasLineOfSight(target)) {
@@ -335,7 +293,7 @@ public final class NineMorSerpent extends Monster {
             return;
         }
         if (mode == AREA) {
-            Vec3 center = headMarks[head]!=null?headMarks[head]:target.position();
+            Vec3 center = heads.mark(head)!=null?heads.mark(head):target.position();
             circle((ServerLevel) level(), head, center, 6.5D, 42);
             areaDamage(center, 5.5D, head, 10F);
             sound("ground_spikes_impact", 1.1F);
@@ -374,26 +332,6 @@ public final class NineMorSerpent extends Monster {
 
     public Vec3 headMouth(int head) { return NineMorRig.mouth(this,head); }
 
-    private void tickTails(LivingEntity target) {
-        int mask = 0;
-        for (int i = 0; i < 3; i++) {
-            if (tailCooldown[i] > 0) tailCooldown[i]--;
-            if (tailSwingAge[i] > 0) {
-                tailSwingAge[i]--;
-                mask |= 1 << i;
-            }
-            if (target != null && tailCooldown[i] <= 0 && distanceToSqr(target) < 75D) {
-                tailCooldown[i] = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.tailRest(i,bound->random.nextInt(bound));
-                tailSwingAge[i] = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.TAIL_SWING;
-                if (target.hurt(damageSources().mobAttack(this), 7.0F))
-                    target.knockback(.8D, getX() - target.getX(), getZ() - target.getZ());
-                sound("tail_sweep", .8F);
-                mask |= 1 << i;
-            }
-        }
-        entityData.set(TAIL_MASK, mask);
-    }
-
     private void ambientMor(ServerLevel server) {
         for (LivingEntity living : server.getEntitiesOfClass(LivingEntity.class,
                 getBoundingBox().inflate(7D), this::validVictim)) {
@@ -424,7 +362,7 @@ public final class NineMorSerpent extends Monster {
         }
     }
 
-    private void circle(ServerLevel server, int head, Vec3 center, double radius, int count) {
+    void circle(ServerLevel server, int head, Vec3 center, double radius, int count) {
         for (int j = 0; j < count; j++) {
             double a = j * 2D * Math.PI / count;
             coloredParticle(server, head, center.add(Math.cos(a) * radius, .15D, Math.sin(a) * radius), 2);
@@ -440,7 +378,7 @@ public final class NineMorSerpent extends Monster {
         }
     }
 
-    private void coloredParticle(ServerLevel server, int head, Vec3 at, int count) {
+    void coloredParticle(ServerLevel server, int head, Vec3 at, int count) {
         int color = COLORS[head];
         server.sendParticles(new DustParticleOptions(
             new Vector3f(((color >> 16) & 255) / 255F,
@@ -448,7 +386,7 @@ public final class NineMorSerpent extends Monster {
             at.x, at.y, at.z, count, .20, .21, .20, .02);
     }
 
-    private void sound(String sound, float volume) {
+    void sound(String sound, float volume) {
         var key = GorynychContent.SOUNDS.get(sound);
         if (key != null) level().playSound(null, blockPosition(),
             key.get(), SoundSource.HOSTILE, volume, .8F + random.nextFloat() * .22F);
@@ -467,12 +405,12 @@ public final class NineMorSerpent extends Monster {
         tag.putInt("RitualAge", ritualAge());
         tag.putBoolean("Ritual", ritual);
         tag.putInt("NextFlight", nextFlight);
-        tag.putInt("NextHead", nextHead);
+        tag.putInt("NextHead", heads.nextHead());
         for (int i = 0; i < 9; i++) {
             tag.putInt("Head"+i, entityData.get(HEADS[i]));
-            tag.putInt("HeadCooldown"+i, cooldown[i]);
+            tag.putInt("HeadCooldown"+i, heads.cooldown(i));
         }
-        for (int i = 0; i < 3; i++) tag.putInt("TailCooldown"+i, tailCooldown[i]);
+        for (int i = 0; i < 3; i++) tag.putInt("TailCooldown"+i, tails.cooldown(i));
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
@@ -480,12 +418,12 @@ public final class NineMorSerpent extends Monster {
         entityData.set(RITUAL_AGE, tag.getInt("RitualAge"));
         ritual = tag.getBoolean("Ritual");
         nextFlight = Math.max(100, tag.getInt("NextFlight"));
-        nextHead = Math.floorMod(tag.getInt("NextHead"), 9);
+        heads.nextHead(Math.floorMod(tag.getInt("NextHead"), 9));
         for (int i = 0; i < 9; i++) {
-            clearHead(i,0);
-            cooldown[i] = Math.max(5, tag.getInt("HeadCooldown"+i));
+            heads.clearHead(i,0);
+            heads.cooldown(i,Math.max(5, tag.getInt("HeadCooldown"+i)));
         }
-        for (int i = 0; i < 3; i++) tailCooldown[i] = Math.max(25, tag.getInt("TailCooldown"+i));
+        for (int i = 0; i < 3; i++) tails.cooldown(i,Math.max(25, tag.getInt("TailCooldown"+i)));
         flight(0);
         setNoGravity(false);
     }
