@@ -14,10 +14,9 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 /** Six real accessories, using existing slots and the normal item registration bus. */
 public final class Accessories {
     public static final Map<String,net.neoforged.neoforge.registries.DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
-    public static final Map<String,String> SLOTS=Map.of("pool_ring","ring","bath_ward","charm","harvest_ring","ring",
-            "podvey_belt","belt","leshy_necklace","necklace","spark_ring","ring","gneteya_amulet","necklace");
+    public static final Map<String,String> SLOTS=BaseAccessoryCatalog.SLOTS;
     public static final ResourceLocation SWIM=ResourceLocation.fromNamespaceAndPath("slavicmyths","pool_ring_swim");
-    static {for(var id:List.of("pool_ring","bath_ward","harvest_ring","podvey_belt","leshy_necklace","spark_ring","gneteya_amulet"))
+    static {for(var id:BaseAccessoryCatalog.IDS)
         ITEMS.put(id,ModItems.ITEMS.register(id,()->new Accessory(id,SLOTS.get(id))));}
     public static void init(){}
     public static boolean wears(net.minecraft.world.entity.LivingEntity e,String id){

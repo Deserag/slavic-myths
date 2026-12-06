@@ -6,6 +6,7 @@ on:
       - 'src/main/java/**'
       - 'src/main/resources/**'
       - 'tools/refactoring/equipment_relocation_check.py'
+      - 'tools/refactoring/BaseAccessoryCatalogOffline.java'
       - 'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json'
       - 'build.gradle'
       - '.github/workflows/equipment-relocation.yml'
@@ -30,3 +31,8 @@ jobs:
       - run: python tools/refactoring/equipment_relocation_check.py
       - run: chmod +x gradlew && ./gradlew clean build -PruneReworkOfflineCheck -PruneFoundationOfflineCheck -ParmorOfflineCheck -PrareRuneOfflineCheck verifyRuneRework verifyRuneFoundation verifyArmorRunes verifyRareRunes --console=plain
       - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava --console=plain
+      - name: Base accessory bootstrap contract
+        run: |
+          mkdir -p build/refactoring/base-accessories
+          javac --release 21 -d build/refactoring/base-accessories src/main/java/org/slavicmyths/content/accessories/BaseAccessoryCatalog.java tools/refactoring/BaseAccessoryCatalogOffline.java
+          java -cp build/refactoring/base-accessories org.slavicmyths.refactoring.BaseAccessoryCatalogOffline
