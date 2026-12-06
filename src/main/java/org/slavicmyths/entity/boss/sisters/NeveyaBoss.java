@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;
 import org.slavicmyths.entity.boss.sisters.combat.NeveyaCombat;
 
 import org.slavicmyths.sisters.SistersContent;
@@ -129,14 +130,8 @@ public final class NeveyaBoss extends Monster {
             start(VERDICT,p);verdictCooldown=600;return;
         }
         if(distance>250){start(BOLT,p);return;}
-        if(distance>64){start(sequence++%2==0?DASH:BOLT,p);return;}
-        int choice=sequence++%(phaseTwo()?7:5);
-        int kind=phaseTwo()?switch(choice){
-            case 0->COMBO;case 1->MARK;case 2->HARVEST;case 3->CIRCLES;
-            case 4->DIVE;case 5->SWEEP;default->BOLT;
-        }:switch(choice){
-            case 0->COMBO;case 1->MARK;case 2->SWEEP;case 3->BOLT;default->DASH;
-        };
+        if(distance>64){start(SistersAttackSelection.neveyaRanged(sequence++),p);return;}
+        int kind=SistersAttackSelection.neveyaClose(this::phaseTwo,()->sequence++);
         start(kind,p);
     }
     @Override public void knockback(double strength,double x,double z){

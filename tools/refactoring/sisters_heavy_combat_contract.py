@@ -12,7 +12,8 @@ def restore_sisters_heavy_combat(path,source):
 def verify():
     for path in M["edits"]:
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
-        assert restore_sisters_heavy_combat(path,(ROOT/path).read_text(encoding="utf-8"))==before,path
+        from sisters_attack_selection_contract import restore_sisters_selection
+        assert restore_sisters_heavy_combat(path,restore_sisters_selection(path,(ROOT/path).read_text(encoding="utf-8")))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

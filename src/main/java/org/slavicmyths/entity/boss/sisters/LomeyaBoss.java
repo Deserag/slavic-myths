@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;
 import org.slavicmyths.entity.boss.sisters.combat.LomeyaCombat;
 
 import org.slavicmyths.sisters.FractureHooks;
@@ -119,7 +120,7 @@ public final class LomeyaBoss extends Monster {
         if(cooldown>0) {cooldown--;return;}
         if(distanceToSqr(target)>50) {getNavigation().moveTo(target,phaseTwo()?1.02:1.1);return;}
         int choice=cycle++%3;
-        double reach=distanceToSqr(target);if(Math.abs(target.getY()-getY())>3||!getSensing().hasLineOfSight(target)){getNavigation().moveTo(target,1.1);return;}if(reach>25&&!phaseTwo()){getNavigation().moveTo(target,1.1);return;}begin(phaseTwo()?(choice==2&&reach<=12.96?GRAB:GIANT_STRIKE):(choice==0&&reach<=14.44?COMBO:choice==1&&reach<=12.96?GRAB:SLAM),target);
+        double reach=distanceToSqr(target);if(Math.abs(target.getY()-getY())>3||!getSensing().hasLineOfSight(target)){getNavigation().moveTo(target,1.1);return;}if(reach>25&&!phaseTwo()){getNavigation().moveTo(target,1.1);return;}begin(SistersAttackSelection.lomeya(phaseTwo(),choice,reach),target);
     }
     private final class HuntGoal extends Goal {
         HuntGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}

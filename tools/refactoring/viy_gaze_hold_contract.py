@@ -13,7 +13,8 @@ def restore_viy_gaze_hold(path,source):
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
     from viy_attack_contract import restore_viy_attack
-    assert restore_viy_gaze_hold(M["path"],restore_viy_attack(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
+    from sisters_attack_selection_contract import restore_sisters_selection
+    assert restore_viy_gaze_hold(M["path"],restore_viy_attack(M["path"],restore_sisters_selection(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8"))))==before
     for path,bodies in M["helpers"].items():
         from viy_gaze_history_contract import restore_viy_gaze_history
         source=restore_viy_gaze_history(path,(ROOT/path).read_text(encoding="utf-8"))

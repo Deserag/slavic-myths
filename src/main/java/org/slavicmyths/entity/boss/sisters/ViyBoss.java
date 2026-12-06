@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;
 import org.slavicmyths.entity.boss.sisters.combat.ViyGaze;
 import org.slavicmyths.entity.boss.sisters.combat.ViyHold;
 import org.slavicmyths.entity.boss.sisters.combat.ViyAttackExecution;
@@ -150,14 +151,10 @@ public final class ViyBoss extends Monster {
         double range=distanceToSqr(target);
         if(phaseTwo()&&verdictCooldown<=0&&range<576){start(VERDICT,target);verdictCooldown=760;return;}
         if(phaseTwo()&&summonCooldown<=0&&range<576){start(SUMMON,target);summonCooldown=900;return;}
-        if(phaseTwo()&&range>100){start(attackIndex++%2==0?FINGER:EYE_WAVE,target);return;}
+        if(phaseTwo()&&range>100){start(SistersAttackSelection.viyRanged(attackIndex++),target);return;}
         if(!getSensing().hasLineOfSight(target)||range>24*24){getNavigation().moveTo(target,1.15);return;}
         if(range>49){start(RIFT,target);return;}
-        int option=attackIndex++%(phaseTwo()?7:4);
-        int attack=phaseTwo()?switch(option){
-            case 0->FIST;case 1->STOMP;case 2->IRON_HAND;case 3->RIFT;
-            case 4->EYE_WAVE;case 5->FINGER;default->IRON_HAND;
-        }:switch(option){case 0->FIST;case 1->STOMP;case 2->IRON_HAND;default->RIFT;};
+        int attack=SistersAttackSelection.viyClose(this::phaseTwo,()->attackIndex++);
         start(attack,target);
     }
     @Override public void knockback(double strength,double x,double z){if(action()==IDLE)super.knockback(strength,x,z);}
