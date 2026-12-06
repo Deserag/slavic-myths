@@ -45,6 +45,8 @@ jobs:
       - run: python tools/refactoring/badlands_clay_terrain_contract.py
       - run: python tools/refactoring/badlands_griffon_grab_contract.py
       - run: python tools/refactoring/badlands_area_combat_contract.py
+      - run: python tools/refactoring/poloz_component_inventory.py
+      - run: python tools/refactoring/poloz_rules_registry_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -111,6 +113,11 @@ jobs:
         run: |
           javac --release 21 -cp build/refactoring/badlands-rules -d build/refactoring/badlands-rules src/main/java/org/slavicmyths/entity/boss/badlands/ai/AspidAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/BadlandsAttackChoice.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/BasiliskAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/ClayGolemAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/CopperMistressAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/GoldLizardAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/GriffonBossAttackAI.java tools/refactoring/BadlandsAttackSelectionOffline.java
           java -cp build/refactoring/badlands-rules org.slavicmyths.refactoring.BadlandsAttackSelectionOffline
+      - name: Poloz balance offline regression
+        run: |
+          mkdir -p build/refactoring/poloz
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/rules/PolozRules.java src/main/java/org/slavicmyths/poloz/PolozRules.java tools/refactoring/PolozBalanceOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozBalanceOffline
       - name: Boss threat scoring differential regression
         run: |
           mkdir -p build/refactoring/threat-scoring
@@ -164,6 +171,8 @@ jobs:
         run: ./gradlew --no-daemon -PdesertCheck compileDesertCheckJava --console=plain
       - name: Compile badlands GameTest sources without running a game
         run: ./gradlew --no-daemon -PbadlandsCheck compileBadlandsCheckJava --console=plain
+      - name: Compile Poloz GameTest sources without running a game
+        run: ./gradlew --no-daemon -I tools/poloz-runtime.init.gradle compilePolozRuntimeJava --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4

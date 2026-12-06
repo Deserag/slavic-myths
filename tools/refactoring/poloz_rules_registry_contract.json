@@ -1,0 +1,48 @@
+{
+  "baseline": "e748b6ce4c630f4202378eb9351748a02da81ec9",
+  "rules": {
+    "old": "src/main/java/org/slavicmyths/poloz/PolozRules.java",
+    "canonical": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/rules/PolozRules.java",
+    "facade": "package org.slavicmyths.poloz;\n\n/** Compatibility API: canonical balance and geometry rules live with the entity family. */\npublic final class PolozRules {\n    public static final int MAX_HEALTH = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.MAX_HEALTH;\n    public static final double BASE_MOVEMENT_SPEED = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.BASE_MOVEMENT_SPEED;\n    public static final double WATER_MOVEMENT_SPEED = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.WATER_MOVEMENT_SPEED;\n    public static final double KNOCKBACK_RESISTANCE = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.KNOCKBACK_RESISTANCE;\n    public static final double FOLLOW_RANGE = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.FOLLOW_RANGE;\n    public static final int BASE_DAMAGE = org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.BASE_DAMAGE;\n    private PolozRules() {}\n    public static int phase(float hp) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.phase(hp); }\n    public static float multiplier(int phase, int segment, boolean scar) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.multiplier(phase, segment, scar); }\n    public static float damage(int skill) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.damage(skill); }\n    public static double movementSpeed(boolean surfaceWater, int phase) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.movementSpeed(surfaceWater, phase); }\n    public static float width(int i) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.width(i); }\n    public static double offset(int i) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.offset(i); }\n    public static int cooldown(int skill, int phase) { return org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules.cooldown(skill, phase); }\n}\n"
+  },
+  "boss": {
+    "path": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+    "oldAttr": "    public static AttributeSupplier.Builder attributes() {\n        return Mob.createMobAttributes()\n                .add(Attributes.MAX_HEALTH, PolozRules.MAX_HEALTH)\n                .add(Attributes.MOVEMENT_SPEED, PolozRules.BASE_MOVEMENT_SPEED)\n                .add(Attributes.KNOCKBACK_RESISTANCE, PolozRules.KNOCKBACK_RESISTANCE)\n                .add(Attributes.FOLLOW_RANGE, PolozRules.FOLLOW_RANGE)\n                .add(Attributes.ATTACK_DAMAGE, PolozRules.BASE_DAMAGE);\n    }\n",
+    "newAttr": "    public static AttributeSupplier.Builder attributes() { return PolozEntityAttributes.greatPoloz(); }\n",
+    "attributes": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/rules/PolozEntityAttributes.java",
+    "attrBody": "    public static AttributeSupplier.Builder greatPoloz() {\n        return Mob.createMobAttributes()\n                .add(Attributes.MAX_HEALTH, PolozRules.MAX_HEALTH)\n                .add(Attributes.MOVEMENT_SPEED, PolozRules.BASE_MOVEMENT_SPEED)\n                .add(Attributes.KNOCKBACK_RESISTANCE, PolozRules.KNOCKBACK_RESISTANCE)\n                .add(Attributes.FOLLOW_RANGE, PolozRules.FOLLOW_RANGE)\n                .add(Attributes.ATTACK_DAMAGE, PolozRules.BASE_DAMAGE);\n    }\n"
+  },
+  "content": {
+    "path": "src/main/java/org/slavicmyths/poloz/PolozContent.java",
+    "rows": [
+      {
+        "field": "BOSS",
+        "type": "GreatPoloz",
+        "expression": "ModEntities.ENTITIES.register(\"great_poloz\",()->EntityType.Builder.<GreatPoloz>of(GreatPoloz::new,MobCategory.MONSTER).sized(3.5F,3).fireImmune().clientTrackingRange(16).updateInterval(4).build(\"slavicmyths:great_poloz\"))",
+        "newExpression": "PolozEntityRegistry.boss(ModEntities.ENTITIES)",
+        "method": "    public static DeferredHolder<EntityType<?>,EntityType<GreatPoloz>> boss(DeferredRegister<EntityType<?>> entities){return entities.register(\"great_poloz\",()->EntityType.Builder.<GreatPoloz>of(GreatPoloz::new,MobCategory.MONSTER).sized(3.5F,3).fireImmune().clientTrackingRange(16).updateInterval(4).build(\"slavicmyths:great_poloz\"));}"
+      },
+      {
+        "field": "GLOB",
+        "type": "PolozGlob",
+        "expression": "ModEntities.ENTITIES.register(\"poloz_glob\",()->EntityType.Builder.<PolozGlob>of(PolozGlob::new,MobCategory.MISC).sized(.4F,.4F).clientTrackingRange(8).updateInterval(4).build(\"slavicmyths:poloz_glob\"))",
+        "newExpression": "PolozEntityRegistry.glob(ModEntities.ENTITIES)",
+        "method": "    public static DeferredHolder<EntityType<?>,EntityType<PolozGlob>> glob(DeferredRegister<EntityType<?>> entities){return entities.register(\"poloz_glob\",()->EntityType.Builder.<PolozGlob>of(PolozGlob::new,MobCategory.MISC).sized(.4F,.4F).clientTrackingRange(8).updateInterval(4).build(\"slavicmyths:poloz_glob\"));}"
+      },
+      {
+        "field": "SPIKE",
+        "type": "PolozStoneSpike",
+        "expression": "ModEntities.ENTITIES.register(\"poloz_stone_spike\",()->EntityType.Builder.<PolozStoneSpike>of(PolozStoneSpike::new,MobCategory.MISC).sized(.7F,2).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:poloz_stone_spike\"))",
+        "newExpression": "PolozEntityRegistry.spike(ModEntities.ENTITIES)",
+        "method": "    public static DeferredHolder<EntityType<?>,EntityType<PolozStoneSpike>> spike(DeferredRegister<EntityType<?>> entities){return entities.register(\"poloz_stone_spike\",()->EntityType.Builder.<PolozStoneSpike>of(PolozStoneSpike::new,MobCategory.MISC).sized(.7F,2).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:poloz_stone_spike\"));}"
+      }
+    ]
+  },
+  "registration": {
+    "path": "src/main/java/org/slavicmyths/poloz/PolozRegistration.java",
+    "oldCallback": "e.put(PolozContent.BOSS.get(),GreatPoloz.attributes().build());",
+    "newCallback": "PolozEntityRegistry.attributes(e,PolozContent.BOSS);"
+  },
+  "registry": "src/main/java/org/slavicmyths/entity/registry/PolozEntityRegistry.java",
+  "callback": "    public static void attributes(EntityAttributeCreationEvent event,DeferredHolder<EntityType<?>,EntityType<GreatPoloz>> holder){event.put(holder.get(),PolozEntityAttributes.greatPoloz().build());}"
+}

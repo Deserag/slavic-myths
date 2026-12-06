@@ -261,3 +261,18 @@ source compilation); later registry/encounter/sync CI pending at this checkpoint
 Remaining Copper/neutral-flock/miner AI and deeper native execution, structure
 encounter contracts and runtime explicitly open. Do not switch family before
 checking latest CI. Equipment scope remains Codex-owned.
+
+## Poloz structural stage started
+
+Badlands native execution work through a7bff58: six area policies, blade/venom/
+clay projectiles and terrain traps, Copper hazards and Griffon grab, with static,
+Java 21 build and Badlands test-source compilation PASS (CI 47637701319).
+Natural flock retaliation/propagation and reused flight adapter static PASS
+(CI 47637949991), latest full build pending when recorded. Native state transition
+dispatch and worldgen-owned site records remain with their original owners;
+runtime acceptance is separate, not claimed.
+Started the next family with [ENTITY_POLOZ_CHECKLIST.md](ENTITY_POLOZ_CHECKLIST.md).
+Canonical Poloz rules, exact native attributes and three factories now live with
+the entity architecture. Original mixed content holder initialization order
+preserved, equipment untouched. Branch CI includes pure rules and test-source
+compilation, no game launch.

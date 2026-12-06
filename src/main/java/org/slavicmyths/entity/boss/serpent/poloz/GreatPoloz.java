@@ -3,7 +3,8 @@ package org.slavicmyths.entity.boss.serpent.poloz;
 import org.slavicmyths.poloz.PolozContent;
 import org.slavicmyths.poloz.PolozEvent;
 import org.slavicmyths.poloz.PolozRewards;
-import org.slavicmyths.poloz.PolozRules;
+import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;
+import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;
 import org.slavicmyths.poloz.PolozTrophy;
 import org.slavicmyths.poloz.PolozWorldImpact;
 
@@ -49,14 +50,7 @@ public final class GreatPoloz extends PathfinderMob implements Enemy {
   for(int i=0;i<3;i++)parts[24+i]=new PolozPart(this,new int[]{5,12,18}[i],true,i==1?1.2f:1,i==1?.3f:.9f);
   setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);setHealth(PolozRules.MAX_HEALTH);
  }
-    public static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, PolozRules.MAX_HEALTH)
-                .add(Attributes.MOVEMENT_SPEED, PolozRules.BASE_MOVEMENT_SPEED)
-                .add(Attributes.KNOCKBACK_RESISTANCE, PolozRules.KNOCKBACK_RESISTANCE)
-                .add(Attributes.FOLLOW_RANGE, PolozRules.FOLLOW_RANGE)
-                .add(Attributes.ATTACK_DAMAGE, PolozRules.BASE_DAMAGE);
-    }
+    public static AttributeSupplier.Builder attributes() { return PolozEntityAttributes.greatPoloz(); }
  @Override public float getMaxHealth(){return PolozRules.MAX_HEALTH;}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ACTION,0);b.define(CLOCK,0);b.define(TRACK,new CompoundTag());b.define(PHASE_START,0L);}
