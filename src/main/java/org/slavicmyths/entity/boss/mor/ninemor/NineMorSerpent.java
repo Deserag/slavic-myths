@@ -1,10 +1,8 @@
 package org.slavicmyths.entity.boss.mor.ninemor;
 
 import org.slavicmyths.ninemor.NineMorRig;
-import org.slavicmyths.ninemor.NineMorShot;
 
 
-import java.util.Arrays;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -18,19 +16,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.slavicmyths.gorynych.GorynychContent;
@@ -59,7 +53,7 @@ public final class NineMorSerpent extends Monster {
     @SuppressWarnings("unchecked") private static final EntityDataAccessor<Integer>[] HEAD_TARGETS=new EntityDataAccessor[9];
     @SuppressWarnings("unchecked") private static final EntityDataAccessor<Float>[] HEAD_YAWS=new EntityDataAccessor[9],HEAD_PITCHES=new EntityDataAccessor[9];
     static {for(int i=0;i<9;i++){HEAD_TARGETS[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.INT);HEAD_YAWS[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.FLOAT);HEAD_PITCHES[i]=SynchedEntityData.defineId(NineMorSerpent.class,EntityDataSerializers.FLOAT);}}
-    private double takeoffY;    private static final EntityDataAccessor<Integer> FLIGHT =
+    private static final EntityDataAccessor<Integer> FLIGHT =
         SynchedEntityData.defineId(NineMorSerpent.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FLIGHT_AGE =
         SynchedEntityData.defineId(NineMorSerpent.class, EntityDataSerializers.INT);
@@ -79,7 +73,8 @@ public final class NineMorSerpent extends Monster {
         BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_20);
     private final NineMorHeads heads=new NineMorHeads(this);
     private final NineMorTails tails=new NineMorTails(this);
-    private int nextFlight = 450;
+    private final NineMorFlight flightController = new NineMorFlight(this);
+    private final NineMorCombat combat = new NineMorCombat(this);
     private boolean ritual = true;
 
     public NineMorSerpent(EntityType<? extends NineMorSerpent> type, Level level) {
@@ -228,43 +223,9 @@ public final class NineMorSerpent extends Monster {
         entityData.set(HAS_GAZE, true);
     }
 
-    private void tickFlight(LivingEntity target) {
-        int phase=flightPhase(),age=flightAge()+1;
-        if(phase==0){
-            setNoGravity(false);
-            if(target!=null&&onGround()&&--nextFlight<=0){takeoffY=getY();flight(1);getNavigation().stop();sound("wings_unfold",1.3F);}
-            return;
-        }
-        entityData.set(FLIGHT_AGE,age);getNavigation().stop();
-        if(target==null&&phase<3){flight(3);phase=3;}
-        if(phase==1){
-            setNoGravity(true);
-            Vec3 motion=new Vec3(0,getY()<takeoffY+2.2?.12:0,0);
-            setDeltaMovement(safeFlightMotion(motion));
-            if(age>=18||getDeltaMovement().lengthSqr()<.00001){flight(2);sound("wings_flap",1);}
-        }else if(phase==2){
-            setNoGravity(true);
-            Vec3 offset=target!=null?target.position().subtract(position()):Vec3.ZERO;
-            var motion=new Vec3(Mth.clamp(offset.x*.008,-.08,.08),Mth.clamp((takeoffY+1.8-getY())*.05,-.06,.04),Mth.clamp(offset.z*.008,-.08,.08));
-            setDeltaMovement(safeFlightMotion(motion));
-            if(age%20==0)sound("wings_flap",.8F);
-            if(age>=40){flight(3);setNoGravity(false);}
-        }else{
-            setNoGravity(false);
-            setDeltaMovement(getDeltaMovement().multiply(.5,1,.5));
-            if(onGround()){
-                flight(0);nextFlight=420+random.nextInt(180);
-                setDeltaMovement(Vec3.ZERO);sound("land",1.2F);
-            }
-        }
-    }
-    private Vec3 safeFlightMotion(Vec3 motion){
-        var box=getBoundingBox().expandTowards(motion);
-        if(!level().hasChunksAt(net.minecraft.core.BlockPos.containing(box.minX,box.minY,box.minZ),net.minecraft.core.BlockPos.containing(box.maxX,box.maxY,box.maxZ))
-            ||!level().getWorldBorder().isWithinBounds(box)||!level().noCollision(this,box))return Vec3.ZERO;
-        return motion;
-    }
-    private void flight(int phase) {
+    private void tickFlight(LivingEntity target) { flightController.tick(target); }
+    void setFlightAge(int age) { entityData.set(FLIGHT_AGE, age); }
+    void flight(int phase) {
         entityData.set(FLIGHT, phase);
         entityData.set(FLIGHT_AGE, 0);
     }
@@ -280,87 +241,14 @@ public final class NineMorSerpent extends Monster {
         entityData.set(HEAD_YAWS[head],Mth.approachDegrees(entityData.get(HEAD_YAWS[head]),Mth.clamp(yaw,-120,120),12));
         entityData.set(HEAD_PITCHES[head],Mth.approachDegrees(entityData.get(HEAD_PITCHES[head]),Mth.clamp(pitch,-35,65),8));
     }
-    void executeHead(int head, int mode, LivingEntity target) {
-        if (!validVictim(target)||!hasLineOfSight(target)) return;
-        if (mode == GRAB) {
-            if (distanceToSqr(target) <= org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB_RANGE_SQUARED && hasLineOfSight(target)) {
-                if (target.hurt(damageSources().mobAttack(this), 12F)) {
-                    target.knockback(1.4D, getX() - target.getX(), getZ() - target.getZ());
-                    applyElement(target, head);
-                }
-                sound("head_predator_bite", 1.1F);
-            }
-            return;
-        }
-        if (mode == AREA) {
-            Vec3 center = heads.mark(head)!=null?heads.mark(head):target.position();
-            circle((ServerLevel) level(), head, center, 6.5D, 42);
-            areaDamage(center, 5.5D, head, 10F);
-            sound("ground_spikes_impact", 1.1F);
-        } else if (mode == BEAM) {
-            Vec3 origin = headMouth(head), end = target.getEyePosition();
-            end=level().clip(new net.minecraft.world.level.ClipContext(origin,end,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,this)).getLocation();
-            Vec3 delta = end.subtract(origin);
-            if (delta.lengthSqr() < .1D) return;
-            Vec3 direction = delta.normalize();
-            Vec3 stop = origin.add(direction.scale(Math.min(42, delta.length())));
-            int steps = (int)(origin.distanceTo(stop) * 3D);
-            for (int n = 0; n <= steps; n += 2) {
-                Vec3 point = origin.add(direction.scale(n / 3D));
-                coloredParticle((ServerLevel)level(), head, point, 2);
-            }
-            for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class,
-                    new AABB(origin, stop).inflate(2D), candidate ->
-                    validVictim(candidate))) {
-                Vec3 p = victim.getBoundingBox().getCenter();
-                double progress = Mth.clamp(p.subtract(origin).dot(direction), 0D, origin.distanceTo(stop));
-                if (p.distanceToSqr(origin.add(direction.scale(progress))) < 2.6D) {
-                    if (victim.hurt(damageSources().mobAttack(this), 9F)) applyElement(victim, head);
-                }
-            }
-        } else {
-            NineMorShot shot = new NineMorShot(level(), this, head);
-            Vec3 origin = headMouth(head);
-            Vec3 direction = target.getEyePosition().subtract(origin).normalize();
-            shot.setPos(origin.x, origin.y, origin.z);
-            shot.shoot(direction.x, direction.y, direction.z, 1.32F, 1.0F);
-            level().addFreshEntity(shot);
-            coloredParticle((ServerLevel)level(), head, origin, 14);
-            if (head == 4) sound("head_fireball", 1F);
-        }
-    }
+    Vec3 headMark(int head) { return heads.mark(head); }
+    void executeHead(int head, int mode, LivingEntity target) { combat.executeHead(head, mode, target); }
 
     public Vec3 headMouth(int head) { return NineMorRig.mouth(this,head); }
 
-    private void ambientMor(ServerLevel server) {
-        for (LivingEntity living : server.getEntitiesOfClass(LivingEntity.class,
-                getBoundingBox().inflate(7D), this::validVictim)) {
-            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 90, 0));
-        }
-        coloredParticle(server, 2, position().add(0, 2D, 0), 26);
-    }
+    private void ambientMor(ServerLevel server) { combat.ambientMor(server); }
 
-    private void areaDamage(Vec3 center, double radius, int head, float damage) {
-        AABB area = new AABB(center, center).inflate(radius, 3D, radius);
-        for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, area,
-                candidate -> validVictim(candidate))) {
-            if (e.distanceToSqr(center) <= radius * radius
-                    && hasLineOfSight(e) && e.hurt(damageSources().mobAttack(this), damage)) applyElement(e, head);
-        }
-    }
-
-    public static void applyElement(LivingEntity victim, int head) {
-        switch (head) {
-            case 1, 6 -> victim.addEffect(new MobEffectInstance(MobEffects.POISON, 90, 0));
-            case 2 -> victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 75, 0));
-            case 3 -> victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 1));
-            case 4 -> victim.igniteForSeconds(3);
-            case 5 -> victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 85, 1));
-            case 7 -> victim.addEffect(new MobEffectInstance(MobEffects.HUNGER, 155, 1));
-            case 8 -> victim.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 65, 0));
-            default -> victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 45, 0));
-        }
-    }
+    public static void applyElement(LivingEntity victim, int head) { NineMorCombat.applyElement(victim, head); }
 
     void circle(ServerLevel server, int head, Vec3 center, double radius, int count) {
         for (int j = 0; j < count; j++) {
@@ -404,7 +292,7 @@ public final class NineMorSerpent extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putInt("RitualAge", ritualAge());
         tag.putBoolean("Ritual", ritual);
-        tag.putInt("NextFlight", nextFlight);
+        tag.putInt("NextFlight", flightController.nextFlight());
         tag.putInt("NextHead", heads.nextHead());
         for (int i = 0; i < 9; i++) {
             tag.putInt("Head"+i, entityData.get(HEADS[i]));
@@ -417,7 +305,7 @@ public final class NineMorSerpent extends Monster {
         super.readAdditionalSaveData(tag);
         entityData.set(RITUAL_AGE, tag.getInt("RitualAge"));
         ritual = tag.getBoolean("Ritual");
-        nextFlight = Math.max(100, tag.getInt("NextFlight"));
+        flightController.nextFlight(Math.max(100, tag.getInt("NextFlight")));
         heads.nextHead(Math.floorMod(tag.getInt("NextHead"), 9));
         for (int i = 0; i < 9; i++) {
             heads.clearHead(i,0);
