@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.AspidCombatPose;
 import org.slavicmyths.badlands.AspidRules;
@@ -86,13 +87,7 @@ public final class Aspid extends Monster {
     }
     private void placePart(int i,Vec3 p){parts[i].setPos(p.x,p.y-parts[i].getBbHeight()*.5,p.z);}
 
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,BASE_HP)
-            .add(Attributes.ARMOR,ARMOR).add(Attributes.ARMOR_TOUGHNESS,TOUGHNESS)
-            .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.26)
-            .add(Attributes.FLYING_SPEED,.75).add(Attributes.FOLLOW_RANGE,96)
-            .add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1);
-    }
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.aspid();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.ClayGolemBurialPlan;
 import org.slavicmyths.badlands.ClayGolemGeometry;
@@ -69,10 +70,7 @@ public final class ClayGolem extends Monster {
   super(type,world);setPersistenceRequired();xpReward=200;
   for(int i=0;i<sections.length;i++)sections[i]=new Section(this,i);
  }
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes()
-  .add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,24).add(Attributes.ARMOR_TOUGHNESS,4)
-  .add(Attributes.ATTACK_DAMAGE,40).add(Attributes.MOVEMENT_SPEED,.14)
-  .add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1);}
+ public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.clayGolem();}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
  @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,net.minecraft.world.DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){

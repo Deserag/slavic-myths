@@ -45,3 +45,13 @@ Added a lexical consumer inventory for 27 named components and the sequential
 compileBadlandsCheckJava CI step to expose any pre-existing package-access errors.
 Neither executes Minecraft. Read reports before moving enum/record classes and
 GriffonVulture. Registry and structure classes have separate historical gates.
+
+### Default attribute slice
+
+Nine native default attribute builders extracted to rules/BadlandsEntityAttributes:
+Aspid, Basilisk, BasiliskGuard, ClayGolem, ClayGolemMinion, GoldLizard, GriffonBoss,
+CopperMistress and CopperTrialGolem. Original entity methods delegate; exact native
+builder type, argument order, constants and values unchanged. MalachiteGuard uses
+an inherited/different setup; GriffonVulture is still pending its own relocation.
+No change to dynamic attributes, phase health, damage or scaling. Historical body
+gate reconstructs only the counted explicit delegate. New CI pending.

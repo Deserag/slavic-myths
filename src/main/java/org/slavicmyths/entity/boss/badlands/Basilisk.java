@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.BasiliskGeometry;
 import org.slavicmyths.badlands.BasiliskPose;
@@ -53,10 +54,7 @@ public final class Basilisk extends Monster {
  private record Puddle(Vec3 position,long until){}
  private static final class Shot{Vec3 pos,vel;int life=32;Shot(Vec3 p,Vec3 v){pos=p;vel=v;}}
  public Basilisk(EntityType<? extends Basilisk> type,Level world){super(type,world);setPersistenceRequired();xpReward=250;setHealth(getMaxHealth());for(int i=0;i<sections.length;i++)sections[i]=new Section(this);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes()
-    .add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,ARMOR).add(Attributes.ARMOR_TOUGHNESS,TOUGHNESS)
-    .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE).add(Attributes.MOVEMENT_SPEED,SPEED_I)
-    .add(Attributes.KNOCKBACK_RESISTANCE,KNOCKBACK_RESISTANCE).add(Attributes.FOLLOW_RANGE,FOLLOW_RANGE).add(Attributes.STEP_HEIGHT,1);}
+ public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.basilisk();}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
  @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){var result=super.finalizeSpawn(w,d,reason,data);setHealth(getMaxHealth());return result;}

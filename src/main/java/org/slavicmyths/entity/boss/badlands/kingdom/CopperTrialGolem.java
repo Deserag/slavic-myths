@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.*;
@@ -12,7 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 public final class CopperTrialGolem extends IronGolem {
     private UUID owner;private long expires;private int attack;
     public CopperTrialGolem(EntityType<? extends IronGolem> type,Level w){super(type,w);setPlayerCreated(true);xpReward=0;}
-    public static AttributeSupplier.Builder attributes(){return IronGolem.createAttributes().add(Attributes.MAX_HEALTH,40).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.MOVEMENT_SPEED,.32);}
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.copperTrialGolem();}
     @Override protected void registerGoals(){}
     public void bind(UUID id,long end){owner=id;expires=end;setHealth(40);}
     public void bindPlayer(ServerPlayer p){bind(p.getUUID(),p.serverLevel().getGameTime()+600);getPersistentData().putUUID("BadlandsPlayerOwner",owner);}

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +11,7 @@ import org.slavicmyths.combat.CombatTargeting;
 public final class BasiliskGuard extends Monster {
  private UUID owner;private int life=600,attack;
  public BasiliskGuard(EntityType<? extends BasiliskGuard> t,Level w){super(t,w);xpReward=0;setPersistenceRequired();}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,60).add(Attributes.ARMOR,8).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.ATTACK_DAMAGE,8).add(Attributes.FOLLOW_RANGE,32);}
+ public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.basiliskGuard();}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  public void bind(Mob b){owner=b.getUUID();}
  public boolean belongsTo(UUID id){return id.equals(owner);}

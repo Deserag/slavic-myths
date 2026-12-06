@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.GoldLizardRules;
 
@@ -32,7 +33,7 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  private Vec3 home,aim,dir=Vec3.ZERO;
  private int rest=20,sequence;
  public GoldLizard(EntityType<? extends GoldLizard> type,Level level){super(type,level);setPersistenceRequired();xpReward=100;}
- public static AttributeSupplier.Builder attributes(){return net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,1);}
+ public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.goldLizard();}
  @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
  @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Золотоносный ящер");}

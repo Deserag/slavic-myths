@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.badlands.GriffonBossPose;
 import org.slavicmyths.badlands.GriffonBossRules;
@@ -57,7 +58,7 @@ public final class GriffonBoss extends PathfinderMob {
         for(int i=5;i<=6;i++)sections[i]=new Section(this,i,.9F,1.15F);
         updateSections(GriffonBossPose.sample(REST,1,0,false,0));
     }
-    public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,ARMOR).add(Attributes.ARMOR_TOUGHNESS,TOUGHNESS).add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.FLYING_SPEED,.65).add(Attributes.FOLLOW_RANGE,80).add(Attributes.KNOCKBACK_RESISTANCE,.85);}
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.griffonBoss();}
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,REST);b.define(AGE,0);b.define(PHASE,1);b.define(AIR,false);}
     public int action(){return entityData.get(ACTION);}

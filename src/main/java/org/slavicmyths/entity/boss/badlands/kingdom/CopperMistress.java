@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
@@ -61,11 +62,7 @@ public final class CopperMistress extends Monster {
     public CopperMistress(EntityType<? extends CopperMistress> type,Level world){
         super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
     }
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ARMOR,16)
-            .add(Attributes.ATTACK_DAMAGE,10).add(Attributes.MOVEMENT_SPEED,.25)
-            .add(Attributes.FOLLOW_RANGE,48).add(Attributes.KNOCKBACK_RESISTANCE,1);
-    }
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.copperMistress();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
     @Override protected void registerGoals(){}

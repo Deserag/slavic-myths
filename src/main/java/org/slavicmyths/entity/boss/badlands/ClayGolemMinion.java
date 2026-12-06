@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.*;
@@ -10,7 +11,7 @@ import org.slavicmyths.combat.CombatTargeting;
 public final class ClayGolemMinion extends Monster {
  private UUID owner;private int life=400,attack;
  public ClayGolemMinion(EntityType<? extends ClayGolemMinion> type,Level world){super(type,world);xpReward=0;setPersistenceRequired();}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,25).add(Attributes.ARMOR,3).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.FOLLOW_RANGE,24);}
+ public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.clayGolemMinion();}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  public void bind(ClayGolem parent){owner=parent.getUUID();}
  public void bindPlayer(ServerPlayer p){owner=p.getUUID();life=600;getPersistentData().putUUID("BadlandsPlayerOwner",owner);}
