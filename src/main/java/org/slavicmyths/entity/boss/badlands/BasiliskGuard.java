@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +17,6 @@ public final class BasiliskGuard extends Monster {
  public void bind(Mob b){owner=b.getUUID();}
  public boolean belongsTo(UUID id){return id.equals(owner);}
  @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;if(owner==null||!(w.getEntity(owner) instanceof Mob b)||!b.isAlive()||--life<=0||distanceToSqr(b)>4096){discard();return;}var t=b.getTarget();if(t==null||!CombatTargeting.canAttack(this,t,CombatTargeting.Context.DIRECT)){getNavigation().stop();return;}getNavigation().moveTo(t,1);if(attack>0)attack--;if(attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){t.hurt(damageSources().mobAttack(this),8);attack=25;}}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID("BasiliskOwner",owner);n.putInt("Life",life);n.putInt("Attack",attack);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("BasiliskOwner"))owner=n.getUUID("BasiliskOwner");life=Math.clamp(n.getInt("Life"),1,600);attack=Math.clamp(n.getInt("Attack"),0,25);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveBasiliskGuard(n,owner,life,attack);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readBasiliskGuard(n,owner);owner=state.owner();life=state.life();attack=state.attack();}
 }

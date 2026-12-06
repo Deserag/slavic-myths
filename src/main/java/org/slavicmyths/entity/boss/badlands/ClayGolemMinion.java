@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -31,6 +32,6 @@ public final class ClayGolemMinion extends Monster {
   if(attack==0&&distanceToSqr(target)<4&&hasLineOfSight(target)){target.hurt(damageSources().mobAttack(this),6);attack=25;}
  }
  @Override protected void dropAllDeathLoot(ServerLevel w,net.minecraft.world.damagesource.DamageSource s){}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID("ClayOwner",owner);n.putInt("ClayLife",life);}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID("ClayOwner"))owner=n.getUUID("ClayOwner");life=Math.clamp(n.getInt("ClayLife"),1,600);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveClayGolemMinion(n,owner,life);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readClayGolemMinion(n,owner);owner=state.owner();life=state.life();}
 }

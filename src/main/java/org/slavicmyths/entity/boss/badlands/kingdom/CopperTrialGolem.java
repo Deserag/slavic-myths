@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -33,6 +34,6 @@ public final class CopperTrialGolem extends IronGolem {
         if(attack==0&&distanceToSqr(p)<3.2&&hasLineOfSight(p)){attack=20;swing(net.minecraft.world.InteractionHand.MAIN_HAND);w.broadcastEntityEvent(this,(byte)4);p.hurt(damageSources().mobAttack(this),6);}
     }
     @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID("CopperOwner",owner);n.putLong("CopperExpires",expires);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);owner=n.hasUUID("CopperOwner")?n.getUUID("CopperOwner"):null;expires=n.getLong("CopperExpires");}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveCopperTrialGolem(n,owner,expires);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readCopperTrialGolem(n);owner=state.owner();expires=state.expires();}
 }

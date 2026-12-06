@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 
 import org.slavicmyths.entity.boss.badlands.GriffonBoss;
 
@@ -162,6 +163,6 @@ public final class GriffonVulture extends PathfinderMob {
             steer(new Vec3(x,Math.min(w.getMaxBuildHeight()-4,Math.max(home.getY(),ground.getY())+(dungeonFlock?5:10)+(getId()%3)*1.5),z),.38);
         }
     }
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(bossOwner!=null)n.putUUID("BossOwner",bossOwner);if(flock!=null)n.putUUID("Flock",flock);if(aggressor!=null)n.putUUID("Aggressor",aggressor);n.putLong("AngerUntil",angerUntil);if(home!=null)n.putLong("FlockHome",home.asLong());n.putInt("PendingFlock",pendingFlock);n.putBoolean("DungeonFlock",dungeonFlock);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);dungeonFlock=n.getBoolean("DungeonFlock");if(n.hasUUID("BossOwner"))bossOwner=n.getUUID("BossOwner");if(n.hasUUID("Flock"))flock=n.getUUID("Flock");if(n.hasUUID("Aggressor"))aggressor=n.getUUID("Aggressor");angerUntil=n.getLong("AngerUntil");if(n.contains("FlockHome"))home=BlockPos.of(n.getLong("FlockHome"));pendingFlock=Math.max(0,Math.min(6,n.getInt("PendingFlock")));motion(REST);}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveGriffonVulture(n,bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readGriffonVulture(n,bossOwner,flock,aggressor,home);dungeonFlock=state.dungeonFlock();bossOwner=state.bossOwner();flock=state.flock();aggressor=state.aggressor();angerUntil=state.angerUntil();home=state.home();pendingFlock=state.pendingFlock();motion(REST);}
 }

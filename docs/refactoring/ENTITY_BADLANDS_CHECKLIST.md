@@ -116,3 +116,11 @@ and execution stay with the entity. Original choice order, floorMod, phase check
 range, readiness and lazy time/LOS/geometry predicates preserved. Sequence advances
 returned explicitly; Copper Mistress and flock/minion policies remain separate.
 Source reconstruction gate added; differential/offline and final build pending.
+
+### Subordinate entity persistence
+
+Four complete save/read schemas moved to persistence/BadlandsMinionPersistence
+(BasiliskGuard, ClayGolemMinion, CopperTrialGolem, GriffonVulture). Existing missing
+UUID behavior, lifetime clamps, flock/owner bindings and native motion reset
+preserved. Added actual CompoundTag offline round-trip and legacy-default tests.
+Boss persistence and worldgen-linked state remain next; CI pending.
