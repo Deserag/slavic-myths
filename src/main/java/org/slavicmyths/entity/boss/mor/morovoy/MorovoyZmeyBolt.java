@@ -31,6 +31,6 @@ public final class MorovoyZmeyBolt extends ThrowableProjectile {
  @Override protected void onHitEntity(EntityHitResult hit){if(!level().isClientSide&&hit.getEntity() instanceof LivingEntity target&&getOwner() instanceof MorovoyFireZmey boss&&boss.canDamage(target)){if(target.hurt(damageSources().mobProjectile(this,boss),element()==0?8:10)&&element()==0)target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0));}}
  @Override protected void onHit(HitResult hit){super.onHit(hit);if(!level().isClientSide){if(getOwner() instanceof MorovoyFireZmey boss&&level() instanceof net.minecraft.server.level.ServerLevel server)MorovoyZmeyField.spawn(server,boss,element(),position(),80);discard();}}
  @Override public void tick(){super.tick();if(tickCount>90&&!level().isClientSide)discard();if(level().isClientSide){if(element()==0)level().addParticle(new DustParticleOptions(new Vector3f(.14f,.84f,.18f),1.3f),getX(),getY(),getZ(),0,0,0);else PurpleFlameVisuals.trail(level(),position(),tickCount);}}
- @Override protected void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("Element",element());}
- @Override protected void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(ELEMENT,tag.getInt("Element")==0?0:1);}
+ @Override protected void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.writeElement(tag,element());}
+ @Override protected void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(ELEMENT,org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.element(tag));}
 }

@@ -34,6 +34,6 @@ public final class MorovoyZmeyField extends Entity {
   if(tickCount%4!=0)return;
   for(LivingEntity victim:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(2.2,1.5,2.2),e->boss.canDamage(e)&&e.distanceToSqr(position())<=5.0)){if(element()==0)victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,45,0));else victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,0));if(boss.hasLineOfSight(victim))victim.hurt(world.damageSources().mobAttack(boss),element()==0?3.5f:5.5f);}
  }
- @Override protected void addAdditionalSaveData(CompoundTag tag){tag.putInt("Element",element());tag.putInt("Remaining",remaining);if(owner!=null)tag.putUUID("Owner",owner);}
- @Override protected void readAdditionalSaveData(CompoundTag tag){entityData.set(ELEMENT,tag.getInt("Element")==0?0:1);remaining=Math.clamp(tag.getInt("Remaining"),0,120);owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null;}
+ @Override protected void addAdditionalSaveData(CompoundTag tag){org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.writeField(tag,element(),remaining,owner);}
+ @Override protected void readAdditionalSaveData(CompoundTag tag){entityData.set(ELEMENT,org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.element(tag));remaining=org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.fieldRemaining(tag);owner=org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.owner(tag);}
 }

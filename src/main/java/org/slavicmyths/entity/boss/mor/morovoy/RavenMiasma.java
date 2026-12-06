@@ -44,13 +44,12 @@ public final class RavenMiasma extends Entity {
         }
     }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putInt("Age", elapsed); tag.putInt("Life", lifetime); tag.putFloat("Radius", radius());
-        if (owner != null) tag.putUUID("Owner", owner);
+        org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.writeMiasma(tag,elapsed,lifetime,radius(),owner);
     }
     @Override protected void readAdditionalSaveData(CompoundTag tag) {
-        elapsed = Math.clamp(tag.getInt("Age"), 0, 200);
-        lifetime = Math.clamp(tag.getInt("Life"), 1, 300);
-        entityData.set(RADIUS, Math.clamp(tag.getFloat("Radius"), 1F, 6F));
-        owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        elapsed = org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.miasmaAge(tag);
+        lifetime = org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.miasmaLife(tag);
+        entityData.set(RADIUS, org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.miasmaRadius(tag));
+        owner = org.slavicmyths.entity.boss.mor.morovoy.persistence.MorovoyHazardSaveData.owner(tag);
     }
 }

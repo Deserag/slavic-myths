@@ -294,27 +294,19 @@ public final class MorovoyRaven extends PathfinderMob {
     @Override public void die(DamageSource cause) { super.die(cause); bossBar.removeAllPlayers(); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if (home != null) { tag.putInt("HomeX", home.getX()); tag.putInt("HomeY", home.getY()); tag.putInt("HomeZ", home.getZ()); tag.putBoolean("HasHome", true); }
-        if (parent != null) tag.putUUID("Parent", parent);
-        if(staffOwner!=null)tag.putUUID("StaffOwner",staffOwner);
-        if(staffTarget!=null)tag.putUUID("StaffTarget",staffTarget);
-        tag.putInt("Pose", pose()); tag.putInt("PhaseTicks", phaseTicks); tag.putInt("AttackIndex", attackIndex);
-        tag.putInt("MinionLife", minionLife); tag.putLong("NextAttack", nextAttack); tag.putDouble("OrbitAngle", orbitAngle);
+        new org.slavicmyths.entity.boss.mor.morovoy.persistence.RavenSaveData(home,parent,staffOwner,staffTarget,pose(),phaseTicks,attackIndex,minionLife,nextAttack,orbitAngle).write(tag);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if(!minion()){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1600D){float old=getHealth();hp.setBaseValue(org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.BOSS_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,1024D,getMaxHealth()));}}
-        home = tag.getBoolean("HasHome") ? new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ")) : null;
-        parent = tag.hasUUID("Parent") ? tag.getUUID("Parent") : null;
-        staffOwner=tag.hasUUID("StaffOwner")?tag.getUUID("StaffOwner"):null;
-        staffTarget=tag.hasUUID("StaffTarget")?tag.getUUID("StaffTarget"):null;
-        entityData.set(POSE, Math.clamp(tag.getInt("Pose"), CIRCLE, TAKEOFF));
-        phaseTicks = Math.clamp(tag.getInt("PhaseTicks"), 0, 800);
+        var saved=org.slavicmyths.entity.boss.mor.morovoy.persistence.RavenSaveData.read(tag);
+        home=saved.home();parent=saved.parent();staffOwner=saved.staffOwner();staffTarget=saved.staffTarget();
+        entityData.set(POSE,saved.pose());
+        phaseTicks=saved.phaseTicks();
         // Align visible action timing with the restored server phase after a reload.
-        entityData.set(POSE_START, tickCount - phaseTicks);
-        attackIndex = tag.getInt("AttackIndex"); minionLife = tag.getInt("MinionLife");
-        nextAttack = tag.getLong("NextAttack");
-        orbitAngle = tag.contains("OrbitAngle") ? tag.getDouble("OrbitAngle") % (Math.PI * 2) : 0;
+        entityData.set(POSE_START,tickCount-phaseTicks);
+        attackIndex=saved.attackIndex();minionLife=saved.minionLife();
+        nextAttack=saved.nextAttack();orbitAngle=saved.orbitAngle();
         if (!minion() && home != null) waypoint = Vec3.atCenterOf(home).add(0, 15, 0);
         if (!minion()) setNoGravity(pose() != GROUND_IDLE && pose() != LANDING);
     }

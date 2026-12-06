@@ -91,31 +91,13 @@ public final class MorovoyFireZmey extends Monster {
  Vec3 mouth(int element){return org.slavicmyths.entity.boss.mor.morovoy.geometry.ZmeyCombatGeometry.mouth(getYRot(),position(),element);}
  private void passiveMor(){if(!(level() instanceof ServerLevel world))return;particles(0,position().add(0,.25,0),5);if(tickCount%90==0)MorovoyZmeyField.spawn(world,this,0,anchor,45);}
  void particles(int element,Vec3 pos,int count){if(!(level() instanceof ServerLevel world))return;if(element!=0){PurpleFlameVisuals.burst(world,pos,count);return;}world.sendParticles(new DustParticleOptions(new Vector3f(.12f,.85f,.18f),1.1f),pos.x,pos.y,pos.z,count,.75,.45,.75,.04);}
- void moveInAir(LivingEntity target,boolean dive) {
-  if(!(level() instanceof ServerLevel world))return;
-  if(anchor==null)anchor=position();
-  entityData.set(AIRBORNE,true);
-  setNoGravity(true);
-  orbitTicks++;
-  double angle=orbitTicks*.022+(getId()%9),radius=dive&&target!=null?3.5:13;
-  Vec3 focus=dive&&target!=null?target.position().add(0,2,0):anchor.add(Math.cos(angle)*radius,state()==PHASE_II?12:9,Math.sin(angle)*radius);
-  Vec3 offset=focus.subtract(position());
-  Vec3 desired=offset.lengthSqr()>1?offset.normalize().scale(dive?.47:.26):Vec3.ZERO;
-  Vec3 velocity=getDeltaMovement().scale(.84).add(desired.scale(.16));
-  if(velocity.lengthSqr()>.25)velocity=velocity.normalize().scale(.5);
-  Vec3 next=position().add(velocity);
-  if(next.distanceToSqr(anchor)>70*70||!world.hasChunkAt(BlockPos.containing(next)))velocity=Vec3.ZERO;
-  if(!world.noCollision(this,getBoundingBox().expandTowards(velocity))){
-   Vec3 lift=new Vec3(0,.24,0);
-   velocity=world.noCollision(this,getBoundingBox().expandTowards(lift))?lift:Vec3.ZERO;
-  }
-  float desiredYaw=(float)Math.toDegrees(Math.atan2(velocity.z,velocity.x))-90;
-  if(velocity.horizontalDistanceSqr()>.0001)setYRot(Mth.rotLerp(.12f,getYRot(),desiredYaw));
-  setDeltaMovement(velocity);
-  hasImpulse=true;
- }
+ void moveInAir(LivingEntity target,boolean dive){ZmeyFlight.move(this,target,dive);}
+ void ensureFlightAnchor(){if(anchor==null)anchor=position();}
+ void beginFlight(){entityData.set(AIRBORNE,true);setNoGravity(true);}
+ int advanceOrbit(){return ++orbitTicks;}
+ void applyFlightMotion(Vec3 velocity){setDeltaMovement(velocity);hasImpulse=true;}
 
- @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("BossState",state());tag.putInt("StateAge",stateAge());tag.putInt("Action",action());tag.putInt("ActionAge",actionAge());tag.putInt("Turn",turn);tag.putInt("Rest",idleTicks);tag.putInt("Orbit",orbitTicks);if(anchor!=null){tag.putDouble("AnchorX",anchor.x);tag.putDouble("AnchorY",anchor.y);tag.putDouble("AnchorZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(STATE,Math.clamp(tag.getInt("BossState"),SLEEPING,DYING));entityData.set(STATE_AGE,Math.max(0,tag.getInt("StateAge")));entityData.set(ACTION,Math.clamp(tag.getInt("Action"),IDLE,WING_STREAK));entityData.set(ACTION_AGE,Math.max(0,tag.getInt("ActionAge")));turn=Math.max(0,tag.getInt("Turn"));idleTicks=Math.max(10,tag.getInt("Rest"));orbitTicks=Math.max(0,tag.getInt("Orbit"));if(tag.contains("AnchorX"))anchor=new Vec3(tag.getDouble("AnchorX"),tag.getDouble("AnchorY"),tag.getDouble("AnchorZ"));combat.clearGrab();entityData.set(AIRBORNE,false);setNoGravity(false);}
+ @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);new org.slavicmyths.entity.boss.mor.morovoy.persistence.ZmeySaveData(state(),stateAge(),action(),actionAge(),turn,idleTicks,orbitTicks,anchor).write(tag);}
+ @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);var saved=org.slavicmyths.entity.boss.mor.morovoy.persistence.ZmeySaveData.read(tag,anchor);entityData.set(STATE,saved.state());entityData.set(STATE_AGE,saved.stateAge());entityData.set(ACTION,saved.action());entityData.set(ACTION_AGE,saved.actionAge());turn=saved.turn();idleTicks=saved.rest();orbitTicks=saved.orbit();anchor=saved.anchor();combat.clearGrab();entityData.set(AIRBORNE,false);setNoGravity(false);}
  @Override public boolean removeWhenFarAway(double distance){return false;}
 }

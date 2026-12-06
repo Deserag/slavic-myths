@@ -247,6 +247,8 @@ jobs:
         run: ./gradlew --no-daemon -I tools/refactoring/guardians_offline.init.gradle -I tools/guardian-offline.gradle guardianPersistenceOffline guardianOfflineChecks --console=plain
       - name: Higher Mor actual NBT and historical Likho policy checks (no game launch)
         run: ./gradlew --no-daemon -I tools/refactoring/higher_mor_offline.init.gradle higherMorPersistenceOffline higherMorLikho193Offline higherMorLikho93Offline --console=plain
+      - name: Morovoy actual NBT and hazard schema checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/morovoy_offline.init.gradle morovoyPersistenceOffline --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4
