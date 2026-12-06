@@ -37,6 +37,11 @@ MOVED_COMBAT = {
     "LivingThreatBoss": PREFIX + "entity.boss.targeting.LivingThreatBoss",
 }
 MOVED.update(MOVED_COMBAT)
+MOVED_AUKA = {
+    "AukaBoss": PREFIX + "entity.boss.auka.AukaBoss",
+    "AukaMinion": PREFIX + "entity.boss.auka.AukaMinion",
+}
+MOVED.update(MOVED_AUKA)
 DECLARATION = re.compile(r"\b(?:class|record|interface|enum)\s+(\w+)\s*(?:<[^>{}]+>)?\s*(?:extends\s+([\w.]+))?")
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;", re.M)
 PACKAGE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
@@ -60,7 +65,7 @@ def main():
         content = file.read_text(encoding="utf-8", errors="replace")
         if path != "tools/refactoring/entity_architecture_inventory.py":
             for name, new in MOVED.items():
-                legacy = PREFIX + ("water." if name in MOVED_WATER else "combat." if name in MOVED_COMBAT else "entity.") + name
+                legacy = PREFIX + ("water." if name in MOVED_WATER else "combat." if name in MOVED_COMBAT else "auka." if name in MOVED_AUKA else "entity.") + name
                 if legacy in content or legacy.replace(".", "/") + ".java" in content:
                     if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
                         errors.append("stale migrated reference: " + path + " -> " + legacy)

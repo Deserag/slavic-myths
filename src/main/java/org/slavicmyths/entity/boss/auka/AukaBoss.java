@@ -1,4 +1,5 @@
-package org.slavicmyths.auka;
+package org.slavicmyths.entity.boss.auka;
+import org.slavicmyths.auka.AukaContent;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;

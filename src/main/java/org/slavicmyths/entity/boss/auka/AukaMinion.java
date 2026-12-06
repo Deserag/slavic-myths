@@ -1,4 +1,4 @@
-package org.slavicmyths.auka;
+package org.slavicmyths.entity.boss.auka;
 
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;

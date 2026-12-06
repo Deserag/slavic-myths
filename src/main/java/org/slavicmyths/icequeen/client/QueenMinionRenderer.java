@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.slavicmyths.client.FolkModelGeometry;
 import org.slavicmyths.auka.client.AukaAnimalModel;
-import org.slavicmyths.auka.AukaBoss;
+import org.slavicmyths.entity.boss.auka.AukaBoss;
 import org.slavicmyths.owl.client.WinterOwlModel;
 import org.slavicmyths.wolverine.client.WolverineModel;
 import org.slavicmyths.icequeen.*;

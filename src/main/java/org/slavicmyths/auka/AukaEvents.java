@@ -1,4 +1,5 @@
 package org.slavicmyths.auka;
+import org.slavicmyths.entity.boss.auka.AukaMinion;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
