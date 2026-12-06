@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.DesertTargeting;
 import org.slavicmyths.entity.boss.desert.encounter.AntColonyEncounter;
 import org.slavicmyths.entity.boss.desert.ai.AntQueenAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
@@ -78,7 +79,7 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
   if(action()==IDLE)think(w);else execute(w);
  }updateParts();}
  private List<AntMinionEntity> colony(ServerLevel w){return AntColonyEncounter.colony(this,w);}
- private void think(ServerLevel w){BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0)t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(24),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);else t=null;if(t!=null)setTarget(t);}
+ private void think(ServerLevel w){LivingEntity t=DesertTargeting.acquireQueen(this,w,24);
   if(!validThreatTarget(t)){if(home.distanceToSqr(position())>4&&tickCount%10==0)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(home.distanceToSqr(position())>80*80){setTarget(null);getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double dist=distanceTo(t);boolean sight=hasLineOfSight(t);if(recovery==0&&sight){int p=battlePhase();var ants=colony(w);long ground=ants.stream().filter(a->a.kind()==WORKER).count(),air=ants.size()-ground;

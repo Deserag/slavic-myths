@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.DesertTargeting;
 import org.slavicmyths.entity.boss.desert.ai.StormIdolAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
@@ -109,9 +110,7 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  }
  private void think(ServerLevel w){
   if(home.distanceToSqr(position())>44*44){setTarget(null);fly(home,.28);return;}
-  BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();
-  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),e->validThreatTarget(e)&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}
-  t=getTarget();if(!validThreatTarget(t)){fly(home,.2);return;}
+  LivingEntity t=DesertTargeting.acquire(this,w,32);if(!validThreatTarget(t)){fly(home,.2);return;}
   turn(t.position());double d=distanceTo(t);int phase=phase(getHealth()/getMaxHealth());
   if(recovery==0&&hasLineOfSight(t)){
    int a=StormIdolAttackAI.choose(d,phase,cooldown,sequence);

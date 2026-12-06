@@ -221,3 +221,9 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   independent custom payload/PacketDistributor in these eight facades. Added
   exact owner/serializer/order/default and direct client-dependency checks.
   This is source-level validation, not a dedicated-server runtime result.
+
+- Shared DesertTargeting owns five previously duplicated acquisition paths.
+  Four bosses retain native getTarget refresh after target events, while the
+  queen retains the original local candidate. Search radii 24/32/34, ten-tick
+  cadence, LOS and nearest-distance ordering unchanged. Sand King retreating
+  and owner-bound ant minion targeting deliberately retain their own policies.

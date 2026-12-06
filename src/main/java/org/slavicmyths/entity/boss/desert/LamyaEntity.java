@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.DesertTargeting;
 import org.slavicmyths.entity.boss.desert.ai.LamyaAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
@@ -145,9 +146,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
  }
  private void think(ServerLevel w){
   if(home.distanceToSqr(position())>44*44){setTarget(null);walk(home,false);return;}
-  BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();
-  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(34),e->validThreatTarget(e)&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}
-  t=getTarget();if(!validThreatTarget(t)){walk(home,false);return;}
+  LivingEntity t=DesertTargeting.acquire(this,w,34);if(!validThreatTarget(t)){walk(home,false);return;}
   double d=distanceTo(t);int p=phase(getHealth()/getMaxHealth());
   if(recovery==0&&hasLineOfSight(t)&&d<19){
    if(!faceGradually(t.position())){stop();if(action()!=IDLE)change(IDLE);return;}

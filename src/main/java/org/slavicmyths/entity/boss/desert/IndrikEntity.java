@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.DesertTargeting;
 import org.slavicmyths.entity.boss.desert.ai.IndrikAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
@@ -99,8 +100,7 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  @Override public void tick(){super.tick();if(!isAlive()){updateParts();return;}if(level() instanceof ServerLevel w){if(home==null)home=position();bar.setName(getName().copy().append("  "+Math.round(logicalHealth(getHealth(),getMaxHealth()))+" / "+Math.round(HP)+" HP"));bar.setProgress(getHealth()/getMaxHealth());for(int i=0;i<cd.length;i++)if(cd[i]>0)cd[i]--;if(recovery>0)recovery--;updateShards(w);if(action()==IDLE)think(w);else execute(w);}updateParts();}
  private void think(ServerLevel w){
   if(home.distanceToSqr(position())>80*80){setTarget(null);if(tickCount%10==0)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
-  BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}
-  t=getTarget();if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
+  LivingEntity t=DesertTargeting.acquire(this,w,32);if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double d=distanceTo(t);turn(t.position());if(recovery==0&&hasLineOfSight(t)){
    int a=IndrikAttackAI.choose(d,this::battlePhase,cd,sequence);
    if(a!=IDLE){begin(a,t);return;}}

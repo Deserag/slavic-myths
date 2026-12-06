@@ -1,0 +1,30 @@
+{
+  "baseline": "c071f5f37ee33614dbd098ab7880d591f5f7504b",
+  "entities": {
+    "AntQueenEntity": {
+      "old": "BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0)t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(24),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);else t=null;if(t!=null)setTarget(t);}",
+      "replacement": "LivingEntity t=DesertTargeting.acquireQueen(this,w,24);",
+      "radius": 24
+    },
+    "HalaEntity": {
+      "old": "BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();\n  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}\n  t=getTarget();",
+      "replacement": "LivingEntity t=DesertTargeting.acquire(this,w,32);",
+      "radius": 32
+    },
+    "IndrikEntity": {
+      "old": "BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}\n  t=getTarget();",
+      "replacement": "LivingEntity t=DesertTargeting.acquire(this,w,32);",
+      "radius": 32
+    },
+    "LamyaEntity": {
+      "old": "BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();\n  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(34),e->validThreatTarget(e)&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}\n  t=getTarget();",
+      "replacement": "LivingEntity t=DesertTargeting.acquire(this,w,34);",
+      "radius": 34
+    },
+    "StormIdolEntity": {
+      "old": "BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();\n  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),e->validThreatTarget(e)&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}\n  t=getTarget();",
+      "replacement": "LivingEntity t=DesertTargeting.acquire(this,w,32);",
+      "radius": 32
+    }
+  }
+}

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.DesertTargeting;
 import org.slavicmyths.entity.boss.desert.ai.HalaAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
@@ -139,9 +140,7 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
  private void turn(Vec3 point){Vec3 d=point.subtract(position());if(d.horizontalDistanceSqr()<.001)return;float yaw=(float)(Mth.atan2(-d.x,d.z)*Mth.RAD_TO_DEG);setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private void think(ServerLevel w){
   if(home.distanceToSqr(position())>80*80){setTarget(null);if(tickCount%10==0)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
-  BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();
-  if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}
-  t=getTarget();if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
+  LivingEntity t=DesertTargeting.acquire(this,w,32);if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double dist=distanceTo(t);turn(t.position());boolean sight=hasLineOfSight(t);int phase=battlePhase();
   if(recovery==0&&sight){
    int a=HalaAttackAI.choose(dist,phase,sequence,cd,this::onGround);
