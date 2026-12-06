@@ -297,7 +297,7 @@ public final class ClientSetup {
 
                     org.slavicmyths.registry.ModItems.PERUNITE_SHIELD.get(),
 
-                    org.slavicmyths.equipment.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") }) {
+                    org.slavicmyths.content.armor.unique.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") }) {
 
                 net.minecraft.client.renderer.item.ItemProperties.register(shield, net.minecraft.resources.ResourceLocation.parse("blocking"),
 

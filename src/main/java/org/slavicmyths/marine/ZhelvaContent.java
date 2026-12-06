@@ -1,4 +1,5 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.accessories.marine.ZhelvaStoneCharm;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BiomeTags;

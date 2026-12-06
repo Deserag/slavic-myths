@@ -1,4 +1,5 @@
 package org.slavicmyths.content.armor.sisters;
+import org.slavicmyths.content.armor.ArmorDefinitions;
 import org.slavicmyths.sisters.*;
 
 import java.util.List;
@@ -28,15 +29,15 @@ import org.slavicmyths.registry.ModItems;
 
 /** An upgrade path for the four level-7 sisters, reusing existing equipment bases. */
 public final class SistersArmor {
-    public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL = ModGear.ARMOR_MATERIALS.register("sisters_25", () -> new ArmorMaterial(
-        Map.of(ArmorItem.Type.HELMET,5,ArmorItem.Type.CHESTPLATE,10,ArmorItem.Type.LEGGINGS,7,ArmorItem.Type.BOOTS,5),
-        20,SoundEvents.ARMOR_EQUIP_NETHERITE,()->Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","alatyr_ingot"))),
-        List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths","sisters_25"))),2F,.10F));
+    public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL = ModGear.ARMOR_MATERIALS.register(ArmorDefinitions.SISTERS.materialId(), () -> new ArmorMaterial(
+        Map.of(ArmorItem.Type.HELMET,ArmorDefinitions.SISTERS.piece(0).defense(),ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SISTERS.piece(1).defense(),ArmorItem.Type.LEGGINGS,ArmorDefinitions.SISTERS.piece(2).defense(),ArmorItem.Type.BOOTS,ArmorDefinitions.SISTERS.piece(3).defense()),
+        ArmorDefinitions.SISTERS.enchantment(),SoundEvents.ARMOR_EQUIP_NETHERITE,()->Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","alatyr_ingot"))),
+        List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths",ArmorDefinitions.SISTERS.materialId()))),ArmorDefinitions.SISTERS.toughness(),ArmorDefinitions.SISTERS.knockback()));
 
-    public static final DeferredHolder<Item,Item> TRYASEYA_BOOTS = ModItems.ITEMS.register("tryaseya_boots", () -> new Piece(ArmorItem.Type.BOOTS,"tryaseya_boots",850,4));
-    public static final DeferredHolder<Item,Item> GNETEYA_CHESTPLATE = ModItems.ITEMS.register("gneteya_chestplate", () -> new Piece(ArmorItem.Type.CHESTPLATE,"gneteya_chestplate",1100,8));
-    public static final DeferredHolder<Item,Item> LEDEYA_HELMET = ModItems.ITEMS.register("ledeya_helmet", () -> new Piece(ArmorItem.Type.HELMET,"ledeya_helmet",820,4));
-    public static final DeferredHolder<Item,Item> AGNEYA_LEGGINGS = ModItems.ITEMS.register("agneya_leggings", () -> new Piece(ArmorItem.Type.LEGGINGS,"agneya_leggings",1000,4));
+    public static final DeferredHolder<Item,Item> TRYASEYA_BOOTS = ModItems.ITEMS.register(ArmorDefinitions.SISTERS.piece(3).itemId(), () -> new Piece(ArmorItem.Type.BOOTS,ArmorDefinitions.SISTERS.piece(3).itemId(),ArmorDefinitions.SISTERS.piece(3).durability(),ArmorDefinitions.SISTERS.piece(3).health()));
+    public static final DeferredHolder<Item,Item> GNETEYA_CHESTPLATE = ModItems.ITEMS.register(ArmorDefinitions.SISTERS.piece(1).itemId(), () -> new Piece(ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SISTERS.piece(1).itemId(),ArmorDefinitions.SISTERS.piece(1).durability(),ArmorDefinitions.SISTERS.piece(1).health()));
+    public static final DeferredHolder<Item,Item> LEDEYA_HELMET = ModItems.ITEMS.register(ArmorDefinitions.SISTERS.piece(0).itemId(), () -> new Piece(ArmorItem.Type.HELMET,ArmorDefinitions.SISTERS.piece(0).itemId(),ArmorDefinitions.SISTERS.piece(0).durability(),ArmorDefinitions.SISTERS.piece(0).health()));
+    public static final DeferredHolder<Item,Item> AGNEYA_LEGGINGS = ModItems.ITEMS.register(ArmorDefinitions.SISTERS.piece(2).itemId(), () -> new Piece(ArmorItem.Type.LEGGINGS,ArmorDefinitions.SISTERS.piece(2).itemId(),ArmorDefinitions.SISTERS.piece(2).durability(),ArmorDefinitions.SISTERS.piece(2).health()));
 
     public static void init() {}
 
@@ -67,8 +68,8 @@ public final class SistersArmor {
             EquipmentSlotGroup group=EquipmentSlotGroup.bySlot(getEquipmentSlot());
             mods=mods.withModifierAdded(Attributes.MAX_HEALTH,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths",id+"_hp"),bonusHealth,AttributeModifier.Operation.ADD_VALUE),group);
             if(getType()==Type.BOOTS) {
-                mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","wind_boots_speed"),org.slavicmyths.equipment.UniqueEquipmentRules.SPEED,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),group);
-                mods=mods.withModifierAdded(Attributes.JUMP_STRENGTH,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","wind_boots_jump"),org.slavicmyths.equipment.UniqueEquipmentRules.JUMP,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),group);
+                mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","wind_boots_speed"),org.slavicmyths.content.armor.unique.UniqueEquipmentRules.SPEED,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),group);
+                mods=mods.withModifierAdded(Attributes.JUMP_STRENGTH,new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","wind_boots_jump"),org.slavicmyths.content.armor.unique.UniqueEquipmentRules.JUMP,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),group);
             }
             return mods;
         }

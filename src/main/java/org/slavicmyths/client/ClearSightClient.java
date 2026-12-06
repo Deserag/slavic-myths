@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.armor.unique.ClearSightNetwork;
+import org.slavicmyths.content.armor.unique.UniqueEquipment;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentRules;
 
 import java.util.*;
 import net.minecraft.client.Minecraft;
@@ -7,7 +10,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
-import org.slavicmyths.equipment.*;
+import org.slavicmyths.content.armor.unique.*;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class ClearSightClient {

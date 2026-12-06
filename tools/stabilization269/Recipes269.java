@@ -14,7 +14,7 @@ final class Recipes269 {
   if(recipe instanceof org.slavicmyths.storage.DryingRecipe r)return new SingleRecipeInput(witness(r.ingredient()));
   if(recipe instanceof org.slavicmyths.industry.MachineRecipe r)return new org.slavicmyths.industry.MachineRecipe.Input(witness(r.input()),witness(r.flux()));
   if(recipe instanceof org.slavicmyths.gorynych.GorynychUpgrade r){var stacks=new ArrayList<ItemStack>(Collections.nCopies(9,ItemStack.EMPTY));if(r.category()==CraftingBookCategory.MISC){stacks.set(0,new ItemStack(org.slavicmyths.guardians.GuardianContent.FIRE_FRAGMENT.get()));stacks.set(1,new ItemStack(org.slavicmyths.guardians.GuardianContent.WATER_FRAGMENT.get()));stacks.set(2,new ItemStack(org.slavicmyths.poloz.PolozContent.EYE.get()));}else{Item[] items={org.slavicmyths.registry.ModItems.PERUNITE_HELMET.get(),org.slavicmyths.gorynych.GorynychContent.item("gorynych_scale"),org.slavicmyths.registry.ModItems.PERUNITE.get(),org.slavicmyths.registry.ModItems.PERUNITE.get(),Items.DIAMOND,Items.DIAMOND};for(int i=0;i<items.length;i++)stacks.set(i,new ItemStack(items[i]));}return CraftingInput.of(3,3,stacks);}
-  if(recipe instanceof org.slavicmyths.winters.WintersRecipe r&&r.category()!=CraftingBookCategory.MISC)return CraftingInput.of(3,3,Arrays.stream(org.slavicmyths.winters.WintersRecipe.displayInputs(false)).map(ItemStack::new).toList());
+  if(recipe instanceof org.slavicmyths.content.accessories.winters.WintersRecipe r&&r.category()!=CraftingBookCategory.MISC)return CraftingInput.of(3,3,Arrays.stream(org.slavicmyths.content.accessories.winters.WintersRecipe.displayInputs(false)).map(ItemStack::new).toList());
   return null;
  }
  @SuppressWarnings({"rawtypes","unchecked"}) static void run(){

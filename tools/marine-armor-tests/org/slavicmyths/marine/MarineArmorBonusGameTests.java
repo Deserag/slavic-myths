@@ -77,16 +77,16 @@ public final class MarineArmorBonusGameTests {
  } @GameTest(template="empty",timeoutTicks=40)
  public static void necklaceRestoresHealthOnRespawn(GameTestHelper t){
   var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"NecklaceRespawn"));
-  var item=org.slavicmyths.sisters.SisterArtifacts.ITEMS.get("sisters_necklace").get();
+  var item=org.slavicmyths.content.accessories.sisters.SisterArtifacts.ITEMS.get("sisters_necklace").get();
   var inv=top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElseThrow();
   var slot=inv.getCurios().get("necklace").getStacks();
   slot.setStackInSlot(0,new ItemStack(item));
   var event=new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(p,false);
-  org.slavicmyths.sisters.SisterArtifactEvents.respawn(event);
+  org.slavicmyths.content.accessories.sisters.SisterArtifactEvents.respawn(event);
   t.assertTrue(p.getMaxHealth()==24,"Necklace HP missing before first tick");
-  org.slavicmyths.sisters.SisterArtifactEvents.respawn(event);
+  org.slavicmyths.content.accessories.sisters.SisterArtifactEvents.respawn(event);
   t.assertTrue(p.getMaxHealth()==24,"Necklace HP stacked on repeated refresh");
   slot.setStackInSlot(0,ItemStack.EMPTY);
-  org.slavicmyths.sisters.SisterArtifactEvents.respawn(event);
+  org.slavicmyths.content.accessories.sisters.SisterArtifactEvents.respawn(event);
   t.assertTrue(p.getMaxHealth()==20,"Absent necklace retained HP");p.discard();t.succeed();
  }}

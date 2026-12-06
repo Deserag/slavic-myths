@@ -1,5 +1,5 @@
 package org.slavicmyths.verify;
-import java.util.*;import net.minecraft.world.item.*;import net.minecraft.world.inventory.*;import org.slavicmyths.winters.*;
+import java.util.*;import net.minecraft.world.item.*;import net.minecraft.world.inventory.*;import org.slavicmyths.content.accessories.winters.*;
 import static org.slavicmyths.verify.Stabilization269.*;
 /** Real vanilla crafting menu/result slot authenticates original; no fabricated receipt issuance. */
 final class Winters269 {

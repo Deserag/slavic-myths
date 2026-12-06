@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import org.slavicmyths.equipment.UniqueEquipment;
+import org.slavicmyths.content.armor.unique.UniqueEquipment;
 
 /** Native armor bones and standard trim rendering; proportions follow the approved reference. */
 public final class UniqueArmorModels implements IClientItemExtensions {

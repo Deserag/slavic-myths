@@ -41,7 +41,7 @@ def inventory():
         'rewards/RewardContent.java': ['register'],
         'industry/Industry.java': ['item'],
         'industry/IndustryAccessories.java': ['register'],
-        'equipment/UniqueEquipment.java': ['armor'],
+        'content/armor/unique/UniqueEquipment.java': ['armor'],
         'brewing/Brewing.java': ['drink','batch'],
         'serpenthill/HillContent.java': ['add'],
         'navya/NavyaBlocks.java': ['add'],

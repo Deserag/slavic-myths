@@ -1,4 +1,5 @@
 package org.slavicmyths.content.armor.savanna;
+import org.slavicmyths.content.accessories.savanna.SteppeCloak;
 import org.slavicmyths.content.armor.savanna.SteppeArmor;
 import org.slavicmyths.savanna.*;
 import net.minecraft.resources.ResourceLocation;

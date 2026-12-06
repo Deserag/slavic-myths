@@ -1,4 +1,5 @@
 package org.slavicmyths.viy;
+import org.slavicmyths.content.accessories.viy.ViyRewardAbilities;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

@@ -1,4 +1,5 @@
 package org.slavicmyths.content.armor.winter;
+import org.slavicmyths.content.armor.ArmorDefinitions;
 import org.slavicmyths.winter.*;
 
 import java.util.*;
@@ -17,10 +18,10 @@ import org.slavicmyths.registry.ModItems;
 
 public final class SnowArmor {
     public static final DeferredHolder<Item,Item> TEMPERED_INGOT=ModItems.ITEMS.register("winter_armor_ingot",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL=ModGear.ARMOR_MATERIALS.register("snow_armor",()->new ArmorMaterial(
-        Map.of(ArmorItem.Type.HELMET,4,ArmorItem.Type.CHESTPLATE,9,ArmorItem.Type.LEGGINGS,7,ArmorItem.Type.BOOTS,4),
-        18,SoundEvents.ARMOR_EQUIP_NETHERITE,()->Ingredient.of(ModItems.WINTER_STEEL_INGOT.get()),
-        List.of(new ArmorMaterial.Layer(id("snow_armor"))),4F,.10F));
+    public static final DeferredHolder<ArmorMaterial,ArmorMaterial> MATERIAL=ModGear.ARMOR_MATERIALS.register(ArmorDefinitions.SNOW.materialId(),()->new ArmorMaterial(
+        Map.of(ArmorItem.Type.HELMET,ArmorDefinitions.SNOW.piece(0).defense(),ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SNOW.piece(1).defense(),ArmorItem.Type.LEGGINGS,ArmorDefinitions.SNOW.piece(2).defense(),ArmorItem.Type.BOOTS,ArmorDefinitions.SNOW.piece(3).defense()),
+        ArmorDefinitions.SNOW.enchantment(),SoundEvents.ARMOR_EQUIP_NETHERITE,()->Ingredient.of(ModItems.WINTER_STEEL_INGOT.get()),
+        List.of(new ArmorMaterial.Layer(id(ArmorDefinitions.SNOW.materialId()))),ArmorDefinitions.SNOW.toughness(),ArmorDefinitions.SNOW.knockback()));
     public static final Map<ArmorItem.Type,DeferredHolder<Item,Item>> ITEMS=new EnumMap<>(ArmorItem.Type.class);
     static {
         for(var type:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS))
@@ -28,9 +29,9 @@ public final class SnowArmor {
     }
     public static void init(){}
     public static ResourceLocation id(String name){return ResourceLocation.fromNamespaceAndPath("slavicmyths",name);}
-    public static String itemId(ArmorItem.Type type){return switch(type){case HELMET->"snow_helmet";case CHESTPLATE->"snow_chestplate";case LEGGINGS->"snow_leggings";case BOOTS->"snow_boots";default->throw new IllegalArgumentException("Not a player armor slot");};}
-    public static int durability(ArmorItem.Type type){return switch(type){case HELMET->500;case CHESTPLATE->750;case LEGGINGS->700;case BOOTS->600;default->0;};}
-    public static int hp(ArmorItem.Type type){return switch(type){case HELMET->3;case CHESTPLATE->6;case LEGGINGS->5;case BOOTS->2;default->0;};}
+    public static String itemId(ArmorItem.Type type){return switch(type){case HELMET->ArmorDefinitions.SNOW.piece(0).itemId();case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).itemId();case LEGGINGS->ArmorDefinitions.SNOW.piece(2).itemId();case BOOTS->ArmorDefinitions.SNOW.piece(3).itemId();default->throw new IllegalArgumentException("Not a player armor slot");};}
+    public static int durability(ArmorItem.Type type){return switch(type){case HELMET->ArmorDefinitions.SNOW.piece(0).durability();case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).durability();case LEGGINGS->ArmorDefinitions.SNOW.piece(2).durability();case BOOTS->ArmorDefinitions.SNOW.piece(3).durability();default->0;};}
+    public static int hp(ArmorItem.Type type){return switch(type){case HELMET->ArmorDefinitions.SNOW.piece(0).health();case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).health();case LEGGINGS->ArmorDefinitions.SNOW.piece(2).health();case BOOTS->ArmorDefinitions.SNOW.piece(3).health();default->0;};}
     private static final EquipmentSlot[] SLOTS={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
     public static int count(LivingEntity e){int count=0;for(var slot:SLOTS){var stack=e.getItemBySlot(slot);if(stack.getItem() instanceof Piece piece&&piece.getEquipmentSlot()==slot)count++;}return count;}
     public static boolean full(LivingEntity e){return e.isAlive()&&count(e)==4;}

@@ -1,4 +1,5 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
 import org.slavicmyths.content.runes.netherboss.NetherBossRunes;
 
 import java.util.*;

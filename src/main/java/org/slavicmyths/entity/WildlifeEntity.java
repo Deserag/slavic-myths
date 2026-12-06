@@ -213,7 +213,7 @@ public final class WildlifeEntity extends PathfinderMob {
   if(level() instanceof ServerLevel)((ServerLevel)level()).sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,level().getBlockState(blockPosition().below())),getX(),getY()+.12,getZ(),count,.3,.05,.3,.03);
  }
  private void strike(LivingEntity target,float multiplier,float knock){
-  if(getPersistentData().getBoolean("GreyPackAlly")&&(ringOwner()==null||!org.slavicmyths.finist.GreyPackRing.enemy(ringOwner(),target)))return;
+  if(getPersistentData().getBoolean("GreyPackAlly")&&(ringOwner()==null||!org.slavicmyths.content.accessories.finist.GreyPackRing.enemy(ringOwner(),target)))return;
   if(!valid(target)||distanceToSqr(target)>Math.pow(getBbWidth()+target.getBbWidth()+1,2)||!hasLineOfSight(target))return;
   int blockedBefore=target instanceof net.minecraft.server.level.ServerPlayer?((net.minecraft.server.level.ServerPlayer)target).getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_BLOCKED_BY_SHIELD)):0;
   float damage=(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*multiplier;
@@ -230,8 +230,8 @@ public final class WildlifeEntity extends PathfinderMob {
  }
  public ServerPlayer ringOwner(){return level() instanceof ServerLevel w&&getPersistentData().hasUUID("GreyPackOwner")?(ServerPlayer)w.getPlayerByUUID(getPersistentData().getUUID("GreyPackOwner")):null;}
  private boolean ringControl(){var d=getPersistentData();if(!d.getBoolean("GreyPackAlly")||!(level() instanceof ServerLevel w))return false;var p=ringOwner();long now=w.getServer().overworld().getGameTime();
-  if(p==null||!p.isAlive()||p.isSpectator()||now>=d.getLong("GreyPackExpires")||!d.hasUUID("GreyPackActivation")||!org.slavicmyths.finist.GreyPackRing.data(p).hasUUID("Activation")||!d.getUUID("GreyPackActivation").equals(org.slavicmyths.finist.GreyPackRing.data(p).getUUID("Activation"))){setTarget(null);actionTicks=fleeTicks=alertTicks=0;if(!d.contains("GreyPackFade")){d.putLong("GreyPackFade",now);getNavigation().stop();playSound(org.slavicmyths.finist.FinistSounds.get("ring_expire"),.2F,1);w.sendParticles(ParticleTypes.POOF,getX(),getY()+.4,getZ(),3,.1,.1,.1,0);}if(now-d.getLong("GreyPackFade")>=8)discard();return true;}
-  var chosen=org.slavicmyths.finist.GreyPackRing.target(p,this);if(chosen!=getTarget()){actionTicks=fleeTicks=alertTicks=0;setTarget(chosen);}angerUntil=d.getLong("GreyPackExpires");territory=p.blockPosition();if(chosen==null){state(getDeltaMovement().horizontalDistanceSqr()>.007?RUN:WALK);return true;}return false;
+  if(p==null||!p.isAlive()||p.isSpectator()||now>=d.getLong("GreyPackExpires")||!d.hasUUID("GreyPackActivation")||!org.slavicmyths.content.accessories.finist.GreyPackRing.data(p).hasUUID("Activation")||!d.getUUID("GreyPackActivation").equals(org.slavicmyths.content.accessories.finist.GreyPackRing.data(p).getUUID("Activation"))){setTarget(null);actionTicks=fleeTicks=alertTicks=0;if(!d.contains("GreyPackFade")){d.putLong("GreyPackFade",now);getNavigation().stop();playSound(org.slavicmyths.finist.FinistSounds.get("ring_expire"),.2F,1);w.sendParticles(ParticleTypes.POOF,getX(),getY()+.4,getZ(),3,.1,.1,.1,0);}if(now-d.getLong("GreyPackFade")>=8)discard();return true;}
+  var chosen=org.slavicmyths.content.accessories.finist.GreyPackRing.target(p,this);if(chosen!=getTarget()){actionTicks=fleeTicks=alertTicks=0;setTarget(chosen);}angerUntil=d.getLong("GreyPackExpires");territory=p.blockPosition();if(chosen==null){state(getDeltaMovement().horizontalDistanceSqr()>.007?RUN:WALK);return true;}return false;
  }
  private boolean greyWolfControl(){
   var d=getPersistentData();if(!d.getBoolean("summonedByGreyWolf")||!(level() instanceof ServerLevel w))return false;

@@ -1,4 +1,5 @@
 package org.slavicmyths.content.armor.nethersmithing;
+import org.slavicmyths.content.armor.ArmorDefinitions;
 import org.slavicmyths.content.armor.nethersmithing.NetherArmorRules;
 import org.slavicmyths.nethersmithing.*;
 import java.util.*;import net.minecraft.core.*;import net.minecraft.resources.ResourceLocation;import net.minecraft.world.item.*;import net.minecraft.world.item.crafting.Ingredient;import net.minecraft.world.entity.*;import net.minecraft.world.entity.ai.attributes.*;import net.minecraft.world.item.component.ItemAttributeModifiers;import net.minecraft.network.chat.Component;
@@ -7,10 +8,10 @@ public final class NetherArmor {
  public static final Map<String,net.neoforged.neoforge.registries.DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
  public static final net.neoforged.neoforge.registries.DeferredHolder<ArmorMaterial,ArmorMaterial> ZHARA=material(false),KING=material(true);
  private static net.neoforged.neoforge.registries.DeferredHolder<ArmorMaterial,ArmorMaterial> material(boolean king){
-  return ModGear.ARMOR_MATERIALS.register(king?"infernal_king":"zhara",()->new ArmorMaterial(
-   Map.of(ArmorItem.Type.HELMET,king?4:3,ArmorItem.Type.CHESTPLATE,king?10:9,ArmorItem.Type.LEGGINGS,king?8:7,ArmorItem.Type.BOOTS,king?4:3),18,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
+  return ModGear.ARMOR_MATERIALS.register((king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).materialId(),()->new ArmorMaterial(
+   Map.of(ArmorItem.Type.HELMET,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(0).defense(),ArmorItem.Type.CHESTPLATE,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(1).defense(),ArmorItem.Type.LEGGINGS,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(2).defense(),ArmorItem.Type.BOOTS,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(3).defense()),ArmorDefinitions.ZHARA.enchantment(),net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE,
    ()->Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","alatyr_ingot"))),
-   List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths",king?"infernal_king":"zhara"))),king?4:3,king?0:.05F));
+   List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths",(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).materialId()))),(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).toughness(),(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).knockback()));
  }
  static {for(boolean king:new boolean[]{false,true})for(var type:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS)){String id=NetherArmorRules.id(king,type);ITEMS.put(id,ModItems.ITEMS.register(id,()->new Piece(king,type)));}}
  public static void init(){}

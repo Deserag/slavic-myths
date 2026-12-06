@@ -214,13 +214,13 @@ public final class MarineNewWeaponGameTests {
   var world=t.getLevel().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
   var p=FakePlayerFactory.get(world,new GameProfile(UUID.randomUUID(),"AuraRegressionQA"));p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
   p.setHealth(p.getMaxHealth());
-  var state=org.slavicmyths.winters.WintersEvents.data(p);
-  long now=org.slavicmyths.winters.WintersEvents.now(p);
+  var state=org.slavicmyths.content.accessories.winters.WintersEvents.data(p);
+  long now=org.slavicmyths.content.accessories.winters.WintersEvents.now(p);
   state.putLong("AuraStart",now-1300);state.putInt("AuraStage",-1);
-  org.slavicmyths.winters.WintersEvents.aura(p);
-  t.assertTrue(p.hasEffect(org.slavicmyths.winters.WintersContent.AURA),"Survival Nether aura is missing");
-  p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);org.slavicmyths.winters.WintersEvents.aura(p);
-  t.assertTrue(!p.hasEffect(org.slavicmyths.winters.WintersContent.AURA)&&!state.contains("AuraStart"),"Creative retains Nether punishment");
+  org.slavicmyths.content.accessories.winters.WintersEvents.aura(p);
+  t.assertTrue(p.hasEffect(org.slavicmyths.content.accessories.winters.WintersContent.AURA),"Survival Nether aura is missing");
+  p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);org.slavicmyths.content.accessories.winters.WintersEvents.aura(p);
+  t.assertTrue(!p.hasEffect(org.slavicmyths.content.accessories.winters.WintersContent.AURA)&&!state.contains("AuraStart"),"Creative retains Nether punishment");
   p.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=140) public static void morovoyFireZmeyFinishesDeathAndDisappears(GameTestHelper t){

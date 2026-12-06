@@ -59,7 +59,7 @@ public final class Runes {
   if(org.slavicmyths.nethersmithing.NetherWeapons.owns(s))return 2;
   if(s.getItem() instanceof org.slavicmyths.content.armor.nethersmithing.NetherArmor.Piece p)return org.slavicmyths.content.armor.nethersmithing.NetherArmorRules.sockets(p.king,p.getType());
   if(org.slavicmyths.industry.ChudTools.multi(s)||s.is(org.slavicmyths.industry.ChudTools.PICKAXE.get()))return 2;
-  if(org.slavicmyths.equipment.UniqueEquipment.unique(s))return 3;
+  if(org.slavicmyths.content.armor.unique.UniqueEquipment.unique(s))return 3;
   if(armor(s)&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("slavicmyths")){String reward=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();if(reward.equals("trophy_marinka_cloak")||reward.equals("trophy_kartaus_mantle"))return 1;}
   if(armor(s)){var material=((ArmorItem)s.getItem()).getMaterial();return material.unwrapKey().map(key->armorCapacity(key.location())).orElse(0);}
   if(category(s).isEmpty()&&!(s.getItem() instanceof ShovelItem||s.getItem() instanceof HoeItem)||tagged(s,"no_reforging"))return 0;if(tagged(s,"rune_capacity_3")||s.getItem() instanceof org.slavicmyths.artifact.VelesStaffItem)return 3;if(tagged(s,"rune_capacity_1"))return 1;

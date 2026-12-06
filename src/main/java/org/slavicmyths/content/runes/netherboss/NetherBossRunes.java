@@ -1,4 +1,5 @@
 package org.slavicmyths.content.runes.netherboss;
+import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
 import org.slavicmyths.netherboss.*;
 
 import net.minecraft.server.level.ServerPlayer;

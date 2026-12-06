@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.finist.FinistQuiver;
+import org.slavicmyths.content.accessories.finist.GreyPackRing;
 import java.util.*;
 import java.nio.file.*;
 import net.minecraft.client.*;

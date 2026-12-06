@@ -3,7 +3,7 @@ import json
 ROOT=Path(__file__).resolve().parents[1]
 root=ROOT/'src/main/resources/assets/slavicmyths/models/item'
 p=ROOT/'src/main/java/org/slavicmyths/client/ClientSetup.java'
-s=p.read_text(encoding='utf-8').replace('org.slavicmyths.equipment.UniqueEquipment.WARD_SHIELD.get() })','org.slavicmyths.equipment.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") })')
+s=p.read_text(encoding='utf-8').replace('org.slavicmyths.content.armor.unique.UniqueEquipment.WARD_SHIELD.get() })','org.slavicmyths.content.armor.unique.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") })')
 p.write_text(s,encoding='utf-8')
 p=root/'gift_ilya_shield.json';d=json.loads(p.read_text())
 d['display']={'firstperson_lefthand':{'rotation':[0,180,5],'translation':[2,0,-1],'scale':[1,1,1]},'thirdperson_lefthand':{'rotation':[0,180,0],'translation':[0,3,0],'scale':[.9,.9,.9]}}

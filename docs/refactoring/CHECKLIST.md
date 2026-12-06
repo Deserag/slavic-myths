@@ -108,3 +108,15 @@
 - 2026-12-06 — Codex regional armor definition slice: static equipment metadata map; pure immutable definitions for 5 RegionalArmor sets/20 pieces, existing SetKind and registration facade retained. Independent 106-value/immutability checks and exact source-reconstruction/resource gate PASS. Java 21 build, armor287 compilation, armor offline 173 checks and recipe/progression gate PASS. Next family: marine armor metadata; bosses/entities untouched. See EQUIPMENT_DEFINITIONS_CHECKLIST.md.
 
 - 2026-12-06 — Codex marine definitions: four marine armor pieces and six accessory identities/Curios slots extracted into pure definitions; original registration facades/suppliers/effects/state unchanged. 22 armor checks, independent accessory contract, original source/resource gate and existing static asset gate PASS. Final Java 21 build/marine test compilation PASS (1m45s), no game launch. Next assigned work: winter/nether/Sisters armor metadata, then remaining equipment definitions.
+
+- 2026-12-06 — Codex completed the latest armor/jewelry/accessory code architecture
+  assignment: 125 accessory definitions, remaining armor/material catalogs, jewelry,
+  industry and Sisters definitions; 22 effect/state separation steps, 12 bootstrap
+  boundaries, 36 core item registrations and 26 additional relocations. Public adapters,
+  initialization order, state/network contracts and resources retained. Java 21 clean
+  and final build PASS; four existing offline suites 96,128 checks + Two Winters
+  4,853 checks PASS; five fixture source-set compilations, independent metadata,
+  source/resource, progression and static asset gates PASS. No Minecraft/GameTest
+  server launched. [Completion report](EQUIPMENT_OWNERSHIP_COMPLETION.md) and root
+  ownership index supersede earlier equipment next-step notes. Entity/boss branch
+  remains separate; in-game acceptance/performance are NOT_RUN.

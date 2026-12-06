@@ -24,25 +24,19 @@ import org.slavicmyths.content.runes.Runes;
 @EventBusSubscriber(modid="slavicmyths")
 public final class PolozRewardEvents {
  @SubscribeEvent public static void attack(AttackEntityEvent e){if(e.getEntity() instanceof ServerPlayer p&&p.getMainHandItem().is(PolozRewards.WHIP.get())){p.getPersistentData().putLong("PolozPrimaryAt",p.server.overworld().getGameTime());p.getPersistentData().putBoolean("PolozPrimaryCharged",p.getAttackStrengthScale(.5f)>.85f);}}
- @SubscribeEvent public static void tooltip(ItemTooltipEvent e){String setKey=org.slavicmyths.content.armor.ArmorSetHealth.tooltip(e.getItemStack());if(setKey!=null)e.getToolTip().add(Component.translatable(setKey));if(PolozRewards.upgrade(e.getItemStack())!=null)e.getToolTip().add(Component.translatable("poloz.upgrade_help"));}
+ @SubscribeEvent public static void tooltip(ItemTooltipEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.tooltip(e);}
  public static boolean secondary(ServerPlayer p){return EFFECT.contains(p.getUUID());}
  private static final Set<UUID> EFFECT=new HashSet<>();
- public static void refresh(LivingEntity e){if(e.level().isClientSide)return;org.slavicmyths.content.armor.ArmorSetHealth.refresh(e);apply(e,Attributes.KNOCKBACK_RESISTANCE,"poloz_set_knockback",PolozRewards.knockback(e));if(e.getHealth()>e.getMaxHealth())e.setHealth(e.getMaxHealth());}
- private static void apply(LivingEntity e,net.minecraft.core.Holder<Attribute> attr,String name,double value){var a=e.getAttribute(attr);if(a==null)return;var id=PolozContent.id(name);a.removeModifier(id);if(value>0)a.addTransientModifier(new AttributeModifier(id,value,AttributeModifier.Operation.ADD_VALUE));}
- @SubscribeEvent public static void equip(LivingEquipmentChangeEvent e){refresh(e.getEntity());}
- @SubscribeEvent public static void join(EntityJoinLevelEvent e){if(e.getEntity() instanceof LivingEntity l)refresh(l);}
- @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){refresh(e.getEntity());}
- @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){refresh(e.getEntity());}
- @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){refresh(e.getEntity());}
- @SubscribeEvent public static void mitigate(LivingDamageEvent.Pre e){if(!e.getEntity().level().isClientSide&&!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))e.setNewDamage((float)(e.getNewDamage()*(1-PolozRewards.reduction(e.getEntity()))));}
+ public static void refresh(LivingEntity e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.refresh(e);}
+ private static void apply(LivingEntity e,net.minecraft.core.Holder<Attribute> attr,String name,double value){org.slavicmyths.content.armor.rewards.PolozArmorEffects.apply(e,attr,name,value);}
+ @SubscribeEvent public static void equip(LivingEquipmentChangeEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.equip(e);}
+ @SubscribeEvent public static void join(EntityJoinLevelEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.join(e);}
+ @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.login(e);}
+ @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.respawn(e);}
+ @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.dimension(e);}
+ @SubscribeEvent public static void mitigate(LivingDamageEvent.Pre e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.mitigate(e);}
  /** Equivalent smithing-table operation: sneak-use with netherite piece in hand, two scales in inventory. */
- @SubscribeEvent public static void smith(PlayerInteractEvent.RightClickBlock e){var p=e.getEntity();var s=e.getItemStack();if(!p.isShiftKeyDown()||!p.level().getBlockState(e.getPos()).is(Blocks.SMITHING_TABLE)||PolozRewards.upgrade(s)==null)return;
-  e.setCanceled(true);e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);if(!(p instanceof ServerPlayer server))return;
-  if(!p.mayBuild()||!p.mayInteract(p.level(),e.getPos())||s.getCount()!=1)return;
-  if(Runes.inventoryCount(p,PolozContent.SCALE.get())<2){p.displayClientMessage(Component.translatable("poloz.upgrade_need"),true);return;}
-  var result=PolozRewards.upgradeCopy(s);int left=2;for(int i=0;i<p.getInventory().getContainerSize()&&left>0;i++){var material=p.getInventory().getItem(i);if(material.is(PolozContent.SCALE.get())){int n=Math.min(left,material.getCount());material.shrink(n);left-=n;}}
-  p.setItemInHand(e.getHand(),result);p.getInventory().setChanged();p.level().playSound(null,e.getPos(),SoundEvents.SMITHING_TABLE_USE,SoundSource.BLOCKS,1,1);server.containerMenu.broadcastChanges();
- }
+ @SubscribeEvent public static void smith(PlayerInteractEvent.RightClickBlock e){org.slavicmyths.content.armor.rewards.PolozArmorEffects.smith(e);}
  public static boolean eligible(ServerPlayer p,LivingEntity t){return t!=p&&t.isAlive()&&!t.isAlliedTo(p)&&!p.getUUID().equals(org.slavicmyths.kalin.KalinParty.owner(t))&&(!(t instanceof TamableAnimal pet)||!p.getUUID().equals(pet.getOwnerUUID()))&&(p.serverLevel().getServer().isPvpAllowed()||!(t instanceof net.minecraft.world.entity.player.Player));}
  private static boolean sight(ServerPlayer p,LivingEntity t){return p.hasLineOfSight(t);}
  @SubscribeEvent public static void hit(LivingDamageEvent.Post e){if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||e.getSource().getDirectEntity()!=p||!e.getSource().is(DamageTypes.PLAYER_ATTACK)||EFFECT.contains(p.getUUID()))return;

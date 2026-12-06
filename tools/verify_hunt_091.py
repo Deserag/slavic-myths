@@ -27,7 +27,7 @@ criteria=read(D/'advancements/bottled_elements.json')['criteria']['event'];asser
 java=R/'src/main/java/org/slavicmyths';source=(java/'hunt/ElementHuntMob.java').read_text();assert 'getSensing().canSee' in source and 'getOwner()!=this' in source and 'instanceof AbstractArrowEntity' in source
 assert 'deflected.clear()' in source and 'ticks>=60' in source and 'copiesUntil=level.getGameTime()+70' in source
 assert '.setBlock(' not in source and '.teleport' not in source
-star=(java/'hunt/StarCharmEffects.java').read_text();assert 'p.fallDistance=0' in star and 'now+1200' in star and 'SLOW_FALLING,100' in star and 'isFallFlying()' in star and 'PlayerEvent.Clone' in star
+star=(java/'content/accessories/hunt/StarCharmEffects.java').read_text();assert 'p.fallDistance=0' in star and 'now+1200' in star and 'SLOW_FALLING,100' in star and 'isFallFlying()' in star and 'PlayerEvent.Clone' in star
 wind=(java/'hunt/WindKnotItem.java').read_text();assert 'addCooldown(this,500)' in wind and 'MobEntity.class' in wind and 'i<28' in wind and '.hurt(' not in wind
 projection=(java/'hunt/SerpentProjection.java').read_text();assert 'xpReward=0' in projection and 'LootTables.EMPTY' in projection and 'HuntRecords' not in projection
 pouch=(java/'hunt/PouchMenu.java').read_text();assert 'new Inventory(9)' in pouch and 'ClickType.SWAP' in pouch

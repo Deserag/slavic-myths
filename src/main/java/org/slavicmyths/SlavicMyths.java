@@ -51,7 +51,7 @@ public final class SlavicMyths {
         org.slavicmyths.content.armor.regional.RegionalArmor.init();
         org.slavicmyths.savanna.SteppeWeapons.init();
         org.slavicmyths.savanna.SteppeResources.init();
-        org.slavicmyths.savanna.SteppeCloak.init();
+        org.slavicmyths.content.accessories.savanna.SteppeCloak.init();
         org.slavicmyths.nethersmithing.NetherWeapons.init();
         org.slavicmyths.infernalfurnace.InfernalFurnace.init();
         org.slavicmyths.navya.NavyaBlocks.init();
@@ -142,8 +142,8 @@ public final class SlavicMyths {
         org.slavicmyths.karachun.NightContent.init(bus);
         org.slavicmyths.morovoy.MorovoyStaff.init();
         org.slavicmyths.morovoy.MorovoyRavenContent.init(bus);
-        org.slavicmyths.sisters.SisterArtifacts.init(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.sisters.SisterArtifactCommands::register);
+        org.slavicmyths.content.accessories.sisters.SisterArtifacts.init(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.content.accessories.sisters.SisterArtifactCommands::register);
         org.slavicmyths.content.armor.sisters.SistersArmor.init();
         org.slavicmyths.content.runes.sisters.TremorRune.init();
         org.slavicmyths.content.runes.sisters.SisterRunes.init();
@@ -184,7 +184,7 @@ public final class SlavicMyths {
         org.slavicmyths.gorynych.GorynychContent.init(bus);
         org.slavicmyths.morovoy.MorovoyFireZmeyContent.init(bus);
         org.slavicmyths.ninemor.NineMorContent.init(bus);
-        org.slavicmyths.winters.WintersContent.init(bus);
+        org.slavicmyths.content.accessories.winters.WintersContent.init(bus);
         org.slavicmyths.owl.WinterOwlContent.init(bus);
         org.slavicmyths.icequeen.QueenContent.init(bus);
         org.slavicmyths.winterboss.ShipCaptainContent.init(bus);
@@ -208,7 +208,7 @@ public final class SlavicMyths {
         org.slavicmyths.worldgen.ChudRegionPlacements.TYPES.register(bus);
         org.slavicmyths.swamp.SwampStructures.STRUCTURES.register(bus);
         org.slavicmyths.swamp.SwampStructures.PIECES.register(bus);
-        org.slavicmyths.equipment.UniqueEquipment.init();
+        org.slavicmyths.content.armor.unique.UniqueEquipment.init();
         org.slavicmyths.item.ModGear.ARMOR_MATERIALS.register(bus);
         org.slavicmyths.registry.ModItemGroup.TABS.register(bus);
         org.slavicmyths.combat.WeaponCatalog.register();
@@ -240,7 +240,7 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.ships.FirstShipNetwork::register);
         bus.addListener(org.slavicmyths.rpg.RpgNetwork::register);
         bus.addListener(org.slavicmyths.content.runes.RareRuneNetwork::register);
-        bus.addListener(org.slavicmyths.equipment.ClearSightNetwork::register);
+        bus.addListener(org.slavicmyths.content.armor.unique.ClearSightNetwork::register);
         org.slavicmyths.hunt.PouchMenu.register();
         org.slavicmyths.flight.CargoMenu.register();
         bus.addListener(org.slavicmyths.flight.FlightNetwork::register);

@@ -9,7 +9,7 @@ Checkout: D:/Модификации славянского мода/slavic-myths
 Branch: refactor/weapon-architecture; starting HEAD bbdd9b3ea.
 Completed previous stage: weapon contracts and 105 equipment class relocations.
 
-1. ACTIVE: canonical immutable equipment definitions. Start with the seven base
+1. COMPLETED for armor/jewelry/accessories: canonical immutable equipment definitions. Start with the seven base
    accessories: preserve registration order, Curios slots and public facade. Then
    inventory regional armor/accessory/rune metadata and migrate coherent families.
 2. Separate server effect execution, immutable metadata, persistent state and client
@@ -66,14 +66,19 @@ Java 21 builds, static checks, offline value/codec/differential tests and compil
 of game-test sources are allowed. Preserve worlds and local changes. No performance
 claim without measurements. Record exact PASS/FAIL/NOT_RUN per stage.
 
-Codex current point: base accessory catalog and five regional armor definitions completed.
-Static equipment metadata map: docs/refactoring/EQUIPMENT_METADATA_MAP.md.
-Regional armor: independent 106-value/immutability checks, original-source/resource gate,
-Java 21 build, armor287 compilation, armor offline 173 checks and progression gate PASS.
-Marine armor (four pieces) and accessory (six identities/slots) definitions now extracted;
-independent contracts, compatibility/resource gate, static assets and Java 21 build/marine
-test compilation PASS. No game launch. Next: winter, nether and Sisters armor metadata,
-then remaining regional accessory/rune definitions. Effects/state/item bootstrap remain open.
-Detailed continuation:
-docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
+Codex current point (2026-12-06): latest assigned armor/jewelry/accessory code stage
+completed with offline validation. 125 accessory definitions across nine families,
+remaining armor/material metadata, jewelry/industry/Sisters definitions; 22 verified
+effect/state separation steps, 12 bootstrap boundaries, 36 core item registrations
+and 26 additional owned relocations. Public compatibility adapters, IDs, acquisition,
+state/packet schemas and initialization order retained. The Two Winters artifact
+remains inventory/use-based. One unchanged mixed Badlands weapon/Curios type is an
+explicit frozen exception. No boss/AI implementation or other branch merged.
+Java 21 clean/final builds PASS; 96,128 existing offline checks + 4,853 Two Winters
+checks PASS; five fixture source-set compilations and resource/source gates PASS.
+Minecraft/GameTest execution/multiplayer/visual/performance acceptance NOT_RUN.
+Report: docs/refactoring/EQUIPMENT_OWNERSHIP_COMPLETION.md.
+Checklist: docs/refactoring/EQUIPMENT_DEFINITIONS_CHECKLIST.md.
+The earlier rune relocation/regressions remain; no new rune mechanics project is
+implicitly included in the owner's final armor/accessory assignment.
 ChatGPT next slice: entity dependency map, then the first justified shared contract.

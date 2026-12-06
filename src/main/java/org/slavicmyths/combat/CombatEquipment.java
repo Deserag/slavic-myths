@@ -12,13 +12,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.slavicmyths.item.ModGear;
 @EventBusSubscriber(modid="slavicmyths")
 public final class CombatEquipment {
- public static final class PlateArmor extends ArmorItem {
-  private static final ResourceLocation WEIGHT=ResourceLocation.fromNamespaceAndPath("slavicmyths","5d907140-6313-461d-aa06-d4c6623f0800");
-  public PlateArmor(Properties properties){super(ModGear.PLATE,Type.CHESTPLATE,properties.durability(352));}
-  @Override public ItemAttributeModifiers getDefaultAttributeModifiers() {
-   return super.getDefaultAttributeModifiers().withModifierAdded(Attributes.MOVEMENT_SPEED,
-    new AttributeModifier(WEIGHT,-.05,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),EquipmentSlotGroup.CHEST);
-  }
+ public static final class PlateArmor extends org.slavicmyths.content.armor.bootstrap.BasePlateArmor {
+  public PlateArmor(Properties properties){super(properties);}
  }
  @SubscribeEvent public static void hurt(LivingIncomingDamageEvent event) {
   if(event.getEntity().level().isClientSide || event.getSource().is(DamageTypeTags.IS_PROJECTILE)

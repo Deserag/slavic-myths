@@ -42,13 +42,13 @@ public final class MarineAccessories {
     public static final DeferredHolder<Item, Item> TAILWIND_FEATHER = register(MarineAccessoryDefinition.TAILWIND_FEATHER.itemId());
     public static final DeferredHolder<Item, Item> TSAR_PIKE_BELT = register(MarineAccessoryDefinition.TSAR_PIKE_BELT.itemId());
     public static final DeferredHolder<Item, Item> ZHELVA_AMULET = register(MarineAccessoryDefinition.ZHELVA_AMULET.itemId());
-    private static final ResourceLocation TIDE_MOVE = key("tide_ring_speed");
-    private static final ResourceLocation PIKE_SWIM = key("tsar_pike_belt_swim");
-    private static final ResourceLocation SHELL_ARMOR = key("zhelva_amulet_armor");
-    private static final ResourceLocation SHELL_KNOCKBACK = key("zhelva_knockback");
-    private static final String TAILWIND_READY = "SlavicMarineTailwindReady";
 
-    private static ResourceLocation key(String name) {
+
+
+
+
+
+    static ResourceLocation key(String name) {
         return ResourceLocation.fromNamespaceAndPath("slavicmyths", name);
     }
     private static DeferredHolder<Item, Item> register(String name) {
@@ -84,84 +84,20 @@ public final class MarineAccessories {
         }
     }
 
-    private static void modifier(AttributeInstance attribute, ResourceLocation id,
-            boolean enabled, double value) {
-        if (attribute == null) return;
-        if (!enabled) attribute.removeModifier(id);
-        else if (attribute.getModifier(id) == null)
-            attribute.addTransientModifier(new AttributeModifier(id, value,
-                (id.equals(SHELL_ARMOR) || id.equals(SHELL_KNOCKBACK)) ? AttributeModifier.Operation.ADD_VALUE
-                    : AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-    }
 
-    static void apply(ServerPlayer player) {
-        boolean active = player.isAlive() && !player.isSpectator();
-        boolean wet = player.isInWaterOrBubble();
-        modifier(player.getAttribute(Attributes.MOVEMENT_SPEED), TIDE_MOVE,
-            active && wet && wears(player, "tide_ring"), .12);
-        modifier(player.getAttribute(NeoForgeMod.SWIM_SPEED), PIKE_SWIM,
-            active && wet && wears(player, "tsar_pike_belt"), .20);
-        modifier(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), SHELL_KNOCKBACK,
-            active && wears(player, "zhelva_amulet"), .2);
-        modifier(player.getAttribute(Attributes.ARMOR), SHELL_ARMOR,
-            active && wears(player, "zhelva_amulet"), 2.0);
-    }
 
-    private static void clear(ServerPlayer player) {
-        modifier(player.getAttribute(Attributes.MOVEMENT_SPEED), TIDE_MOVE, false, 0);
-        modifier(player.getAttribute(NeoForgeMod.SWIM_SPEED), PIKE_SWIM, false, 0);
-        modifier(player.getAttribute(Attributes.ARMOR), SHELL_ARMOR, false, 0);
-        modifier(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), SHELL_KNOCKBACK, false, 0);
-    }
+    static void apply(ServerPlayer player) {MarineAccessoryEffects.apply(player);}
 
-    @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        apply(player);
-        long remaining = player.getPersistentData().getLong(TAILWIND_READY)
-            - player.server.overworld().getGameTime();
-        if (remaining > 0 && remaining <= 240
-                && !player.getCooldowns().isOnCooldown(TAILWIND_FEATHER.get()))
-            player.getCooldowns().addCooldown(TAILWIND_FEATHER.get(), (int) remaining);
-    }
 
-    public static void dash(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator() || player.onGround()
-                || player.isPassenger() || player.getAbilities().flying || player.isFallFlying()
-                || player.isInWaterOrBubble() || !wears(player, "tailwind_feather")) return;
-        long now = player.server.overworld().getGameTime();
-        if (now < player.getPersistentData().getLong(TAILWIND_READY)) return;
-        Vec3 direction = player.getLookAngle().scale(.8);
-        player.setDeltaMovement(direction);
-        player.hurtMarked = true;
-        player.getPersistentData().putLong(TAILWIND_READY, now + 240);
-        player.getCooldowns().addCooldown(TAILWIND_FEATHER.get(), 240);
-    }
 
-    @SubscribeEvent public static void damage(LivingDamageEvent.Pre event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || event.getNewDamage() <= 0
-                || !player.isAlive()) return;
-        float damage = event.getNewDamage();
-        if (event.getSource().is(DamageTypes.FALL) && wears(player, "tailwind_feather")) damage *= .5F;
-        if (wears(player, "abyss_necklace") && player.isInWaterOrBubble()
-                && event.getSource().getEntity() instanceof LivingEntity attacker
-                && !(attacker instanceof Player) && attacker.isInWaterOrBubble())
-            damage *= .8F;
-        if (wears(player, "storm_bracelet")) {
-            if (event.getSource().is(DamageTypes.LIGHTNING_BOLT)) damage *= .5F;
-            else if (player.level().isThundering()
-                    && event.getSource().is(DamageTypes.MAGIC)) damage *= .85F;
-        }
-        if (damage != event.getNewDamage()) event.setNewDamage(damage);
-    }
+    @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {MarineAccessoryEffects.tick(event);}
 
-    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) clear(player);
-    }
-    @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) clear(player);
-    }
-    @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) clear(player);
-    }
+    public static void dash(ServerPlayer player) {MarineAccessoryEffects.dash(player);}
+
+    @SubscribeEvent public static void damage(LivingDamageEvent.Pre event) {MarineAccessoryEffects.damage(event);}
+
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {MarineAccessoryEffects.logout(event);}
+    @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent event) {MarineAccessoryEffects.dimension(event);}
+    @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent event) {MarineAccessoryEffects.respawn(event);}
     private MarineAccessories() {}
 }

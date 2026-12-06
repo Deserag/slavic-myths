@@ -1,4 +1,6 @@
 package org.slavicmyths.finist;
+import org.slavicmyths.content.accessories.finist.FinistQuiver;
+import org.slavicmyths.content.accessories.finist.GreyPackRing;
 import java.util.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.entity.*;

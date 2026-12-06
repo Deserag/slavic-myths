@@ -1,7 +1,7 @@
 package org.slavicmyths.verify;
 import java.nio.file.*;
 import com.google.gson.*;
-import org.slavicmyths.equipment.UniqueEquipmentRules;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentRules;
 public final class Armor287Offline {
  private static float formula(float raw,float armor,float toughness){float effective=Math.min(20,Math.max(armor*.2F,armor-raw/(2+toughness/4)));return raw*(1-effective/25);}
  public static void main(String[] args)throws Exception{

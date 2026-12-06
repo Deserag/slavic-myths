@@ -1,0 +1,66 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/content/accessories/znakharstvo/ZnakharJewelry.java",
+    "pairs": [
+      [
+        "enum Kind {\n        VITALITY(JewelryDefinition.VITALITY),\n        VAMPIRISM(JewelryDefinition.VAMPIRISM),\n        CLEANSING(JewelryDefinition.CLEANSING),\n        HEALER(JewelryDefinition.HEALER),\n        POISONER(JewelryDefinition.POISONER),\n        LAST_CHANCE(JewelryDefinition.LAST_CHANCE);\n        final String id,name,description;\n        Kind(JewelryDefinition definition){this.id=definition.id();this.name=definition.displayName();this.description=definition.description();}\n        static Kind byId(String id){for(Kind k:values())if(k.id.equals(id))return k;return null;}\n    }",
+        "enum Kind {\n        VITALITY(\"vitality\",\"живучести\",\"Дополнительные 4 HP (2 сердца).\"),\n        VAMPIRISM(\"vampirism\",\"вампиризма\",\"Восстанавливает 10% урона ближнего боя, не более 2 HP за удар.\"),\n        CLEANSING(\"cleansing\",\"очищения\",\"Снимает один обычный вредный эффект раз в 60 секунд.\"),\n        HEALER(\"healer\",\"лекаря\",\"Увеличивает получаемое исцеление на 15%.\"),\n        POISONER(\"poisoner\",\"отравителя\",\"Отравляет цель на 3 секунды; перерыв 10 секунд.\"),\n        LAST_CHANCE(\"last_chance\",\"последнего шанса\",\"Спасает от смерти, оставляя 1 HP; перерыв 15 минут.\");\n        final String id,name,description;\n        Kind(String id,String name,String description){this.id=id;this.name=name;this.description=description;}\n        static Kind byId(String id){for(Kind k:values())if(k.id.equals(id))return k;return null;}\n    }"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/accessories/sisters/SisterArtifacts.java",
+    "pairs": [
+      [
+        "SisterArtifactDefinitions.IDS",
+        "List.of(\"tryaseya\",\"gneteya\",\"ledeya\",\"agneya\",\"neveya\",\"lomeya\")"
+      ],
+      [
+        "SisterArtifactDefinitions.TYPES",
+        "List.of(\"sisters_ring\",\"sisters_necklace\",\"sisters_belt\",\"sisters_crown\",\"sisters_brooch\")"
+      ],
+      [
+        "SisterArtifactDefinitions.SLOTS",
+        "List.of(\"ring\",\"necklace\",\"belt\",\"head\",\"charm\")"
+      ],
+      [
+        "Codec.STRING.sizeLimitedListOf(SisterArtifactDefinitions.MAX_POWERS)",
+        "Codec.STRING.sizeLimitedListOf(3)"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/accessories/sisters/SisterArtifactsState.java",
+    "pairs": [
+      [
+        "safe.size()<SisterArtifactDefinitions.MAX_POWERS",
+        "safe.size()<3"
+      ],
+      [
+        "old.size()>=SisterArtifactDefinitions.MAX_POWERS",
+        "old.size()>=3"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/accessories/industry/IndustryAccessories.java",
+    "pairs": [
+      [
+        "register(IndustryAccessoryDefinition.GOGGLES.id(),IndustryAccessoryDefinition.GOGGLES.slot())",
+        "register(\"miners_goggles\",\"head\")"
+      ],
+      [
+        "register(IndustryAccessoryDefinition.RING.id(),IndustryAccessoryDefinition.RING.slot())",
+        "register(\"prospectors_ring\",\"ring\")"
+      ],
+      [
+        "register(IndustryAccessoryDefinition.AMULET.id(),IndustryAccessoryDefinition.AMULET.slot())",
+        "register(\"stone_path_amulet\",\"necklace\")"
+      ],
+      [
+        "register(IndustryAccessoryDefinition.BELT.id(),IndustryAccessoryDefinition.BELT.slot())",
+        "register(\"underground_guard_belt\",\"belt\")"
+      ]
+    ]
+  }
+]

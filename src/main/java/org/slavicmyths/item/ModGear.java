@@ -30,19 +30,9 @@ public final class ModGear {
             public Ingredient getRepairIngredient() { return repair.get(); }
         };
     }
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, "slavicmyths");
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PERUNITE_ARMOR = ARMOR_MATERIALS.register("perunite", () -> new ArmorMaterial(
-            Map.of(ArmorItem.Type.BOOTS, 2, ArmorItem.Type.LEGGINGS, 6, ArmorItem.Type.CHESTPLATE, 7, ArmorItem.Type.HELMET, 3),
-            13, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(ModItems.PERUNITE.get()),
-            List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths", "perunite"))), 1.5F, 0));
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> GAMBESON = armor("gambeson", 4, 0, false);
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PLATE = armor("plate", 7, 1, true);
-    private static DeferredHolder<ArmorMaterial, ArmorMaterial> armor(String id, int defense, float toughness, boolean plate) {
-        return ARMOR_MATERIALS.register(id, () -> new ArmorMaterial(
-                Map.of(ArmorItem.Type.HELMET, defense, ArmorItem.Type.CHESTPLATE, defense, ArmorItem.Type.LEGGINGS, defense, ArmorItem.Type.BOOTS, defense),
-                9, plate ? SoundEvents.ARMOR_EQUIP_IRON : SoundEvents.ARMOR_EQUIP_LEATHER,
-                () -> Ingredient.of(plate ? Items.IRON_INGOT : Items.LEATHER),
-                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("slavicmyths", id))), toughness, plate ? .05F : 0));
-    }
+    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = org.slavicmyths.content.armor.bootstrap.BaseArmorMaterials.ARMOR_MATERIALS;
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PERUNITE_ARMOR = org.slavicmyths.content.armor.bootstrap.BaseArmorMaterials.PERUNITE_ARMOR;
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> GAMBESON = org.slavicmyths.content.armor.bootstrap.BaseArmorMaterials.GAMBESON;
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PLATE = org.slavicmyths.content.armor.bootstrap.BaseArmorMaterials.PLATE;
     private ModGear() { }
 }

@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentRules;
+import org.slavicmyths.content.armor.unique.WindBootsMomentum;
 
 import java.util.*;
 import java.nio.file.*;
@@ -17,7 +19,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.ModItems;
-import org.slavicmyths.equipment.*;
+import org.slavicmyths.content.armor.unique.*;
 
 @GameTestHolder("slavicmyths_armor287") @PrefixGameTestTemplate(false)
 public final class Armor287GameTests {

@@ -302,7 +302,7 @@ sourceSets {
                 'org/slavicmyths/item/AmberCharmItem.java',
                 'org/slavicmyths/item/PerunCharmItem.java',
                 'org/slavicmyths/item/BerryMorsItem.java',
-                'org/slavicmyths/item/SevenLeagueBoots.java',
+                'org/slavicmyths/content/armor/travel/SevenLeagueBoots.java',
                 'org/slavicmyths/item/ThunderAxeItem.java',
                 'org/slavicmyths/combat/MaceItem.java',
                 'org/slavicmyths/combat/FlailItem.java',

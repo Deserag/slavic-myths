@@ -1,5 +1,6 @@
 """Guard equipment relocation against body, registry-resource and mixin wiring changes."""
 import hashlib,json,re
+from equipment_architecture_contract import canonical_source, normalize_names
 from pathlib import Path
 def digest(data):
  try:
@@ -15,7 +16,7 @@ for old,new in m['classes'].items():
  p=java/(new.replace('.','/')+'.java')
  assert p.is_file(),new
  assert not (java/(old.replace('.','/')+'.java')).exists(),old
- s=p.read_text(encoding='utf8');body=s[s.index('public '):]
+ s=canonical_source(p);s=normalize_names(s);body=s[s.index('public '):]
  for a,b in inverse:body=body.replace(a,b).replace(a.removeprefix('org.slavicmyths.'),b.removeprefix('org.slavicmyths.'))
  if old == 'org.slavicmyths.accessories.Accessories':
   body=body.replace('BaseAccessoryCatalog.SLOTS','Map.of("pool_ring","ring","bath_ward","charm","harvest_ring","ring",\n            "podvey_belt","belt","leshy_necklace","necklace","spark_ring","ring","gneteya_amulet","necklace")').replace('BaseAccessoryCatalog.IDS','List.of("pool_ring","bath_ward","harvest_ring","podvey_belt","leshy_necklace","spark_ring","gneteya_amulet")')

@@ -7,7 +7,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.chat.Component;
-import org.slavicmyths.equipment.UniqueEquipment;
+import org.slavicmyths.content.armor.unique.UniqueEquipment;
 
 /** Optional JEI-only source information; upgrades use the existing Armorer category. */
 @JeiPlugin
