@@ -88,6 +88,7 @@ jobs:
       - run: python tools/refactoring/underground_native_ai_contract.py
       - run: python tools/refactoring/underground_combat_rules_contract.py
       - run: python tools/refactoring/guardian_registry_rules_contract.py
+      - run: python tools/refactoring/higher_mor_rules_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -205,6 +206,11 @@ jobs:
           mkdir -p build/refactoring/guardians
           javac --release 21 -d build/refactoring/guardians src/main/java/org/slavicmyths/entity/boss/guardians/rules/GuardianCombatRules.java src/main/java/org/slavicmyths/entity/boss/guardians/ai/GuardianAttackSelection.java tools/refactoring/GuardianCombatOffline.java
           java -cp build/refactoring/guardians org.slavicmyths.refactoring.GuardianCombatOffline
+      - name: Higher Mor rule and lazy priority regression
+        run: |
+          mkdir -p build/refactoring/higher-mor
+          javac --release 21 -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/MorPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/ai/HigherAttackSelection.java tools/refactoring/HigherMorRulesOffline.java
+          java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorRulesOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity

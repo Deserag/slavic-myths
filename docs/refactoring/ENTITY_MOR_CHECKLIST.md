@@ -21,3 +21,7 @@ Read-only inventory at 726d4961f06ac65cd9fd33ebd3ee1bd43e6ec17c. Preserve existi
 | ninemor/NineMorSerpent | Distinct boss, detailed source review pending. |
 
 Existing test tooling: tools/mor-offline.gradle (morOfflineChecks), tools/likho93-offline.gradle (verifyLikho93Offline), tools/likho193-offline and tools/ninemor-visual.init.gradle; inspect current tests before enabling, no automatic game launches. Next after guardian integrated gate: higher-form rule/selector and source baseline contracts, then native execution and persistence review. Do not mark any family complete from this inventory alone.
+
+## First implementation slice
+
+Guardian final integrated gate SUCCESS (47651548997). Higher combat and passive presence rules now have canonical responsibility owners under higher/rules; original HigherRules and MorPresenceRules FQNs are compatibility facades. HigherAttackSelection under higher/ai preserves the original lazy group sweep, cloud, single sweep and ranged query sequence including kind lookup only for a selected ranged attack. Cooldown writes, target queries, RNG, native release and state sync remain in HigherMor; no change to ordinary Mor forms. Added exact inverse/source contract and Java 21 differential fixture. CI pending. Next: higher targeting and attack/zone execution, persistence boundary, presence ledger; then Morovoy and Nine Mor.

@@ -49,11 +49,15 @@ public final class HigherMor {
   if(!enemy(mob,target))return;
   mob.getLookControl().setLookAt(target,25,25);
   if(wait==0&&mob.getSensing().hasLineOfSight(target)){
-   int next=0;double d=mob.distanceTo(target);
-   if(mob.mor.kind()==5&&d<=4&&mob.level().getEntitiesOfClass(LivingEntity.class,mob.getBoundingBox().inflate(4),e->enemy(mob,e)&&mob.distanceToSqr(e)<=16&&mob.getSensing().hasLineOfSight(e)).size()>=2){next=11;}
-   else if(cloudWait==0&&(phase||mob.mor.kind()==6)){next=12;cloudWait=240;}
-   else if(d<=4){next=11;}
-   else if(d<=18&&beamWait==0){next=mob.mor.kind()==5?10:13;beamWait=phase?130:190;}
+   double d=mob.distanceTo(target);
+   int next=org.slavicmyths.entity.boss.mor.higher.ai.HigherAttackSelection.choose(
+           ()->mob.mor.kind()==5&&d<=4&&mob.level().getEntitiesOfClass(LivingEntity.class,mob.getBoundingBox().inflate(4),e->enemy(mob,e)&&mob.distanceToSqr(e)<=16&&mob.getSensing().hasLineOfSight(e)).size()>=2,
+           ()->cloudWait==0&&(phase||mob.mor.kind()==6),
+           ()->d<=4,
+           ()->d<=18&&beamWait==0,
+           ()->mob.mor.kind());
+   if(next==12)cloudWait=240;
+   if(next==10||next==13)beamWait=phase?130:190;
    if(next!=0){org.slavicmyths.hunt.LikhoCombatTrace.event(mob,"higher.begin skill="+next);org.slavicmyths.hunt.LikhoDpsProbe.begin(mob,"MOR_"+next);heading=target.getBoundingBox().getCenter().subtract(mob.getEyePosition()).normalize();mob.morSync(2,0,next);clock=0;mob.getNavigation().stop();mob.playSound(next==10?SoundEvents.EVOKER_PREPARE_ATTACK:next==13?SoundEvents.FIRE_AMBIENT:next==12?SoundEvents.FIRE_EXTINGUISH:SoundEvents.PLAYER_ATTACK_STRONG,.55F,.6F);return;}
   }
   if(mob.tickCount%10==0)mob.getNavigation().moveTo(target,phase?1.25:mob.mor.kind()==5?.8:1);

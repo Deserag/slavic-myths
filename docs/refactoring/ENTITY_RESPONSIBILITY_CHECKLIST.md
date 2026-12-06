@@ -309,3 +309,5 @@ Final Poloz NBT verification PASS (47643103158), after correcting only the test'
 ## Sanctuary guardians structural checkpoint
 
 [ENTITY_GUARDIANS_CHECKLIST.md](ENTITY_GUARDIANS_CHECKLIST.md): four native factories, three attribute builders, canonical rules, native pursuit/targeting/geometry, distinct fire and spring attack selection/execution, spring-owned hazards, common encounter tick, entity NBT and all twelve original sync slots reviewed. Initial registry CI 47648040000 and geometry CI 47650630391 SUCCESS. Static and pure Java selection/rules fixture 47651005535 SUCCESS, build pending at recording. Final actual NBT and historical guardian arena/ledger/mesh suite scheduled. No worldgen/reward/equipment/assets or runtime changes; do not mark integrated stage verified until CI completes. Next [ENTITY_MOR_CHECKLIST.md](ENTITY_MOR_CHECKLIST.md).
+
+- Guardian architecture final verified checkpoint: production run 47651231390 and expanded run 47651548997 both SUCCESS; 3438 priority/rules, 212 actual NBT, 6439 historical checks. Runtime NOT_RUN. Next Mor architecture first rule/priority slice recorded in [ENTITY_MOR_CHECKLIST.md](ENTITY_MOR_CHECKLIST.md).

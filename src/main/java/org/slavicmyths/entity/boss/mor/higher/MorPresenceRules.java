@@ -1,12 +1,18 @@
 package org.slavicmyths.entity.boss.mor.higher;
 
-/** Pure timing and geometry policy for the mor Likho's passive presence. */
+import org.slavicmyths.entity.boss.mor.higher.rules.HigherPresenceRules;
+
+/** Compatibility facade for the original passive presence rules. */
 public final class MorPresenceRules {
- public static final int SAMPLE_TICKS=10, DWELL_TICKS=20, PERIOD_TICKS=40, AIR_GRACE_TICKS=20;
- public static final double RADIUS=5, HEIGHT=1.5;
- public static boolean near(double dx,double dy,double dz){return dx*dx+dz*dz<=RADIUS*RADIUS&&Math.abs(dy)<=HEIGHT;}
- public static boolean ready(long now,long entered){return now-entered>=DWELL_TICKS;}
- public static boolean retainInAir(long now,long lastGround){return now-lastGround<=AIR_GRACE_TICKS;}
- public static boolean mayHit(long now,long next){return now>=next;}
- private MorPresenceRules(){}
+    public static final int SAMPLE_TICKS = HigherPresenceRules.SAMPLE_TICKS;
+    public static final int DWELL_TICKS = HigherPresenceRules.DWELL_TICKS;
+    public static final int PERIOD_TICKS = HigherPresenceRules.PERIOD_TICKS;
+    public static final int AIR_GRACE_TICKS = HigherPresenceRules.AIR_GRACE_TICKS;
+    public static final double RADIUS = HigherPresenceRules.RADIUS;
+    public static final double HEIGHT = HigherPresenceRules.HEIGHT;
+    public static boolean near(double dx, double dy, double dz) { return HigherPresenceRules.near(dx, dy, dz); }
+    public static boolean ready(long now, long entered) { return HigherPresenceRules.ready(now, entered); }
+    public static boolean retainInAir(long now, long lastGround) { return HigherPresenceRules.retainInAir(now, lastGround); }
+    public static boolean mayHit(long now, long next) { return HigherPresenceRules.mayHit(now, next); }
+    private MorPresenceRules() {}
 }
