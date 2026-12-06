@@ -274,3 +274,7 @@ GriffonGrabAttack owns grab victim, accumulated escape damage, carry origin and 
 ### Native area combat boundary
 
 BadlandsAreaCombat owns the six boss area/hit execution policies. Shared flat-vector operation is canonical inside this component, but validity, strict inequalities, lazy aim/phase/LOS reads, dedup and cap mutation order, control permission and secondary effects remain distinct. All six entity facades delegate. No stat, damage, resource or native attack dispatch changes. Exact historical reconstruction composes the prior hazard gates. CI pending.
+
+### Natural flock behavior completion
+
+GriffonFlockEncounter now owns natural membership search, retaliation and live anger propagation as well as both spawn transactions. Native owner loss/release, private persistence state and synchronized motion remain entity-owned deliberately. The existing typed flight adapter is allocated once per entity rather than once per tick. No scan radius, expiration, retaliation or release rules changed. Exact historical gate added. CI pending.

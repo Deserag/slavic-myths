@@ -38,6 +38,20 @@ public final class GriffonVulture extends PathfinderMob {
     private BlockPos home;
     private int rest=60,cooldown,strikeAge,flightAge,pendingFlock,spawnRetries;
     private record FlockData(UUID id,BlockPos home) implements SpawnGroupData {}
+    private final GriffonVultureFlightAI.State flightState=new GriffonVultureFlightAI.State(){
+        public int strikeAge(){return strikeAge;}
+        public void strikeAge(int value){strikeAge=value;}
+        public int flightAge(){return flightAge;}
+        public void flightAge(int value){flightAge=value;}
+        public int rest(){return rest;}
+        public void rest(int value){rest=value;}
+        public int cooldown(){return cooldown;}
+        public void cooldown(int value){cooldown=value;}
+        public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}
+        public void motion(int value){GriffonVulture.this.motion(value);}
+        public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}
+        public int randomInt(int bound){return random.nextInt(bound);}
+    };
 
     public GriffonVulture(EntityType<? extends GriffonVulture> type,Level world){super(type,world);xpReward=2;}
     public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.griffonVulture();}
@@ -67,7 +81,7 @@ public final class GriffonVulture extends PathfinderMob {
         var b=w.getBiome(p);
         return w.getLevel().dimension()==Level.OVERWORLD&&BiomePolicies.isVanillaBadlands(b)&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP)&&Mob.checkMobSpawnRules(type,w,reason,p,random);
     }
-    private List<GriffonVulture> members(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(72),v->v.isAlive()&&flock!=null&&flock.equals(v.flock));}
+    private List<GriffonVulture> members(ServerLevel w){return GriffonFlockEncounter.naturalMembers(this,w,()->flock,bird->bird.flock);}
     private boolean formFlock(ServerLevel w){
         if(!GriffonFlockEncounter.spawnNaturalFlock(this,w,()->pendingFlock,bird->{
             bird.finalizeSpawn(w,w.getCurrentDifficultyAt(bird.blockPosition()),MobSpawnType.NATURAL,new FlockData(flock,home));
@@ -83,10 +97,7 @@ public final class GriffonVulture extends PathfinderMob {
     @Override public boolean hurt(DamageSource source,float amount){
         boolean hit=super.hurt(source,amount);
         if(hit&&level() instanceof ServerLevel w&&source.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()){
-            long until=w.getGameTime()+600;
-            anger(p.getUUID(),until);
-            if(bossOwner!=null&&w.getEntity(bossOwner) instanceof GriffonBoss boss)boss.provoke(p);
-            for(var bird:members(w))bird.anger(p.getUUID(),until);
+            GriffonFlockEncounter.retaliate(this,w,p,()->bossOwner,()->members(w),GriffonVulture::anger);
         }
         return hit;
     }
@@ -111,23 +122,10 @@ public final class GriffonVulture extends PathfinderMob {
             if(pendingFlock>0)return;
         }
         if(cooldown>0)cooldown--;
-        if(tickCount%20==0)for(var bird:members(w))if(bird.angerUntil>angerUntil&&bird.aggressor!=null&&bird.angerUntil>w.getGameTime())anger(bird.aggressor,bird.angerUntil);
+        if(tickCount%20==0)GriffonFlockEncounter.propagate(w,()->members(w),()->angerUntil,bird->bird.angerUntil,bird->bird.aggressor,this::anger);
         if(isInWater()){motion(REST);setDeltaMovement(getDeltaMovement().add(0,.08,0));return;}
         var target=enemy(w);
-        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,new GriffonVultureFlightAI.State(){
-            public int strikeAge(){return strikeAge;}
-            public void strikeAge(int value){strikeAge=value;}
-            public int flightAge(){return flightAge;}
-            public void flightAge(int value){flightAge=value;}
-            public int rest(){return rest;}
-            public void rest(int value){rest=value;}
-            public int cooldown(){return cooldown;}
-            public void cooldown(int value){cooldown=value;}
-            public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}
-            public void motion(int value){GriffonVulture.this.motion(value);}
-            public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}
-            public int randomInt(int bound){return random.nextInt(bound);}
-        });
+        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,flightState);
     }
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveGriffonVulture(n,bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readGriffonVulture(n,bossOwner,flock,aggressor,home);dungeonFlock=state.dungeonFlock();bossOwner=state.bossOwner();flock=state.flock();aggressor=state.aggressor();angerUntil=state.angerUntil();home=state.home();pendingFlock=state.pendingFlock();motion(REST);}

@@ -3,6 +3,10 @@ package org.slavicmyths.entity.boss.badlands.encounter;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.IntSupplier;
+import java.util.function.Function;
+import java.util.function.LongSupplier;
+import java.util.function.Supplier;
+import java.util.function.ToLongFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,4 +66,23 @@ public static boolean spawnFlock(GriffonBoss boss,ServerLevel w,int count,Vec3 h
     }
 
 public static void releaseFlock(GriffonBoss boss,ServerLevel w){for(var v:flock(boss,w)){if(org.slavicmyths.dungeon.DungeonGuardians.guardian(boss))v.discard();else v.releaseBoss();}}
+
+    @FunctionalInterface public interface Anger {void apply(UUID id,long until);}
+    @FunctionalInterface public interface BirdAnger {void apply(GriffonVulture bird,UUID id,long until);}
+
+    /** Natural membership and retaliation; live readers preserve propagation and native event order. */
+    public static List<GriffonVulture> naturalMembers(GriffonVulture leader,ServerLevel w,Supplier<UUID> flock,Function<GriffonVulture,UUID> memberFlock){
+        return w.getEntitiesOfClass(GriffonVulture.class,leader.getBoundingBox().inflate(72),v->v.isAlive()&&flock.get()!=null&&flock.get().equals(memberFlock.apply(v)));
+    }
+
+    public static void retaliate(GriffonVulture leader,ServerLevel w,ServerPlayer p,Supplier<UUID> bossOwner,Supplier<List<GriffonVulture>> members,BirdAnger anger){
+        long until=w.getGameTime()+600;
+        anger.apply(leader,p.getUUID(),until);
+        if(bossOwner.get()!=null&&w.getEntity(bossOwner.get()) instanceof GriffonBoss boss)boss.provoke(p);
+        for(var bird:members.get())anger.apply(bird,p.getUUID(),until);
+    }
+
+    public static void propagate(ServerLevel w,Supplier<List<GriffonVulture>> members,LongSupplier angerUntil,ToLongFunction<GriffonVulture> memberUntil,Function<GriffonVulture,UUID> aggressor,Anger anger){
+        for(var bird:members.get())if(memberUntil.applyAsLong(bird)>angerUntil.getAsLong()&&aggressor.apply(bird)!=null&&memberUntil.applyAsLong(bird)>w.getGameTime())anger.apply(aggressor.apply(bird),memberUntil.applyAsLong(bird));
+    }
 }

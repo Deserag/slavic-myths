@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+from badlands_vulture_flock_contract import restore_vulture_flock
 from badlands_vulture_patrol_contract import restore_vulture_patrol
 from badlands_vulture_encounter_contract import restore_vulture_encounter
 
@@ -20,7 +21,7 @@ def restore_vulture_ai(fqcn, source):
 
 def verify():
     before = subprocess.check_output(["git", "show", M["baseline"] + ":" + M["path"]], cwd=ROOT, text=True, encoding="utf-8")
-    after = restore_vulture_patrol(OWNER, (ROOT / M["path"]).read_text(encoding="utf-8"))
+    after = restore_vulture_patrol(OWNER, restore_vulture_flock(OWNER, (ROOT / M["path"]).read_text(encoding="utf-8")))
     assert restore_vulture_ai(OWNER, restore_vulture_encounter(OWNER, after)) == before
     canonical = (ROOT / M["canonical"]).read_text(encoding="utf-8")
     old = M["old"]
