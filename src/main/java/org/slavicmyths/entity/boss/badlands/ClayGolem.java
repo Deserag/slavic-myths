@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.ClayGolemAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -291,21 +292,10 @@ public final class ClayGolem extends Monster {
  @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)cleanup(w);bar.removeAllPlayers();changeAnimation(DEATH,20,0);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(20,actionAge()+1));super.tickDeath();}
  @Override public void remove(RemovalReason r){if(level() instanceof ServerLevel w&&r.shouldDestroy())cleanup(w);bar.removeAllPlayers();super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){
-  super.addAdditionalSaveData(n);n.putInt("ClayMask",mask());n.putInt("ClayPhase",phase());n.putInt("ClayRebuilds",rebuilds);n.putLongArray("ClayReady",ready);
-  ListTag ds=new ListTag();for(float d:partDamage)ds.add(FloatTag.valueOf(d));n.put("ClayDamage",ds);
-  if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}
-  ListTag blocks=new ListTag();for(Temporary t:placed){CompoundTag q=new CompoundTag();q.putLong("Pos",t.pos().asLong());q.putLong("Until",t.expires());blocks.add(q);}n.put("ClayBlocks",blocks);
-  ListTag ts=new ListTag();for(Trap t:traps){CompoundTag q=new CompoundTag();q.putIntArray("Plan",new int[]{t.plan().minX(),t.plan().maxX(),t.plan().minZ(),t.plan().maxZ(),t.plan().y()});q.putLong("Until",t.expires());q.putInt("Phase",t.phase());ts.add(q);}n.put("ClayTraps",ts);
- }
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveClayGolem(n,mask(),phase(),rebuilds,ready,partDamage,home,placed,Temporary::pos,Temporary::expires,traps,Trap::plan,Trap::expires,Trap::phase);}
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1500D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1800D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
-  entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));rebuilds=Math.clamp(n.getInt("ClayRebuilds"),0,MAX_REBUILDS);
-  long[] cd=n.getLongArray("ClayReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));
-  ListTag ds=n.getList("ClayDamage",5);for(int i=0;i<Math.min(7,ds.size());i++)partDamage[i]=((FloatTag)ds.get(i)).getAsFloat();
-  if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));
-  placed.clear();for(var v:n.getList("ClayBlocks",10)){CompoundTag q=(CompoundTag)v;if(q.getLong("Until")>level().getGameTime())placed.add(new Temporary(BlockPos.of(q.getLong("Pos")),q.getLong("Until")));}
-  traps.clear();for(var v:n.getList("ClayTraps",10)){CompoundTag q=(CompoundTag)v;int[] a=q.getIntArray("Plan");if(a.length==5&&q.getLong("Until")>level().getGameTime()){var p=new ClayGolemBurialPlan(a[0],a[1],a[2],a[3],a[4]);if(p.valid())traps.add(new Trap(p,q.getLong("Until"),Math.clamp(q.getInt("Phase"),1,2)));}}
+  entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));var state=BadlandsBossPersistence.readClay(n,ready,partDamage,home,placed,traps,()->level().getGameTime(),Temporary::new,Trap::new);rebuilds=state.rebuilds();home=state.home();
   finish();
  }
 }

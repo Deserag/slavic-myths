@@ -132,3 +132,14 @@ selectors, 200,000 decision and callback-order assertions), with signed sequence
 wraparound, exact/adjacent range boundaries, cooldown boundaries and lazy phase,
 mask, time, LOS, airborne and geometry evaluation. It compiles only the pure
 AI and rule classes, not Minecraft. Result pending.
+
+### Boss persistence
+
+All six boss save schemas (Aspid, Basilisk, Clay Golem, Gold Lizard, Griffon,
+Copper Mistress) now delegate to persistence/BadlandsBossPersistence. Load
+sections for participant sets, cooldown arrays, home, puddles, trap/temporary
+block lists, flock/threat state and reward claims extracted. Private record types
+remain entity-local through typed factories/accessors. Native health migration,
+phase/accessor writes, motion and action reset stay in the original order in the
+facades. No NBT key, list cap, missing-field default or save filename changed.
+Exact reconstruction and save schema parity added; actual NBT fixtures next.

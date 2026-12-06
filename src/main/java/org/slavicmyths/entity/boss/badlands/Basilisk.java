@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.BasiliskAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -196,13 +197,9 @@ public final class Basilisk extends Monster {
  @Override public void die(DamageSource s){bar.removeAllPlayers();getNavigation().stop();puddles.clear();shots.clear();if(level() instanceof ServerLevel w)for(var guard:w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())))guard.discard();change(DEATH);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(DEATH_TICKS,age()+1));deathTime++;if(deathTime>=DEATH_TICKS&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){
-  super.addAdditionalSaveData(n);n.putBoolean("BasiliskScaled",scaled);n.putInt("BasiliskPhase",phase());n.putLongArray("BasiliskReady",ready);
-  if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}
-  ListTag zones=new ListTag();for(Puddle p:puddles){CompoundTag t=new CompoundTag();t.putDouble("X",p.position.x);t.putDouble("Y",p.position.y);t.putDouble("Z",p.position.z);t.putLong("Until",p.until);zones.add(t);}n.put("BasiliskPuddles",zones);n.putInt("BasiliskSequence",sequence);
- }
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveBasilisk(n,scaled,phase(),ready,home,puddles,Puddle::position,Puddle::until,sequence);}
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()>=1200&&hp.getBaseValue()<=3000&&(hp.getBaseValue()-1200)%360==0){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(healthForPlayers(1+(int)((hp.getBaseValue()-1200)/360)));setHealth(CreatureHealthBalance.proportional(old,max,getMaxHealth()));}scaled=n.getBoolean("BasiliskScaled");entityData.set(PHASE,Math.max(BasiliskRules.phase(getHealth(),getMaxHealth()),Math.clamp(n.getInt("BasiliskPhase"),1,2)));getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(phase()==2?SPEED_II:SPEED_I);
-  long[] data=n.getLongArray("BasiliskReady");System.arraycopy(data,0,ready,0,Math.min(data.length,ready.length));if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));puddles.clear();for(var v:n.getList("BasiliskPuddles",10)){CompoundTag t=(CompoundTag)v;if(puddles.size()<8)puddles.add(new Puddle(new Vec3(t.getDouble("X"),t.getDouble("Y"),t.getDouble("Z")),t.getLong("Until")));}sequence=n.getInt("BasiliskSequence");change(getHealth()<=0?DEATH:IDLE);
+  var state=BadlandsBossPersistence.readBasilisk(n,ready,home,puddles,Puddle::new);home=state.home();sequence=state.sequence();change(getHealth()<=0?DEATH:IDLE);
  }
 }

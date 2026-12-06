@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.GoldLizardAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -116,6 +117,6 @@ public final class GoldLizard extends net.minecraft.world.entity.monster.Monster
  @Override public void die(DamageSource s){bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(duration(DEATH),actionAge()+1));super.tickDeath();}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("GoldLizardPhase",phase());n.putLongArray("GoldLizardReady",ready);if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GoldLizardRules.phase(phaseHealth()),Math.clamp(n.getInt("GoldLizardPhase"),1,3)));long[] cd=n.getLongArray("GoldLizardReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));finish();}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveGoldLizard(n,phase(),ready,home);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GoldLizardRules.phase(phaseHealth()),Math.clamp(n.getInt("GoldLizardPhase"),1,3)));home=BadlandsBossPersistence.readGoldLizard(n,ready,home);finish();}
 }

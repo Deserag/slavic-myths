@@ -34,6 +34,7 @@ jobs:
       - run: python tools/refactoring/badlands_stone_contract.py
       - run: python tools/refactoring/badlands_ai_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
+      - run: python tools/refactoring/badlands_boss_persistence_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.AspidAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -350,19 +351,12 @@ public final class Aspid extends Monster {
     }
     @Override public void die(DamageSource source){bar.removeAllPlayers();air(false);getNavigation().stop();change(DEATH);super.die(source);}
     @Override protected void tickDeath(){entityData.set(AGE,Math.min(DEATH.duration,age()+1));deathTime++;if(deathTime>=DEATH.duration&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
-    @Override public void addAdditionalSaveData(CompoundTag n){
-        super.addAdditionalSaveData(n);n.putInt("AspidPhase",phase());n.putFloat("AspidHeat",heat());n.putInt("AspidCooling",cooling());n.putBoolean("AspidAir",airborne());n.putBoolean("AspidOverheat",overheatPending);n.putInt("AspidAirTicks",airTicks);n.putInt("AspidGroundTicks",groundTicks);
-        n.putLongArray("AspidReady",ready);ListTag list=new ListTag();for(UUID id:participants){CompoundTag t=new CompoundTag();t.putUUID("Id",id);list.add(t);}n.put("AspidPlayers",list);
-        if(home!=null){n.putDouble("AspidHomeX",home.x);n.putDouble("AspidHomeY",home.y);n.putDouble("AspidHomeZ",home.z);}
-    }
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveAspid(n,phase(),heat(),cooling(),airborne(),overheatPending,airTicks,groundTicks,ready,participants,home);}
     @Override public void readAdditionalSaveData(CompoundTag n){
-        super.readAdditionalSaveData(n);participants.clear();for(var v:n.getList("AspidPlayers",10)){CompoundTag t=(CompoundTag)v;if(t.hasUUID("Id")&&participants.size()<MAX_PLAYERS)participants.add(t.getUUID("Id"));}
+        super.readAdditionalSaveData(n);BadlandsBossPersistence.readAspidParticipants(n,participants);
         float hp=getHealth(),oldMax=getMaxHealth();getAttribute(Attributes.MAX_HEALTH).setBaseValue(maximum(participants.size()));setHealth(CreatureHealthBalance.proportional(hp,oldMax,getMaxHealth()));
         entityData.set(PHASE,AspidRules.phase(getHealth(),getMaxHealth(),n.getInt("AspidPhase")));
-        entityData.set(HEAT,(float)AspidRules.heat(n.getFloat("AspidHeat"),0));entityData.set(COOLING,Math.clamp(n.getInt("AspidCooling"),0,OVERHEAT_TICKS));overheatPending=n.getBoolean("AspidOverheat");
-        airTicks=Math.clamp(n.getInt("AspidAirTicks"),0,600);groundTicks=Math.clamp(n.getInt("AspidGroundTicks"),0,600);
-        long[] cd=n.getLongArray("AspidReady");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));
-        if(n.contains("AspidHomeX"))home=new Vec3(n.getDouble("AspidHomeX"),n.getDouble("AspidHomeY"),n.getDouble("AspidHomeZ"));
+        entityData.set(HEAT,(float)AspidRules.heat(n.getFloat("AspidHeat"),0));entityData.set(COOLING,Math.clamp(n.getInt("AspidCooling"),0,OVERHEAT_TICKS));var state=BadlandsBossPersistence.readAspidState(n,ready,home);overheatPending=state.overheatPending();airTicks=state.airTicks();groundTicks=state.groundTicks();home=state.home();
         air(n.getBoolean("AspidAir"));applyAttributes();change(IDLE);if(airborne())beginLand(false);rest=30;
     }
 }

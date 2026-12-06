@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.GriffonBossAttackAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
@@ -325,15 +326,9 @@ public final class GriffonBoss extends PathfinderMob {
     @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)releaseFlock(w);grabbed=null;bar.removeAllPlayers();entityData.set(ACTION,DEATH);entityData.set(AGE,0);super.die(s);}
     @Override protected void tickDeath(){entityData.set(AGE,Math.min(duration(DEATH),actionAge()+1));super.tickDeath();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();if(level() instanceof ServerLevel w&&r.shouldDestroy())releaseFlock(w);super.remove(r);}
-    @Override public void addAdditionalSaveData(CompoundTag n){
-        super.addAdditionalSaveData(n);n.putInt("GriffonPhase",phase());n.putInt("FlockSize",flockSize);n.putBoolean("FlockCreated",flockCreated);n.putBoolean("CallUsed",callUsed);n.putInt("Reinforcements",reinforcements);n.putLongArray("Ready",ready);n.putFloat("LeftWing",leftDamage);n.putFloat("RightWing",rightDamage);n.putInt("GroundWindow",groundWindow);
-        if(home!=null){n.putDouble("HomeX",home.x);n.putDouble("HomeY",home.y);n.putDouble("HomeZ",home.z);}
-        ListTag list=new ListTag();threats.forEach((id,until)->{CompoundTag t=new CompoundTag();t.putUUID("Player",id);t.putLong("Until",until);list.add(t);});n.put("Threats",list);
-    }
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveGriffonBoss(n,phase(),flockSize,flockCreated,callUsed,reinforcements,ready,leftDamage,rightDamage,groundWindow,home,threats);}
     @Override public void readAdditionalSaveData(CompoundTag n){
-        super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GriffonBossRules.phase(phaseHealth()),Math.clamp(n.getInt("GriffonPhase"),1,2)));flockSize=n.getInt("FlockSize");flockCreated=n.getBoolean("FlockCreated");callUsed=n.getBoolean("CallUsed");reinforcements=n.contains("Reinforcements")?Math.clamp(n.getInt("Reinforcements"),0,REINFORCEMENTS):REINFORCEMENTS;long[] cd=n.getLongArray("Ready");System.arraycopy(cd,0,ready,0,Math.min(cd.length,ready.length));leftDamage=n.getFloat("LeftWing");rightDamage=n.getFloat("RightWing");groundWindow=n.getInt("GroundWindow");
-        if(n.contains("HomeX"))home=new Vec3(n.getDouble("HomeX"),n.getDouble("HomeY"),n.getDouble("HomeZ"));
-        threats.clear();for(var v:n.getList("Threats",10)){CompoundTag t=(CompoundTag)v;if(t.hasUUID("Player"))threats.put(t.getUUID("Player"),t.getLong("Until"));}
+        super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(GriffonBossRules.phase(phaseHealth()),Math.clamp(n.getInt("GriffonPhase"),1,2)));var state=BadlandsBossPersistence.readGriffon(n,ready,home,threats);flockSize=state.flockSize();flockCreated=state.flockCreated();callUsed=state.callUsed();reinforcements=state.reinforcements();leftDamage=state.leftDamage();rightDamage=state.rightDamage();groundWindow=state.groundWindow();home=state.home();
         air(false);finish();
     }
 }

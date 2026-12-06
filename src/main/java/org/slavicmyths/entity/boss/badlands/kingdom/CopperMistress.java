@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
@@ -307,17 +308,10 @@ public final class CopperMistress extends Monster {
         }
     }
     @Override public void remove(RemovalReason r){if(level() instanceof ServerLevel w)cleanup(w);super.remove(r);}
-    @Override public void addAdditionalSaveData(CompoundTag n){
-        super.addAdditionalSaveData(n);n.putBoolean("CopperPassed",passed());n.putBoolean("CopperActive",fighting());if(home!=null)n.putLong("CopperHome",BlockPos.containing(home).asLong());
-        n.putLongArray("CopperReady",ready);
-        net.minecraft.nbt.ListTag ids=new net.minecraft.nbt.ListTag();for(UUID id:participants)ids.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));n.put("CopperParticipants",ids);
-        net.minecraft.nbt.ListTag claims=new net.minecraft.nbt.ListTag();for(UUID id:rewardClaims)claims.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));n.put("CopperRewardClaims",claims);
-    }
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveCopperMistress(n,passed(),fighting(),home,ready,participants,rewardClaims);}
     @Override public void readAdditionalSaveData(CompoundTag n){
-        super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1600D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}if(n.contains("CopperHome"))home=Vec3.atBottomCenterOf(BlockPos.of(n.getLong("CopperHome")));
+        super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1600D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}home=BadlandsBossPersistence.readCopperHome(n,home);
         entityData.set(ACTIVE,n.getBoolean("CopperActive"));if(n.getBoolean("CopperPassed")){entityData.set(ACTION,Skill.YIELD.ordinal());entityData.set(PHASE,4);entityData.set(ACTIVE,false);setHealth(FLOOR);}
-        long[] old=n.getLongArray("CopperReady");System.arraycopy(old,0,ready,0,Math.min(old.length,ready.length));
-        for(var tag:n.getList("CopperParticipants",8))try{participants.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}
-        rewardClaims.clear();for(var tag:n.getList("CopperRewardClaims",8))try{rewardClaims.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}
+        BadlandsBossPersistence.readCopperClaims(n,ready,participants,rewardClaims);
     }
 }
