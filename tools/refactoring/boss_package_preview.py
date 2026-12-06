@@ -13,47 +13,47 @@ BASE="fe1729fbd72bdaa263616ef6ae22bf0868ee91d5"
 # world generation, and visual models remain in their existing domains.
 GROUPS = {
  "badlands": ("badlands", "Aspid Basilisk BasiliskGuard ClayGolem ClayGolemMinion GoldLizard GriffonBoss"),
- "badlands.kingdom": ("badlands", "CopperMistress CopperTrialGolem CopperTrialVisual MalachiteGuard"),
+ "badlands.kingdom": ("badlands.kingdom", "CopperMistress CopperTrialGolem CopperTrialVisual MalachiteGuard"),
  "bandit": ("bandits", "BanditEntity NightingaleEntity"),
- "bayun": ("story", "BayunEntity"),
+ "bayun": ("story.bayun", "BayunEntity"),
  "blackcinder": ("nether.cinder", "CinderMob CinderCoal CinderSpike"),
- "bogatyr": ("bogatyr", "CombatEntity IdolishcheEntity IdolishcheHand IlyaEntity"),
+ "bogatyr": ("bogatyr.core", "CombatEntity IdolishcheEntity IdolishcheHand IlyaEntity"),
  "burningislands": ("nether.islands", "IslandsMob"),
  "depth": ("water", "ElderVodyanoy"),
  "desert": ("desert", "AntEntity AntMinionEntity AntQueenEntity HalaEntity IndrikEntity LamyaEntity SandKingEntity StormIdolEntity"),
- "dozhinnik": ("seasonal", "DozhinnikBoss DozhinnikRoot"),
+ "dozhinnik": ("seasonal.dozhinnik", "DozhinnikBoss DozhinnikRoot"),
  "earth": ("elemental", "EarthActor EarthServant EarthSpirit"),
- "finist": ("bogatyr", "BannerEntity FalconActor FinistEntity KartausEntity"),
- "firebird": ("story", "FirebirdEntity"),
- "gorynych": ("serpent", "Gorynych GorynychHead BreathCloud BreathShot"),
+ "finist": ("bogatyr.finist", "BannerEntity FalconActor FinistEntity KartausEntity"),
+ "firebird": ("story.firebird", "FirebirdEntity"),
+ "gorynych": ("serpent.gorynych", "Gorynych GorynychHead BreathCloud BreathShot"),
  "guardians": ("guardians", "GuardianEntity FireGuardian SpringKeeper WaterEcho WaterPrison"),
- "icequeen": ("winter", "IceQueen QueenMinion"),
- "kalin": ("bogatyr", "KalinEntity KalinSoldier WarHorse"),
- "karachun": ("winter", "Karachun NightRaven NightBlade"),
- "kupala": ("seasonal", "KupalaBoss"),
+ "icequeen": ("winter.icequeen", "IceQueen QueenMinion"),
+ "kalin": ("bogatyr.kalin", "KalinEntity KalinSoldier WarHorse"),
+ "karachun": ("winter.karachun", "Karachun NightRaven NightBlade"),
+ "kupala": ("seasonal.kupala", "KupalaBoss"),
  "kurgan": ("kurgan", "KurganCreature"),
  "losthalls": ("nether.halls", "PostenMob ShadowDecoy"),
- "marinka": ("bogatyr", "WitchActor MarinkaEntity DobrynyaEntity TurMinion HexAnchor WitchBolt WitchRune"),
- "maslenitsa": ("seasonal", "MaslenitsaBoss MaslenitsaPreview"),
- "morovoy": ("mor", "MorovoyFireZmey MorovoyRaven MorovoyZmeyBolt MorovoyZmeyField RavenBlightBolt RavenMiasma"),
- "morozko": ("winter", "Morozko IceDouble PlayerDouble FrostHazard FrostShard"),
+ "marinka": ("bogatyr.marinka", "WitchActor MarinkaEntity DobrynyaEntity TurMinion HexAnchor WitchBolt WitchRune"),
+ "maslenitsa": ("seasonal.maslenitsa", "MaslenitsaBoss MaslenitsaPreview"),
+ "morovoy": ("mor.morovoy", "MorovoyFireZmey MorovoyRaven MorovoyZmeyBolt MorovoyZmeyField RavenBlightBolt RavenMiasma ZmeyBreathAttackGoal"),
+ "morozko": ("winter.morozko", "Morozko IceDouble PlayerDouble FrostHazard FrostShard"),
  "navya": ("nether.navya", "NavyaMob NavyaRoots NavyaShot"),
  "netherboss": ("nether.ritual", "NetherSummonBoss NetherRetainer"),
- "ninemor": ("mor", "NineMorSerpent NineMorShot NineMorSkillEffect"),
- "poloz": ("serpent", "GreatPoloz PolozPart PolozGlob PolozStoneSpike"),
+ "ninemor": ("mor.ninemor", "NineMorSerpent"),
+ "poloz": ("serpent.poloz", "GreatPoloz PolozPart PolozGlob PolozStoneSpike"),
  "posad.boss": ("nether.posad", "PosadBoss"),
- "savanna": ("savanna", "Div Polkan Skarapeya SavannaAnimal PolkanMissile"),
+ "savanna": ("savanna", "Div Polkan Skarapeya SavannaAnimal PolkanMissile CooperativeHunt JackalPacks HyenaPacks SteppeDrops DivCurse SkarapeyaPoison"),
  "sisters": ("sisters", "AgneyaBoss GluheyaBoss LedeyaBoss LomeyaBoss NeveyaBoss SisterBoss ViyBoss FeverSpirit ViyServant BoneBarrier NeveyaBolt SisterBolt SistersZone"),
- "skim": ("bogatyr", "SkimActor AlyoshaEntity SkimBeastEntity AlyoshaArrow"),
+ "skim": ("bogatyr.skim", "SkimActor AlyoshaEntity SkimBeastEntity AlyoshaArrow"),
  "underground": ("underground", "EncounterMob RoomBoss Kladovik LargePodzemnik Podzemnik StoneSpike ThrownStone"),
  "volkolak": ("hunt", "CursedVolkolak"),
- "winterboss": ("winter", "ShipCaptain ShipCaptainAxe"),
- "wolf": ("story", "GreyWolf"),
- "mor": ("mor", "HigherMor HigherRules HigherSnapshot MorPresence MorPresenceRules"),
+ "winterboss": ("winter.captain", "ShipCaptain ShipCaptainAxe"),
+ "wolf": ("story.wolf", "GreyWolf"),
+ "mor": ("mor.higher", "HigherMor HigherRules HigherSnapshot MorPresence MorPresenceRules"),
  "combat": ("shared", "CreatureBossBar BossBarPalette"),
 }
 PACKAGE=re.compile(r"(?m)^\s*package\s+([\w.]+)\s*;")
-IMPORT=re.compile(r"(?m)^\s*import\s+(static\s+)?([\w.*]+)\s*;")
+IMPORT=re.compile(r"\bimport\s+(static\s+)?([\w.*]+)\s*;")
 HEADER=re.compile(r"(?m)^\s*(?:package|import)\s+(?:static\s+)?[\w.*]+\s*;[^\S\n]*\n?")
 TOKEN=re.compile(r"\b[A-Za-z_$][\w$]*\b")
 COMMENTS=re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
@@ -72,7 +72,7 @@ def boundary(a):
 def unqualified(name,body):
  return re.search(r"(?<![\w$.])"+re.escape(name)+r"(?![\w$])",body) is not None
 def body(s):
- return COMMENTS.sub(" ", HEADER.sub("",s))
+ return IMPORT.sub("", COMMENTS.sub(" ", PACKAGE.sub("",s)))
 def has_public_type(s,n):
  return bool(re.search(r"\bpublic\s+(?:(?:abstract|final|sealed|non-sealed|strictfp)\s+)*(?:class|interface|enum|record)\s+"+re.escape(n)+r"\b",body(s)))
 
