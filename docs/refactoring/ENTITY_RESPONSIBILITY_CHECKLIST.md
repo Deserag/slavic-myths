@@ -143,3 +143,9 @@ and branch-specific consumer inventory. Build and gate pending; local repository
 checkout still unavailable (DNS). No runtime launch. Next: use canonical imports
 in all eight desert entity facades; then consume reverse-reference report and move
 family-owned geometry/sounds/encounter components in coherent groups.
+
+- All eight desert entity facades now directly import canonical rules: AntEntity,
+  AntQueenEntity, AntMinionEntity, HalaEntity, IndrikEntity, LamyaEntity,
+  SandKingEntity, StormIdolEntity. Exact reverse-import comparison PASS; no entity
+  method body change. Remaining external consumers will be classified by the
+  desert-rules-consumers report before further relocations.

@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
-import static org.slavicmyths.desert.AntRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.AntRules.*;
 public final class AntQueenEntity extends AntEntity implements LivingThreatBoss {
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.ant_queen","Королева муравьёв"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
  private final Part[] parts=new Part[AntGeometry.GROUPS.length];private final int[] cd=new int[15];

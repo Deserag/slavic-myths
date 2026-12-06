@@ -31,7 +31,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.joml.Vector3f;
 import org.slavicmyths.combat.*;
-import static org.slavicmyths.desert.SandKingRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.SandKingRules.*;
 public final class SandKingEntity extends Monster implements LivingThreatBoss {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(SandKingEntity.class,EntityDataSerializers.INT),START=SynchedEntityData.defineId(SandKingEntity.class,EntityDataSerializers.INT),PHASE=SynchedEntityData.defineId(SandKingEntity.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> MIRROR=SynchedEntityData.defineId(SandKingEntity.class,EntityDataSerializers.BOOLEAN),LANDED=SynchedEntityData.defineId(SandKingEntity.class,EntityDataSerializers.BOOLEAN);

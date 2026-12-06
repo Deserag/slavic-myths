@@ -28,7 +28,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.desert.oasis.LostOasisRecords;
-import static org.slavicmyths.desert.LamyaRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.LamyaRules.*;
 
 public final class LamyaEntity extends Monster implements LivingThreatBoss {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(LamyaEntity.class,EntityDataSerializers.INT),START=SynchedEntityData.defineId(LamyaEntity.class,EntityDataSerializers.INT),STAGGER=SynchedEntityData.defineId(LamyaEntity.class,EntityDataSerializers.INT);

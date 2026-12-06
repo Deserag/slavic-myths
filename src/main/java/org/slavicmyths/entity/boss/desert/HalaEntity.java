@@ -1,7 +1,7 @@
 package org.slavicmyths.entity.boss.desert;
 
 import org.slavicmyths.desert.HalaGeometry;
-import org.slavicmyths.desert.HalaRules;
+import org.slavicmyths.entity.boss.desert.rules.HalaRules;
 import org.slavicmyths.desert.HalaSounds;
 import org.slavicmyths.desert.SolarBurnEffect;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
-import static org.slavicmyths.desert.HalaRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.HalaRules.*;
 
 public final class HalaEntity extends Monster implements LivingThreatBoss {
  private final java.util.Set<ServerPlayer> templeViewers=new java.util.HashSet<>();

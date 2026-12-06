@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.combat.CombatTargeting;
-import static org.slavicmyths.desert.AntRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.AntRules.*;
 public final class AntMinionEntity extends AntEntity {
  private final boolean flying;private UUID owner,locked;private boolean playerBound,accessoryBound;private long playerUntil;private int slot,rest,anger,orphan,flee;private boolean dispersing,fired;
  public AntMinionEntity(EntityType<? extends AntMinionEntity> t,Level w,boolean flying){super(t,w);this.flying=flying;xpReward=0;}

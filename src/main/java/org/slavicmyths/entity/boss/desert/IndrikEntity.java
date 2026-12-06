@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
-import static org.slavicmyths.desert.IndrikRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.IndrikRules.*;
 
 public final class IndrikEntity extends Monster implements LivingThreatBoss {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(IndrikEntity.class,EntityDataSerializers.INT), START=SynchedEntityData.defineId(IndrikEntity.class,EntityDataSerializers.INT);

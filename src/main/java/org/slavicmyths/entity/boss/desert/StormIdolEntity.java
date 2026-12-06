@@ -26,7 +26,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.desert.winds.FourWindsRecords;
-import static org.slavicmyths.desert.StormIdolRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.StormIdolRules.*;
 
 public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(StormIdolEntity.class,EntityDataSerializers.INT),START=SynchedEntityData.defineId(StormIdolEntity.class,EntityDataSerializers.INT);

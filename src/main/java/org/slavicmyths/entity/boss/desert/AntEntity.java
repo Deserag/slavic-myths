@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
-import static org.slavicmyths.desert.AntRules.*;
+import static org.slavicmyths.entity.boss.desert.rules.AntRules.*;
 public abstract class AntEntity extends Monster {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(AntEntity.class,EntityDataSerializers.INT),START=SynchedEntityData.defineId(AntEntity.class,EntityDataSerializers.INT);
  protected AntEntity(EntityType<? extends AntEntity> type,Level level){super(type,level);}
