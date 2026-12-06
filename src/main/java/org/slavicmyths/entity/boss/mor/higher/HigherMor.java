@@ -33,7 +33,7 @@ public final class HigherMor {
   if(mob.morState()!=2){presence.clear();return;}
   presence.tick();
   if(mob.tickCount%240==0)mob.playSound(mob.mor.kind()==5?SoundEvents.WITCH_AMBIENT:SoundEvents.RAVAGER_AMBIENT,.4F,.55F);
-  if(!phase&&HigherRules.phase2(mob.getHealth(),mob.getMaxHealth())&&(mob.mor.kind()!=5||mob.morSkill()==0)){phase=true;org.slavicmyths.hunt.LikhoCombatTrace.event(mob,"higher.phase");mob.morSync(2,0,15);clock=0;cloudWait=0;mob.playSound(mob.mor.kind()==5?SoundEvents.WITCH_CELEBRATE:SoundEvents.RAVAGER_ROAR,.7F,.55F);}
+  if(!phase&&HigherRules.phase2(mob.getHealth(),mob.getMaxHealth())&&(mob.mor.kind()!=5||mob.morSkill()==0)){phase=true;org.slavicmyths.hunt.LikhoCombatTrace.event(mob,"higher.phase");mob.morSync(2,0,org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.PHASE_CLOUD);clock=0;cloudWait=0;mob.playSound(mob.mor.kind()==5?SoundEvents.WITCH_CELEBRATE:SoundEvents.RAVAGER_ROAR,.7F,.55F);}
   if(groundWait>0)groundWait--;else {groundWait=HigherRules.groundPeriod(mob.mor.kind(),phase);org.slavicmyths.entity.boss.mor.higher.combat.HigherAttackExecution.zone(mob,false);}
   wait=Math.max(0,wait-1);beamWait=Math.max(0,beamWait-1);cloudWait=Math.max(0,cloudWait-1);
   org.slavicmyths.entity.boss.mor.higher.ai.HigherTargeting.refresh(mob);
@@ -52,9 +52,9 @@ public final class HigherMor {
            ()->d<=4,
            ()->d<=18&&beamWait==0,
            ()->mob.mor.kind());
-   if(next==12)cloudWait=240;
-   if(next==10||next==13)beamWait=phase?130:190;
-   if(next!=0){org.slavicmyths.hunt.LikhoCombatTrace.event(mob,"higher.begin skill="+next);org.slavicmyths.hunt.LikhoDpsProbe.begin(mob,"MOR_"+next);heading=target.getBoundingBox().getCenter().subtract(mob.getEyePosition()).normalize();mob.morSync(2,0,next);clock=0;mob.getNavigation().stop();mob.playSound(next==10?SoundEvents.EVOKER_PREPARE_ATTACK:next==13?SoundEvents.FIRE_AMBIENT:next==12?SoundEvents.FIRE_EXTINGUISH:SoundEvents.PLAYER_ATTACK_STRONG,.55F,.6F);return;}
+   if(next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.CLOUD)cloudWait=240;
+   if(next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.BEAM||next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.EMBER)beamWait=phase?130:190;
+   if(next!=0){org.slavicmyths.hunt.LikhoCombatTrace.event(mob,"higher.begin skill="+next);org.slavicmyths.hunt.LikhoDpsProbe.begin(mob,"MOR_"+next);heading=target.getBoundingBox().getCenter().subtract(mob.getEyePosition()).normalize();mob.morSync(2,0,next);clock=0;mob.getNavigation().stop();mob.playSound(next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.BEAM?SoundEvents.EVOKER_PREPARE_ATTACK:next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.EMBER?SoundEvents.FIRE_AMBIENT:next==org.slavicmyths.entity.boss.mor.higher.rules.HigherCombatRules.CLOUD?SoundEvents.FIRE_EXTINGUISH:SoundEvents.PLAYER_ATTACK_STRONG,.55F,.6F);return;}
   }
   if(mob.tickCount%10==0)mob.getNavigation().moveTo(target,phase?1.25:mob.mor.kind()==5?.8:1);
  }
