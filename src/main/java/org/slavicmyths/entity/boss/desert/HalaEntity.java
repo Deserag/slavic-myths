@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
 import org.slavicmyths.entity.boss.desert.rules.HalaRules;
@@ -50,7 +51,7 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
  private boolean landed;
  private static final class Shot {Vec3 pos,velocity;final double radius;final float damage;final int heat;int life;Shot(Vec3 p,Vec3 v,double r,float d,int h,int l){pos=p;velocity=v;radius=r;damage=d;heat=h;life=l;}}
  public HalaEntity(EntityType<? extends HalaEntity> type,Level world){super(type,world);xpReward=180;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,5).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.23);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.hala();}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);}
  public int action(){return entityData.get(ACTION);}

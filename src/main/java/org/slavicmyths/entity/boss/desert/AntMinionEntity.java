@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.sound.AntSounds;
 import org.slavicmyths.desert.DesertWeaponTargeting;
@@ -17,7 +18,7 @@ import static org.slavicmyths.entity.boss.desert.rules.AntRules.*;
 public final class AntMinionEntity extends AntEntity {
  private final boolean flying;private UUID owner,locked;private boolean playerBound,accessoryBound;private long playerUntil;private int slot,rest,anger,orphan,flee;private boolean dispersing,fired;
  public AntMinionEntity(EntityType<? extends AntMinionEntity> t,Level w,boolean flying){super(t,w);this.flying=flying;xpReward=0;}
- public static AttributeSupplier.Builder attributes(boolean f){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,f?FLYING_HP:WORKER_HP).add(Attributes.ATTACK_DAMAGE,f?3:4).add(Attributes.ARMOR,0).add(Attributes.MOVEMENT_SPEED,f?.38:.32).add(Attributes.FOLLOW_RANGE,f?32:24);}
+ public static AttributeSupplier.Builder attributes(boolean f){return DesertEntityAttributes.antMinion(f);}
  @Override public int kind(){return flying?FLYING:WORKER;}
  public UUID ownerId(){return owner;}
  public boolean playerBound(){return playerBound;}

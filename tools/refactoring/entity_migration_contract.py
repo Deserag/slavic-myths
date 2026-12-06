@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 from desert_registry_contract import restore_content
+from desert_attribute_contract import restore_attributes
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -112,6 +113,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_attributes(row["new"], current)
         assert expected_body(before, row, renames) == normalized(current, renames), f"Moved class body changed: {new}"
     for row in manifest["registration_baselines"]:
         path = row["path"]

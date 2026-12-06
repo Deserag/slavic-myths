@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.combat.SandKingDamage;
 import org.slavicmyths.entity.boss.desert.geometry.SandKingGeometry;
@@ -62,7 +63,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   @Override public boolean hurt(DamageSource source,float amount){return getParent().hurtPart(source,amount,GEO.multiplier(index));}
  }
  public SandKingEntity(EntityType<? extends SandKingEntity> type,Level level){super(type,level);xpReward=180;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.27);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.sandKing();}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(PHASE,1);b.define(MIRROR,false);b.define(LANDED,false);}
  @Override public boolean isMultipartEntity(){return true;}

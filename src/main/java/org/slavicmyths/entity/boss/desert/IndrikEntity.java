@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.geometry.IndrikGeometry;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
@@ -44,7 +45,7 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
  private final List<Shard> shards=new ArrayList<>();
  private record Shard(Vec3 pos,Vec3 vel,int ttl){}
  public IndrikEntity(EntityType<? extends IndrikEntity> type,Level w){super(type,w);xpReward=220;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.ARMOR,16).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.25);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.indrik();}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);}
  public int action(){return entityData.get(ACTION);}

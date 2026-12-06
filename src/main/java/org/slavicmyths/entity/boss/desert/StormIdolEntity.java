@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.sound.StormIdolSounds;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
@@ -38,7 +39,7 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
  private final Vec3[] previous=new Vec3[FISTS];
  private Vec3 home; private UUID locked; private float lockedYaw; private int recovery,sequence,lastTick=-1;
  public StormIdolEntity(EntityType<? extends StormIdolEntity> type,Level w){super(type,w);xpReward=260;setPersistenceRequired();setNoGravity(true);for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);for(int i=0;i<FISTS;i++)hits.add(new HashSet<>());}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.28);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.stormIdol();}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(TX,0F);b.define(TY,0F);b.define(TZ,0F);}
  public int action(){return entityData.get(ACTION);}

@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.desert.AntContent;
 import org.slavicmyths.entity.boss.desert.geometry.AntGeometry;
@@ -32,7 +33,7 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
  private int cachedAction=-1;private float cachedProgress=-1;private java.util.List<AntGeometry.Box> cachedPose;
  private float lockedYaw;private UUID lockedTarget;private boolean fired;private int recovery;private Vec3 home;
  public AntQueenEntity(EntityType<? extends AntQueenEntity> t,Level w){super(t,w);xpReward=150;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,QUEEN_HP).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.20);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.antQueen();}
  @Override public int kind(){return QUEEN;}
  public int battlePhase(){return phase(getHealth()/getMaxHealth());}
  @Override public boolean removeWhenFarAway(double d){return false;}

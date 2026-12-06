@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
 import org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect;
 import org.slavicmyths.entity.boss.desert.geometry.LamyaGeometry;
@@ -46,7 +47,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
  private Vec3 home,aim=Vec3.ZERO;private UUID locked;private float lockedYaw;
  private int recovery,sequence,lastTick=-1,seenPhase=1;
  public LamyaEntity(EntityType<? extends LamyaEntity> type,Level w){super(type,w);xpReward=350;setPersistenceRequired();for(int i=0;i<parts.length;i++)parts[i]=new Part(this,i);}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.ARMOR,20).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.29);}
+ public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.lamya();}
  @Override protected void registerGoals(){}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(START,0);b.define(STAGGER,0);b.define(PREVIOUS,IDLE);b.define(PREVIOUS_PROGRESS,0F);}
  public int action(){return entityData.get(ACTION);}

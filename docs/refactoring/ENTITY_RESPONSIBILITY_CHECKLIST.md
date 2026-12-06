@@ -185,3 +185,9 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   code bodies unchanged. The two ModEffects constructor references and the
   SandKingContent import are the only shared registration file edits in this batch.
   Exact body and layout contracts extended; final CI still required.
+
+- DesertEntityAttributes is now the single owner of seven default attribute
+  builders (ant minion worker/flying variants give eight registered entities).
+  Entity attributes() APIs delegate. Exact original builder expressions, order,
+  values, conditional variants and health constants preserved. Added explicit
+  source reconstruction and independent builder-expression verification. New CI pending.
