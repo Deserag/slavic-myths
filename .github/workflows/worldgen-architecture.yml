@@ -36,6 +36,7 @@ jobs:
       - run: python tools/refactoring/badlands_kingdom_ai_contract.py
       - run: python tools/refactoring/badlands_vulture_ai_contract.py
       - run: python tools/refactoring/badlands_vulture_encounter_contract.py
+      - run: python tools/refactoring/badlands_minion_ai_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
       - run: python tools/refactoring/badlands_guard_registry_contract.py

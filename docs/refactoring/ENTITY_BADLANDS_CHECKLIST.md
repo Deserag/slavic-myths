@@ -223,3 +223,14 @@ The natural leader still owns pending count, retry state, FlockData and motion;
 the live count and native finalizeSpawn callback preserve evaluation order.
 Historical encounter and migration gates compose the new exact parity check.
 Aggression propagation and patrol/strike lifecycle remain open. CI pending.
+
+### Subordinate combat AI
+
+BadlandsMinionAI owns shared boss-target follow/melee behavior for BasiliskGuard
+and ClayGolemMinion, player-owned follow/strike behavior for ClayGolemMinion and
+CopperTrialGolem, and Copper trial native nearest-target combat. Separate damage,
+attack intervals, navigation cadence, look/LOS, swing and broadcast order remain
+explicit. The entities retain native lifetime checks, owner checks, clay repair,
+NBT counter ownership and exact effect callbacks. No reward/equipment code changed.
+Five original call sites and canonical combat policies covered by source parity.
+CI pending; runtime not run.
