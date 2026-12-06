@@ -1,0 +1,45 @@
+{
+  "baseline": "fc2135c111773672d7150b2c20da716bf3976a2b",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/EncounterMob.java": [
+      {
+        "old": " protected boolean validTarget(LivingEntity t){return t!=null&&org.slavicmyths.combat.CombatTargeting.canAttack(this,t,org.slavicmyths.combat.CombatTargeting.Context.NATIVE_HUNT)&&t.isAlive()&&t.level()==level()&&!(t instanceof Player p&&(p.isCreative()||p.isSpectator()))&&(home==null||t.distanceToSqr(home.getCenter())<=leash()*leash());}",
+        "new": " protected boolean validTarget(LivingEntity t){return org.slavicmyths.entity.boss.underground.ai.UndergroundTargeting.valid(this,t,()->home,this::leash);}"
+      },
+      {
+        "old": " protected void melee(float damage,double reach){var t=getTarget();if(validTarget(t)&&distanceToSqr(t)<=reach*reach&&hasLineOfSight(t)&&Math.abs(t.getY()-getY())<1.8)t.hurt(damageSources().mobAttack(this),damage);}",
+        "new": " protected void melee(float damage,double reach){org.slavicmyths.entity.boss.underground.combat.UndergroundCombat.melee(this,this::validTarget,damage,reach);}"
+      },
+      {
+        "old": " protected List<LivingEntity> victims(Vec3 center,double radius){return level().getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(radius,1.4,radius),t->validTarget(t)&&(t instanceof Player||t instanceof ChudPerson)&&t.distanceToSqr(center)<=radius*radius&&Math.abs(t.getY()-center.y)<1.4&&hasLineOfSight(t)&&!isAlliedTo(t));}",
+        "new": " protected List<LivingEntity> victims(Vec3 center,double radius){return org.slavicmyths.entity.boss.underground.combat.UndergroundCombat.victims(this,this::validTarget,center,radius);}"
+      },
+      {
+        "old": " protected void ring(double radius,int count){if(level() instanceof ServerLevel w)for(int i=0;i<count;i++){double a=i*Math.PI*2/count;w.sendParticles(ParticleTypes.POOF,getX()+Math.cos(a)*radius,getY()+.12,getZ()+Math.sin(a)*radius,1,0,0,0,.01);}}",
+        "new": " protected void ring(double radius,int count){org.slavicmyths.entity.boss.underground.combat.UndergroundCombat.ring(this,radius,count);}"
+      },
+      {
+        "old": " protected void dust(Vec3 p,int n){if(level() instanceof ServerLevel w)w.sendParticles(ParticleTypes.POOF,p.x,p.y+.12,p.z,n,.5,.05,.5,.02);}",
+        "new": " protected void dust(Vec3 p,int n){org.slavicmyths.entity.boss.underground.combat.UndergroundCombat.dust(this,p,n);}"
+      },
+      {
+        "old": " protected boolean safe(BlockPos p){if(!level().hasChunkAt(p)||home!=null&&p.distSqr(home)>leash()*leash())return false;for(int y=0;y<Math.ceil(getBbHeight());y++)if(!level().getBlockState(p.above(y)).isAir())return false;return level().getFluidState(p).isEmpty()&&level().getBlockState(p.below()).isCollisionShapeFullBlock(level(),p.below())&&level().noCollision(this,getBoundingBox().move(p.getX()+.5-getX(),p.getY()-getY(),p.getZ()+.5-getZ()));}",
+        "new": " protected boolean safe(BlockPos p){return org.slavicmyths.entity.boss.underground.encounter.UndergroundPositioning.safe(this,p,()->home,this::leash);}"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/ai/UndergroundTargeting.java": [
+      " public static boolean valid(EncounterMob mob,LivingEntity t,Supplier<BlockPos> home,IntSupplier leash){return t!=null&&org.slavicmyths.combat.CombatTargeting.canAttack(mob,t,org.slavicmyths.combat.CombatTargeting.Context.NATIVE_HUNT)&&t.isAlive()&&t.level()==mob.level()&&!(t instanceof Player p&&(p.isCreative()||p.isSpectator()))&&(home.get()==null||t.distanceToSqr(home.get().getCenter())<=leash.getAsInt()*leash.getAsInt());}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/combat/UndergroundCombat.java": [
+      " public static void melee(EncounterMob mob,Predicate<LivingEntity> valid,float damage,double reach){var t=mob.getTarget();if(valid.test(t)&&mob.distanceToSqr(t)<=reach*reach&&mob.hasLineOfSight(t)&&Math.abs(t.getY()-mob.getY())<1.8)t.hurt(mob.damageSources().mobAttack(mob),damage);}",
+      " public static List<LivingEntity> victims(EncounterMob mob,Predicate<LivingEntity> valid,Vec3 center,double radius){return mob.level().getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(radius,1.4,radius),t->valid.test(t)&&(t instanceof Player||t instanceof ChudPerson)&&t.distanceToSqr(center)<=radius*radius&&Math.abs(t.getY()-center.y)<1.4&&mob.hasLineOfSight(t)&&!mob.isAlliedTo(t));}",
+      " public static void ring(EncounterMob mob,double radius,int count){if(mob.level() instanceof ServerLevel w)for(int i=0;i<count;i++){double a=i*Math.PI*2/count;w.sendParticles(ParticleTypes.POOF,mob.getX()+Math.cos(a)*radius,mob.getY()+.12,mob.getZ()+Math.sin(a)*radius,1,0,0,0,.01);}}",
+      " public static void dust(EncounterMob mob,Vec3 p,int n){if(mob.level() instanceof ServerLevel w)w.sendParticles(ParticleTypes.POOF,p.x,p.y+.12,p.z,n,.5,.05,.5,.02);}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/encounter/UndergroundPositioning.java": [
+      " public static boolean safe(EncounterMob mob,BlockPos p,Supplier<BlockPos> home,IntSupplier leash){if(!mob.level().hasChunkAt(p)||home.get()!=null&&p.distSqr(home.get())>leash.getAsInt()*leash.getAsInt())return false;for(int y=0;y<Math.ceil(mob.getBbHeight());y++)if(!mob.level().getBlockState(p.above(y)).isAir())return false;return mob.level().getFluidState(p).isEmpty()&&mob.level().getBlockState(p.below()).isCollisionShapeFullBlock(mob.level(),p.below())&&mob.level().noCollision(mob,mob.getBoundingBox().move(p.getX()+.5-mob.getX(),p.getY()-mob.getY(),p.getZ()+.5-mob.getZ()));}"
+    ]
+  }
+}

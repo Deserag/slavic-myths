@@ -8,3 +8,5 @@ Baseline 081be37be314a890040b5868825606b9447993cc. Seven native classes, five re
 - [ ] Extract common targeting/geometry and distinct combat selectors and attack execution.
 - [ ] Review projectile, owner, terrain, variant and sync boundaries; compile scoped tests and add offline fixtures.
 - [ ] Final Java 21 build and source contracts. Runtime NOT_RUN.
+
+- Extracted shared native-hunt target predicate, melee/area target queries, ring/dust particles and safe-position tests; native virtual dispatch, lazy home/leash and setter timing retained. Added exact baseline source contract, four-slot synchronization guard and actual CompoundTag offline fixture. CI pending.
