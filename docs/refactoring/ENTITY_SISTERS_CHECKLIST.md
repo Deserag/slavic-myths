@@ -24,3 +24,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted Ledeya arrow construction, aimed/rapid shots, clear-column geometry, rain telegraph/release and signal-arrow lifecycle. Retained native attack enum identity and exact RNG/arrow insertion order. CI pending.
 
 - Extracted Lomeya and Neveya native attack execution with separate per-action fracture/victim ledgers, geometry and timing; native action and phase transitions retained. Original FractureHooks/DEATH_MARK APIs called without modifying weapon-owned code. CI pending.
+
+- Extracted Gluheya bell wave/ring/storm, timed silence-field state and native safe teleport geometry. Attack scheduler and sync transitions remain in native entity. CI pending.

@@ -71,6 +71,7 @@ jobs:
       - run: python tools/refactoring/gluheya_hunt_contract.py
       - run: python tools/refactoring/ledeya_archery_contract.py
       - run: python tools/refactoring/sisters_heavy_combat_contract.py
+      - run: python tools/refactoring/gluheya_bell_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py

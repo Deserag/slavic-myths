@@ -3,6 +3,8 @@ package org.slavicmyths.entity.boss.sisters;
 import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
 import org.slavicmyths.entity.boss.sisters.effect.GluheyaBladeHunt;
 import org.slavicmyths.entity.boss.sisters.rules.GluheyaAttackRules;
+import org.slavicmyths.entity.boss.sisters.combat.GluheyaBellCombat;
+import org.slavicmyths.entity.boss.sisters.effect.GluheyaSilenceField;
 
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 
@@ -65,10 +67,11 @@ public final class GluheyaBoss extends Monster {
         BossEvent.BossBarOverlay.PROGRESS);
     private final GluheyaBladeHunt bladeHunt=new GluheyaBladeHunt();
     private int cooldown=80,sequence,teleportCooldown=180,huntCooldown=200,fieldCooldown=100;
-    private int fieldTicks=0,comboHits=0;
-    private Vec3 fieldCenter=Vec3.ZERO,stormCenter=Vec3.ZERO,lockedAim=Vec3.ZERO;
+    private int comboHits=0;
+    private final GluheyaSilenceField silenceField=new GluheyaSilenceField();
+    private Vec3 stormCenter=Vec3.ZERO,lockedAim=Vec3.ZERO;
     private UUID pulledPlayer;
-    private boolean summonedField;
+    
     
 
     public GluheyaBoss(EntityType<? extends GluheyaBoss> type,Level level) {
@@ -108,15 +111,8 @@ public final class GluheyaBoss extends Monster {
     private boolean damage(LivingEntity p,float amount){
         return valid(p)&&p.hurt(damageSources().mobAttack(this),amount);
     }
-    private void debuff(LivingEntity p,int ticks,boolean dark){
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,ticks,0));
-        if(dark)p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,ticks,0));
-    }
-    private void nausea(LivingEntity p){
-        var previous=p.getEffect(MobEffects.CONFUSION);
-        int level=previous==null?0:1;
-        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,level==0?160:200,level));
-    }
+    private void debuff(LivingEntity p,int ticks,boolean dark){GluheyaBellCombat.debuff(p,ticks,dark);}
+    private void nausea(LivingEntity p){GluheyaBellCombat.nausea(p);}
     private void faceAttack(Vec3 target){
         Vec3 delta=target.subtract(position());
         if(delta.horizontalDistanceSqr()<.001)return;
@@ -142,83 +138,11 @@ public final class GluheyaBoss extends Monster {
         pulledPlayer=null;
     }
     private int length(int action){return GluheyaAttackRules.length(action);}
-    private void wave(ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong){
-        Vec3 origin=position().add(0,1.8,0);
-        Vec3 forward=lockedAim.add(0,1.0,0).subtract(origin);
-        if(forward.lengthSqr()<.001)return;
-        forward=forward.normalize();
-        for(int j=0;j<=25;j++){
-            double d=reach*j/25D;
-            Vec3 pos=origin.add(forward.scale(d));
-            world.sendParticles(ParticleTypes.SONIC_BOOM,pos.x,pos.y,pos.z,1,0,0,0,0);
-        }
-        if(p==null||!valid(p))return;
-        Vec3 delta=p.position().add(0,.9,0).subtract(origin);
-        double projected=delta.dot(forward);
-        if(projected<0||projected>reach||delta.subtract(forward.scale(projected)).length()>width)return;
-        if(damage(p,amount)){
-            if(strong){
-                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));
-                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,120,0));
-                debuff(p,100,false);
-            }else nausea(p);
-        }
-    }
-    private void ring(ServerLevel world,Vec3 center,double radius,float damage){
-        for(int i=0;i<32;i++){
-            double angle=i*Math.PI/16D;
-            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x+radius*Math.cos(angle),
-                center.y+1,center.z+radius*Math.sin(angle),1,0,0,0,0);
-        }
-        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(radius+2,4,radius+2))){
-            if(!valid(p)||p.position().distanceToSqr(center)>radius*radius)continue;
-            if(damage(p,damage)){debuff(p,100,true);p.push(p.getX()-center.x,.3,p.getZ()-center.z);}
-        }
-    }
-    private Vec3 bellLocation(int i){
-        int count=i<10?10:18;int local=i<10?i:i-10;
-        double r=i<10?16:30,angle=2*Math.PI*local/count+(i<10?0:.14);
-        return stormCenter.add(Math.cos(angle)*r,0,Math.sin(angle)*r);
-    }
-    private void storm(ServerLevel world,int frame){
-        if(frame==1)playSound(SoundEvents.BELL_BLOCK,1.2F,.65F);
-        for(int i=0;i<28;i++){
-            Vec3 center=bellLocation(i);
-            if(!world.hasChunkAt(BlockPos.containing(center)))continue;
-            int wave=i%4;
-            if(frame<50||((frame-50)/15)%4!=wave){
-                if(frame%10==0)world.sendParticles(ParticleTypes.END_ROD,center.x,center.y+1.8,center.z,2,.2,.3,.2,.01);
-                continue;
-            }
-            if(frame%15!=0)continue;
-            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x,center.y+1.5,center.z,1,0,0,0,0);
-            for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(3,3,3))){
-                if(!valid(p)||p.position().distanceToSqr(center)>9)continue;
-                if(damage(p,6)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}
-            }
-        }
-    }
-    private boolean teleportNear(ServerLevel world,LivingEntity p,boolean back){
-        if(!valid(p))return false;
-        double angle=back?Math.toRadians(p.getYRot()):random.nextDouble()*Math.PI*2;
-        for(int k=0;k<8;k++){
-            double a=angle+k*Math.PI/4,dist=back?2.9:6.0+random.nextDouble()*6.0;
-            double x=p.getX()+Math.sin(a)*dist,z=p.getZ()-Math.cos(a)*dist,y=p.getY();
-            for(int dy:new int[]{0,1,-1,2,-2,3,-3}){
-                double landingY=Math.floor(y)+dy;
-                BlockPos feet=BlockPos.containing(x,landingY,z);
-                if(!world.hasChunkAt(feet)||!world.getWorldBorder().isWithinBounds(feet))continue;
-                if(world.getBlockState(feet.below()).getCollisionShape(world,feet.below()).isEmpty())continue;
-                if(!world.noCollision(this,getBoundingBox().move(x-getX(),landingY-getY(),z-getZ())))continue;
-                getNavigation().stop();
-                teleportTo(x,landingY,z);
-                setDeltaMovement(Vec3.ZERO);
-                world.sendParticles(ParticleTypes.PORTAL,x,landingY+1.5,z,20,.5,1,.5,.05);
-                return true;
-            }
-        }
-        return false;
-    }
+    private void wave(ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong){GluheyaBellCombat.wave(this,world,p,amount,width,reach,strong,()->lockedAim,this::valid,this::damage);}
+    private void ring(ServerLevel world,Vec3 center,double radius,float damage){GluheyaBellCombat.ring(world,center,radius,damage,this::valid,this::damage);}
+    private Vec3 bellLocation(int i){return GluheyaBellCombat.bellLocation(stormCenter,i);}
+    private void storm(ServerLevel world,int frame){GluheyaBellCombat.storm(this,world,frame,()->stormCenter,this::valid,this::damage);}
+    private boolean teleportNear(ServerLevel world,LivingEntity p,boolean back){return GluheyaBellCombat.teleportNear(this,world,p,back,random,this::valid);}
     private void launchBlade(ServerLevel world,LivingEntity target){bladeHunt.launch(this,world,target,this::valid);}
     private void updateShots(ServerLevel world){bladeHunt.tick(this,world,this::valid,this::damage,id->{pulledPlayer=id;entityData.set(ACTION,PULL);entityData.set(FRAME,0);entityData.set(ORBIT,0);},()->huntCooldown=800);}
     private void actionStep(ServerLevel world,LivingEntity p){
@@ -228,7 +152,7 @@ public final class GluheyaBoss extends Monster {
             case LONG_BELL->{if(f==1)playSound(SoundEvents.BELL_BLOCK,1.4F,.55F);
                 if(f==40)wave(world,p,14,2.1,28,true);}
             case SILENCE_RING->{if(f==24)ring(world,position(),10,10);}
-            case SILENCE_FIELD->{if(f==24){fieldCenter=position();fieldTicks=240;summonedField=true;}}
+            case SILENCE_FIELD->{if(f==24){silenceField.begin(position());}}
             case BELL_STORM->{storm(world,f);if(f==1){setInvisible(true);}if(f==210)setInvisible(false);}
             case SHIFT->{if(f==1){entityData.set(SECOND,true);var a=getAttribute(Attributes.ARMOR);
                 if(a!=null)a.setBaseValue(10);var speed=getAttribute(Attributes.MOVEMENT_SPEED);
@@ -262,23 +186,7 @@ public final class GluheyaBoss extends Monster {
         }
         if(f>=length(act))finish();
     }
-    private void field(ServerLevel world){
-        if(fieldTicks<=0)return;
-        fieldTicks--;
-        if(fieldTicks==0){summonedField=false;return;}
-        if(fieldTicks%20!=0)return;
-        for(int i=0;i<24;i++){
-            double a=i*Math.PI/12D;
-            world.sendParticles(ParticleTypes.SNOWFLAKE,fieldCenter.x+Math.cos(a)*50,fieldCenter.y+.7,
-                fieldCenter.z+Math.sin(a)*50,1,0,.2,0,0);
-        }
-        int passed=240-fieldTicks;
-        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(fieldCenter,fieldCenter).inflate(50,8,50))){
-            if(valid(p)&&p.position().distanceToSqr(fieldCenter)<=2500&&passed>=100){
-                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,45,0));
-            }
-        }
-    }
+    private void field(ServerLevel world){silenceField.tick(world,this::valid);}
     @Override public boolean hurt(DamageSource source,float amount){
         boolean hit=super.hurt(source,amount);
         if(hit&&source.getEntity() instanceof LivingEntity attacker&&valid(attacker)&&!secondPhase()){
