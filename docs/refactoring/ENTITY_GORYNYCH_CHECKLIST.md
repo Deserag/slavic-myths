@@ -5,9 +5,10 @@ Baseline 4f4fce21617bc02425a4efb2637755da037e5e60. Preserve existing logical 280
 - [x] Inventory original entity, multipart heads, projectiles, rules, pose, ledger and mixed registry.
 - [x] Canonical rules and authored pose; compatibility facades only.
 - [x] Separate three entity factories and one native attribute builder without changing mixed bootstrap order.
-- [ ] Verify first-slice CI, including current balance/migration and geometry fixture.
-- [ ] Separate head and body attack execution, grab state, targeting and movement.
-- [ ] Separate breath effect lifecycle, synchronization and encounter persistence boundaries.
+- [x] Verify first-slice CI, including current balance/migration and geometry fixture (47640938927, both jobs PASS).
+- [x] Separate head and body attack execution, grab state, targeting and movement.
+- [x] Separate breath effect lifecycle, synchronization and entity/encounter persistence boundaries.
+- [ ] Final integrated CI for the new native sync and persistence checks.
 - [ ] Final clean build and static contracts; runtime not claimed.
 
 Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/180 values; do not treat it as a valid current balance regression. Added current Java 21 fixture without changing that unrelated historical test or production values. Equipment and item-related hooks remain Codex-owned.
@@ -19,3 +20,5 @@ Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/1
 - Extracted seven body attack channels, body attack age/rest/aim and telegraph mark ownership into a single component. Native BODY/FLY transitions remain explicit callbacks; head track reads a read-only marks view. Original effect, RNG, movement and cancellation order retained. CI pending.
 
 - Extracted patrol, surface transition, flight cycle and loaded/bounded movement, plus candidate policy and transient target cache. Native node/flight state, original RNG and collision ordering preserved; air-age reset is explicit. CI pending.
+
+- Extracted entity and world ledger NBT field access/writes. Kept native superclass calls, sync setter order, world ledger precedence, dirty flag and effect pruning in the root. Added actual CompoundTag fixture and static check of all 12 native sync allocations across three owners. CI pending.

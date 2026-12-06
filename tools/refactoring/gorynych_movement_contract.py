@@ -12,7 +12,8 @@ def restore_gorynych_movement(path,source):
     return source
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT,text=True,encoding="utf-8")
-    assert restore_gorynych_movement(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8"))==before
+    from gorynych_persistence_contract import restore_gorynych_persistence
+    assert restore_gorynych_movement(M["path"],restore_gorynych_persistence(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path
