@@ -1,6 +1,7 @@
 """Check exact underground attack selector extraction."""
 import json
 import subprocess
+from underground_native_ai_contract import restore_underground_native_ai
 from underground_variant_contract import restore_underground_variant
 from underground_attack_execution_contract import restore_underground_execution
 from kladovik_combat_contract import restore_kladovik_combat
@@ -15,7 +16,7 @@ def restore_underground_selection(path,source):
 def verify():
     for path in M["edits"]:
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
-        assert restore_underground_selection(path,restore_kladovik_combat(path,restore_underground_execution(path,restore_underground_variant(path,(ROOT/path).read_text(encoding="utf-8")))))==before,path
+        assert restore_underground_selection(path,restore_kladovik_combat(path,restore_underground_execution(path,restore_underground_variant(path,restore_underground_native_ai(path,(ROOT/path).read_text(encoding="utf-8"))))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

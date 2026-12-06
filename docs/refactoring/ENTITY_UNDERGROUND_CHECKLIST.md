@@ -21,3 +21,5 @@ Checkpoint: static contracts PASS through `30d035eb` (47645568069). Integrated b
 - Extracted LargePodzemnik heavy/tremor/charge and charge hit ledger, and Podzemnik mining melee/lunge. Unified typed native callback interfaces and preserved live elapsed/duration reads in all three executors even across native hit events. CI pending.
 
 - Centralized original registered HP/speed/damage attributes and Podzemnik variant values; native sync, health reset, vanilla pickaxe setup and dimension refresh remain unchanged. Extracted variant/legacy health and spike owner NBT fields, including missing owner retention. Extended offline fixture. CI pending.
+
+- Extracted native pursuit goal installation and priorities, neutral Kladovik proximity alert and lost-target return-home state, and co-located owned projectile cleanup with its combat owner. Added existing underground offline rule/SavedData/mesh regression to CI without game launch. CI pending.

@@ -1,6 +1,7 @@
 """Check underground attack execution and typed native callbacks."""
 import json
 import subprocess
+from underground_native_ai_contract import restore_underground_native_ai
 from underground_variant_contract import restore_underground_variant
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -13,7 +14,7 @@ def restore_underground_execution(path,source):
 def verify():
     for path in M["edits"]:
         before=subprocess.check_output(["git","show",M["baseline"]+":"+path],cwd=ROOT).decode("utf-8")
-        assert restore_underground_execution(path,restore_underground_variant(path,(ROOT/path).read_text(encoding="utf-8")))==before,path
+        assert restore_underground_execution(path,restore_underground_variant(path,restore_underground_native_ai(path,(ROOT/path).read_text(encoding="utf-8"))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

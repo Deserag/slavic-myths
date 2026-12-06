@@ -1,0 +1,42 @@
+{
+  "baseline": "4414b1c29800ced605672881f40a07661d58b783",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/EncounterMob.java": [
+      {
+        "old": " protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(1,new Goal(){ {setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}public boolean canUse(){return action()!=Action.IDLE||getTarget()!=null;}public void tick(){if(action()!=Action.IDLE){getNavigation().stop();return;}if(validTarget(getTarget())){getLookControl().setLookAt(getTarget(),25,25);getNavigation().moveTo(getTarget(),1);} }});goalSelector.addGoal(3,new MoveTowardsRestrictionGoal(this,.85));goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.6));goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,8));goalSelector.addGoal(7,new RandomLookAroundGoal(this));targetSelector.addGoal(1,new HurtByTargetGoal(this));if(!neutral()){targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));targetSelector.addGoal(3,new NearestAttackableTargetGoal<>(this,ChudPerson.class,true));}}",
+        "new": " protected void registerGoals(){org.slavicmyths.entity.boss.underground.ai.UndergroundGoals.install(this,goalSelector,targetSelector,this::neutral,this::validTarget);}"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/Kladovik.java": [
+      {
+        "old": "private final KladovikCombat combat=new KladovikCombat();private int lost;",
+        "new": "private final KladovikCombat combat=new KladovikCombat();private final org.slavicmyths.entity.boss.underground.ai.KladovikAttention attention=new org.slavicmyths.entity.boss.underground.ai.KladovikAttention();"
+      },
+      {
+        "old": "if(!level().isClientSide&&home!=null&&action()==Action.IDLE&&getTarget()==null&&tickCount%20==0){var t=level().getNearestPlayer(getX(),getY(),getZ(),7,p->p instanceof Player player&&!player.isCreative()&&!p.isSpectator()&&p.isAlive()&&Math.abs(p.getY()-home.getY())<1.5&&hasLineOfSight(p));if(t!=null){setTarget(t);begin(Action.ALERT,20);}}",
+        "new": "attention.beforeTick(this,()->home,this::begin);"
+      },
+      {
+        "old": "if(getTarget()==null||!hasLineOfSight(getTarget()))lost++;else lost=0;if(lost>=300){setTarget(null);if(home!=null)getNavigation().moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,.8);}",
+        "new": "attention.afterTick(this,()->home);"
+      },
+      {
+        "old": "if(!level().isClientSide){for(var s:level().getEntitiesOfClass(ThrownStone.class,getBoundingBox().inflate(40),s->s.getOwner()==this))s.discard();for(var s:level().getEntitiesOfClass(StoneSpike.class,getBoundingBox().inflate(40),s->getUUID().equals(s.owner)))s.discard();}",
+        "new": "combat.discardOwned(this);"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/ai/UndergroundGoals.java": [
+      " public static void install(EncounterMob mob,GoalSelector goalSelector,GoalSelector targetSelector,BooleanSupplier neutral,Predicate<LivingEntity> valid){goalSelector.addGoal(0,new FloatGoal(mob));goalSelector.addGoal(1,new Pursue(mob,valid));goalSelector.addGoal(3,new MoveTowardsRestrictionGoal(mob,.85));goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(mob,.6));goalSelector.addGoal(6,new LookAtPlayerGoal(mob,Player.class,8));goalSelector.addGoal(7,new RandomLookAroundGoal(mob));targetSelector.addGoal(1,new HurtByTargetGoal(mob));if(!neutral.getAsBoolean()){targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(mob,Player.class,true));targetSelector.addGoal(3,new NearestAttackableTargetGoal<>(mob,ChudPerson.class,true));}}",
+      " private static final class Pursue extends Goal {\n  private final EncounterMob mob;\n  private final Predicate<LivingEntity> valid;\n  Pursue(EncounterMob mob,Predicate<LivingEntity> valid){this.mob=mob;this.valid=valid;setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}\n  public boolean canUse(){return mob.action()!=Action.IDLE||mob.getTarget()!=null;}\n  public void tick(){if(mob.action()!=Action.IDLE){mob.getNavigation().stop();return;}if(valid.test(mob.getTarget())){mob.getLookControl().setLookAt(mob.getTarget(),25,25);mob.getNavigation().moveTo(mob.getTarget(),1);}}\n }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/ai/KladovikAttention.java": [
+      " public void beforeTick(Kladovik boss,Supplier<BlockPos> home,BiConsumer<Action,Integer> begin){if(!boss.level().isClientSide&&home.get()!=null&&boss.action()==Action.IDLE&&boss.getTarget()==null&&boss.tickCount%20==0){var t=boss.level().getNearestPlayer(boss.getX(),boss.getY(),boss.getZ(),7,p->p instanceof Player player&&!player.isCreative()&&!p.isSpectator()&&p.isAlive()&&Math.abs(p.getY()-home.get().getY())<1.5&&boss.hasLineOfSight(p));if(t!=null){boss.setTarget(t);begin.accept(Action.ALERT,20);}}}",
+      " public void afterTick(Kladovik boss,Supplier<BlockPos> home){if(boss.getTarget()==null||!boss.hasLineOfSight(boss.getTarget()))lost++;else lost=0;if(lost>=300){boss.setTarget(null);if(home.get()!=null)boss.getNavigation().moveTo(home.get().getX()+.5,home.get().getY(),home.get().getZ()+.5,.8);}}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/combat/KladovikCombat.java": [
+      " public void discardOwned(Kladovik boss){if(!boss.level().isClientSide){for(var s:boss.level().getEntitiesOfClass(ThrownStone.class,boss.getBoundingBox().inflate(40),s->s.getOwner()==boss))s.discard();for(var s:boss.level().getEntitiesOfClass(StoneSpike.class,boss.getBoundingBox().inflate(40),s->boss.getUUID().equals(s.owner)))s.discard();}}"
+    ]
+  }
+}

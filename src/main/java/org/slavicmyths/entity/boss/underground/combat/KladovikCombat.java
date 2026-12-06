@@ -33,4 +33,5 @@ public final class KladovikCombat {
  }}
  private static void throwStone(Kladovik boss,Predicate<LivingEntity> valid){var t=boss.getTarget();if(!valid.test(t)||!boss.hasLineOfSight(t))return;var stone=new ThrownStone(boss.level(),boss);Vec3 from=boss.position().add(boss.getLookAngle().scale(.55)).add(0,boss.getBbHeight()*.72,0);stone.setPos(from);Vec3 v=t.getEyePosition().subtract(from);stone.shoot(v.x,v.y+v.length()*.035,v.z,.9F,1);boss.level().addFreshEntity(stone);}
  public void restorePosition(Kladovik boss,Predicate<BlockPos> safe){if(start!=null&&safe.test(BlockPos.containing(start)))boss.setPos(start);}
+ public void discardOwned(Kladovik boss){if(!boss.level().isClientSide){for(var s:boss.level().getEntitiesOfClass(ThrownStone.class,boss.getBoundingBox().inflate(40),s->s.getOwner()==boss))s.discard();for(var s:boss.level().getEntitiesOfClass(StoneSpike.class,boss.getBoundingBox().inflate(40),s->boss.getUUID().equals(s.owner)))s.discard();}}
 }
