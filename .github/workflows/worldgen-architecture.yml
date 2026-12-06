@@ -48,6 +48,7 @@ jobs:
       - run: python tools/refactoring/poloz_component_inventory.py
       - run: python tools/refactoring/poloz_rules_registry_contract.py
       - run: python tools/refactoring/poloz_geometry_ai_contract.py
+      - run: python tools/refactoring/poloz_state_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -121,6 +122,8 @@ jobs:
           java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozBalanceOffline
           javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/ai/PolozAttackAI.java tools/refactoring/PolozAttackAIOffline.java
           java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozAttackAIOffline
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/combat/PolozDamageLedger.java tools/refactoring/PolozDamageLedgerOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozDamageLedgerOffline
       - name: Boss threat scoring differential regression
         run: |
           mkdir -p build/refactoring/threat-scoring

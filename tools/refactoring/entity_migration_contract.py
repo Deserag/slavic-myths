@@ -36,6 +36,7 @@ from badlands_encounter_contract import restore_badlands_encounter
 from badlands_registry_contract import restore_badlands_registry
 from poloz_rules_registry_contract import restore_poloz_attributes, restore_poloz_registry
 from poloz_geometry_ai_contract import restore_poloz_geometry_ai
+from poloz_state_contract import restore_poloz_state
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -139,6 +140,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_poloz_state(row["new"], current)
         current = restore_poloz_geometry_ai(row["new"], current)
         current = restore_poloz_attributes(row["new"], current)
         current = restore_attributes(row["new"], current)

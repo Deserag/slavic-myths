@@ -1,0 +1,7 @@
+package org.slavicmyths.refactoring;
+import java.util.*;
+import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozDamageLedger;
+public final class PolozDamageLedgerOffline {
+ static void require(boolean value,String label){if(!value)throw new AssertionError(label);}
+ public static void main(String[] args){PolozDamageLedger x=new PolozDamageLedger();UUID a=new UUID(0,1),b=new UUID(0,2),projectile=new UUID(0,3);require(!x.accept(null,0,true,()->{throw new AssertionError("null key must short circuit");}),"null");require(x.accept(a,0,true,()->projectile),"first");require(!x.accept(a,5,true,()->{throw new AssertionError("cooldown must short circuit");}),"cooldown");require(!x.accept(b,6,true,()->projectile),"duplicate projectile");require(x.accept(a,6,false,()->{throw new AssertionError("ordinary must not query projectile");}),"boundary");require(x.capOrdinary(0,20)==4,"per hit cap");x.recordOrdinary(4);x.recordOrdinary(4);x.recordOrdinary(3);require(x.capOrdinary(19,5)==1,"per window cap");x.recordOrdinary(1);require(x.capOrdinary(19,5)==0,"exhausted");require(x.capOrdinary(20,5)==4,"window reset");x.prune(()->107);require(x.accept(a,107,false,()->null),"pruned old attacker");for(int i=0;i<513;i++){UUID k=new UUID(1,i),p=new UUID(2,i);require(x.accept(k,200,true,()->p),"capacity");}x.prune(()->301);require(x.accept(a,301,true,()->projectile),"projectile reset");System.out.println("PASS Poloz damage deduplication, cooldown, ordinary cap and pruning");}
+}
