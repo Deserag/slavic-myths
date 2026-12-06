@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.HalaAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -143,12 +144,7 @@ public final class HalaEntity extends Monster implements LivingThreatBoss {
   t=getTarget();if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double dist=distanceTo(t);turn(t.position());boolean sight=hasLineOfSight(t);int phase=battlePhase();
   if(recovery==0&&sight){
-   int a=IDLE;
-   if(dist<=5&&cd[CLAW]==0)a=CLAW;
-   else if(dist<=12&&cd[FLASH]==0)a=FLASH;
-   else if(phase==3&&dist<=30&&cd[ULTIMATE]==0&&sequence>=3&&sequence%5==0)a=ULTIMATE;
-   else if(phase>=2&&dist>=7&&dist<=12&&cd[DIVE]==0&&sequence>=4&&sequence%6==0&&onGround())a=DIVE;
-   else {int[] spells={VOLLEY,BEAM,PILLARS,ORB};for(int i=0;i<spells.length;i++){int k=spells[(sequence+i)%spells.length];if(cd[k]==0&&dist<= (k==BEAM?40:32)){a=k;break;}}}
+   int a=HalaAttackAI.choose(dist,phase,sequence,cd,this::onGround);
    if(a!=IDLE){begin(a,t);return;}
   }
   if(!sight||dist>26){if(tickCount%8==0)getNavigation().moveTo(t,1);}

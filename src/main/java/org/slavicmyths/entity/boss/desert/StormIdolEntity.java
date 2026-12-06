@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.StormIdolAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -113,13 +114,7 @@ public final class StormIdolEntity extends Monster implements LivingThreatBoss {
   t=getTarget();if(!validThreatTarget(t)){fly(home,.2);return;}
   turn(t.position());double d=distanceTo(t);int phase=phase(getHealth()/getMaxHealth());
   if(recovery==0&&hasLineOfSight(t)){
-   int a=IDLE;
-   if(phase==3&&d<10&&cooldown[STORM]==0&&sequence%3==0)a=STORM;
-   else if(phase>=2&&d<14&&cooldown[SLAM]==0&&sequence%3==1)a=SLAM;
-   else if(d<14&&cooldown[UPDRAFT]==0&&sequence%3==2)a=UPDRAFT;
-   else if(d<5&&cooldown[COMBO]==0)a=COMBO;
-   else if(d<17&&cooldown[LAUNCH]==0)a=LAUNCH;
-   else if(d<14&&cooldown[UPDRAFT]==0)a=UPDRAFT;
+   int a=StormIdolAttackAI.choose(d,phase,cooldown,sequence);
    if(a!=IDLE){begin(a,t);return;}
   }
   Vec3 away=position().subtract(t.position());Vec3 flat=new Vec3(away.x,0,away.z).normalize();

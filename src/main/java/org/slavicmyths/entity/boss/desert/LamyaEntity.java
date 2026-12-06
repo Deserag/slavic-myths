@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.LamyaAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -150,8 +151,7 @@ public final class LamyaEntity extends Monster implements LivingThreatBoss {
   double d=distanceTo(t);int p=phase(getHealth()/getMaxHealth());
   if(recovery==0&&hasLineOfSight(t)&&d<19){
    if(!faceGradually(t.position())){stop();if(action()!=IDLE)change(IDLE);return;}
-   int[] choices=p==3?new int[]{ULTIMATE,FIRE_WIND,SUN_WIND,FIRE_SUN,DROUGHT,FIRE,SOLAR,WIND,CLAW,SWEEP,STING}:p==2?new int[]{FIRE_WIND,SUN_WIND,FIRE_SUN,DROUGHT,FIRE,SOLAR,WIND,CLAW,SWEEP,STING}:new int[]{FIRE,SOLAR,WIND,CLAW,SWEEP,STING};
-   for(int i=0;i<choices.length;i++){int a=choices[(sequence+i)%choices.length];if(cooldown[a]>0||(mask(a)&stagger())!=0||((a==CLAW||a==STING)&&d>3.5)||(a==SWEEP&&d>5))continue;begin(a,t);return;}
+   int a=LamyaAttackAI.choose(p,sequence,cooldown,d,this::stagger);if(a!=IDLE){begin(a,t);return;}
   }
   if(d>2.4)walk(t.position(),d>14);else{stop();faceGradually(t.position());if(action()!=IDLE)change(IDLE);}
  }

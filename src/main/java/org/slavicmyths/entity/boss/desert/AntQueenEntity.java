@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.AntQueenAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -80,13 +81,9 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
   if(!validThreatTarget(t)){if(home.distanceToSqr(position())>4&&tickCount%10==0)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(home.distanceToSqr(position())>80*80){setTarget(null);getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double dist=distanceTo(t);boolean sight=hasLineOfSight(t);if(recovery==0&&sight){int p=battlePhase();var ants=colony(w);long ground=ants.stream().filter(a->a.kind()==WORKER).count(),air=ants.size()-ground;
-   if(dist<=24&&cd[SUMMON]==0&&ground<cap(false,p)){begin(SUMMON,t,false);return;}
-   if(dist<=24&&p>=2&&cd[AIR_SUMMON]==0&&air<cap(true,p)){begin(AIR_SUMMON,t,false);return;}
-   if(dist<=24&&p>=2&&cd[PHEROMONE]==0&&ants.size()>=5){begin(PHEROMONE,t,false);return;}
+   int colonyAttack=AntQueenAttackAI.chooseColony(dist,p,cd,ground,air,ants.size());if(colonyAttack!=IDLE){begin(colonyAttack,t,false);return;}
    Vec3 d=t.position().subtract(position());Vec3 f=Vec3.directionFromRotation(0,getYRot());
-   if(dist<=4.5&&d.dot(f)<-1&&cd[ABDOMEN]==0){begin(ABDOMEN,t,true);return;}
-   if(dist<=4&&cd[BITE]==0){begin(BITE,t,false);return;}
-   if(dist<=4&&cd[LEGS]==0){begin(LEGS,t,false);return;}
+   int melee=AntQueenAttackAI.chooseMelee(dist,cd,()->d.dot(f));if(melee!=IDLE){begin(melee,t,melee==ABDOMEN);return;}
   }
   turn(t.position());if(dist>5&&tickCount%8==0)getNavigation().moveTo(t,1);else if(dist<=5)getNavigation().stop();
  }

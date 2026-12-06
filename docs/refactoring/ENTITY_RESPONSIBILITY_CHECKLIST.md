@@ -199,3 +199,10 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   action reset/side effects. Explicit source-parity contract compares extracted
   method bodies to the frozen original; actual CompoundTag offline fixture added
   to the existing Java 21 entity audit init script. Build/test results pending.
+
+- Extracted seven family-specific attack selectors into entity/boss/desert/ai
+  (six boss families plus minion). Native target acquisition, movement, attack
+  start/execute and callbacks remain in entity facades. Preserved original
+  branch order, strict comparisons, cooldown checks, phase queries, lazy sight/
+  ground/stagger and Sand King RNG calls. Ant queen chooses colony before melee.
+  Exact baseline delegate reconstruction added; offline differential fixture next.

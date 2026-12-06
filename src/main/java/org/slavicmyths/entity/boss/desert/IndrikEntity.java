@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.IndrikAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -101,7 +102,7 @@ public final class IndrikEntity extends Monster implements LivingThreatBoss {
   BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0){t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(32),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(t!=null)setTarget(t);}}
   t=getTarget();if(!validThreatTarget(t)){if(tickCount%10==0&&home.distanceToSqr(position())>4)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   double d=distanceTo(t);turn(t.position());if(recovery==0&&hasLineOfSight(t)){
-   int a=IDLE;if(battlePhase()>=2&&d<=20&&cd[BURROW]==0&&sequence%4==0)a=BURROW;else if(battlePhase()>=2&&d<=10&&cd[QUAKE]==0&&sequence%3==0)a=QUAKE;else if(d<=6&&cd[CLAW]==0)a=CLAW;else if(d<=9&&cd[TAIL]==0)a=TAIL;else if(d>=5&&d<=24&&cd[CHARGE]==0)a=CHARGE;else if(battlePhase()==3&&d<=12&&cd[ROAR]==0&&sequence%4==2)a=ROAR;else if(d<=24&&cd[MINERAL]==0)a=MINERAL;
+   int a=IndrikAttackAI.choose(d,this::battlePhase,cd,sequence);
    if(a!=IDLE){begin(a,t);return;}}
   if(d>4){if(tickCount%8==0)getNavigation().moveTo(t,1);}else getNavigation().stop();
  }

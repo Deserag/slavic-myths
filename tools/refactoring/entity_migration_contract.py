@@ -11,6 +11,7 @@ import subprocess
 from desert_registry_contract import restore_content
 from desert_attribute_contract import restore_attributes
 from desert_persistence_contract import restore_persistence
+from desert_ai_contract import restore_ai
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -116,6 +117,7 @@ def main():
             current = restore_boss_threat_slice(current)
         current = restore_attributes(row["new"], current)
         current = restore_persistence(row["new"], current)
+        current = restore_ai(row["new"], current)
         assert expected_body(before, row, renames) == normalized(current, renames), f"Moved class body changed: {new}"
     for row in manifest["registration_baselines"]:
         path = row["path"]

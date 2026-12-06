@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.AntMinionAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -41,8 +42,9 @@ public final class AntMinionEntity extends AntEntity {
   if(a==BITE||a==DIVE){attack(w,a);return;}
   LivingEntity t=queen==null?getTarget():queen.getTarget();if(accessoryBound&&!legal(t)&&w.getEntity(owner) instanceof net.minecraft.server.level.ServerPlayer p){LivingEntity recent=p.getLastHurtMob();if(legal(recent)&&CombatTargeting.isHostileTo(p,recent))t=recent;else if(tickCount%10==0)t=w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(16),x->legal(x)&&CombatTargeting.isHostileTo(p,x)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);}if(queen==null&&!playerBound&&!legal(t)){LivingEntity attacker=getLastHurtByMob();if(legal(attacker))t=attacker;else if(tickCount%10==0)t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(16),p->legal(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);}
   if(!legal(t)){setTarget(null);getNavigation().stop();if(playerBound&&w.getEntity(owner) instanceof net.minecraft.server.level.ServerPlayer p){if(distanceToSqr(p)>9)getNavigation().moveTo(p,1.1);return;}if(flying){setNoGravity(false);if(!onGround())action(LAND);}return;}setTarget(t);turn(t.position());double d=distanceToSqr(t);
-  if(flying&&onGround()){action(TAKEOFF);return;}
-  if(rest==0&&hasLineOfSight(t)&&(flying?d<12:d<2.1)){locked=t.getUUID();fired=false;action(flying?DIVE:BITE);getNavigation().stop();playSound(AntSounds.ALERT.get(),.25F,1.7F);return;}
+  var attackTarget=t;int selectedAttack=AntMinionAttackAI.choose(flying,rest,d,this::onGround,()->hasLineOfSight(attackTarget));
+  if(selectedAttack==TAKEOFF){action(TAKEOFF);return;}
+  if(selectedAttack!=IDLE){locked=t.getUUID();fired=false;action(selectedAttack);getNavigation().stop();playSound(AntSounds.ALERT.get(),.25F,1.7F);return;}
   double angle=slot*2.399963229728653+getUUID().getLeastSignificantBits()%13*.1;double speed=anger>0?1.3:1;
   if(flying){setNoGravity(true);flyTo(t.position().add(Math.cos(angle)*2.5,1.7+slot%3*.4,Math.sin(angle)*2.5),.38*speed);}
   else if(tickCount%6==slot%6){Vec3 point=d>4?t.position().add(Math.cos(angle)*1.2,0,Math.sin(angle)*1.2):t.position();getNavigation().moveTo(point.x,point.y,point.z,speed);}

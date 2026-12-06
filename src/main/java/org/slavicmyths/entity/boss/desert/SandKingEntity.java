@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.ai.SandKingAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
 
@@ -140,11 +141,7 @@ public final class SandKingEntity extends Monster implements LivingThreatBoss {
   if(position().distanceToSqr(home)>80*80){setTarget(null);retreating=true;return;}
   double dist=position().distanceTo(target.position());turnTo(point);boolean sight=hasLineOfSight(target);
   if(recovery==0&&sight){int near=0;for(LivingEntity e:w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(9),this::attackable))if(position().distanceToSqr(e.position())<=81)near++;
-   if(battlePhase()==3&&dist<=10&&ready(SLAM)&&(near>=2||random.nextInt(5)==0)){begin(SLAM,target);return;}
-   if(dist>6.5&&dist<=16&&ready(JUMP)){begin(JUMP,target);return;}
-   if(dist<=6&&battlePhase()>=2&&ready(COMBO)&&(near>1||random.nextInt(4)==0)){begin(COMBO,target);return;}
-   if(dist<=4.4&&ready(STING)){begin(STING,target);return;}
-   if(dist<=6&&ready(CLAW)){begin(CLAW,target);return;}
+   int a=SandKingAttackAI.choose(dist,near,this::battlePhase,this::ready,random::nextInt);if(a!=IDLE){begin(a,target);return;}
   }
   var speed=getAttribute(Attributes.MOVEMENT_SPEED);if(speed!=null)speed.setBaseValue(speed(battlePhase()));if(recovery>0&&dist<=5){getNavigation().stop();return;}if(tickCount%8==0)getNavigation().moveTo(point.x,point.y,point.z,recovery>0?.65:1);
  }
