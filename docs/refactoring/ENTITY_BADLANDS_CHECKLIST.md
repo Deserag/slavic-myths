@@ -143,3 +143,8 @@ remain entity-local through typed factories/accessors. Native health migration,
 phase/accessor writes, motion and action reset stay in the original order in the
 facades. No NBT key, list cap, missing-field default or save filename changed.
 Exact reconstruction and save schema parity added; actual NBT fixtures next.
+
+- Added real CompoundTag fixture for all six boss schemas, including cap/ordering
+  of participant IDs, partial cooldown arrays, optional homes, missing old keys,
+  expired clay blocks/traps, NaN part damage, puddle cap, flock threat map and
+  Copper reward claims versus participants. New build pending; runtime not run.

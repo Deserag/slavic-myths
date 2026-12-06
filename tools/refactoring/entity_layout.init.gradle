@@ -38,7 +38,15 @@ gradle.projectsEvaluated {
             languageVersion = JavaLanguageVersion.of(21)
         }
     }
+    p.tasks.register('verifyBadlandsBossPersistenceOffline', JavaExec) {
+        dependsOn p.tasks.named('classes'), p.tasks.named('entityLayoutAuditClasses')
+        classpath = p.sourceSets.entityLayoutAudit.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.BadlandsBossPersistenceOffline'
+        javaLauncher = p.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
     p.tasks.named('check').configure {
-        dependsOn 'verifyEntityClassLayoutOffline', 'verifyDesertPersistenceOffline', 'verifyDesertAttackSelectionOffline', 'verifyBadlandsMinionPersistenceOffline'
+        dependsOn 'verifyEntityClassLayoutOffline', 'verifyDesertPersistenceOffline', 'verifyDesertAttackSelectionOffline', 'verifyBadlandsMinionPersistenceOffline', 'verifyBadlandsBossPersistenceOffline'
     }
 }
