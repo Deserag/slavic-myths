@@ -43,3 +43,5 @@ CI pending for first slice. No game launched.
 - Extracted encounter spawn search (random attempts and ordered fallback), and per-event chunk tickets. Original SavedData class/State enum, ID, ritual transaction, refund and phase transitions remain authoritative; item-owned behavior unchanged.
 
 - CI 47638848662, 47639002131 and 47639117105 both jobs PASS, including clean Java 21 build and Poloz test-source compilation. Extracted movement/shore selection and target acquisition/ring clearance into AI owners; native heading updates, lazy reads, target setter, RNG and tick order preserved. New CI pending.
+
+- Extracted encounter melee, flee and target goals from the native event subscriber, preserving priorities, guards, order and weak installation ledger. Corrected heading arithmetic grouping to match the original integer subtraction before float addition. New CI pending.
