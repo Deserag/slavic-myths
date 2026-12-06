@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import org.slavicmyths.sisters.SistersContent;
 
 
@@ -34,6 +36,6 @@ public final class SisterBolt extends ThrowableProjectile {
         if (level().isClientSide && tickCount%2==0) level().addParticle(getType() == SistersContent.FROST_BOLT.get() ? net.minecraft.core.particles.ParticleTypes.SNOWFLAKE : net.minecraft.core.particles.ParticleTypes.WITCH,getX(),getY(),getZ(),0,.015,0);
         if (!level().isClientSide && tickCount>=70) discard();
     }
-    @Override protected void addAdditionalSaveData(CompoundTag tag) { super.addAdditionalSaveData(tag);tag.putFloat("ImpactDamage",damage); }
-    @Override protected void readAdditionalSaveData(CompoundTag tag) { super.readAdditionalSaveData(tag);damage=tag.getFloat("ImpactDamage"); }
+    @Override protected void addAdditionalSaveData(CompoundTag tag) { super.addAdditionalSaveData(tag);SistersPersistence.writeSisterBolt(tag,damage); }
+    @Override protected void readAdditionalSaveData(CompoundTag tag) { super.readAdditionalSaveData(tag);damage=SistersPersistence.sisterBoltDamage(tag); }
 }

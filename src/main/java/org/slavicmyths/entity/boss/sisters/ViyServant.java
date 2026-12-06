@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 
 import java.util.UUID;
@@ -59,12 +61,11 @@ public final class ViyServant extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        if(owner!=null)tag.putUUID("ViyOwner",owner);
-        tag.putInt("ViyServantLife",lifetime);
+        SistersPersistence.writeServant(tag,owner,lifetime);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        if(tag.hasUUID("ViyOwner"))owner=tag.getUUID("ViyOwner");
-        if(tag.contains("ViyServantLife",3))lifetime=tag.getInt("ViyServantLife");
+        owner=SistersPersistence.servantOwner(tag,owner);
+        lifetime=SistersPersistence.servantLife(tag,lifetime);
     }
 }

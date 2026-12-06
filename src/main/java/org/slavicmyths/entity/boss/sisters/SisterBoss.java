@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 import org.slavicmyths.entity.boss.sisters.combat.SisterPairCombat;
 import org.slavicmyths.entity.boss.sisters.encounter.SisterSummons;
@@ -205,12 +207,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
     @Override public void remove(RemovalReason reason) {if(reason==RemovalReason.KILLED||reason==RemovalReason.DISCARDED)bar.removeAllPlayers();super.remove(reason);}
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if(encounter!=null)tag.putUUID("SistersEncounter",encounter);
-        if(partner!=null)tag.putUUID("SistersPartner",partner);
-        tag.putBoolean("SistersRage",enraged());tag.putInt("SistersAction",action());tag.putInt("SistersFrame",actionFrame());
-        tag.putInt("SistersLength",actionLength);tag.putInt("SistersCooldown",cooldown);tag.putInt("SistersCounter",attackNumber);
-        tag.putBoolean("SistersHit",impactDone);tag.putBoolean("SistersDeath",deathRecorded);
-        tag.putDouble("SistersTargetX",lockedTarget.x);tag.putDouble("SistersTargetY",lockedTarget.y);tag.putDouble("SistersTargetZ",lockedTarget.z);
+        SistersPersistence.writePair(tag,encounter,partner,enraged(),action(),actionFrame(),actionLength,cooldown,attackNumber,impactDone,deathRecorded,lockedTarget);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
@@ -225,15 +222,11 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
             setHealth(CreatureHealthBalance.proportional(oldHealth, oldMaximum, getMaxHealth()));
         }
         setNoGravity(isTryaseya());
-        encounter=tag.hasUUID("SistersEncounter")?tag.getUUID("SistersEncounter"):null;
-        partner=tag.hasUUID("SistersPartner")?tag.getUUID("SistersPartner"):null;
-        entityData.set(RAGE,tag.getBoolean("SistersRage"));
-        entityData.set(ACTION,Math.clamp(tag.getInt("SistersAction"),0,10));
-        entityData.set(FRAME,Math.clamp(tag.getInt("SistersFrame"),0,54));
-        actionLength=Math.clamp(tag.getInt("SistersLength"),0,54);
-        cooldown=Math.clamp(tag.getInt("SistersCooldown"),0,200);
-        attackNumber=Math.max(0,tag.getInt("SistersCounter"));impactDone=tag.getBoolean("SistersHit");deathRecorded=tag.getBoolean("SistersDeath");
-        lockedTarget=new Vec3(tag.getDouble("SistersTargetX"),tag.getDouble("SistersTargetY"),tag.getDouble("SistersTargetZ"));
+        var saved=new SistersPersistence.PairTag(tag);
+        encounter=saved.encounter();partner=saved.partner();
+        entityData.set(RAGE,saved.rage());entityData.set(ACTION,saved.action());entityData.set(FRAME,saved.frame());
+        actionLength=saved.length();cooldown=saved.cooldown();attackNumber=saved.counter();impactDone=saved.hit();deathRecorded=saved.death();
+        lockedTarget=saved.target();
         if(action()==IDLE || actionLength==0)resetAttack();
     }
 }

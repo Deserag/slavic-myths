@@ -12,7 +12,8 @@ def restore_sister_pair_combat(path,source):
     return source
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
-    assert restore_sister_pair_combat(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8"))==before
+    from sisters_persistence_contract import restore_sisters_persistence
+    assert restore_sister_pair_combat(M["path"],restore_sisters_persistence(M["path"],(ROOT/M["path"]).read_text(encoding="utf-8")))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path

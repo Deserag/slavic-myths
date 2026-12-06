@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,6 +37,6 @@ public final class SistersZone extends Entity {
             player.hurt(damageSources().mobAttack(boss),2);
         }
     }
-    @Override protected void addAdditionalSaveData(CompoundTag tag) {tag.putInt("Age",age);tag.putInt("Life",duration);if(owner!=null)tag.putUUID("Owner",owner);}
-    @Override protected void readAdditionalSaveData(CompoundTag tag) {age=Math.clamp(tag.getInt("Age"),0,150);duration=Math.clamp(tag.getInt("Life"),1,150);owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null;}
+    @Override protected void addAdditionalSaveData(CompoundTag tag) {SistersPersistence.writeZone(tag,age,duration,owner);}
+    @Override protected void readAdditionalSaveData(CompoundTag tag) {age=SistersPersistence.zoneAge(tag);duration=SistersPersistence.zoneLife(tag);owner=SistersPersistence.owner(tag);}
 }

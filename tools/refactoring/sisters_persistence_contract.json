@@ -1,0 +1,149 @@
+{
+  "baseline": "b26ef37e1790b3b9928a5548a6c31a8c9d4e386d",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/SisterBoss.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "        if(encounter!=null)tag.putUUID(\"SistersEncounter\",encounter);\n        if(partner!=null)tag.putUUID(\"SistersPartner\",partner);\n        tag.putBoolean(\"SistersRage\",enraged());tag.putInt(\"SistersAction\",action());tag.putInt(\"SistersFrame\",actionFrame());\n        tag.putInt(\"SistersLength\",actionLength);tag.putInt(\"SistersCooldown\",cooldown);tag.putInt(\"SistersCounter\",attackNumber);\n        tag.putBoolean(\"SistersHit\",impactDone);tag.putBoolean(\"SistersDeath\",deathRecorded);\n        tag.putDouble(\"SistersTargetX\",lockedTarget.x);tag.putDouble(\"SistersTargetY\",lockedTarget.y);tag.putDouble(\"SistersTargetZ\",lockedTarget.z);",
+        "new": "        SistersPersistence.writePair(tag,encounter,partner,enraged(),action(),actionFrame(),actionLength,cooldown,attackNumber,impactDone,deathRecorded,lockedTarget);"
+      },
+      {
+        "old": "        encounter=tag.hasUUID(\"SistersEncounter\")?tag.getUUID(\"SistersEncounter\"):null;\n        partner=tag.hasUUID(\"SistersPartner\")?tag.getUUID(\"SistersPartner\"):null;\n        entityData.set(RAGE,tag.getBoolean(\"SistersRage\"));\n        entityData.set(ACTION,Math.clamp(tag.getInt(\"SistersAction\"),0,10));\n        entityData.set(FRAME,Math.clamp(tag.getInt(\"SistersFrame\"),0,54));\n        actionLength=Math.clamp(tag.getInt(\"SistersLength\"),0,54);\n        cooldown=Math.clamp(tag.getInt(\"SistersCooldown\"),0,200);\n        attackNumber=Math.max(0,tag.getInt(\"SistersCounter\"));impactDone=tag.getBoolean(\"SistersHit\");deathRecorded=tag.getBoolean(\"SistersDeath\");\n        lockedTarget=new Vec3(tag.getDouble(\"SistersTargetX\"),tag.getDouble(\"SistersTargetY\"),tag.getDouble(\"SistersTargetZ\"));\n",
+        "new": "        var saved=new SistersPersistence.PairTag(tag);\n        encounter=saved.encounter();partner=saved.partner();\n        entityData.set(RAGE,saved.rage());entityData.set(ACTION,saved.action());entityData.set(FRAME,saved.frame());\n        actionLength=saved.length();cooldown=saved.cooldown();attackNumber=saved.counter();impactDone=saved.hit();deathRecorded=saved.death();\n        lockedTarget=saved.target();\n"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/GluheyaBoss.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putBoolean(\"GluheyaSecond\",secondPhase());\n        tag.putInt(\"GluheyaHuntCooldown\",huntCooldown);",
+        "new": "SistersPersistence.writeGluheya(tag,secondPhase(),huntCooldown);"
+      },
+      {
+        "old": "boolean second=tag.getBoolean(\"GluheyaSecond\");",
+        "new": "boolean second=SistersPersistence.gluheyaSecond(tag);"
+      },
+      {
+        "old": "huntCooldown=Math.max(0,tag.getInt(\"GluheyaHuntCooldown\"));",
+        "new": "huntCooldown=SistersPersistence.gluheyaHuntCooldown(tag);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/FeverSpirit.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putInt(\"Remaining\",life);if(owner!=null)tag.putUUID(\"Owner\",owner);",
+        "new": "SistersPersistence.writeSpirit(tag,life,owner);"
+      },
+      {
+        "old": "life=Math.clamp(tag.getInt(\"Remaining\"),0,20*30);owner=tag.hasUUID(\"Owner\")?tag.getUUID(\"Owner\"):null;",
+        "new": "life=SistersPersistence.spiritLife(tag);owner=SistersPersistence.owner(tag);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/BoneBarrier.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putInt(\"Remaining\", remaining);\n        tag.putInt(\"WarningTicks\", warningTicks);\n        tag.putBoolean(\"Placed\", placed);\n        if (owner != null) tag.putUUID(\"Owner\", owner);",
+        "new": "SistersPersistence.writeBarrier(tag,remaining,warningTicks,placed,owner);"
+      },
+      {
+        "old": "remaining = Math.clamp(tag.getInt(\"Remaining\"), 0, 20 * 10);\n        warningTicks = Math.clamp(tag.getInt(\"WarningTicks\"), 0, 40);\n        placed = tag.getBoolean(\"Placed\");\n        owner = tag.hasUUID(\"Owner\") ? tag.getUUID(\"Owner\") : null;",
+        "new": "remaining=SistersPersistence.barrierLife(tag);warningTicks=SistersPersistence.barrierWarning(tag);placed=SistersPersistence.barrierPlaced(tag);owner=SistersPersistence.owner(tag);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/SistersZone.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putInt(\"Age\",age);tag.putInt(\"Life\",duration);if(owner!=null)tag.putUUID(\"Owner\",owner);",
+        "new": "SistersPersistence.writeZone(tag,age,duration,owner);"
+      },
+      {
+        "old": "age=Math.clamp(tag.getInt(\"Age\"),0,150);duration=Math.clamp(tag.getInt(\"Life\"),1,150);owner=tag.hasUUID(\"Owner\")?tag.getUUID(\"Owner\"):null;",
+        "new": "age=SistersPersistence.zoneAge(tag);duration=SistersPersistence.zoneLife(tag);owner=SistersPersistence.owner(tag);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/ViyServant.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "if(owner!=null)tag.putUUID(\"ViyOwner\",owner);\n        tag.putInt(\"ViyServantLife\",lifetime);",
+        "new": "SistersPersistence.writeServant(tag,owner,lifetime);"
+      },
+      {
+        "old": "if(tag.hasUUID(\"ViyOwner\"))owner=tag.getUUID(\"ViyOwner\");\n        if(tag.contains(\"ViyServantLife\",3))lifetime=tag.getInt(\"ViyServantLife\");",
+        "new": "owner=SistersPersistence.servantOwner(tag,owner);\n        lifetime=SistersPersistence.servantLife(tag,lifetime);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/NeveyaBolt.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putFloat(\"Damage\",damage);",
+        "new": "SistersPersistence.writeNeveyaBolt(tag,damage);"
+      },
+      {
+        "old": "damage=tag.getFloat(\"Damage\");",
+        "new": "damage=SistersPersistence.neveyaBoltDamage(tag);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/SisterBolt.java": [
+      {
+        "old": "package org.slavicmyths.entity.boss.sisters;",
+        "new": "package org.slavicmyths.entity.boss.sisters;\n\nimport org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;"
+      },
+      {
+        "old": "tag.putFloat(\"ImpactDamage\",damage);",
+        "new": "SistersPersistence.writeSisterBolt(tag,damage);"
+      },
+      {
+        "old": "damage=tag.getFloat(\"ImpactDamage\");",
+        "new": "damage=SistersPersistence.sisterBoltDamage(tag);"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/persistence/SistersPersistence.java": [
+      "public static void writePair(CompoundTag tag,UUID encounter,UUID partner,boolean rage,int action,int frame,int actionLength,int cooldown,int attackNumber,boolean impactDone,boolean deathRecorded,Vec3 lockedTarget){\n        if(encounter!=null)tag.putUUID(\"SistersEncounter\",encounter);\n        if(partner!=null)tag.putUUID(\"SistersPartner\",partner);\n        tag.putBoolean(\"SistersRage\",rage);tag.putInt(\"SistersAction\",action);tag.putInt(\"SistersFrame\",frame);\n        tag.putInt(\"SistersLength\",actionLength);tag.putInt(\"SistersCooldown\",cooldown);tag.putInt(\"SistersCounter\",attackNumber);\n        tag.putBoolean(\"SistersHit\",impactDone);tag.putBoolean(\"SistersDeath\",deathRecorded);\n        tag.putDouble(\"SistersTargetX\",lockedTarget.x);tag.putDouble(\"SistersTargetY\",lockedTarget.y);tag.putDouble(\"SistersTargetZ\",lockedTarget.z);\n    }",
+      "public record PairTag(CompoundTag tag){\n        public UUID encounter(){return uuid(tag,\"SistersEncounter\");}\n        public UUID partner(){return uuid(tag,\"SistersPartner\");}\n        public boolean rage(){return tag.getBoolean(\"SistersRage\");}\n        public int action(){return Math.clamp(tag.getInt(\"SistersAction\"),0,10);}\n        public int frame(){return Math.clamp(tag.getInt(\"SistersFrame\"),0,54);}\n        public int length(){return Math.clamp(tag.getInt(\"SistersLength\"),0,54);}\n        public int cooldown(){return Math.clamp(tag.getInt(\"SistersCooldown\"),0,200);}\n        public int counter(){return Math.max(0,tag.getInt(\"SistersCounter\"));}\n        public boolean hit(){return tag.getBoolean(\"SistersHit\");}\n        public boolean death(){return tag.getBoolean(\"SistersDeath\");}\n        public Vec3 target(){return new Vec3(tag.getDouble(\"SistersTargetX\"),tag.getDouble(\"SistersTargetY\"),tag.getDouble(\"SistersTargetZ\"));}\n    }",
+      "public static void writeGluheya(CompoundTag tag,boolean second,int huntCooldown){tag.putBoolean(\"GluheyaSecond\",second);tag.putInt(\"GluheyaHuntCooldown\",huntCooldown);}",
+      "public static boolean gluheyaSecond(CompoundTag tag){return tag.getBoolean(\"GluheyaSecond\");}",
+      "public static int gluheyaHuntCooldown(CompoundTag tag){return Math.max(0,tag.getInt(\"GluheyaHuntCooldown\"));}",
+      "public static void writeSpirit(CompoundTag tag,int life,UUID owner){tag.putInt(\"Remaining\",life);writeOwner(tag,owner);}",
+      "public static int spiritLife(CompoundTag tag){return Math.clamp(tag.getInt(\"Remaining\"),0,20*30);}",
+      "public static void writeBarrier(CompoundTag tag,int remaining,int warningTicks,boolean placed,UUID owner){tag.putInt(\"Remaining\",remaining);tag.putInt(\"WarningTicks\",warningTicks);tag.putBoolean(\"Placed\",placed);writeOwner(tag,owner);}",
+      "public static int barrierLife(CompoundTag tag){return Math.clamp(tag.getInt(\"Remaining\"),0,20*10);}",
+      "public static int barrierWarning(CompoundTag tag){return Math.clamp(tag.getInt(\"WarningTicks\"),0,40);}",
+      "public static boolean barrierPlaced(CompoundTag tag){return tag.getBoolean(\"Placed\");}",
+      "public static void writeZone(CompoundTag tag,int age,int duration,UUID owner){tag.putInt(\"Age\",age);tag.putInt(\"Life\",duration);writeOwner(tag,owner);}",
+      "public static int zoneAge(CompoundTag tag){return Math.clamp(tag.getInt(\"Age\"),0,150);}",
+      "public static int zoneLife(CompoundTag tag){return Math.clamp(tag.getInt(\"Life\"),1,150);}",
+      "public static void writeServant(CompoundTag tag,UUID owner,int life){if(owner!=null)tag.putUUID(\"ViyOwner\",owner);tag.putInt(\"ViyServantLife\",life);}",
+      "public static UUID servantOwner(CompoundTag tag,UUID previous){return tag.hasUUID(\"ViyOwner\")?tag.getUUID(\"ViyOwner\"):previous;}",
+      "public static int servantLife(CompoundTag tag,int previous){return tag.contains(\"ViyServantLife\",3)?tag.getInt(\"ViyServantLife\"):previous;}",
+      "public static void writeNeveyaBolt(CompoundTag tag,float damage){tag.putFloat(\"Damage\",damage);}",
+      "public static float neveyaBoltDamage(CompoundTag tag){return tag.getFloat(\"Damage\");}",
+      "public static void writeSisterBolt(CompoundTag tag,float damage){tag.putFloat(\"ImpactDamage\",damage);}",
+      "public static float sisterBoltDamage(CompoundTag tag){return tag.getFloat(\"ImpactDamage\");}",
+      "private static UUID uuid(CompoundTag tag,String key){return tag.hasUUID(key)?tag.getUUID(key):null;}",
+      "private static void writeOwner(CompoundTag tag,UUID owner){if(owner!=null)tag.putUUID(\"Owner\",owner);}",
+      "public static UUID owner(CompoundTag tag){return uuid(tag,\"Owner\");}"
+    ]
+  }
+}

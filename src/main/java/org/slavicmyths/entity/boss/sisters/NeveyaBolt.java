@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
@@ -30,6 +32,6 @@ public final class NeveyaBolt extends ThrowableProjectile{
         level().addParticle(ParticleTypes.SOUL_FIRE_FLAME,getX(),getY(),getZ(),0,.01,0);
         if(!level().isClientSide&&tickCount>65)discard();
     }
-    @Override protected void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putFloat("Damage",damage);}
-    @Override protected void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);damage=tag.getFloat("Damage");}
+    @Override protected void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);SistersPersistence.writeNeveyaBolt(tag,damage);}
+    @Override protected void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);damage=SistersPersistence.neveyaBoltDamage(tag);}
 }

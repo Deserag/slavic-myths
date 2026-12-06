@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 
 import java.util.ArrayDeque;
@@ -384,18 +386,17 @@ public final class GluheyaBoss extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("GluheyaSecond",secondPhase());
-        tag.putInt("GluheyaHuntCooldown",huntCooldown);
+        SistersPersistence.writeGluheya(tag,secondPhase(),huntCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);var balanceHp=getAttribute(Attributes.MAX_HEALTH);if(balanceHp!=null&&(balanceHp.getBaseValue()==1600D||balanceHp.getBaseValue()==1200D)){float previousHealth=getHealth(),previousMax=getMaxHealth();balanceHp.setBaseValue(1400);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(previousHealth,previousMax,getMaxHealth()));}
-        boolean second=tag.getBoolean("GluheyaSecond");
+        boolean second=SistersPersistence.gluheyaSecond(tag);
         entityData.set(SECOND,second);
         var armor=getAttribute(Attributes.ARMOR);
         if(armor!=null)armor.setBaseValue(second?10:8);
         var speed=getAttribute(Attributes.MOVEMENT_SPEED);
         if(speed!=null)speed.setBaseValue(second?.37:.28);
-        huntCooldown=Math.max(0,tag.getInt("GluheyaHuntCooldown"));
+        huntCooldown=SistersPersistence.gluheyaHuntCooldown(tag);
         setInvisible(false);entityData.set(ACTION,IDLE);entityData.set(FRAME,0);entityData.set(ORBIT,0);
     }
     private final class Pursue extends Goal {

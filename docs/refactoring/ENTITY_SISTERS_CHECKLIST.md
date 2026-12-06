@@ -16,3 +16,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted nine Viy attack branches, duration table, facing/sweep/area geometry, servant creation and commanded focus. Native frame and eye synchronization stay in root. CI pending.
 
 - Extracted paired attack selection and frame rules, ten native attack branches, sight/lantern/evade geometry, spirit and bone-wall spawning. Preserved original lazy partner queries, action counter and rage multiplier. CI pending.
+
+- Extracted eight native save schemas (pair, Gluheya, spirits, barrier, zone, Viy servants and both bolts). All keys/defaults/clamps, missing-field behavior and native superclass/sync order preserved. Added actual CompoundTag fixture; CI pending.

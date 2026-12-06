@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
 
 import java.util.UUID;
@@ -43,6 +45,6 @@ public final class FeverSpirit extends Monster {
         }
         if (--life<=0 || owner==null || !(level() instanceof ServerLevel server) || !(server.getEntity(owner) instanceof SisterBoss boss) || !boss.isAlive()) discard();
     }
-    @Override public void addAdditionalSaveData(CompoundTag tag) { super.addAdditionalSaveData(tag);tag.putInt("Remaining",life);if(owner!=null)tag.putUUID("Owner",owner); }
-    @Override public void readAdditionalSaveData(CompoundTag tag) { super.readAdditionalSaveData(tag);life=Math.clamp(tag.getInt("Remaining"),0,20*30);owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null; }
+    @Override public void addAdditionalSaveData(CompoundTag tag) { super.addAdditionalSaveData(tag);SistersPersistence.writeSpirit(tag,life,owner); }
+    @Override public void readAdditionalSaveData(CompoundTag tag) { super.readAdditionalSaveData(tag);life=SistersPersistence.spiritLife(tag);owner=SistersPersistence.owner(tag); }
 }

@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -73,16 +75,10 @@ public final class BoneBarrier extends Entity {
     }
 
     @Override protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putInt("Remaining", remaining);
-        tag.putInt("WarningTicks", warningTicks);
-        tag.putBoolean("Placed", placed);
-        if (owner != null) tag.putUUID("Owner", owner);
+        SistersPersistence.writeBarrier(tag,remaining,warningTicks,placed,owner);
     }
 
     @Override protected void readAdditionalSaveData(CompoundTag tag) {
-        remaining = Math.clamp(tag.getInt("Remaining"), 0, 20 * 10);
-        warningTicks = Math.clamp(tag.getInt("WarningTicks"), 0, 40);
-        placed = tag.getBoolean("Placed");
-        owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        remaining=SistersPersistence.barrierLife(tag);warningTicks=SistersPersistence.barrierWarning(tag);placed=SistersPersistence.barrierPlaced(tag);owner=SistersPersistence.owner(tag);
     }
 }
