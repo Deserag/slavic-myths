@@ -213,3 +213,13 @@ and the native lifecycle. Close-range damping still skips rotation. Added exact
 source reconstruction and helper-body parity. Flock formation, propagation,
 patrol/strike lifecycle and remaining native attacks are not yet complete.
 Latest CI pending; runtime not run.
+
+### Natural flock encounter
+
+Natural flock creation now delegates to the existing GriffonFlockEncounter.
+Boss and natural flocks share one all-or-discard insertion transaction, but
+retain separate candidate layouts, collision/chunk checks and initialization.
+The natural leader still owns pending count, retry state, FlockData and motion;
+the live count and native finalizeSpawn callback preserve evaluation order.
+Historical encounter and migration gates compose the new exact parity check.
+Aggression propagation and patrol/strike lifecycle remain open. CI pending.

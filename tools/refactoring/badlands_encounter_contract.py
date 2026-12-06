@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import subprocess
+from badlands_vulture_encounter_contract import restore_boss_flock_transaction
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "tools/refactoring/badlands_encounter_contract.json").read_text(encoding="utf-8"))
@@ -23,6 +24,8 @@ def verify():
         old = subprocess.check_output(["git", "show", MANIFEST["baseline"] + ":" + row["path"]], cwd=ROOT, text=True, encoding="utf-8")
         new = (ROOT / row["path"]).read_text(encoding="utf-8")
         canonical = (ROOT / row["canonicalPath"]).read_text(encoding="utf-8")
+        if name == "org.slavicmyths.entity.boss.badlands.GriffonBoss":
+            canonical = restore_boss_flock_transaction(canonical)
         for rewrite in row["rewrites"]:
             assert old.count(rewrite["old"]) == 1, name
             assert new.count(rewrite["replacement"]) == 1, name

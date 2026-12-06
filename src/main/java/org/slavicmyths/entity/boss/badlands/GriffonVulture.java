@@ -1,5 +1,6 @@
 package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.ai.GriffonVultureFlightAI;
+import org.slavicmyths.entity.boss.badlands.encounter.GriffonFlockEncounter;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 
@@ -68,21 +69,10 @@ public final class GriffonVulture extends PathfinderMob {
     }
     private List<GriffonVulture> members(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(72),v->v.isAlive()&&flock!=null&&flock.equals(v.flock));}
     private boolean formFlock(ServerLevel w){
-        List<GriffonVulture> created=new ArrayList<>();
-        for(int i=0;i<24&&created.size()<pendingFlock-1;i++){
-            double a=i*Math.PI/6;double radius=3+(i/12)*2;
-            Vec3 at=position().add(Math.cos(a)*radius,2+(i/12)*2,Math.sin(a)*radius);
-            if(!w.hasChunkAt(BlockPos.containing(at))||!w.getFluidState(BlockPos.containing(at)).isEmpty())continue;
-            GriffonVulture bird=ModEntities.GRIFFON_VULTURE.get().create(w);
-            if(bird==null)continue;
-            bird.moveTo(at.x,at.y,at.z,getYRot(),0);
-            if(!w.noCollision(bird,bird.getBoundingBox())||created.stream().anyMatch(v->v.getBoundingBox().intersects(bird.getBoundingBox())))continue;
+        if(!GriffonFlockEncounter.spawnNaturalFlock(this,w,()->pendingFlock,bird->{
             bird.finalizeSpawn(w,w.getCurrentDifficultyAt(bird.blockPosition()),MobSpawnType.NATURAL,new FlockData(flock,home));
-            bird.motion(FLAP);bird.rest=0;created.add(bird);
-        }
-        if(created.size()!=pendingFlock-1)return false;
-        List<GriffonVulture> added=new ArrayList<>();
-        for(var bird:created){if(!w.addFreshEntity(bird)){added.forEach(Entity::discard);return false;}added.add(bird);}
+            bird.motion(FLAP);bird.rest=0;
+        }))return false;
         pendingFlock=0;rest=0;motion(FLAP);return true;
     }
     public boolean belongsTo(UUID owner){return owner.equals(bossOwner);}

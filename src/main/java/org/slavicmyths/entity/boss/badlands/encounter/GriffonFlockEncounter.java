@@ -1,6 +1,8 @@
 package org.slavicmyths.entity.boss.badlands.encounter;
 
 import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.IntSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,8 +35,29 @@ public static boolean spawnFlock(GriffonBoss boss,ServerLevel w,int count,Vec3 h
             v.bindBoss(boss);made.add(v);
         }
         if(made.size()!=count)return false;
+        return addAllOrDiscard(w,made);
+    }
+
+    /** Natural flock uses its own authored candidate pattern and initialization order. */
+    public static boolean spawnNaturalFlock(GriffonVulture leader,ServerLevel w,IntSupplier pendingFlock,Consumer<GriffonVulture> initialize){
+        List<GriffonVulture> created=new ArrayList<>();
+        for(int i=0;i<24&&created.size()<pendingFlock.getAsInt()-1;i++){
+            double a=i*Math.PI/6;double radius=3+(i/12)*2;
+            Vec3 at=leader.position().add(Math.cos(a)*radius,2+(i/12)*2,Math.sin(a)*radius);
+            if(!w.hasChunkAt(BlockPos.containing(at))||!w.getFluidState(BlockPos.containing(at)).isEmpty())continue;
+            GriffonVulture bird=ModEntities.GRIFFON_VULTURE.get().create(w);
+            if(bird==null)continue;
+            bird.moveTo(at.x,at.y,at.z,leader.getYRot(),0);
+            if(!w.noCollision(bird,bird.getBoundingBox())||created.stream().anyMatch(v->v.getBoundingBox().intersects(bird.getBoundingBox())))continue;
+            initialize.accept(bird);created.add(bird);
+        }
+        if(created.size()!=pendingFlock.getAsInt()-1)return false;
+        return addAllOrDiscard(w,created);
+    }
+
+    private static boolean addAllOrDiscard(ServerLevel w,List<GriffonVulture> birds){
         List<GriffonVulture> added=new ArrayList<>();
-        for(var v:made){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}
+        for(var v:birds){if(!w.addFreshEntity(v)){added.forEach(Entity::discard);return false;}added.add(v);}
         return true;
     }
 
