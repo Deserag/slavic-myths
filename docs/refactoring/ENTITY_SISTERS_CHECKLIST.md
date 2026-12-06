@@ -4,9 +4,10 @@ Baseline aa0135bc5193a219ac15dfef5ce08a0f7177deae. Preserve native IDs, all curr
 
 - [x] Inventory 13 native source classes, two legacy registrars, nine attribute builders (12 registered living variants), seventeen entity factories.
 - [x] Separate attribute builders, entity factories and paired spawn transaction. Keep original registration and attribute callback order.
-- [ ] Extract sister pair targeting/attack selection, combat execution, summoned hazards and encounter persistence.
-- [ ] Extract Viy gaze ledger, hold, summons, attack execution and target selection.
-- [ ] Review remaining individual sisters, servants/projectiles, NBT and native sync allocation.
+- [x] Extract sister pair targeting/attack selection, combat execution, summoned hazards and encounter persistence.
+- [x] Extract Viy gaze ledger, hold, summons, attack execution and attack selection.
+- [x] Review all individual sisters and their servants/projectiles; extract attack subsystems, per-action ledgers, NBT and native sync contract.
+- [ ] Verify remaining native hazard/owner lifecycle boundaries and final integrated CI.
 - [ ] Clean Java 21 build and source/offline regression. Runtime NOT_RUN.
 
 CI pending for first slice. No item or asset changes.
@@ -34,3 +35,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted independent Viy, Lomeya and Neveya selectors, preserving original counter increments and phase checks. Added differential cases for those selectors, pair combinations and duration tables. CI pending.
 
 - Extracted pair partner identity, target acquisition/closer choice and native ranged/melee positioning. Preserve root null-target reset, target setter order, distance calculation timing and partner validity. CI pending.
+
+- Added exact sync guard for seven native owners and 23 allocation call sites across all 13 classes; preserved slot defaults and direct common-side dependency boundary. Added specifically scoped GameTest source compilation. Historical Gluheya/Viy test values (1600/2800 HP and 800 threshold) were corrected to actual current 1400/2400 and 700, not by changing production balance. Gluheya test calls the public canonical selector instead of the moved package-private method. No runtime tests executed. CI pending.

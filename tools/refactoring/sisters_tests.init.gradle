@@ -1,0 +1,12 @@
+// Compile existing, specifically scoped native GameTest sources without launching Minecraft.
+gradle.projectsEvaluated {
+    def p=gradle.rootProject
+    p.tasks.register('compileSistersArchitectureTests', JavaCompile) {
+        dependsOn p.tasks.named('classes')
+        source p.files('tools/marine-armor-tests/org/slavicmyths/sisters/GluheyaGameTests.java', 'tools/posad-runtime-tests/org/slavicmyths/verify/ViyGameTests.java')
+        classpath=p.sourceSets.main.compileClasspath+p.sourceSets.main.output
+        destinationDirectory.set(p.layout.buildDirectory.dir('refactoring/sisters-test-classes'))
+        options.release.set(21)
+        options.encoding='UTF-8'
+    }
+}

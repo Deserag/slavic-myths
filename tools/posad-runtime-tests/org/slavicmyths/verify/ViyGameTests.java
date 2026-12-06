@@ -6,7 +6,7 @@ import org.slavicmyths.viy.ViyContent;
 public final class ViyGameTests {
  @GameTest(template="empty",timeoutTicks=120,batch="viy")
  public static void registryAndPhase(GameTestHelper t){
-  var w=t.getLevel();var b=ViyContent.VIY.get().create(w);t.assertTrue(b!=null&&b.getMaxHealth()==2800,"Viy attributes missing");b.setPos(t.absoluteVec(new net.minecraft.world.phys.Vec3(4,8,4)));b.setNoGravity(true);w.addFreshEntity(b);b.setHealth(b.getMaxHealth()*.45F);
+  var w=t.getLevel();var b=ViyContent.VIY.get().create(w);t.assertTrue(b!=null&&b.getMaxHealth()==2400,"Viy attributes missing");b.setPos(t.absoluteVec(new net.minecraft.world.phys.Vec3(4,8,4)));b.setNoGravity(true);w.addFreshEntity(b);b.setHealth(b.getMaxHealth()*.45F);
   t.runAfterDelay(35,()->{t.assertTrue(b.phaseTwo()&&b.eyesOpen()&&b.eyelidProgress()==1,"Phase2 eyelids failed");b.discard();t.succeed();});
  }
  @GameTest(template="empty",timeoutTicks=120,batch="viy")

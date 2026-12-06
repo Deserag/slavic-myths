@@ -76,6 +76,7 @@ jobs:
       - run: python tools/refactoring/viy_gaze_history_contract.py
       - run: python tools/refactoring/sisters_attack_selection_contract.py
       - run: python tools/refactoring/sister_pair_ai_contract.py
+      - run: python tools/refactoring/sisters_sync_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -206,6 +207,8 @@ jobs:
         run: ./gradlew --no-daemon -PbadlandsCheck compileBadlandsCheckJava --console=plain
       - name: Compile Poloz GameTest sources without running a game
         run: ./gradlew --no-daemon -I tools/poloz-runtime.init.gradle compilePolozRuntimeJava --console=plain
+      - name: Compile Gluheya and Viy GameTest sources without running a game
+        run: ./gradlew --no-daemon -I tools/refactoring/sisters_tests.init.gradle compileSistersArchitectureTests --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4
