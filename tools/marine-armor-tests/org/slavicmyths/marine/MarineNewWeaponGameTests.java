@@ -205,7 +205,7 @@ public final class MarineNewWeaponGameTests {
    t.assertTrue(boss.getTarget()==tank,"Boss switched immediately inside minimum focus time");
   });
   t.runAfterDelay(85,()->{
-   t.assertTrue(boss.getTarget()==striker,"Boss ignored high damage: sight="+boss.hasLineOfSight(striker)+" found="+(t.getLevel().getPlayerByUUID(striker.getUUID())==striker)+" age="+boss.tickCount+" target="+boss.getTarget()+" busy="+org.slavicmyths.combat.BossThreat.attacking(boss)+" health="+boss.getHealth());
+   t.assertTrue(boss.getTarget()==striker,"Boss ignored high damage: sight="+boss.hasLineOfSight(striker)+" found="+(t.getLevel().getPlayerByUUID(striker.getUUID())==striker)+" age="+boss.tickCount+" target="+boss.getTarget()+" busy="+org.slavicmyths.entity.boss.targeting.BossThreat.attacking(boss)+" health="+boss.getHealth());
    boss.invulnerableTime=0;boss.hurt(tank.damageSources().playerAttack(tank),1);
    t.assertTrue(boss.getTarget()==striker,"Tiny hit caused target oscillation");
    boss.discard();tank.discard();striker.discard();t.succeed();
