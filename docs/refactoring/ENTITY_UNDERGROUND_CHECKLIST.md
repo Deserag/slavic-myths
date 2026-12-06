@@ -23,3 +23,5 @@ Checkpoint: static contracts PASS through `30d035eb` (47645568069). Integrated b
 - Centralized original registered HP/speed/damage attributes and Podzemnik variant values; native sync, health reset, vanilla pickaxe setup and dimension refresh remain unchanged. Extracted variant/legacy health and spike owner NBT fields, including missing owner retention. Extended offline fixture. CI pending.
 
 - Extracted native pursuit goal installation and priorities, neutral Kladovik proximity alert and lost-target return-home state, and co-located owned projectile cleanup with its combat owner. Added existing underground offline rule/SavedData/mesh regression to CI without game launch. CI pending.
+
+- Separated canonical entity-owned heavy cone and stone damage rules from the mixed legacy EncounterRules; legacy constants and cone method forward, rune admission/exhaustion bodies unchanged. Added direct offline execution callback tests for native clock mutation and exact cone boundaries. CI pending.

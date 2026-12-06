@@ -67,6 +67,7 @@ from kladovik_combat_contract import restore_kladovik_combat
 from underground_attack_execution_contract import restore_underground_execution
 from underground_variant_contract import restore_underground_variant
 from underground_native_ai_contract import restore_underground_native_ai
+from underground_combat_rules_contract import restore_underground_rules
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -170,6 +171,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_underground_rules(new, current)
         current = restore_underground_native_ai(new, current)
         current = restore_underground_variant(new, current)
         current = restore_underground_execution(new, current)

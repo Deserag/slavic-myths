@@ -1,6 +1,6 @@
 package org.slavicmyths.entity.boss.underground;
 
-import org.slavicmyths.underground.EncounterRules;
+import org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules;
 import org.slavicmyths.underground.UndergroundMobs;
 
 import net.minecraft.world.entity.*;
@@ -14,7 +14,7 @@ public final class ThrownStone extends ThrowableItemProjectile {
  protected Item getDefaultItem(){return Items.COBBLESTONE;}
  public boolean shouldBeSaved(){return false;}
  protected boolean canHitEntity(Entity e){return super.canHitEntity(e)&&!(e instanceof EncounterMob)&&!(e instanceof org.slavicmyths.industry.ChudPerson);}
- protected void onHitEntity(EntityHitResult hit){super.onHitEntity(hit);hit.getEntity().hurt(damageSources().thrown(this,getOwner()),EncounterRules.STONE_DAMAGE);}
+ protected void onHitEntity(EntityHitResult hit){super.onHitEntity(hit);hit.getEntity().hurt(damageSources().thrown(this,getOwner()),UndergroundAttackRules.STONE_DAMAGE);}
  protected void onHit(HitResult hit){super.onHit(hit);if(!level().isClientSide){if(level() instanceof net.minecraft.server.level.ServerLevel w)w.sendParticles(ParticleTypes.POOF,getX(),getY(),getZ(),6,.1,.1,.1,.03);playSound(net.minecraft.sounds.SoundEvents.STONE_BREAK,.5F,1);discard();}}
  public void tick(){super.tick();if(!level().isClientSide&&(tickCount>40||getOwner()!=null&&!getOwner().isAlive()))discard();}
 }
