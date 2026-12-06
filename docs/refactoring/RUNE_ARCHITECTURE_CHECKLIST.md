@@ -1,7 +1,7 @@
 # Current full rune stage — 2026-12-06
 
 Owner extended the assignment to ALL socket/item runes after the marine pilot.
-Implementation and final local validation are complete; publication/CI is in progress.
+Implementation, final local validation and CI are complete. Full socket/item rune code stage CLOSED.
 Current full scope, every-family map and evidence: [completion record](RUNE_ARCHITECTURE_COMPLETION.md).
 The marine-pilot continuation notes below are historical and superseded by this full stage.
 
@@ -112,9 +112,9 @@ Further documentation-only commits do not change the CI-tested Java source.
 - [x] Native codecs and stacking/provenance contracts preserved; UI/server query separation.
 - [x] 453,993 independent metadata/admission checks and exact source/resource gates PASS.
 - [x] Final clean build, 111,491 existing/native offline checks and six fixture source-set compilations PASS.
-- [ ] Branch CI publication/verification.
-- [ ] Publish full code and verified handoff.
+- [x] Branch CI 47661147489 SUCCESS on full code 0a2eec45f.
+- [x] Full code pushed without force and verified handoff published.
 - [ ] Game/visual/multiplayer acceptance: NOT_RUN, outside the authorized no-launch stage.
 
-No new rune family is left as an unimplemented next slice. Remaining pending entries
-above are final validation/publication, followed only by separately authorized game acceptance.
+No new rune family is left as an unimplemented next slice. Final code, local checks and CI
+are complete; only separately authorized game acceptance remains outside this code stage.

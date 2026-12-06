@@ -96,8 +96,8 @@ and common/client gates PASS. Independent metadata/admission differential: 453,9
 Clean Java 21 build and 111,491 existing/native offline assertions, six fixture
 compilations PASS. Native crafting checks cover actual registry parity, late extension
 contributors and live public ID adapter behavior. No game launch or branch integration.
-Publication/CI is the remaining immediate step; no extra unimplemented rune family
-or mining slice is left. Detailed every-family/state/verification map:
+Published full code 0a2eec45f; CI 47661147489 SUCCESS. The authorized code stage is
+CLOSED; no extra unimplemented rune family or mining slice is left. Detailed every-family/state/verification map:
 docs/refactoring/RUNE_ARCHITECTURE_COMPLETION.md.
 Checklist: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
 Only separately authorized GameTest/client/multiplayer/visual/performance acceptance

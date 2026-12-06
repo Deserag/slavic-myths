@@ -22,7 +22,7 @@
 - [x] Начальная карта оставшихся ledger families / clocks: [WEAPON_COOLDOWN_LEDGER_MAP.md](WEAPON_COOLDOWN_LEDGER_MAP.md). Проверены ключевые writers/readers; полное покрытие всех игровых навыков ещё открыто.
 - [ ] Единый WeaponDefinition / AbilityDefinition: покрыть 4 input, существующие обработчики, cooldown provenance, tooltips/HUD, sound/animation hooks; миграция по семействам.
 - [ ] Боссы: общие атрибуты, фазовые контракты, targeting, damage, здоровье и multiplayer scaling; начать с AspidRules как положительного образца, сравнить GreatPoloz.
-- [x] Руны: полный кодовый этап каталогов, установки/состояния/операций, всех семейств эффектов и UI/server границ завершён; [карта и проверки](RUNE_ARCHITECTURE_COMPLETION.md). Чистая сборка и 111,491 native/existing + 453,993 differential checks PASS; публикация/CI фиксируются в отчёте. Игровая приёмка NOT_RUN.
+- [x] Руны: полный кодовый этап каталогов, установки/состояния/операций, всех семейств эффектов и UI/server границ завершён; [карта и проверки](RUNE_ARCHITECTURE_COMPLETION.md). Чистая сборка и 111,491 native/existing + 453,993 differential checks PASS; CI 47661147489 SUCCESS на 0a2eec45f. Игровая приёмка NOT_RUN.
 - [x] Броня/украшения: кодовый архитектурный этап завершён без ребаланса; [отчёт](EQUIPMENT_OWNERSHIP_COMPLETION.md), CI 47649740699 PASS. Игровая приёмка NOT_RUN.
 
 ## P1. Системы и организация
@@ -157,3 +157,9 @@
   historical 105-body/13,054-resource, asset/progression and equipment gates PASS.
   [Full record](RUNE_ARCHITECTURE_COMPLETION.md). No game launch, rebalance, codec/ID
   migration or other-branch integration. Publication/CI remains the final step.
+
+- Full rune assignment closed after verification: code `0a2eec45f`, GitHub Actions
+  [47661147489](https://github.com/Deserag/slavic-myths/actions/runs/47661147489)
+  SUCCESS. All allocated rune code families and core boundaries completed; no further
+  mining/regional code slice pending. Current owner index and full completion record
+  supersede historical pilot next-step notes. Game acceptance remains NOT_RUN.

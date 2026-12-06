@@ -4,7 +4,7 @@ Checkout: `D:/Модификации славянского мода/slavic-myth
 Branch: `refactor/weapon-architecture`. This stage starts at `58f2f9b83`.
 The preceding marine pilot was verified at `d85052f3a` (CI 47651808903).
 Current implementation covers the complete socket/item rune assignment, not only mining.
-Final local validation: PASS. Publication/branch CI: PENDING.
+Final local validation and publication/branch CI: PASS. Authorized full rune code stage COMPLETE.
 
 ## Ownership and identities
 
@@ -114,9 +114,25 @@ counter ring -> pursuit -> trophy execute and armor reduction -> battle-line red
   fixtures packaged. Marine independent baseline 35 checks, ten static asset groups and
   armor progression PASS. No resource/build.gradle changes.
 - Updated branch CI repeats these gates and the existing equipment/Two Winters checks.
-  Publication/CI: PENDING.
+  Publication/CI: PASS, exact source and run linked below.
 
 World/GameTest server execution, real multiplayer/relog/visual acceptance and FPS/TPS
 measurements: NOT_RUN by owner instruction. This closes the authorized code architecture
 implementation and local verification; publication/CI is recorded below. it does not claim gameplay acceptance or
 prove the absence of all pre-existing gameplay bugs.
+
+## Published completion
+
+Code: `0a2eec45f29131155c6041d29425e90c4aa1be1c`, pushed without force to the current
+upstream of `refactor/weapon-architecture`.
+[CI 47661147489](https://github.com/Deserag/slavic-myths/actions/runs/47661147489)
+completed SUCCESS on that exact source: clean Java 21 build, source/resource and
+UI/common/server gates, six fixture compilations, four baseline offline suites,
+Two Winters checks, new native rune crafting/tool suites, immutable equipment/marine
+baselines and the complete 453,993-check rune catalog/admission differential.
+
+No new unimplemented rune family or installation/state/tooltip slice remains from
+the owner's full assignment. This is completion of code architecture and authorized
+offline verification. The no-game-launch instruction was maintained; game/visual/
+multiplayer acceptance and performance measurement are still NOT_RUN, not PASS.
+Later documentation-only commits do not change this tested Java source.
