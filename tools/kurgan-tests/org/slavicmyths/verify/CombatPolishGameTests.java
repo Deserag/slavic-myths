@@ -5,7 +5,7 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.kurgan.KurganCreature;
-import org.slavicmyths.hunt.HuntMob;
+import org.slavicmyths.entity.boss.hunt.HuntMob;
 
 @GameTestHolder("slavicmyths") @PrefixGameTestTemplate(false)
 public final class CombatPolishGameTests {
