@@ -199,3 +199,17 @@ MalachiteMineGoal is now an independent native Goal; original priority 3, flags,
 authored mineral face traversal, griefing/target checks, movement and destruction
 order preserved. No production visibility widening. Exact call-site reconstruction
 added. Latest clean build still pending; runtime not run.
+
+### Vulture AI and CI repair
+
+CI 47634890553 failed before Java 21 build: the pure selector javac glob also
+selected the new Minecraft-dependent MalachiteMineGoal; the guard registry
+source reconstruction compared against a pre-mining-extraction baseline without
+restoring that independent slice. Explicit pure source list and composition of
+the two existing restoration contracts fix those causes; no checks removed.
+GriffonVultureFlightAI now owns target validation and collision-aware velocity
+steering. The entity retains aggression expiry, synchronized motion, yaw writes
+and the native lifecycle. Close-range damping still skips rotation. Added exact
+source reconstruction and helper-body parity. Flock formation, propagation,
+patrol/strike lifecycle and remaining native attacks are not yet complete.
+Latest CI pending; runtime not run.

@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import subprocess
+from badlands_kingdom_ai_contract import restore_kingdom_ai
 
 ROOT = Path(__file__).resolve().parents[2]
 M = json.loads((ROOT / "tools/refactoring/badlands_guard_registry_contract.json").read_text(encoding="utf-8"))
@@ -18,6 +19,8 @@ def restore_badlands_guard(fqcn, source):
 def verify():
     before = subprocess.check_output(["git", "show", M["baseline"] + ":" + M["path"]], cwd=ROOT, text=True, encoding="utf-8")
     after = (ROOT / M["path"]).read_text(encoding="utf-8")
+    after = restore_kingdom_ai("org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard", after)
+    after = after.replace("\nimport org.slavicmyths.entity.boss.badlands.ai.MalachiteMineGoal;", "", 1)
     assert restore_badlands_guard("org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard", after).replace("\nimport org.slavicmyths.entity.registry.BadlandsEntityRegistry;", "", 1) == before
     registry = (ROOT / M["registry"]).read_text(encoding="utf-8")
     attributes = (ROOT / M["attributes"]).read_text(encoding="utf-8")

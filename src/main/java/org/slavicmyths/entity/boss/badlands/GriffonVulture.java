@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.GriffonVultureFlightAI;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 
@@ -101,18 +102,11 @@ public final class GriffonVulture extends PathfinderMob {
     }
     private ServerPlayer enemy(ServerLevel w){
         if(aggressor==null||w.getGameTime()>=angerUntil){aggressor=null;return null;}
-        var p=w.getServer().getPlayerList().getPlayer(aggressor);
-        if(dungeonFlock&&(!(w.getEntity(bossOwner) instanceof GriffonBoss boss)||!boss.isAlive()||!org.slavicmyths.dungeon.DungeonGuardians.canTarget(boss,p)))return null;
-        return p!=null&&p.level()==w&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<96*96?p:null;
+        return GriffonVultureFlightAI.enemy(w,this,aggressor,bossOwner,dungeonFlock);
     }
-    private boolean clear(Vec3 v){return level().noCollision(this,getBoundingBox().move(v));}
     private void steer(Vec3 destination,double speed){
-        Vec3 direction=destination.subtract(position());
-        if(direction.lengthSqr()<.04){setDeltaMovement(getDeltaMovement().scale(.6));return;}
-        Vec3 v=getDeltaMovement().scale(.55).add(direction.normalize().scale(speed*.45));
-        if(!clear(v)){Vec3 up=new Vec3(v.x*.25,.24,v.z*.25);v=clear(up)?up:Vec3.ZERO;}
-        setDeltaMovement(v);
-        if(v.horizontalDistanceSqr()>.001){float yaw=(float)(Math.atan2(-v.x,v.z)*180/Math.PI);setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;}
+        Vec3 v=GriffonVultureFlightAI.steer(this,destination,speed);
+        if(v!=null&&v.horizontalDistanceSqr()>.001){float yaw=(float)(Math.atan2(-v.x,v.z)*180/Math.PI);setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;}
     }
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
     @Override public void aiStep(){
