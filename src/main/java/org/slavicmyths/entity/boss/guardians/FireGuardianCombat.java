@@ -14,7 +14,12 @@ final class FireGuardianCombat {
  private long pulseReady,slamReady,lockReady;
  private boolean finalLock;private float slamYaw;
  void tick(){long now=host.level().getGameTime();int s=host.state(),a=host.age();
-  if(s==GuardianCombatRules.COMBAT){if(host.getTarget()==null)return;if(host.getHealth()<=host.getMaxHealth()*.75&&now>=lockReady){finalLock=host.lastEmbers();host.pattern(host.getRandom().nextInt(3));host.state(GuardianCombatRules.LOCKDOWN);host.sound("fire_lockdown_warning");return;}if(now>=pulseReady&&host.distanceToSqr(host.getTarget())<=100){host.state(GuardianCombatRules.PULSE);host.sound("fire_pulse_charge");return;}if(now>=slamReady&&host.distanceToSqr(host.getTarget())<=36){slamYaw=host.getYRot();host.state(GuardianCombatRules.SLAM);host.sound("fire_guardian_swing");return;}host.melee();return;}
+  if(s==GuardianCombatRules.COMBAT){if(host.getTarget()==null)return;switch(org.slavicmyths.entity.boss.guardians.ai.GuardianAttackSelection.fire(()->host.getHealth()<=host.getMaxHealth()*.75&&now>=lockReady,()->now>=pulseReady&&host.distanceToSqr(host.getTarget())<=100,()->now>=slamReady&&host.distanceToSqr(host.getTarget())<=36)){
+   case LOCKDOWN->{finalLock=host.lastEmbers();host.pattern(host.getRandom().nextInt(3));host.state(GuardianCombatRules.LOCKDOWN);host.sound("fire_lockdown_warning");}
+   case PULSE->{host.state(GuardianCombatRules.PULSE);host.sound("fire_pulse_charge");}
+   case SLAM->{slamYaw=host.getYRot();host.state(GuardianCombatRules.SLAM);host.sound("fire_guardian_swing");}
+   case MELEE->host.melee();
+  }return;}
   if(s==GuardianCombatRules.MELEE){host.meleeTick();return;}
   if(s==GuardianCombatRules.PULSE){if(a<GuardianCombatRules.PULSE_WINDUP&&a%4==0){host.ring(host.position(),3,ParticleTypes.SMOKE);host.ring(host.position(),6,ParticleTypes.FLAME);host.ring(host.position(),10,ParticleTypes.SMOKE);}if(a==GuardianCombatRules.PULSE_WINDUP){host.sound("fire_pulse_burst");for(var t:host.targets())host.hit(t,GuardianCombatRules.pulse(host.distanceTo(t)));host.ring(host.position(),6,ParticleTypes.FLAME);}if(a>=GuardianCombatRules.PULSE_WINDUP+18){pulseReady=now+(host.lastEmbers()?224:GuardianCombatRules.PULSE_COOLDOWN);host.state(GuardianCombatRules.COMBAT);}return;}
   if(s==GuardianCombatRules.SLAM){if(a%4==0)cracks(a>=GuardianCombatRules.SLAM_WINDUP);if(a==GuardianCombatRules.SLAM_WINDUP){host.sound("fire_guardian_ground_impact");for(var t:host.targets())if(inCrack(t.position())&&t.getY()<host.getY()+.65&&host.hit(t,GuardianCombatRules.SLAM_DAMAGE))t.knockback(.25,host.getX()-t.getX(),host.getZ()-t.getZ());}if(a>=GuardianCombatRules.SLAM_WINDUP+18){slamReady=now+GuardianCombatRules.SLAM_COOLDOWN;host.state(GuardianCombatRules.COMBAT);}return;}

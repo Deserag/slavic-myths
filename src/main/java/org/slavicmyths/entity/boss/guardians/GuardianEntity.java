@@ -51,22 +51,12 @@ public abstract class GuardianEntity extends PathfinderMob implements Enemy {
  protected void sound(String key){GuardianContent.sound(level(),blockPosition(),key);}
  protected void particle(net.minecraft.core.particles.ParticleOptions kind,Vec3 p,int amount){if(level() instanceof ServerLevel w)w.sendParticles(kind,p.x,p.y,p.z,amount,.06,.04,.06,.01);}
  protected void ring(Vec3 center,double radius,net.minecraft.core.particles.ParticleOptions kind){for(int i=0;i<16;i++){double a=i*Math.PI/8;var p=center.add(Math.cos(a)*radius,.1,Math.sin(a)*radius);if(arena().contains(p))particle(kind,p,1);}}
- @Override public void tick(){super.tick();if(level().isClientSide)return;var w=(ServerLevel)level();if(w.dimension()!=Level.OVERWORLD){discard();return;}if(instance==null){standalone(w);}var d=GuardianLedger.get(w);var n=d.row(instance);if(n.getString("Stage").equals("CLEARED")&&state()!=GuardianCombatRules.CLEANSED){clearHazards();state(GuardianCombatRules.CLEANSED);super.setHealth(getMaxHealth());}else if(state()==GuardianCombatRules.CLEANSED&&!n.getString("Stage").equals("CLEARED"))d.stage(instance,"CLEARED");
-  // No navigation or hazard can carry the guardian beyond its own physical room.
-  if(!arena().contains(position())){var back=Vec3.atBottomCenterOf(BlockPos.of(layout.getLong("SpawnAnchor")));if(w.hasChunkAt(BlockPos.containing(back))){setPos(back);getNavigation().stop();}}
-  entityData.set(AGE,age()+1);if(tickCount%20==0){n.putUUID("Boss",getUUID());n.putLong("LastPosition",blockPosition().asLong());n.putFloat("Health",getHealth());org.slavicmyths.combat.CreatureHealthBalance.mark(n);d.setDirty();GuardianWorld.install(w,instance,n);var ts=targets();boolean any=ts.stream().anyMatch(t->t instanceof ServerPlayer);absent=any?0:absent+20;for(var old:new ArrayList<>(bar.getPlayers()))if(!candidate(old)||state()>=GuardianCombatRules.PURIFY||state()==GuardianCombatRules.IDLE)bar.removePlayer(old);if(state()>GuardianCombatRules.IDLE&&state()<GuardianCombatRules.PURIFY)for(var t:ts)if(t instanceof ServerPlayer p){bar.addPlayer(p);d.participate(instance,p.getUUID());}
-   if(state()==GuardianCombatRules.IDLE&&any&&!n.getString("Stage").equals("SEALED")){state(GuardianCombatRules.AWAKEN);sound(water?"spring_keeper_emerge":"fire_guardian_awaken");}
-   if(absent>=GuardianCombatRules.ABSENT_RESET&&fighting()){clearHazards();state(GuardianCombatRules.IDLE);d.stage(instance,"READY");bar.removeAllPlayers();setTarget(null);}
-   if(fighting()){var choices=ts.stream().filter(this::hasLineOfSight).sorted(Comparator.comparingDouble(this::distanceToSqr)).toList();var selected=choices.isEmpty()?null:choices.getFirst();if(choices.size()>1&&w.getGameTime()%120==0)selected=choices.get(1);setTarget(selected);}
-  }
-  bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));if(getTarget()!=null&&!candidate(getTarget())){setTarget(null);getNavigation().stop();}
-  if(state()==GuardianCombatRules.AWAKEN&&age()>=GuardianCombatRules.AWAKEN_TICKS){state(GuardianCombatRules.COMBAT);d.stage(instance,"ACTIVE");}
-  if(state()==GuardianCombatRules.PURIFY){bar.removeAllPlayers();if(scene){sceneAge++;entityData.set(SCENE_AGE,sceneAge);entityData.set(SCENE,true);if(tickCount%4==0)particle(water?net.minecraft.core.particles.ParticleTypes.GLOW:net.minecraft.core.particles.ParticleTypes.FLAME,position().add(0,1.8,0),4);if(sceneAge>=GuardianCombatRules.PURIFY_SCENE)complete();}return;}
-  if(state()==GuardianCombatRules.CLEANSED){setTarget(null);bar.removeAllPlayers();if(tickCount%240==0)sound(water?"spring_keeper_idle":"fire_guardian_idle");return;}
-  if(fighting()){if(tickCount%160==0)sound(water?"spring_keeper_idle":"fire_guardian_idle");combat();}
- }
+ @Override public void tick(){super.tick();GuardianEncounter.tick(this);}
+ void incrementEncounterAge(){entityData.set(AGE,age()+1);}
+ void restoreEncounterHealth(){super.setHealth(getMaxHealth());}
+ void advancePurificationScene(){if(scene){sceneAge++;entityData.set(SCENE_AGE,sceneAge);entityData.set(SCENE,true);if(tickCount%4==0)particle(water?net.minecraft.core.particles.ParticleTypes.GLOW:net.minecraft.core.particles.ParticleTypes.FLAME,position().add(0,1.8,0),4);if(sceneAge>=GuardianCombatRules.PURIFY_SCENE)complete();}}
  /** Spawn eggs and /summon get a real local encounter rather than disappearing. */
- private void standalone(ServerLevel w){configure(getUUID(),GuardianLedger.get(w).standalone(getUUID(),blockPosition(),water));}
+ void standalone(ServerLevel w){configure(getUUID(),GuardianLedger.get(w).standalone(getUUID(),blockPosition(),water));}
  @Override protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p,net.minecraft.world.InteractionHand hand){if(instance!=null&&layout.getBoolean("Standalone")&&state()==GuardianCombatRules.PURIFY){if(p instanceof ServerPlayer server)finishPurification(server);return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);}return super.mobInteract(p,hand);}
  public void cancelPeacefully(){if(level() instanceof ServerLevel w&&instance!=null){var d=GuardianLedger.get(w);var n=d.row(instance);n.putFloat("Health",getHealth());if(state()>GuardianCombatRules.IDLE&&state()<GuardianCombatRules.PURIFY)d.stage(instance,"READY");d.setDirty();}clearHazards();bar.removeAllPlayers();discard();}
  protected abstract void combat();

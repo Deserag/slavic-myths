@@ -200,6 +200,11 @@ jobs:
           mkdir -p build/refactoring/site-requests
           javac --release 21 -d build/refactoring/site-requests src/main/java/org/slavicmyths/worldgen/SiteChunkRequests.java tools/refactoring/SiteChunkRequestsOffline.java
           java -cp build/refactoring/site-requests org.slavicmyths.worldgen.SiteChunkRequestsOffline
+      - name: Guardian attack priority and rule differential regression
+        run: |
+          mkdir -p build/refactoring/guardians
+          javac --release 21 -d build/refactoring/guardians src/main/java/org/slavicmyths/entity/boss/guardians/rules/GuardianCombatRules.java src/main/java/org/slavicmyths/entity/boss/guardians/ai/GuardianAttackSelection.java tools/refactoring/GuardianCombatOffline.java
+          java -cp build/refactoring/guardians org.slavicmyths.refactoring.GuardianCombatOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity
