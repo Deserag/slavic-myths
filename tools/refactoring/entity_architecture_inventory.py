@@ -11,6 +11,13 @@ JAVA = ROOT / "src/main/java/org/slavicmyths"
 PREFIX = "org.slavicmyths."
 MANIFEST = json.loads((ROOT / "tools/refactoring/entity_migrations.json").read_text(encoding="utf-8"))
 MOVED = {row["old"]: row["new"] for row in MANIFEST["migrations"]}
+REFERENCE_KEYS = {form: old for old in MOVED for form in (old, old.replace(".", "/") + ".java")}
+LEGACY_PATTERN = re.compile(r"(?<![\w$])(?:" + "|".join(re.escape(s) for s in sorted(REFERENCE_KEYS, key=len, reverse=True)) + r")(?![\w$])") if REFERENCE_KEYS else None
+REFERENCE_NAMES = defaultdict(list)
+for old in MOVED:
+    REFERENCE_NAMES[old.rsplit(".", 1)[-1]].append(old)
+MOVED_NAMES = {new.rsplit(".", 1)[-1] for new in MOVED.values()}
+TOKEN = re.compile(r"\b[A-Za-z_$][\w$]*\b")
 DECLARATION = re.compile(r"\b(?:class|record|interface|enum)\s+(\w+)\s*(?:<[^>{}]+>)?\s*(?:extends\s+([\w.]+))?")
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;", re.M)
 PACKAGE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
@@ -50,14 +57,14 @@ def main():
             continue
         content = file.read_text(encoding="utf-8", errors="replace")
         if path not in ("tools/refactoring/entity_architecture_inventory.py", "tools/refactoring/entity_migrations.json", "tools/refactoring/entity_migration_contract.py"):
-            for legacy, new in MOVED.items():
-                name = legacy.rsplit(".", 1)[-1]
-                if has_legacy_reference(content, legacy):
-                    if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
-                        errors.append("stale migrated reference: " + path + " -> " + legacy)
-                    else:
-                        layout_candidates.append("historical tool reference: " + path + " -> " + legacy)
-                if re.search(r"\b" + name + r"\b", content):
+            matched = {REFERENCE_KEYS[m[0]] for m in LEGACY_PATTERN.finditer(content)} if LEGACY_PATTERN else set()
+            for legacy in sorted(matched):
+                if path.startswith(("src/main/", ".github/workflows/")) or file.suffix in (".java", ".gradle"):
+                    errors.append("stale migrated reference: " + path + " -> " + legacy)
+                else:
+                    layout_candidates.append("historical tool reference: " + path + " -> " + legacy)
+            for name in set(TOKEN.findall(content)).intersection(REFERENCE_NAMES):
+                for legacy in REFERENCE_NAMES[name]:
                     references[legacy].append(path)
         if file.suffix == ".java" and file.is_relative_to(JAVA):
             sources[path] = content
@@ -69,7 +76,7 @@ def main():
                 expected = expected[:-1]
             if not package or package[1] != expected:
                 layout_candidates.append("package/path mismatch: " + path)
-                if any(file.stem == new.rsplit('.', 1)[-1] for new in MOVED.values()):
+                if file.stem in MOVED_NAMES:
                     errors.append("migrated " + layout_candidates[-1])
     rows = []
     for path, content in sources.items():
