@@ -193,97 +193,61 @@ public final class MorovoyRaven extends PathfinderMob {
             steer(world, waypoint, .42);
             if (pose() == PLAGUE && phaseTicks % 9 == 0) combat.placeMiasma(world, position().add(0, -8, 0), 4.8F, 200);
             // 720 ticks at .010 rad/tick is more than a full lap; 165 ticks was only a quarter circle.
-            if (pose() == PLAGUE && phaseTicks >= 720) { pose(RECOVER); nextAttack = world.getGameTime() + 55; }
+            if (pose() == PLAGUE && phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(PLAGUE)) { pose(RECOVER); nextAttack = world.getGameTime() + org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.recoveryCooldown(PLAGUE); }
             else if (pose() == CIRCLE && world.getGameTime() >= nextAttack) pose(HOVER);
         } else if (pose() == HOVER) {
             steer(world, target.position().add(0, 14, 0), .25);
-            if (phaseTicks >= 26) {
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(HOVER)) {
                 pose(org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.attack(attackIndex++));
                 if (pose() == DIVE) { waypoint = target.position().add(0, 1.3, 0); playSound(SoundEvents.PHANTOM_SWOOP, 3F, .72F); }
             }
         } else if (pose() == PROJECTILE) {
             brake();
-            if (phaseTicks == 12 || phaseTicks == 24 || phaseTicks == 36) combat.shoot(world, target);
-            if (phaseTicks >= 48) finishAttack(world, 48);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.release(PROJECTILE,phaseTicks)) combat.shoot(world, target);
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(PROJECTILE)) finishAttack(world, org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.recoveryCooldown(PROJECTILE));
         } else if (pose() == SUMMON) {
             brake();
-            if (phaseTicks == 24) { playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.6F, .8F); combat.summon(world); }
-            if (phaseTicks >= 55) finishAttack(world, 60);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.release(SUMMON,phaseTicks)) { playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2.6F, .8F); combat.summon(world); }
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(SUMMON)) finishAttack(world, org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.recoveryCooldown(SUMMON));
         } else if (pose() == DIVE) {
-            if (phaseTicks < 15) { brake(); waypoint = target.position().add(0, .9, 0); }
+            if (phaseTicks < org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.DIVE_WINDUP) { brake(); waypoint = target.position().add(0, .9, 0); }
             else {
                 steer(world, waypoint, .72);
-                if (phaseTicks >= 18 && !combat.strikeDone() && getBoundingBox().inflate(.8, .6, .8).intersects(target.getBoundingBox())) combat.hit(target, 17, .6F);
+                if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.DIVE_STRIKE_START && !combat.strikeDone() && getBoundingBox().inflate(.8, .6, .8).intersects(target.getBoundingBox())) combat.hit(target, 17, .6F);
             }
-            if (phaseTicks >= 43 || phaseTicks > 15 && (horizontalCollision || verticalCollision)) {
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.diveEnds(phaseTicks,()->horizontalCollision||verticalCollision)) {
                 pose(combat.strikeDone() ? RECOVER : BEAK);
             }
         } else if (pose() == BEAK) {
             steer(world, target.position().add(0, 1.5, 0), .23);
-            if (phaseTicks == 13) combat.hitCone(target, 3.4, .55, 13, .7F);
-            if (phaseTicks >= 24) pose(CLAWS);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.release(BEAK,phaseTicks)) combat.hitCone(target, 3.4, .55, 13, .7F);
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(BEAK)) pose(CLAWS);
         } else if (pose() == CLAWS) {
             brake();
-            if (phaseTicks == 14) combat.hitCone(target, 3.7, .35, 15, .7F);
-            if (phaseTicks >= 27) finishAttack(world, 52);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.release(CLAWS,phaseTicks)) combat.hitCone(target, 3.7, .35, 15, .7F);
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(CLAWS)) finishAttack(world, org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.recoveryCooldown(CLAWS));
         } else if (pose() == WING) {
             brake();
-            if (phaseTicks >= 11 && phaseTicks <= 19 && phaseTicks % 2 == 1) combat.wingTelegraph(world);
-            if (phaseTicks == 19) { playSound(SoundEvents.PHANTOM_FLAP, 3.4F, .66F); combat.wingSweep(world); }
-            if (phaseTicks >= 36) finishAttack(world, 54);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.wingWarning(phaseTicks)) combat.wingTelegraph(world);
+            if (org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.release(WING,phaseTicks)) { playSound(SoundEvents.PHANTOM_FLAP, 3.4F, .66F); combat.wingSweep(world); }
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(WING)) finishAttack(world, org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.recoveryCooldown(WING));
         } else if (pose() == RECOVER) {
             Vec3 center = home == null ? position() : Vec3.atCenterOf(home).add(0, 14, 0);
             steer(world, center, .35);
-            if (phaseTicks >= 36) pose(CIRCLE);
+            if (phaseTicks >= org.slavicmyths.entity.boss.mor.morovoy.rules.MorovoyRavenRules.duration(RECOVER)) pose(CIRCLE);
         }
     }
     private Vec3 landingSpot(ServerLevel world) { return flight.landingSpot(world); }
     BlockPos flightHome() { return home; }
-    private void tickStaffMinion(ServerLevel world) {
-        if(staffOwner==null||!(world.getEntity(staffOwner) instanceof ServerPlayer player)||!player.isAlive()
-                ||player.isSpectator()||--minionLife<=0||distanceToSqr(player)>48*48){discard();return;}
-        LivingEntity target=staffTarget==null?null:world.getEntity(staffTarget) instanceof LivingEntity mob?mob:null;
-        if(target==null||!target.isAlive()||target.distanceToSqr(player)>32*32||player.isAlliedTo(target)
-                ||!org.slavicmyths.rpg.Abilities.canHit(player,target)) {
-            target=player.getLastHurtMob();
-            if(target==null||!target.isAlive()||target.distanceToSqr(player)>32*32||player.isAlliedTo(target)
-                    ||!org.slavicmyths.rpg.Abilities.canHit(player,target)) {
-                target=world.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,player.getBoundingBox().inflate(25),
-                    mob->mob.isAlive()&&!player.isAlliedTo(mob)&&org.slavicmyths.rpg.Abilities.canHit(player,mob))
-                    .stream().min(java.util.Comparator.comparingDouble(mob->mob.distanceToSqr(player))).orElse(null);
-            }
-            staffTarget=target==null?null:target.getUUID();
-        }
-        LivingEntity chased=target;
-        double theta=world.getGameTime()*.1+(getUUID().getLeastSignificantBits()&15);
-        if(chased!=null) {
-            Vec3 at=chased.position().add(Math.sin(theta)*2.2,1.8+Math.sin(theta*.5)*.4,Math.cos(theta)*2.2);
-            steer(world,at,.58);
-            if(distanceToSqr(chased)<12.25&&world.getGameTime()>=nextAttack&&hasLineOfSight(chased)){
-                if(chased.hurt(player.damageSources().playerAttack(player),8F))
-                    chased.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,45,0),player);
-                nextAttack=world.getGameTime()+35;
-            }
-        }else steer(world,player.position().add(Math.sin(theta)*2.5,2.4,Math.cos(theta)*2.5),.48);
-    }
-    private void tickMinion(ServerLevel world) {
-        if (parent == null || !(world.getEntity(parent) instanceof MorovoyRaven boss) || !boss.isAlive() || (--minionLife <= 0) || distanceToSqr(boss) > 90 * 90) { discard(); return; }
-        if (tickCount % 15 == 0) setTarget(valid(boss.getTarget()) ? boss.getTarget() : null);
-        LivingEntity target = getTarget();
-        if (valid(target)) {
-            double angle = world.getGameTime() * .085 + (getUUID().getLeastSignificantBits() & 15);
-            Vec3 at = target.position().add(Math.sin(angle) * 4, 3.2 + Math.sin(angle * .3), Math.cos(angle) * 4);
-            steer(world, at, .54);
-            if (distanceToSqr(target) < 5 && world.getGameTime() >= nextAttack && hasLineOfSight(target)) {
-                if (target.hurt(damageSources().mobAttack(this), 4)) target.addEffect(new MobEffectInstance(MobEffects.POISON, 50, 0));
-                nextAttack = world.getGameTime() + 40;
-            }
-        } else {
-            double angle = world.getGameTime() * .045 + (getUUID().getLeastSignificantBits() & 15);
-            steer(world, boss.position().add(Math.sin(angle) * 8, 3, Math.cos(angle) * 8), .4);
-        }
-    }
-    private void steer(ServerLevel world, Vec3 goal, double speed) { flight.steer(world,goal,speed); }
+    private void tickStaffMinion(ServerLevel world){RavenMinionAI.tickStaff(this,world);}
+    private void tickMinion(ServerLevel world){RavenMinionAI.tickBoss(this,world);}
+    UUID staffOwner(){return staffOwner;}
+    UUID staffTarget(){return staffTarget;}
+    void setStaffTarget(UUID value){staffTarget=value;}
+    int decrementMinionLife(){return --minionLife;}
+    long minionNextAttack(){return nextAttack;}
+    void setMinionNextAttack(long value){nextAttack=value;}
+    void steer(ServerLevel world, Vec3 goal, double speed) { flight.steer(world,goal,speed); }
     private void brake() { flight.brake(); }
     void applyFlightYaw(float yaw) { setYRot(yaw); yBodyRot = yHeadRot = yaw; }
     void setFlightBank(float value) { entityData.set(BANK,value); }

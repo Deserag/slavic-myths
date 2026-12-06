@@ -30,14 +30,12 @@ final class RavenCombat {
     void hitCone(LivingEntity target, double reach, double dotMinimum, float damage, float knockback) {
         Vec3 diff = target.getBoundingBox().getCenter().subtract(boss.position());
         Vec3 facing = boss.getLookAngle();
-        if (!strikeDone && diff.lengthSqr() < reach * reach && diff.normalize().dot(facing) > dotMinimum) hit(target, damage, knockback);
+        if (!strikeDone && org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.cone(diff,facing,reach,dotMinimum)) hit(target, damage, knockback);
     }
     void wingTelegraph(ServerLevel world) {
         Vec3 facing = boss.getLookAngle();
-        Vec3 forward = new Vec3(facing.x, 0, facing.z);
-        if (forward.lengthSqr() < .0001) forward = new Vec3(0, 0, 1);
-        forward = forward.normalize();
-        Vec3 lateral = new Vec3(forward.z, 0, -forward.x);
+        Vec3 forward=org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.horizontal(facing);
+        Vec3 lateral=org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.lateral(forward);
         // A visible warning follows the feather span; geometry and hit sector use the same lateral axis.
         for (int side : new int[]{-1, 1}) for (int segment = 2; segment <= 8; segment += 2) {
             Vec3 point = boss.getBoundingBox().getCenter().add(lateral.scale(side * segment)).add(forward.scale(.35 + segment * .08));
@@ -47,16 +45,12 @@ final class RavenCombat {
     void wingSweep(ServerLevel world) {
         strikeDone = true;
         Vec3 look = boss.getLookAngle();
-        Vec3 horizontal = new Vec3(look.x, 0, look.z);
-        if (horizontal.lengthSqr() < .0001) horizontal = new Vec3(0, 0, 1);
-        horizontal = horizontal.normalize();
-        Vec3 lateral = new Vec3(horizontal.z, 0, -horizontal.x);
+        Vec3 horizontal=org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.horizontal(look);
+        Vec3 lateral=org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.lateral(horizontal);
         // The strike runs along the two feather fans, not an invisible 360-degree cube.
         for (ServerPlayer player : world.getEntitiesOfClass(ServerPlayer.class, boss.getBoundingBox().inflate(8.0, 3.2, 8.0), boss::valid)) {
             Vec3 relative = player.getBoundingBox().getCenter().subtract(boss.getBoundingBox().getCenter());
-            double across = Math.abs(relative.dot(lateral));
-            double forward = relative.dot(horizontal);
-            if (across >= 1.0 && across <= 8.2 && Math.abs(forward) <= 3.5 && Math.abs(relative.y) <= 3.2 && boss.hasLineOfSight(player)) hit(player, 11, 1.5F);
+            if (org.slavicmyths.entity.boss.mor.morovoy.geometry.RavenCombatGeometry.fan(relative,horizontal,lateral) && boss.hasLineOfSight(player)) hit(player, 11, 1.5F);
         }
     }
     void shoot(ServerLevel world, LivingEntity target) {
