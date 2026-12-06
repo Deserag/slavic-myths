@@ -206,3 +206,8 @@ No ModItems/ModGear changes, no resource changes, no game launch. New CI pending
   branch order, strict comparisons, cooldown checks, phase queries, lazy sight/
   ground/stagger and Sand King RNG calls. Ant queen chooses colony before melee.
   Exact baseline delegate reconstruction added; offline differential fixture next.
+
+- AntColonyEncounter owns colony query and spawn lifecycle (search, caps,
+  positions, collision checks, binding and sound/particles). Original queen
+  callback/death/pheromone order remains. Locked target is supplied lazily at
+  each original spawn bind point, rather than captured once. No spawn IDs changed.

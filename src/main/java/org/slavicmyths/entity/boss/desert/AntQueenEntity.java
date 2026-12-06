@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.desert;
+import org.slavicmyths.entity.boss.desert.encounter.AntColonyEncounter;
 import org.slavicmyths.entity.boss.desert.ai.AntQueenAttackAI;
 import org.slavicmyths.entity.boss.desert.persistence.DesertPersistence;
 import org.slavicmyths.entity.boss.desert.rules.DesertEntityAttributes;
@@ -76,7 +77,7 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
   for(int i=0;i<cd.length;i++)if(cd[i]>0)cd[i]--;if(recovery>0)recovery--;
   if(action()==IDLE)think(w);else execute(w);
  }updateParts();}
- private List<AntMinionEntity> colony(ServerLevel w){return w.getEntitiesOfClass(AntMinionEntity.class,getBoundingBox().inflate(64),a->a.isAlive()&&getUUID().equals(a.ownerId())&&!a.dispersing());}
+ private List<AntMinionEntity> colony(ServerLevel w){return AntColonyEncounter.colony(this,w);}
  private void think(ServerLevel w){BossThreat.selectLivingBoss(this);LivingEntity t=getTarget();if(!validThreatTarget(t)){setTarget(null);if(tickCount%10==0)t=w.getEntitiesOfClass(Player.class,getBoundingBox().inflate(24),p->validThreatTarget(p)&&hasLineOfSight(p)).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);else t=null;if(t!=null)setTarget(t);}
   if(!validThreatTarget(t)){if(home.distanceToSqr(position())>4&&tickCount%10==0)getNavigation().moveTo(home.x,home.y,home.z,1);return;}
   if(home.distanceToSqr(position())>80*80){setTarget(null);getNavigation().moveTo(home.x,home.y,home.z,1);return;}
@@ -99,12 +100,7 @@ public final class AntQueenEntity extends AntEntity implements LivingThreatBoss 
  private void strike(ServerLevel w,int a){updateParts();int[] ids=a==BITE?new int[]{3}:a==LEGS?new int[]{4,7}:new int[]{2};Set<UUID> hit=new HashSet<>();playSound(AntSounds.BITE.get(),1.4F,a==ABDOMEN?.65F:1F);
   for(int id:ids){AABB box=parts[id].getBoundingBox().inflate(a==ABDOMEN?.65:.4);for(LivingEntity t:w.getEntitiesOfClass(LivingEntity.class,box,e->canPursue(e)&&hasLineOfSight(e)))if(hit.add(t.getUUID())&&t.hurt(damageSources().mobAttack(this),damage(a))){Vec3 d=t.position().subtract(position());t.knockback(a==ABDOMEN?1.7:a==LEGS?.8:.4,-d.x,-d.z);}}
  }
- private void summon(ServerLevel w,boolean flying){int p=battlePhase();long existing=colony(w).stream().filter(a->a.kind()==(flying?FLYING:WORKER)).count();int wanted=Math.min(count(flying,p),Math.max(0,cap(flying,p)-(int)existing));int spawned=0;
-  for(int i=0;i<wanted*6&&spawned<wanted;i++){double angle=i*2.399963229728653;double r=3.1+(i%4)*.65;Vec3 at=position().add(Math.cos(angle)*r,0,Math.sin(angle)*r);BlockPos pos=BlockPos.containing(at);if(!w.isLoaded(pos))continue;for(int j=0;j<3&&!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP);j++)pos=pos.below();
-   if(!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP))continue;
-   AntMinionEntity ant=(flying?AntContent.FLYING.get():AntContent.WORKER.get()).create(w);if(ant==null)continue;ant.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);if(!w.noCollision(ant,ant.getBoundingBox()))continue;ant.bind(getUUID(),spawned,lockedTarget);if(w.addFreshEntity(ant)){spawned++;w.sendParticles(ParticleTypes.POOF,ant.getX(),ant.getY()+.2,ant.getZ(),10,.25,.1,.25,.02);}
-  }playSound(AntSounds.CALL.get(),1.5F,flying?1.2F:.8F);
- }
+ private void summon(ServerLevel w,boolean flying){AntColonyEncounter.summon(this,w,flying,()->lockedTarget);}
  @Override public void die(DamageSource source){super.die(source);bar.removeAllPlayers();if(level() instanceof ServerLevel w)for(var a:colony(w))a.disperse();}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);DesertPersistence.saveAntQueen(n,cd,home);}
  @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);home=DesertPersistence.readAntQueen(n,cd,home);action(IDLE);}
