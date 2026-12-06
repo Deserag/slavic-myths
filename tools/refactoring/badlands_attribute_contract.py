@@ -19,9 +19,9 @@ def restore_badlands_attributes(fqcn, source):
 def verify():
     canonical = CANONICAL.read_text(encoding="utf-8")
     rows = MANIFEST["entities"]
-    assert len(rows) == 9
+    assert len(rows) == 10
     for name, row in rows.items():
-        old = subprocess.check_output(["git", "show", MANIFEST["baseline"] + ":" + row["path"]], cwd=ROOT, text=True, encoding="utf-8")
+        old = subprocess.check_output(["git", "show", row.get("baseline", MANIFEST["baseline"]) + ":" + row["path"]], cwd=ROOT, text=True, encoding="utf-8")
         current = (ROOT / row["path"]).read_text(encoding="utf-8")
         assert old.count(row["old"]) == 1 and current.count(row["replacement"]) == 1, name
         assert canonical.count(row["canonical"]) == 1, name
@@ -29,7 +29,7 @@ def verify():
         if row["owner"]:
             body = re.sub(r"(?<=,)" + re.escape(row["owner"]) + r"\.", "", body)
         assert body == row["old"].split("{", 1)[1], name
-    print("PASS Badlands attribute contract: nine exact native builders")
+    print("PASS Badlands attribute contract: ten exact native builders")
 
 if __name__ == "__main__":
     verify()

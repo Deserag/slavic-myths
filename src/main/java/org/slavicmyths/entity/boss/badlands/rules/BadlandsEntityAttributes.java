@@ -11,6 +11,7 @@ import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
 import org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules;
 import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
 import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress;
+import org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard;
 
 /** Default attribute builders, preserving the original native builder and addition order. */
 public final class BadlandsEntityAttributes {
@@ -49,4 +50,8 @@ public final class BadlandsEntityAttributes {
     }
 
     public static AttributeSupplier.Builder copperTrialGolem(){return IronGolem.createAttributes().add(Attributes.MAX_HEALTH,40).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.MOVEMENT_SPEED,.32);}
+
+    public static AttributeSupplier.Builder griffonVulture(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,22).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.FLYING_SPEED,.38).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,72);}
+
+    public static AttributeSupplier.Builder malachiteGuard(){return IronGolem.createAttributes().add(Attributes.MOVEMENT_SPEED,MalachiteGuard.SPEED).add(Attributes.ATTACK_DAMAGE,MalachiteGuard.DAMAGE);}
 }

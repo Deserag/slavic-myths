@@ -63,6 +63,14 @@
       "replacement": "public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.copperTrialGolem();}",
       "canonical": "public static AttributeSupplier.Builder copperTrialGolem(){return IronGolem.createAttributes().add(Attributes.MAX_HEALTH,40).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.MOVEMENT_SPEED,.32);}",
       "owner": null
+    },
+    "org.slavicmyths.entity.boss.badlands.GriffonVulture": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/GriffonVulture.java",
+      "old": "public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,22).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.FLYING_SPEED,.38).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,72);}",
+      "replacement": "public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.griffonVulture();}",
+      "canonical": "public static AttributeSupplier.Builder griffonVulture(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,22).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.FLYING_SPEED,.38).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,72);}",
+      "owner": null,
+      "baseline": "218d9c5294ac2c79c9e0c16693ce40ca9cb9579d"
     }
   }
 }

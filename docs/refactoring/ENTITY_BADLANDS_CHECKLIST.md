@@ -148,3 +148,13 @@ Exact reconstruction and save schema parity added; actual NBT fixtures next.
   of participant IDs, partial cooldown arrays, optional homes, missing old keys,
   expired clay blocks/traps, NaN part damage, puddle cap, flock threat map and
   Copper reward claims versus participants. New build pending; runtime not run.
+
+### Remaining registry and attribute ownership
+
+GriffonVulture default builder moved to the canonical attributes catalog. The
+MalachiteGuard TYPE and init remain at their original independent bootstrap
+location but delegate factory and attribute callback to the same entity registrar.
+Its IronGolem builder uses unchanged SPEED/DAMAGE constants. Thus the family
+registrar owns 12 factories and 11 attribute callbacks; CopperTrialVisual has
+no living attributes. Catalog covers ten native attributes() builders plus guard.
+Existing ModEntities registration order and independent guard init are preserved.

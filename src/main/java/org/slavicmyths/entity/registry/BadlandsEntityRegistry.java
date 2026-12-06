@@ -54,4 +54,8 @@ public final class BadlandsEntityRegistry {
     public static void clayGolemMinionAttributes(EntityAttributeCreationEvent event,DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.ClayGolemMinion>> holder){event.put(holder.get(),org.slavicmyths.entity.boss.badlands.ClayGolemMinion.attributes().build());}
 
     public static void griffonVultureAttributes(EntityAttributeCreationEvent event,DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.GriffonVulture>> holder){event.put(holder.get(),org.slavicmyths.entity.boss.badlands.GriffonVulture.attributes().build());}
+
+    public static DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard>> malachiteGuard(DeferredRegister<EntityType<?>> entities){return entities.register("malachite_guard",()->EntityType.Builder.of(org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard::new,MobCategory.MISC).sized(org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard.WIDTH,org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard.HEIGHT).clientTrackingRange(10).build("slavicmyths:malachite_guard"));}
+
+    public static void malachiteGuardAttributes(EntityAttributeCreationEvent event,DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard>> holder){event.put(holder.get(),org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes.malachiteGuard().build());}
 }

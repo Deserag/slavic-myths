@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 
 import org.slavicmyths.entity.boss.badlands.GriffonBoss;
@@ -37,7 +38,7 @@ public final class GriffonVulture extends PathfinderMob {
     private record FlockData(UUID id,BlockPos home) implements SpawnGroupData {}
 
     public GriffonVulture(EntityType<? extends GriffonVulture> type,Level world){super(type,world);xpReward=2;}
-    public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,22).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.FLYING_SPEED,.38).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,72);}
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.griffonVulture();}
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(MOTION,REST);b.define(STRIKE_AGE,0);}
     public int motion(){return entityData.get(MOTION);}

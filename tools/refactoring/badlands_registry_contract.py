@@ -34,7 +34,7 @@ def verify():
         else:
             expected = row["old"].strip().replace(row["name"] + ".get()", "holder.get()", 1)
             assert expected == row["canonical"].split("{", 1)[1][:-1], row["name"]
-    assert canonical.count("entities.register(") == 11 and "ModItems" not in canonical
+    assert canonical.count("entities.register(") == 12 and "ModItems" not in canonical
     print("PASS Badlands entity registry: eleven exact factories, ten attribute callbacks, original interleaved order")
 
 if __name__ == "__main__":

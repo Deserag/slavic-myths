@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.registry.BadlandsEntityRegistry;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
@@ -23,11 +24,10 @@ public final class MalachiteGuard extends IronGolem {
     public static final float HEIGHT=1.48F,WIDTH=.77F;
     public static final double SPEED=.36,DAMAGE=5;
     public static final DeferredHolder<EntityType<?>,EntityType<MalachiteGuard>> TYPE=
-        ModEntities.ENTITIES.register("malachite_guard",()->EntityType.Builder.of(MalachiteGuard::new,MobCategory.MISC).sized(WIDTH,HEIGHT).clientTrackingRange(10).build("slavicmyths:malachite_guard"));
+        BadlandsEntityRegistry.malachiteGuard(ModEntities.ENTITIES);
     public MalachiteGuard(EntityType<? extends IronGolem> type,Level world){super(type,world);setPlayerCreated(true);}
     public static void init(IEventBus bus){
-        bus.addListener((EntityAttributeCreationEvent e)->e.put(TYPE.get(),IronGolem.createAttributes()
-            .add(Attributes.MOVEMENT_SPEED,SPEED).add(Attributes.ATTACK_DAMAGE,DAMAGE).build()));
+        bus.addListener((EntityAttributeCreationEvent e)->BadlandsEntityRegistry.malachiteGuardAttributes(e,TYPE));
     }
     @Override protected void registerGoals(){
         super.registerGoals();goalSelector.addGoal(3,new MineGoal());
