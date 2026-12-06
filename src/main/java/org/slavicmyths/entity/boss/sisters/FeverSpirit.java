@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +20,7 @@ public final class FeverSpirit extends Monster {
     private UUID owner;
     private int life = 20 * 20;
     public FeverSpirit(EntityType<? extends FeverSpirit> type,Level level) { super(type,level); xpReward=0; }
-    public static AttributeSupplier.Builder attributes() { return createMonsterAttributes().add(Attributes.MAX_HEALTH,18).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.ATTACK_DAMAGE,3).add(Attributes.FOLLOW_RANGE,24); }
+    public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.feverSpirit();}
     public void bind(SisterBoss boss,int slot) { owner=boss.getUUID(); life=20*20 + slot*20; setHealth(getMaxHealth()); }
     public UUID ownerId() { return owner; }
     @Override protected void registerGoals() {

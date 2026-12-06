@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.ArrayDeque;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -74,12 +76,7 @@ public final class ViyBoss extends Monster {
         }
         setCustomNameVisible(false);
     }
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,2400)
-            .add(Attributes.ATTACK_DAMAGE,30).add(Attributes.MOVEMENT_SPEED,.18)
-            .add(Attributes.ARMOR,19).add(Attributes.KNOCKBACK_RESISTANCE,1.0)
-            .add(Attributes.FOLLOW_RANGE,48);
-    }
+    public static AttributeSupplier.Builder attributes(){return SistersEntityAttributes.viyBoss();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
         super.defineSynchedData(b);b.define(MOVE,IDLE);b.define(FRAME,0);b.define(PHASE_TWO,false);b.define(EYES_OPEN,false);b.define(EYE_PROGRESS,0);

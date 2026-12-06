@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import org.slavicmyths.sisters.FractureHooks;
 
 
@@ -58,12 +60,7 @@ public final class LomeyaBoss extends Monster {
         super.readAdditionalSaveData(tag);
         setCustomNameVisible(false);
     }
-    public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,2000)
-            .add(Attributes.ATTACK_DAMAGE,26).add(Attributes.MOVEMENT_SPEED,.245)
-            .add(Attributes.ARMOR,14).add(Attributes.KNOCKBACK_RESISTANCE,.85)
-            .add(Attributes.FOLLOW_RANGE,40);
-    }
+    public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.lomeyaBoss();}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
         b.define(MOVE,IDLE);b.define(FRAME,0);b.define(PHASE_TWO,false);

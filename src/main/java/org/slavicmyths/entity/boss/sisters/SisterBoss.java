@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import org.slavicmyths.sisters.SistersContent;
 import org.slavicmyths.sisters.SistersLedger;
 import org.slavicmyths.sisters.TryaseyaSounds;
@@ -83,9 +85,7 @@ public final class SisterBoss extends Monster implements RangedAttackMob {
     public UUID partnerId() { return partner; }
     public void link(UUID encounterId,UUID partnerId) { encounter=encounterId;partner=partnerId; }
     @Override public float getMaxHealth() { return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)); }
-    public static AttributeSupplier.Builder attributes(boolean tryaseya) {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH,tryaseya?800:1200).add(Attributes.MOVEMENT_SPEED,tryaseya?.32:.205).add(Attributes.FLYING_SPEED,tryaseya?.5:.08).add(Attributes.FOLLOW_RANGE,48).add(Attributes.ATTACK_DAMAGE,tryaseya?7:19).add(Attributes.ARMOR,tryaseya?5:17).add(Attributes.KNOCKBACK_RESISTANCE,tryaseya?.25:.85);
-    }
+    public static AttributeSupplier.Builder attributes(boolean tryaseya) {return SistersEntityAttributes.sisterBoss(tryaseya);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ACTION,0);builder.define(FRAME,0);builder.define(RAGE,false);

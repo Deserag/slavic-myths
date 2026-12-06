@@ -1,0 +1,12 @@
+# Sisters and Viy entity architecture
+
+Baseline aa0135bc5193a219ac15dfef5ce08a0f7177deae. Preserve native IDs, all current stats, paired death/rage semantics, spell and curse timing, held-player rules, saved data and all equipment/reward/worldgen boundaries. No game launch.
+
+- [x] Inventory 13 native source classes, two legacy registrars, nine attribute builders (12 registered living variants), seventeen entity factories.
+- [x] Separate attribute builders, entity factories and paired spawn transaction. Keep original registration and attribute callback order.
+- [ ] Extract sister pair targeting/attack selection, combat execution, summoned hazards and encounter persistence.
+- [ ] Extract Viy gaze ledger, hold, summons, attack execution and target selection.
+- [ ] Review remaining individual sisters, servants/projectiles, NBT and native sync allocation.
+- [ ] Clean Java 21 build and source/offline regression. Runtime NOT_RUN.
+
+CI pending for first slice. No item or asset changes.

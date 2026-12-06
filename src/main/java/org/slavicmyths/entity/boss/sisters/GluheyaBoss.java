@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -81,12 +83,7 @@ public final class GluheyaBoss extends Monster {
         xpReward=0;
     }
 
-    public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1400)
-            .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.MOVEMENT_SPEED,.28)
-            .add(Attributes.ARMOR,8).add(Attributes.FOLLOW_RANGE,50)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.50);
-    }
+    public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.gluheyaBoss();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
         super.defineSynchedData(b);b.define(ACTION,IDLE);b.define(FRAME,0);b.define(SECOND,false);b.define(ORBIT,0);

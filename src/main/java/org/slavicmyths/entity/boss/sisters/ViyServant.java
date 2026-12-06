@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -35,11 +37,7 @@ public final class ViyServant extends Monster {
     public ViyServant(EntityType<? extends ViyServant> type,Level world,Kind kind){
         super(type,world);this.kind=kind;setCustomName(Component.literal(kind.label));setPersistenceRequired();
     }
-    public static AttributeSupplier.Builder attributes(Kind kind){
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH,kind.health)
-            .add(Attributes.ATTACK_DAMAGE,kind.damage).add(Attributes.MOVEMENT_SPEED,kind.speed)
-            .add(Attributes.FOLLOW_RANGE,28).add(Attributes.KNOCKBACK_RESISTANCE,.1);
-    }
+    public static AttributeSupplier.Builder attributes(Kind kind){return SistersEntityAttributes.viyServant(kind);}
     public Kind kind(){return kind;}
     public UUID ownerId(){return owner;}
     public void link(ViyBoss viy,LivingEntity target){owner=viy.getUUID();setTarget(target instanceof Player player?player:null);}

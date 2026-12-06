@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.EnumSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -81,14 +83,7 @@ public final class LedeyaBoss extends Monster {
         setHealth(getMaxHealth());
     }
 
-    public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 800)
-            .add(Attributes.MOVEMENT_SPEED, .26)
-            .add(Attributes.ARMOR, 6)
-            .add(Attributes.FOLLOW_RANGE, 32)
-            .add(Attributes.KNOCKBACK_RESISTANCE, .45);
-    }
+    public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.ledeyaBoss();}
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);

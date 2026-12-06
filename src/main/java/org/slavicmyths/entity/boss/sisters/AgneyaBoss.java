@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+
 import java.util.EnumSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -63,15 +65,7 @@ public final class AgneyaBoss extends Monster {
         return elapsed >= 0F && elapsed < MACE_ATTACK_TICKS ? elapsed : -1F;
     }
 
-    public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 1200)
-            .add(Attributes.MOVEMENT_SPEED, .27)
-            .add(Attributes.ATTACK_DAMAGE, 14)
-            .add(Attributes.ARMOR, 10)
-            .add(Attributes.FOLLOW_RANGE, 32)
-            .add(Attributes.KNOCKBACK_RESISTANCE, .65);
-    }
+    public static AttributeSupplier.Builder attributes() {return SistersEntityAttributes.agneyaBoss();}
 
     private double reachSq(LivingEntity target) {
         double reach = getBbWidth()*.5D + target.getBbWidth()*.5D + 1.65D;

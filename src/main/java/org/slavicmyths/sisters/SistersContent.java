@@ -1,5 +1,8 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.entity.registry.SistersEntityRegistry;
+import org.slavicmyths.entity.boss.sisters.encounter.SisterPairEncounter;
+
 import org.slavicmyths.entity.boss.sisters.AgneyaBoss;
 import org.slavicmyths.entity.boss.sisters.BoneBarrier;
 import org.slavicmyths.entity.boss.sisters.FeverSpirit;
@@ -26,19 +29,19 @@ import org.slavicmyths.registry.ModItems;
 
 /** Dedicated 3.3 content registration. No unapproved natural-spawn or worldgen rules. */
 public final class SistersContent {
-    public static final DeferredHolder<EntityType<?>,EntityType<GluheyaBoss>> GLUHEYA = ModEntities.ENTITIES.register("gluheya", () -> EntityType.Builder.of(GluheyaBoss::new, MobCategory.MONSTER).sized(1.1F,3.75F).clientTrackingRange(32).updateInterval(2).build("slavicmyths:gluheya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<LedeyaBoss>> LEDEYA = ModEntities.ENTITIES.register("ledeya", () -> EntityType.Builder.of(LedeyaBoss::new, MobCategory.MONSTER).sized(1.75F,4.65F).clientTrackingRange(24).updateInterval(2).build("slavicmyths:ledeya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<NeveyaBoss>> NEVEYA = ModEntities.ENTITIES.register("neveya", () -> EntityType.Builder.of(NeveyaBoss::new, MobCategory.MONSTER).sized(1.45F,7.25F).clientTrackingRange(32).updateInterval(2).build("slavicmyths:neveya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<NeveyaBolt>> NEVEYA_BOLT = ModEntities.ENTITIES.register("neveya_death_bolt", () -> EntityType.Builder.<NeveyaBolt>of(NeveyaBolt::new, MobCategory.MISC).sized(.42F,.42F).clientTrackingRange(20).updateInterval(1).build("slavicmyths:neveya_death_bolt"));
-    public static final DeferredHolder<EntityType<?>,EntityType<LomeyaBoss>> LOMEYA = ModEntities.ENTITIES.register("lomeya", () -> EntityType.Builder.of(LomeyaBoss::new, MobCategory.MONSTER).sized(1.55F,6.75F).clientTrackingRange(24).updateInterval(2).build("slavicmyths:lomeya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<AgneyaBoss>> AGNEYA = ModEntities.ENTITIES.register("agneya", () -> EntityType.Builder.of(AgneyaBoss::new, MobCategory.MONSTER).sized(1.75F,5.10F).clientTrackingRange(24).updateInterval(2).build("slavicmyths:agneya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<SisterBoss>> GNETEYA = ModEntities.ENTITIES.register("gneteya", () -> EntityType.Builder.of(SisterBoss::new, MobCategory.MONSTER).sized(2.2F,5.5F).clientTrackingRange(24).updateInterval(2).build("slavicmyths:gneteya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<SisterBoss>> TRYASEYA = ModEntities.ENTITIES.register("tryaseya", () -> EntityType.Builder.of(SisterBoss::new, MobCategory.MONSTER).sized(1.15F,3.5F).clientTrackingRange(24).updateInterval(2).build("slavicmyths:tryaseya"));
-    public static final DeferredHolder<EntityType<?>,EntityType<FeverSpirit>> SPIRIT = ModEntities.ENTITIES.register("tryaseya_fever_spirit", () -> EntityType.Builder.of(FeverSpirit::new, MobCategory.MONSTER).sized(.7F,1.1F).clientTrackingRange(12).updateInterval(2).build("slavicmyths:tryaseya_fever_spirit"));
-    public static final DeferredHolder<EntityType<?>,EntityType<SisterBolt>> BOLT = ModEntities.ENTITIES.register("tryaseya_fever_bolt", () -> EntityType.Builder.<SisterBolt>of(SisterBolt::new, MobCategory.MISC).sized(.4F,.4F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:tryaseya_fever_bolt"));
-    public static final DeferredHolder<EntityType<?>,EntityType<SisterBolt>> FROST_BOLT = ModEntities.ENTITIES.register("ledeya_frost_bolt", () -> EntityType.Builder.<SisterBolt>of(SisterBolt::new, MobCategory.MISC).sized(.4F,.4F).clientTrackingRange(24).updateInterval(1).build("slavicmyths:ledeya_frost_bolt"));
-    public static final DeferredHolder<EntityType<?>,EntityType<BoneBarrier>> BARRIER = ModEntities.ENTITIES.register("gneteya_bone_barrier", () -> EntityType.Builder.<BoneBarrier>of(BoneBarrier::new, MobCategory.MISC).sized(.95F,2.8F).clientTrackingRange(16).updateInterval(2).build("slavicmyths:gneteya_bone_barrier"));
-    public static final DeferredHolder<EntityType<?>,EntityType<SistersZone>> ZONE = ModEntities.ENTITIES.register("tryaseya_trembling_zone", () -> EntityType.Builder.<SistersZone>of(SistersZone::new, MobCategory.MISC).sized(.2F,.2F).clientTrackingRange(12).updateInterval(10).build("slavicmyths:tryaseya_trembling_zone"));
+    public static final DeferredHolder<EntityType<?>,EntityType<GluheyaBoss>> GLUHEYA = SistersEntityRegistry.gluheya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<LedeyaBoss>> LEDEYA = SistersEntityRegistry.ledeya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<NeveyaBoss>> NEVEYA = SistersEntityRegistry.neveya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<NeveyaBolt>> NEVEYA_BOLT = SistersEntityRegistry.neveya_bolt(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<LomeyaBoss>> LOMEYA = SistersEntityRegistry.lomeya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<AgneyaBoss>> AGNEYA = SistersEntityRegistry.agneya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<SisterBoss>> GNETEYA = SistersEntityRegistry.gneteya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<SisterBoss>> TRYASEYA = SistersEntityRegistry.tryaseya(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<FeverSpirit>> SPIRIT = SistersEntityRegistry.spirit(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<SisterBolt>> BOLT = SistersEntityRegistry.bolt(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<SisterBolt>> FROST_BOLT = SistersEntityRegistry.frost_bolt(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<BoneBarrier>> BARRIER = SistersEntityRegistry.barrier(ModEntities.ENTITIES);
+    public static final DeferredHolder<EntityType<?>,EntityType<SistersZone>> ZONE = SistersEntityRegistry.zone(ModEntities.ENTITIES);
     public static final DeferredHolder<Item,Item> TRYASEYA_INGOT = ModItems.ITEMS.register("tryaseya_ingot", () -> named("Слиток Трясеи",net.minecraft.world.item.Rarity.RARE,64));
     public static final DeferredHolder<Item,Item> GNETEYA_INGOT = ModItems.ITEMS.register("gneteya_ingot", () -> named("Слиток Гнетеи",net.minecraft.world.item.Rarity.RARE,64));
     public static final DeferredHolder<Item,Item> LEDEYA_INGOT = ModItems.ITEMS.register("ledeya_ingot", () -> named("Слиток Ледеи",net.minecraft.world.item.Rarity.RARE,64));
@@ -88,20 +91,6 @@ public final class SistersContent {
     }
 
     /** Integration hook for future approved arena; never invoked by individual Creative eggs. */
-    public static boolean spawnPair(ServerLevel world,BlockPos anchor) {
-        if (!world.hasChunkAt(anchor) || !world.hasChunkAt(anchor.offset(3,0,0))) return false;
-        SisterBoss g = GNETEYA.get().create(world);
-        SisterBoss t = TRYASEYA.get().create(world);
-        if (g == null || t == null) return false;
-        g.setPos(anchor.getX()+.5,anchor.getY()+1,anchor.getZ()+.5);
-        t.setPos(anchor.getX()+3.5,anchor.getY()+1,anchor.getZ()+.5);
-        if (!world.noCollision(g) || !world.noCollision(t)) return false;
-        UUID encounter = UUID.randomUUID();
-        g.link(encounter,t.getUUID());
-        t.link(encounter,g.getUUID());
-        if (!world.addFreshEntity(g)) return false;
-        if (!world.addFreshEntity(t)) { g.discard(); return false; }
-        return true;
-    }
+    public static boolean spawnPair(ServerLevel world,BlockPos anchor) {return SisterPairEncounter.spawnPair(world,anchor);}
     private SistersContent() {}
 }
