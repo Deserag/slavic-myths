@@ -24,6 +24,12 @@
         "old": "if(!level().isClientSide){for(var s:level().getEntitiesOfClass(ThrownStone.class,getBoundingBox().inflate(40),s->s.getOwner()==this))s.discard();for(var s:level().getEntitiesOfClass(StoneSpike.class,getBoundingBox().inflate(40),s->getUUID().equals(s.owner)))s.discard();}",
         "new": "combat.discardOwned(this);"
       }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/combat/KladovikCombat.java": [
+      {
+        "old": "}\n",
+        "new": " public void discardOwned(Kladovik boss){if(!boss.level().isClientSide){for(var s:boss.level().getEntitiesOfClass(ThrownStone.class,boss.getBoundingBox().inflate(40),s->s.getOwner()==boss))s.discard();for(var s:boss.level().getEntitiesOfClass(StoneSpike.class,boss.getBoundingBox().inflate(40),s->boss.getUUID().equals(s.owner)))s.discard();}}\n}\n"
+      }
     ]
   },
   "helpers": {
