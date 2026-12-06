@@ -1,0 +1,102 @@
+"""Check every declared weapon model and every emitted HUD icon against processed/JAR resources.
+Run exportWeaponPresentationOffline and build first. No game or renderer is started.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import io
+import json
+import re
+import zipfile
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = "assets/slavicmyths/"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jar", type=Path)
+    parser.add_argument("--built-jar", action="store_true")
+    args = parser.parse_args()
+    if args.built_jar:
+        props=(ROOT/"gradle.properties").read_text(encoding="utf-8")
+        version=re.search(r"(?m)^mod_version\s*=\s*(.+)$",props)
+        if not version: raise AssertionError("Missing mod_version")
+        args.jar=ROOT/"build/libs"/("slavicmyths-"+version[1].strip()+".jar")
+    archive = zipfile.ZipFile(args.jar) if args.jar else None
+    def read(path):
+        if archive:
+            try: return archive.read(path)
+            except KeyError: raise AssertionError("Missing packaged resource: " + path)
+        target = ROOT / "build/resources/main" / path
+        if not target.is_file(): raise AssertionError("Missing processed resource: " + path)
+        return target.read_bytes()
+    rows = json.loads((ROOT / "build/reports/refactoring/weapon-presentation.json").read_text(encoding="utf-8"))
+    hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
+    individual = set(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("\1"\)', hud))
+    atlas = {}
+    for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas")]:
+        match = re.search(name + r"\s*=\s*java.util.List.of\((.*?)\);", hud, re.S)
+        if not match: raise AssertionError("Atlas route not found: " + name)
+        for index, icon in enumerate(re.findall(r'"([^"]+)"', match[1])):
+            atlas[icon] = (file, index)
+    checked_models, checked_textures, checked_icons = set(), set(), set()
+    def png(path):
+        raw = read(path)
+        with Image.open(io.BytesIO(raw)) as im:
+            im.load()
+            if im.format != "PNG": raise AssertionError("Not PNG: " + path)
+            return im.convert("RGBA")
+    def model(location):
+        if ":" not in location: return
+        namespace, path = location.split(":", 1)
+        if namespace != "slavicmyths" or path in checked_models: return
+        checked_models.add(path)
+        data = json.loads(read(PREFIX + "models/" + path + ".json"))
+        if "parent" in data: model(data["parent"])
+        for override in data.get("overrides", []): model(override["model"])
+        for texture in data.get("textures", {}).values():
+            if not texture.startswith("slavicmyths:"): continue
+            resource = PREFIX + "textures/" + texture.split(":", 1)[1] + ".png"
+            if resource not in checked_textures:
+                png(resource); checked_textures.add(resource)
+    for row in rows:
+        model("slavicmyths:item/" + row["id"])
+        for slot in row["slots"]:
+            icon, label = slot.split("|", 1)
+            if icon == "native_bow_draw": continue
+            if icon in atlas:
+                file, index = atlas[icon]
+                im = png(PREFIX + "textures/gui/weapon_skills/" + file + ".png")
+                if im.size != (128, 64): raise AssertionError("Atlas dimensions: " + file)
+                x,y = index % 8 * 16, index // 8 * 16
+                tile = im.crop((x,y,x+16,y+16))
+            elif icon in individual or icon.startswith("badlands_"):
+                tile = png(PREFIX + "textures/gui/weapon_skills/" + icon + ".png")
+                if tile.size != (32,32): raise AssertionError("Skill dimensions: " + icon)
+            else: raise AssertionError("Generic/unbound HUD icon: " + row["id"] + ":" + icon)
+            if not tile.getchannel("A").getbbox(): raise AssertionError("Empty icon: " + icon)
+            if len(set(tile.getdata())) < 3: raise AssertionError("Placeholder icon: " + icon)
+            checked_icons.add(icon)
+    # New artwork is reproducible and never replaces an approved older sprite.
+    from weapon_skill_art import NAMES, sprite
+    hashes=set()
+    for name in NAMES:
+        raw = read(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
+        digest=hashlib.sha256(raw).digest()
+        if digest in hashes: raise AssertionError("Duplicate new sprite: " + name)
+        hashes.add(digest)
+        im=png(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
+        if im.tobytes()!=sprite(name).tobytes(): raise AssertionError("Sprite/source mismatch: " + name)
+        if im.getchannel("A").getextrema()!=(0,255): raise AssertionError("Transparency: " + name)
+    result={"weapons":len(rows),"typed":sum(row["typed"] for row in rows),
+            "models":len(checked_models),"item_textures":len(checked_textures),"hud_icons":len(checked_icons),
+            "artifact":str(args.jar) if args.jar else "processed resources", "game_starts":0}
+    target=ROOT/"build/reports/refactoring/weapon-presentation-result.json"
+    target.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+    print("Weapon presentation PASS: " + json.dumps(result))
+    if archive: archive.close()
+
+
+if __name__ == "__main__": main()

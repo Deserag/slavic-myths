@@ -181,3 +181,12 @@
   Java 21 incremental build, catalog 3,076, abilities 613, HUD 307,200 checks and weapon
   fixture compilation PASS. Game not started. Typed coverage remains 72/172; next step
   is base-family immutable definitions and native registry/tier/attribute parity.
+
+
+- 2026-12-06 — base spear/throwing definitions implemented: +21 typed entries,
+  coverage 93/172, 79 fallbacks remain. Owner additionally authorized icon correction
+  and ordinary LMB at most 50 ticks, explicitly excluding Shift-LMB. Four 100-tick
+  primary attacks now 50 ticks; ten generic HUD slots corrected, two missing primary
+  slots added. Eight new sprites; existing art preserved. All 172 model roots and 184
+  skill icons verified in JAR, Java 21 build and offline checks PASS; game NOT_RUN.
+  Full evidence, limitations and next family: [WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md).

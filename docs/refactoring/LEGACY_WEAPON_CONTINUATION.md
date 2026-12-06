@@ -70,3 +70,14 @@ Game launch and runtime acceptance are NOT_RUN.
   visual / performance acceptance: NOT_RUN.
 - New source-and-calculation gate added to the existing branch-specific equipment CI;
   remote result must be checked separately after publication.
+
+
+## Updated continuation — base definitions implemented
+
+The planned base-family slice is implemented: 21 immutable definitions wired into
+existing factories; coverage is now 93 typed / 79 fallback out of 172 logical IDs.
+Source reconstruction, catalog assertions and Java 21 build PASS. The native registry
+fixture compiles but was not executed. The owner's added presentation/LMB assignment
+and actual validation are recorded in [WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md).
+The earlier 72/100 counts above are the preserved initial checkpoint. Next family:
+base flails and field bows. Do not restart the completed armor/accessory/rune code stages.

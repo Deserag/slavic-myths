@@ -65,6 +65,14 @@ public final class WeaponSkillHud {
     );
     // Native 32x32 sprites for groups 5-8, target modes and passive equipment cues.
     private static final Map<String, ResourceLocation> REMAINING_ICONS = Map.ofEntries(
+        Map.entry("karachun_scythe_swing", skillTexture("karachun_scythe_swing")),
+        Map.entry("sling_basic_shot", skillTexture("sling_basic_shot")),
+        Map.entry("critical_strike", skillTexture("critical_strike")),
+        Map.entry("split_blade_mode", skillTexture("split_blade_mode")),
+        Map.entry("serpent_blade_wave", skillTexture("serpent_blade_wave")),
+        Map.entry("skarapeya_needle_shot", skillTexture("skarapeya_needle_shot")),
+        Map.entry("shadow_knife_throw", skillTexture("shadow_knife_throw")),
+        Map.entry("volcanic_flail_cast", skillTexture("volcanic_flail_cast")),
         Map.entry("navya_ostroga_lunge", skillTexture("navya_ostroga_lunge")),
         Map.entry("shadow_throwing_knife_curse", skillTexture("shadow_throwing_knife_curse")),
         Map.entry("infernal_bow_flame_arrow", skillTexture("infernal_bow_flame_arrow")),
@@ -166,7 +174,7 @@ public final class WeaponSkillHud {
             boolean chargedWeapon=stack.getItem() instanceof org.slavicmyths.combat.FlailItem
                     ||stack.getItem() instanceof org.slavicmyths.combat.ThrowingWeaponItem;
             if(!chargedWeapon&&!mc.player.getCooldowns().isOnCooldown(stack.getItem()))return;
-            skills.add(new Skill("shot","",VANILLA));
+            skills.add(new Skill("native_item_action","",VANILLA));
         }
         if (!stack.isEmpty()) {
             for (var extra : LegendaryAbilityCatalog.forWeapon(id.getNamespace(), id.getPath())) {
@@ -191,7 +199,7 @@ public final class WeaponSkillHud {
     }
     private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,net.minecraft.world.item.ItemStack stack,int x,int y,float shared){
         g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
-        if(skill.icon.equals("native_bow_draw"))g.renderItem(stack,x,y);
+        if(skill.icon.equals("native_bow_draw")||skill.icon.equals("native_item_action"))g.renderItem(stack,x,y);
         else icon(g,skill.icon,x,y);
         if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
         if(skill.remaining>0){

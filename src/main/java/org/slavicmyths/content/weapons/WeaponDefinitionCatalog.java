@@ -60,6 +60,7 @@ public final class WeaponDefinitionCatalog {
         for(String id:LEGACY_IDS)sorted.putIfAbsent(id,new Entry(id,Family.LEGACY,null));
         for(String id:java.util.List.of("steppe_veles_staff","ice_healing_staff","fire_healing_staff"))
             sorted.putIfAbsent(id,new Entry(id,Family.LEGACY,null));
+        add(sorted,org.slavicmyths.content.weapons.base.BaseWeaponSpec.values());
         add(sorted,org.slavicmyths.savanna.SteppeWeaponSpec.values());
         add(sorted,org.slavicmyths.winter.WinterWeaponSpec.values());
         add(sorted,org.slavicmyths.desert.DesertWeaponSpec.values());

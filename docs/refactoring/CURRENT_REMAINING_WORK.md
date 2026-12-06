@@ -1,5 +1,7 @@
 # Current project status and remaining architecture work — 2026-12-06
 
+Latest continuation: [weapon definitions, complete icon audit and ordinary-LMB correction](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md). Current coverage is 93 typed / 79 LEGACY; the 72/100 counts below describe the earlier synchronization snapshot.
+
 ## Git synchronization
 
 Working checkout: `D:/Модификации славянского мода/slavic-myths`.

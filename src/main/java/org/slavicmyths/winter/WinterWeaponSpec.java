@@ -54,7 +54,7 @@ public enum WinterWeaponSpec implements WeaponDefinition {
             new HudSlot("trophy_kalin_sabre_sweeping_strike", RIGHT_CLICK, true),
             new HudSlot("kalin_summoned_blades", SHIFT_RIGHT_CLICK, true),
             new HudSlot("kalin_thrust", SHIFT_LEFT_CLICK, true),
-            new HudSlot("crit", null, false)));
+            new HudSlot("critical_strike", null, false)));
 
     /** A zero-readiness row remains a native action or passive, not a deadline. */
     public record HudSlot(String icon, WeaponActionSpec action, boolean deadline) {

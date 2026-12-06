@@ -227,8 +227,8 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> STORM_STAFF = ITEMS.register("storm_staff", () -> new org.slavicmyths.item.StormStaffItem(properties().stacksTo(1).durability(240).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> CLUB = ITEMS.register("club", () -> new org.slavicmyths.item.ClubItem(properties()));
     public static final DeferredHolder<Item, Item> BATTLE_AXE = ITEMS.register("battle_axe", () -> new AxeItem(Tiers.IRON, properties().attributes(AxeItem.createAttributes(Tiers.IRON, 8.0F, -3.3F))));
-    public static final DeferredHolder<Item, Item> SPEAR = ITEMS.register("spear", () -> new org.slavicmyths.item.SpearItem(Tiers.STONE, properties()));
-    public static final DeferredHolder<Item, Item> SILVER_SPEAR = ITEMS.register("silver_spear", () -> new org.slavicmyths.item.SpearItem(ModGear.SILVER, properties()));
+    public static final DeferredHolder<Item, Item> SPEAR = ITEMS.register("spear", () -> org.slavicmyths.content.weapons.base.BaseWeaponItems.create(org.slavicmyths.content.weapons.base.BaseWeaponSpec.STONE_SPEAR, Tiers.STONE, properties()));
+    public static final DeferredHolder<Item, Item> SILVER_SPEAR = ITEMS.register("silver_spear", () -> org.slavicmyths.content.weapons.base.BaseWeaponItems.create(org.slavicmyths.content.weapons.base.BaseWeaponSpec.SILVER_SPEAR, ModGear.SILVER, properties()));
     public static final DeferredHolder<Item, Item> RITUAL_CHARCOAL = ITEMS.register("ritual_charcoal", () -> new Item(properties()));
     public static final DeferredHolder<Item, Item> RITUAL_CANDLE = ITEMS.register("ritual_candle", () -> new BlockItem(ModBlocks.RITUAL_CANDLE.get(), properties()));
     public static final DeferredHolder<Item, Item> HONEY_FLATBREAD = ITEMS.register("honey_flatbread", () -> new Item(properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationModifier(0.7F).build())));

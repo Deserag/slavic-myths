@@ -118,3 +118,14 @@ remain distinct open work; no game launch or performance claim in this synchroni
 Legacy weapon continuation started: complete 100-ID reference inventory recorded in
 tools/refactoring/fixtures/legacy-weapon-inventory.json. Current checkpoint and next
 implementation: docs/refactoring/LEGACY_WEAPON_CONTINUATION.md.
+
+
+## Latest weapon continuation
+
+21 base spear/sulitsa/throwing-knife definitions are implemented; current canonical
+coverage is 93 typed / 79 fallback out of 172. Owner requested a parallel full weapon
+icon audit and ordinary-LMB cooldown corrections (Shift-LMB explicitly excluded).
+See docs/refactoring/WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md for the four
+50-tick primary corrections, 172-weapon packaged model/icon audit, checks and limits.
+Next Codex family: base flails and field bows. Armor/accessory/rune code stages remain
+closed; ChatGPT entity/boss ownership is unchanged. No Minecraft launch was performed.

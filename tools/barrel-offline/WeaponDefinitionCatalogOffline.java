@@ -33,6 +33,25 @@ public final class WeaponDefinitionCatalogOffline {
                     ||actual.durability!=old[2]||actual.maxStack!=old[3])throw new AssertionError("Marine bootstrap values "+actual.id);
             checks++;
         }
+        var baseIds=new java.util.HashSet<String>();
+        for(String material:java.util.List.of("stone","iron","gold","diamond","netherite","silver","perunite")) {
+            for(String form:java.util.List.of("spear","sulitsa","throwing_knife")) {
+                String id=form.equals("spear")&&material.equals("stone")?"spear":material+"_"+form;
+                var spec=org.slavicmyths.content.weapons.base.BaseWeaponSpec.find(material,form);
+                if(spec==null||!spec.id().equals(id)||!baseIds.add(id)||WeaponDefinitionCatalog.find(id).definition()!=spec
+                        ||spec.rarity()!=org.slavicmyths.combat.definitions.WeaponDefinition.Rarity.COMMON)
+                    throw new AssertionError("Base definition ownership: "+id);
+                checks++;
+                if(form.equals("spear"))for(float bonus:new float[]{0,1,2,2.5F,3,4,8}) {
+                    float expected=material.equals("netherite")?10F:material.equals("perunite")?8.5F:4+bonus;
+                    if(Float.floatToIntBits(spec.spearDamage(bonus))!=Float.floatToIntBits(expected))throw new AssertionError("Base spear damage: "+id);
+                    checks++;
+                }
+            }
+        }
+        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=93)
+            throw new AssertionError("Typed definition coverage");
+        checks++;
         System.out.println("Weapon definition catalog PASS: "+WeaponDefinitionCatalog.ids().size()+" declared IDs, "+checks+" membership and metadata assertions");
     }
 }

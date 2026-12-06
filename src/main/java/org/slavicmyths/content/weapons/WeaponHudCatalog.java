@@ -80,7 +80,8 @@ public final class WeaponHudCatalog {
         add(result, "steppe_veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
         add(result, "scorpion_double_sting", List.of(slot("scorpion_double_strike", "R", KEY, DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))));
         add(result, "stinger_dagger", List.of(slot("dagger_throw", "R", KEY, DesertWeaponSpec.cooldownKey("stinger_dagger",1))));
-        add(result, "sand_sling", List.of(slot("sling_shot", "R", KEY, DesertWeaponSpec.cooldownKey("sand_sling",1))));
+        add(result, "sand_sling", List.of(slot("sling_basic_shot", "L", KEY, DesertWeaponSpec.cooldownKey("sand_sling",0)),
+                slot("sling_shot", "R", KEY, DesertWeaponSpec.cooldownKey("sand_sling",1))));
         add(result, "desert_glass_blade", List.of(slot("glass_dash", "R", KEY, DesertWeaponSpec.cooldownKey("desert_glass_blade",1))));
         add(result, "hala_solar_staff", List.of(slot("hala_beam", "R", INDEPENDENT, IndependentCooldownState.key("hala_solar_staff",false)),
                 slot("hala_burst", "S+R", INDEPENDENT, IndependentCooldownState.key("hala_solar_staff",true))));
@@ -120,7 +121,8 @@ public final class WeaponHudCatalog {
                 slot("morozko_staff_stream", "R", FROST, "StreamReady"),
                 slot("morozko_staff_icicles", "S+L", FROST, "IcicleReady"),
                 slot("morozko_staff_wave", "S+R", FROST, "WaveReady")));
-        add(result, "karachun_scythe", List.of(slot("karachun_scythe_last_breath", "S+L", NIGHT, "BreathReady"),
+        add(result, "karachun_scythe", List.of(slot("karachun_scythe_swing", "L", NIGHT, "SwingReady"),
+                slot("karachun_scythe_last_breath", "S+L", NIGHT, "BreathReady"),
                 slot("karachun_scythe_black_harvest", "S+R", NIGHT, "HarvestReady")));
         add(result, "morovoy_staff", Mode.FIRE, List.of(slot("morovoy_staff_shot_mor", "L", KEY, "MorStaff25_bolt"),
                 slot("morovoy_staff_switch", "R", READY),
@@ -143,10 +145,10 @@ public final class WeaponHudCatalog {
         add(result, "nine_mor_axe", List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),
                 slot("nine_mor_axe_execution", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,true))));
         add(result, "ashen_greatsword", List.of(slot("ashen_greatsword_blow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("ashen_greatsword"))));
-        add(result, "volcanic_heart_flail", List.of(slot("shot", "R", NATIVE),
+        add(result, "volcanic_heart_flail", List.of(slot("volcanic_flail_cast", "R", NATIVE),
                 slot("volcanic_heart_strike", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail"))));
         add(result, "navya_ostroga", List.of(slot("navya_ostroga_lunge", "R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("navya_ostroga"))));
-        add(result, "shadow_throwing_knife", List.of(slot("shot", "R", INDEPENDENT, IndependentCooldownState.key("shadow_throwing_knife",false)),
+        add(result, "shadow_throwing_knife", List.of(slot("shadow_knife_throw", "R", INDEPENDENT, IndependentCooldownState.key("shadow_throwing_knife",false)),
                 slot("shadow_throwing_knife_curse", "S+R", MAX_WITH_INDEPENDENT, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife"), IndependentCooldownState.key("shadow_throwing_knife",true))));
         add(result, "infernal_bow", List.of(slot("native_bow_draw", "R", NATIVE),
                 slot("infernal_bow_flame_arrow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("infernal_bow"))));
@@ -165,7 +167,7 @@ public final class WeaponHudCatalog {
         add(result, "nine_mor_shield", List.of(slot("nine_mor_shield_soul_dome", "S+R", KEY, "SlavicNineMorDomeReady")));
         add(result, "three_breath_crossbow", List.of(slot("three_breath_crossbow_triple_volley", "R", READY),
                 slot("three_breath_crossbow_mode_switch", "S+R", READY),
-                slot("mode", "S+L", READY)));
+                slot("three_breath_crossbow_mode_switch", "S+L", READY)));
         add(result, "serpent_crossbow", List.of(slot("serpent_crossbow_serpent_bolt", "R", NATIVE)));
         add(result, "finist_bow", List.of(slot("finist_bow_homing_target", "R", READY),
                 slot("finist_bow_manual_aim", "S+R", READY)));

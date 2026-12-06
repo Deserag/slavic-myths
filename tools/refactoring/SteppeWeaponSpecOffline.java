@@ -11,6 +11,15 @@ import org.slavicmyths.savanna.SteppeWeaponSpec;
 
 /** Source snapshot from the old Kind enum, intercept predicates, tooltips and HUD switch. */
 public final class SteppeWeaponSpecOffline {
+    private static String approvedIcon(String id,String old) {
+        return switch(old) {
+            case "crit" -> "critical_strike";
+            case "shot" -> "skarapeya_needle_shot";
+            case "wave" -> "serpent_blade_wave";
+            case "mode" -> id.equals("skarapeya_blade")?"split_blade_mode":"skarapeya_gusli_poison_mode";
+            default -> old;
+        };
+    }
     private static int checks;
     private static void need(boolean condition, String reason) {
         checks++;
@@ -54,7 +63,7 @@ public final class SteppeWeaponSpecOffline {
             for (int j = 0; j < expectedSlots.length; j++) {
                 var old = expectedSlots[j].split(Pattern.quote("|"), -1);
                 var slot = spec.hudSlots().get(j);
-                need(slot.icon(false).equals(old[0]) && slot.icon(true).equals(old[1]), "mode icon");
+                need(slot.icon(false).equals(approvedIcon(spec.id,old[0])) && slot.icon(true).equals(approvedIcon(spec.id,old[1])), "mode icon");
                 need(slot.label().equals(old[2]), "HUD label");
                 need(slot.readiness().name().equals(old[3]), "readiness");
                 if (!old[4].isEmpty()) need(slot.action().wireId == Integer.parseInt(old[4]), "deadline slot");

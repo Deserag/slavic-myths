@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-06",
+  "owner_scope": "Ordinary LMB only, at most 50 ticks. Shift-LMB/RMB/Shift-RMB unchanged. No global debuff or native bow reload rebalance.",
+  "input_adapters": [
+    "badlands/rewards/BadlandsWeapons.java",
+    "desert/DesertWeaponItem.java",
+    "desert/HalaSolarStaffItem.java",
+    "desert/HealingStaffItem.java",
+    "desert/MirageBowItem.java",
+    "karachun/NightScythe.java",
+    "marine/MarineWeapons.java",
+    "morovoy/MorovoyStaff.java",
+    "morozko/FrostStaff.java",
+    "ninemor/NineMorNamedItems.java",
+    "rewards/KalinSabreCombo.java",
+    "savanna/SteppeWeapons.java",
+    "sisters/BossRewardWeapons.java",
+    "winter/WinterLegendItem.java",
+    "winter/WinterMeleeItem.java",
+    "winter/WinterPairItem.java",
+    "winter/WinterRanged.java"
+  ],
+  "primary_attacks": [
+    {
+      "id": "badlands_clay_heart",
+      "ticks": 50,
+      "old_ticks": 100,
+      "authority": "content/weapons/badlands/BadlandsWeaponSpec.java",
+      "kind": "primary spell/projectile"
+    },
+    {
+      "id": "badlands_aspid_furnace",
+      "ticks": 50,
+      "old_ticks": 100,
+      "authority": "content/weapons/badlands/BadlandsWeaponSpec.java",
+      "kind": "primary spell/projectile"
+    },
+    {
+      "id": "badlands_malachite_gauntlets",
+      "ticks": 50,
+      "old_ticks": 100,
+      "authority": "content/weapons/badlands/BadlandsWeaponSpec.java",
+      "kind": "primary spell/projectile"
+    },
+    {
+      "id": "badlands_copper_crown",
+      "ticks": 50,
+      "old_ticks": 100,
+      "authority": "content/weapons/badlands/BadlandsWeaponSpec.java",
+      "kind": "primary spell/projectile"
+    },
+    {
+      "id": "ice_queen_spear_staff",
+      "ticks": 12,
+      "authority": "winter/WinterAbilityTuning.java",
+      "kind": "staff mode; spear mode native melee"
+    },
+    {
+      "id": "morovoy_staff",
+      "ticks": 12,
+      "authority": "morovoy/MorovoyStaff.java",
+      "kind": "primary bolt in both modes"
+    },
+    {
+      "id": "morozko_staff",
+      "ticks": 16,
+      "authority": "morozko/FrostSkills.java",
+      "kind": "bolt in air; entity melee native"
+    },
+    {
+      "id": "skarapeya_gusli",
+      "ticks": 12,
+      "authority": "savanna/SteppeAbilityTuning.java",
+      "kind": "primary wave"
+    },
+    {
+      "id": "skarapeya_needle",
+      "ticks": 8,
+      "authority": "savanna/SteppeAbilityTuning.java",
+      "kind": "single needle"
+    },
+    {
+      "id": "karachun_scythe",
+      "ticks": 16,
+      "authority": "karachun/NightCombat.java",
+      "kind": "combo; native attack strength and 14/15/20 tick animation also apply"
+    },
+    {
+      "id": "sand_sling",
+      "ticks": 12,
+      "authority": "desert/DesertAbilityTuning.java",
+      "kind": "primary stone shot"
+    }
+  ],
+  "command_exception": {
+    "id": "badlands_great_bow",
+    "reason": "LMB toggles poison-arrow mode; drawing/releasing RMB fires it. Active mode shot cooldown remains 200 ticks."
+  },
+  "native": "Other logical IDs retain native melee, bows, crossbows, blocking or ammunition semantics; item-model validation does not assert runtime performance."
+}

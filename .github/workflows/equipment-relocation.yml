@@ -6,6 +6,12 @@ on:
       - 'src/main/java/**'
       - 'src/main/resources/**'
       - 'tools/refactoring/**'
+      - 'tools/barrel-offline/**'
+      - 'tools/weapon-tests/**'
+      - 'tools/weapon_presentation_check.py'
+      - 'tools/weapon_skill_art.py'
+      - 'tools/legendary_weapon_skill_check.py'
+      - 'tools/weapon_skill_input_check.py'
       - 'tools/rune-rework-tests/**'
       - 'tools/rune-foundation-tests/**'
       - 'tools/rare-rune-tests/**'
@@ -39,13 +45,22 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: python -m pip install -r tools/sand_king/requirements.txt Pillow
+      - run: python tools/refactoring/base_weapon_contract.py
+      - run: python tools/refactoring/weapon_primary_attack_check.py
+      - run: python tools/refactoring/run_weapon_metadata_offline.py
       - run: python tools/refactoring/equipment_architecture_contract.py
       - run: python tools/refactoring/rune_architecture_contract.py
       - name: Native throwing weapon source and calculation parity
         run: python tools/refactoring/run_throwing_weapon_offline.py
+      - run: python tools/legendary_weapon_skill_check.py
+      - run: python tools/weapon_skill_input_check.py
       - run: python tools/refactoring/equipment_relocation_check.py
       - run: chmod +x gradlew && ./gradlew clean build -PruneReworkOfflineCheck -PruneFoundationOfflineCheck -ParmorOfflineCheck -PrareRuneOfflineCheck verifyRuneRework verifyRuneFoundation verifyArmorRunes verifyRareRunes --console=plain
       - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check -PweaponRuntimeCheck -PweaponArchitectureOnly -PnetherBossCheck -PrareRuntimeCheck -I tools/winters-offline.gradle compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava compileWeaponCheckJava compileNetherBossCheckJava compileRareCheckJava wintersOfflineChecks --console=plain
+      - name: Complete weapon catalog, HUD and packaged icon audit
+        run: |
+          ./gradlew -PbarrelOfflineCheck -I tools/refactoring/weapon-audit.gradle exportWeaponPresentationOffline verifyWeaponDefinitionCatalogOffline verifyWeaponHudCatalogOffline verifyLegendaryAbilityCatalogOffline --console=plain
+          python tools/weapon_presentation_check.py --built-jar
       - name: Base accessory bootstrap contract
         run: |
           mkdir -p build/refactoring/base-accessories

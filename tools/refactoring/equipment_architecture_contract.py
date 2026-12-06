@@ -89,6 +89,8 @@ def verify_bootstrap():
   current_rel='src/main/java/'+mapped.replace('.','/')+'.java' if mapped else rel
   actual=family_sources().get(current_rel)
   if actual is None:actual=(ROOT/current_rel).read_text(encoding='utf8')
+  from base_weapon_contract import reverse_base_weapon
+  actual=reverse_base_weapon(current_rel,actual)
   assert equivalent(actual,row['after']),rel+' bootstrap facade changed'
   helpers=row.get('helpers',{})
   if row.get('helper'):helpers={**helpers,row['helper']:row['helper_content']}

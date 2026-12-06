@@ -47,7 +47,8 @@ public enum BadlandsWeaponSpec implements WeaponDefinition {
             case HORN -> slot==0?160:300;
             case TONGS -> slot==0?180:320;
             case GREAT_BOW -> GREAT_BOW_COOLDOWNS[slot];
-            case HEART,FURNACE,GAUNTLETS,CROWN -> LEGENDARY_COOLDOWNS[slot];
+            // Owner decision 2026-12-06: ordinary LMB at most 2.5 seconds; Shift skills unchanged.
+            case HEART,FURNACE,GAUNTLETS,CROWN -> slot==0?50:LEGENDARY_COOLDOWNS[slot];
         };
     }
 
