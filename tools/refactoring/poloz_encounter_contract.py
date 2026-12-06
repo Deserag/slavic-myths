@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[2]
 M=json.loads((ROOT/"tools/refactoring/poloz_encounter_contract.json").read_text(encoding="utf-8"))
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
-    source=(ROOT/M["path"]).read_text(encoding="utf-8")
+    from poloz_scalar_persistence_contract import restore_poloz_event
+    source=restore_poloz_event((ROOT/M["path"]).read_text(encoding="utf-8"))
     for e in reversed(M["edits"]):
         assert source.count(e["new"])==1,e["new"]
         source=source.replace(e["new"],e["old"],1)

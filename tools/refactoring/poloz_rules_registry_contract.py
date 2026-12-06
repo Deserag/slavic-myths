@@ -41,7 +41,8 @@ def verify():
     from poloz_execution_contract import restore_poloz_execution
     from poloz_movement_contract import restore_poloz_movement
     from poloz_terrain_contract import restore_poloz_terrain
-    restored=restore_poloz_attributes(OWNER,restore_poloz_geometry_ai(OWNER,restore_poloz_state(OWNER,restore_poloz_execution(OWNER,restore_poloz_movement(OWNER,restore_poloz_terrain(OWNER,current(boss["path"])))))))
+    from poloz_scalar_persistence_contract import restore_poloz_scalar
+    restored=restore_poloz_attributes(OWNER,restore_poloz_geometry_ai(OWNER,restore_poloz_state(OWNER,restore_poloz_execution(OWNER,restore_poloz_movement(OWNER,restore_poloz_terrain(OWNER,restore_poloz_scalar(OWNER,current(boss["path"]))))))))
     restored=restored.replace("import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;\nimport org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;","import org.slavicmyths.poloz.PolozRules;",1)
     assert restored==old(boss["path"])
     assert current(boss["attributes"]).count(boss["attrBody"])==1

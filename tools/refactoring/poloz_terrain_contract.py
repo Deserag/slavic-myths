@@ -11,7 +11,8 @@ def restore_poloz_terrain(fqcn,source):
     return source.replace(M["newImport"],M["oldImport"],1)
 def verify():
     before=subprocess.check_output(["git","show",M["baseline"]+":"+M["path"]],cwd=ROOT).decode("utf-8")
-    assert restore_poloz_terrain(OWNER,(ROOT/M["path"]).read_text(encoding="utf-8"))==before
+    from poloz_scalar_persistence_contract import restore_poloz_scalar
+    assert restore_poloz_terrain(OWNER,restore_poloz_scalar(OWNER,(ROOT/M["path"]).read_text(encoding="utf-8")))==before
     assert not (ROOT/M["oldPath"]).exists()
     old=subprocess.check_output(["git","show",M["baseline"]+":"+M["oldPath"]],cwd=ROOT).decode("utf-8")
     new=(ROOT/M["newPath"]).read_text(encoding="utf-8")

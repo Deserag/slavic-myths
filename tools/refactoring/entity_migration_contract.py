@@ -40,6 +40,7 @@ from poloz_state_contract import restore_poloz_state
 from poloz_execution_contract import restore_poloz_execution
 from poloz_movement_contract import restore_poloz_movement
 from poloz_terrain_contract import restore_poloz_terrain
+from poloz_scalar_persistence_contract import restore_poloz_scalar
 from gorynych_rules_registry_contract import restore_gorynych
 from gorynych_grab_breath_contract import restore_gorynych_grab_breath
 from gorynych_head_contract import restore_gorynych_head
@@ -155,6 +156,7 @@ def main():
         current = restore_gorynych_head(new, current)
         current = restore_gorynych_grab_breath(new, current)
         current = restore_gorynych(new, current)
+        current = restore_poloz_scalar(row["new"], current)
         current = restore_poloz_terrain(row["new"], current)
         current = restore_poloz_movement(row["new"], current)
         current = restore_poloz_execution(row["new"], current)

@@ -15,7 +15,8 @@ def verify():
     from poloz_execution_contract import restore_poloz_execution
     from poloz_movement_contract import restore_poloz_movement
     from poloz_terrain_contract import restore_poloz_terrain
-    assert restore_poloz_state(M["owner"],restore_poloz_execution(M["owner"],restore_poloz_movement(M["owner"],restore_poloz_terrain(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8")))))==before
+    from poloz_scalar_persistence_contract import restore_poloz_scalar
+    assert restore_poloz_state(M["owner"],restore_poloz_execution(M["owner"],restore_poloz_movement(M["owner"],restore_poloz_terrain(M["owner"],restore_poloz_scalar(M["owner"],(ROOT/M["path"]).read_text(encoding="utf-8"))))))==before
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies: assert source.count(body)==1,path

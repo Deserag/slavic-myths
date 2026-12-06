@@ -22,10 +22,11 @@ serpents are separate follow-ups. No Minecraft launch. Equipment owned by Codex.
 - [x] Separate one native attribute builder and three entity factories at original registration sites.
 - [x] Separate geometry/track serialization, AI selectors, native damage and attack execution.
 - [x] Separate collection NBT schema, encounter/terrain ownership and native goal hooks with compatibility.
-- [ ] Scalar entity NBT and world event NBT remain with the native lifecycle owners; final review.
+- [x] Separate scalar entity NBT and world-event NBT schemas, preserving native lifecycle owners.
+- [ ] Verify final scalar/event schema and native CompoundTag fixture.
 - [x] Audit five native synchronized allocation sites and direct common-side dependencies; static contract added.
-- [ ] Final CI for movement, native goals, terrain move and sync gate.
-- [ ] Clean Java 21 build, pure/offline regression and compile Poloz test sources.
+- [x] Final CI for movement, native goals, terrain move and sync gate (47640756389 both jobs PASS).
+- [x] Clean Java 21 build, pure/offline regression and compile Poloz test sources through 4f4fce2.
 - [ ] Runtime acceptance NOT_RUN by owner instruction.
 
 Preserve fixed 3000 HP, absolute thresholds 2100/900, monotonic phase transitions,
@@ -49,3 +50,5 @@ CI pending for first slice. No game launched.
 - Extracted encounter melee, flee and target goals from the native event subscriber, preserving priorities, guards, order and weak installation ledger. Corrected heading arithmetic grouping to match the original integer subtraction before float addition. New CI pending.
 
 - Relocated the sole terrain impact implementation into the family encounter package; whole-branch report identified the root entity as the only Java consumer. Exact original queue implementation, capacities, mutation budgets and event order preserved. Native sync contract compares five slots and defaults to the successful 537b28b baseline; actual runtime not claimed.
+
+- Extracted scalar entity and world-event NBT schemas, preserving native clock calculation, setter order, SavedData identity, ledger state and existing bounds. Added actual CompoundTag roundtrip/boundary fixture. Final CI pending.
