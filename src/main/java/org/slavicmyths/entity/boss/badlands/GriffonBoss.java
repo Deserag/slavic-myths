@@ -1,8 +1,8 @@
 package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
-import org.slavicmyths.badlands.GriffonBossPose;
-import org.slavicmyths.badlands.GriffonBossRules;
+import org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose;
+import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
 import org.slavicmyths.badlands.GriffonVulture;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
@@ -32,7 +32,7 @@ import net.neoforged.neoforge.entity.PartEntity;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import org.slavicmyths.combat.*;
 import org.slavicmyths.registry.ModEntities;
-import static org.slavicmyths.badlands.GriffonBossRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules.*;
 
 /** Neutral until directly provoked by a player or by damage to its own flock. */
 public final class GriffonBoss extends PathfinderMob {

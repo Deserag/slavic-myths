@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.rules;
 public final class GoldLizardRules {
  private GoldLizardRules(){}
  public static final int HP=1200, LEVEL=6, IDLE=0,BITE=1,TAIL=2,CHARGE=3,BURROW=4,QUAKE=5,SCALES=6,RIFT=7,TRANSITION=8,STUN=9,DEATH=10;

@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.entity.boss.badlands.GriffonBoss;
-import org.slavicmyths.badlands.GriffonBossPose;
-import static org.slavicmyths.badlands.GriffonBossRules.*;
+import org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose;
+import static org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules.*;
 
 /** Python Mesh.bird cuboids, mapped X,Y,Z -> X,-Z,Y; 7 model units per prototype block.
  * Three nested axes preserve Python's Rz*Ry*Rx composition. Renderer scales to 1.14 game blocks per reference block. */

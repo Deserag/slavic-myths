@@ -1,6 +1,6 @@
-import org.slavicmyths.badlands.GriffonBossRules;
-import org.slavicmyths.badlands.GriffonBossPose;
-import static org.slavicmyths.badlands.GriffonBossRules.*;
+import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
+import org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose;
+import static org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules.*;
 public class GriffonBossRulesTest {
   private static void check(boolean b,String why){if(!b)throw new AssertionError(why);}
   public static void main(String[] args){

@@ -8,8 +8,8 @@ import net.minecraft.world.entity.monster.Monster;
 import org.slavicmyths.entity.boss.badlands.rules.AspidRules;
 import org.slavicmyths.entity.boss.badlands.rules.BasiliskRules;
 import org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules;
-import org.slavicmyths.badlands.GoldLizardRules;
-import org.slavicmyths.badlands.GriffonBossRules;
+import org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules;
+import org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules;
 import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress;
 
 /** Default attribute builders, preserving the original native builder and addition order. */

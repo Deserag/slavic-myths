@@ -77,6 +77,15 @@ jobs:
           mkdir -p build/refactoring/desert-phase
           javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/IndrikRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/LamyaRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/SandKingRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
           java -cp build/refactoring/desert-phase org.slavicmyths.refactoring.DesertPhaseOffline
+      - name: Badlands rule and shared geometry regression
+        run: |
+          mkdir -p build/refactoring/badlands-rules
+          javac --release 21 -d build/refactoring/badlands-rules src/main/java/org/slavicmyths/entity/boss/badlands/rules/AspidRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/BasiliskRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/ClayGolemRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/GoldLizardRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/GriffonBossRules.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/AspidCombatPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/BasiliskGeometry.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/BasiliskPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/ClayGolemGeometry.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/ClayGolemPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/GriffonBossPose.java src/main/java/org/slavicmyths/badlands/ClayGolemBurialPlan.java tools/badlands-tests/AspidRulesTest.java tools/badlands-tests/ClayGolemRulesTest.java tools/badlands-tests/GoldLizardRulesTest.java tools/badlands-tests/GriffonBossRulesTest.java tools/basilisk-runtime/BasiliskContractTest.java
+          java -cp build/refactoring/badlands-rules org.slavicmyths.badlands.AspidRulesTest
+          java -cp build/refactoring/badlands-rules ClayGolemRulesTest
+          java -cp build/refactoring/badlands-rules GoldLizardRulesTest
+          java -cp build/refactoring/badlands-rules GriffonBossRulesTest
+          java -cp build/refactoring/badlands-rules org.slavicmyths.badlands.BasiliskContractTest
       - name: Boss threat scoring differential regression
         run: |
           mkdir -p build/refactoring/threat-scoring

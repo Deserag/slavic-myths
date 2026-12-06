@@ -1,5 +1,5 @@
-package org.slavicmyths.badlands;
-import static org.slavicmyths.badlands.GriffonBossRules.*;
+package org.slavicmyths.entity.boss.badlands.geometry;
+import static org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules.*;
 /** Procedural pose sampled by both renderer and multipart collision. Angles in degrees,
  * in approved Python coordinate system: X lateral, Y aft, Z height. */
 public record GriffonBossPose(double fold,double flap,double pitch,double neck,double jaw,double legs,double damage,double bank,double stride) {

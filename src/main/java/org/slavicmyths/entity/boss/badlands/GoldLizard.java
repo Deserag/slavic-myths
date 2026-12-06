@@ -1,7 +1,7 @@
 package org.slavicmyths.entity.boss.badlands;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
 
-import org.slavicmyths.badlands.GoldLizardRules;
+import org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.combat.CombatTargeting;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
-import static org.slavicmyths.badlands.GoldLizardRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules.*;
 
 public final class GoldLizard extends net.minecraft.world.entity.monster.Monster {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT), AGE=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT), PHASE=SynchedEntityData.defineId(GoldLizard.class,EntityDataSerializers.INT);

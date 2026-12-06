@@ -30,10 +30,10 @@ Do not unify merely similar numerical values.
 ## Work checklist
 
 - [x] Review current family layout and ownership.
-- [ ] Receive whole-branch reverse-consumer inventory (CI output + artifact).
+- [x] Receive whole-branch reverse-consumer inventory: CI 47632172448 static job PASS, 27 symbols and 152 lexical references.
 - [ ] Move remaining native entity and update all consumers with historical migration gate.
-- [ ] Centralize five rules classes, preserving enum/record identity (do not duplicate types).
-- [ ] Move shared geometry; preserve resource paths and standalone javac tooling.
+- [x] Centralize five rules classes, preserving enum/record identity (single definitions).
+- [x] Move six shared geometry classes; resource paths and standalone javac lists preserved.
 - [ ] Centralize attribute definitions and compatible AI selection.
 - [ ] Review encounter state, persistence and network owner boundaries.
 - [ ] Extract entity registry without changing initialization order or equipment code.
@@ -55,3 +55,13 @@ builder type, argument order, constants and values unchanged. MalachiteGuard use
 an inherited/different setup; GriffonVulture is still pending its own relocation.
 No change to dynamic attributes, phase health, damage or scaling. Historical body
 gate reconstructs only the counted explicit delegate. New CI pending.
+
+### Rule and geometry migration
+
+All eleven former regional implementations relocated into rules/ and geometry/.
+Exact class bodies are checked by the historical migration manifest; AspidRules.Attack,
+BasiliskRules.Attack and BasiliskRules.Stone have one definition each, no facades or
+parallel enum identities. Updated known entity, client, effect and offline/test consumers
+from the branch-specific inventory; the newly added attributes class uses canonical types.
+Existing five standalone rule/pose test programs are now included in the worldgen CI
+without launching a game. No changes to equipment or resource content. CI pending.

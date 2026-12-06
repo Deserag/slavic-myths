@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.entity.boss.badlands.GoldLizard;
-import static org.slavicmyths.badlands.GoldLizardRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules.*;
 public final class GoldLizardModel extends EntityModel<GoldLizard>{
  private static final float U=6;
  private final FolkModelGeometry g=new FolkModelGeometry();

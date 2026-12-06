@@ -1015,6 +1015,21 @@
       "old": "org.slavicmyths.badlands.ClayGolemPose",
       "new": "org.slavicmyths.entity.boss.badlands.geometry.ClayGolemPose",
       "baseline": "93d377dffe975939e856d45b94de3fadbf2d574b"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GoldLizardRules",
+      "new": "org.slavicmyths.entity.boss.badlands.rules.GoldLizardRules",
+      "baseline": "939dd554c59ff081f682e53ef62c3bea4e21f824"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GriffonBossRules",
+      "new": "org.slavicmyths.entity.boss.badlands.rules.GriffonBossRules",
+      "baseline": "939dd554c59ff081f682e53ef62c3bea4e21f824"
+    },
+    {
+      "old": "org.slavicmyths.badlands.GriffonBossPose",
+      "new": "org.slavicmyths.entity.boss.badlands.geometry.GriffonBossPose",
+      "baseline": "939dd554c59ff081f682e53ef62c3bea4e21f824"
     }
   ],
   "registration_baselines": [

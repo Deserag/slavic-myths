@@ -1,4 +1,4 @@
-package org.slavicmyths.badlands;
+package org.slavicmyths.entity.boss.badlands.rules;
 
 /** Authoritative fight constants: damage is raw HP before armor. */
 public final class GriffonBossRules {
