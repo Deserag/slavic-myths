@@ -127,3 +127,19 @@ edits, plus an offline state/identity regression. No gameplay events or callback
 New CI pending; no Minecraft or GameTest runtime. Next: review build and test-source
 compilation, then migrate the complete desert family rules/definitions with all
 consumers; continue family by family, not by isolated numerical formula.
+
+## 2026-12-06 — desert family rules layout
+
+Moved the authoritative implementations of AntRules, HalaRules, IndrikRules,
+LamyaRules, SandKingRules and StormIdolRules to entity/boss/desert/rules.
+All six canonical class bodies preserve exact previous source except package.
+Regional public classes are now compatibility facades only: primitive constants,
+array identity and methods delegate to the new owners. No independent balance
+or duplicated mutable arrays. Temporary adapters protect uncoordinated item and
+client consumers; do not remove until reverse-consumer review and Codex integration.
+Updated Hala generation input and source reader to the canonical file; updated both
+workflows' standalone javac source lists. Added exact baseline source/API-facade gate
+and branch-specific consumer inventory. Build and gate pending; local repository
+checkout still unavailable (DNS). No runtime launch. Next: use canonical imports
+in all eight desert entity facades; then consume reverse-reference report and move
+family-owned geometry/sounds/encounter components in coherent groups.

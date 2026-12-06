@@ -20,6 +20,7 @@ jobs:
       - run: python tools/refactoring/entity_dependency_inventory.py --self-test
       - run: python tools/refactoring/entity_dependency_inventory.py
       - run: python tools/refactoring/entity_migration_contract.py
+      - run: python tools/refactoring/desert_rules_contract.py
       - run: python tools/refactoring/repository_data_inventory.py --self-test
       - run: python tools/refactoring/repository_data_inventory.py
       - run: python tools/refactoring/nether_biome_contract.py
@@ -40,6 +41,7 @@ jobs:
             build/reports/refactoring/repository-data.json
             build/reports/refactoring/entity-architecture.json
             build/reports/refactoring/entity-dependencies.json
+            build/reports/refactoring/desert-rules-consumers.txt
             build/reports/refactoring/worldgen-biomes.json
             build/reports/refactoring/worldgen-structures.json
             build/reports/refactoring/worldgen-geology.json
@@ -62,7 +64,7 @@ jobs:
       - name: Desert phase differential regression
         run: |
           mkdir -p build/refactoring/desert-phase
-          javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
+          javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/IndrikRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/LamyaRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/SandKingRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
           java -cp build/refactoring/desert-phase org.slavicmyths.refactoring.DesertPhaseOffline
       - name: Boss threat scoring differential regression
         run: |
