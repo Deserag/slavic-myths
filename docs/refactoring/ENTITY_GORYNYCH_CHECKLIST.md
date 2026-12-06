@@ -13,3 +13,5 @@ Baseline 4f4fce21617bc02425a4efb2637755da037e5e60. Preserve existing logical 280
 Existing tools/gorynych-tests/GorynychChecks.java expects historical 3600/1800/180 values; do not treat it as a valid current balance regression. Added current Java 21 fixture without changing that unrelated historical test or production values. Equipment and item-related hooks remain Codex-owned.
 
 - Extracted native grab victim and resistance/release state, and per-root breath shot/cloud ownership, capacity and cleanup. Public cloud/grab APIs and original event order remain in the native facade. Exact inverse and canonical method checks added. CI pending.
+
+- Extracted independent head attack execution and multipart track codec (original tag keys, sync cadence, interpolation consumers and native root arrays). No new allocations or change in head/target/attack order. CI pending.
