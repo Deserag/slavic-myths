@@ -234,3 +234,14 @@ explicit. The entities retain native lifetime checks, owner checks, clay repair,
 NBT counter ownership and exact effect callbacks. No reward/equipment code changed.
 Five original call sites and canonical combat policies covered by source parity.
 CI pending; runtime not run.
+
+### Basilisk venom hazard execution
+
+BasiliskVenomHazards owns runtime projectile and puddle lists and the native
+trajectory/collision/expiry loop. The original owner supplies target, damage,
+poison, petrification, visual and LOS callbacks; ordering, collision tie-breaking,
+particle effects, gravity, caps and timers remain unchanged. The typed NBT
+reader/writer receives the canonical puddle list with unchanged schema and
+constructor. Entity death clears both lists in the original order. Exact
+reconstruction and hazard-body parity compose the existing persistence gate.
+CI pending; runtime not run.

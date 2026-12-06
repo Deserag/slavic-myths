@@ -1,0 +1,31 @@
+{
+  "baseline": "ba4018c0fb4f5447b7e97de674c43ca11dfe658e",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/Basilisk.java",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/effect/BasiliskVenomHazards.java",
+  "rewrites": [
+    {
+      "old": " private final List<Puddle> puddles=new ArrayList<>();\n private final List<Shot> shots=new ArrayList<>();",
+      "replacement": " private final BasiliskVenomHazards venomHazards=new BasiliskVenomHazards();"
+    },
+    {
+      "old": " private record Puddle(Vec3 position,long until){}\n private static final class Shot{Vec3 pos,vel;int life=32;Shot(Vec3 p,Vec3 v){pos=p;vel=v;}}\n public Basilisk(",
+      "replacement": " public Basilisk("
+    },
+    {
+      "old": " private void shoot(Vec3 target){Vec3 o=mouth();Vec3 d=target.add(0,1,0).subtract(o).normalize();if(shots.size()<8)shots.add(new Shot(o,d.scale(.85)));}\n private void splash(ServerLevel w,Vec3 pos){if(puddles.size()>=8)puddles.removeFirst();puddles.add(new Puddle(pos,w.getGameTime()+160));ring(w,pos,3);}\n private void poison(ServerPlayer p,int ticks){p.addEffect(new MobEffectInstance(MobEffects.POISON,ticks,0));}\n private void tickHazards(ServerLevel w){\n  var iterator=shots.iterator();while(iterator.hasNext()){Shot s=iterator.next();Vec3 end=s.pos.add(s.vel);\n   if(!w.hasChunkAt(BlockPos.containing(end))){iterator.remove();continue;}\n   var block=w.clip(new ClipContext(s.pos,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));double distance=block.getType()==HitResult.Type.MISS?Double.POSITIVE_INFINITY:s.pos.distanceToSqr(block.getLocation());ServerPlayer hit=null;\n   for(var p:players(w)){var clip=p.getBoundingBox().inflate(.3).clip(s.pos,end);if(clip.isPresent()&&s.pos.distanceToSqr(clip.get())<distance){hit=p;distance=s.pos.distanceToSqr(clip.get());}}\n   if(hit!=null){hurtPlayer(hit,14,0);poison(hit,100);expose(hit,SPIT_STONE);splash(w,hit.position());iterator.remove();continue;}\n   if(block.getType()!=HitResult.Type.MISS){splash(w,block.getLocation());iterator.remove();continue;}\n   w.sendParticles(ParticleTypes.HAPPY_VILLAGER,end.x,end.y,end.z,4,.1,.1,.1,.01);s.pos=end;s.vel=s.vel.add(0,-.015,0);if(--s.life<=0)iterator.remove();\n  }\n  puddles.removeIf(p->w.getGameTime()>=p.until);\n  if(tickCount%10==0)for(Puddle q:puddles){ring(w,q.position,3);for(var p:players(w))if(flat(p.position().subtract(q.position)).lengthSqr()<9&&Math.abs(p.getY()-q.position.y)<2&&los(w,q.position.add(0,.15,0),p))poison(p,60);}\n }\n",
+      "replacement": " private void shoot(Vec3 target){venomHazards.shoot(mouth(),target);}\n private void poison(ServerPlayer p,int ticks){p.addEffect(new MobEffectInstance(MobEffects.POISON,ticks,0));}\n private void tickHazards(ServerLevel w){venomHazards.tick(w,this,this::players,this::hurtPlayer,this::poison,this::expose,this::ring,this::los);}\n"
+    },
+    {
+      "old": "puddles.clear();shots.clear();",
+      "replacement": "venomHazards.clear();"
+    },
+    {
+      "old": "ready,home,puddles,Puddle::position,Puddle::until,sequence",
+      "replacement": "ready,home,venomHazards.persistencePuddles(),Puddle::position,Puddle::until,sequence"
+    },
+    {
+      "old": "readBasilisk(n,ready,home,puddles,Puddle::new)",
+      "replacement": "readBasilisk(n,ready,home,venomHazards.persistencePuddles(),Puddle::new)"
+    }
+  ]
+}

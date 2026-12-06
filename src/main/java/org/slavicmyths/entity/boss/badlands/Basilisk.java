@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.effect.BasiliskVenomHazards;
+import org.slavicmyths.entity.boss.badlands.effect.BasiliskVenomHazards.Puddle;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.BasiliskAttackAI;
@@ -48,14 +50,11 @@ public final class Basilisk extends Monster {
  private final Section[] sections=new Section[12];
  private final long[] ready=new long[12];
  private final List<Vec3> marks=new ArrayList<>();
- private final List<Puddle> puddles=new ArrayList<>();
- private final List<Shot> shots=new ArrayList<>();
+ private final BasiliskVenomHazards venomHazards=new BasiliskVenomHazards();
  private Vec3 home,aim=Vec3.ZERO;
  private int rest=20,sequence,clientSerial=-1;
  private float clientAge,clientPreviousAge;
  private boolean scaled;
- private record Puddle(Vec3 position,long until){}
- private static final class Shot{Vec3 pos,vel;int life=32;Shot(Vec3 p,Vec3 v){pos=p;vel=v;}}
  public Basilisk(EntityType<? extends Basilisk> type,Level world){super(type,world);setPersistenceRequired();xpReward=250;setHealth(getMaxHealth());for(int i=0;i<sections.length;i++)sections[i]=new Section(this);}
  public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.basilisk();}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -138,21 +137,9 @@ public final class Basilisk extends Monster {
   var choice=BasiliskAttackAI.choose(sequence,a->ready(a,p));if(choice!=null){sequence+=choice.advance();start(choice.attack(),p,true);return;}
   if(distanceToSqr(p)>9)getNavigation().moveTo(p,1);else stop();
  }
- private void shoot(Vec3 target){Vec3 o=mouth();Vec3 d=target.add(0,1,0).subtract(o).normalize();if(shots.size()<8)shots.add(new Shot(o,d.scale(.85)));}
- private void splash(ServerLevel w,Vec3 pos){if(puddles.size()>=8)puddles.removeFirst();puddles.add(new Puddle(pos,w.getGameTime()+160));ring(w,pos,3);}
+ private void shoot(Vec3 target){venomHazards.shoot(mouth(),target);}
  private void poison(ServerPlayer p,int ticks){p.addEffect(new MobEffectInstance(MobEffects.POISON,ticks,0));}
- private void tickHazards(ServerLevel w){
-  var iterator=shots.iterator();while(iterator.hasNext()){Shot s=iterator.next();Vec3 end=s.pos.add(s.vel);
-   if(!w.hasChunkAt(BlockPos.containing(end))){iterator.remove();continue;}
-   var block=w.clip(new ClipContext(s.pos,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));double distance=block.getType()==HitResult.Type.MISS?Double.POSITIVE_INFINITY:s.pos.distanceToSqr(block.getLocation());ServerPlayer hit=null;
-   for(var p:players(w)){var clip=p.getBoundingBox().inflate(.3).clip(s.pos,end);if(clip.isPresent()&&s.pos.distanceToSqr(clip.get())<distance){hit=p;distance=s.pos.distanceToSqr(clip.get());}}
-   if(hit!=null){hurtPlayer(hit,14,0);poison(hit,100);expose(hit,SPIT_STONE);splash(w,hit.position());iterator.remove();continue;}
-   if(block.getType()!=HitResult.Type.MISS){splash(w,block.getLocation());iterator.remove();continue;}
-   w.sendParticles(ParticleTypes.HAPPY_VILLAGER,end.x,end.y,end.z,4,.1,.1,.1,.01);s.pos=end;s.vel=s.vel.add(0,-.015,0);if(--s.life<=0)iterator.remove();
-  }
-  puddles.removeIf(p->w.getGameTime()>=p.until);
-  if(tickCount%10==0)for(Puddle q:puddles){ring(w,q.position,3);for(var p:players(w))if(flat(p.position().subtract(q.position)).lengthSqr()<9&&Math.abs(p.getY()-q.position.y)<2&&los(w,q.position.add(0,.15,0),p))poison(p,60);}
- }
+ private void tickHazards(ServerLevel w){venomHazards.tick(w,this,this::players,this::hurtPlayer,this::poison,this::expose,this::ring,this::los);}
  private void summon(ServerLevel w){BadlandsSummons.summonBasilisk(this,w,random::nextInt);}
  private void advance(ServerLevel w,ServerPlayer target){
   int n=age();Attack a=attack();if(action()==TRANSITION){stop();if(n%5==0)w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+3,getZ(),12,1,1,1,.04);if(n>=68)finish();return;}
@@ -190,12 +177,12 @@ public final class Basilisk extends Monster {
   else {entityData.set(AGE,Math.min(1000000000,age()+1));if(p!=null)choose(w,p);else if(position().distanceToSqr(home)>9)getNavigation().moveTo(home.x,home.y,home.z,1);else stop();}
   updateSections();
  }
- @Override public void die(DamageSource s){bar.removeAllPlayers();getNavigation().stop();puddles.clear();shots.clear();if(level() instanceof ServerLevel w)for(var guard:w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())))guard.discard();change(DEATH);super.die(s);}
+ @Override public void die(DamageSource s){bar.removeAllPlayers();getNavigation().stop();venomHazards.clear();if(level() instanceof ServerLevel w)for(var guard:w.getEntitiesOfClass(BasiliskGuard.class,getBoundingBox().inflate(64),g->g.belongsTo(getUUID())))guard.discard();change(DEATH);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(DEATH_TICKS,age()+1));deathTime++;if(deathTime>=DEATH_TICKS&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveBasilisk(n,scaled,phase(),ready,home,puddles,Puddle::position,Puddle::until,sequence);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveBasilisk(n,scaled,phase(),ready,home,venomHazards.persistencePuddles(),Puddle::position,Puddle::until,sequence);}
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()>=1200&&hp.getBaseValue()<=3000&&(hp.getBaseValue()-1200)%360==0){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(healthForPlayers(1+(int)((hp.getBaseValue()-1200)/360)));setHealth(CreatureHealthBalance.proportional(old,max,getMaxHealth()));}scaled=n.getBoolean("BasiliskScaled");entityData.set(PHASE,Math.max(BasiliskRules.phase(getHealth(),getMaxHealth()),Math.clamp(n.getInt("BasiliskPhase"),1,2)));getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(phase()==2?SPEED_II:SPEED_I);
-  var state=BadlandsBossPersistence.readBasilisk(n,ready,home,puddles,Puddle::new);home=state.home();sequence=state.sequence();change(getHealth()<=0?DEATH:IDLE);
+  var state=BadlandsBossPersistence.readBasilisk(n,ready,home,venomHazards.persistencePuddles(),Puddle::new);home=state.home();sequence=state.sequence();change(getHealth()<=0?DEATH:IDLE);
  }
 }
