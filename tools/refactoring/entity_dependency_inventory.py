@@ -130,6 +130,11 @@ def main():
     print(f"Entity dependency candidates: {report['entity_classes']} entity classes, "
           f"{len(report['entity_incident_edges'])} incident edges, "
           f"{len(report['entity_scc_all'])} SCCs touching entities")
+    for key in ("entity_scc_all", "entity_scc_without_client_registry_bootstrap_compat"):
+        print(key, "sizes:", [len(group) for group in report[key]])
+    for row in report["common_to_client_candidates"]:
+        if row["class"].startswith(ENTITY):
+            print("ENTITY_CLIENT_CANDIDATE", row["class"], ", ".join(row["references"]))
 
 if __name__ == "__main__":
     main()

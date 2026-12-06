@@ -17,7 +17,7 @@ for name, keys in expected.items():
     parts = [part.strip() for part in match[1].split("||")]
     assert parts == ["biome.is(" + key + ")" for key in keys], (name, parts)
 calls = {
-    "badlands/GriffonBoss.java": ("isVanillaBadlands",),
+    "entity/boss/badlands/GriffonBoss.java": ("isVanillaBadlands",),
     "badlands/GriffonVulture.java": ("isVanillaBadlands",),
     "badlands/kingdom/MalachiteStructure.java": ("isVanillaBadlands",),
     "badlands/mine/MountainMineStructure.java": ("isVanillaBadlands",),

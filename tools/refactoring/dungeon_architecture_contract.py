@@ -53,9 +53,24 @@ def static_contract():
         new_fields = set(re.findall(r'\.put(\w*)\("([^"]+)"', after))
         assert old_fields - new_fields == {(typ, key) for key, typ in keys.items()}, name
         assert not new_fields - old_fields, name
-    # Ensure no reward/guardian implementation has been changed in the code stage.
+    # Preserve the original baseline, allowing only the individually verified entity FQN moves.
+    relocations = {
+        "TrialGearLoot.java": {
+            "org.slavicmyths.combat.BossBarPalette": "org.slavicmyths.entity.boss.shared.BossBarPalette",
+        },
+        "DungeonGuardians.java": {
+            "org.slavicmyths.underground.EncounterMob": "org.slavicmyths.entity.boss.underground.EncounterMob",
+            "org.slavicmyths.desert.IndrikEntity": "org.slavicmyths.entity.boss.desert.IndrikEntity",
+            "org.slavicmyths.desert.StormIdolEntity": "org.slavicmyths.entity.boss.desert.StormIdolEntity",
+            "org.slavicmyths.desert.AntMinionEntity": "org.slavicmyths.entity.boss.desert.AntMinionEntity",
+        },
+    }
     for name in ("TrialCaskets.java", "TrialGearLoot.java", "TrialKeys.java", "TrialRegionalLoot.java", "TrialRewardRules.java", "DungeonGuardians.java", "DungeonCommands.java"):
-        assert read(name) == baseline(name), name
+        expected = baseline(name)
+        for old, new in relocations.get(name, {}).items():
+            assert old in expected, (name, old)
+            expected = expected.replace(old, new)
+        assert read(name) == expected, name
     print("PASS dungeon palette/layer/builder source parity; NBT field/type/default contracts; reward and guardian code unchanged")
 
 

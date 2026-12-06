@@ -72,3 +72,20 @@ CI results are NOT_RUN until the actual run is observed; no local checkout (Git 
 Minecraft client, dedicated server, GameTest runtime, multiplayer, old save reload,
 visuals and performance: NOT_RUN by owner instruction. No performance claim.
 Next: retrieve CI evidence, resolve any failures, then review map and attributes/targeting.
+
+## 2026-12-06 — CI gate repair after c25365d
+
+Run 47627108043: dependency self-test and whole-tree generation PASS (183 entity source
+classes, 1920 incident lexical edges, one SCC touching entities); migration gate PASS
+(180 bodies, 6 access widenings, 47 registrations). Full graph artifact generated;
+review of detailed SCCs and client candidates is still open. Two gates failed
+before the Java phase regression or build: biome_policy_contract.py referenced the old
+GriffonBoss path; dungeon_architecture_contract.py compared relocated FQNs as raw source.
+Verified against original dungeon baseline 174c21b that all seven protected source files
+match exactly after only five explicit FQN substitutions in two files. No reward or guardian
+implementation changed. Adjusted those precise assertions, not baseline SHA or expected
+behavior; checked new GriffonBoss path still calls the same predicate. Move the pure phase
+regression before dungeon checks so it reports independently of unrelated failures. Emit
+SCC sizes and direct entity client candidates in CI logs for review.
+New CI result: pending; clean build, desert source compilation and runtime not yet verified.
+Do not start a further semantic slice until build and relevant checks are confirmed.
