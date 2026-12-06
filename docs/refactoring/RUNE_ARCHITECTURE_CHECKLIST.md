@@ -1,3 +1,10 @@
+# Current full rune stage — 2026-12-06
+
+Owner extended the assignment to ALL socket/item runes after the marine pilot.
+Implementation and final local validation are complete; publication/CI is in progress.
+Current full scope, every-family map and evidence: [completion record](RUNE_ARCHITECTURE_COMPLETION.md).
+The marine-pilot continuation notes below are historical and superseded by this full stage.
+
 # Rune architecture — active Codex continuation, 2026-12-06
 
 Owner requested the next existing assignment after armor/accessory closure. The open
@@ -73,24 +80,41 @@ marine executor was found. Mixins/JSON keep their existing paths.
 
 ## Next assigned slices
 
-- [ ] Mining bootstrap metadata: classify IDS, registration order vs Set iteration,
+- [x] Mining bootstrap metadata: classify IDS, registration order vs Set iteration,
   itemId fallback behavior, tier labels, recipe acquisition and IndustryRules consumers.
   Preserve public maps/API until all callers and extension points are verified.
-- [ ] Remaining regional rune metadata/eligibility one coherent family at a time.
-- [ ] Installation/removal, cross-family stacking and provenance matrix; preserve
+- [x] Remaining regional rune metadata/eligibility and executor ownership completed in the full stage.
+- [x] Installation/removal, cross-family stacking and provenance matrix; preserve
   all current codecs/keys and test legacy component round trips where relevant.
-- [ ] General catalog/tooltip routing consolidation after writer/init-order inventory.
+- [x] General catalog/tooltip routing and bootstrap population separated after writer/init-order inventory.
 
-The global P0 rune item remains OPEN. This first marine slice is not completion of
-all runes. Existing gameplay requirements and resources remain intact; no runtime
+At the historical marine checkpoint the global P0 rune item remained OPEN.
+The full assignment is now implemented and locally verified as recorded at the top. Existing gameplay requirements and resources remain intact; no runtime
 balance reload, new effects, rebalancing, boss implementation or branch merge is included.
 Minecraft/GameTest execution, world save/load and multiplayer acceptance: NOT_RUN.
 
 ## Current continuation point
 
-Marine slice 1 is completed and verified; the overall rune architecture remains active.
-Next implementation: the mining bootstrap metadata slice above. Its init entry is
+Historical checkpoint: marine slice 1 was completed and verified; the overall rune
+architecture was still active. Its then-next mining slice is now completed. Its init entry is
 `Industry.register` -> `MiningRunes.init`; ChudPerson trades consume the existing
 ITEMS map. Preserve List-based registration order separately from IDS Set iteration,
 public itemId fallback behavior and the existing IndustryRules speed/Fortune authority.
 Further documentation-only commits do not change the CI-tested Java source.
+
+## Full stage implementation and validation
+
+- [x] Canonical 105 identities, immutable family catalogs, legacy parameter definitions,
+  mining/trial/Nether/foundation bootstrap metadata and compatible late contributors.
+- [x] Classification, native component state, pure admission and inventory transaction separated.
+- [x] All socket-rune family executors, including legacy external reward/winter/aura/cinder/
+  shadow implementations, have owned locations; stable integration callbacks retained.
+- [x] Native codecs and stacking/provenance contracts preserved; UI/server query separation.
+- [x] 453,993 independent metadata/admission checks and exact source/resource gates PASS.
+- [x] Final clean build, 111,491 existing/native offline checks and six fixture source-set compilations PASS.
+- [ ] Branch CI publication/verification.
+- [ ] Publish full code and verified handoff.
+- [ ] Game/visual/multiplayer acceptance: NOT_RUN, outside the authorized no-launch stage.
+
+No new rune family is left as an unimplemented next slice. Remaining pending entries
+above are final validation/publication, followed only by separately authorized game acceptance.

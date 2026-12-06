@@ -12,8 +12,8 @@ import org.slavicmyths.item.ItemState;
 public final class RuneFoundation {
     public static final Map<String,DeferredHolder<Item,Item>> ITEMS = new LinkedHashMap<>();
     static {
-        ITEMS.put("rune_chisel",ModItems.ITEMS.register("rune_chisel",()->new FoundationItem("rune_chisel",new Item.Properties().durability(192))));
-        for(String id:List.of("iron_dust","gold_dust","coal_dust","lapis_dust","diamond_dust","perunite_dust","soul_fragment","soul","empowered_soul","bound_soul"))
+        ITEMS.put("rune_chisel",ModItems.ITEMS.register("rune_chisel",()->new FoundationItem("rune_chisel",new Item.Properties().durability(RuneFoundationDefinitions.CHISEL_DURABILITY))));
+        for(String id:RuneFoundationDefinitions.MATERIAL_IDS)
             ITEMS.put(id,ModItems.ITEMS.register(id,()->new FoundationItem(id,new Item.Properties())));
         for(int tier=1;tier<=4;tier++) {
             int t=tier;
@@ -33,10 +33,10 @@ public final class RuneFoundation {
         }return out;
     }
     private static final class BlankItem extends Item {
-        BlankItem(int tier) {super(new Item.Properties().component(ItemState.RUNE_BASE.get(),new RuneBase(tier,tier==1?"iron":tier==2?"diamond":"perunite")));}
+        BlankItem(int tier) {super(new Item.Properties().component(ItemState.RUNE_BASE.get(),new RuneBase(tier,RuneFoundationDefinitions.material(tier))));}
         @Override public void appendHoverText(ItemStack s,TooltipContext context,List<Component> lines,TooltipFlag flag) {
             RuneBase b=s.get(ItemState.RUNE_BASE.get());
-            if(b!=null){lines.add(Component.translatable("rune_foundation.slavicmyths.tier",new String[]{"","I","II","III","IV"}[b.tier()]));
+            if(b!=null){lines.add(Component.translatable("rune_foundation.slavicmyths.tier",RuneFoundationDefinitions.tierLabel(b.tier())));
                 lines.add(Component.translatable("rune_foundation.slavicmyths.base",Component.translatable("rune_foundation.slavicmyths.material."+b.material())));}
             lines.add(Component.translatable("rune_foundation.slavicmyths.no_effect"));
         }

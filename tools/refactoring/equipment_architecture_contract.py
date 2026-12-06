@@ -20,7 +20,7 @@ def equivalent(a,b):return tokens(without_imports(normalize_names(a)))==tokens(w
 from functools import lru_cache
 
 def reverse_aux(rel,text):
- for row in load('equipment-auxiliary-definitions.json')+load('armor-material-extractions.json'):
+ for row in reversed(load('equipment-auxiliary-definitions.json')+load('armor-material-extractions.json')+load('rune-stage-definitions.json')):
   if row['file']==rel:
    for new,old in reversed(row['pairs']):text=text.replace(new,old)
  return text
@@ -49,7 +49,7 @@ def canonical_source(path):
  path=Path(path);rel=path.resolve().relative_to(ROOT).as_posix()
  virtual=family_sources();text=virtual.get(rel)
  if text is None:text=reverse_aux(rel,path.read_text(encoding='utf8'))
- for row in load('rune-marine-definitions.json'):
+ for row in reversed(load('rune-marine-definitions.json')+load('rune-stage-definitions.json')):
   if row['file']==rel:
    for new,old in reversed(row['pairs']):text=text.replace(new,old)
  for row in load('accessory-family-extractions.json'):

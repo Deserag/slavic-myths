@@ -1,5 +1,4 @@
 package org.slavicmyths.content.runes.burningislands;
-import org.slavicmyths.burningislands.*;
 
 /** Owner-approved family policy shared by native socket validation and damage callback. */
 public final class MagmaRuneRules {

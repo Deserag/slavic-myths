@@ -26,7 +26,7 @@ import org.slavicmyths.combat.MythDamageSources;
 /** Bounded per-owner timers. Tick work is restricted to active effects or a held Berserker rune. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class RareRuneRuntime {
-    public static final String KEY="RareRunes";
+    public static final String KEY=RareRuneView.STATE_KEY;
     public static final TagKey<EntityType<?>> IMMUNE=TagKey.create(Registries.ENTITY_TYPE,id("rune_death_immune"));
     private static final ResourceLocation DAMAGE=id("rare_damage"),SPEED=id("rare_speed");
     private static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
@@ -35,7 +35,7 @@ public final class RareRuneRuntime {
     private static CompoundTag temp(Player p){return p.getPersistentData();}
     private static boolean ready(Player p,String id){return RareRuneRules.ready(now(p),data(p).getLong("CD_"+id));}
     private static void cooldown(Player p,String id){data(p).putLong("CD_"+id,now(p)+RareRuneRules.cooldown(id));}
-    public static int tier(Player p){return RareRunes.equipped(p,"berserker")?RareRuneRules.tier(p.getHealth(),p.getMaxHealth()):0;}
+    public static int tier(Player p){return RareRuneView.tier(p);}
     public static double meleeMultiplier(Player p){return 1+RareRuneRules.damage(tier(p))+(temp(p).getLong("RuneSacrificeUntil")>now(p)&&RareRunes.equipped(p,"sacrifice")?.25:0);}
     private static void modifier(Player p,net.minecraft.core.Holder<Attribute> type,ResourceLocation id,double value){var a=p.getAttribute(type);if(a==null)return;a.removeModifier(id);if(value!=0)a.addTransientModifier(new AttributeModifier(id,value,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
     public static void refresh(ServerPlayer p){int tier=tier(p);boolean sacrifice=temp(p).getLong("RuneSacrificeUntil")>now(p)&&RareRunes.equipped(p,"sacrifice");

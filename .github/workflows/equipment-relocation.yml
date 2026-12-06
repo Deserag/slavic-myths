@@ -6,6 +6,15 @@ on:
       - 'src/main/java/**'
       - 'src/main/resources/**'
       - 'tools/refactoring/**'
+      - 'tools/rune-rework-tests/**'
+      - 'tools/rune-foundation-tests/**'
+      - 'tools/rare-rune-tests/**'
+      - 'tools/armor-offline-tests/**'
+      - 'tools/runes-craft-tests/**'
+      - 'tools/tool-rune-tests/**'
+      - 'tools/rare-tests/**'
+      - 'tools/runes-craft-offline.gradle'
+      - 'tools/tool-runes-offline.gradle'
       - 'tools/verify_armor_progression_balance.py'
       - 'tools/verify_early_accessories.py'
       - 'tools/refactoring/fixtures/regional-armor-extraction.json'
@@ -34,7 +43,7 @@ jobs:
       - run: python tools/refactoring/rune_architecture_contract.py
       - run: python tools/refactoring/equipment_relocation_check.py
       - run: chmod +x gradlew && ./gradlew clean build -PruneReworkOfflineCheck -PruneFoundationOfflineCheck -ParmorOfflineCheck -PrareRuneOfflineCheck verifyRuneRework verifyRuneFoundation verifyArmorRunes verifyRareRunes --console=plain
-      - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check -PweaponRuntimeCheck -PweaponArchitectureOnly -PnetherBossCheck -I tools/winters-offline.gradle compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava compileWeaponCheckJava compileNetherBossCheckJava wintersOfflineChecks --console=plain
+      - run: ./gradlew -PmarineArmorCheck -Parmor287Check -Paccessories278Check -PweaponRuntimeCheck -PweaponArchitectureOnly -PnetherBossCheck -PrareRuntimeCheck -I tools/winters-offline.gradle compileMarineArmorCheckJava compileArmor287CheckJava compileAccessories278CheckJava compileWeaponCheckJava compileNetherBossCheckJava compileRareCheckJava wintersOfflineChecks --console=plain
       - name: Base accessory bootstrap contract
         run: |
           mkdir -p build/refactoring/base-accessories
@@ -65,6 +74,10 @@ jobs:
       - name: Marine rune immutable bootstrap baseline
         run: |
           mkdir -p build/refactoring/marine-runes
-          javac --release 21 -encoding UTF-8 -d build/refactoring/marine-runes src/main/java/org/slavicmyths/content/runes/marine/MarineRuneDefinition.java tools/refactoring/MarineRuneDefinitionOffline.java
+          javac --release 21 -encoding UTF-8 -d build/refactoring/marine-runes src/main/java/org/slavicmyths/content/runes/RuneIds.java src/main/java/org/slavicmyths/content/runes/marine/MarineRuneDefinition.java tools/refactoring/MarineRuneDefinitionOffline.java
           java -cp build/refactoring/marine-runes org.slavicmyths.refactoring.MarineRuneDefinitionOffline
       - run: python tools/refactoring/rune_inventory.py --output build/reports/refactoring/runes.json
+      - name: Complete rune catalog and admission differential
+        run: python tools/refactoring/run_rune_catalog_offline.py
+      - name: Native rune crafting, provenance and tool codec regression
+        run: ./gradlew -I tools/runes-craft-offline.gradle -I tools/tool-runes-offline.gradle runesCraftOfflineChecks toolRunesOfflineChecks --console=plain

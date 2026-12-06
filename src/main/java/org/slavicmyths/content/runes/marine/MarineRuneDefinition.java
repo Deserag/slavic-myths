@@ -5,9 +5,9 @@ import java.util.Set;
 
 /** Immutable bootstrap identities and existing effective values; no reload or world lifecycle. */
 public enum MarineRuneDefinition {
-    TIDE("tide"),
-    ABYSS("abyss"),
-    STORM("storm");
+    TIDE(org.slavicmyths.content.runes.RuneIds.TIDE),
+    ABYSS(org.slavicmyths.content.runes.RuneIds.ABYSS),
+    STORM(org.slavicmyths.content.runes.RuneIds.STORM);
 
     public static final List<String> IDS = List.of(TIDE.id, ABYSS.id, STORM.id);
     // Legacy descriptive categories are retained; MarineRunes.supports is the item eligibility policy.

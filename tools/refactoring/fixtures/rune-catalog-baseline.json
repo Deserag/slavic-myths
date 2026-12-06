@@ -1,0 +1,445 @@
+{
+  "ids": [
+    "thunder",
+    "heat",
+    "forest",
+    "midday",
+    "shadow",
+    "protection",
+    "life",
+    "wind",
+    "strength",
+    "speed",
+    "resilience",
+    "crushing",
+    "blood",
+    "fortitude",
+    "floating_weapon",
+    "flight",
+    "rare_protection",
+    "death",
+    "berserker",
+    "sacrifice",
+    "mining_1",
+    "mining_2",
+    "fortune_1",
+    "ominous_aura",
+    "earth_heart_iii",
+    "stomp",
+    "dispelling",
+    "pursuit",
+    "suppression",
+    "battle_line",
+    "earth_lord_iv",
+    "frost_resistance",
+    "frost",
+    "waning",
+    "mor_breath",
+    "dragon_flame",
+    "storm_strike",
+    "counterstrike_iii",
+    "hunter_iii",
+    "last_stand_iii",
+    "depths_iii",
+    "veles_oath_iv",
+    "unbreakable_iv",
+    "perun_rage_iv",
+    "forest_spirit_iv",
+    "mastery_iv",
+    "miner_iii",
+    "excavator_iii",
+    "farmer_iii",
+    "lumberjack_iii",
+    "miner_iv",
+    "excavator_iv",
+    "farmer_iv",
+    "lumberjack_iv",
+    "ash_mantle",
+    "magma_1",
+    "magma_2",
+    "shadow_face",
+    "morova_lingering",
+    "trizna_ember_ward",
+    "tremor_iii",
+    "tide",
+    "abyss",
+    "storm",
+    "navya_roots",
+    "unpaid_debt",
+    "beast_hunger",
+    "crushing_pressure",
+    "icy_fever",
+    "fiery_retribution",
+    "silence",
+    "fracture",
+    "deadly_harvest",
+    "cursed_gaze",
+    "eternal_flame",
+    "elemental_union",
+    "unyielding",
+    "trial_health",
+    "trial_guard",
+    "trial_might",
+    "trial_recovery",
+    "trial_tempering",
+    "trial_vitality",
+    "trial_blood",
+    "trial_fire",
+    "trial_ice",
+    "trial_toxin",
+    "trial_mor",
+    "trial_focus",
+    "trial_laceration",
+    "trial_frostbite",
+    "trial_poison",
+    "trial_stagger",
+    "trial_thunder",
+    "trial_ignition",
+    "trial_mastery",
+    "trial_fortress",
+    "trial_steel",
+    "trial_echo",
+    "trial_titan",
+    "trial_bastion",
+    "trial_elements",
+    "trial_time",
+    "trial_doom",
+    "trial_immortal"
+  ],
+  "families": {
+    "ADVANCEDRUNERULES_IDS": {
+      "kind": "List",
+      "values": [
+        "counterstrike_iii",
+        "hunter_iii",
+        "last_stand_iii",
+        "depths_iii",
+        "veles_oath_iv",
+        "unbreakable_iv",
+        "perun_rage_iv",
+        "forest_spirit_iv",
+        "mastery_iv"
+      ]
+    },
+    "CRAFTRUNERULES_IDS": {
+      "kind": "Set",
+      "values": [
+        "unbreakable_iv",
+        "perun_rage_iv",
+        "forest_spirit_iv",
+        "mastery_iv"
+      ]
+    },
+    "MININGRUNES_IDS": {
+      "kind": "Set",
+      "values": [
+        "mining_1",
+        "mining_2",
+        "fortune_1"
+      ]
+    },
+    "RARERUNERULES_IDS": {
+      "kind": "List",
+      "values": [
+        "floating_weapon",
+        "flight",
+        "rare_protection",
+        "death",
+        "berserker",
+        "sacrifice"
+      ]
+    },
+    "RARERUNERULES_ACTIVE": {
+      "kind": "List",
+      "values": [
+        "floating_weapon",
+        "flight",
+        "sacrifice"
+      ]
+    },
+    "RITUALRUNES_IDS": {
+      "kind": "List",
+      "values": [
+        "eternal_flame",
+        "elemental_union",
+        "unyielding"
+      ]
+    },
+    "RITUALRUNES_MELEE": {
+      "kind": "Set",
+      "values": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "whip"
+      ]
+    },
+    "SISTERRUNES_MELEE": {
+      "kind": "Set",
+      "values": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "whip"
+      ]
+    },
+    "TOOLRUNERULES_IDS": {
+      "kind": "List",
+      "values": [
+        "miner_iii",
+        "excavator_iii",
+        "farmer_iii",
+        "lumberjack_iii",
+        "miner_iv",
+        "excavator_iv",
+        "farmer_iv",
+        "lumberjack_iv"
+      ]
+    },
+    "TRIALRUNES_IDS": {
+      "kind": "List",
+      "values": [
+        "trial_health",
+        "trial_guard",
+        "trial_might",
+        "trial_recovery",
+        "trial_tempering",
+        "trial_vitality",
+        "trial_blood",
+        "trial_fire",
+        "trial_ice",
+        "trial_toxin",
+        "trial_mor",
+        "trial_focus",
+        "trial_laceration",
+        "trial_frostbite",
+        "trial_poison",
+        "trial_stagger",
+        "trial_thunder",
+        "trial_ignition",
+        "trial_mastery",
+        "trial_fortress",
+        "trial_steel",
+        "trial_echo",
+        "trial_titan",
+        "trial_bastion",
+        "trial_elements",
+        "trial_time",
+        "trial_doom",
+        "trial_immortal"
+      ]
+    },
+    "TRIALRUNES_ARMOR": {
+      "kind": "Set",
+      "values": [
+        "trial_health",
+        "trial_guard",
+        "trial_tempering",
+        "trial_vitality",
+        "trial_fortress",
+        "trial_steel",
+        "trial_titan",
+        "trial_bastion",
+        "trial_immortal"
+      ]
+    },
+    "TRIALRUNES_WEAPON": {
+      "kind": "Set",
+      "values": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "whip",
+        "bow",
+        "staff"
+      ]
+    },
+    "SISTERRUNES_IDS": {
+      "kind": "List",
+      "values": [
+        "crushing_pressure",
+        "icy_fever",
+        "fiery_retribution",
+        "silence",
+        "fracture",
+        "deadly_harvest",
+        "cursed_gaze"
+      ]
+    }
+  },
+  "legacy": [
+    {
+      "id": "thunder",
+      "parameters": {
+        "hit_cooldown": 140.0,
+        "heavy_damage": 2.0,
+        "dagger_damage": 1.0,
+        "hit_damage": 1.5,
+        "chain_radius": 2.0,
+        "chain_damage": 1.0,
+        "shield_cooldown": 180.0,
+        "shield_damage": 1.5,
+        "staff_bonus": 1.15
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "heat",
+      "parameters": {
+        "hit_cooldown": 180.0,
+        "fire_seconds": 2.0,
+        "shield_cooldown": 200.0,
+        "shield_fire_seconds": 1.0,
+        "staff_cooldown": 200.0,
+        "staff_fire_seconds": 2.0
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "forest",
+      "parameters": {
+        "melee_damage": 1.0,
+        "shield_cooldown": 240.0,
+        "shield_duration": 60.0,
+        "shield_level": 0.0,
+        "staff_cooldown": 600.0,
+        "staff_regeneration": 80.0,
+        "staff_level": 0.0,
+        "arrow_speed": 0.08
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "midday",
+      "parameters": {
+        "melee_damage": 1.0,
+        "shield_cooldown": 240.0,
+        "shield_duration": 40.0,
+        "shield_level": 0.0,
+        "bow_multiplier": 1.12,
+        "staff_cooldown": 0.9
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "shadow",
+      "parameters": {
+        "light_threshold": 7.0,
+        "staff_cooldown": 0.9,
+        "dagger_damage": 1.25,
+        "speed_cooldown": 200.0,
+        "speed_duration": 60.0,
+        "speed_level": 0.0,
+        "bow_multiplier": 1.1
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "bow",
+        "staff"
+      ]
+    },
+    {
+      "id": "protection",
+      "parameters": {
+        "hit_cooldown": 300.0,
+        "hit_duration": 40.0,
+        "hit_level": 0.0,
+        "shield_cooldown": 240.0,
+        "shield_duration": 60.0,
+        "shield_level": 0.0,
+        "staff_cooldown": 300.0,
+        "staff_duration": 40.0,
+        "staff_level": 0.0
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "wind",
+      "parameters": {
+        "hit_cooldown": 140.0,
+        "spear_force": 0.45,
+        "weapon_force": 0.25,
+        "shield_cooldown": 160.0,
+        "shield_force": 0.4,
+        "staff_cooldown": 160.0,
+        "staff_force": 0.5,
+        "arrow_speed": 0.08
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    },
+    {
+      "id": "life",
+      "parameters": {
+        "shield_health_threshold": 0.5,
+        "shield_cooldown": 600.0,
+        "shield_regeneration": 80.0,
+        "shield_level": 0.0,
+        "staff_cooldown": 900.0,
+        "staff_healing": 2.0,
+        "kill_cooldown": 800.0,
+        "kill_healing": 3.0
+      },
+      "categories": [
+        "sword",
+        "dagger",
+        "spear",
+        "heavy",
+        "bow",
+        "shield",
+        "staff"
+      ]
+    }
+  ]
+}

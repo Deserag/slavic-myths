@@ -1,0 +1,83 @@
+IDS	thunder,heat,forest,midday,shadow,protection,life,wind,strength,speed,resilience,crushing,blood,fortitude,floating_weapon,flight,rare_protection,death,berserker,sacrifice,mining_1,mining_2,fortune_1,ominous_aura,earth_heart_iii,stomp,dispelling,pursuit,suppression,battle_line,earth_lord_iv,frost_resistance,frost,waning,mor_breath,dragon_flame,storm_strike,counterstrike_iii,hunter_iii,last_stand_iii,depths_iii,veles_oath_iv,unbreakable_iv,perun_rage_iv,forest_spirit_iv,mastery_iv,miner_iii,excavator_iii,farmer_iii,lumberjack_iii,miner_iv,excavator_iv,farmer_iv,lumberjack_iv,ash_mantle,magma_1,magma_2,shadow_face,morova_lingering,trizna_ember_ward,tremor_iii,tide,abyss,storm,navya_roots,unpaid_debt,beast_hunger,crushing_pressure,icy_fever,fiery_retribution,silence,fracture,deadly_harvest,cursed_gaze,eternal_flame,elemental_union,unyielding,trial_health,trial_guard,trial_might,trial_recovery,trial_tempering,trial_vitality,trial_blood,trial_fire,trial_ice,trial_toxin,trial_mor,trial_focus,trial_laceration,trial_frostbite,trial_poison,trial_stagger,trial_thunder,trial_ignition,trial_mastery,trial_fortress,trial_steel,trial_echo,trial_titan,trial_bastion,trial_elements,trial_time,trial_doom,trial_immortal
+FAMILY	ADVANCEDRUNERULES_IDS	List	counterstrike_iii,hunter_iii,last_stand_iii,depths_iii,veles_oath_iv,unbreakable_iv,perun_rage_iv,forest_spirit_iv,mastery_iv
+FAMILY	CRAFTRUNERULES_IDS	Set	unbreakable_iv,perun_rage_iv,forest_spirit_iv,mastery_iv
+FAMILY	MININGRUNES_IDS	Set	mining_1,mining_2,fortune_1
+FAMILY	RARERUNERULES_IDS	List	floating_weapon,flight,rare_protection,death,berserker,sacrifice
+FAMILY	RARERUNERULES_ACTIVE	List	floating_weapon,flight,sacrifice
+FAMILY	RITUALRUNES_IDS	List	eternal_flame,elemental_union,unyielding
+FAMILY	RITUALRUNES_MELEE	Set	sword,dagger,spear,heavy,whip
+FAMILY	SISTERRUNES_MELEE	Set	sword,dagger,spear,heavy,whip
+FAMILY	TOOLRUNERULES_IDS	List	miner_iii,excavator_iii,farmer_iii,lumberjack_iii,miner_iv,excavator_iv,farmer_iv,lumberjack_iv
+FAMILY	TRIALRUNES_IDS	List	trial_health,trial_guard,trial_might,trial_recovery,trial_tempering,trial_vitality,trial_blood,trial_fire,trial_ice,trial_toxin,trial_mor,trial_focus,trial_laceration,trial_frostbite,trial_poison,trial_stagger,trial_thunder,trial_ignition,trial_mastery,trial_fortress,trial_steel,trial_echo,trial_titan,trial_bastion,trial_elements,trial_time,trial_doom,trial_immortal
+FAMILY	TRIALRUNES_ARMOR	Set	trial_health,trial_guard,trial_tempering,trial_vitality,trial_fortress,trial_steel,trial_titan,trial_bastion,trial_immortal
+FAMILY	TRIALRUNES_WEAPON	Set	sword,dagger,spear,heavy,whip,bow,staff
+FAMILY	SISTERRUNES_IDS	List	crushing_pressure,icy_fever,fiery_retribution,silence,fracture,deadly_harvest,cursed_gaze
+LEGACY	thunder	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	thunder	hit_cooldown	140.0
+VALUE	thunder	heavy_damage	2.0
+VALUE	thunder	dagger_damage	1.0
+VALUE	thunder	hit_damage	1.5
+VALUE	thunder	chain_radius	2.0
+VALUE	thunder	chain_damage	1.0
+VALUE	thunder	shield_cooldown	180.0
+VALUE	thunder	shield_damage	1.5
+VALUE	thunder	staff_bonus	1.15
+LEGACY	heat	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	heat	hit_cooldown	180.0
+VALUE	heat	fire_seconds	2.0
+VALUE	heat	shield_cooldown	200.0
+VALUE	heat	shield_fire_seconds	1.0
+VALUE	heat	staff_cooldown	200.0
+VALUE	heat	staff_fire_seconds	2.0
+LEGACY	forest	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	forest	melee_damage	1.0
+VALUE	forest	shield_cooldown	240.0
+VALUE	forest	shield_duration	60.0
+VALUE	forest	shield_level	0.0
+VALUE	forest	staff_cooldown	600.0
+VALUE	forest	staff_regeneration	80.0
+VALUE	forest	staff_level	0.0
+VALUE	forest	arrow_speed	0.08
+LEGACY	midday	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	midday	melee_damage	1.0
+VALUE	midday	shield_cooldown	240.0
+VALUE	midday	shield_duration	40.0
+VALUE	midday	shield_level	0.0
+VALUE	midday	bow_multiplier	1.12
+VALUE	midday	staff_cooldown	0.9
+LEGACY	shadow	sword,dagger,bow,staff
+VALUE	shadow	light_threshold	7.0
+VALUE	shadow	staff_cooldown	0.9
+VALUE	shadow	dagger_damage	1.25
+VALUE	shadow	speed_cooldown	200.0
+VALUE	shadow	speed_duration	60.0
+VALUE	shadow	speed_level	0.0
+VALUE	shadow	bow_multiplier	1.1
+LEGACY	protection	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	protection	hit_cooldown	300.0
+VALUE	protection	hit_duration	40.0
+VALUE	protection	hit_level	0.0
+VALUE	protection	shield_cooldown	240.0
+VALUE	protection	shield_duration	60.0
+VALUE	protection	shield_level	0.0
+VALUE	protection	staff_cooldown	300.0
+VALUE	protection	staff_duration	40.0
+VALUE	protection	staff_level	0.0
+LEGACY	wind	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	wind	hit_cooldown	140.0
+VALUE	wind	spear_force	0.45
+VALUE	wind	weapon_force	0.25
+VALUE	wind	shield_cooldown	160.0
+VALUE	wind	shield_force	0.4
+VALUE	wind	staff_cooldown	160.0
+VALUE	wind	staff_force	0.5
+VALUE	wind	arrow_speed	0.08
+LEGACY	life	sword,dagger,spear,heavy,bow,shield,staff
+VALUE	life	shield_health_threshold	0.5
+VALUE	life	shield_cooldown	600.0
+VALUE	life	shield_regeneration	80.0
+VALUE	life	shield_level	0.0
+VALUE	life	staff_cooldown	900.0
+VALUE	life	staff_healing	2.0
+VALUE	life	kill_cooldown	800.0
+VALUE	life	kill_healing	3.0

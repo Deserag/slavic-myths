@@ -22,7 +22,7 @@
 - [x] Начальная карта оставшихся ledger families / clocks: [WEAPON_COOLDOWN_LEDGER_MAP.md](WEAPON_COOLDOWN_LEDGER_MAP.md). Проверены ключевые writers/readers; полное покрытие всех игровых навыков ещё открыто.
 - [ ] Единый WeaponDefinition / AbilityDefinition: покрыть 4 input, существующие обработчики, cooldown provenance, tooltips/HUD, sound/animation hooks; миграция по семействам.
 - [ ] Боссы: общие атрибуты, фазовые контракты, targeting, damage, здоровье и multiplayer scaling; начать с AspidRules как положительного образца, сравнить GreatPoloz.
-- [ ] Руны: RuneDefinition, RuneBalance, Runes и региональные реализации; единый источник данных с тестами совместимости и stacking. ACTIVE Codex после экипировки: [карта и чек-лист](RUNE_ARCHITECTURE_CHECKLIST.md).
+- [x] Руны: полный кодовый этап каталогов, установки/состояния/операций, всех семейств эффектов и UI/server границ завершён; [карта и проверки](RUNE_ARCHITECTURE_COMPLETION.md). Чистая сборка и 111,491 native/existing + 453,993 differential checks PASS; публикация/CI фиксируются в отчёте. Игровая приёмка NOT_RUN.
 - [x] Броня/украшения: кодовый архитектурный этап завершён без ребаланса; [отчёт](EQUIPMENT_OWNERSHIP_COMPLETION.md), CI 47649740699 PASS. Игровая приёмка NOT_RUN.
 
 ## P1. Системы и организация
@@ -144,3 +144,16 @@
   [47651808903](https://github.com/Deserag/slavic-myths/actions/runs/47651808903)
   SUCCESS; production JAR class/fixture exclusion check PASS. Marine slice closed,
   overall P0 runes remains OPEN; continue mining metadata per the active checklist.
+
+- 2026-12-06 — owner required completion of ALL rune architecture, not another partial
+  family. Full implementation: canonical 105 compile-time/typed IDs; immutable family,
+  legacy/mining/trial/Nether/foundation metadata; pure admission, native socket state,
+  inventory transaction and presentation boundaries. Regional and external rune procs
+  (dragon, Poloz, winter, cinder, shadow, ominous and trophy reward runes) moved behind
+  original callbacks. UI no longer references rune server executors. 31 verified source
+  boundaries / 271 member-adapter records; six fixture compilations; clean Java 21
+  build 5m35s, 111,491 existing/native assertions and 453,993 independent differential
+  assertions PASS. JAR 80 rune source owners present, offline fixtures excluded;
+  historical 105-body/13,054-resource, asset/progression and equipment gates PASS.
+  [Full record](RUNE_ARCHITECTURE_COMPLETION.md). No game launch, rebalance, codec/ID
+  migration or other-branch integration. Publication/CI remains the final step.

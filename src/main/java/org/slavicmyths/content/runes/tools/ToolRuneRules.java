@@ -1,5 +1,4 @@
 package org.slavicmyths.content.runes.tools;
-import org.slavicmyths.content.runes.tools.*;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -7,13 +6,13 @@ import net.minecraft.core.Direction;
 
 /** Bounded geometry and admission shared by runtime and offline checks. */
 public final class ToolRuneRules {
- public static final List<String> IDS=List.of("miner_iii","excavator_iii","farmer_iii","lumberjack_iii","miner_iv","excavator_iv","farmer_iv","lumberjack_iv");
+ public static final List<String> IDS=org.slavicmyths.content.runes.RuneFamilyDefinitions.TOOLRUNERULES_IDS;
  public static final int BREAKS_PER_TICK=4,READS_PER_TICK=256,MAX_READS=8192,MAX_TREES=16,MAX_HEIGHT=32,TTL=160;
- public static boolean tool(String id){return IDS.contains(id);}
- public static String family(String id){return tool(id)?id.substring(0,id.lastIndexOf('_')):"";}
- public static int tier(String id){return tool(id)?id.endsWith("_iv")?4:3:0;}
- public static int tier(List<String> ids,String family){return ids.contains(family+"_iv")?4:ids.contains(family+"_iii")?3:0;}
- public static boolean conflict(List<String> installed,String id){return tool(id)&&installed.stream().anyMatch(old->!old.equals(id)&&family(old).equals(family(id)));}
+ public static boolean tool(String id){return ToolRuneIdentityRules.tool(id);}
+ public static String family(String id){return ToolRuneIdentityRules.family(id);}
+ public static int tier(String id){return ToolRuneIdentityRules.tier(id);}
+ public static int tier(List<String> ids,String family){return ToolRuneIdentityRules.tier(ids, family);}
+ public static boolean conflict(List<String> installed,String id){return ToolRuneIdentityRules.conflict(installed, id);}
  public static int radius(int tier){return tier==4?7:4;}
  public static int logs(int tier){return tier==2?128:tier==4?96:48;}
  public static boolean neighbor(BlockPos original,BlockPos candidate,int tier){long dx=(long)candidate.getX()-original.getX(),dz=(long)candidate.getZ()-original.getZ();return Math.abs((long)candidate.getY()-original.getY())<=2&&dx*dx+dz*dz<=(long)radius(tier)*radius(tier);}

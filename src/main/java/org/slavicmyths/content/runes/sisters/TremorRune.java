@@ -33,19 +33,6 @@ public final class TremorRune {
     });
     public static void init(){}
 
-    @SubscribeEvent public static void hit(LivingDamageEvent.Post event) {
-        if(event.getNewDamage()<=0||!(event.getSource().getEntity() instanceof ServerPlayer player))return;
-        LivingEntity victim=event.getEntity();
-        boolean melee=event.getSource().getDirectEntity()==player;
-        boolean arrow=event.getSource().getDirectEntity() instanceof AbstractArrow;
-        if(!melee&&!arrow||!org.slavicmyths.rpg.Abilities.canHit(player,victim)
-                ||!org.slavicmyths.content.runes.Runes.has(player.getMainHandItem(),"tremor_iii"))return;
-        long now=player.serverLevel().getGameTime();
-        if(victim.getPersistentData().getLong("SistersTremorRuneUntil")>now)return;
-        victim.getPersistentData().putLong("SistersTremorRuneUntil",now+60);
-        victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,90,1),player);
-        player.serverLevel().sendParticles(ParticleTypes.PORTAL,victim.getX(),victim.getY()+.65,victim.getZ(),20,.6,.3,.6,.25);
-        player.serverLevel().sendParticles(ParticleTypes.CRIT,victim.getX(),victim.getY()+.55,victim.getZ(),8,.5,.2,.5,.04);
-    }
+    @SubscribeEvent public static void hit(LivingDamageEvent.Post event) {TremorRuneEffects.hit(event);}
     private TremorRune(){}
 }

@@ -1,12 +1,11 @@
 package org.slavicmyths.content.runes;
-import org.slavicmyths.rpg.*;
 
 import java.util.*;
 
 /** Pure balance and stacking rules shared by server effects, menus, tooltips and offline checks. */
 public final class RuneBalance {
     public record Definition(String id,int tier,String base){}
-    public static final List<Definition> DEFINITIONS=List.of(new Definition("strength",1,"iron"),new Definition("speed",1,"gold"),new Definition("resilience",1,"iron"),new Definition("heat",1,"gold"),new Definition("crushing",2,"diamond"),new Definition("wind",2,"perunite"),new Definition("blood",2,"perunite"),new Definition("fortitude",2,"diamond"));
+    public static final List<Definition> DEFINITIONS=List.of(new Definition(RuneIds.STRENGTH,1,"iron"),new Definition(RuneIds.SPEED,1,"gold"),new Definition(RuneIds.RESILIENCE,1,"iron"),new Definition(RuneIds.HEAT,1,"gold"),new Definition(RuneIds.CRUSHING,2,"diamond"),new Definition(RuneIds.WIND,2,"perunite"),new Definition(RuneIds.BLOOD,2,"perunite"),new Definition(RuneIds.FORTITUDE,2,"diamond"));
     public static final double STRENGTH=.06,SPEED_ATTACK=.06,SPEED_MOVE=.04,RESILIENCE_TOUGHNESS=.5,SHIELD_EFFICIENCY=.05;
     public static final double FIRE_CHANCE=.15,FIRE_REDUCTION=.08,CRUSHING_DAMAGE=.18,CRUSHING_SLOW=.10;
     public static final double WIND_MOVE=.08,WIND_JUMP=.15,WIND_PROJECTILE=.15,WIND_MOMENTUM=.03;

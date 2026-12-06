@@ -84,18 +84,21 @@ The earlier rune relocation/regressions remain; no new rune mechanics project is
 implicitly included in the owner's final armor/accessory assignment.
 ChatGPT next slice: entity dependency map, then the first justified shared contract.
 
-## Codex active continuation — runes, 2026-12-06
+## Codex full rune assignment — 2026-12-06
 
-Owner requested the next existing assignment after equipment closure. Continue the
-open P0 rune architecture item in docs/refactoring/CHECKLIST.md, within the already
-owned content/runes area. Baseline 965a7d757, same branch and checkout. First bounded
-slice: marine rune bootstrap definitions and server execution boundary. Next: mining
-rune bootstrap metadata, then remaining regional families and installation/stacking
-provenance. Do not silently include new gameplay, runtime reload or boss implementation.
-Current checklist/dependency map: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
-Armor/jewelry/accessory stage remains closed; game acceptance is still NOT_RUN.
-
-Rune continuation checkpoint: marine definitions/effect boundary completed in
-`d85052f3a`; CI 47651808903 SUCCESS. Full rune stage remains ACTIVE. Next bounded
-implementation is mining rune bootstrap metadata (see its checklist and consumer map).
-No Minecraft client/GameTest server launched, no boss branch integrated.
+Owner explicitly extended the task from the marine pilot to ALL socket/item runes.
+Same checkout/branch, baseline 58f2f9b83. Full code architecture and local validation
+are now completed: canonical 105 identities, immutable family/legacy/bootstrap
+metadata, native admission/state/inventory-operation boundaries, all regional and
+external rune execution ownership, UI/executor separation and stable public adapters.
+31 verified boundary steps / 271 preserved member-adapter records; source/resource
+and common/client gates PASS. Independent metadata/admission differential: 453,993.
+Clean Java 21 build and 111,491 existing/native offline assertions, six fixture
+compilations PASS. Native crafting checks cover actual registry parity, late extension
+contributors and live public ID adapter behavior. No game launch or branch integration.
+Publication/CI is the remaining immediate step; no extra unimplemented rune family
+or mining slice is left. Detailed every-family/state/verification map:
+docs/refactoring/RUNE_ARCHITECTURE_COMPLETION.md.
+Checklist: docs/refactoring/RUNE_ARCHITECTURE_CHECKLIST.md.
+Only separately authorized GameTest/client/multiplayer/visual/performance acceptance
+remains outside this no-launch code stage. ChatGPT entity/boss scope is unchanged.

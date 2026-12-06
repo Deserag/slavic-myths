@@ -6,7 +6,7 @@ import java.util.Set;
 
 /** World-independent boundaries, shared with offline verification. */
 public final class CraftRuneRules {
-    public static final Set<String> IDS=Set.of("unbreakable_iv","perun_rage_iv","forest_spirit_iv","mastery_iv");
+    public static final Set<String> IDS=org.slavicmyths.content.runes.RuneFamilyDefinitions.CRAFTRUNERULES_IDS;
     public static final int DEFENSE_CD=1000,RAGE_CD=900,RAGE_DURATION=100,SERIES_WINDOW=160;
     public static final int FOREST_CD=1200,QUIET=120,HEAL_INTERVAL=60,HEALS=4;
     public static boolean defense(double damage,boolean combat){return combat&&damage>=8;}

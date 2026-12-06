@@ -29,8 +29,8 @@ import org.slavicmyths.combat.*;
 public final class RuneRuntime {
     private static final ResourceLocation DAMAGE=id("damage"),ATTACK=id("attack"),MOVE=id("movement"),TOUGH=id("toughness"),KB=id("knockback"),JUMP=id("jump");
     private static ResourceLocation id(String key){return ResourceLocation.fromNamespaceAndPath("slavicmyths","rune2_"+key);}
-    private static int count(ItemStack s,String id){return RuneRework.supports(s,id)?RuneRework.copies(s,id):0;}
-    private static int armorCount(LivingEntity e,String id){int n=0;for(ItemStack s:e.getArmorSlots())n+=count(s,id);return n;}
+    private static int count(ItemStack s,String id){return RuneItemQueries.count(s, id);}
+    private static int armorCount(LivingEntity e,String id){return RuneItemQueries.armorCount(e, id);}
     private static void upsert(AttributeInstance a,ResourceLocation id,double amount,AttributeModifier.Operation operation){a.removeModifier(id);if(amount!=0)a.addTransientModifier(new AttributeModifier(id,amount,operation));}
     private static void modifier(LivingEntity e,Holder<Attribute> attr,ResourceLocation id,double amount,AttributeModifier.Operation operation){var a=e.getAttribute(attr);if(a!=null)upsert(a,id,amount,operation);}
     public static void refresh(LivingEntity e){if(e.level().isClientSide)return;ItemStack weapon=e.getMainHandItem(),boots=e.getItemBySlot(EquipmentSlot.FEET);
@@ -74,13 +74,7 @@ public final class RuneRuntime {
         double bonus=RuneBalance.bonus(RuneBalance.WIND_MOMENTUM,wind,RuneBalance.MOMENTUM_CAP);var v=entity.getDeltaMovement();entity.setDeltaMovement(v.x*(1+bonus),v.y,v.z*(1+bonus));
         if(entity.level() instanceof ServerLevel world)world.sendParticles(ParticleTypes.CLOUD,entity.getX(),entity.getY(),entity.getZ(),3,.1,0,.1,0);
     }
-    public static double projectileBonus(ItemStack bow){if(!RuneRework.ranged(bow))return 0;int copies=count(bow,"wind"),legacy=RuneRework.legacyCopies(bow,"wind");return Math.min(RuneBalance.PROJECTILE_CAP,legacy*RuneDefinition.n("wind","arrow_speed")+RuneBalance.WIND_PROJECTILE*(RuneBalance.effective(copies)-legacy));}
-    public static java.util.List<net.minecraft.network.chat.Component> equippedTooltip(LivingEntity e){var out=new java.util.ArrayList<net.minecraft.network.chat.Component>();int res=armorCount(e,"resilience"),fort=armorCount(e,"fortitude"),fire=armorCount(e,"heat");
-        if(res+fort+fire==0)return out;out.add(net.minecraft.network.chat.Component.translatable("rune2.slavicmyths.equipped"));
-        if(res+fort>0)out.add(net.minecraft.network.chat.Component.translatable("rune2.slavicmyths.toughness",RuneBalance.format(RuneBalance.toughness(res,fort))));
-        if(fort>0)out.add(net.minecraft.network.chat.Component.translatable("rune2.slavicmyths.kb",RuneBalance.format(100*RuneBalance.bonus(RuneBalance.FORT_KB,fort,RuneBalance.KB_CAP))));
-        if(fire>0)out.add(net.minecraft.network.chat.Component.translatable("rune2.slavicmyths.fire_defense",RuneBalance.format(100*RuneBalance.bonus(RuneBalance.FIRE_REDUCTION,fire,RuneBalance.FIRE_CAP))));
-        ItemStack boots=e.getItemBySlot(EquipmentSlot.FEET);double move=RuneBalance.movement(count(boots,"speed"),count(boots,"wind"),fort);if(move!=0)out.add(net.minecraft.network.chat.Component.translatable("rune2.slavicmyths.equipped_movement",RuneBalance.format(move*100)));return out;
-    }
+    public static double projectileBonus(ItemStack bow){return RuneItemQueries.projectileBonus(bow);}
+    public static java.util.List<net.minecraft.network.chat.Component> equippedTooltip(LivingEntity e){return RuneEquipmentPresentation.equippedTooltip(e);}
     private RuneRuntime(){}
 }

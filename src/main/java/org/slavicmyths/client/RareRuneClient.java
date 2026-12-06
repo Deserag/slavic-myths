@@ -1,7 +1,7 @@
 package org.slavicmyths.client;
 import org.slavicmyths.content.runes.RareRuneNetwork;
 import org.slavicmyths.content.runes.RareRuneRules;
-import org.slavicmyths.content.runes.RareRuneRuntime;
+import org.slavicmyths.content.runes.RareRuneView;
 import org.slavicmyths.content.runes.RareRunes;
 
 import net.minecraft.client.*;
@@ -18,11 +18,11 @@ public final class RareRuneClient {
     public static final KeyMapping USE=new KeyMapping("key.slavicmyths.rare_rune",82,"key.categories.slavicmyths");
     private static long receivedTick,serverTick;
     public static void keys(RegisterKeyMappingsEvent e){e.register(USE);}
-    public static void synced(){var mc=Minecraft.getInstance();receivedTick=mc.level==null?0:mc.level.getGameTime();serverTick=RpgClient.data.getCompound(RareRuneRuntime.KEY).getLong("ServerTick");}
+    public static void synced(){var mc=Minecraft.getInstance();receivedTick=mc.level==null?0:mc.level.getGameTime();serverTick=RpgClient.data.getCompound(RareRuneView.STATE_KEY).getLong("ServerTick");}
     private static long now(){var mc=Minecraft.getInstance();return serverTick+(mc.level==null?0:Math.max(0,mc.level.getGameTime()-receivedTick));}
     @SubscribeEvent public static void tick(ClientTickEvent.Post e){var mc=Minecraft.getInstance();while(USE.consumeClick())if(mc.player!=null&&mc.screen==null){if(net.minecraft.client.gui.screens.Screen.hasAltDown())org.slavicmyths.content.armor.unique.ClearSightNetwork.send();else RareRuneNetwork.send(mc.player.isShiftKeyDown());}}
-    @SubscribeEvent public static void render(RenderGuiEvent.Post e){var mc=Minecraft.getInstance();if(mc.player==null||mc.screen!=null||mc.options.hideGui)return;var g=e.getGuiGraphics();int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();var d=RpgClient.data.getCompound(RareRuneRuntime.KEY);long now=now();
-        int tier=RareRuneRuntime.tier(mc.player);double amount=ClassHudConfig.BERSERKER_SCREEN_EFFECT.get()?tier*.10*ClassHudConfig.BERSERKER_INTENSITY.get():0;
+    @SubscribeEvent public static void render(RenderGuiEvent.Post e){var mc=Minecraft.getInstance();if(mc.player==null||mc.screen!=null||mc.options.hideGui)return;var g=e.getGuiGraphics();int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();var d=RpgClient.data.getCompound(RareRuneView.STATE_KEY);long now=now();
+        int tier=RareRuneView.tier(mc.player);double amount=ClassHudConfig.BERSERKER_SCREEN_EFFECT.get()?tier*.10*ClassHudConfig.BERSERKER_INTENSITY.get():0;
         if(tier>=2)amount*=1+.08*Math.sin((mc.level.getGameTime())*.07);
         if(tier==3&&d.getLong("HitUntil")>now)amount+=.025*ClassHudConfig.BERSERKER_INTENSITY.get();
         if(d.getLong("PulseUntil")>now&&ClassHudConfig.BERSERKER_SCREEN_EFFECT.get())amount=Math.max(amount,.13*ClassHudConfig.BERSERKER_INTENSITY.get());
