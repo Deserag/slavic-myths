@@ -190,3 +190,11 @@
   slots added. Eight new sprites; existing art preserved. All 172 model roots and 184
   skill icons verified in JAR, Java 21 build and offline checks PASS; game NOT_RUN.
   Full evidence, limitations and next family: [WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md).
+
+
+- 2026-12-06 — weapon continuation accepted by automated checks: exact code HEAD
+  4e8ada036, [CI 47685586004 SUCCESS](https://github.com/Deserag/slavic-myths/actions/runs/47685586004).
+  Clean Java 21 build, six fixture compilations, complete weapon/JAR audit and
+  armor/accessory/rune gates PASS. Initial Python package-import issue fixed and
+  verified in both invocation modes. No game launch. Architectural remainder is
+  79 fallback definitions; next family remains base flails and field bows.

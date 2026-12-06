@@ -109,7 +109,13 @@ native attack strength и 14/15/20-tick анимацию — они сохран
   weapon/JAR audit PASS; затем обнаружена ошибка package-import в новом Python
   проверочном адаптере при запуске armor progression gate. Импорт исправлен;
   оба способа запуска, armor progression и early-accessory gates локально PASS.
-  Повторный CI: PENDING. Это не ошибка кода брони или игрового исполнения.
+  Повторный [CI 47685586004](https://github.com/Deserag/slavic-myths/actions/runs/47685586004)
+  на точном кодовом HEAD `4e8ada03699bcfdb095b9bdf24b5325ac484cc09`: **SUCCESS**.
+  Чистая сборка Java 21, шесть компиляций fixtures, новый weapon/JAR audit,
+  armor/accessory gates и все rune/offline gates прошли. Первый сбой относился
+  к импорту проверочного инструмента, а не к коду брони или игровому исполнению.
+- Дополнительно локально: native rune crafting 3 632 и tool-rune checks 11 731,
+  40 detector scenes: PASS, GAME_STARTS=0.
 
 ## Что осталось
 

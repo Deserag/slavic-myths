@@ -129,3 +129,7 @@ See docs/refactoring/WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md for the fou
 50-tick primary corrections, 172-weapon packaged model/icon audit, checks and limits.
 Next Codex family: base flails and field bows. Armor/accessory/rune code stages remain
 closed; ChatGPT entity/boss ownership is unchanged. No Minecraft launch was performed.
+
+Latest weapon code HEAD 4e8ada036 passed CI 47685586004 (clean build and complete
+weapon/equipment/rune offline gates). Publication/checkpoint documentation may be
+newer than that code SHA. Runtime acceptance remains NOT_RUN.
