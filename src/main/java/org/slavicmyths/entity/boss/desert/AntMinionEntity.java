@@ -1,6 +1,6 @@
 package org.slavicmyths.entity.boss.desert;
 
-import org.slavicmyths.desert.AntSounds;
+import org.slavicmyths.entity.boss.desert.sound.AntSounds;
 import org.slavicmyths.desert.DesertWeaponTargeting;
 
 import java.util.*;

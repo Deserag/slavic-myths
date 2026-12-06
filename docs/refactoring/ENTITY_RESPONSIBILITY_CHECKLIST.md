@@ -162,3 +162,8 @@ and the registration baseline are checked by desert_registry_contract.py and the
 existing entity_migration_contract.py via explicit reversal. Added full-branch
 component consumer inventory for geometry, sounds, effects, quicksand and Content.
 No ModItems/ModGear changes, no resource changes, no game launch. New CI pending.
+
+- Seven desert entity classes now directly use canonical family sound classes.
+  Existing Content.init remains the original lazy bootstrap entry point.
+- Corrected the exact-source verifier to remove the inserted import without
+  consuming the original blank line; no relaxation of the baseline.

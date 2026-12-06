@@ -2,7 +2,7 @@ package org.slavicmyths.entity.boss.desert;
 
 import org.slavicmyths.desert.LamyaDroughtEffect;
 import org.slavicmyths.desert.LamyaGeometry;
-import org.slavicmyths.desert.LamyaSounds;
+import org.slavicmyths.entity.boss.desert.sound.LamyaSounds;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 import org.slavicmyths.entity.boss.targeting.LivingThreatBoss;

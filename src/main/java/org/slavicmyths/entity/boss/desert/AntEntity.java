@@ -1,7 +1,7 @@
 package org.slavicmyths.entity.boss.desert;
 
 import org.slavicmyths.desert.AntGeometry;
-import org.slavicmyths.desert.AntSounds;
+import org.slavicmyths.entity.boss.desert.sound.AntSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
