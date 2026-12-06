@@ -254,3 +254,7 @@ Strike, pursuit, patrol and landing now live in GriffonVultureFlightAI. Native e
 ### Aspid blade hazard
 
 AspidBladeHazard owns the blade list, spawn, reverse iteration, nearest-hit traversal and expiry. Original damage cap/phase/target callbacks remain entity-owned; attack reset clears canonical hazard state. Original source restoration and exact canonical body gate added. No balance changes. CI pending.
+
+### Clay Golem projectile hazard
+
+ClayGolemProjectileHazard owns native projectile state, trajectory, collision, area impact and expiry. Boss retains persisted temporary block/trap state, valid player and dust callbacks. No change to damage-at-launch, gravity, expiry, collision selection or cleanup order. Exact extraction gate added. CI pending.

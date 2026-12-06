@@ -1,4 +1,5 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.effect.ClayGolemProjectileHazard;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
 import org.slavicmyths.entity.boss.badlands.ai.ClayGolemAttackAI;
@@ -59,16 +60,12 @@ public final class ClayGolem extends Monster {
  private final List<Vec3> marks=new ArrayList<>();
  private final List<Temporary> placed=new ArrayList<>();
  private final List<Trap> traps=new ArrayList<>();
- private final List<Shot> shots=new ArrayList<>();
+ private final ClayGolemProjectileHazard shots=new ClayGolemProjectileHazard();
  private Vec3 home,aim=Vec3.ZERO,dir=Vec3.ZERO;
  private int rest=20,sequence,rebuilds,rebuildPart=-1,lockedMask=ALL;
  private float interrupt;
  private record Temporary(BlockPos pos,long expires){}
  private record Trap(ClayGolemBurialPlan plan,long expires,int phase){}
- private static final class Shot {
-  Vec3 pos,velocity;int remaining=50;final float damage;
-  Shot(Vec3 p,Vec3 v,float d){pos=p;velocity=v;damage=d;}
- }
  public ClayGolem(EntityType<? extends ClayGolem> type,Level world){
   super(type,world);setPersistenceRequired();xpReward=200;
   for(int i=0;i<sections.length;i++)sections[i]=new Section(this,i);
@@ -233,15 +230,7 @@ public final class ClayGolem extends Monster {
    boolean closed=t.plan().shell().stream().allMatch(c->ownsBlock(w,new BlockPos(c.x(),c.y(),c.z())));
    if(closed)for(ServerPlayer p:w.players())if(valid(p)&&inside(p,t.plan()))p.hurt(damageSources().mobAttack(this),trapDot(t.phase()));
   }
-  Iterator<Shot> it=shots.iterator();while(it.hasNext()){
-   Shot s=it.next();Vec3 old=s.pos,next=old.add(s.velocity);s.velocity=s.velocity.add(0,-.045,0);
-   if(--s.remaining<=0||!w.hasChunkAt(BlockPos.containing(next))){it.remove();continue;}
-   var block=w.clip(new ClipContext(old,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
-   boolean impact=block.getType()!=HitResult.Type.MISS;Vec3 at=impact?block.getLocation():next;
-   for(ServerPlayer p:w.players())if(valid(p)&&p.getBoundingBox().inflate(.5).clip(old,at).isPresent()){impact=true;at=p.position();break;}
-   if(impact){dust(w,at);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(at)<=9&&w.clip(new ClipContext(at.add(0,.15,0),p.getBoundingBox().getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS)p.hurt(damageSources().mobAttack(this),s.damage);it.remove();}
-   else{s.pos=next;w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),next.x,next.y,next.z,12,.28,.28,.28,.015);}
-  }
+  shots.tick(w,this,this::valid,this::dust);
  }
  public boolean patchArmor(){if(!isAlive()||phase()!=1)return false;for(int i=0;i<7;i++)if(i!=CORE&&intact(mask(),i)&&partDamage[i]>0){partDamage[i]=Math.max(0,partDamage[i]-35);return true;}return false;}
  private void minions(ServerLevel w){BadlandsSummons.summonClay(this,w);}
@@ -274,7 +263,7 @@ public final class ClayGolem extends Monster {
    case SLAM->{if(n==c){Vec3 at=position().add(dir.scale(4));dust(w,at);ring(w,at,5);area(w,a,at,5,3,-1,1.7,false);playSound(SoundEvents.STONE_BREAK,2,.55F);}}
    case SWEEP->{if(n==c)area(w,a,position(),7,4,.1,1.8,false);}
    case SPIKES->{int delta=n-c;if(delta>=0&&delta<=20&&delta%4==0){Vec3 at=position().add(dir.scale(4+delta*.65));BlockPos b=BlockPos.containing(at);for(int y=0;y<3;y++)place(w,b.above(y),60);dust(w,at);area(w,a,at,2.1,3,-1,.8,false);}}
-   case THROW->{if(n==c){Vec3 at=world(pose(0).point(16,18,-2,28));Vec3 v=aim.add(0,.8,0).subtract(at);if(v.lengthSqr()>.01)shots.add(new Shot(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase())));}}
+   case THROW->{if(n==c){Vec3 at=world(pose(0).point(16,18,-2,28));Vec3 v=aim.add(0,.8,0).subtract(at);if(v.lengthSqr()>.01)shots.spawn(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase()));}}
    case GRAB->{if(n==c)for(Vec3 v:marks){dust(w,v);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(v)<=4&&hit.add(p.getUUID())){p.hurt(damageSources().mobAttack(this),damage(a,phase()));if(CombatTargeting.canControl(this,p))p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,2));}}}
    case QUAKE->{for(int i=0;i<3;i++){int start=c+i*(actionDuration()/3);int dt=n-start,max=scaled(15,lockedMask);if(dt<0||dt>max)continue;if(dt==0){dust(w,position());}double r=1+15.0*dt/max;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&quakeHits.get(i).add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
    case MINIONS->{if(n==c)minions(w);}
