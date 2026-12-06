@@ -262,3 +262,7 @@ ClayGolemProjectileHazard owns native projectile state, trajectory, collision, a
 ### Copper trial hazard lifecycle
 
 CopperTrialHazards owns delayed strikes, ore projectiles and visual cleanup. Arena validation, target cache, damage and particle callbacks retain native ownership. Existing skill enum, marker delays, cap, first-hit ordering and reset semantics retained. Exact source restoration and canonical body gate added. CI pending.
+
+### Clay terrain and trap lifecycle
+
+ClayGolemTerrainHazards owns temporary block and trap lists, collision-safe placement, ownership-checked removal, burial shell rollback, periodic trap damage and NBT list handoff. Entity retains native attack clock and projectile ordering. Save keys, original world/block subsystem, placement flags and timers unchanged. Exact source and canonical body gates compose with projectile and persistence gates. CI pending.

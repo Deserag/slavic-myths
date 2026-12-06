@@ -1,4 +1,7 @@
 package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards;
+import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards.Temporary;
+import org.slavicmyths.entity.boss.badlands.effect.ClayGolemTerrainHazards.Trap;
 import org.slavicmyths.entity.boss.badlands.effect.ClayGolemProjectileHazard;
 import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
@@ -58,14 +61,11 @@ public final class ClayGolem extends Monster {
  private final Set<UUID> hit=new HashSet<>();
  private final List<Set<UUID>> quakeHits=List.of(new HashSet<>(),new HashSet<>(),new HashSet<>());
  private final List<Vec3> marks=new ArrayList<>();
- private final List<Temporary> placed=new ArrayList<>();
- private final List<Trap> traps=new ArrayList<>();
+ private final ClayGolemTerrainHazards terrainHazards=new ClayGolemTerrainHazards();
  private final ClayGolemProjectileHazard shots=new ClayGolemProjectileHazard();
  private Vec3 home,aim=Vec3.ZERO,dir=Vec3.ZERO;
  private int rest=20,sequence,rebuilds,rebuildPart=-1,lockedMask=ALL;
  private float interrupt;
- private record Temporary(BlockPos pos,long expires){}
- private record Trap(ClayGolemBurialPlan plan,long expires,int phase){}
  public ClayGolem(EntityType<? extends ClayGolem> type,Level world){
   super(type,world);setPersistenceRequired();xpReward=200;
   for(int i=0;i<sections.length;i++)sections[i]=new Section(this,i);
@@ -205,33 +205,10 @@ public final class ClayGolem extends Monster {
    if(!valid(p)||delta.lengthSqr()>radius*radius||Math.abs(p.getY()-center.y)>height||ground&&!p.onGround()||sector>-1&&dir.dot(from.normalize())<sector||!hasLineOfSight(p)||!hit.add(p.getUUID()))continue;
    if(p.hurt(damageSources().mobAttack(this),damage(a,phase()))&&knock>0&&CombatTargeting.canControl(this,p))p.knockback(knock,center.x-p.getX(),center.z-p.getZ());}
  }
- private boolean free(ServerLevel w,BlockPos p){return w.hasChunkAt(p)&&p.getY()>w.getMinBuildHeight()&&p.getY()<w.getMaxBuildHeight()&&w.getBlockState(p).isAir()&&w.getFluidState(p).isEmpty()&&w.getEntities(this,new AABB(p),e->e instanceof LivingEntity&&e.isAlive()).isEmpty();}
- private boolean place(ServerLevel w,BlockPos p,int ticks){
-  if(!free(w,p))return false;var b=ModBlocks.CLAY_GOLEM_TEMP.get();if(!w.setBlock(p,b.defaultBlockState(),3))return false;
-  if(!(w.getBlockEntity(p) instanceof ClayTemporaryTile tile)){w.removeBlock(p,false);return false;}long expires=w.getGameTime()+ticks;tile.bind(getUUID(),expires);w.scheduleTick(p,b,ticks);placed.add(new Temporary(p.immutable(),expires));return true;
- }
- private void burial(ServerLevel w,Vec3 v){
-  ClayGolemBurialPlan plan=ClayGolemBurialPlan.at(v.x,v.y,v.z);if(!plan.valid())return;
-  List<BlockPos> shell=plan.shell().stream().map(c->new BlockPos(c.x(),c.y(),c.z())).toList();
-  for(BlockPos b:shell)if(!free(w,b))return;
-  int duration=trapTicks(phase());List<BlockPos> made=new ArrayList<>();
-  for(BlockPos b:shell){if(!place(w,b,duration)){for(BlockPos q:made)removeBlock(w,q);return;}made.add(b);}
-  traps.add(new Trap(plan,w.getGameTime()+duration,phase()));
-  for(ServerPlayer p:w.players())if(valid(p)&&inside(p,plan))p.hurt(damageSources().mobAttack(this),damage(BURIAL,phase()));
-  dust(w,v);playSound(SoundEvents.STONE_PLACE,1.7F,.6F);
- }
- private static boolean inside(ServerPlayer p,ClayGolemBurialPlan c){return new AABB(c.minX(),c.y(),c.minZ(),c.maxX()+1,c.y()+3,c.maxZ()+1).intersects(p.getBoundingBox());}
- private boolean ownsBlock(ServerLevel w,BlockPos p){return w.hasChunkAt(p)&&w.getBlockEntity(p) instanceof ClayTemporaryTile tile&&tile.belongsTo(getUUID());}
- private void removeBlock(ServerLevel w,BlockPos p){if(ownsBlock(w,p))w.removeBlock(p,false);}
- private void cleanup(ServerLevel w){for(Temporary t:placed)removeBlock(w,t.pos());placed.clear();traps.clear();shots.clear();}
- private void effects(ServerLevel w){
-  long now=w.getGameTime();placed.removeIf(t->t.expires()<=now||w.hasChunkAt(t.pos())&&!ownsBlock(w,t.pos()));traps.removeIf(t->t.expires()<=now);
-  if(now%20==0)for(Trap t:traps){
-   boolean closed=t.plan().shell().stream().allMatch(c->ownsBlock(w,new BlockPos(c.x(),c.y(),c.z())));
-   if(closed)for(ServerPlayer p:w.players())if(valid(p)&&inside(p,t.plan()))p.hurt(damageSources().mobAttack(this),trapDot(t.phase()));
-  }
-  shots.tick(w,this,this::valid,this::dust);
- }
+ private boolean place(ServerLevel w,BlockPos p,int ticks){return terrainHazards.place(w,this,p,ticks);}
+ private void burial(ServerLevel w,Vec3 v){terrainHazards.burial(w,this,v,this::valid,this::dust);}
+ private void cleanup(ServerLevel w){terrainHazards.clear(w,this);shots.clear();}
+ private void effects(ServerLevel w){terrainHazards.tick(w,this,this::valid);shots.tick(w,this,this::valid,this::dust);}
  public boolean patchArmor(){if(!isAlive()||phase()!=1)return false;for(int i=0;i<7;i++)if(i!=CORE&&intact(mask(),i)&&partDamage[i]>0){partDamage[i]=Math.max(0,partDamage[i]-35);return true;}return false;}
  private void minions(ServerLevel w){BadlandsSummons.summonClay(this,w);}
  @Override public void tick(){
@@ -268,7 +245,7 @@ public final class ClayGolem extends Monster {
    case QUAKE->{for(int i=0;i<3;i++){int start=c+i*(actionDuration()/3);int dt=n-start,max=scaled(15,lockedMask);if(dt<0||dt>max)continue;if(dt==0){dust(w,position());}double r=1+15.0*dt/max;ring(w,position(),r);for(ServerPlayer p:w.players())if(valid(p)&&p.onGround()&&Math.abs(p.getY()-getY())<1.5&&Math.abs(flat(p.position().subtract(position())).length()-r)<1.2&&hasLineOfSight(p)&&quakeHits.get(i).add(p.getUUID()))p.hurt(damageSources().mobAttack(this),damage(a,phase()));}}
    case MINIONS->{if(n==c)minions(w);}
    case REBUILD->{if(n==c&&phase()==1&&rebuildPart>=0&&rebuilds<MAX_REBUILDS){partDamage[rebuildPart]=0;armorMask(mask()|(1<<rebuildPart));rebuilds++;dust(w,position());}}
-   case WALL->{if(n==c){Vec3 side=new Vec3(-dir.z,0,dir.x);BlockPos center=BlockPos.containing(position().add(dir.scale(5)));for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)place(w,BlockPos.containing(Vec3.atBottomCenterOf(center).add(side.scale(x)).add(0,y,0)),100);}if(n==Math.min(actionDuration()-1,c+20)){Vec3 at=position().add(dir.scale(5));for(Temporary t:List.copyOf(placed))if(Vec3.atCenterOf(t.pos()).distanceToSqr(at)<16)removeBlock(w,t.pos());area(w,a,at,4,3,-1,.7,false);}}
+   case WALL->{if(n==c){Vec3 side=new Vec3(-dir.z,0,dir.x);BlockPos center=BlockPos.containing(position().add(dir.scale(5)));for(int x=-2;x<=2;x++)for(int y=0;y<3;y++)place(w,BlockPos.containing(Vec3.atBottomCenterOf(center).add(side.scale(x)).add(0,y,0)),100);}if(n==Math.min(actionDuration()-1,c+20)){Vec3 at=position().add(dir.scale(5));terrainHazards.removeNear(w,this,at);area(w,a,at,4,3,-1,.7,false);}}
    case BURST->{if(n==c){ring(w,position(),12);w.sendParticles(ParticleTypes.FLASH,getX(),getY()+5,getZ(),8,1,1,1,0);area(w,a,position(),12,6,-1,2.3,false);}}
    case BURIAL->{if(n==c)for(Vec3 v:marks)burial(w,v);}
   }
@@ -277,10 +254,10 @@ public final class ClayGolem extends Monster {
  @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)cleanup(w);bar.removeAllPlayers();changeAnimation(DEATH,20,0);super.die(s);}
  @Override protected void tickDeath(){entityData.set(AGE,Math.min(20,actionAge()+1));super.tickDeath();}
  @Override public void remove(RemovalReason r){if(level() instanceof ServerLevel w&&r.shouldDestroy())cleanup(w);bar.removeAllPlayers();super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveClayGolem(n,mask(),phase(),rebuilds,ready,partDamage,home,placed,Temporary::pos,Temporary::expires,traps,Trap::plan,Trap::expires,Trap::phase);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveClayGolem(n,mask(),phase(),rebuilds,ready,partDamage,home,terrainHazards.persistenceBlocks(),Temporary::pos,Temporary::expires,terrainHazards.persistenceTraps(),Trap::plan,Trap::expires,Trap::phase);}
  @Override public void readAdditionalSaveData(CompoundTag n){
   super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1500D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1800D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}armorMask(n.contains("ClayMask")?n.getInt("ClayMask"):ALL);
-  entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));var state=BadlandsBossPersistence.readClay(n,ready,partDamage,home,placed,traps,()->level().getGameTime(),Temporary::new,Trap::new);rebuilds=state.rebuilds();home=state.home();
+  entityData.set(PHASE,Math.max(ClayGolemRules.phase(phaseHealth()),Math.clamp(n.getInt("ClayPhase"),1,2)));if(phase()==2)armorMask(mask()&~(1<<CHEST)&~(1<<HEAD));var state=BadlandsBossPersistence.readClay(n,ready,partDamage,home,terrainHazards.persistenceBlocks(),terrainHazards.persistenceTraps(),()->level().getGameTime(),Temporary::new,Trap::new);rebuilds=state.rebuilds();home=state.home();
   finish();
  }
 }
