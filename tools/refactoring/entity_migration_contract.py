@@ -62,6 +62,7 @@ from sister_pair_ai_contract import restore_sister_pair_ai
 from sisters_hazards_contract import restore_sisters_hazards
 from underground_registry_persistence_contract import restore_underground
 from underground_common_contract import restore_underground_common
+from underground_selection_contract import restore_underground_selection
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -165,6 +166,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_underground_selection(new, current)
         current = restore_underground_common(new, current)
         current = restore_underground(new, current)
         current = restore_sisters_hazards(new, current)

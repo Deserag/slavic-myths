@@ -10,3 +10,5 @@ Baseline 081be37be314a890040b5868825606b9447993cc. Seven native classes, five re
 - [ ] Final Java 21 build and source contracts. Runtime NOT_RUN.
 
 - Extracted shared native-hunt target predicate, melee/area target queries, ring/dust particles and safe-position tests; native virtual dispatch, lazy home/leash and setter timing retained. Added exact baseline source contract, four-slot synchronization guard and actual CompoundTag offline fixture. CI pending.
+
+- Extracted independent miner, Kladovik and large Podzemnik attack priorities, retaining lazy variant/ready/safe/knockdown checks, exact range boundaries and native action execution. Kladovik's empty spike search still consumes the selected branch without fallback. Added exhaustive differential decision and callback-order fixture. CI pending.

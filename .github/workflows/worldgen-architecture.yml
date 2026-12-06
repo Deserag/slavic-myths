@@ -81,6 +81,7 @@ jobs:
       - run: python tools/refactoring/underground_registry_persistence_contract.py
       - run: python tools/refactoring/underground_common_contract.py
       - run: python tools/refactoring/underground_sync_contract.py
+      - run: python tools/refactoring/underground_selection_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
