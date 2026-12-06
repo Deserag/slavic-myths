@@ -1,4 +1,7 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.projectile.hunt;
+import org.slavicmyths.hunt.ElementRules;
+import org.slavicmyths.entity.boss.hunt.ElementHuntMob;
+import org.slavicmyths.entity.boss.hunt.HuntMob;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;

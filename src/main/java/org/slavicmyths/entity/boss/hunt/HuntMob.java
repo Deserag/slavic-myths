@@ -1,4 +1,9 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.boss.hunt;
+import org.slavicmyths.hunt.HuntTarget;
+import org.slavicmyths.hunt.HuntRules;
+import org.slavicmyths.hunt.HuntRecords;
+import org.slavicmyths.hunt.DashFacing;
+import org.slavicmyths.entity.projectile.hunt.EmberClump;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;

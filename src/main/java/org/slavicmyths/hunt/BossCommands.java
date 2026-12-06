@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.*;
 import net.minecraft.server.level.ServerPlayer;

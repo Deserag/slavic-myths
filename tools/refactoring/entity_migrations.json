@@ -110,6 +110,41 @@
       "old": "org.slavicmyths.auka.AukaMinion",
       "new": "org.slavicmyths.entity.boss.auka.AukaMinion",
       "baseline": "6e19d7a0716034162368ed7b54087dcad922dcd7"
+    },
+    {
+      "old": "org.slavicmyths.hunt.HuntMob",
+      "new": "org.slavicmyths.entity.boss.hunt.HuntMob",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.ElementHuntMob",
+      "new": "org.slavicmyths.entity.boss.hunt.ElementHuntMob",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.WorldBoss",
+      "new": "org.slavicmyths.entity.boss.hunt.WorldBoss",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.SerpentProjection",
+      "new": "org.slavicmyths.entity.boss.hunt.SerpentProjection",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.TugarinCombat",
+      "new": "org.slavicmyths.entity.boss.hunt.TugarinCombat",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.BossStone",
+      "new": "org.slavicmyths.entity.projectile.hunt.BossStone",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
+    },
+    {
+      "old": "org.slavicmyths.hunt.EmberClump",
+      "new": "org.slavicmyths.entity.projectile.hunt.EmberClump",
+      "baseline": "c49e8e7f6773faecd42787d5009e8ef8071b2009"
     }
   ],
   "registration_baselines": [

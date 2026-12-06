@@ -458,7 +458,7 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.OVINNIK.get(), OvinnikRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.FIRE_SERPENT.get(),m->new ElementRenderer<org.slavicmyths.hunt.ElementHuntMob>(m,true));
+        event.registerEntityRenderer(ModEntities.FIRE_SERPENT.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.ElementHuntMob>(m,true));
 
         event.registerEntityRenderer(ModEntities.LIKHO_ONE_EYED.get(),m->new WorldBossRenderer(m,true));
 
@@ -466,9 +466,9 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.TUGARIN_STONE.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
 
-        event.registerEntityRenderer(ModEntities.PODVEY.get(),m->new ElementRenderer<org.slavicmyths.hunt.ElementHuntMob>(m,false));
+        event.registerEntityRenderer(ModEntities.PODVEY.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.ElementHuntMob>(m,false));
 
-        event.registerEntityRenderer(ModEntities.SERPENT_PROJECTION.get(),m->new ElementRenderer<org.slavicmyths.hunt.SerpentProjection>(m,true));
+        event.registerEntityRenderer(ModEntities.SERPENT_PROJECTION.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.SerpentProjection>(m,true));
 
         event.registerEntityRenderer(ModEntities.VOLKOLAK.get(), m->new HuntRenderer<org.slavicmyths.entity.boss.hunt.VolkolakEntity>(m,false));
 

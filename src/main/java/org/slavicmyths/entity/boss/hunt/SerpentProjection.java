@@ -1,4 +1,4 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.boss.hunt;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import java.util.UUID;
 import net.minecraft.world.entity.*;

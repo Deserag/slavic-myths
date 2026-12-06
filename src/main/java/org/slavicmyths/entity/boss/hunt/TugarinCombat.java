@@ -1,4 +1,8 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.boss.hunt;
+import org.slavicmyths.hunt.DashFacing;
+import org.slavicmyths.hunt.BossRules;
+import org.slavicmyths.hunt.BossKind;
+import org.slavicmyths.entity.projectile.hunt.BossStone;
 
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.registry.ModEntities;
 import org.slavicmyths.registry.ModSounds;
 import static org.slavicmyths.hunt.BossRules.Move;
-import static org.slavicmyths.hunt.WorldBoss.TugarinState;
+import static org.slavicmyths.entity.boss.hunt.WorldBoss.TugarinState;
 
 /** Per-boss bounded scheduler. No world scans, terrain changes, flight capability or entity replacement. */
 final class TugarinCombat {

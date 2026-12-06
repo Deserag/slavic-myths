@@ -1,4 +1,6 @@
 package org.slavicmyths.navigation;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
+import org.slavicmyths.entity.boss.hunt.HuntMob;
 
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 

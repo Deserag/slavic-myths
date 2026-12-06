@@ -9,7 +9,7 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvents;
 import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
-import org.slavicmyths.hunt.EmberClump;
+import org.slavicmyths.entity.projectile.hunt.EmberClump;
 import org.slavicmyths.registry.ModEntities;
 
 /** Local, bounded arena scheduler. Ground is an expiring entity overlay, never a block edit. */

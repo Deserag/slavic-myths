@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.HuntMob;
 
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.world.level.biome.MobSpawnSettings;

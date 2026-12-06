@@ -19,7 +19,7 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
-import org.slavicmyths.hunt.ElementHuntMob;
+import org.slavicmyths.entity.boss.hunt.ElementHuntMob;
 import org.slavicmyths.registry.ModEntities;
 
 /** One controller per spirit. No world registry polling or chunk tickets. */
@@ -40,7 +40,7 @@ public final class MorController {
     public MorController(LandSpiritEntity mob){this.mob=mob;this.higher=new HigherMor(mob);}
     private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
     public int kind(){return mob instanceof LeshyEntity?1:mob instanceof PoludnitsaEntity?2:mob instanceof KikimoraEntity?3:mob.getType()==ModEntities.FIRE_SERPENT.get()?4:mob.getType()==ModEntities.LIKHO_ONE_EYED.get()?5:mob instanceof OvinnikEntity?6:0;}
-    public boolean protectedMob(){return mob.hasCustomName()||mob.morHasFriend()||mob instanceof org.slavicmyths.hunt.HuntMob h&&h.owner!=null||mob.getPassengers().stream().anyMatch(e->e instanceof Player)||mob.getVehicle() instanceof Player||mob.getRootVehicle().getPassengers().stream().anyMatch(e->e instanceof Player)||mob.morClone();}
+    public boolean protectedMob(){return mob.hasCustomName()||mob.morHasFriend()||mob instanceof org.slavicmyths.entity.boss.hunt.HuntMob h&&h.owner!=null||mob.getPassengers().stream().anyMatch(e->e instanceof Player)||mob.getVehicle() instanceof Player||mob.getRootVehicle().getPassengers().stream().anyMatch(e->e instanceof Player)||mob.morClone();}
     public boolean apply(boolean natural){
         if(mob.level().isClientSide||!MorRules.canApply(kind(),mob.morState(),mob.isAlive(),protectedMob()))return false;
         mob.setInvisible(false);mob.getNavigation().stop();mob.setTarget(null);mob.setDeltaMovement(Vec3.ZERO);

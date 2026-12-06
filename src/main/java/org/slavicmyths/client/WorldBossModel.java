@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 import java.util.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

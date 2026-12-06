@@ -38,8 +38,8 @@ public final class CreatureSafety {
         else if(mob instanceof org.slavicmyths.guardians.GuardianEntity guardian)guardian.cancelPeacefully();
         else if(mob instanceof org.slavicmyths.earth.EarthSpirit earth)earth.cancelPeacefully();
         else {
-            if(mob instanceof org.slavicmyths.hunt.HuntMob hunt&&hunt.owner!=null)org.slavicmyths.hunt.HuntRecords.get(w).finish(hunt.owner,hunt.getUUID(),org.slavicmyths.hunt.HuntRecords.Status.FAILED);
-            if(mob instanceof org.slavicmyths.hunt.WorldBoss boss&&!boss.encounter.isEmpty()){
+            if(mob instanceof org.slavicmyths.entity.boss.hunt.HuntMob hunt&&hunt.owner!=null)org.slavicmyths.hunt.HuntRecords.get(w).finish(hunt.owner,hunt.getUUID(),org.slavicmyths.hunt.HuntRecords.Status.FAILED);
+            if(mob instanceof org.slavicmyths.entity.boss.hunt.WorldBoss boss&&!boss.encounter.isEmpty()){
                 var data=org.slavicmyths.hunt.HuntRecords.get(w);var row=data.bosses.get(boss.encounter);
                 if(row!=null&&mob.getUUID().equals(row.target)){row.active=false;row.ready=w.getGameTime();data.setDirty();}
             }
@@ -98,7 +98,7 @@ public final class CreatureSafety {
             for(var m:p.serverLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(128))){
                 if(m.getTarget()==p){m.setTarget(null);m.getNavigation().stop();}if(m.getLastHurtByMob()==p)m.setLastHurtByMob(null);
                 if(m instanceof org.slavicmyths.gorynych.Gorynych g)g.cancelTarget(p);
-                if(m instanceof org.slavicmyths.hunt.WorldBoss boss)boss.cancelTarget(p);
+                if(m instanceof org.slavicmyths.entity.boss.hunt.WorldBoss boss)boss.cancelTarget(p);
                 if(m instanceof org.slavicmyths.skim.SkimBeastEntity skim&&skim.victim!=null&&skim.victim.equals(p.getUUID()))skim.release();
             }
         }));

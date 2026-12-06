@@ -1,4 +1,16 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.boss.hunt;
+import org.slavicmyths.hunt.LikhoTargets;
+import org.slavicmyths.hunt.LikhoGazeRules;
+import org.slavicmyths.hunt.LikhoDpsProbe;
+import org.slavicmyths.hunt.LikhoCombatTrace;
+import org.slavicmyths.hunt.LikhoCombatRules;
+import org.slavicmyths.hunt.HuntTarget;
+import org.slavicmyths.hunt.HuntRecords;
+import org.slavicmyths.hunt.DashFacing;
+import org.slavicmyths.hunt.BossRules;
+import org.slavicmyths.hunt.BossKind;
+import org.slavicmyths.hunt.BossEffects;
+import org.slavicmyths.entity.projectile.hunt.BossStone;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;

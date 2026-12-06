@@ -50,7 +50,7 @@ public final class CombatTargeting {
         for(String key:SUMMON_OWNER_KEYS)if(e.getPersistentData().hasUUID(key))return e.getPersistentData().getUUID(key);
         if(e instanceof org.slavicmyths.finist.BannerEntity prop)return prop.boss;
         if(e instanceof org.slavicmyths.marinka.HexAnchor prop)return prop.boss;
-        if(e instanceof org.slavicmyths.hunt.SerpentProjection prop)return prop.parent;
+        if(e instanceof org.slavicmyths.entity.boss.hunt.SerpentProjection prop)return prop.parent;
         if(e instanceof org.slavicmyths.kalin.KalinSoldier soldier)return soldier.commander;
         if(e instanceof TamableAnimal a)return a.getOwnerUUID();
         if(e instanceof org.slavicmyths.karachun.NightRaven r)return r.owner;
@@ -148,7 +148,7 @@ public final class CombatTargeting {
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
         if(e instanceof org.slavicmyths.karachun.NightRaven r&&r.allied())return Intent.DEFENDER;
-        if(e instanceof LandSpiritEntity && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && !(e instanceof org.slavicmyths.hunt.WorldBoss b&&b.kind()==org.slavicmyths.hunt.BossKind.TUGARIN))return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof LandSpiritEntity && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && !(e instanceof org.slavicmyths.entity.boss.hunt.WorldBoss b&&b.kind()==org.slavicmyths.hunt.BossKind.TUGARIN))return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
         if(e.getType().is(HOSTILE)||e instanceof Enemy)return Intent.HOSTILE;
         return Intent.NEUTRAL;
     }

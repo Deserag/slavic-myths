@@ -13,6 +13,6 @@ public final class GreyWolfStoryEvents {
  @SubscribeEvent public static void logout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p){org.slavicmyths.wolf.WolfStoryNetwork.clear(p);GreyPackRing.data(p).remove("SpawnAt");}}
  @SubscribeEvent public static void drops(LivingDropsEvent e){if(e.getEntity().getPersistentData().getBoolean("GreyPackAlly"))e.getDrops().clear();}
  @SubscribeEvent public static void xp(LivingExperienceDropEvent e){if(e.getEntity().getPersistentData().getBoolean("GreyPackAlly"))e.setDroppedExperience(0);}
- @SubscribeEvent public static void removed(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e){if(!(e.getLevel() instanceof ServerLevel w)||!(e.getEntity() instanceof org.slavicmyths.hunt.WorldBoss b)||b.kind()!=org.slavicmyths.hunt.BossKind.LIKHO||b.getRemovalReason()!=Entity.RemovalReason.DISCARDED||b.encounter.isEmpty())return;var records=org.slavicmyths.hunt.HuntRecords.get(w);records.finishBoss(b.encounter,b.getUUID(),w.getGameTime());}
+ @SubscribeEvent public static void removed(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e){if(!(e.getLevel() instanceof ServerLevel w)||!(e.getEntity() instanceof org.slavicmyths.entity.boss.hunt.WorldBoss b)||b.kind()!=org.slavicmyths.hunt.BossKind.LIKHO||b.getRemovalReason()!=Entity.RemovalReason.DISCARDED||b.encounter.isEmpty())return;var records=org.slavicmyths.hunt.HuntRecords.get(w);records.finishBoss(b.encounter,b.getUUID(),w.getGameTime());}
  private GreyWolfStoryEvents(){}
 }

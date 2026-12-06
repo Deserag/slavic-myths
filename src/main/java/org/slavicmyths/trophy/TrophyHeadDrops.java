@@ -1,4 +1,5 @@
 package org.slavicmyths.trophy;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;

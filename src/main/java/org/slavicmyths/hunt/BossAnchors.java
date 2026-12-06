@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.server.level.ServerPlayer;
