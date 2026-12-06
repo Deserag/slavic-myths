@@ -90,6 +90,7 @@ jobs:
       - run: python tools/refactoring/guardian_registry_rules_contract.py
       - run: python tools/refactoring/higher_mor_rules_contract.py
       - run: python tools/refactoring/morovoy_registry_rules_contract.py
+      - run: python tools/refactoring/ninemor_rules_registry_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py
@@ -223,6 +224,11 @@ jobs:
           java -cp build/refactoring/morovoy org.slavicmyths.refactoring.ZmeyAttackTimelineOffline
           javac --release 21 -cp build/refactoring/morovoy -d build/refactoring/morovoy tools/refactoring/RavenAttackRulesOffline.java
           java -cp build/refactoring/morovoy org.slavicmyths.refactoring.RavenAttackRulesOffline
+      - name: Nine Mor packed head scheduler and RNG regression
+        run: |
+          mkdir -p build/refactoring/ninemor
+          javac --release 21 -d build/refactoring/ninemor src/main/java/org/slavicmyths/entity/boss/mor/ninemor/rules/NineMorCombatRules.java tools/refactoring/NineMorRulesOffline.java
+          java -cp build/refactoring/ninemor org.slavicmyths.refactoring.NineMorRulesOffline
       - name: Entity shared AI and boss label regression
         run: |
           mkdir -p build/refactoring/entity

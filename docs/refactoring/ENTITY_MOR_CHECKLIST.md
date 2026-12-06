@@ -3,7 +3,7 @@
 Read-only inventory at 726d4961f06ac65cd9fd33ebd3ee1bd43e6ec17c. Preserve existing normal-spirit MorController path, LandSpiritEntity sync and native callbacks, reward/equipment and worldgen boundaries. No game launch.
 
 - [x] Inventory all 13 Java files under entity/boss/mor (three existing subfamilies); identify higher form cross-owner interfaces and test tooling.
-- [ ] Higher forms (Likho / Ovinnik): canonical pure rules and persistence, distinct priority selector, target admission and refresh, attack/zone/presence execution, native sync and compatibility.
+- [x] Higher forms (Likho / Ovinnik): canonical pure rules and persistence, distinct priority selector, target admission and refresh, attack/zone/presence execution, native sync and compatibility.
 - [ ] Morovoy Raven and Morovoy Fire Zmey: registry/attributes, attack clocks and geometry, projectiles/fields, owner/target/cancellation, native NBT and network order.
 - [ ] NineMorSerpent: canonical phase and attacks, native execution, multipart/model contracts, persistence and reward boundary.
 - [ ] Confirm remaining Mor registry/zone ownership; never move item/projectile registrations belonging to equipment or ordinary transformation as a side effect.
@@ -45,3 +45,9 @@ Morovoy Raven: extracted original boss target refresh and guard, native strike s
 Morovoy persistence: separated Raven and Zmey native NBT schemas, common elemental/owner/remaining hazard encoding with distinct reload clamps, and Zmey orbit/dive motion. Native sync updates, Raven health migration before restore, pose clock alignment, Zmey grab cancellation and gravity reset retained. Raven bolt single Damage field retained in native projectile. Added actual CompoundTag fixture and explicit 13-slot native owner/order gate. CI pending. Remaining: distinct minion AI policy review, Raven attack-window rules, and Nine Mor.
 
 Morovoy Raven final structural slice: separate staff and boss minion AI with live native owner/target/lifetime/cooldown callbacks; retain public attach/alliance and reward ownership. Canonical release, recovery, warning and collision-short-circuit rules now drive the native pose scheduler. Shared wing warning/strike axes and fan/cone geometry extracted; added exhaustive offline timeline checks. CI pending. No equipment, staff item, worldgen or asset edits.
+
+## Higher Mor verified checkpoint and Nine Mor start
+
+Higher form integrated run 47656771272 both jobs SUCCESS after report-directory-only correction; repeat 47656880327 both SUCCESS. Verified 27402 priority/rules, 212785 release and accepted-hit ledger, 31681 actual NBT, historical Likho193 61495 and Likho93 assertions. Full old ordinary-form MorChecks not run because its independent baseline expectations and legacy jar are stale. Runtime NOT_RUN.
+
+Nine Mor first slice: boss-only entity factory extracted from NineMorContent; keep mixed NineMorShot and weapon-only NineMorSkillEffect registration/execution and all rewards/ritual item untouched. Effective/internal health, native attributes, original mode IDs, packed head clock, active-head cap, warning/release/recovery, RNG choice and cooldown, victim score and tail cooldown now canonical. Exact-source contract and differential Java fixture added. Native 9+27+7 synchronization allocation order and rig/client APIs remain untouched; next native head targeting/scheduler, attack execution/flight and persistence. CI pending.

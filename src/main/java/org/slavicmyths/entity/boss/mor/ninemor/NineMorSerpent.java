@@ -42,9 +42,9 @@ import org.slavicmyths.gorynych.GorynychContent;
  * Independently scheduled heads never exceed three simultaneous attacks.
  */
 public final class NineMorSerpent extends Monster {
-    public static final float EFFECTIVE_MAX_HEALTH = 3500F;
-    private static final float INTERNAL_MAX_HEALTH = 1024F;
-    public static final int GRAB = 1, PROJECTILE = 2, BEAM = 3, AREA = 4;
+    public static final float EFFECTIVE_MAX_HEALTH = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.EFFECTIVE_MAX_HEALTH;
+    private static final float INTERNAL_MAX_HEALTH = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.INTERNAL_MAX_HEALTH;
+    public static final int GRAB=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB,PROJECTILE=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.PROJECTILE,BEAM=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.BEAM,AREA=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.AREA;
     public static final int[] COLORS = {
         0xD95B62, 0x9DD45D, 0xAC7AD2, 0x6DC7E6, 0xE8974A,
         0xE2D16B, 0x62B79C, 0xC39761, 0x7B91DB
@@ -93,13 +93,7 @@ public final class NineMorSerpent extends Monster {
         Arrays.fill(cooldown, 20);
     }
 
-    public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, INTERNAL_MAX_HEALTH)
-            .add(Attributes.ARMOR, 10).add(Attributes.ARMOR_TOUGHNESS, 6)
-            .add(Attributes.MOVEMENT_SPEED, .25).add(Attributes.FLYING_SPEED, .32)
-            .add(Attributes.FOLLOW_RANGE, 64).add(Attributes.ATTACK_DAMAGE, 12)
-            .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
-    }
+    public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorAttributes.create(); }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -121,8 +115,8 @@ public final class NineMorSerpent extends Monster {
             candidate -> candidate instanceof Player player && !player.isCreative() && !player.isSpectator()));
     }
 
-    public int headMode(int head) { return entityData.get(HEADS[head]) & 15; }
-    public int headAge(int head) { return entityData.get(HEADS[head]) >>> 4; }
+    public int headMode(int head) { return org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.mode(entityData.get(HEADS[head])); }
+    public int headAge(int head) { return org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.age(entityData.get(HEADS[head])); }
     public int headTargetId(int head){return entityData.get(HEAD_TARGETS[head]);}
     public LivingEntity headTarget(int head){
         var entity=level() instanceof ServerLevel w&&headVictims[head]!=null?w.getEntity(headVictims[head]):level().getEntity(headTargetId(head));
@@ -294,7 +288,7 @@ public final class NineMorSerpent extends Monster {
         LivingEntity best=null;double score=Double.MAX_VALUE;
         for(var p:candidates){
             int assigned=0;for(int i=0;i<9;i++)if(headMode(i)!=0&&p.getUUID().equals(headVictims[i]))assigned++;
-            double s=assigned*100000+headMouth(head).distanceToSqr(p.getEyePosition());
+            double s=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.assignmentScore(assigned,headMouth(head).distanceToSqr(p.getEyePosition()));
             if(s<score){score=s;best=p;}
         }
         return best;
@@ -305,33 +299,33 @@ public final class NineMorSerpent extends Monster {
             if(cooldown[i]>0)cooldown[i]--;
             int mode=headMode(i),age=headAge(i);if(mode==0)continue;
             LivingEntity victim=headTarget(i);
-            if(!validVictim(victim)||!hasLineOfSight(victim)){clearHead(i,25);continue;}
-            active++;age++;entityData.set(HEADS[i],(age<<4)|mode);aimHead(i,victim);
-            if(age<=24&&age%6==0){
+            if(!validVictim(victim)||!hasLineOfSight(victim)){clearHead(i,org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_INVALID_REST);continue;}
+            active++;age++;entityData.set(HEADS[i],org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.pack(age,mode));aimHead(i,victim);
+            if(org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.telegraph(age)){
                 Vec3 from=headMouth(i),direction=victim.getEyePosition().subtract(from).normalize();
                 for(int k=0;k<4;k++)coloredParticle((ServerLevel)level(),i,from.add(direction.scale(k*.65)),2);
                 circle((ServerLevel)level(),i,victim.position(),1.1,12);
             }
-            if(age==17&&mode==AREA){headMarks[i]=victim.position();circle((ServerLevel)level(),i,headMarks[i],5.5,36);}
-            if(age==17)sound(mode==GRAB?"head_predator_grab":mode==AREA?"ground_spikes_warn":mode==BEAM?"head_fire_breath":"head_mor_shot",.9F);
-            if(age==25)executeHead(i,mode,victim);
-            if(age>=38){clearHead(i,mode==AREA?185+random.nextInt(75):82+random.nextInt(65));active--;}
+            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_WARNING&&mode==AREA){headMarks[i]=victim.position();circle((ServerLevel)level(),i,headMarks[i],5.5,36);}
+            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_WARNING)sound(mode==GRAB?"head_predator_grab":mode==AREA?"ground_spikes_warn":mode==BEAM?"head_fire_breath":"head_mor_shot",.9F);
+            if(age==org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_RELEASE)executeHead(i,mode,victim);
+            if(age>=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_RECOVERY){clearHead(i,org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.headRest(mode,bound->random.nextInt(bound)));active--;}
         }
         int start=nextHead;
-        for(int attempt=0;attempt<9&&active<3;attempt++){
+        for(int attempt=0;attempt<org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.HEAD_COUNT&&active<org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.MAX_ACTIVE_HEADS;attempt++){
             int index=(start+attempt)%9;
             if(cooldown[index]>0||headMode(index)!=0)continue;
             LivingEntity victim=chooseHeadVictim(index,primary);if(victim==null)continue;
-            int mode=(index==0||index==7)?GRAB:(index==2||index==5||index==8)&&random.nextInt(5)==0?AREA:(index==2||index==5||index==8)?BEAM:PROJECTILE;
-            if(mode==GRAB&&distanceToSqr(victim)>100)continue;
+            int mode=org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.chooseMode(index,bound->random.nextInt(bound));
+            if(mode==GRAB&&distanceToSqr(victim)>org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB_RANGE_SQUARED)continue;
             headVictims[index]=victim.getUUID();headMarks[index]=null;entityData.set(HEAD_TARGETS[index],victim.getId());
-            entityData.set(HEADS[index],(1<<4)|mode);aimHead(index,victim);active++;nextHead=(index+1)%9;
+            entityData.set(HEADS[index],org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.pack(1,mode));aimHead(index,victim);active++;nextHead=(index+1)%9;
         }
     }
     private void executeHead(int head, int mode, LivingEntity target) {
         if (!validVictim(target)||!hasLineOfSight(target)) return;
         if (mode == GRAB) {
-            if (distanceToSqr(target) <= 100D && hasLineOfSight(target)) {
+            if (distanceToSqr(target) <= org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.GRAB_RANGE_SQUARED && hasLineOfSight(target)) {
                 if (target.hurt(damageSources().mobAttack(this), 12F)) {
                     target.knockback(1.4D, getX() - target.getX(), getZ() - target.getZ());
                     applyElement(target, head);
@@ -389,8 +383,8 @@ public final class NineMorSerpent extends Monster {
                 mask |= 1 << i;
             }
             if (target != null && tailCooldown[i] <= 0 && distanceToSqr(target) < 75D) {
-                tailCooldown[i] = 95 + i * 17 + random.nextInt(30);
-                tailSwingAge[i] = 22;
+                tailCooldown[i] = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.tailRest(i,bound->random.nextInt(bound));
+                tailSwingAge[i] = org.slavicmyths.entity.boss.mor.ninemor.rules.NineMorCombatRules.TAIL_SWING;
                 if (target.hurt(damageSources().mobAttack(this), 7.0F))
                     target.knockback(.8D, getX() - target.getX(), getZ() - target.getZ());
                 sound("tail_sweep", .8F);
