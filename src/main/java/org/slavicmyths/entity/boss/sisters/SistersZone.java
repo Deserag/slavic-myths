@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+import org.slavicmyths.entity.boss.sisters.effect.TremblingZoneDamage;
 
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
@@ -31,11 +32,7 @@ public final class SistersZone extends Entity {
         }
         if(++age>=duration || owner==null || !(level() instanceof ServerLevel world) || !(world.getEntity(owner) instanceof SisterBoss boss) || !boss.isAlive()) {discard();return;}
         if(age<24 || age%20!=0)return;
-        for(Player player:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(3.0,1.8,3.0),p -> p.isAlive() && !p.isCreative() && !p.isSpectator())) {
-            if(player.distanceToSqr(getX(),player.getY(),getZ())>3*3 || Math.abs(player.getY()-getY())>1.8 || !boss.getSensing().hasLineOfSight(player))continue;
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,34,0));
-            player.hurt(damageSources().mobAttack(boss),2);
-        }
+        TremblingZoneDamage.apply(this,boss);
     }
     @Override protected void addAdditionalSaveData(CompoundTag tag) {SistersPersistence.writeZone(tag,age,duration,owner);}
     @Override protected void readAdditionalSaveData(CompoundTag tag) {age=SistersPersistence.zoneAge(tag);duration=SistersPersistence.zoneLife(tag);owner=SistersPersistence.owner(tag);}

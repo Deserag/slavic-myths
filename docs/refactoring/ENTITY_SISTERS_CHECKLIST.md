@@ -37,3 +37,5 @@ CI pending for first slice. No item or asset changes.
 - Extracted pair partner identity, target acquisition/closer choice and native ranged/melee positioning. Preserve root null-target reset, target setter order, distance calculation timing and partner validity. CI pending.
 
 - Added exact sync guard for seven native owners and 23 allocation call sites across all 13 classes; preserved slot defaults and direct common-side dependency boundary. Added specifically scoped GameTest source compilation. Historical Gluheya/Viy test values (1600/2800 HP and 800 threshold) were corrected to actual current 1400/2400 and 700, not by changing production balance. Gluheya test calls the public canonical selector instead of the moved package-private method. No runtime tests executed. CI pending.
+
+- Extracted bone-wall three-block placement transaction, rollback and loaded-only cleanup; extracted trembling zone damage/slow execution. Native timers, owner checks, save/remove hooks and projectile collision lifecycle deliberately remain with the native actors. CI pending.

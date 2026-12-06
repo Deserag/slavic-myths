@@ -77,6 +77,7 @@ jobs:
       - run: python tools/refactoring/sisters_attack_selection_contract.py
       - run: python tools/refactoring/sister_pair_ai_contract.py
       - run: python tools/refactoring/sisters_sync_contract.py
+      - run: python tools/refactoring/sisters_hazards_contract.py
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py

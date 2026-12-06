@@ -1,0 +1,38 @@
+{
+  "baseline": "e83ee88f4ef2ddf1a4c0cdbc6490772c5e272c4f",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/BoneBarrier.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;",
+        "new": "import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;\nimport org.slavicmyths.entity.boss.sisters.effect.BoneWallTerrain;"
+      },
+      {
+        "old": "private boolean place(ServerLevel world) {\n        BlockPos base = base();\n        for (int y = 0; y < 3; y++) {\n            BlockPos pos = base.above(y);\n            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getBlockState(pos).isAir()) return false;\n            if (!world.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(.12), LivingEntity::isAlive).isEmpty()) return false;\n        }\n        for (int y = 0; y < 3; y++) {\n            if (!world.setBlock(base.above(y), Blocks.BONE_BLOCK.defaultBlockState(), 3)) {\n                for (int undo = 0; undo < y; undo++) world.removeBlock(base.above(undo), false);\n                return false;\n            }\n        }\n        return true;\n    }",
+        "new": "private boolean place(ServerLevel world){return BoneWallTerrain.place(world,base());}"
+      },
+      {
+        "old": "private void clear(ServerLevel world) {\n        if (!placed) return;\n        BlockPos base = base();\n        for (int y = 0; y < 3; y++) {\n            BlockPos pos = base.above(y);\n            if (world.hasChunkAt(pos) && world.getBlockState(pos).is(Blocks.BONE_BLOCK)) world.removeBlock(pos, false);\n        }\n        placed = false;\n    }",
+        "new": "private void clear(ServerLevel world){if(!placed)return;BoneWallTerrain.clear(world,base());placed=false;}"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/SistersZone.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;",
+        "new": "import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;\nimport org.slavicmyths.entity.boss.sisters.effect.TremblingZoneDamage;"
+      },
+      {
+        "old": "        for(Player player:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(3.0,1.8,3.0),p -> p.isAlive() && !p.isCreative() && !p.isSpectator())) {\n            if(player.distanceToSqr(getX(),player.getY(),getZ())>3*3 || Math.abs(player.getY()-getY())>1.8 || !boss.getSensing().hasLineOfSight(player))continue;\n            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,34,0));\n            player.hurt(damageSources().mobAttack(boss),2);\n        }",
+        "new": "        TremblingZoneDamage.apply(this,boss);"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/effect/BoneWallTerrain.java": [
+      "public static boolean place(ServerLevel world,BlockPos base) {\n        for (int y = 0; y < 3; y++) {\n            BlockPos pos = base.above(y);\n            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getBlockState(pos).isAir()) return false;\n            if (!world.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(.12), LivingEntity::isAlive).isEmpty()) return false;\n        }\n        for (int y = 0; y < 3; y++) {\n            if (!world.setBlock(base.above(y), Blocks.BONE_BLOCK.defaultBlockState(), 3)) {\n                for (int undo = 0; undo < y; undo++) world.removeBlock(base.above(undo), false);\n                return false;\n            }\n        }\n        return true;\n    }",
+      "public static void clear(ServerLevel world,BlockPos base){\n        for (int y = 0; y < 3; y++) {\n            BlockPos pos = base.above(y);\n            if (world.hasChunkAt(pos) && world.getBlockState(pos).is(Blocks.BONE_BLOCK)) world.removeBlock(pos, false);\n        }\n    }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/effect/TremblingZoneDamage.java": [
+      "public static void apply(SistersZone zone,SisterBoss boss){\n        for(Player player:zone.level().getEntitiesOfClass(Player.class,zone.getBoundingBox().inflate(3.0,1.8,3.0),p -> p.isAlive() && !p.isCreative() && !p.isSpectator())) {\n            if(player.distanceToSqr(zone.getX(),player.getY(),zone.getZ())>3*3 || Math.abs(player.getY()-zone.getY())>1.8 || !boss.getSensing().hasLineOfSight(player))continue;\n            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,34,0));\n            player.hurt(zone.damageSources().mobAttack(boss),2);\n        }\n    }"
+    ]
+  }
+}

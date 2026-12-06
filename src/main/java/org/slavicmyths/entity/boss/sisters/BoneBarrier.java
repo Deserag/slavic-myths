@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.sisters;
 
 import org.slavicmyths.entity.boss.sisters.persistence.SistersPersistence;
+import org.slavicmyths.entity.boss.sisters.effect.BoneWallTerrain;
 
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -29,31 +30,9 @@ public final class BoneBarrier extends Entity {
 
     private BlockPos base() { return BlockPos.containing(getX(), getY(), getZ()); }
 
-    private boolean place(ServerLevel world) {
-        BlockPos base = base();
-        for (int y = 0; y < 3; y++) {
-            BlockPos pos = base.above(y);
-            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos) || !world.getBlockState(pos).isAir()) return false;
-            if (!world.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(.12), LivingEntity::isAlive).isEmpty()) return false;
-        }
-        for (int y = 0; y < 3; y++) {
-            if (!world.setBlock(base.above(y), Blocks.BONE_BLOCK.defaultBlockState(), 3)) {
-                for (int undo = 0; undo < y; undo++) world.removeBlock(base.above(undo), false);
-                return false;
-            }
-        }
-        return true;
-    }
+    private boolean place(ServerLevel world){return BoneWallTerrain.place(world,base());}
 
-    private void clear(ServerLevel world) {
-        if (!placed) return;
-        BlockPos base = base();
-        for (int y = 0; y < 3; y++) {
-            BlockPos pos = base.above(y);
-            if (world.hasChunkAt(pos) && world.getBlockState(pos).is(Blocks.BONE_BLOCK)) world.removeBlock(pos, false);
-        }
-        placed = false;
-    }
+    private void clear(ServerLevel world){if(!placed)return;BoneWallTerrain.clear(world,base());placed=false;}
 
     @Override public void tick() {
         super.tick();

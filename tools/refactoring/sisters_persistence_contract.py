@@ -15,7 +15,8 @@ def verify():
         from gluheya_hunt_contract import restore_gluheya_hunt
         from gluheya_bell_contract import restore_gluheya_bell
         from sister_pair_ai_contract import restore_sister_pair_ai
-        assert restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_gluheya_bell(path,restore_sister_pair_ai(path,(ROOT/path).read_text(encoding="utf-8")))))==before,path
+        from sisters_hazards_contract import restore_sisters_hazards
+        assert restore_sisters_persistence(path,restore_gluheya_hunt(path,restore_gluheya_bell(path,restore_sister_pair_ai(path,restore_sisters_hazards(path,(ROOT/path).read_text(encoding="utf-8"))))))==before,path
     for path,bodies in M["helpers"].items():
         source=(ROOT/path).read_text(encoding="utf-8")
         for body in bodies:assert source.count(body)==1,path
