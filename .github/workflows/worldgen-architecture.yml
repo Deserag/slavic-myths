@@ -98,12 +98,14 @@ jobs:
           javac --release 21 -d build/refactoring/settlement-climate src/main/java/org/slavicmyths/world/biomes/SettlementClimate.java tools/refactoring/SettlementClimateOffline.java
           java -cp build/refactoring/settlement-climate org.slavicmyths.refactoring.SettlementClimateOffline
       - run: python -m pip install Pillow numpy matplotlib scipy soundfile
-      - run: chmod +x gradlew && ./gradlew --no-daemon -I tools/refactoring/dungeon_persistence.init.gradle clean build --console=plain
+      - run: chmod +x gradlew && ./gradlew --no-daemon -I tools/refactoring/dungeon_persistence.init.gradle -I tools/refactoring/entity_layout.init.gradle clean build --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: command-catalog
-          path: build/reports/commands-offline/
+          path: |
+            build/reports/commands-offline/
+            build/reports/refactoring/entity-class-layout.json
           if-no-files-found: warn

@@ -1,0 +1,18 @@
+// Read compiled metadata only; never initialize entities or start Minecraft.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    p.sourceSets { entityLayoutAudit { java.srcDir 'tools/entity-audit' } }
+    p.sourceSets.entityLayoutAudit.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.entityLayoutAudit.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.tasks.register('verifyEntityClassLayoutOffline', JavaExec) {
+        dependsOn p.tasks.named('classes'), p.tasks.named('entityLayoutAuditClasses')
+        classpath = p.sourceSets.entityLayoutAudit.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.EntityClassLayoutOffline'
+        workingDir p.projectDir
+        args p.sourceSets.main.output.classesDirs.files.collect { it.absolutePath }
+        javaLauncher = p.javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+    p.tasks.named('check').configure { dependsOn 'verifyEntityClassLayoutOffline' }
+}
