@@ -1,0 +1,48 @@
+name: Boss package migration preview
+on:
+  push:
+    branches: [refactor/worldgen-architecture]
+    paths:
+      - 'tools/refactoring/boss_package_preview.py'
+      - '.github/workflows/boss-package-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Preview package migration
+        run: python tools/refactoring/boss_package_preview.py
+      - name: Exact source and registration contract
+        run: python tools/refactoring/entity_migration_contract.py
+      - name: Stale references
+        run: python tools/refactoring/entity_architecture_inventory.py
+      - name: Compile relocated classes
+        run: |
+          echo "allprojects { tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','1000'] } }" > /tmp/boss-diagnostics.gradle
+          chmod +x gradlew
+          ./gradlew --no-daemon -I /tmp/boss-diagnostics.gradle -I tools/refactoring/entity_layout.init.gradle compileJava --console=plain
+      - name: Export preview patch
+        if: always()
+        run: |
+          git diff --cached --binary > /tmp/boss-migration.patch
+          git diff --cached --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boss-package-preview
+          path: /tmp/boss-migration.patch
+          if-no-files-found: error
