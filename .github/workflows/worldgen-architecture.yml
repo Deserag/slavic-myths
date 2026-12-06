@@ -64,6 +64,11 @@ jobs:
           mkdir -p build/refactoring/desert-phase
           javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
           java -cp build/refactoring/desert-phase org.slavicmyths.refactoring.DesertPhaseOffline
+      - name: Boss threat scoring differential regression
+        run: |
+          mkdir -p build/refactoring/threat-scoring
+          javac --release 21 -d build/refactoring/threat-scoring src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatScoring.java tools/refactoring/BossThreatScoringOffline.java
+          java -cp build/refactoring/threat-scoring org.slavicmyths.entity.boss.targeting.BossThreatScoringOffline
       - name: Dungeon baseline and offline regression
         run: python tools/refactoring/dungeon_architecture_contract.py --offline
       - name: Terrain sampling regression

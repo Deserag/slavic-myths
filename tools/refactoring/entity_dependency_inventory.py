@@ -132,9 +132,13 @@ def main():
           f"{len(report['entity_scc_all'])} SCCs touching entities")
     for key in ("entity_scc_all", "entity_scc_without_client_registry_bootstrap_compat"):
         print(key, "sizes:", [len(group) for group in report[key]])
-    for row in report["common_to_client_candidates"]:
-        if row["class"].startswith(ENTITY):
-            print("ENTITY_CLIENT_CANDIDATE", row["class"], ", ".join(row["references"]))
+    for group in report["entity_scc_without_client_registry_bootstrap_compat"]:
+        if len(group) <= 10:
+            print("SMALL_ENTITY_SCC", ", ".join(group))
+    candidates = [row for row in report["common_to_client_candidates"] if row["class"].startswith(ENTITY)]
+    print("DIRECT_ENTITY_CLIENT_CANDIDATES", len(candidates))
+    for row in candidates:
+        print("ENTITY_CLIENT_CANDIDATE", row["class"], ", ".join(row["references"]))
 
 if __name__ == "__main__":
     main()

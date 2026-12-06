@@ -89,3 +89,22 @@ regression before dungeon checks so it reports independently of unrelated failur
 SCC sizes and direct entity client candidates in CI logs for review.
 New CI result: pending; clean build, desert source compilation and runtime not yet verified.
 Do not start a further semantic slice until build and relevant checks are confirmed.
+
+## 2026-12-06 — second CI review and threat scoring preparation
+
+Run 47627443062: PASS desert phase differential Java 21, dungeon baseline/offline,
+terrain, structure profile/family, vegetation RNG, geology, site requests, shared AI/HP
+labels and settlement climate. Static biome policy, dependency and entity migration
+checks PASS. Whole-tree lexical SCC: 789 classes; excluding client/registry/bootstrap/
+compat: groups of 594, 4, 4, 4, 3, 2, 2, 2, 2. No direct entity client candidate printed;
+this is not runtime or dedicated-server proof. Detailed SCC review remains open.
+Structure inventory then failed its historical root equality assertion; checked exact
+SlavicMyths source against d3eb916: only four relocated FQNs and the already-approved
+SisterArtifactCommands listener removal differ. Updated the assertion with those four
+specific renames; original baseline and registration order preserved. No root source edits.
+Added ENTITY_COMBAT_CONTRACT_MAP.md for six bosses and the two threat paths.
+Staged package-local BossThreatScoring with no gameplay callers; isolated Java 21
+javac/java test PASS 801914 differential assertions (100000 random raw-bit cases plus
+boundaries). CI added the same test. Previous full Gradle build still in progress at
+inspection; no new gameplay calls until confirmed. Next: review CI, then wire exact
+scoring formulas without changing state or callback order. Runtime tests NOT_RUN.

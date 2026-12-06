@@ -137,8 +137,20 @@ def main():
     legacy_listener = "        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.sisters.SisterArtifactCommands::register);\n"
     old_root = git("show", args.baseline + ":" + root)
     current_root = (ROOT / root).read_text(encoding="utf-8")
-    assert current_root in (old_root, old_root.replace(legacy_listener, "", 1)), "Root registration order changed"
-    if current_root != old_root:
+    # The four entity FQNs below moved without changing any registration call or order.
+    # Do not reset the original structure baseline or normalize other changes.
+    relocations = {
+        "org.slavicmyths.losthalls.PostenMob": "org.slavicmyths.entity.boss.nether.halls.PostenMob",
+        "org.slavicmyths.losthalls.ShadowDecoy": "org.slavicmyths.entity.boss.nether.halls.ShadowDecoy",
+        "org.slavicmyths.badlands.kingdom.MalachiteGuard": "org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard",
+        "org.slavicmyths.badlands.GriffonBoss": "org.slavicmyths.entity.boss.badlands.GriffonBoss",
+    }
+    expected_root = old_root
+    for old_name, new_name in relocations.items():
+        assert old_name in expected_root, old_name
+        expected_root = re.sub(r"(?<![\w$])" + re.escape(old_name) + r"(?![\w$])", new_name, expected_root)
+    assert current_root in (expected_root, expected_root.replace(legacy_listener, "", 1)), "Root registration order changed"
+    if current_root != expected_root:
         manifest = (ROOT / (PKG + "commands/CommandContributors.java")).read_text(encoding="utf-8")
         assert 'org.slavicmyths.sisters.SisterArtifactCommands::register' in manifest
     for path, source in registration_sources().items():
