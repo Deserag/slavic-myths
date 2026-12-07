@@ -1,40 +1,46 @@
 package org.slavicmyths.world.dimensions.end;
 
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 
-/** World-scoped immutable seed and biome binding; bounded cache of pure plans. */
+/** World-scoped seed, registered biome bindings and one bounded cache for all End regions. */
 public final class EndGenerationContext {
     private static final int MAX_PLANS = 128;
     private final long seed;
-    private final Holder<Biome> silent;
-    private final Map<Long, SilentIslandProfile.Plan> plans = new LinkedHashMap<>(16, 0.75F, true);
+    private final Map<EndRegionLayout.Kind, Holder<Biome>> biomes;
+    private final Map<Long, EndTerrainProfile> plans = new LinkedHashMap<>(16, 0.75F, true);
 
-    public EndGenerationContext(long seed, Holder<Biome> silent) {
+    public EndGenerationContext(long seed, Map<EndRegionLayout.Kind, Holder<Biome>> biomes) {
         this.seed = seed;
-        this.silent = silent;
+        this.biomes = Map.copyOf(biomes);
     }
 
-    public Holder<Biome> silent() {
-        return silent;
+    public Collection<Holder<Biome>> biomes() {
+        return biomes.values();
     }
 
-    public boolean owns(int x, int z) {
-        return EndRegionLayout.customRegionAt(seed, x, z).isPresent();
+    public Optional<Holder<Biome>> biomeAt(int x, int z) {
+        return EndRegionLayout.customRegionAt(seed, x, z).map(region -> biomes.get(region.kind()));
     }
 
-    public Optional<SilentIslandProfile.Plan> planAt(int x, int z) {
-        return EndRegionLayout.customRegionAt(seed, x, z).map(this::plan);
+    public Optional<EndTerrainProfile> planAt(int x, int z) {
+        return EndRegionLayout.customRegionAt(seed, x, z)
+            .filter(region -> biomes.containsKey(region.kind())).map(this::plan);
     }
 
-    private synchronized SilentIslandProfile.Plan plan(EndRegionLayout.Region region) {
+    private synchronized EndTerrainProfile plan(EndRegionLayout.Region region) {
         long key = ((long) region.cellX() << 32) | (region.cellZ() & 0xffffffffL);
-        SilentIslandProfile.Plan result = plans.get(key);
+        EndTerrainProfile result = plans.get(key);
         if (result == null) {
-            result = SilentIslandProfile.create(region);
+            result = switch (region.kind()) {
+                case SILENT_ISLANDS -> SilentIslandProfile.create(region);
+                case OBSIDIAN_RIDGES -> ObsidianRidgeProfile.create(region);
+                default -> throw new IllegalArgumentException("No terrain profile: " + region.kind());
+            };
             plans.put(key, result);
             if (plans.size() > MAX_PLANS) {
                 plans.remove(plans.keySet().iterator().next());

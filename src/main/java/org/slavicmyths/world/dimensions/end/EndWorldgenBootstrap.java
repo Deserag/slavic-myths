@@ -3,7 +3,6 @@ package org.slavicmyths.world.dimensions.end;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.TheEndBiomeSource;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -18,8 +17,7 @@ import org.slf4j.Logger;
 @EventBusSubscriber(modid = "slavicmyths")
 public final class EndWorldgenBootstrap {
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final ResourceKey<Biome> SILENT_ISLANDS = ResourceKey.create(Registries.BIOME,
-        ResourceLocation.fromNamespaceAndPath("slavicmyths", "silent_islands"));
+    public static final ResourceKey<Biome> SILENT_ISLANDS = EndBiomeCatalog.SILENT_ISLANDS;
 
     @SubscribeEvent
     public static void bind(ServerAboutToStartEvent event) {
@@ -37,11 +35,13 @@ public final class EndWorldgenBootstrap {
             LOGGER.warn("Slavic Myths End expansion inactive: non-native End noise height");
             return;
         }
-        var silent = registries.registryOrThrow(Registries.BIOME).getHolder(SILENT_ISLANDS).orElseThrow();
+        var registry = registries.registryOrThrow(Registries.BIOME);
+        var biomes = new java.util.EnumMap<EndRegionLayout.Kind, net.minecraft.core.Holder<Biome>>(EndRegionLayout.Kind.class);
+        EndBiomeCatalog.ACTIVE.forEach((kind, key) -> biomes.put(kind, registry.getHolder(key).orElseThrow()));
         var source = (EndGenerationContext.Access) generator.getBiomeSource();
-        source.slavicmyths$bindEnd(new EndGenerationContext(server.getWorldData().worldGenOptions().seed(), silent));
+        source.slavicmyths$bindEnd(new EndGenerationContext(server.getWorldData().worldGenOptions().seed(), biomes));
         generator.refreshFeaturesPerStep();
-        LOGGER.info("Slavic Myths End expansion bound: silent_islands");
+        LOGGER.info("Slavic Myths End expansion bound: silent_islands, obsidian_ridges");
     }
 
     private EndWorldgenBootstrap() {}

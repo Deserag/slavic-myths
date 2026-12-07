@@ -25,7 +25,7 @@ public final class SilentIslandNatureFeature extends Feature<NoneFeatureConfigur
         int bx = context.origin().getX() & ~15;
         int bz = context.origin().getZ() & ~15;
         var plan = end.planAt(bx, bz).orElse(null);
-        if (plan == null || WorldgenStructureGuard.hasReferences(world.getChunk(new BlockPos(bx,64,bz)))) return false;
+        if (!(plan instanceof SilentIslandProfile.Plan) || WorldgenStructureGuard.hasReferences(world.getChunk(new BlockPos(bx,64,bz)))) return false;
         boolean placed = false;
         long seed = plan.region().seed();
         for (int x = bx; x < bx + 16; x++) {

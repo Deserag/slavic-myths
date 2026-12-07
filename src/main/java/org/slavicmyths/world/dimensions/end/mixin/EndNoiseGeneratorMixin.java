@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import org.slavicmyths.world.dimensions.end.EndGenerationContext;
-import org.slavicmyths.world.dimensions.end.SilentIslandTerrain;
+import org.slavicmyths.world.dimensions.end.EndIslandTerrain;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -35,7 +35,7 @@ public abstract class EndNoiseGeneratorMixin {
         }
         // Region edges align to full chunks, so ownership is constant across this chunk.
         context.planAt(chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ()).ifPresent(plan -> {
-            SilentIslandTerrain.fill(plan, chunk);
+            EndIslandTerrain.fill(plan, chunk);
             result.setReturnValue(chunk);
         });
     }
@@ -45,7 +45,7 @@ public abstract class EndNoiseGeneratorMixin {
                                     RandomState state, CallbackInfoReturnable<Integer> result) {
         var context = slavicmyths$endContext();
         if (context != null) {
-            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(SilentIslandTerrain.baseHeight(plan, x, z, height)));
+            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(EndIslandTerrain.baseHeight(plan, x, z, height)));
         }
     }
 
@@ -54,7 +54,7 @@ public abstract class EndNoiseGeneratorMixin {
                                     CallbackInfoReturnable<NoiseColumn> result) {
         var context = slavicmyths$endContext();
         if (context != null) {
-            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(SilentIslandTerrain.baseColumn(plan, x, z, height)));
+            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(EndIslandTerrain.baseColumn(plan, x, z, height)));
         }
     }
 }

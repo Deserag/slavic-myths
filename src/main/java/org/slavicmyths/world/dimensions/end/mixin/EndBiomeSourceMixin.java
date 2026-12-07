@@ -32,8 +32,8 @@ public abstract class EndBiomeSourceMixin implements EndGenerationContext.Access
                                   CallbackInfoReturnable<Holder<Biome>> result) {
         var context = slavicmyths$end;
         // Noise biome coordinates are quart coordinates, not blocks.
-        if (context != null && context.owns(x * 4, z * 4)) {
-            result.setReturnValue(context.silent());
+        if (context != null) {
+            context.biomeAt(x * 4, z * 4).ifPresent(result::setReturnValue);
         }
     }
 
@@ -41,7 +41,7 @@ public abstract class EndBiomeSourceMixin implements EndGenerationContext.Access
     private void slavicmyths$collect(CallbackInfoReturnable<Stream<Holder<Biome>>> result) {
         var context = slavicmyths$end;
         if (context != null) {
-            result.setReturnValue(Stream.concat(result.getReturnValue(), Stream.of(context.silent())));
+            result.setReturnValue(Stream.concat(result.getReturnValue(), context.biomes().stream()));
         }
     }
 }

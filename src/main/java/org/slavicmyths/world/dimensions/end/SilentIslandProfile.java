@@ -14,9 +14,9 @@ public final class SilentIslandProfile {
     public record Island(int x, int z, int radius, int surfaceY, int depth, long seed) {}
 
     /** Inclusive vertical bounds of one solid island column. */
-    public record Column(int bottomY, int topY) {}
+    public record Column(int bottomY, int topY) implements EndTerrainProfile.Column {}
 
-    public record Plan(EndRegionLayout.Region region, List<Island> islands) {
+    public record Plan(EndRegionLayout.Region region, List<Island> islands) implements EndTerrainProfile {
         public Plan {
             islands = List.copyOf(islands);
         }

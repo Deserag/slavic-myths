@@ -21,11 +21,11 @@ public abstract class EndPossibleBiomesMixin {
             return;
         }
         var context = access.slavicmyths$endContext();
-        if (context == null || result.getReturnValue().contains(context.silent())) {
+        if (context == null || result.getReturnValue().containsAll(context.biomes())) {
             return;
         }
         var biomes = new LinkedHashSet<>(result.getReturnValue());
-        biomes.add(context.silent());
+        biomes.addAll(context.biomes());
         result.setReturnValue(Collections.unmodifiableSet(biomes));
     }
 }

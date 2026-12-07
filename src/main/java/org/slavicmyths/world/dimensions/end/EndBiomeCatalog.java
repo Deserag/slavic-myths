@@ -1,0 +1,21 @@
+package org.slavicmyths.world.dimensions.end;
+
+import java.util.Map;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.biome.Biome;
+
+/** Registered End biomes; unimplemented slots are not published as possible biomes. */
+public final class EndBiomeCatalog {
+    public static final ResourceKey<Biome> SILENT_ISLANDS = key("silent_islands");
+    public static final ResourceKey<Biome> OBSIDIAN_RIDGES = key("obsidian_ridges");
+    public static final Map<EndRegionLayout.Kind, ResourceKey<Biome>> ACTIVE = Map.of(
+        EndRegionLayout.Kind.SILENT_ISLANDS, SILENT_ISLANDS,
+        EndRegionLayout.Kind.OBSIDIAN_RIDGES, OBSIDIAN_RIDGES);
+
+    private static ResourceKey<Biome> key(String id) {
+        return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("slavicmyths", id));
+    }
+    private EndBiomeCatalog() {}
+}
