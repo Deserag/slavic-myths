@@ -32,10 +32,10 @@ public final class Skarapeya extends Monster {
  private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),ACTION=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),FIRST=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),SECOND=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.skarapeya","Скарапея"),BossEvent.BossBarColor.WHITE,BossEvent.BossBarOverlay.PROGRESS);
  private final long[] ready=new long[LENGTH.length];
- private Vec3 aim=Vec3.ZERO,home,lastTrail;
+ private Vec3 home,lastTrail;
  private final SkarapeyaHazards hazards=new SkarapeyaHazards(this,this::near,this::hit,this::poison,this::ring,this::dust);
- private UUID locked,grabbed;
- private float escapeDamage;
+ private UUID locked;
+ private final SkarapeyaAttackExecution combat=new SkarapeyaAttackExecution(this);
  private int recovery,melodyStep,sequence;
  private long nextMode,trailAt;
  public Skarapeya(EntityType<? extends Skarapeya> type,Level w){super(type,w);setPersistenceRequired();xpReward=400;}
@@ -50,29 +50,29 @@ public final class Skarapeya extends Monster {
  @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){var result=super.finalizeSpawn(w,d,reason,data);setHealth(HP);return result;}
  @Override public boolean canBeAffected(MobEffectInstance e){var t=e.getEffect();return !t.equals(MobEffects.POISON)&&!t.equals(MobEffects.WITHER)&&!t.equals(MobEffects.MOVEMENT_SLOWDOWN)&&!t.equals(MobEffects.WEAKNESS)&&!t.equals(MobEffects.CONFUSION)&&!t.equals(MobEffects.BLINDNESS)&&!t.equals(ModEffects.SKARAPEYA_STONE)&&!t.equals(ModEffects.SKARAPEYA_BLOOD)&&super.canBeAffected(e);}
  private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.poisonTarget(this,x,SkarapeyaPoison::valid);}
- @Override public boolean hurt(DamageSource s,float amount){float before=getHealth();boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide){if(s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);if(grabbed!=null){escapeDamage+=Math.max(0,before-getHealth());if(escapeDamage>=60)grabbed=null;}}return hit;}
- private Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+ @Override public boolean hurt(DamageSource s,float amount){float before=getHealth();boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide){if(s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);combat.rescueDamage(before);}return hit;}
+ Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
  private static Vec3 flat(Vec3 v){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(v);}
  private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
- private void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
+ void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
  private List<LivingEntity> targets(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
- private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
- private boolean near(LivingEntity x,Vec3 p,double r){return horizontal(x.position(),p)<=r&&Math.abs(x.getY()-p.y)<4;}
- private boolean hit(LivingEntity x,float damage,int a,int b,double knock){if(!valid(x)||!hasLineOfSight(x)||!x.hurt(damageSources().mobAttack(this),damage))return false;if(knock>0)x.knockback(knock,getX()-x.getX(),getZ()-x.getZ());poison(x,a,b);return true;}
+ LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
+ boolean near(LivingEntity x,Vec3 p,double r){return horizontal(x.position(),p)<=r&&Math.abs(x.getY()-p.y)<4;}
+ boolean hit(LivingEntity x,float damage,int a,int b,double knock){if(!valid(x)||!hasLineOfSight(x)||!x.hurt(damageSources().mobAttack(this),damage))return false;if(knock>0)x.knockback(knock,getX()-x.getX(),getZ()-x.getZ());poison(x,a,b);return true;}
  private void poison(LivingEntity x,int a,int b){if(a>=0)SkarapeyaPoison.apply(x,a);if(b>=0&&b!=a)SkarapeyaPoison.apply(x,b);}
- private void area(List<LivingEntity> xs,double r,double dot,float damage,int a,int b,double kb){for(var x:xs)if(near(x,position(),r)&&front().dot(flat(x.position().subtract(position())))>=dot)hit(x,damage,a,b,kb);}
+ void area(List<LivingEntity> xs,double r,double dot,float damage,int a,int b,double kb){for(var x:xs)if(near(x,position(),r)&&front().dot(flat(x.position().subtract(position())))>=dot)hit(x,damage,a,b,kb);}
  private void melody(ServerLevel w,int a,int step){if(a<0)return;int[][] notes={{12,16,19,16},{0,3,0,5},{12,12,7,12},{7,5,3,0},{11,18,10,17},{2,2,9,2},{0,7,0,7}};int n=notes[a][step%4];float pitch=(float)Math.pow(2,(n-12)/12D);w.playSound(null,blockPosition(),SoundEvents.NOTE_BLOCK_HARP.value(),SoundSource.HOSTILE,1.8F,pitch);}
  private void switchPoisons(ServerLevel w,boolean pair){int a=(first()+1+random.nextInt(6))%7,b=-1;if(pair){do{b=random.nextInt(7);}while(!compatible(a,b));}entityData.set(FIRST,a);entityData.set(SECOND,b);melodyStep=0;nextMode=w.getGameTime()+(phase()==3?120:240);}
- private void note(ServerLevel w){melody(w,first(),melodyStep);if(second()>=0)melody(w,second(),melodyStep);melodyStep++;}
+ void note(ServerLevel w){melody(w,first(),melodyStep);if(second()>=0)melody(w,second(),melodyStep);melodyStep++;}
  private void dust(ServerLevel w,Vec3 p,int a,int n){int c=COLOR[Math.clamp(a,0,6)];w.sendParticles(new DustParticleOptions(new Vector3f(((c>>16)&255)/255F,((c>>8)&255)/255F,(c&255)/255F),1.25F),p.x,p.y,p.z,n,.08,.08,.08,0);}
- private void ring(ServerLevel w,Vec3 p,double r,int a){for(int i=0;i<24;i++){double t=i*Math.PI/12;dust(w,p.add(Math.cos(t)*r,.16,Math.sin(t)*r),a,1);}}
- private void zone(ServerLevel w,Vec3 p,double r,int life,int a,int b,float burst){hazards.zone(w,p,r,life,a,b,burst);}
- private void wave(Vec3 p,Vec3 d,float damage,int a,int b,double range,boolean radial){hazards.wave(p,d,damage,a,b,range,radial);}
- private void bolt(Vec3 from,Vec3 toward,int a,int b,float damage){hazards.bolt(from,toward,a,b,damage);}
- private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t==null?null:t.getUUID();aim=t==null?position():t.position();if(t!=null)face(aim);getNavigation().stop();ready[a]=level().getGameTime()+CD[a];escapeDamage=0;}
- private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);grabbed=null;locked=null;recovery=10;}
+ void ring(ServerLevel w,Vec3 p,double r,int a){for(int i=0;i<24;i++){double t=i*Math.PI/12;dust(w,p.add(Math.cos(t)*r,.16,Math.sin(t)*r),a,1);}}
+ void zone(ServerLevel w,Vec3 p,double r,int life,int a,int b,float burst){hazards.zone(w,p,r,life,a,b,burst);}
+ void wave(Vec3 p,Vec3 d,float damage,int a,int b,double range,boolean radial){hazards.wave(p,d,damage,a,b,range,radial);}
+ void bolt(Vec3 from,Vec3 toward,int a,int b,float damage){hazards.bolt(from,toward,a,b,damage);}
+ private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t==null?null:t.getUUID();combat.aimAt(t);getNavigation().stop();ready[a]=level().getGameTime()+CD[a];combat.resetEscapeDamage();}
+ void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);combat.clearCapture();locked=null;recovery=10;}
  private int choose(LivingEntity t){return org.slavicmyths.entity.boss.savanna.ai.SkarapeyaAttackSelection.choose(this,t,a->ready[a],()->sequence,()->sequence++);}
- private void retreat(LivingEntity t,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.retreat(this,t,speed,()->home,this::front);}
+ void retreat(LivingEntity t,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.retreat(this,t,speed,()->home,this::front);}
  @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;if(w.getDifficulty()==Difficulty.PEACEFUL){discard();return;}if(home==null)home=position();if(horizontal(home,position())>64){finish();hazards.clear();getNavigation().moveTo(home.x,home.y,home.z,1.2);return;}
   int next=SkarapeyaRules.phase(getHealth());if(next>phase()){int old=phase();entityData.set(PHASE,next);finish();switchPoisons(w,next==3);if(old==1)start(TRANSFORM,getTarget());}
   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));var viewers=w.getPlayers(p->p.isAlive()&&distanceToSqr(p)<4096);for(var p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(var p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);
@@ -82,29 +82,12 @@ public final class Skarapeya extends Monster {
   if(action()!=IDLE){advance(w,lookup(w,locked),xs);return;}if(recovery>0)recovery--;if(t==null){getNavigation().stop();return;}face(t.position());if(recovery==0){int a=choose(t);if(a!=IDLE){start(a,t);return;}}
   double d=horizontal(position(),t.position());if(tickCount%8==0){if(phase()==1)getNavigation().moveTo(t,1.3);else if(d<(phase()==3?25:18))retreat(t,phase()==3?1.65:1.3);else if(d>(phase()==3?40:30))getNavigation().moveTo(t,1);else getNavigation().stop();}
  }
- private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){int a=action(),n=age()+1;entityData.set(AGE,n);if(a==TRANSFORM){if(n%8==0)ring(w,position(),4,0);if(n>=LENGTH[a])finish();return;}if(t==null){finish();return;}if(n<=12){aim=t.position();face(aim);}int p=phase()==1?0:first(),q=phase()==1?-1:second();if(phase()==3&&a!=ULTIMATE&&n%8==0)retreat(t,1.65);switch(a){
- case BITE->{if(n==18)area(xs,7,.2,24,0,-1,.3);}
- case GRAB,COIL->{if(n==22&&near(t,position(),7)&&hasLineOfSight(t)){grabbed=t.getUUID();escapeDamage=0;}if(grabbed!=null){var x=lookup(w,grabbed);if(x==null||!near(x,position(),9)){grabbed=null;break;}Vec3 at=position().add(front().scale(3));if(w.noCollision(x,x.getBoundingBox().move(at.subtract(x.position())))){x.teleportTo(at.x,at.y,at.z);x.setDeltaMovement(Vec3.ZERO);x.fallDistance=0;}else grabbed=null;if(grabbed!=null&&a==COIL&&n>=25&&n<=85&&(n-25)%20==0)hit(x,8,0,-1,0);if(grabbed!=null&&a==GRAB&&n==45){hit(x,28,0,-1,1.8);grabbed=null;}if(n==85)grabbed=null;}}
- case TAIL->{if(n==22)area(xs,10,-1,26,0,-1,1.8);}
- case CHARGE->{if(n>=16&&n<=32)getNavigation().moveTo(aim.x,aim.y,aim.z,1.8);if(n==33)area(xs,8,-.4,28,0,-1,1.3);}
- case RING->{if(n==10)ring(w,aim,9,0);if(n==55)for(var x:xs)if(near(x,aim,9)&&front().dot(flat(x.position().subtract(aim)))<.75)hit(x,30,0,-1,1);}
- case SPIT->{if(n==28){Vec3 from=position().add(front().scale(2)).add(0,4.5,0);for(int i=-2;i<=2;i++)bolt(from,aim.add(i*1.5,1,0),0,-1,22);}}
- case SLASH->{if(n==24)area(xs,8,.1,26,p,q,1.1);}
- case SPIN->{if(n==24||n==44)area(xs,10,-1,24,p,q,1.2);}
- case BLADE_WAVE->{if(n==30)wave(position(),front(),42,p,q,35,false);}
- case DUAL->{if(n==22)area(xs,8,0,23,p,-1,.3);if(n==38)area(xs,8,0,23,q<0?p:q,-1,.5);}
- case THROW->{if(n==25||n==46)bolt(position().add(0,4,0),aim.add(0,1,0),n==25||q<0?p:q,-1,28);}
- case HOROVOD->{if(n>=40&&n<=180&&n%20==0){double r=6+(n-40)*.14;for(int i=0;i<6;i++){double th=i*Math.PI/3+n*.035;Vec3 at=position().add(r*Math.cos(th),0,r*Math.sin(th));zone(w,at,2.2,140,i%2==0||q<0?p:q,-1,0);for(var x:xs)if(near(x,at,2.2))hit(x,30,p,q,0);}}}
- case DOUBLE->{if(n>=40&&n<=115&&(n-40)%15==0)wave(position(),front(),24,((n-40)/15)%2==0||q<0?p:q,-1,35,false);}
- case PULSE->{if(n==35)wave(position(),front(),42,p,q,30,false);}
- case GROUND->{if(n==40)for(int i=0;i<7;i++){double th=i*2*Math.PI/7;zone(w,aim.add(Math.cos(th)*9,0,Math.sin(th)*9),4,phase()==3?360:280,(p+i)%7,-1,28);}}
- case RAIN->{if(n>=40&&n<148&&(n-40)%6==0){double th=random.nextDouble()*2*Math.PI,r=2+random.nextDouble()*18;zone(w,aim.add(Math.cos(th)*r,0,Math.sin(th)*r),2.3,120,1,-1,20);}}
- case GAZE->{if(n==42)area(xs,25,.75,28,5,-1,0);}
- case BLOOD->{if(n==10)ring(w,aim,5,6);if(n==45)for(var x:xs)if(near(x,aim,5))hit(x,40,6,-1,.5);}
- case ULTIMATE->{if(n<=420&&n%8==0){int m=Math.min(6,n/60);entityData.set(FIRST,m);entityData.set(SECOND,(m+3)%7);note(w);}if(n>=60&&n<=420&&n%60==0){int m=(n/60-1)%7;wave(position(),front(),24,m,(m+3)%7,40,true);}if(n>=60&&n<=420&&n%30==0){double th=n*.04;zone(w,aim.add(8*Math.cos(th),0,8*Math.sin(th)),4,100,first(),second(),0);}if(n>420)getNavigation().stop();}
- default->{}
- }if(n>=LENGTH[a])finish();}
- @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();grabbed=null;}
+ void attackAge(int value){entityData.set(AGE,value);}
+ void attackFirst(int value){entityData.set(FIRST,value);}
+ void attackSecond(int value){entityData.set(SECOND,value);}
+ double attackRandom(){return random.nextDouble();}
+ private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){combat.advance(w,t,xs);}
+ @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();combat.clearCapture();}
  @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
  @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putLongArray("SkarapeyaReady",ready);if(home!=null){n.putDouble("SkarapeyaHomeX",home.x);n.putDouble("SkarapeyaHomeY",home.y);n.putDouble("SkarapeyaHomeZ",home.z);}n.putInt("SkarapeyaPhase",phase());n.putInt("SkarapeyaFirst",first());n.putInt("SkarapeyaSecond",second());}
  @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==2400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(2200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}long[] a=n.getLongArray("SkarapeyaReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));if(n.contains("SkarapeyaHomeX"))home=new Vec3(n.getDouble("SkarapeyaHomeX"),n.getDouble("SkarapeyaHomeY"),n.getDouble("SkarapeyaHomeZ"));entityData.set(PHASE,Math.max(SkarapeyaRules.phase(getHealth()),Math.clamp(n.getInt("SkarapeyaPhase"),1,3)));entityData.set(FIRST,Math.clamp(n.getInt("SkarapeyaFirst"),0,6));entityData.set(SECOND,n.contains("SkarapeyaSecond")?Math.clamp(n.getInt("SkarapeyaSecond"),-1,6):-1);finish();}
