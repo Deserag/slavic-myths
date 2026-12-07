@@ -59,13 +59,8 @@ public class Morozko extends PathfinderMob implements Enemy {
  if(next==3&&!finalStorm){finalStorm=true;action(8);return;}
  var t=getTarget();if(t==null)return;getLookControl().setLookAt(t,8,8);if(tickCount%4!=0)return;
  long now=w.getGameTime();children.removeIf(id->!(w.getEntity(id) instanceof IceDouble c)||!c.isAlive());
- if(battleTicks>=400&&children.size()<3&&now>=ready[7]){action(7);ready[7]=now+(next==1?700:560)+40;}
- else if(battleTicks>=240&&stormTicks==0&&now>=ready[3]){action(3);ready[3]=now+50+240+560;}
- else if(battleTicks>=160&&now>=ready[4]){action(4);ready[4]=now+(next>=2?168:200)+23;}
- else if(battleTicks>=100&&now>=ready[5]){action(5);ready[5]=now+(next>=2?240:290)+63;}
- else if(battleTicks>=200&&now>=ready[6]){action(6);ready[6]=now+350+42;}
- else if(distanceToSqr(t)<16&&now>=ready[1]){action(1);ready[1]=now+28;}
- else if(distanceToSqr(t)>=16&&distanceToSqr(t)<=400&&now>=ready[2]){action(2);ready[2]=now+34;}
+ int selected=org.slavicmyths.entity.boss.winter.morozko.rules.MorozkoAttackRules.select(battleTicks,children.size(),stormTicks,now,ready,()->distanceToSqr(t));
+ if(selected!=0){action(selected);ready[selected]=now+org.slavicmyths.entity.boss.winter.morozko.rules.MorozkoAttackRules.cooldown(selected,next);}
  else if(distanceToSqr(t)>9&&position().distanceToSqr(anchor)<35*35)getNavigation().moveTo(t,1);
  if(tickCount%220==0)FrostContent.sound(this,"ambient");}
  protected void castTick(){var w=(ServerLevel)level();int a=action(),age=age();var t=getTarget();if(a==1&&age==10){FrostContent.sound(this,"staff_hit");for(var e:targets())if(FrostWorld.cone(this,e,3.5,55))hit(e,FrostRules.MELEE,8);}
@@ -76,7 +71,7 @@ public class Morozko extends PathfinderMob implements Enemy {
  if(a==6&&age==24)FrostHazard.wave(this,7,5,8,session);
  if(a==7&&age==7){for(int i=0;i<3&&children.size()<3;i++){double theta=i*Math.PI*2/3;var p=FrostWorld.safe(w,position().add(Math.cos(theta)*4,0,Math.sin(theta)*4),1.35f,3.15f,2);if(p==null)continue;var c=FrostContent.DOUBLE.get().create(w);if(c!=null){c.session=session;c.owner=getUUID();c.anchor=anchor;c.setPos(p);w.addFreshEntity(c);children.add(c.getUUID());}}var list=new ListTag();for(var id:children)list.add(StringTag.valueOf(id.toString()));FrostLedger.get(w).session(session).put("Clones",list);FrostLedger.get(w).setDirty();}
  if(a==8&&age==48){enhancedTicks=160;stormTicks=160;stormCenter=position();FrostContent.sound(this,"blizzard_loop");}
- int duration=switch(a){case 1->18;case 2->21;case 3->50;case 4->23;case 5->63;case 6->42;case 7->40;case 8->48;default->0;};if(age>=duration)action(0);}
+ int duration=org.slavicmyths.entity.boss.winter.morozko.rules.MorozkoAttackRules.duration(a);if(age>=duration)action(0);}
  protected void doubleTick(){throw new IllegalStateException("Only IceDouble uses this controller");}
  protected void hit(LivingEntity e,float damage,int cold){if(!candidate(e))return;if(e.hurt(org.slavicmyths.combat.MythDamageSources.caused("morozko_frost",this),damage)){FrostCold.add(e,cold);attacked(e);}}
  public void yieldTrial(){if(!fighting()||this instanceof IceDouble)return;setHealth(FrostRules.floor(getMaxHealth()));entityData.set(PHASE,4);stageAge=0;action(9);bar.setProgress(.05f);stormTicks=0;cleanup();var w=(ServerLevel)level();var parts=FrostLedger.get(w).session(session).getCompound("Participants");for(String key:parts.getAllKeys()){var p=w.getServer().getPlayerList().getPlayer(UUID.fromString(key));if(p!=null){FrostCold.stop(p);p.sendSystemMessage(FrostContent.text("success"));}}}

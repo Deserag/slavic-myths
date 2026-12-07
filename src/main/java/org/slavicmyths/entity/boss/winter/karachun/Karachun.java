@@ -47,14 +47,16 @@ public final class Karachun extends PathfinderMob implements Enemy {
   if(tickCount%40==0){ring(position(),NightConfig.value("aura"),18);if(nightTicks>0)NightContent.sound(this,"dark_frost");}if(tickCount%240==0)NightContent.sound(this,"ambient_low_wind");
   birds.removeIf(id->!(w.getEntity(id) instanceof NightRaven r)||!r.isAlive());long now=w.getGameTime();if(birds.size()<4&&now>=ready[0]){ravens();ready[0]=now+NightConfig.ticks("resummonCooldown");}
   if(action()!=0){castTick();return;}var t=getTarget();if(t==null)return;getLookControl().setLookAt(t,12,12);if(tickCount%4!=0)return;
-  if(battleTicks>120&&marker==null&&now>=ready[9]){marker=t.position();markerAge=0;action(9);ready[9]=now+NightConfig.ticks("hourCooldown");}
-  else if(battleTicks>80&&nightTicks==0&&now>=ready[7]){action(7);ready[7]=now+NightConfig.ticks("nightCooldown");}
-  else if(battleTicks>180&&now>=ready[8]){action(8);ready[8]=now+NightConfig.ticks("fearCooldown");}
-  else if(now>=ready[4]&&distanceToSqr(t)>16){action(4);ready[4]=now+NightConfig.ticks("hungerCooldown");}
-  else if(distanceToSqr(t)<81&&now>=ready[5]){action(5);ready[5]=now+NightConfig.ticks("frostCooldown");}
-  else if(distanceToSqr(t)<25&&now>=ready[6]){action(6);ready[6]=now+NightConfig.ticks("deathCooldown");}
-  else if(distanceToSqr(t)<36&&now>=ready[1]){action(1+combo++%3);ready[1]=now+NightConfig.ticks("sweepCooldown")/(phase()==3?2:1);}
-  else if(distanceToSqr(t)>9&&position().distanceToSqr(anchor)<Math.pow(NightConfig.value("arena")-5,2))getNavigation().moveTo(t,1);
+  switch(org.slavicmyths.entity.boss.winter.karachun.rules.KarachunAttackRules.select(battleTicks,marker==null,nightTicks,now,ready,()->distanceToSqr(t))){
+   case 9->{marker=t.position();markerAge=0;action(9);ready[9]=now+NightConfig.ticks("hourCooldown");}
+   case 7->{action(7);ready[7]=now+NightConfig.ticks("nightCooldown");}
+   case 8->{action(8);ready[8]=now+NightConfig.ticks("fearCooldown");}
+   case 4->{action(4);ready[4]=now+NightConfig.ticks("hungerCooldown");}
+   case 5->{action(5);ready[5]=now+NightConfig.ticks("frostCooldown");}
+   case 6->{action(6);ready[6]=now+NightConfig.ticks("deathCooldown");}
+   case 1->{action(1+combo++%3);ready[1]=now+NightConfig.ticks("sweepCooldown")/(phase()==3?2:1);}
+   default->{if(distanceToSqr(t)>9&&position().distanceToSqr(anchor)<Math.pow(NightConfig.value("arena")-5,2))getNavigation().moveTo(t,1);}
+  }
  }
  private void castTick(){int a=action(),age=age();var t=getTarget();if(a<=3&&age==(a==3?14:10)){for(var e:targets())if(FrostWorld.cone(this,e,4,70)){hit(e,12,4,6);e.knockback(.6,Math.sin(Math.toRadians(getYRot())), -Math.cos(Math.toRadians(getYRot())));}NightContent.sound(this,"scythe_hit");}
   if(a==4&&age==16&&t!=null)NightBlade.hunger(this,t.getBoundingBox().getCenter());
@@ -62,7 +64,7 @@ public final class Karachun extends PathfinderMob implements Enemy {
   if(a==6&&age==16)for(var e:targets())if(FrostWorld.cone(this,e,3.5,40)){if(hit(e,8,10,10))NightEffects.add(e,session,MobEffects.WITHER,100,1);}
   if(a==7&&age==24)nightTicks=NightConfig.ticks("nightDuration");
   if(a==8&&age==24)for(var e:targets()){affected.add(e.getUUID());NightStatus.add(e,session,0,30,false);}
-  if(age>=switch(a){case 1,2->28;case 3->40;case 4,6->32;case 5->36;case 7,8->40;case 9->26;default->1;})action(0);
+  if(age>=org.slavicmyths.entity.boss.winter.karachun.rules.KarachunAttackRules.duration(a))action(0);
  }
  public boolean hit(LivingEntity t,float damage,int waning,int fear){if(!candidate(t))return false;boolean success=t.hurt(damageSources().mobAttack(this),damage);if(success){affected.add(t.getUUID());NightStatus.add(t,session,waning*(t instanceof ServerPlayer?1:.5),fear,false);credit(NightOwners.owner(t),0,true);}return success;}
  private void ravens(){var w=(ServerLevel)level();for(int i=0;i<4&&birds.size()<4;i++){var r=NightContent.RAVEN.get().create(w);if(r==null)continue;double angle=i*Math.PI/2;var at=position().add(Math.cos(angle)*2,Math.min(4,2+i*.4),Math.sin(angle)*2);if(!w.hasChunkAt(net.minecraft.core.BlockPos.containing(at))||!w.noCollision(r.getBoundingBox().move(at.subtract(r.position()))))continue;r.configure(this,i);r.setPos(at);if(w.addFreshEntity(r))birds.add(r.getUUID());}}

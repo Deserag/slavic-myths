@@ -4,7 +4,7 @@ Baseline b3a47c851d4ff408ad49b1f44300054f0ef96910. Preserve balance, native IDs,
 
 - [x] Inventory winter boss native packages: six primary encounters, 14 Java files (owl, wolverine, captain, queen, Morozko, Karachun and native helpers).
 - [x] Extract 17 native entity factories at original deferred registration suppliers; preserve holder and listener order. Queen minion factory retains all eight original kind values, including shared player-bound large golem.
-- [ ] Canonical boss attributes and pure family rules; do not copy mixed FrostRules/NightRules weapon or reward data.
+- [x] Canonical boss attributes and pure family rules; do not copy mixed FrostRules/NightRules weapon or reward data.
 - [ ] Family targeting, attacks, flight/movement, summons and encounter lifecycle.
 - [ ] Native persistence and sync review; preserve historical health migration, trial cancellation and client tracking.
 - [ ] Full Java 21 build and source/offline regression, historical tests where compatible. Runtime NOT_RUN.
@@ -23,3 +23,5 @@ First registry slice: original builders moved exactly; old Content classes retai
 Default attributes now have one owner, WinterBossAttributes, for six primary bosses and QueenMinion (eight kinds); owl spirit branch and Morozko double override retain their original semantics. Existing public attributes() methods and listeners delegate without changing registration order. FrostRules and QueenRules remain authoritative for their original constants, not copied. CI pending.
 
 Canonical pure WolverineRules, OwlRules and CaptainRules: native public action constants remain aliases; ordered Wolverine attack choice preserves lazy phase and RNG calls, original duration/recovery, roar damage and health migrations. Owl attack rotation, phase and dive timing centralized; captain damage/HP canonical. Added 50000 seeded and exhaustive boundary/differential cases to CI. Integrated gate pending. Next: Queen, Morozko and Karachun mixed-policy review and native AI/execution.
+
+Queen, Morozko and Karachun boss-only attack rules now own ordinary attack choice and duration/priority; retain Queen's native trial priorities, Karachun config cooldown reads after action callbacks, combo and marker writes, Morozko exact cooldown arithmetic and lazy distance reads. Added 100000-case differential fixture. Mixed FrostRules/NightRules remain unchanged, no item or reward edits. CI pending.

@@ -98,6 +98,8 @@ jobs:
           mkdir -p build/refactoring/winter
           javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/entity/boss/winter/rules/WolverineRules.java src/main/java/org/slavicmyths/entity/boss/winter/rules/OwlRules.java src/main/java/org/slavicmyths/entity/boss/winter/captain/rules/CaptainRules.java tools/refactoring/WinterRulesOffline.java
           java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterRulesOffline
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/entity/boss/winter/icequeen/rules/QueenCombatRules.java src/main/java/org/slavicmyths/entity/boss/winter/morozko/rules/MorozkoAttackRules.java src/main/java/org/slavicmyths/entity/boss/winter/karachun/rules/KarachunAttackRules.java tools/refactoring/WinterTrialRulesOffline.java
+          java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterTrialRulesOffline
       - run: python tools/refactoring/badlands_copper_hazard_contract.py
       - run: python tools/refactoring/badlands_minion_persistence_contract.py
       - run: python tools/refactoring/badlands_boss_persistence_contract.py

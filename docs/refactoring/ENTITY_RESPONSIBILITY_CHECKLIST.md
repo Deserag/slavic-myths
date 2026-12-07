@@ -315,3 +315,7 @@ Final Poloz NBT verification PASS (47643103158), after correcting only the test'
 ## Mor structural checkpoint
 
 [ENTITY_MOR_CHECKLIST.md](ENTITY_MOR_CHECKLIST.md): Higher Likho/Ovinnik and Morovoy Raven/Fire Zmey structural gates SUCCESS (47656771272, 47657400340), including full Java 21 build, native NBT and historical scoped offline fixtures. Nine Mor separated registry/attributes/rules, independent head/tail controllers, native attacks/flight and persistence; 43 native tracked slots retained, latest integrated gate pending. Shared equipment, projectile, reward, ordinary-spirit and worldgen owners left unchanged. Historical ordinary-form MorChecks intentionally not run: obsolete balance/spawn expectations and old release jar. Runtime NOT_RUN. Do not mark entire boss direction complete.
+
+## Mor final structural checkpoint and winter start
+
+CI 47772612247 both jobs SUCCESS. Nine Mor target/observer admission separated, higher zone factory and NBT schema canonical; original registration and sync preserved. Mor boss structural scope complete; runtime NOT_RUN. Winter registry, attributes and pure attack rules started; see ENTITY_WINTER_CHECKLIST.md. No merge or equipment changes.

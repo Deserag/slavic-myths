@@ -30,7 +30,7 @@ import org.slavicmyths.morozko.*;
 import org.slavicmyths.icequeen.QueenSounds.Cue;
 
 public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
- public static final int IDLE=0,SHOT=1,VOLLEY=2,SUMMON=3,STORM=4,THRUST=5,SWEEP=6,SPIN=7,COMBO=8,GUARD=9,TRANSFORM=10,YIELD=11;
+ public static final int IDLE=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.IDLE,SHOT=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SHOT,VOLLEY=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.VOLLEY,SUMMON=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SUMMON,STORM=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.STORM,THRUST=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.THRUST,SWEEP=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SWEEP,SPIN=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SPIN,COMBO=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.COMBO,GUARD=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.GUARD,TRANSFORM=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.TRANSFORM,YIELD=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.YIELD;
  private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), ACTION=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), FRAME=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), SHIELD=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), REACTIVE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.BOOLEAN);
  private static final EntityDataAccessor<Float> IMPACT_YAW=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.FLOAT);
@@ -143,15 +143,15 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
    if(f==12){switch(a){case SHOT->launch(p,1);case VOLLEY->launch(p,phase()==1?5:7);case SUMMON->summon(w,phase()==2);case STORM->{stormUntil=now+1000;FrostVisuals.ring(w,position(),6,.1,32);}case GUARD->{entityData.set(SHIELD,QueenRules.SHIELDS);}case THRUST->melee(w,24,5,30);case SWEEP->melee(w,20,5.5,95);case SPIN->melee(w,22,5.5,180);case COMBO->melee(w,12,5,45);}}
    if(a==COMBO&&(f==22||f==32))melee(w,12,5,45);
    if(a==TRANSFORM&&f%5==0)FrostVisuals.burst(w,getEyePosition(),20);
-   if(f>=(a==TRANSFORM?55:a==COMBO?40:25))begin(IDLE);
+   if(f>=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.duration(a))begin(IDLE);
    return;
   }
   if(phase()==1&&now>=nextSummon){nextSummon=now+QueenRules.SUMMON_INTERVAL;begin(SUMMON);return;}
   if(phase()==1&&now>=nextStorm){nextStorm=now+1800;begin(STORM);return;}
   if(phase()==2&&now>=nextGuard&&shields()==0){nextGuard=now+600;begin(GUARD);return;}
   if(phase()==2&&now>=nextCopy){nextCopy=now+900;begin(SUMMON);return;}
-  if(now>=nextAttack){double d=distanceToSqr(p);int a=phase()==2&&d<=25?new int[]{THRUST,SWEEP,SPIN,COMBO}[random.nextInt(4)]:random.nextInt(3)==0?VOLLEY:SHOT;
-   nextAttack=now+switch(a){case THRUST->50;case SWEEP->100;case SPIN->160;case COMBO->240;case VOLLEY->140;default->60;};begin(a);return;}
+  if(now>=nextAttack){double d=distanceToSqr(p);int a=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.choose(phase(),d,random::nextInt);
+   nextAttack=now+org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.cooldown(a);begin(a);return;}
   if(phase()==2&&distanceToSqr(p)>16)getNavigation().moveTo(p,1.1);else if(phase()==1&&distanceToSqr(p)<25){Vec3 away=position().subtract(p.position()).multiply(1,0,1).normalize().scale(4);getNavigation().moveTo(getX()+away.x,getY(),getZ()+away.z,1);}else getNavigation().stop();
  }
  @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source){return QueenSounds.event(Cue.HURT);}
