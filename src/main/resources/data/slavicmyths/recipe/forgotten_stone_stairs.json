@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S  ",
+    "SS ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:forgotten_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:forgotten_stone_stairs",
+    "count": 4
+  }
+}

@@ -214,6 +214,14 @@
     "slavicmyths:ridge_crystal_stone_slab",
     "slavicmyths:ridge_crystal_stone_stairs",
     "slavicmyths:ridge_crystal_stone_wall",
-    "slavicmyths:ridge_crystal_stone_column"
+    "slavicmyths:ridge_crystal_stone_column",
+    "slavicmyths:forgotten_stone",
+    "slavicmyths:forgotten_runic_stone",
+    "slavicmyths:forgotten_weathered_stone",
+    "slavicmyths:forgotten_overgrown_stone",
+    "slavicmyths:forgotten_growth",
+    "slavicmyths:forgotten_stone_slab",
+    "slavicmyths:forgotten_stone_stairs",
+    "slavicmyths:forgotten_stone_wall"
   ]
 }
