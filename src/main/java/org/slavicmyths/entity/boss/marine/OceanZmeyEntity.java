@@ -206,24 +206,18 @@ public final class OceanZmeyEntity extends Monster {
         org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanArc(this,distance,width,damage,rear,this::forward,this::headPosition,this::attackable,hit);
     }
     private LivingEntity victim(){
-        if(grabbed==null || !(level() instanceof ServerLevel server))return null;
-        Entity e=server.getEntity(grabbed);
-        return e instanceof LivingEntity living && attackable(living)?living:null;
+        return org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.oceanVictim(level(),grabbed,this::attackable);
     }
     private void release(){
         LivingEntity v=victim();
-        if(v!=null){Vec3 push=forward().scale(1.4);v.push(push.x,.5,push.z);}
+        org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.releaseOcean(v,this::forward);
         grabbed=null;holdTicks=0;
     }
     private void doGrab(){
-        Vec3 mouth=headPosition();
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            new AABB(mouth,mouth).inflate(2.7,2.5,2.7),this::attackable)){
-            if(!e.isPassenger() && grabbed==null){
-                grabbed=e.getUUID();holdTicks=30;
-                e.hurt(damageSources().mobAttack(this),12F);
-                break;
-            }
+        LivingEntity e=org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.oceanGrabCandidate(level(),headPosition(),this::attackable,()->grabbed==null);
+        if(e!=null){
+            grabbed=e.getUUID();holdTicks=30;
+            e.hurt(damageSources().mobAttack(this),12F);
         }
     }
     static Vec3 stormCenter(Vec3 origin,int age,int index){
@@ -267,9 +261,7 @@ public final class OceanZmeyEntity extends Monster {
             LivingEntity v=victim();
             if(v==null)release();
             else{
-                Vec3 mouth=headPosition();
-                v.teleportTo(mouth.x,mouth.y-.7,mouth.z);
-                v.setDeltaMovement(Vec3.ZERO);
+                org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.pinOcean(v,headPosition());
                 if(--holdTicks<=0){v.hurt(damageSources().mobAttack(this),18);release();}
             }
         }

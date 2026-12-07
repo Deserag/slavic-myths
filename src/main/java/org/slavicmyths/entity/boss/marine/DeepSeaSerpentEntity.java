@@ -311,25 +311,13 @@ public final class DeepSeaSerpentEntity extends Monster {
             releaseVictim();return;
         }
         if(holdTicks--<=0){releaseVictim();return;}
-        Vec3 at=ringCenter().add(0,-e.getBbHeight()*.45,0);
-        AABB moved=e.getBoundingBox().move(at.subtract(e.position()));
-        // Only solid world geometry blocks the captive: the boss's own ring must not cancel its grab.
-        if(!level().noBlockCollision(e,moved)){releaseVictim();return;}
-        e.setPos(at.x,at.y,at.z);
-        e.setDeltaMovement(Vec3.ZERO);
-        e.hurtMarked=true;
-        e.fallDistance=0;
+        if(!org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.pinSerpent(level(),e,ringCenter())){releaseVictim();return;}
         if(holdTicks%16==0)bubbles(6);
         // No automatic DoT during a grab; escape depends on actual damage to the boss.
     }
     private void releaseVictim(){
         if(victimId==null)return;
-        if(level() instanceof ServerLevel server && server.getEntity(victimId) instanceof LivingEntity e){
-            releasedUntil.put(victimId,level().getGameTime()+240);
-            Vec3 push=forward().scale(.9);
-            e.push(push.x,.2,push.z);
-            e.hurtMarked=true;
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.releaseSerpent(level(),victimId,releasedUntil,this::forward);
         victimId=null;holdTicks=0;
         grabCooldown=Math.max(grabCooldown,110);
         begin(RELEASE,12);

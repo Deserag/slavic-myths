@@ -307,16 +307,7 @@ public final class TsarPikeEntity extends Monster {
         int elapsed=90-holdTicks;
         entityData.set(ACTION,elapsed%17<8?HOLD:SHAKE);
         entityData.set(OPEN,.72F+.08F*(float)Math.sin(elapsed*.35));
-        // Center the victim *between articulated teeth*, not inside the model's origin.
-        Vec3 center=mouthCenter().add(forward().scale(.25));
-        double x=center.x,y=center.y-victim.getBbHeight()*.45,z=center.z;
-        AABB desired=victim.getBoundingBox().move(x-victim.getX(),y-victim.getY(),z-victim.getZ());
-        if(level().noCollision(victim,desired)){
-            victim.setPos(x,y,z);
-            victim.setDeltaMovement(Vec3.ZERO);
-            victim.hurtMarked=true;
-            victim.fallDistance=0;
-        }else{releaseVictim();return;}
+        if(!org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.pinPike(level(),victim,mouthCenter(),forward())){releaseVictim();return;}
         if(elapsed%20==0 && elapsed>0 && holdTotalDamage<18F){
             float amount=Math.min(3F,18F-holdTotalDamage);
             // A held target can still retaliate, so damage is gradual and capped.
@@ -328,12 +319,7 @@ public final class TsarPikeEntity extends Monster {
         return releasedAt.getOrDefault(e.getUUID(),0L)>level().getGameTime();
     }
     private void releaseVictim(){
-        if(victimId!=null && level() instanceof ServerLevel server
-            && server.getEntity(victimId) instanceof LivingEntity v && v.isAlive()){
-            releasedAt.put(victimId,level().getGameTime()+240);
-            Vec3 away=forward().scale(1.2);
-            v.push(away.x,.25,away.z);v.hurtMarked=true;
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.releasePike(level(),victimId,releasedAt,this::forward);
         victimId=null;holdTicks=0;grabCooldown=Math.max(grabCooldown,95);
         action(RELEASE,12);entityData.set(OPEN,.8F);
     }
