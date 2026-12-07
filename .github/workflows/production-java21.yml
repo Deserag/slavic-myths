@@ -33,7 +33,7 @@ jobs:
           path: build/reports/refactoring/repository-tools.json
           if-no-files-found: error
           retention-days: 14
-      - run: mkdir -p build
+      - run: chmod +x gradlew && mkdir -p build
       - name: Configure all relocated verification modules without game launch
         if: github.ref_name == 'refactor/repo-cleanup-infrastructure'
         run: |

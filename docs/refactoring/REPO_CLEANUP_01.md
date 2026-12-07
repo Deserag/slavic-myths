@@ -44,3 +44,6 @@ Added read-only tools/audit/repository_tool_inventory.py. Scans every tracked te
 - Root build.gradle reduced from 1091 lines to 125; 14 ordered scripts under gradle/verification and gradle/resources. Full recursive byte-for-byte reconstruction against pre-extraction 41e361b build.gradle PASS. No task, flag, source set, dependency, generated texture algorithm, resource gate or evaluation-order changes. Cross-module source-set extensions deliberately stay in original order.
 - CI configuration-only smoke now runs before the build and covers the relocated fixture groups. It lists tasks, never runs Minecraft. Full build and source-set compilation remain pending.
 - Existing workflow path filters that monitor only build.gradle must be extended to cover applicable new modules; next infrastructure slice.
+
+## Inventory results and CI fix
+- CI 47799671092 inventory PASS: 2119 tracked tools files, 1476 literal/directory evidence, 87 name-only hints, 556 no static evidence (manual review, not deletion candidates). 380 CI and 257 Gradle literal keys. The configuration smoke failed before Gradle execution because the wrapper was not executable; moved chmod before that smoke. Build still pending.
