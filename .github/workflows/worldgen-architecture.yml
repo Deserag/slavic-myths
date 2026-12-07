@@ -268,6 +268,8 @@ jobs:
         run: ./gradlew --no-daemon -I tools/refactoring/morovoy_offline.init.gradle morovoyPersistenceOffline --console=plain
       - name: Nine Mor actual NBT schema checks (no game launch)
         run: ./gradlew --no-daemon -I tools/refactoring/ninemor_offline.init.gradle nineMorPersistenceOffline --console=plain
+      - name: Winter boss native NBT and migration checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/winter_offline.init.gradle winterPersistenceOffline --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4
