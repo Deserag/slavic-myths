@@ -34,7 +34,7 @@ public final class NavyaMob extends PathfinderMob {
     private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(NavyaMob.class,EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> SECOND=SynchedEntityData.defineId(NavyaMob.class,EntityDataSerializers.BOOLEAN);
     public final Kind kind;
-    private int recovery, rootsCooldown,shotCooldown,dashCooldown,throwCooldown,summonCooldown;
+    private final NavyaCombatSchedule schedule=new NavyaCombatSchedule(this);
     private final NavyaAttackExecution combat=new NavyaAttackExecution(this);
     private final NavyaSummons summons=new NavyaSummons(this);
     private BlockPos home;
@@ -67,7 +67,7 @@ public final class NavyaMob extends PathfinderMob {
     public boolean summoned() { return summons.summoned(); }
     public int windup(Action action) { return NavyaTiming.windup(kind,action); }
     public int duration(Action action) { return NavyaTiming.duration(kind,action); }
-    private void begin(Action action) {
+    void begin(Action action) {
         entityData.set(ACTION,action.ordinal());entityData.set(START,level().getGameTime());combat.begin(action);
         getNavigation().stop();
         playSound(NavyaSounds.get(action==Action.PHASE?"phase":action==Action.THROW?"trunk_lift":action==Action.SUMMON?"summon":NavyaContent.NAMES.get(kind)+".warn"),.6F,1);
@@ -75,11 +75,8 @@ public final class NavyaMob extends PathfinderMob {
     @Override public void tick() {
         super.tick();
         if(level().isClientSide) return;
-        if(flying()) { setNoGravity(true);if(action()==Action.IDLE && getTarget()==null && tickCount%60==0) {
-            var pos=position().add(random.nextDouble()*8-4,random.nextDouble()*4-2,random.nextDouble()*8-4);
-            if(level().hasChunkAt(BlockPos.containing(pos)) && level().getBlockState(BlockPos.containing(pos)).isAir())getMoveControl().setWantedPosition(pos.x,pos.y,pos.z,.55);
-        }}
-        if(recovery>0) recovery--;if(rootsCooldown>0)rootsCooldown--;if(shotCooldown>0)shotCooldown--;if(dashCooldown>0)dashCooldown--;if(throwCooldown>0)throwCooldown--;if(summonCooldown>0)summonCooldown--;
+        NavyaMovement.idleFlight(this);
+        schedule.tick();
         if(kind==Kind.GUARDIAN) {
             bossbar.setProgress(getHealth()/getMaxHealth());
             if(!secondPhase() && getHealth()<=getMaxHealth()*.5F && isAlive()) { entityData.set(SECOND,true);begin(Action.PHASE); }
@@ -91,7 +88,7 @@ public final class NavyaMob extends PathfinderMob {
             combat.tick();
         }
     }
-    void completeAttack(){entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=kind==Kind.GUARDIAN?(secondPhase()?14:20):26;}
+    void completeAttack(){entityData.set(ACTION,0);entityData.set(START,level().getGameTime());schedule.complete();}
     void summon(ServerLevel server){summons.summon(server);}
     NavyaSummons summonState(){return summons;}
     @Override protected boolean shouldDropLoot() { return !summons.summoned() && kind!=Kind.WISP && super.shouldDropLoot(); }
@@ -118,17 +115,17 @@ public final class NavyaMob extends PathfinderMob {
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);tag.putBoolean("NavyaPhase2",secondPhase());
         summons.write(tag);
-        tag.putIntArray("NavyaCooldowns",new int[]{recovery,rootsCooldown,shotCooldown,dashCooldown,throwCooldown,summonCooldown});
+        schedule.write(tag);
         if(home!=null)tag.putLong("NavyaHome",home.asLong());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);if(kind==Kind.GUARDIAN){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==700D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1000D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(8D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17D);}entityData.set(SECOND,tag.getBoolean("NavyaPhase2")||kind==Kind.GUARDIAN&&getHealth()<=getMaxHealth()*.5F);
         summons.read(tag);
-        int[] cooldowns=tag.getIntArray("NavyaCooldowns");if(cooldowns.length==6){recovery=clamp(cooldowns[0]);rootsCooldown=clamp(cooldowns[1]);shotCooldown=clamp(cooldowns[2]);dashCooldown=clamp(cooldowns[3]);throwCooldown=clamp(cooldowns[4]);summonCooldown=clamp(cooldowns[5]);}
+        schedule.read(tag);
         home=tag.contains("NavyaHome")?BlockPos.of(tag.getLong("NavyaHome")):null;
         if(home!=null)restrictTo(home,24);
         // Cancel an interrupted telegraph on reload; never replay its damage.
-        entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=Math.max(recovery,30);
+        entityData.set(ACTION,0);entityData.set(START,level().getGameTime());schedule.afterLoad();
     }
     @Override protected void dropCustomDeathLoot(ServerLevel level,DamageSource source,boolean hit){
         super.dropCustomDeathLoot(level,source,hit);if(kind!=Kind.GUARDIAN)return;
@@ -136,7 +133,6 @@ public final class NavyaMob extends PathfinderMob {
         if(winner!=null)org.slavicmyths.losthalls.BossRewardInbox.prepare(level.getServer(),"guardian:"+getUUID(),"guardian_head",winner.getUUID(),0,level.getServer().overworld().getGameTime());
         else spawnAtLocation(org.slavicmyths.trophy.TrophyHeads.ITEMS.get(org.slavicmyths.trophy.TrophyHeads.Kind.GROVE_GUARDIAN).get());
     }
-    private static int clamp(int value) { return Math.max(0,Math.min(1200,value)); }
     public void home(BlockPos pos) { home=pos.immutable();restrictTo(home,24);setPersistenceRequired(); }
     private final class CombatGoal extends Goal {
         CombatGoal() { setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK)); }
@@ -147,15 +143,7 @@ public final class NavyaMob extends PathfinderMob {
             if(action()!=Action.IDLE)return;
             double distance=distanceTo(target);
             if(home!=null && distanceToSqr(Vec3.atCenterOf(home))>32*32){getNavigation().moveTo(home.getX(),home.getY(),home.getZ(),1);return;}
-            if(recovery>0 || !hasLineOfSight(target)) {getNavigation().moveTo(target,.9);return;}
-            if(kind==Kind.GUARDIAN && throwCooldown==0 && (distance>7||target.getY()>getY()+3) && distance<36) {begin(Action.THROW);throwCooldown=secondPhase()?140:180;return;}
-            if(kind==Kind.GUARDIAN && summonCooldown==0 && summons.size()<2 && distance<16) {begin(Action.SUMMON);summonCooldown=500;return;}
-            if((kind==Kind.GUARDIAN || kind==Kind.ROOTLING) && rootsCooldown==0 && distance<16) {begin(Action.ROOTS);rootsCooldown=kind==Kind.GUARDIAN?(secondPhase()?120:150):180;return;}
-            if((kind==Kind.NAVKA || kind==Kind.CRAWLER) && shotCooldown==0 && distance>4 && distance<26) {begin(Action.SHOT);shotCooldown=kind==Kind.NAVKA?70:110;return;}
-            if(kind==Kind.CRAWLER && dashCooldown==0 && distance>4 && distance<10) {begin(Action.DASH);dashCooldown=160;return;}
-            if(distance<(kind==Kind.GUARDIAN?6:kind==Kind.CRAWLER?3.2:2.8)) {begin(Action.MELEE);return;}
-            if(flying())getMoveControl().setWantedPosition(target.getX(),target.getY()+2,target.getZ(),.8);
-            else getNavigation().moveTo(target,1);
+            schedule.chooseOrPursue(target,distance);
         }
     }
 }
