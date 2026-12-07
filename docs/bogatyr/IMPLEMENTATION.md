@@ -34,4 +34,4 @@
 
 Перезапуск использует одинаковое bogatyrRun с `-PbogatyrNamespace=slavicmyths_bogatyr_restart -PbogatyrRestartPhase=write`, затем `read`. Мир только `work/bogatyr`, игровые пользовательские saves не применяются. Тесты не входят в production JAR.
 
-`gradlew.bat clean build`, `python tools/verify_bogatyr.py`, затем `python tools/install_bogatyr.py` — gates и установка с backup. Последний verifier фиксирует конкретный принятый runtime-08, его нельзя считать автоматическим выполнением нового игрового теста. Итоги: [отчёт](../verification/bogatyr-1.7.1/REPORT.md).
+`gradlew.bat clean build`, `python tools/verify_bogatyr.py`, затем `python tools/deployment/archive/install_bogatyr.py` — gates и установка с backup. Последний verifier фиксирует конкретный принятый runtime-08, его нельзя считать автоматическим выполнением нового игрового теста. Итоги: [отчёт](../verification/bogatyr-1.7.1/REPORT.md).

@@ -140,7 +140,7 @@ The Stage 2 section above records the earlier checkpoint; this section supersede
 | Authored geometry | BLOCKED (full renderer system) | 17 custom model geometries ported, fractional boxes/UV/pivots/opacity verified with actual ModelPart CPU vertices. Bandit humanoid mesh and coffin geometry adapted. Visual QA remains MANUAL. |
 | Entities/events | BLOCKED | SynchedEntityData.Builder, inherited target vanilla spawning packets, passenger attachment APIs and split tick/incoming-damage events adapted. Remaining AI/damage/attributes/client/worldgen callbacks must compile and run. |
 | Tailwind | COMPILES (lookup boundary); loading BLOCKED | Dynamic registry enchantment with existing ID/levels/costs and treasure tags. No new enchantment/content. |
-| Companion acquisition | DONE (download/hash/metadata scope) | All six exact pins downloaded to .tools/test-pack-0.9.4, hashes recorded in packaging/test-pack-lock.json. NOT INSTALLED. |
+| Companion acquisition | DONE (download/hash/metadata scope) | All six exact pins downloaded to .tools/test-pack-0.9.4, hashes recorded in docs/releases/history/test-pack-lock-0.9.4.json. NOT INSTALLED. |
 | PolyMC deployment | BLOCKED_BUILD | Genuine PolyMC 7.0 data/schema/NeoForge support inspected. Legacy instance unchanged; no new profile/JAR installation before successful gates. |
 
 Verification: verifyPortCore verifyPortComponents verifyPortPayloads verifyPortGeometry

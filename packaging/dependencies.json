@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b856d8802a961abb3875691b0ec47ab73dab9648",
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.255",
+  "javaMajor": 21,
+  "modVersion": "2.6.1-ocean-accessories-20261121",
+  "required": [
+    { "id": "curios", "version": "9.5.1+1.21.1" }
+  ],
+  "compileOnlyOrOptional": [
+    { "id": "jei", "version": "19.51.0.418" },
+    { "id": "xaerominimap", "version": "26.5.0" }
+  ],
+  "historicalTestPackReceipt": "docs/releases/history/test-pack-lock-0.9.4.json"
+}

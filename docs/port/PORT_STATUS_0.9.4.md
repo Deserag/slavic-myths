@@ -78,7 +78,7 @@ launcher может скачать недостающие game/loader libraries.
 Curios 9.5.1+1.21.1; JEI 19.51.0.418; Jade 15.10.6;
 Xaero Minimap 26.5.0; Xaero World Map 1.45.0; FallingTree 1.21.1.11.
 Точные filenames, project/file IDs, SHA-256, source URLs и installed paths:
-`packaging/test-pack-lock.json`. Embedded XaeroLib 1.7.1 выбран самим loader;
+`docs/releases/history/test-pack-lock-0.9.4.json`. Embedded XaeroLib 1.7.1 выбран самим loader;
 дополнительный standalone JAR не установлен. Все 7 hashes проверены после копирования.
 
 ## Manual QA / remaining regressions
@@ -97,7 +97,7 @@ Worldgen quality/frequency, старые AI/loot/art/HUD backlog и 0.9.5 не �
 
 Первый ручной запуск остановился до загрузки Minecraft: ForgeWrapper не обнаружил installer. PolyMC-0.log показывает Checksum mismatch для обоих NeoForge 21.1.255 JAR. Official PolyMC metadata содержит SHA-1, отличающиеся от actual official NeoForge Maven .sha1; файлы launcher отверг, оставив отсутствующий installer. Установлены проверенные official installer/universal, создан instance-local patches/net.neoforged.neoforge.json с исправленными SHA-1/size. Global metadata cache, моды, версия NeoForge и старые профили не изменены.
 
-Реальный ForgeWrapper detector теперь находит installer и Minecraft JAR (launcher-detector-check.log); это не запуск игры. Контрольные суммы и пути: launcher-repair-0.9.4.json и packaging/test-pack-lock.json. tools/verify_polymc_094.py теперь также проверяет эти launcher artifacts. Полностью закрыть и открыть PolyMC вручную, чтобы перечитать локальный patch, затем повторить запуск. Клиент автоматически не запускался. Первоначальная проверка profile metadata/mod hashes не обнаруживала отсутствие installer; эта область проверки расширена.
+Реальный ForgeWrapper detector теперь находит installer и Minecraft JAR (launcher-detector-check.log); это не запуск игры. Контрольные суммы и пути: launcher-repair-0.9.4.json и docs/releases/history/test-pack-lock-0.9.4.json. tools/verify_polymc_094.py теперь также проверяет эти launcher artifacts. Полностью закрыть и открыть PolyMC вручную, чтобы перечитать локальный patch, затем повторить запуск. Клиент автоматически не запускался. Первоначальная проверка profile metadata/mod hashes не обнаруживала отсутствие installer; эта область проверки расширена.
 
 
 ## Дополнительный post-port backlog, обнаруженный в аудите 0.9.6

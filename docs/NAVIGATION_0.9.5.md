@@ -106,7 +106,7 @@ Adapter `compat/xaero/XaeroNavigationBridge` client-only и проверяет M
 Используются public methods фактически установленного JAR, без reflection/mixins.
 Dedicated server и core не требуют Xaero; чужие классы не входят в production JAR.
 Для компиляции API нужно подготовить pinned JAR командой `python tools/fetch_xaero_api_095.py`.
-Компаньоны и SHA закреплены в `packaging/test-pack-lock.json`.
+Компаньоны и SHA закреплены в `docs/releases/history/test-pack-lock-0.9.4.json`.
 
 Выбрать группу **Slavic Myths** в Xaero вручную. Adapter не меняет выбранную группу пользователя.
 WorldMap отображает эти точки вместе с Minimap; WorldMap без Minimap использует встроенный HUD.
