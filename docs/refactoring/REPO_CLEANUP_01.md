@@ -53,3 +53,7 @@ Reviewed published c8969704ce15d08a5d02d8116df56a9be9cc5c87 and its report. No d
 
 ## Worldgen offline fixtures
 Relocate five exact Java blobs from tools/dungeon-plan-tests to tools/tests/worldgen. Existing Gradle source set and task names unchanged, contract and two documentation references updated. Integration of independent worldgen branch must reconcile any later edits to old paths. No test assertions removed; full build pending.
+
+## Infrastructure CI and native ship layout
+- Configuration smoke and Java 21 clean build PASS on 43bd024 (CI 47799965299), but existing resource verifier failed on generated Badlands palette because it searched only authored src/main. Updated verifier to inspect actual processed models/textures and all packaged resources byte-for-byte, require authored source presence and reject unexpected source modifications, track declared transforms and generated directories. No production source or resource changed. New verifier CI pending.
+- 26 ship fixtures/resources relocated under tools/tests/ships/{iv,gametest,client,client-safety}; 25 exact blobs, IV PowerShell path/root adjusted. Four CI paths and Gradle paths updated. Ten CI path filters now cover extracted Gradle modules. No GameTest server/client launched by this work.
