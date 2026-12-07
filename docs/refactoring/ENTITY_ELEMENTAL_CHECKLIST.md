@@ -10,3 +10,5 @@ Baseline e8f918faa7fa3e2ba96deda3d659a929189147fc. Primary EarthSpirit, EarthSer
 - [ ] Deferred build, exact-source contracts and gameplay verification.
 
 Main only; no manual build or tests; no intentional balance or gameplay changes.
+
+EarthServantCombat owns attack recovery and idle sound timing; native collapse, home, owner/arena identity, target selection and original NBT state remain on EarthServant. EarthEntityRegistry and EarthAttributes centralize the three factory expressions and two attribute builders; existing holders/listeners and mutable EarthRules configuration retained. Remaining primary EarthSpirit combat and state boundaries. No build/test execution.

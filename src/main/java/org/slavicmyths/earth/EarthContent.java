@@ -21,9 +21,9 @@ import net.neoforged.neoforge.registries.*;
 import org.slavicmyths.registry.*;
 
 public final class EarthContent {
-    public static final DeferredHolder<EntityType<?>,EntityType<EarthSpirit>> BOSS=ModEntities.ENTITIES.register("earth_spirit",()->EntityType.Builder.of(EarthSpirit::new,MobCategory.MONSTER).sized(3.1F,6.35F).clientTrackingRange(16).updateInterval(1).build("slavicmyths:earth_spirit"));
-    public static final DeferredHolder<EntityType<?>,EntityType<EarthServant>> SERVANT=ModEntities.ENTITIES.register("earth_servant",()->EntityType.Builder.of(EarthServant::new,MobCategory.MONSTER).sized(.85F,1.4F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:earth_servant"));
-    public static final DeferredHolder<EntityType<?>,EntityType<EarthActor>> ACTOR=ModEntities.ENTITIES.register("earth_encounter_actor",()->EntityType.Builder.<EarthActor>of(EarthActor::new,MobCategory.MISC).sized(.6F,.6F).clientTrackingRange(16).updateInterval(1).build("slavicmyths:earth_encounter_actor"));
+    public static final DeferredHolder<EntityType<?>,EntityType<EarthSpirit>> BOSS=ModEntities.ENTITIES.register("earth_spirit",org.slavicmyths.entity.registry.EarthEntityRegistry::spirit);
+    public static final DeferredHolder<EntityType<?>,EntityType<EarthServant>> SERVANT=ModEntities.ENTITIES.register("earth_servant",org.slavicmyths.entity.registry.EarthEntityRegistry::servant);
+    public static final DeferredHolder<EntityType<?>,EntityType<EarthActor>> ACTOR=ModEntities.ENTITIES.register("earth_encounter_actor",org.slavicmyths.entity.registry.EarthEntityRegistry::actor);
     public static final DeferredHolder<Block,Block> SEAL=ModBlocks.BLOCKS.register("earth_heart_seal",EarthSeal::new);
     public static final DeferredHolder<Block,Block> PILLAR=ModBlocks.BLOCKS.register("earth_pillar_stone",()->new Block(BlockBehaviour.Properties.of().strength(3,1200).sound(SoundType.STONE)));
     public static final DeferredHolder<Block,Block> SHELTER=ModBlocks.BLOCKS.register("earth_shelter_stone",()->new Block(BlockBehaviour.Properties.of().strength(-1,3600000).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).sound(SoundType.STONE)));
@@ -43,8 +43,8 @@ public final class EarthContent {
     public static SoundEvent sound(String cue){return SOUNDS.get(cue).get();}
     public static void init(){org.slavicmyths.content.runes.RuneDefinition.ALL.put("earth_heart_iii",new org.slavicmyths.content.runes.RuneDefinition("earth_heart_iii",Map.of(),Set.of("armor")));}
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
-        e.put(BOSS.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,EarthRules.HEALTH).add(Attributes.MOVEMENT_SPEED,EarthRules.SPEED).add(Attributes.ATTACK_DAMAGE,EarthRules.MELEE_RAW).add(Attributes.FOLLOW_RANGE,38).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
-        e.put(SERVANT.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,EarthRules.SERVANT_HEALTH).add(Attributes.MOVEMENT_SPEED,EarthRules.SERVANT_SPEED).add(Attributes.ATTACK_DAMAGE,EarthRules.SERVANT_RAW).add(Attributes.FOLLOW_RANGE,18).build());
+        e.put(BOSS.get(),org.slavicmyths.entity.boss.elemental.rules.EarthAttributes.spirit().build());
+        e.put(SERVANT.get(),org.slavicmyths.entity.boss.elemental.rules.EarthAttributes.servant().build());
     }
     private EarthContent(){}
 }
