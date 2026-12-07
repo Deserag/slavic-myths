@@ -90,6 +90,6 @@ public final class Div extends PathfinderMob {
     private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){combat.advance(w,t,xs);}
     @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();combat.clearCapture();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putLongArray("DivReady",ready);CreatureHealthBalance.mark(n);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);long[] a=n.getLongArray("DivReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));finish();}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.savanna.persistence.SavannaBossSaveData.writeDiv(n,ready);CreatureHealthBalance.mark(n);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);org.slavicmyths.entity.boss.savanna.persistence.SavannaBossSaveData.readDiv(n,ready);finish();}
 }

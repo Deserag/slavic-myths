@@ -9,7 +9,9 @@ Baseline cd26bc23e541e965787135f566bd8c025f88aebc. Primary bosses Div, Polkan, S
 - [ ] Remaining rules and encounter review.
 - [x] Div and Skarapeya native projectile/hazard lifecycle.
 - [x] Shared native target admission and lookup.
-- [ ] Native attack execution, movement, Polkan threat/herd integration, persistence and registry review.
+- [x] Native attack execution and Polkan threat/herd integration.
+- [x] Native boss save schema and five boss-related entity factories.
+- [ ] Residual pursuit/roam and final rules/ownership review.
 - [ ] Deferred compile, contracts and runtime.
 
 Existing IDs, phase constants, health, cooldowns and synced data unchanged. No new tests or manual build.
@@ -33,3 +35,5 @@ DivAttackExecution owns original action dispatch and transient aim, flight origi
 SkarapeyaAttackExecution owns native timeline, transient aim, captive UUID and rescue damage. Original phase/poison sync slots remain on Skarapeya, with narrow package-only calls. Native random consumption, guard conditions, poison writes, melody order and hazard admission unchanged by extraction; death, finish and damage rescue use the same capture owner. No manual build or tests.
 
 PolkanAttackExecution now owns native attack sequence, charge journal, projectile launch and return, command deadline and transient throw state. Existing missile and guard callbacks delegate through unchanged method signatures. Sync owner and action clocks remain Polkan; reset order, cooldown, launch rejection and spear return retained. All three native attack timelines now extracted. No manual build or tests.
+
+SavannaBossSaveData owns existing boss cooldown arrays, herd flag and Skarapeya home/phase/poison fields; original partial array copying, missing keys, clamps and native health migrations retained. SavannaBossEntityRegistry owns five original factory expressions (Div, Polkan, Skarapeya, Polkan guard and missile). Deferred holders, registration order, attributes and native sync allocation sites stay unchanged. No ordinary savanna animal factory or reward change. Source review only; compile/runtime deferred.
