@@ -8137,5 +8137,20 @@
   "block.slavicmyths.banner.sail_ornament.brown": "Slavic geometric ornament",
   "block.slavicmyths.banner.sail_ornament.green": "Slavic geometric ornament",
   "block.slavicmyths.banner.sail_ornament.red": "Slavic geometric ornament",
-  "block.slavicmyths.banner.sail_ornament.black": "Slavic geometric ornament"
+  "block.slavicmyths.banner.sail_ornament.black": "Slavic geometric ornament",
+  "block.slavicmyths.deadbog_peat_soil": "Peaty Soil",
+  "block.slavicmyths.deadbog_peat": "Peat",
+  "block.slavicmyths.deadbog_mire": "Mire",
+  "block.slavicmyths.deadbog_moss": "Dead Bog Moss",
+  "block.slavicmyths.deadbog_moss_carpet": "Dead Bog Moss Carpet",
+  "block.slavicmyths.deadbog_stone": "Bog Stone",
+  "block.slavicmyths.deadbog_black_slate": "Black Slate",
+  "block.slavicmyths.deadbog_rooted_stone": "Root-bound Stone",
+  "block.slavicmyths.deadbog_rotten_log": "Rotten Log",
+  "block.slavicmyths.deadbog_rotten_planks": "Rotten Planks",
+  "block.slavicmyths.deadbog_vined_bricks": "Vine-covered Bricks",
+  "block.slavicmyths.deadbog_vined_planks": "Vine-covered Planks",
+  "block.slavicmyths.deadbog_vined_carved": "Vine-covered Carved Stone",
+  "block.slavicmyths.deadbog_vined_pillar": "Overgrown Pillar",
+  "biome.slavicmyths.dead_bog": "Dead Bog"
 }

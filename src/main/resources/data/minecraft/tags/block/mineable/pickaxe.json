@@ -202,6 +202,12 @@
     "slavicmyths:cracked_mountain_stone_bricks",
     "slavicmyths:ore_rubble",
     "slavicmyths:glowing_coal_block",
-    "slavicmyths:sun_heart"
+    "slavicmyths:sun_heart",
+    "slavicmyths:deadbog_stone",
+    "slavicmyths:deadbog_black_slate",
+    "slavicmyths:deadbog_rooted_stone",
+    "slavicmyths:deadbog_vined_bricks",
+    "slavicmyths:deadbog_vined_carved",
+    "slavicmyths:deadbog_vined_pillar"
   ]
 }

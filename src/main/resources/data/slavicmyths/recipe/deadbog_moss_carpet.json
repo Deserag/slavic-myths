@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:deadbog_moss"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_moss_carpet",
+    "count": 3
+  }
+}

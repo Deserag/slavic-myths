@@ -8153,5 +8153,20 @@
   "block.slavicmyths.banner.sail_ornament.brown": "Славянский геометрический орнамент",
   "block.slavicmyths.banner.sail_ornament.green": "Славянский геометрический орнамент",
   "block.slavicmyths.banner.sail_ornament.red": "Славянский геометрический орнамент",
-  "block.slavicmyths.banner.sail_ornament.black": "Славянский геометрический орнамент"
+  "block.slavicmyths.banner.sail_ornament.black": "Славянский геометрический орнамент",
+  "block.slavicmyths.deadbog_peat_soil": "Торфяная почва",
+  "block.slavicmyths.deadbog_peat": "Торф",
+  "block.slavicmyths.deadbog_mire": "Трясина",
+  "block.slavicmyths.deadbog_moss": "Гиблый мох",
+  "block.slavicmyths.deadbog_moss_carpet": "Ковёр гиблого мха",
+  "block.slavicmyths.deadbog_stone": "Болотный камень",
+  "block.slavicmyths.deadbog_black_slate": "Чёрный сланец",
+  "block.slavicmyths.deadbog_rooted_stone": "Камень, оплетённый корнями",
+  "block.slavicmyths.deadbog_rotten_log": "Гнилая древесина",
+  "block.slavicmyths.deadbog_rotten_planks": "Гнилые доски",
+  "block.slavicmyths.deadbog_vined_bricks": "Кирпичи с лозами",
+  "block.slavicmyths.deadbog_vined_planks": "Доски с лозами",
+  "block.slavicmyths.deadbog_vined_carved": "Резной камень с лозами",
+  "block.slavicmyths.deadbog_vined_pillar": "Заросшая колонна",
+  "biome.slavicmyths.dead_bog": "Гиблая топь"
 }

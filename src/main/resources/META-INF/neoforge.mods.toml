@@ -71,3 +71,6 @@ config="slavicmyths.exchange_accessories.mixins.json"
 
 [[mixins]]
 config="slavicmyths.savanna_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.deadbog.mixins.json"

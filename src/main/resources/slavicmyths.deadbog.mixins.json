@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.slavicmyths.world.biomes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "OverworldPresetMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
