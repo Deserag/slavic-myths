@@ -1,7 +1,7 @@
 name: Production Java 21
 on:
   push:
-    branches: [main, release]
+    branches: [main, release, refactor/repo-cleanup-infrastructure]
   pull_request:
     branches: [main, release]
   workflow_dispatch:
@@ -27,6 +27,13 @@ jobs:
         run: python tools/verify_current_resources.py
       - name: Book regression without starting Minecraft
         run: ./gradlew --no-daemon -I tools/book-offline.gradle checkBookOffline --console=plain
+      - name: Configure relocated ship and marine fixture groups without game launch
+        if: github.ref_name == 'refactor/repo-cleanup-infrastructure'
+        run: |
+          ./gradlew --no-daemon -Pocean26Check -Pocean26ClientProbe -PpharaohkaCheck -PbuyanOutpostCheck -PmarineArmorCheck -PmarineSurvey -PmarineVisual -PwolverineCheck tasks --all --console=plain > build/cleanup-fixture-tasks.txt
+          grep -q '^compileOcean26CheckJava' build/cleanup-fixture-tasks.txt
+          grep -q '^compileOcean26ClientProbeJava' build/cleanup-fixture-tasks.txt
+          grep -q '^verifyShipIVGeometry' build/cleanup-fixture-tasks.txt
       - uses: actions/upload-artifact@v4
         with:
           name: production-java21-jar
