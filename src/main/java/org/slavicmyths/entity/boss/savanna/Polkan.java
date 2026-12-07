@@ -34,7 +34,7 @@ public final class Polkan extends PathfinderMob {
     private long nextRoam,commandUntil;
     private Vec3 chargeDirection=Vec3.ZERO;
     public Polkan(EntityType<? extends Polkan> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,.9).add(Attributes.ATTACK_DAMAGE,26).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FOLLOW_RANGE,48);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossAttributes.polkan();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
     @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
