@@ -74,8 +74,8 @@ public final class CinderMob extends PathfinderMob {
  @Override public boolean canAttack(LivingEntity target){return kind!=Kind.SPARKLING&&!(target instanceof CinderMob)&&!target.getType().is(org.slavicmyths.combat.CombatTargeting.PROTECTED)&&super.canAttack(target);}
  @Override public boolean isAlliedTo(Entity entity){return entity instanceof CinderMob||super.isAlliedTo(entity);}
  @Override public boolean hurt(DamageSource source,float amount){boolean result=super.hurt(source,amount);if(result&&!level().isClientSide&&kind==Kind.ASH_SPIRIT&&source.getEntity() instanceof LivingEntity attacker&&canAttack(attacker)){anger=400;provoker=attacker.getUUID();setTarget(attacker);}return result;}
- public static int windup(Action a){return switch(a){case RING,SPIKES,VORTEX->36;case PHASE->40;case BITE->22;case CLAW,COAL->26;case SHIFT,SMOKE->16;case PULSE->24;default->0;};}
- private int duration(Action a){return windup(a)+switch(a){case RING->34;case VORTEX->70;case BITE->15;default->18;};}
+ public static int windup(Action a){return org.slavicmyths.entity.boss.nether.cinder.rules.CinderActionRules.windup(a);}
+ private int duration(Action a){return org.slavicmyths.entity.boss.nether.cinder.rules.CinderActionRules.duration(a);}
  private boolean runeSilenceBlocks(Action a){return kind!=Kind.ZHARENITSA&&(a==Action.SMOKE||a==Action.PULSE||a==Action.COAL)&&org.slavicmyths.content.runes.sisters.SisterRunes.silenced(this);}
  private void begin(Action a){if(runeSilenceBlocks(a))return;entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();setDeltaMovement(Vec3.ZERO);smokeVelocity=Vec3.ZERO;aim=getTarget()==null?position():kind==Kind.ZHARENITSA&&a==Action.COAL?getTarget().getEyePosition():getTarget().position();navigation.stop();playSound(CinderSounds.get(switch(a){case RING->"ring";case SPIKES->"spikes";case VORTEX->"vortex";case SHIFT,SMOKE->"shift";case PHASE->"phase";default->kind==Kind.COAL_CRAWLER?"crawler_warn":kind==Kind.ASH_SPIRIT?"spirit_warn":"pekelnik_warn";}),.65F,1);}
  @Override public void tick(){
@@ -108,13 +108,8 @@ public final class CinderMob extends PathfinderMob {
   getLookControl().setLookAt(target,25,25);
   double d=distanceToSqr(target);if(tickCount%10==0)navigation.moveTo(target,1.05);
   if(cooldown>0||!hasLineOfSight(target)||d>32*32)return;
-  switch(kind){
-   case COAL_CRAWLER->{if(d<100)begin(Action.BITE);}
-   case ASH_SPIRIT->begin(sequence++%2==0?Action.SMOKE:Action.PULSE);
-   case PEKELNIK->begin(d<12?Action.CLAW:Action.COAL);
-   case ZHARENITSA->{if(d>15*15||target.getY()>floorY()+3){begin(Action.COAL);break;}Action[] cycle=second()?new Action[]{Action.RING,Action.SPIKES,Action.COAL,Action.VORTEX,Action.SHIFT}:new Action[]{Action.RING,Action.SPIKES,Action.COAL,Action.SHIFT};Action chosen=cycle[Math.floorMod(sequence++,cycle.length)];if(chosen==Action.VORTEX&&d>8*8)chosen=Action.COAL;if(chosen==Action.SHIFT&&d>6*6)chosen=Action.SPIKES;begin(chosen);}
-   default->{}
-  }
+  Action selected=org.slavicmyths.entity.boss.nether.cinder.rules.CinderActionRules.select(kind,d,target,this::floorY,this::second,()->sequence++);
+  if(selected!=null)begin(selected);
  }
  private void telegraph(){if(!(level() instanceof ServerLevel s)||age%4!=0||age>windup(action()))return;
   if(action()==Action.SPIKES)for(int i=0;i<6;i++){Vec3 p=spikePoint(i);s.sendParticles(ParticleTypes.ASH,p.x,p.y+.15,p.z,5,.25,.05,.25,.01);}

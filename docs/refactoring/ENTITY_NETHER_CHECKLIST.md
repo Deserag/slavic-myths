@@ -10,3 +10,5 @@ Baseline 2a24357c9650c13da70f8eed52921b143dc04c05. Six subfamilies in entity/bos
 - [ ] Deferred compile, contract reconciliation, runtime acceptance.
 
 Owner instruction: main only, no manual build or tests, no new gameplay, no balance changes intended. This is source-level architectural work, not a verified build.
+
+Cinder slice: CinderActionRules now owns exact windup/duration and ordered per-kind action selection. Preserve strict distance checks, signed sequence modulo for Ash Spirit, floorMod for Zharenitsa, lazy floor/phase/sequence reads and selection before native rune-silence admission. Existing public windup facade and Action ordinals retained. Native combat, collision, NBT and encounter remain next. No build/test execution.
