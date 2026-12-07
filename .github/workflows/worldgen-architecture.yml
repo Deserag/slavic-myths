@@ -95,6 +95,11 @@ jobs:
       - run: python tools/refactoring/winter_boss_contract.py
       - run: python tools/refactoring/winter_sync_contract.py
       - run: python tools/refactoring/marine_boss_contract.py
+      - name: Marine boss ordered rule differential
+        run: |
+          mkdir -p build/refactoring/marine
+          javac --release 21 -d build/refactoring/marine src/main/java/org/slavicmyths/entity/boss/marine/rules/{DeepSeaSerpentRules,OceanZmeyRules,TsarPikeRules,StratimBirdRules,PharaohkaRules,ZhelvaRules}.java tools/refactoring/MarineRulesOffline.java
+          java -cp build/refactoring/marine org.slavicmyths.refactoring.MarineRulesOffline
       - name: Winter boss rule differential
         run: |
           mkdir -p build/refactoring/winter

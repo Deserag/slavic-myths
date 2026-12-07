@@ -5,7 +5,7 @@ Baseline ed6c9edc2c1b59b4f976587c8638e4f64259e444. Preserve balance, native IDs,
 - [x] Inventory six native entity classes / seven registered variants.
 - [x] Canonical native factories: MarineBossEntityRegistry. Original deferred holder and subscriber order unchanged; no item/trophy/bootstrap, loot or worldgen changes.
 - [x] Canonical six attribute builders: MarineBossAttributes, distinct Pharaohka leader/ordinary values.
-- [ ] Per-family pure action/phase/target policy and differential tests.
+- [x] Per-family pure action/phase/attack-priority policy and differential tests (CI pending; detailed target admission remains next).
 - [ ] Native movement, attack execution, grab/hold and encounter/summon state.
 - [ ] Multipart geometry and native ID/sync review; preserve PartEntity hierarchy and setId allocation.
 - [ ] Native persistence, legacy health migration and historical test review.
@@ -23,3 +23,5 @@ Baseline ed6c9edc2c1b59b4f976587c8638e4f64259e444. Preserve balance, native IDs,
 Keep native placement/reward subscribers in existing Content classes; factory suppliers delegate only. Mixed equipment classes remain Codex-owned. Exact source restoration for this slice integrated into entity migration gate. CI pending.
 
 Per-species pure rules now own action protocol IDs and ordered attack selection for all six classes. Original facade public constants remain compile-time aliases; attack callbacks and cooldown writes stay native, with lazy target admission/LOS/RNG predicates retained. Zhelva phase and selection/duration canonical. No balance change. Differential fixture still to add; CI pending.
+
+Added independent pure Java 21 differential fixture: 100000 seeded cases, strict boundary/NaN/infinity values, signed selection overflow inputs, exact ordered predicate invocation traces, phase/recovery/duration and original damage/HP. No game launch.
