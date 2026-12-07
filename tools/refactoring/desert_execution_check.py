@@ -18,6 +18,7 @@ for moved in ("DesertWeaponSpec", "DesertWeaponState", "DesertAbilityTuning", "D
     s = s.replace(f"\nimport org.slavicmyths.content.weapons.desert.{moved};\n", "\n", 1)
 for regional in ("AntContent", "AntMinionEntity", "RegionalDesertAccessories", "DesertAntSummons"):
     s = s.replace(f"\nimport org.slavicmyths.desert.{regional};\n", "\n", 1)
+s = s.replace("\nimport org.slavicmyths.content.accessories.desert.RegionalDesertAccessories;\n", "\n", 1)
 s = re.sub(r"\Apackage org\.slavicmyths\.desert;\n+", "package org.slavicmyths.desert;\n\n", s, count=1)
 assert ANT_FIXTURE["current_colony_case"] in s
 s = s.replace(ANT_FIXTURE["current_colony_case"], ANT_FIXTURE["original_colony_case"], 1)
