@@ -123,42 +123,12 @@ public final class RaftBoatEntity extends Boat {
     @Override public boolean hurt(DamageSource source, float amount) { return false; }
 
     private ListTag modulesForSaving() {
-        ListTag modules = new ListTag();
-        HolderLookup.Provider provider = registryAccess();
-        for (var entry : inventories.entrySet()) {
-            CompoundTag module = new CompoundTag();
-            module.putInt("Tile", entry.getKey());
-            module.putInt("Kind", kinds.getOrDefault(entry.getKey(), 0));
-            module.put("Items", entry.getValue().createTag(provider));
-            if (smelting.containsKey(entry.getKey())) {
-                SimpleContainerData data = smelting.get(entry.getKey());
-                module.putIntArray("FurnaceTicks", new int[]{data.get(0), data.get(1), data.get(2), data.get(3)});
-            }
-            modules.add(module);
-        }
-        return modules;
+        return RaftCargoPersistence.modulesForSaving(inventories, kinds, smelting, this::registryAccess);
     }
 
     private void unpackModules(CompoundTag tag) {
-        inventories.clear();
-        kinds.clear();
-        smelting.clear();
-        ListTag modules = tag.getList("Raft2511Modules", Tag.TAG_COMPOUND);
-        for (int i = 0; i < modules.size() && i < deckWidth() * deckLength(); i++) {
-            CompoundTag module = modules.getCompound(i);
-            int tile = module.getInt("Tile"), kind = module.getInt("Kind");
-            if (tile < 0 || tile >= deckWidth() * deckLength() || (kind < 1 || kind > 4) || kinds.containsKey(tile)) continue;
-            SimpleContainer inventory = new SimpleContainer(kind == 4 ? 3 : 27);
-            inventory.fromTag(module.getList("Items", Tag.TAG_COMPOUND), registryAccess());
-            kinds.put(tile, kind);
-            inventories.put(tile, inventory);
-            if (kind == 4) {
-                SimpleContainerData data = new SimpleContainerData(4);
-                int[] ticks = module.getIntArray("FurnaceTicks");
-                for (int j = 0; j < Math.min(4, ticks.length); j++) data.set(j, Math.max(0, ticks[j]));
-                smelting.put(tile, data);
-            }
-        }
+        RaftCargoPersistence.unpackModules(tag, inventories, kinds, smelting,
+                this::deckWidth, this::deckLength, this::registryAccess);
         syncKinds();
     }
 
@@ -195,26 +165,8 @@ public final class RaftBoatEntity extends Boat {
         int packedSails = version == 2 ? packed.getInt("RaftSails") : 0;
         int packedFlags = version == 2 ? packed.getInt("RaftFlags") : 0;
         if (packedSails < 0 || packedSails > raftSize().maxSails() || (packedFlags & ~7) != 0) return false;
-        ListTag modules = packed.getList("Raft2511Modules", Tag.TAG_COMPOUND);
-        if (modules.size() > deckWidth() * deckLength()) return false;
-        java.util.Set<Integer> seen = new java.util.HashSet<>();
-        for (int i = 0; i < modules.size(); i++) {
-            CompoundTag module = modules.getCompound(i);
-            int tile = module.getInt("Tile"), kind = module.getInt("Kind");
-            if (tile < 0 || tile >= deckWidth() * deckLength() || (kind < 1 || kind > 4) || !seen.add(tile) ||
-                    !module.contains("Items", Tag.TAG_LIST) ||
-                    module.getList("Items", Tag.TAG_COMPOUND).size() > (kind == 4 ? 3 : 27)) return false;
-            // Never silently convert corrupted or unsupported ItemStack data to EMPTY
-            // during placement. Round-trip each container before we spawn the vessel.
-            try {
-                ListTag stored = module.getList("Items", Tag.TAG_COMPOUND);
-                SimpleContainer check = new SimpleContainer(kind == 4 ? 3 : 27);
-                check.fromTag(stored, registryAccess());
-                if (!stored.equals(check.createTag(registryAccess()))) return false;
-            } catch (RuntimeException invalidCargo) {
-                return false;
-            }
-        }
+        if (!RaftCargoPersistence.validatePacked(packed, this::deckWidth, this::deckLength,
+                this::registryAccess)) return false;
         // Only transfer once the whole payload passed structural validation.
         // Validate rigging before loading any inventory, never after a partial transfer.
         try { unpackModules(packed); }
