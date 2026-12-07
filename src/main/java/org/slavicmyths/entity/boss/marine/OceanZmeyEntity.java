@@ -159,48 +159,13 @@ public final class OceanZmeyEntity extends Monster {
         if(closest!=null)setTarget(closest);
     }
     private void faceTarget(LivingEntity target){
-        Vec3 direction=target.position().subtract(position());
-        if(direction.horizontalDistanceSqr()<.0001)return;
-        float goal=(float)(Mth.atan2(-direction.x,direction.z)*Mth.RAD_TO_DEG);
-        setYRot(getYRot()+Mth.clamp(Mth.wrapDegrees(goal-getYRot()),-15F,15F));
-        setYHeadRot(getYRot());setYBodyRot(getYRot());
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.oceanFaceTarget(this,target);
     }
     private void moveToward(Vec3 destination,double speed){
-        Vec3 delta=destination.subtract(position());
-        if(delta.lengthSqr()<.01)return;
-        float goal=(float)(Mth.atan2(-delta.x,delta.z)*Mth.RAD_TO_DEG);
-        setYRot(getYRot()+Mth.clamp(Mth.wrapDegrees(goal-getYRot()),-13F,13F));
-        setYHeadRot(getYRot());setYBodyRot(getYRot());
-        double inertia=delta.lengthSqr()<8*8?.48:.70;
-        Vec3 motion=getDeltaMovement().scale(inertia)
-            .add(delta.normalize().scale(speed*(1-inertia)));
-        if(airborne()&&!clearFlight(motion)){
-            setDeltaMovement(getDeltaMovement().scale(.35));return;
-        }
-        BlockPos next=BlockPos.containing(position().add(motion.scale(3)));
-        if(!level().hasChunkAt(next))return;
-        if(!level().getBlockState(next).getCollisionShape(level(),next).isEmpty())
-            motion=new Vec3(-motion.z,.1,motion.x).scale(.45);
-        motion=org.slavicmyths.combat.LargeMobClearance.steer(this,motion);
-        setDeltaMovement(motion);hasImpulse=true;
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.oceanMoveToward(this,destination,speed,this::airborne,this::clearFlight);
     }
     private boolean clearFlight(Vec3 velocity){
-        if(!level().noCollision(this,getBoundingBox().expandTowards(velocity).inflate(.25)))return false;
-        Vec3 horizontal=velocity.multiply(1,0,1);
-        if(horizontal.lengthSqr()<.0001)horizontal=forward();
-        else horizontal=horizontal.normalize();
-        Vec3 side=new Vec3(-horizontal.z,0,horizontal.x);
-        for(int step=1;step<=3;step++){
-            Vec3 center=position().add(velocity.scale(step));
-            for(int sign:new int[]{-1,1})
-                for(int span=4;span<=8;span+=4){
-                    BlockPos p=BlockPos.containing(center.add(side.scale(sign*span)).add(0,2,0));
-                    if(!level().hasChunkAt(p)
-                        ||!level().getBlockState(p).getCollisionShape(level(),p).isEmpty())
-                        return false;
-                }
-        }
-        return true;
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.oceanClearFlight(this,velocity,this::forward);
     }
     private void damageArc(double distance,double width,float damage,boolean rear){
         org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanArc(this,distance,width,damage,rear,this::forward,this::headPosition,this::attackable,hit);

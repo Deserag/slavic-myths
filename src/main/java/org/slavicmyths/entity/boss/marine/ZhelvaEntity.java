@@ -222,39 +222,10 @@ public final class ZhelvaEntity extends Monster {
     }
     private Vec3 patrolPoint;
     void swimToward(Vec3 target, double speed) {
-        if (!isInWaterOrBubble()) return;
-        Vec3 delta = target.subtract(position()).multiply(1, 0, 1);
-        if (delta.lengthSqr() < .2) {
-            setDeltaMovement(getDeltaMovement().scale(.72));
-            return;
-        }
-        turnTo(target);
-        Vec3 step = delta.normalize().scale(speed);
-        // Never follow a flying player vertically. Patrol near the seafloor.
-        double vertical = home == null ? 0 : Mth.clamp((home.y - getY()) * .025, -.045, .045);
-        Vec3 motion = getDeltaMovement().scale(.72).add(step.scale(.28)).add(0, vertical, 0);
-        if (!clearSwimMotion(motion)) {
-            Vec3 direction=delta.normalize();
-            boolean found=false;
-            for(double angle:new double[]{Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,3*Math.PI/4,-3*Math.PI/4}){
-                double x=direction.x*Math.cos(angle)-direction.z*Math.sin(angle);
-                double z=direction.x*Math.sin(angle)+direction.z*Math.cos(angle);
-                Vec3 side=new Vec3(x*Math.min(speed,.18),vertical,z*Math.min(speed,.18));
-                if(clearSwimMotion(side)){motion=side;found=true;break;}
-            }
-            if(!found){setDeltaMovement(Vec3.ZERO);return;}
-        }
-        setDeltaMovement(motion);
-        hasImpulse = true;
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.zhelvaSwim(this,target,speed,this::turnTo,()->home,this::clearSwimMotion);
     }
     private boolean clearSwimMotion(Vec3 motion){
-        var swept=getBoundingBox().expandTowards(motion.scale(4)).deflate(.001);
-        // Check loaded bounds before collision queries; steering never generates terrain.
-        for(double x:new double[]{swept.minX,swept.maxX})for(double z:new double[]{swept.minZ,swept.maxZ})
-            if(!level().hasChunkAt(BlockPos.containing(x,getY(),z)))return false;
-        BlockPos destination=BlockPos.containing(position().add(motion.scale(4)));
-        return level().getFluidState(destination).is(net.minecraft.tags.FluidTags.WATER)
-            &&level().noCollision(this,swept);
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.zhelvaClearSwim(this,motion);
     }
     void begin(int next, int duration, Vec3 point) {
         entityData.set(ACTION, next);

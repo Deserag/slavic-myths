@@ -194,31 +194,10 @@ public final class DeepSeaSerpentEntity extends Monster {
             server.sendParticles(ParticleTypes.BUBBLE,getX(),getY()+1,getZ(),n,1.7,.9,1.7,.09);
     }
     private boolean freeWater(Vec3 candidate){
-        BlockPos base=BlockPos.containing(candidate);
-        for(int y=-1;y<=1;y++)
-            for(int x=-1;x<=1;x++)
-                for(int z=-1;z<=1;z++){
-                    BlockPos pos=base.offset(x,y,z);
-                    if(!level().getFluidState(pos).is(FluidTags.WATER)
-                        || !level().getBlockState(pos).getCollisionShape(level(),pos).isEmpty())
-                        return false;
-                }
-        AABB target=getBoundingBox().expandTowards(candidate.subtract(position()));
-        return level().noCollision(this,target);
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.serpentFreeWater(this,candidate);
     }
     private void steer(Vec3 toward,double speed) {
-        if(!wet()||toward.lengthSqr()<.0001)return;
-        Vec3 wish=toward.normalize().scale(speed);
-        Vec3 desired=getDeltaMovement().scale(.72).add(wish.scale(.28));
-        if(desired.lengthSqr()>speed*speed)desired=desired.normalize().scale(speed);
-        if(!freeWater(position().add(desired.scale(3)))){
-            // Broaden the turn away from the shore/ships/bottom before moving.
-            Vec3 side=new Vec3(-toward.z,.12,toward.x);
-            if(freeWater(position().add(side.normalize().scale(2))))
-                desired=side.normalize().scale(speed*.65);
-            else desired=Vec3.ZERO;
-        }
-        setDeltaMovement(desired);hasImpulse=true;
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.serpentSteer(this,toward,speed,this::wet,this::freeWater);
     }
     @Override public void aiStep(){
         super.aiStep();
@@ -327,17 +306,7 @@ public final class DeepSeaSerpentEntity extends Monster {
         org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.serpentVortex(this,phaseTicks,this::center,this::prey,vortexHit,this::bubbles);
     }
     private void seekWater(){
-        for(int d=1;d<=7;d++)for(int x=-d;x<=d;x++)for(int z=-d;z<=d;z++){
-            BlockPos p=blockPosition().offset(x,-1,z);
-            if(level().getFluidState(p).is(FluidTags.WATER)){
-                Vec3 move=Vec3.atCenterOf(p).subtract(position());
-                if(move.lengthSqr()>.01){
-                    setDeltaMovement(getDeltaMovement().scale(.65).add(move.normalize().scale(.12)));
-                    hasImpulse=true;
-                }
-                return;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.returnToWater(this,1,7,.01,.65,.12);
     }
     private void wander(){
         if(--wanderTicks>0)return;

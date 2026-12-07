@@ -250,21 +250,10 @@ public final class TsarPikeEntity extends Monster {
         return to.lengthSqr()>.1 && forward().dot(to.normalize())<.4;
     }
     private void rush(LivingEntity target,double strength){
-        Vec3 dir=target.position().add(0,target.getBbHeight()*.5,0)
-            .subtract(position().add(0,getBbHeight()*.52,0));
-        if(dir.lengthSqr()>.1){
-            Vec3 velocity=dir.normalize().scale(strength);
-            BlockPos next=BlockPos.containing(position().add(velocity.scale(2)));
-            if(level().getFluidState(next).is(FluidTags.WATER)
-                || (action()==LEAP && level().getBlockState(next).isAir())){
-                setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(this,getDeltaMovement().scale(.25).add(velocity)));hasImpulse=true;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.pikeRush(this,target,strength,()->action()==LEAP);
     }
     private boolean nearSurface(){
-        return level().getFluidState(blockPosition()).is(FluidTags.WATER)
-            && (!level().getFluidState(blockPosition().above(2)).is(FluidTags.WATER)
-                || !level().getFluidState(blockPosition().above(3)).is(FluidTags.WATER));
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.pikeNearSurface(this);
     }
     private void tickLeap(LivingEntity target){
         if(phaseTicks==23){
@@ -285,17 +274,7 @@ public final class TsarPikeEntity extends Monster {
         if(phaseTicks==1) returnToWater();
     }
     private void returnToWater(){
-        for(int d=0;d<=5;d++)for(int x=-d;x<=d;x++)for(int z=-d;z<=d;z++){
-            BlockPos p=blockPosition().offset(x,-1,z);
-            if(level().getFluidState(p).is(FluidTags.WATER)){
-                Vec3 to=Vec3.atCenterOf(p).subtract(position());
-                if(to.lengthSqr()>.1){
-                    Vec3 push=to.normalize().scale(.16);
-                    setDeltaMovement(getDeltaMovement().scale(.7).add(push));hasImpulse=true;
-                }
-                return;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.returnToWater(this,0,5,.1,.7,.16);
     }
     private void holdVictim(){
         if(!(level() instanceof ServerLevel server)){releaseVictim();return;}

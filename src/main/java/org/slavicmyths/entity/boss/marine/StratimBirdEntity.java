@@ -149,34 +149,13 @@ public final class StratimBirdEntity extends Monster {
         return true;
     }
     private boolean clear(Vec3 destination){
-        Vec3 movement=destination.subtract(position());
-        int steps=Math.max(1,Mth.ceil(movement.length()/1.5));
-        for(int i=1;i<=steps;i++){
-            Vec3 delta=movement.scale(i/(double)steps);
-            Vec3 sample=position().add(delta);
-            if(!hasWingClearance(level(),sample,movement))return false;
-            if(!level().noCollision(this,getBoundingBox().expandTowards(delta).inflate(.35)))return false;
-        }
-        return true;
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.stratimClear(this,destination,StratimBirdEntity::hasWingClearance);
     }
     private void fly(Vec3 destination,double speed){
-        Vec3 delta=destination.subtract(position());
-        if(delta.lengthSqr()<.02){setDeltaMovement(getDeltaMovement().scale(.72));return;}
-        Vec3 desired=delta.normalize().scale(speed);
-        Vec3 next=getDeltaMovement().scale(.70).add(desired.scale(.30));
-        if(next.lengthSqr()>speed*speed)next=next.normalize().scale(speed);
-        if(!clear(position().add(next.scale(3)))){
-            Vec3 raised=position().add(0,4,0);
-            Vec3 lateral=position().add(-next.z*5,1,next.x*5);
-            if(clear(raised))next=new Vec3(0,.16,0);
-            else if(clear(lateral))next=new Vec3(-next.z*.6,.06,next.x*.6);
-            else next=Vec3.ZERO;
-        }
-        setDeltaMovement(next);hasImpulse=true;
-        if(next.horizontalDistanceSqr()>.001){
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.stratimFly(this,destination,speed,this::clear,next->{
             setYRot((float)(Mth.atan2(-next.x,next.z)*Mth.RAD_TO_DEG));
             yBodyRot=getYRot();yHeadRot=getYRot();
-        }
+        });
     }
     private void hitArea(double radius,float damage,double push,int limit){
         if(!(level() instanceof ServerLevel))return;
