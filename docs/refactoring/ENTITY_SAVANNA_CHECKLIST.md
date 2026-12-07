@@ -22,3 +22,5 @@ SkarapeyaHazards owns zones, waves, bolts and shared poison exposure admission. 
 SavannaTargeting centralizes ordinary and poison admission separately (different native alive checks), shared 64-block candidate query and UUID resolution. Polkan's hostile threat and species/guard exclusions are retained. No target selection semantics intentionally changed. Build/test deferred.
 
 PolkanHerdEncounter owns the all-or-nothing native eight-guard spawn transaction, dungeon metadata, placement order and rollback. Existing SavedData registration and success callback retained. PolkanThreat owns per-instance transient deadlines, provocation and deterministic distance/UUID candidate ordering. No spawn or hostility behavior changes intended; build/test deferred.
+
+PolkanGuardExecution owns guard membership, release, formation, target assignment, cooldown and charge/strike tick. The original guardStep entry point remains the compatibility facade used by SavannaAnimal. Package-only read access to candidate selection and command deadline; no independent guard or command clock introduced. No build/test execution.
