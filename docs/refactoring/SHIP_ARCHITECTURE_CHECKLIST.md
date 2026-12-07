@@ -1,0 +1,22 @@
+# Ship architecture — main (2026-12-07)
+
+Baseline 8cc939048c91f247f1ce6469d83b060b2e38a0ad. The current owner-assigned architecture work is strictly source separation; no ship design, motion, balance, geometry, controls or resource changes. No rejected historical code is imported; ship-release-20261111 and release branches remain untouched. Existing safeguards in SHIP_RESTART_LOCK_20261113.md and SHIP_MOTION_RELEASE_20261111.md remain applicable to behavior/visual changes.
+
+## Ownership map from current FirstShipEntity (2,298 lines)
+
+- Native SynchedEntityData (11 original fields) and entity lifecycle remain with FirstShipEntity; preserve allocation order and packet contract.
+- Module index, legacy grid address and placement policy (tileId, tileAt, structuralCell) now belong to ShipModuleGrid; FirstShipHull remains the geometry owner. Module char buffer, validation, inventory and native state remain with the entity.
+- Passenger attachment/dismount (positionRider, getDismountLocationForPassenger, removePassenger, confirmDismount) retain native callbacks and moving-deck separation; do not alter pose interpolation.
+- Native block packing/loading and modular upgrades (storeModules, loadPacked, packed, upgradeModularInWorld, packWithKey) preserve validation, quarantine, rollback and old saves.
+- Cargo interactions, slots and heat state (placeMovingCargo, openMovingCargo, movingDoubleChest, useMovingDoor, breakMovingBlock, movingCargoSlots, movingCargoHeat, syncMovingCargo) need separate boundary review. Inventory/crafting balance and furnace behavior are frozen.
+- Motion/flight (beginContinuousMotion, tick, flightHelm, continuousHelm, helmStep) coordinate ShipMovingContraption, ShipRigidMotion, world-block transitions and client pose. Preserve native ordering, full hull collision and the previous-pose snapshot before movement.
+- Persistence (addAdditionalSaveData, readAdditionalSaveData) remains on original native lifecycle pending exact key/default inventory.
+
+## Checklist
+
+- [x] Inventory principal FirstShipEntity responsibilities; read current acceptance and quarantine rules.
+- [x] First narrow pilot: ShipModuleGrid owns the unchanged 3 grid methods and cell count. Existing FirstShipEntity.tileAt public signature and private callers retained. Exact source reconstructed before publication; hull, movement, collision and resource files untouched.
+- [ ] Review cargo/persistence and state boundaries before subsequent extraction.
+- [ ] Review passenger/motion and client dependencies without changing native behavior.
+- [ ] Review remaining ship/raft implementations and cross-module boundaries.
+- [ ] Deferred build, exact-source gates, old-save round trips, multiplayer/visual and performance acceptance. No manual build/tests or game launch.
