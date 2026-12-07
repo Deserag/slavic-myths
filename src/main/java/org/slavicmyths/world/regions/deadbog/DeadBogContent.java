@@ -64,6 +64,7 @@ public final class DeadBogContent {
         add("deadbog_bog_lily", () -> new WaterlilyBlock(props(Blocks.LILY_PAD)));
         ModFeatures.FEATURES.register("deadbog_surface", DeadBogSurface::new);
         ModFeatures.FEATURES.register("deadbog_nature", DeadBogNatureFeature::new);
+        ModFeatures.FEATURES.register("deadbog_caves", DeadBogCaveFeature::new);
     }
     private static BlockBehaviour.Properties props(Block template) { return BlockBehaviour.Properties.ofFullCopy(template); }
     private static void add(String id, Supplier<Block> factory) {
