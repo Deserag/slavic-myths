@@ -11,7 +11,7 @@
 - Load-dependent heel, recoverable capsize; a single player can manually right the little raft more slowly than multiple players.
 - Create is **not** a required dependency for Slavic Myths. Investigation of a standalone physics adapter (e.g. Sable) is allowed only after compatibility and licensing checks. Later upgrades lead from raft to sailboat, full ship, and a fairy-tale flying ship (not an airship).
 
-## Contents
+## Contents (historical prototype, now in `tools/tests/ships/prototype/`)
 
 - `Raft26.java`: dependency-free Java 21 **logical state simulator**, intentionally outside `src/main`. Simulates bounded 3×3 deck coordinates, 4 occupant identities, one rower, water-only movement, equipment whitelist, separate local cargo slots, cargo weight, heel/capsize, single/multiple pusher recovery, bounded versioned snapshots and guarded packing.
 - `Raft26Proof.java`: 24 deterministic logical assertions.
@@ -20,7 +20,7 @@ Run from repository root with Java 21:
 
 ```bash
 mkdir -p /tmp/raft26-proof
-javac -encoding UTF-8 -d /tmp/raft26-proof experimental/raft26/Raft26.java experimental/raft26/Raft26Proof.java
+javac -encoding UTF-8 -d /tmp/raft26-proof tools/tests/ships/prototype/Raft26.java tools/tests/ships/prototype/Raft26Proof.java
 java -ea -cp /tmp/raft26-proof org.slavicmyths.ships.prototype.Raft26Proof
 ```
 
