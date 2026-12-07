@@ -202,6 +202,12 @@
     "slavicmyths:cracked_mountain_stone_bricks",
     "slavicmyths:ore_rubble",
     "slavicmyths:glowing_coal_block",
-    "slavicmyths:sun_heart"
+    "slavicmyths:sun_heart",
+    "slavicmyths:silent_stone",
+    "slavicmyths:silent_stone_rubble",
+    "slavicmyths:silent_stone_growth",
+    "slavicmyths:silent_stone_slab",
+    "slavicmyths:silent_stone_stairs",
+    "slavicmyths:silent_stone_wall"
   ]
 }
