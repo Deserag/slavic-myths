@@ -8,7 +8,7 @@ def require(ok,label):
  if not ok:raise AssertionError(label)
  checks.append(label)
 def java(file):return (J/file).read_text(encoding='utf-8')
-source=java('rpg/Runes.java');old=subprocess.check_output(['git','show','b76160800223267abc04e7c6d46812dfba8976dc:src/main/java/org/slavicmyths/rpg/Runes.java'],cwd=R).decode()
+source=java('rpg/Runes.java');old=subprocess.check_output(['git','show','b76160800223267abc04e7c6d46812dfba8976dc:src/main/java/org/slavicmyths/content/runes/Runes.java'],cwd=R).decode()
 def ids(s):return re.findall(r'"([a-z_0-9]+)"',s.split('IDS={',1)[1].split('};',1)[0])
 original,current=ids(old),ids(source);new=['counterstrike_iii','hunter_iii','last_stand_iii','depths_iii','veles_oath_iv']
 require(len(original)==37 and current[:37]==original and current[37:]==new and len(set(current))==42,'37 original ordered IDs + five unique additions')

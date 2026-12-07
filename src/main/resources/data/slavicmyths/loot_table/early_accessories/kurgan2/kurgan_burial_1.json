@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:kurgan/burial"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/common",
+          "weight": 88
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/uncommon",
+          "weight": 12
+        }
+      ]
+    }
+  ]
+}

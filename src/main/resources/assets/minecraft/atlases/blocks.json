@@ -15,6 +15,54 @@
     {
       "type": "minecraft:single",
       "resource": "slavicmyths:entity/great_poloz_head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/cursed_volkolak"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/likho_one_eyed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/mor/likho"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/skim_beast"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/tugarin_phase2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/underground/large_podzemnik"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/morovoy_fire_zmey_albedo"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/morovoy_raven"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/nine_mor_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/northern_wolverine"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/pike"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "slavicmyths:entity/winter_owl"
     }
   ]
 }

@@ -1,4 +1,8 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -43,6 +47,7 @@ public final class LargeCampPiece extends TemplateStructurePiece {
  private String name;private UUID camp;private long processed;private boolean bossProcessed;
  public LargeCampPiece(StructureTemplateManager tm,String n,BlockPos p,UUID id){super(CampStructures.LARGE_PIECE.get(),0,tm,ResourceLocation.fromNamespaceAndPath("slavicmyths","stronghold/"+n),"slavicmyths:stronghold/"+n,settings(),p);name=n;templatePosition=p;camp=id;load(tm);}
  public LargeCampPiece(StructureTemplateManager tm,CompoundTag n){super(CampStructures.LARGE_PIECE.get(),modernTag(n),tm,id->settings());name=n.getString("StrongholdTemplate");if(name.isEmpty())name=n.getString("Template");camp=n.getUUID("Camp");processed=n.getLong("Processed");bossProcessed=n.getBoolean("BossProcessed");preparedTerrain=n.getBoolean("PreparedTerrain");load(tm);}
+ public UUID campId(){return camp;}
  public BlockPos nightingaleArrival(){return name.equals("nightingale_yard")?templatePosition.offset(18,1,25):null;}
 private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(boundingBox.minX(),boundingBox.minY()-10,boundingBox.minZ()-10,boundingBox.maxX(),boundingBox.maxY(),boundingBox.maxZ());}
  private static StructurePlaceSettings settings(){return new StructurePlaceSettings().setIgnoreEntities(true).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);}
@@ -63,11 +68,17 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
   if(!preparedTerrain&&!name.contains("yard")&&!name.startsWith("cache")&&!name.startsWith("tower"))org.slavicmyths.worldgen.FoundationApproach.place(w,g,clip,templatePosition,template.getSize().getX()/2,10,org.slavicmyths.wood.Woodlands.SETS.get("pine").get("stairs").defaultBlockState());
   return;
  }
+ private String earlyLoot(BlockPos pos,String role){
+  String base=org.slavicmyths.loot.StructureRewards276.stronghold(name,role);
+  if(!base.endsWith("_main"))return base;
+  var first=template.filterBlocks(templatePosition,placeSettings,Blocks.STRUCTURE_BLOCK,false).stream().filter(i->i.nbt()!=null&&i.nbt().getString("metadata").equals("loot:ataman")).map(StructureTemplate.StructureBlockInfo::pos).min(java.util.Comparator.comparingLong(BlockPos::asLong));
+  return first.isPresent()&&first.get().equals(pos)?"early_accessories/camp_3":base;
+ }
  @Override protected void handleDataMarker(String marker,BlockPos pos,ServerLevelAccessor w,RandomSource r,BoundingBox clip){
   if(!clip.isInside(pos))return;String[]parts=marker.split(":");StrongholdRecords records=StrongholdRecords.get(w.getLevel());
   if(parts[0].equals("nightingale")){w.setBlock(pos,Blocks.AIR.defaultBlockState(),2);if(!bossProcessed&&!records.nightingaleProcessed(camp)){NightingaleEntity boss=ModEntities.NIGHTINGALE.get().create(w.getLevel());boss.camp=camp;boss.home=pos;boss.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,180,0);boss.setUUID(UUID.nameUUIDFromBytes((camp+":nightingale").getBytes(StandardCharsets.UTF_8)));if(w.addFreshEntity(boss)){bossProcessed=true;w.getLevel().getServer().execute(()->records.nightingaleSpawned(camp));}}return;}
   if(parts[0].equals("bell")){w.setBlock(pos,Furniture.get("signal_bell").defaultBlockState(),2);w.getLevel().getServer().execute(()->records.bell(camp,Integer.parseInt(parts[1]),pos.immutable()));return;}
-  if(parts[0].equals("loot")){if(w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity existing&&(existing.getPersistentData().getBoolean("SlavicStrongholdLoot")||existing.getLootTable()!=null||!existing.isEmpty()))return;w.setBlock(pos,Blocks.BARREL.defaultBlockState(),2);net.minecraft.world.level.block.entity.BlockEntity tile=w.getBlockEntity(pos);if(tile instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container){container.getPersistentData().putBoolean("SlavicStrongholdLoot",true);container.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths","chests/stronghold_"+parts[1])),camp.getLeastSignificantBits()^pos.asLong());}return;}
+  if(parts[0].equals("loot")){if(w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity existing&&(existing.getPersistentData().getBoolean("SlavicStrongholdLoot")||existing.getLootTable()!=null||!existing.isEmpty()))return;w.setBlock(pos,Blocks.BARREL.defaultBlockState(),2);net.minecraft.world.level.block.entity.BlockEntity tile=w.getBlockEntity(pos);if(tile instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container){container.getPersistentData().putBoolean("SlavicStrongholdLoot",true);container.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths",earlyLoot(pos,parts[1]))),camp.getLeastSignificantBits()^pos.asLong());}return;}
   if(parts[0].equals("rack")){w.setBlock(pos,Furniture.get("pine_weapon_rack").defaultBlockState(),2);if(w.getBlockEntity(pos)instanceof RackTile){RackTile rack=(RackTile)w.getBlockEntity(pos);rack.weapon=new ItemStack(parts[1].equals("bow")?Items.BOW:Items.IRON_SWORD);rack.setChanged();}return;}
   if(!parts[0].equals("spawn"))return;int slot=Integer.parseInt(parts[2]);w.setBlock(pos,Blocks.AIR.defaultBlockState(),2);if((processed&(1L<<slot))!=0||records.processed(camp,slot))return;
   String role=parts[1];Entity entity;

@@ -1,4 +1,10 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.armor.unique.ClearSightNetwork;
+import org.slavicmyths.content.armor.unique.UniqueEquipment;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentEvents;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentRules;
+import org.slavicmyths.content.armor.unique.WindBootsMomentum;
+import org.slavicmyths.content.runes.Runes;
 
 import java.util.*;
 import net.minecraft.gametest.framework.*;
@@ -14,7 +20,7 @@ import net.minecraft.world.item.armortrim.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.effect.*;
 import net.neoforged.neoforge.gametest.*;
-import org.slavicmyths.equipment.*;
+import org.slavicmyths.content.armor.unique.*;
 import org.slavicmyths.registry.*;
 import org.slavicmyths.rpg.*;
 import org.slavicmyths.item.ItemState;

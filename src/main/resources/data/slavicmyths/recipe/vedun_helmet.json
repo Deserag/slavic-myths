@@ -1,0 +1,25 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_helmet"
+    },
+    {
+      "item": "slavicmyths:large_animal_bone"
+    },
+    {
+      "item": "slavicmyths:large_animal_bone"
+    },
+    {
+      "item": "slavicmyths:ancient_sign"
+    },
+    {
+      "item": "slavicmyths:amber"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:vedun_helmet",
+    "count": 1
+  },
+  "copy_components": true
+}

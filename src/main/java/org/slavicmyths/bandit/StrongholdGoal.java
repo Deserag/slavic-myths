@@ -1,4 +1,7 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+
 import java.util.*;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.LivingEntity;

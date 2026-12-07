@@ -15,18 +15,76 @@ public final class PlayerWeaponPose {
  public enum Shape { BLADE,HEAVY,SPEAR,POLEAXE,SICKLE,STAFF,KNIFE,SULITSA,WHIP }
  private static final Map<String,Shape> IDS=new HashMap<>();
  static {
+  add(Shape.BLADE,"desert_sword","desert_glass_blade","scorpion_double_sting","four_winds_fists");
+  add(Shape.KNIFE,"stinger_dagger","sand_sling");
+  add(Shape.HEAVY,"desert_axe","desert_mace","dune_mace","buried_hammer");
+  add(Shape.POLEAXE,"desert_halberd","lamya_weapon");
+  add(Shape.SICKLE,"desert_scythe");add(Shape.STAFF,"hala_solar_staff","colony_scepter");add(Shape.WHIP,"quicksand_whip");
   add(Shape.BLADE,"bone_knife","silver_dagger","ancient_carolingian_sword","restored_carolingian_sword","silver_sword","perunite_sword","tugarin_sword","trophy_kalin_sabre","nightingale_dagger");
-  add(Shape.HEAVY,"club","wooden_mace","stone_mace","mace","silver_mace","perunite_mace","battle_axe","chekan","ancient_chekan","thunder_axe");
-  add(Shape.SPEAR,"ancient_spear","restored_spear","spear","gold_spear","iron_spear","silver_spear","diamond_spear","perunite_spear","netherite_spear","pool_spear","thunder_spear","victor_spear");
+  add(Shape.HEAVY,"gneteya_great_hammer","ashen_greatsword","club","wooden_mace","stone_mace","mace","silver_mace","perunite_mace","battle_axe","chekan","ancient_chekan","thunder_axe");
+  add(Shape.SPEAR,"navya_ostroga","ancient_spear","restored_spear","spear","gold_spear","iron_spear","silver_spear","diamond_spear","zhara_spear","perunite_spear","netherite_spear","pool_spear","thunder_spear","victor_spear");
   add(Shape.POLEAXE,"berdysh");add(Shape.SICKLE,"noon_sickle");add(Shape.STAFF,"carved_staff","storm_staff","veles_staff","likho_staff");
   for(String metal:new String[]{"stone","gold","iron","silver","diamond","perunite","netherite"}){add(Shape.KNIFE,metal+"_throwing_knife");add(Shape.SULITSA,metal+"_sulitsa");}
-  add(Shape.WHIP,"poloz_whip");
+  add(Shape.KNIFE,"shadow_throwing_knife");
+  add(Shape.WHIP,"poloz_whip","skarapeya_whip");
+  add(Shape.BLADE,"badlands_sword","badlands_malachite_gauntlets");add(Shape.HEAVY,"badlands_axe","badlands_mace","badlands_gold_tongs");add(Shape.SPEAR,"badlands_spear");add(Shape.POLEAXE,"badlands_berdysh");add(Shape.SICKLE,"badlands_scythe");add(Shape.STAFF,"badlands_wind_horn","badlands_aspid_furnace","badlands_clay_heart","badlands_copper_crown");
+  add(Shape.BLADE,"steppe_sword","div_claws","hyena_knuckles","skarapeya_blade");
+  add(Shape.KNIFE,"jackal_daggers","skarapeya_needle");
+  add(Shape.HEAVY,"steppe_axe","steppe_mace","polkan_axe");
+  add(Shape.SPEAR,"steppe_spear","polkan_spear");add(Shape.POLEAXE,"steppe_halberd");add(Shape.SICKLE,"steppe_scythe");add(Shape.STAFF,"div_staff","steppe_veles_staff","skarapeya_gusli");
  }
  private static void add(Shape shape,String... names){for(String name:names)if(IDS.put(name,shape)!=null)throw new IllegalStateException(name);}
  public static Map<String,Shape> coverage(){return java.util.Collections.unmodifiableMap(IDS);}
  public static void apply(PlayerModel<?> model,LivingEntity entity,float age){
   if(!(entity instanceof net.minecraft.client.player.AbstractClientPlayer)||entity.isFallFlying()||entity.isVisuallySwimming()||entity.isSleeping())return;
   poseHand(model,entity,HumanoidArm.RIGHT,age);poseHand(model,entity,HumanoidArm.LEFT,age);
+  if((entity.getMainHandItem().getItem() instanceof org.slavicmyths.content.weapons.nether.NetherWeapons.Greatsword||entity.getMainHandItem().getItem() instanceof org.slavicmyths.sisters.GneteyaGreatHammer||twoHanded(entity))&&entity.getOffhandItem().isEmpty()){
+   boolean left=entity.getMainArm()==HumanoidArm.LEFT;ModelPart primary=left?model.leftArm:model.rightArm,support=left?model.rightArm:model.leftArm;
+   float swing=entity.getAttackAnim(Mth.clamp(age-entity.tickCount,0,1)),wave=Mth.sin((float)Math.sqrt(swing)*Mth.PI);
+   primary.xRot=-.85F-.65F*wave;primary.yRot=(left?-1:1)*-.25F;
+   support.xRot=-.95F-.65F*wave;support.yRot=(left?-1:1)*.55F;support.zRot=(left?-1:1)*-.25F;
+   if(twoHanded(entity)){primary.yRot=(left?-1:1)*-.4F;support.xRot=-1.085F-.43F*wave;support.yRot=(left?-1:1)*(1F-.05F*wave);support.zRot=0;}
+  }
+  // Gusli are supported from below; the free hand moves over the strings instead of swinging the instrument.
+  if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind.SKARAPEYA_GUSLI
+      &&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
+   boolean left=entity.getMainArm()==HumanoidArm.LEFT;
+   float sign=left?-1F:1F;
+   ModelPart holder=left?model.leftArm:model.rightArm,player=left?model.rightArm:model.leftArm;
+   float swing=entity.getAttackAnim(Mth.clamp(age-entity.tickCount,0,1));
+   float strum=Mth.sin((float)Math.sqrt(swing)*Mth.PI);
+   holder.xRot=-.92F;holder.yRot=-sign*.24F;holder.zRot=sign*.06F;
+   player.xRot=-1.05F+.18F*strum;player.yRot=sign*(.62F+.22F*strum);player.zRot=0;
+  }
+  if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.visualPair(entity.getMainHandItem())&&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
+   float partial=Mth.clamp(age-entity.tickCount,0,1);for(HumanoidArm arm:HumanoidArm.values()){
+    InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
+    ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
+    float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
+    part.xRot=-.36F-1.0F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=0;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
+   }
+  }
+  if(TugarinPairClient.uprightWinter(entity.getMainHandItem())&&!entity.isUsingItem()){
+   boolean pair=org.slavicmyths.combat.TugarinPair.holdsPair((net.minecraft.world.entity.player.Player)entity);
+   float partial=Mth.clamp(age-entity.tickCount,0,1);
+   for(HumanoidArm arm:HumanoidArm.values()){
+    InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
+    if(!pair&&hand!=InteractionHand.MAIN_HAND)continue;
+    ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
+    float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
+    part.xRot=-35F*Mth.DEG_TO_RAD-.72F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);
+    part.yRot=0;part.zRot=0;
+   }
+  }
+  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
+   float partial=Mth.clamp(age-entity.tickCount,0,1);
+   for(HumanoidArm arm:HumanoidArm.values()){
+    InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
+    ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
+    float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
+    part.xRot=-1.1F-.6F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=arm==HumanoidArm.LEFT?.25F:-.25F;part.zRot=0;
+   }
+  }
   model.rightSleeve.copyFrom(model.rightArm);model.leftSleeve.copyFrom(model.leftArm);
  }
  private static void poseHand(PlayerModel<?> model,LivingEntity owner,HumanoidArm arm,float age){
@@ -60,5 +118,6 @@ public final class PlayerWeaponPose {
   }
   arm.zRot+=sign*.025F*sway;
  }
+ private static boolean twoHanded(LivingEntity e){var id=BuiltInRegistries.ITEM.getKey(e.getMainHandItem().getItem()).getPath();return java.util.Set.of("badlands_gold_tongs","badlands_berdysh","badlands_scythe","badlands_aspid_furnace","buried_hammer","desert_halberd","desert_scythe","lamya_weapon","steppe_halberd","steppe_scythe","polkan_axe","skarapeya_whip").contains(id)||id.equals("skarapeya_blade")&&!org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(e.getMainHandItem());}
  private PlayerWeaponPose(){}
 }

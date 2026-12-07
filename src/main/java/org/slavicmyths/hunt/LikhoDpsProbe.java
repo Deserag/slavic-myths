@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Optional 200-tick post-mitigation damage summaries; does not affect combat. */
 @EventBusSubscriber(modid="slavicmyths")

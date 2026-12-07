@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IJI",
+    "CFC",
+    " JI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "J": {
+      "item": "slavicmyths:jasper"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "slavicmyths:fire_coal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:jasper_steel_ingot",
+    "count": 2
+  }
+}

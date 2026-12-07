@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MSM",
+    "M M",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    "S": {
+      "item": "slavicmyths:malachite_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:badlands_copper_crown",
+    "count": 1
+  }
+}

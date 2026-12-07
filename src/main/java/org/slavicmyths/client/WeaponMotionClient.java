@@ -18,16 +18,24 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /** Local first-person phases only. The server's attack timing, range and damage stay vanilla. */
-@EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
 public final class WeaponMotionClient {
     private enum Shape { BLADE, HEAVY, SPEAR, POLEAXE, SICKLE, STAFF }
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
+        register(event,Shape.BLADE,"desert_sword");
+        register(event,Shape.HEAVY,"desert_axe","desert_mace");
+        register(event,Shape.POLEAXE,"desert_halberd");
+        register(event,Shape.SICKLE,"desert_scythe");
+        register(event,Shape.BLADE,"scorpion_double_sting","stinger_dagger","desert_glass_blade","sand_sling");
+        register(event,Shape.HEAVY,"dune_mace","buried_hammer");
+        register(event,Shape.STAFF,"hala_solar_staff","colony_scepter","ice_healing_staff","fire_healing_staff");
+        register(event,Shape.SPEAR,"lamya_weapon");
+        register(event,Shape.SICKLE,"quicksand_whip");
         register(event,Shape.BLADE,"bone_knife","silver_dagger","ancient_carolingian_sword",
                 "restored_carolingian_sword","silver_sword","perunite_sword");
-        register(event,Shape.HEAVY,"club","wooden_mace","stone_mace","mace","silver_mace",
+        register(event,Shape.HEAVY,"gneteya_great_hammer","club","wooden_mace","stone_mace","mace","silver_mace",
                 "perunite_mace","battle_axe","chekan","ancient_chekan");
-        register(event,Shape.SPEAR,"ancient_spear","restored_spear","spear","gold_spear",
-                "iron_spear","silver_spear","diamond_spear","perunite_spear",
+        register(event,Shape.SPEAR,"navya_ostroga","ancient_spear","restored_spear","spear","gold_spear",
+                "iron_spear","silver_spear","diamond_spear","zhara_spear","perunite_spear",
                 "netherite_spear","pool_spear","thunder_spear","victor_spear");
         register(event,Shape.POLEAXE,"berdysh");
         register(event,Shape.SICKLE,"noon_sickle");

@@ -13,8 +13,22 @@ import org.slavicmyths.registry.ModItems;
 import org.slavicmyths.SlavicMyths;
 
 public final class ModBlocks {
+
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(Registries.BLOCK, SlavicMyths.MOD_ID);
+    public static final DeferredHolder<Block, Block> CLAY_GOLEM_TEMP=BLOCKS.register("clay_golem_temporary",()->new org.slavicmyths.badlands.ClayTemporaryBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.TERRACOTTA).strength(.7F).noLootTable()));
+    public static final DeferredHolder<Block, Block> HEAT_BERRY_BUSH = BLOCKS.register("heat_berry_bush",()->new org.slavicmyths.farming.NetherPlant(0,plantProperties().randomTicks().noOcclusion()));
+    public static final DeferredHolder<Block, Block> SERNICA_CROP = BLOCKS.register("sernica_crop",()->new org.slavicmyths.farming.NetherPlant(1,plantProperties().randomTicks().noOcclusion()));
+    public static final DeferredHolder<Block, Block> COAL_PLUM_SAPLING = BLOCKS.register("coal_plum_sapling",()->new org.slavicmyths.farming.NetherPlant(2,plantProperties().randomTicks().noOcclusion()));
+    public static final DeferredHolder<Block, Block> COAL_PLUM_LEAVES = BLOCKS.register("coal_plum_leaves",()->new org.slavicmyths.farming.NetherPlant(3,plantProperties().randomTicks().noOcclusion()));
+    public static final DeferredHolder<Block, Block> CRIMSON_PEPPER_CROP = BLOCKS.register("crimson_pepper_crop",()->new org.slavicmyths.farming.CrimsonPepperCrop(plantProperties().randomTicks().noOcclusion()));
+    public static final DeferredHolder<Block, Block> GARLIC_CROP = BLOCKS.register("garlic_crop", () -> new org.slavicmyths.farming.FoodCrop(plantProperties().randomTicks().noOcclusion(), () -> ModItems.GARLIC_CLOVE.get()));
+    public static final DeferredHolder<Block, Block> HORSERADISH_CROP = BLOCKS.register("horseradish_crop", () -> new org.slavicmyths.farming.FoodCrop(plantProperties().randomTicks().noOcclusion(), () -> ModItems.HORSERADISH_CUTTING.get()));
+    public static final DeferredHolder<Block, Block> BLACK_RADISH_CROP = BLOCKS.register("black_radish_crop", () -> new org.slavicmyths.farming.FoodCrop(plantProperties().randomTicks().noOcclusion(), () -> ModItems.BLACK_RADISH_SEEDS.get()));
+    public static final DeferredHolder<Block, Block> MUSTARD_CROP = BLOCKS.register("mustard_crop", () -> new org.slavicmyths.farming.FoodCrop(plantProperties().randomTicks().noOcclusion(), () -> ModItems.MUSTARD_SEEDS.get()));
+    public static final DeferredHolder<Block, Block> ONION_CROP = BLOCKS.register("onion_crop", () -> new org.slavicmyths.farming.FoodCrop(plantProperties().randomTicks().noOcclusion(), () -> ModItems.ONION_SET.get()));
+    public static final DeferredHolder<Block, org.slavicmyths.morovoy.VioletFireBlock> VIOLET_FIRE = BLOCKS.register("violet_fire", () -> new org.slavicmyths.morovoy.VioletFireBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion().replaceable().noLootTable().lightLevel(state -> 13).strength(0F)));
+    public static final DeferredHolder<Block, Block> BAUK_HEAD = BLOCKS.register("bauk_head", () -> new org.slavicmyths.posad.boss.BaukHeadBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(3F).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredHolder<Block,Block> SILVER_BLOCK=BLOCKS.register("silver_block",()->new Block(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.IRON_BLOCK)));
     public static final DeferredHolder<Block,Block> PLACH_TRAVA=BLOCKS.register("plach_trava",org.slavicmyths.volkolak.PlachTravaBlock::new);
     public static final DeferredHolder<Block,Block> CURSED_SKULL_CACHE=BLOCKS.register("cursed_skull_cache",org.slavicmyths.volkolak.SkullCacheBlock::new);
@@ -36,6 +50,12 @@ public final class ModBlocks {
     public static final DeferredHolder<Block, Block> NETTLE = BLOCKS.register("nettle", () -> new WildPlantBlock(plantProperties()));
     public static final DeferredHolder<Block, Block> FIREWEED = BLOCKS.register("fireweed", () -> new WildPlantBlock(plantProperties()));
     public static final DeferredHolder<Block, Block> JUNIPER_BERRIES = BLOCKS.register("juniper_berries", () -> new WildPlantBlock(plantProperties()));
+    public static final DeferredHolder<Block, Block> WILD_ALOE = BLOCKS.register("wild_aloe", () -> new WildPlantBlock(plantProperties().noOcclusion()));
+    public static final DeferredHolder<Block, Block> RED_GRASS = BLOCKS.register("red_grass", () -> new WildPlantBlock(plantProperties().noOcclusion()));
+    public static final DeferredHolder<Block, Block> ELEPHANT_GRASS = BLOCKS.register("elephant_grass", () -> new net.minecraft.world.level.block.DoublePlantBlock(plantProperties().noOcclusion()));
+    public static final DeferredHolder<Block, Block> THORN_BUSH = BLOCKS.register("thorn_bush", () -> new WildPlantBlock(plantProperties().noOcclusion()));
+    public static final DeferredHolder<Block, Block> KIWANO = BLOCKS.register("kiwano", () -> new WildPlantBlock(plantProperties().noOcclusion()));
+    public static final DeferredHolder<Block, Block> WILD_SORGHUM = BLOCKS.register("wild_sorghum", () -> new WildPlantBlock(plantProperties().noOcclusion()));
     public static final DeferredHolder<Block, Block> PERUNITE_ORE = BLOCKS.register("perunite_ore",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F)
                     .sound(SoundType.STONE)

@@ -1,4 +1,5 @@
 package org.slavicmyths.water;
+import org.slavicmyths.entity.creatures.water.RusalkaEntity;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;

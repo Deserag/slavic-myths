@@ -4,7 +4,7 @@ import java.nio.file.*;
 import com.google.gson.*;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.client.*;
-import org.slavicmyths.entity.AttackTimeline.Phase;
+import org.slavicmyths.entity.ai.AttackTimeline.Phase;
 import org.slavicmyths.water.*;
 
 public final class QualityCorrectionsOffline {

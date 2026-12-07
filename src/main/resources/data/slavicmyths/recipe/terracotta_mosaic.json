@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SG",
+    "GS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:polished_terracotta"
+    },
+    "G": {
+      "item": "minecraft:yellow_terracotta"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:terracotta_mosaic",
+    "count": 4
+  }
+}

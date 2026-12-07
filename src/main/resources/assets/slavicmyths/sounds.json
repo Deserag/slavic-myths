@@ -1,4 +1,10 @@
 {
+  "folk_gusli": {"subtitle":"subtitles.slavicmyths.folk_gusli","sounds":[{"name":"slavicmyths:folk/gusli","volume":0.62,"attenuation_distance":32}]},
+  "folk_balalaika": {"subtitle":"subtitles.slavicmyths.folk_balalaika","sounds":[{"name":"slavicmyths:folk/balalaika","volume":0.62,"attenuation_distance":32}]},
+  "folk_domra": {"subtitle":"subtitles.slavicmyths.folk_domra","sounds":[{"name":"slavicmyths:folk/domra","volume":0.62,"attenuation_distance":32}]},
+  "folk_gudok": {"subtitle":"subtitles.slavicmyths.folk_gudok","sounds":[{"name":"slavicmyths:folk/gudok","volume":0.62,"attenuation_distance":32}]},
+  "folk_svirel": {"subtitle":"subtitles.slavicmyths.folk_svirel","sounds":[{"name":"slavicmyths:folk/svirel","volume":0.62,"attenuation_distance":32}]},
+  "folk_buben": {"subtitle":"subtitles.slavicmyths.folk_buben","sounds":[{"name":"slavicmyths:folk/buben","volume":0.62,"attenuation_distance":32}]},
   "domovoy_ambient": {
     "subtitle": "subtitles.slavicmyths.domovoy_ambient",
     "sounds": [
@@ -8484,6 +8490,1767 @@
       {
         "name": "slavicmyths:recorded61/volkolak_hunt_howl_1",
         "attenuation_distance": 32
+      }
+    ]
+  },
+  "navya.navka.idle": {
+    "subtitle": "subtitles.slavicmyths.navya.navka.idle",
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navka.hurt": {
+    "subtitle": "subtitles.slavicmyths.navya.navka.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.hurt",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navka.death": {
+    "subtitle": "subtitles.slavicmyths.navya.navka.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.soul_sand.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navka.warn": {
+    "subtitle": "subtitles.slavicmyths.navya.navka.warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_attack",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navka.strike": {
+    "subtitle": "subtitles.slavicmyths.navya.navka.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.idle": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.idle",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.place",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.hurt": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.cherry_wood.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.death": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.step": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.step",
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.step",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.warn": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.warn",
+    "sounds": [
+      {
+        "name": "minecraft:block.rooted_dirt.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.rootling.strike": {
+    "subtitle": "subtitles.slavicmyths.navya.rootling.strike",
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.idle": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.idle",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.ambient",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.hurt": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.hurt",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.death": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.death",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.step": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.step",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.warn": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.warn",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.loading_middle",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.bone_crawler.strike": {
+    "subtitle": "subtitles.slavicmyths.navya.bone_crawler.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.shoot",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navya_wisp.idle": {
+    "subtitle": "subtitles.slavicmyths.navya.navya_wisp.idle",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navya_wisp.hurt": {
+    "subtitle": "subtitles.slavicmyths.navya.navya_wisp.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.small_amethyst_bud.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.navya_wisp.death": {
+    "subtitle": "subtitles.slavicmyths.navya.navya_wisp.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.idle": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.idle",
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.place",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.hurt": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.death": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.step": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.step",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.step",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.warn": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.warn",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.place",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.grove_guardian.strike": {
+    "subtitle": "subtitles.slavicmyths.navya.grove_guardian.strike",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.fall",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.roots_warn": {
+    "subtitle": "subtitles.slavicmyths.navya.roots_warn",
+    "sounds": [
+      {
+        "name": "minecraft:block.rooted_dirt.hit",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.roots_rise": {
+    "subtitle": "subtitles.slavicmyths.navya.roots_rise",
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.roots_recede": {
+    "subtitle": "subtitles.slavicmyths.navya.roots_recede",
+    "sounds": [
+      {
+        "name": "minecraft:block.rooted_dirt.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.shot_hit": {
+    "subtitle": "subtitles.slavicmyths.navya.shot_hit",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.hit",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.trunk_lift": {
+    "subtitle": "subtitles.slavicmyths.navya.trunk_lift",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.place",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.trunk_throw": {
+    "subtitle": "subtitles.slavicmyths.navya.trunk_throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.shoot",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.trunk_hit": {
+    "subtitle": "subtitles.slavicmyths.navya.trunk_hit",
+    "sounds": [
+      {
+        "name": "minecraft:block.nether_wood.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.summon": {
+    "subtitle": "subtitles.slavicmyths.navya.summon",
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.place",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "navya.phase": {
+    "subtitle": "subtitles.slavicmyths.navya.phase",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.break",
+        "type": "event",
+        "volume": 1
+      }
+    ]
+  },
+  "cinder.crawler_warn": {
+    "subtitle": "subtitle.slavicmyths.cinder.crawler_warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.crawler_hit": {
+    "subtitle": "subtitle.slavicmyths.cinder.crawler_hit",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.step",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.spirit_warn": {
+    "subtitle": "subtitle.slavicmyths.cinder.spirit_warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.idle_air",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.spirit_pulse": {
+    "subtitle": "subtitle.slavicmyths.cinder.spirit_pulse",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.wind_burst",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.pekelnik_warn": {
+    "subtitle": "subtitle.slavicmyths.cinder.pekelnik_warn",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.pekelnik_throw": {
+    "subtitle": "subtitle.slavicmyths.cinder.pekelnik_throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.spark_idle": {
+    "subtitle": "subtitle.slavicmyths.cinder.spark_idle",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.ring": {
+    "subtitle": "subtitle.slavicmyths.cinder.ring",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.spikes": {
+    "subtitle": "subtitle.slavicmyths.cinder.spikes",
+    "sounds": [
+      {
+        "name": "minecraft:block.basalt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.shift": {
+    "subtitle": "subtitle.slavicmyths.cinder.shift",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.jump",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.vortex": {
+    "subtitle": "subtitle.slavicmyths.cinder.vortex",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.whirl",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.phase": {
+    "subtitle": "subtitle.slavicmyths.cinder.phase",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.death": {
+    "subtitle": "subtitle.slavicmyths.cinder.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.death",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.hurt": {
+    "subtitle": "subtitle.slavicmyths.cinder.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "cinder.mantle": {
+    "subtitle": "subtitle.slavicmyths.cinder.mantle",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ]
+  },
+  "islands.magma_lord.idle": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.idle",
+    "sounds": [
+      {
+        "name": "minecraft:block.campfire.crackle",
+        "type": "event",
+        "volume": 0.18
+      }
+    ]
+  },
+  "islands.magma_lord.hurt": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.damage",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.death": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.wake": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.wake",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.phase": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.phase",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.spawn",
+        "type": "event",
+        "volume": 0.55
+      }
+    ]
+  },
+  "islands.magma_lord.claws_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.claws_charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.step",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.claws_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.claws_release",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.fracture_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.fracture_charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.charge",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.fracture_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.fracture_release",
+    "sounds": [
+      {
+        "name": "minecraft:block.basalt.break",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.pull_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.pull_charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.portal.ambient",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.pull_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.pull_release",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.hands_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.hands_charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.tendril_clicks",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.hands_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.hands_release",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.eruption_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.eruption_charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.ambient",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.eruption_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.eruption_release",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.ring_charge": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.ring_charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.lava.ambient",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "islands.magma_lord.ring_release": {
+    "subtitle": "subtitles.slavicmyths.islands.magma_lord.ring_release",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "morova_ambient": {
+    "subtitle": "subtitles.slavicmyths.morova_ambient",
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_windup": {
+    "subtitle": "subtitles.slavicmyths.morova_windup",
+    "sounds": [
+      {
+        "name": "minecraft:block.wool.step",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_impact": {
+    "subtitle": "subtitles.slavicmyths.morova_impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.soul_sand.break",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_zone": {
+    "subtitle": "subtitles.slavicmyths.morova_zone",
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk_catalyst.bloom",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_wave": {
+    "subtitle": "subtitles.slavicmyths.morova_wave",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_summon": {
+    "subtitle": "subtitles.slavicmyths.morova_summon",
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_phase": {
+    "subtitle": "subtitles.slavicmyths.morova_phase",
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk_catalyst.bloom",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_hurt": {
+    "subtitle": "subtitles.slavicmyths.morova_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.soul_soil.fall",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_death": {
+    "subtitle": "subtitles.slavicmyths.morova_death",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.extinguish",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_ritual": {
+    "subtitle": "subtitles.slavicmyths.morova_ritual",
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event"
+      }
+    ]
+  },
+  "morova_trophy": {
+    "subtitle": "subtitles.slavicmyths.morova_trophy",
+    "sounds": [
+      {
+        "name": "minecraft:block.sculk_catalyst.bloom",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_ambient": {
+    "subtitle": "subtitles.slavicmyths.trizna_ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.step",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_windup": {
+    "subtitle": "subtitles.slavicmyths.trizna_windup",
+    "sounds": [
+      {
+        "name": "minecraft:item.armor.equip_netherite",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_impact": {
+    "subtitle": "subtitles.slavicmyths.trizna_impact",
+    "sounds": [
+      {
+        "name": "minecraft:block.basalt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_zone": {
+    "subtitle": "subtitles.slavicmyths.trizna_zone",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_wave": {
+    "subtitle": "subtitles.slavicmyths.trizna_wave",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_summon": {
+    "subtitle": "subtitles.slavicmyths.trizna_summon",
+    "sounds": [
+      {
+        "name": "minecraft:item.goat_horn.sound.0",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_phase": {
+    "subtitle": "subtitles.slavicmyths.trizna_phase",
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_hurt": {
+    "subtitle": "subtitles.slavicmyths.trizna_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.netherite_block.step",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_death": {
+    "subtitle": "subtitles.slavicmyths.trizna_death",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.extinguish",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_ritual": {
+    "subtitle": "subtitles.slavicmyths.trizna_ritual",
+    "sounds": [
+      {
+        "name": "minecraft:item.goat_horn.sound.0",
+        "type": "event"
+      }
+    ]
+  },
+  "trizna_trophy": {
+    "subtitle": "subtitles.slavicmyths.trizna_trophy",
+    "sounds": [
+      {
+        "name": "minecraft:item.goat_horn.sound.0",
+        "type": "event"
+      }
+    ]
+  },
+  "tryaseya_ambient": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.ambient_without_item",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "tryaseya_cast": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_summon",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "tryaseya_impact": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "tryaseya_hurt": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.hurt",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "tryaseya_death": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.allay.death",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "tryaseya_enrage": {
+    "subtitle": "subtitles.slavicmyths.tryaseya_enrage",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.roar",
+        "type": "event",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "nine_mor_serpent.summon": {
+    "subtitle": "subtitles.slavicmyths.nine_mor_serpent.summon",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/gorynych/transform_start_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "ice_queen.ambient": {
+    "subtitle": "subtitles.block.fire.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/blizzard_loop_1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ice_queen.trial_start": {
+    "subtitle": "subtitles.block.amethyst_block.chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "ice_queen.attack_charge": {
+    "subtitle": "subtitles.entity.evoker.prepare_attack",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/spike_telegraph_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ice_queen.attack_hit": {
+    "subtitle": "subtitles.entity.player.attack.strong",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/wood_hit_03",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ice_queen.magic_cast": {
+    "subtitle": "subtitles.entity.evoker.cast_spell",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/bfh1_glass_hit_02",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ice_queen.summon": {
+    "subtitle": "subtitles.entity.evoker.prepare_summon",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/clone_spawn_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ice_queen.minion_arrival": {
+    "subtitle": "subtitles.block.glass.break",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/bfh1_glass_falling_01",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ice_queen.phase_transition": {
+    "subtitle": "subtitles.entity.evoker.cast_spell",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/wave_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "ice_queen.hurt": {
+    "subtitle": "subtitles.entity.generic.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/bfh1_glass_hit_01",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ice_queen.death": {
+    "subtitle": "subtitles.entity.generic.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/bfh1_glass_breaking_03",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ice_queen.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      {
+        "name": "minecraft:block.snow.step",
+        "type": "event"
+      }
+    ]
+  },
+  "ice_queen.storm_start": {
+    "subtitle": "subtitle.slavicmyths.morozko.blizzard_start",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/blizzard_start_1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "ice_queen.storm_loop": {
+    "subtitle": "subtitle.slavicmyths.morozko.blizzard_loop",
+    "sounds": [
+      {
+        "name": "slavicmyths:recorded61/morozko/blizzard_loop_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ice_queen.guard": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      {
+        "name": "minecraft:block.glass.place",
+        "type": "event"
+      }
+    ]
+  },
+  "ice_queen.guard_hit": {
+    "subtitle": "subtitles.item.shield.block",
+    "sounds": [
+      {
+        "name": "slavicmyths:foley/morozko/bfh1_glass_breaking_01",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "ice_queen.yield": {
+    "subtitle": "subtitles.block.amethyst_block.chime",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "ice_queen.minion_hit": {
+    "subtitle": "subtitles.entity.player.attack.strong",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.ambient": {
+    "subtitle": "subtitle.slavicmyths.karachun.ambient_low_wind",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.ambient_low_wind",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.aggro": {
+    "subtitle": "subtitle.slavicmyths.karachun.dark_frost",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.dark_frost",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.step": {
+    "subtitle": "subtitle.slavicmyths.morozko.step",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.step",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.hurt": {
+    "subtitle": "subtitle.slavicmyths.morozko.frost_damage",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.frost_damage",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.death": {
+    "subtitle": "subtitles.entity.generic.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:ice_queen.death",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.axe_windup": {
+    "subtitle": "subtitles.slavicmyths.bandit_axe_windup",
+    "sounds": [
+      {
+        "name": "slavicmyths:bandit_axe_windup",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.axe_swing": {
+    "subtitle": "subtitles.slavicmyths.doghead.leader.axe_whoosh",
+    "sounds": [
+      {
+        "name": "slavicmyths:doghead.leader.axe_whoosh",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.axe_hit": {
+    "subtitle": "subtitles.slavicmyths.doghead.leader.axe_impact",
+    "sounds": [
+      {
+        "name": "slavicmyths:doghead.leader.axe_impact",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.double_windup": {
+    "subtitle": "subtitle.slavicmyths.karachun.scythe_windup",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.scythe_windup",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.double_hit": {
+    "subtitle": "subtitles.slavicmyths.bandit_axe_impact",
+    "sounds": [
+      {
+        "name": "slavicmyths:bandit_axe_impact",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.throw_release": {
+    "subtitle": "subtitles.slavicmyths.doghead.leader.axe_whoosh",
+    "sounds": [
+      {
+        "name": "slavicmyths:doghead.leader.axe_whoosh",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.throw_hit": {
+    "subtitle": "subtitles.slavicmyths.doghead.leader.axe_impact",
+    "sounds": [
+      {
+        "name": "slavicmyths:doghead.leader.axe_impact",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.axe_return": {
+    "subtitle": "subtitle.slavicmyths.morozko.ice_bolt",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.ice_bolt",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.spin_start": {
+    "subtitle": "subtitle.slavicmyths.morozko.blizzard_start",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.blizzard_start",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.spin_sweep": {
+    "subtitle": "subtitle.slavicmyths.karachun.scythe_windup",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.scythe_windup",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.slam_charge": {
+    "subtitle": "subtitle.slavicmyths.morozko.spike_telegraph",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.spike_telegraph",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.slam_impact": {
+    "subtitle": "subtitle.slavicmyths.morozko.spike_break",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.spike_break",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.volley_charge": {
+    "subtitle": "subtitle.slavicmyths.morozko.staff_stream",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.staff_stream",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.volley_release": {
+    "subtitle": "subtitles.slavicmyths.doghead.leader.axe_whoosh",
+    "sounds": [
+      {
+        "name": "slavicmyths:doghead.leader.axe_whoosh",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.grasp_charge": {
+    "subtitle": "subtitle.slavicmyths.karachun.dark_frost",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.dark_frost",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.grasp_release": {
+    "subtitle": "subtitle.slavicmyths.karachun.touch_frost",
+    "sounds": [
+      {
+        "name": "slavicmyths:karachun.touch_frost",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.dash_charge": {
+    "subtitle": "subtitle.slavicmyths.morozko.breath",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.breath",
+        "type": "event"
+      }
+    ]
+  },
+  "ship_captain.dash_release": {
+    "subtitle": "subtitle.slavicmyths.morozko.wave",
+    "sounds": [
+      {
+        "name": "slavicmyths:morozko.wave",
+        "type": "event"
+      }
+    ]
+  },
+  "sand_king_ambient": {
+    "subtitle": "subtitles.slavicmyths.sand_king.ambient",
+    "sounds": [
+      "slavicmyths:desert/sand_king/ambient"
+    ]
+  },
+  "sand_king_alert": {
+    "subtitle": "subtitles.slavicmyths.sand_king.alert",
+    "sounds": [
+      "slavicmyths:desert/sand_king/alert"
+    ]
+  },
+  "sand_king_hurt": {
+    "subtitle": "subtitles.slavicmyths.sand_king.hurt",
+    "sounds": [
+      "slavicmyths:desert/sand_king/hurt"
+    ]
+  },
+  "sand_king_death": {
+    "subtitle": "subtitles.slavicmyths.sand_king.death",
+    "sounds": [
+      "slavicmyths:desert/sand_king/death"
+    ]
+  },
+  "sand_king_step": {
+    "subtitle": "subtitles.slavicmyths.sand_king.step",
+    "sounds": [
+      "slavicmyths:desert/sand_king/step"
+    ]
+  },
+  "sand_king_sting": {
+    "subtitle": "subtitles.slavicmyths.sand_king.sting",
+    "sounds": [
+      "slavicmyths:desert/sand_king/sting"
+    ]
+  },
+  "sand_king_poison": {
+    "subtitle": "subtitles.slavicmyths.sand_king.poison",
+    "sounds": [
+      "slavicmyths:desert/sand_king/poison"
+    ]
+  },
+  "sand_king_claw": {
+    "subtitle": "subtitles.slavicmyths.sand_king.claw",
+    "sounds": [
+      "slavicmyths:desert/sand_king/claw"
+    ]
+  },
+  "sand_king_jump": {
+    "subtitle": "subtitles.slavicmyths.sand_king.jump",
+    "sounds": [
+      "slavicmyths:desert/sand_king/jump"
+    ]
+  },
+  "sand_king_land": {
+    "subtitle": "subtitles.slavicmyths.sand_king.land",
+    "sounds": [
+      "slavicmyths:desert/sand_king/land"
+    ]
+  },
+  "sand_king_slam_charge": {
+    "subtitle": "subtitles.slavicmyths.sand_king.slam_charge",
+    "sounds": [
+      "slavicmyths:desert/sand_king/slam_charge"
+    ]
+  },
+  "sand_king_slam": {
+    "subtitle": "subtitles.slavicmyths.sand_king.slam",
+    "sounds": [
+      "slavicmyths:desert/sand_king/slam"
+    ]
+  },
+  "sand_king_rage": {
+    "subtitle": "subtitles.slavicmyths.sand_king.rage",
+    "sounds": [
+      "slavicmyths:desert/sand_king/rage"
+    ]
+  },
+  "ant_ambient": {
+    "subtitle": "subtitles.slavicmyths.ant.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.ambient",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "ant_alert": {
+    "subtitle": "subtitles.slavicmyths.ant.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "ant_hurt": {
+    "subtitle": "subtitles.slavicmyths.ant.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "ant_death": {
+    "subtitle": "subtitles.slavicmyths.ant.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.death",
+        "type": "event",
+        "pitch": 0.65
+      }
+    ]
+  },
+  "ant_step": {
+    "subtitle": "subtitles.slavicmyths.ant.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.step",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "ant_bite": {
+    "subtitle": "subtitles.slavicmyths.ant.bite",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.hurt",
+        "type": "event",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "ant_call": {
+    "subtitle": "subtitles.slavicmyths.ant.call",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop_aggressive",
+        "type": "event",
+        "pitch": 0.65
+      }
+    ]
+  },
+  "hala_ambient": {
+    "subtitle": "subtitles.slavicmyths.hala.ambient",
+    "sounds": [
+      "slavicmyths:desert/hala/ambient"
+    ]
+  },
+  "hala_step": {
+    "subtitle": "subtitles.slavicmyths.hala.step",
+    "sounds": [
+      "slavicmyths:desert/hala/step"
+    ]
+  },
+  "hala_hurt": {
+    "subtitle": "subtitles.slavicmyths.hala.hurt",
+    "sounds": [
+      "slavicmyths:desert/hala/hurt"
+    ]
+  },
+  "hala_death": {
+    "subtitle": "subtitles.slavicmyths.hala.death",
+    "sounds": [
+      "slavicmyths:desert/hala/death"
+    ]
+  },
+  "hala_charge": {
+    "subtitle": "subtitles.slavicmyths.hala.charge",
+    "sounds": [
+      "slavicmyths:desert/hala/charge"
+    ]
+  },
+  "hala_beam": {
+    "subtitle": "subtitles.slavicmyths.hala.beam",
+    "sounds": [
+      "slavicmyths:desert/hala/beam"
+    ]
+  },
+  "hala_volley": {
+    "subtitle": "subtitles.slavicmyths.hala.volley",
+    "sounds": [
+      "slavicmyths:desert/hala/volley"
+    ]
+  },
+  "hala_orb": {
+    "subtitle": "subtitles.slavicmyths.hala.orb",
+    "sounds": [
+      "slavicmyths:desert/hala/orb"
+    ]
+  },
+  "hala_pillars": {
+    "subtitle": "subtitles.slavicmyths.hala.pillars",
+    "sounds": [
+      "slavicmyths:desert/hala/pillars"
+    ]
+  },
+  "hala_flash": {
+    "subtitle": "subtitles.slavicmyths.hala.flash",
+    "sounds": [
+      "slavicmyths:desert/hala/flash"
+    ]
+  },
+  "hala_dive": {
+    "subtitle": "subtitles.slavicmyths.hala.dive",
+    "sounds": [
+      "slavicmyths:desert/hala/dive"
+    ]
+  },
+  "hala_claw": {
+    "subtitle": "subtitles.slavicmyths.hala.claw",
+    "sounds": [
+      "slavicmyths:desert/hala/claw"
+    ]
+  },
+  "hala_ultimate": {
+    "subtitle": "subtitles.slavicmyths.hala.ultimate",
+    "sounds": [
+      "slavicmyths:desert/hala/ultimate"
+    ]
+  },
+  "storm_idol_ambient": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.idle_ground",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_hurt": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.hurt",
+        "type": "event",
+        "pitch": 0.74,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_death": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.death",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_charge": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.charge",
+        "type": "event",
+        "pitch": 0.68,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_launch": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_launch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.shoot",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_impact": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.attack",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_updraft": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_updraft",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wind_charge.wind_burst",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1
+      }
+    ]
+  },
+  "storm_idol_storm": {
+    "subtitle": "subtitles.slavicmyths.storm_idol_storm",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.jump",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1
+      }
+    ]
+  },
+  "basilisk_growl": {
+    "subtitle": "subtitles.slavicmyths.basilisk_growl",
+    "sounds": [
+      {
+        "name": "slavicmyths:basilisk/growl",
+        "volume": 0.85
+      }
+    ]
+  },
+  "basilisk_venom": {
+    "subtitle": "subtitles.slavicmyths.basilisk_venom",
+    "sounds": [
+      {
+        "name": "slavicmyths:basilisk/venom",
+        "volume": 0.85
+      }
+    ]
+  },
+  "basilisk_scream": {
+    "subtitle": "subtitles.slavicmyths.basilisk_scream",
+    "sounds": [
+      {
+        "name": "slavicmyths:basilisk/scream",
+        "volume": 0.85
+      }
+    ]
+  },
+  "basilisk_collapse": {
+    "subtitle": "subtitles.slavicmyths.basilisk_collapse",
+    "sounds": [
+      {
+        "name": "slavicmyths:basilisk/collapse",
+        "volume": 0.85
+      }
+    ]
+  },
+  "posad_resident_idle": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_idle",
+    "sounds": [
+      "slavicmyths:posad/resident_idle"
+    ]
+  },
+  "posad_resident_hurt": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_hurt",
+    "sounds": [
+      "slavicmyths:posad/resident_hurt"
+    ]
+  },
+  "posad_resident_death": {
+    "subtitle": "subtitles.slavicmyths.posad_resident_death",
+    "sounds": [
+      "slavicmyths:posad/resident_death"
+    ]
+  },
+  "maslenitsa_cue_ash_wave": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_wave",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_dance": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_dance",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_ring": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ring",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_finale": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_finale",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_chord": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_chord",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_sky_note": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_sky_note",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_bass": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/bass"
+      }
+    ]
+  },
+  "maslenitsa_cue_fire_note": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_fire_note",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_drum": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/drum"
+      }
+    ]
+  },
+  "maslenitsa_cue_echo_storm": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_echo_storm",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_ash_cage": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_cage",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_cue_ash_lance": {
+    "subtitle": "subtitles.slavicmyths.maslenitsa_ash_lance",
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "maslenitsa_pluck": {
+    "sounds": [
+      {
+        "name": "slavicmyths:maslenitsa/string"
       }
     ]
   }

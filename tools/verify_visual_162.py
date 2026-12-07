@@ -8,7 +8,7 @@ def need(b,s):
 log=(R/'work/visual-162/build.log').read_text(encoding='utf8',errors='replace');need('BUILD SUCCESSFUL' in log,'clean build')
 for text in ['EARTH OFFLINE PASS:','SIVKA OFFLINE PASS:','Firebird offline PASS: 200020','VISUAL OFFLINE PASS: 8','Sivka coplanar overlapping face pairs=0','Earth coplanar overlapping face pairs=0']:need(text in log,text)
 old=zipfile.ZipFile(R/'work/visual-162/baseline-1.6.1.jar');new=zipfile.ZipFile(J)
-families=['org/slavicmyths/client/EarthClient','org/slavicmyths/client/SivkaMesh','org/slavicmyths/client/FirebirdMesh','org/slavicmyths/client/FirebirdClient','org/slavicmyths/earth/EarthSpirit','org/slavicmyths/earth/EarthRules','org/slavicmyths/earth/EarthActor','org/slavicmyths/earth/EarthCommands','org/slavicmyths/firebird/FirebirdContent']
+families=['org/slavicmyths/client/EarthClient','org/slavicmyths/client/SivkaMesh','org/slavicmyths/client/FirebirdMesh','org/slavicmyths/client/FirebirdClient','org/slavicmyths/entity/boss/elemental/EarthSpirit','org/slavicmyths/earth/EarthRules','org/slavicmyths/entity/boss/elemental/EarthActor','org/slavicmyths/earth/EarthCommands','org/slavicmyths/firebird/FirebirdContent']
 modified=[];preserved=0
 for n in old.namelist():
  if n.endswith('/'):continue

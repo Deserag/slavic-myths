@@ -2,6 +2,10 @@ modLoader="javafml"
 loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mixins]]
+config="slavicmyths.chud_worldgen.mixins.json"
+[[mixins]]
+config="slavicmyths.ships.mixins.json"
+[[mixins]]
 config="slavicmyths.work.mixins.json"
 [[mixins]]
 config="slavicmyths.equipment.mixins.json"
@@ -11,6 +15,8 @@ config="slavicmyths.industry.mixins.json"
 config="slavicmyths.underground.mixins.json"
 [[mixins]]
 config="slavicmyths.tool_runes.mixins.json"
+[[mixins]]
+config="slavicmyths.chud_light.mixins.json"
 [[mods]]
 modId="slavicmyths"
 version="${mod_version}"
@@ -46,3 +52,22 @@ config="slavicmyths.physiology.mixins.json"
 
 [[mixins]]
 config="slavicmyths.rune_glow.mixins.json"
+[[mixins]]
+config="slavicmyths.navya.mixins.json"
+[[mixins]]
+config="slavicmyths.nether_structures.mixins.json"
+
+[[mixins]]
+config="slavicmyths.winter_flat.mixins.json"
+
+[[mixins]]
+config="slavicmyths.peaceful_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.boss_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.exchange_accessories.mixins.json"
+
+[[mixins]]
+config="slavicmyths.savanna_accessories.mixins.json"

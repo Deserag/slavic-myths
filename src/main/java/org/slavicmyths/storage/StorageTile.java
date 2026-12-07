@@ -18,15 +18,70 @@ import org.slavicmyths.storage.Household.Kind;
 import org.slavicmyths.kitchen.KitchenII;
 import org.slavicmyths.kitchen.KitchenTile;
 public class StorageTile extends BlockEntity implements Container,MenuProvider {
- public final org.slavicmyths.brewing.Fermentation fermentation=new org.slavicmyths.brewing.Fermentation();public final Kind kind;public final NonNullList<ItemStack> items;public final ItemStack[] results={ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY,ItemStack.EMPTY};public final int[] progress=new int[4],time=new int[4];public final String[] recipes={"","","",""};public int hayCount=1;private int viewers;private boolean loading;private final List<ItemStack> sackOverflow=new ArrayList<>();
+    public final org.slavicmyths.brewing.Fermentation fermentation = new org.slavicmyths.brewing.Fermentation();
+    public final Kind kind;
+    public final NonNullList<ItemStack> items;
+    public final ItemStack[] results = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    public final int[] progress = new int[DryingRules.SLOT_COUNT], time = new int[DryingRules.SLOT_COUNT];
+    public final String[] recipes = {"", "", "", ""};
+    public int hayCount = 1;
+    private int viewers;
+    private boolean loading;
+    private final List<ItemStack> sackOverflow = new ArrayList<>();
  public StorageTile(BlockPos p,BlockState s){super(Household.TYPE.get(),p,s);kind=((StorageBlock)s.getBlock()).kind;items=NonNullList.withSize(kind.capacity,ItemStack.EMPTY);}
  public AABB getRenderBoundingBox(){return new AABB(worldPosition).inflate(kind.multi()?1.1:.1);}
- public int getContainerSize(){return items.size();}public boolean isEmpty(){return items.stream().allMatch(ItemStack::isEmpty);}public ItemStack getItem(int i){return items.get(i);}public int getMaxStackSize(){return kind==Kind.SACK?64:kind.display()?16:kind==Kind.DRY?1:99;}
- public ItemStack removeItem(int i,int n){ItemStack s=ContainerHelper.removeItem(items,i,n);if(!s.isEmpty())setChanged();return s;}public ItemStack removeItemNoUpdate(int i){return ContainerHelper.takeItem(items,i);}
- public void setItem(int i,ItemStack s){items.set(i,s);s.limitSize(getMaxStackSize(s));setChanged();}public void clearContent(){items.clear();setChanged();}
+    @Override
+    public int getContainerSize() {
+        return items.size();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return items.stream().allMatch(ItemStack::isEmpty);
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return items.get(slot);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return kind.containerStackLimit();
+    }
+    public ItemStack removeItem(int i, int n) {
+        ItemStack s = ContainerHelper.removeItem(items, i, n);
+        if (!s.isEmpty()) setChanged();
+        return s;
+    }
+
+    public ItemStack removeItemNoUpdate(int i) {
+        return ContainerHelper.takeItem(items, i);
+    }
+    public void setItem(int i, ItemStack s) {
+        items.set(i, s);
+        s.limitSize(getMaxStackSize(s));
+        setChanged();
+    }
+
+    public void clearContent() {
+        items.clear();
+        setChanged();
+    }
  public boolean accepted(ItemStack s){return !s.isEmpty()&&(kind.tag.isEmpty()||s.is(KitchenII.tag("storage/"+kind.tag)));}
- public boolean canPlaceItem(int i,ItemStack s){if(fermentation.active()||kind!=Kind.CHEST&&kind!=Kind.BARREL&&kind!=Kind.CRATE&&kind!=Kind.SACK)return false;return accepted(s)&&(kind!=Kind.BARREL||items.stream().filter(v->!v.isEmpty()).allMatch(v->v.is(s.getItem())));}
- public boolean canTakeItem(Container c,int i,ItemStack s){return !fermentation.active()&&(kind==Kind.CHEST||kind==Kind.BARREL||kind==Kind.CRATE||kind==Kind.SACK);}
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (fermentation.active() || !kind.usesContainerMenu()) {
+            return false;
+        }
+        return accepted(stack) && (kind != Kind.BARREL
+                || items.stream().filter(value -> !value.isEmpty()).allMatch(value -> value.is(stack.getItem())));
+    }
+
+    @Override
+    public boolean canTakeItem(Container container, int slot, ItemStack stack) {
+        return !fermentation.active() && kind.usesContainerMenu();
+    }
  public boolean stillValid(Player p){return !isRemoved()&&p.isAlive()&&p.level().getBlockEntity(worldPosition)==this&&p.distanceToSqr(worldPosition.getCenter())<=64;}
  public Component getDisplayName(){return Component.translatable("block.slavicmyths."+kind.id);}
  public AbstractContainerMenu createMenu(int id,Inventory inv,Player p){return kind==Kind.SACK?new SackMenu(id,inv,worldPosition,this):kind==Kind.CHEST?ChestMenu.threeRows(id,inv,this):new BarrelMenu(id,inv,this);}
@@ -41,8 +96,58 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
   if(!level.getBlockState(worldPosition).equals(s))level.setBlock(worldPosition,s,2);
  }
  @Override public void onLoad(){super.onLoad();viewers=0;if(level!=null&&!level.isClientSide&&!sackOverflow.isEmpty()){var spill=new ArrayList<>(sackOverflow);sackOverflow.clear();setChanged();for(var stack:spill)Block.popResource(level,worldPosition,stack);}derived();}
- public int stage(int i){if(items.get(i).isEmpty())return 0;if(time[i]==0)return 4;int percent=progress[i]*100/time[i];return percent<40?1:percent<80?2:3;}
- public static void tick(Level w,BlockPos p,BlockState s,StorageTile t){if(w.isClientSide)return;if(t.kind==Kind.BARREL){if(t.fermentation.active()&&t.fermentation.age<12000){String before=org.slavicmyths.brewing.BrewRules.quality(t.fermentation.age);t.fermentation.age++;t.superChanged();if(!before.equals(org.slavicmyths.brewing.BrewRules.quality(t.fermentation.age))){t.fermentation.completed((net.minecraft.server.level.ServerLevel)w);t.setChanged();}}return;}if(t.kind!=Kind.DRY)return;boolean changed=false;for(int i=0;i<4;i++){if(t.items.get(i).isEmpty()||t.time[i]==0)continue;int before=t.stage(i);t.progress[i]++;t.superChanged();if(t.progress[i]>=t.time[i]){t.items.set(i,t.results[i].copy());t.results[i]=ItemStack.EMPTY;t.time[i]=0;t.progress[i]=0;changed=true;}else if(before!=t.stage(i))changed=true;}if(changed)t.setChanged();}
+    public int stage(int i) {
+        if (items.get(i).isEmpty()) {
+            return 0;
+        }
+        return DryingRules.stage(false, progress[i], time[i]);
+    }
+    public static void tick(Level level, BlockPos pos, BlockState state, StorageTile tile) {
+        if (level.isClientSide) {
+            return;
+        }
+        if (tile.kind == Kind.BARREL) {
+            tile.tickFermentation(level);
+        } else if (tile.kind == Kind.DRY) {
+            tile.tickDrying();
+        }
+    }
+
+    private void tickFermentation(Level level) {
+        var step = fermentation.advanceAge();
+        if (step == org.slavicmyths.brewing.Fermentation.AgeStep.IDLE) {
+            return;
+        }
+        superChanged();
+        if (step == org.slavicmyths.brewing.Fermentation.AgeStep.QUALITY_CHANGED) {
+            fermentation.completed((net.minecraft.server.level.ServerLevel) level);
+            setChanged();
+        }
+    }
+
+    private void tickDrying() {
+        boolean changed = false;
+        for (int slot = 0; slot < DryingRules.SLOT_COUNT; slot++) {
+            if (items.get(slot).isEmpty() || time[slot] == 0) {
+                continue;
+            }
+            int before = stage(slot);
+            progress[slot]++;
+            superChanged();
+            if (progress[slot] >= time[slot]) {
+                items.set(slot, results[slot].copy());
+                results[slot] = ItemStack.EMPTY;
+                time[slot] = 0;
+                progress[slot] = 0;
+                changed = true;
+            } else if (before != stage(slot)) {
+                changed = true;
+            }
+        }
+        if (changed) {
+            setChanged();
+        }
+    }
  private void superChanged(){super.setChanged();}
  private int targeted(BlockHitResult hit){double x=hit.getLocation().x-worldPosition.getX(),z=hit.getLocation().z-worldPosition.getZ();Direction f=getBlockState().getValue(StorageBlock.FACING);double horizontal=f==Direction.NORTH?x:f==Direction.SOUTH?1-x:f==Direction.EAST?z:1-z;if(kind==Kind.DRY)return Math.max(0,Math.min(3,(int)(horizontal*2)));int col=Math.max(0,Math.min(2,(int)(horizontal*3)));return col+(kind==Kind.SHELF&&hit.getLocation().y-worldPosition.getY()>=1?3:0);}
  public void interact(Player p,InteractionHand hand,BlockHitResult hit){if(level.isClientSide||p.isSpectator())return;ItemStack held=p.getItemInHand(hand);
@@ -54,7 +159,41 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
   for(int i=first;i<last&&n>0;i++){ItemStack old=items.get(i);if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,held))continue;int put=Math.min(n,getMaxStackSize(held)-old.getCount());if(put<=0)continue;if(old.isEmpty())items.set(i,held.copyWithCount(put));else old.grow(put);if(!p.getAbilities().instabuild)held.shrink(put);n-=put;}setChanged();
  }
  public void dropAll(){if(kind==Kind.BARREL)fermentation.dropAll(this);if(kind==Kind.HAY){int count=hayCount;hayCount=0;if(count>0)Block.popResource(level,worldPosition,new ItemStack(Items.HAY_BLOCK,count));return;}for(int i=0;i<items.size();i++){ItemStack s=items.get(i);items.set(i,ItemStack.EMPTY);if(!s.isEmpty())Block.popResource(level,worldPosition,s);}}
- protected void saveAdditional(CompoundTag n,HolderLookup.Provider p){super.saveAdditional(n,p);n.putInt("DataVersion",1);if(kind==Kind.BARREL)fermentation.save(n);if(kind==Kind.HAY)n.putInt("HayCount",hayCount);else ContainerHelper.saveAllItems(n,items,p);if(kind==Kind.SACK&&!sackOverflow.isEmpty()){var overflow=new net.minecraft.nbt.ListTag();for(var stack:sackOverflow)overflow.add(stack.save(p));n.put("SackOverflow",overflow);}if(kind==Kind.DRY){n.putIntArray("DryProgress",progress);n.putIntArray("DryTime",time);for(int i=0;i<4;i++){n.putString("DryRecipe"+i,recipes[i]);if(!results[i].isEmpty())n.put("DryResult"+i,results[i].save(p));}}}
- protected void loadAdditional(CompoundTag n,HolderLookup.Provider p){super.loadAdditional(n,p);loading=true;if(kind==Kind.BARREL)fermentation.load(n);items.clear();if(kind==Kind.HAY)hayCount=Math.max(1,Math.min(4,n.getInt("HayCount")));else ContainerHelper.loadAllItems(n,items,p);if(kind==Kind.SACK){sackOverflow.clear();for(var tag:n.getList("SackOverflow",10))sackOverflow.add(ItemStack.parseOptional(p,(CompoundTag)tag));if(items.stream().anyMatch(stack->stack.getCount()>getMaxStackSize(stack))){var legacy=new ArrayList<ItemStack>();for(var stack:items)if(!stack.isEmpty())legacy.add(stack.copy());items.clear();for(var stack:legacy){for(int i=0;i<items.size()&&!stack.isEmpty();i++){var old=items.get(i);if(!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,stack))continue;int take=Math.min(stack.getCount(),getMaxStackSize(stack)-old.getCount());if(take>0){if(old.isEmpty())items.set(i,stack.copyWithCount(take));else old.grow(take);stack.shrink(take);}}if(!stack.isEmpty())sackOverflow.add(stack.copy());}}}else for(ItemStack s:items)s.limitSize(getMaxStackSize(s));if(kind==Kind.DRY){int[]pr=n.getIntArray("DryProgress"),ti=n.getIntArray("DryTime");for(int i=0;i<4;i++){time[i]=i<ti.length?Math.max(0,Math.min(120000,ti[i])):0;progress[i]=i<pr.length?Math.max(0,Math.min(time[i],pr[i])):0;results[i]=ItemStack.parseOptional(p,n.getCompound("DryResult"+i));recipes[i]=n.getString("DryRecipe"+i);if(items.get(i).isEmpty()||results[i].isEmpty())time[i]=0;}}loading=false;}
- public CompoundTag getUpdateTag(HolderLookup.Provider p){return saveWithoutMetadata(p);}public ClientboundBlockEntityDataPacket getUpdatePacket(){return ClientboundBlockEntityDataPacket.create(this);}
+    protected void saveAdditional(CompoundTag n, HolderLookup.Provider p) {
+        super.saveAdditional(n, p);
+        n.putInt("DataVersion", 1);
+        if (kind == Kind.BARREL) fermentation.save(n);
+        if (kind == Kind.HAY) n.putInt("HayCount", hayCount);
+        else ContainerHelper.saveAllItems(n, items, p);
+        if (kind == Kind.SACK) {
+            StoragePersistence.saveSackOverflow(n, p, sackOverflow);
+        }
+        if (kind == Kind.DRY) {
+            StoragePersistence.saveDrying(n, p, progress, time, recipes, results);
+        }
+    }
+    protected void loadAdditional(CompoundTag n, HolderLookup.Provider p) {
+        super.loadAdditional(n, p);
+        loading = true;
+        if (kind == Kind.BARREL) fermentation.load(n);
+        items.clear();
+        if (kind == Kind.HAY) hayCount = Math.max(1, Math.min(4, n.getInt("HayCount")));
+        else ContainerHelper.loadAllItems(n, items, p);
+        if (kind == Kind.SACK) {
+            StoragePersistence.loadSackOverflow(n, p, items, sackOverflow, this::getMaxStackSize);
+        } else {
+            for (ItemStack s : items) s.limitSize(getMaxStackSize(s));
+        }
+        if (kind == Kind.DRY) {
+            StoragePersistence.loadDrying(n, p, items, progress, time, recipes, results);
+        }
+        loading = false;
+    }
+    public CompoundTag getUpdateTag(HolderLookup.Provider p) {
+        return saveWithoutMetadata(p);
+    }
+
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }

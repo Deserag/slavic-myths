@@ -10,7 +10,9 @@
     "BarracksLimitMixin",
     "BanditThreatMixin",
     "BossGolemTargetMixin",
-    "JourneyVillagerMixin"
+    "JourneyVillagerMixin",
+    "BuyanVillagerTradeMixin",
+    "YagaGameModeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,4 +1,6 @@
 package org.slavicmyths.finist;
+import org.slavicmyths.content.accessories.finist.FinistQuiver;
+import org.slavicmyths.content.accessories.finist.GreyPackRing;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.nbt.CompoundTag;

@@ -15,6 +15,11 @@
     "GorynychEffectDuration",
     "WintersInventoryMixin",
     "GorynychArrowDamageMixin",
+    "FrostProjectileCollisionMixin",
+    "FrostDamageWindowAccessor",
+    "WinterPowderSnowMixin",
+    "WinterShieldDisableMixin",
+    "WinterTravelFrictionMixin",
     "GorynychStormArrowMixin",
     "MultipartBlockEntityMixin"
   ],

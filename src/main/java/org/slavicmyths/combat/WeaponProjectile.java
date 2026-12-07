@@ -17,7 +17,22 @@ import org.slavicmyths.registry.ModEntities;
 public final class WeaponProjectile extends AbstractArrow implements ItemSupplier {
     public static final float KNIFE_LOSS_CHANCE=.25F;
     private static final EntityDataAccessor<ItemStack> DISPLAY=SynchedEntityData.defineId(WeaponProjectile.class,EntityDataSerializers.ITEM_STACK);
-    private boolean dealtDamage,knife,resolved,playerThrown;
+    private boolean dealtDamage,knife,resolved,playerThrown,netherSkill,pairThrow;
+    private float pairDamage=18;
+    private float desertDamage;
+    private int desertPoison,desertPierce;
+    private boolean desertKnockback;
+    private final java.util.Set<java.util.UUID> desertHits=new java.util.HashSet<>();
+    public void configureDesert(float damage,int poisonTicks,boolean push,int pierce){desertDamage=damage;desertPoison=poisonTicks;desertKnockback=push;desertPierce=pierce;pickup=Pickup.DISALLOWED;setNoGravity(true);}
+    private java.util.UUID summonedTarget;
+    private float summonedDamage;
+    public void configureSummonedSabre(java.util.UUID target,float damage){summonedTarget=target;summonedDamage=damage;pickup=Pickup.DISALLOWED;setNoGravity(true);}
+    public void configurePairThrow(){configurePairThrow(18);}
+    public void configurePairThrow(float damage){pairThrow=true;pairDamage=damage;pickup=Pickup.DISALLOWED;}
+    public static java.util.List<WeaponProjectile> pairedInFlight(Player p){return p.level().getEntitiesOfClass(WeaponProjectile.class,p.getBoundingBox().inflate(80),v->v.isAlive()&&v.getOwner()==p&&v.getItem().getItem()==p.getMainHandItem().getItem());}
+    public void recallPair(){if(pairThrow&&!returning&&!resolved)beginReturn();}
+    public void netherSkill(boolean value){netherSkill=value;}
+    public boolean netherSkill(){return netherSkill;}
     private int flightTicks,returnTicks;
     private boolean returning;
     private static final EntityDataAccessor<Boolean> RETURNING=SynchedEntityData.defineId(WeaponProjectile.class,EntityDataSerializers.BOOLEAN);
@@ -37,27 +52,48 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     @Override protected EntityHitResult findHitEntity(Vec3 start,Vec3 end){return dealtDamage||returning?null:super.findHitEntity(start,end);}
     @Override protected boolean canHitEntity(Entity entity) {
         Entity owner=getOwner();
+        if(desertDamage>0&&(!(owner instanceof net.minecraft.server.level.ServerPlayer p)||!(entity instanceof LivingEntity t)||desertHits.contains(t.getUUID())||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE)))return false;
+        if(pairThrow&&owner instanceof net.minecraft.server.level.ServerPlayer p&&org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(getItem())!=null&&entity instanceof LivingEntity t&&!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE))return false;
+        if(summonedTarget!=null&&!summonedTarget.equals(entity.getUUID()))return false;
         if(playerThrown&&owner==null)return false; // Logout/dimension changes cannot bypass the owner's PvP/team rules.
         return super.canHitEntity(entity)&&(!(owner instanceof Player player)||!(entity instanceof LivingEntity living)||org.slavicmyths.rpg.Abilities.canHit(player,living));
     }
     @Override protected void onHitEntity(EntityHitResult hit) {
         if(level().isClientSide||dealtDamage||resolved)return;
         Entity target=hit.getEntity(),owner=getOwner();
+        if(desertDamage>0){
+            if(owner instanceof net.minecraft.server.level.ServerPlayer p&&target instanceof LivingEntity t&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE)&&desertHits.add(t.getUUID())){
+                boolean needle=getPersistentData().getBoolean(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.NEEDLE_KEY);
+                if(t.hurt(MythDamageSources.caused(needle?"steppe_weapon_skill":getPersistentData().getBoolean("BadlandsWeaponShot")?"badlands_weapon_skill":"desert_weapon_skill",p),desertDamage)&&CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t)){
+                    if(needle)org.slavicmyths.content.weapons.steppe.SteppeWeaponSkills.needleHit(p,t,getPersistentData().getInt(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.PROJECTILE_POISON_KEY));
+                    if(desertPoison>0)t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,desertPoison),p);
+                    if(desertKnockback){Vec3 d=t.position().subtract(p.position());t.knockback(.7,-d.x,-d.z);}
+                }
+            }
+            if(org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this)&&target instanceof LivingEntity living)org.slavicmyths.content.weapons.badlands.BadlandsCombat.impact(this,hit.getLocation(),living);
+            if(desertPierce<=0||desertHits.size()>desertPierce)discard();else {setPos(hit.getLocation().add(getDeltaMovement().normalize().scale(.15)));}
+            return;
+        }
+        if(summonedTarget!=null){if(owner instanceof net.minecraft.server.level.ServerPlayer p&&target instanceof LivingEntity t&&summonedTarget.equals(t.getUUID())&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)&&p.hasLineOfSight(t)){t.hurt(MythDamageSources.periodic("reward_sweep",p),summonedDamage);if(level() instanceof ServerLevel w)w.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,t.getX(),t.getY()+t.getBbHeight()*.5,t.getZ(),12,.2,.3,.2,.1);}discard();return;}
         ItemStack weapon=getPickupItemStackOrigin();
-        float damage=weapon.getItem() instanceof ThrowingWeaponItem item?item.thrownDamage():0;
+        float damage=pairThrow?pairDamage:weapon.getItem() instanceof ThrowingWeaponItem item?item.projectileDamage(this):0;
         var source=damageSources().trident(this,owner==null?this:owner);
         if(level() instanceof ServerLevel server)damage=EnchantmentHelper.modifyDamage(server,weapon,target,source,damage);
         dealtDamage=true;
         setPos(hit.getLocation());
-        if(target.hurt(source,damage)&&level() instanceof ServerLevel server)EnchantmentHelper.doPostAttackEffectsWithItemSource(server,target,source,weapon);
+        boolean success=target.hurt(source,damage);
+        if(success&&level() instanceof ServerLevel server)EnchantmentHelper.doPostAttackEffectsWithItemSource(server,target,source,weapon);
+        if(weapon.getItem() instanceof ThrowingWeaponItem item&&target instanceof LivingEntity living&&owner instanceof LivingEntity shooter)item.projectileHit(this,living,shooter,success);
         setDeltaMovement(getDeltaMovement().multiply(-.2,-.1,-.2).add(0,.12,0));
         playSound(SoundEvents.TRIDENT_HIT,.5F,knife?1.6F:1.1F);
-        if(isKnife()){if(loyalty()>0)beginReturn();else recover(true);}
+        if(pairThrow)beginReturn();else if(isKnife()){if(loyalty()>0)beginReturn();else recover(true);}
     }
     @Override protected void onHitBlock(BlockHitResult hit) {
         if(resolved)return;
+        if(desertDamage>0){if(!level().isClientSide&&org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this))org.slavicmyths.content.weapons.badlands.BadlandsCombat.impact(this,hit.getLocation(),null);discard();return;}
+        if(summonedTarget!=null){discard();return;}
         super.onHitBlock(hit);
-        if(!level().isClientSide&&isKnife()){if(loyalty()>0)beginReturn();else recover(false);}
+        if(!level().isClientSide){if(pairThrow)beginReturn();else if(isKnife()){if(loyalty()>0)beginReturn();else recover(false);}}
     }
     private void recover(boolean lossAllowed) {
         if(resolved||level().isClientSide)return;
@@ -75,15 +111,25 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
         if(owner instanceof net.minecraft.server.level.ServerPlayer p&&p.getServer().getPlayerList().getPlayer(p.getUUID())!=p){recover(false);return;}
         Vec3 delta=owner.getEyePosition().subtract(position());
         if(delta.lengthSqr()<1.5){if(pickup==Pickup.ALLOWED&&owner instanceof Player p){ItemStack carried=getPickupItem().copy();p.getInventory().add(carried);if(!carried.isEmpty()){var drop=p.spawnAtLocation(carried);if(drop!=null)drop.setNoPickUpDelay();}}resolved=true;discard();return;}
-        setDeltaMovement(getDeltaMovement().scale(.95).add(delta.normalize().scale(.05*loyalty())));move(net.minecraft.world.entity.MoverType.SELF,getDeltaMovement());
+        setDeltaMovement(getDeltaMovement().scale(.95).add(delta.normalize().scale( .05*(pairThrow?3:loyalty()))));move(net.minecraft.world.entity.MoverType.SELF,getDeltaMovement());
     }
     @Override public void tick() {
         if(resolved){discard();return;}
+        if(desertDamage>0&&!level().isClientSide){
+            if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.isSpectator()||++flightTicks>(org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this)?80:40)){discard();return;}
+            if(level() instanceof ServerLevel w){if(getPersistentData().getBoolean(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.NEEDLE_KEY))w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45F,.95F,.12F),.8F),getX(),getY(),getZ(),2,.04,.04,.04,0);else w.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,getX(),getY(),getZ(),1,.03,.03,.03,0);}
+            super.tick();return;
+        }
+        if(summonedTarget!=null&&level() instanceof ServerLevel w){
+            if(++flightTicks>30||!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||!(w.getEntity(summonedTarget) instanceof LivingEntity t)||!t.isAlive()||!p.hasLineOfSight(t)||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)){discard();return;}
+            setDeltaMovement(t.position().add(0,t.getBbHeight()*.5,0).subtract(position()).normalize().scale(.85));
+            super.tick();return;
+        }
         if(returning){if(!level().isClientSide)returnToOwner();else{setNoPhysics(true);setNoGravity(true);super.tick();}return;}
         super.tick();
-        if(!level().isClientSide&&!inGround&&!isRemoved()&&++flightTicks>(isKnife()?24:70)){if(loyalty()>0)beginReturn();else recover(false);}
+        if(!level().isClientSide&&!inGround&&!isRemoved()&&++flightTicks>(isKnife()?24:70)*RangeEnchantment.multiplier(level(),getPickupItemStackOrigin())){if(pairThrow||loyalty()>0)beginReturn();else recover(false);}
     }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key==RETURNING){returning=entityData.get(RETURNING);if(returning){setNoPhysics(true);setNoGravity(true);}}}
-    @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putBoolean("Knife",knife);tag.putBoolean("DealtDamage",dealtDamage);tag.putBoolean("Resolved",resolved);tag.putBoolean("PlayerThrown",playerThrown);tag.putInt("FlightTicks",flightTicks);tag.putBoolean("Returning",returning);tag.putInt("ReturnTicks",returnTicks);}
-    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);knife=tag.getBoolean("Knife");dealtDamage=tag.getBoolean("DealtDamage");resolved=tag.getBoolean("Resolved");playerThrown=tag.getBoolean("PlayerThrown");flightTicks=tag.getInt("FlightTicks");entityData.set(DISPLAY,getPickupItemStackOrigin().copy());returnTicks=tag.getInt("ReturnTicks");if(tag.getBoolean("Returning"))beginReturn();}
+    @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(summonedTarget!=null){tag.putUUID("KalinSummonedTarget",summonedTarget);tag.putFloat("KalinSummonedDamage",summonedDamage);}tag.putFloat("DesertDamage",desertDamage);tag.putInt("DesertPoison",desertPoison);tag.putInt("DesertPierce",desertPierce);tag.putBoolean("DesertKnockback",desertKnockback);var hitIds=new net.minecraft.nbt.ListTag();for(var id:desertHits)hitIds.add(net.minecraft.nbt.StringTag.valueOf(id.toString()));tag.put("DesertHits",hitIds);tag.putBoolean("NetherSkill",netherSkill);tag.putBoolean("WinterPairThrow",pairThrow);if(pairThrow)tag.putFloat("WinterPairDamage",pairDamage);tag.putBoolean("Knife",knife);tag.putBoolean("DealtDamage",dealtDamage);tag.putBoolean("Resolved",resolved);tag.putBoolean("PlayerThrown",playerThrown);tag.putInt("FlightTicks",flightTicks);tag.putBoolean("Returning",returning);tag.putInt("ReturnTicks",returnTicks);}
+    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);if(tag.hasUUID("KalinSummonedTarget"))configureSummonedSabre(tag.getUUID("KalinSummonedTarget"),tag.getFloat("KalinSummonedDamage"));if(tag.getFloat("DesertDamage")>0){boolean noGravity=isNoGravity();configureDesert(tag.getFloat("DesertDamage"),tag.getInt("DesertPoison"),tag.getBoolean("DesertKnockback"),tag.getInt("DesertPierce"));setNoGravity(noGravity);for(var id:tag.getList("DesertHits",8))try{desertHits.add(java.util.UUID.fromString(id.getAsString()));}catch(IllegalArgumentException ignored){}}netherSkill=tag.getBoolean("NetherSkill");pairThrow=tag.getBoolean("WinterPairThrow");if(pairThrow){pickup=Pickup.DISALLOWED;pairDamage=tag.contains("WinterPairDamage")?tag.getFloat("WinterPairDamage"):18;}knife=tag.getBoolean("Knife");dealtDamage=tag.getBoolean("DealtDamage");resolved=tag.getBoolean("Resolved");playerThrown=tag.getBoolean("PlayerThrown");flightTicks=tag.getInt("FlightTicks");entityData.set(DISPLAY,getPickupItemStackOrigin().copy());returnTicks=tag.getInt("ReturnTicks");if(tag.getBoolean("Returning"))beginReturn();}
 }

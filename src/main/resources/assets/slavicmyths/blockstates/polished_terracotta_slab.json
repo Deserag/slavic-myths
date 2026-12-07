@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "slavicmyths:block/polished_terracotta_slab"
+    },
+    "type=top": {
+      "model": "slavicmyths:block/polished_terracotta_slab_top"
+    },
+    "type=double": {
+      "model": "slavicmyths:block/polished_terracotta"
+    }
+  }
+}

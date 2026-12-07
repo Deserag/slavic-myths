@@ -51,7 +51,7 @@ public final class DogheadGameTests {
  @GameTest(template="empty",timeoutTicks=100) public static void runeEquipmentExclusion(GameTestHelper t){
   var m=actor(t,Role.HUNTER);var p=t.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
   var a=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_HELMET);var b=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);
-  org.slavicmyths.rpg.Runes.write(a,1,java.util.List.of("ominous_aura"));org.slavicmyths.rpg.Runes.write(b,1,java.util.List.of("ominous_aura"));
+  org.slavicmyths.content.runes.Runes.write(a,1,java.util.List.of("ominous_aura"));org.slavicmyths.content.runes.Runes.write(b,1,java.util.List.of("ominous_aura"));
   p.getInventory().add(a.copy());p.getInventory().add(b.copy());t.assertTrue(m.valid(p),"inventory runes must not provide immunity");
   p.setItemSlot(EquipmentSlot.HEAD,a);p.setItemSlot(EquipmentSlot.CHEST,b);t.assertTrue(!m.valid(p),"two equipped runes must suppress aggression");t.succeed();
  }

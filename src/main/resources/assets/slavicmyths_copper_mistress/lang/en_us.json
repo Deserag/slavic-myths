@@ -1,0 +1,8 @@
+{
+  "entity.slavicmyths.copper_mistress": "Mistress of the Copper Mountain",
+  "entity.slavicmyths.copper_trial_golem": "Summoned Malachite Golem",
+  "item.slavicmyths.copper_mistress_spawn_egg": "Mistress of the Copper Mountain Spawn Egg",
+  "message.slavicmyths.copper_mistress.passed": "Your hands are strong, traveler, and your spirit steadfast. The mountain recognizes you. The trial is passed.",
+  "advancement.slavicmyths.copper_mistress.title": "Worthy of the Copper Mountain",
+  "advancement.slavicmyths.copper_mistress.description": "Pass the Mistress's trial without killing her."
+}

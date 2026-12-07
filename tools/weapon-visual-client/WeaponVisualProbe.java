@@ -1,5 +1,8 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.serpent.gorynych.BreathCloud;
+
+
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.client.*;

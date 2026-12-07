@@ -1,0 +1,15 @@
+{
+  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_miner_beer",
+    "label": "slavicmyths:item/brew_expansion_miner_beer"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "slavicmyths:item/miner_beer_bottled"
+    }
+  ]
+}

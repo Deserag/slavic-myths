@@ -1,0 +1,6 @@
+{
+  "badlands/rewards/BadlandsWeapons.java": {
+    "reason": "Existing 15-kind weapon API; CROWN shares its public nested Weapon type and input contract. Curios canEquip is the exact unchanged crown-only adapter. No independent accessory implementation lives here.",
+    "token_sha256": "c6720c5a1199004cb8097a590aaf180dba566ef143c187be53ede3ed4df87c10"
+  }
+}

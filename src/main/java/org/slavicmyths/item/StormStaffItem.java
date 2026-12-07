@@ -21,9 +21,9 @@ import net.minecraft.server.level.ServerLevel;
 
 /** Bounded ray pulse on use; no projectile, terrain damage, or tick scan. */
 public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem {
-    public static final float BASE_PULSE_DAMAGE=6.0F;
-    public static final int PULSE_COOLDOWN=48;
-    public static final int RUNE_COOLDOWN=42;
+    public static final float BASE_PULSE_DAMAGE=11.0F;
+    public static final int PULSE_COOLDOWN=32;
+    public static final int RUNE_COOLDOWN=28;
     public static float pulseDamage(boolean staffPower,boolean thunderRune) {
         return BASE_PULSE_DAMAGE*(staffPower?1.12F:1)*(thunderRune?1.15F:1);
     }
@@ -31,6 +31,7 @@ public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem
     public StormStaffItem(Properties properties) { super(properties,6,14); }
     @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.pass(stack);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         if (!world.isClientSide) {
             Vec3 start = player.getEyePosition(1.0F); Vec3 look = player.getLookAngle();
@@ -41,10 +42,10 @@ public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem
                             (e.getBoundingBox().clip(start,start.add(look.scale(7))).isPresent() || e.getBoundingBox().getCenter().subtract(start).normalize().dot(look) > 0.93));
             var selected = targets.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(player)));
             selected.ifPresent(e -> {
-                if(e.hurt(player.damageSources().indirectMagic(player,player),pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.rpg.Runes.has(stack,"thunder")))){
+                if(e.hurt(player.damageSources().indirectMagic(player,player),pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.content.runes.Runes.has(stack,"thunder")))){
                     ServerLevel level=(ServerLevel)world;
                     level.sendParticles(ParticleTypes.ELECTRIC_SPARK,e.getX(),e.getY()+e.getBbHeight()*.5,e.getZ(),12,.22,.25,.22,.02);
-                    org.slavicmyths.rpg.RuneEffects.staff(player,stack,e);
+                    org.slavicmyths.content.runes.RuneEffects.staff(player,stack,e);
                 }
             });
             ServerLevel server = (ServerLevel) world;
@@ -58,10 +59,16 @@ public final class StormStaffItem extends org.slavicmyths.combat.CombatStaffItem
             var bolt=net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(server);
             if(bolt!=null){bolt.setVisualOnly(true);bolt.setPos(impact.x,impact.y,impact.z);server.addFreshEntity(bolt);}
             world.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1F, .9F);
-            player.getCooldowns().addCooldown(this, cooldownTicks((org.slavicmyths.rpg.Runes.has(stack,"midday") && org.slavicmyths.rpg.RuneEffects.day(player)) || (org.slavicmyths.rpg.Runes.has(stack,"shadow") && org.slavicmyths.rpg.RuneEffects.dark(player))));
+            int duration=cooldownTicks((org.slavicmyths.content.runes.Runes.has(stack,"midday") && org.slavicmyths.content.runes.RuneEffects.day(player)) || (org.slavicmyths.content.runes.Runes.has(stack,"shadow") && org.slavicmyths.content.runes.RuneEffects.dark(player)));
+            if(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)duration=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"storm_staff_pulse",true,duration);
+            player.getCooldowns().addCooldown(this,duration);
             player.swing(hand,true);
             if (!player.getAbilities().instabuild) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
     }
-}
+    @Override public void appendHoverText(ItemStack stack,Item.TooltipContext context,java.util.List<net.minecraft.network.chat.Component> lines,net.minecraft.world.item.TooltipFlag flag){
+        super.appendHoverText(stack,context,lines,flag);
+        lines.add(net.minecraft.network.chat.Component.translatable("tooltip.slavicmyths.storm_staff.pulse").withStyle(net.minecraft.ChatFormatting.GOLD));
+        lines.add(net.minecraft.network.chat.Component.translatable("tooltip.slavicmyths.storm_staff.rune").withStyle(net.minecraft.ChatFormatting.GRAY));
+    }}

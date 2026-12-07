@@ -1,0 +1,1 @@
+Captured 19 weapon/mode samples at GUI scales 1, 2, 3; visual inspection required.

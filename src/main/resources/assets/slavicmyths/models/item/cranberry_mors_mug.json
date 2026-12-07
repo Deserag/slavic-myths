@@ -1,0 +1,16 @@
+{
+  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_cranberry_mors",
+    "label": "slavicmyths:item/brew_expansion_cranberry_mors",
+    "foam": "slavicmyths:item/brew_expansion_cranberry_mors"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "slavicmyths:item/cranberry_mors_bottled"
+    }
+  ]
+}

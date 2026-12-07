@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MSM",
+    "L L"
+  ],
+  "key": {
+    "M": {
+      "item": "slavicmyths:malachite_bronze_ingot"
+    },
+    "S": {
+      "item": "slavicmyths:malachite_seal"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:badlands_malachite_gauntlets",
+    "count": 1
+  }
+}

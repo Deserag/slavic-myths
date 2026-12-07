@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "JE ",
+    "JES",
+    "J S"
+  ],
+  "key": {
+    "J": {
+      "item": "slavicmyths:jasper_steel_ingot"
+    },
+    "E": {
+      "item": "slavicmyths:basilisk_eye"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:badlands_great_bow",
+    "count": 1
+  }
+}

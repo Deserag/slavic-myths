@@ -1,0 +1,25 @@
+{
+  "baseline": "abd97035b18c1b84ea17b3a788b931c29f1cf7e1",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/ClayGolem.java",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/effect/ClayGolemProjectileHazard.java",
+  "rewrites": [
+    {
+      "old": " private final List<Shot> shots=new ArrayList<>();",
+      "replacement": " private final ClayGolemProjectileHazard shots=new ClayGolemProjectileHazard();"
+    },
+    {
+      "old": " private static final class Shot {\n  Vec3 pos,velocity;int remaining=50;final float damage;\n  Shot(Vec3 p,Vec3 v,float d){pos=p;velocity=v;damage=d;}\n }\n public ClayGolem(",
+      "replacement": " public ClayGolem("
+    },
+    {
+      "old": "  Iterator<Shot> it=shots.iterator();while(it.hasNext()){\n   Shot s=it.next();Vec3 old=s.pos,next=old.add(s.velocity);s.velocity=s.velocity.add(0,-.045,0);\n   if(--s.remaining<=0||!w.hasChunkAt(BlockPos.containing(next))){it.remove();continue;}\n   var block=w.clip(new ClipContext(old,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));\n   boolean impact=block.getType()!=HitResult.Type.MISS;Vec3 at=impact?block.getLocation():next;\n   for(ServerPlayer p:w.players())if(valid(p)&&p.getBoundingBox().inflate(.5).clip(old,at).isPresent()){impact=true;at=p.position();break;}\n   if(impact){dust(w,at);for(ServerPlayer p:w.players())if(valid(p)&&p.position().distanceToSqr(at)<=9&&w.clip(new ClipContext(at.add(0,.15,0),p.getBoundingBox().getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS)p.hurt(damageSources().mobAttack(this),s.damage);it.remove();}\n   else{s.pos=next;w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),next.x,next.y,next.z,12,.28,.28,.28,.015);}\n  }\n }\n",
+      "replacement": "  shots.tick(w,this,this::valid,this::dust);\n }\n"
+    },
+    {
+      "old": "shots.add(new Shot(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase())))",
+      "replacement": "shots.spawn(at,v.normalize().scale(1.05).add(0,.18,0),damage(a,phase()))"
+    }
+  ],
+  "body": "  Iterator<Shot> it=shots.iterator();while(it.hasNext()){\n   Shot s=it.next();Vec3 old=s.pos,next=old.add(s.velocity);s.velocity=s.velocity.add(0,-.045,0);\n   if(--s.remaining<=0||!w.hasChunkAt(BlockPos.containing(next))){it.remove();continue;}\n   var block=w.clip(new ClipContext(old,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,boss));\n   boolean impact=block.getType()!=HitResult.Type.MISS;Vec3 at=impact?block.getLocation():next;\n   for(ServerPlayer p:w.players())if(valid.test(p)&&p.getBoundingBox().inflate(.5).clip(old,at).isPresent()){impact=true;at=p.position();break;}\n   if(impact){dust.accept(w,at);for(ServerPlayer p:w.players())if(valid.test(p)&&p.position().distanceToSqr(at)<=9&&w.clip(new ClipContext(at.add(0,.15,0),p.getBoundingBox().getCenter(),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,boss)).getType()==HitResult.Type.MISS)p.hurt(boss.damageSources().mobAttack(boss),s.damage);it.remove();}\n   else{s.pos=next;w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.TERRACOTTA.defaultBlockState()),next.x,next.y,next.z,12,.28,.28,.28,.015);}\n  }\n }\n",
+  "shot": " private static final class Shot {\n  Vec3 pos,velocity;int remaining=50;final float damage;\n  Shot(Vec3 p,Vec3 v,float d){pos=p;velocity=v;damage=d;}\n }\n"
+}

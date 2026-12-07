@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimActor;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
+
 import java.util.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;

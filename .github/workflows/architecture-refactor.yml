@@ -1,0 +1,126 @@
+name: Architecture refactor verification
+on:
+  push:
+    branches: [refactor/architecture-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory self-test
+        run: python tools/refactoring/architecture_inventory.py --self-test
+      - name: Generate dependency and source inventory
+        run: python tools/refactoring/architecture_inventory.py --output build/reports/refactoring/architecture.json
+      - name: Audit Russian and English language resources
+        run: python tools/refactoring/localization_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localization-inventory
+          path: build/reports/refactoring/localization.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-inventory
+          path: build/reports/refactoring/architecture.json
+          if-no-files-found: error
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Pure boss balance regression
+        run: |
+          mkdir -p build/refactoring/poloz
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/rules/PolozRules.java src/main/java/org/slavicmyths/poloz/PolozRules.java tools/refactoring/PolozBalanceOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozBalanceOffline
+      - name: Exact desert server execution regression
+        run: python tools/refactoring/desert_execution_check.py
+      - name: Pure desert weapon contract regression
+        run: |
+          mkdir -p build/refactoring/desert
+          javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/content/weapons/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
+          java -cp build/refactoring/desert org.slavicmyths.refactoring.DesertWeaponContractOffline
+      - name: Pure legendary ability numerical regression
+        run: |
+          mkdir -p build/refactoring/legendary
+          javac --release 21 -d build/refactoring/legendary src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityTuning.java tools/refactoring/LegendaryAbilityTuningOffline.java
+          java -cp build/refactoring/legendary org.slavicmyths.refactoring.LegendaryAbilityTuningOffline
+      - name: Legendary ability assets and localization
+        run: python tools/legendary_weapon_skill_check.py
+      - name: Pure steppe weapon metadata regression
+        run: |
+          mkdir -p build/refactoring/steppe
+          javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/content/weapons/steppe/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
+          java -cp build/refactoring/steppe org.slavicmyths.refactoring.SteppeWeaponSpecOffline
+      - name: Pure steppe ability numerical regression
+        run: |
+          mkdir -p build/refactoring/steppe-tuning
+          javac --release 21 -d build/refactoring/steppe-tuning src/main/java/org/slavicmyths/content/weapons/steppe/SteppeAbilityTuning.java tools/refactoring/SteppeAbilityTuningOffline.java
+          java -cp build/refactoring/steppe-tuning org.slavicmyths.refactoring.SteppeAbilityTuningOffline
+      - name: Pure steppe delayed action lifecycle regression
+        run: |
+          mkdir -p build/refactoring/steppe-queue
+          javac --release 21 -d build/refactoring/steppe-queue src/main/java/org/slavicmyths/content/weapons/steppe/SteppeActionQueue.java tools/refactoring/SteppeActionQueueOffline.java
+          java -cp build/refactoring/steppe-queue org.slavicmyths.savanna.SteppeActionQueueOffline
+      - name: Pure steppe saved mode contract regression
+        run: |
+          mkdir -p build/refactoring/steppe-state
+          javac --release 21 -d build/refactoring/steppe-state src/main/java/org/slavicmyths/content/weapons/steppe/SteppeWeaponState.java tools/refactoring/SteppeWeaponStateOffline.java
+          java -cp build/refactoring/steppe-state org.slavicmyths.refactoring.SteppeWeaponStateOffline
+      - name: Steppe architectural and resource contract
+        run: python tools/refactoring/steppe_contract_check.py
+      - name: Pure winter weapon input and cooldown regression
+        run: |
+          mkdir -p build/refactoring/winter
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/content/weapons/winter/WinterWeaponState.java src/main/java/org/slavicmyths/content/weapons/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/content/weapons/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
+          java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
+      - name: Winter weapon tuning extraction regression
+        run: python tools/refactoring/winter_tuning_check.py
+      - name: Exact infernal native callback regression
+        run: python tools/refactoring/nether_execution_check.py
+      - name: Nether weapon definitions and saved keys
+        run: |
+          mkdir -p build/refactoring/nether
+          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/content/weapons/nether/NetherWeaponSpec.java src/main/java/org/slavicmyths/content/weapons/nether/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
+          java -cp build/refactoring/nether org.slavicmyths.refactoring.NetherWeaponSpecOffline
+      - name: Weapon input and tooltip presentation regression
+        run: |
+          python tools/weapon_skill_input_check.py
+          python tools/weapon_tooltip_style_check.py
+      - name: Clean production build
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
+      - name: Offline fermentation regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyFermentationOffline --console=plain
+      - name: Offline household storage persistence regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyStoragePersistenceOffline --console=plain
+      - name: Offline independent weapon cooldown protocol
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyIndependentCooldownStateOffline --console=plain
+      - name: Offline legendary ability catalog and legacy API
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyLegendaryAbilityCatalogOffline --console=plain
+      - name: Offline winter cooldown NBT mirror
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWinterCooldownMirrorOffline --console=plain
+      - name: Marine weapon legacy mirror regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyMarineWeaponMirrorOffline --console=plain
+      - name: Unified weapon HUD catalog differential regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponHudCatalogOffline --console=plain
+      - name: Full weapon definition membership regression
+        run: ./gradlew --no-daemon -PbarrelOfflineCheck verifyWeaponDefinitionCatalogOffline --console=plain
+      - name: Weapon architecture server regression
+        run: ./gradlew --no-daemon -PweaponRuntimeCheck -PweaponArchitectureOnly runWeaponChecks --console=plain

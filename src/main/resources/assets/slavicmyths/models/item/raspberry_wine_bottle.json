@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:item/brew_expansion_bottle_base",
+  "textures": {
+    "liquid": "slavicmyths:item/brew_expansion_raspberry_wine",
+    "particle": "slavicmyths:item/brew_expansion_raspberry_wine"
+  }
+}

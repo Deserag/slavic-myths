@@ -1,4 +1,5 @@
 package org.slavicmyths.rpg.classes;
+import org.slavicmyths.content.runes.Runes;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
@@ -27,7 +28,7 @@ public final class ClassRuntime {
         String weapon=Runes.category(p.getMainHandItem());
         if(s.base().equals("druzhinnik")&&!id.equals("shield_ram")&&!java.util.Set.of("sword","dagger","spear","heavy").contains(weapon))return false;
         if(id.equals("shield_ram")&&!(p.getMainHandItem().getItem() instanceof ShieldItem)&&!(p.getOffhandItem().getItem() instanceof ShieldItem))return false;
-        var state=ClassState.data(p);double power=ClassBalance.power(state,id,rank),range=ClassBalance.range(state,id,rank);int duration=ClassBalance.duration(state,id,rank);LivingEntity t;
+        var state=ClassState.data(p);double power=ClassBalance.power(state,id,rank),range=ClassBalance.range(state,id,rank);int duration=org.slavicmyths.content.armor.regional.ClassArmorEvents.controlDuration(p,id,ClassBalance.duration(state,id,rank));power=org.slavicmyths.content.armor.regional.ClassArmorEvents.wardPower(p,id,power);LivingEntity t;
         switch(id){
             case "lunge","dash" -> {
                 if(!p.onGround()||p.isPassenger()||p.isSleeping())return false;

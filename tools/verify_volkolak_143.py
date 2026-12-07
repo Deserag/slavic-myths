@@ -12,7 +12,7 @@ version=re.search(r'^mod_version=(.+)$',(ROOT/'gradle.properties').read_text(),r
 check(version=='1.4.3','Expected final archive version')
 base=json.loads((ROOT/'work/volkolak-143/baseline.json').read_text(encoding='utf-8'));preserved=[]
 for name,digest in base.items():
- protected=any(name.startswith('src/main/java/org/slavicmyths/'+folder+'/') for folder in ['finist','hunt']) or any(name.startswith('src/main/java/org/slavicmyths/client/'+p) for p in ['GreyWolf','Finist','Hunt']) or any(s in name for s in ['/textures/entity/grey_wolf','/textures/item/finist_','/textures/armor/finist_','/models/item/finist_','/sounds/grey_wolf/']) or name=='src/main/java/org/slavicmyths/wolf/GreyWolf.java'
+ protected=any(name.startswith('src/main/java/org/slavicmyths/'+folder+'/') for folder in ['finist','hunt']) or any(name.startswith('src/main/java/org/slavicmyths/client/'+p) for p in ['GreyWolf','Finist','Hunt']) or any(s in name for s in ['/textures/entity/grey_wolf','/textures/item/finist_','/textures/armor/finist_','/models/item/finist_','/sounds/grey_wolf/']) or name=='src/main/java/org/slavicmyths/entity/boss/story/wolf/GreyWolf.java'
  if protected:check((ROOT/name).is_file() and sha(ROOT/name)==digest,'Protected baseline '+name);preserved.append(name)
 for p in RES.rglob('*.json'):json.loads(p.read_text(encoding='utf-8'));check(True,'JSON '+str(p))
 for p in RES.rglob('*.png'):
@@ -42,5 +42,5 @@ with zipfile.ZipFile(jar)as z:
   if p.is_file():n=p.relative_to(RES).as_posix();check(n in names,'Missing resource '+n);check(n=='META-INF/neoforge.mods.toml'or z.read(n)==p.read_bytes(),'Stale resource '+n)
  for n in names:
   if n.endswith('.class'):check(int.from_bytes(z.read(n)[6:8],'big')==65,'Java 21 class '+n)
- for n in ['org/slavicmyths/volkolak/CursedVolkolak.class','org/slavicmyths/entity/VolkolakEntity.class','org/slavicmyths/client/CursedVolkolakModel.class','org/slavicmyths/client/CursedVolkolakRenderer.class','org/slavicmyths/equipment/mixin/BadBloodFoodMixin.class','org/slavicmyths/equipment/mixin/BadBloodInstantMixin.class']:check(n in names,'Required production class '+n)
+ for n in ['org/slavicmyths/entity/boss/hunt/CursedVolkolak.class','org/slavicmyths/entity/VolkolakEntity.class','org/slavicmyths/client/CursedVolkolakModel.class','org/slavicmyths/client/CursedVolkolakRenderer.class','org/slavicmyths/equipment/mixin/BadBloodFoodMixin.class','org/slavicmyths/equipment/mixin/BadBloodInstantMixin.class']:check(n in names,'Required production class '+n)
 report={'status':'PASS','checks':checks,'version':version,'jar':str(jar),'sha256':sha(jar),'protected_baseline_files':preserved,'audio':audio,'limitations':['No GUI client launch, survival playthrough, real relog/restart or measured MSPT.','Concurrent Chud changes are preserved; this gate does not claim Chud gameplay validation.']};(OUT/'resource_gates.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(f'PASS: {checks} resources/production checks; {len(preserved)} protected files; SHA256 {sha(jar)}')

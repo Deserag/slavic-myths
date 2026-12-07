@@ -1,0 +1,259 @@
+package org.slavicmyths.client;
+
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.component.CustomData;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec;
+import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
+
+/** Uses GUI coordinates: an icon is exactly the vanilla inventory item's 16 GUI pixels. */
+@EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
+public final class WeaponSkillHud {
+    private static final long VANILLA=Long.MIN_VALUE;
+    private record Skill(String icon, String key, long remaining) {}
+    // Approved 2026-11-23 marine-skill art; transparent 32px PNGs rendered at 16 GUI pixels.
+    private static final Map<String, ResourceLocation> MARINE_ICONS = Map.of(
+        "abyss_staff_shot", skillTexture("abyss_staff_shot"),
+        "abyss_staff_bubble", skillTexture("abyss_staff_bubble"),
+        "abyss_staff_vortex", skillTexture("abyss_staff_vortex"),
+        "storm_anchor_slam", skillTexture("storm_anchor_slam"),
+        "pharaohka_trident_wave", skillTexture("pharaohka_trident_wave"),
+        "storm_harpoon_tether", skillTexture("storm_harpoon_tether")
+    );
+    // Approved group 2 art: four Morozko, two Karachun, two Neveya abilities.
+    private static final Map<String, ResourceLocation> GROUP_TWO_ICONS = Map.of(
+        "morozko_staff_bolt", skillTexture("morozko_staff_bolt"),
+        "morozko_staff_stream", skillTexture("morozko_staff_stream"),
+        "morozko_staff_icicles", skillTexture("morozko_staff_icicles"),
+        "morozko_staff_wave", skillTexture("morozko_staff_wave"),
+        "karachun_scythe_last_breath", skillTexture("karachun_scythe_last_breath"),
+        "karachun_scythe_black_harvest", skillTexture("karachun_scythe_black_harvest"),
+        "neveya_scythe_reap", skillTexture("neveya_scythe_reap"),
+        "neveya_scythe_slash", skillTexture("neveya_scythe_slash")
+    );
+    // Group 3: approved art for Morovoy Staff, Nine Mor Spear and Nine Mor Axe.
+    private static final Map<String, ResourceLocation> GROUP_THREE_ICONS = Map.of(
+        "morovoy_staff_shot_mor", skillTexture("morovoy_staff_shot_mor"),
+        "morovoy_staff_shot_fire", skillTexture("morovoy_staff_shot_fire"),
+        "morovoy_staff_switch", skillTexture("morovoy_staff_switch"),
+        "morovoy_staff_flock", skillTexture("morovoy_staff_flock"),
+        "morovoy_staff_area", skillTexture("morovoy_staff_area"),
+        "nine_mor_spear_spears", skillTexture("nine_mor_spear_spears"),
+        "nine_mor_spear_sweep", skillTexture("nine_mor_spear_sweep"),
+        "nine_mor_axe_rift", skillTexture("nine_mor_axe_rift"),
+        "nine_mor_axe_execution", skillTexture("nine_mor_axe_execution")
+    );
+    // Group 4: heavy weapons. Two Gneteya resources are staged until abilities exist.
+    private static final Map<String, ResourceLocation> GROUP_FOUR_ICONS = Map.of(
+        "gneteya_crushing_blow", skillTexture("gneteya_crushing_blow"),
+        "gneteya_bone_fracture_radial", skillTexture("gneteya_bone_fracture_radial"),
+        "gneteya_sentence", skillTexture("gneteya_sentence"),
+        "lomeya_single_wave", skillTexture("lomeya_single_wave"),
+        "lomeya_dual_wave", skillTexture("lomeya_dual_wave"),
+        "lomeya_dual_fracture", skillTexture("lomeya_dual_fracture"),
+        "ashen_greatsword_blow", skillTexture("ashen_greatsword_blow"),
+        "volcanic_heart_strike", skillTexture("volcanic_heart_strike")
+    );
+    // Native 32x32 sprites for groups 5-8, target modes and passive equipment cues.
+    private static final Map<String, ResourceLocation> REMAINING_ICONS = Map.ofEntries(
+        Map.entry("karachun_scythe_swing", skillTexture("karachun_scythe_swing")),
+        Map.entry("sling_basic_shot", skillTexture("sling_basic_shot")),
+        Map.entry("critical_strike", skillTexture("critical_strike")),
+        Map.entry("split_blade_mode", skillTexture("split_blade_mode")),
+        Map.entry("serpent_blade_wave", skillTexture("serpent_blade_wave")),
+        Map.entry("skarapeya_needle_shot", skillTexture("skarapeya_needle_shot")),
+        Map.entry("shadow_knife_throw", skillTexture("shadow_knife_throw")),
+        Map.entry("volcanic_flail_cast", skillTexture("volcanic_flail_cast")),
+        Map.entry("navya_ostroga_lunge", skillTexture("navya_ostroga_lunge")),
+        Map.entry("shadow_throwing_knife_curse", skillTexture("shadow_throwing_knife_curse")),
+        Map.entry("infernal_bow_flame_arrow", skillTexture("infernal_bow_flame_arrow")),
+        Map.entry("empowered_infernal_bow_chainfire", skillTexture("empowered_infernal_bow_chainfire")),
+        Map.entry("storm_staff_thunder_pulse", skillTexture("storm_staff_thunder_pulse")),
+        Map.entry("veles_staff_forest_guardian", skillTexture("veles_staff_forest_guardian")),
+        Map.entry("likho_staff_morok_eye", skillTexture("likho_staff_morok_eye")),
+        Map.entry("poloz_whip_spikes", skillTexture("poloz_whip_spikes")),
+        Map.entry("poloz_whip_earth_rift", skillTexture("poloz_whip_earth_rift")),
+        Map.entry("trophy_kalin_sabre_sweeping_strike", skillTexture("trophy_kalin_sabre_sweeping_strike")),
+        Map.entry("kalin_summoned_blades", skillTexture("kalin_summoned_blades")),
+        Map.entry("kalin_thrust", skillTexture("kalin_thrust")),
+        Map.entry("lomeya_cross_strike", skillTexture("lomeya_cross_strike")),
+        Map.entry("neveya_mark_rupture", skillTexture("neveya_mark_rupture")),
+        Map.entry("nine_mor_spear_pierce", skillTexture("nine_mor_spear_pierce")),
+        Map.entry("nine_mor_axe_bone_guard", skillTexture("nine_mor_axe_bone_guard")),
+        Map.entry("poloz_serpent_grasp", skillTexture("poloz_serpent_grasp")),
+        Map.entry("karachun_shadow_step", skillTexture("karachun_shadow_step")),
+        Map.entry("pharaohka_water_lance", skillTexture("pharaohka_water_lance")),
+        Map.entry("storm_anchor_brace", skillTexture("storm_anchor_brace")),
+        Map.entry("storm_harpoon_pierce", skillTexture("storm_harpoon_pierce")),
+        Map.entry("ashen_ash_arc", skillTexture("ashen_ash_arc")),
+        Map.entry("ashen_coal_cut", skillTexture("ashen_coal_cut")),
+        Map.entry("tugarin_cross_slash", skillTexture("tugarin_cross_slash")),
+        Map.entry("tugarin_serpent_thrust", skillTexture("tugarin_serpent_thrust")),
+        Map.entry("polkan_axe_command", skillTexture("polkan_axe_command")),
+        Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
+        Map.entry("skarapeya_gusli_wave", skillTexture("skarapeya_gusli_wave")),
+        Map.entry("skarapeya_gusli_melody", skillTexture("skarapeya_gusli_melody")),
+        Map.entry("skarapeya_gusli_venom_zone", skillTexture("skarapeya_gusli_venom_zone")),
+        Map.entry("skarapeya_gusli_poison_mode", skillTexture("skarapeya_gusli_poison_mode")),
+        Map.entry("pharaohka_trident_throw", skillTexture("pharaohka_trident_throw")),
+        Map.entry("storm_anchor_cast", skillTexture("storm_anchor_cast")),
+        Map.entry("storm_harpoon_throw", skillTexture("storm_harpoon_throw")),
+        Map.entry("nightingale_dagger_wind_gust", skillTexture("nightingale_dagger_wind_gust")),
+        Map.entry("pool_spear_underwater_dash", skillTexture("pool_spear_underwater_dash")),
+        Map.entry("mytar_shackled_sickle_throw", skillTexture("mytar_shackled_sickle_throw")),
+        Map.entry("mytar_shackled_sickle_chain_break", skillTexture("mytar_shackled_sickle_chain_break")),
+        Map.entry("nine_mor_shield_soul_dome", skillTexture("nine_mor_shield_soul_dome")),
+        Map.entry("three_breath_crossbow_triple_volley", skillTexture("three_breath_crossbow_triple_volley")),
+        Map.entry("three_breath_crossbow_mode_switch", skillTexture("three_breath_crossbow_mode_switch")),
+        Map.entry("finist_bow_homing_target", skillTexture("finist_bow_homing_target")),
+        Map.entry("finist_bow_manual_aim", skillTexture("finist_bow_manual_aim")),
+        Map.entry("victor_spear_marked_followup", skillTexture("victor_spear_marked_followup")),
+        Map.entry("thunder_axe_passive_lightning", skillTexture("thunder_axe_passive_lightning")),
+        Map.entry("thunder_spear_passive_discharge", skillTexture("thunder_spear_passive_discharge")),
+        Map.entry("zhelva_shield_perfect_guard", skillTexture("zhelva_shield_perfect_guard")),
+        Map.entry("serpent_crossbow_serpent_bolt", skillTexture("serpent_crossbow_serpent_bolt")),
+        Map.entry("empowered_infernal_bow_ash_shot", skillTexture("empowered_infernal_bow_ash_shot")),
+        Map.entry("infernal_bow_ember_shot", skillTexture("infernal_bow_ember_shot")),
+        Map.entry("navya_ostroga_grave_seal", skillTexture("navya_ostroga_grave_seal")),
+        Map.entry("navya_ostroga_spectral_sweep", skillTexture("navya_ostroga_spectral_sweep")),
+        Map.entry("shadow_knife_veil", skillTexture("shadow_knife_veil")),
+        Map.entry("volcanic_heart_lash", skillTexture("volcanic_heart_lash"))
+    );
+    private static ResourceLocation skillTexture(String name) {
+        return ResourceLocation.fromNamespaceAndPath("slavicmyths", "textures/gui/weapon_skills/" + name + ".png");
+    }
+    @SubscribeEvent public static void draw(RenderGuiEvent.Post event) {
+        var mc=Minecraft.getInstance();
+        if(mc.player==null||mc.level==null||mc.screen!=null||mc.options.hideGui
+                ||mc.player.isSpectator()||mc.getCameraEntity()!=mc.player)return;
+        var stack=mc.player.getMainHandItem();
+        // The offhand shield keeps its own passive cooldown even if the main hand
+        // is empty, vanilla, or has a different custom skill bar.
+        var offhand=mc.player.getOffhandItem();
+        if(offhand.is(org.slavicmyths.content.weapons.marine.ZhelvaShield.ITEM.get())
+                && !stack.is(org.slavicmyths.content.weapons.marine.ZhelvaShield.ITEM.get())){
+            var shieldTag=offhand.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            var g=event.getGuiGraphics();
+            int x=6,y=g.guiHeight()-70;
+            drawSlot(g,mc,new Skill("zhelva_shield_perfect_guard","",
+                    shieldTag.getLong("MarineGuardReady")-mc.level.getGameTime()),offhand,x,y,0);
+        }
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if(!id.getNamespace().equals("slavicmyths"))return;
+        var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+        long now=mc.level.getGameTime();
+        List<Skill> skills=new ArrayList<>();
+        var steppe = SteppeWeaponSpec.byId(id.getPath());
+        var winter = WinterWeaponSpec.byId(id.getPath());
+        var flags = new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(
+                winter == WinterWeaponSpec.QUEEN && org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(stack,tag),
+                steppe == SteppeWeaponSpec.SKARAPEYA_BLADE && org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(stack,tag),
+                id.getPath().equals("lomeya_hammer") && stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get())
+                        && mc.player.getOffhandItem().isEmpty(),
+                tag.getInt("MorovoyStaffMode") == 1);
+        var definitions = org.slavicmyths.content.weapons.WeaponHudCatalog.slots(id.getPath(), flags);
+        if (definitions != null) {
+            java.util.function.ToLongFunction<String> saved = tag::getLong;
+            for (var definition : definitions) {
+                long remaining = definition.cooldown().remaining(saved, now,
+                        FrostClient::skillRemaining, NightClient::skillRemaining);
+                skills.add(new Skill(definition.icon(), definition.label(), remaining));
+            }
+        }
+        if (definitions == null) {
+            if(!WeaponTooltips.isWeapon(id.getPath()))return;
+            boolean chargedWeapon=stack.getItem() instanceof org.slavicmyths.combat.FlailItem
+                    ||stack.getItem() instanceof org.slavicmyths.combat.ThrowingWeaponItem;
+            if(!chargedWeapon&&!mc.player.getCooldowns().isOnCooldown(stack.getItem()))return;
+            skills.add(new Skill("native_item_action","",VANILLA));
+        }
+        if (!stack.isEmpty()) {
+            for (var extra : LegendaryAbilityCatalog.forWeapon(id.getNamespace(), id.getPath())) {
+                if (extra == LegendaryAbilityCatalog.Skill.LOMEYA && !mc.player.getOffhandItem().isEmpty()) continue;
+                skills.add(new Skill(extra.icon, extra.label(), extra.remaining(tag.getLong(extra.key()), now)));
+            }
+        }
+        // Keep all action slots in input order; passive indicators follow active abilities.
+        skills.sort(java.util.Comparator.comparingInt(skill -> switch(skill.key()) {
+            case "L" -> 0; case "R" -> 1; case "S+L" -> 2; case "S+R" -> 3; default -> 4;
+        }));
+        var g=event.getGuiGraphics();
+        // Keep the panel against the left edge, above the hotbar/offhand even on narrow GUI sizes.
+        int x=6,y=g.guiHeight()-44;
+        for(var skill:skills){
+            float shared=skill.remaining==VANILLA?mc.player.getCooldowns().getCooldownPercent(stack.getItem(),0):0;
+            drawSlot(g,mc,skill,stack,x,y,shared);
+            if(id.getPath().equals("storm_harpoon"))for(int i=0;i<4;i++)
+                g.fill(x+i*4,y+16,x+i*4+3,y+18,i<tag.getInt("MarineHarpoonHits")?0xFF89E1F2:0xFF454955);
+            x+=22;
+        }
+    }
+    private static void drawSlot(GuiGraphics g,Minecraft mc,Skill skill,net.minecraft.world.item.ItemStack stack,int x,int y,float shared){
+        g.fill(x-1,y-1,x+17,y+17,0xC0181B25);
+        if(skill.icon.equals("native_bow_draw")||skill.icon.equals("native_item_action"))g.renderItem(stack,x,y);
+        else icon(g,skill.icon,x,y);
+        if(shared>0)g.fill(x,y+16-(int)Math.ceil(16*shared),x+16,y+16,0xB0000000);
+        if(skill.remaining>0){
+            g.fill(x,y,x+16,y+16,0xA0000000);
+            String seconds=Long.toString((skill.remaining+19)/20);
+            g.drawCenteredString(mc.font,seconds,x+8,y+4,0xFFFFFF);
+        }
+        if(!skill.key.isEmpty())g.drawCenteredString(mc.font,skill.key,x+8,y-9,0xFFE4F7FF);
+    }
+    private static final java.util.List<String> WINTER_ICONS=java.util.List.of("winter_captain_throw","winter_captain_crush","winter_captain_vortex","winter_hammer_wave","winter_hammer_crush","winter_silence_wave","winter_silence_seven","winter_silence_execution","winter_blades_throw","winter_blades_behind","winter_claw_dash","winter_claw_flurry","winter_sword_wave","winter_axe_crush","winter_mace_slam","winter_halberd_sweep","winter_halberd_projectile","winter_scythe_harvest","winter_bow_draw","winter_bow_ice","winter_bow_volley","winter_crossbow_load","winter_crossbow_ice","winter_crossbow_shot","winter_queen_switch","winter_queen_dash","winter_queen_sweep","winter_queen_bolt","winter_queen_spikes","winter_queen_golem");
+    private static final java.util.List<String> DESERT_ICONS=java.util.List.of("scorpion_double_strike","dagger_throw","sling_shot","glass_dash","hala_beam","hala_burst","dune_wave","dune_smash","mirage_trishot","mirage_pierce","whip_pull","whip_sweep","colony_summon","colony_swarm","colony_command","winds_punch","winds_barrage","winds_crush","lamya_fire","lamya_solar","lamya_vortex","hammer_slam","hammer_quicksand","hammer_pillars","ice_heal_self","ice_heal_area","fire_heal_self","fire_heal_area","mirage_draw");
+    private static void icon(GuiGraphics g,String kind,int x,int y){
+        if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,0.0F,0.0F,16,16,16,16);return;}
+        int desert=DESERT_ICONS.indexOf(kind);
+        if(desert>=0){g.blit(skillTexture("desert_atlas"),x,y,(float)(desert%8*16),(float)(desert/8*16),16,16,128,64);return;}
+        int winter=WINTER_ICONS.indexOf(kind);
+        if(winter>=0){
+            g.blit(skillTexture("winter_atlas"),x,y,(float)(winter%8*16),(float)(winter/8*16),16,16,128,64);
+            return;
+        }
+        ResourceLocation texture = MARINE_ICONS.get(kind);
+        if (texture == null) texture = GROUP_TWO_ICONS.get(kind);
+        if (texture == null) texture = GROUP_THREE_ICONS.get(kind);
+        if (texture == null) texture = GROUP_FOUR_ICONS.get(kind);
+        if (texture == null) texture = REMAINING_ICONS.get(kind);
+        if (texture != null) {
+            // UV covers the full image; GUI size remains 16x16 and follows Minecraft GUI scale.
+            g.blit(texture, x, y, 0.0F, 0.0F, 16, 16, 16, 16);
+            return;
+        }
+        String[] rows=switch(kind){
+            case "healing_cross" -> new String[]{"        ","   ##   ","   ##   "," ###### "," ###### ","   ##   ","   ##   ","        "};
+            case "healing_area" -> new String[]{"  ####  "," ##  ## ","#  ##  #","# #### #","# #### #","#  ##  #"," ##  ## ","  ####  "};
+
+
+            case "summon" -> new String[]{" #   #  "," ##  ## ","  # #   ","   #    ","  # #   "," #   #  ","#     # ","        "};
+            case "crit" -> new String[]{"   ##   ","   ##   ","#  ##  #"," ###### ","  ####  "," ###### ","#  ##  #","   ##   "};
+            case "shot" -> new String[]{"   ##   ","  ####  ","   ##   ","   ##   ","   ##   "," # ## # ","  ####  ","   ##   "};
+            case "bubble" -> new String[]{"  ####  "," #    # ","#  #   #","#      #","#      #","#      #"," #    # ","  ####  "};
+            case "vortex" -> new String[]{"  ##### "," ##   ##","## ##  #","# #  # #","# # ## #","#  ### #","##    ##"," #####  "};
+            case "ice" -> new String[]{"  #  #  "," ### ## "," ### ## "," ### ## ","  #  #  ","  #  #  ","  #     ","        "};
+            case "wave" -> new String[]{"    ### ","   #   #","  ##    ","  #     "," ##     ","##   #  ","########"," ###### "};
+            case "chain" -> new String[]{" ##     ","#  #    ","# ##    "," ###    ","   ###  ","   ## # ","    #  #","     ## "};
+            case "raven" -> new String[]{"#      #","##    ##","###  ###"," ###### ","  ####  ","   ##   ","  ####  "," #    # "};
+            case "fire" -> new String[]{"    #   ","   ##   "," # ###  "," #### # ","####### ","### ### "," ## ##  ","  ###   "};
+            case "mode" -> new String[]{"   ##   "," ###### ","#  ##  #","      # "," #      ","#  ##  #"," ###### ","   ##   "};
+            case "slash" -> new String[]{"      ##","     ## ","    ##  ","   ##   ","  ##    "," ###    ","## ##   ","#   #   "};
+            case "harvest" -> new String[]{" #####  ","#     # ","     ## ","    ##  ","   ##   ","  ##    "," ##     ","##      "};
+            case "breath" -> new String[]{"##      "," ### ## ","   ##  #","###     ","   #### ","##     #","  ##### ","        "};
+            default -> new String[]{"   ##   ","   ##   ","#  ##  #"," # ## # ","  ####  ","   ##   ","########"," # ## # "};
+        };
+        int color=switch(kind){case "fire","slam"->0xFFFFAE55;case "raven","harvest","breath"->0xFFC298ED;default->0xFF89E1F2;};
+        for(int row=0;row<8;row++)for(int col=0;col<8;col++)if(rows[row].charAt(col)=='#')
+            g.fill(x+col*2,y+row*2,x+col*2+2,y+row*2+2,color);
+    }
+    private WeaponSkillHud(){}
+}

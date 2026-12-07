@@ -1,0 +1,12 @@
+# Ivan Kupala — approved combat stage
+
+1800 HP, 12 armor, 100% knockback resistance. Phases 1800–1201, 1200–451, 450–0. Dynamic threat based on accepted damage, ranged and distant attacker bonus, ten-second half-life, target lock until current skill finishes. No teleportation. Aerial strikes in all phases, bounded pursuit, physical contact required. Counter and arrow parry limited to a timed frontal stance and one block per stance. Phase III rotates four exclusive ground moves, plus exclusive aerial pursuit. Fire mark persists through fire resistance; independent water slow; opposite marks consume and trigger 16 non-fire damage, small launch and existing SolarBurnEffect. No removal of unrelated fire or slowness. Native fire damage over time is separate from physical blade contact. Combo damage type bypasses vanilla damage cooldown, not armor/shields. Distinct from existing bosses.
+
+## Runtime integration
+- Registered `slavicmyths:kupala`; test via /summon slavicmyths:kupala. Numeric HP label and phase, no natural spawn or egg.
+- Direct V2 Python rig port, 104 bones, separate articulated hands, shared surfaces and skill-timed poses. Java mesh standalone check supplied but not yet run. Same base appearance across phases (phase redesign was not approved).
+- Night rite: 2×2 source water at soil level, 12 flowers at the level above water around it, open sky, Overworld, ticks 13000–22999. All same flower allowed; vanilla flower tag plus slavicmyths:kupala_flowers (flax, St John's wort, fireweed); other mods may contribute to either tag. Flint and steel on any flower. Saved 200-tick ritual with particles. Cancel if invalid or dawn; only consume flowers after spawn succeeds. Water/soil preserved. No other terrain changes.
+- Death 60 ticks (kneel, slump, dissolve). Temporary vanilla sword swing and steam signals only; music and final original sounds pending approval.
+- Local Java 21 combat rule test PASS (16 skills, 33 impacts) with exact Git blob hashes daa250ec99e26ba809a9b632651326693fae0d8b and 90673313e73d629fe983f24d8b555a2df2e2716a. Full NeoForge compilation and gameplay not yet verified.
+
+Follow-up: full-body rotations for spin attacks, physical run poses during ground lunges, no self-inflicted fall damage, distinctive vanilla wind-up sounds and visible effect icons. Final soundtrack still undecided. Java mesh standalone test not run locally; connector cannot deliver repository to this isolated container via git. No claim of full build or game test.

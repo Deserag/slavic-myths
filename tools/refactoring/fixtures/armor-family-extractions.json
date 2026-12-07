@@ -1,0 +1,271 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/winter/SnowArmor.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.SNOW.materialId()",
+        "\"snow_armor\""
+      ],
+      [
+        "ArmorDefinitions.SNOW.enchantment(),SoundEvents",
+        "18,SoundEvents"
+      ],
+      [
+        "ArmorDefinitions.SNOW.toughness(),ArmorDefinitions.SNOW.knockback()",
+        "4F,.10F"
+      ],
+      [
+        "ArmorItem.Type.HELMET,ArmorDefinitions.SNOW.piece(0).defense()",
+        "ArmorItem.Type.HELMET,4"
+      ],
+      [
+        "case HELMET->ArmorDefinitions.SNOW.piece(0).itemId()",
+        "case HELMET->\"snow_helmet\""
+      ],
+      [
+        "case HELMET->ArmorDefinitions.SNOW.piece(0).durability()",
+        "case HELMET->500"
+      ],
+      [
+        "case HELMET->ArmorDefinitions.SNOW.piece(0).health();",
+        "case HELMET->3;"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SNOW.piece(1).defense()",
+        "ArmorItem.Type.CHESTPLATE,9"
+      ],
+      [
+        "case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).itemId()",
+        "case CHESTPLATE->\"snow_chestplate\""
+      ],
+      [
+        "case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).durability()",
+        "case CHESTPLATE->750"
+      ],
+      [
+        "case CHESTPLATE->ArmorDefinitions.SNOW.piece(1).health();",
+        "case CHESTPLATE->6;"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,ArmorDefinitions.SNOW.piece(2).defense()",
+        "ArmorItem.Type.LEGGINGS,7"
+      ],
+      [
+        "case LEGGINGS->ArmorDefinitions.SNOW.piece(2).itemId()",
+        "case LEGGINGS->\"snow_leggings\""
+      ],
+      [
+        "case LEGGINGS->ArmorDefinitions.SNOW.piece(2).durability()",
+        "case LEGGINGS->700"
+      ],
+      [
+        "case LEGGINGS->ArmorDefinitions.SNOW.piece(2).health();",
+        "case LEGGINGS->5;"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,ArmorDefinitions.SNOW.piece(3).defense()",
+        "ArmorItem.Type.BOOTS,4"
+      ],
+      [
+        "case BOOTS->ArmorDefinitions.SNOW.piece(3).itemId()",
+        "case BOOTS->\"snow_boots\""
+      ],
+      [
+        "case BOOTS->ArmorDefinitions.SNOW.piece(3).durability()",
+        "case BOOTS->600"
+      ],
+      [
+        "case BOOTS->ArmorDefinitions.SNOW.piece(3).health();",
+        "case BOOTS->2;"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/sisters/SistersArmor.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.SISTERS.materialId()",
+        "\"sisters_25\""
+      ],
+      [
+        "ArmorDefinitions.SISTERS.enchantment(),SoundEvents",
+        "20,SoundEvents"
+      ],
+      [
+        "ArmorDefinitions.SISTERS.toughness(),ArmorDefinitions.SISTERS.knockback()",
+        "2F,.10F"
+      ],
+      [
+        "ArmorItem.Type.HELMET,ArmorDefinitions.SISTERS.piece(0).defense()",
+        "ArmorItem.Type.HELMET,5"
+      ],
+      [
+        "ArmorDefinitions.SISTERS.piece(0).itemId()",
+        "\"ledeya_helmet\""
+      ],
+      [
+        "new Piece(ArmorItem.Type.HELMET,ArmorDefinitions.SISTERS.piece(0).itemId(),ArmorDefinitions.SISTERS.piece(0).durability(),ArmorDefinitions.SISTERS.piece(0).health())",
+        "new Piece(ArmorItem.Type.HELMET,ArmorDefinitions.SISTERS.piece(0).itemId(),820,4)"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SISTERS.piece(1).defense()",
+        "ArmorItem.Type.CHESTPLATE,10"
+      ],
+      [
+        "ArmorDefinitions.SISTERS.piece(1).itemId()",
+        "\"gneteya_chestplate\""
+      ],
+      [
+        "new Piece(ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SISTERS.piece(1).itemId(),ArmorDefinitions.SISTERS.piece(1).durability(),ArmorDefinitions.SISTERS.piece(1).health())",
+        "new Piece(ArmorItem.Type.CHESTPLATE,ArmorDefinitions.SISTERS.piece(1).itemId(),1100,8)"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,ArmorDefinitions.SISTERS.piece(2).defense()",
+        "ArmorItem.Type.LEGGINGS,7"
+      ],
+      [
+        "ArmorDefinitions.SISTERS.piece(2).itemId()",
+        "\"agneya_leggings\""
+      ],
+      [
+        "new Piece(ArmorItem.Type.LEGGINGS,ArmorDefinitions.SISTERS.piece(2).itemId(),ArmorDefinitions.SISTERS.piece(2).durability(),ArmorDefinitions.SISTERS.piece(2).health())",
+        "new Piece(ArmorItem.Type.LEGGINGS,ArmorDefinitions.SISTERS.piece(2).itemId(),1000,4)"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,ArmorDefinitions.SISTERS.piece(3).defense()",
+        "ArmorItem.Type.BOOTS,5"
+      ],
+      [
+        "ArmorDefinitions.SISTERS.piece(3).itemId()",
+        "\"tryaseya_boots\""
+      ],
+      [
+        "new Piece(ArmorItem.Type.BOOTS,ArmorDefinitions.SISTERS.piece(3).itemId(),ArmorDefinitions.SISTERS.piece(3).durability(),ArmorDefinitions.SISTERS.piece(3).health())",
+        "new Piece(ArmorItem.Type.BOOTS,ArmorDefinitions.SISTERS.piece(3).itemId(),850,4)"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/savanna/SteppeArmor.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.STEPPE.materialId()",
+        "\"steppe_armor\""
+      ],
+      [
+        "ArmorDefinitions.STEPPE.enchantment(),SoundEvents",
+        "18,SoundEvents"
+      ],
+      [
+        "ArmorDefinitions.STEPPE.toughness(),ArmorDefinitions.STEPPE.knockback()",
+        "0F,0F"
+      ],
+      [
+        "ArmorItem.Type.HELMET,ArmorDefinitions.STEPPE.piece(0).defense()",
+        "ArmorItem.Type.HELMET,3"
+      ],
+      [
+        "case HELMET->ArmorDefinitions.STEPPE.piece(0).durability()",
+        "case HELMET->180"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,ArmorDefinitions.STEPPE.piece(1).defense()",
+        "ArmorItem.Type.CHESTPLATE,6"
+      ],
+      [
+        "case CHESTPLATE->ArmorDefinitions.STEPPE.piece(1).durability()",
+        "case CHESTPLATE->260"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,ArmorDefinitions.STEPPE.piece(2).defense()",
+        "ArmorItem.Type.LEGGINGS,5"
+      ],
+      [
+        "case LEGGINGS->ArmorDefinitions.STEPPE.piece(2).durability()",
+        "case LEGGINGS->240"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,ArmorDefinitions.STEPPE.piece(3).defense()",
+        "ArmorItem.Type.BOOTS,3"
+      ],
+      [
+        "case BOOTS->ArmorDefinitions.STEPPE.piece(3).durability()",
+        "case BOOTS->200"
+      ],
+      [
+        "getType()==Type.BOOTS?ArmorDefinitions.STEPPE_BOOTS_SPEED:ArmorDefinitions.STEPPE_SPEED",
+        "getType()==Type.BOOTS?.10:.05"
+      ],
+      [
+        "id(key+\"_hp\"),ArmorDefinitions.STEPPE.piece(0).health(),",
+        "id(key+\"_hp\"),2,"
+      ],
+      [
+        "case HELMET->ArmorDefinitions.STEPPE_HELMET_DAMAGE;case CHESTPLATE->ArmorDefinitions.STEPPE_CHEST_DAMAGE;case LEGGINGS->ArmorDefinitions.STEPPE_LEGS_DAMAGE;",
+        "case HELMET->.03;case CHESTPLATE->.07;case LEGGINGS->.05;"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/nethersmithing/NetherArmor.java",
+    "pairs": [
+      [
+        "(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).materialId()",
+        "king?\"infernal_king\":\"zhara\""
+      ],
+      [
+        "ArmorDefinitions.ZHARA.enchantment(),net.minecraft.sounds",
+        "18,net.minecraft.sounds"
+      ],
+      [
+        "(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).toughness(),(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).knockback()",
+        "king?4:3,king?0:.05F"
+      ],
+      [
+        "ArmorItem.Type.HELMET,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(0).defense()",
+        "ArmorItem.Type.HELMET,king?4:3"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(1).defense()",
+        "ArmorItem.Type.CHESTPLATE,king?10:9"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(2).defense()",
+        "ArmorItem.Type.LEGGINGS,king?8:7"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(3).defense()",
+        "ArmorItem.Type.BOOTS,king?4:3"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/nethersmithing/NetherArmorRules.java",
+    "pairs": [
+      [
+        "java.util.stream.Stream.concat(ArmorDefinitions.ZHARA.pieces().stream(),ArmorDefinitions.KING.pieces().stream()).map(ArmorDefinitions.Piece::itemId).toList()",
+        "List.of(\"zhara_helmet\",\"zhara_chestplate\",\"zhara_leggings\",\"zhara_boots\",\"infernal_crown_helmet\",\"infernal_king_cuirass\",\"infernal_king_leggings\",\"infernal_king_boots\")"
+      ],
+      [
+        "case HELMET->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(0).health()",
+        "case HELMET->king?3:2"
+      ],
+      [
+        "case CHESTPLATE->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(1).health()",
+        "case CHESTPLATE->king?6:3"
+      ],
+      [
+        "case LEGGINGS->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(2).health()",
+        "case LEGGINGS->king?4:3"
+      ],
+      [
+        "case BOOTS->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(3).health()",
+        "case BOOTS->king?2:2"
+      ],
+      [
+        "return switch(type){case HELMET->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(0).durability();case CHESTPLATE->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(1).durability();case LEGGINGS->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(2).durability();case BOOTS->(king?ArmorDefinitions.KING:ArmorDefinitions.ZHARA).piece(3).durability();default->0;};",
+        "int base=switch(type){case HELMET->363;case CHESTPLATE->528;case LEGGINGS->495;case BOOTS->429;default->0;};return (int)Math.ceil(base*(king?1.5:1.15));"
+      ]
+    ]
+  }
+]

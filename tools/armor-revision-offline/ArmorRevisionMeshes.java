@@ -85,7 +85,40 @@ public final class ArmorRevisionMeshes {
                 boots?"textures/armor/seven_league.png":"textures/models/armor/"+id+"_layer_1.png",
                 boots?EquipmentSlot.FEET:EquipmentSlot.CHEST,model);
         }
-        require(output.size()==22,"all armor covered");
+        require(output.size()==22,"all historical armor covered");
+        if (args.length > 1 && args[1].equals("marine")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = switch (slot) { case HEAD -> "tide_helmet"; case CHEST -> "abyss_chestplate"; case LEGS -> "storm_leggings"; default -> "waterwalk_boots"; };
+                String texture = "textures/armor/marine/marine_armor_layer_" + (slot == EquipmentSlot.LEGS ? 2 : 1) + ".png";
+                add(id, texture, slot, MarineArmorModel.create(slot));
+                add(id+"_slim", texture, slot, MarineArmorModel.create(slot, true));
+            }
+            require(output.size()==30,"marine standard and slim coverage");
+        }
+        if (java.util.Arrays.asList(args).contains("zhara")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = "zhara_" + switch (slot) { case HEAD -> "helmet"; case CHEST -> "chestplate"; case LEGS -> "leggings"; default -> "boots"; };
+                String texture = "textures/armor/nether/" + id + ".png";
+                add(id,texture,slot,org.slavicmyths.client.armor.nethersmithing.ZharaArmor.create(slot));
+                add(id+"_slim",texture,slot,org.slavicmyths.client.armor.nethersmithing.ZharaArmor.create(slot,true));
+            }
+        }
+        if (java.util.Arrays.asList(args).contains("snow")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = "snow_" + switch (slot) { case HEAD -> "helmet"; case CHEST -> "chestplate"; case LEGS -> "leggings"; default -> "boots"; };
+                String texture = "textures/models/armor/snow_armor_layer_" + (slot == EquipmentSlot.LEGS ? 2 : 1) + ".png";
+                add(id,texture,slot,SnowArmorModel.create(slot));
+                add(id+"_slim",texture,slot,SnowArmorModel.create(slot,true));
+            }
+        }
+        if (java.util.Arrays.asList(args).contains("sisters")) {
+            for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {
+                String id = switch (slot) { case HEAD -> "ledeya_helmet"; case CHEST -> "gneteya_chestplate"; case LEGS -> "agneya_leggings"; default -> "tryaseya_boots"; };
+                String texture = "textures/armor/sisters/" + id + ".png";
+                add(id,texture,slot,org.slavicmyths.client.armor.sisters.SistersArmorClient.create(slot,false));
+                add(id+"_slim",texture,slot,org.slavicmyths.client.armor.sisters.SistersArmorClient.create(slot,true));
+            }
+        }
         Path target=Path.of(args[0]); Files.createDirectories(target.getParent());
         Files.writeString(target,new GsonBuilder().setPrettyPrinting().create().toJson(output));
         System.out.println("ARMOR_MESH_PASS checks="+checks+" models="+output.size());

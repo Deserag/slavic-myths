@@ -1,5 +1,7 @@
 package org.slavicmyths.nochnitsa;
 
+import org.slavicmyths.entity.creatures.spirits.NochnitsaEntity;
+
 import java.util.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
@@ -20,7 +22,7 @@ public final class NochnitsaHorde {
     public static final TagKey<EntityType<?>> RECRUITABLE=TagKey.create(Registries.ENTITY_TYPE,NochnitsaContent.id("nochnitsa_recruitable")),VILLAGER_HUNTERS=TagKey.create(Registries.ENTITY_TYPE,NochnitsaContent.id("nochnitsa_villager_hunters"));
     private record Alert(UUID target,long expires,long written){}
     private static final Map<Mob,Alert> memories=new WeakHashMap<>();
-    public static boolean species(Mob m){return m instanceof Monster&&!(m instanceof NochnitsaEntity)&&!(m instanceof org.slavicmyths.underground.RoomBoss)&&!(m instanceof org.slavicmyths.industry.ChudPerson)&&!m.getType().is(OminousAura.IMMUNE)&&m.getMaxHealth()<=50&&(m instanceof Zombie||m instanceof AbstractSkeleton||m instanceof Spider||m instanceof Witch||m instanceof Creeper||m instanceof AbstractIllager||m.getType().is(RECRUITABLE));}
+    public static boolean species(Mob m){return m instanceof Monster&&!(m instanceof NochnitsaEntity)&&!(m instanceof org.slavicmyths.entity.boss.underground.RoomBoss)&&!(m instanceof org.slavicmyths.industry.ChudPerson)&&!m.getType().is(OminousAura.IMMUNE)&&m.getMaxHealth()<=50&&(m instanceof Zombie||m instanceof AbstractSkeleton||m instanceof Spider||m instanceof Witch||m instanceof Creeper||m instanceof AbstractIllager||m.getType().is(RECRUITABLE));}
     public static boolean legal(Mob m,LivingEntity t){if(t==null||!org.slavicmyths.combat.CombatTargeting.canAttack(m,t,org.slavicmyths.combat.CombatTargeting.Context.NATIVE_HUNT)||!t.isAlive()||m.level()!=t.level()||m.isAlliedTo(t)||!m.canAttack(t))return false;
         if(m instanceof NeutralMob n&&!n.isAngryAt(t))return false;
         if(t instanceof Player p)return !p.isCreative()&&!p.isSpectator()&&!OminousAura.ignores(m,p);

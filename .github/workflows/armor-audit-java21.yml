@@ -1,0 +1,60 @@
+name: Armor audit Java 21
+on:
+  push:
+    branches: [feature/armor-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Four-direction armor and active inventory model audit
+        run: python tools/verify_armor360.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: armor-360-diagnostic
+          path: work/armor-revision/armor360.png
+      - name: Perunite static resource checks
+        run: python tools/verify_perunite_armor_audit.py
+      - name: Serpent static resource checks
+        run: python tools/verify_serpent_armor_audit.py
+      - name: Poloz static resource checks
+        run: python tools/verify_poloz_armor_audit.py
+      - name: Marine static resource checks
+        run: python tools/verify_marine_armor_audit.py
+      - name: Zhara static resource checks
+        run: python tools/verify_zhara_armor_audit.py
+      - name: Snow static resource checks
+        run: python tools/verify_snow_armor.py
+      - name: Sisters static resource checks
+        run: python tools/verify_sisters_armor_audit.py
+      - name: Armor progression recipe budgets
+        run: python tools/verify_armor_progression_balance.py
+      - name: Clean production build
+        run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
+      - name: Native armor geometry and UV checks
+        run: ./gradlew --no-daemon -PmarineArmorAudit -PzharaArmorAudit -PsnowArmorAudit -PsistersArmorAudit -I tools/armor-revision-offline.gradle armorRevisionOffline --console=plain
+      - name: Restore historical armor GameTest fixture
+        run: python tools/prepare_armor287_audit_fixture.py
+      - name: Armor server GameTests
+        run: ./gradlew --no-daemon -Parmor287Check runArmor287Checks --console=plain
+      - name: Marine server GameTests
+        run: ./gradlew --no-daemon -PmarineArmorCheck runMarineArmorTests --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armor-audit-jar
+          path: build/libs/slavicmyths-*.jar
+          if-no-files-found: error

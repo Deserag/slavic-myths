@@ -1,0 +1,4013 @@
+[
+  {
+    "id": "slavicmyths:absolute_silence_sword",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 33.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:abyss_staff",
+    "durability": 1000,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.700000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ancient_carolingian_sword",
+    "durability": 90,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ancient_chekan",
+    "durability": 90,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ancient_spear",
+    "durability": 90,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ashen_greatsword",
+    "durability": 1950,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 31.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ataman_flail",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_aspid_furnace",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": -1.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_axe",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_berdysh",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 19.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.950000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_bow",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:badlands_clay_heart",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": -1.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_copper_crown",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": -1.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_crossbow",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:badlands_gold_tongs",
+    "durability": 1900,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 23.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.950000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_great_bow",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:badlands_mace",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 22.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_malachite_gauntlets",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": -1.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_scythe",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_spear",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 16.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.700000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_sword",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:badlands_wind_horn",
+    "durability": 1800,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:basilisk_spear_arrow",
+    "durability": 0,
+    "max_stack": 32,
+    "rarity": "COMMON",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:battle_axe",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:berdysh",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:bone_arrow",
+    "durability": 0,
+    "max_stack": 64,
+    "rarity": "COMMON",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:bone_knife",
+    "durability": 75,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:buried_hammer",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 35.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:butchering_knife",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.200000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:carved_staff",
+    "durability": 59,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:chekan",
+    "durability": 400,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.700000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:chud_multitool_axe",
+    "durability": 2304,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:club",
+    "durability": 59,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:colony_scepter",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 31.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_axe",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_glass_blade",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 19.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_halberd",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8499999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_mace",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_scythe",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 12.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:desert_sword",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:diamond_flail",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.34999942779541,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:diamond_spear",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:diamond_sulitsa",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:diamond_throwing_knife",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:div_bow",
+    "durability": 1050,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:div_claws",
+    "durability": 1500,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.9000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:div_staff",
+    "durability": 1200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 19.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.700000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:dune_mace",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:empowered_infernal_bow",
+    "durability": 1600,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": true,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:finist_bow",
+    "durability": 640,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:fire_healing_staff",
+    "durability": 512,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:flail",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:four_winds_fists",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:gift_ilya_shield",
+    "durability": 672,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:gneteya_great_hammer",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 33.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:gold_flail",
+    "durability": 32,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 22,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:gold_spear",
+    "durability": 32,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 22,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:gold_sulitsa",
+    "durability": 32,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 22,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:gold_throwing_knife",
+    "durability": 32,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 22,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 1.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:hala_solar_staff",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 23.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:heavy_bow",
+    "durability": 500,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:hyena_knuckles",
+    "durability": 1000,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_axe",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_captain_axes",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_crossbow",
+    "durability": 720,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:ice_halberd",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8499999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:winter_weapon_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_healing_staff",
+    "durability": 512,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:ice_mace",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_queen_spear_staff",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 31.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_scythe",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 12.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:winter_weapon_reach",
+        "amount": 0.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ice_sword",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:infernal_bow",
+    "durability": 1200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": true,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:iron_spear",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:iron_sulitsa",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:iron_throwing_knife",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:jackal_daggers",
+    "durability": 800,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7000000476837158,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:karachun_scythe",
+    "durability": 2400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 29.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:lamya_weapon",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 33.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:likho_staff",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:lomeya_hammer",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:lomeya_hammer_offhand",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:mace",
+    "durability": 250,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:mirage_bow",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 25.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:morovoy_staff",
+    "durability": 1500,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:morozko_staff",
+    "durability": 0,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:mytar_shackled_sickle",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 24.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.700000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:mytar_sickle",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 19.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:navya_ostroga",
+    "durability": 1800,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 23.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8499999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:netherite_flail",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 12.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:netherite_spear",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:netherite_sulitsa",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:netherite_throwing_knife",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:neveya_scythe",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 33.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:nightingale_dagger",
+    "durability": 700,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:nine_mor_axe",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 40.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:nine_mor_shield",
+    "durability": 2048,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": true,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:nine_mor_spear",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 15,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 31.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:noon_sickle",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:northern_beast_claws",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 18.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_axe",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_flail",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.475000381469727,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_mace",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.200000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_shield",
+    "durability": 420,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:perunite_spear",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_sulitsa",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_sword",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:perunite_throwing_knife",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:pharaohka_trident",
+    "durability": 900,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 27.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.6500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:polkan_axe",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 22.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.049999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:polkan_bow",
+    "durability": 1200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:polkan_spear",
+    "durability": 1700,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.6500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:polkan_spear_reach",
+        "amount": 1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:poloz_whip",
+    "durability": 2031,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 26.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:whip_reach",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:pool_spear",
+    "durability": 420,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:quicksand_whip",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 21.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:restored_carolingian_sword",
+    "durability": 450,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:restored_spear",
+    "durability": 380,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:retainer_shield",
+    "durability": 280,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:ritual_knife",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7000000476837158,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:sand_sling",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:scorpion_double_sting",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7999999523162842,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:serpent_crossbow",
+    "durability": 520,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:shadow_throwing_knife",
+    "durability": 1650,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:short_bow",
+    "durability": 300,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:silence_blades",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 23.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_dagger",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_flail",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_mace",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_spear",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_sulitsa",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_sword",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:silver_throwing_knife",
+    "durability": 220,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:skarapeya_blade",
+    "durability": 2200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 31.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:skarapeya_blade_reach",
+        "amount": 0.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:skarapeya_gusli",
+    "durability": 1400,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:skarapeya_needle",
+    "durability": 640,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:skarapeya_whip",
+    "durability": 1600,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 26.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:skarapeya_whip_reach",
+        "amount": 1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:snow_wanderer_hammers",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 24.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.950000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:spear",
+    "durability": 131,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_axe",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_bow",
+    "durability": 680,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:steppe_crossbow",
+    "durability": 720,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:steppe_halberd",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8499999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:steppe_halberd_reach",
+        "amount": 1.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_mace",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 17.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_scythe",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 12.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:steppe_scythe_reach",
+        "amount": 0.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_spear",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:steppe_spear_reach",
+        "amount": 0.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_sword",
+    "durability": 1100,
+    "max_stack": 1,
+    "rarity": "UNCOMMON",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:steppe_veles_staff",
+    "durability": 96,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:stinger_dagger",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 15.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7999999523162842,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:stone_flail",
+    "durability": 131,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:stone_mace",
+    "durability": 131,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 6.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.1500000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:stone_sulitsa",
+    "durability": 131,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:stone_throwing_knife",
+    "durability": 131,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 5,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:storm_anchor",
+    "durability": 1200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 29.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:storm_harpoon",
+    "durability": 0,
+    "max_stack": 32,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 25.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:storm_staff",
+    "durability": 240,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 14,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:three_breath_crossbow",
+    "durability": 680,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:thunder_axe",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 10.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:thunder_spear",
+    "durability": 850,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 13,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 8.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.9000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:trophy_kalin_sabre",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 19.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:tugarin_sword",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.200000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:veles_staff",
+    "durability": 48,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.8,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:victor_spear",
+    "durability": 1561,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 11.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:volcanic_heart_flail",
+    "durability": 1800,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 18,
+    "fire_resistant": true,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 28.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0999999046325684,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:ward_shield",
+    "durability": 672,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 0,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:winter_hunt_bow",
+    "durability": 680,
+    "max_stack": 1,
+    "rarity": "RARE",
+    "enchantability": 1,
+    "fire_resistant": false,
+    "attributes": []
+  },
+  {
+    "id": "slavicmyths:wooden_mace",
+    "durability": 59,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 15,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.950000047683716,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_axe",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9.35,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_flail",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -3.299999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 13.489999198913573,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_spear",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.799999952316284,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:spear_reach",
+        "amount": 1.25,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.049999999999999,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_sulitsa",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.5,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5.8999999999999995,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_sword",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.4000000953674316,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 7.049999999999999,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhara_throwing_knife",
+    "durability": 1874,
+    "max_stack": 1,
+    "rarity": "COMMON",
+    "enchantability": 10,
+    "fire_resistant": false,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -1.7,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:player.entity_interaction_range",
+        "id": "slavicmyths:sulitsa_reach",
+        "amount": 0.0,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      },
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 4.75,
+        "operation": "ADD_VALUE",
+        "slot": "MAINHAND"
+      }
+    ]
+  },
+  {
+    "id": "slavicmyths:zhelva_shield",
+    "durability": 1200,
+    "max_stack": 1,
+    "rarity": "EPIC",
+    "enchantability": 0,
+    "fire_resistant": true,
+    "attributes": []
+  }
+]

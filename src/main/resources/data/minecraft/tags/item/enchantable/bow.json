@@ -3,6 +3,10 @@
   "values": [
     "slavicmyths:finist_bow",
     "slavicmyths:short_bow",
-    "slavicmyths:heavy_bow"
+    "slavicmyths:heavy_bow",
+    "slavicmyths:infernal_bow",
+    "slavicmyths:winter_hunt_bow",
+    "slavicmyths:mirage_bow",
+    "slavicmyths:steppe_bow"
   ]
 }

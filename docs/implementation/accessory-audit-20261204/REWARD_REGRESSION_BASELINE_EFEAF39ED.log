@@ -1,0 +1,73 @@
+[04дек.2026 23:50:01.874] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.255, --fml.neoFormVersion, 20240808.144430]
+[04дек.2026 23:50:01.878] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.12+7-LTS-205
+[04дек.2026 23:50:01.880] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[04дек.2026 23:50:02.009] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[04дек.2026 23:50:02.051] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/pavel/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[04дек.2026 23:50:02.461] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[04дек.2026 23:50:02.463] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.5.1+1.21.1 (curios)
+		Just Enough Items 19.51.0.418 (jei)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.255 (neoforge)
+		Slavic Myths 2.6.1-ocean-accessories-20261121 (slavicmyths)
+[04дек.2026 23:50:03.401] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[04дек.2026 23:50:03.421] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[04дек.2026 23:50:03.500] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[04дек.2026 23:50:03.501] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[04дек.2026 23:50:04.573] [main/WARN] [oshi.driver.windows.perfmon.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[04дек.2026 23:50:04.885] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[04дек.2026 23:50:10.169] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[04дек.2026 23:50:10.172] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[04дек.2026 23:50:10.175] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[04дек.2026 23:50:10.177] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[04дек.2026 23:50:10.179] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[04дек.2026 23:50:10.247] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.255, for MC 1.21.1
+[04дек.2026 23:50:14.302] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[04дек.2026 23:50:14.374] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[04дек.2026 23:50:14.375] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[04дек.2026 23:50:14.382] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [slavicmyths_rewards]
+[04дек.2026 23:50:15.769] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 2452 recipes
+[04дек.2026 23:50:15.922] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1736 advancements
+[04дек.2026 23:50:15.929] [main/INFO] [Curios API/]: Loaded 10 curio slots
+[04дек.2026 23:50:15.931] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[04дек.2026 23:50:17.590] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[04дек.2026 23:50:17.658] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[04дек.2026 23:50:17.753] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 163 ms
+[04дек.2026 23:50:17.770] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[04дек.2026 23:50:17.820] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[04дек.2026 23:50:17.926] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 13 tests are now running at position -7857327, -59, 8884862!
+[04дек.2026 23:50:18.573] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (13 tests)...
+[04дек.2026 23:50:18.737] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [             ]
+[04дек.2026 23:50:18.959] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: specialdirectstatuses failed at -7857293, -60, 8884862! slow special arrow still deals 14 before armor
+[04дек.2026 23:50:18.972] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: scopedvolley failed at -7857276, -60, 8884862! serpent_crossbow: three native impacts must each deal 6
+[04дек.2026 23:50:19.005] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: crossbowbaseline failed at -7857259, -60, 8884862! Baseline: equal follow-up arrows are rejected by native hurt
+[04дек.2026 23:50:19.025] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: oneandthreetargets failed at -7857242, -60, 8884862! storm deals 3 once, never repeats immediate volley AoE
+[04дек.2026 23:50:19.264] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: stormafternativearrow failed at -7857259, -60, 8884880! 14 arrow +3 storm, native i-frames must not swallow extra
+[04дек.2026 23:50:19.286] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++XXXX+++_+_X]
+[04дек.2026 23:50:19.301] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: nativephysicsvolley failed at -7857310, -60, 8884880! three production arrows must really collide and deal 8 each, got 4.0
+[04дек.2026 23:50:19.358] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++XXXX+++X+_X]
+[04дек.2026 23:50:19.414] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++XXXX+++X+_X]
+[04дек.2026 23:50:19.451] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++XXXX+++X++X]
+[04дек.2026 23:50:19.452] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 13 GAME TESTS COMPLETE IN 1.525 s ======================
+[04дек.2026 23:50:19.452] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 6 required tests failed :(
+[04дек.2026 23:50:19.454] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - specialdirectstatuses
+[04дек.2026 23:50:19.454] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - scopedvolley
+[04дек.2026 23:50:19.454] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - crossbowbaseline
+[04дек.2026 23:50:19.454] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - oneandthreetargets
+[04дек.2026 23:50:19.455] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - nativephysicsvolley
+[04дек.2026 23:50:19.455] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - stormafternativearrow
+[04дек.2026 23:50:19.455] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[04дек.2026 23:50:19.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[04дек.2026 23:50:19.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[04дек.2026 23:50:19.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[04дек.2026 23:50:19.851] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[04дек.2026 23:50:20.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[04дек.2026 23:50:20.072] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[04дек.2026 23:50:20.090] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04дек.2026 23:50:20.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04дек.2026 23:50:20.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04дек.2026 23:50:20.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04дек.2026 23:50:20.131] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

@@ -1,5 +1,7 @@
 package org.slavicmyths.combat;
 
+import org.slavicmyths.content.weapons.RareWeapons;
+
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +40,6 @@ public final class RareCombat {
         if(e.getSource().getEntity() instanceof Mob mob&&mob.hasEffect(ModEffects.DISORIENTATION)
             &&(DisorientationEffect.stunned(mob)||!DisorientationEffect.allowed(mob,e.getEntity()))){e.setCanceled(true);return;}
         if(!melee(e.getSource()))return;var p=(ServerPlayer)e.getSource().getDirectEntity();var d=p.getPersistentData();
-        if(paired(p)&&d.getFloat("RareAttackCharge")>=.9F)e.setAmount(e.getAmount()*1.4F);
         if(p.getMainHandItem().is(RareWeapons.ATAMAN.get())&&d.getFloat("RareAttackCharge")>=.9F
             &&d.getLong("RareSwingUntil")>now(p)&&d.getInt("RareSwingStacks")==3){
             e.setAmount(e.getAmount()*1.35F);d.putBoolean("RareSwingBoost",true);
@@ -56,7 +57,7 @@ public final class RareCombat {
     @SubscribeEvent public static void hit(LivingDamageEvent.Post e){
         if(e.getNewDamage()<=0||!melee(e.getSource()))return;
         var p=(ServerPlayer)e.getSource().getDirectEntity();var d=p.getPersistentData();var target=e.getEntity();
-        if(paired(p)&&d.getFloat("RareAttackCharge")>=.9F){RareBleedEffect.apply(p,target);p.swing(InteractionHand.OFF_HAND,true);p.getMainHandItem().hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
+        if(paired(p)){RareBleedEffect.applyNativeLevel(p,target,2);if(d.getFloat("RareAttackCharge")>=.9F){p.swing(InteractionHand.OFF_HAND,true);p.getMainHandItem().hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}}
         if(p.getMainHandItem().is(RareWeapons.ATAMAN.get())&&d.getFloat("RareAttackCharge")>=.9F){
             boolean boost=d.getBoolean("RareSwingBoost");d.putInt("RareSwingStacks",boost?0:d.getLong("RareSwingUntil")>now(p)?Math.min(3,d.getInt("RareSwingStacks")+1):1);
             d.putLong("RareSwingUntil",now(p)+SWING_WINDOW);d.remove("RareSwingBoost");

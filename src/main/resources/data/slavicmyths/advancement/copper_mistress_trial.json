@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancement.slavicmyths.copper_mistress.title"
+    },
+    "description": {
+      "translate": "advancement.slavicmyths.copper_mistress.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "passed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

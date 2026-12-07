@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "slavicmyths:zhara_helmet",
+    "slavicmyths:zhara_chestplate",
+    "slavicmyths:zhara_leggings",
+    "slavicmyths:zhara_boots",
+    "slavicmyths:infernal_crown_helmet",
+    "slavicmyths:infernal_king_cuirass",
+    "slavicmyths:infernal_king_leggings",
+    "slavicmyths:infernal_king_boots",
+    "slavicmyths:snow_helmet",
+    "slavicmyths:snow_chestplate",
+    "slavicmyths:snow_leggings",
+    "slavicmyths:snow_boots",
+    "slavicmyths:steppe_helmet",
+    "slavicmyths:steppe_chestplate",
+    "slavicmyths:steppe_leggings",
+    "slavicmyths:steppe_boots",
+    "slavicmyths:desert_chestplate",
+    "slavicmyths:desert_leggings",
+    "slavicmyths:desert_boots",
+    "slavicmyths:gambeson",
+    "slavicmyths:plate_cuirass",
+    "slavicmyths:malachite_chestplate",
+    "slavicmyths:malachite_boots",
+    "slavicmyths:malachite_leggings"
+  ]
+}

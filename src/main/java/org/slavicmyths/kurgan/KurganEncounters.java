@@ -1,4 +1,7 @@
 package org.slavicmyths.kurgan;
+
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.*;
@@ -99,7 +102,12 @@ public final class KurganEncounters {
             BlockPos p=safePosition(mob,desired,false);if(p==null)continue;mob.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);mob.setTarget(owner.getTarget());mob.setPersistenceRequired();if(world.addFreshEntity(mob)&&state!=null){state.alive.add(mob.getUUID());BurialRecords.get(world).setDirty();}}
     }
     public static void died(KurganCreature mob){died(mob,null);}
-    public static void died(KurganCreature mob,net.minecraft.world.damagesource.DamageSource source){if(mob.kurgan==null)return;ServerLevel world=(ServerLevel)mob.level();BurialRecords data=BurialRecords.get(world);KurganInstance i=data.instances.get(mob.kurgan);if(i==null)return;KurganEncounterState state=i.encounters.get(mob.room);boolean accepted=state!=null&&state.death(mob.getUUID());if(accepted)data.setDirty();
+    public static void died(KurganCreature mob,net.minecraft.world.damagesource.DamageSource source){if(mob.kurgan==null)return;ServerLevel world=(ServerLevel)mob.level();BurialRecords data=BurialRecords.get(world);KurganInstance i=data.instances.get(mob.kurgan);if(i==null)return;KurganEncounterState state=i.encounters.get(mob.room);boolean natural=state!=null&&state.slots.stream().anyMatch(slot->mob.getUUID().equals(slot.uuid)&&!slot.defeated);
+        boolean accepted=state!=null&&state.death(mob.getUUID());if(accepted)data.setDirty();
+        if(accepted&&natural&&i.plan.tier==2&&source!=null&&source.getEntity() instanceof ServerPlayer p){
+            float chance=mob.kind==Kind.PRINCE||mob.kind==Kind.VOEVODA?.5F:.1F;
+            if(mob.getRandom().nextFloat()<chance){var specs=org.slavicmyths.content.accessories.EarlyAccessories.SPECS;boolean uncommon=mob.getRandom().nextFloat()<(mob.kind.boss()?.35F:.1F);var candidates=specs.stream().filter(s->s.uncommon()==uncommon).toList();mob.spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item(candidates.get(mob.getRandom().nextInt(candidates.size())).id())));}
+        }
         if((mob.kind==Kind.PRINCE||i.plan.tier==1&&mob.kind==Kind.VOEVODA)&&!i.bossDefeated){i.bossDefeated=true;data.setDirty();KurganCurse.sourceDefeated(world,i.id);if(accepted)org.slavicmyths.progression.EncounterMilestoneCredit.victory(mob,source,"kurgan_rest");}
     }
     @SubscribeEvent public static void healing(LivingHealEvent e){if(!e.getEntity().level().isClientSide&&e.getEntity() instanceof Player&&e.getEntity().getPersistentData().getLong("SlavicUpyrBiteUntil")>e.getEntity().level().getGameTime())e.setAmount(e.getAmount()*.5F);}

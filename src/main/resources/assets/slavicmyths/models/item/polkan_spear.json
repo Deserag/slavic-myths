@@ -1,0 +1,129 @@
+{
+  "loader": "neoforge:obj",
+  "model": "slavicmyths:models/item/steppe_mesh/polkan_spear.obj",
+  "mtl_override": "slavicmyths:models/item/steppe_mesh/polkan_spear.mtl",
+  "textures": {
+    "wood": "slavicmyths:item/burial_wood",
+    "metal": "slavicmyths:item/burial_iron",
+    "edge": "slavicmyths:item/burial_silver",
+    "leather": "slavicmyths:item/burial_leather",
+    "gold": "slavicmyths:item/burial_amber",
+    "particle": "slavicmyths:item/burial_wood",
+    "gem": "slavicmyths:item/burial_red"
+  },
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": false,
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -38
+      ],
+      "translation": [
+        -0.3,
+        -0.384,
+        0
+      ],
+      "scale": [
+        0.3249,
+        0.3249,
+        0.3249
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        -15
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        15
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        35,
+        -20
+      ],
+      "translation": [
+        1,
+        1,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -35,
+        20
+      ],
+      "translation": [
+        1,
+        1,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    }
+  },
+  "gui_light": "front"
+}

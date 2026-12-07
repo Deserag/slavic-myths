@@ -1,0 +1,172 @@
+package org.slavicmyths.entity.boss.sisters;
+
+import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;
+import org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;
+import org.slavicmyths.entity.boss.sisters.combat.ViyGaze;
+import org.slavicmyths.entity.boss.sisters.combat.ViyHold;
+import org.slavicmyths.entity.boss.sisters.combat.ViyAttackExecution;
+import org.slavicmyths.entity.boss.sisters.encounter.ViyServantEncounter;
+import org.slavicmyths.entity.boss.sisters.rules.ViyAttackRules;
+
+import java.util.ArrayDeque;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.slavicmyths.combat.CreatureHealthBalance;
+import org.slavicmyths.registry.ModEffects;
+
+/** Four-block Gogol Viy. Gaze is checked on server against the EYE target, not his whole hitbox. */
+public final class ViyBoss extends Monster {
+    public static final int IDLE=0,FIST=1,STOMP=2,RIFT=3,IRON_HAND=4,OPEN_EYES=5,SUMMON=6,FINGER=7,EYE_WAVE=8,VERDICT=9;
+    public static final int GAZE_MEMORY=3600,LOOK_TICKS=40,GLANCE_COUNT=10,GLANCE_MIN_TICKS=3;
+    private static final EntityDataAccessor<Integer> MOVE=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FRAME=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> PHASE_TWO=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> EYES_OPEN=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> EYE_PROGRESS=SynchedEntityData.defineId(ViyBoss.class,EntityDataSerializers.INT);
+    private final ServerBossEvent bossBar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.viy"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
+    private final ViyGaze gaze=new ViyGaze();
+    private final ViyHold hold=new ViyHold();
+    private int cooldown=48,attackIndex,verdictCooldown=520,summonCooldown=120;
+    private Vec3 lockedTarget=Vec3.ZERO;
+    private boolean changedPhase;
+
+    public ViyBoss(EntityType<? extends ViyBoss> type,Level level){
+        super(type,level);
+        setPersistenceRequired();
+        setCustomName(Component.translatable("entity.slavicmyths.viy"));
+        setCustomNameVisible(false);
+        setHealth(getMaxHealth());
+        xpReward=0;
+    }
+    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        var hp=getAttribute(Attributes.MAX_HEALTH);
+        if(hp!=null&&hp.getBaseValue()==2800D){
+            float old=getHealth(),max=getMaxHealth();
+            hp.setBaseValue(2400D);
+            setHealth(CreatureHealthBalance.proportional(old,max,getMaxHealth()));
+        }
+        setCustomNameVisible(false);
+    }
+    public static AttributeSupplier.Builder attributes(){return SistersEntityAttributes.viyBoss();}
+    @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){
+        super.defineSynchedData(b);b.define(MOVE,IDLE);b.define(FRAME,0);b.define(PHASE_TWO,false);b.define(EYES_OPEN,false);b.define(EYE_PROGRESS,0);
+    }
+    public int action(){return entityData.get(MOVE);}
+    public int actionFrame(){return entityData.get(FRAME);}
+    public boolean phaseTwo(){return entityData.get(PHASE_TWO);}
+    public boolean eyesOpen(){return entityData.get(EYE_PROGRESS)>=22;}
+    public float eyelidProgress(){return entityData.get(EYE_PROGRESS)/24.0F;}
+    @Override public boolean removeWhenFarAway(double distance){return false;}
+    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bossBar.addPlayer(p);}
+    @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bossBar.removePlayer(p);}
+    @Override protected void registerGoals(){
+        goalSelector.addGoal(0,new FloatGoal(this));
+        goalSelector.addGoal(2,new Pursuit());
+        goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,28));
+        targetSelector.addGoal(1,new HurtByTargetGoal(this));
+        targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));
+    }
+    private boolean valid(LivingEntity p){return p!=null&&p.isAlive()&&org.slavicmyths.combat.CombatTargeting.canAttack(this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE); }
+    private Vec3 faceCenter(){return ViyGaze.faceCenter(this);}
+    private boolean seesEye(ServerLevel world,ServerPlayer p){return ViyGaze.seesEye(this,world,p,this::valid);}
+    private void curse(ServerPlayer p){ViyGaze.curse(this,p);}
+    private void processLooks(ServerLevel world){gaze.processLooks(this,world,this::valid,hold::holds,this::curse);}
+    private void start(int move,LivingEntity target){
+        entityData.set(MOVE,move);entityData.set(FRAME,0);
+        lockedTarget=target.position();getNavigation().stop();
+        playSound(SoundEvents.IRON_GOLEM_ATTACK,.9F,.65F);
+    }
+    private void finish(){
+        hold.clear();
+        entityData.set(MOVE,IDLE);entityData.set(FRAME,0);
+        cooldown=phaseTwo()?21:34;
+    }
+    private int duration(int move){return ViyAttackRules.duration(move);}
+    private boolean facing(LivingEntity p,double reach){return ViyAttackExecution.facing(this,p,reach);}
+    private void sweep(ServerLevel world,float amount,double radius){ViyAttackExecution.sweep(this,world,amount,radius,this::valid);}
+    private void area(ServerLevel world,Vec3 center,float radius,float amount){ViyAttackExecution.area(this,world,center,radius,amount,this::valid);}
+    private void warning(ServerLevel world,Vec3 center,double radius){ViyAttackExecution.warning(world,center,radius);}
+    private void reachAndHold(ServerLevel world){hold.reachAndHold(this,world,this::valid,this::facing);}
+    private ServerPlayer captive(ServerLevel world){return hold.captive(world,this::valid);}
+    private void maintainHold(ServerLevel world,int frame){hold.maintainHold(this,world,frame,this::valid,this::curse);}
+    private void summon(ServerLevel world,LivingEntity target){ViyServantEncounter.summon(this,world,target);}
+    private void finger(ServerLevel world,LivingEntity target){ViyServantEncounter.finger(this,world,target,this::valid);}
+    private void stepAction(ServerLevel world,LivingEntity target){
+        int frame=actionFrame()+1,move=action();entityData.set(FRAME,frame);
+        ViyAttackExecution.execute(this,world,target,frame,move,()->lockedTarget,this::valid,hold,this::curse,()->entityData.set(EYES_OPEN,true));
+        if(frame>=duration(move))finish();
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        if(!(level() instanceof ServerLevel world)||!isAlive())return;
+        bossBar.setProgress(Math.clamp(getHealth()/Math.max(1,getMaxHealth()),0,1));
+        if(!phaseTwo()&&getHealth()<=getMaxHealth()*.5F){
+            entityData.set(PHASE_TWO,true);changedPhase=true;
+            playSound(SoundEvents.WITHER_SPAWN,1.25F,.5F);
+        }
+        boolean open=phaseTwo()||action()==IRON_HAND||(tickCount%500>=250&&tickCount%500<430);
+        entityData.set(EYES_OPEN,open);
+        entityData.set(EYE_PROGRESS,Math.clamp(entityData.get(EYE_PROGRESS)+(open?1:-1),0,24));
+        processLooks(world);
+        if(verdictCooldown>0)verdictCooldown--;
+        if(summonCooldown>0)summonCooldown--;
+        LivingEntity target=valid(getTarget())?getTarget():null;
+        if(target==null){if(action()!=IDLE)finish();return;}
+        getLookControl().setLookAt(target,28,20);
+        if(action()!=IDLE){getNavigation().stop();stepAction(world,target);return;}
+        if(changedPhase){changedPhase=false;cooldown=45;return;}
+        if(cooldown-->0)return;
+        double range=distanceToSqr(target);
+        if(phaseTwo()&&verdictCooldown<=0&&range<576){start(VERDICT,target);verdictCooldown=760;return;}
+        if(phaseTwo()&&summonCooldown<=0&&range<576){start(SUMMON,target);summonCooldown=900;return;}
+        if(phaseTwo()&&range>100){start(SistersAttackSelection.viyRanged(attackIndex++),target);return;}
+        if(!getSensing().hasLineOfSight(target)||range>24*24){getNavigation().moveTo(target,1.15);return;}
+        if(range>49){start(RIFT,target);return;}
+        int attack=SistersAttackSelection.viyClose(this::phaseTwo,()->attackIndex++);
+        start(attack,target);
+    }
+    @Override public void knockback(double strength,double x,double z){if(action()==IDLE)super.knockback(strength,x,z);}
+    private final class Pursuit extends Goal {
+        Pursuit(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
+        @Override public boolean canUse(){return getTarget()!=null&&getTarget().isAlive();}
+        @Override public boolean canContinueToUse(){return canUse();}
+        @Override public boolean requiresUpdateEveryTick(){return true;}
+        @Override public void tick(){
+            LivingEntity t=getTarget();
+            if(t==null||action()!=IDLE){getNavigation().stop();return;}
+            if(distanceToSqr(t)>22)getNavigation().moveTo(t,phaseTwo()?1.15:1.0);
+        }
+    }
+}

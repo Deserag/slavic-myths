@@ -66,7 +66,7 @@ def main():
   visual=name.startswith('src/main/resources/assets/') and any(k in low for k in ['karachun','morozko','frost_mirror','heart_of_eternal_cold']) and '/sounds' not in name and name.endswith(('.png','.json'))
   if java or visual:
    path=R/name;data=path.read_bytes();old=original(name)
-   if name=='src/main/java/org/slavicmyths/karachun/Karachun.java':old=__import__('audio_vocal_priority_61').edit(name,old.decode('utf-8').replace('\r\n','\n')).encode('utf-8')
+   if name=='src/main/java/org/slavicmyths/entity/boss/winter/karachun/Karachun.java':old=__import__('audio_vocal_priority_61').edit(name,old.decode('utf-8').replace('\r\n','\n')).encode('utf-8')
    textual=java or name.endswith('.json')
    check(data.replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n') if textual else data==old,'Accepted visual / full mechanic unchanged (text EOL normalized) '+name)
    protected.append({'file':name,'sha256':digest(data)})

@@ -1,5 +1,9 @@
 package org.slavicmyths.bandit;
 
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+
+
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -48,7 +52,7 @@ public final class WindAttack {
         ServerLevel w=(ServerLevel)source.level();int processed=0;
         for(LivingEntity victim:w.getEntitiesOfClass(LivingEntity.class,source.getBoundingBox().inflate(range))) {
             if(processed++>=64)break;
-            if(victim==source||!victim.isAlive()||source.isAlliedTo(victim))continue;
+            if(victim==source||!victim.isAlive()||source.isAlliedTo(victim)||source instanceof Player p&&!org.slavicmyths.rpg.Abilities.canHit(p,victim))continue;
             if(victim instanceof Player&&(((Player)victim).isCreative()||victim.isSpectator()))continue;
             if(source instanceof NightingaleEntity && victim instanceof BanditEntity)continue;
             if(victim.getType().is(WindImpulse.IMMUNE))continue;
@@ -66,15 +70,15 @@ public final class WindAttack {
         int processed=0;
         for (LivingEntity victim:w.getEntitiesOfClass(LivingEntity.class,source.getBoundingBox().inflate(8))) {
             if(processed++>=64) break;
-            if(victim==source||!victim.isAlive()||source.isAlliedTo(victim)||victim.getType().is(WindImpulse.IMMUNE)) continue;
+            if(victim==source||!victim.isAlive()||!org.slavicmyths.rpg.Abilities.canHit(source,victim)||victim.getType().is(WindImpulse.IMMUNE)) continue;
             if(victim instanceof Player p&&(p.isCreative()||p.isSpectator())) continue;
             Vec3 delta=victim.position().subtract(source.position());
             double along=delta.dot(direction), across=delta.x*direction.z-delta.z*direction.x;
             if(along<0||along>8||Math.abs(across)>1.5+victim.getBbWidth()*.5||Math.abs(delta.y)>2) continue;
             float cover=exposure(w,source.getEyePosition(),victim);
             if(cover<=0) continue;
-            if(victim.hurt(source.damageSources().mobProjectile(source,source),7*cover))w.playSound(null,victim.blockPosition(),org.slavicmyths.registry.ModSounds.boss("nightingale_blade_wind_hit"),SoundSource.PLAYERS,.6F,1);
-            WindImpulse.push(victim,direction,.8*cover);
+            if(victim.hurt(source.damageSources().mobProjectile(source,source),12*cover))w.playSound(null,victim.blockPosition(),org.slavicmyths.registry.ModSounds.boss("nightingale_blade_wind_hit"),SoundSource.PLAYERS,.6F,1);
+            WindImpulse.push(victim,direction,1.4*cover);
         }
         for(int step=1;step<=8;step++) for(int lane=-3;lane<=3;lane++) {
             Vec3 point=source.position().add(direction.scale(step)).add(direction.z*lane*.5,1,-direction.x*lane*.5);

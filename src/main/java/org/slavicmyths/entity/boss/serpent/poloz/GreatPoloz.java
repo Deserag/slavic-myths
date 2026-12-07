@@ -1,0 +1,173 @@
+package org.slavicmyths.entity.boss.serpent.poloz;
+
+import org.slavicmyths.poloz.PolozContent;
+import org.slavicmyths.poloz.PolozEvent;
+import org.slavicmyths.poloz.PolozRewards;
+import org.slavicmyths.entity.boss.serpent.poloz.geometry.PolozBodyGeometry;
+import org.slavicmyths.entity.boss.serpent.poloz.network.PolozTrackCodec;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozMovementAI;
+import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozTargeting;
+import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozAttackExecution;
+import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozSummonEncounter;
+import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozDamageLedger;
+import org.slavicmyths.entity.boss.serpent.poloz.persistence.PolozPersistence;
+import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;
+import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozEntityAttributes;
+import org.slavicmyths.poloz.PolozTrophy;
+import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozWorldImpact;
+
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.*;
+import net.minecraft.network.syncher.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.*;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.*;
+import net.minecraft.util.Mth;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
+import org.slavicmyths.registry.ModEntities;
+
+/** One health owner with native NeoForge multipart collision, server path and bounded impact queues. */
+public final class GreatPoloz extends PathfinderMob implements Enemy {
+ private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(GreatPoloz.class,EntityDataSerializers.INT),ACTION=SynchedEntityData.defineId(GreatPoloz.class,EntityDataSerializers.INT),CLOCK=SynchedEntityData.defineId(GreatPoloz.class,EntityDataSerializers.INT);
+ private static final EntityDataAccessor<CompoundTag> TRACK=SynchedEntityData.defineId(GreatPoloz.class,EntityDataSerializers.COMPOUND_TAG);
+ private static final EntityDataAccessor<Long> PHASE_START=SynchedEntityData.defineId(GreatPoloz.class,EntityDataSerializers.LONG);
+ public final PolozPart[] parts=new PolozPart[27];
+ public final PolozWorldImpact impact=new PolozWorldImpact();
+ private final ArrayDeque<Vec3> history=new ArrayDeque<>();
+ private final Map<UUID,Long> participants=new HashMap<>();
+ private final PolozDamageLedger damageLedger=new PolozDamageLedger();
+ private final Set<UUID> attackHits=new HashSet<>();
+ public final Set<UUID> minions=new HashSet<>();
+ private final int[] cooldowns=new int[6];private int attackAge,rest,phaseAge,noPlayers,debugTicks;
+ private UUID rainVolley=UUID.randomUUID();public UUID rainVolley(){return rainVolley;}
+ private UUID deferredTarget;private Vec3 aim=Vec3.ZERO,mark=Vec3.ZERO;private float heading;private boolean finished;private long trackReceived;
+ private final PolozMovementAI.Heading movementHeading=new PolozMovementAI.Heading(){public float get(){return heading;}public void set(float value){heading=value;}};
+ public final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.great_poloz"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
+ public GreatPoloz(EntityType<? extends GreatPoloz> type,Level level){super(type,level);setPersistenceRequired();noPhysics=true;noCulling=true;
+  for(int i=0;i<24;i++)parts[i]=new PolozPart(this,i,false,PolozRules.width(i),i<20?3:1.4f);
+  for(int i=0;i<3;i++)parts[24+i]=new PolozPart(this,new int[]{5,12,18}[i],true,i==1?1.2f:1,i==1?.3f:.9f);
+  setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);setHealth(PolozRules.MAX_HEALTH);
+ }
+    public static AttributeSupplier.Builder attributes() { return PolozEntityAttributes.greatPoloz(); }
+ @Override public float getMaxHealth(){return PolozRules.MAX_HEALTH;}
+ @Override protected void registerGoals(){}
+ @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ACTION,0);b.define(CLOCK,0);b.define(TRACK,new CompoundTag());b.define(PHASE_START,0L);}
+ @Override public boolean isMultipartEntity(){return true;}
+ @Override public PolozPart[] getParts(){return parts;}
+ @Override public void setId(int id){super.setId(id);if(parts!=null)for(int i=0;i<parts.length;i++)if(parts[i]!=null)parts[i].setId(id+i+1);}
+ @Override public boolean isPickable(){return isAlive();}
+ @Override public boolean isPushable(){return false;}
+ @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type){return false;}
+ private boolean surfaceWater(){return isInWater()||level().getFluidState(blockPosition().below()).is(net.minecraft.tags.FluidTags.WATER);}
+ private void shoreHeading(ServerLevel w){PolozMovementAI.shoreHeading(this,w,this::surfaceWater,movementHeading);}
+ @Override public boolean removeWhenFarAway(double distance){return false;}
+ public int phase(){return entityData.get(PHASE);}public int action(){return entityData.get(ACTION);}public float actionAge(float partial){return Math.max(0,level().getGameTime()-entityData.get(CLOCK)+partial);}
+ public float reveal(float partial){return (float)Math.clamp((level().getGameTime()-entityData.get(PHASE_START)+partial)/60,0,1);}
+ public double headLift(float partial){float age=actionAge(partial);if(action()==0&&surfaceWater())return 1.2+.2*Math.sin((tickCount+partial)*.06);if(action()==3)return 4*Math.min(1,age/40)*Math.max(0,Math.min(1,(95-age)/15));if(action()==1)return age<30?3*age/30:Math.max(0,3-(age-30)*.15);if(action()==6)return Math.max(0,2*Math.sin(Math.PI*Math.min(age,50)/50));return 0;}
+ private void headBox(){PolozBodyGeometry.headBox(this);}
+ public double nearestDistance(Vec3 point){return PolozBodyGeometry.nearestDistance(this,point);}
+ public void debugWeakpoints(){debugTicks=200;}
+ public void setPhaseForTest(int phase){setHealth(phase==1?2700:phase==2?1500:600);entityData.set(PHASE,phase);entityData.set(PHASE_START,level().getGameTime());}
+ public void initializeBody(){PolozBodyGeometry.initializeHistory(this,history);heading=getYRot();headBox();updateParts();syncTrack();}
+ public float trackAlpha(float partial){return (float)Math.clamp((level().getGameTime()-trackReceived+partial)/4,0,1);}
+ @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(TRACK)&&level().isClientSide&&parts!=null){trackReceived=level().getGameTime();PolozTrackCodec.apply(parts,entityData.get(TRACK));}}
+ private void syncTrack(){entityData.set(TRACK,PolozTrackCodec.encode(parts));}
+ private void updateParts(){PolozBodyGeometry.updateParts(this,history);}
+ private boolean ally(LivingEntity entity){return entity==this||entity.getPersistentData().hasUUID("summonedByPolozUUID")&&getUUID().equals(entity.getPersistentData().getUUID("summonedByPolozUUID"));}
+ @Override public boolean isAlliedTo(Entity e){return e instanceof LivingEntity living&&ally(living)||super.isAlliedTo(e);}
+ public boolean rewardFissure(ServerPlayer p,float amount){if(!isAlive()||isAlliedTo(p)||nearestDistance(p.position())>36)return false;invulnerableTime=0;boolean hit=super.hurt(p.damageSources().playerAttack(p),amount);if(hit)updatePhase();return hit;}
+ public boolean validVictim(LivingEntity e){return e.isAlive()&&!e.isSpectator()&&!e.isInvulnerable()&&!ally(e)&&!org.slavicmyths.combat.CreatureSafety.protectedPlayer(e)&&!(e instanceof net.minecraft.world.entity.decoration.ArmorStand);}
+ public boolean hitPart(PolozPart part,DamageSource source,float amount){
+  if(!java.util.Arrays.asList(parts).contains(part))return false;
+  return acceptHit(part.segment,part.scar,source,amount,part.position());
+ }
+ @Override public boolean hurt(DamageSource source,float amount){return acceptHit(-1,false,source,amount,position());}
+ private boolean acceptHit(int segment,boolean scar,DamageSource source,float amount,Vec3 at){if(level().isClientSide||!isAlive()||!Float.isFinite(amount)||amount<=0||source.getEntity() instanceof LivingEntity living&&ally(living))return false;
+  if(source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)||source.is(net.minecraft.tags.DamageTypeTags.IS_FALL)||source.getSourcePosition()==null)return false;
+  float multiplier=PolozRules.multiplier(phase(),segment,scar);
+  var w=(ServerLevel)level();Entity attacker=source.getEntity(),direct=source.getDirectEntity();UUID key=attacker!=null?attacker.getUUID():direct!=null?direct.getUUID():null;long now=w.getGameTime();
+  if(!damageLedger.accept(key,now,direct instanceof net.minecraft.world.entity.projectile.Projectile,()->direct.getUUID()))return false;
+
+  boolean ordinary=attacker instanceof Mob mob&&!(mob instanceof org.slavicmyths.entity.boss.story.wolf.GreyWolf)&&!(mob instanceof org.slavicmyths.quest185.WolfSupport)&&!org.slavicmyths.bogatyr.HeroThreats.availableHero(mob)&&org.slavicmyths.kalin.KalinParty.owner(mob)==null;if(ordinary){amount=damageLedger.capOrdinary(now,amount);if(amount<=0)return false;}
+  invulnerableTime=0;boolean result=super.hurt(source,amount*multiplier);if(result){if(ordinary)damageLedger.recordOrdinary(amount);w.sendParticles(net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR,at.x,at.y+.4,at.z,5,.2,.2,.2,0);UUID credit=attacker instanceof ServerPlayer p?p.getUUID():attacker instanceof LivingEntity l?org.slavicmyths.kalin.KalinParty.owner(l):null;if(credit!=null){participants.put(credit,now);PolozEvent.get(w).participants.add(credit);PolozEvent.get(w).setDirty();}playSound(PolozContent.sound("poloz_weakspot_hit"),.7f,1);updatePhase();}return result;
+ }
+
+ /** Per-event visuals are sent only to nearby players; never affect damage or pathing. */
+ private boolean fxNearby(ServerLevel w,Vec3 point){
+  for(ServerPlayer player:w.players())if(player.position().distanceToSqr(point)<48*48)return true;
+  return false;
+ }
+ private void fx(ServerLevel w,net.minecraft.core.particles.ParticleOptions particle,Vec3 at,int count,double spread){
+  if(!fxNearby(w,at))return;
+  w.sendParticles(particle,at.x,at.y,at.z,Math.min(24,count),spread,spread*.35,spread,.015);
+ }
+ private void ringFx(ServerLevel w,Vec3 at,net.minecraft.core.particles.ParticleOptions particle,double radius){
+  if(!fxNearby(w,at))return;
+  for(int i=0;i<12;i++){
+   double angle=i*Math.PI/6;
+   w.sendParticles(particle,at.x+Math.cos(angle)*radius,at.y+.15,at.z+Math.sin(angle)*radius,1,0,.10,0,0);
+  }
+ }
+ private void windupFx(ServerLevel w,int skill){
+  if(attackAge%4!=0)return;
+  Vec3 at=switch(skill){case 4->parts[23].position();case 3,5->mark;default->position();};
+  net.minecraft.core.particles.ParticleOptions particle=switch(skill){
+   case 1->net.minecraft.core.particles.ParticleTypes.CRIT;
+   case 2->net.minecraft.core.particles.ParticleTypes.CLOUD;
+   case 3->net.minecraft.core.particles.ParticleTypes.SOUL;
+   case 4->net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK;
+   case 5->net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH;
+   case 6->net.minecraft.core.particles.ParticleTypes.ENCHANT;
+   default->org.slavicmyths.mor.MorContent.SPARK.get();
+  };
+  fx(w,particle,at.add(0,.65,0),skill==5?10:6,skill==5?3.5:1.5);
+ }
+ private void updatePhase(){if(!isAlive())return;int next=PolozRules.phase(getHealth());if(next<=phase())return;entityData.set(PHASE,next);entityData.set(PHASE_START,level().getGameTime());phaseAge=0;playSound(PolozContent.sound(next==2?"poloz_phase2_cracks":"poloz_phase3_roar"),3,1);if(level() instanceof ServerLevel fxWorld){fx(fxWorld,next==2?net.minecraft.core.particles.ParticleTypes.CLOUD:net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,position().add(0,1,0),20,3);for(int i=0;i<parts.length;i+=3)fx(fxWorld,net.minecraft.core.particles.ParticleTypes.SOUL,parts[i].position().add(0,.6,0),2,.8);}if(level() instanceof ServerLevel w)for(var p:w.players())if(nearestDistance(p.position())<256*256){p.displayClientMessage(Component.translatable(next==2?"poloz.phase2":"poloz.phase3"),true);org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:great_poloz",3,false);}}
+ @Override public void aiStep(){if(level().isClientSide){super.aiStep();headBox();return;}var w=(ServerLevel)level();if(!isAlive())return;if(getTarget()!=null&&!validVictim(getTarget())){setTarget(null);entityData.set(ACTION,0);attackHits.clear();rest=20;}phaseAge++;if(tickCount%8==0&&fxNearby(w,position())){for(int i=0;i<Math.min(6,parts.length);i++){int index=(tickCount/8*5+i*7)%parts.length;var segment=parts[index];w.sendParticles(phase()>=3?net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME:phase()==2?net.minecraft.core.particles.ParticleTypes.SOUL:net.minecraft.core.particles.ParticleTypes.ENCHANT,segment.getX(),segment.getY()+.65,segment.getZ(),2,.45,.35,.45,.012);}}
+  if(w.players().isEmpty())noPlayers++;else noPlayers=0;if(noPlayers>=6000&&getTarget()==null){impact.clear();}
+  for(int i=0;i<cooldowns.length;i++)if(cooldowns[i]>0)cooldowns[i]--;if(rest>0)rest--;
+  if(tickCount%20==0){damageLedger.prune(w::getGameTime);updateBar(w);pickTarget(w);minions.removeIf(id->w.getEntity(id) instanceof LivingEntity l&&!l.isAlive());}
+  if(action()==0&&rest==0&&getTarget()!=null){int chosen=choose();if(chosen>0)begin(chosen);}
+  PolozMovementAI.move(this,w,this::surfaceWater,()->attackAge,()->aim,()->mark,movementHeading,random,()->shoreHeading(w));
+  if(history.isEmpty())initializeBody();if(history.peekFirst().distanceToSqr(position())>.0025){history.addFirst(position().add(0,surfaceWater()?-1.5:0,0));while(history.size()>600)history.removeLast();}
+  headBox();if(tickCount%4==0){updateParts();syncTrack();if(action()==2&&attackAge>=40&&attackAge<100)impact.patch(w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition()).below());else impact.sample(this);}impact.tick(this);
+  if(action()==2&&attackAge>=40&&attackAge<100&&tickCount%8==0)fx(w,net.minecraft.core.particles.ParticleTypes.CLOUD,position().add(0,.35,0),6,1.5);
+  if(action()!=0)attack(w);
+  if(tickCount%300==0)playSound(PolozContent.sound("poloz_ambient_rumble"),2,1);
+  if(debugTicks>0){debugTicks--;if(tickCount%4==0)for(var part:parts)if(PolozRules.multiplier(phase(),part.segment,part.scar)>0)w.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME,part.getX(),part.getY()+.5,part.getZ(),2,.2,.2,.2,0);}
+ }
+ private void updateBar(ServerLevel w){bar.setProgress(Math.clamp(getHealth()/(float)PolozRules.MAX_HEALTH,0,1));for(var p:new ArrayList<>(bar.getPlayers()))if(!p.isAlive()||p.serverLevel()!=w||nearestDistance(p.position())>256*256)bar.removePlayer(p);for(var p:w.players())if(p.isAlive()&&nearestDistance(p.position())<=256*256)bar.addPlayer(p);}
+ private void pickTarget(ServerLevel w){deferredTarget=null;PolozTargeting.pickTarget(this,w);}
+ private int choose(){return PolozAttackAI.choose(this::phase,random::nextInt,cooldowns,()->getBoundingBox().distanceToSqr(getTarget().position()),()->parts[23].getBoundingBox().distanceToSqr(getTarget().position()),this::ringSpace,()->getTarget().distanceTo(this),minions::size);}
+ private int windup(int skill){return PolozAttackAI.windup(skill);}
+ private boolean ringSpace(){return PolozTargeting.ringSpace(this);}
+ private void begin(int skill){entityData.set(ACTION,skill);entityData.set(CLOCK,(int)level().getGameTime());attackAge=0;attackHits.clear();if(skill==3)rainVolley=UUID.randomUUID();var target=getTarget();mark=target==null?position():target.position();aim=mark.subtract(position()).multiply(1,0,1).normalize();cooldowns[skill-1]=PolozRules.cooldown(skill,phase());playSound(PolozContent.sound(switch(skill){case 2->"poloz_burrow";case 3->"poloz_mor_rain";case 4->"poloz_tail_slam";case 6->"poloz_minion_call";default->"poloz_surface_roar";}),2,1);}
+ private void attack(ServerLevel w){int skill=action();attackAge++;int wind=windup(skill);if(attackAge<wind)windupFx(w,skill);
+  PolozAttackExecution.execute(this,w,skill,()->attackAge,()->aim,()->mark,attackHits,random,this::fx,this::ringFx,()->summon(w));
+  int end=skill==2?110:skill==5?150:skill==3?95:skill==1?75:50;
+  if(attackAge>=end){entityData.set(ACTION,0);rest=phase()==1?80:phase()==2?65:50;attackHits.clear();}
+ }
+ private void strike(AABB box,float damage,double push,boolean up){PolozAttackExecution.strike(this,attackHits,box,damage,push,up);}
+ private void tailSweep(ServerLevel w){PolozAttackExecution.tailSweep(this,attackHits,w);}
+ private void summon(ServerLevel w){PolozSummonEncounter.summon(this,w,random,this::fx);}
+ public boolean rainDamage(LivingEntity target,float amount,UUID volley){return PolozAttackExecution.rainDamage(this,target,amount,volley);}
+ public void cancel(){cleanup(false);discard();}
+ private void cleanup(boolean defeated){if(finished)return;finished=true;impact.clear();bar.removeAllPlayers();PolozEvent.get((ServerLevel)level()).finish((ServerLevel)level(),defeated);for(UUID id:minions)if(((ServerLevel)level()).getEntity(id) instanceof LivingEntity m)m.getPersistentData().putLong("PolozRemoveAt",level().getGameTime()+100);}
+ @Override public void die(DamageSource source){boolean advancementWasDead=dead,advancementActive=!finished&&level() instanceof ServerLevel advancementWorld&&PolozEvent.get(advancementWorld).running()&&PolozEvent.get(advancementWorld).loaded(advancementWorld)==this;if(!level().isClientSide&&!finished){var w=(ServerLevel)level();for(var e:participants.entrySet()){var p=w.getServer().getPlayerList().getPlayer(e.getKey());if(p!=null&&p.serverLevel()==w&&w.getGameTime()-e.getValue()<=2400&&nearestDistance(p.position())<=256*256){org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:great_poloz",4,true);org.slavicmyths.quest185.Quest185Story.data(p).putBoolean("Poloz",true);org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:poloz_rewards",4,true);}}playSound(PolozContent.sound("poloz_death"),3,1);if(w.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)){spawnAtLocation(PolozContent.CORE.get());spawnAtLocation(PolozRewards.WHIP.get());spawnAtLocation(PolozTrophy.ITEM.get());if(random.nextInt(100)<5)spawnAtLocation(PolozRewards.RUNE.get());spawnAtLocation(new net.minecraft.world.item.ItemStack(PolozContent.SCALE.get(),8+random.nextInt(5)));spawnAtLocation(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_INGOT,16+random.nextInt(9)));ExperienceOrb.award(w,position(),1500);}cleanup(true);}super.die(source);if(!advancementWasDead&&dead&&advancementActive&&org.slavicmyths.progression.AdvancementMilestones.combatDeath(source)&&level() instanceof ServerLevel w)for(var e:participants.entrySet()){var p=w.getServer().getPlayerList().getPlayer(e.getKey());if(p!=null&&p.serverLevel()==w&&w.getGameTime()-e.getValue()<=2400&&nearestDistance(p.position())<=256*256)org.slavicmyths.progression.AdvancementMilestones.award(p,"great_poloz_fall");}}
+ @Override public void remove(RemovalReason reason){bar.removeAllPlayers();impact.clear();super.remove(reason);}
+ @Override protected void tickDeath(){deathTime++;if(deathTime>=100&&!level().isClientSide)remove(RemovalReason.KILLED);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);UUID focus=getTarget()!=null?getTarget().getUUID():deferredTarget;PolozPersistence.writeState(n,focus,this::phase,this::action,attackAge,rest,cooldowns,heading,()->entityData.get(PHASE_START),finished);PolozPersistence.writeCollections(n,history,minions,participants);PolozPersistence.writeAim(n,aim,mark);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var saved=new PolozPersistence.EntityTag(n);deferredTarget=saved.focus();entityData.set(PHASE,saved.phase(this::getHealth));entityData.set(ACTION,saved.action());attackAge=saved.attackAge();entityData.set(CLOCK,(int)level().getGameTime()-attackAge);rest=saved.rest();PolozPersistence.readCooldowns(n,cooldowns);heading=saved.heading();entityData.set(PHASE_START,saved.phaseStart());finished=saved.finished();PolozPersistence.readCollections(n,history,minions,participants);aim=saved.aim();mark=saved.mark();updateParts();syncTrack();}
+}

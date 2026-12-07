@@ -1,0 +1,16 @@
+// Actual CompoundTag checks only; no entity or world construction.
+gradle.projectsEvaluated {
+ def p=gradle.rootProject
+ def compile=p.tasks.register('compileMorovoyPersistenceOffline',JavaCompile){
+  dependsOn p.tasks.named('compileJava')
+  source p.file('tools/refactoring/MorovoyPersistenceOffline.java')
+  classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs)
+  destinationDirectory.set(p.file('build/refactoring/morovoy-native'))
+  options.release.set(21);options.encoding='UTF-8'
+ }
+ p.tasks.register('morovoyPersistenceOffline',JavaExec){
+  dependsOn compile
+  classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs,p.file('build/refactoring/morovoy-native'))
+  mainClass.set('org.slavicmyths.refactoring.MorovoyPersistenceOffline')
+ }
+}

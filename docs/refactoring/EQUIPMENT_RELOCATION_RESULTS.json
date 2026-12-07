@@ -1,0 +1,20 @@
+{
+  "baseline": "f19fec3537e2e1c7d83cfd7ad9c8c5d3c78cbf7c",
+  "relocated_classes": 105,
+  "unchanged_resource_snapshots": 13054,
+  "class_body_and_mixin_gate": "PASS",
+  "clean_production_build": "PASS",
+  "offline_checks": {
+    "rune_rework": 398,
+    "rune_foundation": 75066,
+    "armor": 173,
+    "rare_runes": 20491
+  },
+  "compiled_test_source_sets": [
+    "marineArmorCheck",
+    "armor287Check",
+    "accessories278Check"
+  ],
+  "game_client_or_server_launched": false,
+  "runtime_acceptance": "NOT_RUN"
+}

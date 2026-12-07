@@ -47,7 +47,7 @@ with zipfile.ZipFile(jar) as archive:
   if not path.is_file():continue
   name=path.relative_to(RES).as_posix();check(name in names,'Not bundled '+name)
   if name!='META-INF/neoforge.mods.toml':check(archive.read(name)==path.read_bytes(),'Packaged bytes differ '+name)
- for cls in ('combat/WeaponCatalog','combat/WeaponProjectile','combat/ThrowingWeaponItem','combat/FieldBowItem','rpg/RuneRepair','client/WeaponProjectileRenderer','client/FieldBowClient','client/ArmorerRecipeScreen'):
+ for cls in ('content/weapons/WeaponCatalog','combat/WeaponProjectile','combat/ThrowingWeaponItem','combat/FieldBowItem','rpg/RuneRepair','client/WeaponProjectileRenderer','client/FieldBowClient','client/ArmorerRecipeScreen'):
   check('org/slavicmyths/'+cls+'.class' in names,'Missing class '+cls)
 
 # The installed 1.3.1 receipt is a verified local baseline; it is read, never modified here.

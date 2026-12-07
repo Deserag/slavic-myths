@@ -1,7 +1,8 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import java.util.WeakHashMap;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Opt-in diagnosis only: -Dslavicmyths.likho.trace=true, at most 160 lines per entity. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")

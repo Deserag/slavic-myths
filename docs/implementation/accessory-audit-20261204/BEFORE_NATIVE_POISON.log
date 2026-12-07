@@ -1,0 +1,344 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :generateBadlandsRewardAssets UP-TO-DATE
+> Task :generateHalaAssets UP-TO-DATE
+> Task :generateIndrikAssets UP-TO-DATE
+> Task :generateLamyaAssets UP-TO-DATE
+> Task :generateLostOasisAssets UP-TO-DATE
+> Task :generateSandKingAssets UP-TO-DATE
+> Task :verifyRejectedVoiceQuarantine
+> Task :processResources UP-TO-DATE
+> Task :verifyCreativeCatalogResource
+> Task :classes
+
+> Task :compileAccessories278CheckJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processAccessories278CheckResources UP-TO-DATE
+> Task :accessories278CheckClasses
+> Task :downloadAssets UP-TO-DATE
+> Task :writeAccessories278ChecksLegacyClasspath UP-TO-DATE
+> Task :prepareAccessories278ChecksRun UP-TO-DATE
+
+> Task :runAccessories278Checks
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[10:01:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.255, --fml.neoFormVersion, 20240808.144430]
+[10:01:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Oracle Corporation Java HotSpot(TM) 64-Bit Server VM 21.0.12+7-LTS-205
+[10:01:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12 by Oracle Corporation; OS Windows 10 arch amd64 version 10.0
+[10:01:12] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[10:01:12] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/pavel/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[10:01:13] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[10:01:13] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Curios API 9.5.1+1.21.1 (curios)
+		Just Enough Items 19.51.0.418 (jei)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.255 (neoforge)
+		Slavic Myths 2.6.1-ocean-accessories-20261121 (slavicmyths)
+[10:01:14] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[10:01:14] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[10:01:14] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[10:01:14] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[10:01:15] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[10:01:15] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[10:01:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[10:01:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[10:01:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[10:01:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[10:01:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[10:01:20] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.255, for MC 1.21.1
+[10:01:23] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[10:01:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[10:01:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/Модификации%20славянского%20мода/slavic-myths/build/moddev/artifacts/neoforge-21.1.255.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[10:01:23] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [slavicmyths_accessories278]
+[10:01:25] [main/INFO] [minecraft/RecipeManager]: Loaded 2452 recipes
+[10:01:25] [main/INFO] [minecraft/AdvancementTree]: Loaded 1736 advancements
+[10:01:25] [main/INFO] [Curios API/]: Loaded 10 curio slots
+[10:01:25] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[10:01:27] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[10:01:27] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[10:01:27] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 117 ms
+[10:01:27] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[10:01:27] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[10:01:27] [Server thread/INFO] [minecraft/GameTestServer]: 130 tests are now running at position -4089126, -59, 8370356!
+[10:01:28] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (50 tests)...
+[10:01:28] [Server thread/INFO] [minecraft/GameTestServer]: [                                                                                                                                  ]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe died
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe died
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Monster Hunter]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:29] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe was killed
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:mytar_seal; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:mytar_purse; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:bauk_fang; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:bauk_hide; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:bauk_claw; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:bauk_hide_charm; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:clay_ivanushka_spawn_egg; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_eternal_flame; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_elemental_union; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_unyielding; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_health; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_guard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_might; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_recovery; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_tempering; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_vitality; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_blood; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_fire; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_ice; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_toxin; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_mor; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_focus; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_laceration; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_frostbite; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_poison; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_stagger; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_thunder; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_ignition; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_mastery; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_fortress; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_steel; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_echo; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_titan; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_bastion; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_elements; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_time; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_doom; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:rune_trial_immortal; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:neveya_scythe; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:tryaseya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:gneteya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:ledeya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:agneya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:neveya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:lomeya_shard; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:sisters_ritual_core; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:zhelva_stone_charm; add its category and progression to creative_catalog.tsv
+���. 05, 2026 10:01:30 AM org.slavicmyths.registry.ModItemGroup category
+WARNING: Uncatalogued item slavicmyths:viy_shard; add its category and progression to creative_catalog.tsv
+[10:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:30] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++  ++++++  ++++++  ++++++  +++++_                                                                                           ]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Monster Hunter]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe hit the ground too hard
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has reached the goal [Postmortal]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+[10:01:31] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+TRIAL_STATS region=desert tier=1 N=10000 accessories=14066 runes=3510 resources=19992 weapons=494 armor=501 enchanted=100 socketed=93 installed=9
+TRIAL_STATS region=desert tier=2 N=10000 accessories=18528 runes=6473 resources=30042 weapons=1506 armor=1453 enchanted=707 socketed=1031 installed=332
+TRIAL_STATS region=desert tier=3 N=10000 accessories=22553 runes=10000 resources=39988 weapons=3015 armor=3032 enchanted=1885 socketed=3743 installed=1890
+TRIAL_STATS region=badlands tier=1 N=10000 accessories=14136 runes=3526 resources=20029 weapons=494 armor=504 enchanted=94 socketed=57 installed=4
+TRIAL_STATS region=badlands tier=2 N=10000 accessories=18595 runes=6469 resources=29810 weapons=1483 armor=1422 enchanted=571 socketed=618 installed=194
+TRIAL_STATS region=badlands tier=3 N=10000 accessories=22455 runes=10000 resources=40070 weapons=3109 armor=2953 enchanted=1854 socketed=2520 installed=1242
+[10:01:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2593ms or 51 ticks behind
+[10:01:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++_+                                                                                ]
+[10:01:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++_+                                                                                ]
+[10:01:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:33] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++_+++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:36] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:37] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:1' (50 tests)...
+[10:01:37] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                ]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Monster Hunter]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has completed the challenge [Hero of the Village]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Monster Hunter]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Take Aim]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [The Parrots and the Bats]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [We Need to Go Deeper]
+[10:01:38] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has completed the challenge [Hero of the Village]
+TRIAL_NATURAL_LIFECYCLE region=desert floors=[3, 2, 2, 2] opened=9
+[10:01:40] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has completed the challenge [Hero of the Village]
+[10:01:41] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ++++++  ++++++  ++++++                                           ]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Gave 8 experience points to CharmProbe]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Gave -4 experience points to CharmProbe]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Set 4 experience points on CharmProbe]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Gave 2 experience levels to CharmProbe]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Gave -1 experience levels to CharmProbe]
+[10:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [CharmProbe: Gave 8 experience points to CharmProbe]
+ACCESSORY_NATIVE_CATALOG_COUNT=193
+[10:01:44] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [Best Friends Forever]
+[10:01:44] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe died
+[10:01:44] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has reached the goal [Postmortal]
+TRIAL_NATURAL_LIFECYCLE region=badlands floors=[3, 3, 2, 3] opened=11
+[10:01:46] [Server thread/ERROR] [minecraft/LogTestReporter]: runeactualtrialnativepoisonattribution failed at -4089075, -60, 8370572! actual vanilla poison tick retains original toxin rune after switching weapon actual=1.0 expected=1.3
+[10:01:46] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:2' (30 tests)...
+[10:01:46] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X                              ]
+[10:01:46] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:46] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:46] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:46] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [What a Deal!]
+[10:01:46] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [The Parrots and the Bats]
+[10:01:47] [Server thread/INFO] [minecraft/MinecraftServer]: CharmProbe has made the advancement [The Parrots and the Bats]
+[10:01:47] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X++++ ++++++  ++++++           ]
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++_+]
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++_+]
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++X++++++++++++++++++++++++++++++]
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: ========= 130 GAME TESTS COMPLETE IN 20.95 s ======================
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]:    - runeactualtrialnativepoisonattribution
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:01:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[10:01:48] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+> Task :runAccessories278Checks FAILED
+
+[Incubating] Problems report is available at: file:///D:/%D0%9C%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8%20%D1%81%D0%BB%D0%B0%D0%B2%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B4%D0%B0/slavic-myths/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runAccessories278Checks'.
+> Process 'command 'C:\Program Files\Java\jdk-21.0.12\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 48s
+17 actionable tasks: 4 executed, 13 up-to-date

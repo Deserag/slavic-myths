@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[1]
 out=R/'tools/weapons87-offline';out.mkdir(exist_ok=True)
 ids=[l.split('\t')[0] for l in (R/'src/main/resources/assets/slavicmyths/creative_catalog.tsv').read_text().splitlines() if '\tweapons\t' in l]
 source=(R/'src/main/java/org/slavicmyths/registry/ModItems.java').read_text()
-rare=(R/'src/main/java/org/slavicmyths/combat/RareWeapons.java').read_text()
+rare=(R/'src/main/java/org/slavicmyths/content/weapons/RareWeapons.java').read_text()
 def expression(text,id):
     m=re.search(r'register\("'+re.escape(id)+r'",\s*\(\)\s*->\s*',text)
     if not m:return None
@@ -55,11 +55,11 @@ boolean after=Arrays.asList(args).contains("--after");
 var beforeComponents=new LinkedHashMap<String,net.minecraft.core.component.DataComponentMap>();items.forEach((id,item)->beforeComponents.put(id,item.components()));
 if(after){
  var phase=net.neoforged.neoforge.internal.RegistrationEvents.class.getDeclaredField("canModifyComponents");phase.setAccessible(true);phase.setBoolean(null,true);
- try{org.slavicmyths.combat.WeaponDefaults.modify(new net.neoforged.neoforge.event.ModifyDefaultComponentsEvent());}finally{phase.setBoolean(null,false);}
+ try{org.slavicmyths.content.weapons.WeaponDefaults.modify(new net.neoforged.neoforge.event.ModifyDefaultComponentsEvent());}finally{phase.setBoolean(null,false);}
  for(var entry:items.entrySet()){
   String id=entry.getKey();var old=beforeComponents.get(id);var current=entry.getValue().components();
   for(var component:old.keySet())if(component!=DataComponents.MAX_DAMAGE&&!Objects.equals(old.get(component),current.get(component)))throw new AssertionError("Unapproved component changed: "+id+component);
-  int expected=org.slavicmyths.combat.WeaponDefaults.DURABILITY.getOrDefault(id,Optional.ofNullable(old.get(DataComponents.MAX_DAMAGE)).orElse(0));
+  int expected=org.slavicmyths.content.weapons.WeaponDefaults.DURABILITY.getOrDefault(id,Optional.ofNullable(old.get(DataComponents.MAX_DAMAGE)).orElse(0));
   if(Optional.ofNullable(current.get(DataComponents.MAX_DAMAGE)).orElse(0)!=expected)throw new AssertionError("Wrong approved durability "+id);
  }
 }

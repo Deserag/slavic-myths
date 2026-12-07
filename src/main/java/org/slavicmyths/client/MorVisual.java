@@ -1,7 +1,7 @@
 package org.slavicmyths.client;
 
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Three discrete texture stages; ordinary assets are never changed. */
 public final class MorVisual {

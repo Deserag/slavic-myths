@@ -8,10 +8,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import org.slavicmyths.bogatyr.IlyaEntity;
-import org.slavicmyths.marinka.DobrynyaEntity;
-import org.slavicmyths.skim.AlyoshaEntity;
-import org.slavicmyths.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
 
 /** Compact HUD for up to three loaded owned heroes; the server owns the 2/3 summon limit. */
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)

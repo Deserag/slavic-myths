@@ -1,0 +1,41 @@
+{
+  "baseline": "21d98f71bd240a28b343700511eee0552cc03aa9",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/Gorynych.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.gorynych.ai.GorynychTargeting;",
+      "new": "import org.slavicmyths.entity.boss.serpent.gorynych.ai.GorynychTargeting;\nimport org.slavicmyths.entity.boss.serpent.gorynych.persistence.GorynychPersistence;"
+    },
+    {
+      "old": "n.putUUID(\"Boss\",getUUID());n.putLong(\"LastPosition\",blockPosition().asLong());n.putFloat(\"HP\",logicalHealth());n.putInt(GorynychRules.BALANCE,GorynychRules.BALANCE_VERSION);n.putInt(\"State\",state());n.putInt(\"Age\",age());n.putInt(\"Clean\",cleanMask());n.putBoolean(\"Wings\",wings());n.putInt(\"Node\",node);",
+      "new": "GorynychPersistence.writeLedger(n,this);"
+    },
+    {
+      "old": "n.put(\"GorynychLayout\",layout);n.putFloat(\"GorynychHP\",logicalHealth());n.putInt(GorynychRules.BALANCE,GorynychRules.BALANCE_VERSION);n.putInt(\"GorynychState\",state());n.putInt(\"GorynychClean\",cleanMask());n.putInt(\"GorynychAge\",age());n.putBoolean(\"GorynychWings\",wings());n.putInt(\"GorynychNode\",node);",
+      "new": "GorynychPersistence.writeEntity(n,this,layout);"
+    },
+    {
+      "old": "n.putUUID(\"GorynychInstance\",instance);",
+      "new": "GorynychPersistence.writeInstance(n,instance);"
+    },
+    {
+      "old": "GorynychRules.migrate(record,\"HP\",\"State\")",
+      "new": "GorynychPersistence.migrateLedger(record)"
+    },
+    {
+      "old": "instance=id;layout=record.copy();node=record.getInt(\"Node\");entityData.set(HP,Math.clamp(record.getFloat(\"HP\"),GorynychRules.FLOOR,GorynychRules.HP));entityData.set(CLEAN,record.getInt(\"Clean\")&7);entityData.set(WINGS,record.getBoolean(\"Wings\")||record.getInt(\"State\")>=GorynychRules.AIR);state(record.getInt(\"State\"));if(state()==GorynychRules.TRANSFORM)entityData.set(AGE,record.getInt(\"Age\"));if(state()==GorynychRules.CLEANSING&&cleanMask()==7)entityData.set(AGE,record.getInt(\"Age\"));",
+      "new": "var saved=new GorynychPersistence.LedgerTag(record);instance=id;layout=record.copy();node=saved.node();entityData.set(HP,saved.health());entityData.set(CLEAN,saved.clean());entityData.set(WINGS,saved.wings());state(saved.state());if(state()==GorynychRules.TRANSFORM)entityData.set(AGE,saved.age());if(state()==GorynychRules.CLEANSING&&cleanMask()==7)entityData.set(AGE,saved.age());"
+    },
+    {
+      "old": "GorynychRules.migrate(n,\"GorynychHP\",\"GorynychState\");super.readAdditionalSaveData(n);instance=n.hasUUID(\"GorynychInstance\")?n.getUUID(\"GorynychInstance\"):null;layout=n.getCompound(\"GorynychLayout\");node=n.getInt(\"GorynychNode\");entityData.set(HP,n.contains(\"GorynychHP\")?Math.clamp(n.getFloat(\"GorynychHP\"),GorynychRules.FLOOR,GorynychRules.HP):GorynychRules.HP);entityData.set(CLEAN,n.getInt(\"GorynychClean\")&7);entityData.set(WINGS,n.getBoolean(\"GorynychWings\")||n.getInt(\"GorynychState\")>=GorynychRules.AIR);state(n.getInt(\"GorynychState\"));entityData.set(AGE,n.getInt(\"GorynychAge\"));",
+      "new": "GorynychPersistence.migrateEntity(n);super.readAdditionalSaveData(n);var saved=new GorynychPersistence.EntityTag(n);instance=saved.instance();layout=saved.layout();node=saved.node();entityData.set(HP,saved.health());entityData.set(CLEAN,saved.clean());entityData.set(WINGS,saved.wings());state(saved.state());entityData.set(AGE,saved.age());"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/persistence/GorynychPersistence.java": [
+      "public static void writeLedger(CompoundTag n,Gorynych boss){n.putUUID(\"Boss\",boss.getUUID());n.putLong(\"LastPosition\",boss.blockPosition().asLong());n.putFloat(\"HP\",boss.logicalHealth());n.putInt(GorynychRules.BALANCE,GorynychRules.BALANCE_VERSION);n.putInt(\"State\",boss.state());n.putInt(\"Age\",boss.age());n.putInt(\"Clean\",boss.cleanMask());n.putBoolean(\"Wings\",boss.wings());n.putInt(\"Node\",boss.node);}",
+      "public static void writeEntity(CompoundTag n,Gorynych boss,CompoundTag layout){n.put(\"GorynychLayout\",layout);n.putFloat(\"GorynychHP\",boss.logicalHealth());n.putInt(GorynychRules.BALANCE,GorynychRules.BALANCE_VERSION);n.putInt(\"GorynychState\",boss.state());n.putInt(\"GorynychClean\",boss.cleanMask());n.putInt(\"GorynychAge\",boss.age());n.putBoolean(\"GorynychWings\",boss.wings());n.putInt(\"GorynychNode\",boss.node);}",
+      " public static boolean migrateLedger(CompoundTag n){return GorynychRules.migrate(n,\"HP\",\"State\");}\n public static boolean migrateEntity(CompoundTag n){return GorynychRules.migrate(n,\"GorynychHP\",\"GorynychState\");}\n public static void writeInstance(CompoundTag n,UUID instance){n.putUUID(\"GorynychInstance\",instance);}\n public record LedgerTag(CompoundTag tag){\n  public int node(){return tag.getInt(\"Node\");}\n  public float health(){return Math.clamp(tag.getFloat(\"HP\"),GorynychRules.FLOOR,GorynychRules.HP);}\n  public int clean(){return tag.getInt(\"Clean\")&7;}\n  public boolean wings(){return tag.getBoolean(\"Wings\")||tag.getInt(\"State\")>=GorynychRules.AIR;}\n  public int state(){return tag.getInt(\"State\");}\n  public int age(){return tag.getInt(\"Age\");}\n }\n public record EntityTag(CompoundTag tag){\n  public UUID instance(){return tag.hasUUID(\"GorynychInstance\")?tag.getUUID(\"GorynychInstance\"):null;}\n  public CompoundTag layout(){return tag.getCompound(\"GorynychLayout\");}\n  public int node(){return tag.getInt(\"GorynychNode\");}\n  public float health(){return tag.contains(\"GorynychHP\")?Math.clamp(tag.getFloat(\"GorynychHP\"),GorynychRules.FLOOR,GorynychRules.HP):GorynychRules.HP;}\n  public int clean(){return tag.getInt(\"GorynychClean\")&7;}\n  public boolean wings(){return tag.getBoolean(\"GorynychWings\")||tag.getInt(\"GorynychState\")>=GorynychRules.AIR;}\n  public int state(){return tag.getInt(\"GorynychState\");}\n  public int age(){return tag.getInt(\"GorynychAge\");}\n }"
+    ]
+  }
+}

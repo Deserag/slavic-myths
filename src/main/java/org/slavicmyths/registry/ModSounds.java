@@ -8,6 +8,13 @@ import net.minecraft.core.registries.Registries;
 
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, "slavicmyths");
+    public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_GROWL=sound("basilisk_growl");
+    public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_VENOM=sound("basilisk_venom");
+    public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_SCREAM=sound("basilisk_scream");
+    public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_COLLAPSE=sound("basilisk_collapse");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_IDLE=sound("posad_resident_idle");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_HURT=sound("posad_resident_hurt");
+    public static final DeferredHolder<SoundEvent,SoundEvent> POSAD_RESIDENT_DEATH=sound("posad_resident_death");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_INTRO=sound("rusalka_song_intro");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_LOOP=sound("rusalka_song_loop");
     public static final DeferredHolder<SoundEvent,SoundEvent> RUSALKA_SONG_INTENSE=sound("rusalka_song_intense");
@@ -141,6 +148,12 @@ public final class ModSounds {
     private static DeferredHolder<SoundEvent,SoundEvent> sound(String id) {
         return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("slavicmyths", id)));
     }
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_GUSLI=sound("folk_gusli");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_BALALAIKA=sound("folk_balalaika");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_DOMRA=sound("folk_domra");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_GUDOK=sound("folk_gudok");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_SVIREL=sound("folk_svirel");
+    public static final DeferredHolder<SoundEvent,SoundEvent> FOLK_BUBEN=sound("folk_buben");
     public static final DeferredHolder<SoundEvent,SoundEvent> GUSLI_LOOP = sound("gusli_loop");
     public static final DeferredHolder<SoundEvent,SoundEvent> VODYANOY_AMBIENT=sound("vodyanoy_ambient"),VODYANOY_ANGRY=sound("vodyanoy_angry"),VODYANOY_HURT=sound("vodyanoy_hurt"),VODYANOY_DEATH=sound("vodyanoy_death"),RUSALKA_AMBIENT=sound("rusalka_ambient"),RUSALKA_ANGRY=sound("rusalka_angry"),RUSALKA_HURT=sound("rusalka_hurt"),RUSALKA_DEATH=sound("rusalka_death"),RUSALKA_SONG=sound("rusalka_song");
     public static final DeferredHolder<SoundEvent,SoundEvent> ELDER_IDLE=sound("elder_idle"),ELDER_HURT=sound("elder_hurt"),ELDER_ATTACK=sound("elder_attack"),ELDER_HEAVY=sound("elder_heavy"),ELDER_DASH=sound("elder_dash"),ELDER_WAVE=sound("elder_wave"),ELDER_PULL=sound("elder_pull"),ELDER_PHASE=sound("elder_phase"),ELDER_DEATH=sound("elder_death");
@@ -161,6 +174,29 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent,SoundEvent> HUNT_HORN=sound("hunt_horn");
     public static final java.util.Map<String,DeferredHolder<SoundEvent,SoundEvent>> BOSS_PROFILES=registerBossProfiles();
     private static java.util.Map<String,DeferredHolder<SoundEvent,SoundEvent>> registerBossProfiles(){var map=new java.util.LinkedHashMap<String,DeferredHolder<SoundEvent,SoundEvent>>();
+        map.put("ship_captain.ambient",sound("ship_captain.ambient"));
+        map.put("ship_captain.aggro",sound("ship_captain.aggro"));
+        map.put("ship_captain.step",sound("ship_captain.step"));
+        map.put("ship_captain.hurt",sound("ship_captain.hurt"));
+        map.put("ship_captain.death",sound("ship_captain.death"));
+        map.put("ship_captain.axe_windup",sound("ship_captain.axe_windup"));
+        map.put("ship_captain.axe_swing",sound("ship_captain.axe_swing"));
+        map.put("ship_captain.axe_hit",sound("ship_captain.axe_hit"));
+        map.put("ship_captain.double_windup",sound("ship_captain.double_windup"));
+        map.put("ship_captain.double_hit",sound("ship_captain.double_hit"));
+        map.put("ship_captain.throw_release",sound("ship_captain.throw_release"));
+        map.put("ship_captain.throw_hit",sound("ship_captain.throw_hit"));
+        map.put("ship_captain.axe_return",sound("ship_captain.axe_return"));
+        map.put("ship_captain.spin_start",sound("ship_captain.spin_start"));
+        map.put("ship_captain.spin_sweep",sound("ship_captain.spin_sweep"));
+        map.put("ship_captain.slam_charge",sound("ship_captain.slam_charge"));
+        map.put("ship_captain.slam_impact",sound("ship_captain.slam_impact"));
+        map.put("ship_captain.volley_charge",sound("ship_captain.volley_charge"));
+        map.put("ship_captain.volley_release",sound("ship_captain.volley_release"));
+        map.put("ship_captain.grasp_charge",sound("ship_captain.grasp_charge"));
+        map.put("ship_captain.grasp_release",sound("ship_captain.grasp_release"));
+        map.put("ship_captain.dash_charge",sound("ship_captain.dash_charge"));
+        map.put("ship_captain.dash_release",sound("ship_captain.dash_release"));
         map.put("tugarin.phase1.idle_breath",sound("tugarin.phase1.idle_breath"));
         map.put("tugarin.phase1.aggro",sound("tugarin.phase1.aggro"));
         map.put("tugarin.phase1.step",sound("tugarin.phase1.step"));
@@ -264,5 +300,6 @@ public final class ModSounds {
  static {org.slavicmyths.wolf.WolfSounds.init();}
     static { org.slavicmyths.finist.FinistSounds.init(); }
     static { org.slavicmyths.volkolak.VolkolakSounds.init(); }
+    static { org.slavicmyths.netherboss.NetherBossSounds.init(); }
 
 }

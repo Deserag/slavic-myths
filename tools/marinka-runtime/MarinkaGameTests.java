@@ -1,5 +1,11 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchBolt;
+
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

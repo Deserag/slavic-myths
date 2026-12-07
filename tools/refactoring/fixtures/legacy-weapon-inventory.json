@@ -1,0 +1,1091 @@
+{
+  "baseline": "2bed181ce",
+  "catalog_total": 172,
+  "typed": 72,
+  "legacy": 100,
+  "classification": "Lexical candidates only; inspect registration, type, acquisition and consumers before migration.",
+  "entries": [
+    {
+      "id": "ancient_carolingian_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "ancient_chekan",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "ancient_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "ataman_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/combat/RareWeapons.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "basilisk_spear_arrow",
+      "role_candidate": "ammunition_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/badlands/rewards/BadlandsWeapons.java"
+      ]
+    },
+    {
+      "id": "battle_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/posad/PosadTradeCatalog.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "berdysh",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "bone_arrow",
+      "role_candidate": "ammunition_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "bone_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "butchering_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/textile/Textiles.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "carved_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "chekan",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java"
+      ]
+    },
+    {
+      "id": "chud_multitool_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/industry/ChudTools.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "club",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java"
+      ]
+    },
+    {
+      "id": "desert_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/dungeon/TrialGearLoot.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java"
+      ]
+    },
+    {
+      "id": "desert_halberd",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/DesertTwoHandClient.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/dungeon/TrialGearLoot.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java"
+      ]
+    },
+    {
+      "id": "desert_mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/dungeon/TrialGearLoot.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java"
+      ]
+    },
+    {
+      "id": "desert_scythe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/DesertTwoHandClient.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/dungeon/TrialGearLoot.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java"
+      ]
+    },
+    {
+      "id": "desert_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/dungeon/TrialGearLoot.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java"
+      ]
+    },
+    {
+      "id": "diamond_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "diamond_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "diamond_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "diamond_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "finist_bow",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/finist/FinistItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "fire_healing_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponCatalog.java",
+        "src/main/java/org/slavicmyths/nethersmithing/NetherSmithing.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "gift_ilya_shield",
+      "role_candidate": "shield_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ClientSetup.java",
+        "src/main/java/org/slavicmyths/rewards/RewardContent.java",
+        "src/main/java/org/slavicmyths/rewards/RewardEvents.java",
+        "src/main/java/org/slavicmyths/rewards/RewardLedger.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "gneteya_great_hammer",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/sisters/SistersContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "gold_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "gold_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "gold_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "gold_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "heavy_bow",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/BowDrawClient.java",
+        "src/main/java/org/slavicmyths/client/FieldBowClient.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/combat/WeaponCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "ice_healing_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "iron_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "iron_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "iron_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "karachun_scythe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/Quest185ItemRenderer.java",
+        "src/main/java/org/slavicmyths/karachun/NightContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java"
+      ]
+    },
+    {
+      "id": "likho_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/combat/RareWeapons.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "lomeya_hammer",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponSkillHud.java",
+        "src/main/java/org/slavicmyths/combat/LegendaryExtraSkills.java",
+        "src/main/java/org/slavicmyths/sisters/SistersContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "lomeya_hammer_offhand",
+      "role_candidate": "paired_item_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/sisters/SistersContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/bogatyr/IdolishcheEntity.java",
+        "src/main/java/org/slavicmyths/bogatyr/IlyaEntity.java",
+        "src/main/java/org/slavicmyths/client/AgneyaGeometryV4.java",
+        "src/main/java/org/slavicmyths/client/AgneyaGeometryV6.java",
+        "src/main/java/org/slavicmyths/client/AgneyaGeometryV7.java",
+        "src/main/java/org/slavicmyths/client/AgneyaModelV4.java",
+        "src/main/java/org/slavicmyths/client/AgneyaModelV6.java",
+        "src/main/java/org/slavicmyths/client/AgneyaModelV7.java",
+        "src/main/java/org/slavicmyths/client/BogatyrClient.java",
+        "src/main/java/org/slavicmyths/client/IlyaMesh.java",
+        "src/main/java/org/slavicmyths/client/KalinMesh.java",
+        "src/main/java/org/slavicmyths/client/KalinModel.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/posad/PosadTradeCatalog.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java"
+      ]
+    },
+    {
+      "id": "morovoy_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/BossWeaponStats.java",
+        "src/main/java/org/slavicmyths/morovoy/MorovoyStaff.java",
+        "src/main/java/org/slavicmyths/registry/WeaponPresentation.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "morozko_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/BossWeaponStats.java",
+        "src/main/java/org/slavicmyths/client/FrostClient.java",
+        "src/main/java/org/slavicmyths/morozko/FrostContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "mytar_shackled_sickle",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ShackledSickleRenderer.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "mytar_sickle",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "netherite_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "netherite_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "netherite_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "netherite_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "neveya_scythe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/sisters/SistersContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "nightingale_dagger",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "nine_mor_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/ninemor/NineMorClient.java",
+        "src/main/java/org/slavicmyths/ninemor/NineMorContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "nine_mor_shield",
+      "role_candidate": "shield_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/ninemor/NineMorClient.java",
+        "src/main/java/org/slavicmyths/ninemor/NineMorContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "nine_mor_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/ninemor/NineMorClient.java",
+        "src/main/java/org/slavicmyths/ninemor/NineMorContent.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "noon_sickle",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/compat/JeiRituals.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_shield",
+      "role_candidate": "shield_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "perunite_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "poloz_whip",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/WhipClient.java",
+        "src/main/java/org/slavicmyths/poloz/PolozRewards.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java",
+        "src/main/java/org/slavicmyths/combat/cooldowns/IndependentCooldownState.java"
+      ]
+    },
+    {
+      "id": "pool_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/BossWeaponStats.java",
+        "src/main/java/org/slavicmyths/client/LoreScreen.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "restored_carolingian_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "restored_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "retainer_shield",
+      "role_candidate": "shield_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "ritual_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "serpent_crossbow",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/GorynychClient.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/gorynych/GorynychContent.java",
+        "src/main/java/org/slavicmyths/gorynych/GorynychUpgrade.java",
+        "src/main/java/org/slavicmyths/registry/WeaponPresentation.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "short_bow",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/BowDrawClient.java",
+        "src/main/java/org/slavicmyths/client/FieldBowClient.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/combat/WeaponCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_dagger",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponCatalog.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "silver_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/CommonSoldierMesh.java",
+        "src/main/java/org/slavicmyths/client/DobrynyaMesh.java",
+        "src/main/java/org/slavicmyths/client/KalinMesh.java",
+        "src/main/java/org/slavicmyths/client/KalinModel.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/client/WitchModel.java",
+        "src/main/java/org/slavicmyths/combat/WeaponCatalog.java",
+        "src/main/java/org/slavicmyths/nethersmithing/NetherSmithing.java",
+        "src/main/java/org/slavicmyths/posad/PosadTradeCatalog.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/underground/UndergroundMobs.java",
+        "src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java",
+        "src/main/java/org/slavicmyths/winter/WinterWeaponState.java",
+        "src/main/java/org/slavicmyths/rpg/classes/ClassRuntime.java",
+        "src/main/java/org/slavicmyths/rpg/classes/ClassUltimateRuntime.java",
+        "src/main/java/org/slavicmyths/content/runes/AdvancedRunes.java",
+        "src/main/java/org/slavicmyths/content/runes/LegacyRuneDefinitions.java",
+        "src/main/java/org/slavicmyths/content/runes/RuneDefinitionBootstrap.java",
+        "src/main/java/org/slavicmyths/content/runes/RuneEffects.java",
+        "src/main/java/org/slavicmyths/content/runes/RuneEquipmentPolicy.java",
+        "src/main/java/org/slavicmyths/content/runes/RuneFamilyDefinitions.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/runes/gorynych/GorynychRuneEffects.java",
+        "src/main/java/org/slavicmyths/content/runes/marine/MarineRuneDefinition.java",
+        "src/main/java/org/slavicmyths/content/runes/netherboss/NetherBossRunes.java",
+        "src/main/java/org/slavicmyths/content/runes/netherboss/NetherProgressionRunes.java",
+        "src/main/java/org/slavicmyths/content/runes/rewards/RewardRunes.java"
+      ]
+    },
+    {
+      "id": "steppe_veles_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "stone_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "stone_mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "stone_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "stone_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "storm_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/LoreScreen.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/client/WeaponTooltips.java",
+        "src/main/java/org/slavicmyths/compat/JeiRituals.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "three_breath_crossbow",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/GorynychClient.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/gorynych/GorynychContent.java",
+        "src/main/java/org/slavicmyths/gorynych/GorynychUpgrade.java",
+        "src/main/java/org/slavicmyths/registry/WeaponPresentation.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "thunder_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/LoreScreen.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/compat/JeiRituals.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "thunder_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/WeaponDefaults.java",
+        "src/main/java/org/slavicmyths/compat/JeiRituals.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "tugarin_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/TugarinPairClient.java",
+        "src/main/java/org/slavicmyths/combat/LegendaryExtraSkills.java",
+        "src/main/java/org/slavicmyths/combat/RareWeapons.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java",
+        "src/main/java/org/slavicmyths/combat/abilities/LegendaryAbilityCatalog.java"
+      ]
+    },
+    {
+      "id": "veles_staff",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/brewing/VatMenu.java",
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "victor_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/combat/RareWeapons.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponHudCatalog.java"
+      ]
+    },
+    {
+      "id": "ward_shield",
+      "role_candidate": "shield_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java",
+        "src/main/java/org/slavicmyths/content/armor/unique/UniqueEquipment.java"
+      ]
+    },
+    {
+      "id": "wooden_mace",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/registry/ModItems.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_axe",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_flail",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/FlailClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_spear",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/PlayerWeaponPose.java",
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/WeaponMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_sulitsa",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_sword",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    },
+    {
+      "id": "zhara_throwing_knife",
+      "role_candidate": "weapon_candidate",
+      "literal_java_references": [
+        "src/main/java/org/slavicmyths/client/ThirdPersonWeaponMotion.java",
+        "src/main/java/org/slavicmyths/client/ThrowingMotionClient.java",
+        "src/main/java/org/slavicmyths/content/weapons/WeaponDefinitionCatalog.java"
+      ]
+    }
+  ]
+}

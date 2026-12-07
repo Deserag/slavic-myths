@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
+
 import java.util.*;import net.minecraft.core.BlockPos;import net.minecraft.gametest.framework.*;import net.minecraft.nbt.CompoundTag;import net.minecraft.server.level.*;import net.minecraft.world.entity.*;import net.minecraft.world.item.*;import net.minecraft.world.level.GameType;import net.minecraft.world.level.block.Blocks;import net.minecraft.world.phys.Vec3;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.finist.*;import org.slavicmyths.skim.*;
 @GameTestHolder("slavicmyths_feedback") @PrefixGameTestTemplate(false)
 public final class FeedbackGameTests {
@@ -29,11 +33,11 @@ public final class FeedbackGameTests {
   var enemy=(Mob)type.create(t.getLevel());enemy.moveTo(t.absoluteVec(new Vec3(25,2,18)));enemy.setNoGravity(true);enemy.setNoAi(true);t.getLevel().addFreshEntity(enemy);
   if(enemy instanceof net.minecraft.world.entity.monster.Slime s)s.setSize(3,true);
   if(index<3){enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);enemy.setHealth(200);}
-  if(enemy instanceof org.slavicmyths.bogatyr.IdolishcheEntity b){b.start(p,true);b.begin(org.slavicmyths.bogatyr.BogatyrRules.State.GUARD,1000);}
-  if(enemy instanceof org.slavicmyths.marinka.MarinkaEntity b){b.owner=p.getUUID();b.active=true;b.begin(org.slavicmyths.marinka.WitchAction.IDLE,1000);}
+  if(enemy instanceof org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity b){b.start(p,true);b.begin(org.slavicmyths.bogatyr.BogatyrRules.State.GUARD,1000);}
+  if(enemy instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity b){b.owner=p.getUUID();b.active=true;b.begin(org.slavicmyths.marinka.WitchAction.IDLE,1000);}
   if(enemy instanceof SkimBeastEntity b)b.begin(SkimAction.IDLE,1000);
   if(enemy instanceof KartausEntity b)b.begin(FalconAction.IDLE,1000);
-  if(enemy instanceof org.slavicmyths.kalin.KalinEntity b)b.begin(FalconAction.IDLE,1000);
+  if(enemy instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity b)b.begin(FalconAction.IDLE,1000);
   float hp=enemy.getHealth();var start=hero.position();
   t.runAfterDelay(70,()->{
    check(t,hero.getTarget()==enemy,id+" autonomous target "+ENEMIES[index]+" with creative owner");
@@ -44,7 +48,7 @@ public final class FeedbackGameTests {
    check(t,enemy.getHealth()<hp,id+" actual attack damages "+ENEMIES[index]);
    if(index<3&&id.equals("alyosha_popovich"))check(t,hero.position().distanceToSqr(start)>.01,id+" navigation after bow "+ENEMIES[index]);
    check(t,p.isCreative()&&hero.isAlive(),id+" survives fixture "+ENEMIES[index]);
-   if(enemy instanceof KartausEntity b)b.cleanup();if(enemy instanceof org.slavicmyths.kalin.KalinEntity b)b.cleanup();
+   if(enemy instanceof KartausEntity b)b.cleanup();if(enemy instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity b)b.cleanup();
    hero.discard();enemy.discard();HeroCalls.map(p.serverLevel(),id).remove(p.getUUID());online(p).remove(p.getUUID());p.discard();
    matrix(t,id,index+1);
   });
@@ -60,7 +64,7 @@ public final class FeedbackGameTests {
   var enemy=(Mob)type.create(t.getLevel());enemy.moveTo(t.absoluteVec(new Vec3(26,2,18)));enemy.setOnGround(true);t.getLevel().addFreshEntity(enemy);
   t.runAfterDelay(100,()->{
    check(t,enemy.getTarget()==hero,"real debug controller targets creative-owned hero "+ENEMIES[index]);
-   if(enemy instanceof KartausEntity b)b.cleanup();if(enemy instanceof org.slavicmyths.kalin.KalinEntity b)b.cleanup();
+   if(enemy instanceof KartausEntity b)b.cleanup();if(enemy instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity b)b.cleanup();
    hero.discard();enemy.discard();HeroCalls.map(p.serverLevel(),"dobrynya_nikitich").remove(p.getUUID());online(p).remove(p.getUUID());p.discard();reciprocal(t,index+1);
   });
  }

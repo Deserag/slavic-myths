@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BJB",
+    "J J",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "slavicmyths:jasper_steel_ingot"
+    },
+    "J": {
+      "item": "slavicmyths:jasper"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:jasper_crusher_headband",
+    "count": 1
+  }
+}

@@ -1,4 +1,9 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+import org.slavicmyths.entity.boss.winter.karachun.Karachun;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -82,7 +87,7 @@ public final class CreatureFeedbackTests {
   for(int h=0;h<3;h++)for(int a:new int[]{0,24,30,34,52})check(t,Double.isFinite(GorynychPose.offset(h,0,0,0,a,false,false,false,1,a).x),"head finite pose "+h+"/"+a);
   check(t,!GorynychPose.contact(2,24)&&GorynychPose.contact(2,32)&&!GorynychPose.contact(2,40),"bite contact restricted to lunge");
   var night=(Karachun)make(w,"karachun");night.session=UUID.randomUUID();night.owner=UUID.randomUUID();night.setPos(origin);NightLedger.get(w).session(night.session).putUUID("Owner",night.owner);w.addFreshEntity(night);
-  var frost=(org.slavicmyths.morozko.Morozko)make(w,"morozko");frost.session=UUID.randomUUID();frost.owner=UUID.randomUUID();frost.setPos(origin);org.slavicmyths.morozko.FrostLedger.get(w).session(frost.session).putUUID("Owner",frost.owner);w.addFreshEntity(frost);
+  var frost=(org.slavicmyths.entity.boss.winter.morozko.Morozko)make(w,"morozko");frost.session=UUID.randomUUID();frost.owner=UUID.randomUUID();frost.setPos(origin);org.slavicmyths.morozko.FrostLedger.get(w).session(frost.session).putUUID("Owner",frost.owner);w.addFreshEntity(frost);
   var civilian=(Mob)make(w,"chud_resident");civilian.setPos(origin);w.addFreshEntity(civilian);
   w.getServer().setDifficulty(Difficulty.PEACEFUL,true);
   t.runAfterDelay(5,()->{

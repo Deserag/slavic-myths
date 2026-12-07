@@ -2,11 +2,11 @@ package org.slavicmyths.morozko;
 
 /** Pure policy: HP, timers and admission shared by the server and offline tests. */
 public final class FrostRules {
- public static final float BOSS_HP=1400,DOUBLE_HP=50,MIRROR_HP=15,MELEE=10,BOLT=8;
+ public static final float BOSS_HP=1000,DOUBLE_HP=50,MIRROR_HP=15,MELEE=10,BOLT=8;
  public static final int MIRROR_LIFE=600,MIRROR_CD=3600,TRIAL_CD=2400,WIN_CD=3600;
  public static final int STREAM_CD=200,ICICLE_CD=400,WAVE_CD=320;
  public static final int STREAM_DURATION=60,STREAM_HEARTBEAT_GRACE=20;
- public static final float STAFF_STREAM_DAMAGE=3;
+ public static final float STAFF_STREAM_DAMAGE=12;
  public static final double BOUNDARY=40,AURA=8;
  public static float floor(float max){return max*.05f;}
  public static float clampedDamage(float hp,float max,float incoming){return Math.max(0,Math.min(incoming,hp-floor(max)));}

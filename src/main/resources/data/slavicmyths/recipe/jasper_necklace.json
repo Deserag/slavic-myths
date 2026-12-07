@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "J J",
+    " J "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "J": {
+      "item": "slavicmyths:jasper"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:jasper_necklace",
+    "count": 1
+  }
+}

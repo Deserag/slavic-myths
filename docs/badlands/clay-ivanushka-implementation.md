@@ -1,0 +1,4 @@
+# Clay Ivanushka — integration checkpoint
+Issue #540. The branch already contains the native `org.slavicmyths.badlands.ClayGolem`, its 251-cuboid approved Python V1 geometry, renderer, minion, registration, translations, and combat tests. Keep that implementation as the single source of truth; the provisional duplicate `badlands.clay` package is removed.
+This integration aligns more attack keyframes with the approved Python prototype, improves movement scaling and introduces owned persistent temporary clay tiles: placement is only in free cells, expiry is persisted, cleanup can only remove cells owned by the originating boss, and periodic burial damage stops when the shell is opened. No new boss/entity ID is introduced.
+Runtime build, GameTests, and in-game appearance/animation verification remain to be confirmed on the resulting commit. Rewards and arena generation are not declared complete.

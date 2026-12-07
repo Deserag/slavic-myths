@@ -20,8 +20,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.*;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 import org.slavicmyths.item.ItemState;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.armorer.*;
 
 @GameTestHolder("slavicmyths_weapons") @PrefixGameTestTemplate(false)
@@ -73,7 +74,7 @@ public final class WeaponGameTests {
         int count=0;var p=player(t,"WeaponBench");t.setBlock(new BlockPos(3,2,3),org.slavicmyths.registry.ModBlocks.ARMORER_TABLE.get());
         for(var holder:t.getLevel().getRecipeManager().getAllRecipesFor(ArmorerRecipe.TYPE.get()))if(holder.id().getPath().startsWith("weapon_")) {
             var recipe=holder.value();var input=new ArrayList<ItemStack>(Collections.nCopies(16,ItemStack.EMPTY));
-            for(int n=0;n<recipe.getIngredients().size();n++)input.set(n,recipe.getIngredients().get(n).getItems()[0].copy());
+            for(int n=0;n<recipe.getIngredients().size();n++){var ingredient=recipe.getIngredients().get(n);if(!ingredient.isEmpty())input.set(recipe.shapeless?n:(n%recipe.width)+(n/recipe.width)*4,ingredient.getItems()[0].copy());}
             var grid=new ArmorerInput(4,4,input);t.assertTrue(recipe.matches(grid,t.getLevel()),"Recipe mismatch "+holder.id());
             ItemStack output=recipe.assemble(grid,t.getLevel().registryAccess());t.assertTrue(!output.isEmpty(),"Empty recipe "+holder.id());
             if(recipe.copyComponents) {
@@ -85,7 +86,7 @@ public final class WeaponGameTests {
             ItemStack taken=menu.quickMoveStack(p,0);t.assertTrue(ItemStack.matches(taken,output),"Native bench output mismatch "+holder.id());
             t.assertTrue(menu.input.getItems().stream().allMatch(ItemStack::isEmpty),"Bench duplicated inputs "+holder.id());p.getInventory().clearContent();count++;
         }
-        t.assertTrue(count==37,"Bench recipe count "+count);System.out.println("WEAPON_BENCH_RECIPES_PASS count="+count);t.succeed();
+        t.assertTrue(count==38,"Bench recipe count "+count);System.out.println("WEAPON_BENCH_RECIPES_PASS count="+count);t.succeed();
     }
     @GameTest(template="empty") public static void partsAndCosts(GameTestHelper t) {
         int count=0;
@@ -99,7 +100,7 @@ public final class WeaponGameTests {
             if(holder.id().getPath().endsWith("iron_blank"))t.assertTrue(stacks.size()==3&&stacks.stream().allMatch(s->s.is(Items.IRON_NUGGET)),"Blank not 3 nuggets");
             count++;
         }
-        t.assertTrue(count==23,"Part recipe count "+count);System.out.println("WEAPON_PART_RECIPES_PASS count="+count);t.succeed();
+        t.assertTrue(count==22,"Part recipe count "+count);System.out.println("WEAPON_PART_RECIPES_PASS count="+count);t.succeed();
     }
     @GameTest(template="empty") public static void nativeReach(GameTestHelper t) {
         var p=player(t,"WeaponReach");double ordinary=p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
@@ -170,7 +171,7 @@ public final class WeaponGameTests {
         var menu=new net.minecraft.world.inventory.AnvilMenu(1,p.getInventory(),net.minecraft.world.inventory.ContainerLevelAccess.create(t.getLevel(),p.blockPosition()));
         menu.getSlot(0).set(input.copy());menu.getSlot(1).set(new ItemStack(Items.DIAMOND));menu.createResult();ItemStack repaired=menu.getSlot(2).getItem();
         t.assertTrue(!repaired.isEmpty()&&repaired.getDamageValue()<100&&ItemState.runes(repaired).equals(ItemState.runes(input))&&repaired.get(DataComponents.ENCHANTMENTS).equals(input.get(DataComponents.ENCHANTMENTS)),"Native anvil lost runes/enchantments");
-        var crafting=t.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream().filter(h->h.id().toString().equals("minecraft:repair_item")).findFirst().orElseThrow().value();t.assertTrue(crafting instanceof org.slavicmyths.rpg.RuneRepair,"Native repair recipe not replaced safely");ItemStack other=new ItemStack(input.getItem());other.setDamageValue(120);
+        var crafting=t.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream().filter(h->h.id().toString().equals("minecraft:repair_item")).findFirst().orElseThrow().value();t.assertTrue(crafting instanceof org.slavicmyths.content.runes.RuneRepair,"Native repair recipe not replaced safely");ItemStack other=new ItemStack(input.getItem());other.setDamageValue(120);
         var grid=CraftingInput.of(2,1,List.of(input,other));t.assertTrue(crafting.matches(grid,t.getLevel())&&ItemState.runes(crafting.assemble(grid,t.getLevel().registryAccess())).equals(ItemState.runes(input)),"Craft repair lost rune state");
         ItemState.runes(other,1,List.of("wind"));t.assertTrue(!crafting.matches(grid,t.getLevel()),"Conflicting runes silently consumed");
         var grind=new net.minecraft.world.inventory.GrindstoneMenu(1,p.getInventory());grind.getSlot(0).set(input.copy());ItemStack ground=grind.getSlot(2).getItem();t.assertTrue(!ground.isEmpty()&&ItemState.runes(ground).equals(ItemState.runes(input)),"Native grindstone erased runes");
@@ -205,7 +206,7 @@ public final class WeaponGameTests {
             t.assertTrue(drops.size()==(creative?0:1),"Block recovery loss/creative duplication");for(var drop:drops){t.assertTrue(ItemStack.matches(drop.getItem(),stack),"Block recovered wrong data");drop.discard();}
         }
         var item=(ThrowingWeaponItem)WeaponCatalog.item("iron_sulitsa");ItemStack weapon=new ItemStack(item);p.setItemInHand(InteractionHand.MAIN_HAND,weapon);item.use(t.getLevel(),p,InteractionHand.MAIN_HAND);item.releaseUsing(weapon,t.getLevel(),p,71995);
-        t.assertTrue(!weapon.isEmpty()&&projectiles(t,p).isEmpty(),"Uncharged sulitsa consumed item");p.stopUsingItem();
+        t.assertTrue(weapon.isEmpty()&&projectiles(t,p).size()==1,"Short charged sulitsa release did not transfer exactly one item");for(var shot:projectiles(t,p))shot.discard();p.stopUsingItem();
         p.setGameMode(GameType.CREATIVE);ItemStack knife=new ItemStack(WeaponCatalog.item("iron_throwing_knife"));p.setItemInHand(InteractionHand.MAIN_HAND,knife);knife.getItem().use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(knife.getCount()==1&&knife.getDamageValue()==0,"Creative throw consumed source");for(var shot:projectiles(t,p))shot.discard();t.succeed();
     }
@@ -254,4 +255,58 @@ public final class WeaponGameTests {
         }finally{world.getServer().getPlayerList().remove(p);}
         t.succeed();
     }
+    @GameTest(template="empty")
+    public static void winterRegisteredInputContract(GameTestHelper t) {
+        var player=player(t,"WinterInput");
+        for(var spec:org.slavicmyths.content.weapons.winter.WinterWeaponSpec.values()) {
+            var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",spec.id);
+            t.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id),"Missing winter ID "+id);
+            var stack=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
+            t.assertTrue(stack.getItem() instanceof WeaponInputHandler,"Missing input handler "+id);
+            var handler=(WeaponInputHandler)stack.getItem();
+            for(boolean staff:new boolean[]{false,true}) {
+                net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA,stack,
+                        tag->tag.putBoolean(org.slavicmyths.content.weapons.winter.WinterWeaponState.STAFF_MODE,staff));
+                player.setItemInHand(InteractionHand.MAIN_HAND,stack);
+                for(var action:WeaponInputHandler.Action.values()) {
+                    boolean expected=spec.intercepts(action.spec(),staff);
+                    for(var hit:HitResult.Type.values()) {
+                        t.assertTrue(handler.intercepts(stack,action,hit)==expected,id+" input "+action+" staff="+staff+" hit="+hit);
+                    }
+                    player.setShiftKeyDown(action.shifted());
+                    t.assertTrue(WeaponInputNetwork.validInputState(player,action),"Valid modifier rejected");
+                    player.setShiftKeyDown(!action.shifted());
+                    t.assertTrue(!WeaponInputNetwork.validInputState(player,action),"Forged modifier accepted");
+                }
+            }
+        }
+        t.assertTrue(!WeaponInputNetwork.validInputState(player,null),"Invalid action accepted");
+        t.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void winterSkillCooldownIsolation(GameTestHelper t) {
+        var first=player(t,"WinterFirst");var second=player(t,"WinterSecond");
+        var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","ice_sword");
+        var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+        var action=WeaponInputHandler.Action.RIGHT_CLICK;
+        String key=org.slavicmyths.content.weapons.winter.WinterWeaponSpec.SWORD.cooldownKey(action.spec(),false);
+        var one=new ItemStack(item);first.setItemInHand(InteractionHand.MAIN_HAND,one);
+        var handler=(WeaponInputHandler)item;
+        long now=first.server.overworld().getGameTime();
+        handler.onWeaponAction(first,one,action);
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(first).getLong(key)==now+100,"Sword cooldown duration");
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(second).getLong(key)==0,"Cooldown leaked between players");
+        int wear=one.getDamageValue();
+        handler.onWeaponAction(first,one,action);
+        t.assertTrue(one.getDamageValue()==wear,"Repeated cast charged durability");
+        var replacement=new ItemStack(item);first.setItemInHand(InteractionHand.MAIN_HAND,replacement);
+        handler.onWeaponAction(first,replacement,action);
+        t.assertTrue(replacement.getDamageValue()==0,"Item swap bypassed player cooldown");
+        var two=new ItemStack(item);second.setItemInHand(InteractionHand.MAIN_HAND,two);
+        handler.onWeaponAction(second,two,action);
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(second).getLong(key)==now+100,"Second player cooldown missing");
+        t.succeed();
+    }
+
 }

@@ -1,4 +1,11 @@
 package org.slavicmyths.guardians;
+
+import org.slavicmyths.entity.boss.guardians.FireGuardian;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.guardians.SpringKeeper;
+import org.slavicmyths.entity.boss.guardians.WaterEcho;
+import org.slavicmyths.entity.boss.guardians.WaterPrison;
+
 import java.util.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
@@ -10,10 +17,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 public final class GuardianContent {
  public static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
- public static final DeferredHolder<EntityType<?>,EntityType<FireGuardian>> FIRE=ModEntities.ENTITIES.register("extinguished_flame_guardian",()->EntityType.Builder.of(FireGuardian::new,MobCategory.MONSTER).sized(1.5f,3.6f).clientTrackingRange(12).updateInterval(2).build("slavicmyths:extinguished_flame_guardian"));
- public static final DeferredHolder<EntityType<?>,EntityType<SpringKeeper>> WATER=ModEntities.ENTITIES.register("defiled_spring_keeper",()->EntityType.Builder.of(SpringKeeper::new,MobCategory.MONSTER).sized(1f,3f).clientTrackingRange(12).updateInterval(2).build("slavicmyths:defiled_spring_keeper"));
- public static final DeferredHolder<EntityType<?>,EntityType<WaterEcho>> ECHO=ModEntities.ENTITIES.register("guardian_water_echo",()->EntityType.Builder.of(WaterEcho::new,MobCategory.MONSTER).sized(.65f,1.4f).noSave().clientTrackingRange(10).build("slavicmyths:guardian_water_echo"));
- public static final DeferredHolder<EntityType<?>,EntityType<WaterPrison>> PRISON=ModEntities.ENTITIES.register("guardian_water_prison",()->EntityType.Builder.<WaterPrison>of(WaterPrison::new,MobCategory.MISC).sized(2f,2.8f).noSave().clientTrackingRange(10).updateInterval(2).build("slavicmyths:guardian_water_prison"));
+ public static final DeferredHolder<EntityType<?>,EntityType<FireGuardian>> FIRE=org.slavicmyths.entity.registry.GuardianEntityRegistry.fire(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<SpringKeeper>> WATER=org.slavicmyths.entity.registry.GuardianEntityRegistry.water(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<WaterEcho>> ECHO=org.slavicmyths.entity.registry.GuardianEntityRegistry.echo(ModEntities.ENTITIES);
+ public static final DeferredHolder<EntityType<?>,EntityType<WaterPrison>> PRISON=org.slavicmyths.entity.registry.GuardianEntityRegistry.prison(ModEntities.ENTITIES);
  public static final DeferredHolder<Item,Item> FIRE_EGG=ModItems.ITEMS.register("extinguished_flame_guardian_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(FIRE,0x332723,0xF39534,new Item.Properties())),WATER_EGG=ModItems.ITEMS.register("defiled_spring_keeper_spawn_egg",()->new net.neoforged.neoforge.common.DeferredSpawnEggItem(WATER,0x244E51,0x92D6C3,new Item.Properties()));
  public static final DeferredHolder<Item,Item> FIRE_FRAGMENT=ModItems.ITEMS.register("mor_fire_amulet_fragment",Fragment::new),WATER_FRAGMENT=ModItems.ITEMS.register("mor_water_amulet_fragment",Fragment::new);
  public static final DeferredHolder<Block,GuardianNodeBlock> PEDESTAL=ModBlocks.BLOCKS.register("guardian_relic_pedestal",()->new GuardianNodeBlock(false)),VALVE=ModBlocks.BLOCKS.register("spring_valve",()->new GuardianNodeBlock(true));

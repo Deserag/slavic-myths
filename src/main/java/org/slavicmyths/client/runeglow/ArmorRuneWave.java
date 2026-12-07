@@ -5,7 +5,7 @@ import java.util.WeakHashMap;
 import java.lang.ref.WeakReference;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 
 /** Called only for an entity whose equipment is actually being rendered.
  * No world/player tick scan, packets, NBT, retained entities or server timer.

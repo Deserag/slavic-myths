@@ -1,5 +1,9 @@
 package org.slavicmyths.bogatyr;
 
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -11,7 +15,6 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 
-@EventBusSubscriber(modid="slavicmyths",bus=EventBusSubscriber.Bus.MOD)
 public final class BogatyrContent {
     public static final DeferredHolder<EntityType<?>,EntityType<IlyaEntity>> ILYA=ModEntities.ENTITIES.register("ilya_muromets",()->EntityType.Builder.of(IlyaEntity::new,MobCategory.CREATURE).sized(.93F,2.45F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:ilya_muromets"));
     public static final DeferredHolder<EntityType<?>,EntityType<IdolishcheEntity>> IDOL=ModEntities.ENTITIES.register("idolishche_poganoe",()->EntityType.Builder.of(IdolishcheEntity::new,MobCategory.MONSTER).sized(4.2F,8.8F).clientTrackingRange(12).updateInterval(1).fireImmune().build("slavicmyths:idolishche_poganoe"));
@@ -24,7 +27,7 @@ public final class BogatyrContent {
     public static void init(){}
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
         e.put(ILYA.get(),net.minecraft.world.entity.Mob.createMobAttributes().add(Attributes.MAX_HEALTH,280).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.FOLLOW_RANGE,48).add(Attributes.KNOCKBACK_RESISTANCE,.5).build());
-        e.put(IDOL.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,900).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
+        e.put(IDOL.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,BogatyrRules.BOSS_HP).add(Attributes.MOVEMENT_SPEED,.24).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.FOLLOW_RANGE,72).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
     }
     private BogatyrContent(){}
 }

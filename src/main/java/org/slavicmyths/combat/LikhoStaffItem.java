@@ -1,4 +1,5 @@
 package org.slavicmyths.combat;
+import org.slavicmyths.content.runes.RuneEffects;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
@@ -13,7 +14,7 @@ import org.slavicmyths.registry.ModEffects;
 import org.slavicmyths.rpg.*;
 
 public final class LikhoStaffItem extends SwordItem {
-    public static final int HEAL_INTERVAL = 180, COOLDOWN = 560, STUN = 25, MOROK = 120;
+    public static final int HEAL_INTERVAL = 180, COOLDOWN = 440, STUN = 25, MOROK = 120;
     public static final double RANGE = 12;
     public LikhoStaffItem() { super(Tiers.DIAMOND, new Properties().rarity(Rarity.RARE).attributes(SwordItem.createAttributes(Tiers.DIAMOND, 6, -2.8F))); }
     @Override public boolean isPrimaryItemFor(ItemStack stack,net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> enchantment){return supportsEnchantment(stack,enchantment);}
@@ -23,6 +24,7 @@ public final class LikhoStaffItem extends SwordItem {
     }
     @Override public InteractionResultHolder<ItemStack> use(Level world,Player player,InteractionHand hand) {
         ItemStack stack=player.getItemInHand(hand);
+        if(hand!=InteractionHand.MAIN_HAND)return InteractionResultHolder.pass(stack);
         if(world.isClientSide) return InteractionResultHolder.success(stack);
         Vec3 eye=player.getEyePosition(),end=eye.add(player.getLookAngle().scale(RANGE));
         var wall=world.clip(new ClipContext(eye,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player));
@@ -35,12 +37,13 @@ public final class LikhoStaffItem extends SwordItem {
         if(target==null){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.no_target"),true);return InteractionResultHolder.fail(stack);}
         if(!CombatTargeting.canControl(player,target)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.morok_immune"),true);return InteractionResultHolder.fail(stack);}
         if(PathData.data(player).getLong("CD_rare_likho")>RareCombat.now(player)){player.displayClientMessage(net.minecraft.network.chat.Component.translatable("combat.slavicmyths.cooldown",(PathData.data(player).getLong("CD_rare_likho")-RareCombat.now(player)+19)/20),true);return InteractionResultHolder.fail(stack);}
-        PathData.data(player).putLong("CD_rare_likho",RareCombat.now(player)+COOLDOWN);
+        int duration=player instanceof ServerPlayer p?org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"weapon_likho_staff",true,COOLDOWN):COOLDOWN;
+        PathData.data(player).putLong("CD_rare_likho",RareCombat.now(player)+duration);
         var data=target.getPersistentData();data.putUUID("RareMorokOwner",player.getUUID());data.putLong("RareStunUntil",RareCombat.now(player)+(CombatTargeting.controlResistant(target)?0:STUN));
-        if(CombatTargeting.controlResistant(target)){target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,MOROK,0,false,true,true),player);target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,MOROK,0,false,true,true),player);}
+        if(CombatTargeting.controlResistant(target)){target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,MOROK,1,false,true,true),player);target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,MOROK,1,false,true,true),player);}
         else target.addEffect(new MobEffectInstance(ModEffects.DISORIENTATION,STUN+MOROK,0,false,true,true),player);
         if(target instanceof Player)target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION,145,0,false,true));
-        RuneEffects.staff(player,stack,target);player.getCooldowns().addCooldown(this,COOLDOWN);
+        RuneEffects.staff(player,stack,target);player.getCooldowns().addCooldown(this,duration);
         RareCombat.feedback(target,net.minecraft.core.particles.ParticleTypes.WITCH);world.playSound(null,target.blockPosition(),net.minecraft.sounds.SoundEvents.EVOKER_CAST_SPELL,net.minecraft.sounds.SoundSource.PLAYERS,.35F,1.4F);player.displayClientMessage(net.minecraft.network.chat.Component.translatable(CombatTargeting.controlResistant(target)?"combat.slavicmyths.morok_resisted":"combat.slavicmyths.morok_hit"),true);
         stack.hurtAndBreak(1,player,hand==InteractionHand.MAIN_HAND?EquipmentSlot.MAINHAND:EquipmentSlot.OFFHAND);
         player.swing(hand,true);

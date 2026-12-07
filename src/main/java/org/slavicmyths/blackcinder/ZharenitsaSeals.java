@@ -19,7 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.slavicmyths.item.ArmorSetHealth;
+import org.slavicmyths.content.armor.ArmorSetHealth;
 import org.slavicmyths.registry.ModItems;
 
 /**
@@ -133,3 +133,4 @@ public final class ZharenitsaSeals {
 
     private ZharenitsaSeals() { }
 }
+

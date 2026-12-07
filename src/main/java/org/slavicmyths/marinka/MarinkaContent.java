@@ -1,4 +1,12 @@
 package org.slavicmyths.marinka;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchRune;
+
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.HexAnchor;
+import org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.TurMinion;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchBolt;
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchRune;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -9,7 +17,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
-@EventBusSubscriber(modid="slavicmyths",bus=EventBusSubscriber.Bus.MOD)
 public final class MarinkaContent {
  public static final DeferredHolder<EntityType<?>,EntityType<DobrynyaEntity>> DOBRYNYA=ModEntities.ENTITIES.register("dobrynya_nikitich",()->EntityType.Builder.of(DobrynyaEntity::new,MobCategory.CREATURE).sized(.8F,2.2F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:dobrynya_nikitich"));
  public static final DeferredHolder<EntityType<?>,EntityType<MarinkaEntity>> MARINKA=ModEntities.ENTITIES.register("marinka",()->EntityType.Builder.of(MarinkaEntity::new,MobCategory.MONSTER).sized(.68F,1.96F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:marinka"));
@@ -24,7 +31,7 @@ public final class MarinkaContent {
  public static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}public static SoundEvent sound(String key){return SOUNDS.get(key).get();}public static void init(){}
  @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
  e.put(DOBRYNYA.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,230).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.ATTACK_DAMAGE,9).add(Attributes.FOLLOW_RANGE,40).add(Attributes.KNOCKBACK_RESISTANCE,.35).build());
- e.put(MARINKA.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,600).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.FOLLOW_RANGE,40).add(Attributes.KNOCKBACK_RESISTANCE,.65).build());
+ e.put(MARINKA.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1000).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.FOLLOW_RANGE,40).add(Attributes.KNOCKBACK_RESISTANCE,.65).build());
  e.put(ANCHOR.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,80).add(Attributes.MOVEMENT_SPEED,0).build());
  e.put(TUR.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,35).add(Attributes.MOVEMENT_SPEED,.25).add(Attributes.ATTACK_DAMAGE,5).build());}
  private MarinkaContent(){}

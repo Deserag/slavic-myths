@@ -1041,7 +1041,7 @@
     {
       "predicate": {
         "pulling": 1,
-        "pull": 1
+        "pull": 0.9
       },
       "model": "slavicmyths:item/serpent_crossbow_pulling_2"
     },

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.slavicmyths.content.accessories.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ExchangeAccessoryLivingMixin",
+    "ExchangeAccessorySleepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

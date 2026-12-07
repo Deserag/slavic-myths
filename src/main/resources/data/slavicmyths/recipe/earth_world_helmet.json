@@ -1,0 +1,25 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:gorynych_scale"
+    },
+    {
+      "item": "slavicmyths:gorynych_scale"
+    },
+    {
+      "item": "slavicmyths:skarapeya_fang"
+    },
+    {
+      "item": "slavicmyths:skarapeya_fang"
+    },
+    {
+      "item": "slavicmyths:indrik_venom_gland"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:earth_world_helmet",
+    "count": 1
+  },
+  "copy_components": false
+}

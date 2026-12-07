@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.entity.IgoshaEntity;
+import org.slavicmyths.entity.creatures.spirits.IgoshaEntity;
 public final class IgoshaModel extends EntityModel<IgoshaEntity> {
  private int texWidth=64,texHeight=32;
  private final FolkModelGeometry geometry=new FolkModelGeometry();

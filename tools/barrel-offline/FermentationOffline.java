@@ -33,7 +33,9 @@ public final class FermentationOffline {
                         need(total == servings && BrewRules.pourCount(container, pitcher, mug, remaining) == 0);
                     }
                 }
-                CompoundTag saved = new CompoundTag(); first.save(saved); need(saved.equals(legacy));
+                CompoundTag saved = new CompoundTag(); first.save(saved);
+                CompoundTag expected = legacy.copy(); expected.getCompound("Fermentation").putBoolean("JourneyAwarded", false);
+                need(saved.equals(expected));
                 Fermentation second = new Fermentation(); second.load(saved, drinks);
                 need(second.servings == servings && second.age == ages[a] && second.beverage.equals(beverage));
                 // Partially drained legacy batches must persist their exact remaining count.
@@ -61,9 +63,44 @@ public final class FermentationOffline {
         legacyBrew.putString("Beverage", "kvass"); legacyBrew.putInt("Age", 8400); legacyBrew.putInt("Servings", 3);
         household.put("Fermentation", legacyBrew);
         CompoundTag before = household.copy(); f.load(household, drinks); f.save(household);
+        before.getCompound("Fermentation").putBoolean("JourneyAwarded", false);
         need(household.equals(before)); need(f.servings == 3 && f.age == 8400);
         f.servings = 2; f.save(household);
         need(household.getList("Items", 10).equals(inventory)); need(household.getInt("DataVersion") == 1);
+        CompoundTag tracked = new CompoundTag(), trackedBrew = new CompoundTag();
+        trackedBrew.putString("Beverage", "light_beer"); trackedBrew.putInt("Age", 2400); trackedBrew.putInt("Servings", 8);
+        UUID owner = UUID.fromString("dace75c4-06ba-39a8-b9bf-c66b92ee16f0");
+        trackedBrew.putUUID("JourneyStarter", owner); trackedBrew.putBoolean("JourneyAwarded", true); tracked.put("Fermentation", trackedBrew);
+        f.load(tracked, drinks); CompoundTag trackedSaved = new CompoundTag(); f.save(trackedSaved); need(trackedSaved.equals(tracked));
+        trackedBrew.putBoolean("JourneyAwarded", false); f.load(tracked, drinks); trackedSaved = new CompoundTag(); f.save(trackedSaved); need(trackedSaved.equals(tracked));
+        // Compare every tick against the previous vessel algorithm, including inactive and capped state.
+        Fermentation ticking = new Fermentation();
+        for (int servings : new int[]{0, 1, 8}) {
+            ticking.servings = servings;
+            for (int age = -1; age <= 12001; age++) {
+                ticking.age = age;
+                boolean advances = servings > 0 && age < 12000;
+                String previous = BrewRules.quality(age);
+                var step = ticking.advanceAge();
+                need(ticking.age == (advances ? age + 1 : age));
+                need(step == (!advances ? Fermentation.AgeStep.IDLE
+                        : previous.equals(BrewRules.quality(age + 1))
+                        ? Fermentation.AgeStep.ADVANCED : Fermentation.AgeStep.QUALITY_CHANGED));
+            }
+        }
+        // Verify drying stages and NBT bounds against the original integer calculations.
+        for (int duration : new int[]{0, 1, 3, 10, 100, 120000}) {
+            for (int progress = 0; progress <= duration; progress++) {
+                int expectedStage = duration == 0 ? 4 : progress * 100 / duration < 40 ? 1
+                        : progress * 100 / duration < 80 ? 2 : 3;
+                need(org.slavicmyths.storage.DryingRules.stage(false, progress, duration) == expectedStage);
+                need(org.slavicmyths.storage.DryingRules.stage(true, progress, duration) == 0);
+            }
+        }
+        for (int value : new int[]{Integer.MIN_VALUE, -1, 0, 1, 120000, 120001, Integer.MAX_VALUE}) {
+            need(org.slavicmyths.storage.DryingRules.savedDuration(value) == Math.max(0, Math.min(120000, value)));
+            need(org.slavicmyths.storage.DryingRules.savedProgress(value, 42) == Math.max(0, Math.min(42, value)));
+        }
         System.out.println("Fermentation offline NBT/quality assertions: " + checks + "; game launches: 0");
     }
 }

@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.marinka.WitchActor;
+
 import java.util.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;

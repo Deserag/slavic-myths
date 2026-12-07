@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.bandit.NightingaleEntity;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 
 /** Real ticking AI tests: never force begin/strike or hit the predator to wake it. */
 @GameTestHolder("slavicmyths_boss_rework") @PrefixGameTestTemplate(false)

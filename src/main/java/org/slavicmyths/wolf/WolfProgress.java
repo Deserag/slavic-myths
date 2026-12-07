@@ -1,4 +1,7 @@
 package org.slavicmyths.wolf;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;

@@ -1,0 +1,72 @@
+{
+  "baseline": "4f4fce21617bc02425a4efb2637755da037e5e60",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/Gorynych.java": [
+      {
+        "old": "import org.slavicmyths.gorynych.GorynychRules;",
+        "new": "import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;"
+      },
+      {
+        "old": "import org.slavicmyths.gorynych.GorynychPose;",
+        "new": "import org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose;\nimport org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychEntityAttributes;"
+      },
+      {
+        "old": "public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,1024).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,24).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1);}",
+        "new": "public static AttributeSupplier.Builder attributes(){return GorynychEntityAttributes.gorynych();}"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/BreathCloud.java": [
+      {
+        "old": "import org.slavicmyths.gorynych.GorynychRules;",
+        "new": "import org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules;"
+      }
+    ],
+    "src/main/java/org/slavicmyths/gorynych/GorynychContent.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;",
+        "new": "import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;\nimport org.slavicmyths.entity.registry.GorynychEntityRegistry;"
+      },
+      {
+        "old": "ModEntities.ENTITIES.register(\"zmey_gorynych\",()->EntityType.Builder.of(Gorynych::new,MobCategory.MONSTER).sized(4.8f,5.5f).eyeHeight(4.8f).fireImmune().clientTrackingRange(20).updateInterval(2).build(\"slavicmyths:zmey_gorynych\"))",
+        "new": "GorynychEntityRegistry.boss(ModEntities.ENTITIES)"
+      },
+      {
+        "old": "ModEntities.ENTITIES.register(\"gorynych_breath_cloud\",()->EntityType.Builder.<BreathCloud>of(BreathCloud::new,MobCategory.MISC).sized(6,1.4f).noSave().clientTrackingRange(12).updateInterval(2).build(\"slavicmyths:gorynych_breath_cloud\"))",
+        "new": "GorynychEntityRegistry.cloud(ModEntities.ENTITIES)"
+      },
+      {
+        "old": "ModEntities.ENTITIES.register(\"gorynych_breath_shot\",()->EntityType.Builder.<BreathShot>of(BreathShot::new,MobCategory.MISC).sized(.6f,.6f).noSave().clientTrackingRange(16).updateInterval(1).build(\"slavicmyths:gorynych_breath_shot\"))",
+        "new": "GorynychEntityRegistry.shot(ModEntities.ENTITIES)"
+      },
+      {
+        "old": "(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e)->e.put(BOSS.get(),Gorynych.attributes().build())",
+        "new": "(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent e)->GorynychEntityRegistry.attributes(e,BOSS)"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/rules/GorynychEntityAttributes.java": [
+      "public static AttributeSupplier.Builder gorynych(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,1024).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.FOLLOW_RANGE,24).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1);}"
+    ],
+    "src/main/java/org/slavicmyths/entity/registry/GorynychEntityRegistry.java": [
+      " public static DeferredHolder<EntityType<?>,EntityType<Gorynych>> boss(DeferredRegister<EntityType<?>> entities){return entities.register(\"zmey_gorynych\",()->EntityType.Builder.of(Gorynych::new,MobCategory.MONSTER).sized(4.8f,5.5f).eyeHeight(4.8f).fireImmune().clientTrackingRange(20).updateInterval(2).build(\"slavicmyths:zmey_gorynych\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<BreathCloud>> cloud(DeferredRegister<EntityType<?>> entities){return entities.register(\"gorynych_breath_cloud\",()->EntityType.Builder.<BreathCloud>of(BreathCloud::new,MobCategory.MISC).sized(6,1.4f).noSave().clientTrackingRange(12).updateInterval(2).build(\"slavicmyths:gorynych_breath_cloud\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<BreathShot>> shot(DeferredRegister<EntityType<?>> entities){return entities.register(\"gorynych_breath_shot\",()->EntityType.Builder.<BreathShot>of(BreathShot::new,MobCategory.MISC).sized(.6f,.6f).noSave().clientTrackingRange(16).updateInterval(1).build(\"slavicmyths:gorynych_breath_shot\"));}",
+      " public static void attributes(EntityAttributeCreationEvent e,DeferredHolder<EntityType<?>,EntityType<Gorynych>> boss){e.put(boss.get(),GorynychEntityAttributes.gorynych().build());}"
+    ]
+  },
+  "canonical": [
+    {
+      "old": "src/main/java/org/slavicmyths/gorynych/GorynychRules.java",
+      "new": "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/rules/GorynychRules.java",
+      "package": "org.slavicmyths.entity.boss.serpent.gorynych.rules",
+      "facade": "package org.slavicmyths.gorynych;\n/** Compatibility entry point; all production formulas live in org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules. */\npublic final class GorynychRules {\n public static final float HP=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.HP;\n public static final float TRANSFORM_HP=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.TRANSFORM_HP;\n public static final float FLOOR=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.FLOOR;\n public static final String BALANCE=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.BALANCE;\n public static final int BALANCE_VERSION=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.BALANCE_VERSION;\n public static final int PATROL=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.PATROL;\n public static final int GROUND=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.GROUND;\n public static final int TRANSFORM=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.TRANSFORM;\n public static final int AIR=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.AIR;\n public static final int EXHAUSTED=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.EXHAUSTED;\n public static final int CLEANSING=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.CLEANSING;\n public static final int PURIFIED=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.PURIFIED;\n public static final int TRANSFORM_TICKS=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.TRANSFORM_TICKS;\n public static final int CLEANSE_TICKS=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.CLEANSE_TICKS;\n public static final int GRAB_MAX=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.GRAB_MAX;\n public static final int GRAB_IMMUNITY=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.GRAB_IMMUNITY;\n public static final int CLOUD_LIFE=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.CLOUD_LIFE;\n public static final int CLOUD_USES=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.CLOUD_USES;\n public static final int SHED_INTERVAL=org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.SHED_INTERVAL;\n public static boolean migrate(net.minecraft.nbt.CompoundTag n,String hpKey,String stateKey){return org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.migrate(n,hpKey,stateKey);}\n public static float remaining(float hp,float damage){return org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.remaining(hp,damage);}\n public static int clean(int mask,int head){return org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.clean(mask,head);}\n public static boolean canClean(int state,int mask,int head){return org.slavicmyths.entity.boss.serpent.gorynych.rules.GorynychRules.canClean(state,mask,head);}\n private GorynychRules(){}\n}\n"
+    },
+    {
+      "old": "src/main/java/org/slavicmyths/gorynych/GorynychPose.java",
+      "new": "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/geometry/GorynychPose.java",
+      "package": "org.slavicmyths.entity.boss.serpent.gorynych.geometry",
+      "facade": "package org.slavicmyths.gorynych;\nimport net.minecraft.world.phys.Vec3;\n/** Compatibility entry point; all production formulas live in org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose. */\npublic final class GorynychPose {\n public static float lane(int head,float yaw){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.lane(head,yaw);}\n public static float bend(int head,float time,boolean folded,boolean duck){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.bend(head,time,folded,duck);}\n public static float rootPitch(int head,float pitch,float time,boolean folded,boolean duck){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.rootPitch(head,pitch,time,folded,duck);}\n public static float extension(int action,float age){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.extension(action,age);}\n public static boolean contact(int action,int age){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.contact(action,age);}\n public static Vec3 offset(int head,float bodyYaw,float relativeYaw,float pitch,float time,boolean folded,boolean duck,boolean flying,int action,float age){return org.slavicmyths.entity.boss.serpent.gorynych.geometry.GorynychPose.offset(head,bodyYaw,relativeYaw,pitch,time,folded,duck,flying,action,age);}\n private GorynychPose(){}\n}\n"
+    }
+  ]
+}

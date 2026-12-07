@@ -1,4 +1,11 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.guardians.FireGuardian;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.guardians.SpringKeeper;
+import org.slavicmyths.entity.boss.guardians.WaterEcho;
+import org.slavicmyths.entity.boss.guardians.WaterPrison;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -12,8 +19,7 @@ import org.slavicmyths.guardians.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class GuardianClient {
  private static final net.minecraft.resources.ResourceLocation WATER=GuardianContent.id("textures/entity/guardian_water_surface.png");
- @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
- public static final class Registration {
+  public static final class Registration {
   @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(GuardianContent.FIRE.get(),c->new GuardianRenderer<FireGuardian>(c,false));e.registerEntityRenderer(GuardianContent.WATER.get(),c->new GuardianRenderer<SpringKeeper>(c,true));e.registerEntityRenderer(GuardianContent.PRISON.get(),PrisonRenderer::new);e.registerEntityRenderer(GuardianContent.ECHO.get(),EchoRenderer::new);}
  }
  /** Emit the original six quads in their original order without per-cube face/normal arrays. */

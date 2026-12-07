@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.ToIntFunction;
@@ -15,12 +17,14 @@ public final class StructureCandidates {
         return clear(c,c.chunkPos(),margin);
     }
     public static boolean clear(Structure.GenerationContext c,ChunkPos candidate,ToIntFunction<ResourceLocation> margin) {
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)) {
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
+        for(var set:NativeStructureCatalog.sets(c.registryAccess())) {
             if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
             for(var entry:set.structures()) {
                 Structure other=entry.structure().value();
-                int radius=margin.applyAsInt(structures.getKey(other));
+                var candidateId=structures.getKey(other);
+                if(StructureNeighborPolicy.excludesSimple(candidateId))continue;
+                int radius=margin.applyAsInt(candidateId);
                 if(radius<=0)continue;
                 Set<Long> seen=new HashSet<>();
                 for(int dx=-radius;dx<=radius;dx+=radius)for(int dz=-radius;dz<=radius;dz+=radius) {
@@ -38,22 +42,24 @@ public final class StructureCandidates {
      * Discarded cells cannot reserve a footprint. No chunks are loaded by this check.
      */
     public static boolean clearAccepted(Structure.GenerationContext c,ChunkPos candidate,ToIntFunction<ResourceLocation> margin,java.util.List<net.minecraft.world.level.levelgen.structure.StructurePiece> proposed){
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
         int minX=Integer.MAX_VALUE,minZ=Integer.MAX_VALUE,maxX=Integer.MIN_VALUE,maxZ=Integer.MIN_VALUE;
         for(var piece:proposed){var box=piece.getBoundingBox();minX=Math.min(minX,box.minX()>>4);minZ=Math.min(minZ,box.minZ()>>4);maxX=Math.max(maxX,box.maxX()>>4);maxZ=Math.max(maxZ,box.maxZ()>>4);}
-        for(var set:c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET)){
+        for(var set:NativeStructureCatalog.sets(c.registryAccess())){
             if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
             int spacing=placement.spacing();
             for(var entry:set.structures()){
                 Structure other=entry.structure().value();var otherId=structures.getKey(other);
-                // The new underground city yields to every existing planner. Keeping it out of
-                // their dependency graph preserves prior placements and prevents recursive plans.
-                if(otherId!=null&&otherId.getNamespace().equals("slavicmyths")&&(otherId.getPath().equals("chud_city")||otherId.getPath().equals("chud_abandoned")||otherId.getPath().equals("serpent_hill")))continue;
+                // These planners yield to existing structures; resolving them here can recurse.
+                if (StructureNeighborPolicy.excludesAccepted(otherId)) continue;
                 if(margin.applyAsInt(otherId)<=0)continue;
                 if(c.biomeSource().possibleBiomes().stream().noneMatch(other.biomes()::contains))continue;
                 for(int gx=Math.floorDiv(minX-8,spacing);gx<=Math.floorDiv(maxX+8,spacing);gx++)for(int gz=Math.floorDiv(minZ-8,spacing);gz<=Math.floorDiv(maxZ+8,spacing);gz++){
                     ChunkPos neighbor=placement.getPotentialStructureChunk(c.seed(),gx*spacing,gz*spacing);
                     if(neighbor.x<minX-8||neighbor.x>maxX+8||neighbor.z<minZ-8||neighbor.z>maxZ+8)continue;
+                    // Disabled/reduced-frequency cells own no footprint when native placement rejects them.
+                    // Keep datapack frequencies unchanged; use the same native predicate as generation.
+                    if(!placement.applyAdditionalChunkRestrictions(neighbor.x,neighbor.z,c.seed()))continue;
                     var accepted=StructureCoverageService.neighborFootprints(c,other,neighbor);
                     for(var part:proposed)for(var existing:accepted)if(part.getBoundingBox().intersects(existing))return false;
                 }
@@ -68,7 +74,7 @@ public final class StructureCandidates {
     }
     public static RandomSpreadStructurePlacement placement(net.minecraft.server.level.ServerLevel world,Structure structure){
         if(structure==null)return null;
-        var holder=world.registryAccess().registryOrThrow(Registries.STRUCTURE).wrapAsHolder(structure);
+        var holder=NativeStructureCatalog.structures(world.registryAccess()).wrapAsHolder(structure);
         return world.getChunkSource().getGeneratorState().getPlacementsForStructure(holder).stream().filter(RandomSpreadStructurePlacement.class::isInstance).map(RandomSpreadStructurePlacement.class::cast).findFirst().orElse(null);
     }
     public static boolean biome(net.minecraft.server.level.ServerLevel world,Structure structure,ChunkPos chunk){

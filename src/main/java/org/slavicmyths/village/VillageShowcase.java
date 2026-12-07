@@ -1,5 +1,7 @@
 package org.slavicmyths.village;
 
+import org.slavicmyths.world.biomes.SettlementClimate;
+
 import com.google.gson.*;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.io.*;
@@ -50,7 +52,7 @@ public final class VillageShowcase {
                 }).executes(c->individual(c.getSource(),net.minecraft.commands.arguments.ResourceLocationArgument.getId(c,"template").toString()))))));
 
     }
-    private static String climate(CommandSourceStack s){var b=s.getLevel().getBiome(BlockPos.containing(s.getPosition())).value();return b.getBaseTemperature()<.25F?"cold":b.getBaseTemperature()>1F?"warm":"temperate";}
+    private static String climate(CommandSourceStack s){var b=s.getLevel().getBiome(BlockPos.containing(s.getPosition())).value();return SettlementClimate.palette(b.getBaseTemperature());}
     private static Planned plan(ServerLevel level,Entry e,int x,int z,int ground,Rotation rotation)throws IOException{
         var template=level.getStructureManager().get(e.id()).orElseThrow(()->new IOException("Missing template "+e.id()));
         var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)throw new IOException("Empty template "+e.id());
@@ -72,7 +74,7 @@ public final class VillageShowcase {
             if(entries.size()!=34)throw new IOException("Incomplete catalog for "+palette+": "+entries.size()+"/34");
             for(int i=0;i<entries.size();i++){int slot=layoutSlot(i);plans.add(plan(level,entries.get(i),x+(slot%6)*28,z+(slot/6)*28,ground,Rotation.NONE));}
             for(int i=0;i<plans.size();i++)for(int j=i+1;j<plans.size();j++)if(plans.get(i).box().intersects(plans.get(j).box()))throw new IOException("Overlapping templates "+plans.get(i).entry().id()+" / "+plans.get(j).entry().id());
-        }catch(Exception ex){source.sendFailure(Component.literal("Village showcase prevalidation: "+ex.getMessage()));return 0;}
+        }catch(Exception ex){source.sendFailure(Component.translatable("commands.slavicmyths.village_showcase.prevalidation",ex.getMessage()));return 0;}
         return execute(source,plans,new BlockPos(x,ground,z),true);
     }
     private static int individual(CommandSourceStack source,String id){
@@ -80,7 +82,7 @@ public final class VillageShowcase {
             var e=catalog(source.getLevel()).stream().filter(a->a.id().toString().equals(id)).findFirst().orElseThrow(()->new IOException("Unknown village template "+id));
             var p=BlockPos.containing(source.getPosition()).offset(4,0,4);source.getLevel().getChunk(p.getX()>>4,p.getZ()>>4);int y=source.getLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())-1;
             return execute(source,List.of(plan(source.getLevel(),e,p.getX(),p.getZ(),y,Rotation.NONE)),new BlockPos(p.getX(),y,p.getZ()),false);
-        }catch(Exception ex){source.sendFailure(Component.literal("Village placement: "+ex.getMessage()));return 0;}
+        }catch(Exception ex){source.sendFailure(Component.translatable("commands.slavicmyths.village_showcase.placement",ex.getMessage()));return 0;}
     }
     private static int execute(CommandSourceStack source,List<Planned> plans,BlockPos anchor,boolean roads){
         var level=source.getLevel();Set<ChunkPos> chunks=new LinkedHashSet<>();int reach=roads?168:28;
@@ -133,9 +135,9 @@ public final class VillageShowcase {
             }
             int finalPlaced=placed,finalSpawned=spawned,finalAnimals=animals;
             int minY=plans.stream().mapToInt(p->p.box().minY()).min().orElse(anchor.getY()),maxY=plans.stream().mapToInt(p->p.box().maxY()).max().orElse(anchor.getY());
-            source.sendSuccess(()->Component.literal("Village showcase placed: "+finalPlaced+"/"+plans.size()+" structures, "+finalSpawned+" profession villagers, "+finalAnimals+" livestock, origin "+anchor.toShortString()+", palette="+plans.getFirst().entry().palette()+", region="+new BlockPos(anchor.getX()-3,minY,anchor.getZ()-3).toShortString()+" .. "+new BlockPos(anchor.getX()+reach,maxY,anchor.getZ()+reach).toShortString()+", warnings="+warnings),true);
+            source.sendSuccess(()->Component.translatable("commands.slavicmyths.village_showcase.placed",finalPlaced,plans.size(),finalSpawned,finalAnimals,anchor.toShortString(),plans.getFirst().entry().palette().toString(),new BlockPos(anchor.getX()-3,minY,anchor.getZ()-3).toShortString(),new BlockPos(anchor.getX()+reach,maxY,anchor.getZ()+reach).toShortString(),warnings.toString()),true);
             return placed;
-        }catch(Exception ex){source.sendFailure(Component.literal("Village placement stopped after "+placed+"/"+plans.size()+": "+ex.getMessage()));return 0;}
+        }catch(Exception ex){source.sendFailure(Component.translatable("commands.slavicmyths.village_showcase.stopped",placed,plans.size(),ex.getMessage()));return 0;}
         finally{for(var chunk:chunks)level.getChunkSource().removeRegionTicket(TICKET,chunk,2,anchor);}
     }
     private static void road(ServerLevel level,BlockPos p){

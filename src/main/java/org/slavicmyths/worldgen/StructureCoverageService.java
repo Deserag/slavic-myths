@@ -1,5 +1,9 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
+import org.slavicmyths.world.structures.StructureProfileCatalog;
+
 import java.util.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.placement.*;
@@ -9,27 +13,19 @@ public final class StructureCoverageService {
  public enum Tier { SMALL, MEDIUM, LARGE }
  public enum Rejection { ACCEPTED, TERRAFORM_REQUIRED, INVALID_BIOME, DEEP_WATER, LAVA, WORLD_BOUNDS, PROTECTED_STRUCTURE, BLOCK_ENTITY_COLLISION, EXTREME_TERRAIN, TERRAFORM_BUDGET_EXCEEDED, UNDERGROUND_COLLISION, SPACING_CONFLICT, UNIQUE_STRUCTURE_RULE }
  public record Profile(String id,String family,Tier tier,int spacing,int jitter,int salt,int water,int slope,int foundationDepth,int budget){
+  /** Legacy compatibility projection; use active structure-set placement for natural generation. */
   public RandomSpreadStructurePlacement placement(){return new RandomSpreadStructurePlacement(spacing,spacing-jitter-1,RandomSpreadType.LINEAR,salt);}
-  public int hardDistance(){return switch(tier){case SMALL->1000;case MEDIUM->2000;case LARGE->4000;};}
+  public int hardDistance(){return StructureProfileCatalog.Tier.valueOf(tier.name()).hardDistance();}
  }
  public record TerrainDecision(Rejection reason,int minFloor,int maxFloor,int waterDepth,int fillCost){public boolean accepted(){return reason==Rejection.ACCEPTED||reason==Rejection.TERRAFORM_REQUIRED;}}
  private static final Map<String,Profile> PROFILES;
  static {
   var p=new LinkedHashMap<String,Profile>();
-  add(p,"kurgan_small","kurgan",Tier.SMALL,20,4,841973,0,8,0,1000000);
-  add(p,"kurgan_warrior","kurgan",Tier.MEDIUM,64,8,841974,0,10,0,4000000);
-  add(p,"kurgan_great","kurgan",Tier.LARGE,128,8,841975,0,12,0,12000000);
-  add(p,"bandit_camp_small","bandit",Tier.SMALL,20,4,803701,0,6,8,4096);
-  add(p,"bandit_camp_medium","bandit",Tier.MEDIUM,64,8,803729,0,8,8,8192);
-  add(p,"bandit_camp_large","bandit",Tier.LARGE,320,81,813797,0,10,10,16384);
-  add(p,"bog_causeway","swamp",Tier.SMALL,16,4,731269,7,4,8,2048);
-  add(p,"swamp_remnants","swamp",Tier.SMALL,20,4,733745,7,4,8,2048);
-  add(p,"fishing_camp","swamp",Tier.SMALL,20,4,732507,7,4,8,4096);
-  add(p,"swamp_hut","swamp",Tier.SMALL,20,4,730031,7,4,8,4096);
-  add(p,"swamp_watchtower","swamp",Tier.MEDIUM,48,6,970041,7,4,8,4096);
-  add(p,"flooded_shrine","swamp",Tier.MEDIUM,48,6,731888,7,4,8,4096);
-  add(p,"abandoned_settlement","swamp",Tier.LARGE,96,8,730650,7,4,8,16384);
-  add(p,"underwater_ruins","water",Tier.SMALL,20,4,733126,64,6,8,4096);
+  for(var definition:StructureProfileCatalog.definitions()){
+   add(p,definition.id(),definition.family(),Tier.valueOf(definition.tier().name()),
+       definition.legacySpacing(),definition.legacyJitter(),definition.legacySalt(),
+       definition.water(),definition.slope(),definition.foundationDepth(),definition.budget());
+  }
   PROFILES=Collections.unmodifiableMap(p);
  }
  private static void add(Map<String,Profile> profiles,String id,String family,Tier tier,int spacing,int jitter,int salt,int water,int slope,int foundationDepth,int budget){profiles.put(id,new Profile(id,family,tier,spacing,jitter,salt,water,slope,foundationDepth,budget));}
@@ -60,7 +56,7 @@ public final class StructureCoverageService {
   * Generation happens outside the lock, so native worldgen workers never wait for one large plan.
   */
  public static List<net.minecraft.world.level.levelgen.structure.BoundingBox> neighborFootprints(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext c,net.minecraft.world.level.levelgen.structure.Structure other,ChunkPos chunk){
-  var id=c.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(other);
+  var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);
   var key=new FootprintKey(c.chunkGenerator(),c.randomState(),c.structureTemplateManager(),c.registryAccess(),c.seed(),id.toString(),chunk.toLong(),c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
   synchronized(FOOTPRINTS){var cached=FOOTPRINTS.get(key);if(cached!=null){footprintHits++;return cached;}footprintMisses++;}
   var start=neighborPlan(c,other,chunk);var boxes=new ArrayList<net.minecraft.world.level.levelgen.structure.BoundingBox>();if(start.isValid())for(var piece:start.getPieces()){var b=piece.getBoundingBox();boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()));}
@@ -98,7 +94,7 @@ public final class StructureCoverageService {
  }
  /** Neighbor plans are cached only during this invocation; no loaded-world lookup or recursive kurgan call. */
  public static net.minecraft.world.level.levelgen.structure.StructureStart neighborPlan(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext c,net.minecraft.world.level.levelgen.structure.Structure other,ChunkPos chunk){
-  var id=c.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(other);var key=new Neighbor(id.toString(),chunk.toLong());var active=ACTIVE_SAMPLES.get();
+  var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);var key=new Neighbor(id.toString(),chunk.toLong());var active=ACTIVE_SAMPLES.get();
   var cached=active==null?null:active.neighbors.get(key);if(cached!=null)return cached;
   org.slavicmyths.chud.ChudSearchBudget.check();var result=other.generate(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),c.structureTemplateManager(),c.seed(),chunk,0,c.heightAccessor(),other.biomes()::contains);
   if(active!=null&&active.neighbors.size()<256)active.neighbors.put(key,result);return result;
@@ -108,7 +104,7 @@ public final class StructureCoverageService {
   int[] rings={0,16,32,48,64,96,128,160,192,256};
   int[][] directions={{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1},{0,-1},{1,-1}};
   int rotation=Math.floorMod(context.seed()^context.chunkPos().toLong(),8);
-  var id=context.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(structure);
+  var id=NativeStructureCatalog.structures(context.registryAccess()).getKey(structure);
   var profile=id!=null?PROFILES.get(id.getPath()):null;
   int maxRadius=profile!=null&&profile.tier()==Tier.SMALL?128:256;
   // Do not sample all 73 noise columns when the first site succeeds.

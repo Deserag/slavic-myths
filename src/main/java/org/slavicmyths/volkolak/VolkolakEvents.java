@@ -1,4 +1,7 @@
 package org.slavicmyths.volkolak;
+
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
+
 import net.neoforged.bus.api.*;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.minecraft.server.level.*;

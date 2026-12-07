@@ -4,7 +4,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 /** Only the two tiny authored eye UV islands emit light, at a restrained tint/opacity. */
 public final class CursedVolkolakEyes extends RenderLayer<CursedVolkolak,CursedVolkolakModel>{
  private static final RenderType EYES=RenderType.eyes(ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/cursed_volkolak_eyes.png"));

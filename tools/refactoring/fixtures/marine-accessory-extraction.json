@@ -1,0 +1,30 @@
+[
+  [
+    "MarineAccessoryDefinition.SLOTS",
+    "Map.of(\n        \"tide_ring\", \"ring\",\n        \"abyss_necklace\", \"necklace\",\n        \"storm_bracelet\", \"charm\",\n        \"tailwind_feather\", \"charm\",\n        \"tsar_pike_belt\", \"belt\",\n        \"zhelva_amulet\", \"charm\"\n    )"
+  ],
+  [
+    "register(MarineAccessoryDefinition.TIDE_RING.itemId())",
+    "register(\"tide_ring\")"
+  ],
+  [
+    "register(MarineAccessoryDefinition.ABYSS_NECKLACE.itemId())",
+    "register(\"abyss_necklace\")"
+  ],
+  [
+    "register(MarineAccessoryDefinition.STORM_BRACELET.itemId())",
+    "register(\"storm_bracelet\")"
+  ],
+  [
+    "register(MarineAccessoryDefinition.TAILWIND_FEATHER.itemId())",
+    "register(\"tailwind_feather\")"
+  ],
+  [
+    "register(MarineAccessoryDefinition.TSAR_PIKE_BELT.itemId())",
+    "register(\"tsar_pike_belt\")"
+  ],
+  [
+    "register(MarineAccessoryDefinition.ZHELVA_AMULET.itemId())",
+    "register(\"zhelva_amulet\")"
+  ]
+]

@@ -78,4 +78,4 @@ Legacy `thunder/forest/midday/shadow/protection/life`; отдельно прио
 
 Для каждой схемы: проверить фактические `item ID`, `recipe`, `RuneBase.tier/material`, текущие `textures/item`, `models/item` и генераторы; сделать production A/B 1× и 3× nearest, проверить инвентарь, вид в руке и наковальню. Уровень V — только художественный резерв, новые предметы в этой задаче не создаются.
 
-Исходники: `src/main/java/org/slavicmyths/rpg/Runes.java`, `RuneFoundation.java`, `AdvancedRuneRules.java`, `tools/ToolRuneRules.java`, `src/main/resources/data/slavicmyths/recipe/`.
+Исходники: `src/main/java/org/slavicmyths/content/runes/Runes.java`, `RuneFoundation.java`, `AdvancedRuneRules.java`, `tools/ToolRuneRules.java`, `src/main/resources/data/slavicmyths/recipe/`.

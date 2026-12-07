@@ -1,0 +1,72 @@
+{
+  "baseline": "40ea70d47deb70dd4e5ddb7e4aa9b18151890ca4",
+  "edits": {
+    "src/main/java/org/slavicmyths/underground/UndergroundMobs.java": [
+      {
+        "old": "EncounterMob.attributes(28,.25,5,20,.1)",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnik()"
+      },
+      {
+        "old": "EncounterMob.attributes(200,.26,6,32,.3)",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.kladovik()"
+      },
+      {
+        "old": "EncounterMob.attributes(300,.22,10,28,.75)",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.large()"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/Podzemnik.java": [
+      {
+        "old": "v==1?40:28",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikHealth(v)"
+      },
+      {
+        "old": "v==1?.24:.25",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikSpeed(v)"
+      },
+      {
+        "old": "v==1?6.5:5",
+        "new": "org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.podzemnikDamage(v)"
+      },
+      {
+        "old": "n.putInt(\"Variant\",variant());",
+        "new": "org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.writeVariant(n,variant());"
+      },
+      {
+        "old": "n.contains(\"Health\",99)?n.getFloat(\"Health\"):Float.NaN",
+        "new": "org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.savedHealth(n)"
+      },
+      {
+        "old": "variant(n.getInt(\"Variant\"));",
+        "new": "variant(org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.readVariant(n));"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/StoneSpike.java": [
+      {
+        "old": "if(n.hasUUID(\"Owner\"))owner=n.getUUID(\"Owner\");",
+        "new": "owner=org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.readSpikeOwner(n,owner);"
+      },
+      {
+        "old": "if(owner!=null)n.putUUID(\"Owner\",owner);",
+        "new": "org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.writeSpikeOwner(n,owner);"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/rules/UndergroundAttributes.java": [
+      " public static double podzemnikHealth(int v){return v==1?40:28;}",
+      " public static double podzemnikSpeed(int v){return v==1?.24:.25;}",
+      " public static double podzemnikDamage(int v){return v==1?6.5:5;}",
+      " public static AttributeSupplier.Builder podzemnik(){return create(podzemnikHealth(0),podzemnikSpeed(0),podzemnikDamage(0),20,.1);}",
+      " public static AttributeSupplier.Builder kladovik(){return create(200,.26,6,32,.3);}",
+      " public static AttributeSupplier.Builder large(){return create(300,.22,10,28,.75);}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/persistence/UndergroundPersistence.java": [
+      " public static void writeVariant(CompoundTag n,int variant){n.putInt(\"Variant\",variant);}",
+      " public static int readVariant(CompoundTag n){return n.getInt(\"Variant\");}",
+      " public static float savedHealth(CompoundTag n){return n.contains(\"Health\",99)?n.getFloat(\"Health\"):Float.NaN;}",
+      " public static void writeSpikeOwner(CompoundTag n,UUID owner){if(owner!=null)n.putUUID(\"Owner\",owner);}",
+      " public static UUID readSpikeOwner(CompoundTag n,UUID previous){return n.hasUUID(\"Owner\")?n.getUUID(\"Owner\"):previous;}"
+    ]
+  }
+}

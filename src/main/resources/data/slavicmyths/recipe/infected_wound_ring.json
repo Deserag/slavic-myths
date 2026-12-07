@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "VDI",
+    "GRG",
+    " F "
+  ],
+  "key": {
+    "V": {
+      "item": "slavicmyths:venom_gland"
+    },
+    "I": {
+      "item": "slavicmyths:indrik_venom_gland"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "slavicmyths:venom_blood_ring"
+    },
+    "F": {
+      "item": "slavicmyths:fiery_gold_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:infected_wound_ring",
+    "count": 1
+  }
+}

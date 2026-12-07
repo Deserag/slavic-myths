@@ -1,3 +1,23 @@
+## 24.10.2026 — документация и очистка без смены версии
+
+- Переписаны README в main/release, добавлен MOD_CONTENT.md, актуализированы каталог и управление.
+- Удалены интегрированные старые ветки и локальные тестовые каталоги; уникальные входные материалы сохранены отдельно.
+- По последнему поручению владельца версия остаётся 1.9.7.66. PolyMC, установленный JAR и запущенная игра не изменялись.
+
+## 1.9.7.66 — test candidate, 24.10.2026
+
+- Four heroes now require personal help after an NPC introduction. Shared supply contributions and 15% combat contribution are tracked per player; the summon item is a reward.
+- Two summoned heroes across the server; cooperative unlocks and save persistence checked with two actual TCP clients.
+- Perunite iron-tool silhouettes, serpent Poloz trophy, Bayun text rendering, and Chud research assignment/visit fixes.
+- Clean build/resources and final 13/13 server checks pass. First-arrival city generation stalls remain; owner acceptance pending. This is not a stable 2.0 release.
+
+## 1.9.7.64 — тестовый пакет курганов и Чуди, 24.10.2026
+
+- #241: полезные награды важных гробов, материалы и руны I, согласованная выдача душ; восстановлены отсутствовавшие таблицы комнат V2. Геометрия и население прежние.
+- #258: фонарь с клиентским светом, кирка Удача/Шёлковое касание, три сохраняющие компоненты формы мультиинструмента, безопасный подъёмник; торговля и редкие находки Чуди.
+- Содержит предыдущий пакет книги, оптимизации, проводников, полётов и Ctrl+1/2/3 из тестовой1.9.7.63.
+- Это тестовый кандидат; ручная приёмка и отдельные сетевые/шейдерные проверки ожидаются. Issues не закрыты, публичный2.0 не выпущен.
+
 ## 2026-10-18 — #56 source iteration (IN_PROGRESS)
 
 ## 1.9.7.9 — локальный тестовый кандидат, 19.10.2026

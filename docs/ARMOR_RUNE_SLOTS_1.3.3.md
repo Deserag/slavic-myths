@@ -22,7 +22,7 @@
 
 ## Изменённые файлы
 
-- `src/main/java/org/slavicmyths/rpg/Runes.java`: общая material capacity, строгий armor max, общая installation rule для server/preview, поддержка armor без добавления оружейной категории.
+- `src/main/java/org/slavicmyths/content/runes/Runes.java`: общая material capacity, строгий armor max, общая installation rule для server/preview, поддержка armor без добавления оружейной категории.
 - `rpg/RpgEvents.java`: life-on-kill исключает броню в руке; остальные события сохранены.
 - `rpg/RuneDefinition.java`: пояснение, что броня только хранит руны; числовые параметры/оружейные categories не менялись.
 - `client/RpgClient.java`, `client/RpgScreen.java`: прежние tooltip/ячейки/preview/details для armor, предупреждение об отсутствии эффектов; описание эффектов оружия сохранено.

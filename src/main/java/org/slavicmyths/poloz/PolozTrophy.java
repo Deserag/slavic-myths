@@ -19,7 +19,7 @@ public final class PolozTrophy extends HorizontalDirectionalBlock implements Ent
  public static final DeferredHolder<Block,Block> BLOCK=ModBlocks.BLOCKS.register("poloz_head",()->new PolozTrophy());
  public static final DeferredHolder<Item,Item> ITEM=ModItems.ITEMS.register("poloz_head",()->new BlockItem(BLOCK.get(),new Item.Properties().rarity(Rarity.EPIC)));
  public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<Tile>> TILE=ModTiles.TILES.register("poloz_head",()->BlockEntityType.Builder.of(Tile::new,BLOCK.get()).build(null));
- public PolozTrophy(){this(Properties.ofFullCopy(Blocks.DRAGON_HEAD).strength(3).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));}
+ public PolozTrophy(){this(Properties.of().strength(3).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));}
  private PolozTrophy(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(CELL,0));}
  @Override protected com.mojang.serialization.MapCodec<PolozTrophy> codec(){return simpleCodec(PolozTrophy::new);}
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b){b.add(FACING,CELL);}
@@ -32,6 +32,6 @@ public final class PolozTrophy extends HorizontalDirectionalBlock implements Ent
  @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return s.getValue(CELL)==0?new Tile(p,s):null;}
  @Override public BlockState playerWillDestroy(Level w,BlockPos p,BlockState s,net.minecraft.world.entity.player.Player player){if(!w.isClientSide&&player.isCreative()&&s.getValue(CELL)!=0)w.destroyBlock(anchor(p,s),false);return super.playerWillDestroy(w,p,s,player);}
  @Override protected void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving){super.onRemove(s,w,p,next,moving);if(w.isClientSide||s.is(next.getBlock()))return;var root=anchor(p,s);var rootState=w.getBlockState(root);if(s.getValue(CELL)!=0){if(rootState.is(this)&&rootState.getValue(CELL)==0)w.destroyBlock(root,true);return;}for(int i=1;i<36;i++){var at=root.offset(offset(s.getValue(FACING),i));var cell=w.getBlockState(at);if(cell.is(this)&&cell.getValue(CELL)==i&&cell.getValue(FACING)==s.getValue(FACING))w.removeBlock(at,false);}}
- public static final class Tile extends BlockEntity {public Tile(BlockPos p,BlockState s){super(TILE.get(),p,s);}public net.minecraft.world.phys.AABB getRenderBoundingBox(){return new net.minecraft.world.phys.AABB(worldPosition).inflate(5);}}
+ public static final class Tile extends BlockEntity {public long clientLastFxTick=Long.MIN_VALUE;public Tile(BlockPos p,BlockState s){super(TILE.get(),p,s);}public net.minecraft.world.phys.AABB getRenderBoundingBox(){return new net.minecraft.world.phys.AABB(worldPosition).inflate(5);}}
  public static void init(){}
 }

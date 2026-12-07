@@ -1,4 +1,10 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.runes.RareRuneRules;
+import org.slavicmyths.content.runes.RareRunes;
+import org.slavicmyths.content.runes.RuneDefinition;
+import org.slavicmyths.content.runes.RuneRework;
+import org.slavicmyths.content.runes.RuneEquipmentPresentation;
+import org.slavicmyths.content.runes.Runes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
@@ -20,7 +26,11 @@ public final class RpgClient {
   if(e.getEntity()!=null)for(String id:Runes.list(e.getItemStack()))if(RareRunes.rare(id)&&RareRunes.equippedCopies(e.getEntity(),id)>1)e.getToolTip().add(RareRunes.text("conflict"));
   if(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).getPath().matches("rune_(flight|rare_protection|death|berserker)_fragment"))e.getToolTip().add(RareRunes.text("fragment"));
   String rune=Runes.rune(e.getItemStack());if(!rune.isEmpty()){var d=RuneDefinition.ALL.get(rune);e.getToolTip().addAll(d.tooltip());e.getToolTip().add(d.compatible());if(RareRuneRules.ACTIVE.contains(rune))e.getToolTip().add(RareRunes.text("activation",RareRuneClient.USE.getTranslatedKeyMessage()));}
-  if(Runes.max(e.getItemStack())>0){e.getToolTip().add(Component.translatable("rpg.slavicmyths.rune_count",Runes.occupied(e.getItemStack()),Runes.max(e.getItemStack())));e.getToolTip().add(Component.translatable("rpg.slavicmyths.sockets",Runes.slots(e.getItemStack()),Runes.max(e.getItemStack())));e.getToolTip().addAll(RuneRework.equipmentTooltip(e.getItemStack()));if(Runes.armor(e.getItemStack())&&e.getEntity()!=null)e.getToolTip().addAll(RuneRuntime.equippedTooltip(e.getEntity()));if(!Runes.armor(e.getItemStack())) e.getToolTip().add(Component.translatable("rpg.slavicmyths.free_slots",Runes.slots(e.getItemStack())-Runes.list(e.getItemStack()).size()));}
+  if(Runes.max(e.getItemStack())>0){boolean compact=e.getItemStack().getItem() instanceof org.slavicmyths.content.armor.sisters.SistersArmor.Piece
+   ||e.getItemStack().getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff
+   ||e.getItemStack().getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow;
+  if(compact) e.getToolTip().add(Component.literal("Руны: "+Runes.occupied(e.getItemStack())+" установлено • гнёзда: "+Runes.slots(e.getItemStack())+"/"+Runes.max(e.getItemStack())).withStyle(net.minecraft.ChatFormatting.DARK_AQUA));
+  else{e.getToolTip().add(Component.translatable("rpg.slavicmyths.rune_count",Runes.occupied(e.getItemStack()),Runes.max(e.getItemStack())));e.getToolTip().add(Component.translatable("rpg.slavicmyths.sockets",Runes.slots(e.getItemStack()),Runes.max(e.getItemStack())));}e.getToolTip().addAll(RuneRework.equipmentTooltip(e.getItemStack()));if(Runes.armor(e.getItemStack())&&e.getEntity()!=null)e.getToolTip().addAll(RuneEquipmentPresentation.equippedTooltip(e.getEntity()));if(!Runes.armor(e.getItemStack())&&!compact) e.getToolTip().add(Component.translatable("rpg.slavicmyths.free_slots",Runes.slots(e.getItemStack())-Runes.list(e.getItemStack()).size()));}
   if(e.getEntity()!=null&&PathData.has(e.getEntity(),"sign_sense")&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem())!=null){String id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getItemStack().getItem()).getPath();if(id.startsWith("rune_"))e.getToolTip().add(Component.translatable("rpg.slavicmyths."+id));else if(id.equals("ancient_sign")||id.equals("ritual_charcoal")||id.equals("thunder_stone"))e.getToolTip().add(Component.translatable("rpg.slavicmyths.ritual_hint"));}
  }
 }

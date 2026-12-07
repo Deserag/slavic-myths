@@ -1,5 +1,8 @@
 package org.slavicmyths.earth;
 
+import org.slavicmyths.entity.boss.elemental.EarthActor;
+
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;

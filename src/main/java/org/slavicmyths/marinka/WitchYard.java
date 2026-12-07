@@ -1,5 +1,9 @@
 package org.slavicmyths.marinka;
 
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity;
+
+
 import java.util.*;
 
 import net.minecraft.core.*;
@@ -72,9 +76,9 @@ public final class WitchYard extends SavedData {
 
  public static boolean call(ServerPlayer p){if(!p.isAlive()||p.isSpectator()||!StoryPolicy.canSummon(p,"dobrynya_nikitich"))return false;var w=p.serverLevel();var d=get(w.getServer().overworld());if(d.heroes.containsKey(p.getUUID())){p.sendSystemMessage(Component.translatable("msg.slavicmyths.dobrynya_duplicate"));return false;}if(!org.slavicmyths.skim.HeroCalls.available(p,"dobrynya_nikitich"))return false;boolean poloz=org.slavicmyths.poloz.PolozEvent.active(w);if(org.slavicmyths.skim.HeroCalls.count(p)>=(poloz?3:2))return false;
 
-  // Existing lore-book discovery is the prerequisite, not a new reward/quest framework.
+  // Personal help is checked centrally by StoryPolicy for every call route.
 
-  if(!org.slavicmyths.progression.Knowledge.knows(p,"first_book_entry")&&!p.getInventory().contains(new ItemStack(org.slavicmyths.registry.ModItems.LORE_BOOK.get()))&&!p.hasPermissions(2)){p.sendSystemMessage(Component.translatable("msg.slavicmyths.story_missing_dobrynya"));return false;}
+
 
   var at=org.slavicmyths.bogatyr.BogatyrLedger.safe(w,p.position(),.8,2.2,6);if(at==null)return false;var h=MarinkaContent.DOBRYNYA.get().create(w);h.owner=p.getUUID();h.moveTo(at.x,at.y,at.z,p.getYRot(),0);if(!w.addFreshEntity(h))return false;d.heroes.put(p.getUUID(),h.getUUID());h.bark(1);d.setDirty();org.slavicmyths.skim.HeroCalls.summoned(p,"dobrynya_nikitich",h);return true;}
 
@@ -100,7 +104,7 @@ public final class WitchYard extends SavedData {
 
   h.bind(e);b.arena=e.id;b.owner=p.getUUID();b.encounter=UUID.randomUUID();b.debug=debug;b.active=true;b.begin(WitchAction.INTRO);if(!w.addFreshEntity(b)){e.status=Status.READY;release(w,e);return false;}d.setDirty();return true;}
 
- public static void release(ServerLevel w,Entry e){if(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h)h.endEncounter();if(e.standby!=null&&w.getEntity(e.standby) instanceof org.slavicmyths.bogatyr.IlyaEntity h){h.getNavigation().stop();h.begin(org.slavicmyths.bogatyr.BogatyrRules.State.FOLLOW,0);}e.standby=null;}
+ public static void release(ServerLevel w,Entry e){if(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h)h.endEncounter();if(e.standby!=null&&w.getEntity(e.standby) instanceof org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity h){h.getNavigation().stop();h.begin(org.slavicmyths.bogatyr.BogatyrRules.State.FOLLOW,0);}e.standby=null;}
 
  public void victory(ServerLevel w,Entry e,MarinkaEntity boss){if(e.status!=Status.COMBAT||boss.debug)return;e.status=Status.WON;e.wonAt=w.getGameTime();jobs.add(e.id);for(var id:e.participants){var p=w.getServer().getPlayerList().getPlayer(id);if(p==null||p.isSpectator()||p.isCreative()||p.level()!=w||e.radius(p.position())>43||!boss.contributed(id))continue;var n=progress.computeIfAbsent(id,k->new CompoundTag());n.putUUID("Player",id);n.putBoolean("marinka_defeated",true);n.putBoolean("marinka_participation",true);n.putBoolean("dobrynya_released",boss.rescued||(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h&&h.isAlive()));n.putBoolean("dobrynya_anchor_broken",boss.rescued);n.putBoolean("eligibleForFutureRewards",true);n.putLong("DefeatedAt",w.getGameTime());n.putUUID("LastArena",e.id);n.putInt("DefeatCount",n.getInt("DefeatCount")+1);org.slavicmyths.progression.AdvancementMilestones.nativeVictory(p,boss,"defeat_marinka");org.slavicmyths.rewards.RewardLedger.victory(p,1);p.sendSystemMessage(Component.translatable("msg.slavicmyths.basement_open"));}release(w,e);setDirty();}
 

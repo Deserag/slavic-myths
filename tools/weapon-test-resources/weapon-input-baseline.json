@@ -1,0 +1,1894 @@
+[
+  {
+    "id": "slavicmyths:absolute_silence_sword",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:abyss_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:ancient_carolingian_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ancient_chekan",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ancient_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ashen_greatsword",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ataman_flail",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_aspid_furnace",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_axe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_berdysh",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_clay_heart",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_copper_crown",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_crossbow",
+    "native_animation": "CROSSBOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_gold_tongs",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_great_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_mace",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_malachite_gauntlets",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_scythe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_spear",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_sword",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:badlands_wind_horn",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:basilisk_spear_arrow",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:battle_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:berdysh",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:bone_arrow",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:bone_knife",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:buried_hammer",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:butchering_knife",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:carved_staff",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:chekan",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:chud_multitool_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:club",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:colony_scepter",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:desert_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:desert_glass_blade",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:desert_halberd",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:desert_mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:desert_scythe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:desert_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:diamond_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:diamond_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:diamond_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:diamond_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:div_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:div_claws",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:div_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:dune_mace",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:empowered_infernal_bow",
+    "native_animation": "BOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:finist_bow",
+    "native_animation": "BOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:fire_healing_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:four_winds_fists",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:gift_ilya_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:gneteya_great_hammer",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:gold_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:gold_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:gold_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:gold_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:hala_solar_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:heavy_bow",
+    "native_animation": "BOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:hyena_knuckles",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ice_axe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ice_captain_axes",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:ice_crossbow",
+    "native_animation": "CROSSBOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:ice_halberd",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:ice_healing_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:ice_mace",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ice_queen_spear_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ice_scythe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ice_sword",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:infernal_bow",
+    "native_animation": "BOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:iron_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:iron_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:iron_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:jackal_daggers",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:karachun_scythe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:lamya_weapon",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:likho_staff",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:lomeya_hammer",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:lomeya_hammer_offhand",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:mirage_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:morovoy_staff",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:morozko_staff",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:mytar_shackled_sickle",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:mytar_sickle",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:navya_ostroga",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:netherite_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:netherite_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:netherite_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:netherite_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:neveya_scythe",
+    "native_animation": "SPEAR",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:nightingale_dagger",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:nine_mor_axe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:nine_mor_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:nine_mor_spear",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:noon_sickle",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:northern_beast_claws",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:perunite_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:pharaohka_trident",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:polkan_axe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:polkan_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:polkan_spear",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:poloz_whip",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:pool_spear",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:quicksand_whip",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:restored_carolingian_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:restored_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:retainer_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ritual_knife",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:sand_sling",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:scorpion_double_sting",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:serpent_crossbow",
+    "native_animation": "CROSSBOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:shadow_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:short_bow",
+    "native_animation": "BOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silence_blades",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:silver_dagger",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:silver_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:skarapeya_blade",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:skarapeya_gusli",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:skarapeya_needle",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": true,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:skarapeya_whip",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:snow_wanderer_hammers",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_axe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_crossbow",
+    "native_animation": "CROSSBOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_halberd",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_mace",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_scythe",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_spear",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_sword",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:steppe_veles_staff",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:stinger_dagger",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:stone_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:stone_mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:stone_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:stone_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:storm_anchor",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:storm_harpoon",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:storm_staff",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:three_breath_crossbow",
+    "native_animation": "CROSSBOW",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:thunder_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:thunder_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:trophy_kalin_sabre",
+    "native_animation": "NONE",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": true,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:tugarin_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:veles_staff",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:victor_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:volcanic_heart_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:ward_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:winter_hunt_bow",
+    "native_animation": "BOW",
+    "has_handler": true,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": true,
+      "SHIFT_RIGHT_CLICK": true
+    }
+  },
+  {
+    "id": "slavicmyths:wooden_mace",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_axe",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_flail",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_spear",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_sulitsa",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_sword",
+    "native_animation": "NONE",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhara_throwing_knife",
+    "native_animation": "SPEAR",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  },
+  {
+    "id": "slavicmyths:zhelva_shield",
+    "native_animation": "BLOCK",
+    "has_handler": false,
+    "intercepts": {
+      "LEFT_CLICK": false,
+      "RIGHT_CLICK": false,
+      "SHIFT_LEFT_CLICK": false,
+      "SHIFT_RIGHT_CLICK": false
+    }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "type": "slavicmyths:kitchen",
+  "mode": "ALCHEMY",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:spider_eye"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:ground_wormwood"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 1
+    }
+  ],
+  "tool": {
+    "item": "slavicmyths:metal_pot"
+  },
+  "time": 800,
+  "result": {
+    "id": "slavicmyths:znakhar_poison_concentrate",
+    "count": 1
+  }
+}

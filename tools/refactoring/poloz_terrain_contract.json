@@ -1,0 +1,8 @@
+{
+  "baseline": "cb7b443d5585b4ccaa2833e5ec36ed4565343d25",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+  "oldPath": "src/main/java/org/slavicmyths/poloz/PolozWorldImpact.java",
+  "newPath": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/encounter/PolozWorldImpact.java",
+  "oldImport": "import org.slavicmyths.poloz.PolozWorldImpact;",
+  "newImport": "import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozWorldImpact;"
+}

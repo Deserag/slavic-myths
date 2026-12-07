@@ -1,5 +1,7 @@
 package org.slavicmyths.kurgan;
 
+import org.slavicmyths.world.biomes.BiomePolicies;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.WorldGenLevel;
@@ -33,7 +35,7 @@ public final class KurganSurface {
         return block;
     }
     public static Block block(WorldGenLevel world,BlockPos origin,BlockPos pos,long seed,int radius,int tier,int slope,boolean top){
-        var biome=world.getBiome(pos);return material(seed^origin.asLong(),pos.getX()-origin.getX(),pos.getZ()-origin.getZ(),radius,tier,slope,top,biome.is(BiomeTags.IS_TAIGA)||biome.is(BiomeTags.IS_FOREST),!biome.value().hasPrecipitation());
+        var biome=world.getBiome(pos);return material(seed^origin.asLong(),pos.getX()-origin.getX(),pos.getZ()-origin.getZ(),radius,tier,slope,top,BiomePolicies.isVanillaForestOrTaiga(biome),!biome.value().hasPrecipitation());
     }
     public static void decorate(WorldGenLevel world,BlockPos origin,BlockPos surface,long seed,int radius,net.minecraft.world.level.levelgen.structure.BoundingBox clip){
         int dx=surface.getX()-origin.getX(),dz=surface.getZ()-origin.getZ();
@@ -42,7 +44,7 @@ public final class KurganSurface {
         var biome=world.getBiome(above);var soil=world.getBlockState(surface);
         if(biome.value().coldEnoughToSnow(above)&&Math.floorMod(hash(seed^surface.asLong()),100)>=12&&Blocks.SNOW.defaultBlockState().canSurvive(world,above))world.setBlock(above,Blocks.SNOW.defaultBlockState(),2);
         else if((soil.is(Blocks.GRASS_BLOCK)||soil.is(Blocks.PODZOL))&&Math.floorMod(hash(seed^surface.asLong()),100)<11){
-            var plant=(biome.is(BiomeTags.IS_TAIGA)||biome.is(BiomeTags.IS_FOREST)?Blocks.FERN:Blocks.SHORT_GRASS).defaultBlockState();
+            var plant=(BiomePolicies.isVanillaForestOrTaiga(biome)?Blocks.FERN:Blocks.SHORT_GRASS).defaultBlockState();
             if(plant.canSurvive(world,above))world.setBlock(above,plant,2);
         }
     }

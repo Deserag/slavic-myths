@@ -37,7 +37,7 @@ public final class JeiRituals implements IModPlugin {
             ResourceLocation.fromNamespaceAndPath("slavicmyths", "amber_charm"), ResourceLocation.fromNamespaceAndPath("slavicmyths", "ritual_charcoal"),
             ResourceLocation.fromNamespaceAndPath("slavicmyths", "thunder_spear"), ResourceLocation.fromNamespaceAndPath("slavicmyths", "perunite_mace"),
             ResourceLocation.fromNamespaceAndPath("slavicmyths", "ember_axe")));
-        java.util.List<ResourceLocation> runes=new java.util.ArrayList<>();for(String id:org.slavicmyths.rpg.Runes.IDS)runes.add(ResourceLocation.fromNamespaceAndPath("slavicmyths","rune_"+id));registration.addRecipes(RECIPE_TYPE,runes); }
+        java.util.List<ResourceLocation> runes=new java.util.ArrayList<>();for(String id:org.slavicmyths.content.runes.Runes.IDS)if(!id.equals("shadow_face")&&!org.slavicmyths.content.runes.burningislands.MagmaRuneRules.rune(id))runes.add(ResourceLocation.fromNamespaceAndPath("slavicmyths","rune_"+id));registration.addRecipes(RECIPE_TYPE,runes); }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(ModItems.ALTAR.get()),RECIPE_TYPE);
     }
@@ -60,7 +60,7 @@ public final class JeiRituals implements IModPlugin {
             graphics.drawString(Minecraft.getInstance().font,"1       2       3       4   >",4,4,0x404040,false);
         }
         private int kind(ResourceLocation recipe) {
-            for(int i=0;i<8;i++)if(recipe.getPath().equals("rune_"+org.slavicmyths.rpg.Runes.IDS[i]))return 9+i;
+            for(int i=0;i<8;i++)if(recipe.getPath().equals("rune_"+org.slavicmyths.content.runes.Runes.IDS[i]))return 9+i;
             if ("ember_axe".equals(recipe.getPath())) return Rituals.EMBER_AXE;
             if ("thunder_spear".equals(recipe.getPath())) return Rituals.THUNDER_SPEAR;
             if ("perunite_mace".equals(recipe.getPath())) return Rituals.PERUNITE_MACE;

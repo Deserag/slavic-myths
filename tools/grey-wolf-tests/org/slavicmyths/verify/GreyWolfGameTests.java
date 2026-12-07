@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.*;
@@ -48,7 +51,7 @@ public final class GreyWolfGameTests {
   var p=actor(t);var w=wolf(t);w.start(p);elapsed(w,30);w.tick();
   for(int x=-12;x<=18;x++)for(int z=-12;z<=18;z++){t.setBlock(new net.minecraft.core.BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);for(int y=2;y<=8;y++)t.setBlock(new net.minecraft.core.BlockPos(x,y,z),net.minecraft.world.level.block.Blocks.AIR);}
   w.setOnGround(true);t.assertTrue(w.debugMove(WolfTimeline.Move.HOWL_SUMMON),"safe howl rejected");
-  var before=t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,w.getBoundingBox().inflate(15)).size();elapsed(w,109);w.tick();t.assertTrue(t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,w.getBoundingBox().inflate(15)).size()==before,"early pack");elapsed(w,110);w.tick();var pack=t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,w.getBoundingBox().inflate(15),a->a.getPersistentData().hasUUID("encounterId")&&a.getPersistentData().getUUID("encounterId").equals(w.encounterId()));t.assertTrue(pack.size()>=2&&pack.size()<=3,"missing pack "+pack.size());for(var a:pack)t.assertTrue(a.getTarget()==null&&a.getType()==ModEntities.FOREST_WOLF.get(),"wrong immediate pack target");for(var a:pack){a.getPersistentData().putLong("greyWolfActivate",t.getLevel().getGameTime());a.aiStep();t.assertTrue(a.getTarget()==p,"pack did not select consenting owner");}
+  var before=t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,w.getBoundingBox().inflate(15)).size();elapsed(w,109);w.tick();t.assertTrue(t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,w.getBoundingBox().inflate(15)).size()==before,"early pack");elapsed(w,110);w.tick();var pack=t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,w.getBoundingBox().inflate(15),a->a.getPersistentData().hasUUID("encounterId")&&a.getPersistentData().getUUID("encounterId").equals(w.encounterId()));t.assertTrue(pack.size()>=2&&pack.size()<=3,"missing pack "+pack.size());for(var a:pack)t.assertTrue(a.getTarget()==null&&a.getType()==ModEntities.FOREST_WOLF.get(),"wrong immediate pack target");for(var a:pack){a.getPersistentData().putLong("greyWolfActivate",t.getLevel().getGameTime());a.aiStep();t.assertTrue(a.getTarget()==p,"pack did not select consenting owner");}
   w.abort();for(var a:pack)t.assertTrue(a.getPersistentData().contains("greyWolfLeave"),"pack not recalled");t.assertTrue(WolfTimeline.hit(WolfTimeline.Move.DOUBLE_CLAW,14)&&WolfTimeline.hit(WolfTimeline.Move.DOUBLE_CLAW,33)&&!WolfTimeline.hit(WolfTimeline.Move.DOUBLE_CLAW,15),"hit windows");t.succeed();
  }
  @GameTest(template="empty") public static void nativePounceAndDashMovement(GameTestHelper t)throws Exception{

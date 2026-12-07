@@ -165,18 +165,18 @@ s+='''
   src/main/java/org/slavicmyths/mor/MorController.java:48 — hasModifier по ID,
   src/main/java/org/slavicmyths/mor/MorController.java:113 — load: проверить порядок
   permanent modifier и повторного base reset, сохранение доли без autoheal.
-- src/main/java/org/slavicmyths/mor/HigherMor.java:25 — активный mor scheduler;
-  src/main/java/org/slavicmyths/mor/HigherMor.java:37 — sweep14/12,
-  src/main/java/org/slavicmyths/mor/HigherMor.java:52 — beam12.
+- src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherMor.java:25 — активный mor scheduler;
+  src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherMor.java:37 — sweep14/12,
+  src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherMor.java:52 — beam12.
   Literal спецатак не равен атрибуту11×1.05; ordinary Fight заменяется MorGoal.
 
 ## Проклятый Оборотень — условная цель700, не внедрять до B1
 
-- src/main/java/org/slavicmyths/volkolak/CursedVolkolak.java:33 — HP400/base15.
-- src/main/java/org/slavicmyths/volkolak/CursedVolkolak.java:102 — phase250/100:
+- src/main/java/org/slavicmyths/entity/boss/hunt/CursedVolkolak.java:33 — HP400/base15.
+- src/main/java/org/slavicmyths/entity/boss/hunt/CursedVolkolak.java:102 — phase250/100:
   PROPOSED сохранить доли62.5%/25%, получить437.5/175, утвердить с B2/B3.
-- src/main/java/org/slavicmyths/volkolak/CursedVolkolak.java:103 — bar denominator400.
-- src/main/java/org/slavicmyths/volkolak/CursedVolkolak.java:60 — strike attribute
+- src/main/java/org/slavicmyths/entity/boss/hunt/CursedVolkolak.java:103 — bar denominator400.
+- src/main/java/org/slavicmyths/entity/boss/hunt/CursedVolkolak.java:60 — strike attribute
   delta и phase3+2; GRAB shield16 не обязательно меняется с базой.
 - VolkolakEvents.lethal (точный source в FORMS.md) и escape: сохранить сюжетное
   несмертельное завершение отдельно от независимой встречи. Проверить Health/phase
@@ -187,7 +187,7 @@ s+='''
 - src/main/java/org/slavicmyths/guardians/GuardianRules.java:6 — FIRE_HP/WATER_HP;
   src/main/java/org/slavicmyths/guardians/GuardianRules.java:10 — threshold5%:
   будущие45/40 следуют существующему правилу, PROPOSED сохранить5%.
-- src/main/java/org/slavicmyths/guardians/GuardianEntity.java:25 — attributes;
+- src/main/java/org/slavicmyths/entity/boss/guardians/GuardianEntity.java:25 — attributes;
   :38 configure ledger Health; :68 beginPurification; :72 setHealth interception.
   Проверить entity NBT/ledger, самостоятельную и структурную встречи отдельно.
 - src/main/java/org/slavicmyths/guardians/GuardianLedger.java:10 — ensure;

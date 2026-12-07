@@ -1,0 +1,35 @@
+{
+  "baseline": "94271dce2",
+  "source": "src/main/java/org/slavicmyths/combat/ThrowingWeaponItem.java",
+  "normalized_sha256": "cd11bda4320576f8819b134b463b383b745cb3a35f20900b11a6e34edd862ac6",
+  "replacements": [
+    {
+      "original": "package org.slavicmyths.combat;",
+      "replacement": "package org.slavicmyths.combat;\n\nimport org.slavicmyths.combat.throwing.ThrowingWeaponRules;"
+    },
+    {
+      "original": "(knife?1:2)+tier.getAttackDamageBonus()",
+      "replacement": "ThrowingWeaponRules.meleeDamageBonus(tier.getAttackDamageBonus(),knife)"
+    },
+    {
+      "original": "knife?-1.7:-2.5",
+      "replacement": "ThrowingWeaponRules.attackSpeed(knife)"
+    },
+    {
+      "original": "knife?0:.5",
+      "replacement": "ThrowingWeaponRules.reachBonus(knife)"
+    },
+    {
+      "original": "(knife?2+tier.getAttackDamageBonus()*.35F:5+tier.getAttackDamageBonus())*multiplier",
+      "replacement": "ThrowingWeaponRules.thrownDamage(tier.getAttackDamageBonus(),knife,multiplier)"
+    },
+    {
+      "original": "1.9F+Math.min(held,10)/10F*.6F",
+      "replacement": "ThrowingWeaponRules.releaseVelocity(held)"
+    },
+    {
+      "original": "knife?8:16",
+      "replacement": "ThrowingWeaponRules.cooldownTicks(knife)"
+    }
+  ]
+}

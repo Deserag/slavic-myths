@@ -34,8 +34,8 @@ public final class CreatureProperties {
   if(e.getType().is(SILVER))out.add(Trait.SILVER_VULNERABLE);
   if(e.getType().is(CONTROL)||e.getType().is(CombatTargeting.CONTROL_IMMUNE))out.add(Trait.CONTROL_RESISTANT);
   if(CombatTargeting.affiliation(e)!=null)out.add(Trait.SUMMONED);
-  if(e instanceof org.slavicmyths.marinka.MarinkaEntity witch&&witch.falseBody()){out.add(Trait.PROJECTION);out.add(Trait.BLOODLESS);}
-  if(org.slavicmyths.mor.HigherMor.higher(e))out.add(Trait.BOSS);
+  if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity witch&&witch.falseBody()){out.add(Trait.PROJECTION);out.add(Trait.BLOODLESS);}
+  if(org.slavicmyths.entity.boss.mor.higher.HigherMor.higher(e))out.add(Trait.BOSS);
   if(out.contains(Trait.BOSS)&&!CombatTargeting.bossMode(e))out.remove(Trait.BOSS);
   return out;
  }

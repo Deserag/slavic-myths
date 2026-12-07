@@ -33,7 +33,7 @@ public final class Carcass extends Entity {
             finish(true);tool.hurtAndBreak(1,p,LivingEntity.getSlotForHand(hand));p.playSound(SoundEvents.SHEEP_SHEAR,.55F,.85F);}
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
-    private void drop(Item item,int min,int max){int n=min+random.nextInt(max-min+1);if(n>0)spawnAtLocation(new ItemStack(item,n));}
+    private void drop(Item item,int min,int max){int n=min+random.nextInt(max-min+1);if(getPersistentData().getBoolean("ButcherAccessoryBonus")&&org.slavicmyths.content.accessories.PeacefulAccessories.loot(new ItemStack(item)))n*=2;if(n>0)spawnAtLocation(new ItemStack(item,n));}
     private void chance(Item item,float probability){if(random.nextFloat()<probability)drop(item,1,1);}
     private void meat(Item raw,Item cooked,int min,int max){drop(burning?cooked:raw,min,max);}
     private void finish(boolean enhanced){

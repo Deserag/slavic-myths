@@ -1,10 +1,13 @@
 package org.slavicmyths.poloz;
+
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.*;
 /** Hero aim/navigation adapter; damage still passes through the first real intersected part. */
 public final class PolozAim {
- public static Entity part(Mob hero,GreatPoloz boss){if(hero instanceof org.slavicmyths.bogatyr.IlyaEntity)return boss;
-  Entity best=boss;double distance=Double.POSITIVE_INFINITY;for(var part:boss.parts){if(boss.phase()==1&&!part.scar&&part.segment<22)continue;if(hero instanceof org.slavicmyths.marinka.DobrynyaEntity&&boss.phase()==1&&!part.scar)continue;double d=part.getBoundingBox().distanceToSqr(hero.getEyePosition());if(d<distance){distance=d;best=part;}}return best;
+ public static Entity part(Mob hero,GreatPoloz boss){if(hero instanceof org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity)return boss;
+  Entity best=boss;double distance=Double.POSITIVE_INFINITY;for(var part:boss.parts){if(boss.phase()==1&&!part.scar&&part.segment<22)continue;if(hero instanceof org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity&&boss.phase()==1&&!part.scar)continue;double d=part.getBoundingBox().distanceToSqr(hero.getEyePosition());if(d<distance){distance=d;best=part;}}return best;
  }
  public static Vec3 point(Mob hero,Entity target){return target instanceof GreatPoloz p?part(hero,p).getBoundingBox().getCenter():target.position();}
  public static double edge(Mob hero,LivingEntity target){Entity part=target instanceof GreatPoloz p?part(hero,p):target;return Math.max(0,Math.sqrt(part.getBoundingBox().distanceToSqr(hero.position()))-hero.getBbWidth()/2);}

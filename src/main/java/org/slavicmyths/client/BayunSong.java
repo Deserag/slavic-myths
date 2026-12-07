@@ -5,7 +5,7 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import org.slavicmyths.bayun.BayunContent;
-import org.slavicmyths.bayun.BayunEntity;
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
 
 /** Positional, one source per loaded cat; cancellation fades over three ticks. */
 final class BayunSong extends AbstractTickableSoundInstance {

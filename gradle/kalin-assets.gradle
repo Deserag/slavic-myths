@@ -1,0 +1,50 @@
+// Deterministic dark army texture variants; retain original UV art and author new equipment islands.
+tasks.named('processResources') {
+    inputs.file(rootProject.file('gradle/kalin-assets.gradle'))
+    doLast {
+        def src = rootProject.file('src/main/resources/assets/slavicmyths/textures/entity')
+        def dst = new File(destinationDir,'assets/slavicmyths/textures/entity')
+        dst.mkdirs()
+        def islands = [tsar:[[2,160,9,46,'leather'],[12,160,15,8,'steel'],[28,160,11,6,'steel'],[40,160,9,26,'leather'],[50,160,33,16,'steel'],[84,160,29,8,'steel'],[114,160,29,14,'steel']],
+common:[[2,160,9,37,'leather'],[12,160,13,7,'steel'],[26,160,7,4,'steel'],[34,160,9,19,'leather'],[44,160,11,8,'leather'],[56,160,11,8,'leather'],[68,160,11,7,'leather'],[80,160,11,7,'leather'],[92,160,5,24,'steel'],[98,160,17,18,'leather'],[116,160,5,8,'steel'],[122,160,5,9,'steel'],[128,160,5,9,'steel'],[134,160,33,11,'cloth'],[168,160,21,10,'cloth'],[190,160,15,13,'cloth'],[206,160,15,13,'cloth']],
+elite:[[2,160,9,29,'leather'],[12,160,29,9,'steel'],[42,160,11,13,'steel'],[54,160,11,13,'steel']]]
+        def roles = [
+          kalin_tsar_audit:['kalin_tsar','tsar',1.0d,true],
+          kalin_common_audit:['kalin_common_soldier','common',0.82d,false],
+          kalin_archer_audit:['kalin_common_soldier','common',0.64d,false],
+          kalin_spearman_audit:['kalin_common_soldier','common',0.92d,false],
+          kalin_shield_audit:['kalin_elite_soldier','elite',0.78d,false],
+          kalin_elite_audit:['kalin_elite_soldier','elite',1.07d,true],
+          kalin_horse_audit:['kalin_war_horse','horse',0.85d,true]
+        ]
+        def clamp = { double v -> (int)Math.max(0,Math.min(255,Math.round(v))) }
+        def pack = { int a,int r,int g,int b -> (a<<24)|(r<<16)|(g<<8)|b }
+        roles.each { name, cfg ->
+            def original = javax.imageio.ImageIO.read(new File(src,cfg[0]+'.png'))
+            if(original==null || original.width!=256 || original.height!=256) throw new GradleException("Unexpected Kalin atlas: "+cfg[0])
+            def image = new java.awt.image.BufferedImage(256,256,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            for(int y=0;y<256;y++) for(int x=0;x<256;x++){
+                int c=original.getRGB(x,y), a=(c>>>24)&255, r=(c>>>16)&255, g=(c>>>8)&255, b=c&255
+                if(a==0) continue
+                double l=0.2126*r+0.7152*g+0.0722*b
+                int rr,gg,bb
+                if(r>g*1.35 && r>b*1.35 && r>100 && g<80){rr=clamp(r*1.1);gg=clamp(g*0.55);bb=clamp(b*0.65)}
+                else if(r>g*1.18 && r>b*1.2 && g>b*1.08 && r>90 && cfg[3]){rr=clamp(l*1.13+25);gg=clamp(l*0.81+12);bb=clamp(l*0.32+8)}
+                else if(r>g*1.2 && r>b*1.1){rr=clamp(l*0.65+25);gg=clamp(l*0.22+7);bb=clamp(l*0.35+12)}
+                else {double n=l*cfg[2]*0.74;rr=clamp(n*0.93+7);gg=clamp(n*0.96+9);bb=clamp(n+14)}
+                image.setRGB(x,y,pack(a,rr,gg,bb))
+            }
+            (islands[cfg[1]]?:[]).each { rect ->
+                int u=rect[0],v=rect[1],w=rect[2],h=rect[3]
+                for(int yy=0;yy<h;yy++) for(int xx=0;xx<w;xx++){
+                    int grain=((xx*13+yy*7)%7)-3
+                    boolean edge=xx==0||yy==0||xx==w-1||yy==h-1
+                    def rgb = rect[4] == 'steel' ? [98,106,119] : (rect[4] == 'cloth' ? [37,20,29] : [52,34,32])
+                    int shade=grain+(edge?20:0)
+                    image.setRGB(u+xx,v+yy,pack(255,clamp(rgb[0]+shade),clamp(rgb[1]+shade),clamp(rgb[2]+shade)))
+                }
+            }
+            if(!javax.imageio.ImageIO.write(image,'png',new File(dst,name+'.png')))throw new GradleException("Cannot write "+name)
+        }
+    }
+}

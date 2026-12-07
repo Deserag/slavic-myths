@@ -1,0 +1,72 @@
+{
+  "baseline": "49454bf42e472e3ff710f04944e333157f36fbcd",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/GluheyaBoss.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.sisters.rules.GluheyaAttackRules;",
+      "new": "import org.slavicmyths.entity.boss.sisters.rules.GluheyaAttackRules;\nimport org.slavicmyths.entity.boss.sisters.combat.GluheyaBellCombat;\nimport org.slavicmyths.entity.boss.sisters.effect.GluheyaSilenceField;"
+    },
+    {
+      "old": "private int fieldTicks=0,comboHits=0;",
+      "new": "private int comboHits=0;\n    private final GluheyaSilenceField silenceField=new GluheyaSilenceField();"
+    },
+    {
+      "old": "private Vec3 fieldCenter=Vec3.ZERO,stormCenter=Vec3.ZERO,lockedAim=Vec3.ZERO;",
+      "new": "private Vec3 stormCenter=Vec3.ZERO,lockedAim=Vec3.ZERO;"
+    },
+    {
+      "old": "private boolean summonedField;\n    \n\n    public GluheyaBoss(",
+      "new": "\n    \n\n    public GluheyaBoss("
+    },
+    {
+      "old": "fieldCenter=position();fieldTicks=240;summonedField=true;",
+      "new": "silenceField.begin(position());"
+    },
+    {
+      "old": "private void field(ServerLevel world){\n        if(fieldTicks<=0)return;\n        fieldTicks--;\n        if(fieldTicks==0){summonedField=false;return;}\n        if(fieldTicks%20!=0)return;\n        for(int i=0;i<24;i++){\n            double a=i*Math.PI/12D;\n            world.sendParticles(ParticleTypes.SNOWFLAKE,fieldCenter.x+Math.cos(a)*50,fieldCenter.y+.7,\n                fieldCenter.z+Math.sin(a)*50,1,0,.2,0,0);\n        }\n        int passed=240-fieldTicks;\n        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(fieldCenter,fieldCenter).inflate(50,8,50))){\n            if(valid(p)&&p.position().distanceToSqr(fieldCenter)<=2500&&passed>=100){\n                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,45,0));\n            }\n        }\n    }",
+      "new": "private void field(ServerLevel world){silenceField.tick(world,this::valid);}"
+    },
+    {
+      "old": "private void debuff(LivingEntity p,int ticks,boolean dark){\n        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,ticks,0));\n        if(dark)p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,ticks,0));\n    }",
+      "new": "private void debuff(LivingEntity p,int ticks,boolean dark){GluheyaBellCombat.debuff(p,ticks,dark);}"
+    },
+    {
+      "old": "private void nausea(LivingEntity p){\n        var previous=p.getEffect(MobEffects.CONFUSION);\n        int level=previous==null?0:1;\n        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,level==0?160:200,level));\n    }",
+      "new": "private void nausea(LivingEntity p){GluheyaBellCombat.nausea(p);}"
+    },
+    {
+      "old": "private void wave(ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong){\n        Vec3 origin=position().add(0,1.8,0);\n        Vec3 forward=lockedAim.add(0,1.0,0).subtract(origin);\n        if(forward.lengthSqr()<.001)return;\n        forward=forward.normalize();\n        for(int j=0;j<=25;j++){\n            double d=reach*j/25D;\n            Vec3 pos=origin.add(forward.scale(d));\n            world.sendParticles(ParticleTypes.SONIC_BOOM,pos.x,pos.y,pos.z,1,0,0,0,0);\n        }\n        if(p==null||!valid(p))return;\n        Vec3 delta=p.position().add(0,.9,0).subtract(origin);\n        double projected=delta.dot(forward);\n        if(projected<0||projected>reach||delta.subtract(forward.scale(projected)).length()>width)return;\n        if(damage(p,amount)){\n            if(strong){\n                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));\n                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,120,0));\n                debuff(p,100,false);\n            }else nausea(p);\n        }\n    }",
+      "new": "private void wave(ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong){GluheyaBellCombat.wave(this,world,p,amount,width,reach,strong,()->lockedAim,this::valid,this::damage);}"
+    },
+    {
+      "old": "private void ring(ServerLevel world,Vec3 center,double radius,float damage){\n        for(int i=0;i<32;i++){\n            double angle=i*Math.PI/16D;\n            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x+radius*Math.cos(angle),\n                center.y+1,center.z+radius*Math.sin(angle),1,0,0,0,0);\n        }\n        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(radius+2,4,radius+2))){\n            if(!valid(p)||p.position().distanceToSqr(center)>radius*radius)continue;\n            if(damage(p,damage)){debuff(p,100,true);p.push(p.getX()-center.x,.3,p.getZ()-center.z);}\n        }\n    }",
+      "new": "private void ring(ServerLevel world,Vec3 center,double radius,float damage){GluheyaBellCombat.ring(world,center,radius,damage,this::valid,this::damage);}"
+    },
+    {
+      "old": "private Vec3 bellLocation(int i){\n        int count=i<10?10:18;int local=i<10?i:i-10;\n        double r=i<10?16:30,angle=2*Math.PI*local/count+(i<10?0:.14);\n        return stormCenter.add(Math.cos(angle)*r,0,Math.sin(angle)*r);\n    }",
+      "new": "private Vec3 bellLocation(int i){return GluheyaBellCombat.bellLocation(stormCenter,i);}"
+    },
+    {
+      "old": "private void storm(ServerLevel world,int frame){\n        if(frame==1)playSound(SoundEvents.BELL_BLOCK,1.2F,.65F);\n        for(int i=0;i<28;i++){\n            Vec3 center=bellLocation(i);\n            if(!world.hasChunkAt(BlockPos.containing(center)))continue;\n            int wave=i%4;\n            if(frame<50||((frame-50)/15)%4!=wave){\n                if(frame%10==0)world.sendParticles(ParticleTypes.END_ROD,center.x,center.y+1.8,center.z,2,.2,.3,.2,.01);\n                continue;\n            }\n            if(frame%15!=0)continue;\n            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x,center.y+1.5,center.z,1,0,0,0,0);\n            for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(3,3,3))){\n                if(!valid(p)||p.position().distanceToSqr(center)>9)continue;\n                if(damage(p,6)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}\n            }\n        }\n    }",
+      "new": "private void storm(ServerLevel world,int frame){GluheyaBellCombat.storm(this,world,frame,()->stormCenter,this::valid,this::damage);}"
+    },
+    {
+      "old": "private boolean teleportNear(ServerLevel world,LivingEntity p,boolean back){\n        if(!valid(p))return false;\n        double angle=back?Math.toRadians(p.getYRot()):random.nextDouble()*Math.PI*2;\n        for(int k=0;k<8;k++){\n            double a=angle+k*Math.PI/4,dist=back?2.9:6.0+random.nextDouble()*6.0;\n            double x=p.getX()+Math.sin(a)*dist,z=p.getZ()-Math.cos(a)*dist,y=p.getY();\n            for(int dy:new int[]{0,1,-1,2,-2,3,-3}){\n                double landingY=Math.floor(y)+dy;\n                BlockPos feet=BlockPos.containing(x,landingY,z);\n                if(!world.hasChunkAt(feet)||!world.getWorldBorder().isWithinBounds(feet))continue;\n                if(world.getBlockState(feet.below()).getCollisionShape(world,feet.below()).isEmpty())continue;\n                if(!world.noCollision(this,getBoundingBox().move(x-getX(),landingY-getY(),z-getZ())))continue;\n                getNavigation().stop();\n                teleportTo(x,landingY,z);\n                setDeltaMovement(Vec3.ZERO);\n                world.sendParticles(ParticleTypes.PORTAL,x,landingY+1.5,z,20,.5,1,.5,.05);\n                return true;\n            }\n        }\n        return false;\n    }",
+      "new": "private boolean teleportNear(ServerLevel world,LivingEntity p,boolean back){return GluheyaBellCombat.teleportNear(this,world,p,back,random,this::valid);}"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/effect/GluheyaSilenceField.java": [
+      "public void tick(ServerLevel world,Predicate<LivingEntity> valid){\n        if(fieldTicks<=0)return;\n        fieldTicks--;\n        if(fieldTicks==0){summonedField=false;return;}\n        if(fieldTicks%20!=0)return;\n        for(int i=0;i<24;i++){\n            double a=i*Math.PI/12D;\n            world.sendParticles(ParticleTypes.SNOWFLAKE,fieldCenter.x+Math.cos(a)*50,fieldCenter.y+.7,\n                fieldCenter.z+Math.sin(a)*50,1,0,.2,0,0);\n        }\n        int passed=240-fieldTicks;\n        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(fieldCenter,fieldCenter).inflate(50,8,50))){\n            if(valid.test(p)&&p.position().distanceToSqr(fieldCenter)<=2500&&passed>=100){\n                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,45,0));\n            }\n        }\n    }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/GluheyaBellCombat.java": [
+      "public static void debuff(LivingEntity p,int ticks,boolean dark){\n        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,ticks,0));\n        if(dark)p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,ticks,0));\n    }",
+      "public static void nausea(LivingEntity p){\n        var previous=p.getEffect(MobEffects.CONFUSION);\n        int level=previous==null?0:1;\n        p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,level==0?160:200,level));\n    }",
+      "public static void wave(GluheyaBoss boss,ServerLevel world,LivingEntity p,float amount,double width,double reach,boolean strong,Supplier<Vec3> lockedAim,Predicate<LivingEntity> valid,GluheyaBladeHunt.Damage damage){\n        Vec3 origin=boss.position().add(0,1.8,0);\n        Vec3 forward=lockedAim.get().add(0,1.0,0).subtract(origin);\n        if(forward.lengthSqr()<.001)return;\n        forward=forward.normalize();\n        for(int j=0;j<=25;j++){\n            double d=reach*j/25D;\n            Vec3 pos=origin.add(forward.scale(d));\n            world.sendParticles(ParticleTypes.SONIC_BOOM,pos.x,pos.y,pos.z,1,0,0,0,0);\n        }\n        if(p==null||!valid.test(p))return;\n        Vec3 delta=p.position().add(0,.9,0).subtract(origin);\n        double projected=delta.dot(forward);\n        if(projected<0||projected>reach||delta.subtract(forward.scale(projected)).length()>width)return;\n        if(damage.apply(p,amount)){\n            if(strong){\n                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));\n                p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,120,0));\n                debuff(p,100,false);\n            }else nausea(p);\n        }\n    }",
+      "public static void ring(ServerLevel world,Vec3 center,double radius,float amount,Predicate<LivingEntity> valid,GluheyaBladeHunt.Damage damage){\n        for(int i=0;i<32;i++){\n            double angle=i*Math.PI/16D;\n            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x+radius*Math.cos(angle),\n                center.y+1,center.z+radius*Math.sin(angle),1,0,0,0,0);\n        }\n        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(radius+2,4,radius+2))){\n            if(!valid.test(p)||p.position().distanceToSqr(center)>radius*radius)continue;\n            if(damage.apply(p,amount)){debuff(p,100,true);p.push(p.getX()-center.x,.3,p.getZ()-center.z);}\n        }\n    }",
+      "public static Vec3 bellLocation(Vec3 stormCenter,int i){\n        int count=i<10?10:18;int local=i<10?i:i-10;\n        double r=i<10?16:30,angle=2*Math.PI*local/count+(i<10?0:.14);\n        return stormCenter.add(Math.cos(angle)*r,0,Math.sin(angle)*r);\n    }",
+      "public static void storm(GluheyaBoss boss,ServerLevel world,int frame,Supplier<Vec3> stormCenter,Predicate<LivingEntity> valid,GluheyaBladeHunt.Damage damage){\n        if(frame==1)boss.playSound(SoundEvents.BELL_BLOCK,1.2F,.65F);\n        for(int i=0;i<28;i++){\n            Vec3 center=bellLocation(stormCenter.get(),i);\n            if(!world.hasChunkAt(BlockPos.containing(center)))continue;\n            int wave=i%4;\n            if(frame<50||((frame-50)/15)%4!=wave){\n                if(frame%10==0)world.sendParticles(ParticleTypes.END_ROD,center.x,center.y+1.8,center.z,2,.2,.3,.2,.01);\n                continue;\n            }\n            if(frame%15!=0)continue;\n            world.sendParticles(ParticleTypes.SONIC_BOOM,center.x,center.y+1.5,center.z,1,0,0,0,0);\n            for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(3,3,3))){\n                if(!valid.test(p)||p.position().distanceToSqr(center)>9)continue;\n                if(damage.apply(p,6)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}\n            }\n        }\n    }",
+      "public static boolean teleportNear(GluheyaBoss boss,ServerLevel world,LivingEntity p,boolean back,RandomSource random,Predicate<LivingEntity> valid){\n        if(!valid.test(p))return false;\n        double angle=back?Math.toRadians(p.getYRot()):random.nextDouble()*Math.PI*2;\n        for(int k=0;k<8;k++){\n            double a=angle+k*Math.PI/4,dist=back?2.9:6.0+random.nextDouble()*6.0;\n            double x=p.getX()+Math.sin(a)*dist,z=p.getZ()-Math.cos(a)*dist,y=p.getY();\n            for(int dy:new int[]{0,1,-1,2,-2,3,-3}){\n                double landingY=Math.floor(y)+dy;\n                BlockPos feet=BlockPos.containing(x,landingY,z);\n                if(!world.hasChunkAt(feet)||!world.getWorldBorder().isWithinBounds(feet))continue;\n                if(world.getBlockState(feet.below()).getCollisionShape(world,feet.below()).isEmpty())continue;\n                if(!world.noCollision(boss,boss.getBoundingBox().move(x-boss.getX(),landingY-boss.getY(),z-boss.getZ())))continue;\n                boss.getNavigation().stop();\n                boss.teleportTo(x,landingY,z);\n                boss.setDeltaMovement(Vec3.ZERO);\n                world.sendParticles(ParticleTypes.PORTAL,x,landingY+1.5,z,20,.5,1,.5,.05);\n                return true;\n            }\n        }\n        return false;\n    }"
+    ]
+  }
+}

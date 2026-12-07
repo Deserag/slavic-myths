@@ -1,0 +1,16 @@
+# Trial runes — implementation stage
+
+28 IDs (5/7/9/7). Independent rune roll per casket I/II/III: 35/65/100%; conditional tier weights 65/30/4/1, 30/50/17/3, 10/35/40/15. Luck shifts at most ten points common to legendary. Provisional probabilities. Existing accessory and minor loot unchanged. Release gate remains off until complete verification. Legendary effects select one active rune in stable equipment order; duplicates do not multiply effects. Vanilla EPIC is used for legendary items. Current cooldown integration covers IndependentWeaponCooldowns only; current damage classification and current-held weapon attribution require full audit of delayed attacks, periodic poison/fire and projectiles. Lightning is attributed periodic damage with particles, not world-igniting vanilla lightning. Armor cap remains vanilla. Textures and build/GameTests pending. No claim of full implementation or release.
+
+## Casket integration follow-up (2026-12-05)
+Socket rewards now filter the 28 trial IDs through the same compatibility and installation rules used by the rune anvil, with conditional tier weights reweighted across valid candidates. One installed rune at most per generated gear stack; no boss-only runes. PNG assets, all native effects, projectile/periodic attribution and real combat/skill cooldown coverage still require local verification and completion. Do not mark the release gate complete on static inspection alone.
+
+## Approved art import and native regression checks — 2026-12-05
+All 28 previously missing PNG sprites are now extracted from the owner's labelled 1536×1024 reference, as transparent 32×32 RGBA assets. The source, crop-to-ID mapping and reviewed contact sheet are in `docs/media/trial-runes-20261205/`. No replacement art was generated. All model paths, distinct images, alpha and RU/EN names checked.
+
+The accessory suite passes 130 required native GameTests with `-Dslavicmyths.trialCaskets=true`. New coverage exercises the trial armor matrix, single legendary selection, duplicate cleanup, actual damage/status procs, vanilla poison ticks with weapon-switch provenance, rescue/totem/second-wind ordering, independent and real Frost skill cooldowns, native natural structure generation in fixed matching biomes, actual casket interaction/key consumption/drops, disk data reload, and previously saved claims across Java process restart (desert; Badlands fresh-storage reload passed).
+
+Reproduced fixes: plain arrows borrowed a newly held trial rune; registered `slavic_cut` and NeoForge poison were misclassified; the thunder proc lost all six HP to hurt immunity; non-independent skill families ignored trial cooldown runes; vanilla poison lost its originating rune after weapon switch. Successful runtime log: `RUNTIME_130_TRIAL_QA.log`. This does not claim complete client visual acceptance or every delayed custom skill/periodic source. Default casket gate remains opt-in pending the remaining audit.
+
+## Four-region follow-up (2026-12-05)
+The later four-region acceptance supersedes the opt-in gate statements above: caskets now default on after 133/133 native accessory/trial checks, 37/37 Badlands checks and a clean build. All 28 approved PNGs are verified in the final production JAR. Detailed scope, actual rates and remaining client-only limitations are recorded in FOUR_REGION_TRIAL_ACCEPTANCE.md.

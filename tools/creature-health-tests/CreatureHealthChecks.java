@@ -1,5 +1,11 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
+
 import java.util.*;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
@@ -10,7 +16,7 @@ import org.slavicmyths.guardians.*;
 import org.slavicmyths.hunt.*;
 import org.slavicmyths.morozko.*;
 import org.slavicmyths.bandit.*;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 
 /** Native NBT/attributes/rules without a Minecraft server, client, or world. */
 public final class CreatureHealthChecks {
@@ -25,14 +31,14 @@ public final class CreatureHealthChecks {
  private static void firebirdLifecycle()throws Exception{
   // Deliberately incomplete level stub: no constructor, world, server thread, ticks or registries.
   var field=sun.misc.Unsafe.class.getDeclaredField("theUnsafe");field.setAccessible(true);var unsafe=(sun.misc.Unsafe)field.get(null);
-  var bird=(org.slavicmyths.firebird.FirebirdEntity)unsafe.allocateInstance(org.slavicmyths.firebird.FirebirdEntity.class);
+  var bird=(org.slavicmyths.entity.boss.story.firebird.FirebirdEntity)unsafe.allocateInstance(org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class);
   var level=unsafe.allocateInstance(net.minecraft.server.level.ServerLevel.class);var world=net.minecraft.world.entity.Entity.class.getDeclaredField("level");world.setAccessible(true);world.set(bird,level);
   var builder=new net.minecraft.network.syncher.SynchedEntityData.Builder(bird);
   for(var entry:Map.<String,Object>of("DATA_SHARED_FLAGS_ID",(byte)0,"DATA_AIR_SUPPLY_ID",300,"DATA_CUSTOM_NAME_VISIBLE",false,"DATA_CUSTOM_NAME",Optional.empty(),"DATA_SILENT",false,"DATA_NO_GRAVITY",false,"DATA_POSE",net.minecraft.world.entity.Pose.STANDING,"DATA_TICKS_FROZEN",0).entrySet()){
    var key=net.minecraft.world.entity.Entity.class.getDeclaredField(entry.getKey());key.setAccessible(true);builder.define((net.minecraft.network.syncher.EntityDataAccessor)key.get(null),entry.getValue());
   }
-  var define=org.slavicmyths.firebird.FirebirdEntity.class.getDeclaredMethod("defineSynchedData",net.minecraft.network.syncher.SynchedEntityData.Builder.class);define.setAccessible(true);define.invoke(bird,builder);var data=net.minecraft.world.entity.Entity.class.getDeclaredField("entityData");data.setAccessible(true);data.set(bird,builder.build());
-  var cue=org.slavicmyths.firebird.FirebirdEntity.class.getDeclaredField("hurtCue");cue.setAccessible(true);cue.setInt(bird,1); // Sound playback unavailable in this fixture.
+  var define=org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class.getDeclaredMethod("defineSynchedData",net.minecraft.network.syncher.SynchedEntityData.Builder.class);define.setAccessible(true);define.invoke(bird,builder);var data=net.minecraft.world.entity.Entity.class.getDeclaredField("entityData");data.setAccessible(true);data.set(bird,builder.build());
+  var cue=org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class.getDeclaredField("hurtCue");cue.setAccessible(true);cue.setInt(bird,1); // Sound playback unavailable in this fixture.
   var source=new net.minecraft.world.damagesource.DamageSource(net.minecraft.core.Holder.direct(new net.minecraft.world.damagesource.DamageType("fixture",0)));
   for(float hp:new float[]{-1000,0,1,1500,3000,100000,Float.NaN}){bird.setHealth(hp);check(bird.getHealth()>0&&bird.getHealth()<=3000&&bird.isAlive(),"native firebird setHealth guard");}
   bird.setHealth(1500);check(!bird.hurt(source,100000)&&bird.getHealth()==1500,"native environmental overkill blocked");bird.die(source);bird.kill();check(bird.isAlive()&&!bird.isRemoved(),"native die/kill do not kill/discard");near(bird.getMaxHealth(),3000,"native bird ceiling retained");
@@ -64,11 +70,11 @@ public final class CreatureHealthChecks {
   var oldFrost=entity(1000,1024,false);var oldAttribute=oldFrost.getList("attributes",10).getCompound(0);var oldMods=new ListTag();oldMods.add(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","old_max_bonus"),100,AttributeModifier.Operation.ADD_VALUE).save());oldAttribute.put("modifiers",oldMods);near(CreatureHealthBalance.prepare(oldFrost,1400,1000,true).getFloat("Health"),1500,"legacy Morozko modifiers used capped old maximum");
   raw.addPermanentModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","test_health_add"),100,AttributeModifier.Operation.ADD_VALUE));raw.addPermanentModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","test_health_base"),.1,AttributeModifier.Operation.ADD_MULTIPLIED_BASE));raw.addPermanentModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath("slavicmyths","test_health_total"),.2,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));near(CreatureHealthBalance.uncappedMaximum(raw),1980,"uncapped native operation ordering");
   near(BanditEntity.attributes(BanditEntity.ATAMAN).build().getBaseValue(Attributes.MAX_HEALTH),100,"new ataman");near(WorldBoss.attributes(BossKind.TUGARIN).build().getBaseValue(Attributes.MAX_HEALTH),400,"new Tugarin");near(WorldBoss.attributes(BossKind.LIKHO).build().getBaseValue(Attributes.MAX_HEALTH),350,"new ordinary Likho");near(NightingaleEntity.attributes().build().getBaseValue(Attributes.MAX_HEALTH),350,"new Nightingale");near(CursedVolkolak.attributes().build().getBaseValue(Attributes.MAX_HEALTH),700,"new cursed Volkolak");
-  near(700*.625,437.5,"cursed phase2");near(700*.25,175,"cursed phase3");near(FrostRules.BOSS_HP,1400,"Morozko default");near(FrostRules.DOUBLE_HP,50,"ice double unchanged");
-  near(GuardianEntity.attributes(false).build().getBaseValue(Attributes.MAX_HEALTH),900,"new fire");near(GuardianEntity.attributes(true).build().getBaseValue(Attributes.MAX_HEALTH),800,"new spring");near(GuardianRules.threshold(false),45,"fire floor");near(GuardianRules.threshold(true),40,"water floor");near(GuardianRules.HEAL_AMOUNT,5,"healing unchanged");near(GuardianRules.ECHO_HP,25,"echo unchanged");
+  near(700*.625,437.5,"cursed phase2");near(700*.25,175,"cursed phase3");near(FrostRules.BOSS_HP,1000,"Morozko default");near(FrostRules.DOUBLE_HP,50,"ice double unchanged");
+  near(GuardianEntity.attributes(false).build().getBaseValue(Attributes.MAX_HEALTH),1000,"new fire");near(GuardianEntity.attributes(true).build().getBaseValue(Attributes.MAX_HEALTH),1000,"new spring");near(GuardianRules.threshold(false),50,"fire floor");near(GuardianRules.threshold(true),50,"water floor");near(GuardianRules.HEAL_AMOUNT,5,"healing unchanged");near(GuardianRules.ECHO_HP,25,"echo unchanged");
   for(boolean water:new boolean[]{false,true})for(String stage:List.of("READY","ACTIVE","PURIFICATION","CLEARED")){
    var row=new CompoundTag();row.putBoolean("Spring",water);row.putString("Stage",stage);row.putFloat("Health",water?225:250);row.putString("ClaimReceipt","kept");
-   check(GuardianRules.migrateRecord(row),"first guardian record load");near(row.getFloat("Health"),stage.equals("CLEARED")?(water?800:900):stage.equals("PURIFICATION")?(water?40:45):(water?400:450),"guardian ledger health/stage");var copy=row.copy();check(!GuardianRules.migrateRecord(row)&&row.equals(copy),"guardian ledger idempotence");check(row.getString("ClaimReceipt").equals("kept")&&row.getString("Stage").equals(stage),"guardian stage/claim retained");
+   check(GuardianRules.migrateRecord(row),"first guardian record load");near(row.getFloat("Health"),stage.equals("CLEARED")?1000:stage.equals("PURIFICATION")?50:500,"guardian ledger health/stage");var copy=row.copy();check(!GuardianRules.migrateRecord(row)&&row.equals(copy),"guardian ledger idempotence");check(row.getString("ClaimReceipt").equals("kept")&&row.getString("Stage").equals(stage),"guardian stage/claim retained");
   }
   near(GorynychRules.HP,2800,"dragon logical HP");near(GorynychRules.TRANSFORM_HP,1500,"absolute transform");near(GorynychRules.FLOOR,75,"absolute exhaustion");near(Gorynych.attributes().build().getBaseValue(Attributes.MAX_HEALTH),1024,"dragon service cap retained");
   for(int state=0;state<=6;state++)for(int clean=0;clean<8;clean++)for(float hp:new float[]{3600,1800,1000,180}){
@@ -81,7 +87,7 @@ public final class CreatureHealthChecks {
   for(float hp:new float[]{2800,1500,76,75})for(float damage:new float[]{0,1,100,100000})check(GorynychRules.remaining(hp,damage)>=75,"overkill nonlethal floor");
   near(CreatureHealthBalance.proportional(0,400,700),0,"dead not resurrected");near(CreatureHealthBalance.proportional(Float.NaN,400,700),0,"invalid HP not resurrected");
   firebirdLifecycle();
-  var night=org.slavicmyths.karachun.NightConfig.class.getDeclaredField("VALUES");night.setAccessible(true);var values=(Map<?,?>)night.get(null);near(((net.neoforged.neoforge.common.ModConfigSpec.DoubleValue)values.get("health")).getDefault(),1600,"Karachun config default");
+  var night=org.slavicmyths.karachun.NightConfig.class.getDeclaredField("VALUES");night.setAccessible(true);var values=(Map<?,?>)night.get(null);near(((net.neoforged.neoforge.common.ModConfigSpec.DoubleValue)values.get("health")).getDefault(),1200,"Karachun config default");
   System.out.println("CREATURE_HEALTH_OFFLINE_PASS checks="+checks+"; native NBT/attributes/rules + limited firebird lifecycle stub; game/server/client launches=0; not a real relog or AI/audio test");
  }
 }

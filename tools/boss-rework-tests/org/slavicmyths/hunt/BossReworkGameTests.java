@@ -10,7 +10,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.ModEntities;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 import static org.slavicmyths.hunt.BossRules.Move;
 
 @GameTestHolder("slavicmyths_boss_rework") @PrefixGameTestTemplate(false)
@@ -86,8 +86,8 @@ public final class BossReworkGameTests {
  }
  @GameTest(template="empty") public static void nightingaleTransformationAndPersistence(GameTestHelper t){
   var b=ModEntities.NIGHTINGALE.get().create(t.getLevel());b.setHealth(125);b.aiStep();
-  t.assertTrue(b.phase()==org.slavicmyths.bandit.NightingaleEntity.Phase.TRANSFORMING,"Missing phase transition");
+  t.assertTrue(b.phase()==org.slavicmyths.entity.boss.bandits.NightingaleEntity.Phase.TRANSFORMING,"Missing phase transition");
   var n=new net.minecraft.nbt.CompoundTag();b.addAdditionalSaveData(n);var loaded=ModEntities.NIGHTINGALE.get().create(t.getLevel());loaded.readAdditionalSaveData(n);
-  t.assertTrue(loaded.phase()==org.slavicmyths.bandit.NightingaleEntity.Phase.PHASE_TWO,"Saved phase replayed transformation");t.succeed();
+  t.assertTrue(loaded.phase()==org.slavicmyths.entity.boss.bandits.NightingaleEntity.Phase.PHASE_TWO,"Saved phase replayed transformation");t.succeed();
  }
 }

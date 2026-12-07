@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CFC",
+    "BSB",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "slavicmyths:solar_crystal"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "S": {
+      "item": "slavicmyths:scorching_sand_charm"
+    },
+    "F": {
+      "item": "slavicmyths:fiery_gold_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:scorching_sun_necklace",
+    "count": 1
+  }
+}

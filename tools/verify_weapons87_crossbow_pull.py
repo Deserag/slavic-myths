@@ -3,8 +3,9 @@ from pathlib import Path
 code=(Path(__file__).resolve().parents[1]/"src/main/java/org/slavicmyths/client/WeaponHands.java").read_text(encoding="utf-8")
 assert 'p.isUsingItem()&&p.getUsedItemHand()==e.getHand()?' in code
 assert 'p.getUseItem()==e.getItemStack()' not in code
-assert 'CrossbowItem.getChargeDuration(e.getItemStack(),p)+10f' in code
+assert 'CrossbowItem.getChargeDuration(e.getItemStack(),p)' in code
 assert 'Math.clamp(' in code
+assert '+10f' not in code.split('float pull=')[1].split(';')[0]
 assert 'crossbowWrist(pose,sign,swing,pull)' in code
 assert 'crossbowKick(p,mc.level,e.getItemStack(),e.getHand(),e.getPartialTick())' in code
 assert 'renderGrip(e,sign)' in code

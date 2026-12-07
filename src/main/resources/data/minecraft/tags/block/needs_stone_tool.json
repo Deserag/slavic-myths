@@ -1,6 +1,21 @@
 {
   "replace": false,
   "values": [
-    "slavicmyths:bog_iron_ore"
+    "slavicmyths:bog_iron_ore",
+    "slavicmyths:livingstone_ore",
+    "slavicmyths:infernal_furnace",
+    "slavicmyths:sulfur_ore",
+    "slavicmyths:deepslate_sulfur_ore",
+    "slavicmyths:fire_coal_ore",
+    "slavicmyths:copper_bricks",
+    "slavicmyths:copper_bricks_stairs",
+    "slavicmyths:copper_bricks_slab",
+    "slavicmyths:copper_bricks_wall",
+    "slavicmyths:oxidized_copper_bricks",
+    "slavicmyths:oxidized_copper_bricks_stairs",
+    "slavicmyths:oxidized_copper_bricks_slab",
+    "slavicmyths:oxidized_copper_bricks_wall",
+    "slavicmyths:copper_pillar",
+    "slavicmyths:oxidized_copper_pillar"
   ]
 }

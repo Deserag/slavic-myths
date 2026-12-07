@@ -19,6 +19,6 @@ public abstract class GorynychArrowDamageMixin {
     @Redirect(method="onHitEntity",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private boolean slavicmyths$volley(Entity entity,DamageSource source,float amount) {
         var arrow=(AbstractArrow)(Object)this;
-        return entity.hurt(entity instanceof LivingEntity target?CrossbowDamage.source(arrow,target,source):source,CrossbowDamage.impactDamage(arrow,amount));
+        return org.slavicmyths.morozko.FrostMirrorProjectiles.hurt(arrow,entity,entity instanceof LivingEntity target?CrossbowDamage.source(arrow,target,source):source,CrossbowDamage.impactDamage(arrow,amount));
     }
 }

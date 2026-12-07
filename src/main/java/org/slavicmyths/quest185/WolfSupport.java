@@ -1,4 +1,7 @@
 package org.slavicmyths.quest185;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;

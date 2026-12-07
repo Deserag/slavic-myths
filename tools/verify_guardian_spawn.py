@@ -51,7 +51,7 @@ def main():
    for locale in ('ru_ru','en_us'):
     need(f'item.slavicmyths.{egg}' in json.loads(jar.read(f'assets/slavicmyths/lang/{locale}.json')),'egg localization')
  world=(R/'src/main/java/org/slavicmyths/guardians/GuardianWorld.java').read_text()
- entity=(R/'src/main/java/org/slavicmyths/guardians/GuardianEntity.java').read_text()
+ entity=(R/'src/main/java/org/slavicmyths/entity/boss/guardians/GuardianEntity.java').read_text()
  piece=(R/'src/main/java/org/slavicmyths/sanctuary/SanctuaryPiece.java').read_text()
  need('server.getServer().execute(()->org.slavicmyths.guardians.GuardianWorld.generated' in piece,'population dispatched on server thread')
  need('if(!loaded(w,chamber(n)))return' in world,'population waits for loaded chamber')

@@ -16,13 +16,20 @@ import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 import top.theillusivec4.curios.api.client.ICurioRenderer;
 
 /** Existing geometry stays in its renderers; common items do not load client classes. */
-@EventBusSubscriber(modid="slavicmyths", bus=EventBusSubscriber.Bus.MOD, value=Dist.CLIENT)
 public final class CuriosAccessories implements ICurioRenderer {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            for(int i=0;i<org.slavicmyths.content.accessories.EarlyAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.EarlyAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.EarlyAccessories.item(spec.id()),()->new EarlyAccessoryRenderer(spec,index));}
+            for(int i=0;i<org.slavicmyths.content.accessories.NetherAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.NetherAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.NetherAccessories.item(spec.id()),()->new NetherAccessoryRenderer(spec,index));}
+            for(int i=0;i<org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.winter.RegionalWinterAccessories.item(spec.id()),()->new RegionalWinterAccessoryRenderer(spec,index));}
+            for(int i=0;i<org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.desert.RegionalDesertAccessories.item(spec.id()),()->new RegionalDesertAccessoryRenderer(spec,index));}
+            for(int i=0;i<org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.savanna.RegionalSavannaAccessories.item(spec.id()),()->new RegionalSavannaAccessoryRenderer(spec,index));}
+            for(int i=0;i<org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.item(spec.id()),()->new RegionalBadlandsAccessoryRenderer(spec,index));}
             CuriosRendererRegistry.register(org.slavicmyths.finist.FinistItems.QUIVER.get(), FinistQuiverRenderer::new);
-            CuriosRendererRegistry.register(org.slavicmyths.accessories.Accessories.ITEMS.get("podvey_belt").get(), () -> new NewAccessoryRenderer(true));
-            CuriosRendererRegistry.register(org.slavicmyths.accessories.Accessories.ITEMS.get("leshy_necklace").get(), () -> new NewAccessoryRenderer(false));
+            CuriosRendererRegistry.register(org.slavicmyths.content.accessories.savanna.SteppeCloak.ITEM.get(), SteppeCloakRenderer::new);
+            CuriosRendererRegistry.register(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.CROWN), BadlandsCrownRenderer::new);
+            CuriosRendererRegistry.register(org.slavicmyths.content.accessories.Accessories.ITEMS.get("podvey_belt").get(), () -> new NewAccessoryRenderer(true));
+            CuriosRendererRegistry.register(org.slavicmyths.content.accessories.Accessories.ITEMS.get("leshy_necklace").get(), () -> new NewAccessoryRenderer(false));
             CuriosRendererRegistry.register(ModItems.POYAS_TUGARINA.get(), CuriosAccessories::new);
             CuriosRendererRegistry.register(ModItems.ODNOGLAZYY_OBEREG.get(), CuriosAccessories::new);
             CuriosRendererRegistry.register(ModItems.OBEREG_PADAYUSCHEY_ZVEZDY.get(), CuriosAccessories::new);

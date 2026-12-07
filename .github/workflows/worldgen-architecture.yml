@@ -1,0 +1,291 @@
+name: Worldgen architecture verification
+on:
+  push:
+    branches: [refactor/worldgen-architecture]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worldgen-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/refactoring/command_registration_audit.py
+      - run: python tools/refactoring/entity_architecture_inventory.py
+      - run: python tools/refactoring/entity_dependency_inventory.py --self-test
+      - run: python tools/refactoring/entity_dependency_inventory.py
+      - run: python tools/refactoring/entity_migration_contract.py
+      - run: python tools/refactoring/desert_rules_contract.py
+      - run: python tools/refactoring/desert_registry_contract.py
+      - run: python tools/refactoring/desert_attribute_contract.py
+      - run: python tools/refactoring/desert_persistence_contract.py
+      - run: python tools/refactoring/desert_ai_contract.py
+      - run: python tools/refactoring/desert_encounter_contract.py
+      - run: python tools/refactoring/desert_sync_contract.py
+      - run: python tools/refactoring/desert_targeting_contract.py
+      - run: python tools/refactoring/badlands_component_inventory.py
+      - run: python tools/refactoring/badlands_attribute_contract.py
+      - run: python tools/refactoring/badlands_registry_contract.py
+      - run: python tools/refactoring/badlands_stone_contract.py
+      - run: python tools/refactoring/badlands_ai_contract.py
+      - run: python tools/refactoring/badlands_kingdom_ai_contract.py
+      - run: python tools/refactoring/badlands_vulture_ai_contract.py
+      - run: python tools/refactoring/badlands_vulture_patrol_contract.py
+      - run: python tools/refactoring/badlands_vulture_flock_contract.py
+      - run: python tools/refactoring/badlands_vulture_encounter_contract.py
+      - run: python tools/refactoring/badlands_minion_ai_contract.py
+      - run: python tools/refactoring/badlands_basilisk_hazards_contract.py
+      - run: python tools/refactoring/badlands_aspid_blade_contract.py
+      - run: python tools/refactoring/badlands_clay_projectile_contract.py
+      - run: python tools/refactoring/badlands_clay_terrain_contract.py
+      - run: python tools/refactoring/badlands_griffon_grab_contract.py
+      - run: python tools/refactoring/badlands_area_combat_contract.py
+      - run: python tools/refactoring/poloz_component_inventory.py
+      - run: python tools/refactoring/poloz_rules_registry_contract.py
+      - run: python tools/refactoring/poloz_geometry_ai_contract.py
+      - run: python tools/refactoring/poloz_state_contract.py
+      - run: python tools/refactoring/poloz_execution_contract.py
+      - run: python tools/refactoring/poloz_encounter_contract.py
+      - run: python tools/refactoring/poloz_movement_contract.py
+      - run: python tools/refactoring/poloz_goals_contract.py
+      - run: python tools/refactoring/poloz_terrain_contract.py
+      - run: python tools/refactoring/poloz_sync_contract.py
+      - run: python tools/refactoring/poloz_scalar_persistence_contract.py
+      - run: python tools/refactoring/gorynych_rules_registry_contract.py
+      - run: python tools/refactoring/gorynych_grab_breath_contract.py
+      - run: python tools/refactoring/gorynych_head_contract.py
+      - run: python tools/refactoring/gorynych_body_contract.py
+      - run: python tools/refactoring/gorynych_movement_contract.py
+      - run: python tools/refactoring/gorynych_persistence_contract.py
+      - run: python tools/refactoring/gorynych_sync_contract.py
+      - run: python tools/refactoring/sisters_registry_contract.py
+      - run: python tools/refactoring/viy_gaze_hold_contract.py
+      - run: python tools/refactoring/viy_attack_contract.py
+      - run: python tools/refactoring/sister_pair_combat_contract.py
+      - run: python tools/refactoring/sisters_persistence_contract.py
+      - run: python tools/refactoring/gluheya_hunt_contract.py
+      - run: python tools/refactoring/ledeya_archery_contract.py
+      - run: python tools/refactoring/sisters_heavy_combat_contract.py
+      - run: python tools/refactoring/gluheya_bell_contract.py
+      - run: python tools/refactoring/agneya_combat_contract.py
+      - run: python tools/refactoring/viy_gaze_history_contract.py
+      - run: python tools/refactoring/sisters_attack_selection_contract.py
+      - run: python tools/refactoring/sister_pair_ai_contract.py
+      - run: python tools/refactoring/sisters_sync_contract.py
+      - run: python tools/refactoring/sisters_hazards_contract.py
+      - run: python tools/refactoring/underground_registry_persistence_contract.py
+      - run: python tools/refactoring/underground_common_contract.py
+      - run: python tools/refactoring/underground_sync_contract.py
+      - run: python tools/refactoring/underground_selection_contract.py
+      - run: python tools/refactoring/kladovik_combat_contract.py
+      - run: python tools/refactoring/underground_attack_execution_contract.py
+      - run: python tools/refactoring/underground_variant_contract.py
+      - run: python tools/refactoring/underground_native_ai_contract.py
+      - run: python tools/refactoring/underground_combat_rules_contract.py
+      - run: python tools/refactoring/guardian_registry_rules_contract.py
+      - run: python tools/refactoring/higher_mor_rules_contract.py
+      - run: python tools/refactoring/morovoy_registry_rules_contract.py
+      - run: python tools/refactoring/ninemor_rules_registry_contract.py
+      - run: python tools/refactoring/ninemor_sync_contract.py
+      - run: python tools/refactoring/winter_boss_contract.py
+      - run: python tools/refactoring/winter_sync_contract.py
+      - run: python tools/refactoring/marine_boss_contract.py
+      - name: Marine boss ordered rule differential
+        run: |
+          mkdir -p build/refactoring/marine
+          javac --release 21 -d build/refactoring/marine src/main/java/org/slavicmyths/entity/boss/marine/rules/{DeepSeaSerpentRules,OceanZmeyRules,TsarPikeRules,StratimBirdRules,PharaohkaRules,ZhelvaRules}.java tools/refactoring/MarineRulesOffline.java
+          java -cp build/refactoring/marine org.slavicmyths.refactoring.MarineRulesOffline
+      - name: Winter boss rule differential
+        run: |
+          mkdir -p build/refactoring/winter
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/entity/boss/winter/rules/WolverineRules.java src/main/java/org/slavicmyths/entity/boss/winter/rules/OwlRules.java src/main/java/org/slavicmyths/entity/boss/winter/captain/rules/CaptainRules.java tools/refactoring/WinterRulesOffline.java
+          java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterRulesOffline
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/entity/boss/winter/icequeen/rules/QueenCombatRules.java src/main/java/org/slavicmyths/entity/boss/winter/morozko/rules/MorozkoAttackRules.java src/main/java/org/slavicmyths/entity/boss/winter/karachun/rules/KarachunAttackRules.java tools/refactoring/WinterTrialRulesOffline.java
+          java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterTrialRulesOffline
+      - run: python tools/refactoring/badlands_copper_hazard_contract.py
+      - run: python tools/refactoring/badlands_minion_persistence_contract.py
+      - run: python tools/refactoring/badlands_boss_persistence_contract.py
+      - run: python tools/refactoring/badlands_guard_registry_contract.py
+      - run: python tools/refactoring/badlands_encounter_contract.py
+      - run: python tools/refactoring/badlands_sync_contract.py
+      - run: python tools/refactoring/repository_data_inventory.py --self-test
+      - run: python tools/refactoring/repository_data_inventory.py
+      - run: python tools/refactoring/nether_biome_contract.py
+      - run: python tools/refactoring/biome_tag_contract.py
+      - run: python tools/refactoring/biome_policy_contract.py
+      - run: python tools/refactoring/geology_inventory.py
+      - run: python tools/refactoring/structure_inventory.py
+      - run: python tools/refactoring/structure_terrain_contract.py
+      - run: python tools/refactoring/dungeon_architecture_contract.py
+      - run: python tools/refactoring/biome_inventory.py --self-test
+      - run: python tools/refactoring/biome_inventory.py --baseline 0e31bb992b6bfac2fccf86d9c9a939045a1f9469
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worldgen-biomes
+          path: |
+            build/reports/commands-offline/registration-audit.json
+            build/reports/refactoring/repository-data.json
+            build/reports/refactoring/entity-architecture.json
+            build/reports/refactoring/entity-dependencies.json
+            build/reports/refactoring/desert-rules-consumers.txt
+            build/reports/refactoring/desert-component-consumers.txt
+            build/reports/refactoring/badlands-component-consumers.txt
+            build/reports/refactoring/worldgen-biomes.json
+            build/reports/refactoring/worldgen-structures.json
+            build/reports/refactoring/worldgen-geology.json
+          if-no-files-found: error
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Desert phase differential regression
+        run: |
+          mkdir -p build/refactoring/desert-phase
+          javac --release 21 -d build/refactoring/desert-phase src/main/java/org/slavicmyths/entity/boss/shared/DesertPhaseRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java src/main/java/org/slavicmyths/desert/HalaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/IndrikRules.java src/main/java/org/slavicmyths/desert/IndrikRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/LamyaRules.java src/main/java/org/slavicmyths/desert/LamyaRules.java src/main/java/org/slavicmyths/entity/boss/desert/rules/SandKingRules.java src/main/java/org/slavicmyths/desert/SandKingRules.java tools/refactoring/DesertPhaseOffline.java
+          java -cp build/refactoring/desert-phase org.slavicmyths.refactoring.DesertPhaseOffline
+      - name: Badlands rule and shared geometry regression
+        run: |
+          mkdir -p build/refactoring/badlands-rules
+          javac --release 21 -d build/refactoring/badlands-rules src/main/java/org/slavicmyths/entity/boss/badlands/rules/AspidRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/BasiliskRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/ClayGolemRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/GoldLizardRules.java src/main/java/org/slavicmyths/entity/boss/badlands/rules/GriffonBossRules.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/AspidCombatPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/BasiliskGeometry.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/BasiliskPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/ClayGolemGeometry.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/ClayGolemPose.java src/main/java/org/slavicmyths/entity/boss/badlands/geometry/GriffonBossPose.java src/main/java/org/slavicmyths/badlands/ClayGolemBurialPlan.java tools/badlands-tests/AspidRulesTest.java tools/badlands-tests/ClayGolemRulesTest.java tools/badlands-tests/GoldLizardRulesTest.java tools/badlands-tests/GriffonBossRulesTest.java tools/basilisk-runtime/BasiliskContractTest.java
+          java -cp build/refactoring/badlands-rules org.slavicmyths.badlands.AspidRulesTest
+          java -cp build/refactoring/badlands-rules ClayGolemRulesTest
+          java -cp build/refactoring/badlands-rules GoldLizardRulesTest
+          java -cp build/refactoring/badlands-rules GriffonBossRulesTest
+          java -cp build/refactoring/badlands-rules org.slavicmyths.badlands.BasiliskContractTest
+      - name: Badlands attack selection differential regression
+        run: |
+          javac --release 21 -cp build/refactoring/badlands-rules -d build/refactoring/badlands-rules src/main/java/org/slavicmyths/entity/boss/badlands/ai/AspidAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/BadlandsAttackChoice.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/BasiliskAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/ClayGolemAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/CopperMistressAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/GoldLizardAttackAI.java src/main/java/org/slavicmyths/entity/boss/badlands/ai/GriffonBossAttackAI.java tools/refactoring/BadlandsAttackSelectionOffline.java
+          java -cp build/refactoring/badlands-rules org.slavicmyths.refactoring.BadlandsAttackSelectionOffline
+      - name: Poloz balance offline regression
+        run: |
+          mkdir -p build/refactoring/poloz
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/rules/PolozRules.java src/main/java/org/slavicmyths/poloz/PolozRules.java tools/refactoring/PolozBalanceOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozBalanceOffline
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/ai/PolozAttackAI.java tools/refactoring/PolozAttackAIOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozAttackAIOffline
+          javac --release 21 -d build/refactoring/poloz src/main/java/org/slavicmyths/entity/boss/serpent/poloz/combat/PolozDamageLedger.java tools/refactoring/PolozDamageLedgerOffline.java
+          java -cp build/refactoring/poloz org.slavicmyths.refactoring.PolozDamageLedgerOffline
+      - name: Boss threat scoring differential regression
+        run: |
+          mkdir -p build/refactoring/threat-scoring
+          javac --release 21 -d build/refactoring/threat-scoring src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatScoring.java tools/refactoring/BossThreatScoringOffline.java src/main/java/org/slavicmyths/entity/boss/targeting/BossThreatLedger.java tools/refactoring/BossThreatLedgerOffline.java
+          java -cp build/refactoring/threat-scoring org.slavicmyths.entity.boss.targeting.BossThreatScoringOffline
+          java -cp build/refactoring/threat-scoring org.slavicmyths.entity.boss.targeting.BossThreatLedgerOffline
+      - name: Dungeon baseline and offline regression
+        run: python tools/refactoring/dungeon_architecture_contract.py --offline
+      - name: Terrain sampling regression
+        run: |
+          mkdir -p build/refactoring/terrain-grid
+          javac --release 21 -d build/refactoring/terrain-grid src/main/java/org/slavicmyths/world/structures/TerrainGrid.java tools/refactoring/TerrainGridOffline.java
+          java -cp build/refactoring/terrain-grid org.slavicmyths.refactoring.TerrainGridOffline
+      - name: Structure profile regression
+        run: |
+          mkdir -p build/refactoring/structure-profiles
+          javac --release 21 -d build/refactoring/structure-profiles src/main/java/org/slavicmyths/world/structures/StructureFamilies.java src/main/java/org/slavicmyths/world/structures/StructureProfileCatalog.java tools/refactoring/StructureProfileOffline.java
+          java -cp build/refactoring/structure-profiles org.slavicmyths.refactoring.StructureProfileOffline
+      - name: Structure family regression
+        run: |
+          mkdir -p build/refactoring/structure-families
+          javac --release 21 -d build/refactoring/structure-families src/main/java/org/slavicmyths/world/structures/StructureFamilies.java tools/refactoring/StructureFamiliesOffline.java
+          java -cp build/refactoring/structure-families org.slavicmyths.refactoring.StructureFamiliesOffline
+      - name: Vegetation ordered plan and RNG parity
+        run: python tools/refactoring/vegetation_parity.py
+      - name: Geology numerical regression
+        run: |
+          mkdir -p build/refactoring/geology
+          javac --release 21 -d build/refactoring/geology src/main/java/org/slavicmyths/world/terrain/DeterministicNoise.java src/main/java/org/slavicmyths/blackcinder/CinderTerrainProfile.java src/main/java/org/slavicmyths/industry/BogIronRules.java src/main/java/org/slavicmyths/navya/NavyaProfile.java tools/refactoring/RegionalTerrainOffline.java tools/refactoring/GeologyRulesOffline.java tools/navya-tests/org/slavicmyths/verify/NavyaProfileCheck.java
+          java -cp build/refactoring/geology org.slavicmyths.refactoring.RegionalTerrainOffline
+          java -cp build/refactoring/geology org.slavicmyths.refactoring.GeologyRulesOffline
+          java -cp build/refactoring/geology org.slavicmyths.verify.NavyaProfileCheck
+      - name: Site request bookkeeping regression
+        run: |
+          mkdir -p build/refactoring/site-requests
+          javac --release 21 -d build/refactoring/site-requests src/main/java/org/slavicmyths/worldgen/SiteChunkRequests.java tools/refactoring/SiteChunkRequestsOffline.java
+          java -cp build/refactoring/site-requests org.slavicmyths.worldgen.SiteChunkRequestsOffline
+      - name: Guardian attack priority and rule differential regression
+        run: |
+          mkdir -p build/refactoring/guardians
+          javac --release 21 -d build/refactoring/guardians src/main/java/org/slavicmyths/entity/boss/guardians/rules/GuardianCombatRules.java src/main/java/org/slavicmyths/entity/boss/guardians/ai/GuardianAttackSelection.java tools/refactoring/GuardianCombatOffline.java
+          java -cp build/refactoring/guardians org.slavicmyths.refactoring.GuardianCombatOffline
+      - name: Higher Mor rule and lazy priority regression
+        run: |
+          mkdir -p build/refactoring/higher-mor
+          javac --release 21 -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/rules/HigherPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/HigherRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/MorPresenceRules.java src/main/java/org/slavicmyths/entity/boss/mor/higher/ai/HigherAttackSelection.java tools/refactoring/HigherMorRulesOffline.java
+          java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorRulesOffline
+          javac --release 21 -cp build/refactoring/higher-mor -d build/refactoring/higher-mor src/main/java/org/slavicmyths/entity/boss/mor/higher/combat/HigherHitLedger.java tools/refactoring/HigherMorExecutionOffline.java
+          java -cp build/refactoring/higher-mor org.slavicmyths.refactoring.HigherMorExecutionOffline
+      - name: Morovoy attack order and rule regression
+        run: |
+          mkdir -p build/refactoring/morovoy
+          javac --release 21 -d build/refactoring/morovoy src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyZmeyCombatRules.java src/main/java/org/slavicmyths/entity/boss/mor/morovoy/rules/MorovoyRavenRules.java src/main/java/org/slavicmyths/morovoy/MorovoyZmeyRules.java tools/refactoring/MorovoyRulesOffline.java
+          java -cp build/refactoring/morovoy org.slavicmyths.refactoring.MorovoyRulesOffline
+          javac --release 21 -cp build/refactoring/morovoy -d build/refactoring/morovoy src/main/java/org/slavicmyths/entity/boss/mor/morovoy/ai/ZmeyAttackTimeline.java tools/refactoring/ZmeyAttackTimelineOffline.java
+          java -cp build/refactoring/morovoy org.slavicmyths.refactoring.ZmeyAttackTimelineOffline
+          javac --release 21 -cp build/refactoring/morovoy -d build/refactoring/morovoy tools/refactoring/RavenAttackRulesOffline.java
+          java -cp build/refactoring/morovoy org.slavicmyths.refactoring.RavenAttackRulesOffline
+      - name: Nine Mor packed head scheduler and RNG regression
+        run: |
+          mkdir -p build/refactoring/ninemor
+          javac --release 21 -d build/refactoring/ninemor src/main/java/org/slavicmyths/entity/boss/mor/ninemor/rules/NineMorCombatRules.java tools/refactoring/NineMorRulesOffline.java
+          java -cp build/refactoring/ninemor org.slavicmyths.refactoring.NineMorRulesOffline
+      - name: Entity shared AI and boss label regression
+        run: |
+          mkdir -p build/refactoring/entity
+          javac --release 21 -d build/refactoring/entity src/main/java/org/slavicmyths/entity/ai/AttackTimeline.java src/main/java/org/slavicmyths/entity/boss/BossHealthDisplay.java tools/refactoring/EntityArchitectureOffline.java
+          java -cp build/refactoring/entity org.slavicmyths.entity.boss.EntityArchitectureOffline
+      - name: Settlement climate numerical regression
+        run: |
+          mkdir -p build/refactoring/settlement-climate
+          javac --release 21 -d build/refactoring/settlement-climate src/main/java/org/slavicmyths/world/biomes/SettlementClimate.java tools/refactoring/SettlementClimateOffline.java
+          java -cp build/refactoring/settlement-climate org.slavicmyths.refactoring.SettlementClimateOffline
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - run: chmod +x gradlew && ./gradlew --no-daemon -I tools/refactoring/dungeon_persistence.init.gradle -I tools/refactoring/entity_layout.init.gradle clean build --console=plain
+      - name: Compile desert GameTest sources without running a game
+        run: ./gradlew --no-daemon -PdesertCheck compileDesertCheckJava --console=plain
+      - name: Compile badlands GameTest sources without running a game
+        run: ./gradlew --no-daemon -PbadlandsCheck compileBadlandsCheckJava --console=plain
+      - name: Compile Poloz GameTest sources without running a game
+        run: ./gradlew --no-daemon -I tools/poloz-runtime.init.gradle compilePolozRuntimeJava --console=plain
+      - name: Compile Gluheya and Viy GameTest sources without running a game
+        run: ./gradlew --no-daemon -I tools/refactoring/sisters_tests.init.gradle compileSistersArchitectureTests --console=plain
+      - name: Underground rules, SavedData and model offline regression (no game launch)
+        run: ./gradlew --no-daemon -I tools/underground-offline.gradle undergroundOfflineChecks --console=plain
+      - name: Guardian actual NBT and world-record health migration (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/guardians_offline.init.gradle -I tools/guardian-offline.gradle guardianPersistenceOffline guardianOfflineChecks --console=plain
+      - name: Higher Mor actual NBT and historical Likho policy checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/higher_mor_offline.init.gradle higherMorPersistenceOffline higherMorLikho193Offline higherMorLikho93Offline --console=plain
+      - name: Morovoy actual NBT and hazard schema checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/morovoy_offline.init.gradle morovoyPersistenceOffline --console=plain
+      - name: Nine Mor actual NBT schema checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/ninemor_offline.init.gradle nineMorPersistenceOffline --console=plain
+      - name: Winter boss native NBT and migration checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/winter_offline.init.gradle winterPersistenceOffline --console=plain
+      - name: Marine boss native NBT checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/marine_offline.init.gradle marinePersistenceOffline --console=plain
+      - name: Real Brigadier command catalog and compatibility regression
+        run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: command-catalog
+          path: |
+            build/reports/commands-offline/
+            build/reports/refactoring/entity-class-layout.json
+          if-no-files-found: warn

@@ -65,7 +65,7 @@ def main():
  calls=(R/'src/main/java/org/slavicmyths/skim/HeroCalls.java').read_text(encoding='utf-8')
  assert 'count(p)>=(polozParty?3:2)' in calls and 'PolozEvent.active(w)&&!id.equals("finist")' in calls
  # Existing entity state/ownership and server lifetime logic must remain unchanged.
- protected=['src/main/java/org/slavicmyths/bogatyr/IlyaEntity.java','src/main/java/org/slavicmyths/marinka/DobrynyaEntity.java','src/main/java/org/slavicmyths/skim/AlyoshaEntity.java','src/main/java/org/slavicmyths/finist/FinistEntity.java','src/main/java/org/slavicmyths/kalin/KalinParty.java','src/main/java/org/slavicmyths/skim/HeroCalls.java']
+ protected=['src/main/java/org/slavicmyths/entity/boss/bogatyr/core/IlyaEntity.java','src/main/java/org/slavicmyths/entity/boss/bogatyr/marinka/DobrynyaEntity.java','src/main/java/org/slavicmyths/entity/boss/bogatyr/skim/AlyoshaEntity.java','src/main/java/org/slavicmyths/entity/boss/bogatyr/finist/FinistEntity.java','src/main/java/org/slavicmyths/kalin/KalinParty.java','src/main/java/org/slavicmyths/skim/HeroCalls.java']
  for p in protected:assert subprocess.check_output(['git','show','9120c67b:'+p],cwd=R).decode().replace('\r\n','\n')==(R/p).read_text(encoding='utf-8'),p
  config=(R/'src/main/java/org/slavicmyths/bogatyr/HeroHudConfig.java').read_text(encoding='utf-8-sig');assert 'net.minecraft.client' not in config
  langs={l:json.loads((R/f'src/main/resources/assets/slavicmyths/lang/{l}.json').read_text(encoding='utf-8')) for l in ('ru_ru','en_us')}

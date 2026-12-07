@@ -1,4 +1,7 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -54,11 +57,17 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
         if(!preparedTerrain&&!name.equals("cart"))org.slavicmyths.worldgen.FoundationApproach.place(w,g,clip,templatePosition,template.getSize().getX()/2,8,Blocks.SPRUCE_STAIRS.defaultBlockState());
         return;
     }
+    private String earlyLoot(BlockPos pos){
+        String base=org.slavicmyths.loot.StructureRewards276.camp(total>=7,name);
+        if(!base.endsWith("_main"))return base;
+        var first=template.filterBlocks(templatePosition,placeSettings,Blocks.STRUCTURE_BLOCK,false).stream().filter(i->i.nbt()!=null&&i.nbt().getString("metadata").startsWith("loot:")).map(StructureTemplate.StructureBlockInfo::pos).min(java.util.Comparator.comparingLong(BlockPos::asLong));
+        return first.isPresent()&&first.get().equals(pos)?"early_accessories/camp_"+(total>=7?2:1):base;
+    }
     protected void handleDataMarker(String marker,BlockPos pos,ServerLevelAccessor world,RandomSource random,BoundingBox clip){
         if(!clip.isInside(pos))return;
         if(marker.startsWith("loot:")){
             if(world.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity existing && (existing.getPersistentData().getBoolean("BanditLoot")||existing.getLootTable()!=null||!existing.isEmpty()))return;
-            world.setBlock(pos,Blocks.BARREL.defaultBlockState(),2);if(world.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity){net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest=(net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity)world.getBlockEntity(pos);chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths","chests/bandit_"+(total>=7?"medium":"small"))),camp.getLeastSignificantBits()^pos.asLong());chest.getPersistentData().putBoolean("BanditLoot",true);}return;
+            world.setBlock(pos,Blocks.BARREL.defaultBlockState(),2);if(world.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity){net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity chest=(net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity)world.getBlockEntity(pos);chest.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths",earlyLoot(pos))),camp.getLeastSignificantBits()^pos.asLong());chest.getPersistentData().putBoolean("BanditLoot",true);}return;
         }
         if(!marker.startsWith("spawn:"))return;world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
         String[] parts=marker.split(":");int local=Integer.parseInt(parts[2]),slot=first+local;if(slot<0||slot>=total)return;

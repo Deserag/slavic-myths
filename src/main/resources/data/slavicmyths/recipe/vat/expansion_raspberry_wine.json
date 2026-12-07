@@ -1,0 +1,40 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "MUST",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:raspberry"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 1400,
+  "result": {
+    "id": "slavicmyths:mead_must",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "raspberry_wine"
+      }
+    }
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

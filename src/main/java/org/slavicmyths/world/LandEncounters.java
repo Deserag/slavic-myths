@@ -1,4 +1,12 @@
 package org.slavicmyths.world;
+import org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity;
+import org.slavicmyths.entity.creatures.spirits.PolevikEntity;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.KikimoraEntity;
+import org.slavicmyths.entity.creatures.spirits.IgoshaEntity;
+import org.slavicmyths.entity.creatures.spirits.BannikEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
+import org.slavicmyths.entity.boss.hunt.OvinnikEntity;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -20,7 +28,6 @@ import net.neoforged.neoforge.event.level.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import org.slavicmyths.registry.ModEntities;
-import org.slavicmyths.entity.*;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class LandEncounters {
     public static void placements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event){

@@ -32,7 +32,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 /** Hand-authored templates: stable names and seeds persist with standard StructureStart NBT. */
 public final class SwampPiece extends TemplateStructurePiece {
     private String name;private long seed;private boolean encounterProcessed;private final java.util.Set<Long> processedMarkers=new java.util.HashSet<>();
-    SwampPiece(StructureTemplateManager manager,String name,BlockPos pos,long seed) {
+    public SwampPiece(StructureTemplateManager manager,String name,BlockPos pos,long seed) {
         super(SwampStructures.PIECE.get(),0,manager,ResourceLocation.fromNamespaceAndPath("slavicmyths","swamp/"+name),"slavicmyths:swamp/"+name,settings(),pos);this.name=name;this.seed=seed;this.templatePosition=pos;load(manager);
     }
     public SwampPiece(StructureTemplateManager manager,CompoundTag nbt) {
@@ -83,12 +83,12 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
         if(!box.isInside(pos))return;
         if(marker.startsWith("loot:")) {
             var existing=world.getBlockEntity(pos);
-            if(existing instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity&&existing.getPersistentData().getBoolean("SlavicSwampLoot"))return;
+            if(existing instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container&&(existing.getPersistentData().getBoolean("SlavicSwampLoot")||container.getLootTable()!=null||!container.isEmpty()))return;
             Random choice=new Random(seed^pos.asLong());
             if(!name.startsWith("v097_")&&((marker.endsWith("_home")&&choice.nextInt(4)==0)||(marker.endsWith("_remnants")&&choice.nextBoolean())))return;
             world.setBlock(pos,Blocks.BARREL.defaultBlockState(),2);
             if(world.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container){
-                container.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths","chests/"+marker.substring(5))),seed^pos.asLong());
+                container.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths",org.slavicmyths.loot.OverworldRewards276.swamp(name,marker.substring(5),pos.getX()-templatePosition.getX(),pos.getY()-templatePosition.getY(),pos.getZ()-templatePosition.getZ()))),seed^pos.asLong());
                 container.getPersistentData().putBoolean("SlavicSwampLoot",true);container.setChanged();
             }
         } else if(marker.startsWith("encounter:")) {
@@ -103,7 +103,7 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
             if(mob==null)return;
             mob.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);
             if(!world.noCollision(mob))return;
-            if(mob instanceof org.slavicmyths.entity.LandSpiritEntity spirit)spirit.home=pos;
+            if(mob instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit)spirit.home=pos;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(pos),net.minecraft.world.entity.MobSpawnType.STRUCTURE,null);
             if(elite){mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(112);mob.setHealth(112);mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(9);mob.setCustomName(net.minecraft.network.chat.Component.translatable("entity.slavicmyths.bolotnik_elite"));}
             mob.setPersistenceRequired();world.addFreshEntity(mob);

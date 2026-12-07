@@ -1,6 +1,6 @@
 package org.slavicmyths.verify;
 
-import org.slavicmyths.rpg.RuneBase;
+import org.slavicmyths.content.runes.RuneBase;
 import org.slavicmyths.kurgan.*;
 import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonParser;
@@ -15,7 +15,7 @@ public final class RuneFoundationOffline {
     private static void check(boolean value,String message){checks++;if(!value)throw new AssertionError(message);}
     public static void main(String[] args){
         for(int tier=-1;tier<=4;tier++)for(String material:List.of("iron","gold","coal","lapis","diamond","perunite","unknown","")) {
-            boolean valid=tier==1&&(material.equals("iron")||material.equals("gold"))||tier==2&&(material.equals("diamond")||material.equals("perunite"))||tier==3&&material.equals("perunite");
+            boolean valid=tier==1&&(material.equals("iron")||material.equals("gold"))||tier==2&&(material.equals("diamond")||material.equals("perunite"))||(tier==3||tier==4)&&material.equals("perunite");
             check(RuneBase.valid(tier,material)==valid,"Tier/material admission");
             var raw=JsonParser.parseString("{\"tier\":"+tier+",\"material\":\""+material+"\"}");
             check(RuneBase.CODEC.parse(JsonOps.INSTANCE,raw).result().isPresent()==valid,"Codec validation");

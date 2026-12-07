@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:rewards276/camp_2_main"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/common",
+          "weight": 93
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/uncommon",
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/common",
+          "weight": 93
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "slavicmyths:early_accessories/uncommon",
+          "weight": 7
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.6
+        }
+      ]
+    }
+  ]
+}

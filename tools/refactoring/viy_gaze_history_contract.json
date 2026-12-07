@@ -1,0 +1,25 @@
+{
+  "baseline": "85b51f5d847a9b4d1d3311f236c061253128ff24",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/combat/ViyGaze.java",
+  "edits": [
+    {
+      "old": "private final Map<UUID,GazeMeter> meters=new HashMap<>();\n    private static final class GazeMeter {\n        int on,off;\n        long lastContact;\n        final ArrayDeque<Long> glances=new ArrayDeque<>();\n    }",
+      "new": "private final ViyGazeHistory history=new ViyGazeHistory();"
+    },
+    {
+      "old": "            GazeMeter meter=meters.computeIfAbsent(p.getUUID(),id->new GazeMeter());\n            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();\n            if(held.test(p.getUUID()))continue;\n            boolean looking=seesEye(boss,world,p,valid);\n            if(looking){\n                meter.lastContact=now;meter.off=0;meter.on++;\n                if(meter.on>=LOOK_TICKS){curse.accept(p);meter.on=0;meter.glances.clear();}\n            }else{\n                meter.off++;\n                if(meter.off==3){\n                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);\n                    meter.on=0;\n                    if(meter.glances.size()>=GLANCE_COUNT){curse.accept(p);meter.glances.clear();}\n                }\n            }",
+      "new": "            history.observe(p.getUUID(),now,()->held.test(p.getUUID()),()->seesEye(boss,world,p,valid),()->curse.accept(p));"
+    },
+    {
+      "old": "if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);",
+      "new": "history.prune(now);"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/ViyGazeHistory.java": [
+      "private final Map<UUID,GazeMeter> meters=new HashMap<>();\n    private static final class GazeMeter {\n        int on,off;\n        long lastContact;\n        final ArrayDeque<Long> glances=new ArrayDeque<>();\n    }",
+      "public void observe(UUID id,long now,BooleanSupplier held,BooleanSupplier looks,Runnable curse){\n            GazeMeter meter=meters.computeIfAbsent(id,key->new GazeMeter());\n            while(!meter.glances.isEmpty()&&now-meter.glances.peekFirst()>GAZE_MEMORY)meter.glances.removeFirst();\n            if(held.getAsBoolean())return;\n            boolean looking=looks.getAsBoolean();\n            if(looking){\n                meter.lastContact=now;meter.off=0;meter.on++;\n                if(meter.on>=LOOK_TICKS){curse.run();meter.on=0;meter.glances.clear();}\n            }else{\n                meter.off++;\n                if(meter.off==3){\n                    if(meter.on>=GLANCE_MIN_TICKS&&meter.on<LOOK_TICKS)meter.glances.addLast(now);\n                    meter.on=0;\n                    if(meter.glances.size()>=GLANCE_COUNT){curse.run();meter.glances.clear();}\n                }\n            }\n    }",
+      "public void prune(long now){if(now%100==0)meters.entrySet().removeIf(e->now-e.getValue().lastContact>GAZE_MEMORY);}"
+    ]
+  }
+}

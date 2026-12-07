@@ -1,0 +1,13 @@
+{
+  "baseline": "218d9c5294ac2c79c9e0c16693ce40ca9cb9579d",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/MalachiteGuard.java",
+  "registry": "src/main/java/org/slavicmyths/entity/registry/BadlandsEntityRegistry.java",
+  "attributes": "src/main/java/org/slavicmyths/entity/boss/badlands/rules/BadlandsEntityAttributes.java",
+  "oldField": "ModEntities.ENTITIES.register(\"malachite_guard\",()->EntityType.Builder.of(MalachiteGuard::new,MobCategory.MISC).sized(WIDTH,HEIGHT).clientTrackingRange(10).build(\"slavicmyths:malachite_guard\"))",
+  "newField": "BadlandsEntityRegistry.malachiteGuard(ModEntities.ENTITIES)",
+  "oldCallback": "bus.addListener((EntityAttributeCreationEvent e)->e.put(TYPE.get(),IronGolem.createAttributes()\n            .add(Attributes.MOVEMENT_SPEED,SPEED).add(Attributes.ATTACK_DAMAGE,DAMAGE).build()));",
+  "newCallback": "bus.addListener((EntityAttributeCreationEvent e)->BadlandsEntityRegistry.malachiteGuardAttributes(e,TYPE));",
+  "factory": "    public static DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard>> malachiteGuard(DeferredRegister<EntityType<?>> entities){return entities.register(\"malachite_guard\",()->EntityType.Builder.of(org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard::new,MobCategory.MISC).sized(org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard.WIDTH,org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard.HEIGHT).clientTrackingRange(10).build(\"slavicmyths:malachite_guard\"));}",
+  "attr": "    public static void malachiteGuardAttributes(EntityAttributeCreationEvent event,DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard>> holder){event.put(holder.get(),org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes.malachiteGuard().build());}",
+  "guardAttr": "    public static AttributeSupplier.Builder malachiteGuard(){return IronGolem.createAttributes().add(Attributes.MOVEMENT_SPEED,MalachiteGuard.SPEED).add(Attributes.ATTACK_DAMAGE,MalachiteGuard.DAMAGE);}"
+}

@@ -1,4 +1,9 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.runes.RareRuneRules;
+import org.slavicmyths.content.runes.RareRuneRuntime;
+import org.slavicmyths.content.runes.RuneRuntime;
+import org.slavicmyths.content.runes.RuneVisual;
+import org.slavicmyths.content.runes.Runes;
 
 import java.util.*;
 import net.minecraft.gametest.framework.*;
@@ -14,6 +19,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.*;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 import org.slavicmyths.registry.*;
 import org.slavicmyths.rpg.*;
 import org.slavicmyths.item.ItemState;

@@ -1,0 +1,25 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_chestplate"
+    },
+    {
+      "item": "slavicmyths:bauk_hide"
+    },
+    {
+      "item": "slavicmyths:silver_ingot"
+    },
+    {
+      "item": "slavicmyths:linen_cloth"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:rogue_chestplate",
+    "count": 1
+  },
+  "copy_components": true
+}

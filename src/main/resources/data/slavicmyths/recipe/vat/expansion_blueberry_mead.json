@@ -1,0 +1,40 @@
+{
+  "type": "slavicmyths:vat",
+  "mode": "MUST",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:honey_infusion"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:blueberry"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:water_bucket"
+      },
+      "count": 1
+    }
+  ],
+  "time": 1400,
+  "result": {
+    "id": "slavicmyths:mead_must",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "BrewVariant": "blueberry_mead"
+      }
+    }
+  },
+  "remainders": [
+    {
+      "id": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

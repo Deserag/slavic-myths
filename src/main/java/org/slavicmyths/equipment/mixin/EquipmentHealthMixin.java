@@ -9,5 +9,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public abstract class EquipmentHealthMixin {
     @Inject(method="setHealth",at=@At("RETURN"))
-    private void slavicmyths$health(float health,CallbackInfo ci){org.slavicmyths.equipment.UniqueEquipmentEvents.healthChanged((LivingEntity)(Object)this);}
+    private void slavicmyths$health(float health,CallbackInfo ci){org.slavicmyths.content.armor.unique.UniqueEquipmentEvents.healthChanged((LivingEntity)(Object)this);}
 }

@@ -1,0 +1,41 @@
+{
+  "baseline": "537b28ba43e2f47151fbe7e837f363a3c9734d49",
+  "owner": "org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;",
+      "new": "import org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;\nimport org.slavicmyths.entity.boss.serpent.poloz.ai.PolozMovementAI;\nimport org.slavicmyths.entity.boss.serpent.poloz.ai.PolozTargeting;"
+    },
+    {
+      "old": "private void shoreHeading(ServerLevel w){if(!surfaceWater())return;Vec3 nearest=null;double best=Double.POSITIVE_INFINITY;for(int r:new int[]{16,32})for(int i=0;i<8;i++){double angle=i*Math.PI/4;BlockPos q=blockPosition().offset((int)(Math.cos(angle)*r),0,(int)(Math.sin(angle)*r));if(!w.hasChunkAt(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(!w.getFluidState(q.below()).isEmpty())continue;double d=position().distanceToSqr(Vec3.atBottomCenterOf(q));if(d<best){best=d;nearest=Vec3.atBottomCenterOf(q);}}if(nearest!=null)heading=Mth.rotateIfNecessary(heading,(float)(Math.atan2(nearest.z-getZ(),nearest.x-getX())*180/Math.PI)-90,15);}",
+      "new": "private void shoreHeading(ServerLevel w){PolozMovementAI.shoreHeading(this,w,this::surfaceWater,movementHeading);}"
+    },
+    {
+      "old": "private UUID deferredTarget;private Vec3 aim=Vec3.ZERO,mark=Vec3.ZERO;private float heading;private boolean finished;private long trackReceived;",
+      "new": "private UUID deferredTarget;private Vec3 aim=Vec3.ZERO,mark=Vec3.ZERO;private float heading;private boolean finished;private long trackReceived;\n private final PolozMovementAI.Heading movementHeading=new PolozMovementAI.Heading(){public float get(){return heading;}public void set(float value){heading=value;}};"
+    },
+    {
+      "old": "  double speed=PolozRules.movementSpeed(surfaceWater(),phase());Vec3 direction;\n  if(action()==1&&attackAge>=30&&attackAge<60||action()==2&&attackAge>=40&&attackAge<80){speed=.55;direction=aim;}else if(action()==5){speed=.55;double a=Math.atan2(aim.z,aim.x)+attackAge*.061;Vec3 ring=mark.add(Math.cos(a)*9,0,Math.sin(a)*9);direction=ring.subtract(position()).multiply(1,0,1).normalize();}else {var target=getTarget();if(target!=null){float wanted=(float)(Mth.atan2(target.getZ()-getZ(),target.getX()-getX())*180/Math.PI)-90;heading=Mth.rotateIfNecessary(heading,wanted,15);if(tickCount%20==0)shoreHeading(w);}else if(tickCount%160==0)heading+=random.nextInt(61)-30;direction=Vec3.directionFromRotation(0,heading+(float)Math.sin(tickCount*.055)*5);}\n  if(action()!=0&&action()!=5&&attackAge<windup(action()))speed=0;\n  Vec3 dest=position().add(direction.scale(speed));var pos=BlockPos.containing(dest);if(w.hasChunkAt(pos)&&w.getWorldBorder().isWithinBounds(pos)){int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ());if(action()==2&&!surfaceWater()&&attackAge>=40&&attackAge<100)y-=3;double dy=Math.clamp(y-getY(),-.4,.4);setPos(dest.x,getY()+dy,dest.z);setYRot(heading);}\n",
+      "new": "  PolozMovementAI.move(this,w,this::surfaceWater,()->attackAge,()->aim,()->mark,movementHeading,random,()->shoreHeading(w));\n"
+    },
+    {
+      "old": "private void pickTarget(ServerLevel w){deferredTarget=null;AABB area=getBoundingBox();for(var part:parts)area=area.minmax(part.getBoundingBox());\n  setTarget(w.getEntitiesOfClass(LivingEntity.class,area.inflate(48),e->validVictim(e)&&nearestDistance(e.position())<=48*48&&hasLineOfSight(e)).stream().min(Comparator.comparingDouble(e->nearestDistance(e.position()))).orElse(null));\n }",
+      "new": "private void pickTarget(ServerLevel w){deferredTarget=null;PolozTargeting.pickTarget(this,w);}"
+    },
+    {
+      "old": "private boolean ringSpace(){if(getTarget()==null||isInWater())return false;Vec3 center=getTarget().position();for(int i=0;i<16;i++){double a=i*Math.PI/8;BlockPos p=BlockPos.containing(center.add(Math.cos(a)*9,0,Math.sin(a)*9));if(!level().hasChunkAt(p)||!level().getFluidState(p).isEmpty()||Math.abs(level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())-center.y)>2)return false;for(int y=0;y<4;y++)if(!level().getBlockState(p.above(y)).getCollisionShape(level(),p.above(y)).isEmpty())return false;}return true;}",
+      "new": "private boolean ringSpace(){return PolozTargeting.ringSpace(this);}"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/ai/PolozMovementAI.java": [
+      "public static void shoreHeading(GreatPoloz boss,ServerLevel w,BooleanSupplier water,Heading heading){if(!water.getAsBoolean())return;Vec3 nearest=null;double best=Double.POSITIVE_INFINITY;for(int r:new int[]{16,32})for(int i=0;i<8;i++){double angle=i*Math.PI/4;BlockPos q=boss.blockPosition().offset((int)(Math.cos(angle)*r),0,(int)(Math.sin(angle)*r));if(!w.hasChunkAt(q))continue;q=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,q);if(!w.getFluidState(q.below()).isEmpty())continue;double d=boss.position().distanceToSqr(Vec3.atBottomCenterOf(q));if(d<best){best=d;nearest=Vec3.atBottomCenterOf(q);}}if(nearest!=null)heading.set(Mth.rotateIfNecessary(heading.get(),(float)(Math.atan2(nearest.z-boss.getZ(),nearest.x-boss.getX())*180/Math.PI)-90,15));}",
+      "public static void move(GreatPoloz boss,ServerLevel w,BooleanSupplier water,IntSupplier age,Supplier<Vec3> aim,Supplier<Vec3> mark,Heading heading,RandomSource random,Runnable shore){\n  double speed=PolozRules.movementSpeed(water.getAsBoolean(),boss.phase());Vec3 direction;\n  if(boss.action()==1&&age.getAsInt()>=30&&age.getAsInt()<60||boss.action()==2&&age.getAsInt()>=40&&age.getAsInt()<80){speed=.55;direction=aim.get();}else if(boss.action()==5){speed=.55;double a=Math.atan2(aim.get().z,aim.get().x)+age.getAsInt()*.061;Vec3 ring=mark.get().add(Math.cos(a)*9,0,Math.sin(a)*9);direction=ring.subtract(boss.position()).multiply(1,0,1).normalize();}else {var target=boss.getTarget();if(target!=null){float wanted=(float)(Mth.atan2(target.getZ()-boss.getZ(),target.getX()-boss.getX())*180/Math.PI)-90;heading.set(Mth.rotateIfNecessary(heading.get(),wanted,15));if(boss.tickCount%20==0)shore.run();}else if(boss.tickCount%160==0)heading.set(heading.get()+(random.nextInt(61)-30));direction=Vec3.directionFromRotation(0,heading.get()+(float)Math.sin(boss.tickCount*.055)*5);}\n  if(boss.action()!=0&&boss.action()!=5&&age.getAsInt()<PolozAttackAI.windup(boss.action()))speed=0;\n  Vec3 dest=boss.position().add(direction.scale(speed));var pos=BlockPos.containing(dest);if(w.hasChunkAt(pos)&&w.getWorldBorder().isWithinBounds(pos)){int y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ());if(boss.action()==2&&!water.getAsBoolean()&&age.getAsInt()>=40&&age.getAsInt()<100)y-=3;double dy=Math.clamp(y-boss.getY(),-.4,.4);boss.setPos(dest.x,boss.getY()+dy,dest.z);boss.setYRot(heading.get());}\n }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/ai/PolozTargeting.java": [
+      "public static void pickTarget(GreatPoloz boss,ServerLevel w){AABB area=boss.getBoundingBox();for(var part:boss.parts)area=area.minmax(part.getBoundingBox());\n  boss.setTarget(w.getEntitiesOfClass(LivingEntity.class,area.inflate(48),e->boss.validVictim(e)&&boss.nearestDistance(e.position())<=48*48&&boss.hasLineOfSight(e)).stream().min(Comparator.comparingDouble(e->boss.nearestDistance(e.position()))).orElse(null));\n }",
+      "public static boolean ringSpace(GreatPoloz boss){if(boss.getTarget()==null||boss.isInWater())return false;Vec3 center=boss.getTarget().position();for(int i=0;i<16;i++){double a=i*Math.PI/8;BlockPos p=BlockPos.containing(center.add(Math.cos(a)*9,0,Math.sin(a)*9));if(!boss.level().hasChunkAt(p)||!boss.level().getFluidState(p).isEmpty()||Math.abs(boss.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())-center.y)>2)return false;for(int y=0;y<4;y++)if(!boss.level().getBlockState(p.above(y)).getCollisionShape(boss.level(),p.above(y)).isEmpty())return false;}return true;}"
+    ]
+  }
+}

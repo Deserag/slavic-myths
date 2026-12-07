@@ -2,7 +2,7 @@ package org.slavicmyths.client;
 
 import java.lang.reflect.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Optional Jade 15 callback, isolated from common code and without a compile/runtime dependency.
  * Only removes the health row of a concealed serpent; no configuration is modified.

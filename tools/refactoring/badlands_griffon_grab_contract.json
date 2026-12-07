@@ -1,0 +1,36 @@
+{
+  "baseline": "2a85dca63e8795fde15a7d565a3e0979473f12f1",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/GriffonBoss.java",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/combat/GriffonGrabAttack.java",
+  "rewrites": [
+    {
+      "old": "    private UUID locked,grabbed;\n",
+      "replacement": "    private UUID locked;\n    private final GriffonGrabAttack grabAttack=new GriffonGrabAttack();\n"
+    },
+    {
+      "old": "private float leftDamage,rightDamage,escape;",
+      "replacement": "private float leftDamage,rightDamage;"
+    },
+    {
+      "old": "if(h&&!level().isClientSide&&grabbed!=null)escape+=Math.max(0,before-getHealth());",
+      "replacement": "if(h&&!level().isClientSide&&grabAttack.holding())grabAttack.recordDamage(Math.max(0,before-getHealth()));"
+    },
+    {
+      "old": "hit.clear();escape=0;grabbed=null;",
+      "replacement": "hit.clear();grabAttack.reset();"
+    },
+    {
+      "old": "private void finish(){grabbed=null;",
+      "replacement": "private void finish(){grabAttack.clear();"
+    },
+    {
+      "old": "            case GRAB->{\n                if(n<22)fly(p.position().add(0,2.4,0),.8);\n                if(n==contact(a)&&distanceToSqr(p)<16&&getY()-p.getY()>=1.8&&CombatTargeting.canControl(this,p)&&hitPlayer(p,a,.1)){grabbed=p.getUUID();actionOrigin=position();}\n                if(n>=22&&n<49&&grabbed!=null){\n                    ServerPlayer victim=player(w,grabbed);\n                    if(!hostile(victim)||escape>=GRAB_ESCAPE){grabbed=null;start(LAND,p);return;}\n                    fly(actionOrigin.add(0,Math.min(8,w.getMaxBuildHeight()-6-actionOrigin.y),0),.42);\n                    Vec3 at=position().add(forward().scale(.6)).add(0,-1.2,0);\n                    Vec3 delta=at.subtract(victim.position());\n                    if(delta.lengthSqr()>16||!w.noCollision(victim,victim.getBoundingBox().expandTowards(delta))||!hasLineOfSight(victim)){grabbed=null;start(LAND,p);return;}\n                    victim.teleportTo(at.x,at.y,at.z);victim.setDeltaMovement(Vec3.ZERO);victim.fallDistance=0;\n                }else if(n>=49){grabbed=null;start(LAND,p);}else if(n>22&&grabbed==null)start(LAND,p);\n            }\n",
+      "replacement": "            case GRAB->grabAttack.advance(w,this,p,a,n,this::fly,this::hitPlayer,this::player,this::hostile,this::forward,()->start(LAND,p));\n"
+    },
+    {
+      "old": "releaseFlock(w);grabbed=null;",
+      "replacement": "releaseFlock(w);grabAttack.clear();"
+    }
+  ],
+  "body": "                if(n<22)fly.apply(p.position().add(0,2.4,0),.8);\n                if(n==contact(a)&&boss.distanceToSqr(p)<16&&boss.getY()-p.getY()>=1.8&&CombatTargeting.canControl(boss,p)&&hit.apply(p,a,.1)){grabbed=p.getUUID();actionOrigin=boss.position();}\n                if(n>=22&&n<49&&grabbed!=null){\n                    ServerPlayer victim=player.apply(w,grabbed);\n                    if(!hostile.test(victim)||escape>=GRAB_ESCAPE){grabbed=null;land.run();return;}\n                    fly.apply(actionOrigin.add(0,Math.min(8,w.getMaxBuildHeight()-6-actionOrigin.y),0),.42);\n                    Vec3 at=boss.position().add(forward.get().scale(.6)).add(0,-1.2,0);\n                    Vec3 delta=at.subtract(victim.position());\n                    if(delta.lengthSqr()>16||!w.noCollision(victim,victim.getBoundingBox().expandTowards(delta))||!boss.hasLineOfSight(victim)){grabbed=null;land.run();return;}\n                    victim.teleportTo(at.x,at.y,at.z);victim.setDeltaMovement(Vec3.ZERO);victim.fallDistance=0;\n                }else if(n>=49){grabbed=null;land.run();}else if(n>22&&grabbed==null)land.run();\n"
+}

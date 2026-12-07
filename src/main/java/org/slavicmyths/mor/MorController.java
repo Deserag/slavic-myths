@@ -1,5 +1,13 @@
 package org.slavicmyths.mor;
 
+import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+
+import org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.KikimoraEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
+import org.slavicmyths.entity.boss.hunt.OvinnikEntity;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.*;
@@ -14,8 +22,7 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
-import org.slavicmyths.entity.*;
-import org.slavicmyths.hunt.ElementHuntMob;
+import org.slavicmyths.entity.boss.hunt.ElementHuntMob;
 import org.slavicmyths.registry.ModEntities;
 
 /** One controller per spirit. No world registry polling or chunk tickets. */
@@ -36,7 +43,7 @@ public final class MorController {
     public MorController(LandSpiritEntity mob){this.mob=mob;this.higher=new HigherMor(mob);}
     private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
     public int kind(){return mob instanceof LeshyEntity?1:mob instanceof PoludnitsaEntity?2:mob instanceof KikimoraEntity?3:mob.getType()==ModEntities.FIRE_SERPENT.get()?4:mob.getType()==ModEntities.LIKHO_ONE_EYED.get()?5:mob instanceof OvinnikEntity?6:0;}
-    public boolean protectedMob(){return mob.hasCustomName()||mob.morHasFriend()||mob instanceof org.slavicmyths.hunt.HuntMob h&&h.owner!=null||mob.getPassengers().stream().anyMatch(e->e instanceof Player)||mob.getVehicle() instanceof Player||mob.getRootVehicle().getPassengers().stream().anyMatch(e->e instanceof Player)||mob.morClone();}
+    public boolean protectedMob(){return mob.hasCustomName()||mob.morHasFriend()||mob instanceof org.slavicmyths.entity.boss.hunt.HuntMob h&&h.owner!=null||mob.getPassengers().stream().anyMatch(e->e instanceof Player)||mob.getVehicle() instanceof Player||mob.getRootVehicle().getPassengers().stream().anyMatch(e->e instanceof Player)||mob.morClone();}
     public boolean apply(boolean natural){
         if(mob.level().isClientSide||!MorRules.canApply(kind(),mob.morState(),mob.isAlive(),protectedMob()))return false;
         mob.setInvisible(false);mob.getNavigation().stop();mob.setTarget(null);mob.setDeltaMovement(Vec3.ZERO);
@@ -45,8 +52,8 @@ public final class MorController {
     public void naturalCandidate(){pendingNatural=true;}
     public boolean pendingNatural(){return pendingNatural;}
     public void finalizedSpawn(){if(pendingNatural){pendingNatural=false;apply(true);}}
-    private void modifier(net.minecraft.core.Holder<Attribute> a,ResourceLocation id,double amount){var value=mob.getAttribute(a);if(value!=null&&!value.hasModifier(id))value.addPermanentModifier(new AttributeModifier(id,amount,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}
-    private void attributes(boolean natural){float old=mob.getMaxHealth(),hp=mob.getHealth();int k=kind();modifier(Attributes.MAX_HEALTH,HEALTH,k>=5?1:k==1||k==4?1.5:1);modifier(Attributes.ATTACK_DAMAGE,DAMAGE,k==1||k==4?.2:k==2?.12:.05);modifier(Attributes.MOVEMENT_SPEED,SPEED,k==1?-.05:k==2?.15:k==3?.2:.12);if(k==4)modifier(Attributes.FLYING_SPEED,FLIGHT,.12);mob.setHealth(natural?mob.getMaxHealth():MorRules.health(hp,old,mob.getMaxHealth()));}
+    private void modifier(net.minecraft.core.Holder<Attribute> a,ResourceLocation id,double amount){var value=mob.getAttribute(a);if(value!=null){var existing=value.getModifier(id);if(existing!=null&&Double.compare(existing.amount(),amount)!=0){value.removeModifier(id);existing=null;}if(existing==null)value.addPermanentModifier(new AttributeModifier(id,amount,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}}
+    private void attributes(boolean natural){float old=mob.getMaxHealth(),hp=mob.getHealth();int k=kind();modifier(Attributes.MAX_HEALTH,HEALTH,k==2?2.5:k==3?3:k>=5?1:k==1||k==4?1.5:1);modifier(Attributes.ATTACK_DAMAGE,DAMAGE,k==2?.75:k==3?1.0:k==1||k==4?.2:.05);modifier(Attributes.MOVEMENT_SPEED,SPEED,k==1?-.05:k==2?.15:k==3?.2:.12);if(k==4)modifier(Attributes.FLYING_SPEED,FLIGHT,.12);mob.setHealth(natural?mob.getMaxHealth():MorRules.health(hp,old,mob.getMaxHealth()));}
     private void freeze(boolean on){var a=mob.getAttribute(Attributes.MOVEMENT_SPEED);if(on){if(!a.hasModifier(FREEZE))a.addTransientModifier(new AttributeModifier(FREEZE,-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}else a.removeModifier(FREEZE);}
     public boolean tick(){
         finalizedSpawn();
@@ -65,7 +72,7 @@ public final class MorController {
         LivingEntity target=mob.getTarget();double range=kind()==4?24:kind()==3?14:kind()==2?18:16;
         if(!opponent(target)||mob.distanceToSqr(target)>(kind()==4?32*32:16*16)){mob.setTarget(null);target=null;}
         if(target!=null){unseen=sight(target)?0:unseen+5;if(unseen>=200){mob.setTarget(null);target=null;}}
-        if(target==null&&opponent(mob.getLastHurtByMob()))target=mob.getLastHurtByMob();
+        if(MorRetaliation.valid(mob,mob.getLastHurtByMob())&&opponent(mob.getLastHurtByMob())&&mob.distanceToSqr(mob.getLastHurtByMob())<=range*range){target=mob.getLastHurtByMob();mob.setTarget(target);unseen=0;}
         if(target==null){target=mob.level().getNearestPlayer(mob.getX(),mob.getY(),mob.getZ(),range,p->p instanceof Player player&&opponent(player)&&sight(player));mob.setTarget(target);unseen=0;}
         if(target==null)return true;
         mob.getLookControl().setLookAt(target,30,30);double d=mob.distanceTo(target);boolean sight=sight(target);int skill=switch(kind()){case 1->MorLeshy.choose(this,target,d,sight);case 2->MorPoludnitsa.choose(this,target,d,sight);case 3->MorKikimora.choose(this,target,d,sight);case 4->MorSerpent.choose(this,target,d,sight);default->0;};
@@ -85,7 +92,7 @@ public final class MorController {
     void swing(LivingEntity target,float damage,double reach,float cone,boolean follow){if(mob.distanceTo(target)>reach||!sight(target)||aim.dot(target.position().subtract(mob.position()).multiply(1,0,1).normalize())<cone)return;if(follow&&target.getLastHurtByMob()==mob)target.invulnerableTime=Math.min(target.invulnerableTime,10);damage(target,damage);}
     void projectile(LivingEntity target,boolean thread,float damage){MorBolt bolt=new MorBolt(MorContent.BOLT.get(),mob.level());bolt.configure(mob,thread,damage);bolt.setPos(mob.getX(),mob.getEyeY()-.2,mob.getZ());Vec3 v=target.getBoundingBox().getCenter().subtract(bolt.position());bolt.shoot(v.x,v.y,v.z,thread?.65F:.7F,0);mob.level().addFreshEntity(bolt);}
     public static boolean valid(LivingEntity e){return e instanceof Player p&&p.isAlive()&&!p.isCreative()&&!p.isSpectator();}
-    private boolean opponent(LivingEntity e){return (valid(e)||org.slavicmyths.bogatyr.HeroThreats.availableHero(e)&&mob.getLastHurtByMob()==e||org.slavicmyths.poloz.PolozMinions.enemy(mob,e))&&!mob.isAlliedTo(e);}
+    private boolean opponent(LivingEntity e){return (valid(e)||MorRetaliation.valid(mob,e)||org.slavicmyths.bogatyr.HeroThreats.availableHero(e)&&mob.getLastHurtByMob()==e||org.slavicmyths.poloz.PolozMinions.enemy(mob,e))&&!mob.isAlliedTo(e);}
     List<Player> players(double radius){return mob.level().getEntitiesOfClass(Player.class,mob.getBoundingBox().inflate(radius),p->opponent(p)&&mob.distanceToSqr(p)<=radius*radius&&sight(p));}
     boolean damage(LivingEntity target,float amount){if(!opponent(target))return false;boolean hit=target.hurt(mob.damageSources().mobAttack(mob),amount);if(hit&&!hitSoundPlayed){sound(SoundEvents.PLAYER_ATTACK_STRONG,.5F,.75F);hitSoundPlayed=true;}return hit;}
     public static void hold(LivingEntity e,int ticks){if(!valid(e))return;e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,ticks,4));e.setDeltaMovement(e.getDeltaMovement().multiply(0,1,0));e.hurtMarked=true;}

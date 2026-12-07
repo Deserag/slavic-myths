@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.underground.EncounterMob;
+import org.slavicmyths.entity.boss.underground.Podzemnik;
+import org.slavicmyths.entity.boss.underground.StoneSpike;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.*;
@@ -14,7 +19,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import org.slavicmyths.underground.*;
-@EventBusSubscriber(modid="slavicmyths",bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class UndergroundClient {
  @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(UndergroundMobs.PODZEMNIK.get(),c->new Renderer<>(c,0));e.registerEntityRenderer(UndergroundMobs.KLADOVIK.get(),c->new Renderer<>(c,2));e.registerEntityRenderer(UndergroundMobs.LARGE.get(),c->new Renderer<>(c,3));e.registerEntityRenderer(UndergroundMobs.STONE.get(),c->new ThrownItemRenderer<>(c,1.2F,false));e.registerEntityRenderer(UndergroundMobs.SPIKE.get(),SpikeRenderer::new);}
  public static final class Model<T extends EncounterMob> extends EntityModel<T> implements ArmedModel {

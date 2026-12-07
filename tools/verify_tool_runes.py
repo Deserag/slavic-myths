@@ -60,7 +60,7 @@ require('frame.removed' in src('rpg/tools/mixin/ToolRuneBreakMixin.java') and 'm
 require('CommonHooks.onPlaceItemIntoWorld(context)' in src('rpg/tools/mixin/ToolRuneUseMixin.java'),'post-transaction use path')
 require('ToolRuneRuntime.tick((ServerPlayer)e.getEntity())' in src('rpg/RpgEvents.java') and 'ToolRuneRuntime.clear(p)' in src('rpg/AdvancedRunes.java'),'existing timer/lifecycle/anvil hooks used')
 require('instanceof org.slavicmyths.farming.FarmingCrop' in code and 'NetherWartBlock.AGE)==3' in code,'known single-block mature crop set, no unvalidated double crops')
-for p in (J/'rpg/tools').rglob('*.java'):require('net.minecraft.client' not in p.read_text(encoding='utf-8') and 'mezz.jei' not in p.read_text(encoding='utf-8'),'common/client isolation '+p.name)
+for p in (J/'content/runes/tools').rglob('*.java'):require('net.minecraft.client' not in p.read_text(encoding='utf-8') and 'mezz.jei' not in p.read_text(encoding='utf-8'),'common/client isolation '+p.name)
 metadata=(RES/'META-INF/neoforge.mods.toml').read_text(encoding='utf-8');restored=metadata.replace('[[mixins]]\nconfig="slavicmyths.tool_runes.mixins.json"\n','')
 require(any(hashlib.sha256(s.encode()).hexdigest()==baseline['src/main/resources/META-INF/neoforge.mods.toml'] for s in [restored,restored.replace('\n','\r\n')]),'previous NeoForge metadata unchanged except one mixin config')
 require(load(RES/'slavicmyths.tool_runes.mixins.json')['mixins']==['ToolRuneBreakMixin','ToolRuneUseMixin'],'exact two required server/common hooks')
@@ -85,6 +85,6 @@ with zipfile.ZipFile(jar) as z:
  for name in names:
   if name.endswith('.class'):require(int.from_bytes(z.read(name)[6:8],'big')==65,'Java21 '+name)
  require(not any(any(t in name.lower() for t in ['/verify/','/smoke/','toolrunesoffline','runescraftoffline','/gametest/']) for name in names),'no test fixtures in production')
- for p in (J/'rpg/tools').rglob('*.java'):require('org/slavicmyths/rpg/tools/'+p.relative_to(J/'rpg/tools').with_suffix('.class').as_posix() in names,'packaged implementation '+p.name)
+ for p in (J/'content/runes/tools').rglob('*.java'):require('org/slavicmyths/content/runes/tools/'+p.relative_to(J/'content/runes/tools').with_suffix('.class').as_posix() in names,'packaged implementation '+p.name)
 result={'status':'PASS','checks':len(checks),'version':props['mod_version'],'jar':str(jar),'sha256':digest(jar),'resource_files':len(after),'old_rune_ids':46,'new_tool_rune_ids':8,'total_rune_ids':54,'client_starts':0,'server_starts':0,'gametest_starts':0,'polymc_changes':0,'gameplay':'NOT_RUN'}
 (O/'RESOURCE_JAR_CHECKS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))

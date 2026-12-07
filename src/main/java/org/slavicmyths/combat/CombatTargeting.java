@@ -6,7 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Local combat/control policy. No faction manager or global entity scans. */
 public final class CombatTargeting {
@@ -41,28 +41,36 @@ public final class CombatTargeting {
     public enum Relation { FORBIDDEN, ALLY, NEUTRAL, ENEMY }
     public enum Intent { PEACEFUL, NEUTRAL, HOSTILE, DEFENDER }
     public static java.util.UUID affiliation(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
+        if(e instanceof org.slavicmyths.entity.boss.desert.AntMinionEntity a)return a.ownerId();
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m)return m.ownerId();
+        if(e instanceof org.slavicmyths.entity.boss.nether.ritual.NetherRetainer retainer)return retainer.owner();
         if(e.getPersistentData().hasUUID("summonedByPolozUUID"))return e.getPersistentData().getUUID("summonedByPolozUUID");
         if(e.getPersistentData().hasUUID("GreyPackOwner"))return e.getPersistentData().getUUID("GreyPackOwner");
         for(String key:SUMMON_OWNER_KEYS)if(e.getPersistentData().hasUUID(key))return e.getPersistentData().getUUID(key);
-        if(e instanceof org.slavicmyths.finist.BannerEntity prop)return prop.boss;
-        if(e instanceof org.slavicmyths.marinka.HexAnchor prop)return prop.boss;
-        if(e instanceof org.slavicmyths.hunt.SerpentProjection prop)return prop.parent;
-        if(e instanceof org.slavicmyths.kalin.KalinSoldier soldier)return soldier.commander;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.finist.BannerEntity prop)return prop.boss;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.HexAnchor prop)return prop.boss;
+        if(e instanceof org.slavicmyths.entity.boss.hunt.SerpentProjection prop)return prop.parent;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinSoldier soldier)return soldier.commander;
         if(e instanceof TamableAnimal a)return a.getOwnerUUID();
-        if(e instanceof org.slavicmyths.karachun.NightRaven r)return r.owner;
-        if(e instanceof org.slavicmyths.morozko.PlayerDouble d)return d.owner();
-        if(e instanceof org.slavicmyths.morozko.IceDouble d)return d.owner;
-        if(e instanceof org.slavicmyths.guardians.WaterEcho d)return d.keeper;
-        if(e instanceof org.slavicmyths.guardians.WaterPrison d)return d.keeper;
-        if(e instanceof org.slavicmyths.marinka.TurMinion d)return d.boss;
-        if(e instanceof org.slavicmyths.earth.EarthServant d)return d.combatOwner();
+        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r)return r.owner;
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble d)return d.owner();
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.IceDouble d)return d.owner;
+        if(e instanceof org.slavicmyths.entity.boss.guardians.WaterEcho d)return d.keeper;
+        if(e instanceof org.slavicmyths.entity.boss.guardians.WaterPrison d)return d.keeper;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.TurMinion d)return d.boss;
+        if(e instanceof org.slavicmyths.entity.boss.elemental.EarthServant d)return d.combatOwner();
         return org.slavicmyths.kalin.KalinParty.owner(e);
     }
     private static java.util.UUID playerOwner(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
+        if(e instanceof org.slavicmyths.entity.boss.desert.AntMinionEntity a&&a.playerBound())return a.ownerId();
+        if(e instanceof org.slavicmyths.entity.boss.nether.ritual.NetherRetainer retainer)return retainer.owner();
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m&&m.playerBound())return m.ownerId();
         if(e instanceof Player p)return p.getUUID();
         if(e instanceof TamableAnimal pet)return pet.getOwnerUUID();
-        if(e instanceof org.slavicmyths.morozko.PlayerDouble d)return d.owner();
-        if(e instanceof org.slavicmyths.karachun.NightRaven r&&r.allied())return r.owner;
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble d)return d.owner();
+        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied())return r.owner;
         if(e.getPersistentData().hasUUID("GreyPackOwner"))return e.getPersistentData().getUUID("GreyPackOwner");
         return org.slavicmyths.kalin.KalinParty.owner(e);
     }
@@ -75,56 +83,72 @@ public final class CombatTargeting {
         return cache.get(owner).map(p->w.getScoreboard().getPlayersTeam(p.getName())).orElse(null);
     }
     private static boolean allied(LivingEntity a,LivingEntity b){
+        if(org.slavicmyths.dungeon.DungeonGuardians.allied(a,b))return true;
         var x=affiliation(a);var y=affiliation(b);var at=effectiveTeam(a);var bt=effectiveTeam(b);
         return a.isAlliedTo(b)||b.isAlliedTo(a)||at!=null&&at.isAlliedTo(bt)
                 ||x!=null&&(x.equals(b.getUUID())||x.equals(y))||y!=null&&y.equals(a.getUUID());
     }
     /** Explicit dynamic gates precede static hostile tags. No target selectors are added here. */
     public static boolean sceneProtected(LivingEntity e){
+        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress)return true;
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return !q.active();
         if(e instanceof LandSpiritEntity s&&(s.morState()==1||s.morConcealed()))return true;
-        if(e instanceof org.slavicmyths.guardians.GuardianEntity g)return true;
-        if(e instanceof org.slavicmyths.gorynych.Gorynych g)return g.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED;
-        if(e instanceof org.slavicmyths.wolf.GreyWolf wolf)return wolf.narrativeActor(); // No automatic intervention against higher Mor-Likho.
-        if(e instanceof org.slavicmyths.firebird.FirebirdEntity)return true;
-        if(e instanceof org.slavicmyths.volkolak.CursedVolkolak b)return b.encounter!=null;
-        if(e instanceof org.slavicmyths.poloz.GreatPoloz)return true;
-        if(e instanceof org.slavicmyths.skim.SkimBeastEntity b)return b.arena!=null;
-        if(e instanceof org.slavicmyths.marinka.MarinkaEntity b)return b.arena!=null;
-        if(e instanceof org.slavicmyths.finist.KartausEntity b)return b.encounter!=null;
-        if(e instanceof org.slavicmyths.kalin.KalinEntity b)return b.encounter!=null;
-        if(e instanceof org.slavicmyths.bogatyr.IdolishcheEntity b)return b.active&&!b.debug;
-        if(e instanceof org.slavicmyths.morozko.Morozko)return true;
-        if(e instanceof org.slavicmyths.karachun.Karachun)return true;
+        if(e instanceof org.slavicmyths.entity.boss.guardians.GuardianEntity g)return true;
+        if(e instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych g)return g.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED;
+        if(e instanceof org.slavicmyths.entity.boss.story.wolf.GreyWolf wolf)return wolf.narrativeActor(); // No automatic intervention against higher Mor-Likho.
+        if(e instanceof org.slavicmyths.entity.boss.story.firebird.FirebirdEntity)return true;
+        if(e instanceof org.slavicmyths.entity.boss.hunt.CursedVolkolak b)return b.encounter!=null;
+        if(e instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz)return true;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity b)return b.arena!=null;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity b)return b.arena!=null;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity b)return b.encounter!=null;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity b)return b.encounter!=null;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity b)return b.active&&!b.debug;
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.Morozko)return true;
+        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.Karachun)return true;
         return e.getType().is(STORY)||e.getPersistentData().getBoolean("HeroRecalling")||e.getPersistentData().getBoolean("HeroSpent")||org.slavicmyths.kalin.KalinParty.recovering(e);
     }
     public static boolean bossMode(LivingEntity e){
-        if(org.slavicmyths.mor.HigherMor.higher(e))return true;
-        if(e instanceof org.slavicmyths.morozko.IceDouble)return false;
-        if(e instanceof org.slavicmyths.morozko.Morozko b)return b.fighting();
-        if(e instanceof org.slavicmyths.karachun.Karachun b)return b.fighting();
-        if(e instanceof org.slavicmyths.guardians.GuardianEntity b)return b.fighting();
-        if(e instanceof org.slavicmyths.bogatyr.IdolishcheEntity b)return b.active;
-        if(e instanceof org.slavicmyths.skim.SkimBeastEntity b)return b.active();
-        if(e instanceof org.slavicmyths.marinka.MarinkaEntity b)return b.active;
-        if(e instanceof org.slavicmyths.finist.KartausEntity b)return b.validEncounter()&&b.getTarget()!=null;
-        if(e instanceof org.slavicmyths.kalin.KalinEntity b)return b.valid()&&b.getTarget()!=null;
-        if(e instanceof org.slavicmyths.gorynych.Gorynych b)return b.state()<org.slavicmyths.gorynych.GorynychRules.EXHAUSTED&&b.getTarget()!=null;
+        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress b)return b.fighting();
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return q.active();
+        if(org.slavicmyths.entity.boss.mor.higher.HigherMor.higher(e))return true;
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.IceDouble)return false;
+        if(e instanceof org.slavicmyths.entity.boss.winter.morozko.Morozko b)return b.fighting();
+        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.Karachun b)return b.fighting();
+        if(e instanceof org.slavicmyths.entity.boss.guardians.GuardianEntity b)return b.fighting();
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity b)return b.active;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity b)return b.active();
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity b)return b.active;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity b)return b.validEncounter()&&b.getTarget()!=null;
+        if(e instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity b)return b.valid()&&b.getTarget()!=null;
+        if(e instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych b)return b.state()<org.slavicmyths.gorynych.GorynychRules.EXHAUSTED&&b.getTarget()!=null;
         return e instanceof Mob m&&m.getTarget()!=null;
     }
     public static Intent intent(LivingEntity e){
+        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
+        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress b)return b.fighting()?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem)return Intent.HOSTILE;
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return q.active()?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m)return m.playerBound()?Intent.DEFENDER:m.trialActive()?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.entity.boss.nether.ritual.NetherRetainer retainer)return retainer.playerOwned()?Intent.DEFENDER:Intent.HOSTILE;
         if(e.getType().is(PROXY))return Intent.NEUTRAL;
+        // Explicit biome roles precede Enemy/tag fallbacks. Traits must not provoke neutrals.
+        if(e instanceof org.slavicmyths.entity.boss.nether.navya.NavyaMob mob)return mob.kind==org.slavicmyths.navya.NavyaContent.Kind.WISP?Intent.PEACEFUL:Intent.HOSTILE;
+        if(e instanceof org.slavicmyths.entity.boss.nether.cinder.CinderMob mob)return switch(mob.kind){case SPARKLING->Intent.PEACEFUL;case ASH_SPIRIT->mob.getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;default->Intent.HOSTILE;};
+        if(e instanceof org.slavicmyths.entity.boss.nether.islands.IslandsMob mob)return mob.getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;
+        if(e instanceof org.slavicmyths.losthalls.HallsMob mob)return switch(mob.kind){case GRIBOSHMYG->Intent.PEACEFUL;case GULOKRYL->mob.isTame()?Intent.DEFENDER:Intent.NEUTRAL;case EKHOVIK->mob.getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;default->Intent.HOSTILE;};
         if(e instanceof org.slavicmyths.industry.ChudPerson p)return p.role()==3?Intent.DEFENDER:Intent.PEACEFUL;
         if(e instanceof net.minecraft.world.entity.npc.Villager v)return org.slavicmyths.military.Military.guard(v)?Intent.DEFENDER:Intent.PEACEFUL;
         if(e instanceof net.minecraft.world.entity.npc.WanderingTrader)return Intent.PEACEFUL;
-        if(e instanceof org.slavicmyths.underground.EncounterMob m&&m.combatNeutral()&&m.getTarget()==null)return Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.entity.boss.underground.EncounterMob m&&m.combatNeutral()&&m.getTarget()==null)return Intent.NEUTRAL;
         if(e instanceof net.minecraft.world.entity.animal.IronGolem)return Intent.DEFENDER;
         if(e instanceof NeutralMob n)return n.getRemainingPersistentAngerTime()>0?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof LandSpiritEntity s){if(s.morState()==1)return Intent.NEUTRAL;if(s.morState()==2)return Intent.HOSTILE;}
         if(bossMode(e)&&e.getType().is(BOSS))return Intent.HOSTILE;
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
-        if(e instanceof org.slavicmyths.karachun.NightRaven r&&r.allied())return Intent.DEFENDER;
-        if(e instanceof LandSpiritEntity && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && !(e instanceof org.slavicmyths.hunt.WorldBoss b&&b.kind()==org.slavicmyths.hunt.BossKind.TUGARIN))return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied())return Intent.DEFENDER;
+        if(e instanceof LandSpiritEntity && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && !(e instanceof org.slavicmyths.entity.boss.hunt.WorldBoss b&&b.kind()==org.slavicmyths.hunt.BossKind.TUGARIN))return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
         if(e.getType().is(HOSTILE)||e instanceof Enemy)return Intent.HOSTILE;
         return Intent.NEUTRAL;
     }
@@ -165,6 +189,6 @@ public final class CombatTargeting {
     public static boolean isThreatToSettlement(LivingEntity defender,LivingEntity target){return isEnemy(defender,target,Context.SETTLEMENT);}
     public static boolean isHostileCombatTarget(LivingEntity owner,LivingEntity target){return isHostileTo(owner,target);}
     public static boolean isHostileTo(LivingEntity owner,LivingEntity target){return isEnemy(owner,target,Context.ACQUIRE);}
-    public static boolean controlResistant(LivingEntity target){return org.slavicmyths.rpg.classes.ClassControl.resistant(target)||target.getType().is(org.slavicmyths.rpg.RareRuneRuntime.IMMUNE);}
+    public static boolean controlResistant(LivingEntity target){return org.slavicmyths.rpg.classes.ClassControl.resistant(target)||target.getType().is(org.slavicmyths.content.runes.RareRuneRuntime.IMMUNE);}
     private CombatTargeting(){}
 }

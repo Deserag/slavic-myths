@@ -1,4 +1,5 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.finist.FinistQuiver;
 import java.util.*;
 import java.nio.file.*;
 import net.minecraft.gametest.framework.*;

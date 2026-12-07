@@ -51,7 +51,7 @@ public final class NavigationGameTests {
         var data=NavigationRecords.get(w);var state=data.player(p.getUUID());var yaga=org.slavicmyths.yaga.YagaData.get(w);
         var oldHome=yaga.anchor;var oldNpc=yaga.npc;boolean oldPlaced=yaga.placed;
         BlockPos stone=test.absolutePos(new BlockPos(1,2,1));var oldBlock=w.getBlockState(stone);
-        org.slavicmyths.hunt.HuntMob mob=org.slavicmyths.registry.ModEntities.OVINNIK.get().create(w);
+        org.slavicmyths.entity.boss.hunt.HuntMob mob=org.slavicmyths.registry.ModEntities.OVINNIK.get().create(w);
         try{
             yaga.anchor=new BlockPos(23456,80,34567);yaga.placed=false;
             test.assertTrue(!NavigationManager.thread(p)&&state.markers.isEmpty(),"Thread revealed unplaced home");

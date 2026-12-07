@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "#slavicmyths:class_control_resistant"
+    "#slavicmyths:class_control_resistant",
+    "slavicmyths:posten",
+    "slavicmyths:ship_captain",
+    "slavicmyths:div"
   ]
 }

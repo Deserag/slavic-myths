@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.slavicmyths.content.accessories.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AccessoryMerchantMenuMixin",
+    "AccessoryToolMixin",
+    "AccessoryFishingMixin",
+    "AccessoryGuardMixin",
+    "AccessoryMenuInputMixin",
+    "AccessoryBrewingMixin",
+    "AccessoryFurnaceResultMixin",
+    "AccessoryRaidVictoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

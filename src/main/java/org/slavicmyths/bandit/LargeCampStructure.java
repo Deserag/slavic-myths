@@ -1,4 +1,6 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -15,7 +17,7 @@ public final class LargeCampStructure extends Structure {
  public LargeCampStructure(StructureSettings settings){super(settings);}
  public static final MapCodec<LargeCampStructure> CODEC=simpleCodec(settings->new LargeCampStructure(settings));
  @Override public StructureType<?> type(){return CampStructures.LARGE.get();}
- private boolean candidate(GenerationContext c,ChunkPos at,List<StructurePiece> pieces){return StructureCandidates.clearAccepted(c,at,other->{if(other==null)return 0;if(other.getNamespace().equals("slavicmyths"))return org.slavicmyths.swamp.SwampStructures.TYPES.containsKey(other.getPath())?7:0;if(StructureCandidates.vanilla(other,"village","woodland_mansion"))return 12;return StructureCandidates.vanilla(other,"pillager_outpost","ruined_portal")?7:0;},pieces);}
+ private boolean candidate(GenerationContext c,ChunkPos at,List<StructurePiece> pieces){return StructureCandidates.clearAccepted(c,at,other->{if(other==null)return 0;if(other.getNamespace().equals("slavicmyths"))return org.slavicmyths.world.structures.StructureRegistry.isSwampStructure(other.getPath())?7:0;if(StructureCandidates.vanilla(other,"village","woodland_mansion"))return 12;return StructureCandidates.vanilla(other,"pillager_outpost","ruined_portal")?7:0;},pieces);}
  @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext context){
  try(var samples=org.slavicmyths.worldgen.StructureCoverageService.sampleTerrain(context)){
  for(BlockPos anchor:org.slavicmyths.worldgen.StructureCoverageService.localCandidates(context,this)){
@@ -31,7 +33,7 @@ public final class LargeCampStructure extends Structure {
  private void plan(GenerationContext context,List<StructurePiece> pieces,BlockPos anchor){
  ChunkGenerator g=context.chunkGenerator(),generator=g;StructureTemplateManager templates=context.structureTemplateManager(),t=templates;int cx=anchor.getX()>>4,cz=anchor.getZ()>>4;var random=context.random();
 
-   int x=anchor.getX(),z=anchor.getZ();boolean hill=context.biomeSource().getNoiseBiome((cx<<2)+2,16,(cz<<2)+2,context.randomState().sampler()).is(net.neoforged.neoforge.common.Tags.Biomes.IS_MOUNTAIN)&&random.nextInt(3)==0;String family=hill?"hill":context.biomeSource().getNoiseBiome((cx<<2)+2,16,(cz<<2)+2,context.randomState().sampler()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","worldgen/core_plains")))?"plains":"forest";
+   int x=anchor.getX(),z=anchor.getZ();boolean hill=context.biomeSource().getNoiseBiome((cx<<2)+2,16,(cz<<2)+2,context.randomState().sampler()).is(net.neoforged.neoforge.common.Tags.Biomes.IS_MOUNTAIN)&&random.nextInt(3)==0;String family=hill?"hill":context.biomeSource().getNoiseBiome((cx<<2)+2,16,(cz<<2)+2,context.randomState().sampler()).is(BiomeTagCatalog.CORE_PLAINS)?"plains":"forest";
    int shift=family.equals("plains")?3:family.equals("hill")?-2:0;
    List<Object[]>plan=new ArrayList<>();
    plan.add(new Object[]{"gate",34,2});plan.add(new Object[]{random.nextBoolean()?"barracks_porch":"barracks_side",8+shift,16});

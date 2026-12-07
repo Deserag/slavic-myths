@@ -24,10 +24,10 @@ def main():
  version=next(x.split('=',1)[1] for x in (R/'gradle.properties').read_text().splitlines() if x.startswith('mod_version='))
  jar=R/f'build/libs/slavicmyths-{version}.jar';javap=Path('C:/Program Files/Java/jdk-21.0.12/bin/javap.exe')
  def disasm(name):return subprocess.check_output([str(javap),'-c','-p','-classpath',str(jar),name],cwd=R).decode('utf-8',errors='replace')
- actor=disasm('org.slavicmyths.entity.VolkolakEntity')
+ actor=disasm('org.slavicmyths.entity.boss.hunt.VolkolakEntity')
  assert 'protected void huntVoice(boolean);' in actor and 'VOLKOLAK_HUNT_RAGE' in actor and 'VOLKOLAK_HUNT_HOWL' in actor
  assert 'RAVAGER_ROAR' not in actor
- hunt=disasm('org.slavicmyths.hunt.HuntMob')
+ hunt=disasm('org.slavicmyths.entity.boss.hunt.HuntMob')
  for signature in ['public void tick();','private void begin(']:
   body=hunt[hunt.index(signature):];body=re.split(r'\n  (?:public|private|protected) ',body,maxsplit=1)[0]
   assert 'huntVoice:(Z)V' in body and 'RAVAGER_ROAR' not in body,signature

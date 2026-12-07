@@ -1,0 +1,44 @@
+{
+  "baseline": "5cf22addbe51955a391de24096bee66d006c1842",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/ai/BadlandsMinionAI.java",
+  "entities": {
+    "org.slavicmyths.entity.boss.badlands.BasiliskGuard": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/BasiliskGuard.java",
+      "rewrites": [
+        {
+          "old": "var t=b.getTarget();if(t==null||!CombatTargeting.canAttack(this,t,CombatTargeting.Context.DIRECT)){getNavigation().stop();return;}getNavigation().moveTo(t,1);if(attack>0)attack--;if(attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){t.hurt(damageSources().mobAttack(this),8);attack=25;}",
+          "replacement": "BadlandsMinionAI.followBossTarget(this,b.getTarget(),()->{if(attack>0)attack--;return attack;},value->attack=value,8);"
+        }
+      ],
+      "removedImport": "import org.slavicmyths.combat.CombatTargeting;\n"
+    },
+    "org.slavicmyths.entity.boss.badlands.ClayGolemMinion": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/ClayGolemMinion.java",
+      "rewrites": [
+        {
+          "old": "var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);\n   if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1);if(attack>0)attack--;\n   if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){t.hurt(org.slavicmyths.combat.MythDamageSources.periodic(\"badlands_weapon_skill\",p),8);attack=25;swing(net.minecraft.world.InteractionHand.MAIN_HAND);}return;",
+          "replacement": "BadlandsMinionAI.followPlayer(this,p,1,()->{if(attack>0)attack--;return attack;},t->{t.hurt(org.slavicmyths.combat.MythDamageSources.periodic(\"badlands_weapon_skill\",p),8);attack=25;swing(net.minecraft.world.InteractionHand.MAIN_HAND);});return;"
+        },
+        {
+          "old": "var target=b.getTarget();if(target==null||!CombatTargeting.canAttack(this,target,CombatTargeting.Context.DIRECT)){getNavigation().stop();return;}\n  getNavigation().moveTo(target,1);if(attack>0)attack--;\n  if(attack==0&&distanceToSqr(target)<4&&hasLineOfSight(target)){target.hurt(damageSources().mobAttack(this),6);attack=25;}",
+          "replacement": "BadlandsMinionAI.followBossTarget(this,b.getTarget(),()->{if(attack>0)attack--;return attack;},value->attack=value,6);"
+        }
+      ],
+      "removedImport": "import org.slavicmyths.combat.CombatTargeting;\n"
+    },
+    "org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/CopperTrialGolem.java",
+      "rewrites": [
+        {
+          "old": "var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);\n            if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1.15);if(attack>0)attack--;\n            if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){attack=20;w.broadcastEntityEvent(this,(byte)4);t.hurt(org.slavicmyths.combat.MythDamageSources.periodic(\"badlands_weapon_skill\",p),8);}return;",
+          "replacement": "BadlandsMinionAI.followPlayer(this,p,1.15,()->{if(attack>0)attack--;return attack;},t->{attack=20;w.broadcastEntityEvent(this,(byte)4);t.hurt(org.slavicmyths.combat.MythDamageSources.periodic(\"badlands_weapon_skill\",p),8);});return;"
+        },
+        {
+          "old": "var p=boss.targets(w).stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);\n        if(p==null){getNavigation().stop();return;}\n        if(tickCount%10==0)getNavigation().moveTo(p,1.15);\n        getLookControl().setLookAt(p);if(attack>0)attack--;\n        if(attack==0&&distanceToSqr(p)<3.2&&hasLineOfSight(p)){attack=20;swing(net.minecraft.world.InteractionHand.MAIN_HAND);w.broadcastEntityEvent(this,(byte)4);p.hurt(damageSources().mobAttack(this),6);}",
+          "replacement": "BadlandsMinionAI.followCopperTrial(this,w,boss,()->{if(attack>0)attack--;return attack;},p->{attack=20;swing(net.minecraft.world.InteractionHand.MAIN_HAND);w.broadcastEntityEvent(this,(byte)4);p.hurt(damageSources().mobAttack(this),6);});"
+        }
+      ],
+      "removedImport": ""
+    }
+  }
+}

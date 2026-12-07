@@ -1,0 +1,52 @@
+{
+  "baseline": "fb8701b6f7c8f7ecf6ef2932e5840de4fdcd5f89",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/ViyBoss.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+        "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;"
+      },
+      {
+        "old": "        int option=attackIndex++%(phaseTwo()?7:4);\n        int attack=phaseTwo()?switch(option){\n            case 0->FIST;case 1->STOMP;case 2->IRON_HAND;case 3->RIFT;\n            case 4->EYE_WAVE;case 5->FINGER;default->IRON_HAND;\n        }:switch(option){case 0->FIST;case 1->STOMP;case 2->IRON_HAND;default->RIFT;};\n",
+        "new": "        int attack=SistersAttackSelection.viyClose(this::phaseTwo,()->attackIndex++);\n"
+      },
+      {
+        "old": "attackIndex++%2==0?FINGER:EYE_WAVE",
+        "new": "SistersAttackSelection.viyRanged(attackIndex++)"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/LomeyaBoss.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+        "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;"
+      },
+      {
+        "old": "phaseTwo()?(choice==2&&reach<=12.96?GRAB:GIANT_STRIKE):(choice==0&&reach<=14.44?COMBO:choice==1&&reach<=12.96?GRAB:SLAM)",
+        "new": "SistersAttackSelection.lomeya(phaseTwo(),choice,reach)"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/sisters/NeveyaBoss.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+        "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.ai.SistersAttackSelection;"
+      },
+      {
+        "old": "        int choice=sequence++%(phaseTwo()?7:5);\n        int kind=phaseTwo()?switch(choice){\n            case 0->COMBO;case 1->MARK;case 2->HARVEST;case 3->CIRCLES;\n            case 4->DIVE;case 5->SWEEP;default->BOLT;\n        }:switch(choice){\n            case 0->COMBO;case 1->MARK;case 2->SWEEP;case 3->BOLT;default->DASH;\n        };\n",
+        "new": "        int kind=SistersAttackSelection.neveyaClose(this::phaseTwo,()->sequence++);\n"
+      },
+      {
+        "old": "sequence++%2==0?DASH:BOLT",
+        "new": "SistersAttackSelection.neveyaRanged(sequence++)"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/ai/SistersAttackSelection.java": [
+      "public static int viyClose(BooleanSupplier phaseTwo,IntSupplier counter){\n        int option=counter.getAsInt()%(phaseTwo.getAsBoolean()?7:4);\n        int attack=phaseTwo.getAsBoolean()?switch(option){\n            case 0->ViyBoss.FIST;case 1->ViyBoss.STOMP;case 2->ViyBoss.IRON_HAND;case 3->ViyBoss.RIFT;\n            case 4->ViyBoss.EYE_WAVE;case 5->ViyBoss.FINGER;default->ViyBoss.IRON_HAND;\n        }:switch(option){case 0->ViyBoss.FIST;case 1->ViyBoss.STOMP;case 2->ViyBoss.IRON_HAND;default->ViyBoss.RIFT;};\n        return attack;\n    }",
+      "public static int viyRanged(int counter){return counter%2==0?ViyBoss.FINGER:ViyBoss.EYE_WAVE;}",
+      "public static int neveyaClose(BooleanSupplier phaseTwo,IntSupplier counter){\n        int choice=counter.getAsInt()%(phaseTwo.getAsBoolean()?7:5);\n        int kind=phaseTwo.getAsBoolean()?switch(choice){\n            case 0->NeveyaBoss.COMBO;case 1->NeveyaBoss.MARK;case 2->NeveyaBoss.HARVEST;case 3->NeveyaBoss.CIRCLES;\n            case 4->NeveyaBoss.DIVE;case 5->NeveyaBoss.SWEEP;default->NeveyaBoss.BOLT;\n        }:switch(choice){\n            case 0->NeveyaBoss.COMBO;case 1->NeveyaBoss.MARK;case 2->NeveyaBoss.SWEEP;case 3->NeveyaBoss.BOLT;default->NeveyaBoss.DASH;\n        };\n        return kind;\n    }",
+      "public static int neveyaRanged(int counter){return counter%2==0?NeveyaBoss.DASH:NeveyaBoss.BOLT;}",
+      "public static int lomeya(boolean phaseTwo,int choice,double reach){return phaseTwo?(choice==2&&reach<=12.96?LomeyaBoss.GRAB:LomeyaBoss.GIANT_STRIKE):(choice==0&&reach<=14.44?LomeyaBoss.COMBO:choice==1&&reach<=12.96?LomeyaBoss.GRAB:LomeyaBoss.SLAM);}"
+    ]
+  }
+}
