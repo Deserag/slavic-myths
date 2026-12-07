@@ -16,6 +16,8 @@ public final class EndLayoutCheck {
         long nativeNeighbors = 0;
         long futureNeighbors = 0;
         long islands = 0;
+        long ridgeRegions = 0, ridgeIslands = 0, ridgeSilentNeighbors = 0, ridgeNativeNeighbors = 0;
+        long archColumns = 0, caveColumns = 0;
         Set<EndRegionLayout.Kind> seen = new HashSet<>();
         for (long seed : new long[]{0, 1, -1, 42, 123456789, Long.MIN_VALUE, Long.MAX_VALUE}) {
             for (int cx = -20; cx <= 20; cx++) {
@@ -24,10 +26,51 @@ public final class EndLayoutCheck {
                     var slot = EndRegionLayout.reservedKind(seed, cx, cz);
                     seen.add(slot);
                     require(r.equals(EndRegionLayout.region(seed, cx, cz)), "seed stability");
-                    require((r.kind() == EndRegionLayout.Kind.SILENT_ISLANDS)
-                        == (slot == EndRegionLayout.Kind.SILENT_ISLANDS), "reserved slots stay native");
+                    require(r.kind() == (slot == EndRegionLayout.Kind.SILENT_ISLANDS || slot == EndRegionLayout.Kind.OBSIDIAN_RIDGES
+                        ? slot : EndRegionLayout.Kind.VANILLA), "only approved slots active");
                     if (cx >= -2 && cx <= 2 && cz >= -2 && cz <= 2) {
                         require(r.kind() == EndRegionLayout.Kind.VANILLA, "central protection");
+                    }
+                    if (r.kind() == EndRegionLayout.Kind.OBSIDIAN_RIDGES) {
+                        ridgeRegions++;
+                        var plan = ObsidianRidgeProfile.create(r);
+                        require(plan.equals(ObsidianRidgeProfile.create(r)), "ridge determinism");
+                        require(plan.islands().size() >= 4 && plan.islands().size() <= 7, "ridge count");
+                        for (int[] d : new int[][]{{1,0},{-1,0},{0,1},{0,-1}}) {
+                            var neighbor = EndRegionLayout.region(seed, cx+d[0], cz+d[1]);
+                            if (neighbor.kind() == EndRegionLayout.Kind.SILENT_ISLANDS) ridgeSilentNeighbors++;
+                            if (neighbor.kind() == EndRegionLayout.Kind.VANILLA) ridgeNativeNeighbors++;
+                        }
+                        int edge = cx * EndRegionLayout.CELL_SIZE + EndRegionLayout.EDGE_BUFFER - 1;
+                        require(plan.columnAt(edge, r.centerZ()).isEmpty(), "ridge cannot cross native edge");
+                        require(EndRegionLayout.customRegionAt(seed, r.centerX(), r.centerZ()).orElseThrow().equals(r), "ridge owner");
+                        for (int i = 0; i < plan.islands().size(); i++) {
+                            var island = plan.islands().get(i);
+                            ridgeIslands++;
+                            int rad = island.radius();
+                            require(r.contains(island.x()-rad, island.z()-rad)
+                                && r.contains(island.x()+rad,island.z()+rad), "ridge footprint inside region");
+                            for (int j = 0; j < i; j++) {
+                                var other = plan.islands().get(j);
+                                require(Math.hypot(island.x()-other.x(), island.z()-other.z()) > rad+other.radius(), "ridge footprints disjoint");
+                            }
+                            for (int dx = -rad; dx <= rad; dx += Math.max(1, rad / 8)) {
+                                for (int dz = -rad; dz <= rad; dz += Math.max(1, rad / 8)) {
+                                    var col = plan.columnAt(island.x()+dx, island.z()+dz).orElse(null);
+                                    if (col == null) continue;
+                                    require(col.bottomY() >= 1 && col.topY() <= 125 && col.bottomY() <= col.topY(), "ridge height");
+                                    require(col.solid(col.topY()), "solid roof");
+                                    if (col.archHigh() >= col.bottomY()) {
+                                        require(!col.solid(col.bottomY()), "open arch underside");
+                                        archColumns++;
+                                    }
+                                    if (col.caveLow() <= col.caveHigh()) {
+                                        require(!col.solid(col.caveLow()) && !col.solid(col.caveHigh()), "cave mask");
+                                        caveColumns++;
+                                    }
+                                }
+                            }
+                        }
                     }
                     if (r.kind() != EndRegionLayout.Kind.SILENT_ISLANDS) continue;
                     regions++;
@@ -76,6 +119,9 @@ public final class EndLayoutCheck {
         }
         require(seen.size() == EndRegionLayout.Kind.values().length, "all future slots reachable");
         require(nativeNeighbors > 0 && futureNeighbors > 0, "neighbor coverage");
+        require(ridgeRegions > 0 && ridgeSilentNeighbors > 0 && ridgeNativeNeighbors > 0, "ridge neighbor coverage");
+        require(archColumns > 0 && caveColumns > 0, "ridge arch and cave coverage");
+        System.out.printf("RIDGES regions=%d islands=%d silent_neighbors=%d native_neighbors=%d arch_columns=%d cave_columns=%d%n", ridgeRegions, ridgeIslands, ridgeSilentNeighbors, ridgeNativeNeighbors, archColumns, caveColumns);
         System.out.printf("PASS checks=%d regions=%d islands=%d native_neighbors=%d reserved_future_neighbors=%d%n",
             checks, regions, islands, nativeNeighbors, futureNeighbors);
     }

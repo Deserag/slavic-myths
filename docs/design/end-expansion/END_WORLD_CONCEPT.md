@@ -57,3 +57,6 @@
 
 ## Точка продолжения
 END-02/03: добавлены native biome JSON и серверное подключение biome source/noise fill с согласованным расчётом высот; семь будущих региональных слотов зарезервированы, но пока ванильные. В END-03 подключены семь природных блоков и три строительные формы, оригинальные 16x16 текстуры, поверхность и декорации. Игровая приёмка ещё не выполнена. Native compile/runtime NOT_RUN. См. SILENT_ISLANDS_IMPLEMENTATION.md.
+
+## Current biome 2 slice
+Owner approved Obsidian Ridges visual direction and reuse of existing blocks. See [OBSIDIAN_RIDGES_IMPLEMENTATION.md](OBSIDIAN_RIDGES_IMPLEMENTATION.md). Both approved profiles now active in the shared End generator on source level; six other slots remain native. No main merge; native game verification remains open.

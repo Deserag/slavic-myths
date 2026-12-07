@@ -6,3 +6,6 @@ Owner accepted visual concept and reuse of existing blocks, 2026-12-07.
 - Initial terrain: main radius 120–170, 3–6 satellites radius 28–65, spacing 255–300 from center, max Y 125 (existing native noise interval 0–127). Nominal dimensions/thresholds are engineering choices, not final balance. The concept's Y 200+ is not implemented; would require separate dimension height change and compatibility review.
 - Main island has open-bottom east-west arch and north-south interior cave; shared column mask used in noise fill and base column; top remains solid for height query.
 - Current slice: terrain and biome source implemented, not yet tested in Minecraft. Next: name/tag, adjacency/profile checks, native decorations and decision on any truly missing blocks. Flora, crystal clusters, structures, mobs, bosses and mechanics not yet implemented. No main merge or old-chunk migration.
+
+## Follow-up
+RU/EN and native is_end tag added. Shared height query now scans solid mask for clipped height accessors (arch/cave gaps). Extended standalone EndLayoutCheck for actual active neighbor kinds and ridge masks. Test code added, execution NOT_RUN at this point; native compile and game NOT_RUN. Next: review vegetation/crystal decoration with reused assets, then actual resource/worldgen acceptance. No main merge.

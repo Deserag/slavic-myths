@@ -20,7 +20,10 @@ public final class EndIslandTerrain {
         if (column == null || column.topY() < bottom || column.bottomY() >= top || top <= bottom) {
             return height.getMinBuildHeight();
         }
-        return Math.min(top, column.topY() + 1);
+        for (int y = Math.min(top - 1, column.topY()); y >= Math.max(bottom, column.bottomY()); y--) {
+            if (column.solid(y)) return y + 1;
+        }
+        return height.getMinBuildHeight();
     }
 
     public static NoiseColumn baseColumn(EndTerrainProfile plan, int x, int z, LevelHeightAccessor height) {
