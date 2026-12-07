@@ -1480,6 +1480,20 @@ public final class FirstShipEntity extends Boat {
      * dragging people off the fake floors. Vanilla blocks provide real collision.
      */
     @Override public void tick() {
+        tickHullMigration();
+        if (isMoving()) {
+            tickMovingHull();
+        } else if (isNativeHull()) {
+            tickStationaryHull();
+        } else {
+            // Legacy experimental entities remain identifiable for safe packing;
+            // they are deliberately not silently converted mid-save.
+            super.tick();
+        }
+        if (!level().isClientSide) tickShipFurnaces();
+    }
+
+    private void tickHullMigration() {
         // Worlds created with the rejected fake-entity ship contain no world
         // blocks. Try a one-time safe upgrade if the former module grid is
         // empty and the 7x11 water site is still unobstructed. Never overwrite
@@ -1604,97 +1618,99 @@ public final class FirstShipEntity extends Boat {
                 && FirstShipBlockHull.migrateGeometryToV10(server, blockAnchor,
                         quarterTurns, rigLevel, fabricQuality, geometryVersion))
             setGeometryVersion(10);
-        if (isMoving()) {
-            // The body is a rigid palette entity; do not spawn any chunk blocks
-            // during travel. Only the authoritative server advances physics.
-            // Unlike Boat.tick(), baseTick() does not preserve the previous
-            // render pose. Both the palette and the captain must interpolate
-            // from this same previous transform, especially during turns.
-            xo = getX();
-            yo = getY();
-            zo = getZ();
-            yRotO = getYRot();
-            baseTick();
-            setDeltaMovement(Vec3.ZERO);
-            clientPose.tick(this, yo);
-            if (!level().isClientSide && movingBody != null
-                    && level() instanceof net.minecraft.server.level.ServerLevel server) {
-                if (level().getGameTime() % 40L == 0L) {
-                    pendingDismounts.values().removeIf(
-                            landing -> level().getGameTime() > landing.expires());
-                    movingMining.values().removeIf(
-                            mining -> level().getGameTime() - mining.tick() > 40L);
-                }
-                ShipRigidMotion.Control control = level().getGameTime() - helmControlTick <= 10L
-                        ? helmControl : ShipRigidMotion.Control.IDLE;
-                double oldX = getX(), oldY = getY(), oldZ = getZ();
-                float oldYaw = getYRot();
-                ShipRigidMotion.Control propulsion = modularConfiguration == null
-                        ? ShipSailMotion.apply(control, rigLevel, fabricQuality)
-                        : new ShipRigidMotion.Control(control.throttle() *
-                                Math.max(.16D, modularConfiguration.structure().propulsionFactor()),
-                                control.rudder());
-                feedFlightFurnaces();
-                tickFlightFuel();
-                movingBody.advanceFlight(server, level().getGameTime() - flightLiftTick <= 10L ? flightLift : 0,
-                        Math.abs(movingBody.motion().speed()) > .01D);
-                ShipRigidMotion.Frame frame = movingBody.tick(server,
-                        movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
-                ShipRigidMotion.Pose next = movingBody.pose();
-                if (frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
-                    BlockPos restored = BlockPos.containing(next.x(), movingBody.waterlineY(), next.z());
-                    int restoredTurns = Math.floorMod((int)Math.round(next.yaw() / 90D), 4);
-                    initializeNativeHull(restored, restoredTurns);
-                    movingBody = null;
-                    clearMovingCargoCache();
-                    entityData.set(MOVING, false);
-                    syncMovingCargo();
-                    helmControl = ShipRigidMotion.Control.IDLE;
-                    if (getFirstPassenger() instanceof ServerPlayer driver)
-                        driver.displayClientMessage(Component.literal(
-                                "Корабль остановлен и восстановлен: впереди препятствие или мелководье"), true);
-                } else {
-                    setPos(next.x(), movingBody.height(), next.z());
-                    setYRot((float)next.yaw());
-                    setYHeadRot((float)next.yaw());
-                    if (Math.abs(getY() - oldY) > 1E-6D
-                            || Math.abs(getX() - oldX) > 1E-6D
-                            || Math.abs(getZ() - oldZ) > 1E-6D
-                            || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
-                        FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
-                    }
-                    FirstShipNetwork.sendMotionPose(this);
-                    if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver
-                            && level().getGameTime() % 40L == 0L)
-                        driver.displayClientMessage(Component.literal(
-                                "Движение заблокировано берегом, мелководьем или сооружением"), true);
-                }
-            }
-            if (getFirstPassenger() != null) positionRider(getFirstPassenger());
-        } else if (isNativeHull()) {
-            // Boat.tick is incompatible with actual in-world hull blocks, but
-            // baseTick alone does not deliver normal Boat client movement.
-            baseTick();
-            setDeltaMovement(Vec3.ZERO);
-            BlockPos anchor = blockAnchor();
-            double x = anchor.getX() + .5D, y = anchor.getY(), z = anchor.getZ() + .5D;
-            // Keep the proven server-side Boat entity tracking refresh each
-            // tick. The CLIENT additionally snaps from the synced anchor.
-            if (!level().isClientSide || position().distanceToSqr(x, y, z) > 1.0E-6D)
-                setPos(x, y, z);
-            if (level().isClientSide) {
-                // Entity tracking may arrive AFTER chunk block updates. The
-                // synced anchor, not the delayed boat interpolation, owns pose.
-                setYRot(shipYaw());
-                setYHeadRot(shipYaw());
-                if (getFirstPassenger() != null) positionRider(getFirstPassenger());
-            }
-        } else {
-            // Legacy experimental entities remain identifiable for safe packing;
-            // they are deliberately not silently converted mid-save.
-            super.tick();
+    }
+
+    private void tickMovingHull() {
+        // The body is a rigid palette entity; do not spawn any chunk blocks
+        // during travel. Only the authoritative server advances physics.
+        // Unlike Boat.tick(), baseTick() does not preserve the previous
+        // render pose. Both the palette and the captain must interpolate
+        // from this same previous transform, especially during turns.
+        xo = getX();
+        yo = getY();
+        zo = getZ();
+        yRotO = getYRot();
+        baseTick();
+        setDeltaMovement(Vec3.ZERO);
+        clientPose.tick(this, yo);
+        if (!level().isClientSide && movingBody != null
+                && level() instanceof net.minecraft.server.level.ServerLevel server) {
+            tickServerMotion(server);
         }
-        if (!level().isClientSide) tickShipFurnaces();
+        if (getFirstPassenger() != null) positionRider(getFirstPassenger());
+    }
+
+    private void tickServerMotion(net.minecraft.server.level.ServerLevel server) {
+        if (level().getGameTime() % 40L == 0L) {
+            pendingDismounts.values().removeIf(
+                    landing -> level().getGameTime() > landing.expires());
+            movingMining.values().removeIf(
+                    mining -> level().getGameTime() - mining.tick() > 40L);
+        }
+        ShipRigidMotion.Control control = level().getGameTime() - helmControlTick <= 10L
+                ? helmControl : ShipRigidMotion.Control.IDLE;
+        double oldX = getX(), oldY = getY(), oldZ = getZ();
+        float oldYaw = getYRot();
+        ShipRigidMotion.Control propulsion = modularConfiguration == null
+                ? ShipSailMotion.apply(control, rigLevel, fabricQuality)
+                : new ShipRigidMotion.Control(control.throttle() *
+                        Math.max(.16D, modularConfiguration.structure().propulsionFactor()),
+                        control.rudder());
+        feedFlightFurnaces();
+        tickFlightFuel();
+        movingBody.advanceFlight(server, level().getGameTime() - flightLiftTick <= 10L ? flightLift : 0,
+                Math.abs(movingBody.motion().speed()) > .01D);
+        ShipRigidMotion.Frame frame = movingBody.tick(server,
+                movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
+        ShipRigidMotion.Pose next = movingBody.pose();
+        if (frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
+            BlockPos restored = BlockPos.containing(next.x(), movingBody.waterlineY(), next.z());
+            int restoredTurns = Math.floorMod((int)Math.round(next.yaw() / 90D), 4);
+            initializeNativeHull(restored, restoredTurns);
+            movingBody = null;
+            clearMovingCargoCache();
+            entityData.set(MOVING, false);
+            syncMovingCargo();
+            helmControl = ShipRigidMotion.Control.IDLE;
+            if (getFirstPassenger() instanceof ServerPlayer driver)
+                driver.displayClientMessage(Component.literal(
+                        "Корабль остановлен и восстановлен: впереди препятствие или мелководье"), true);
+        } else {
+            setPos(next.x(), movingBody.height(), next.z());
+            setYRot((float)next.yaw());
+            setYHeadRot((float)next.yaw());
+            if (Math.abs(getY() - oldY) > 1E-6D
+                    || Math.abs(getX() - oldX) > 1E-6D
+                    || Math.abs(getZ() - oldZ) > 1E-6D
+                    || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
+                FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
+            }
+            FirstShipNetwork.sendMotionPose(this);
+            if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver
+                    && level().getGameTime() % 40L == 0L)
+                driver.displayClientMessage(Component.literal(
+                        "Движение заблокировано берегом, мелководьем или сооружением"), true);
+        }
+    }
+
+    private void tickStationaryHull() {
+        // Boat.tick is incompatible with actual in-world hull blocks, but
+        // baseTick alone does not deliver normal Boat client movement.
+        baseTick();
+        setDeltaMovement(Vec3.ZERO);
+        BlockPos anchor = blockAnchor();
+        double x = anchor.getX() + .5D, y = anchor.getY(), z = anchor.getZ() + .5D;
+        // Keep the proven server-side Boat entity tracking refresh each
+        // tick. The CLIENT additionally snaps from the synced anchor.
+        if (!level().isClientSide || position().distanceToSqr(x, y, z) > 1.0E-6D)
+            setPos(x, y, z);
+        if (level().isClientSide) {
+            // Entity tracking may arrive AFTER chunk block updates. The
+            // synced anchor, not the delayed boat interpolation, owns pose.
+            setYRot(shipYaw());
+            setYHeadRot(shipYaw());
+            if (getFirstPassenger() != null) positionRider(getFirstPassenger());
+        }
     }
 
     /** Encodes only installed cargo TYPES to clients; contents stay server-side. */
@@ -1837,20 +1853,9 @@ public final class FirstShipEntity extends Boat {
 
     private boolean continuousHelm(ServerPlayer driver, int action) {
         if (movingBody == null) return false;
-        int throttle = 0, rudder = 0;
-        switch (action) {
-            case FirstShipNetwork.FORWARD -> throttle = 1;
-            case FirstShipNetwork.BACKWARD -> throttle = -1;
-            case FirstShipNetwork.LEFT -> rudder = -1;
-            case FirstShipNetwork.RIGHT -> rudder = 1;
-            case FirstShipNetwork.FORWARD_LEFT -> { throttle = 1; rudder = -1; }
-            case FirstShipNetwork.FORWARD_RIGHT -> { throttle = 1; rudder = 1; }
-            case FirstShipNetwork.BACKWARD_LEFT -> { throttle = -1; rudder = -1; }
-            case FirstShipNetwork.BACKWARD_RIGHT -> { throttle = -1; rudder = 1; }
-            case FirstShipNetwork.HELM_IDLE -> {}
-            default -> { return false; }
-        }
-        helmControl = new ShipRigidMotion.Control(throttle, rudder);
+        ShipRigidMotion.Control decoded = ShipHelmInput.decode(action);
+        if (decoded == null) return false;
+        helmControl = decoded;
         helmControlTick = level().getGameTime();
         return true;
     }
