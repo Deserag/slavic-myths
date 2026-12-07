@@ -33,3 +33,5 @@ SkimBeastAttackExecution owns native attacks, locked leap and flank motion; publ
 KalinAttackExecution owns mounted/ground action sequencing, cast selection, parry, charge journal and army command dispatch. Existing lance component, horse native clock, soldier list, encounter and surrender ledger retained. No build/test execution.
 
 BogatyrEntityRegistry owns 22 original factory expressions; BogatyrAttributes owns 19 original attribute builders. Original content registration holders/listener order, IDs, dimensions, tracking and values retained. Kalin extracted distance queries qualified in source review. No build/test execution.
+
+KalinArmyEncounter owns soldier spawn placement, pruning and removal through the original public membership set. FinistAttackExecution now owns active sword, mark, inspiration and leap dispatch with original native sync callbacks. No manual build/test execution.
