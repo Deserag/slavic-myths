@@ -9,7 +9,8 @@ Existing rule classes contain shared renderer timings and terrain/element contra
 - [x] Separate ordered attack selection for all three bosses in their own ai packages; original phase reads, post-increment cursors, repeated ranged checks and lazy native RNG retained.
 - [x] Native combat execution for all three primary bosses.
 - [x] Kupala per-instance threat ledger.
-- [ ] Remaining movement/targeting, encounter and persistence boundaries.
+- [x] Shared player admission and native save schema.
+- [ ] Remaining movement/encounter boundaries.
 - [ ] Native sync and registration review.
 - [ ] Deferred build, source-contract reconciliation and runtime acceptance.
 
@@ -22,3 +23,5 @@ Dozhinnik: full attack execution and terrain shapes moved to a per-entity compon
 Maslenitsa: native ground/aerial attacks, 3D telegraphs, musical cues, hit volumes and effects moved into a dedicated per-boss executor. Existing target marks, beam aim, dedup journals, target eligibility, phase clocks and attack reset remain authoritative on the boss. The original effect acceptance and hit-journal mutation order are preserved. Source review only; compile/runtime deferred. All three primary seasonal attack executors now extracted. Remaining native navigation, save schema, registration and sync review.
 
 Source review corrected the Maslenitsa player-query callback to DoubleFunction: native reach values are doubles, and fractional query radii must not be truncated. No build/test execution.
+
+SeasonalSaveData centralizes all three native save schemas with unchanged key names, missing-anchor behavior, clamps and health-derived phase recovery. Native superclass calls and reset order preserved. SeasonalTargeting owns common player admission, UUID resolution and player queries, with individual arena/range policies retained. No build/test execution.

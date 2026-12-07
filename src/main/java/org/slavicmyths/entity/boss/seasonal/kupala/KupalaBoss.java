@@ -54,9 +54,9 @@ public final class KupalaBoss extends Monster {
  @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
  @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
  @Override public void onRemovedFromLevel(){bar.removeAllPlayers();super.onRemovedFromLevel();}
- private boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&(anchor==null||p.position().distanceToSqr(anchor)<=ARENA_RANGE*ARENA_RANGE);}
- private List<Player> candidates(){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(TARGET_RANGE),this::eligible);}
- private Player resolve(UUID id){return id!=null&&level() instanceof ServerLevel w&&w.getEntity(id) instanceof Player p&&eligible(p)?p:null;}
+ private boolean eligible(Player p){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.base(this,p)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&(anchor==null||p.position().distanceToSqr(anchor)<=ARENA_RANGE*ARENA_RANGE);}
+ private List<Player> candidates(){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.nearby(this,TARGET_RANGE,this::eligible);}
+ private Player resolve(UUID id){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.resolve(this,id,this::eligible);}
  private void recordThreat(Player p,float damage,boolean ranged){threat.recordThreat(p,damage,ranged);}
  private boolean rangedRecently(Player p){return threat.rangedRecently(p);}
  private Player select(Player current){return threat.select(current);}
@@ -133,6 +133,6 @@ public final class KupalaBoss extends Monster {
    if(deathTime>=60)remove(RemovalReason.KILLED);
   }
  }
- @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("KupalaPhase",form());if(anchor!=null){tag.putDouble("KupalaAnchorX",anchor.x);tag.putDouble("KupalaAnchorY",anchor.y);tag.putDouble("KupalaAnchorZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(PHASE,Math.max(KupalaRules.phase(getHealth()),Math.clamp(tag.getInt("KupalaPhase"),1,3)));if(tag.contains("KupalaAnchorX"))anchor=new Vec3(tag.getDouble("KupalaAnchorX"),tag.getDouble("KupalaAnchorY"),tag.getDouble("KupalaAnchorZ"));clear();}
+ @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.writeKupala(tag,form(),anchor);}
+ @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(PHASE,org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.kupalaPhase(tag,getHealth()));anchor=org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.kupalaAnchor(tag,anchor);clear();}
 }

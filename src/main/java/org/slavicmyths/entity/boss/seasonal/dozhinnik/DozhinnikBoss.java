@@ -59,9 +59,9 @@ public final class DozhinnikBoss extends Monster {
  @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
  @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
  @Override public void onRemovedFromLevel(){if(level() instanceof ServerLevel w)DozhinnikTerrain.get(w).end(w,getUUID());bar.removeAllPlayers();super.onRemovedFromLevel();}
- public boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&p.position().distanceToSqr(arenaCenter())<=ARENA_RANGE*ARENA_RANGE;}
- private List<Player> players(){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(TARGET_RANGE),this::eligible);}
- private Player resolve(UUID id){return id!=null&&level() instanceof ServerLevel w&&w.getEntity(id) instanceof Player p&&eligible(p)?p:null;}
+ public boolean eligible(Player p){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.base(this,p)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&p.position().distanceToSqr(arenaCenter())<=ARENA_RANGE*ARENA_RANGE;}
+ private List<Player> players(){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.nearby(this,TARGET_RANGE,this::eligible);}
+ private Player resolve(UUID id){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.resolve(this,id,this::eligible);}
  private static Vec3 flat(Vec3 v){return new Vec3(v.x,0,v.z);}
  private void face(Vec3 v){Vec3 d=flat(v).normalize();if(d.lengthSqr()<.001)return;aim=d;float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private void clear(){entityData.set(ATTACK,0);locked=null;marks.clear();waveHits.clear();getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
@@ -138,6 +138,6 @@ public final class DozhinnikBoss extends Monster {
  @Override public boolean hurt(DamageSource source,float amount){if(source.is(DamageTypes.FALL))return false;return super.hurt(source,amount);}
  @Override public void die(DamageSource source){if(dead)return;if(level() instanceof ServerLevel w)DozhinnikTerrain.get(w).end(w,getUUID());clear();entityData.set(ACTIVE,false);bar.removeAllPlayers();super.die(source);}
  @Override protected void tickDeath(){deathTime++;setDeltaMovement(0,getDeltaMovement().y,0);if(level() instanceof ServerLevel w){if(deathTime%4==0)w.sendParticles(ParticleTypes.POOF,getX(),getY()+getBbHeight()*.45,getZ(),12,getBbWidth()*.4,getBbHeight()*.3,getBbWidth()*.4,.04);if(deathTime>=60)remove(RemovalReason.KILLED);}}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("DozhinnikPhase",form());n.putInt("DozhinnikGrowth",growth());if(anchor!=null){n.putDouble("AnchorX",anchor.x);n.putDouble("AnchorY",anchor.y);n.putDouble("AnchorZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.clamp(n.getInt("DozhinnikPhase"),1,3));entityData.set(GROW,Math.clamp(n.getInt("DozhinnikGrowth"),0,TRANSFORM));if(n.contains("AnchorX"))anchor=new Vec3(n.getDouble("AnchorX"),n.getDouble("AnchorY"),n.getDouble("AnchorZ"));stats();clear();}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.writeDozhinnik(n,form(),growth(),anchor);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.dozhinnikPhase(n));entityData.set(GROW,org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.dozhinnikGrowth(n));anchor=org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.dozhinnikAnchor(n,anchor);stats();clear();}
 }

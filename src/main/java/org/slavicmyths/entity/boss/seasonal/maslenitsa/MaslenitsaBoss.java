@@ -62,8 +62,8 @@ public final class MaslenitsaBoss extends Monster {
   goalSelector.addGoal(0,new FloatGoal(this));
   targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Player.class,10,true,false,p->p instanceof Player player&&!player.isCreative()&&!player.isSpectator()));
  }
- private boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);}
- private List<Player> players(double r){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(r,48,r),p->eligible(p)&&horizontal(position(),p.position())<=r&&distanceToSqr(p)<=MAX_TARGET_RANGE*MAX_TARGET_RANGE);}
+ private boolean eligible(Player p){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.base(this,p);}
+ private List<Player> players(double r){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalTargeting.maslenitsaPlayers(this,r,MAX_TARGET_RANGE,this::eligible);}
  private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
  private static Vec3 flat(Vec3 v){return new Vec3(v.x,0,v.z);}
  private void clearAttack(){entityData.set(ATTACK,0);marks.clear();ringHits.clear();aerialTarget=null;skyOrigin=null;skyAim=null;}
@@ -134,6 +134,6 @@ public final class MaslenitsaBoss extends Monster {
    if(deathTime>=MaslenitsaRules.DEATH_TICKS)remove(RemovalReason.KILLED);
   }
  }
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("MaslenitsaPhase",form());n.putInt("ThirdIndex",thirdIndex);if(anchor!=null){n.putDouble("RitualX",anchor.x);n.putDouble("RitualY",anchor.y);n.putDouble("RitualZ",anchor.z);}}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,Math.max(MaslenitsaRules.phase(getHealth()),Math.clamp(n.getInt("MaslenitsaPhase"),1,3)));clearAttack();cooldown=30;thirdIndex=Math.floorMod(n.getInt("ThirdIndex"),4);if(n.contains("RitualX"))anchor=new Vec3(n.getDouble("RitualX"),n.getDouble("RitualY"),n.getDouble("RitualZ"));}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.writeMaslenitsa(n,form(),thirdIndex,anchor);}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);entityData.set(PHASE,org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.maslenitsaPhase(n,getHealth()));clearAttack();cooldown=30;thirdIndex=org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.maslenitsaThirdIndex(n);anchor=org.slavicmyths.entity.boss.seasonal.persistence.SeasonalSaveData.maslenitsaAnchor(n,anchor);}
 }
