@@ -66,22 +66,8 @@ public final class DozhinnikBoss extends Monster {
  private void face(Vec3 v){Vec3 d=flat(v).normalize();if(d.lengthSqr()<.001)return;aim=d;float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private void clear(){entityData.set(ATTACK,0);locked=null;marks.clear();waveHits.clear();getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
  private void stats(){getAttribute(Attributes.ARMOR).setBaseValue(form()==1?8:form()==2?20:24);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(form()==1?.34:form()==2?.22:.27);}
- private boolean fullSizeSpace(ServerLevel w,Vec3 p){
-  if(p.y+7.5>=w.getMaxBuildHeight())return false;
-  AABB box=new AABB(p.x-2.15,p.y,p.z-2.15,p.x+2.15,p.y+7.5,p.z+2.15);
-  for(double x:new double[]{box.minX,box.maxX})for(double z:new double[]{box.minZ,box.maxZ}){
-   BlockPos cell=BlockPos.containing(x,p.y,z);if(!w.hasChunkAt(cell)||!w.getWorldBorder().isWithinBounds(cell))return false;
-  }
-  return w.noCollision(this,box)&&w.getEntitiesOfClass(LivingEntity.class,box,e->e!=this&&e.isAlive()&&!e.isSpectator()).isEmpty();
- }
- private boolean seekClearance(ServerLevel w){
-  for(int radius=2;radius<=12;radius+=2)for(int i=0;i<8;i++){
-   double a=i*Math.PI/4;BlockPos ground=DozhinnikTerrain.ground(w,getX()+Math.cos(a)*radius,getZ()+Math.sin(a)*radius,getY()+2,5);
-   if(ground==null)continue;Vec3 p=Vec3.atBottomCenterOf(ground);
-   if(p.distanceToSqr(arenaCenter())>ARENA_RANGE*ARENA_RANGE||!fullSizeSpace(w,p))continue;
-   var path=getNavigation().createPath(ground,0);if(path!=null&&path.canReach()){getNavigation().moveTo(path,1.15);return true;}
-  }return false;
- }
+ private boolean fullSizeSpace(ServerLevel w,Vec3 p){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.fullSizeSpace(this,w,p);}
+ private boolean seekClearance(ServerLevel w){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.seekClearance(this,w);}
  private void transform(ServerLevel w){
   int g=growth();
   if(g==0&&skill()!=Skill.NONE)clear();
@@ -118,7 +104,7 @@ public final class DozhinnikBoss extends Monster {
   entityData.set(ACTIVE,current!=null);
   if(current==null){
    if(noTargetTicks++==0){clear();entityData.set(GROW,0);DozhinnikTerrain.get(w).end(w,getUUID());}
-   if(position().distanceToSqr(arenaCenter())>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();
+   org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.returnToAnchor(this,arenaCenter(),anchor);
    return;
   }
   noTargetTicks=0;
@@ -130,8 +116,7 @@ public final class DozhinnikBoss extends Monster {
    perform(w,a,t);return;
   }
   getLookControl().setLookAt(current,35,30);if(cooldown>0)cooldown--;
-  if(--moveDelay<=0){moveDelay=7;double d=flat(current.position().subtract(position())).length();
-   if(d>(form()==1?2.3:6.5)){if(air(current.getY()-getY(),current.isFallFlying()))getNavigation().moveTo(current.getX(),getY(),current.getZ(),form()==1?1.25:1);else getNavigation().moveTo(current,form()==1?1.25:1);}else getNavigation().stop();}
+  if(--moveDelay<=0){moveDelay=7;org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.dozhinnikPursuit(this,current,this::form);}
   if(cooldown==0&&getSensing().hasLineOfSight(current)){Skill s=choose(current);if(s!=Skill.NONE)begin(w,s,current);}
  }
  private void perform(ServerLevel w,Skill a,int t){combat.perform(w,a,t);}

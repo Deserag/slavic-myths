@@ -25,3 +25,5 @@ Maslenitsa: native ground/aerial attacks, 3D telegraphs, musical cues, hit volum
 Source review corrected the Maslenitsa player-query callback to DoubleFunction: native reach values are doubles, and fractional query radii must not be truncated. No build/test execution.
 
 SeasonalSaveData centralizes all three native save schemas with unchanged key names, missing-anchor behavior, clamps and health-derived phase recovery. Native superclass calls and reset order preserved. SeasonalTargeting owns common player admission, UUID resolution and player queries, with individual arena/range policies retained. No build/test execution.
+
+SeasonalMovement owns native pursuit, anchor return, Maslenitsa retreat, and Dozhinnik loaded full-size clearance and reachable relocation search. Species-specific distances, path ordering, speed, cadence and lazy phase checks preserved. Native encounter/phase/transition clocks remain on the entity. Source review only.

@@ -112,14 +112,13 @@ public final class KupalaBoss extends Monster {
   long now=w.getGameTime();
   if(current==null||now-lastTargetCheck>=Math.max(20,50-form()*10)){current=select(current);setTarget(current);lastTargetCheck=now;}
   entityData.set(ACTIVE,current!=null);
-  if(current==null){if(skill()!=Skill.NONE)clear();if(position().distanceToSqr(anchor)>16){if(tickCount%15==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
+  if(current==null){if(skill()!=Skill.NONE)clear();org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.returnToAnchor(this,anchor,anchor);return;}
   if(cooldown>0)cooldown--;
   boolean air=airTarget(current.getY()-getY(),current.isFallFlying()||current.getAbilities().flying);
   getLookControl().setLookAt(current,45F,45F);
   if(--moveDelay<=0){
    moveDelay=5;
-   if(distanceTo(current)>3.7){if(air)getNavigation().moveTo(current.getX(),getY(),current.getZ(),speed(form()));else getNavigation().moveTo(current,speed(form()));}
-   else getNavigation().stop();
+   org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.kupalaPursuit(this,current,air,this::form);
   }
   if(cooldown==0&&getSensing().hasLineOfSight(current)){Skill selected=choose(current);if(selected!=Skill.NONE)begin(selected,current);}
  }

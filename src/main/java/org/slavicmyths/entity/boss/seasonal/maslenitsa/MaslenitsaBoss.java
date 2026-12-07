@@ -80,18 +80,7 @@ public final class MaslenitsaBoss extends Monster {
  private Skill choose(Player target){
   return org.slavicmyths.entity.boss.seasonal.maslenitsa.ai.MaslenitsaAttackSelection.choose(this,target,this::form,lastSkill,()->thirdIndex++,random::nextInt);
  }
- private void retreat(Player target){
-  Vec3 away=flat(position().subtract(target.position())).normalize();if(away.lengthSqr()<.01)away=new Vec3(1,0,0);
-  for(int i=0;i<5;i++){
-   double a=(i==0?0:((i%2==0?1:-1)*((i+1)/2)*.65));
-   Vec3 v=new Vec3(away.x*Math.cos(a)-away.z*Math.sin(a),0,away.x*Math.sin(a)+away.z*Math.cos(a));
-   Vec3 p=position().add(v.scale(7));if(anchor!=null&&horizontal(anchor,p)>35)continue;
-   var path=getNavigation().createPath(BlockPos.containing(p),0);
-   if(path!=null&&path.canReach()){getNavigation().moveTo(path,form()==3?1.55:1.35);return;}
-  }
-  // No teleport through walls: if trapped, keep the player-facing cast instead.
-  getNavigation().stop();
- }
+ private void retreat(Player target){org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.retreat(this,target,()->anchor,this::form);}
  @Override public void aiStep(){
   super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
   if(anchor==null)anchor=position();
@@ -102,7 +91,7 @@ public final class MaslenitsaBoss extends Monster {
   LivingEntity current=getTarget();Player target=current instanceof Player q&&eligible(q)&&horizontal(q.position(),anchor)<=45&&distanceToSqr(q)<=MAX_TARGET_RANGE*MAX_TARGET_RANGE?q:null;
   if(target==null){target=players(48).stream().filter(q->horizontal(q.position(),anchor)<=45).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(target);}
   entityData.set(ACTIVE,target!=null);
-  if(target==null){clearAttack();if(horizontal(anchor,position())>4){if(tickCount%20==0)getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1);}else getNavigation().stop();return;}
+  if(target==null){clearAttack();org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.returnMaslenitsa(this,anchor);return;}
   getLookControl().setLookAt(target,40F,30F);
   setYBodyRot(getYRot());
   double distance=horizontal(position(),target.position());
@@ -116,7 +105,7 @@ public final class MaslenitsaBoss extends Monster {
    perform(w,a,t);return;
   }
   if(cooldown>0)cooldown--;
-  if(--moveDelay<=0){moveDelay=7;if(MaslenitsaRules.retreat(form(),distance))retreat(target);else if(distance>(form()==1?5:MaslenitsaRules.preferred(form()))){if(MaslenitsaRules.airTarget(target.getY()-getY(),target.isFallFlying()||target.getAbilities().flying))getNavigation().moveTo(target.getX(),getY(),target.getZ(),form()==1?1.2:1.05);else getNavigation().moveTo(target,form()==1?1.2:1.05);}else getNavigation().stop();}
+  if(--moveDelay<=0){moveDelay=7;org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.maslenitsaPursuit(this,target,distance,this::form,this::retreat);}
   if(cooldown==0&&getSensing().hasLineOfSight(target)){
    Skill s=choose(target);if(s!=Skill.NONE)begin(s,target);
   }
