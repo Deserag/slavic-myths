@@ -47,11 +47,11 @@ public final class ZhelvaEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE = 0, SWIM = 1, BITE = 2, SWEEP_LEFT = 3, SWEEP_RIGHT = 4,
-        PRESSURE_RING = 5, GUARD = 6, WHIRLPOOL = 7, SILT = 8, CHARGE = 9,
-        SHELL_SLAM = 10, PRESSURE_LANCE = 11;
-    public static final float HEALTH = 540F;
-    public static final float BASE_DAMAGE = 14F;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.IDLE, SWIM=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWIM, BITE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.BITE, SWEEP_LEFT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWEEP_LEFT, SWEEP_RIGHT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWEEP_RIGHT,
+        PRESSURE_RING=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.PRESSURE_RING, GUARD=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.GUARD, WHIRLPOOL=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.WHIRLPOOL, SILT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SILT, CHARGE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.CHARGE,
+        SHELL_SLAM=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SHELL_SLAM, PRESSURE_LANCE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.PRESSURE_LANCE;
+    public static final float HEALTH=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.HEALTH;
+    public static final float BASE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.BASE_DAMAGE;
     private static final EntityDataAccessor<Integer> ACTION =
         SynchedEntityData.defineId(ZhelvaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START =
@@ -132,7 +132,7 @@ public final class ZhelvaEntity extends Monster {
         return Math.max(0, (int) level().getGameTime() - entityData.get(START));
     }
     public int battlePhase() { return entityData.get(PHASE); }
-    public static int phaseAt(float ratio) { return ratio <= .32F ? 3 : ratio <= .66F ? 2 : 1; }
+    public static int phaseAt(float ratio) { return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.phaseAt(ratio); }
     public boolean exposedHead() {
         int a = action(), ticks = actionTicks();
         return (a == BITE && ticks >= 9 && ticks <= 27)
@@ -399,7 +399,7 @@ public final class ZhelvaEntity extends Monster {
             execute(state, actionTicks());
             if (--remainingAction <= 0) {
                 begin(IDLE, 0, null);
-                recovery = phase == 3 ? 10 : phase == 2 ? 15 : 21;
+                recovery = org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.recovery(phase);
             }
             return;
         }
@@ -431,32 +431,12 @@ public final class ZhelvaEntity extends Monster {
             return;
         }
         if (recovery == 0) {
-            // A player using flight cannot force an endless impossible water pursuit.
-            if (heightDifference > 5.5 || horizontal > 15 * 15) {
-                begin(PRESSURE_LANCE, 44, target.position().add(0, target.getBbHeight() * .45, 0));
-                return;
-            } else if (horizontal < 6.6 * 6.6) {
-                if (phase == 3 && selection % 5 == 0)
-                    begin(SHELL_SLAM, 56, null);
-                else if (phase >= 2 && selection % 5 == 0)
-                    begin(GUARD, 42, null);
-                else if (selection % 3 == 0)
-                    begin(BITE, 34, null);
-                else if (selection % 3 == 1)
-                    begin(SWEEP_LEFT, 38, null);
-                else
-                    begin(SWEEP_RIGHT, 38, null);
-                selection++;
-                return;
-            } else if (horizontal < 13 * 13) {
-                if (phase >= 2 && selection % 3 == 0)
-                    begin(WHIRLPOOL, 52, null);
-                else if (phase == 3 && selection % 3 == 1)
-                    begin(CHARGE, 54, target.position());
-                else if (phase >= 2 && selection % 3 == 2)
-                    begin(SILT, 53, target.position());
-                else begin(PRESSURE_RING, 48, null);
-                selection++;
+            int selected=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.select(phase,selection,horizontal,heightDifference);
+            if(selected!=IDLE){
+                Vec3 mark=selected==PRESSURE_LANCE?target.position().add(0,target.getBbHeight()*.45,0)
+                    :selected==CHARGE||selected==SILT?target.position():null;
+                begin(selected,org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.duration(selected),mark);
+                if(selected!=PRESSURE_LANCE)selection++;
                 return;
             }
         }

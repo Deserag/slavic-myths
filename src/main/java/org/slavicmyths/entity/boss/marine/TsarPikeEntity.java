@@ -35,10 +35,10 @@ public final class TsarPikeEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE=0, SWIM=1, FAST=2, BITE=3, GRAB=4, HOLD=5,
-        SHAKE=6, RELEASE=7, TAIL_SWEEP=8, LEAP=9;
-    public static final float BASE_DAMAGE=18F, BITE_DAMAGE=BASE_DAMAGE*.65F,
-        TAIL_DAMAGE=BASE_DAMAGE*.70F;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.IDLE, SWIM=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.SWIM, FAST=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.FAST, BITE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.BITE, GRAB=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.GRAB, HOLD=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.HOLD,
+        SHAKE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.SHAKE, RELEASE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.RELEASE, TAIL_SWEEP=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.TAIL_SWEEP, LEAP=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.LEAP;
+    public static final float BASE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.BASE_DAMAGE, BITE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.BITE_DAMAGE,
+        TAIL_DAMAGE=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.TAIL_DAMAGE;
     private static final EntityDataAccessor<Integer> ACTION =
         SynchedEntityData.defineId(TsarPikeEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACTION_START =
@@ -201,29 +201,20 @@ public final class TsarPikeEntity extends Monster {
                 }
             }
         }
-        if(wet && tailCooldown==0 && rearOrSideTarget(target) && distance<27){
-            tailCooldown=110;action(TAIL_SWEEP,19);swept.clear();
-            playSound(SoundEvents.GENERIC_SPLASH,1.1F,.7F);return;
-        }
-        if(wet && grabCooldown==0 && distance>6 && distance<144
-            && target.getBbWidth()<1.7F && target.getBbHeight()<2.4F
-            && !coolingDown(target) && hasLineOfSight(target)){
-            grabCooldown=190;
-            action(GRAB,26);splash(12);return;
-        }
-        if(wet && leapCooldown==0 && distance<80 && nearSurface()
-            && target.getY()>=getY()-1 && target.getY()<getY()+4
-            && random.nextInt(5)==0 && hasLineOfSight(target)
-            && level().getBlockState(blockPosition().above(2)).isAir()){
-            leapCooldown=110;
-            action(LEAP,24);splash(16);return;
-        }
-        if(wet && biteCooldown==0 && distance<36 && hasLineOfSight(target)){
-            biteCooldown=24+random.nextInt(8);
-            action(BITE,12);return;
+        switch(org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.select(wet,tailCooldown,grabCooldown,leapCooldown,biteCooldown,distance,
+            ()->rearOrSideTarget(target),
+            ()->target.getBbWidth()<1.7F && target.getBbHeight()<2.4F && !coolingDown(target),
+            ()->nearSurface() && target.getY()>=getY()-1 && target.getY()<getY()+4
+                && random.nextInt(5)==0 && hasLineOfSight(target)
+                && level().getBlockState(blockPosition().above(2)).isAir(),
+            ()->hasLineOfSight(target))){
+            case TAIL_SWEEP->{tailCooldown=110;action(TAIL_SWEEP,19);swept.clear();playSound(SoundEvents.GENERIC_SPLASH,1.1F,.7F);return;}
+            case GRAB->{grabCooldown=190;action(GRAB,26);splash(12);return;}
+            case LEAP->{leapCooldown=110;action(LEAP,24);splash(16);return;}
+            case BITE->{biteCooldown=24+random.nextInt(8);action(BITE,12);return;}
         }
         // Fast pursuit changes the articulated body cadence without introducing extra damage.
-        int locomotion=distance>36 && distance<256?FAST:SWIM;
+        int locomotion=org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.locomotion(distance);
         if(action()!=locomotion) action(locomotion,0);
     }
     private void tickBite(LivingEntity target){

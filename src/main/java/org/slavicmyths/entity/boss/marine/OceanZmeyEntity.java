@@ -37,7 +37,7 @@ public final class OceanZmeyEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE=0,SWIM=1,BITE=2,TAIL=3,GRAB=4,STORM=5,TAKEOFF=6,FLIGHT=7,LAND=8;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.IDLE,SWIM=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.SWIM,BITE=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BITE,TAIL=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.TAIL,GRAB=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.GRAB,STORM=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.STORM,TAKEOFF=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.TAKEOFF,FLIGHT=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.FLIGHT,LAND=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.LAND;
     private static final EntityDataAccessor<Integer> ACTION=
         SynchedEntityData.defineId(OceanZmeyEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=
@@ -57,7 +57,7 @@ public final class OceanZmeyEntity extends Monster {
     private Vec3 home;
     private int dryTicks;
     private static final int SEGMENTS=16;
-    public static final float BODY_LENGTH=26F;
+    public static final float BODY_LENGTH=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BODY_LENGTH;
     private final Segment[] parts=new Segment[SEGMENTS+1];
 
     public static float radius(float fraction) {
@@ -93,11 +93,11 @@ public final class OceanZmeyEntity extends Monster {
     public OceanZmeyEntity(EntityType<? extends OceanZmeyEntity> type,Level level){
         super(type,level);xpReward=170;
         if(getAttribute(Attributes.MAX_HEALTH)!=null){
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(1800);
-            setHealth(1800);
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);
+            setHealth(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);
         }
         if(getAttribute(Attributes.ATTACK_DAMAGE)!=null)
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(26);
+            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BASE_DAMAGE);
         for(int i=0;i<parts.length;i++){
             float r=radius(i/(float)SEGMENTS);
             parts[i]=new Segment(this,Math.max(.55F,r*2),Math.max(.55F,r*1.65F));
@@ -378,10 +378,12 @@ public final class OceanZmeyEntity extends Monster {
             flightCd=450;airborneTicks=190;entityData.set(AIRBORNE,true);
             begin(TAKEOFF,28);return;
         }
-        if(biteCd==0&&distance<9*9){biteCd=38;begin(BITE,32);return;}
-        if(grabCd==0&&distance<7*7){grabCd=125;begin(GRAB,55);return;}
-        if(tailCd==0&&distance<11*11){tailCd=90;begin(TAIL,42);return;}
-        if(stormCd==0&&distance<23*23){stormCd=200;begin(STORM,105);return;}
+        switch(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.select(biteCd,grabCd,tailCd,stormCd,distance)){
+            case BITE->{biteCd=38;begin(BITE,32);return;}
+            case GRAB->{grabCd=125;begin(GRAB,55);return;}
+            case TAIL->{tailCd=90;begin(TAIL,42);return;}
+            case STORM->{stormCd=200;begin(STORM,105);return;}
+        }
         if(distance<4*4){setDeltaMovement(getDeltaMovement().scale(.58));return;}
         if(!airborne()&&action()!=SWIM)begin(SWIM,0);
         if(!airborne())moveToward(target.position().add(0,target.getBbHeight()*.4,0),.36);
@@ -407,7 +409,7 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1800);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
+        var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
         biteCd=tag.getInt("BiteCooldown");tailCd=tag.getInt("TailCooldown");
         grabCd=tag.getInt("GrabCooldown");stormCd=tag.getInt("StormCooldown");
         flightCd=tag.getInt("FlightCooldown");

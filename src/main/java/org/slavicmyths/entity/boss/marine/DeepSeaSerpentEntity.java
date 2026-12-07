@@ -36,18 +36,18 @@ public final class DeepSeaSerpentEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE=0,SWIM=1,FAST=2,BITE=3,GRAB=4,HOLD=5,RELEASE=6,
-        VORTEX=7,HURT=8,DIE=9,RETURN=10;
-    public static final float BASE_DAMAGE=20F,BITE_DAMAGE=20F,VORTEX_DAMAGE=14F;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.IDLE,SWIM=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.SWIM,FAST=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.FAST,BITE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.BITE,GRAB=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.GRAB,HOLD=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.HOLD,RELEASE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.RELEASE,
+        VORTEX=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.VORTEX,HURT=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.HURT,DIE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.DIE,RETURN=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.RETURN;
+    public static final float BASE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.BASE_DAMAGE,BITE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.BITE_DAMAGE,VORTEX_DAMAGE=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.VORTEX_DAMAGE;
     private static final EntityDataAccessor<Integer> ACTION=
         SynchedEntityData.defineId(DeepSeaSerpentEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=
         SynchedEntityData.defineId(DeepSeaSerpentEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> JAW=
         SynchedEntityData.defineId(DeepSeaSerpentEntity.class,EntityDataSerializers.FLOAT);
-    private static final int MAX_HOLD=80;
-    private static final int GRAB_COOLDOWN=210;
-    private static final int VORTEX_COOLDOWN=270;
+    private static final int MAX_HOLD=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.MAX_HOLD;
+    private static final int GRAB_COOLDOWN=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.GRAB_COOLDOWN;
+    private static final int VORTEX_COOLDOWN=org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.VORTEX_COOLDOWN;
 
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
         Component.translatableWithFallback("entity.slavicmyths.deep_sea_serpent","Морской змей"),
@@ -289,22 +289,15 @@ public final class DeepSeaSerpentEntity extends Monster {
         double d=distanceToSqr(target);
         if(water && tickCount%10==0)getNavigation().moveTo(target,1.3);
         if(d>12)steer(to,d>90?.34:.24);
-        if(vortexCooldown==0 && d<16*16 && d>7*7 && hasLineOfSight(target)){
-            vortexCooldown=VORTEX_COOLDOWN;
-            vortexHit.clear();
-            begin(VORTEX,48);getNavigation().stop();return;
+        switch(org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.select(vortexCooldown,grabCooldown,biteCooldown,d,
+            ()->target.getBbWidth()<1.7 && target.getBbHeight()<2.5 && target.isInWaterOrBubble()
+                && releasedUntil.getOrDefault(target.getUUID(),0L)<=level().getGameTime(),
+            ()->hasLineOfSight(target))){
+            case VORTEX->{vortexCooldown=VORTEX_COOLDOWN;vortexHit.clear();begin(VORTEX,48);getNavigation().stop();return;}
+            case GRAB->{grabCooldown=GRAB_COOLDOWN;begin(GRAB,26);getNavigation().stop();bubbles(16);return;}
+            case BITE->{biteCooldown=27;begin(BITE,16);return;}
         }
-        if(grabCooldown==0 && d<5*5 && d>2*2 && target.getBbWidth()<1.7
-            && target.getBbHeight()<2.5 && target.isInWaterOrBubble()
-            && releasedUntil.getOrDefault(target.getUUID(),0L)<=level().getGameTime()
-            && hasLineOfSight(target)){
-            grabCooldown=GRAB_COOLDOWN;
-            begin(GRAB,26);getNavigation().stop();bubbles(16);return;
-        }
-        if(biteCooldown==0 && d<5.5*5.5 && hasLineOfSight(target)){
-            biteCooldown=27;begin(BITE,16);return;
-        }
-        if(action()!=FAST && action()!=SWIM)begin(d>36?FAST:SWIM,0);
+        if(action()!=FAST && action()!=SWIM)begin(org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.locomotion(d),0);
     }
     private boolean mouthContact(LivingEntity e){
         if(!prey(e)||!hasLineOfSight(e))return false;
@@ -455,7 +448,7 @@ public final class DeepSeaSerpentEntity extends Monster {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1000D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1400D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}
+        var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1000D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}
         biteCooldown=Math.max(0,tag.getInt("BiteCd"));
         grabCooldown=Math.max(0,tag.getInt("GrabCd"));
         vortexCooldown=Math.max(0,tag.getInt("VortexCd"));

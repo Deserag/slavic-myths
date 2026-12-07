@@ -21,3 +21,5 @@ Baseline ed6c9edc2c1b59b4f976587c8638e4f64259e444. Preserve balance, native IDs,
 | PharaohkaEntity | Ordinary and leader variants, shield/guard, summoned allies, sea navigation |
 
 Keep native placement/reward subscribers in existing Content classes; factory suppliers delegate only. Mixed equipment classes remain Codex-owned. Exact source restoration for this slice integrated into entity migration gate. CI pending.
+
+Per-species pure rules now own action protocol IDs and ordered attack selection for all six classes. Original facade public constants remain compile-time aliases; attack callbacks and cooldown writes stay native, with lazy target admission/LOS/RNG predicates retained. Zhelva phase and selection/duration canonical. No balance change. Differential fixture still to add; CI pending.

@@ -31,7 +31,7 @@ public final class StratimBirdEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int PATROL=0,CHASE=1,BEAK=2,TALONS=3,DIVE=4,GUST=5,STORM=6,RETURN=7;
+    public static final int PATROL=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.PATROL,CHASE=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.CHASE,BEAK=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.BEAK,TALONS=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.TALONS,DIVE=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.DIVE,GUST=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.GUST,STORM=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.STORM,RETURN=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.RETURN;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
@@ -271,15 +271,13 @@ public final class StratimBirdEntity extends Monster {
         if(target!=null){
             double dist=distanceToSqr(target);
             fly(target.position().add(0,dist>256?11:2.5,0),dist>300?.65:.42);
-            if(dist<18*18 && stormCd==0){
-                stormCd=420;begin(STORM,82);return;
+            switch(org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.select(dist,stormCd,gustCd,diveCd,talonsCd,beakCd)){
+                case STORM->{stormCd=420;begin(STORM,82);return;}
+                case GUST->{gustCd=160;begin(GUST,32);return;}
+                case DIVE->{diveCd=210;begin(DIVE,39);return;}
+                case TALONS->{talonsCd=90;begin(TALONS,25);return;}
+                case BEAK->{beakCd=30;begin(BEAK,20);return;}
             }
-            if(dist<15*15 && gustCd==0){gustCd=160;begin(GUST,32);return;}
-            if(dist>9*9 && dist<27*27 && diveCd==0){
-                diveCd=210;begin(DIVE,39);return;
-            }
-            if(dist<6*6 && talonsCd==0){talonsCd=90;begin(TALONS,25);return;}
-            if(dist<5*5 && beakCd==0){beakCd=30;begin(BEAK,20);return;}
             if(action()!=CHASE)begin(CHASE,0);
         }else{
             if(++patrolTicks%180==0 || action()!=PATROL){
