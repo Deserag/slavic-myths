@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/ridge_crystal_stone_column"
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/ridge_crystal_stone_column_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/ridge_crystal_stone_column_horizontal",
+      "x": 90
+    }
+  }
+}

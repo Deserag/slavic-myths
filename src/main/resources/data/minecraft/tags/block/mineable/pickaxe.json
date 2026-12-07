@@ -208,6 +208,12 @@
     "slavicmyths:silent_stone_growth",
     "slavicmyths:silent_stone_slab",
     "slavicmyths:silent_stone_stairs",
-    "slavicmyths:silent_stone_wall"
+    "slavicmyths:silent_stone_wall",
+    "slavicmyths:ridge_crystal_stone",
+    "slavicmyths:ridge_crystal_growth",
+    "slavicmyths:ridge_crystal_stone_slab",
+    "slavicmyths:ridge_crystal_stone_stairs",
+    "slavicmyths:ridge_crystal_stone_wall",
+    "slavicmyths:ridge_crystal_stone_column"
   ]
 }

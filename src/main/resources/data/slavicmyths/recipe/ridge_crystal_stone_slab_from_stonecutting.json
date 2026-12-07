@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "slavicmyths:ridge_crystal_stone"
+  },
+  "result": {
+    "id": "slavicmyths:ridge_crystal_stone_slab",
+    "count": 2
+  }
+}

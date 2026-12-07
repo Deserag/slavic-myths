@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "slavicmyths:block/ridge_crystal_column_side",
+    "end": "slavicmyths:block/ridge_crystal_column_top"
+  }
+}
