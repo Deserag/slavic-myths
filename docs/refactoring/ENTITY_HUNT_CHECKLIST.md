@@ -15,3 +15,5 @@ WorldBossCapture owns held identity, clock and release. CursedVolkolakCapture ow
 CursedVolkolakCombat owns native active attacks, exact frame windows, hit mask, pounce path, flank and aim; native phase, move start/finish, escape and riding callbacks stay authoritative. No new damage, timing or save keys. No build/test execution.
 
 HuntAttackExecution owns native Ovinnik/old Volkolak move priority, strike admission and impacts; original scheduler remains responsible for windup, movement and timers. WorldBossAttackExecution owns native Likho/legacy boss impacts, gaze and strike diagnostics, with native hold transition and journals retained. Existing dedicated TugarinCombat remains sole Tugarin scheduler. No build/test execution.
+
+ElementHuntCombat owns native elemental action scheduler, cooldowns, movement, alignment, memory, water recovery and original ElementReady NBT. Original goal and sync declarations retained. Source review corrected HuntAttackExecution basic wait and restored private base cue dispatch (separate elemental cue behavior). No compile/test execution.

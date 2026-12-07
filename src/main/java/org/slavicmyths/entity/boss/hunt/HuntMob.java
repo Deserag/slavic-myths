@@ -73,7 +73,8 @@ public abstract class HuntMob extends LandSpiritEntity {
  @Override protected SoundEvent getDeathSound(){return oven()?super.getDeathSound():SoundEvents.WOLF_DEATH;}
  @Override public float getVoicePitch(){return .65F;}
  @Override public boolean hurt(DamageSource source,float amount){if(oven()&&source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE))return false;return super.hurt(source,amount);}
- void cue(SoundEvent sound){playSound(sound,.85F,.65F);}
+ private void cue(SoundEvent sound){playSound(sound,.85F,.65F);}
+ void huntCue(SoundEvent sound){cue(sound);}
  protected void huntVoice(boolean howl){cue(SoundEvents.RAVAGER_ROAR);}
  private long nextOvenVoiceTick;
  private void ovenVoice(boolean power){long now=level().getGameTime();if(power||now>=nextOvenVoiceTick){playSound(power?org.slavicmyths.registry.ModSounds.OVINNIK_POWER.get():org.slavicmyths.registry.ModSounds.OVINNIK_ANGRY.get(),power?.9F:.75F,1);nextOvenVoiceTick=now+(power?28:18);}}
