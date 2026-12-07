@@ -1,0 +1,11 @@
+# Village and settlement AI architecture — main
+
+Baseline 4f37cee46e1b268b386af8801298718486b9573d. Owner scope: villager behavior, native Brain/WORK admission, encounters and settlement structure. Trade item/economy, production parameters, storage/container implementation and recipe logic remain Codex-owned. Existing WorkState is transient diagnostics; real inventory and production state remain on native owners.
+
+- [x] Inventory VillageWork, VillageRoles, WorkState, WorkPolicy, events and existing native production/storage APIs.
+- [x] VillageWorkNavigation owns exact bounded scan, reachable path endpoint, LOS and job-site checks; existing 768-position scan and 8-candidate storage admission not changed.
+- [x] VillageWorkSession owns start clock, fishing wait and owned WALK_TARGET; native Behavior lifecycle retains priority, stop and work admission. Identity-based memory cleanup preserved, no replacement Brain or new tick event.
+- [ ] Review remaining villager military/settlement role and encounter boundaries.
+- [ ] Deferred build, exact-source gates and gameplay/performance acceptance.
+
+No manual build or tests. No changes to economic values, trade offers, production or recipes.
