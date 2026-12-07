@@ -11,10 +11,11 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import org.slavicmyths.combat.CombatTargeting;
+import static org.slavicmyths.rpg.classes.ClassUltimatePresentation.feedback;
+import static org.slavicmyths.rpg.classes.ClassUltimatePresentation.visual;
 
 /** One finite action per owner. Only the owner's existing tick drives active work. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
@@ -32,7 +33,6 @@ public final class ClassUltimateRuntime {
     public static LivingEntity priority(Villager guard){for(var p:guard.level().getEntitiesOfClass(ServerPlayer.class,guard.getBoundingBox().inflate(10))){var a=ACTIVE.get(p.getUUID());if(a==null||!a.skill.equals("banner_of_druzhina")||a.until<=ClassState.now(p)||!a.members.contains(guard.getUUID())||a.target==null||guard.position().distanceToSqr(a.origin)>100)continue;var target=p.serverLevel().getEntity(a.target);if(target instanceof LivingEntity living&&hostile(p,living)&&org.slavicmyths.military.GuardBehavior.hostile(guard,living))return living;}return null;}
     private static List<LivingEntity> enemies(ServerPlayer p,Vec3 at,double radius,int limit){return p.level().getEntitiesOfClass(LivingEntity.class,new AABB(at,at).inflate(radius),t->hostile(p,t)&&t.position().distanceToSqr(at)<=radius*radius).stream().sorted(Comparator.comparingDouble(t->t.position().distanceToSqr(at))).limit(limit).toList();}
     private static LivingEntity target(ServerPlayer p,double range){var t=ClassRuntime.target(p,range);return t!=null&&hostile(p,t)?t:null;}
-    private static void feedback(ServerPlayer p,String reason){p.displayClientMessage(Component.translatable("classes.slavicmyths.ultimate_"+reason),true);}
     public static boolean activate(ServerPlayer p){
         var d=ClassState.data(p);var u=ClassUltimates.selected(d);
         if(u==null||d.getInt("Level")<ClassDefinitions.ULTIMATE_LEVEL||!ClassTrialService.completed(d,u.parent())){feedback(p,"locked");return false;}
@@ -60,7 +60,6 @@ public final class ClassUltimateRuntime {
         clear(p);ACTIVE.put(p.getUUID(),a);ClassState.cooldown(p,u.skill(),u.cooldown());d.putString("Ultimate",u.skill());ClassState.sync(p);visual(p,a.origin,u.skill());return true;
     }
     private static boolean cleanseable(MobEffectInstance e){return !e.getEffect().is(ClassControl.PROTECTED)&&Set.of(MobEffects.POISON,MobEffects.WEAKNESS,MobEffects.MOVEMENT_SLOWDOWN,MobEffects.BLINDNESS,MobEffects.HUNGER).contains(e.getEffect());}
-    private static void visual(ServerPlayer p,Vec3 at,String skill){var particle=switch(skill){case "earth_thunder"->ParticleTypes.CLOUD;case "living_wall","sacred_circle"->ParticleTypes.ENCHANT;case "living_water"->ParticleTypes.HEART;case "plague_seal"->ParticleTypes.SPORE_BLOSSOM_AIR;case "shadow_pact","false_ambush"->ParticleTypes.SMOKE;case "blood_mark"->ParticleTypes.DAMAGE_INDICATOR;default->ParticleTypes.CRIT;};p.serverLevel().sendParticles(particle,at.x,at.y+.5,at.z,16,.7,.3,.7,.03);p.level().playSound(null,net.minecraft.core.BlockPos.containing(at),net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,net.minecraft.sounds.SoundSource.PLAYERS,.5F,1);}
     public static boolean secondary(ServerPlayer p){return SECONDARY.contains(p.getUUID());}
     private static boolean hit(ServerPlayer p,LivingEntity t,float damage,boolean magic){if(!hostile(p,t))return false;SECONDARY.add(p.getUUID());try{return t.hurt(magic?p.damageSources().indirectMagic(p,p):p.damageSources().playerAttack(p),ClassControl.resistant(t)?Math.min(damage,6):damage);}finally{SECONDARY.remove(p.getUUID());}}
     private static boolean dash(ServerPlayer p,Action a){if(!p.onGround()||p.isPassenger())return false;Vec3 start=p.position(),direction=new Vec3(p.getLookAngle().x,0,p.getLookAngle().z).normalize();if(direction.lengthSqr()<.5)return false;Vec3 end=start.add(direction.scale(3));if(!p.level().hasChunkAt(net.minecraft.core.BlockPos.containing(end))||!p.level().getWorldBorder().isWithinBounds(net.minecraft.core.BlockPos.containing(end)))return false;
