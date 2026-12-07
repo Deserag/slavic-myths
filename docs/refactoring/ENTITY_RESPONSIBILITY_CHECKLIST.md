@@ -319,3 +319,7 @@ Final Poloz NBT verification PASS (47643103158), after correcting only the test'
 ## Mor final structural checkpoint and winter start
 
 CI 47772612247 both jobs SUCCESS. Nine Mor target/observer admission separated, higher zone factory and NBT schema canonical; original registration and sync preserved. Mor boss structural scope complete; runtime NOT_RUN. Winter registry, attributes and pure attack rules started; see ENTITY_WINTER_CHECKLIST.md. No merge or equipment changes.
+
+## Winter final checkpoint; marine start
+
+Winter code architecture complete at ed6c9ed, exact-head CI 47787955152 both jobs SUCCESS, including native persistence, 37-slot protocol and full Java 21 build. Six primary boss controllers now extracted within scoped mixed ownership boundaries. Marine factories, rules and native NBT started; see ENTITY_MARINE_CHECKLIST.md. Runtime NOT_RUN.

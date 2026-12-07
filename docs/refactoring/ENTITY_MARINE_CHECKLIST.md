@@ -27,3 +27,5 @@ Per-species pure rules now own action protocol IDs and ordered attack selection 
 Added independent pure Java 21 differential fixture: 100000 seeded cases, strict boundary/NaN/infinity values, signed selection overflow inputs, exact ordered predicate invocation traces, phase/recovery/duration and original damage/HP. No game launch.
 
 Native NBT adapters now own original keys for five species; Stratim has no custom persisted encounter fields and stays unchanged. Exact existing signed Ocean Zmey cooldowns vs other clamped cooldowns, optional home semantics, Pharaohka summoner/lifetime, turtle selection and recovery clamp preserved. Legacy health conversion and native reset/cleanup calls stay on entity facades. Actual CompoundTag fixture added to CI. Native persistence code implemented; final compatibility gate pending.
+
+Winter predecessor closure: CI 47787955152 both jobs SUCCESS, no pending winter structural code gate. Marine source and pure rule CI pending for latest NBT slice.

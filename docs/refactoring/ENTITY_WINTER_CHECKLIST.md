@@ -5,9 +5,9 @@ Baseline b3a47c851d4ff408ad49b1f44300054f0ef96910. Preserve balance, native IDs,
 - [x] Inventory winter boss native packages: six primary encounters, 14 Java files (owl, wolverine, captain, queen, Morozko, Karachun and native helpers).
 - [x] Extract 17 native entity factories at original deferred registration suppliers; preserve holder and listener order. Queen minion factory retains all eight original kind values, including shared player-bound large golem.
 - [x] Canonical boss attributes and pure family rules; do not copy mixed FrostRules/NightRules weapon or reward data.
-- [ ] Family targeting, attacks, flight/movement, summons and encounter lifecycle.
-- [ ] Native persistence and sync review; preserve historical health migration, trial cancellation and client tracking.
-- [ ] Full Java 21 build and source/offline regression, historical tests where compatible. Runtime NOT_RUN.
+- [x] Family targeting, attacks, flight/movement, summons and encounter lifecycle.
+- [x] Native persistence and sync review; preserve historical health migration, trial cancellation and client tracking.
+- [x] Full Java 21 build and source/offline regression, historical tests where compatible. Runtime NOT_RUN.
 
 | Owner | Scope |
 |---|---|
@@ -41,3 +41,5 @@ Morozko slice: native MorozkoEncounter owns original phase/stage, cold aura, par
 Karachun slice: native encounter owns original admission/credit, phase/stage, aura and marker clocks, attack selection/execute, raven summon lifecycle and cleanup. Karachun native facade retains all four tracked slots, session/owner/anchor, health and superclass callbacks/NBT. NightRaven and NightBlade remain mixed equipment consumers, not modified. CI pending.
 
 Final native sync review: 37 original tracked slots across 14 native classes, including shared equipment-projectile/minion variants; guard compares actual allocation owner, order, serializer, define defaults and native superclass call against verified ed393f7. No controller allocates network slots. Native no-save and mixed helper registrations remain unchanged. Encounter execution structural coverage now spans all six bosses. Integrated winter gate pending; game/runtime NOT_RUN.
+
+**Winter structural completion:** [CI 47787955152](https://github.com/Deserag/slavic-myths/actions/runs/47787955152) at ed6c9ed both jobs SUCCESS. All six primary boss facades, native 37-slot sync, inherited IceDouble virtual hooks, eight QueenMinion kinds and original mixed equipment helpers verified within the agreed boundary. Shared FrostShard/FrostHazard/PlayerDouble, NightRaven/NightBlade and player-bound QueenMinion path remain untouched. No game launch, runtime NOT_RUN. Next marine family.
