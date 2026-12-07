@@ -31,3 +31,7 @@ Native NBT adapters now own original keys for five species; Stratim has no custo
 Winter predecessor closure: CI 47787955152 both jobs SUCCESS, no pending winter structural code gate. Marine source and pure rule CI pending for latest NBT slice.
 
 Multipart coordinate calculations and radius curves extracted into MarineMultipartGeometry for the two serpents, Stratim and Zhelva. Original arrays, native PartEntity subclasses, part allocation, dimensions, ordering and per-part position writes remain in entity facades. Geometry code review/source reconstruction pending CI; movement and encounter state still open.
+
+Exact-head CI [47790609912](https://github.com/Deserag/slavic-myths/actions/runs/47790609912) SUCCESS at 6f779a19c2ead6f504eaf2e222fc18f041a5a2c9: Java 21 clean build, ordered rule differential, native NBT and exact source contracts passed. Geometry extraction validated at that HEAD; multipart native sync ownership review remains open.
+
+Zhelva: attack timeline now owned by combat/ZhelvaAttackExecution; entity retains warning/impact/wave/swim callbacks, hit journal and native lock position. Exposed-head windows, wave admission and effective damage policy moved into ZhelvaRules. All original numbers, condition order, callback argument order and native IDs unchanged; exact source reconstruction locally checked. New HEAD CI pending. Remaining: other marine attack/movement/encounter slices and final native sync review. Runtime NOT_RUN.

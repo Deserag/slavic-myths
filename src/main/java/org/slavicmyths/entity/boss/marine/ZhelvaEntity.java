@@ -134,11 +134,7 @@ public final class ZhelvaEntity extends Monster {
     public int battlePhase() { return entityData.get(PHASE); }
     public static int phaseAt(float ratio) { return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.phaseAt(ratio); }
     public boolean exposedHead() {
-        int a = action(), ticks = actionTicks();
-        return (a == BITE && ticks >= 9 && ticks <= 27)
-            || (a == PRESSURE_RING && ticks >= 19 && ticks <= 34)
-            || (a == CHARGE && ticks >= 30 && ticks <= 48)
-            || (a == SHELL_SLAM && ticks >= 30 && ticks <= 48);
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.exposedHead(action(), actionTicks());
     }
     private Vec3 forward() {
         Vec3 horizontal = getLookAngle().multiply(1, 0, 1);
@@ -178,13 +174,8 @@ public final class ZhelvaEntity extends Monster {
             Vec3 offset = origin.subtract(position()).multiply(1, 0, 1);
             frontal |= offset.lengthSqr() > .01 && offset.normalize().dot(forward()) > .35;
         }
-        // During telegraphed attacks the neck is vulnerable, not the shell.
-        if (exposedHead() && frontal) return amount * (struckHead ? 1.65F : 1.38F);
-        // Hiding inside the shell is strong, finite defense: no absolute immunity.
-        if (action() == GUARD) return amount * .57F;
-        // Rear armor is harder, but its protection is far below a serpent's total HP.
-        if (!frontal && origin != null) return amount * .84F;
-        return amount;
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.effectiveDamage(amount, struckHead, frontal,
+            origin != null, this::exposedHead, this::action);
     }
     private boolean valid(LivingEntity entity) {
         return entity != this && entity.isAlive() && !entity.isSpectator()
@@ -298,7 +289,7 @@ public final class ZhelvaEntity extends Monster {
         }
     }
     public static boolean insideWaveBand(double horizontal, double vertical) {
-        return horizontal >= 7.0 && horizontal <= 9.4 && Math.abs(vertical) <= 3.1;
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.insideWaveBand(horizontal, vertical);
     }
     private void waveImpact() {
         Vec3 center = position().add(0, 1, 0);
@@ -340,31 +331,9 @@ public final class ZhelvaEntity extends Monster {
                 8, .9, .8, .9, .03);
     }
     private void execute(int state, int ticks) {
-        if (state == IDLE || state == SWIM) return;
-        warning(ticks, state);
-        if (state == BITE && ticks == 21)
-            impact(position().add(forward().scale(3.6)).add(0, 1.4, 0), 3.4, 2.9, 16F, -.2, 1);
-        if ((state == SWEEP_LEFT || state == SWEEP_RIGHT) && ticks == 25)
-            impact(position().add(0, 1, 0), 5.4, 2.6, 13F, .0, state == SWEEP_LEFT ? 0 : 2);
-        if (state == PRESSURE_RING && ticks == 32) waveImpact();
-        if (state == WHIRLPOOL && ticks == 36) {
-            Vec3 at = position();
-            for (int i = 0; i < 3; i++)
-                impact(vortexCenter(at, i), 2.6, 5.5, 11F, -1, 1);
-        }
-        if ((state == SILT && ticks == 36) || (state == PRESSURE_LANCE && ticks == 30)) {
-            if (lockedPoint != null)
-                impact(lockedPoint, state == SILT ? 3.8 : 2.8,
-                    state == SILT ? 5.0 : 17, state == SILT ? 12F : 10F, -1, 1);
-        }
-        if (state == CHARGE) {
-            if (ticks >= 19 && ticks <= 38 && lockedPoint != null)
-                swimToward(lockedPoint, .31);
-            if (ticks == 39)
-                impact(position().add(forward().scale(2.8)), 4.2, 3.1, 17F, -.1, 1);
-        }
-        if (state == SHELL_SLAM && ticks == 41)
-            impact(position().add(0, 1.4, 0), 5.7, 3.6, 19F, -1, 1);
+        org.slavicmyths.entity.boss.marine.combat.ZhelvaAttackExecution.execute(state, ticks,
+            this::position, this::forward, () -> lockedPoint, this::warning, this::impact,
+            this::waveImpact, ZhelvaEntity::vortexCenter, this::swimToward);
     }
     @Override public void aiStep() {
         super.aiStep();

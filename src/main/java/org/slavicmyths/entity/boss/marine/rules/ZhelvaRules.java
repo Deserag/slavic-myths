@@ -30,4 +30,26 @@ public final class ZhelvaRules {
         return IDLE;
     }
     public static int duration(int action){return switch(action){case PRESSURE_LANCE->44;case SHELL_SLAM->56;case GUARD->42;case BITE->34;case SWEEP_LEFT,SWEEP_RIGHT->38;case WHIRLPOOL->52;case CHARGE->54;case SILT->53;case PRESSURE_RING->48;default->0;};}
+
+    public static boolean exposedHead(int a, int ticks) {
+        return (a == BITE && ticks >= 9 && ticks <= 27)
+            || (a == PRESSURE_RING && ticks >= 19 && ticks <= 34)
+            || (a == CHARGE && ticks >= 30 && ticks <= 48)
+            || (a == SHELL_SLAM && ticks >= 30 && ticks <= 48);
+    }
+
+    public static boolean insideWaveBand(double horizontal, double vertical) {
+        return horizontal >= 7.0 && horizontal <= 9.4 && Math.abs(vertical) <= 3.1;
+    }
+
+    public static float effectiveDamage(float amount, boolean struckHead, boolean frontal, boolean hasOrigin,
+            BooleanSupplier exposedHead, java.util.function.IntSupplier action) {
+        // During telegraphed attacks the neck is vulnerable, not the shell.
+        if (exposedHead.getAsBoolean() && frontal) return amount * (struckHead ? 1.65F : 1.38F);
+        // Hiding inside the shell is strong, finite defense: no absolute immunity.
+        if (action.getAsInt() == GUARD) return amount * .57F;
+        // Rear armor is harder, but its protection is far below a serpent's total HP.
+        if (!frontal && hasOrigin) return amount * .84F;
+        return amount;
+    }
 }
