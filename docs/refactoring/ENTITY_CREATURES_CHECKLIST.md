@@ -4,10 +4,10 @@ Baseline f2b2125d3b4b85cb2e36aa4cd81bf2be6cd7a4ec. Nine land-spirit source files
 
 - [x] Inventory ordinary creature groups and shared spirit owner.
 - [x] Shared spirit strike/face/chase geometry and bounded disturbance ledger; native virtual admission retained.
-- [ ] Land spirit relations and native ability ownership.
-- [ ] Water movement and native Rusalka dive.
-- [ ] Wildlife family and AI state.
-- [ ] Registry and attribute expressions, native sync and ownership review.
+- [x] Land spirit relations and native ability ownership.
+- [x] Water movement and native Rusalka dive.
+- [x] Wildlife family and AI state.
+- [x] Registry and attribute expressions, native sync and ownership review.
 - [ ] Deferred build and gameplay acceptance.
 
 Main only, no manual build or tests, no intentional balance changes.
@@ -27,3 +27,7 @@ WildlifeEncounter owns original reaction, target admission, pack roles, flee/cha
 CreatureEntityRegistry centralizes 15 factory expressions for 20 registered ordinary creature variants (six wildlife variants share one factory); CreatureAttributes centralizes 15 builders including fish and Nochnitsa. Registration holders and native attribute entry points remain compatible. Source review corrected two wildlife herd state references to use the native entity. No build/test execution.
 
 WaterSpiritMoveControl names the original shared aquatic navigation acceleration without changing land fallback. PolevikOfferings owns bounded field gift maps, cooldown, reward admission and original FieldFriends/NextGift NBT. No build/test execution.
+
+## Main structural closure
+
+Compared all 15 original creature source files' native tracked allocation declarations and defineSynchedData defaults against baseline: all 23 tracked fields unchanged (10 LandSpiritEntity, 2 Nochnitsa, 1 Poludnitsa, 4 Rusalka, 6 Wildlife). The 15 original factory expressions (20 registered variants) and 15 attribute builders match baseline after only generic/class/whitespace normalization. Original wildlife variant holder expressions remain unchanged. The small native fish and Bolotnik AI remain on their natural owners; no artificial components introduced for simple logic. AttackTimeline, MorController, RusalkaEncounter and native callback/order remain authoritative. Ordinary-creature principal structural scope is closed. Source-only review, not compile, exact-source gates, gameplay or performance acceptance. Next settlement/villager AI ownership (trade item/economy and production parameters excluded from this owner scope).
