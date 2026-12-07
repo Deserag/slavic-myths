@@ -19,3 +19,5 @@ Six native ability components (Bannik, Igosha, Kikimora, Leshy, Polevik, Poludni
 RusalkaDive owns native dive countdown, collision/loaded-water admission, bounded physical travel and persisted deadline. Existing attack timeline is shared by reference, song/preview/encounter and synced actions retain native owners; distinct no-target tick-only reset versus full load/hurt reset preserved. No build/test execution.
 
 NochnitsaCombat owns target memory, charging identity and active clock transitions with native dawn/Viy branches, audio and sync retained. VodyanoyRelations owns the original bounded NBT-backed reputation and gift/pressure operations, with native friendship and progression callbacks retained. No build/test execution.
+
+WildlifeFamily owns natural herd/bear family spawn plans, family identity, pending child placement, rollback and original identity NBT fields. Native mother/fawn sync and stats, home/leash and lifecycle retained. Existing child admission/rollback sequence and RNG order preserved. No build/test execution.
