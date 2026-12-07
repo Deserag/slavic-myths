@@ -1,0 +1,8 @@
+{
+  "feature": "slavicmyths:silent_island_nature",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

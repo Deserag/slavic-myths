@@ -55,6 +55,7 @@ public final class SlavicMyths {
         org.slavicmyths.content.weapons.nether.NetherWeapons.init();
         org.slavicmyths.infernalfurnace.InfernalFurnace.init();
         org.slavicmyths.navya.NavyaBlocks.init();
+        org.slavicmyths.world.dimensions.end.SilentIslandBlocks.init();
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);

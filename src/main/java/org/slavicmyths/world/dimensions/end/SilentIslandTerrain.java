@@ -31,7 +31,7 @@ public final class SilentIslandTerrain {
         var column = plan.columnAt(x, z).orElse(null);
         if (column != null) {
             for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, column.topY() + 1); y++) {
-                states[y - bottom] = Blocks.END_STONE.defaultBlockState();
+                states[y - bottom] = material(plan, column, x, y, z);
             }
         }
         return new NoiseColumn(bottom, states);
@@ -41,7 +41,6 @@ public final class SilentIslandTerrain {
     public static void fill(SilentIslandProfile.Plan plan, ChunkAccess chunk) {
         var surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
         var floor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        var stone = Blocks.END_STONE.defaultBlockState(); // pilot placeholder, not final block
         int startX = chunk.getPos().getMinBlockX();
         int startZ = chunk.getPos().getMinBlockZ();
         int bottom = Math.max(MIN_Y, chunk.getMinBuildHeight());
@@ -53,12 +52,22 @@ public final class SilentIslandTerrain {
                     continue;
                 }
                 for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, column.topY() + 1); y++) {
-                    chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x, y & 15, z, stone, false);
-                    surface.update(x, y, z, stone);
-                    floor.update(x, y, z, stone);
+                    var state = material(plan, column, startX + x, y, startZ + z);
+                    chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x, y & 15, z, state, false);
+                    surface.update(x, y, z, state);
+                    floor.update(x, y, z, state);
                 }
             }
         }
+    }
+
+    private static BlockState material(SilentIslandProfile.Plan plan, SilentIslandProfile.Column column, int x, int y, int z) {
+        if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
+        return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {
+            case STONE -> SilentIslandBlocks.STONE.get().defaultBlockState();
+            case SCREE -> SilentIslandBlocks.SCREE.get().defaultBlockState();
+            case MOSS -> SilentIslandBlocks.MOSS.get().defaultBlockState();
+        };
     }
 
     private SilentIslandTerrain() {}
