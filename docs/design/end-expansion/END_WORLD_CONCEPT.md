@@ -63,3 +63,6 @@ Owner approved Obsidian Ridges visual direction and reuse of existing blocks. Se
 
 ## Biome 2 natural blocks
 Obsidian Ridges terrain, five natural blocks, four construction forms, textures and decorations are implemented at source/resource level; native compile and visual acceptance remain open. Next biome after this slice: Forgotten Lands. Creatures and structures remain deferred.
+
+## Biome 3 — Forgotten Lands
+Owner approved revised palette, no columns. Terrain, ten natural blocks, three building forms, original textures and decorations implemented at source/resource level; standalone geometry and material checks PASS, native build/game acceptance NOT_RUN. See [FORGOTTEN_LANDS_IMPLEMENTATION.md](FORGOTTEN_LANDS_IMPLEMENTATION.md). Next biome: Star Wasteland. No mobs or structures yet.

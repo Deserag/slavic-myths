@@ -8174,5 +8174,19 @@
   "block.slavicmyths.ridge_crystal_stone_slab": "Плита из кристаллоносной породы",
   "block.slavicmyths.ridge_crystal_stone_stairs": "Ступени из кристаллоносной породы",
   "block.slavicmyths.ridge_crystal_stone_wall": "Ограда из кристаллоносной породы",
-  "block.slavicmyths.ridge_crystal_stone_column": "Колонна из кристаллоносной породы"
+  "block.slavicmyths.ridge_crystal_stone_column": "Колонна из кристаллоносной породы",
+  "biome.slavicmyths.forgotten_lands": "Забытые земли",
+  "block.slavicmyths.forgotten_stone": "Древний камень",
+  "block.slavicmyths.forgotten_runic_stone": "Рунический камень",
+  "block.slavicmyths.forgotten_weathered_stone": "Выветренный камень",
+  "block.slavicmyths.forgotten_overgrown_stone": "Заросший камень",
+  "block.slavicmyths.forgotten_moss": "Забытый мох",
+  "block.slavicmyths.forgotten_mushroom": "Эндовый гриб",
+  "block.slavicmyths.memory_grass": "Памятная трава",
+  "block.slavicmyths.forgotten_flower": "Забытый цветок",
+  "block.slavicmyths.glowing_tendril": "Светящаяся плеть",
+  "block.slavicmyths.forgotten_growth": "Эндовый нарост",
+  "block.slavicmyths.forgotten_stone_slab": "Плита из древнего камня",
+  "block.slavicmyths.forgotten_stone_stairs": "Ступени из древнего камня",
+  "block.slavicmyths.forgotten_stone_wall": "Ограда из древнего камня"
 }

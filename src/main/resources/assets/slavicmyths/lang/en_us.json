@@ -8158,5 +8158,19 @@
   "block.slavicmyths.ridge_crystal_stone_slab": "Crystal-bearing Stone Slab",
   "block.slavicmyths.ridge_crystal_stone_stairs": "Crystal-bearing Stone Stairs",
   "block.slavicmyths.ridge_crystal_stone_wall": "Crystal-bearing Stone Wall",
-  "block.slavicmyths.ridge_crystal_stone_column": "Crystal-bearing Stone Column"
+  "block.slavicmyths.ridge_crystal_stone_column": "Crystal-bearing Stone Column",
+  "biome.slavicmyths.forgotten_lands": "Forgotten Lands",
+  "block.slavicmyths.forgotten_stone": "Ancient Stone",
+  "block.slavicmyths.forgotten_runic_stone": "Runic Stone",
+  "block.slavicmyths.forgotten_weathered_stone": "Weathered Stone",
+  "block.slavicmyths.forgotten_overgrown_stone": "Overgrown Stone",
+  "block.slavicmyths.forgotten_moss": "Forgotten Moss",
+  "block.slavicmyths.forgotten_mushroom": "End Mushroom",
+  "block.slavicmyths.memory_grass": "Memory Grass",
+  "block.slavicmyths.forgotten_flower": "Forgotten Flower",
+  "block.slavicmyths.glowing_tendril": "Glowing Tendril",
+  "block.slavicmyths.forgotten_growth": "End Growth",
+  "block.slavicmyths.forgotten_stone_slab": "Ancient Stone Slab",
+  "block.slavicmyths.forgotten_stone_stairs": "Ancient Stone Stairs",
+  "block.slavicmyths.forgotten_stone_wall": "Ancient Stone Wall"
 }
