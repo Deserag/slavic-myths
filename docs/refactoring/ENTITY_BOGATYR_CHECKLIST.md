@@ -23,3 +23,5 @@ Post-extraction source review corrected the poison tick target predicate to use 
 IdolishcheThreat owns taunt deadlines, player/ranged-hit journals, pressure and original ordered target selection; native reward contribution and encounter reset remain separate. Existing reset deliberately clears only hit/pressure journals, not taunt deadlines. Core main combat/recovery/threat slice complete. No compile or runtime acceptance.
 
 Finist falcon watch/dive/intercept controller and Kalin lance flight/collision extracted. Existing sync writes and projectile cleanup retained; no new native entity types. Further family boundaries remain open. No build/test execution.
+
+Kartaus native wave/chain and action impacts, Dobrynya native spear/ward/transformation/recovery timeline extracted. Existing owner state, synchronized fields and encounter callbacks retained. No build/test execution.
