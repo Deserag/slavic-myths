@@ -9,3 +9,5 @@ Baseline 4f37cee46e1b268b386af8801298718486b9573d. Owner scope: villager behavio
 - [ ] Deferred build, exact-source gates and gameplay/performance acceptance.
 
 No manual build or tests. No changes to economic values, trade offers, production or recipes.
+
+GuardPatrol owns anchor refresh, workstation grace/demotion, bounded patrol, path cooldown and exact owned WALK_TARGET. GuardCombat owns native target and banner priority memory, attack clocks, line-of-fire and impacts. Existing CORE behavior, role/equipment facade, damage modifiers and cleanup retained. No balance or trade changes. No build/test execution.
