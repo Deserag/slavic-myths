@@ -31,7 +31,7 @@ public final class StratimBirdEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int PATROL=0,CHASE=1,BEAK=2,TALONS=3,DIVE=4,GUST=5,STORM=6,RETURN=7;
+    public static final int PATROL=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.PATROL,CHASE=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.CHASE,BEAK=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.BEAK,TALONS=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.TALONS,DIVE=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.DIVE,GUST=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.GUST,STORM=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.STORM,RETURN=org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.RETURN;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=SynchedEntityData.defineId(StratimBirdEntity.class,EntityDataSerializers.INT);
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,
@@ -74,20 +74,7 @@ public final class StratimBirdEntity extends Monster {
     }
     private void updateHitSections(){
         if(sections[0]==null)return;
-        Vec3 facing=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        if(facing.lengthSqr()<.1)facing=new Vec3(0,0,-1);
-        Vec3 right=new Vec3(-facing.z,0,facing.x);
-        Vec3 origin=position().add(0,2.7,0);
-        place(sections[0],origin.add(facing.scale(4.1)).add(0,1.1,0));
-        for(int sign:new int[]{-1,1})
-            for(int j=0;j<3;j++){
-                double distance=3.4+j*4.8;
-                double flap=(action()==STORM?1.5:.45)*Math.sin(tickCount*.13+sign*.2);
-                Vec3 center=origin.add(right.scale(sign*distance))
-                    .add(facing.scale(j==2?-.5:0)).add(0,flap,0);
-                place(sections[sign<0?1+j:4+j],center);
-            }
-        place(sections[7],origin.subtract(facing.scale(4.8)).add(0,-.4,0));
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.stratim(getYRot(),position(),tickCount,this::action,(at,i)->place(sections[i],at));
     }
     public StratimBirdEntity(EntityType<? extends StratimBirdEntity> type,Level level){
         super(type,level);xpReward=120;setNoGravity(true);
@@ -96,12 +83,8 @@ public final class StratimBirdEntity extends Monster {
         sections[7]=new HitSection(this,2.5F,1.5F);
         updateHitSections();
     }
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1024).add(Attributes.ARMOR,8)
-            .add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.ATTACK_DAMAGE,22)
-            .add(Attributes.MOVEMENT_SPEED,.65).add(Attributes.FLYING_SPEED,.65)
-            .add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,.75);
+    public static AttributeSupplier.Builder attributes() {
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.stratimBird();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);builder.define(ACTION,PATROL);builder.define(START,0);
@@ -219,24 +202,8 @@ public final class StratimBirdEntity extends Monster {
     }
     private void tickAction(LivingEntity target){
         int elapsed=actionTicks();
-        switch(action()){
-            case BEAK -> {if(elapsed==11)hitArea(5,22,.65,1);}
-            case TALONS -> {if(elapsed>=13&&elapsed<=17)hitArea(6,25,1,2);}
-            case DIVE -> {
-                if(target!=null && elapsed<29)fly(target.position().add(0,1,0),1.25);
-                if(elapsed>=20&&elapsed<=32)hitArea(5,33,1.35,2);
-            }
-            case GUST -> {
-                if(elapsed==15)hitArea(13,17,1.6,24);
-                if(elapsed>8&&elapsed<25&&tickCount%3==0)stormParticles();
-            }
-            case STORM -> {
-                if(elapsed%4==0)stormParticles();
-                if(elapsed==25||elapsed==45||elapsed==65)hitArea(17,12,.6,30);
-                if(elapsed==35||elapsed==55)damaged.clear();
-            }
-            default -> {}
-        }
+        org.slavicmyths.entity.boss.marine.combat.StratimBirdAttackExecution.execute(action(),elapsed,
+            () -> tickCount,target==null?null:target::position,this::fly,this::hitArea,this::stormParticles,damaged::clear);
         if(--phaseTicks<=0)begin(target==null?RETURN:CHASE,0);
     }
     @Override public void travel(Vec3 input){
@@ -275,15 +242,13 @@ public final class StratimBirdEntity extends Monster {
         if(target!=null){
             double dist=distanceToSqr(target);
             fly(target.position().add(0,dist>256?11:2.5,0),dist>300?.65:.42);
-            if(dist<18*18 && stormCd==0){
-                stormCd=420;begin(STORM,82);return;
+            switch(org.slavicmyths.entity.boss.marine.rules.StratimBirdRules.select(dist,stormCd,gustCd,diveCd,talonsCd,beakCd)){
+                case STORM->{stormCd=420;begin(STORM,82);return;}
+                case GUST->{gustCd=160;begin(GUST,32);return;}
+                case DIVE->{diveCd=210;begin(DIVE,39);return;}
+                case TALONS->{talonsCd=90;begin(TALONS,25);return;}
+                case BEAK->{beakCd=30;begin(BEAK,20);return;}
             }
-            if(dist<15*15 && gustCd==0){gustCd=160;begin(GUST,32);return;}
-            if(dist>9*9 && dist<27*27 && diveCd==0){
-                diveCd=210;begin(DIVE,39);return;
-            }
-            if(dist<6*6 && talonsCd==0){talonsCd=90;begin(TALONS,25);return;}
-            if(dist<5*5 && beakCd==0){beakCd=30;begin(BEAK,20);return;}
             if(action()!=CHASE)begin(CHASE,0);
         }else{
             if(++patrolTicks%180==0 || action()!=PATROL){

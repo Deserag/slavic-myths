@@ -29,10 +29,7 @@ import org.slavicmyths.registry.ModTiles;
 /** New encounter; no existing serpent IDs, world saves, heads or rewards are replaced. */
 public final class ZhelvaContent {
     public static final DeferredHolder<EntityType<?>, EntityType<ZhelvaEntity>> BOSS =
-        ModEntities.ENTITIES.register("zhelva", () ->
-            EntityType.Builder.of(ZhelvaEntity::new, MobCategory.MONSTER)
-                .sized(5.1F, 3.75F).clientTrackingRange(32).updateInterval(2)
-                .build("slavicmyths:zhelva"));
+        ModEntities.ENTITIES.register("zhelva", org.slavicmyths.entity.registry.MarineBossEntityRegistry::zhelva);
 
     public static final DeferredHolder<Item, Item> EGG =
         ModItems.ITEMS.register("zhelva_spawn_egg", () ->

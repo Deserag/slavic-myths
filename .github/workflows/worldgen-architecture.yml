@@ -93,6 +93,13 @@ jobs:
       - run: python tools/refactoring/ninemor_rules_registry_contract.py
       - run: python tools/refactoring/ninemor_sync_contract.py
       - run: python tools/refactoring/winter_boss_contract.py
+      - run: python tools/refactoring/winter_sync_contract.py
+      - run: python tools/refactoring/marine_boss_contract.py
+      - name: Marine boss ordered rule differential
+        run: |
+          mkdir -p build/refactoring/marine
+          javac --release 21 -d build/refactoring/marine src/main/java/org/slavicmyths/entity/boss/marine/rules/{DeepSeaSerpentRules,OceanZmeyRules,TsarPikeRules,StratimBirdRules,PharaohkaRules,ZhelvaRules}.java tools/refactoring/MarineRulesOffline.java
+          java -cp build/refactoring/marine org.slavicmyths.refactoring.MarineRulesOffline
       - name: Winter boss rule differential
         run: |
           mkdir -p build/refactoring/winter
@@ -270,6 +277,8 @@ jobs:
         run: ./gradlew --no-daemon -I tools/refactoring/ninemor_offline.init.gradle nineMorPersistenceOffline --console=plain
       - name: Winter boss native NBT and migration checks (no game launch)
         run: ./gradlew --no-daemon -I tools/refactoring/winter_offline.init.gradle winterPersistenceOffline --console=plain
+      - name: Marine boss native NBT checks (no game launch)
+        run: ./gradlew --no-daemon -I tools/refactoring/marine_offline.init.gradle marinePersistenceOffline --console=plain
       - name: Real Brigadier command catalog and compatibility regression
         run: ./gradlew --no-daemon -I tools/commands-offline.init.gradle verifyCommandsOffline --console=plain
       - uses: actions/upload-artifact@v4

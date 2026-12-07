@@ -47,11 +47,11 @@ public final class ZhelvaEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE = 0, SWIM = 1, BITE = 2, SWEEP_LEFT = 3, SWEEP_RIGHT = 4,
-        PRESSURE_RING = 5, GUARD = 6, WHIRLPOOL = 7, SILT = 8, CHARGE = 9,
-        SHELL_SLAM = 10, PRESSURE_LANCE = 11;
-    public static final float HEALTH = 540F;
-    public static final float BASE_DAMAGE = 14F;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.IDLE, SWIM=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWIM, BITE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.BITE, SWEEP_LEFT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWEEP_LEFT, SWEEP_RIGHT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SWEEP_RIGHT,
+        PRESSURE_RING=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.PRESSURE_RING, GUARD=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.GUARD, WHIRLPOOL=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.WHIRLPOOL, SILT=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SILT, CHARGE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.CHARGE,
+        SHELL_SLAM=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.SHELL_SLAM, PRESSURE_LANCE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.PRESSURE_LANCE;
+    public static final float HEALTH=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.HEALTH;
+    public static final float BASE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.BASE_DAMAGE;
     private static final EntityDataAccessor<Integer> ACTION =
         SynchedEntityData.defineId(ZhelvaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START =
@@ -105,14 +105,7 @@ public final class ZhelvaEntity extends Monster {
         parts[5] = new Part(this, 1.2F, .85F, false);
     }
     public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, HEALTH)
-            .add(Attributes.ATTACK_DAMAGE, BASE_DAMAGE)
-            .add(Attributes.MOVEMENT_SPEED, .23)
-            .add(Attributes.ARMOR, 14)
-            .add(Attributes.ARMOR_TOUGHNESS, 2)
-            .add(Attributes.FOLLOW_RANGE, 48)
-            .add(Attributes.KNOCKBACK_RESISTANCE, .90);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.zhelva();
     }
     @Override protected void registerGoals() {}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -139,13 +132,9 @@ public final class ZhelvaEntity extends Monster {
         return Math.max(0, (int) level().getGameTime() - entityData.get(START));
     }
     public int battlePhase() { return entityData.get(PHASE); }
-    public static int phaseAt(float ratio) { return ratio <= .32F ? 3 : ratio <= .66F ? 2 : 1; }
+    public static int phaseAt(float ratio) { return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.phaseAt(ratio); }
     public boolean exposedHead() {
-        int a = action(), ticks = actionTicks();
-        return (a == BITE && ticks >= 9 && ticks <= 27)
-            || (a == PRESSURE_RING && ticks >= 19 && ticks <= 34)
-            || (a == CHARGE && ticks >= 30 && ticks <= 48)
-            || (a == SHELL_SLAM && ticks >= 30 && ticks <= 48);
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.exposedHead(action(), actionTicks());
     }
     private Vec3 forward() {
         Vec3 horizontal = getLookAngle().multiply(1, 0, 1);
@@ -161,16 +150,7 @@ public final class ZhelvaEntity extends Monster {
         part.setPos(center.x, center.y - part.getBbHeight() * .5, center.z);
     }
     private void updateParts() {
-        Vec3 f = forward(), s = side(), center = position();
-        movePart(parts[0], center.add(f.scale(3.0)).add(0, 1.48, 0));
-        for (int i = 0; i < 4; i++) {
-            int sign = i % 2 == 0 ? -1 : 1;
-            double longitudinal = i < 2 ? 1.35 : -1.40;
-            double stroke = Math.sin(tickCount * .11 + i * 1.7) * .16;
-            movePart(parts[i + 1], center.add(f.scale(longitudinal))
-                .add(s.scale(sign * (2.36 + stroke))).add(0, .88, 0));
-        }
-        movePart(parts[5], center.subtract(f.scale(3.15)).add(0, .67, 0));
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.zhelva(forward(),side(),position(),tickCount,(at,i)->movePart(parts[i],at));
     }
     @Override public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
@@ -194,13 +174,8 @@ public final class ZhelvaEntity extends Monster {
             Vec3 offset = origin.subtract(position()).multiply(1, 0, 1);
             frontal |= offset.lengthSqr() > .01 && offset.normalize().dot(forward()) > .35;
         }
-        // During telegraphed attacks the neck is vulnerable, not the shell.
-        if (exposedHead() && frontal) return amount * (struckHead ? 1.65F : 1.38F);
-        // Hiding inside the shell is strong, finite defense: no absolute immunity.
-        if (action() == GUARD) return amount * .57F;
-        // Rear armor is harder, but its protection is far below a serpent's total HP.
-        if (!frontal && origin != null) return amount * .84F;
-        return amount;
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.effectiveDamage(amount, struckHead, frontal,
+            origin != null, this::exposedHead, this::action);
     }
     private boolean valid(LivingEntity entity) {
         return entity != this && entity.isAlive() && !entity.isSpectator()
@@ -314,7 +289,7 @@ public final class ZhelvaEntity extends Monster {
         }
     }
     public static boolean insideWaveBand(double horizontal, double vertical) {
-        return horizontal >= 7.0 && horizontal <= 9.4 && Math.abs(vertical) <= 3.1;
+        return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.insideWaveBand(horizontal, vertical);
     }
     private void waveImpact() {
         Vec3 center = position().add(0, 1, 0);
@@ -356,31 +331,9 @@ public final class ZhelvaEntity extends Monster {
                 8, .9, .8, .9, .03);
     }
     private void execute(int state, int ticks) {
-        if (state == IDLE || state == SWIM) return;
-        warning(ticks, state);
-        if (state == BITE && ticks == 21)
-            impact(position().add(forward().scale(3.6)).add(0, 1.4, 0), 3.4, 2.9, 16F, -.2, 1);
-        if ((state == SWEEP_LEFT || state == SWEEP_RIGHT) && ticks == 25)
-            impact(position().add(0, 1, 0), 5.4, 2.6, 13F, .0, state == SWEEP_LEFT ? 0 : 2);
-        if (state == PRESSURE_RING && ticks == 32) waveImpact();
-        if (state == WHIRLPOOL && ticks == 36) {
-            Vec3 at = position();
-            for (int i = 0; i < 3; i++)
-                impact(vortexCenter(at, i), 2.6, 5.5, 11F, -1, 1);
-        }
-        if ((state == SILT && ticks == 36) || (state == PRESSURE_LANCE && ticks == 30)) {
-            if (lockedPoint != null)
-                impact(lockedPoint, state == SILT ? 3.8 : 2.8,
-                    state == SILT ? 5.0 : 17, state == SILT ? 12F : 10F, -1, 1);
-        }
-        if (state == CHARGE) {
-            if (ticks >= 19 && ticks <= 38 && lockedPoint != null)
-                swimToward(lockedPoint, .31);
-            if (ticks == 39)
-                impact(position().add(forward().scale(2.8)), 4.2, 3.1, 17F, -.1, 1);
-        }
-        if (state == SHELL_SLAM && ticks == 41)
-            impact(position().add(0, 1.4, 0), 5.7, 3.6, 19F, -1, 1);
+        org.slavicmyths.entity.boss.marine.combat.ZhelvaAttackExecution.execute(state, ticks,
+            this::position, this::forward, () -> lockedPoint, this::warning, this::impact,
+            this::waveImpact, ZhelvaEntity::vortexCenter, this::swimToward);
     }
     @Override public void aiStep() {
         super.aiStep();
@@ -406,7 +359,7 @@ public final class ZhelvaEntity extends Monster {
             execute(state, actionTicks());
             if (--remainingAction <= 0) {
                 begin(IDLE, 0, null);
-                recovery = phase == 3 ? 10 : phase == 2 ? 15 : 21;
+                recovery = org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.recovery(phase);
             }
             return;
         }
@@ -438,32 +391,12 @@ public final class ZhelvaEntity extends Monster {
             return;
         }
         if (recovery == 0) {
-            // A player using flight cannot force an endless impossible water pursuit.
-            if (heightDifference > 5.5 || horizontal > 15 * 15) {
-                begin(PRESSURE_LANCE, 44, target.position().add(0, target.getBbHeight() * .45, 0));
-                return;
-            } else if (horizontal < 6.6 * 6.6) {
-                if (phase == 3 && selection % 5 == 0)
-                    begin(SHELL_SLAM, 56, null);
-                else if (phase >= 2 && selection % 5 == 0)
-                    begin(GUARD, 42, null);
-                else if (selection % 3 == 0)
-                    begin(BITE, 34, null);
-                else if (selection % 3 == 1)
-                    begin(SWEEP_LEFT, 38, null);
-                else
-                    begin(SWEEP_RIGHT, 38, null);
-                selection++;
-                return;
-            } else if (horizontal < 13 * 13) {
-                if (phase >= 2 && selection % 3 == 0)
-                    begin(WHIRLPOOL, 52, null);
-                else if (phase == 3 && selection % 3 == 1)
-                    begin(CHARGE, 54, target.position());
-                else if (phase >= 2 && selection % 3 == 2)
-                    begin(SILT, 53, target.position());
-                else begin(PRESSURE_RING, 48, null);
-                selection++;
+            int selected=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.select(phase,selection,horizontal,heightDifference);
+            if(selected!=IDLE){
+                Vec3 mark=selected==PRESSURE_LANCE?target.position().add(0,target.getBbHeight()*.45,0)
+                    :selected==CHARGE||selected==SILT?target.position():null;
+                begin(selected,org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.duration(selected),mark);
+                if(selected!=PRESSURE_LANCE)selection++;
                 return;
             }
         }
@@ -481,20 +414,12 @@ public final class ZhelvaEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("Recovery", recovery);
-        tag.putInt("AttackSelection", selection);
-        if (home != null) {
-            tag.putDouble("HomeX", home.x);
-            tag.putDouble("HomeY", home.y);
-            tag.putDouble("HomeZ", home.z);
-        }
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writeTurtle(tag,recovery,selection,home);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        recovery = Mth.clamp(tag.getInt("Recovery"), 0, 21);
-        selection = Math.max(0, tag.getInt("AttackSelection"));
-        if (tag.contains("HomeX"))
-            home = new Vec3(tag.getDouble("HomeX"), tag.getDouble("HomeY"), tag.getDouble("HomeZ"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readTurtle(tag,home);
+        recovery=saved.recovery();selection=saved.selection();home=saved.home();
         entityData.set(PHASE, phaseAt(getHealth() / Math.max(1, getMaxHealth())));
         lastPhase = battlePhase();
         // Never restore a half-resolved strike that could duplicate server damage.

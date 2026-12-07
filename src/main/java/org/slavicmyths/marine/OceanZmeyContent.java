@@ -28,10 +28,7 @@ import org.slavicmyths.registry.ModItems;
 /** Independent ocean boss, registered without touching the existing Deep Sea Serpent. */
 public final class OceanZmeyContent {
     public static final DeferredHolder<EntityType<?>,EntityType<OceanZmeyEntity>> BOSS =
-        ModEntities.ENTITIES.register("ocean_zmey",()->
-            EntityType.Builder.of(OceanZmeyEntity::new,MobCategory.MONSTER)
-                .sized(5.2F,4.4F).clientTrackingRange(64).updateInterval(1)
-                .build("slavicmyths:ocean_zmey"));
+        ModEntities.ENTITIES.register("ocean_zmey",org.slavicmyths.entity.registry.MarineBossEntityRegistry::oceanZmey);
     public static final DeferredHolder<Item,Item> EGG=ModItems.ITEMS.register(
         "ocean_zmey_spawn_egg",()->
             new DeferredSpawnEggItem(BOSS,0x163847,0x83C7D4,new Item.Properties()){

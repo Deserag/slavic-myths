@@ -47,7 +47,7 @@ public final class PharaohkaEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE=0, STRIKE=1, DASH=2, SUMMON=3, CURRENT=4, BLOCK=5, BASH=6;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.IDLE, STRIKE=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.STRIKE, DASH=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.DASH, SUMMON=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.SUMMON, CURRENT=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.CURRENT, BLOCK=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.BLOCK, BASH=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.BASH;
     private static final EntityDataAccessor<Integer> ACTION =
         SynchedEntityData.defineId(PharaohkaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACTION_STARTED =
@@ -59,9 +59,9 @@ public final class PharaohkaEntity extends Monster {
     private int dryTicks, meleeCooldown, dashCooldown=55, summonCooldown=170, currentCooldown=95, shieldCooldown=70;
     private int dashTicks, currentTicks, aiWander, strikeTicks, shieldTicks;
     // Tier V provisional balance: A4=18, A5=1.15*A4, A6=1.35*A4.
-    public static final float BOSS_BASE_DAMAGE=18F;
-    public static final float DASH_DAMAGE=BOSS_BASE_DAMAGE*1.15F;
-    public static final float SHIELD_BASH_DAMAGE=BOSS_BASE_DAMAGE*1.35F;
+    public static final float BOSS_BASE_DAMAGE=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.BOSS_BASE_DAMAGE;
+    public static final float DASH_DAMAGE=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.DASH_DAMAGE;
+    public static final float SHIELD_BASH_DAMAGE=org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.SHIELD_BASH_DAMAGE;
     private boolean dashHit;
     private UUID summoner;
     private int minionLife;
@@ -75,13 +75,7 @@ public final class PharaohkaEntity extends Monster {
 
     public boolean leader() { return getType() == PharaohkaContent.LEADER.get(); }
     public static AttributeSupplier.Builder attributes(boolean leader) {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, leader ? 550.0 : 32.0)
-            .add(Attributes.MOVEMENT_SPEED, leader ? .44 : .35)
-            .add(Attributes.ATTACK_DAMAGE, leader ? BOSS_BASE_DAMAGE : 5.0)
-            .add(Attributes.ARMOR, leader ? 12.0 : 3.0)
-            .add(Attributes.FOLLOW_RANGE, leader ? 40.0 : 28.0)
-            .add(Attributes.KNOCKBACK_RESISTANCE, leader ? .65 : .15);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.pharaohka(leader);
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -208,37 +202,17 @@ public final class PharaohkaEntity extends Monster {
         followTarget(target);
         double distance=distanceToSqr(target);
         // Direct combat always takes priority over summons and area control.
-        if (meleeCooldown==0 && inMeleeRange(target,leader()?1.75:0.95)
-                && hasLineOfSight(target)) {
-            animate(STRIKE);
-            meleeCooldown=leader()?12:18;
-            strikeTicks=10;
-            return;
+        LivingEntity focus=target;
+        switch(org.slavicmyths.entity.boss.marine.rules.PharaohkaRules.select(this::leader,meleeCooldown,shieldCooldown,dashCooldown,summonCooldown,currentCooldown,distance,
+                ()->inMeleeRange(focus,leader()?1.75:0.95),()->inMeleeRange(focus,1.7),
+                ()->hasLineOfSight(focus),()->isTargetInWater(focus))){
+            case STRIKE->{animate(STRIKE);meleeCooldown=leader()?12:18;strikeTicks=10;return;}
+            case BASH->{shieldTicks=12;shieldCooldown=50+random.nextInt(15);animate(BASH);playSound(SoundEvents.SHIELD_BLOCK,.85F,.65F);return;}
+            case DASH->{beginDash(focus);return;}
+            case SUMMON->{summon();return;}
+            case CURRENT->{currentTicks=20;currentCooldown=85;animate(CURRENT);playSound(SoundEvents.CONDUIT_ATTACK_TARGET,1.1F,.75F);}
+            default->{if((action()==SUMMON || action()==BLOCK || action()==CURRENT)&&actionTicks()>20)animate(IDLE);}
         }
-        if (leader() && shieldCooldown==0 && inMeleeRange(target,1.7)
-                && hasLineOfSight(target)) {
-            shieldTicks=12;
-            shieldCooldown=50+random.nextInt(15);
-            animate(BASH);
-            playSound(SoundEvents.SHIELD_BLOCK,.85F,.65F);
-            return;
-        }
-        if (leader() && dashCooldown==0 && isTargetInWater(target)
-                && distance>12 && distance<256) {
-            beginDash(target);
-            return;
-        }
-        if (leader() && summonCooldown==0 && distance<400) {
-            summon();
-            return;
-        }
-        if (leader() && currentCooldown==0 && distance<144) {
-            currentTicks=20;
-            currentCooldown=85;
-            animate(CURRENT);
-            playSound(SoundEvents.CONDUIT_ATTACK_TARGET,1.1F,.75F);
-        } else if ((action()==SUMMON || action()==BLOCK || action()==CURRENT)
-                && actionTicks()>20) animate(IDLE);
     }
 
     private boolean validTarget(LivingEntity candidate) {
@@ -330,49 +304,16 @@ public final class PharaohkaEntity extends Monster {
     }
 
     private void summon() {
-        if (!(level() instanceof ServerLevel world)) return;
-        List<PharaohkaEntity> allies=world.getEntitiesOfClass(PharaohkaEntity.class,
-            getBoundingBox().inflate(36), entity->!entity.leader() && getUUID().equals(entity.summoner) && entity.isAlive());
-        summonCooldown=150+random.nextInt(30);
-        if (allies.size()>=4) return;
-        animate(SUMMON);
-        playSound(SoundEvents.CONDUIT_ACTIVATE,.95F,.8F);
-        world.sendParticles(ParticleTypes.BUBBLE,getX(),getY()+1.2,getZ(),20,1.4,1.4,1.4,.04);
-        int count=Math.min(2,4-allies.size());
-        for (int i=0;i<count;i++) {
-            PharaohkaEntity minion=PharaohkaContent.PHARAOHKA.get().create(world);
-            if (minion==null) continue;
-            for (int attempt=0;attempt<12;attempt++) {
-                double ox=(random.nextDouble()-.5)*9, oz=(random.nextDouble()-.5)*9;
-                double oy=(random.nextDouble()-.5)*3;
-                minion.setPos(getX()+ox,getY()+oy,getZ()+oz);
-                if (!world.hasChunkAt(minion.blockPosition()) ||
-                    !world.getFluidState(minion.blockPosition()).is(FluidTags.WATER) ||
-                    !world.noCollision(minion)) continue;
-                minion.summoner=getUUID();
-                minion.minionLife=1200;
-                if (world.addFreshEntity(minion)) {
-                    minion.setTarget(getTarget());
-                    minion.setPersistenceRequired();
-                    break;
-                }
-            }
-        }
+        org.slavicmyths.entity.boss.marine.encounter.PharaohkaEncounter.summon(this,random,PharaohkaEntity.class,
+            entity->!entity.leader() && getUUID().equals(entity.summoner) && entity.isAlive(),
+            ticks->summonCooldown=ticks,this::animate,world->PharaohkaContent.PHARAOHKA.get().create(world),
+            minion->{minion.summoner=getUUID();minion.minionLife=1200;});
     }
 
     private void currentPulse() {
         if (currentTicks-- <= 0) return;
         if (tickCount % 4 != 0) return;
-        if (tickCount%8==0 && level() instanceof ServerLevel server)
-            server.sendParticles(ParticleTypes.BUBBLE,getX(),getY()+1,getZ(),12,1.6,1.3,1.6,.045);
-        for (Player player:level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(9),
-                p->!p.isCreative()&&!p.isSpectator()&&isTargetInWater(p)&&hasLineOfSight(p))) {
-            Vec3 delta=position().subtract(player.position());
-            if (delta.lengthSqr()>.3) {
-                player.setDeltaMovement(player.getDeltaMovement().add(delta.normalize().scale(.24)));
-                player.hurtMarked=true;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.encounter.PharaohkaEncounter.currentPulse(this,this::isTargetInWater);
         if (currentTicks<=0) animate(IDLE);
     }
 
@@ -394,26 +335,14 @@ public final class PharaohkaEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("DryTicks",dryTicks);
-        tag.putInt("MeleeCooldown",meleeCooldown);
-        tag.putInt("ShieldCooldown",shieldCooldown);
-        if(summoner!=null) {tag.putUUID("Summoner",summoner);tag.putInt("MinionLife",minionLife);}
-        tag.putInt("DashCooldown",dashCooldown);
-        tag.putInt("SummonCooldown",summonCooldown);
-        tag.putInt("CurrentCooldown",currentCooldown);
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writePharaohka(tag,dryTicks,meleeCooldown,shieldCooldown,summoner,minionLife,dashCooldown,summonCooldown,currentCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        dryTicks=tag.getInt("DryTicks");
-        meleeCooldown=Math.max(0,tag.getInt("MeleeCooldown"));
-        shieldCooldown=Math.max(0,tag.getInt("ShieldCooldown"));
-        summoner=tag.hasUUID("Summoner")?tag.getUUID("Summoner"):null;
-        minionLife=Math.max(0,tag.getInt("MinionLife"));
-        strikeTicks=0;
-        shieldTicks=0;
-        dashCooldown=Math.max(0,tag.getInt("DashCooldown"));
-        summonCooldown=Math.max(0,tag.getInt("SummonCooldown"));
-        currentCooldown=Math.max(0,tag.getInt("CurrentCooldown"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readPharaohka(tag);
+        dryTicks=saved.dry();meleeCooldown=saved.melee();shieldCooldown=saved.shield();summoner=saved.summoner();minionLife=saved.life();
+        strikeTicks=0;shieldTicks=0;
+        dashCooldown=saved.dash();summonCooldown=saved.summon();currentCooldown=saved.current();
         bossBar.setProgress(getHealth()/getMaxHealth());
     }
     @Override protected net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> getDefaultLootTable() {

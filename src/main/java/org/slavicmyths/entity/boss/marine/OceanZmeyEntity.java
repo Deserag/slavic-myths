@@ -37,7 +37,7 @@ public final class OceanZmeyEntity extends Monster {
         return world.isUnobstructed(this) && world.noCollision(this);
     }
 
-    public static final int IDLE=0,SWIM=1,BITE=2,TAIL=3,GRAB=4,STORM=5,TAKEOFF=6,FLIGHT=7,LAND=8;
+    public static final int IDLE=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.IDLE,SWIM=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.SWIM,BITE=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BITE,TAIL=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.TAIL,GRAB=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.GRAB,STORM=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.STORM,TAKEOFF=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.TAKEOFF,FLIGHT=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.FLIGHT,LAND=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.LAND;
     private static final EntityDataAccessor<Integer> ACTION=
         SynchedEntityData.defineId(OceanZmeyEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> START=
@@ -57,16 +57,10 @@ public final class OceanZmeyEntity extends Monster {
     private Vec3 home;
     private int dryTicks;
     private static final int SEGMENTS=16;
-    public static final float BODY_LENGTH=26F;
+    public static final float BODY_LENGTH=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BODY_LENGTH;
     private final Segment[] parts=new Segment[SEGMENTS+1];
 
-    public static float radius(float fraction) {
-        float t=Mth.clamp(fraction,0F,1F);
-        if(t<.12F)return Mth.lerp(t/.12F,1.5F,2.06F);
-        if(t<.33F)return Mth.lerp((t-.12F)/.21F,2.06F,1.88F);
-        if(t<.61F)return Mth.lerp((t-.33F)/.28F,1.88F,.98F);
-        return Mth.lerp((t-.61F)/.39F,.98F,.09F);
-    }
+    public static float radius(float fraction){return org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.oceanRadius(fraction);}
     public static final class Segment extends net.neoforged.neoforge.entity.PartEntity<OceanZmeyEntity> {
         private final float width,height;
         Segment(OceanZmeyEntity parent,float w,float h){
@@ -93,11 +87,11 @@ public final class OceanZmeyEntity extends Monster {
     public OceanZmeyEntity(EntityType<? extends OceanZmeyEntity> type,Level level){
         super(type,level);xpReward=170;
         if(getAttribute(Attributes.MAX_HEALTH)!=null){
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(1800);
-            setHealth(1800);
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);
+            setHealth(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);
         }
         if(getAttribute(Attributes.ATTACK_DAMAGE)!=null)
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(26);
+            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BASE_DAMAGE);
         for(int i=0;i<parts.length;i++){
             float r=radius(i/(float)SEGMENTS);
             parts[i]=new Segment(this,Math.max(.55F,r*2),Math.max(.55F,r*1.65F));
@@ -105,12 +99,8 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
- public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1800).add(Attributes.MOVEMENT_SPEED,.46)
-            .add(Attributes.ATTACK_DAMAGE,26).add(Attributes.ARMOR,13)
-            .add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.FOLLOW_RANGE,64)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.95);
+ public static AttributeSupplier.Builder attributes() {
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.oceanZmey();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);
@@ -213,22 +203,7 @@ public final class OceanZmeyEntity extends Monster {
         return true;
     }
     private void damageArc(double distance,double width,float damage,boolean rear){
-        Vec3 center=rear?position().subtract(forward().scale(5)):headPosition();
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            new AABB(center,center).inflate(distance,3,distance),this::attackable)){
-            if(!hit.add(e.getUUID()))continue;
-            Vec3 offset=e.position().subtract(center);
-            if(offset.lengthSqr()>distance*distance+9 || Math.abs(offset.y)>4){
-                hit.remove(e.getUUID());continue;
-            }
-            Vec3 d=offset.multiply(1,0,1);
-            if(d.lengthSqr()>.1 && forward().dot(d.normalize())*(rear?-1:1)<width){
-                hit.remove(e.getUUID());continue;
-            }
-            e.hurt(damageSources().mobAttack(this),damage);
-            Vec3 impulse=d.lengthSqr()>.1?d.normalize().scale(rear?1.7:.9):forward();
-            e.push(impulse.x,.35,impulse.z);
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanArc(this,distance,width,damage,rear,this::forward,this::headPosition,this::attackable,hit);
     }
     private LivingEntity victim(){
         if(grabbed==null || !(level() instanceof ServerLevel server))return null;
@@ -256,56 +231,11 @@ public final class OceanZmeyEntity extends Monster {
         return origin.add(Math.cos(angle)*9,0,Math.sin(angle)*9);
     }
     private void storm(){
-        if(!(level() instanceof ServerLevel server))return;
-        Vec3[] centers=new Vec3[5];
-        for(int i=0;i<centers.length;i++){
-            Vec3 center=stormCenter(position(),tickCount,i);
-            centers[i]=center;
-            server.sendParticles(ParticleTypes.SPLASH,center.x,center.y+2,center.z,
-                30,2.4,3,2.4,.18);
-            server.sendParticles(ParticleTypes.CLOUD,center.x,center.y+4,center.z,
-                18,1.4,2,1.4,.06);
-        }
-        // Only the five visible funnels can damage or pull a victim.
-        // Previously every entity in a 15-block sphere was hit, including
-        // players standing safely between the telegraphed storm funnels.
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(15,8,15),this::attackable)){
-            for(Vec3 center:centers){
-                Vec3 from=e.position().subtract(center);
-                Vec3 horizontal=from.multiply(1,0,1);
-                double radius=horizontal.length();
-                if(radius>4.5 || Math.abs(from.y)>5)continue;
-                double strength=.12+.16*(1-radius/4.5);
-                Vec3 inward=radius>.01?horizontal.scale(-strength/radius):Vec3.ZERO;
-                Vec3 orbit=radius>.01?new Vec3(-horizontal.z,0,horizontal.x)
-                    .scale(.16/radius):Vec3.ZERO;
-                e.setDeltaMovement(e.getDeltaMovement().add(
-                    inward.x+orbit.x,.10,inward.z+orbit.z));
-                e.hurtMarked=true;
-                if(tickCount%20==0)e.hurt(damageSources().mobAttack(this),8);
-                break;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanStorm(this,this::attackable,OceanZmeyEntity::stormCenter);
     }
     private void updateParts(){
-        Vec3 backwards=forward().scale(-1);
-        Vec3 side=new Vec3(-backwards.z,0,backwards.x);
-        double yaw=0,age=tickCount*.085;
-        Vec3 cursor=position().add(0,1.6,0);
-        for(int i=0;i<parts.length;i++){
-            double t=i/(double)SEGMENTS;
-            double boost=action()==FLIGHT?2.1:action()==TAIL?2.7:1;
-            double arc=.075*Math.sin(age*boost-i*.34)*(.3+i/(double)(SEGMENTS-1));
-            if(action()==TAIL)arc+=.22*Math.sin(Math.PI*Mth.clamp(actionTicks()/42F,0,1))*i/(double)SEGMENTS;
-            if(action()==GRAB && i>2)arc+=.11*Mth.clamp(actionTicks()/26F,0,1);
-            if(action()==STORM && i>1)arc+=.14*Mth.clamp(actionTicks()/22F,0,1);
-            yaw+=arc;
-            Vec3 tangent=backwards.scale(Math.cos(yaw)).add(side.scale(Math.sin(yaw)));
-            Vec3 at=cursor.add(tangent.scale(BODY_LENGTH/SEGMENTS*.5));
-            parts[i].setPos(at.x,at.y-parts[i].getBbHeight()*.5,at.z);
-            cursor=cursor.add(tangent.scale(BODY_LENGTH/SEGMENTS));
-        }
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.oceanZmey(forward(),position().add(0,1.6,0),tickCount,parts.length,SEGMENTS,BODY_LENGTH,
+            this::action,this::actionTicks,(at,i)->parts[i].setPos(at.x,at.y-parts[i].getBbHeight()*.5,at.z));
     }
     @Override public void aiStep(){
         super.aiStep();updateParts();
@@ -382,10 +312,12 @@ public final class OceanZmeyEntity extends Monster {
             flightCd=450;airborneTicks=190;entityData.set(AIRBORNE,true);
             begin(TAKEOFF,28);return;
         }
-        if(biteCd==0&&distance<9*9){biteCd=38;begin(BITE,32);return;}
-        if(grabCd==0&&distance<7*7){grabCd=125;begin(GRAB,55);return;}
-        if(tailCd==0&&distance<11*11){tailCd=90;begin(TAIL,42);return;}
-        if(stormCd==0&&distance<23*23){stormCd=200;begin(STORM,105);return;}
+        switch(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.select(biteCd,grabCd,tailCd,stormCd,distance)){
+            case BITE->{biteCd=38;begin(BITE,32);return;}
+            case GRAB->{grabCd=125;begin(GRAB,55);return;}
+            case TAIL->{tailCd=90;begin(TAIL,42);return;}
+            case STORM->{stormCd=200;begin(STORM,105);return;}
+        }
         if(distance<4*4){setDeltaMovement(getDeltaMovement().scale(.58));return;}
         if(!airborne()&&action()!=SWIM)begin(SWIM,0);
         if(!airborne())moveToward(target.position().add(0,target.getBbHeight()*.4,0),.36);
@@ -404,18 +336,13 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putInt("BiteCooldown",biteCd);tag.putInt("TailCooldown",tailCd);
-        tag.putInt("GrabCooldown",grabCd);tag.putInt("StormCooldown",stormCd);
-        tag.putInt("FlightCooldown",flightCd);
-        if(home!=null){tag.putDouble("HomeX",home.x);tag.putDouble("HomeY",home.y);tag.putDouble("HomeZ",home.z);}
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writeZmey(tag,biteCd,tailCd,grabCd,stormCd,flightCd,home);
     }
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1800);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
-        biteCd=tag.getInt("BiteCooldown");tailCd=tag.getInt("TailCooldown");
-        grabCd=tag.getInt("GrabCooldown");stormCd=tag.getInt("StormCooldown");
-        flightCd=tag.getInt("FlightCooldown");
-        if(tag.contains("HomeX"))home=new Vec3(tag.getDouble("HomeX"),tag.getDouble("HomeY"),tag.getDouble("HomeZ"));
+        var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readZmey(tag,home);
+        biteCd=saved.bite();tailCd=saved.tail();grabCd=saved.grab();stormCd=saved.storm();flightCd=saved.flight();home=saved.home();
         release();setNoGravity(false);airborneTicks=0;
         entityData.set(AIRBORNE,false);begin(IDLE,0);
     }

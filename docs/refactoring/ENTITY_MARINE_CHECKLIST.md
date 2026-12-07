@@ -1,0 +1,43 @@
+# Marine bosses — architecture checklist
+
+Baseline ed6c9edc2c1b59b4f976587c8638e4f64259e444. Preserve balance, native IDs, multipart identity/order, dimensions, tracking, spawn rules, NBT, all rewards and equipment call sites. No game launch.
+
+- [x] Inventory six native entity classes / seven registered variants.
+- [x] Canonical native factories: MarineBossEntityRegistry. Original deferred holder and subscriber order unchanged; no item/trophy/bootstrap, loot or worldgen changes.
+- [x] Canonical six attribute builders: MarineBossAttributes, distinct Pharaohka leader/ordinary values.
+- [x] Per-family pure action/phase/attack-priority policy and differential tests (CI pending; detailed target admission remains next).
+- [ ] Native movement, attack execution, grab/hold and encounter/summon state.
+- [ ] Multipart geometry and native ID/sync review; preserve PartEntity hierarchy and setId allocation.
+- [ ] Native persistence, legacy health migration and historical test review.
+- [ ] Full Java 21 build and source/offline regression. Runtime NOT_RUN.
+
+| Owner | Scope |
+|---|---|
+| DeepSeaSerpentEntity | Water movement, 16 multipart segments, bite/grab/hold/release/vortex, ship interactions |
+| OceanZmeyEntity | 16 multipart segments, water/air transition and storm, grab/hold |
+| StratimBirdEntity | Flight/chase/return, multipart hit sections, beak/talon/dive/gust/storm |
+| TsarPikeEntity | Water movement, bite/grab/hold, targeting and cooldowns |
+| ZhelvaEntity | Turtle multipart shell, damage-part admission, phase, sweep, underwater movement |
+| PharaohkaEntity | Ordinary and leader variants, shield/guard, summoned allies, sea navigation |
+
+Keep native placement/reward subscribers in existing Content classes; factory suppliers delegate only. Mixed equipment classes remain Codex-owned. Exact source restoration for this slice integrated into entity migration gate. CI pending.
+
+Per-species pure rules now own action protocol IDs and ordered attack selection for all six classes. Original facade public constants remain compile-time aliases; attack callbacks and cooldown writes stay native, with lazy target admission/LOS/RNG predicates retained. Zhelva phase and selection/duration canonical. No balance change. Differential fixture still to add; CI pending.
+
+Added independent pure Java 21 differential fixture: 100000 seeded cases, strict boundary/NaN/infinity values, signed selection overflow inputs, exact ordered predicate invocation traces, phase/recovery/duration and original damage/HP. No game launch.
+
+Native NBT adapters now own original keys for five species; Stratim has no custom persisted encounter fields and stays unchanged. Exact existing signed Ocean Zmey cooldowns vs other clamped cooldowns, optional home semantics, Pharaohka summoner/lifetime, turtle selection and recovery clamp preserved. Legacy health conversion and native reset/cleanup calls stay on entity facades. Actual CompoundTag fixture added to CI. Native persistence code implemented; final compatibility gate pending.
+
+Winter predecessor closure: CI 47787955152 both jobs SUCCESS, no pending winter structural code gate. Marine source and pure rule CI pending for latest NBT slice.
+
+Multipart coordinate calculations and radius curves extracted into MarineMultipartGeometry for the two serpents, Stratim and Zhelva. Original arrays, native PartEntity subclasses, part allocation, dimensions, ordering and per-part position writes remain in entity facades. Geometry code review/source reconstruction pending CI; movement and encounter state still open.
+
+Exact-head CI [47790609912](https://github.com/Deserag/slavic-myths/actions/runs/47790609912) SUCCESS at 6f779a19c2ead6f504eaf2e222fc18f041a5a2c9: Java 21 clean build, ordered rule differential, native NBT and exact source contracts passed. Geometry extraction validated at that HEAD; multipart native sync ownership review remains open.
+
+Zhelva: attack timeline now owned by combat/ZhelvaAttackExecution; entity retains warning/impact/wave/swim callbacks, hit journal and native lock position. Exposed-head windows, wave admission and effective damage policy moved into ZhelvaRules. All original numbers, condition order, callback argument order and native IDs unchanged; exact source reconstruction locally checked. New HEAD CI pending. Remaining: other marine attack/movement/encounter slices and final native sync review. Runtime NOT_RUN.
+
+Stratim: BEAK/TALONS/DIVE/GUST/STORM execution timeline is in combat/StratimBirdAttackExecution. Native phase decrement/transition and journal remain in entity; callbacks and tick order preserved. Added exhaustive native Vec3 offline trace checks for Stratim and Zhelva, including damage geometry arguments, null target/lock, head exposure, wave edges and lazy defense evaluation. CI pending. No game launch.
+
+Area execution: MarineAreaAttacks owns native serpent vortex, Ocean Zmey directional arc and five-funnel storm, and Tsar Pike tail sweep. Entity-owned targeting predicates, hit journals, native clocks, geometry callbacks and original damage/particle/knockback order retained. Exact source restoration PASS for all three entities; CI pending. Remaining capture/hold, movement and Pharaohka encounter state; no game launch.
+
+Pharaohka: native summon search, capped spawn attempts and current-pulse execution extracted into encounter/PharaohkaEncounter. Entity retains summoner and minion lifetime keys, countdowns, leader detection and animation state. Original RNG call order, cap, collision and loaded-chunk checks retained. Exact source restoration PASS; CI pending. Remaining marine capture/hold and native movement/sync ownership; no game launch.

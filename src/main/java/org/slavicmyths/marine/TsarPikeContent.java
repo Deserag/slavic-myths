@@ -26,10 +26,7 @@ import org.slavicmyths.registry.ModTiles;
 /** Independent ocean content. No other boss's registries, AI, or loot rules are modified. */
 public final class TsarPikeContent {
     public static final DeferredHolder<EntityType<?>, EntityType<TsarPikeEntity>> BOSS =
-        ModEntities.ENTITIES.register("tsar_pike", () ->
-            EntityType.Builder.of(TsarPikeEntity::new, MobCategory.MONSTER)
-                .sized(2.5F, 2.5F).clientTrackingRange(24).updateInterval(1)
-                .build("slavicmyths:tsar_pike"));
+        ModEntities.ENTITIES.register("tsar_pike", org.slavicmyths.entity.registry.MarineBossEntityRegistry::tsarPike);
 
     public static final DeferredHolder<Item, Item> EGG =
         ModItems.ITEMS.register("tsar_pike_spawn_egg", () ->

@@ -16,14 +16,10 @@ import org.slavicmyths.registry.ModItems;
 /** Sea monsters: isolated registration. No loot or equipment is introduced here. */
 public final class PharaohkaContent {
     public static final DeferredHolder<EntityType<?>, EntityType<PharaohkaEntity>> PHARAOHKA =
-        ModEntities.ENTITIES.register("pharaohka", () ->
-            EntityType.Builder.of(PharaohkaEntity::new, MobCategory.MONSTER)
-                .sized(0.9F, 2.15F).clientTrackingRange(14).updateInterval(2).build("slavicmyths:pharaohka"));
+        ModEntities.ENTITIES.register("pharaohka", org.slavicmyths.entity.registry.MarineBossEntityRegistry::pharaohka);
 
     public static final DeferredHolder<EntityType<?>, EntityType<PharaohkaEntity>> LEADER =
-        ModEntities.ENTITIES.register("pharaohka_leader", () ->
-            EntityType.Builder.of(PharaohkaEntity::new, MobCategory.MONSTER)
-                .sized(1.45F, 3.8F).clientTrackingRange(24).updateInterval(1).build("slavicmyths:pharaohka_leader"));
+        ModEntities.ENTITIES.register("pharaohka_leader", org.slavicmyths.entity.registry.MarineBossEntityRegistry::pharaohkaLeader);
 
     public static final DeferredHolder<Item, Item> EGG =
         ModItems.ITEMS.register("pharaohka_spawn_egg", () ->
