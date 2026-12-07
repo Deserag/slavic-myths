@@ -21,7 +21,7 @@ public final class LeshyEntity extends LandSpiritEntity {
  private final AttackTimeline attack=new AttackTimeline();
  private Behavior behavior=Behavior.WATCH;
  private int vanished;private long nextEscape;private boolean roots;
- private final java.util.Map<java.util.UUID,Integer> disturbances=new java.util.LinkedHashMap<>();
+ private final SpiritDisturbances disturbances=new SpiritDisturbances();
  public LeshyEntity(EntityType<? extends LeshyEntity> type,Level world){super(type,world);}
  public Behavior behavior(){return behavior;}
  public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,200).add(Attributes.ARMOR,8).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.FOLLOW_RANGE,36).add(Attributes.ATTACK_DAMAGE,8).add(Attributes.KNOCKBACK_RESISTANCE,.25);}
@@ -32,8 +32,7 @@ public final class LeshyEntity extends LandSpiritEntity {
   boolean hit=super.hurt(source,amount);if(hit&&source.getEntity() instanceof Player player)org.slavicmyths.progression.Knowledge.award(player,"meet_leshy");return hit;
  }
  public void disturb(Player player){
-  if(!disturbances.containsKey(player.getUUID())&&disturbances.size()>=16)disturbances.remove(disturbances.keySet().iterator().next());
-  int count=disturbances.merge(player.getUUID(),1,Integer::sum);behavior=Behavior.WARN;voice("angry",.5F);if(count>=4)provoke(player);
+  int count=disturbances.record(player.getUUID());behavior=Behavior.WARN;voice("angry",.5F);if(count>=4)provoke(player);
  }
  @Override protected void think(){
   if(home==null)home=blockPosition();

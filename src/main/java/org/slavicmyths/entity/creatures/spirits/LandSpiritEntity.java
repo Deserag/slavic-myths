@@ -88,14 +88,11 @@ public abstract class LandSpiritEntity extends PathfinderMob {
     protected void particles(ParticleOptions particle,int count) {
         if(level() instanceof ServerLevel)((ServerLevel)level()).sendParticles(particle,getX(),getY()+1,getZ(),count,.6,.7,.6,.02);
     }
-    protected boolean attackable(LivingEntity target,double range){return target!=null&&target.isAlive()
-        &&(!(target instanceof Player p)||!p.isCreative()&&!p.isSpectator())
-        &&distanceToSqr(target)<=range*range&&hasLineOfSight(target);}
-    protected void faceTarget(){if(getTarget()==null)return;var delta=getTarget().position().subtract(position());float yaw=(float)(Math.atan2(delta.z,delta.x)*180/Math.PI)-90;setYRot(yaw);setYHeadRot(yaw);getLookControl().setLookAt(getTarget(),30,30);}
-    protected boolean strikeTarget(float damage,double range,float knockback){var target=getTarget();if(!attackable(target,range))return false;
-        var direction=target.position().subtract(position()).multiply(1,0,1).normalize();if(direction.dot(getLookAngle().multiply(1,0,1).normalize())<.25)return false;
-        boolean hit=target.hurt(damageSources().mobAttack(this),damage);if(hit&&knockback>0)target.knockback(knockback,getX()-target.getX(),getZ()-target.getZ());return hit;}
-    protected void chase(double speed){if(getTarget()!=null&&(tickCount+getId())%8==0)getNavigation().moveTo(getTarget(),speed);}
+    private final SpiritCombatGeometry combatGeometry=new SpiritCombatGeometry(this);
+    protected boolean attackable(LivingEntity target,double range){return combatGeometry.attackable(target,range);}
+    protected void faceTarget(){combatGeometry.faceTarget();}
+    protected boolean strikeTarget(float damage,double range,float knockback){return combatGeometry.strikeTarget(damage,range,knockback);}
+    protected void chase(double speed){combatGeometry.chase(speed);}
     public void voice(String kind,float volume) { SoundEvent s=sound(kind);if(s!=null)playSound(s,volume,.9F+random.nextFloat()*.2F); }
     protected SoundEvent sound(String kind) {
         return net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()+"_"+kind));

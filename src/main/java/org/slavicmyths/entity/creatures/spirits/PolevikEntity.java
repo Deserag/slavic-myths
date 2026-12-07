@@ -21,11 +21,11 @@ public final class PolevikEntity extends LandSpiritEntity {
     private final Map<UUID,Integer> gifts=new LinkedHashMap<>();private final Map<UUID,Long> until=new HashMap<>();private long nextGift;
     public enum Behavior { FIELD_WANDER, INSPECT, WARNING, DUST_DASH, GRASS_SNARE, RECOVERY }
     private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.FIELD_WANDER;private boolean snare,hit;private net.minecraft.world.phys.Vec3 direction=net.minecraft.world.phys.Vec3.ZERO;
-    private final Map<UUID,Integer> disturbances=new LinkedHashMap<>();
+    private final SpiritDisturbances disturbances=new SpiritDisturbances();
     public Behavior behavior(){return behavior;}
     public PolevikEntity(EntityType<? extends PolevikEntity> t,Level w){super(t,w);}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,44).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.ARMOR,3).add(Attributes.FOLLOW_RANGE,24);}
-    public void disturb(Player player){if(friendly(player))return;if(!disturbances.containsKey(player.getUUID())&&disturbances.size()>=16)disturbances.remove(disturbances.keySet().iterator().next());int count=disturbances.merge(player.getUUID(),1,Integer::sum);voice("angry",.45F);behavior=Behavior.WARNING;if(count>=3)provoke(player);}
+    public void disturb(Player player){if(friendly(player))return;int count=disturbances.record(player.getUUID());voice("angry",.45F);behavior=Behavior.WARNING;if(count>=3)provoke(player);}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return attack;}
     @Override protected void abilityTick(){
