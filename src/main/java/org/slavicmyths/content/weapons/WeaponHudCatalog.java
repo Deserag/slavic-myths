@@ -106,10 +106,11 @@ public final class WeaponHudCatalog {
                 slot("gneteya_sentence", "R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_SENTENCE)));
         add(result, NativeWeaponSpec.NEVEYA_SCYTHE.id(), List.of(slot("neveya_scythe_reap", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.NEVEYA,false)),
                 slot("neveya_scythe_slash", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.NEVEYA,true))));
-        add(result, NativeWeaponSpec.LOMEYA_HAMMER.id(), Mode.DUAL, List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false))), List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
-                slot("lomeya_dual_fracture", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,true))));
-        add(result, "lomeya_hammer_offhand", Mode.NONE, List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false))), List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
-                slot("lomeya_dual_fracture", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,true))));
+        var lomeyaSingle = List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)));
+        var lomeyaDual = List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
+                slot("lomeya_dual_fracture", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,true)));
+        add(result, NativeWeaponSpec.LOMEYA_HAMMER.id(), Mode.DUAL, lomeyaSingle, lomeyaDual);
+        add(result, "lomeya_hammer_offhand", Mode.NONE, lomeyaSingle, lomeyaDual);
         add(result, NativeWeaponSpec.NINE_MOR_SPEAR.id(), List.of(slot("nine_mor_spear_spears", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,false)),
                 slot("nine_mor_spear_sweep", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,true))));
         add(result, NativeWeaponSpec.NINE_MOR_AXE.id(), List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),

@@ -36,8 +36,10 @@ No additional generic ability engine was introduced. A remaining architectural b
 - [x] Put the next-rank level requirement in `ClassLearningRules.requiredLevel`; server eligibility and both class-screen explanations call the same rule.
 - [x] Name the eight stable class network action numbers in `ClassNetwork`; client senders and server dispatch now share one wire-action owner. Packet field order, registrar version and numeric values are unchanged.
 - [x] Give the level-40 mastery gate one owner, `ClassDefinitions.ULTIMATE_LEVEL`, used by trial eligibility, selection, activation and the mastery screen.
+- [x] Reuse the same Lomeya HUD slot lists for the main and paired items, preserving the existing display mode for each. Read Shadow Pact and False Ambush activation range from their existing ultimate definitions.
 - [ ] CLASS-REWORK-01 numerical changes await owner approval of [the proposal](CLASS_REWORK_01_PROPOSAL.md). Existing balance and skill behavior remain unchanged.
 - [ ] Build, offline checks, GameTests, client/server visual acceptance and multiplayer/save reload remain NOT_RUN under current instruction.
+- [ ] Review remaining ultimate runtime literals against `ClassUltimates` before changing them: some values intentionally differ by phase (for example Banner of Druzhina has a 10-block selection radius, 10% attack boost and 8% defense reduction). Preserve those distinctions unless the owner approves a balance change.
 
 ## Direct dependencies retained for ownership review
 
