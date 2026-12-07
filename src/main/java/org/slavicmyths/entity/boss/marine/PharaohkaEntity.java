@@ -304,49 +304,16 @@ public final class PharaohkaEntity extends Monster {
     }
 
     private void summon() {
-        if (!(level() instanceof ServerLevel world)) return;
-        List<PharaohkaEntity> allies=world.getEntitiesOfClass(PharaohkaEntity.class,
-            getBoundingBox().inflate(36), entity->!entity.leader() && getUUID().equals(entity.summoner) && entity.isAlive());
-        summonCooldown=150+random.nextInt(30);
-        if (allies.size()>=4) return;
-        animate(SUMMON);
-        playSound(SoundEvents.CONDUIT_ACTIVATE,.95F,.8F);
-        world.sendParticles(ParticleTypes.BUBBLE,getX(),getY()+1.2,getZ(),20,1.4,1.4,1.4,.04);
-        int count=Math.min(2,4-allies.size());
-        for (int i=0;i<count;i++) {
-            PharaohkaEntity minion=PharaohkaContent.PHARAOHKA.get().create(world);
-            if (minion==null) continue;
-            for (int attempt=0;attempt<12;attempt++) {
-                double ox=(random.nextDouble()-.5)*9, oz=(random.nextDouble()-.5)*9;
-                double oy=(random.nextDouble()-.5)*3;
-                minion.setPos(getX()+ox,getY()+oy,getZ()+oz);
-                if (!world.hasChunkAt(minion.blockPosition()) ||
-                    !world.getFluidState(minion.blockPosition()).is(FluidTags.WATER) ||
-                    !world.noCollision(minion)) continue;
-                minion.summoner=getUUID();
-                minion.minionLife=1200;
-                if (world.addFreshEntity(minion)) {
-                    minion.setTarget(getTarget());
-                    minion.setPersistenceRequired();
-                    break;
-                }
-            }
-        }
+        org.slavicmyths.entity.boss.marine.encounter.PharaohkaEncounter.summon(this,random,PharaohkaEntity.class,
+            entity->!entity.leader() && getUUID().equals(entity.summoner) && entity.isAlive(),
+            ticks->summonCooldown=ticks,this::animate,world->PharaohkaContent.PHARAOHKA.get().create(world),
+            minion->{minion.summoner=getUUID();minion.minionLife=1200;});
     }
 
     private void currentPulse() {
         if (currentTicks-- <= 0) return;
         if (tickCount % 4 != 0) return;
-        if (tickCount%8==0 && level() instanceof ServerLevel server)
-            server.sendParticles(ParticleTypes.BUBBLE,getX(),getY()+1,getZ(),12,1.6,1.3,1.6,.045);
-        for (Player player:level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(9),
-                p->!p.isCreative()&&!p.isSpectator()&&isTargetInWater(p)&&hasLineOfSight(p))) {
-            Vec3 delta=position().subtract(player.position());
-            if (delta.lengthSqr()>.3) {
-                player.setDeltaMovement(player.getDeltaMovement().add(delta.normalize().scale(.24)));
-                player.hurtMarked=true;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.encounter.PharaohkaEncounter.currentPulse(this,this::isTargetInWater);
         if (currentTicks<=0) animate(IDLE);
     }
 
