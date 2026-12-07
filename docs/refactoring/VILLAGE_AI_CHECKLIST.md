@@ -11,3 +11,5 @@ Baseline 4f37cee46e1b268b386af8801298718486b9573d. Owner scope: villager behavio
 No manual build or tests. No changes to economic values, trade offers, production or recipes.
 
 GuardPatrol owns anchor refresh, workstation grace/demotion, bounded patrol, path cooldown and exact owned WALK_TARGET. GuardCombat owns native target and banner priority memory, attack clocks, line-of-fire and impacts. Existing CORE behavior, role/equipment facade, damage modifiers and cleanup retained. No balance or trade changes. No build/test execution.
+
+BanditRaidPlacement owns the native raid party size selection, bounded loaded-site placement and insufficient-party rollback. BanditRaids remains the sole persistent settlement event ledger and reward/lifecycle owner. Original random draws, NBT fields and admission ordering retained. No build/test execution.
