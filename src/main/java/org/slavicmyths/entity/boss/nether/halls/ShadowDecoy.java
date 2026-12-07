@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 import org.slavicmyths.registry.ModEntities;
 /** Visible player-shaped decoy. No inventory, no loot, one valid positive hit. */
 public final class ShadowDecoy extends PathfinderMob {
- public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,EntityType<ShadowDecoy>> TYPE=ModEntities.ENTITIES.register("shadow_face_decoy",()->EntityType.Builder.<ShadowDecoy>of(ShadowDecoy::new,MobCategory.MISC).sized(.6F,1.8F).clientTrackingRange(10).updateInterval(2).build("slavicmyths:shadow_face_decoy"));
+ public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,EntityType<ShadowDecoy>> TYPE=ModEntities.ENTITIES.register("shadow_face_decoy",org.slavicmyths.entity.registry.NetherEntityRegistry::shadowDecoy);
  private static final EntityDataAccessor<java.util.Optional<UUID>> OWNER=SynchedEntityData.defineId(ShadowDecoy.class,EntityDataSerializers.OPTIONAL_UUID);
  private int life=120,attackCooldown;private boolean accessoryDecoy;
  public void accessoryDecoy(){life=200;accessoryDecoy=true;}public boolean isAccessoryDecoy(){return accessoryDecoy;}

@@ -31,7 +31,7 @@ import org.slavicmyths.losthalls.PostenEncounters.Phase;
 
 /** One controller/body and four stable journal-backed clones, never five health pools. */
 public final class PostenMob extends PathfinderMob {
- public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,EntityType<PostenMob>> TYPE=ModEntities.ENTITIES.register("posten",()->EntityType.Builder.<PostenMob>of(PostenMob::new,MobCategory.MONSTER).sized(1.45F,3.9F).fireImmune().clientTrackingRange(14).updateInterval(2).build("slavicmyths:posten"));
+ public static final net.neoforged.neoforge.registries.DeferredHolder<EntityType<?>,EntityType<PostenMob>> TYPE=ModEntities.ENTITIES.register("posten",org.slavicmyths.entity.registry.NetherEntityRegistry::posten);
  private static final EntityDataAccessor<Integer> MASK=SynchedEntityData.defineId(PostenMob.class,EntityDataSerializers.INT),CAST=SynchedEntityData.defineId(PostenMob.class,EntityDataSerializers.INT),STAGE=SynchedEntityData.defineId(PostenMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(PostenMob.class,EntityDataSerializers.LONG);
  private UUID arena,body,lastPlayer;private BlockPos home;private int clone=-1,ending;private boolean registered,manual,modeChecked;private final PostenAttackExecution combat=new PostenAttackExecution(this);
