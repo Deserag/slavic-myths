@@ -58,7 +58,7 @@ public final class ClassScreen extends Screen {
   int rank=d.getCompound("Ranks").getInt(s.id());var out=new ArrayList<Component>();out.add(ClassClient.label(s.id()));out.add(tr("rank",rank,s.maxRank()).copy().append(" · ").append(tr("kind_"+s.kind().name().toLowerCase(Locale.ROOT))));out.add(Component.translatable(s.key()+".description"));
   stats(out,d,s,Math.max(1,rank),Math.min(s.maxRank(),rank+1),rank>0&&rank<s.maxRank());
   if(creative())out.add(tr("creative_free"));else if(rank<s.maxRank()){
-   out.add(tr("required_level",s.level()+rank*2,d.getInt("Level")));out.add(tr("point_cost",d.getInt("Points")));
+   out.add(tr("required_level",ClassLearningRules.requiredLevel(s,rank),d.getInt("Level")));out.add(tr("point_cost",d.getInt("Points")));
    if(!s.prerequisite().isEmpty())out.add(tr("required_skill",ClassClient.label(s.prerequisite()),s.prerequisiteRank(),d.getCompound("Ranks").getInt(s.prerequisite())));
    if(!s.branch().isEmpty())out.add(tr("required_branch",Component.translatable("class.slavicmyths."+s.branch())));
   }
@@ -218,6 +218,6 @@ public final class ClassScreen extends Screen {
   if(net.minecraft.client.resources.language.I18n.exists("classes.slavicmyths.stat_"+s.id())){double factor=percentages.contains(s.id())?100:1;String value=number(ClassBalance.power(d,s.id(),rank)*factor);if(compare)value+=" → "+number(ClassBalance.power(d,s.id(),next)*factor);out.add(tr("stat_"+s.id(),value));}
  }
  private Component statLine(String key,double current,double next,boolean compare){return tr("value_"+key,number(current)+(compare?" → "+number(next):""));}
- private Component reason(CompoundTag d,ClassDefinitions.Skill s,String blocker){return switch(blocker){case "level_required"->tr("required_level",s.level()+d.getCompound("Ranks").getInt(s.id())*2,d.getInt("Level"));case "prerequisite"->tr("required_skill",ClassClient.label(s.prerequisite()),s.prerequisiteRank(),d.getCompound("Ranks").getInt(s.prerequisite()));case "branch_required"->tr("required_branch",Component.translatable("class.slavicmyths."+s.branch()));case "no_points"->tr("point_cost",d.getInt("Points"));default->tr(blocker);};}
+ private Component reason(CompoundTag d,ClassDefinitions.Skill s,String blocker){return switch(blocker){case "level_required"->tr("required_level",ClassLearningRules.requiredLevel(s,d.getCompound("Ranks").getInt(s.id())),d.getInt("Level"));case "prerequisite"->tr("required_skill",ClassClient.label(s.prerequisite()),s.prerequisiteRank(),d.getCompound("Ranks").getInt(s.prerequisite()));case "branch_required"->tr("required_branch",Component.translatable("class.slavicmyths."+s.branch()));case "no_points"->tr("point_cost",d.getInt("Points"));default->tr(blocker);};}
 
 }
