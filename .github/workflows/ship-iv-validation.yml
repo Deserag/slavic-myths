@@ -6,7 +6,7 @@ on:
       - feat/2.6-largest-hull-overhaul-20261113
     paths:
       - 'src/main/java/org/slavicmyths/ships/**'
-      - 'tools/ship-iv-tests/**'
+      - 'tools/tests/ships/iv/**'
       - 'build.gradle'
       - 'gradle/verification/**'
       - 'gradle/resources/**'

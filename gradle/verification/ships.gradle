@@ -3,8 +3,8 @@
 if (project.hasProperty('ocean26Check')) {
     sourceSets {
         ocean26Check {
-            java.srcDir 'tools/ocean26-tests'
-            resources.srcDir 'tools/ocean26-test-resources'
+            java.srcDir 'tools/tests/ships/gametest/java'
+            resources.srcDir 'tools/tests/ships/gametest/resources'
         }
     }
     sourceSets.ocean26Check.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
@@ -32,15 +32,15 @@ if (project.hasProperty('ocean26Check')) {
 // Client input/network probe lives outside the production JAR. It auto-opens
 // a copied disposable world and drives only Minecraft's own test key mappings.
 if (project.hasProperty('ocean26ClientProbe')) {
-    sourceSets { ocean26ClientProbe { java.srcDir 'tools/ocean26-client-tests' } }
+    sourceSets { ocean26ClientProbe { java.srcDir 'tools/tests/ships/client' } }
     sourceSets.ocean26ClientProbe.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
     sourceSets.ocean26ClientProbe.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     tasks.named('compileOcean26ClientProbeJava') { dependsOn 'classes' }
     neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26ClientProbe)
     // Separate development-only mod: visible automated clients never grab the OS cursor.
     sourceSets { shipClientSafety {
-        java.srcDir 'tools/ship-client-safety/java'
-        resources.srcDir 'tools/ship-client-safety/resources'
+        java.srcDir 'tools/tests/ships/client-safety/java'
+        resources.srcDir 'tools/tests/ships/client-safety/resources'
     } }
     sourceSets.shipClientSafety.compileClasspath += sourceSets.main.compileClasspath
     sourceSets.shipClientSafety.runtimeClasspath += sourceSets.main.runtimeClasspath
@@ -98,7 +98,7 @@ if (project.hasProperty('ocean26ClientProbe')) {
 // Offline IV frigate regression: real production Java geometry and motion,
 // no generated test code enters the release JAR or touches player saves.
 sourceSets {
-    shipIVCheck { java.srcDir 'tools/ship-iv-tests' }
+    shipIVCheck { java.srcDir 'tools/tests/ships/iv' }
 }
 sourceSets.shipIVCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
 sourceSets.shipIVCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
