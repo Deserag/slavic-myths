@@ -41,6 +41,7 @@ No additional generic ability engine was introduced. A remaining architectural b
 - [ ] CLASS-REWORK-01 numerical changes await owner approval of [the proposal](CLASS_REWORK_01_PROPOSAL.md). Existing balance and skill behavior remain unchanged.
 - [ ] Build, offline checks, GameTests, client/server visual acceptance and multiplayer/save reload remain NOT_RUN under current instruction.
 - [x] Audit repeated ultimate values against `ClassUltimates`: snapshot definition range/power in each active action and use them for Earth Thunder impact, Unyielding Flurry splash, Sacred Circle and Living Wall defense, Banner/False Ambush attack boost, and Shadow Pact impact. Current numerical values remain 4/9, 2.5/0.4, 5/0.20, 4/0.30, 10/0.10, 8/0.10 and 12/10 respectively. The Banner's 8% defense reduction, its 10-block candidate scan, and Shadow Pact's 2.5-block impact area are phase-specific literals; they are not merged with the definition power/range.
+- [x] Construct prepared-skill NBT keys through `ClassRuntimeStateKeys.armed` in both activation and hit/projectile consumption; the existing `ClassArmed_<skill>` strings are unchanged.
 
 ## Direct dependencies retained for ownership review
 

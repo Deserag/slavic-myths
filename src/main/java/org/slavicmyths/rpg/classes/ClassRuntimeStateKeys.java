@@ -13,6 +13,9 @@ public final class ClassRuntimeStateKeys {
     public static final String HEAL_CREDIT_DIMENSION = "ClassHealCreditDimension";
     public static final String HEAL_CREDIT_ENEMY = "ClassHealCreditEnemy";
     public static final String HEAL_CREDIT_UNTIL = "ClassHealCreditUntil";
+    private static final String ARMED_PREFIX = "ClassArmed_";
+
+    public static String armed(String skillId) { return ARMED_PREFIX + skillId; }
 
     private ClassRuntimeStateKeys() {}
 }
