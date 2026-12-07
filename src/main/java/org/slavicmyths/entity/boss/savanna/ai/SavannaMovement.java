@@ -38,4 +38,17 @@ public final class SavannaMovement {
    }
   }
  }
+
+ public static void divPursuit(Mob owner,LivingEntity t){
+  owner.getLookControl().setLookAt(t,30,30);if(owner.tickCount%8==0)owner.getNavigation().moveTo(t,1.35);
+ }
+ public static void skarapeyaPursuit(Mob owner,LivingEntity t,java.util.function.IntSupplier phase,java.util.function.ObjDoubleConsumer<LivingEntity> retreat){
+  double d=horizontal(owner.position(),t.position());
+  if(owner.tickCount%8==0){
+   if(phase.getAsInt()==1)owner.getNavigation().moveTo(t,1.3);
+   else if(d<(phase.getAsInt()==3?25:18))retreat.accept(t,phase.getAsInt()==3?1.65:1.3);
+   else if(d>(phase.getAsInt()==3?40:30))owner.getNavigation().moveTo(t,1);
+   else owner.getNavigation().stop();
+  }
+ }
 }

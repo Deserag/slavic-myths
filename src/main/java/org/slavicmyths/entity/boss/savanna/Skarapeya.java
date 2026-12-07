@@ -80,7 +80,7 @@ public final class Skarapeya extends Monster {
   if(phase()==1&&t!=null&&w.getGameTime()>=trailAt&&(lastTrail==null||horizontal(lastTrail,position())>=1.5)){lastTrail=position();trailAt=w.getGameTime()+10;zone(w,position(),1.5,160,0,-1,0);}
   if(phase()>1&&t!=null&&action()!=ULTIMATE){if(w.getGameTime()>=nextMode&&action()==IDLE)switchPoisons(w,phase()==3||random.nextBoolean());if((phase()==3||action()>=HOROVOD||blade(action())&&age()<20)&&tickCount%8==0)note(w);}
   if(action()!=IDLE){advance(w,lookup(w,locked),xs);return;}if(recovery>0)recovery--;if(t==null){getNavigation().stop();return;}face(t.position());if(recovery==0){int a=choose(t);if(a!=IDLE){start(a,t);return;}}
-  double d=horizontal(position(),t.position());if(tickCount%8==0){if(phase()==1)getNavigation().moveTo(t,1.3);else if(d<(phase()==3?25:18))retreat(t,phase()==3?1.65:1.3);else if(d>(phase()==3?40:30))getNavigation().moveTo(t,1);else getNavigation().stop();}
+  org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.skarapeyaPursuit(this,t,this::phase,this::retreat);
  }
  void attackAge(int value){entityData.set(AGE,value);}
  void attackFirst(int value){entityData.set(FIRST,value);}

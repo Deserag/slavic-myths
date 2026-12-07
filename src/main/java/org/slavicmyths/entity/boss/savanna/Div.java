@@ -23,14 +23,12 @@ import org.slavicmyths.combat.CreatureHealthBalance;
 
 public final class Div extends PathfinderMob {
     public static final int MAX_HP=1600, IDLE=0, CLAW=1, DOUBLE=2, WING=3, GRAB=4, TAIL=5, CURSED_CLAW=6, FEATHER=7, FAN=8, SCREAM=9, GAZE=10, GROUND=11, DIVE=12, FATE=13;
-    private static final int[] COOLDOWN={0,60,140,180,500,160,240,80,200,320,400,480,440,0};
-    private static final int[] DURATION={0,26,40,34,72,30,30,30,38,44,48,36,90,54};
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Div.class,EntityDataSerializers.INT), AGE=SynchedEntityData.defineId(Div.class,EntityDataSerializers.INT), PHASE=SynchedEntityData.defineId(Div.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FATE_CHARGE=SynchedEntityData.defineId(Div.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> FLYING=SynchedEntityData.defineId(Div.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.div","Див"),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final long[] ready=new long[14];
-    public static int phaseFor(float hp){return hp<=560?3:hp<=1120?2:1;}
+    public static int phaseFor(float hp){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.divPhase(hp);}
     private final DivHazards hazards=new DivHazards(this,this::valid,this::mouth,this::damage,this::lookup,this::inRange,this::hit,this::particleLine,this::ring,this::start);
     private UUID locked;
     private final DivAttackExecution combat=new DivAttackExecution(this);
@@ -45,7 +43,7 @@ public final class Div extends PathfinderMob {
     @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,0);b.define(AGE,0);b.define(PHASE,1);b.define(FLYING,false);b.define(FATE_CHARGE,0);}
     public int action(){return entityData.get(ACTION);} public int actionAge(){return entityData.get(AGE);} public int phase(){return entityData.get(PHASE);} public boolean flying(){return entityData.get(FLYING);} public int fateCharge(){return entityData.get(FATE_CHARGE);}
-    public static int duration(int a){return a>=0&&a<DURATION.length?DURATION[a]:1;}
+    public static int duration(int a){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.divDuration(a);}
     @Override public int getMaxSpawnClusterSize(){return 1;}
     @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Див");}
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){SpawnGroupData result=super.finalizeSpawn(w,d,reason,data);setHealth(MAX_HP);return result;}
@@ -62,7 +60,7 @@ public final class Div extends PathfinderMob {
     boolean hit(LivingEntity x,float amount,boolean curse,double kb){if(!valid(x)||!hasLineOfSight(x))return false;if(!x.hurt(damageSources().mobAttack(this),damage(amount)))return false;if(kb>0)x.knockback(kb,getX()-x.getX(),getZ()-x.getZ());if(curse)mark(x);return true;}
     private void mark(LivingEntity x){hazards.mark(x);}
     void area(List<LivingEntity> xs,double r,double min,double max,float dmg,boolean curse,double kb){for(LivingEntity x:xs){double dot=front().dot(flat(x.position().subtract(position())));if(inRange(x,r)&&dot>=min&&dot<=max)hit(x,dmg,curse,kb);}}
-    private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();combat.begin(a,t);getNavigation().stop();ready[a]=level().getGameTime()+(phase()==3?(int)(COOLDOWN[a]*.75):COOLDOWN[a]);playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
+    private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();combat.begin(a,t);getNavigation().stop();ready[a]=level().getGameTime()+org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.divCooldown(a,phase());playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
     void finish(){combat.clearCapture();patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
     void fly(Vec3 target,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.fly(this,target,speed,value->entityData.set(FLYING,value));}
@@ -83,7 +81,7 @@ public final class Div extends PathfinderMob {
             if(now>=roamAt){roamAt=now+240;BlockPos p=blockPosition().offset(random.nextInt(41)-20,0,random.nextInt(41)-20);if(w.hasChunkAt(p)){p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);if(random.nextBoolean()&&w.canSeeSky(blockPosition())){patrolPoint=Vec3.atBottomCenterOf(p).add(0,10,0);patrolUntil=now+100;}else getNavigation().moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,1);}}return;}
         if(patrolPoint!=null){patrolPoint=null;setNoGravity(false);entityData.set(FLYING,false);}
         if(delay==0){int a=choose(w,t);if(a!=IDLE){start(a,t);return;}}
-        getLookControl().setLookAt(t,30,30);if(tickCount%8==0)getNavigation().moveTo(t,1.35);
+        org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.divPursuit(this,t);
     }
     void attackAge(int value){entityData.set(AGE,value);}
     void groundAttack(ServerLevel w,Vec3 aim){hazards.ground(w,aim);}
