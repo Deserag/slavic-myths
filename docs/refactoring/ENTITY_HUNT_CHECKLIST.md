@@ -4,8 +4,8 @@ Baseline a8ed9c853d8b37a6a9871672f37e8256b574a908. Native HuntMob (Ovinnik and o
 
 - [x] Inventory existing rules and native owners.
 - [x] Extract native trails, marks, vortex, deflection and projections (HuntHazards, ElementHuntHazards). Shared elemental hit journal and CopiesUntil NBT retained.
-- [ ] Native combat and capture boundaries.
-- [ ] Registry/attributes and source-level ownership review.
+- [x] Principal native combat and capture boundaries.
+- [x] Registry/attributes and source-level ownership review.
 - [ ] Deferred build, exact-source contracts and gameplay verification.
 
 Main only, no manual build or tests, no intentional balance changes.
@@ -21,3 +21,7 @@ ElementHuntCombat owns native elemental action scheduler, cooldowns, movement, a
 HuntEntityRegistry owns all ten deferred factory expressions for the seven primary types, projection and two projectile types; original holders/listener order stay native. IDs, dimensions, eye heights, tracking and update intervals are retained. No build/test execution.
 
 HuntEntityAttributes centralizes the five original attribute builders (eight registered living variants) behind compatible native methods. No default numbers or attribute order changed; health migrations remain native. No build/test execution.
+
+## Main structural closure
+
+All seven primary hunting variants now have separate native combat execution or existing dedicated scheduler components; projection and projectile lifecycle stays native. Compared 15 original tracked allocation declarations/defaults across HuntMob, ElementHuntMob, WorldBoss and CursedVolkolak against baseline: unchanged. All ten factory expressions and five attribute builders (eight registered living variants) compared with baseline, with only explicit generic/class qualification normalized: unchanged. Original Mor integration, old/cursed Volkolak distinction, HuntRecords, VolkolakStory, health migrations, native goal admission and native cooldown/reset boundaries are retained. The native HuntMob/WorldBoss windup and pursuit loops remain at their original goal owners; TugarinCombat remains separate. Source-only principal structural scope complete; no compile or runtime equivalence claim. Deferred build, exact-source contracts and gameplay/performance acceptance remain open. Next review ordinary creatures and NPC/AI owners.
