@@ -47,7 +47,7 @@ public abstract class HuntMob extends LandSpiritEntity {
  public UUID owner;private final EnumMap<Move,Integer> timers=new EnumMap<>(Move.class);
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.literal(""),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  private int actionTick,basicWait,memory,unreachable,alignWait,alignRecovery;private boolean dashHit;private BlockPos lastSeen;private Vec3 aim=Vec3.ZERO,sidePoint;
- private final HuntHazards hazards=new HuntHazards(this);
+ private final HuntHazards hazards=new HuntHazards(this);private final HuntAttackExecution combat=new HuntAttackExecution(this);
  protected HuntMob(EntityType<? extends HuntMob> t,Level w){super(t,w);xpReward=50;bar.setName(getDisplayName());}
  public abstract boolean oven();
  protected boolean miniBoss(){return true;}
@@ -73,7 +73,7 @@ public abstract class HuntMob extends LandSpiritEntity {
  @Override protected SoundEvent getDeathSound(){return oven()?super.getDeathSound():SoundEvents.WOLF_DEATH;}
  @Override public float getVoicePitch(){return .65F;}
  @Override public boolean hurt(DamageSource source,float amount){if(oven()&&source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE))return false;return super.hurt(source,amount);}
- private void cue(SoundEvent sound){playSound(sound,.85F,.65F);}
+ void cue(SoundEvent sound){playSound(sound,.85F,.65F);}
  protected void huntVoice(boolean howl){cue(SoundEvents.RAVAGER_ROAR);}
  private long nextOvenVoiceTick;
  private void ovenVoice(boolean power){long now=level().getGameTime();if(power||now>=nextOvenVoiceTick){playSound(power?org.slavicmyths.registry.ModSounds.OVINNIK_POWER.get():org.slavicmyths.registry.ModSounds.OVINNIK_ANGRY.get(),power?.9F:.75F,1);nextOvenVoiceTick=now+(power?28:18);}}
@@ -84,29 +84,21 @@ public abstract class HuntMob extends LandSpiritEntity {
   if(oven()&&isInWater()&&tickCount%20==0)hurt(damageSources().drown(),2);
   hazards.tick();
  }
- private boolean ready(Move m){return timers.getOrDefault(m,0)<=0;}
+ boolean ready(Move m){return timers.getOrDefault(m,0)<=0;}
  private void begin(Move move,LivingEntity target){entityData.set(ACTION,move.ordinal());entityData.set(START,(int)level().getGameTime());actionTick=0;alignWait=0;dashHit=false;navigation.stop();aim=target.position().subtract(position()).multiply(1,0,1).normalize();timers.put(move,HuntRules.cooldown(move.cooldown,rage()&&(oven()||move==Move.POUNCE)));if(move==Move.DODGE){Vec3 side=new Vec3(-aim.z,0,aim.x).scale(random.nextBoolean()?2.5:-2.5);sidePoint=position().add(side);}
   if(oven()){if(move==Move.ASH)playSound(SoundEvents.FIRE_EXTINGUISH,.85F,1);else ovenVoice(false);}else if(move==Move.HOWL)huntVoice(true);else cue(move==Move.ASH?SoundEvents.FIRE_EXTINGUISH:oven()?SoundEvents.BLAZE_AMBIENT:SoundEvents.WOLF_GROWL);
  }
  public boolean clearLine(Vec3 a,Vec3 b){return level().clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
- private boolean strike(LivingEntity target,float damage,double reach,double cone,float knockback){if(!target.isAlive()||distanceTo(target)>reach||!getSensing().hasLineOfSight(target)||aim.dot(target.position().subtract(position()).multiply(1,0,1).normalize())<cone)return false;
-  // Six-tick combo spacing needs its own follow-up hits to pass vanilla's ten-tick damage window.
-  if(action()==Move.COMBO&&actionTick>Move.COMBO.windup&&target.getLastHurtByMob()==this)target.invulnerableTime=Math.min(target.invulnerableTime,10);
-  boolean hit=target.hurt(damageSources().mobAttack(this),damage);if(knockback>0){Vec3 d=target.position().subtract(position()).normalize();target.knockback(knockback,-d.x,-d.z);}return hit;}
- private Move choose(LivingEntity t,boolean sight){double d=distanceTo(t);if(!sight)return Move.IDLE;
-  if(oven()){if(d<=2.7&&basicWait==0)return Move.MELEE;if(d>=2&&d<=5&&ready(Move.SLAM))return Move.SLAM;if(d<=6&&ready(Move.ASH))return Move.ASH;if(!isInWater()&&d>=7&&d<=14&&ready(Move.TRAIL))return Move.TRAIL;if((d>10||unreachable>60)&&ready(Move.EMBER))return Move.EMBER;}
-  else{if(d<3&&ready(Move.COMBO))return Move.COMBO;if(d>=5&&d<=10&&ready(Move.POUNCE))return Move.POUNCE;if(d<12&&ready(Move.HOWL))return Move.HOWL;Vec3 toMe=position().subtract(t.position()).normalize();if(d>=3&&d<=7&&ready(Move.DODGE)&&t.getLookAngle().dot(toMe)>.8&&random.nextInt(12)==0)return Move.DODGE;if(d<=2.4&&basicWait==0)return Move.CLAW;}return Move.IDLE;
- }
- private void release(LivingEntity target){Move m=action();switch(m){
-  case MELEE:case CLAW:strike(target,oven()?10:9,oven()?2.7:2.4,-.1,0);basicWait=(oven()?(rage()?18:22):(rage()?16:18))-m.windup-1;break;
-  case SLAM:particles(ParticleTypes.SMOKE,18);cue(SoundEvents.GENERIC_EXPLODE.value());for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(4)))if(distanceTo(p)<=4&&getSensing().hasLineOfSight(p)){boolean shield=p.isBlocking()&&p.getLookAngle().dot(position().subtract(p.position()).normalize())>.4;if(!shield)p.hurt(damageSources().mobAttack(this),8);else p.hurt(org.slavicmyths.combat.MythDamageSources.slam(this),3);Vec3 d=p.position().subtract(position()).normalize();p.knockback(shield?.35F:.7F,-d.x,-d.z);}break;
-  case ASH:particles(ParticleTypes.SMOKE,18);for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(6)))if(distanceTo(p)<=6&&getSensing().hasLineOfSight(p)&&aim.dot(p.position().subtract(position()).multiply(1,0,1).normalize())>=.819){p.hurt(org.slavicmyths.combat.MythDamageSources.unattributed("ovinnik_ash",this),4);p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));}break;
-  case EMBER:EmberClump e=new EmberClump(ModEntities.EMBER_CLUMP.get(),level());e.setOwner(this);e.setPos(getX(),getEyeY()-.2,getZ());Vec3 delta=target.position().add(0,1,0).subtract(e.position());e.shoot(delta.x,delta.y,delta.z,.9F,1);level().addFreshEntity(e);break;
-  case POUNCE:setDeltaMovement(aim.scale(.85).add(0,.42,0));hasImpulse=true;break;
-  case COMBO:strike(target,4,2.7,-.1,0);break;
-  case HOWL:for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(12)))if(distanceTo(p)<=12&&getSensing().hasLineOfSight(p)&&!p.isCreative()&&!p.isSpectator()){p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));hazards.mark(p.getUUID(),level().getGameTime()+120);}break;
-  default:break;
- }}
+ private boolean strike(LivingEntity target,float damage,double reach,double cone,float knockback){return combat.strike(target,damage,reach,cone,knockback);}
+ private Move choose(LivingEntity target,boolean sight){return combat.choose(target,sight);}
+ private void release(LivingEntity target){combat.release(target);}
+ int basicWait(){return basicWait;}
+ void setBasicWait(int value){basicWait=value;}
+ int unreachable(){return unreachable;}
+ int actionTick(){return actionTick;}
+ Vec3 attackAim(){return aim;}
+ void huntParticles(net.minecraft.core.particles.ParticleOptions particle,int count){particles(particle,count);}
+ void markPrey(UUID id,long until){hazards.mark(id,until);}
  private final class Fight extends Goal{
   Fight(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
         @Override public boolean requiresUpdateEveryTick(){return true;}

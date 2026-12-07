@@ -61,7 +61,7 @@ public final class WorldBoss extends HuntMob {
  private TugarinCombat tugarin;
  private TugarinCombat tugarin(){if(tugarin==null)tugarin=new TugarinCombat(this);return tugarin;}
  private UUID attackTarget;
- private int time,wait,memory,unreachable,align;private Vec3 heading=Vec3.ZERO,pivot;private final WorldBossCapture capture=new WorldBossCapture(this);
+ private int time,wait,memory,unreachable,align;private Vec3 heading=Vec3.ZERO,pivot;private final WorldBossCapture capture=new WorldBossCapture(this);private final WorldBossAttackExecution impacts=new WorldBossAttackExecution(this);
  public WorldBoss(EntityType<? extends WorldBoss> type,Level world){super(type,world);xpReward=kind().xp;setPersistenceRequired();}
  @Override public boolean isPushable(){return move()!=Move.SPIN&&super.isPushable();}
  @Override public void knockback(double power,double x,double z){if(kind()==BossKind.LIKHO)LikhoCombatTrace.event(this,"knockback power="+power+" before="+getDeltaMovement());if(move()!=Move.SPIN)super.knockback(power,x,z);}
@@ -87,48 +87,24 @@ public final class WorldBoss extends HuntMob {
  }
  private void recover(int duration){recover(duration,"action_window_or_invalid_focus");}
  private void recover(int duration,String reason){LikhoCombatTrace.event(this,"recover reason="+reason+" duration="+duration);attackTarget=null;releaseHeld(false);entityData.set(MOVE,Move.RECOVERY.ordinal());entityData.set(START,(int)level().getGameTime());time=0;wait=duration;navigation.stop();}
- private boolean strike(LivingEntity p,float damage,double radius,double cone,float kb){
-  String rejected=kind()==BossKind.LIKHO&&!LikhoTargets.allowed(this,p)?"protected_or_not_enemy":!p.isAlive()?"dead":p instanceof Player&&(((Player)p).isCreative()||p.isSpectator())?"protected_player":distanceTo(p)>radius?"range":!getSensing().hasLineOfSight(p)?"LOS":heading.dot(p.position().subtract(position()).multiply(1,0,1).normalize())<cone?"cone":null;
-  if(rejected!=null){LikhoCombatTrace.event(this,"strike.reject reason="+rejected+" victim="+p.getUUID());return false;}
-  boolean shield=p.isBlocking()&&p.getLookAngle().dot(position().subtract(p.position()).normalize())>.35;
-  boolean hit=p.hurt(damageSources().mobAttack(this),damage);LikhoCombatTrace.event(this,"damage victim="+p.getUUID()+" amount="+damage+" accepted="+hit);
-  Vec3 d=p.position().subtract(position()).multiply(1,0,1).normalize();if(kb>0)p.knockback(shield?kb*.35F:kb,-d.x,-d.z);return hit;
- }
-
- private List<Player> players(double radius){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(radius),p->p.isAlive()&&!p.isCreative()&&!p.isSpectator());}
- private List<? extends LivingEntity> victims(double radius){return kind()==BossKind.LIKHO?level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius),e->LikhoTargets.allowed(this,e)):players(radius);}
+ private boolean strike(LivingEntity p,float damage,double radius,double cone,float kb){return impacts.strike(p,damage,radius,cone,kb);}
+ List<Player> players(double radius){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(radius),p->p.isAlive()&&!p.isCreative()&&!p.isSpectator());}
+ List<? extends LivingEntity> victims(double radius){return kind()==BossKind.LIKHO?level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(radius),e->LikhoTargets.allowed(this,e)):players(radius);}
  private LivingEntity attackFocus(){if(attackTarget==null)return null;var e=((ServerLevel)level()).getEntity(attackTarget);return e instanceof LivingEntity living&&LikhoTargets.allowed(this,living)?living:null;}
  private List<? extends LivingEntity> closeEnemies(){return victims(4).stream().filter(e->distanceToSqr(e)<=16&&getSensing().hasLineOfSight(e)).toList();}
- private void area(float damage,double r,double cone,float kb){for(LivingEntity p:victims(r))strike(p,damage,r,cone,kb);}
- private void fate(LivingEntity p){p.addEffect(new MobEffectInstance(BossEffects.ILL_FATE,160));}
- private void gaze(Player p){
-  CompoundTag tags=p.getPersistentData();
-  long now=level().getGameTime();
-  if(!LikhoGazeRules.visualReady(now,tags.getLong(LikhoGazeRules.VISUAL_READY_TAG)))return;
-  tags.putLong(LikhoGazeRules.VISUAL_READY_TAG,now+LikhoGazeRules.VISUAL_COOLDOWN_TICKS);
-  fate(p);
-  p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,LikhoGazeRules.WEAKNESS_TICKS,0));
-  p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,LikhoGazeRules.BLINDNESS_TICKS,0));
-  p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,LikhoGazeRules.NAUSEA_TICKS,0));
-  LikhoCombatTrace.event(this,"passive.gaze target="+p.getUUID());
- }
+ private void area(float damage,double r,double cone,float kb){impacts.area(damage,r,cone,kb);}
+ private void gaze(Player p){impacts.gaze(p);}
  public void cancelTarget(Player player){if(heldEntity()==player)releaseHeld(false);if(getTarget()==player){setTarget(null);recover(20);}}
  private LivingEntity heldEntity(){return capture.heldEntity();}
  private void releaseHeld(boolean toss){capture.releaseHeld(toss,heading);}
  private boolean spinSafe(){return onGround()&&!isInWater()&&level().noCollision(getBoundingBox().inflate(.7,0,.7).expandTowards(0,.4,0));}
  private Move choose(LivingEntity t,boolean visible,int close){if(!visible)return kind()==BossKind.TUGARIN&&phase()>=2&&unreachable>=50&&ready(Move.STONE)?Move.STONE:Move.IDLE;double d=distanceTo(t);if(kind()==BossKind.LIKHO){return LikhoCombatRules.choose(phase(),d,visible,t instanceof Player,close,this::ready);}else{if(phase()==3&&d<=7&&ready(Move.BREATH))return Move.BREATH;if(d<=7&&ready(Move.SPIN)&&spinSafe())return Move.SPIN;if(d>=7&&d<=16&&onGround()&&!isInWater()&&ready(Move.CHARGE))return Move.CHARGE;if(phase()>=2&&d<=4.5&&ready(Move.SLAM))return Move.SLAM;if(phase()>=2&&(d>10||unreachable>=50)&&ready(Move.STONE))return Move.STONE;if(d<=2.8&&ready(Move.PUNCH))return Move.PUNCH;}return Move.IDLE;}
- private void release(LivingEntity t){LikhoCombatTrace.event(this,"release focus="+(t==null?"none":t.getUUID()));switch(move()){
-  case SWEEP:area(10,4,Math.cos(Math.toRadians(55)),.55F);break;
-  case PUNCH:strike(t,12,2.8,.5,.8F);break;
-  case GRAB:if(strike(t,4,3.5,Math.cos(Math.toRadians(30)),0)){capture.start(t);fate(t);entityData.set(MOVE,Move.HOLD.ordinal());entityData.set(START,(int)level().getGameTime());time=0;}break;
-  case GAZE:for(Player p:players(10))if(LikhoTargets.allowed(this,p)&&LikhoGazeRules.eligible(distanceTo(p),getSensing().hasLineOfSight(p))&&heading.dot(p.position().subtract(position()).multiply(1,0,1).normalize())>=Math.cos(Math.toRadians(25))){p.hurt(damageSources().mobAttack(this),2);gaze(p);}break;
-  case GROUND:for(Vec3 z:zones)if(clearLine(getEyePosition(1),z.add(0,.3,0)))for(LivingEntity p:victims(14))if(p.position().distanceToSqr(z)<=1.75*1.75&&clearLine(z.add(0,.3,0),p.position().add(0,.3,0))&&hits.add(p.getUUID())){boolean hit=p.hurt(damageSources().mobAttack(this),6);LikhoCombatTrace.event(this,"ground victim="+p.getUUID()+" accepted="+hit);Vec3 d=p.position().subtract(z).normalize();p.knockback(.6F,-d.x,-d.z);p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50));}break;
-  case LEAP:setDeltaMovement(heading.scale(Math.min(.95,distanceTo(t)/14)).add(0,.55,0));hasImpulse=true;break;
-  case SLAM:area(11,4.5,Math.cos(Math.toRadians(50)),1);dust();break;
-  case STONE:BossStone stone=new BossStone(ModEntities.TUGARIN_STONE.get(),level());stone.setOwner(this);stone.setPos(getX(),getEyeY()-.2,getZ());Vec3 d=t.getEyePosition(1).subtract(stone.position());stone.shoot(d.x,d.y+d.length()*.10,d.z,1.1F,.5F);level().addFreshEntity(stone);break;
-  default:break;
- }}
- private void dust(){((ServerLevel)level()).sendParticles(ParticleTypes.CLOUD,getX(),getY()+.15,getZ(),18,1,.1,1,.035);playSound(SoundEvents.IRON_GOLEM_STEP,.8F,.5F);}
+ private void release(LivingEntity target){impacts.release(target);}
+ private void dust(){impacts.dust();}
+ Vec3 attackHeading(){return heading;}
+ List<Vec3> attackZones(){return zones;}
+ Set<UUID> attackHits(){return hits;}
+ void startHold(LivingEntity t){capture.start(t);impacts.fate(t);entityData.set(MOVE,Move.HOLD.ordinal());entityData.set(START,(int)level().getGameTime());time=0;}
  private final class Fight extends Goal{
   Fight(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
         @Override public boolean requiresUpdateEveryTick(){return true;}

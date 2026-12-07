@@ -13,3 +13,5 @@ Main only, no manual build or tests, no intentional balance changes.
 WorldBossCapture owns held identity, clock and release. CursedVolkolakCapture owns native riding capture and release, holding clock and rider tags; native stance, hit mask, riding callbacks and synced HELD retain ownership. Elemental hazard particle dispatch uses native bridge for inherited protected API. No build/test execution.
 
 CursedVolkolakCombat owns native active attacks, exact frame windows, hit mask, pounce path, flank and aim; native phase, move start/finish, escape and riding callbacks stay authoritative. No new damage, timing or save keys. No build/test execution.
+
+HuntAttackExecution owns native Ovinnik/old Volkolak move priority, strike admission and impacts; original scheduler remains responsible for windup, movement and timers. WorldBossAttackExecution owns native Likho/legacy boss impacts, gaze and strike diagnostics, with native hold transition and journals retained. Existing dedicated TugarinCombat remains sole Tugarin scheduler. No build/test execution.
