@@ -244,27 +244,13 @@ public final class DeepSeaSerpentEntity extends Monster {
             && e.position().subtract(position()).dot(forward())>0;
     }
     private void tickBite(LivingEntity e){
-        float p=1F-phaseTicks/16F;
-        entityData.set(JAW,p<.48F?p/.48F:Math.max(0,(1-p)/.52F));
-        if(phaseTicks<11 && phaseTicks>5 && e!=null){
-            steer(e.position().subtract(position()),.35);
-            if(!actionHit && mouthContact(e)){
-                actionHit=true;
-                e.hurt(damageSources().mobAttack(this),BITE_DAMAGE);
-                bubbles(11);playSound(SoundEvents.COD_HURT,1.4F,.54F);
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineMeleeExecution.serpentBite(this,e,phaseTicks,value->entityData.set(JAW,value),this::steer,()->actionHit,this::mouthContact,()->actionHit=true,this::bubbles);
     }
     private void tickGrab(LivingEntity e){
-        float p=1F-phaseTicks/26F;
-        entityData.set(JAW,Math.min(.6F,p*1.5F));
-        if(e==null || !prey(e))return;
-        if(phaseTicks>16)return;
-        steer(e.position().subtract(position()),.24);
-        if(!actionHit && e.isInWaterOrBubble() && distanceToSqr(e)<4.2*4.2 && hasLineOfSight(e)){
-            actionHit=true;victimId=e.getUUID();holdTicks=MAX_HOLD;rescueDamage=0;
+        org.slavicmyths.entity.boss.marine.combat.MarineMeleeExecution.serpentGrab(this,e,phaseTicks,value->entityData.set(JAW,value),this::prey,this::steer,()->actionHit,victim->{
+            actionHit=true;victimId=victim.getUUID();holdTicks=MAX_HOLD;rescueDamage=0;
             begin(HOLD,0);getNavigation().stop();bubbles(19);
-        }
+        });
     }
     private Vec3 ringCenter(){return center().subtract(forward().scale(1.1));}
     private void holdVictim(){

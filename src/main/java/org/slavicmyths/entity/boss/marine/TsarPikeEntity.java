@@ -181,29 +181,16 @@ public final class TsarPikeEntity extends Monster {
         if(action()!=locomotion) action(locomotion,0);
     }
     private void tickBite(LivingEntity target){
-        entityData.set(OPEN,Math.min(1F,jawOpen()+.24F));
-        if(phaseTicks>=5 && phaseTicks<=9 && target!=null && prey(target)){
-            rush(target,.35);
-            if(!actionHit && mouthContact(target)){
-                actionHit=true;
-                target.hurt(damageSources().mobAttack(this),BITE_DAMAGE);
-                splash(12);
-                playSound(SoundEvents.COD_HURT,1.3F,.57F);
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineMeleeExecution.pikeBite(this,target,phaseTicks,jawOpen(),value->entityData.set(OPEN,value),this::prey,this::rush,()->actionHit,this::mouthContact,()->actionHit=true,this::splash);
     }
     private void tickGrab(LivingEntity target){
-        entityData.set(OPEN,Math.min(1F,jawOpen()+.18F));
-        if(phaseTicks>17) {setDeltaMovement(getDeltaMovement().scale(.75));return;}
-        if(target==null || !prey(target))return;
-        rush(target,.46);
-        if(!actionHit && mouthContact(target)){
+        org.slavicmyths.entity.boss.marine.combat.MarineMeleeExecution.pikeGrab(this,target,phaseTicks,jawOpen(),value->entityData.set(OPEN,value),this::prey,this::rush,()->actionHit,this::mouthContact,victim->{
             actionHit=true;
-            victimId=target.getUUID();holdTicks=90;hitCount=0;heldDamage=0;holdTotalDamage=0;
+            victimId=victim.getUUID();holdTicks=90;hitCount=0;heldDamage=0;holdTotalDamage=0;
             getNavigation().stop();
             action(HOLD,0);
             splash(18);
-        }
+        });
     }
     private void tickSweep(){
         org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.pikeSweep(this,() -> phaseTicks,this::forward,this::prey,swept,this::splash);
@@ -219,22 +206,7 @@ public final class TsarPikeEntity extends Monster {
         return org.slavicmyths.entity.boss.marine.ai.MarineMovement.pikeNearSurface(this);
     }
     private void tickLeap(LivingEntity target){
-        if(phaseTicks==23){
-            Vec3 dir=target!=null?target.position().subtract(position()).multiply(1,0,1):forward();
-            if(dir.lengthSqr()<.01)dir=forward();
-            Vec3 leap=dir.normalize().scale(.45).add(0,.7,0);
-            setNoGravity(false);
-            setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(this,leap));hasImpulse=true;
-            playSound(SoundEvents.GENERIC_SPLASH,1.2F,.7F);
-        }
-        if(phaseTicks<=12 && !inWater()){
-            setNoGravity(false);
-            setDeltaMovement(getDeltaMovement().add(0,-.075,0));
-        }
-        if(target!=null && !actionHit && mouthContact(target)){
-            actionHit=true;target.hurt(damageSources().mobAttack(this),BITE_DAMAGE);
-        }
-        if(phaseTicks==1) returnToWater();
+        org.slavicmyths.entity.boss.marine.combat.MarineMeleeExecution.pikeLeap(this,target,()->phaseTicks,this::forward,this::inWater,()->actionHit,this::mouthContact,()->actionHit=true,this::returnToWater);
     }
     private void returnToWater(){
         org.slavicmyths.entity.boss.marine.ai.MarineMovement.returnToWater(this,0,5,.1,.7,.16);
