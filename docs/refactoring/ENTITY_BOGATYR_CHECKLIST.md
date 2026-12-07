@@ -29,3 +29,5 @@ Kartaus native wave/chain and action impacts, Dobrynya native spear/ward/transfo
 MarinkaAttackExecution owns spell impacts, offensive budget, footprint and flight/aim state; native clone/arena/ward lifecycle remains authoritative. AlyoshaAttackExecution owns dodge planning, saber/bow/taunt impacts and accuracy/daring state, retaining original NBT deadline. No build/test execution.
 
 SkimBeastAttackExecution owns native attacks, locked leap and flank motion; public capture and stamina remain native. FinistLeapExecution owns collision-checked leap planning and motion; synced morph and committed target stay native. No build/test execution.
+
+KalinAttackExecution owns mounted/ground action sequencing, cast selection, parry, charge journal and army command dispatch. Existing lance component, horse native clock, soldier list, encounter and surrender ledger retained. No build/test execution.
