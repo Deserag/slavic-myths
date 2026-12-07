@@ -33,9 +33,7 @@ public final class Div extends PathfinderMob {
     private UUID locked;
     private final DivAttackExecution combat=new DivAttackExecution(this);
     private int delay,airTicks;
-    private long roamAt;
-    private Vec3 patrolPoint;
-    private long patrolUntil;
+    private final DivPatrol patrol=new DivPatrol(this);
     public Div(EntityType<? extends Div> type,Level world){super(type,world);setPersistenceRequired();xpReward=0;}
     public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossAttributes.div();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -61,7 +59,7 @@ public final class Div extends PathfinderMob {
     private void mark(LivingEntity x){hazards.mark(x);}
     void area(List<LivingEntity> xs,double r,double min,double max,float dmg,boolean curse,double kb){for(LivingEntity x:xs){double dot=front().dot(flat(x.position().subtract(position())));if(inRange(x,r)&&dot>=min&&dot<=max)hit(x,dmg,curse,kb);}}
     private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();combat.begin(a,t);getNavigation().stop();ready[a]=level().getGameTime()+org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.divCooldown(a,phase());playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
-    void finish(){combat.clearCapture();patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
+    void finish(){combat.clearCapture();patrol.clear();locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
     void fly(Vec3 target,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.fly(this,target,speed,value->entityData.set(FLYING,value));}
     void particleLine(ServerLevel w,Vec3 a,Vec3 b){int count=Math.min(48,Math.max(1,(int)(a.distanceTo(b)*2)));for(int i=0;i<=count;i++){Vec3 v=a.lerp(b,i/(double)count);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
@@ -77,12 +75,12 @@ public final class Div extends PathfinderMob {
         if(t==null){
             long now=w.getGameTime();
             if(tickCount%60==0){LivingEntity prey=w.getEntitiesOfClass(SavannaAnimal.class,getBoundingBox().inflate(40),x->valid(x)&&(x.getType()==org.slavicmyths.registry.ModEntities.SAIGA.get()||x.getType()==org.slavicmyths.registry.ModEntities.JAYRAN.get()||x.getType()==org.slavicmyths.registry.ModEntities.TARPAN.get())).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);if(prey!=null){setTarget(prey);return;}}
-            if(patrolPoint!=null){if(now>=patrolUntil||position().distanceToSqr(patrolPoint)<2){patrolPoint=null;setNoGravity(false);entityData.set(FLYING,false);setDeltaMovement(Vec3.ZERO);}else{face(patrolPoint);fly(patrolPoint,.38);}return;}
-            if(now>=roamAt){roamAt=now+240;BlockPos p=blockPosition().offset(random.nextInt(41)-20,0,random.nextInt(41)-20);if(w.hasChunkAt(p)){p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);if(random.nextBoolean()&&w.canSeeSky(blockPosition())){patrolPoint=Vec3.atBottomCenterOf(p).add(0,10,0);patrolUntil=now+100;}else getNavigation().moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,1);}}return;}
-        if(patrolPoint!=null){patrolPoint=null;setNoGravity(false);entityData.set(FLYING,false);}
+            patrol.idle(w,now);return;}
+        patrol.interrupt();
         if(delay==0){int a=choose(w,t);if(a!=IDLE){start(a,t);return;}}
         org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.divPursuit(this,t);
     }
+    void patrolFlying(boolean value){entityData.set(FLYING,value);}
     void attackAge(int value){entityData.set(AGE,value);}
     void groundAttack(ServerLevel w,Vec3 aim){hazards.ground(w,aim);}
     private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){combat.advance(w,t,xs);}

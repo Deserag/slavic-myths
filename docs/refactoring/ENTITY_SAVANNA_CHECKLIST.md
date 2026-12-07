@@ -6,12 +6,12 @@ Baseline cd26bc23e541e965787135f566bd8c025f88aebc. Primary bosses Div, Polkan, S
 - [x] Extract ordered Div and Skarapeya attack selection without changing readiness, phase or sequence ordering.
 - [x] Polkan ordered attack selection.
 - [x] Polkan herd creation, hostility and guard execution.
-- [ ] Remaining rules and encounter review.
+- [x] Remaining boss rules and encounter review (source only).
 - [x] Div and Skarapeya native projectile/hazard lifecycle.
 - [x] Shared native target admission and lookup.
 - [x] Native attack execution and Polkan threat/herd integration.
 - [x] Native boss save schema and five boss-related entity factories.
-- [ ] Residual pursuit/roam and final rules/ownership review.
+- [x] Residual pursuit/roam and native poison-cycle ownership.
 - [ ] Deferred compile, contracts and runtime.
 
 Existing IDs, phase constants, health, cooldowns and synced data unchanged. No new tests or manual build.
@@ -39,3 +39,5 @@ PolkanAttackExecution now owns native attack sequence, charge journal, projectil
 SavannaBossSaveData owns existing boss cooldown arrays, herd flag and Skarapeya home/phase/poison fields; original partial array copying, missing keys, clamps and native health migrations retained. SavannaBossEntityRegistry owns five original factory expressions (Div, Polkan, Skarapeya, Polkan guard and missile). Deferred holders, registration order, attributes and native sync allocation sites stay unchanged. No ordinary savanna animal factory or reward change. Source review only; compile/runtime deferred.
 
 SavannaBossRules centralizes Div's authoritative cooldown/duration tables and phase threshold, plus Polkan's health/herd phase and cooldown policy. Lazy health/herd/phase reads retained, no changes to thresholds. SavannaMovement owns remaining Div and Skarapeya pursuit. Polkan yaw read order restored to target then owner. Build/test deferred.
+
+DivPatrol owns idle roaming and aerial patrol state with original deadlines, RNG ordering, loaded chunk checks and native flight flag writes. SkarapeyaPoisonCycle owns mode rotation, melody steps and passive trail; original random calls, ordering and transient cleanup preserved. Native entities retain superclass hooks, phase transitions, action clocks, boss bars and sync. All 15 original boss sync accessors remain native (five per boss); ordinary animals, missile collision callbacks, PolkanHerd SavedData, and poison/curse effect consumers retain their own lifecycle. Structural scope complete; no compile, contract reconciliation, runtime or performance acceptance claimed.

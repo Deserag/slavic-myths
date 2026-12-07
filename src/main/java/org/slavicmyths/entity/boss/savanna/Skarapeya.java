@@ -32,12 +32,12 @@ public final class Skarapeya extends Monster {
  private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),ACTION=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),FIRST=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT),SECOND=SynchedEntityData.defineId(Skarapeya.class,EntityDataSerializers.INT);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.skarapeya","Скарапея"),BossEvent.BossBarColor.WHITE,BossEvent.BossBarOverlay.PROGRESS);
  private final long[] ready=new long[LENGTH.length];
- private Vec3 home,lastTrail;
+ private Vec3 home;
+ private final SkarapeyaPoisonCycle poisonCycle=new SkarapeyaPoisonCycle(this);
  private final SkarapeyaHazards hazards=new SkarapeyaHazards(this,this::near,this::hit,this::poison,this::ring,this::dust);
  private UUID locked;
  private final SkarapeyaAttackExecution combat=new SkarapeyaAttackExecution(this);
- private int recovery,melodyStep,sequence;
- private long nextMode,trailAt;
+ private int recovery,sequence;
  public Skarapeya(EntityType<? extends Skarapeya> type,Level w){super(type,w);setPersistenceRequired();xpReward=400;}
     public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossAttributes.skarapeya();}
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -61,9 +61,8 @@ public final class Skarapeya extends Monster {
  boolean hit(LivingEntity x,float damage,int a,int b,double knock){if(!valid(x)||!hasLineOfSight(x)||!x.hurt(damageSources().mobAttack(this),damage))return false;if(knock>0)x.knockback(knock,getX()-x.getX(),getZ()-x.getZ());poison(x,a,b);return true;}
  private void poison(LivingEntity x,int a,int b){if(a>=0)SkarapeyaPoison.apply(x,a);if(b>=0&&b!=a)SkarapeyaPoison.apply(x,b);}
  void area(List<LivingEntity> xs,double r,double dot,float damage,int a,int b,double kb){for(var x:xs)if(near(x,position(),r)&&front().dot(flat(x.position().subtract(position())))>=dot)hit(x,damage,a,b,kb);}
- private void melody(ServerLevel w,int a,int step){if(a<0)return;int[][] notes={{12,16,19,16},{0,3,0,5},{12,12,7,12},{7,5,3,0},{11,18,10,17},{2,2,9,2},{0,7,0,7}};int n=notes[a][step%4];float pitch=(float)Math.pow(2,(n-12)/12D);w.playSound(null,blockPosition(),SoundEvents.NOTE_BLOCK_HARP.value(),SoundSource.HOSTILE,1.8F,pitch);}
- private void switchPoisons(ServerLevel w,boolean pair){int a=(first()+1+random.nextInt(6))%7,b=-1;if(pair){do{b=random.nextInt(7);}while(!compatible(a,b));}entityData.set(FIRST,a);entityData.set(SECOND,b);melodyStep=0;nextMode=w.getGameTime()+(phase()==3?120:240);}
- void note(ServerLevel w){melody(w,first(),melodyStep);if(second()>=0)melody(w,second(),melodyStep);melodyStep++;}
+ private void switchPoisons(ServerLevel w,boolean pair){poisonCycle.switchPoisons(w,pair);}
+ void note(ServerLevel w){poisonCycle.note(w);}
  private void dust(ServerLevel w,Vec3 p,int a,int n){int c=COLOR[Math.clamp(a,0,6)];w.sendParticles(new DustParticleOptions(new Vector3f(((c>>16)&255)/255F,((c>>8)&255)/255F,(c&255)/255F),1.25F),p.x,p.y,p.z,n,.08,.08,.08,0);}
  void ring(ServerLevel w,Vec3 p,double r,int a){for(int i=0;i<24;i++){double t=i*Math.PI/12;dust(w,p.add(Math.cos(t)*r,.16,Math.sin(t)*r),a,1);}}
  void zone(ServerLevel w,Vec3 p,double r,int life,int a,int b,float burst){hazards.zone(w,p,r,life,a,b,burst);}
@@ -77,8 +76,7 @@ public final class Skarapeya extends Monster {
   int next=SkarapeyaRules.phase(getHealth());if(next>phase()){int old=phase();entityData.set(PHASE,next);finish();switchPoisons(w,next==3);if(old==1)start(TRANSFORM,getTarget());}
   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));var viewers=w.getPlayers(p->p.isAlive()&&distanceToSqr(p)<4096);for(var p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(var p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);
   var xs=targets(w);hazards.tickZones(w,xs);hazards.tickWaves(w,xs);hazards.tickBolts(w,xs);LivingEntity t=getTarget();if(!valid(t)||distanceToSqr(t)>4096){t=xs.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(t);}
-  if(phase()==1&&t!=null&&w.getGameTime()>=trailAt&&(lastTrail==null||horizontal(lastTrail,position())>=1.5)){lastTrail=position();trailAt=w.getGameTime()+10;zone(w,position(),1.5,160,0,-1,0);}
-  if(phase()>1&&t!=null&&action()!=ULTIMATE){if(w.getGameTime()>=nextMode&&action()==IDLE)switchPoisons(w,phase()==3||random.nextBoolean());if((phase()==3||action()>=HOROVOD||blade(action())&&age()<20)&&tickCount%8==0)note(w);}
+  poisonCycle.tick(w,t);
   if(action()!=IDLE){advance(w,lookup(w,locked),xs);return;}if(recovery>0)recovery--;if(t==null){getNavigation().stop();return;}face(t.position());if(recovery==0){int a=choose(t);if(a!=IDLE){start(a,t);return;}}
   org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.skarapeyaPursuit(this,t,this::phase,this::retreat);
  }
