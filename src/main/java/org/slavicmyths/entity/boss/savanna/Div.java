@@ -31,18 +31,13 @@ public final class Div extends PathfinderMob {
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.div","Див"),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final long[] ready=new long[14];
     public static int phaseFor(float hp){return hp<=560?3:hp<=1120?2:1;}
-    private final List<Shot> shots=new ArrayList<>();
-    private final List<Zone> zones=new ArrayList<>();
-    private record Doom(long due,Vec3 at){}
-    private final Map<UUID,Doom> doomed=new HashMap<>();
+    private final DivHazards hazards=new DivHazards(this,this::valid,this::mouth,this::damage,this::lookup,this::inRange,this::hit,this::particleLine,this::ring,this::start);
     private UUID locked,grabbed;
     private Vec3 aim=Vec3.ZERO,flightOrigin=Vec3.ZERO;
     private int delay,airTicks;
     private long roamAt;
     private Vec3 patrolPoint;
     private long patrolUntil;
-    private record Shot(Vec3 pos,Vec3 velocity,float damage,int life,boolean curse){}
-    private record Zone(Vec3 pos,long start,long end){}
     public Div(EntityType<? extends Div> type,Level world){super(type,world);setPersistenceRequired();xpReward=0;}
     public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossAttributes.div();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -65,7 +60,7 @@ public final class Div extends PathfinderMob {
     private boolean inRange(LivingEntity x,double r){return x!=null&&x.getBoundingBox().getCenter().distanceToSqr(position().add(0,2.1,0))<=r*r;}
     private float damage(float v){return v*(phase()==3?1.2F:1F);}
     private boolean hit(LivingEntity x,float amount,boolean curse,double kb){if(!valid(x)||!hasLineOfSight(x))return false;if(!x.hurt(damageSources().mobAttack(this),damage(amount)))return false;if(kb>0)x.knockback(kb,getX()-x.getX(),getZ()-x.getZ());if(curse)mark(x);return true;}
-    private void mark(LivingEntity x){if(doomed.containsKey(x.getUUID()))return;int n=DivCurse.add(x,getUUID());if(n==4)doomed.put(x.getUUID(),new Doom(level().getGameTime()+40,x.position()));}
+    private void mark(LivingEntity x){hazards.mark(x);}
     private void area(List<LivingEntity> xs,double r,double min,double max,float dmg,boolean curse,double kb){for(LivingEntity x:xs){double dot=front().dot(flat(x.position().subtract(position())));if(inRange(x,r)&&dot>=min&&dot<=max)hit(x,dmg,curse,kb);}}
     private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();aim=t.position();flightOrigin=position();if(a!=TAIL)face(aim);getNavigation().stop();ready[a]=level().getGameTime()+(phase()==3?(int)(COOLDOWN[a]*.75):COOLDOWN[a]);playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
     private void finish(){grabbed=null;patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
@@ -73,16 +68,11 @@ public final class Div extends PathfinderMob {
     private void fly(Vec3 target,double speed){Vec3 d=target.subtract(position());Vec3 v=d.length()<speed?d:d.normalize().scale(speed);if(level().hasChunkAt(BlockPos.containing(position().add(v)))&&level().noCollision(this,getBoundingBox().move(v))){setNoGravity(true);entityData.set(FLYING,true);setDeltaMovement(v);}else{setDeltaMovement(Vec3.ZERO);setNoGravity(false);entityData.set(FLYING,false);}}
     private void particleLine(ServerLevel w,Vec3 a,Vec3 b){int count=Math.min(48,Math.max(1,(int)(a.distanceTo(b)*2)));for(int i=0;i<=count;i++){Vec3 v=a.lerp(b,i/(double)count);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
     private void ring(ServerLevel w,Vec3 pos,double r){for(int i=0;i<32;i++){double a=i*Math.PI/16;w.sendParticles(ParticleTypes.WITCH,pos.x+r*Math.cos(a),pos.y+.15,pos.z+r*Math.sin(a),1,0,0,0,0);}}
-    private void shoot(LivingEntity t,int count,float dmg,boolean curse){Vec3 origin=mouth(),v=t.getBoundingBox().getCenter().subtract(origin).normalize();for(int i=0;i<count;i++){double a=(i-(count-1)*.5)*.12;shots.add(new Shot(origin,v.yRot((float)a).scale(1.6),damage(dmg),45,curse));}}
-    private void tickShots(ServerLevel w){List<Shot> next=new ArrayList<>();for(Shot shot:shots){Vec3 from=shot.pos,to=from.add(shot.velocity);if(!w.hasChunkAt(BlockPos.containing(to)))continue;HitResult block=w.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 limit=block.getType()==HitResult.Type.MISS?to:block.getLocation();LivingEntity target=null;double best=from.distanceToSqr(limit);
-        for(LivingEntity x:w.getEntitiesOfClass(LivingEntity.class,new AABB(from,limit).inflate(.5),this::valid)){var p=x.getBoundingBox().inflate(.2).clip(from,limit);if(p.isPresent()&&from.distanceToSqr(p.get())<best){best=from.distanceToSqr(p.get());target=x;}}
-        particleLine(w,from,limit);if(target!=null){if(target.hurt(damageSources().mobAttack(this),shot.damage)&&shot.curse)mark(target);}else if(block.getType()==HitResult.Type.MISS&&shot.life>1)next.add(new Shot(to,shot.velocity,shot.damage,shot.life-1,shot.curse));}shots.clear();shots.addAll(next);}
-    private void tickZones(ServerLevel w,List<LivingEntity> xs){long now=w.getGameTime();zones.removeIf(z->now>=z.end);for(Zone z:zones){if(now%10==0)ring(w,z.pos,4);if(now>=z.start&&(now-z.start)%20==0)for(LivingEntity x:xs)if(x.position().distanceToSqr(z.pos)<=16)hit(x,4,false,0);}}
-    private void tickDoom(ServerLevel w){long now=w.getGameTime();var it=doomed.entrySet().iterator();while(it.hasNext()){var row=it.next();LivingEntity x=lookup(w,row.getKey());if(x==null||!DivCurse.owned(x,getUUID())){it.remove();continue;}if(now>=row.getValue().due){DivCurse.clear(x);it.remove();Vec3 at=row.getValue().at;ring(w,at,3);particleLine(w,at.add(0,8,0),at);if(x.position().distanceToSqr(at)<=9&&inRange(x,42))hit(x,60,false,1.2);}else {if(now%5==0)ring(w,row.getValue().at,3);if(action()==IDLE){start(FATE,x);}}}}
+    private void shoot(LivingEntity t,int count,float dmg,boolean curse){hazards.shoot(t,count,dmg,curse);}
     private int choose(ServerLevel w,LivingEntity t){return org.slavicmyths.entity.boss.savanna.ai.DivAttackSelection.choose(this,w,t,a->ready[a],this::front);}
     @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;if(w.getDifficulty()==Difficulty.PEACEFUL){discard();return;}entityData.set(PHASE,phaseFor(getHealth()));bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
         if(tickCount%20==0){Set<ServerPlayer> viewers=new HashSet<>();for(ServerPlayer p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=64*64)viewers.add(p);for(ServerPlayer p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(ServerPlayer p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);}
-        var xs=candidates(w);tickShots(w);tickZones(w,xs);tickDoom(w);entityData.set(FATE_CHARGE,(int)doomed.values().stream().mapToLong(v->Math.max(0,v.due-w.getGameTime())).min().orElse(0));
+        var xs=candidates(w);hazards.tickShots(w);hazards.tickZones(w,xs);hazards.tickDoom(w);entityData.set(FATE_CHARGE,hazards.fateCharge(w));
         LivingEntity t=getTarget();if(!valid(t)||distanceToSqr(t)>4096){t=xs.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(t);}
         if(action()!=IDLE){advance(w,lookup(w,locked),xs);return;}
         if(delay>0)delay--;
@@ -105,12 +95,12 @@ public final class Div extends PathfinderMob {
         case FAN->{if(n==19&&hasLineOfSight(t))shoot(t,7,14,false);}
         case SCREAM->{if(n>=18&&n<=32&&n%4==2)ring(w,position().add(0,2,0),(n-14)*1.25);if(n==24)area(xs,24,.25,1,24,true,1);}
         case GAZE->{if(n>=12&&n<28&&n%4==0)particleLine(w,mouth(),aim.add(0,1,0));if(n==28){Vec3 origin=mouth(),end=aim.add(0,1,0);HitResult block=w.clip(new ClipContext(origin,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 limit=block.getType()==HitResult.Type.MISS?end:block.getLocation();particleLine(w,origin,limit);for(LivingEntity x:xs)if(inRange(x,42)&&x.getBoundingBox().inflate(.6).clip(origin,limit).isPresent())hit(x,28,false,0);}}
-        case GROUND->{if(n==18){zones.add(new Zone(aim,w.getGameTime()+20,w.getGameTime()+180));ring(w,aim,4);}}
+        case GROUND->{if(n==18){hazards.ground(w,aim);}}
         case GRAB->{if(n==20&&inRange(t,6)&&hasLineOfSight(t))grabbed=t.getUUID();if(grabbed!=null&&n>=20&&n<48){fly(flightOrigin.add(0,3,0),.35);Vec3 p=position().add(front().scale(2.4)).add(0,3.8,0);if(w.noCollision(t,t.getBoundingBox().move(p.subtract(t.position())))){t.teleportTo(p.x,p.y,p.z);t.setDeltaMovement(Vec3.ZERO);t.fallDistance=0;}else grabbed=null;}if(n==48&&grabbed!=null){hit(t,28,false,0);t.setDeltaMovement(front().scale(1.15).add(0,.35,0));t.hurtMarked=true;grabbed=null;}if(n>=48)fly(flightOrigin,.45);}
         case DIVE->{if(n<=28)fly(flightOrigin.add(0,7,0),.55);if(n==28){aim=t.position();face(aim);}if(n>=29&&n<=55){fly(aim,.95);if(n==55||position().distanceToSqr(aim)<2.25){area(xs,8,-1,1,32,false,1.5);ring(w,position(),5);entityData.set(AGE,56);}}if(n>=56){BlockPos p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition());fly(Vec3.atBottomCenterOf(p),.5);}}
         default->{}
     }if(n>=duration(a))finish();}
-    @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();shots.clear();zones.clear();doomed.clear();grabbed=null;}
+    @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();grabbed=null;}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putLongArray("DivReady",ready);CreatureHealthBalance.mark(n);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);long[] a=n.getLongArray("DivReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));finish();}

@@ -12,3 +12,5 @@ Baseline cd26bc23e541e965787135f566bd8c025f88aebc. Primary bosses Div, Polkan, S
 Existing IDs, phase constants, health, cooldowns and synced data unchanged. No new tests or manual build.
 
 Polkan selector preserves branch priority, lazy cooldown/LOS/random/herd-loss reads and exact action/cooldown pairs. Entity retains start side effects and movement. Source review only.
+
+DivHazards now owns the transient shot/zone/doom lists, including nearest collision, curse scheduling, delayed strike, charge display and death cleanup. Original tick order, hit callbacks, loaded-chunk check, target filters and accepted curse order retained. No persistence or balance changes intended; build/test deferred.
