@@ -10,8 +10,8 @@ on:
       - "src/main/resources/data/slavicmyths/recipe/ship_*.json"
       - "src/main/resources/assets/slavicmyths/models/item/*.json"
       - "src/main/resources/assets/slavicmyths/lang/ru_ru.json"
-      - "experimental/raft26/OceanRigProof.java"
-      - "experimental/raft26/audit_ocean_26.py"
+      - "tools/tests/ships/OceanRigProof.java"
+      - "tools/tests/ships/audit_ocean_26.py"
       - ".github/workflows/ocean-26-safety.yml"
   pull_request:
     branches: ["rewrite/2.6-native-block-ship-20261108"]
@@ -29,7 +29,7 @@ jobs:
       - name: Compile and run deterministic rig and captain/crew geometry proof
         run: |
           mkdir -p build/ocean-26-proof
-          javac -encoding UTF-8 -d build/ocean-26-proof src/main/java/org/slavicmyths/ships/ShipRigging.java src/main/java/org/slavicmyths/ships/FirstShipHull.java experimental/raft26/OceanRigProof.java
+          javac -encoding UTF-8 -d build/ocean-26-proof src/main/java/org/slavicmyths/ships/ShipRigging.java src/main/java/org/slavicmyths/ships/FirstShipHull.java tools/tests/ships/OceanRigProof.java
           java -ea -cp build/ocean-26-proof OceanRigProof
       - name: Audit registered ship items, recipes, persistence hooks and cargo integrity guards
-        run: python3 experimental/raft26/audit_ocean_26.py
+        run: python3 tools/tests/ships/audit_ocean_26.py
