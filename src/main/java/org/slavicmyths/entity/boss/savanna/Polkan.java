@@ -89,18 +89,8 @@ public final class Polkan extends PathfinderMob {
         if(target==null){entityData.set(RUN,false);if(w.getGameTime()>=nextRoam){nextRoam=w.getGameTime()+160;for(int i=0;i<8;i++){BlockPos p=blockPosition().offset(random.nextInt(31)-15,0,random.nextInt(31)-15);if(!w.hasChunkAt(p))continue;p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);if(Math.abs(p.getY()-getY())<=4&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()){getNavigation().moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,1);break;}}}return;}
         double d=distanceTo(target);
         if(globalDelay==0){
-            if(phase>=2&&d>8&&d<38&&hasLineOfSight(target)&&available(w,THROW)){begin(w,THROW,target,800);return;}
-            if(phase>=2&&xs.stream().filter(x->distanceToSqr(x)<25).count()>=2&&available(w,STOMP)){begin(w,STOMP,target,300);return;}
-            if(d<=5&&forward().dot(flat(target.position().subtract(position())))<-.4&&available(w,KICK)){begin(w,KICK,target,120);return;}
-            if(d<=5&&hasLineOfSight(target)){int a=available(w,SWEEP)&&random.nextBoolean()?SWEEP:THRUST;if(available(w,a)){begin(w,a,target,a==SWEEP?200:45);return;}}
-            if(phase>=2&&d>=7&&d<=22&&onGround()&&hasLineOfSight(target)&&available(w,CHARGE)){begin(w,CHARGE,target,240);return;}
-            if(phase>=2&&available(w,COMMAND)&&d<24&&PolkanHerd.get(w).losses(getUUID())<HERD_SIZE){begin(w,COMMAND,target,500);return;}
-            if(phase>=2&&d<12&&available(w,GUARD)&&PolkanHerd.get(w).losses(getUUID())<6){begin(w,GUARD,target,400);return;}
-            if(d>5&&d<=48&&hasLineOfSight(target)){
-                if(available(w,RUNE_BOW)&&phase>=2){begin(w,RUNE_BOW,target,320);return;}
-                if(available(w,VOLLEY)&&phase>=2){begin(w,VOLLEY,target,160);return;}
-                if(available(w,BOW)){begin(w,BOW,target,55);return;}
-            }
+            var selected=org.slavicmyths.entity.boss.savanna.ai.PolkanAttackSelection.choose(this,target,xs,phase,d,a->available(w,a),this::forward,random::nextBoolean,()->PolkanHerd.get(w).losses(getUUID()));
+            if(selected!=null){begin(w,selected.action(),target,selected.cooldown());return;}
         }
         getLookControl().setLookAt(target,30,30);entityData.set(RUN,true);if(tickCount%5==0)getNavigation().moveTo(target,phase==3?2.3:2.0);
     }
