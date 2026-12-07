@@ -36,9 +36,8 @@ public final class NavyaMob extends PathfinderMob {
     public final Kind kind;
     private int recovery, rootsCooldown,shotCooldown,dashCooldown,throwCooldown,summonCooldown;
     private final NavyaAttackExecution combat=new NavyaAttackExecution(this);
-    private UUID summoner;
+    private final NavyaSummons summons=new NavyaSummons(this);
     private BlockPos home;
-    private final Set<UUID> helpers=new HashSet<>();
     private final ServerBossEvent bossbar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,net.minecraft.network.chat.Component.translatable("entity.slavicmyths.grove_guardian"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
     public NavyaMob(EntityType<? extends NavyaMob> type,Level world,Kind kind) {
         super(type,world);this.kind=kind;xpReward=kind==Kind.GUARDIAN?50:kind==Kind.WISP?0:12;
@@ -65,7 +64,7 @@ public final class NavyaMob extends PathfinderMob {
     public Action action() { return Action.values()[Math.min(Action.values().length-1,Math.max(0,entityData.get(ACTION)))]; }
     public float actionTime(float partial) { return Math.max(0,level().getGameTime()-entityData.get(START)+partial); }
     public boolean secondPhase() { return entityData.get(SECOND); }
-    public boolean summoned() { return summoner!=null; }
+    public boolean summoned() { return summons.summoned(); }
     public int windup(Action action) { return NavyaTiming.windup(kind,action); }
     public int duration(Action action) { return NavyaTiming.duration(kind,action); }
     private void begin(Action action) {
@@ -87,36 +86,19 @@ public final class NavyaMob extends PathfinderMob {
             if(tickCount%40==0 && isAlive()) for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(6),p->canAttack(p)&&!p.isCreative()&&!p.isSpectator()&&distanceToSqr(p)<=36&&hasLineOfSight(p)))
                 p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0));
         }
-        if(summoner!=null && tickCount%100==0 && level() instanceof ServerLevel server) {
-            Entity owner=server.getEntity(summoner);
-            // No owner chunk loads; an unloaded/dead summoner cannot sustain a loot farm.
-            if(!(owner instanceof NavyaMob mob) || !mob.isAlive())discard();
-        }
+        summons.tick();
         if(action()!=Action.IDLE) {
             combat.tick();
         }
     }
     void completeAttack(){entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=kind==Kind.GUARDIAN?(secondPhase()?14:20):26;}
-    void summon(ServerLevel server) {
-        // Count only living marked helpers in loaded local space. Unloaded helpers
-        // remain in the persisted UUID set and keep their reservation.
-        helpers.removeIf(id->{Entity e=server.getEntity(id);return e!=null && !e.isAlive();});
-        if(helpers.size()>=2)return;
-        for(int i=helpers.size();i<2;i++) {
-            var pos=blockPosition().offset(i==0?-4:4,0,0);
-            if(!server.hasChunkAt(pos) || !server.getWorldBorder().isWithinBounds(pos))continue;
-            var helper=NavyaContent.MOBS.get(Kind.ROOTLING).get().create(server);
-            if(helper==null)continue;helper.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);
-            if(!server.noCollision(helper) || !server.getBlockState(pos.below()).isFaceSturdy(server,pos.below(),Direction.UP))continue;
-            helper.summoner=getUUID();helper.setTarget(getTarget());helper.setPersistenceRequired();
-            if(server.addFreshEntity(helper))helpers.add(helper.getUUID());
-        }
-    }
-    @Override protected boolean shouldDropLoot() { return summoner==null && kind!=Kind.WISP && super.shouldDropLoot(); }
-    @Override protected int getBaseExperienceReward() { return summoner!=null?0:super.getBaseExperienceReward(); }
+    void summon(ServerLevel server){summons.summon(server);}
+    NavyaSummons summonState(){return summons;}
+    @Override protected boolean shouldDropLoot() { return !summons.summoned() && kind!=Kind.WISP && super.shouldDropLoot(); }
+    @Override protected int getBaseExperienceReward() { return summons.summoned()?0:super.getBaseExperienceReward(); }
     @Override public void die(DamageSource source) {
         super.die(source);
-        if(summoner!=null && level() instanceof ServerLevel server && server.getEntity(summoner) instanceof NavyaMob owner)owner.helpers.remove(getUUID());
+        summons.onDeath();
     }
     @Override public boolean hurt(DamageSource source,float amount) { return super.hurt(source,kind==Kind.GUARDIAN && secondPhase()?amount*.8F:amount); }
     @Override protected SoundEvent getAmbientSound() { return NavyaSounds.get(NavyaContent.NAMES.get(kind)+".idle"); }
@@ -128,22 +110,20 @@ public final class NavyaMob extends PathfinderMob {
     @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state) {
         if(!flying())playSound(NavyaSounds.get(NavyaContent.NAMES.get(kind)+".step"),kind==Kind.GUARDIAN?.55F:.25F,1);
     }
-    @Override public boolean removeWhenFarAway(double distance) { return kind!=Kind.GUARDIAN && summoner==null; }
+    @Override public boolean removeWhenFarAway(double distance) { return kind!=Kind.GUARDIAN && !summons.summoned(); }
     @Override protected boolean shouldDespawnInPeaceful() { return kind!=Kind.WISP; }
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source) { return !flying() && super.causeFallDamage(distance,multiplier,source); }
     @Override public void startSeenByPlayer(ServerPlayer player) { super.startSeenByPlayer(player);if(kind==Kind.GUARDIAN)bossbar.addPlayer(player); }
     @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player);bossbar.removePlayer(player); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);tag.putBoolean("NavyaPhase2",secondPhase());
-        if(summoner!=null)tag.putUUID("NavyaSummoner",summoner);
-        var saved=new net.minecraft.nbt.ListTag();for(UUID helper:helpers)saved.add(net.minecraft.nbt.NbtUtils.createUUID(helper));tag.put("NavyaHelpers",saved);
+        summons.write(tag);
         tag.putIntArray("NavyaCooldowns",new int[]{recovery,rootsCooldown,shotCooldown,dashCooldown,throwCooldown,summonCooldown});
         if(home!=null)tag.putLong("NavyaHome",home.asLong());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);if(kind==Kind.GUARDIAN){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==700D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1000D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(8D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17D);}entityData.set(SECOND,tag.getBoolean("NavyaPhase2")||kind==Kind.GUARDIAN&&getHealth()<=getMaxHealth()*.5F);
-        summoner=tag.hasUUID("NavyaSummoner")?tag.getUUID("NavyaSummoner"):null;
-        helpers.clear();for(var n:tag.getList("NavyaHelpers",11))if(helpers.size()<2)helpers.add(net.minecraft.nbt.NbtUtils.loadUUID(n));
+        summons.read(tag);
         int[] cooldowns=tag.getIntArray("NavyaCooldowns");if(cooldowns.length==6){recovery=clamp(cooldowns[0]);rootsCooldown=clamp(cooldowns[1]);shotCooldown=clamp(cooldowns[2]);dashCooldown=clamp(cooldowns[3]);throwCooldown=clamp(cooldowns[4]);summonCooldown=clamp(cooldowns[5]);}
         home=tag.contains("NavyaHome")?BlockPos.of(tag.getLong("NavyaHome")):null;
         if(home!=null)restrictTo(home,24);
@@ -169,7 +149,7 @@ public final class NavyaMob extends PathfinderMob {
             if(home!=null && distanceToSqr(Vec3.atCenterOf(home))>32*32){getNavigation().moveTo(home.getX(),home.getY(),home.getZ(),1);return;}
             if(recovery>0 || !hasLineOfSight(target)) {getNavigation().moveTo(target,.9);return;}
             if(kind==Kind.GUARDIAN && throwCooldown==0 && (distance>7||target.getY()>getY()+3) && distance<36) {begin(Action.THROW);throwCooldown=secondPhase()?140:180;return;}
-            if(kind==Kind.GUARDIAN && summonCooldown==0 && helpers.size()<2 && distance<16) {begin(Action.SUMMON);summonCooldown=500;return;}
+            if(kind==Kind.GUARDIAN && summonCooldown==0 && summons.size()<2 && distance<16) {begin(Action.SUMMON);summonCooldown=500;return;}
             if((kind==Kind.GUARDIAN || kind==Kind.ROOTLING) && rootsCooldown==0 && distance<16) {begin(Action.ROOTS);rootsCooldown=kind==Kind.GUARDIAN?(secondPhase()?120:150):180;return;}
             if((kind==Kind.NAVKA || kind==Kind.CRAWLER) && shotCooldown==0 && distance>4 && distance<26) {begin(Action.SHOT);shotCooldown=kind==Kind.NAVKA?70:110;return;}
             if(kind==Kind.CRAWLER && dashCooldown==0 && distance>4 && distance<10) {begin(Action.DASH);dashCooldown=160;return;}
