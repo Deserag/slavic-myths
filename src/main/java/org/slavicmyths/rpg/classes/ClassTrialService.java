@@ -38,20 +38,20 @@ public final class ClassTrialService {
     public static void escaped(ServerPlayer p,String branch,LivingEntity enemy){progress(p,branch,1,enemy,true);if(ClassState.data(p).getString("Base").equals("razboinik"))ClassXpService.role(p,"escape",enemy);}
     @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
         if(e.getEntity() instanceof ServerPlayer p&&e.getSource().getEntity() instanceof LivingEntity enemy&&ClassXpService.hostile(p,enemy)){
-            if(e.getNewDamage()>0){encounter(p);p.getPersistentData().putUUID("ClassHealCreditEnemy",enemy.getUUID());p.getPersistentData().putString("ClassHealCreditDimension",p.level().dimension().location().toString());p.getPersistentData().putFloat("ClassHealCredit",Math.min(80,p.getPersistentData().getFloat("ClassHealCredit")+e.getNewDamage()));p.getPersistentData().putLong("ClassHealCreditUntil",ClassState.now(p)+1200);}
-            float absorbed=e.getReduction(net.neoforged.neoforge.common.damagesource.DamageContainer.Reduction.ABSORPTION);var temp=p.getPersistentData();if(absorbed>0&&temp.getLong("ClassWardUntil")>ClassState.now(p)){float counted=Math.min(absorbed,temp.getFloat("ClassWardPool"));temp.putFloat("ClassWardPool",temp.getFloat("ClassWardPool")-counted);progress(p,"oberezhnik",counted,null,false);ClassXpService.role(p,"ward",enemy);}
+            if(e.getNewDamage()>0){encounter(p);p.getPersistentData().putUUID(ClassRuntimeStateKeys.HEAL_CREDIT_ENEMY,enemy.getUUID());p.getPersistentData().putString(ClassRuntimeStateKeys.HEAL_CREDIT_DIMENSION,p.level().dimension().location().toString());p.getPersistentData().putFloat("ClassHealCredit",Math.min(80,p.getPersistentData().getFloat("ClassHealCredit")+e.getNewDamage()));p.getPersistentData().putLong(ClassRuntimeStateKeys.HEAL_CREDIT_UNTIL,ClassState.now(p)+1200);}
+            float absorbed=e.getReduction(net.neoforged.neoforge.common.damagesource.DamageContainer.Reduction.ABSORPTION);var temp=p.getPersistentData();if(absorbed>0&&temp.getLong(ClassRuntimeStateKeys.WARD_UNTIL)>ClassState.now(p)){float counted=Math.min(absorbed,temp.getFloat(ClassRuntimeStateKeys.WARD_POOL));temp.putFloat(ClassRuntimeStateKeys.WARD_POOL,temp.getFloat(ClassRuntimeStateKeys.WARD_POOL)-counted);progress(p,"oberezhnik",counted,null,false);ClassXpService.role(p,"ward",enemy);}
         }
         if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!ClassXpService.hostile(p,e.getEntity()))return;
         encounter(p);var t=e.getEntity();
         if(e.getSource().getDirectEntity() instanceof AbstractArrow&&p.distanceToSqr(t)>=256)progress(p,"strelok",1,t,false);
         if(!ClassUltimateRuntime.secondary(p)&&e.getSource().getDirectEntity()==p&&"player".equals(e.getSource().getMsgId())){
             var d=state(p);long now=ClassState.now(p);if(now-d.getLong("ComboStart")>160){d.putLong("ComboStart",now);d.putInt("ComboHits",0);}d.putInt("ComboHits",d.getInt("ComboHits")+1);if(d.getInt("ComboHits")>=3)progress(p,"ratoborets",1,t,true);
-            if(t.getPersistentData().getLong("ClassDirty:"+p.getUUID())==now)progress(p,"reznik",1,t,true);
+            if(t.getPersistentData().getLong(ClassRuntimeStateKeys.DIRTY_PREFIX+p.getUUID())==now)progress(p,"reznik",1,t,true);
         }
     }
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void healed(LivingHealEvent e){
         if(e.isCanceled()||!(e.getEntity() instanceof ServerPlayer p)||e.getAmount()<=0||ClassState.data(p).getString("Base").isEmpty())return;
-        var d=p.getPersistentData();float actual=Math.min(e.getAmount(),p.getMaxHealth()-p.getHealth());if(actual<=0||d.getLong("ClassHealCreditUntil")<ClassState.now(p))return;float credit=Math.min(actual,d.getFloat("ClassHealCredit"));d.putFloat("ClassHealCredit",d.getFloat("ClassHealCredit")-credit);if(credit>0){progress(p,"znakhar",credit,null,false);if(ClassState.data(p).getString("Base").equals("vedun"))ClassXpService.support(p,"heal");}
+        var d=p.getPersistentData();float actual=Math.min(e.getAmount(),p.getMaxHealth()-p.getHealth());if(actual<=0||d.getLong(ClassRuntimeStateKeys.HEAL_CREDIT_UNTIL)<ClassState.now(p))return;float credit=Math.min(actual,d.getFloat("ClassHealCredit"));d.putFloat("ClassHealCredit",d.getFloat("ClassHealCredit")-credit);if(credit>0){progress(p,"znakhar",credit,null,false);if(ClassState.data(p).getString("Base").equals("vedun"))ClassXpService.support(p,"heal");}
     }
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void killed(LivingDeathEvent e){
         if(e.isCanceled()||!(e.getSource().getEntity() instanceof ServerPlayer p)||!(e.getEntity() instanceof Mob threat)||!enabled(p,"voevoda")||!ClassXpService.hostile(p,threat))return;

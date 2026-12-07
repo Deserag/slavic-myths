@@ -37,7 +37,7 @@ public final class ClassXpService {
         if(target!=null){String key="ClassRoleXp:"+p.getUUID()+":"+action;var t=target.getPersistentData();if(t.getBoolean(key))return false;t.putBoolean(key,true);}
         d.putLong("RoleXpReady",now+200);return limited(p,AwardSource.ROLE,4,48);
     }
-    public static boolean support(ServerPlayer p,String action){var d=p.getPersistentData();if(!d.hasUUID("ClassHealCreditEnemy")||d.getLong("ClassHealCreditUntil")<ClassState.now(p)||!d.getString("ClassHealCreditDimension").equals(p.level().dimension().location().toString()))return false;var e=p.serverLevel().getEntity(d.getUUID("ClassHealCreditEnemy"));return e instanceof LivingEntity enemy&&role(p,action,enemy);}
+    public static boolean support(ServerPlayer p,String action){var d=p.getPersistentData();if(!d.hasUUID(ClassRuntimeStateKeys.HEAL_CREDIT_ENEMY)||d.getLong(ClassRuntimeStateKeys.HEAL_CREDIT_UNTIL)<ClassState.now(p)||!d.getString(ClassRuntimeStateKeys.HEAL_CREDIT_DIMENSION).equals(p.level().dimension().location().toString()))return false;var e=p.serverLevel().getEntity(d.getUUID(ClassRuntimeStateKeys.HEAL_CREDIT_ENEMY));return e instanceof LivingEntity enemy&&role(p,action,enemy);}
     public static boolean limited(ServerPlayer p,AwardSource source,int amount,int cap) {
         if(!eligible(p))return false;
         var d=ClassState.data(p);String key="XpWindow"+source;long window=ClassState.now(p)/1200;
