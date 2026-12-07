@@ -26,3 +26,5 @@ Navya slice: NavyaAttackExecution owns transient action age and aim, native mele
 NavyaSummons owns the native parent UUID and two reserved helper UUID slots, spawn admission, death notification, owner presence check, and the original two persisted fields. Unloaded reservations, helper target assignment and loot/XP/despawn policies remain intact. Entity facade keeps native hooks and forwards to its single state owner. Build/test deferred.
 
 NavyaCombatSchedule owns six native cooldowns, exact persisted array order/clamping, recovery after completion/reload and ordered ability selection/pursuit. NavyaMovement owns idle flight. Original goal look/arena checks, phase, home restriction, native tracking slots and health migration retained. Navya primary structural slice complete. No compile, source-contract or runtime acceptance claimed.
+
+Halls: PostenAttackExecution owns native mask rotation, cast timing, poison zone, safe wall transit and hit execution. Controller/copy health and journal reconciliation stay native. Original passive tick before target validation, transit timeout, attack release and cooldown order retained. No build/test execution.
