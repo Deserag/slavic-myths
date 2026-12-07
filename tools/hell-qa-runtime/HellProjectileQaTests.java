@@ -1,5 +1,7 @@
 package org.slavicmyths.hellqa;
-import java.util.*;import net.minecraft.gametest.framework.*;import net.minecraft.core.registries.Registries;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.ai.attributes.Attributes;import net.minecraft.world.entity.projectile.AbstractArrow;import net.minecraft.world.item.*;import net.minecraft.world.item.enchantment.Enchantments;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.nethersmithing.*;import org.slavicmyths.combat.WeaponProjectile;
+import java.util.*;import net.minecraft.gametest.framework.*;import net.minecraft.core.registries.Registries;import net.minecraft.server.level.ServerPlayer;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.ai.attributes.Attributes;import net.minecraft.world.entity.projectile.AbstractArrow;import net.minecraft.world.item.*;import net.minecraft.world.item.enchantment.Enchantments;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.nethersmithing.*;
+import org.slavicmyths.content.weapons.nether.NetherSkills;
+import org.slavicmyths.combat.WeaponProjectile;
 @GameTestHolder("slavicmyths_hellqa") @PrefixGameTestTemplate(false)
 public final class HellProjectileQaTests {
  @SuppressWarnings("unchecked") static Map<UUID,ServerPlayer> online(ServerPlayer p){try{var f=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");f.setAccessible(true);return (Map<UUID,ServerPlayer>)f.get(p.getServer().getPlayerList());}catch(Exception e){throw new RuntimeException(e);}}

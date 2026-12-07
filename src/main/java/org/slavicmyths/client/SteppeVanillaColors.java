@@ -4,7 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import org.slavicmyths.savanna.SteppeWeapons;
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons;
 
 /** Warm tint over the exact vanilla mace/crossbow pixel silhouettes. */
 @EventBusSubscriber(modid = "slavicmyths", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)

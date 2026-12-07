@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import org.slavicmyths.combat.FieldBowItem;
-import org.slavicmyths.combat.WeaponCatalog;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 import org.slavicmyths.finist.FinistItems;
 
 /** Vanilla BOW pose, timed to these bows' existing draw durations. Rendering only. */
@@ -26,21 +26,21 @@ public final class BowDrawClient {
                 HumanoidArm usingArm=player.getUsedItemHand()==InteractionHand.MAIN_HAND?player.getMainArm():player.getMainArm().getOpposite();
                 if(usingArm!=arm)return false;
                 float ticks=stack.getUseDuration(player)-(player.getUseItemRemainingTicks()-partialTick+1.0F);
-                if(stack.getItem() instanceof org.slavicmyths.desert.MirageBowItem || stack.getItem() instanceof org.slavicmyths.badlands.rewards.BadlandsWeapons.Bow){
+                if(stack.getItem() instanceof org.slavicmyths.content.weapons.desert.MirageBowItem || stack.getItem() instanceof org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Bow){
                     // OBJ bows use explicit hand transforms: Mirage points along -X,
                     // Badlands along +X. Both map to camera -Z. Do not apply flat-item yaw
                     // or depth scaling to the animated meshes; it turns the arrow sideways.
-                    var kind=org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(stack);
-                    float power=visualPower(ticks,kind==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW?30:20);
+                    var kind=org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(stack);
+                    float power=visualPower(ticks,kind==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GREAT_BOW?30:20);
                     drawObjPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                     return true;
                 }
                 int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
-                float power=stack.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow infernal?infernal.drawPower(Math.max(0,(int)ticks)):visualPower(ticks,duration);
+                float power=stack.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow infernal?infernal.drawPower(Math.max(0,(int)ticks)):visualPower(ticks,duration);
                 drawPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                 return true;
             }
-        },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get(),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GREAT_BOW),org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.BOW));
+        },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.content.weapons.nether.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.content.weapons.nether.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get(),org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GREAT_BOW),org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.BOW));
     }
 
     /** Shared OBJ draw transform: keep camera -Z invariant as the mesh changes. */

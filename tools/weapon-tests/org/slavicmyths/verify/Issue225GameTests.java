@@ -24,7 +24,7 @@ public final class Issue225GameTests {
  @GameTest(template="empty") public static void sabreFriendlyAndCooldown(GameTestHelper t){
   var p=Issue217GameTests.player(t,"Reuse225");p.setYRot(0);p.setXRot(0);var target=slime(t,p,0,3);var cow=EntityType.COW.create(t.getLevel());cow.moveTo(p.getX()+1,p.getY(),p.getZ()+2);cow.setNoAi(true);t.getLevel().addFreshEntity(cow);float friendly=cow.getHealth();
   var stack=item("trophy_kalin_sabre");p.setItemInHand(InteractionHand.MAIN_HAND,stack);((org.slavicmyths.combat.WeaponInputHandler)stack.getItem()).onWeaponAction(p,stack,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);float after=target.getHealth();target.invulnerableTime=0;((org.slavicmyths.combat.WeaponInputHandler)stack.getItem()).onWeaponAction(p,stack,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);
-  t.assertTrue(after<target.getMaxHealth()&&target.getHealth()==after,"Actual use/reuse cooldown failed");t.assertTrue(cow.getHealth()==friendly,"Sabre injured friendly cow");t.assertTrue(org.slavicmyths.rpg.PathData.data(p).getLong(org.slavicmyths.winter.WinterWeaponState.KALIN_WAVE)>p.serverLevel().getGameTime(),"Missing cooldown");
+  t.assertTrue(after<target.getMaxHealth()&&target.getHealth()==after,"Actual use/reuse cooldown failed");t.assertTrue(cow.getHealth()==friendly,"Sabre injured friendly cow");t.assertTrue(org.slavicmyths.rpg.PathData.data(p).getLong(org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_WAVE)>p.serverLevel().getGameTime(),"Missing cooldown");
   System.out.println("ISSUE225_SABRE_USE_REUSE_FRIENDLY_PASS");t.succeed();
  }
  @GameTest(template="empty") public static void partialFiguresDoNotOccludeGround(GameTestHelper t){

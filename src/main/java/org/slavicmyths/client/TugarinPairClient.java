@@ -60,7 +60,7 @@ public final class TugarinPairClient {
         e.setCanceled(true);if(pair&&!main&&!secondVisible(p))return;
         boolean left=main?p.getMainArm()==HumanoidArm.LEFT:p.getMainArm()==HumanoidArm.RIGHT;var pose=e.getPoseStack();pose.pushPose();
         float swing=pair?(slash(p,e.getPartialTick())==e.getHand()?p.getAttackAnim(e.getPartialTick()):0):e.getSwingProgress();
-        if(p.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(p.getMainHandItem())==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GAUNTLETS){
+        if(p.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(p.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
             float punch=(float)Math.sin(Math.sqrt(swing)*Math.PI);pose.translate((left?-1:1)*(.48-.08*punch),-.48+.05*punch,-.65-.3*punch);
         }else if(upright)winterWrist(pose,left,swing);else firstPersonWrist(pose,left,swing);
         WeaponHands.renderGrip(e,left?-1:1);

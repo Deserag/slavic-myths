@@ -7,6 +7,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.nethersmithing.*;
+import org.slavicmyths.content.weapons.nether.NetherSkills;
+import org.slavicmyths.content.weapons.nether.InfernalBow;
+
 
 /** Actual native hooks, executable unchanged on the original baseline. */
 @GameTestHolder("slavicmyths_weapon_architecture") @PrefixGameTestTemplate(false)

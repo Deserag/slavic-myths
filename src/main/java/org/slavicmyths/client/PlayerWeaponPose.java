@@ -38,7 +38,7 @@ public final class PlayerWeaponPose {
  public static void apply(PlayerModel<?> model,LivingEntity entity,float age){
   if(!(entity instanceof net.minecraft.client.player.AbstractClientPlayer)||entity.isFallFlying()||entity.isVisuallySwimming()||entity.isSleeping())return;
   poseHand(model,entity,HumanoidArm.RIGHT,age);poseHand(model,entity,HumanoidArm.LEFT,age);
-  if((entity.getMainHandItem().getItem() instanceof org.slavicmyths.nethersmithing.NetherWeapons.Greatsword||entity.getMainHandItem().getItem() instanceof org.slavicmyths.sisters.GneteyaGreatHammer||twoHanded(entity))&&entity.getOffhandItem().isEmpty()){
+  if((entity.getMainHandItem().getItem() instanceof org.slavicmyths.content.weapons.nether.NetherWeapons.Greatsword||entity.getMainHandItem().getItem() instanceof org.slavicmyths.sisters.GneteyaGreatHammer||twoHanded(entity))&&entity.getOffhandItem().isEmpty()){
    boolean left=entity.getMainArm()==HumanoidArm.LEFT;ModelPart primary=left?model.leftArm:model.rightArm,support=left?model.rightArm:model.leftArm;
    float swing=entity.getAttackAnim(Mth.clamp(age-entity.tickCount,0,1)),wave=Mth.sin((float)Math.sqrt(swing)*Mth.PI);
    primary.xRot=-.85F-.65F*wave;primary.yRot=(left?-1:1)*-.25F;
@@ -46,7 +46,7 @@ public final class PlayerWeaponPose {
    if(twoHanded(entity)){primary.yRot=(left?-1:1)*-.4F;support.xRot=-1.085F-.43F*wave;support.yRot=(left?-1:1)*(1F-.05F*wave);support.zRot=0;}
   }
   // Gusli are supported from below; the free hand moves over the strings instead of swinging the instrument.
-  if(org.slavicmyths.savanna.SteppeWeapons.kind(entity.getMainHandItem())==org.slavicmyths.savanna.SteppeWeapons.Kind.SKARAPEYA_GUSLI
+  if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind.SKARAPEYA_GUSLI
       &&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
    boolean left=entity.getMainArm()==HumanoidArm.LEFT;
    float sign=left?-1F:1F;
@@ -56,7 +56,7 @@ public final class PlayerWeaponPose {
    holder.xRot=-.92F;holder.yRot=-sign*.24F;holder.zRot=sign*.06F;
    player.xRot=-1.05F+.18F*strum;player.yRot=sign*(.62F+.22F*strum);player.zRot=0;
   }
-  if(org.slavicmyths.savanna.SteppeWeapons.visualPair(entity.getMainHandItem())&&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
+  if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.visualPair(entity.getMainHandItem())&&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
    float partial=Mth.clamp(age-entity.tickCount,0,1);for(HumanoidArm arm:HumanoidArm.values()){
     InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
     ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
@@ -76,7 +76,7 @@ public final class PlayerWeaponPose {
     part.yRot=0;part.zRot=0;
    }
   }
-  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.badlands.rewards.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.GAUNTLETS){
+  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
    float partial=Mth.clamp(age-entity.tickCount,0,1);
    for(HumanoidArm arm:HumanoidArm.values()){
     InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
@@ -118,6 +118,6 @@ public final class PlayerWeaponPose {
   }
   arm.zRot+=sign*.025F*sway;
  }
- private static boolean twoHanded(LivingEntity e){var id=BuiltInRegistries.ITEM.getKey(e.getMainHandItem().getItem()).getPath();return java.util.Set.of("badlands_gold_tongs","badlands_berdysh","badlands_scythe","badlands_aspid_furnace","buried_hammer","desert_halberd","desert_scythe","lamya_weapon","steppe_halberd","steppe_scythe","polkan_axe","skarapeya_whip").contains(id)||id.equals("skarapeya_blade")&&!org.slavicmyths.savanna.SteppeWeapons.split(e.getMainHandItem());}
+ private static boolean twoHanded(LivingEntity e){var id=BuiltInRegistries.ITEM.getKey(e.getMainHandItem().getItem()).getPath();return java.util.Set.of("badlands_gold_tongs","badlands_berdysh","badlands_scythe","badlands_aspid_furnace","buried_hammer","desert_halberd","desert_scythe","lamya_weapon","steppe_halberd","steppe_scythe","polkan_axe","skarapeya_whip").contains(id)||id.equals("skarapeya_blade")&&!org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(e.getMainHandItem());}
  private PlayerWeaponPose(){}
 }

@@ -7,7 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.slavicmyths.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
 
 /** Item overrides are per-item: vanilla rod/trident predicates are not inherited. */
 @EventBusSubscriber(modid = "slavicmyths", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
@@ -25,7 +25,7 @@ public final class MarineItemClient {
                 (stack, world, entity, seed) ->
                     entity != null && entity.isUsingItem() && entity.getUseItem() == stack
                         ? 1F : 0F);
-            ItemProperties.register(org.slavicmyths.marine.PharaohkaTrident.ITEM.get(),
+            ItemProperties.register(org.slavicmyths.content.weapons.marine.PharaohkaTrident.ITEM.get(),
                 ResourceLocation.withDefaultNamespace("throwing"),
                 (stack, world, entity, seed) ->
                     entity != null && entity.isUsingItem() && entity.getUseItem() == stack

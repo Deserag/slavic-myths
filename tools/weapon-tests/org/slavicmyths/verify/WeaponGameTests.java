@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.*;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 import org.slavicmyths.item.ItemState;
 import org.slavicmyths.rpg.Runes;
 import org.slavicmyths.armorer.*;
@@ -257,7 +258,7 @@ public final class WeaponGameTests {
     @GameTest(template="empty")
     public static void winterRegisteredInputContract(GameTestHelper t) {
         var player=player(t,"WinterInput");
-        for(var spec:org.slavicmyths.winter.WinterWeaponSpec.values()) {
+        for(var spec:org.slavicmyths.content.weapons.winter.WinterWeaponSpec.values()) {
             var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",spec.id);
             t.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(id),"Missing winter ID "+id);
             var stack=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
@@ -265,7 +266,7 @@ public final class WeaponGameTests {
             var handler=(WeaponInputHandler)stack.getItem();
             for(boolean staff:new boolean[]{false,true}) {
                 net.minecraft.world.item.component.CustomData.update(DataComponents.CUSTOM_DATA,stack,
-                        tag->tag.putBoolean(org.slavicmyths.winter.WinterWeaponState.STAFF_MODE,staff));
+                        tag->tag.putBoolean(org.slavicmyths.content.weapons.winter.WinterWeaponState.STAFF_MODE,staff));
                 player.setItemInHand(InteractionHand.MAIN_HAND,stack);
                 for(var action:WeaponInputHandler.Action.values()) {
                     boolean expected=spec.intercepts(action.spec(),staff);
@@ -289,7 +290,7 @@ public final class WeaponGameTests {
         var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","ice_sword");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
         var action=WeaponInputHandler.Action.RIGHT_CLICK;
-        String key=org.slavicmyths.winter.WinterWeaponSpec.SWORD.cooldownKey(action.spec(),false);
+        String key=org.slavicmyths.content.weapons.winter.WinterWeaponSpec.SWORD.cooldownKey(action.spec(),false);
         var one=new ItemStack(item);first.setItemInHand(InteractionHand.MAIN_HAND,one);
         var handler=(WeaponInputHandler)item;
         long now=first.server.overworld().getGameTime();

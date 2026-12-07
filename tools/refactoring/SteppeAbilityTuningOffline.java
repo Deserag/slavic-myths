@@ -1,6 +1,6 @@
 package org.slavicmyths.refactoring;
 
-import org.slavicmyths.savanna.SteppeAbilityTuning;
+import org.slavicmyths.content.weapons.steppe.SteppeAbilityTuning;
 
 /** Independent literals from the pre-extraction active handler. */
 public final class SteppeAbilityTuningOffline {

@@ -618,7 +618,7 @@ public final class Accessories278GameTests {
     @GameTest(template="empty") public static void winterActualStaffFormCooldown(GameTestHelper t){
         var p=player(t);var held=new ItemStack(item("ice_queen_spear_staff"));p.setItemSlot(EquipmentSlot.MAINHAND,held);equip(p,"head",0,new ItemStack(item("spellcaster_headband")));
         var handler=(org.slavicmyths.combat.WeaponInputHandler)held.getItem();handler.onWeaponAction(p,held,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);
-        t.assertTrue(org.slavicmyths.winter.WinterLegendItem.staffMode(held),"native queen weapon switches to staff form");
+        t.assertTrue(org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(held),"native queen weapon switches to staff form");
         near(t,org.slavicmyths.rpg.PathData.data(p).getLong("CD_winter_mode")-p.getServer().overworld().getGameTime(),10,"mode switch delay remains unchanged");
         handler.onWeaponAction(p,held,org.slavicmyths.combat.WeaponInputHandler.Action.LEFT_CLICK);
         near(t,org.slavicmyths.rpg.PathData.data(p).getLong("CD_winter_staff_0")-p.getServer().overworld().getGameTime(),9,"native winter staff shot uses spellcaster cooldown");t.succeed();
@@ -684,9 +684,9 @@ public final class Accessories278GameTests {
         }finally{players.remove(p.getUUID());for(var mob:t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,p.getBoundingBox().inflate(16),e->e.getPersistentData().hasUUID("SlavicGuardianOwner")&&p.getUUID().equals(e.getPersistentData().getUUID("SlavicGuardianOwner"))))mob.discard();t.getLevel().removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
     }
     @GameTest(template="empty") public static void marineActualStaffCooldown(GameTestHelper t){
-        var p=player(t);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(org.slavicmyths.marine.MarineWeapons.STAFF.get()));equip(p,"head",0,new ItemStack(item("spellcaster_headband")));
-        org.slavicmyths.marine.MarineWeaponAbilities.staffShot(p);near(t,p.getPersistentData().getLong("MarineWeapon_staffShot")-p.level().getGameTime(),30,"actual marine staff shot spellcaster cooldown");
-        t.assertTrue(org.slavicmyths.marine.MarineWeaponAbilities.bubble(p),"actual marine bubble cast");near(t,p.getPersistentData().getLong("MarineWeapon_bubble")-p.level().getGameTime(),300,"actual marine bubble spellcaster cooldown");t.succeed();
+        var p=player(t);p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(org.slavicmyths.content.weapons.marine.MarineWeapons.STAFF.get()));equip(p,"head",0,new ItemStack(item("spellcaster_headband")));
+        org.slavicmyths.content.weapons.marine.MarineWeaponAbilities.staffShot(p);near(t,p.getPersistentData().getLong("MarineWeapon_staffShot")-p.level().getGameTime(),30,"actual marine staff shot spellcaster cooldown");
+        t.assertTrue(org.slavicmyths.content.weapons.marine.MarineWeaponAbilities.bubble(p),"actual marine bubble cast");near(t,p.getPersistentData().getLong("MarineWeapon_bubble")-p.level().getGameTime(),300,"actual marine bubble spellcaster cooldown");t.succeed();
     }
     @GameTest(template="empty") public static void morovoyActualStaffCooldown(GameTestHelper t){
         var p=player(t);var held=new ItemStack(org.slavicmyths.morovoy.MorovoyStaff.STAFF.get());p.setItemSlot(EquipmentSlot.MAINHAND,held);equip(p,"head",0,new ItemStack(item("spellcaster_headband")));

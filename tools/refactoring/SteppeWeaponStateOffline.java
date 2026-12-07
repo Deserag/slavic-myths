@@ -1,6 +1,6 @@
 package org.slavicmyths.refactoring;
 
-import org.slavicmyths.savanna.SteppeWeaponState;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponState;
 
 /** Legacy saved keys and poison-mode modulo, including malformed negative old values. */
 public final class SteppeWeaponStateOffline {

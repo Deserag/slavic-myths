@@ -6,8 +6,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ChargedProjectiles;
-import org.slavicmyths.badlands.rewards.BadlandsWeapons;
-import org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeapons;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind;
 
 public final class BadlandsWeaponClient {
     public static void properties(){

@@ -20,7 +20,7 @@ public final class CopperTrialGolem extends IronGolem {
         super.aiStep();if(!(level() instanceof ServerLevel w))return;
         if(getPersistentData().hasUUID("BadlandsPlayerOwner")){
             if(owner==null||w.getGameTime()>=expires||!(w.getEntity(owner) instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator()||distanceToSqr(p)>1024){discard();return;}
-            var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);
+            var t=org.slavicmyths.content.weapons.badlands.BadlandsCombat.summonTarget(p,this);setTarget(t);
             if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1.15);if(attack>0)attack--;
             if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){attack=20;w.broadcastEntityEvent(this,(byte)4);t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("badlands_weapon_skill",p),8);}return;
         }

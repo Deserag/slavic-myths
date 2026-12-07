@@ -1,4 +1,6 @@
 package org.slavicmyths.winter;
+
+import org.slavicmyths.content.weapons.winter.WinterRanged;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;

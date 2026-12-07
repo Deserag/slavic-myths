@@ -1,5 +1,7 @@
 package org.slavicmyths.savanna;
 
+import org.slavicmyths.content.weapons.steppe.SteppeActionQueue;
+
 import java.util.ArrayList;
 import java.util.List;
 

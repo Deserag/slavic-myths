@@ -15,6 +15,6 @@ public final class GreatswordClient {
    }
    pose.translate(sign*.20,-.25-equip*.6+.12*wave,-.95-.18*wave);pose.mulPose(Axis.XP.rotationDegrees(-20-45*wave));return true;
   }
- },org.slavicmyths.nethersmithing.NetherWeapons.ITEMS.get("ashen_greatsword").get());}
+ },org.slavicmyths.content.weapons.nether.NetherWeapons.ITEMS.get("ashen_greatsword").get());}
  private GreatswordClient(){}
 }

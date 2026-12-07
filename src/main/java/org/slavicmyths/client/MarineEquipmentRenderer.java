@@ -14,6 +14,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.extensions.common.*;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.*;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.PharaohkaTrident;
+import org.slavicmyths.content.weapons.marine.ZhelvaShield;
+
 
 /** Vanilla meshes and glint, using the marine recolors in hand and during throwing. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)

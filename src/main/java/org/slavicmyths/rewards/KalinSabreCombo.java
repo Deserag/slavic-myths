@@ -19,7 +19,7 @@ import org.slavicmyths.rpg.PathData;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class KalinSabreCombo {
-    private static final String LAST=org.slavicmyths.winter.WinterWeaponState.KALIN_LAST, LAST_TICK=org.slavicmyths.winter.WinterWeaponState.KALIN_LAST_TICK, TARGET=org.slavicmyths.winter.WinterWeaponState.KALIN_TARGET, LEFT=org.slavicmyths.winter.WinterWeaponState.KALIN_LEFT, NEXT=org.slavicmyths.winter.WinterWeaponState.KALIN_NEXT;
+    private static final String LAST=org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_LAST, LAST_TICK=org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_LAST_TICK, TARGET=org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_TARGET, LEFT=org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_LEFT, NEXT=org.slavicmyths.content.weapons.winter.WinterWeaponState.KALIN_NEXT;
     private static boolean held(net.minecraft.world.entity.player.Player p){return p.getMainHandItem().getItem() instanceof Sabre;}
     private static boolean legal(ServerPlayer p,LivingEntity t){return t!=null&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)&&p.hasLineOfSight(t)&&p.distanceToSqr(t)<=256;}
     @SubscribeEvent public static void critical(CriticalHitEvent e){
@@ -39,27 +39,27 @@ public final class KalinSabreCombo {
         }
     }
     public static final class Sabre extends SwordItem implements WeaponInputHandler {
-        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.valueOf(org.slavicmyths.winter.WinterWeaponSpec.KALIN.rarity().name())));}
-        @Override public boolean intercepts(Action a){return org.slavicmyths.winter.WinterWeaponSpec.KALIN.intercepts(a.spec(),false);}
+        public Sabre(){super(Tiers.DIAMOND,new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND,16,-2F)).rarity(Rarity.valueOf(org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.rarity().name())));}
+        @Override public boolean intercepts(Action a){return org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.intercepts(a.spec(),false);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack s,Action a){
             if(p.getMainHandItem()!=s||!p.isAlive()||p.isSpectator()||(a==Action.SHIFT_RIGHT_CLICK||a==Action.SHIFT_LEFT_CLICK)!=p.isShiftKeyDown())return;
-            String key=org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownKey(a.spec(),false);
+            String key=org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.cooldownKey(a.spec(),false);
             if(key.isEmpty())return;
             var state=PathData.data(p);long now=p.serverLevel().getGameTime();
             if(state.getLong(key)>now)return;
-            if(a==Action.RIGHT_CLICK){RewardEvents.sabreWave(p);state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));}
+            if(a==Action.RIGHT_CLICK){RewardEvents.sabreWave(p);state.putLong(key,now+org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));}
             else if(a==Action.SHIFT_RIGHT_CLICK){
                 var n=p.getPersistentData();
                 if(!n.hasUUID(LAST)||!(p.serverLevel().getEntity(n.getUUID(LAST)) instanceof LivingEntity t)||!legal(p,t))return;
                 n.putUUID(TARGET,t.getUUID());n.putInt(LEFT,3);n.putLong(NEXT,now);
-                state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
+                state.putLong(key,now+org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
             }else if(a==Action.SHIFT_LEFT_CLICK){
                 var eye=p.getEyePosition();var end=eye.add(p.getLookAngle().scale(7));
                 var target=p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().expandTowards(p.getLookAngle().scale(7)).inflate(1),t->legal(p,t)&&t.getBoundingBox().inflate(.3).clip(eye,end).isPresent()).stream()
                     .min(java.util.Comparator.comparingDouble(t->t.getBoundingBox().getCenter().distanceToSqr(eye))).orElse(null);
                 if(target==null)return;
                 if(!target.hurt(MythDamageSources.caused("reward_sweep",p),44F))return;
-                state.putLong(key,now+org.slavicmyths.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
+                state.putLong(key,now+org.slavicmyths.content.weapons.winter.WinterWeaponSpec.KALIN.cooldownTicks(a.spec(),false));
                 p.serverLevel().sendParticles(ParticleTypes.CRIT,target.getX(),target.getY()+target.getBbHeight()*.5,target.getZ(),16,.3,.3,.3,.08);
             }else return;
             CustomData.update(DataComponents.CUSTOM_DATA,s,n->n.putLong(key,state.getLong(key)));
@@ -78,7 +78,7 @@ public final class KalinSabreCombo {
         if(held(p)){
             var stack=p.getMainHandItem();var state=PathData.data(p);
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();boolean dirty=false;
-            for(String key:org.slavicmyths.winter.WinterWeaponState.kalinKeys()){
+            for(String key:org.slavicmyths.content.weapons.winter.WinterWeaponState.kalinKeys()){
                 long deadline=state.getLong(key);if(tag.getLong(key)!=deadline){tag.putLong(key,deadline);dirty=true;}
             }
             if(dirty)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));

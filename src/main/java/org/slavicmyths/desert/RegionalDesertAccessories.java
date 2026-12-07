@@ -1,4 +1,8 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.content.weapons.desert.HalaSolarStaffItem;
+
+import org.slavicmyths.content.weapons.desert.DesertWeaponTargeting;
 import java.util.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;

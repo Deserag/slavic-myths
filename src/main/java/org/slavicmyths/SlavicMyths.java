@@ -49,10 +49,10 @@ public final class SlavicMyths {
         org.slavicmyths.winter.SnowArmor.init();
         org.slavicmyths.savanna.SteppeArmor.init();
         org.slavicmyths.regionalarmor.RegionalArmor.init();
-        org.slavicmyths.savanna.SteppeWeapons.init();
+        org.slavicmyths.content.weapons.steppe.SteppeWeapons.init();
         org.slavicmyths.savanna.SteppeResources.init();
         org.slavicmyths.savanna.SteppeCloak.init();
-        org.slavicmyths.nethersmithing.NetherWeapons.init();
+        org.slavicmyths.content.weapons.nether.NetherWeapons.init();
         org.slavicmyths.infernalfurnace.InfernalFurnace.init();
         org.slavicmyths.navya.NavyaBlocks.init();
         org.slavicmyths.blackcinder.CinderBlocks.init();
@@ -127,7 +127,7 @@ public final class SlavicMyths {
         org.slavicmyths.winter.FrozenStoneBlocks.init();
         org.slavicmyths.desert.DesertBlocks.init();
         org.slavicmyths.badlands.BadlandsBlocks.init();
-        org.slavicmyths.badlands.rewards.BadlandsWeapons.init();
+        org.slavicmyths.content.weapons.badlands.BadlandsWeapons.init();
         org.slavicmyths.badlands.light.BadlandsLights.init();
         org.slavicmyths.badlands.mine.MountainMineBlocks.init();
         org.slavicmyths.desert.SandKingContent.init(bus);
@@ -163,9 +163,9 @@ public final class SlavicMyths {
         org.slavicmyths.marine.MarineArmor.init();
         org.slavicmyths.marine.MarineConsumables.init();
         org.slavicmyths.marine.MarineRunes.init();
-        org.slavicmyths.marine.PharaohkaTrident.init();
-        org.slavicmyths.marine.ZhelvaShield.init();
-        org.slavicmyths.marine.MarineWeapons.init();
+        org.slavicmyths.content.weapons.marine.PharaohkaTrident.init();
+        org.slavicmyths.content.weapons.marine.ZhelvaShield.init();
+        org.slavicmyths.content.weapons.marine.MarineWeapons.init();
         org.slavicmyths.marine.MarineAccessories.init();
         org.slavicmyths.marine.MarineArtifacts.init();
         org.slavicmyths.viy.ViyContent.init(bus);
@@ -211,8 +211,8 @@ public final class SlavicMyths {
         org.slavicmyths.equipment.UniqueEquipment.init();
         org.slavicmyths.item.ModGear.ARMOR_MATERIALS.register(bus);
         org.slavicmyths.registry.ModItemGroup.TABS.register(bus);
-        org.slavicmyths.combat.WeaponCatalog.register();
-        org.slavicmyths.combat.RareWeapons.init();
+        org.slavicmyths.content.weapons.WeaponCatalog.register();
+        org.slavicmyths.content.weapons.RareWeapons.init();
         org.slavicmyths.rpg.RuneRepair.init();
         org.slavicmyths.rpg.RuneFoundation.init();
         org.slavicmyths.rpg.RuneRework.init();
@@ -256,8 +256,8 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.water.WaterSpawns::placements);
         bus.addListener(org.slavicmyths.world.LandEncounters::placements);
         bus.addListener(org.slavicmyths.nethersmithing.NetherSmithing::defaults);
-        bus.addListener(org.slavicmyths.nethersmithing.NetherWeapons::defaults);
-        bus.addListener(org.slavicmyths.combat.WeaponDefaults::modify);
+        bus.addListener(org.slavicmyths.content.weapons.nether.NetherWeapons::defaults);
+        bus.addListener(org.slavicmyths.content.weapons.WeaponDefaults::modify);
         bus.addListener(org.slavicmyths.earth.EarthConfig::load);
         bus.addListener(org.slavicmyths.earth.EarthContent::attributes);
         bus.addListener(org.slavicmyths.industry.ChudPeople::attributes);

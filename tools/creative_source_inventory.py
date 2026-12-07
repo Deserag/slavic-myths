@@ -91,8 +91,8 @@ def inventory():
     berries = ['raspberry','blueberry','blackcurrant','lingonberry','cranberry']
     family('garden/Gardens.java', ['"raspberry","blueberry","blackcurrant","lingonberry","cranberry"','ModItems.ITEMS.register(id+"_sapling"'], berries + [s+'_sapling' for s in berries])
     family('storage/Household.java', ['"rye","barley","oat"','grain+"_sheaf"'], ['rye_sheaf','barley_sheaf','oat_sheaf'])
-    materials = re.findall(r'new Material\("([a-z_]+)"',(JAVA/'combat/WeaponCatalog.java').read_text(encoding='utf-8'))
-    family('combat/WeaponCatalog.java', ['"spearhead","light_spearhead","flail_ball"','"spear","sulitsa","flail","throwing_knife"','String id=weaponId(m.id(),type)'], [m+'_'+p for m in materials for p in ['spearhead','light_spearhead','flail_ball','spear','sulitsa','flail','throwing_knife'] if (m,p) not in [('stone','spear'),('iron','flail')]])
+    materials = re.findall(r'new Material\("([a-z_]+)"',(JAVA/'content/weapons/WeaponCatalog.java').read_text(encoding='utf-8'))
+    family('content/weapons/WeaponCatalog.java', ['"spearhead","light_spearhead","flail_ball"','"spear","sulitsa","flail","throwing_knife"','String id=weaponId(m.id(),type)'], [m+'_'+p for m in materials for p in ['spearhead','light_spearhead','flail_ball','spear','sulitsa','flail','throwing_knife'] if (m,p) not in [('stone','spear'),('iron','flail')]])
     for file,prefix in [('gorynych/GorynychContent.java','dragon'),('poloz/PolozRewards.java','poloz')]:
         family(file, ['ModItems.ITEMS.register("'+prefix+'_"+type.getName()'], [prefix+'_'+p for p in ['helmet','chestplate','leggings','boots']])
     family('mor/MorBlocks.java', ['"mor_"+id','public static final String[] IDS='], ['mor_'+p for p in re.findall(r'"([a-z_]+)"',(JAVA/'mor/MorBlocks.java').read_text().split('IDS={')[1].split('};')[0])])

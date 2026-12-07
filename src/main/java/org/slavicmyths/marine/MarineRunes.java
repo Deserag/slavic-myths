@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.content.weapons.marine.PharaohkaTrident;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;

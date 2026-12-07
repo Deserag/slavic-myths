@@ -71,7 +71,7 @@ public final class WinterArchitectureGameTests {
         var shots=t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.Arrow.class,
                 volleyPlayer.getBoundingBox().inflate(4),arrow->arrow.getOwner()==volleyPlayer);
         t.assertTrue(shots.size()==3 && arrows(volleyPlayer)==0 && volley.getDamageValue()==1,"Partial volley ammunition/cost");
-        for(var shot:shots){t.assertTrue(Math.abs(shot.getBaseDamage()-16F/3F)<.00001 && shot.getPersistentData().getBoolean(org.slavicmyths.winter.WinterRanged.SHOT),"Volley projectile parameters");shot.discard();}
+        for(var shot:shots){t.assertTrue(Math.abs(shot.getBaseDamage()-16F/3F)<.00001 && shot.getPersistentData().getBoolean(org.slavicmyths.content.weapons.winter.WinterRanged.SHOT),"Volley projectile parameters");shot.discard();}
 
         var crossPlayer=Issue217GameTests.player(t,"WinterCrossbow");
         var crossbow=Issue225GameTests.item("ice_crossbow");
@@ -79,15 +79,15 @@ public final class WinterArchitectureGameTests {
         crossPlayer.setItemInHand(InteractionHand.MAIN_HAND,crossbow);
         crossPlayer.getInventory().add(new ItemStack(net.minecraft.world.item.Items.ARROW,2));
         handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_RIGHT_CLICK);
-        t.assertTrue(!org.slavicmyths.winter.WinterRanged.charged(crossbow),"Forged crossbow modifier accepted");
+        t.assertTrue(!org.slavicmyths.content.weapons.winter.WinterRanged.charged(crossbow),"Forged crossbow modifier accepted");
         crossPlayer.setShiftKeyDown(true);
         handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_RIGHT_CLICK);
-        t.assertTrue(org.slavicmyths.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==2,"Crossbow charge consumed ammo");
+        t.assertTrue(org.slavicmyths.content.weapons.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==2,"Crossbow charge consumed ammo");
         handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_LEFT_CLICK);
-        t.assertTrue(org.slavicmyths.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==2,"Crossbow bypassed charge delay");
+        t.assertTrue(org.slavicmyths.content.weapons.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==2,"Crossbow bypassed charge delay");
         t.runAfterDelay(20,()->{
             handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_LEFT_CLICK);
-            t.assertTrue(!org.slavicmyths.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==1 && crossbow.getDamageValue()==1,"Crossbow fire did not consume one charge and arrow");
+            t.assertTrue(!org.slavicmyths.content.weapons.winter.WinterRanged.charged(crossbow) && arrows(crossPlayer)==1 && crossbow.getDamageValue()==1,"Crossbow fire did not consume one charge and arrow");
             t.assertTrue(org.slavicmyths.rpg.PathData.data(crossPlayer).getLong("CD_winter_crossbow_fire")==crossPlayer.server.overworld().getGameTime()+25,"Crossbow fire cooldown");
             handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_LEFT_CLICK);
             t.assertTrue(arrows(crossPlayer)==1 && crossbow.getDamageValue()==1,"Crossbow repeated fire cost");
@@ -98,8 +98,8 @@ public final class WinterArchitectureGameTests {
 
     @GameTest(template="empty")
     public static void badlandsRegisteredDefinitionCompatibility(GameTestHelper t) {
-        for(var kind:org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.values()) {
-            var item=org.slavicmyths.badlands.rewards.BadlandsWeapons.item(kind);
+        for(var kind:org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.values()) {
+            var item=org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(kind);
             var id=BuiltInRegistries.ITEM.getKey(item);
             t.assertTrue(id.getPath().equals(kind.id),"Badlands registry ID changed");
             var definition=org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.byId(kind.id);
@@ -125,10 +125,10 @@ public final class WinterArchitectureGameTests {
                     && registered.maxStackSize()==stack.getMaxStackSize() && registered.rarity().name().equals(stack.getRarity().name()),"Registered profile differs from authoritative defaults "+id);
 
             for(boolean mode:new boolean[]{false,true}) {
-                net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,stack,tag->{tag.putBoolean(org.slavicmyths.winter.WinterWeaponState.STAFF_MODE,mode);tag.putBoolean(org.slavicmyths.savanna.SteppeWeaponState.SPLIT_KEY,mode);});
+                net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,stack,tag->{tag.putBoolean(org.slavicmyths.content.weapons.winter.WinterWeaponState.STAFF_MODE,mode);tag.putBoolean(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.SPLIT_KEY,mode);});
                 var snapshot=stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-                t.assertTrue(org.slavicmyths.winter.WinterLegendItem.staffMode(stack)==org.slavicmyths.winter.WinterLegendItem.staffMode(stack,snapshot),"Winter snapshot mode mismatch "+id);
-                t.assertTrue(org.slavicmyths.savanna.SteppeWeapons.split(stack)==org.slavicmyths.savanna.SteppeWeapons.split(stack,snapshot),"Steppe snapshot mode mismatch "+id);
+                t.assertTrue(org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(stack)==org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(stack,snapshot),"Winter snapshot mode mismatch "+id);
+                t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(stack)==org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(stack,snapshot),"Steppe snapshot mode mismatch "+id);
             }
             var placement=org.slavicmyths.registry.CreativeCatalog.entry(entry.id());
             if(entry.definition()!=null)t.assertTrue(stack.getRarity().name().equals(entry.definition().rarity().name()),"Definition rarity differs from registered item "+id);

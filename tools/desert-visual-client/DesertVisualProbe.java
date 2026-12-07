@@ -32,7 +32,7 @@ public final class DesertVisualProbe {
   p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);org.slavicmyths.combat.TugarinPair.update(p);if(!ItemStack.isSameItemSameComponents(shield,p.getOffhandItem()))throw new AssertionError("Pair lost offhand shield");
   p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item("buried_hammer")));org.slavicmyths.combat.TugarinPair.update(p);if(!p.getOffhandItem().isEmpty())throw new AssertionError("Two handed weapon did not reserve hand");
   p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);org.slavicmyths.combat.TugarinPair.update(p);if(!ItemStack.isSameItemSameComponents(shield,p.getOffhandItem()))throw new AssertionError("Two handed weapon lost shield");
-  p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);var bow=(org.slavicmyths.desert.MirageBowItem)item("mirage_bow");var held=new ItemStack(bow);p.setItemInHand(InteractionHand.MAIN_HAND,held);p.getInventory().setItem(8,new ItemStack(Items.ARROW,64));p.setGameMode(GameType.SURVIVAL);
+  p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);var bow=(org.slavicmyths.content.weapons.desert.MirageBowItem)item("mirage_bow");var held=new ItemStack(bow);p.setItemInHand(InteractionHand.MAIN_HAND,held);p.getInventory().setItem(8,new ItemStack(Items.ARROW,64));p.setGameMode(GameType.SURVIVAL);
   if(bow.intercepts(org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK))throw new AssertionError("Bow intercepted vanilla draw");
   bow.use(p.serverLevel(),p,InteractionHand.MAIN_HAND);bow.releaseUsing(held,p.serverLevel(),p,bow.getUseDuration(held,p)-20);p.stopUsingItem();
   var arrows=p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class,p.getBoundingBox().inflate(5),a->a.getOwner()==p);
@@ -47,15 +47,15 @@ public final class DesertVisualProbe {
   try{Files.createDirectories(OUT);Files.writeString(OUT.resolve("runtime-checks.txt"),"PASS: paired and two-handed offhand reservation/restoration; native bow draw/release; survival ammo and durability; retained full-draw 26 base damage; 3-shot skill; duplicate rejection; piercing skill.\n");}catch(Exception e){throw new RuntimeException(e);}
   var cow=net.minecraft.world.entity.EntityType.COW.create(p.serverLevel());cow.setNoAi(true);cow.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(5000);cow.setHealth(5000);cow.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);cow.setPos(0,-60,-3);p.serverLevel().addFreshEntity(cow);
   int checked=0;
-  for(var spec:org.slavicmyths.desert.DesertWeaponSpec.values()){
-   if(spec==org.slavicmyths.desert.DesertWeaponSpec.MIRAGE_BOW||spec==org.slavicmyths.desert.DesertWeaponSpec.HALA_STAFF)continue;
+  for(var spec:org.slavicmyths.content.weapons.desert.DesertWeaponSpec.values()){
+   if(spec==org.slavicmyths.content.weapons.desert.DesertWeaponSpec.MIRAGE_BOW||spec==org.slavicmyths.content.weapons.desert.DesertWeaponSpec.HALA_STAFF)continue;
    var weapon=item(spec.id);var stack=new ItemStack(weapon);p.setItemInHand(InteractionHand.MAIN_HAND,stack);
-   int slots=spec.rank==org.slavicmyths.desert.DesertWeaponSpec.Rank.LEGENDARY?3:spec.rank==org.slavicmyths.desert.DesertWeaponSpec.Rank.RARE?2:1;
+   int slots=spec.rank==org.slavicmyths.content.weapons.desert.DesertWeaponSpec.Rank.LEGENDARY?3:spec.rank==org.slavicmyths.content.weapons.desert.DesertWeaponSpec.Rank.RARE?2:1;
    for(int slot=1;slot<=slots;slot++){
     p.teleportTo(p.serverLevel(),0,-60,0,180,10);p.setOnGround(true);cow.setPos(0,-60,-3);cow.invulnerableTime=0;p.setShiftKeyDown(slot>1);
     var action=slot==1?org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK:slot==2?right:left;
     ((org.slavicmyths.combat.WeaponInputHandler)weapon).onWeaponAction(p,stack,action);
-    long cd=org.slavicmyths.rpg.PathData.data(p).getLong(org.slavicmyths.desert.DesertWeaponItem.cooldownKey(spec.id,slot));
+    long cd=org.slavicmyths.rpg.PathData.data(p).getLong(org.slavicmyths.content.weapons.desert.DesertWeaponItem.cooldownKey(spec.id,slot));
     if(cd<=p.server.overworld().getGameTime()){
      var details=new StringBuilder("Skill not activated: "+spec.id+" slot "+slot+" player="+p.position()+" difficulty="+p.serverLevel().getDifficulty());
      for(int n=0;n<4;n++){double angle=n*Math.PI/2;var pos=p.position().add(Math.cos(angle)*1.6,0,Math.sin(angle)*1.6);var ant=org.slavicmyths.desert.AntContent.WORKER.get().create(p.serverLevel());ant.setPos(pos.x,pos.y,pos.z);details.append(" pos="+pos+" collision="+p.serverLevel().noCollision(ant)+" block="+p.serverLevel().getBlockState(ant.blockPosition()));}

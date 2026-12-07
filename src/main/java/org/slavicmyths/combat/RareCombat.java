@@ -1,5 +1,7 @@
 package org.slavicmyths.combat;
 
+import org.slavicmyths.content.weapons.RareWeapons;
+
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;

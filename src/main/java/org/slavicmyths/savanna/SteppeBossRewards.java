@@ -1,4 +1,7 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -7,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import org.slavicmyths.artifact.ArtifactEvents;
-import org.slavicmyths.savanna.SteppeWeapons.Kind;
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind;
 @EventBusSubscriber(modid="slavicmyths")
 public final class SteppeBossRewards{
  @SubscribeEvent public static void drops(LivingDropsEvent e){

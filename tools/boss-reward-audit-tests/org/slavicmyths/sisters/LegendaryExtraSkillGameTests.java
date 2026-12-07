@@ -80,13 +80,13 @@ public final class LegendaryExtraSkillGameTests {
         t.assertTrue(p.getPersistentData().getLong("SlavicNineMorDomeReady")==0,"Offhand triggered main-hand dome");
         p.stopUsingItem();
         p.setShiftKeyDown(false);
-        var shell=new ItemStack(org.slavicmyths.marine.ZhelvaShield.ITEM.get());
+        var shell=new ItemStack(org.slavicmyths.content.weapons.marine.ZhelvaShield.ITEM.get());
         p.setItemInHand(InteractionHand.OFF_HAND,shell);
         long now=t.getLevel().getGameTime();
         p.getPersistentData().putLong("MarineWeapon_perfectBlock",now+240);
         shell.getItem().inventoryTick(shell,t.getLevel(),p,40,false);
-        t.assertTrue(!org.slavicmyths.marine.ZhelvaShield.ready(shell,now),"Offhand shell lost guard cooldown");
-        t.assertTrue(org.slavicmyths.marine.ZhelvaShield.ready(shell,now+240),"Shell guard did not become ready");
+        t.assertTrue(!org.slavicmyths.content.weapons.marine.ZhelvaShield.ready(shell,now),"Offhand shell lost guard cooldown");
+        t.assertTrue(org.slavicmyths.content.weapons.marine.ZhelvaShield.ready(shell,now+240),"Shell guard did not become ready");
         p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
         t.succeed();
     }
@@ -112,7 +112,7 @@ public final class LegendaryExtraSkillGameTests {
             LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
             t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Quick shot did not consume one arrow: "+skill);
             t.assertTrue(PathData.data(p).getLong(skill.key())==t.getLevel().getGameTime()+skill.cooldown,"Quick shot cooldown failed: "+skill);
-            t.assertTrue(org.slavicmyths.nethersmithing.NetherSkills.ready(p,bow,skill.weapon),"Quick shot consumed the native charged-skill timer: "+skill);
+            t.assertTrue(org.slavicmyths.content.weapons.nether.NetherSkills.ready(p,bow,skill.weapon),"Quick shot consumed the native charged-skill timer: "+skill);
             LegendaryExtraSkills.cast(p,p.getMainHandItem(),Action.SHIFT_LEFT_CLICK);
             t.assertTrue(p.getInventory().getItem(1).getCount()==1,"Cooldown allowed a second shot: "+skill);
         }

@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
-import org.slavicmyths.savanna.SteppeWeapons;
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons;
 
 public final class SteppeWeaponClient {
     public static void properties() {

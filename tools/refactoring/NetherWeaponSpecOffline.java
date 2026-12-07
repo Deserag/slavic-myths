@@ -1,7 +1,7 @@
 package org.slavicmyths.refactoring;
 import java.util.List;
-import org.slavicmyths.nethersmithing.NetherWeaponSpec;
-import org.slavicmyths.nethersmithing.NetherWeaponRules;
+import org.slavicmyths.content.weapons.nether.NetherWeaponSpec;
+import org.slavicmyths.content.weapons.nether.NetherWeaponRules;
 public final class NetherWeaponSpecOffline {
     public static void main(String[] args) {
         var ids = List.of("navya_ostroga", "ashen_greatsword", "shadow_throwing_knife", "volcanic_heart_flail", "infernal_bow", "empowered_infernal_bow", "unknown", "");

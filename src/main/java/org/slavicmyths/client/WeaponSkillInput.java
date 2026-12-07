@@ -11,7 +11,7 @@ import org.slavicmyths.combat.WeaponSkillBindings;
 import org.slavicmyths.karachun.NightContent;
 import org.slavicmyths.karachun.NightNetwork;
 
-import org.slavicmyths.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
 import org.slavicmyths.morovoy.MorovoyStaff;
 import org.slavicmyths.morozko.FrostContent;
 import org.slavicmyths.morozko.FrostNetwork;

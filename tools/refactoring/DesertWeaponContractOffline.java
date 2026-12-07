@@ -1,7 +1,7 @@
 package org.slavicmyths.refactoring;
 
 import java.util.HashSet;
-import org.slavicmyths.desert.DesertWeaponSpec;
+import org.slavicmyths.content.weapons.desert.DesertWeaponSpec;
 
 /** Locks down production IDs, legacy key strings and the existing desert balance. */
 public final class DesertWeaponContractOffline {

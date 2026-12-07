@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Pattern;
 import org.slavicmyths.combat.abilities.WeaponActionSpec;
-import org.slavicmyths.savanna.SteppeWeaponSpec;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec;
 
 /** Source snapshot from the old Kind enum, intercept predicates, tooltips and HUD switch. */
 public final class SteppeWeaponSpecOffline {

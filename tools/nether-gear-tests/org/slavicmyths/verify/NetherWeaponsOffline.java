@@ -1,5 +1,5 @@
 package org.slavicmyths.verify;
-import org.slavicmyths.nethersmithing.NetherWeaponRules;
+import org.slavicmyths.content.weapons.nether.NetherWeaponRules;
 public final class NetherWeaponsOffline {
  public static void main(String[] args){int checks=0;
   // Native arrow rounding at different flight speeds; raw damage must not grow with speed or be rounded down.

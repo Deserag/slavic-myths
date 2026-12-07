@@ -4,19 +4,24 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.slavicmyths.desert.DesertWeaponSpec;
-import org.slavicmyths.marine.MarineWeaponState;
-import org.slavicmyths.nethersmithing.NetherWeaponSpec;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeaponHud;
+import org.slavicmyths.content.weapons.desert.DesertWeaponSpec;
+import org.slavicmyths.content.weapons.desert.DesertWeaponHud;
+import org.slavicmyths.content.weapons.marine.MarineWeaponSpec;
+import org.slavicmyths.content.weapons.marine.MarineWeaponHud;
+import org.slavicmyths.content.weapons.nether.NetherWeaponSpec;
+import org.slavicmyths.content.weapons.nether.NetherWeaponHud;
 import org.slavicmyths.combat.cooldowns.IndependentCooldownState;
-import org.slavicmyths.savanna.SteppeWeaponSpec;
-import org.slavicmyths.winter.WinterWeaponSpec;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponHud;
+import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
+import org.slavicmyths.content.weapons.winter.WinterWeaponHud;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.slot;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.READY;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.NATIVE;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.KEY;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.INDEPENDENT;
-import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.MAX_DEADLINE;
-import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.MAX_WITH_INDEPENDENT;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.FROST;
 import static org.slavicmyths.content.weapons.WeaponHudSlot.Kind.NIGHT;
 
@@ -59,63 +64,29 @@ public final class WeaponHudCatalog {
 
     private static Map<String, Entry> build() {
         var result = new LinkedHashMap<String, Entry>();
-        for(var definition:org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.values()) {
-            var slots=new java.util.ArrayList<WeaponHudSlot>();
-            for(int i=0;i<definition.skills.size();i++) {
-                boolean nativeShot=definition==org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.BOW
-                        ||definition==org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.CROSSBOW;
-                slots.add(nativeShot?slot(definition.icon(i),definition.keyLabel(i),NATIVE)
-                        :slot(definition.icon(i),definition.keyLabel(i),KEY,definition.key(i)));
-            }
-            add(result,definition.id,slots);
+        for (var definition : BadlandsWeaponSpec.values()) {
+            add(result, definition.id, BadlandsWeaponHud.slots(definition));
         }
 
         for (var definition : SteppeWeaponSpec.values()) {
-            var normal = steppe(definition, false);
-            add(result, definition.id, definition == SteppeWeaponSpec.SKARAPEYA_BLADE ? Mode.SPLIT : Mode.NONE, normal, steppe(definition, true));
+            var normal = SteppeWeaponHud.slots(definition, false);
+            add(result, definition.id, definition == SteppeWeaponSpec.SKARAPEYA_BLADE ? Mode.SPLIT : Mode.NONE, normal, SteppeWeaponHud.slots(definition, true));
         }
         for (var definition : WinterWeaponSpec.values()) {
-            add(result, definition.id, definition == WinterWeaponSpec.QUEEN ? Mode.STAFF : Mode.NONE, winter(definition, false), winter(definition, true));
+            add(result, definition.id, definition == WinterWeaponSpec.QUEEN ? Mode.STAFF : Mode.NONE, WinterWeaponHud.slots(definition, false), WinterWeaponHud.slots(definition, true));
         }
         add(result, "steppe_veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
-        add(result, "scorpion_double_sting", List.of(slot("scorpion_double_strike", "R", KEY, DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))));
-        add(result, "stinger_dagger", List.of(slot("dagger_throw", "R", KEY, DesertWeaponSpec.cooldownKey("stinger_dagger",1))));
-        add(result, "sand_sling", List.of(slot("sling_shot", "R", KEY, DesertWeaponSpec.cooldownKey("sand_sling",1))));
-        add(result, "desert_glass_blade", List.of(slot("glass_dash", "R", KEY, DesertWeaponSpec.cooldownKey("desert_glass_blade",1))));
-        add(result, "hala_solar_staff", List.of(slot("hala_beam", "R", INDEPENDENT, IndependentCooldownState.key("hala_solar_staff",false)),
-                slot("hala_burst", "S+R", INDEPENDENT, IndependentCooldownState.key("hala_solar_staff",true))));
-        add(result, "dune_mace", List.of(slot("dune_wave", "R", KEY, DesertWeaponSpec.cooldownKey("dune_mace",1)),
-                slot("dune_smash", "S+R", KEY, DesertWeaponSpec.cooldownKey("dune_mace",2))));
-        add(result, "mirage_bow", List.of(slot("mirage_draw", "R", NATIVE),
-                slot("mirage_trishot", "S+L", KEY, DesertWeaponSpec.cooldownKey("mirage_bow",1)),
-                slot("mirage_pierce", "S+R", KEY, DesertWeaponSpec.cooldownKey("mirage_bow",2))));
-        add(result, "quicksand_whip", List.of(slot("whip_pull", "R", KEY, DesertWeaponSpec.cooldownKey("quicksand_whip",1)),
-                slot("whip_sweep", "S+R", KEY, DesertWeaponSpec.cooldownKey("quicksand_whip",2))));
-        add(result, "colony_scepter", List.of(slot("colony_summon", "R", KEY, DesertWeaponSpec.cooldownKey("colony_scepter",1)),
-                slot("colony_swarm", "S+R", KEY, DesertWeaponSpec.cooldownKey("colony_scepter",2)),
-                slot("colony_command", "S+L", KEY, DesertWeaponSpec.cooldownKey("colony_scepter",3))));
-        add(result, "four_winds_fists", List.of(slot("winds_punch", "R", KEY, DesertWeaponSpec.cooldownKey("four_winds_fists",1)),
-                slot("winds_barrage", "S+R", KEY, DesertWeaponSpec.cooldownKey("four_winds_fists",2)),
-                slot("winds_crush", "S+L", KEY, DesertWeaponSpec.cooldownKey("four_winds_fists",3))));
-        add(result, "lamya_weapon", List.of(slot("lamya_fire", "R", KEY, DesertWeaponSpec.cooldownKey("lamya_weapon",1)),
-                slot("lamya_solar", "S+R", KEY, DesertWeaponSpec.cooldownKey("lamya_weapon",2)),
-                slot("lamya_vortex", "S+L", KEY, DesertWeaponSpec.cooldownKey("lamya_weapon",3))));
-        add(result, "buried_hammer", List.of(slot("hammer_slam", "R", KEY, DesertWeaponSpec.cooldownKey("buried_hammer",1)),
-                slot("hammer_quicksand", "S+R", KEY, DesertWeaponSpec.cooldownKey("buried_hammer",2)),
-                slot("hammer_pillars", "S+L", KEY, DesertWeaponSpec.cooldownKey("buried_hammer",3))));
+        for (var definition : DesertWeaponSpec.values()) {
+            add(result, definition.id, DesertWeaponHud.slots(definition));
+        }
         add(result, "ice_healing_staff", List.of(slot("ice_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
                 slot("ice_heal_area", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,true))));
         add(result, "fire_healing_staff", List.of(slot("fire_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
                 slot("fire_heal_area", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,true))));
-        add(result, "abyss_staff", List.of(slot("abyss_staff_shot", "R", KEY, MarineWeaponState.cooldownKey("staffShot")),
-                slot("abyss_staff_bubble", "S+L", KEY, MarineWeaponState.cooldownKey("bubble")),
-                slot("abyss_staff_vortex", "S+R", KEY, MarineWeaponState.cooldownKey("vortex"))));
-        add(result, "storm_anchor", List.of(slot("storm_anchor_cast", "R", KEY, MarineWeaponState.cooldownKey("anchor")),
-                slot("storm_anchor_slam", "S+R", KEY, MarineWeaponState.cooldownKey("slam"))));
-        add(result, "pharaohka_trident", List.of(slot("pharaohka_trident_throw", "R", NATIVE),
-                slot("pharaohka_trident_wave", "S+R", KEY, MarineWeaponState.cooldownKey("wave"))));
-        add(result, "storm_harpoon", List.of(slot("storm_harpoon_throw", "R", INDEPENDENT, IndependentCooldownState.key("storm_harpoon",false)),
-                slot("storm_harpoon_tether", "S+R", MAX_WITH_INDEPENDENT, "MarineHarpoonReady", IndependentCooldownState.key("storm_harpoon",true))));
+        for (var definition : List.of(MarineWeaponSpec.STAFF, MarineWeaponSpec.ANCHOR,
+                MarineWeaponSpec.TRIDENT, MarineWeaponSpec.HARPOON, MarineWeaponSpec.SHIELD)) {
+            add(result, definition.id, MarineWeaponHud.slots(definition));
+        }
         add(result, "morozko_staff", List.of(slot("morozko_staff_bolt", "L", FROST, "BoltReady"),
                 slot("morozko_staff_stream", "R", FROST, "StreamReady"),
                 slot("morozko_staff_icicles", "S+L", FROST, "IcicleReady"),
@@ -142,16 +113,11 @@ public final class WeaponHudCatalog {
                 slot("nine_mor_spear_sweep", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,true))));
         add(result, "nine_mor_axe", List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),
                 slot("nine_mor_axe_execution", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,true))));
-        add(result, "ashen_greatsword", List.of(slot("ashen_greatsword_blow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("ashen_greatsword"))));
-        add(result, "volcanic_heart_flail", List.of(slot("shot", "R", NATIVE),
-                slot("volcanic_heart_strike", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("volcanic_heart_flail"))));
-        add(result, "navya_ostroga", List.of(slot("navya_ostroga_lunge", "R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("navya_ostroga"))));
-        add(result, "shadow_throwing_knife", List.of(slot("shot", "R", INDEPENDENT, IndependentCooldownState.key("shadow_throwing_knife",false)),
-                slot("shadow_throwing_knife_curse", "S+R", MAX_WITH_INDEPENDENT, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("shadow_throwing_knife"), IndependentCooldownState.key("shadow_throwing_knife",true))));
-        add(result, "infernal_bow", List.of(slot("native_bow_draw", "R", NATIVE),
-                slot("infernal_bow_flame_arrow", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("infernal_bow"))));
-        add(result, "empowered_infernal_bow", List.of(slot("native_bow_draw", "R", NATIVE),
-                slot("empowered_infernal_bow_chainfire", "S+R", MAX_DEADLINE, NetherWeaponSpec.HUD_READY, NetherWeaponSpec.stackDeadlineKey("empowered_infernal_bow"))));
+        for (var definition : List.of(NetherWeaponSpec.GREATSWORD, NetherWeaponSpec.FLAIL,
+                NetherWeaponSpec.OSTROGA, NetherWeaponSpec.KNIFE, NetherWeaponSpec.BOW,
+                NetherWeaponSpec.EMPOWERED_BOW)) {
+            add(result, definition.id, NetherWeaponHud.slots(definition));
+        }
         add(result, "storm_staff", List.of(slot("storm_staff_thunder_pulse", "R", NATIVE)));
         add(result, "veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
         add(result, "likho_staff", List.of(slot("likho_staff_morok_eye", "R", NATIVE)));
@@ -172,23 +138,12 @@ public final class WeaponHudCatalog {
         add(result, "victor_spear", List.of(slot("victor_spear_marked_followup", "L", NATIVE)));
         add(result, "thunder_axe", List.of(slot("thunder_axe_passive_lightning", "", NATIVE)));
         add(result, "thunder_spear", List.of(slot("thunder_spear_passive_discharge", "", NATIVE)));
-        add(result, "zhelva_shield", List.of(slot("zhelva_shield_perfect_guard", "R", KEY, "MarineGuardReady")));
         return java.util.Collections.unmodifiableMap(result);
     }
 
-    private static List<WeaponHudSlot> steppe(SteppeWeaponSpec definition, boolean split) {
-        return definition.hudSlots().stream().map(row -> switch(row.readiness()) {
-            case DEADLINE -> slot(row.icon(split), row.label(), KEY, definition.cooldownKey(row.action()));
-            case VANILLA -> slot(row.icon(split), row.label(), NATIVE);
-            case PASSIVE -> slot(row.icon(split), row.label(), READY);
-        }).toList();
-    }
 
-    private static List<WeaponHudSlot> winter(WinterWeaponSpec definition, boolean staff) {
-        return definition.hudSlots(staff).stream().map(row -> row.deadline()
-                ? slot(row.icon(), row.label(), KEY, definition.cooldownKey(row.action(), staff))
-                : slot(row.icon(), row.label(), READY)).toList();
-    }
+
+
 
     private WeaponHudCatalog() {}
 }

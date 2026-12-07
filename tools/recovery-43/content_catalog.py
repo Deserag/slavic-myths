@@ -35,7 +35,7 @@ def main():
       'Полоз, зимние боссы':['poloz/PolozContent.java','poloz/PolozEvents.java','morozko/FrostContent.java','karachun/NightContent.java'],
       'Святыни, хранители, Горыныч и оберег':['sanctuary/SanctuaryContent.java','guardians/GuardianContent.java','serpenthill/HillContent.java','gorynych/GorynychContent.java','winters/WintersContent.java'],
       'Классы и финальные способности':['rpg/classes/ClassDefinitions.java','rpg/classes/ClassUltimates.java','rpg/classes/ClassState.java'],
-      'Оружие, броня, руны':['combat/WeaponCatalog.java','combat/RareWeapons.java','equipment/UniqueEquipment.java','rpg/Runes.java','rpg/RareRunes.java','rpg/RuneFoundation.java'],
+      'Оружие, броня, руны':['content/weapons/WeaponCatalog.java','content/weapons/RareWeapons.java','equipment/UniqueEquipment.java','rpg/Runes.java','rpg/RareRunes.java','rpg/RuneFoundation.java'],
       'Земледелие, сад, животные':['farming/Farming.java','garden/Gardens.java','husbandry/Husbandry.java'],
       'Кухня, напитки, текстиль':['kitchen/KitchenII.java','brewing/Brewing.java','textile/Textiles.java'],
       'Мебель, хранение, деревни':['furniture/Furniture.java','storage/Household.java','village/VillageRoles.java','village/VillageFoundation.java'],

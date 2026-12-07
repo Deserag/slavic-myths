@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slavicmyths.combat.IndependentWeaponCooldowns;
-import org.slavicmyths.nethersmithing.NetherSkills;
+import org.slavicmyths.content.weapons.nether.NetherSkills;
 
 @GameTestHolder("slavicmyths_marine_armor")
 @PrefixGameTestTemplate(false)

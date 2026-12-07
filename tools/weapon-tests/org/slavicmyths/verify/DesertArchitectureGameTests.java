@@ -8,7 +8,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.WeaponInputHandler;
-import org.slavicmyths.desert.DesertWeaponItem;
+import org.slavicmyths.content.weapons.desert.DesertWeaponItem;
 import org.slavicmyths.rpg.PathData;
 
 /** Actual execution checks; also runnable against the original integration implementation. */

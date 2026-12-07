@@ -263,8 +263,8 @@ public final class ClientSetup {
             }
             net.minecraft.client.renderer.item.ItemProperties.register(ModItems.ICE_CROSSBOW.get(),net.minecraft.resources.ResourceLocation.withDefaultNamespace("charged"),(stack,level,entity,seed)->net.minecraft.world.item.CrossbowItem.isCharged(stack)?1:0);
 
-            net.minecraft.client.renderer.item.ItemProperties.register(ModItems.ICE_CROSSBOW.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_charged"),(stack,level,entity,seed)->org.slavicmyths.winter.WinterRanged.charged(stack)?1:0);
-            net.minecraft.client.renderer.item.ItemProperties.register(ModItems.ICE_QUEEN_SPEAR_STAFF.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","staff_mode"),(stack,level,entity,seed)->org.slavicmyths.winter.WinterLegendItem.staffMode(stack)?1:0);
+            net.minecraft.client.renderer.item.ItemProperties.register(ModItems.ICE_CROSSBOW.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_charged"),(stack,level,entity,seed)->org.slavicmyths.content.weapons.winter.WinterRanged.charged(stack)?1:0);
+            net.minecraft.client.renderer.item.ItemProperties.register(ModItems.ICE_QUEEN_SPEAR_STAFF.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","staff_mode"),(stack,level,entity,seed)->org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(stack)?1:0);
             org.slavicmyths.ships.client.RaftClient.itemProperties();
 
             net.minecraft.client.renderer.Sheets.addWoodType(org.slavicmyths.garden.Gardens.APPLE_TYPE);

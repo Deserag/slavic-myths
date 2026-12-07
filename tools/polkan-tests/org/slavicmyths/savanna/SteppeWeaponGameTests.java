@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.WeaponInputHandler;
 import org.slavicmyths.combat.WeaponProjectile;
-import org.slavicmyths.savanna.SteppeWeapons.Kind;
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind;
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)
 public final class SteppeWeaponGameTests {

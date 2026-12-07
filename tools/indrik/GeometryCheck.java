@@ -1,4 +1,5 @@
 import org.slavicmyths.desert.*;
+
 import static org.slavicmyths.desert.IndrikRules.*;
 public class GeometryCheck {
  static void check(boolean value,String message){if(!value)throw new AssertionError(message);}

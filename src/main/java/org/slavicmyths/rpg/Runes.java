@@ -18,8 +18,8 @@ public final class Runes {
  public static boolean heavy(ItemStack s){return tagged(s,"rune_heavy")||s.getItem() instanceof AxeItem;}
  public static boolean armor(ItemStack s){return s.getItem() instanceof ArmorItem a&&a.getType()!=ArmorItem.Type.BODY;}
  public static String category(ItemStack s){
-  if(s.is(org.slavicmyths.marine.MarineWeapons.ANCHOR.get()))return "heavy";
-  if(s.is(org.slavicmyths.marine.MarineWeapons.STAFF.get()))return "staff";
+  if(s.is(org.slavicmyths.content.weapons.marine.MarineWeapons.ANCHOR.get()))return "heavy";
+  if(s.is(org.slavicmyths.content.weapons.marine.MarineWeapons.STAFF.get()))return "staff";
   // Armor stores runes, but is never classified as a combat weapon.
   if(s.isEmpty()||s.getItem() instanceof ArmorItem)return "";
   if(s.is(org.slavicmyths.ninemor.NineMorContent.SPEAR.get()))return "spear";
@@ -38,15 +38,15 @@ public final class Runes {
   for(String c:new String[]{"staff","dagger","spear","heavy","sword"})if(tagged(s,"rune_"+c))return c;
   Item i=s.getItem();if(i instanceof BowItem||i instanceof CrossbowItem)return "bow";if(i instanceof ShieldItem)return "shield";if(i instanceof AxeItem||i instanceof net.minecraft.world.item.MaceItem||i instanceof org.slavicmyths.combat.MaceItem)return "heavy";if(i instanceof TridentItem)return "spear";if(i instanceof SwordItem)return "sword";return "";
  }
- public static int capacity(ItemStack s){if(org.slavicmyths.marine.MarineWeaponRules.weapon(s))return 3;
+ public static int capacity(ItemStack s){if(org.slavicmyths.content.weapons.marine.MarineWeaponRules.weapon(s))return 3;
   if(s.is(org.slavicmyths.ninemor.NineMorContent.SPEAR.get())||s.is(org.slavicmyths.ninemor.NineMorContent.AXE.get())||s.is(org.slavicmyths.ninemor.NineMorContent.SHIELD.get()))return 4;
   if(s.getItem() instanceof org.slavicmyths.posad.boss.ShackledSickleItem)return 3;
   if(s.getItem() instanceof org.slavicmyths.sisters.BossRewardWeapons.Weapon||s.getItem() instanceof org.slavicmyths.sisters.GneteyaGreatHammer)return 3;
-  if(s.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow.Empowered)return 3;
+  if(s.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow.Empowered)return 3;
  if(s.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff)return 3;
  if(s.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece)return 3;
    if(s.getItem() instanceof org.slavicmyths.marine.MarineArmor.Piece)return 3;
-  if(org.slavicmyths.nethersmithing.NetherWeapons.owns(s))return 2;
+  if(org.slavicmyths.content.weapons.nether.NetherWeapons.owns(s))return 2;
   if(s.getItem() instanceof org.slavicmyths.nethersmithing.NetherArmor.Piece p)return org.slavicmyths.nethersmithing.NetherArmorRules.sockets(p.king,p.getType());
   if(org.slavicmyths.industry.ChudTools.multi(s)||s.is(org.slavicmyths.industry.ChudTools.PICKAXE.get()))return 2;
   if(org.slavicmyths.equipment.UniqueEquipment.unique(s))return 3;
@@ -87,9 +87,9 @@ public final class Runes {
  public static void write(ItemStack s,int slots,List<String> runes){org.slavicmyths.item.ItemState.runes(s,slots,runes);}
  public static int cost(net.minecraft.world.entity.player.Player p,int base){return p.isCreative()?0:PathData.data(p).getCompound("Skills").getInt("rune_knowledge")>0?Math.max(1,(int)Math.ceil(base*.85)):base;}
  public static String rune(ItemStack stack){var key=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());if(!key.getNamespace().equals("slavicmyths"))return "";for(String id:org.slavicmyths.industry.MiningRunes.IDS)if(key.getPath().equals(org.slavicmyths.industry.MiningRunes.itemId(id)))return id;if(key.getPath().equals("frost_resistance_rune"))return "frost_resistance";if(key.getPath().equals("frost_rune"))return "frost";if(key.getPath().equals("rune_of_waning"))return "waning";String id=key.getPath().startsWith("rune_")?key.getPath().substring(5):"";return Arrays.asList(IDS).contains(id)?id:"";}
- public static Item forgeMaterial(ItemStack weapon){if(weapon.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));if(weapon.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));if(weapon.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow.Empowered&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));return slots(weapon)==0?Items.IRON_INGOT:slots(weapon)==1?ModItems.SILVER_INGOT.get():ModItems.PERUNITE.get();}
+ public static Item forgeMaterial(ItemStack weapon){if(weapon.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));if(weapon.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));if(weapon.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow.Empowered&&slots(weapon)==2)return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","roasted_runnik"));return slots(weapon)==0?Items.IRON_INGOT:slots(weapon)==1?ModItems.SILVER_INGOT.get():ModItems.PERUNITE.get();}
  public static int forgeCount(ItemStack weapon){return slots(weapon)==1?2:3;}
- public static Item extra(ItemStack weapon){if(weapon.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();if(weapon.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();if(weapon.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow.Empowered&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();return slots(weapon)==0?null:slots(weapon)==1?ModItems.ANCIENT_SIGN.get():ModItems.OVINNIK_CLAW.get();}
+ public static Item extra(ItemStack weapon){if(weapon.getItem() instanceof org.slavicmyths.morovoy.MorovoyStaff.Staff&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();if(weapon.getItem() instanceof org.slavicmyths.sisters.SistersArmor.Piece&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();if(weapon.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow.Empowered&&slots(weapon)==2)return org.slavicmyths.sisters.SistersContent.NETHER_SOUL_IV.get();return slots(weapon)==0?null:slots(weapon)==1?ModItems.ANCIENT_SIGN.get():ModItems.OVINNIK_CLAW.get();}
  public static int inventoryCount(net.minecraft.world.entity.player.Player p,Item item){int n=0;for(int i=0;i<p.getInventory().getContainerSize();i++)if(p.getInventory().getItem(i).is(item))n+=p.getInventory().getItem(i).getCount();return n;}
  public static int operationCost(net.minecraft.world.entity.player.Player p,ItemStack weapon,int action){return cost(p,action==0?new int[]{6,15,28}[Math.min(2,slots(weapon))]:action==1?7:2);}
  public static net.minecraft.network.chat.Component blocker(net.minecraft.world.entity.player.Player p,Container inv,int action){

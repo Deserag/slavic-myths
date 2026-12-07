@@ -12,8 +12,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import org.slavicmyths.combat.abilities.LegendaryAbilityCatalog;
-import org.slavicmyths.savanna.SteppeWeaponSpec;
-import org.slavicmyths.winter.WinterWeaponSpec;
+import org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec;
+import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
 
 /** Uses GUI coordinates: an icon is exactly the vanilla inventory item's 16 GUI pixels. */
 @EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
@@ -131,8 +131,8 @@ public final class WeaponSkillHud {
         // The offhand shield keeps its own passive cooldown even if the main hand
         // is empty, vanilla, or has a different custom skill bar.
         var offhand=mc.player.getOffhandItem();
-        if(offhand.is(org.slavicmyths.marine.ZhelvaShield.ITEM.get())
-                && !stack.is(org.slavicmyths.marine.ZhelvaShield.ITEM.get())){
+        if(offhand.is(org.slavicmyths.content.weapons.marine.ZhelvaShield.ITEM.get())
+                && !stack.is(org.slavicmyths.content.weapons.marine.ZhelvaShield.ITEM.get())){
             var shieldTag=offhand.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             var g=event.getGuiGraphics();
             int x=6,y=g.guiHeight()-70;
@@ -147,8 +147,8 @@ public final class WeaponSkillHud {
         var steppe = SteppeWeaponSpec.byId(id.getPath());
         var winter = WinterWeaponSpec.byId(id.getPath());
         var flags = new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(
-                winter == WinterWeaponSpec.QUEEN && org.slavicmyths.winter.WinterLegendItem.staffMode(stack,tag),
-                steppe == SteppeWeaponSpec.SKARAPEYA_BLADE && org.slavicmyths.savanna.SteppeWeapons.split(stack,tag),
+                winter == WinterWeaponSpec.QUEEN && org.slavicmyths.content.weapons.winter.WinterLegendItem.staffMode(stack,tag),
+                steppe == SteppeWeaponSpec.SKARAPEYA_BLADE && org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(stack,tag),
                 id.getPath().equals("lomeya_hammer") && stack.is(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get())
                         && mc.player.getOffhandItem().isEmpty(),
                 tag.getInt("MorovoyStaffMode") == 1);

@@ -13,6 +13,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.slavicmyths.marine.*;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.MarineWeaponAbilities;
+import org.slavicmyths.content.weapons.marine.MarineHarpoons;
+import org.slavicmyths.content.weapons.marine.PharaohkaTrident;
+import org.slavicmyths.content.weapons.marine.ZhelvaShield;
+
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class MarineWeaponVisualCheck {
  static int ticks;static volatile int cameraId,targetId;

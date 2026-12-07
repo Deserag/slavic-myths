@@ -1,4 +1,7 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.content.weapons.steppe.SteppeWeapons;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;

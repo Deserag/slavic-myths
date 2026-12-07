@@ -1,4 +1,6 @@
 package org.slavicmyths.desert;
+
+import org.slavicmyths.content.weapons.desert.DesertWeaponTargeting;
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;

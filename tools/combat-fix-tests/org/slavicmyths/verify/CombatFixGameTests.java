@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.combat.*;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 import org.slavicmyths.registry.*;
 import org.slavicmyths.rpg.*;
 import org.slavicmyths.item.ItemState;

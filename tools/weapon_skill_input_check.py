@@ -36,7 +36,7 @@ def main() -> None:
         network=source("combat/WeaponInputNetwork.java")
         for token in ["event.setCanceled(true)","mc.screen != null","InteractionHand.MAIN_HAND","attackHeld","useHeld"]:require(router,token,"unified router")
         for token in ["Action.fromId", "player.getMainHandItem()", "handler.intercepts", "weapon_input_request", "player.isAlive()", "player.isSpectator()"]:require(network,token,"server validation")
-        for relative in ["marine/MarineWeapons.java","morovoy/MorovoyStaff.java","morozko/FrostStaff.java","karachun/NightScythe.java","ninemor/NineMorNamedItems.java","sisters/BossRewardWeapons.java"]:
+        for relative in ["content/weapons/marine/MarineWeapons.java","morovoy/MorovoyStaff.java","morozko/FrostStaff.java","karachun/NightScythe.java","ninemor/NineMorNamedItems.java","sisters/BossRewardWeapons.java"]:
             require(source(relative),"WeaponInputHandler",relative)
             require(source(relative),"onWeaponAction",relative)
         assert not (SOURCE / "marine/MarineWeaponControls.java").exists(),"obsolete marine payload route"
@@ -89,8 +89,8 @@ def main() -> None:
         "bandit/NightingaleDagger.java",
         "item/StormStaffItem.java",
         "poloz/PolozWhip.java",
-        "marine/MarineWeapons.java",
-        "nethersmithing/NetherWeapons.java",
+        "content/weapons/marine/MarineWeapons.java",
+        "content/weapons/nether/NetherWeapons.java",
     ):
         require(source(relative), "InteractionHand.MAIN_HAND", relative + " main hand")
 

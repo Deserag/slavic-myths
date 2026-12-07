@@ -57,12 +57,12 @@ public final class ThirdPersonWeaponMotion {
     }
     private static ResourceLocation id(String name){return ResourceLocation.fromNamespaceAndPath("slavicmyths",name);}
     @SubscribeEvent public static void additional(ModelEvent.RegisterAdditional event) {
-        for(String n:org.slavicmyths.nethersmithing.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail"))event.register(ModelResourceLocation.standalone(id("item/"+n+"_icon")));
+        for(String n:org.slavicmyths.content.weapons.nether.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail"))event.register(ModelResourceLocation.standalone(id("item/"+n+"_icon")));
     }
     private static final Map<String,BakedModel> ICONS=new HashMap<>();
     @SubscribeEvent public static void bake(ModelEvent.ModifyBakingResult event) {
         ICONS.clear();
-        for(String n:org.slavicmyths.nethersmithing.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail")){BakedModel icon=event.getModels().get(ModelResourceLocation.standalone(id("item/"+n+"_icon")));if(icon!=null)ICONS.put(n,icon);}
+        for(String n:org.slavicmyths.content.weapons.nether.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail")){BakedModel icon=event.getModels().get(ModelResourceLocation.standalone(id("item/"+n+"_icon")));if(icon!=null)ICONS.put(n,icon);}
         for(var entry:IDS.entrySet()){
             var item=BuiltInRegistries.ITEM.getOptional(id(entry.getKey()));
             if(item.isEmpty())continue;
@@ -88,7 +88,7 @@ public final class ThirdPersonWeaponMotion {
         }
         @Override public java.util.List<BakedModel> getRenderPasses(ItemStack stack,boolean fabulous){return java.util.List.of(this);}
         @Override public BakedModel applyTransform(ItemDisplayContext context,PoseStack pose,boolean left) {
-            if(context==ItemDisplayContext.GUI&&stack!=null&&org.slavicmyths.nethersmithing.NetherWeapons.owns(stack)){
+            if(context==ItemDisplayContext.GUI&&stack!=null&&org.slavicmyths.content.weapons.nether.NetherWeapons.owns(stack)){
                 BakedModel icon=ICONS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());if(icon!=null)return icon.applyTransform(context,pose,left);
             }
             BakedModel selected=originalModel.applyTransform(context,pose,left);

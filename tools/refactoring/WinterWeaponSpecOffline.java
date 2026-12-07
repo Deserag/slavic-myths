@@ -7,8 +7,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.slavicmyths.combat.abilities.WeaponActionSpec;
-import org.slavicmyths.winter.WinterWeaponSpec;
-import org.slavicmyths.winter.WinterWeaponState;
+import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
+import org.slavicmyths.content.weapons.winter.WinterWeaponState;
 
 /** Baseline is the exact pre-migration HUD order, keys and input ownership. */
 public final class WinterWeaponSpecOffline {

@@ -53,7 +53,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     @Override protected boolean canHitEntity(Entity entity) {
         Entity owner=getOwner();
         if(desertDamage>0&&(!(owner instanceof net.minecraft.server.level.ServerPlayer p)||!(entity instanceof LivingEntity t)||desertHits.contains(t.getUUID())||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE)))return false;
-        if(pairThrow&&owner instanceof net.minecraft.server.level.ServerPlayer p&&org.slavicmyths.savanna.SteppeWeapons.kind(getItem())!=null&&entity instanceof LivingEntity t&&!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE))return false;
+        if(pairThrow&&owner instanceof net.minecraft.server.level.ServerPlayer p&&org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(getItem())!=null&&entity instanceof LivingEntity t&&!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE))return false;
         if(summonedTarget!=null&&!summonedTarget.equals(entity.getUUID()))return false;
         if(playerThrown&&owner==null)return false; // Logout/dimension changes cannot bypass the owner's PvP/team rules.
         return super.canHitEntity(entity)&&(!(owner instanceof Player player)||!(entity instanceof LivingEntity living)||org.slavicmyths.rpg.Abilities.canHit(player,living));
@@ -63,14 +63,14 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
         Entity target=hit.getEntity(),owner=getOwner();
         if(desertDamage>0){
             if(owner instanceof net.minecraft.server.level.ServerPlayer p&&target instanceof LivingEntity t&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE)&&desertHits.add(t.getUUID())){
-                boolean needle=getPersistentData().getBoolean(org.slavicmyths.savanna.SteppeWeaponState.NEEDLE_KEY);
+                boolean needle=getPersistentData().getBoolean(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.NEEDLE_KEY);
                 if(t.hurt(MythDamageSources.caused(needle?"steppe_weapon_skill":getPersistentData().getBoolean("BadlandsWeaponShot")?"badlands_weapon_skill":"desert_weapon_skill",p),desertDamage)&&CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t)){
-                    if(needle)org.slavicmyths.savanna.SteppeWeaponSkills.needleHit(p,t,getPersistentData().getInt(org.slavicmyths.savanna.SteppeWeaponState.PROJECTILE_POISON_KEY));
+                    if(needle)org.slavicmyths.content.weapons.steppe.SteppeWeaponSkills.needleHit(p,t,getPersistentData().getInt(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.PROJECTILE_POISON_KEY));
                     if(desertPoison>0)t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,desertPoison),p);
                     if(desertKnockback){Vec3 d=t.position().subtract(p.position());t.knockback(.7,-d.x,-d.z);}
                 }
             }
-            if(org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this)&&target instanceof LivingEntity living)org.slavicmyths.badlands.rewards.BadlandsCombat.impact(this,hit.getLocation(),living);
+            if(org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this)&&target instanceof LivingEntity living)org.slavicmyths.content.weapons.badlands.BadlandsCombat.impact(this,hit.getLocation(),living);
             if(desertPierce<=0||desertHits.size()>desertPierce)discard();else {setPos(hit.getLocation().add(getDeltaMovement().normalize().scale(.15)));}
             return;
         }
@@ -90,7 +90,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     }
     @Override protected void onHitBlock(BlockHitResult hit) {
         if(resolved)return;
-        if(desertDamage>0){if(!level().isClientSide&&org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this))org.slavicmyths.badlands.rewards.BadlandsCombat.impact(this,hit.getLocation(),null);discard();return;}
+        if(desertDamage>0){if(!level().isClientSide&&org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this))org.slavicmyths.content.weapons.badlands.BadlandsCombat.impact(this,hit.getLocation(),null);discard();return;}
         if(summonedTarget!=null){discard();return;}
         super.onHitBlock(hit);
         if(!level().isClientSide){if(pairThrow)beginReturn();else if(isKnife()){if(loyalty()>0)beginReturn();else recover(false);}}
@@ -116,8 +116,8 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     @Override public void tick() {
         if(resolved){discard();return;}
         if(desertDamage>0&&!level().isClientSide){
-            if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.isSpectator()||++flightTicks>(org.slavicmyths.badlands.rewards.BadlandsCombat.basiliskShot(this)?80:40)){discard();return;}
-            if(level() instanceof ServerLevel w){if(getPersistentData().getBoolean(org.slavicmyths.savanna.SteppeWeaponState.NEEDLE_KEY))w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45F,.95F,.12F),.8F),getX(),getY(),getZ(),2,.04,.04,.04,0);else w.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,getX(),getY(),getZ(),1,.03,.03,.03,0);}
+            if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||p.isSpectator()||++flightTicks>(org.slavicmyths.content.weapons.badlands.BadlandsCombat.basiliskShot(this)?80:40)){discard();return;}
+            if(level() instanceof ServerLevel w){if(getPersistentData().getBoolean(org.slavicmyths.content.weapons.steppe.SteppeWeaponState.NEEDLE_KEY))w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.45F,.95F,.12F),.8F),getX(),getY(),getZ(),2,.04,.04,.04,0);else w.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT,getX(),getY(),getZ(),1,.03,.03,.03,0);}
             super.tick();return;
         }
         if(summonedTarget!=null&&level() instanceof ServerLevel w){

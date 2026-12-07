@@ -11,11 +11,11 @@ assets = root / "src/main/resources/assets/slavicmyths"
 def source(name):
     return (java / name).read_text(encoding="utf-8")
 
-spec = source("savanna/SteppeWeaponSpec.java")
-state = source("savanna/SteppeWeaponState.java")
+spec = source("content/weapons/steppe/SteppeWeaponSpec.java")
+state = source("content/weapons/steppe/SteppeWeaponState.java")
 hud = source("client/WeaponSkillHud.java")
-registry = source("savanna/SteppeWeapons.java")
-executor = source("savanna/SteppeWeaponSkills.java")
+registry = source("content/weapons/steppe/SteppeWeapons.java")
+executor = source("content/weapons/steppe/SteppeWeaponSkills.java")
 projectile = source("combat/WeaponProjectile.java")
 fixture = root / "tools/refactoring/fixtures/steppe-weapon-baseline.tsv"
 rows = [line.split("\t") for line in fixture.read_text(encoding="utf-8").splitlines()]
@@ -31,7 +31,7 @@ for key in ("SteppeSplit", "SteppePoison", "SteppeProjectile", "SteppeProjectile
     assert f'"{key}"' in state, key
     assert all(f'"{key}"' not in body for body in (registry, executor, projectile)), key
 for name in ("SteppeWeaponSpec", "SteppeWeaponState", "SteppeAbilityTuning", "SteppeActionQueue"):
-    body = source(f"savanna/{name}.java")
+    body = source(f"content/weapons/steppe/{name}.java" if name in ("SteppeWeaponSpec", "SteppeWeaponState", "SteppeAbilityTuning", "SteppeActionQueue") else f"savanna/{name}.java")
     assert not re.search(r"(?m)^import (?:net\.minecraft|net\.neoforged|org\.slavicmyths\.(?:client|registry))\.", body), name
 
 icons = {icon for row in rows for slot in row[14].split(";") for icon in slot.split("|")[:2]}

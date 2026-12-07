@@ -1,5 +1,9 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.content.weapons.winter.WinterCooldownMirror;
+
+import org.slavicmyths.content.weapons.winter.WinterWeaponState;
+
 import java.util.Random;
 import net.minecraft.nbt.CompoundTag;
 import org.slavicmyths.combat.abilities.WeaponActionSpec;

@@ -35,9 +35,9 @@ public final class GusliClient {
   Minecraft mc=Minecraft.getInstance();var p=mc.player;
   if(p==null||mc.level==null||!p.isAlive()||p.isUsingItem()
       ||!p.getOffhandItem().isEmpty()
-      ||org.slavicmyths.savanna.SteppeWeapons.kind(p.getMainHandItem())!=org.slavicmyths.savanna.SteppeWeapons.Kind.SKARAPEYA_GUSLI)return;
+      ||org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(p.getMainHandItem())!=org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind.SKARAPEYA_GUSLI)return;
   if(e.getHand()==net.minecraft.world.InteractionHand.OFF_HAND){if(e.getItemStack().isEmpty())e.setCanceled(true);return;}
-  if(org.slavicmyths.savanna.SteppeWeapons.kind(e.getItemStack())!=org.slavicmyths.savanna.SteppeWeapons.Kind.SKARAPEYA_GUSLI)return;
+  if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(e.getItemStack())!=org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind.SKARAPEYA_GUSLI)return;
   e.setCanceled(true);
   int sign=p.getMainArm()==net.minecraft.world.entity.HumanoidArm.LEFT?-1:1;
   float strum=Mth.sin((float)Math.sqrt(Mth.clamp(e.getSwingProgress(),0,1))*Mth.PI);

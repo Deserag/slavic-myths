@@ -2,8 +2,8 @@ package org.slavicmyths.badlands;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
-import org.slavicmyths.badlands.rewards.BadlandsWeapons;
-import org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeapons;
+import org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind;
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)
 public final class BadlandsRewardGameTests {

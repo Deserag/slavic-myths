@@ -1,5 +1,6 @@
 package org.slavicmyths.verify;
-import java.util.*;import java.nio.file.*;import com.google.gson.*;import com.mojang.blaze3d.vertex.PoseStack;import net.minecraft.world.entity.EquipmentSlot;import net.minecraft.world.item.*;import org.slavicmyths.nethersmithing.*;import org.slavicmyths.nethersmithing.client.NetherArmorClient;import org.slavicmyths.client.TrophyHeadsClient;
+import java.util.*;import java.nio.file.*;import com.google.gson.*;import com.mojang.blaze3d.vertex.PoseStack;import net.minecraft.world.entity.EquipmentSlot;import net.minecraft.world.item.*;import org.slavicmyths.nethersmithing.*;
+import org.slavicmyths.nethersmithing.client.NetherArmorClient;import org.slavicmyths.client.TrophyHeadsClient;
 /** Native humanoid models and actual ItemStack component/wear operations only, no game/world. */
 public final class NetherArmorOffline {
  static int checks;static void check(boolean b,String m){checks++;if(!b)throw new AssertionError(m);}

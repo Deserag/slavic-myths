@@ -318,7 +318,7 @@ public final class LegendaryExtraSkills {
                 return true;
             }
             case INFERNAL_QUICK,EMPOWERED_QUICK -> {
-                return held.getItem() instanceof org.slavicmyths.nethersmithing.InfernalBow bow
+                return held.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow bow
                     && bow.quickShot(p,held);
             }
         }

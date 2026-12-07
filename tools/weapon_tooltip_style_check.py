@@ -15,7 +15,7 @@ MYTAR = ROOT / "src/main/java/org/slavicmyths/posad/boss/ShackledSickleItem.java
 REWARD = ROOT / "src/main/java/org/slavicmyths/rewards/RewardContent.java"
 STORM = ROOT / "src/main/java/org/slavicmyths/item/StormStaffItem.java"
 MOROVOY = ROOT / "src/main/java/org/slavicmyths/morovoy/MorovoyStaff.java"
-INFERNAL = ROOT / "src/main/java/org/slavicmyths/nethersmithing/InfernalBow.java"
+INFERNAL = ROOT / "src/main/java/org/slavicmyths/content/weapons/nether/InfernalBow.java"
 GOLD = {"serpent_crossbow", "three_breath_crossbow", "morovoy_staff", "storm_anchor", "storm_harpoon"}
 
 

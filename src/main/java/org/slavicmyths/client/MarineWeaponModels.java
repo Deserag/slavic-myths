@@ -6,6 +6,10 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.slavicmyths.marine.*;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.PharaohkaTrident;
+import org.slavicmyths.content.weapons.marine.ZhelvaShield;
+
 /** Authored stepped voxel silhouettes from the approved ocean weapon sheet. Units are model pixels. */
 public final class MarineWeaponModels {
  static final int TEAL=0xff24bbc2,NAVY=0xff173b50,BRONZE=0xffb68b47,LIGHT=0xff72e6df,DARK=0xff26343d,WOOD=0xff4f3a2b;

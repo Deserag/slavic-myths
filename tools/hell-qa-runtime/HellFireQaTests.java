@@ -78,7 +78,7 @@ public final class HellFireQaTests {
                     }
                     target.invulnerableTime=0;target.setHealth(200);target.setRemainingFireTicks(0);
                     var flail=HellQaTests.item("volcanic_heart_flail");p.setItemInHand(InteractionHand.MAIN_HAND,flail);
-                    org.slavicmyths.nethersmithing.NetherSkills.release(p,flail,"volcanic_heart_flail",18);
+                    org.slavicmyths.content.weapons.nether.NetherSkills.release(p,flail,"volcanic_heart_flail",18);
                     HellQaTests.check(target.getHealth()==192&&target.getRemainingFireTicks()>=160,"Actual flail pulse damage/fire");
                     for(var q:List.of(center.east(),center.west(),center.north(),center.south()))
                         HellQaTests.check(w.getBlockState(q).is(Blocks.FIRE)&&TemporaryTerrain.leased(w,q),"Actual flail pulse missing surrounding fire "+q);

@@ -27,7 +27,7 @@ public final class CuriosAccessories implements ICurioRenderer {
             for(int i=0;i<org.slavicmyths.badlands.RegionalBadlandsAccessories.SPECS.size();i++){final int index=i;var spec=org.slavicmyths.badlands.RegionalBadlandsAccessories.SPECS.get(i);CuriosRendererRegistry.register(org.slavicmyths.badlands.RegionalBadlandsAccessories.item(spec.id()),()->new RegionalBadlandsAccessoryRenderer(spec,index));}
             CuriosRendererRegistry.register(org.slavicmyths.finist.FinistItems.QUIVER.get(), FinistQuiverRenderer::new);
             CuriosRendererRegistry.register(org.slavicmyths.savanna.SteppeCloak.ITEM.get(), SteppeCloakRenderer::new);
-            CuriosRendererRegistry.register(org.slavicmyths.badlands.rewards.BadlandsWeapons.item(org.slavicmyths.badlands.rewards.BadlandsWeapons.Kind.CROWN), BadlandsCrownRenderer::new);
+            CuriosRendererRegistry.register(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.CROWN), BadlandsCrownRenderer::new);
             CuriosRendererRegistry.register(org.slavicmyths.accessories.Accessories.ITEMS.get("podvey_belt").get(), () -> new NewAccessoryRenderer(true));
             CuriosRendererRegistry.register(org.slavicmyths.accessories.Accessories.ITEMS.get("leshy_necklace").get(), () -> new NewAccessoryRenderer(false));
             CuriosRendererRegistry.register(ModItems.POYAS_TUGARINA.get(), CuriosAccessories::new);

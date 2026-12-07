@@ -55,7 +55,7 @@ jobs:
       - name: Pure desert weapon contract regression
         run: |
           mkdir -p build/refactoring/desert
-          javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
+          javac --release 21 -d build/refactoring/desert src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/content/weapons/desert/DesertWeaponSpec.java tools/refactoring/DesertWeaponContractOffline.java
           java -cp build/refactoring/desert org.slavicmyths.refactoring.DesertWeaponContractOffline
       - name: Pure legendary ability numerical regression
         run: |
@@ -67,29 +67,29 @@ jobs:
       - name: Pure steppe weapon metadata regression
         run: |
           mkdir -p build/refactoring/steppe
-          javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/savanna/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/steppe src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/content/weapons/steppe/SteppeWeaponSpec.java tools/refactoring/SteppeWeaponSpecOffline.java
           java -cp build/refactoring/steppe org.slavicmyths.refactoring.SteppeWeaponSpecOffline
       - name: Pure steppe ability numerical regression
         run: |
           mkdir -p build/refactoring/steppe-tuning
-          javac --release 21 -d build/refactoring/steppe-tuning src/main/java/org/slavicmyths/savanna/SteppeAbilityTuning.java tools/refactoring/SteppeAbilityTuningOffline.java
+          javac --release 21 -d build/refactoring/steppe-tuning src/main/java/org/slavicmyths/content/weapons/steppe/SteppeAbilityTuning.java tools/refactoring/SteppeAbilityTuningOffline.java
           java -cp build/refactoring/steppe-tuning org.slavicmyths.refactoring.SteppeAbilityTuningOffline
       - name: Pure steppe delayed action lifecycle regression
         run: |
           mkdir -p build/refactoring/steppe-queue
-          javac --release 21 -d build/refactoring/steppe-queue src/main/java/org/slavicmyths/savanna/SteppeActionQueue.java tools/refactoring/SteppeActionQueueOffline.java
+          javac --release 21 -d build/refactoring/steppe-queue src/main/java/org/slavicmyths/content/weapons/steppe/SteppeActionQueue.java tools/refactoring/SteppeActionQueueOffline.java
           java -cp build/refactoring/steppe-queue org.slavicmyths.savanna.SteppeActionQueueOffline
       - name: Pure steppe saved mode contract regression
         run: |
           mkdir -p build/refactoring/steppe-state
-          javac --release 21 -d build/refactoring/steppe-state src/main/java/org/slavicmyths/savanna/SteppeWeaponState.java tools/refactoring/SteppeWeaponStateOffline.java
+          javac --release 21 -d build/refactoring/steppe-state src/main/java/org/slavicmyths/content/weapons/steppe/SteppeWeaponState.java tools/refactoring/SteppeWeaponStateOffline.java
           java -cp build/refactoring/steppe-state org.slavicmyths.refactoring.SteppeWeaponStateOffline
       - name: Steppe architectural and resource contract
         run: python tools/refactoring/steppe_contract_check.py
       - name: Pure winter weapon input and cooldown regression
         run: |
           mkdir -p build/refactoring/winter
-          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/winter/WinterWeaponState.java src/main/java/org/slavicmyths/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/winter src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/combat/abilities/WeaponActionSpec.java src/main/java/org/slavicmyths/content/weapons/winter/WinterWeaponState.java src/main/java/org/slavicmyths/content/weapons/winter/WinterAbilityTuning.java src/main/java/org/slavicmyths/content/weapons/winter/WinterWeaponSpec.java tools/refactoring/WinterWeaponSpecOffline.java
           java -cp build/refactoring/winter org.slavicmyths.refactoring.WinterWeaponSpecOffline tools/refactoring/fixtures/winter-weapon-baseline.tsv
       - name: Winter weapon tuning extraction regression
         run: python tools/refactoring/winter_tuning_check.py
@@ -98,7 +98,7 @@ jobs:
       - name: Nether weapon definitions and saved keys
         run: |
           mkdir -p build/refactoring/nether
-          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponSpec.java src/main/java/org/slavicmyths/nethersmithing/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
+          javac --release 21 -d build/refactoring/nether src/main/java/org/slavicmyths/combat/definitions/WeaponDefinition.java src/main/java/org/slavicmyths/content/weapons/nether/NetherWeaponSpec.java src/main/java/org/slavicmyths/content/weapons/nether/NetherWeaponRules.java tools/refactoring/NetherWeaponSpecOffline.java
           java -cp build/refactoring/nether org.slavicmyths.refactoring.NetherWeaponSpecOffline
       - name: Weapon input and tooltip presentation regression
         run: |

@@ -19,7 +19,7 @@ public final class ClayGolemMinion extends Monster {
   super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;
   if(getPersistentData().hasUUID("BadlandsPlayerOwner")){
    if(owner==null||!(w.getEntity(owner) instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator()||--life<=0||distanceToSqr(p)>1024){discard();return;}
-   var t=org.slavicmyths.badlands.rewards.BadlandsCombat.summonTarget(p,this);setTarget(t);
+   var t=org.slavicmyths.content.weapons.badlands.BadlandsCombat.summonTarget(p,this);setTarget(t);
    if(tickCount%10==0)getNavigation().moveTo(t==null?p:t,1);if(attack>0)attack--;
    if(t!=null&&attack==0&&distanceToSqr(t)<4&&hasLineOfSight(t)){t.hurt(org.slavicmyths.combat.MythDamageSources.periodic("badlands_weapon_skill",p),8);attack=25;swing(net.minecraft.world.InteractionHand.MAIN_HAND);}return;
   }

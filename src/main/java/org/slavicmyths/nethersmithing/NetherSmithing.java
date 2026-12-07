@@ -13,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import org.slavicmyths.registry.ModItems;
 import org.slavicmyths.combat.*;
+import org.slavicmyths.content.weapons.WeaponCatalog;
 
 /** #326/#330 available material chain and six existing diamond-form upgrades only. */
 public final class NetherSmithing {
