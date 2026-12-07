@@ -1,6 +1,6 @@
 # Slavic Myths — актуальные правила работы
 
-- Распределение следующего архитектурного этапа (2026-12-06): читать [ARCHITECTURE_WORK_SPLIT.md](ARCHITECTURE_WORK_SPLIT.md). Codex — экипировка/предметы; ChatGPT — сущности/боссы. Общие файлы изменять только адресно; игровые запуски на этом этапе не требуются.
+- Актуальное распределение (2026-12-07): перед работой читать [ARCHITECTURE_WORK_SPLIT.md](ARCHITECTURE_WORK_SPLIT.md) именно из `origin/refactor/architecture-audit` (`git fetch origin` / `git show origin/refactor/architecture-audit:ARCHITECTURE_WORK_SPLIT.md`), даже на старой рабочей ветке. Codex — предметы, производство, RPG; ChatGPT — сущности, мир, поселения, корабли. Классы — отдельная задача CLASS-REWORK-01, не менять баланс до согласования дизайна. Общие файлы только адресно; игровые запуски только по разрешению.
 
 ## Архитектурный рефакторинг — отдельная ветка (2026-12-05)
 
