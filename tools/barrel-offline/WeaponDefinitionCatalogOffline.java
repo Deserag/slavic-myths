@@ -69,7 +69,7 @@ public final class WeaponDefinitionCatalogOffline {
                 ||WeaponDefinitionCatalog.find(shortBow.id()).definition()!=shortBow
                 ||WeaponDefinitionCatalog.find(heavyBow.id()).definition()!=heavyBow)throw new AssertionError("Field bow profiles");
         checks++;
-        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=102)
+        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=163)
             throw new AssertionError("Typed definition coverage");
         checks++;
         System.out.println("Weapon definition catalog PASS: "+WeaponDefinitionCatalog.ids().size()+" declared IDs, "+checks+" membership and metadata assertions");

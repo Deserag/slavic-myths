@@ -75,70 +75,70 @@ public final class WeaponHudCatalog {
         for (var definition : WinterWeaponSpec.values()) {
             add(result, definition.id, definition == WinterWeaponSpec.QUEEN ? Mode.STAFF : Mode.NONE, WinterWeaponHud.slots(definition, false), WinterWeaponHud.slots(definition, true));
         }
-        add(result, "steppe_veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
+        add(result, NativeWeaponSpec.STEPPE_VELES_STAFF.id(), List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
         for (var definition : DesertWeaponSpec.values()) {
             add(result, definition.id, DesertWeaponHud.slots(definition));
         }
-        add(result, "ice_healing_staff", List.of(slot("ice_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
+        add(result, NativeWeaponSpec.ICE_HEALING_STAFF.id(), List.of(slot("ice_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
                 slot("ice_heal_area", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,true))));
-        add(result, "fire_healing_staff", List.of(slot("fire_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
+        add(result, NativeWeaponSpec.FIRE_HEALING_STAFF.id(), List.of(slot("fire_heal_self", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
                 slot("fire_heal_area", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,true))));
         for (var definition : List.of(MarineWeaponSpec.STAFF, MarineWeaponSpec.ANCHOR,
                 MarineWeaponSpec.TRIDENT, MarineWeaponSpec.HARPOON, MarineWeaponSpec.SHIELD)) {
             add(result, definition.id, MarineWeaponHud.slots(definition));
         }
-        add(result, "morozko_staff", List.of(slot("morozko_staff_bolt", "L", FROST, "BoltReady"),
-                slot("morozko_staff_stream", "R", FROST, "StreamReady"),
-                slot("morozko_staff_icicles", "S+L", FROST, "IcicleReady"),
-                slot("morozko_staff_wave", "S+R", FROST, "WaveReady")));
-        add(result, "karachun_scythe", List.of(slot("karachun_scythe_swing", "L", NIGHT, "SwingReady"),
-                slot("karachun_scythe_last_breath", "S+L", NIGHT, "BreathReady"),
-                slot("karachun_scythe_black_harvest", "S+R", NIGHT, "HarvestReady")));
-        add(result, "morovoy_staff", Mode.FIRE, List.of(slot("morovoy_staff_shot_mor", "L", KEY, "MorStaff25_bolt"),
+        add(result, NativeWeaponSpec.MOROZKO_STAFF.id(), List.of(slot("morozko_staff_bolt", "L", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_BOLT),
+                slot("morozko_staff_stream", "R", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_STREAM),
+                slot("morozko_staff_icicles", "S+L", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_ICICLE),
+                slot("morozko_staff_wave", "S+R", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_WAVE)));
+        add(result, NativeWeaponSpec.KARACHUN_SCYTHE.id(), List.of(slot("karachun_scythe_swing", "L", NIGHT, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.NIGHT_SWING),
+                slot("karachun_scythe_last_breath", "S+L", NIGHT, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.NIGHT_BREATH),
+                slot("karachun_scythe_black_harvest", "S+R", NIGHT, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.NIGHT_HARVEST)));
+        add(result, NativeWeaponSpec.MOROVOY_STAFF.id(), Mode.FIRE, List.of(slot("morovoy_staff_shot_mor", "L", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("bolt")),
                 slot("morovoy_staff_switch", "R", READY),
-                slot("morovoy_staff_flock", "S+L", KEY, "MorStaff25_flock"),
-                slot("morovoy_staff_area", "S+R", KEY, "MorStaff25_area")), List.of(slot("morovoy_staff_shot_fire", "L", KEY, "MorStaff25_bolt"),
+                slot("morovoy_staff_flock", "S+L", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("flock")),
+                slot("morovoy_staff_area", "S+R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("area"))), List.of(slot("morovoy_staff_shot_fire", "L", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("bolt")),
                 slot("morovoy_staff_switch", "R", READY),
-                slot("morovoy_staff_flock", "S+L", KEY, "MorStaff25_flock"),
-                slot("morovoy_staff_area", "S+R", KEY, "MorStaff25_area")));
-        add(result, "gneteya_great_hammer", List.of(slot("gneteya_crushing_blow", "S+R", KEY, "GneteyaSkillSlamReady"),
-                slot("gneteya_bone_fracture_radial", "S+L", KEY, "GneteyaSkillFractureReady"),
-                slot("gneteya_sentence", "R", KEY, "GneteyaSkillSentenceReady")));
-        add(result, "neveya_scythe", List.of(slot("neveya_scythe_reap", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.NEVEYA,false)),
+                slot("morovoy_staff_flock", "S+L", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("flock")),
+                slot("morovoy_staff_area", "S+R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy("area"))));
+        add(result, NativeWeaponSpec.GNETEYA_GREAT_HAMMER.id(), List.of(slot("gneteya_crushing_blow", "S+R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_SLAM),
+                slot("gneteya_bone_fracture_radial", "S+L", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_FRACTURE),
+                slot("gneteya_sentence", "R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_SENTENCE)));
+        add(result, NativeWeaponSpec.NEVEYA_SCYTHE.id(), List.of(slot("neveya_scythe_reap", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.NEVEYA,false)),
                 slot("neveya_scythe_slash", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.NEVEYA,true))));
-        add(result, "lomeya_hammer", Mode.DUAL, List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false))), List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
+        add(result, NativeWeaponSpec.LOMEYA_HAMMER.id(), Mode.DUAL, List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false))), List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
                 slot("lomeya_dual_fracture", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,true))));
         add(result, "lomeya_hammer_offhand", Mode.NONE, List.of(slot("lomeya_single_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false))), List.of(slot("lomeya_dual_wave", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,false)),
                 slot("lomeya_dual_fracture", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.LOMEYA,true))));
-        add(result, "nine_mor_spear", List.of(slot("nine_mor_spear_spears", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,false)),
+        add(result, NativeWeaponSpec.NINE_MOR_SPEAR.id(), List.of(slot("nine_mor_spear_spears", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,false)),
                 slot("nine_mor_spear_sweep", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.SPEAR,true))));
-        add(result, "nine_mor_axe", List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),
+        add(result, NativeWeaponSpec.NINE_MOR_AXE.id(), List.of(slot("nine_mor_axe_rift", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,false)),
                 slot("nine_mor_axe_execution", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.AXE,true))));
         for (var definition : List.of(NetherWeaponSpec.GREATSWORD, NetherWeaponSpec.FLAIL,
                 NetherWeaponSpec.OSTROGA, NetherWeaponSpec.KNIFE, NetherWeaponSpec.BOW,
                 NetherWeaponSpec.EMPOWERED_BOW)) {
             add(result, definition.id, NetherWeaponHud.slots(definition));
         }
-        add(result, "storm_staff", List.of(slot("storm_staff_thunder_pulse", "R", NATIVE)));
-        add(result, "veles_staff", List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
-        add(result, "likho_staff", List.of(slot("likho_staff_morok_eye", "R", NATIVE)));
-        add(result, "poloz_whip", List.of(slot("poloz_whip_spikes", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.POLOZ,false)),
+        add(result, NativeWeaponSpec.STORM_STAFF.id(), List.of(slot("storm_staff_thunder_pulse", "R", NATIVE)));
+        add(result, NativeWeaponSpec.VELES_STAFF.id(), List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
+        add(result, NativeWeaponSpec.LIKHO_STAFF.id(), List.of(slot("likho_staff_morok_eye", "R", NATIVE)));
+        add(result, NativeWeaponSpec.POLOZ_WHIP.id(), List.of(slot("poloz_whip_spikes", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.POLOZ,false)),
                 slot("poloz_whip_earth_rift", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.POLOZ,true))));
-        add(result, "tugarin_sword", List.of());
-        add(result, "nightingale_dagger", List.of(slot("nightingale_dagger_wind_gust", "R", NATIVE)));
-        add(result, "pool_spear", List.of(slot("pool_spear_underwater_dash", "R", NATIVE)));
-        add(result, "mytar_shackled_sickle", List.of(slot("mytar_shackled_sickle_throw", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.MYTAR,false)),
+        add(result, NativeWeaponSpec.TUGARIN_SWORD.id(), List.of());
+        add(result, NativeWeaponSpec.NIGHTINGALE_DAGGER.id(), List.of(slot("nightingale_dagger_wind_gust", "R", NATIVE)));
+        add(result, NativeWeaponSpec.POOL_SPEAR.id(), List.of(slot("pool_spear_underwater_dash", "R", NATIVE)));
+        add(result, NativeWeaponSpec.MYTAR_SHACKLED_SICKLE.id(), List.of(slot("mytar_shackled_sickle_throw", "R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.MYTAR,false)),
                 slot("mytar_shackled_sickle_chain_break", "S+R", INDEPENDENT, IndependentCooldownState.key(IndependentCooldownState.MYTAR,true))));
-        add(result, "nine_mor_shield", List.of(slot("nine_mor_shield_soul_dome", "S+R", KEY, "SlavicNineMorDomeReady")));
-        add(result, "three_breath_crossbow", List.of(slot("three_breath_crossbow_triple_volley", "R", READY),
+        add(result, "nine_mor_shield", List.of(slot("nine_mor_shield_soul_dome", "S+R", KEY, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.NINE_MOR_DOME)));
+        add(result, NativeWeaponSpec.THREE_BREATH_CROSSBOW.id(), List.of(slot("three_breath_crossbow_triple_volley", "R", READY),
                 slot("three_breath_crossbow_mode_switch", "S+R", READY),
                 slot("three_breath_crossbow_mode_switch", "S+L", READY)));
-        add(result, "serpent_crossbow", List.of(slot("serpent_crossbow_serpent_bolt", "R", NATIVE)));
-        add(result, "finist_bow", List.of(slot("finist_bow_homing_target", "R", READY),
+        add(result, NativeWeaponSpec.SERPENT_CROSSBOW.id(), List.of(slot("serpent_crossbow_serpent_bolt", "R", NATIVE)));
+        add(result, NativeWeaponSpec.FINIST_BOW.id(), List.of(slot("finist_bow_homing_target", "R", READY),
                 slot("finist_bow_manual_aim", "S+R", READY)));
-        add(result, "victor_spear", List.of(slot("victor_spear_marked_followup", "L", NATIVE)));
-        add(result, "thunder_axe", List.of(slot("thunder_axe_passive_lightning", "", NATIVE)));
-        add(result, "thunder_spear", List.of(slot("thunder_spear_passive_discharge", "", NATIVE)));
+        add(result, NativeWeaponSpec.VICTOR_SPEAR.id(), List.of(slot("victor_spear_marked_followup", "L", NATIVE)));
+        add(result, NativeWeaponSpec.THUNDER_AXE.id(), List.of(slot("thunder_axe_passive_lightning", "", NATIVE)));
+        add(result, NativeWeaponSpec.THUNDER_SPEAR.id(), List.of(slot("thunder_spear_passive_discharge", "", NATIVE)));
         return java.util.Collections.unmodifiableMap(result);
     }
 

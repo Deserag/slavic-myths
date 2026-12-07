@@ -16,7 +16,7 @@ import net.minecraft.world.item.TooltipFlag;
 import org.slavicmyths.registry.ModSounds;
 /** Broad short blade: 14 damage, 2 attacks/sec, 700 uses. Instant gust keeps distance. */
 public final class NightingaleDagger extends SwordItem {
-    public NightingaleDagger(Properties p){super(Tiers.IRON,p.durability(700).attributes(SwordItem.createAttributes(Tiers.IRON,11,-2F)));}
+    public NightingaleDagger(Properties p){super(Tiers.IRON,p.durability(org.slavicmyths.content.weapons.WeaponDefaults.DURABILITY.get("nightingale_dagger")).attributes(SwordItem.createAttributes(Tiers.IRON,11,-2F)));}
     @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand h){
         ItemStack stack=p.getItemInHand(h);
         if(h!=InteractionHand.MAIN_HAND)return InteractionResultHolder.pass(stack);

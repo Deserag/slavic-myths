@@ -28,7 +28,7 @@ import org.joml.Vector3f;
 public final class NineMorRewardAbilities {
  private static final String LAST="SlavicNineMorLastVictim";
  private static final String BARRIER="SlavicNineMorBarrierReady";
- private static final String DOME="SlavicNineMorDomeReady";
+ private static final String DOME=org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.NINE_MOR_DOME;
  @SubscribeEvent public static void syncShieldHud(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event){
   if(!(event.getEntity() instanceof ServerPlayer p))return;
   ItemStack stack=p.getMainHandItem();if(!stack.is(NineMorContent.SHIELD.get()))return;

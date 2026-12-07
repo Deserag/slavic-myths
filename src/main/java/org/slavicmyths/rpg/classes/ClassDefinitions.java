@@ -7,6 +7,15 @@ public final class ClassDefinitions {
     public enum Kind { ACTIVE, PASSIVE, TRIGGER, EVOLUTION }
     public record Skill(String id,String base,Kind kind,int level,String prerequisite,int prerequisiteRank,String branch,
                         int[] cooldown,int[] duration,double[] range,double[] power) {
+        public Skill {
+            cooldown=cooldown.clone();duration=duration.clone();range=range.clone();power=power.clone();
+            if(cooldown.length!=3||duration.length!=3||range.length!=3||power.length!=3)
+                throw new IllegalArgumentException("Class skill ranks must have exactly three values: "+id);
+        }
+        @Override public int[] cooldown(){return cooldown.clone();}
+        @Override public int[] duration(){return duration.clone();}
+        @Override public double[] range(){return range.clone();}
+        @Override public double[] power(){return power.clone();}
         public int maxRank(){return kind==Kind.EVOLUTION?1:3;}
         public int cooldown(int rank){return cooldown[Math.max(0,Math.min(2,rank-1))];}
         public int duration(int rank){return duration[Math.max(0,Math.min(2,rank-1))];}

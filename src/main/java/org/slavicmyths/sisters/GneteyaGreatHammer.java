@@ -38,9 +38,9 @@ public final class GneteyaGreatHammer extends SwordItem {
     private static final String SLAM_READY = "GneteyaGreatHammerReady";
     private static final String FRACTURE_READY = "GneteyaGreatHammerFractureReady";
     private static final String SENTENCE_READY = "GneteyaGreatHammerSentenceReady";
-    private static final String SLAM_HUD = "GneteyaSkillSlamReady";
-    private static final String FRACTURE_HUD = "GneteyaSkillFractureReady";
-    private static final String SENTENCE_HUD = "GneteyaSkillSentenceReady";
+    private static final String SLAM_HUD = org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_SLAM;
+    private static final String FRACTURE_HUD = org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_FRACTURE;
+    private static final String SENTENCE_HUD = org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.GNETEYA_SENTENCE;
     private static final String CAST_SLAM = "GneteyaCastingSlam";
     private static final String HAMMER_DEBUFF = "GneteyaHammerDebuffUntil";
     private static final int SLAM_COOLDOWN = 240;

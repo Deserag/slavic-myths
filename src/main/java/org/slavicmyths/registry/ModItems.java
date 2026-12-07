@@ -396,8 +396,8 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> RESTORED_CAROLINGIAN_SWORD=ITEMS.register("restored_carolingian_sword",()->new org.slavicmyths.kurgan.BurialWeapon(false,false,properties()));
     public static final DeferredHolder<Item, Item> ANCIENT_SPEAR=ITEMS.register("ancient_spear",()->new org.slavicmyths.kurgan.BurialWeapon(true,true,properties()));
     public static final DeferredHolder<Item, Item> RESTORED_SPEAR=ITEMS.register("restored_spear",()->new org.slavicmyths.kurgan.BurialWeapon(true,false,properties()));
-    public static final DeferredHolder<Item, Item> ANCIENT_CHEKAN=ITEMS.register("ancient_chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.STONE,5,1.2F,.22F,.12F,properties().durability(90)));
-    public static final DeferredHolder<Item, Item> CHEKAN=ITEMS.register("chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.IRON,6,1.3F,.3F,.15F,properties().durability(400)));
+    public static final DeferredHolder<Item, Item> ANCIENT_CHEKAN=ITEMS.register("ancient_chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.STONE,5,1.2F,.22F,.12F,properties().durability(org.slavicmyths.content.weapons.WeaponDefaults.DURABILITY.get("ancient_chekan"))));
+    public static final DeferredHolder<Item, Item> CHEKAN=ITEMS.register("chekan",()->new org.slavicmyths.combat.MaceItem(Tiers.IRON,6,1.3F,.3F,.15F,properties().durability(org.slavicmyths.content.weapons.WeaponDefaults.DURABILITY.get("chekan"))));
     public static final DeferredHolder<Item, Item> LUNULA=org.slavicmyths.content.accessories.bootstrap.CoreAccessoryItems.registerLunula(ITEMS, ModItems::properties);
     public static final DeferredHolder<Item, Item> GRIVNA=org.slavicmyths.content.accessories.bootstrap.CoreAccessoryItems.registerGrivna(ITEMS, ModItems::properties);
     public static final DeferredHolder<Item, Item> GRAVE_WARD=org.slavicmyths.content.accessories.bootstrap.CoreAccessoryItems.registerGraveWard(ITEMS, ModItems::properties);

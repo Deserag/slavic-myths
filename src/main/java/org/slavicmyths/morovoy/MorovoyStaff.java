@@ -41,6 +41,7 @@ public final class MorovoyStaff {
         @Override public Component getName(ItemStack stack) {return Component.translatableWithFallback("item.slavicmyths.morovoy_conductor", "Моровый проводник");}
     });
     public static void init(){}
+    private static String cooldownKey(String skill){return org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.morovoy(skill);}
 
     private static ItemAttributeModifiers weaponAttributes() {
         return ItemAttributeModifiers.builder()
@@ -58,7 +59,7 @@ public final class MorovoyStaff {
             var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
             boolean changed=false;
             for(String skill:new String[]{"bolt","flock","area"}){
-                String key="MorStaff25_"+skill;long until=player.getPersistentData().getLong(key);
+                String key=cooldownKey(skill);long until=player.getPersistentData().getLong(key);
                 if(tag.getLong(key)!=until){tag.putLong(key,until);changed=true;}
             }
             if(changed)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
@@ -69,7 +70,7 @@ public final class MorovoyStaff {
         private int mode(ItemStack stack) {return stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getInt("MorovoyStaffMode")==1?1:0;}
         private void mode(ItemStack stack,int value) {CustomData.update(DataComponents.CUSTOM_DATA,stack,n->n.putInt("MorovoyStaffMode",value));}
         private static boolean cooldown(ServerPlayer player,String id,long duration){
-            String key="MorStaff25_"+id;
+            String key=cooldownKey(id);
             long now=player.serverLevel().getGameTime(),until=player.getPersistentData().getLong(key);
             if(now<until){player.displayClientMessage(Component.literal("Посох: перезарядка "+((until-now+19)/20)+" сек."),true);return false;}
             long adjusted=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(player,"morovoy_staff_"+id,true,(int)duration);

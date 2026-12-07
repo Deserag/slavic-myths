@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class ClassPassiveEvents {
     public static final net.minecraft.resources.ResourceLocation INSTINCT=ClassState.id("class_survival_instinct");
-    public static void block(ServerPlayer p){int rank=ClassState.passive(p,"iron_will");if(rank<=0||!ClassXpService.eligible(p)||ClassState.remaining(p,"iron_will")>0)return;p.getPersistentData().putLong("ClassIronUntil",ClassState.now(p)+40);ClassState.cooldown(p,"iron_will",400);ClassState.sync(p);}
+    public static void block(ServerPlayer p){int rank=ClassState.passive(p,"iron_will");if(rank<=0||!ClassXpService.eligible(p)||ClassState.remaining(p,"iron_will")>0)return;var skill=ClassDefinitions.SKILLS.get("iron_will");p.getPersistentData().putLong("ClassIronUntil",ClassState.now(p)+skill.duration(rank));ClassState.cooldown(p,"iron_will",skill.cooldown(rank));ClassState.sync(p);}
     @SubscribeEvent public static void effect(MobEffectEvent.Added e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;int rank=ClassState.passive(p,"spiritual_fortitude");var effect=e.getEffectInstance();
         // Whitelist prevents shortening mod/story debuffs even when a pack forgot its protected tag.
@@ -31,7 +31,7 @@ public final class ClassPassiveEvents {
     }
     @SubscribeEvent public static void damaged(LivingDamageEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p)||e.getNewDamage()<6||!p.isAlive())return;int rank=ClassState.passive(p,"survival_instinct");if(rank<=0||ClassState.remaining(p,"survival_instinct")>0)return;
-        var speed=p.getAttribute(Attributes.MOVEMENT_SPEED);speed.removeModifier(INSTINCT);speed.addTransientModifier(new AttributeModifier(INSTINCT,ClassDefinitions.SKILLS.get("survival_instinct").power(rank),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));p.getPersistentData().putLong("ClassInstinctUntil",ClassState.now(p)+60);ClassState.cooldown(p,"survival_instinct",1200);ClassState.sync(p);
+        var skill=ClassDefinitions.SKILLS.get("survival_instinct");var speed=p.getAttribute(Attributes.MOVEMENT_SPEED);speed.removeModifier(INSTINCT);speed.addTransientModifier(new AttributeModifier(INSTINCT,skill.power(rank),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));p.getPersistentData().putLong("ClassInstinctUntil",ClassState.now(p)+skill.duration(rank));ClassState.cooldown(p,"survival_instinct",skill.cooldown(rank));ClassState.sync(p);
     }
     public static void tick(ServerPlayer p){if(p.getPersistentData().getLong("ClassInstinctUntil")<=ClassState.now(p)||ClassState.passive(p,"survival_instinct")==0)p.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(INSTINCT);}
     private ClassPassiveEvents(){}
