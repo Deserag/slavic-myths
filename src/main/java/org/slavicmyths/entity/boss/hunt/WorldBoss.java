@@ -61,7 +61,7 @@ public final class WorldBoss extends HuntMob {
  private TugarinCombat tugarin;
  private TugarinCombat tugarin(){if(tugarin==null)tugarin=new TugarinCombat(this);return tugarin;}
  private UUID attackTarget;
- private int time,wait,memory,unreachable,align;private Vec3 heading=Vec3.ZERO,pivot;private UUID held;private int holdTicks;
+ private int time,wait,memory,unreachable,align;private Vec3 heading=Vec3.ZERO,pivot;private final WorldBossCapture capture=new WorldBossCapture(this);
  public WorldBoss(EntityType<? extends WorldBoss> type,Level world){super(type,world);xpReward=kind().xp;setPersistenceRequired();}
  @Override public boolean isPushable(){return move()!=Move.SPIN&&super.isPushable();}
  @Override public void knockback(double power,double x,double z){if(kind()==BossKind.LIKHO)LikhoCombatTrace.event(this,"knockback power="+power+" before="+getDeltaMovement());if(move()!=Move.SPIN)super.knockback(power,x,z);}
@@ -113,14 +113,14 @@ public final class WorldBoss extends HuntMob {
   LikhoCombatTrace.event(this,"passive.gaze target="+p.getUUID());
  }
  public void cancelTarget(Player player){if(heldEntity()==player)releaseHeld(false);if(getTarget()==player){setTarget(null);recover(20);}}
- private LivingEntity heldEntity(){if(held==null||level().isClientSide)return null;Entity e=((ServerLevel)level()).getEntity(held);return e instanceof LivingEntity?(LivingEntity)e:null;}
- private void releaseHeld(boolean toss){LivingEntity p=heldEntity();held=null;holdTicks=0;if(p==null)return;p.fallDistance=0;p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,60,0,false,false));if(toss&&p.isAlive()&&(kind()!=BossKind.LIKHO||LikhoTargets.allowed(this,p))){p.hurt(damageSources().mobAttack(this),6);p.setDeltaMovement(heading.scale(.72).add(0,.35,0));p.hurtMarked=true;}}
+ private LivingEntity heldEntity(){return capture.heldEntity();}
+ private void releaseHeld(boolean toss){capture.releaseHeld(toss,heading);}
  private boolean spinSafe(){return onGround()&&!isInWater()&&level().noCollision(getBoundingBox().inflate(.7,0,.7).expandTowards(0,.4,0));}
  private Move choose(LivingEntity t,boolean visible,int close){if(!visible)return kind()==BossKind.TUGARIN&&phase()>=2&&unreachable>=50&&ready(Move.STONE)?Move.STONE:Move.IDLE;double d=distanceTo(t);if(kind()==BossKind.LIKHO){return LikhoCombatRules.choose(phase(),d,visible,t instanceof Player,close,this::ready);}else{if(phase()==3&&d<=7&&ready(Move.BREATH))return Move.BREATH;if(d<=7&&ready(Move.SPIN)&&spinSafe())return Move.SPIN;if(d>=7&&d<=16&&onGround()&&!isInWater()&&ready(Move.CHARGE))return Move.CHARGE;if(phase()>=2&&d<=4.5&&ready(Move.SLAM))return Move.SLAM;if(phase()>=2&&(d>10||unreachable>=50)&&ready(Move.STONE))return Move.STONE;if(d<=2.8&&ready(Move.PUNCH))return Move.PUNCH;}return Move.IDLE;}
  private void release(LivingEntity t){LikhoCombatTrace.event(this,"release focus="+(t==null?"none":t.getUUID()));switch(move()){
   case SWEEP:area(10,4,Math.cos(Math.toRadians(55)),.55F);break;
   case PUNCH:strike(t,12,2.8,.5,.8F);break;
-  case GRAB:if(strike(t,4,3.5,Math.cos(Math.toRadians(30)),0)){held=t.getUUID();holdTicks=0;fate(t);entityData.set(MOVE,Move.HOLD.ordinal());entityData.set(START,(int)level().getGameTime());time=0;}break;
+  case GRAB:if(strike(t,4,3.5,Math.cos(Math.toRadians(30)),0)){capture.start(t);fate(t);entityData.set(MOVE,Move.HOLD.ordinal());entityData.set(START,(int)level().getGameTime());time=0;}break;
   case GAZE:for(Player p:players(10))if(LikhoTargets.allowed(this,p)&&LikhoGazeRules.eligible(distanceTo(p),getSensing().hasLineOfSight(p))&&heading.dot(p.position().subtract(position()).multiply(1,0,1).normalize())>=Math.cos(Math.toRadians(25))){p.hurt(damageSources().mobAttack(this),2);gaze(p);}break;
   case GROUND:for(Vec3 z:zones)if(clearLine(getEyePosition(1),z.add(0,.3,0)))for(LivingEntity p:victims(14))if(p.position().distanceToSqr(z)<=1.75*1.75&&clearLine(z.add(0,.3,0),p.position().add(0,.3,0))&&hits.add(p.getUUID())){boolean hit=p.hurt(damageSources().mobAttack(this),6);LikhoCombatTrace.event(this,"ground victim="+p.getUUID()+" accepted="+hit);Vec3 d=p.position().subtract(z).normalize();p.knockback(.6F,-d.x,-d.z);p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50));}break;
   case LEAP:setDeltaMovement(heading.scale(Math.min(.95,distanceTo(t)/14)).add(0,.55,0));hasImpulse=true;break;
@@ -141,7 +141,7 @@ public final class WorldBoss extends HuntMob {
    if(t==null){if(move()!=Move.IDLE)recover(10,"no_valid_focus");if(home!=null&&tickCount%10==0)navigation.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,1);return;}
    if(home!=null&&distanceToSqr(home.getX()+.5,home.getY(),home.getZ()+.5)>96*96){setTarget(null);recover(10,"home_leash");return;}
    if(move()==Move.IDLE){var nearby=closeEnemies();if(nearby.size()>=2){t=nearby.stream().min(Comparator.comparingDouble(WorldBoss.this::distanceToSqr)).orElseThrow();sight=true;}Move chosen=choose(t,sight,nearby.size());if(chosen!=Move.IDLE){begin(chosen,t);return;}lookControl.setLookAt(t,25,25);if(tickCount%10==0){boolean path=navigation.moveTo(t,1);unreachable=path?0:unreachable+10;}return;}
-   time++;Move m=move();if(m==Move.HOLD){LivingEntity victim=heldEntity();if(victim==null||!LikhoTargets.allowed(WorldBoss.this,victim)||!victim.isAlive()||org.slavicmyths.combat.CreatureSafety.protectedPlayer(victim)||distanceTo(victim)>5){recover(26);return;}navigation.stop();Vec3 desired=position().add(heading.scale(1.4)).add(0,1.2,0);victim.setDeltaMovement(desired.subtract(victim.position()).scale(.25));victim.fallDistance=0;victim.hurtMarked=true;if(++holdTicks>=20){releaseHeld(true);recover(26);}return;}
+   time++;Move m=move();if(m==Move.HOLD){if(capture.tick(heading))recover(26);return;}
    if(m==Move.CHASE){if(tickCount%8==0)navigation.moveTo(t,1.25);heading=t.position().subtract(position()).multiply(1,0,1).normalize();if(time%25==0)area(10,4,Math.cos(Math.toRadians(55)),.55F);if(time>=80)recover(40);return;}
    navigation.stop();if(m==Move.CHARGE||m==Move.LEAP){if(time<=m.windup){heading=t.position().add(t.getDeltaMovement().scale(3)).subtract(position()).multiply(1,0,1).normalize();boolean aligned=DashFacing.turn(WorldBoss.this,heading,m==Move.CHARGE?18:25);if(time==m.windup&&!aligned){if(++align<=20){time--;entityData.set(START,entityData.get(START)+1);return;}recover(10);return;}if(time==m.windup){if(m==Move.CHARGE&&!level().noCollision(getBoundingBox().expandTowards(heading.scale(3)))){recover(30);return;}DashFacing.lock(WorldBoss.this,heading);}}else DashFacing.lock(WorldBoss.this,heading);}
    else if(m!=Move.SPIN&&time<=m.windup)DashFacing.turn(WorldBoss.this,heading,25);

@@ -9,3 +9,5 @@ Baseline a8ed9c853d8b37a6a9871672f37e8256b574a908. Native HuntMob (Ovinnik and o
 - [ ] Deferred build, exact-source contracts and gameplay verification.
 
 Main only, no manual build or tests, no intentional balance changes.
+
+WorldBossCapture owns held identity, clock and release. CursedVolkolakCapture owns native riding capture and release, holding clock and rider tags; native stance, hit mask, riding callbacks and synced HELD retain ownership. Elemental hazard particle dispatch uses native bridge for inherited protected API. No build/test execution.

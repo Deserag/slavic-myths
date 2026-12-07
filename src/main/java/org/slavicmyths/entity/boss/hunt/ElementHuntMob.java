@@ -65,6 +65,7 @@ public final class ElementHuntMob extends HuntMob {
  private boolean available(State s){return level().getGameTime()>=ready.getOrDefault(s,0L);}
  boolean valid(LivingEntity p){return p.isAlive()&&!(p instanceof Player&&(((Player)p).isCreative()||p.isSpectator()));}
  List<Player> players(double radius){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(radius),p->valid(p)&&distanceTo(p)<=radius&&getSensing().hasLineOfSight(p));}
+ void hazardParticles(net.minecraft.core.particles.ParticleOptions particle,int count){particles(particle,count);}
  void ring(Vec3 p,double radius,boolean fire,int count){ServerLevel w=(ServerLevel)level();for(int i=0;i<count;i++){double a=i*Math.PI*2/count;w.sendParticles(fire?ParticleTypes.FLAME:ParticleTypes.CLOUD,p.x+Math.cos(a)*radius,p.y+.15,p.z+Math.sin(a)*radius,1,0,0,0,.01);}}
  float fireDamage(float d){return ElementRules.fireDamage(d,wetRain());}
  private void fireHit(Player p,float d,int burn,float push){if(p.hurt(org.slavicmyths.combat.MythDamageSources.caused("fire_serpent",this),fireDamage(d))){int duration=dampFire(p,ElementRules.ignite(burn,wetRain()));p.setRemainingFireTicks(Math.max(p.getRemainingFireTicks(),duration));}Vec3 v=p.position().subtract(position()).multiply(1,0,1).normalize();p.knockback(push,-v.x,-v.z);}
