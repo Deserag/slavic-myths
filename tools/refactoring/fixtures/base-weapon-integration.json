@@ -1,0 +1,38 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/registry/ModItems.java",
+    "baseline_sha256": "963d4c8c3bff47795f1cdb55a4cc6e5b1766911c37fca0c38727b3894f12eaa7",
+    "pairs": [
+      [
+        "    public static final DeferredHolder<Item, Item> FLAIL=ITEMS.register(\"flail\",()->org.slavicmyths.content.weapons.base.BaseWeaponItems.create(org.slavicmyths.content.weapons.base.BaseFlailSpec.IRON,net.minecraft.world.item.Tiers.IRON,properties()));\n",
+        "    public static final DeferredHolder<Item, Item> FLAIL=ITEMS.register(\"flail\",()->new org.slavicmyths.combat.FlailItem(properties()));\n"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/weapons/WeaponCatalog.java",
+    "baseline_sha256": "fc0ac5d8d6b300e74c151110514dbbca9574b57aceb48f58a56e8dddce1dfc55",
+    "pairs": [
+      [
+        "package org.slavicmyths.content.weapons;\n\nimport java.util.*;\n",
+        "package org.slavicmyths.content.weapons;\n\nimport org.slavicmyths.combat.ThrowingWeaponItem;\nimport org.slavicmyths.combat.FlailItem;\nimport org.slavicmyths.combat.FieldBowItem;\n\nimport java.util.*;\n"
+      ],
+      [
+        "import org.slavicmyths.content.weapons.base.BaseFlailSpec;\nimport org.slavicmyths.content.weapons.base.FieldBowSpec;\n",
+        ""
+      ],
+      [
+        "        if(type.equals(\"flail\")) {\n            var flailSpec = BaseFlailSpec.find(material);\n            if(flailSpec != null) return flailSpec.id();\n        }\n",
+        "        if(type.equals(\"flail\")&&material.equals(\"iron\"))return \"flail\";\n"
+      ],
+      [
+        "                    :BaseWeaponItems.create(BaseFlailSpec.find(m.id()),m.tier(),properties(m.id()))));\n",
+        "                    :new FlailItem(m.tier(),properties(m.id()),m.id().equals(\"netherite\")?1.3F:m.id().equals(\"perunite\")?1.35F:m.id().equals(\"diamond\")?1.15F:1F)));\n"
+      ],
+      [
+        "        for(var spec:FieldBowSpec.values())\n            ITEMS.put(spec.id(),ModItems.ITEMS.register(spec.id(),()->BaseWeaponItems.create(spec)));\n",
+        "        ITEMS.put(\"short_bow\",ModItems.ITEMS.register(\"short_bow\",()->new FieldBowItem(false,new Item.Properties().durability(300))));\n        ITEMS.put(\"heavy_bow\",ModItems.ITEMS.register(\"heavy_bow\",()->new FieldBowItem(true,new Item.Properties().durability(500))));\n"
+      ]
+    ]
+  }
+]
