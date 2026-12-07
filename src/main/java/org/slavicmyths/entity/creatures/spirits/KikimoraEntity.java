@@ -15,7 +15,7 @@ public final class KikimoraEntity extends LandSpiritEntity {
     public Behavior behavior(){return behavior;}
     void setBehavior(Behavior value){behavior=value;}
     public KikimoraEntity(EntityType<? extends KikimoraEntity> t,Level w){super(t,w);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,75).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.ARMOR,2).add(Attributes.FOLLOW_RANGE,28);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.kikimora();}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     @Override protected void abilityTick(){combat.tick();}

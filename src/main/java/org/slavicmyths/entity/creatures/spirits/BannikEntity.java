@@ -23,7 +23,7 @@ public final class BannikEntity extends LandSpiritEntity {
     public Behavior behavior(){return behavior;}
     void setBehavior(Behavior value){behavior=value;}
     public BannikEntity(EntityType<? extends BannikEntity> t,Level w){super(t,w);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,80).add(Attributes.MOVEMENT_SPEED,.26).add(Attributes.ATTACK_DAMAGE,7).add(Attributes.ARMOR,5).add(Attributes.KNOCKBACK_RESISTANCE,.7).add(Attributes.FOLLOW_RANGE,20);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.bannik();}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     public boolean offer(Player p,InteractionHand hand){

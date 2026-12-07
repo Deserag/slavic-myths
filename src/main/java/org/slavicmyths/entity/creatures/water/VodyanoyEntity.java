@@ -17,7 +17,7 @@ import org.slavicmyths.progression.Knowledge;
 public final class VodyanoyEntity extends WaterSpirit {
  private final VodyanoyRelations relations=new VodyanoyRelations(this);
  public VodyanoyEntity(EntityType<? extends VodyanoyEntity> t,Level w){super(t,w);}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,44).add(Attributes.MOVEMENT_SPEED,.21).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.FOLLOW_RANGE,24);}
+ public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.vodyanoy();}
  public int reputation(Player p){return relations.reputation(p);}
  public void pressure(Player p,int loss){relations.pressure(p,loss);}
  protected void think(){if(home==null)home=blockPosition();Player p=nearby(18);if(p!=null){Knowledge.award(p,"meet_vodyanoy");if(reputation(p)<=-20&&getTarget()==null)provoke(p);}if(getTarget()==null)wander();}

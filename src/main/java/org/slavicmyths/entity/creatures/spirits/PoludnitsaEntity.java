@@ -22,7 +22,7 @@ public final class PoludnitsaEntity extends LandSpiritEntity {
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(FORM,0);}
     public int form(){return entityData.get(FORM);}
     void setForm(int value){entityData.set(FORM,value);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,100).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,7).add(Attributes.ARMOR,4).add(Attributes.FOLLOW_RANGE,32);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.poludnitsa();}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     @Override protected EntityDimensions getDefaultDimensions(Pose pose){return EntityDimensions.scalable(.6F,1.92F+.035F*form());}

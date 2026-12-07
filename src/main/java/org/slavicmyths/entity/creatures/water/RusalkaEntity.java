@@ -30,7 +30,7 @@ public final class RusalkaEntity extends WaterSpirit {
  private final AttackTimeline attack=new AttackTimeline();
  private int watching;private long silentUntil,nextDiveProbe;private final RusalkaDive dive=new RusalkaDive(this,attack);
  public RusalkaEntity(EntityType<? extends RusalkaEntity> type,Level level){super(type,level);}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,28).add(Attributes.MOVEMENT_SPEED,.23).add(Attributes.ATTACK_DAMAGE,3).add(Attributes.FOLLOW_RANGE,20);}
+ public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.rusalka();}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,0);b.define(ACTION_CLOCK,0);b.define(PREVIEW,false);b.define(SONG_CLOCK,0);}
  public int visualAction(){return entityData.get(ACTION);}
  public float actionTime(float age){return Math.max(0,(int)level().getGameTime()-entityData.get(ACTION_CLOCK)+Math.clamp(age-tickCount,0,1));}

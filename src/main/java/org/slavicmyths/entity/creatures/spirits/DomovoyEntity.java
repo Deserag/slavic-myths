@@ -26,10 +26,7 @@ public final class DomovoyEntity extends PathfinderMob {
     public boolean canBind(Player player){return relations.canBind(player);}
     public void bind(Player player,net.minecraft.core.BlockPos pos){relations.bind(player,pos);}
     public DomovoyEntity(EntityType<? extends DomovoyEntity> type, Level world) { super(type, world); }
-    public static AttributeSupplier.Builder attributes() {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, 12).add(Attributes.MOVEMENT_SPEED, 0.25)
-                .add(Attributes.FOLLOW_RANGE, 12).add(Attributes.ATTACK_DAMAGE, 2);
-    }
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.domovoy();}
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.4));

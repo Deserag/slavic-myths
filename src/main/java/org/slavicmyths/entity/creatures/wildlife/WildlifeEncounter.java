@@ -66,8 +66,8 @@ final class WildlifeEncounter {
    if(player!=null&&animal.distanceToSqr(player)<49*(veles?.55*.55:1)){danger=player;fleeTicks=100;}
    return;
   }
-  if((animal.kind()==Kind.STAG||animal.kind()==Kind.DOE)&&familyState.herdId()!=null&&player==null&&fleeTicks==0&&animal.getTarget()==null){
-   var herd=animal.level().getEntitiesOfClass(WildlifeEntity.class,animal.getBoundingBox().inflate(24),a->a!=animal&&familyState.herdId().equals(a.familyState().herdId())&&!a.isFawn()&&a.isAlive());
+  if((animal.kind()==Kind.STAG||animal.kind()==Kind.DOE)&&animal.familyState().herdId()!=null&&player==null&&fleeTicks==0&&animal.getTarget()==null){
+   var herd=animal.level().getEntitiesOfClass(WildlifeEntity.class,animal.getBoundingBox().inflate(24),a->a!=animal&&animal.familyState().herdId().equals(a.familyState().herdId())&&!a.isFawn()&&a.isAlive());
    if(!herd.isEmpty()){
     Vec3 center=Vec3.ZERO;for(var member:herd)center=center.add(member.position());center=center.scale(1.0/herd.size());
     if(animal.position().distanceToSqr(center)>36)animal.getNavigation().moveTo(center.x,center.y,center.z,.85);

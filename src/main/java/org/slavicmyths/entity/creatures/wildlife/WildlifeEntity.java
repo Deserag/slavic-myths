@@ -75,12 +75,7 @@ public final class WildlifeEntity extends PathfinderMob {
   goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,10));
   goalSelector.addGoal(7,new RandomLookAroundGoal(this));
  }
- public static AttributeSupplier.Builder attributes(Kind k){
-  return createMobAttributes().add(Attributes.MAX_HEALTH,k==Kind.BEAR?50:k==Kind.CUB?12:k==Kind.WOLF?30:k==Kind.BOAR?36:k==Kind.STAG?26:22)
-   .add(Attributes.MOVEMENT_SPEED,k==Kind.BEAR?.25:k==Kind.CUB?.29:k==Kind.WOLF?.32:k==Kind.BOAR?.28:.34)
-   .add(Attributes.ARMOR,k==Kind.BEAR?3:k==Kind.WOLF?1:k==Kind.BOAR?2:0)
-   .add(Attributes.ATTACK_DAMAGE,k==Kind.BEAR?7:k==Kind.WOLF?5:k==Kind.BOAR?4:k==Kind.STAG?4:0).add(Attributes.FOLLOW_RANGE,k==Kind.BOAR?20:24);
- }
+ public static AttributeSupplier.Builder attributes(Kind k){return org.slavicmyths.entity.registry.CreatureAttributes.wildlife(k);}
  void state(int s){if(motion()!=s){entityData.set(STATE,s);entityData.set(CLOCK,(int)level().getGameTime());}}
  void syncAction(int ticks){entityData.set(CLOCK,(int)level().getGameTime());entityData.set(LENGTH,ticks);}
  void setAttackStyle(int style){entityData.set(STYLE,style);}

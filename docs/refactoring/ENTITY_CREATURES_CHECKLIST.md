@@ -23,3 +23,5 @@ NochnitsaCombat owns target memory, charging identity and active clock transitio
 WildlifeFamily owns natural herd/bear family spawn plans, family identity, pending child placement, rollback and original identity NBT fields. Native mother/fawn sync and stats, home/leash and lifecycle retained. Existing child admission/rollback sequence and RNG order preserved. No build/test execution.
 
 WildlifeEncounter owns original reaction, target admission, pack roles, flee/charge/attack timeline and GreyPack/GreyWolf summon controls; native visual state and family membership remain separate. Existing native goal delegates the same tick, and original rage/territory NBT order and reset retained. No build/test execution.
+
+CreatureEntityRegistry centralizes 15 factory expressions for 20 registered ordinary creature variants (six wildlife variants share one factory); CreatureAttributes centralizes 15 builders including fish and Nochnitsa. Registration holders and native attribute entry points remain compatible. Source review corrected two wildlife herd state references to use the native entity. No build/test execution.

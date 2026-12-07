@@ -29,7 +29,7 @@ public final class IgoshaEntity extends LandSpiritEntity {
     public Behavior behavior(){return behavior;}
     void setBehavior(Behavior value){behavior=value;}
     public IgoshaEntity(EntityType<? extends IgoshaEntity> t,Level w){super(t,w);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,30).add(Attributes.MOVEMENT_SPEED,.32).add(Attributes.ATTACK_DAMAGE,4).add(Attributes.FOLLOW_RANGE,24);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.igosha();}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     @Override protected void abilityTick(){combat.tick();}

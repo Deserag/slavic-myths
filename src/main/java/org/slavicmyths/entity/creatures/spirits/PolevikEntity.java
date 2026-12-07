@@ -25,7 +25,7 @@ public final class PolevikEntity extends LandSpiritEntity {
     public Behavior behavior(){return behavior;}
     void setBehavior(Behavior value){behavior=value;}
     public PolevikEntity(EntityType<? extends PolevikEntity> t,Level w){super(t,w);}
-    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,44).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.ARMOR,3).add(Attributes.FOLLOW_RANGE,24);}
+    public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.registry.CreatureAttributes.polevik();}
     public void disturb(Player player){if(friendly(player))return;int count=disturbances.record(player.getUUID());voice("angry",.45F);behavior=Behavior.WARNING;if(count>=3)provoke(player);}
     @Override protected boolean meleeReady(){return false;}
     @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
