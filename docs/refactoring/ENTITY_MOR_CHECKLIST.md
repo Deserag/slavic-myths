@@ -5,7 +5,7 @@ Read-only inventory at 726d4961f06ac65cd9fd33ebd3ee1bd43e6ec17c. Preserve existi
 - [x] Inventory all 13 Java files under entity/boss/mor (three existing subfamilies); identify higher form cross-owner interfaces and test tooling.
 - [x] Higher forms (Likho / Ovinnik): canonical pure rules and persistence, distinct priority selector, target admission and refresh, attack/zone/presence execution, native sync and compatibility.
 - [x] Morovoy Raven and Morovoy Fire Zmey: registry/attributes, attack clocks and geometry, projectiles/fields, owner/target/cancellation, native NBT and network order.
-- [ ] NineMorSerpent: canonical phase and attacks, native execution, multipart/model contracts, persistence and reward boundary.
+- [x] NineMorSerpent: canonical phase and attacks, native execution, multipart/model contracts, persistence and reward boundary.
 - [ ] Confirm remaining Mor registry/zone ownership; never move item/projectile registrations belonging to equipment or ordinary transformation as a side effect.
 - [ ] Java 21 full build, historical offline Mor and Likho fixtures, exact original source contracts; runtime NOT_RUN.
 
@@ -57,3 +57,5 @@ Nine Mor: separated per-instance head and tail schedulers with independent victi
 Nine Mor: native attack execution (grab, area, beam, projectile, ambient and elemental application) and flight ownership extracted. Public elemental and rig facades retained; synced phase/age writes remain native. No shared weapon projectile or item changes. CI pending.
 
 Morovoy final structural gate: CI 47657400340 both jobs SUCCESS, including full Java 21 build, Raven attack-window rules and actual CompoundTag fixture. Nine Mor: original NBT schema extracted into NineMorSaveData; saved head states retained on write but intentionally not restored, original load resets/legacy clamps preserved. Added actual CompoundTag regression and 43-slot native sync guard. Nine Mor final integrated gate pending; review remaining mixed MorContent/zone registry ownership after CI. Runtime NOT_RUN.
+
+Nine Mor integrated gate 47658129544: both jobs SUCCESS, including full Java 21 build and native NBT. Final boundary slice extracts three distinct target/observer admission policies and only the higher-zone factory, at the original MorContent supplier; Flask/Bolt/particles unchanged. MorZone retains native sync, two distinct exposure policies, callbacks and client particles; canonical rules and exact three-field NBT adapter. Added CompoundTag fixture. Final boundary CI pending; do not mark whole family complete until it passes.

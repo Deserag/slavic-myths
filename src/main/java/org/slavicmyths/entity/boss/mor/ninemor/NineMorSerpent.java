@@ -116,7 +116,8 @@ public final class NineMorSerpent extends Monster {
     }
     public float headYaw(int head){return headMode(head)==0?aimYaw()*.45F:entityData.get(HEAD_YAWS[head]);}
     public float headPitch(int head){return headMode(head)==0?aimPitch()*.45F:entityData.get(HEAD_PITCHES[head]);}
-    boolean validVictim(LivingEntity e){return e!=null&&e!=this&&!(e instanceof NineMorSerpent)&&e.isAlive()&&!e.isRemoved()&&e.level()==level()&&e.distanceToSqr(this)<=64*64&&org.slavicmyths.combat.CombatTargeting.canAttack(this,e,org.slavicmyths.combat.CombatTargeting.Context.DIRECT);}    public int flightPhase() { return entityData.get(FLIGHT); }
+    boolean validVictim(LivingEntity e){return org.slavicmyths.entity.boss.mor.ninemor.ai.NineMorTargeting.validVictim(this,e);}
+    public int flightPhase() { return entityData.get(FLIGHT); }
     public int flightAge() { return entityData.get(FLIGHT_AGE); }
     public int ritualAge() { return entityData.get(RITUAL_AGE); }
     public boolean isRitual() { return ritualAge() < 60; }
@@ -172,10 +173,7 @@ public final class NineMorSerpent extends Monster {
             return;
         }
 
-        LivingEntity target = getTarget();
-        if (target == null || !target.isAlive()
-                || target instanceof Player player && (player.isCreative() || player.isSpectator())
-                || target.distanceToSqr(this) > 80 * 80) target = null;
+        LivingEntity target = org.slavicmyths.entity.boss.mor.ninemor.ai.NineMorTargeting.primary(this);
         trackNearbyPlayer(server, target);
         tickFlight(target);
         heads.tick(target);
@@ -194,19 +192,8 @@ public final class NineMorSerpent extends Monster {
     }
 
     private void trackNearbyPlayer(ServerLevel server, LivingEntity enemy) {
-        // Creative players can inspect the creature's tracking without being attacked.
-        LivingEntity focus = enemy;
+        LivingEntity focus = org.slavicmyths.entity.boss.mor.ninemor.ai.NineMorTargeting.gaze(this,server,enemy);
         if (focus == null) {
-            double nearest = 56D * 56D;
-            for (ServerPlayer observer : server.players()) {
-                double dist = observer.distanceToSqr(this);
-                if (observer.isAlive() && !observer.isSpectator() && dist < nearest) {
-                    nearest = dist;
-                    focus = observer;
-                }
-            }
-        }
-        if (focus == null || focus.distanceToSqr(this) > 56D * 56D) {
             entityData.set(HAS_GAZE, false);
             return;
         }
