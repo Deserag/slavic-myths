@@ -39,8 +39,11 @@ check("positionRider(driver)" in entity, "rider must be repositioned after movem
 check("exactCooldownTicks()" in entity and "exactCooldownTicks()" in source("ShipRigging.java"),
       "full cloth bonus cannot be lost to integer rounding")
 for required in ("FirstShipDesign", 'pack.put("Design", design.save())',
-                 "ShipDesign.load", 'loadedDesign.hullSize().equals("small")'):
+                 "ShipPackedMetadata.decode(pack, this::registryAccess)"):
     check(required in entity, "future design metadata not saved/validated: " + required)
+metadata = source("ShipPackedMetadata.java")
+check("ShipDesign.load" in metadata and 'loadedDesign.hullSize().equals("small")' in metadata,
+      "native packed design validation must remain wired")
 design = source("ShipDesign.java")
 for required in ('"HullSize"', '"HullWood"', '"MastWood"', '"SailColor"',
                  '"FlagPattern"', '"FlagSymbol"', '"CabinStyle"', "VERSION = 1"):

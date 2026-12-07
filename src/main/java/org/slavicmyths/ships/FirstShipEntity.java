@@ -439,31 +439,13 @@ public final class FirstShipEntity extends Boat {
         CompoundTag root = custom.copyTag();
         if (!root.contains("FirstShipPack", Tag.TAG_COMPOUND)) return true;
         CompoundTag pack = root.getCompound("FirstShipPack");
-        int packVersion = pack.getInt("Version");
-        if ((packVersion != 1 && packVersion != 2)
-                || !pack.contains("Modules", Tag.TAG_LIST)) return false;
-        int loadedGeometry = pack.contains("GeometryVersion", Tag.TAG_INT)
-                ? pack.getInt("GeometryVersion") : 2;
-        if (loadedGeometry < 2 || loadedGeometry > 10) return false;
-        ShipBuildConfiguration loadedModular = null;
-        if (pack.contains(ShipBuildConfiguration.NBT_KEY, Tag.TAG_COMPOUND)) {
-            try { loadedModular = ShipBuildConfiguration.load(pack.getCompound(ShipBuildConfiguration.NBT_KEY)); }
-            catch (RuntimeException invalid) { return false; }
-        }
-        if (loadedModular != null && (!ShipWoodTypes.supported(loadedModular.wood()) || !loadedModular.sails().valid(registryAccess()))) return false;
-        if ((loadedGeometry == 9) != (loadedModular != null)) return false;
-        int loadedRig = packVersion == 1 ? 1 : pack.getInt("RigLevel");
-        int loadedFabric = packVersion == 1 ? 1 : pack.getInt("FabricQuality");
-        try { new ShipRigging(loadedRig, loadedFabric); }
-        catch (IllegalArgumentException invalid) { return false; }
-        ShipDesign loadedDesign;
-        try {
-            loadedDesign = pack.contains("Design", Tag.TAG_COMPOUND)
-                    ? ShipDesign.load(pack.getCompound("Design")) : ShipDesign.defaults();
-            // This entity implements a real small hull only. Never interpret a
-            // saved future medium/large vessel as a small one.
-            if (!loadedDesign.hullSize().equals("small")) return false;
-        } catch (IllegalArgumentException invalid) { return false; }
+        ShipPackedMetadata metadata = ShipPackedMetadata.decode(pack, this::registryAccess);
+        if (metadata == null) return false;
+        int loadedGeometry = metadata.geometry();
+        ShipBuildConfiguration loadedModular = metadata.modular();
+        int loadedRig = metadata.rig();
+        int loadedFabric = metadata.fabric();
+        ShipDesign loadedDesign = metadata.design();
         ShipCargoPersistence.DecodedModules modules = ShipCargoPersistence.decodeModules(pack, this::registryAccess);
         if (modules == null) return false;
         Map<Integer, SimpleContainer> loaded = modules.loaded();
@@ -1128,43 +1110,15 @@ public final class FirstShipEntity extends Boat {
 
     /** Open a detached palette container; writes go back into the saved body. */
     private boolean aboardMovingShip(Player player) {
-        if (player == null || !isMoving()) return false;
-        FirstShipHull.Point aboard = FirstShipHull.toLocal(player.getX(), player.getZ(),
-                getX(), getZ(), getYRot());
-        if (modularConfiguration == null)
-            return FirstShipHull.withinHull(aboard.x(), aboard.z(), .1D)
-                    && player.getY() >= holdY() - .4D
-                    && player.getY() <= deckY() + 2.2D;
-        return Math.abs(aboard.x()) <= modularConfiguration.width() / 2D + .6D
-                && Math.abs(aboard.z()) <= modularConfiguration.length() / 2D + .6D
-                && player.getY() >= holdY() - .4D
-                && player.getY() <= getY() + 48D;
+        return ShipCargoAccess.aboardMovingShip(this, player, modularConfiguration);
     }
 
     private boolean visibleMovingCell(ServerPlayer player, BlockPos local) {
-        FirstShipHull.Point point = FirstShipHull.toWorld(local.getX(), local.getZ(),
-                getX(), getZ(), getYRot());
-        Vec3 eye = player.getEyePosition();
-        Vec3 target = new Vec3(point.x(), getY() + local.getY() + .5D, point.z());
-        if (eye.distanceToSqr(target) > 36D) return false;
-        var hit = level().clip(new net.minecraft.world.level.ClipContext(eye, target,
-                net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                net.minecraft.world.level.ClipContext.Fluid.NONE, player));
-        return hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK
-                || eye.distanceToSqr(hit.getLocation()) + .5D >= eye.distanceToSqr(target);
+        return ShipCargoAccess.visibleMovingCell(this, player, local);
     }
 
-    /** Permit a nearby palette hit while the server hull pose catches up to the client. */
-    private boolean movingCellWithinPoseLag(ServerPlayer player, BlockPos local,
-            BlockPos serverHit) {
-        if (serverHit == null || local.distSqr(serverHit) > 6D
-                || !visibleMovingCell(player, local)) return false;
-        FirstShipHull.Point point = FirstShipHull.toWorld(local.getX(), local.getZ(),
-                getX(), getZ(), getYRot());
-        Vec3 aim = new Vec3(point.x(), getY() + local.getY() + .5D,
-                point.z()).subtract(player.getEyePosition());
-        return aim.lengthSqr() <= 36D && aim.lengthSqr() > .01D
-                && aim.normalize().dot(player.getLookAngle()) >= .70D;
+    private boolean movingCellWithinPoseLag(ServerPlayer player, BlockPos local, BlockPos serverHit) {
+        return ShipCargoAccess.movingCellWithinPoseLag(this, player, local, serverHit);
     }
 
     public boolean openMovingCargo(ServerPlayer player, int index) {
