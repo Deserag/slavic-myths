@@ -2,7 +2,9 @@
 from pathlib import Path
 import hashlib,json,urllib.request
 ROOT=Path(__file__).resolve().parents[1]
-pack=json.loads((ROOT/'packaging/test-pack-lock.json').read_text(encoding='utf-8'))
+historical_lock=ROOT/'docs/releases/history/test-pack-lock-0.9.4.json'
+if not historical_lock.is_file(): historical_lock=ROOT/'packaging/test-pack-lock.json'
+pack=json.loads(historical_lock.read_text(encoding='utf-8'))
 mod=next(m for m in pack['mods'] if m['id']=='xaerominimap')
 if mod['version']!='26.5.0': raise SystemExit('Adapter targets Minimap 26.5.0; review API before changing pin')
 target=ROOT/'.tools/test-pack-0.9.4'/mod['filename']

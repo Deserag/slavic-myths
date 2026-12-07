@@ -1,5 +1,9 @@
 """Record factual build/deployment state without changing prior feature reports."""
 from pathlib import Path
+
+# Historical deployment writers must never modify the archived lock or local worlds.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/test-pack-lock-0.9.4.json').is_file():
+    raise SystemExit('Historical deployment disabled on reorganized checkout; use its original pinned revision for replay.')
 import json,shutil
 root=Path('.');out=root/'docs/verification/farming-1.1.0'
 static=json.loads((out/'static-checks.json').read_text());install=json.loads((out/'polymc-installation.json').read_text(encoding='utf-8-sig'))

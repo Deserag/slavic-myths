@@ -1,5 +1,9 @@
 """Update ONLY the already-known 1.21.1 test instance after successful swamp/hotfix gates."""
 from pathlib import Path
+
+# Historical deployment writers must never modify the archived lock or local worlds.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/test-pack-lock-0.9.4.json').is_file():
+    raise SystemExit('Historical deployment disabled on reorganized checkout; use its original pinned revision for replay.')
 import hashlib,json,os,shutil,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs/verification/swamp-0.9.7'

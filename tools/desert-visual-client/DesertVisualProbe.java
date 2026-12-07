@@ -25,7 +25,8 @@ public final class DesertVisualProbe {
  static int warmup=80;static boolean opened,ready,requested;static volatile String failure;static int ticks,scene=-1;static final Set<String> frames=new HashSet<>();
  static final String[] IDS=DESC?new String[]{"colony_scepter"}:GRIP?new String[]{"desert_halberd","desert_scythe","buried_hammer","lamya_weapon"}:new String[]{"desert_sword","desert_axe","desert_mace","desert_halberd","desert_scythe","scorpion_double_sting","stinger_dagger","sand_sling","desert_glass_blade","dune_mace","buried_hammer","hala_solar_staff","colony_scepter","four_winds_fists","lamya_weapon","quicksand_whip","mirage_bow","ice_sword"};
 
- static final Path OUT=Path.of("../../art/desert-weapons/revision-2/game");
+ static final Path OUT=Files.isDirectory(Path.of("../../art/references/desert-weapons"))
+     ? Path.of("../../art/references/desert-weapons/game") : Path.of("../../art/desert-weapons/revision-2/game");
  static void runtimeChecks(net.minecraft.server.level.ServerPlayer p) {
   var shield=new ItemStack(Items.SHIELD);p.setItemInHand(InteractionHand.OFF_HAND,shield);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item("four_winds_fists")));
   org.slavicmyths.combat.TugarinPair.update(p);if(!p.getOffhandItem().isEmpty())throw new AssertionError("Pair did not reserve second hand");

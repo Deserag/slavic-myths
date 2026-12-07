@@ -5,6 +5,10 @@ saved under work/polymc-meta, successful build/loader evidence and the lock file
 Refuses to replace any existing instance. Does not copy worlds or change global Java.
 """
 from pathlib import Path
+
+# Historical deployment writers must never modify the archived lock or local worlds.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/test-pack-lock-0.9.4.json').is_file():
+    raise SystemExit('Historical deployment disabled on reorganized checkout; use its original pinned revision for replay.')
 import hashlib, json, shutil, subprocess, sys, zipfile
 
 ROOT=Path(__file__).resolve().parents[1]

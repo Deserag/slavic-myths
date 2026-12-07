@@ -1,5 +1,9 @@
 """Install the gated RC2 into the named PolyMC 1.21.1 test profile only; preserve other mods and saves."""
 from pathlib import Path
+
+# Historical deployment writers must never modify the archived lock or local worlds.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/test-pack-lock-0.9.4.json').is_file():
+    raise SystemExit('Historical deployment disabled on reorganized checkout; use its original pinned revision for replay.')
 import json,hashlib,shutil,os,zipfile
 R=Path(__file__).resolve().parents[1];V='0.9.10-rc2';pack_path=R/'packaging/test-pack-lock.json';pack=json.loads(pack_path.read_text(encoding='utf-8'))
 instance=Path(pack['installedInstancePath']).resolve();mods=(instance/'.minecraft/mods').resolve()

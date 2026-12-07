@@ -1,4 +1,8 @@
 from pathlib import Path
+
+# Preserve archived release evidence; do not generate or publish a historical release from current main.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/0.9.10-rc1').is_dir():
+    raise SystemExit('Historical RC1 replay disabled on reorganized checkout; use its original pinned revision.')
 import json,hashlib,zipfile,shutil
 from PIL import Image
 root=Path('.');out=Path('docs/verification/playtest-0.9.10-rc1');out.mkdir(parents=True,exist_ok=True)
