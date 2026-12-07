@@ -12,3 +12,5 @@ Existing rule classes contain shared renderer timings and terrain/element contra
 - [ ] Deferred build, source-contract reconciliation and runtime acceptance.
 
 No equipment, resource, balance, registry ID or tracked-data allocation changes intended. No new tests. The shared legacy rule classes, skill enums and native facade methods retain their original identities.
+
+Kupala: per-entity threat ledger (decay, ranged history, score, prune and target ordering) and native blade execution (approach, air pursuit, telegraphs, strikes, elemental effects) extracted. Entity retains anchor/aim, phase/sync, native hurt and parry, cooldowns and transitions. Source review only; tests/build deferred.

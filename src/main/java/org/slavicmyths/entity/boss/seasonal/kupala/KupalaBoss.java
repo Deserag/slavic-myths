@@ -34,8 +34,8 @@ public final class KupalaBoss extends Monster {
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(KupalaBoss.class,EntityDataSerializers.LONG);
  private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(KupalaBoss.class,EntityDataSerializers.BOOLEAN);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.kupala","Иван Купала"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
- private record Aggro(double score,long tick,long rangedTick){}
- private final Map<UUID,Aggro> aggro=new HashMap<>();
+ private final KupalaAttackExecution combat=new KupalaAttackExecution(this,()->this.anchor,()->this.aim,this::face,this::eligible);
+ private final KupalaThreat threat=new KupalaThreat(this,this::eligible,this::candidates);
  private Vec3 anchor,aim=new Vec3(0,0,1);
  private UUID locked;
  private int cooldown=24,transition,moveDelay,thirdIndex,lastSkill,parryCooldown;
@@ -57,16 +57,9 @@ public final class KupalaBoss extends Monster {
  private boolean eligible(Player p){return p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA)&&distanceToSqr(p)<=TARGET_RANGE*TARGET_RANGE&&(anchor==null||p.position().distanceToSqr(anchor)<=ARENA_RANGE*ARENA_RANGE);}
  private List<Player> candidates(){return level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(TARGET_RANGE),this::eligible);}
  private Player resolve(UUID id){return id!=null&&level() instanceof ServerLevel w&&w.getEntity(id) instanceof Player p&&eligible(p)?p:null;}
- private void recordThreat(Player p,float damage,boolean ranged){
-  if(!eligible(p))return;long now=level().getGameTime();Aggro old=aggro.get(p.getUUID());double prev=old==null?0:decay(old.score,now-old.tick);
-  aggro.put(p.getUUID(),new Aggro(threat(prev,damage,distanceTo(p),ranged),now,ranged?now:old==null?-10000:old.rangedTick));
- }
- private double score(Player p,Player current,long now){Aggro a=aggro.get(p.getUUID());return priority(a==null?0:decay(a.score,now-a.tick),distanceTo(p),p==current);}
- private boolean rangedRecently(Player p){Aggro a=aggro.get(p.getUUID());return a!=null&&level().getGameTime()-a.rangedTick<=120;}
- private Player select(Player current){
-  long now=level().getGameTime();aggro.entrySet().removeIf(e->now-e.getValue().tick>600||decay(e.getValue().score,now-e.getValue().tick)<.1);
-  return candidates().stream().max(Comparator.comparingDouble(p->score(p,current,now))).orElse(null);
- }
+ private void recordThreat(Player p,float damage,boolean ranged){threat.recordThreat(p,damage,ranged);}
+ private boolean rangedRecently(Player p){return threat.rangedRecently(p);}
+ private Player select(Player current){return threat.select(current);}
  @Override public boolean hurt(DamageSource source,float amount){
   if(!(level() instanceof ServerLevel)||!isAlive())return super.hurt(source,amount);
   Player attacker=source.getEntity() instanceof Player p?p:null;
@@ -130,56 +123,7 @@ public final class KupalaBoss extends Monster {
   }
   if(cooldown==0&&getSensing().hasLineOfSight(current)){Skill selected=choose(current);if(selected!=Skill.NONE)begin(selected,current);}
  }
- private void perform(ServerLevel w,Skill a,Player p,int t){
-  getNavigation().stop();
-  int first=a.strikes.isEmpty()?17:a.strikes.getFirst().tick();
-  if(t<Math.min(8,first-4))face(p.position().subtract(position()));
-  // Bounded physical movement; no teleport and no damage before contact.
-  if(a.aerial&&a!=Skill.DUAL_FALL&&t>=9&&t<(a==Skill.SKY_PURSUIT?42:first)&&anchor!=null&&position().distanceToSqr(anchor)<ARENA_RANGE*ARENA_RANGE&&getSensing().hasLineOfSight(p)){
-   Vec3 delta=p.getBoundingBox().getCenter().subtract(getBoundingBox().getCenter());
-   if(delta.length()>3.5){Vec3 velocity=delta.normalize().scale(Math.min(1.25,delta.length()*.22));setDeltaMovement(velocity.x,Math.clamp(velocity.y+.08,-.9,1.15),velocity.z);}
-  }else if(!a.aerial&&a.approach>0&&t>=8&&t<first&&distanceTo(p)>3.4&&getSensing().hasLineOfSight(p)){
-   Vec3 d=flat(p.position().subtract(position())).normalize();setDeltaMovement(d.x*.88,getDeltaMovement().y,d.z*.88);
-  }
-  if(a==Skill.DUAL_FALL&&getSensing().hasLineOfSight(p)){
-   if(t==9){Vec3 d=flat(p.position().subtract(position())).normalize();setDeltaMovement(d.x*.48,.86,d.z*.48);}
-   if(t>=21&&t<32&&!onGround()){Vec3 d=flat(p.position().subtract(position()));Vec3 v=d.length()>2?d.normalize().scale(.45):Vec3.ZERO;setDeltaMovement(v.x,-.9,v.z);}
-  }
-  // Second physical lunge for the double dash, aim frozen shortly before the second hit.
-  if(a==Skill.DOUBLE_DASH&&t>=25&&t<34){if(t<29)face(p.position().subtract(position()));if(distanceTo(p)>3.4&&getSensing().hasLineOfSight(p))setDeltaMovement(aim.x*.95,getDeltaMovement().y,aim.z*.95);}
-  if(a==Skill.WHIRLWIND&&t>=10&&t<44&&distanceTo(p)>3.2&&getSensing().hasLineOfSight(p)){Vec3 d=flat(p.position().subtract(position())).normalize();setDeltaMovement(d.x*.42,getDeltaMovement().y,d.z*.42);}
-  // Re-orient only between telegraphed hits, not on the impact tick.
-  for(Strike s:a.strikes){
-   if(t==s.tick()-5)face(p.position().subtract(position()));
-   if(t==s.tick()-4||t==s.tick()-2)telegraph(w,s);
-   if(t==s.tick()-4)playSound(s.element()==Element.FIRE?net.minecraft.sounds.SoundEvents.FIRECHARGE_USE:s.element()==Element.WATER?net.minecraft.sounds.SoundEvents.PLAYER_SPLASH:net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,.85F,s.element()==Element.BOTH?.6F:1.1F);
-   if(t==s.tick()&&(a!=Skill.DUAL_FALL||onGround()))impact(w,s);
-  }
-  if(a.guard&&guardWindow(a,t)&&t%4==0)w.sendParticles(ParticleTypes.ENCHANT,getX(),getY()+2,getZ(),5,.5,.4,.5,.02);
- }
- private boolean vertical(Strike s,Player p){
-  double dy=p.getBoundingBox().getCenter().y-getBoundingBox().getCenter().y;
-  return switch(s.arc()){case LOW->dy>=-2.8&&dy<=.8;case UPPER->dy>=-2.3&&dy<=3.5;case SLAM->Math.abs(dy)<=3.4;default->Math.abs(dy)<=2.5;};
- }
- private void telegraph(ServerLevel w,Strike s){
-  var particle=s.element()==Element.FIRE?ParticleTypes.FLAME:s.element()==Element.WATER?ParticleTypes.SPLASH:ParticleTypes.CLOUD;
-  double heading=Math.atan2(aim.z,aim.x),arc=Math.toRadians(s.angle());
-  double y=getY()+(s.arc()==Arc.LOW?.5:s.arc()==Arc.UPPER?3:1.7);
-  for(int i=0;i<=18;i++){double a=heading-arc*.5+arc*i/18;w.sendParticles(particle,getX()+Math.cos(a)*s.reach(),y,getZ()+Math.sin(a)*s.reach(),1,.02,.02,.02,0);}
- }
- private void impact(ServerLevel w,Strike s){
-  telegraph(w,s);
-  playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,1.35F,s.element()==Element.FIRE?.8F:s.element()==Element.WATER?1.2F:.6F);
-  for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(s.reach(),4,s.reach()),this::eligible)){
-   if(!vertical(s,p)||!getSensing().hasLineOfSight(p))continue;
-   Vec3 offset=flat(p.position().subtract(position()));
-   double distance=offset.length(),dot=distance<.01?1:offset.normalize().dot(aim);
-   if(!inArc(distance,dot,s.reach(),s.angle()))continue;
-   // Actual 3D blade reach for aerial strikes: no ground-only hit or remote hit.
-   if(s.arc()==Arc.UPPER&&getBoundingBox().getCenter().distanceTo(p.getBoundingBox().getCenter())>s.reach()+.5)continue;
-   if(p.hurt(MythDamageSources.caused("kupala_blade",this),s.damage()))KupalaElements.apply(this,p,s.element());
-  }
- }
+ private void perform(ServerLevel w,Skill a,Player p,int t){combat.perform(w,a,p,t);}
  @Override public void die(DamageSource source){if(dead)return;clear();entityData.set(ACTIVE,false);getNavigation().stop();setTarget(null);bar.setProgress(0);bar.removeAllPlayers();super.die(source);}
  public float deathAge(float partial){return deathTime+partial;}
  @Override protected void tickDeath(){
