@@ -2,7 +2,7 @@
 // Keeps the test outside the production jar and makes ordinary build/check enforce it.
 sourceSets {
     dungeonPlanCheck {
-        java.srcDir 'tools/dungeon-plan-tests'
+        java.srcDir 'tools/tests/worldgen'
     }
 }
 sourceSets.dungeonPlanCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath

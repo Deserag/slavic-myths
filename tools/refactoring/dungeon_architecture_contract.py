@@ -98,7 +98,7 @@ def offline():
         current_sources = [str(ROOT / (JAVA + name)) for name in ("DungeonPlan.java", "DungeonRegion.java", "DungeonLayers.java", "DungeonTerrainPolicy.java")]
         run("javac", "--release", "21", "-d", str(newbin), *current_sources, test,
             str(ROOT / "tools/refactoring/DungeonTerrainOffline.java"),
-            str(ROOT / "tools/dungeon-plan-tests/org/slavicmyths/dungeon/DungeonPlanSmoke.java"))
+            str(ROOT / "tools/tests/worldgen/org/slavicmyths/dungeon/DungeonPlanSmoke.java"))
         entry = "org.slavicmyths.dungeon.DungeonPlanParity"
         a = run("java", "-Xmx512m", "-cp", str(oldbin), entry, capture=True).strip()
         b = run("java", "-Xmx512m", "-cp", str(newbin), entry, capture=True).strip()

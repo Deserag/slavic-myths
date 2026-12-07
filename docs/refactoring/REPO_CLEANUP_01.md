@@ -50,3 +50,6 @@ Added read-only tools/audit/repository_tool_inventory.py. Scans every tracked te
 
 ## Codex handoff
 Reviewed published c8969704ce15d08a5d02d8116df56a9be9cc5c87 and its report. No direct overlap with infrastructure files in its 118-file compare. Codex reports Java 21 build PASS, 583 art files preserved, 16 disabled installers archived; combined acceptance still pending. Prepared 12 shared consumer fixes before integration: desert visual output selects moved path when available; two read-only/pinned API consumers select archival lock with old checkout fallback; seven historical deployment writers and two RC1 finalize/publish scripts fail early on reorganized checkout rather than modifying archived evidence or local installation. No historical scripts executed. Existing kurgan/rusalka inventory paths remain unchanged per Codex report. No merge performed.
+
+## Worldgen offline fixtures
+Relocate five exact Java blobs from tools/dungeon-plan-tests to tools/tests/worldgen. Existing Gradle source set and task names unchanged, contract and two documentation references updated. Integration of independent worldgen branch must reconcile any later edits to old paths. No test assertions removed; full build pending.
