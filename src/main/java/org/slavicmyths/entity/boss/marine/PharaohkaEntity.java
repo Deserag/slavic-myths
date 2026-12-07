@@ -175,15 +175,7 @@ public final class PharaohkaEntity extends Monster {
             --shieldTicks;
             if (shieldTicks==4 && target!=null && hasLineOfSight(target)
                     && inMeleeRange(target,1.7)) {
-                target.hurt(damageSources().mobAttack(this),SHIELD_BASH_DAMAGE);
-                if (level() instanceof ServerLevel world)
-                    world.sendParticles(ParticleTypes.BUBBLE,target.getX(),target.getY()+.8,target.getZ(),12,.55,.5,.55,.06);
-                Vec3 away=target.position().subtract(position()).multiply(1,0,1);
-                if (away.lengthSqr()>.01) {
-                    Vec3 impulse=away.normalize();
-                    target.push(impulse.x*1.1, .24, impulse.z*1.1);
-                    target.hurtMarked=true;
-                }
+                org.slavicmyths.entity.boss.marine.combat.PharaohkaAttackExecution.shieldBash(this,target);
             }
             if (shieldTicks==0) animate(IDLE);
             return;
@@ -244,26 +236,8 @@ public final class PharaohkaEntity extends Monster {
     }
 
     private void dash() {
-        LivingEntity target=getTarget();
-        if (target==null || !isInWater() || !isTargetInWater(target)) {dashTicks=0;animate(IDLE);return;}
-        getLookControl().setLookAt(target,30,30);
-        if (dashTicks>17) {
-            setDeltaMovement(getDeltaMovement().scale(.8));
-            --dashTicks;
-            return;
-        }
-        Vec3 direction=target.getEyePosition().subtract(getEyePosition());
-        if (direction.lengthSqr()>.1) {
-            Vec3 impulse=direction.normalize().scale(leader()?.57:.4);
-            setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(this,getDeltaMovement().scale(.24).add(impulse)));
-            hasImpulse=true;
-        }
-        if (!dashHit && inMeleeRange(target,1.5) && hasLineOfSight(target)) {
-            target.hurt(damageSources().mobAttack(this), DASH_DAMAGE);
-            target.push(target.getX()-getX(), .12, target.getZ()-getZ());
-            dashHit=true;
-        }
-        if (--dashTicks<=0) animate(IDLE);
+        org.slavicmyths.entity.boss.marine.combat.PharaohkaAttackExecution.dash(this,this::isTargetInWater,this::leader,this::inMeleeRange,
+            ()->dashTicks,()->--dashTicks,()->dashTicks=0,()->dashHit,()->dashHit=true,()->animate(IDLE));
     }
 
     private void summon() {

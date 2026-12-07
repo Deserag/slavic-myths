@@ -193,20 +193,8 @@ public final class OceanZmeyEntity extends Monster {
                 begin(LAND,48);state=LAND;ticks=0;
             }
         }
-        entityData.set(JAW,(state==BITE||state==GRAB)
-            ?Mth.sin(Mth.PI*Mth.clamp(ticks/(state==BITE?26F:40F),0,1)):0F);
-        if(state==BITE&&ticks==17)damageArc(6.2,-.1F,30F,false);
-        if(state==TAIL&&ticks==24)damageArc(9,-.45F,38F,true);
-        if(state==GRAB&&ticks==19)doGrab();
-        if(state==GRAB&&grabbed!=null){
-            LivingEntity v=victim();
-            if(v==null)release();
-            else{
-                org.slavicmyths.entity.boss.marine.combat.MarineCaptureExecution.pinOcean(v,headPosition());
-                if(--holdTicks<=0){v.hurt(damageSources().mobAttack(this),18);release();}
-            }
-        }
-        if(state==STORM&&ticks>=18&&ticks<=90&&ticks%5==0)storm();
+        org.slavicmyths.entity.boss.marine.combat.OceanZmeyAttackExecution.tick(this,state,ticks,value->entityData.set(JAW,value),this::damageArc,this::doGrab,
+            ()->grabbed!=null,this::victim,this::headPosition,()->--holdTicks,this::release,this::storm);
         if(state==TAKEOFF){
             setNoGravity(true);moveToward(position().add(0,8,0),.30);
         }
