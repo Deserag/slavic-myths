@@ -5,11 +5,11 @@ Baseline cef152bf60005b362588e2c196092f05d9ae4b56. Five native subfamilies: core
 - [x] Inventory five subfamilies and four shared actor facades.
 - [x] Common primitive combat geometry and absolute cooldown/NBT operations, with distinct Poloz admission, edge clamps, cone tolerances and reload map-clear policies retained.
 - [x] Core encounter combat and state (principal source boundaries).
-- [ ] Finist and Kartaus.
-- [ ] Kalin and native helpers.
-- [ ] Dobrynya and Marinka.
-- [ ] Alyosha and Skim.
-- [ ] Factory/attribute, native sync and ownership review.
+- [x] Finist and Kartaus principal combat and prop/controller boundaries.
+- [x] Kalin native combat, lance and army lifecycle; existing soldier/horse owners retained.
+- [x] Dobrynya and Marinka principal combat boundaries.
+- [x] Alyosha and Skim principal combat and threat boundaries.
+- [x] Factory/attribute expressions, principal native sync and helper ownership source review.
 - [ ] Deferred build, exact-source contracts and gameplay acceptance.
 
 Main only; no manual build or tests; no intentional gameplay or balance changes.
@@ -37,3 +37,7 @@ BogatyrEntityRegistry owns 22 original factory expressions; BogatyrAttributes ow
 KalinArmyEncounter owns soldier spawn placement, pruning and removal through the original public membership set. FinistAttackExecution now owns active sword, mark, inspiration and leap dispatch with original native sync callbacks. No manual build/test execution.
 
 KartausProps owns anchor/curse lifecycle, guard planning/spawning and prop admission; original public membership sets and synced guard positions remain native. SkimBeastThreat owns score policy, taunt/adaptation deadlines and miss journal, using the original public threat map. No build/test execution.
+
+## Main structural closure
+
+All five principal Bogatyr subfamilies now have separate native combat execution components. Seven principal entities changed in the remaining four subfamilies; compared their 33 tracked allocation declarations/defaults against baseline 682a610e503f3031bcdc938cb253c9da2c6357c5, unchanged. All 22 deferred factory builder expressions and 19 attribute expressions compared against the same baseline (only generic qualification and class qualification normalized), unchanged. Original public membership maps/sets are not duplicated; props, horse, soldiers, projectile and rune entities retain their own lifecycle, existing content holders/listeners retain registration order, and encounter ledgers/reward APIs retain ownership. Native phase, selection where naturally tied to the entity, lifecycle hooks and simple NBT remain in their owners. No blanket claim of identical runtime behavior: full compile, source-exact verification contracts, integration and gameplay/performance acceptance are deferred. Next remaining direction is the hunting family, then ordinary mobs/NPCs.
