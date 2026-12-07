@@ -1,0 +1,54 @@
+// Opt-in #59/#53 native fixtures; no loader/world bootstrap, never production.
+if (project.hasProperty('rusalkaOfflineCheck')) {
+ tasks.register('verifyQualityCorrections', JavaExec) {
+  dependsOn 'rusalkaOfflineClasses'
+  classpath = sourceSets.rusalkaOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.QualityCorrectionsOffline'
+ }
+}
+if (project.hasProperty('greyWolfModelOfflineCheck')) {
+ tasks.register('verifyGreyWolf54', JavaExec) {
+  dependsOn 'greyWolfModelOfflineClasses'
+  classpath = sourceSets.greyWolfModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.GreyWolf54Offline'
+  systemProperty 'slavicmyths.wolf54Baseline', project.hasProperty('wolf54Baseline')
+ }
+}
+if (project.hasProperty('volkolakModelOfflineCheck')) {
+ tasks.register('verifyCursed55', JavaExec) {
+  dependsOn 'volkolakModelOfflineClasses'
+  classpath = sourceSets.volkolakModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.Cursed55Offline'
+  systemProperty 'slavicmyths.cursed55Baseline', project.hasProperty('cursed55Baseline')
+ }
+}
+
+if (project.hasProperty('tugarinModelOfflineCheck')) {
+ tasks.register('verifyTugarin56', JavaExec) {
+  dependsOn 'tugarinModelOfflineClasses'
+  classpath = sourceSets.tugarinModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.Tugarin56Offline'
+  if(project.hasProperty('tugarin56Baseline')) systemProperty 'slavicmyths.tugarin56Baseline', 'true'
+  if(project.hasProperty('tugarin56Output')) systemProperty 'slavicmyths.tugarin56Output', project.property('tugarin56Output')
+  if(project.hasProperty('tugarin56Timeline')) systemProperty 'slavicmyths.tugarin56Timeline', 'true'
+ }
+}
+
+if (project.hasProperty('tugarinModelOfflineCheck')) {
+ tasks.register('verifyNightingale57', JavaExec) {
+  dependsOn 'tugarinModelOfflineClasses'
+  classpath = sourceSets.tugarinModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.Nightingale57Offline'
+  if(project.hasProperty('nightingale57Baseline')) systemProperty 'slavicmyths.nightingale57Baseline', 'true'
+ }
+}
+
+if (project.hasProperty('tugarinModelOfflineCheck')) {
+ tasks.register('verifyGrip58', JavaExec) {
+  dependsOn 'tugarinModelOfflineClasses'
+  classpath = sourceSets.tugarinModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.Grip58Offline'
+  if(project.hasProperty('grip58Baseline')) systemProperty 'slavicmyths.grip58Baseline', 'true'
+ }
+}
+

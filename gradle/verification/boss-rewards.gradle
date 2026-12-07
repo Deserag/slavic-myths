@@ -1,0 +1,16 @@
+// Isolated final boss reward audit. The existing empty structure is shared, not the old test sources.
+if (project.hasProperty('bossRewardAuditCheck')) {
+    sourceSets { bossRewardAuditCheck {
+        java.srcDir 'tools/boss-reward-audit-tests'
+        resources.srcDir 'tools/marine-armor-test-resources'
+    } }
+    sourceSets.bossRewardAuditCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.bossRewardAuditCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileBossRewardAuditCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.bossRewardAuditCheck)
+    neoForge.runs { bossRewardAuditTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-boss-reward-audit')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_marine_armor'
+    } }
+}

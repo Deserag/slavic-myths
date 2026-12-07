@@ -38,3 +38,9 @@ This is a repository-only task, separate from ongoing worldgen/entity and weapon
 
 ## Tool inventory gate
 Added read-only tools/audit/repository_tool_inventory.py. Scans every tracked text source, maps literal file/directory paths and weak filename/class-name hints, records CI/Gradle/source/docs evidence and unresolved path candidates. No static absence is treated as permission to delete. Self-test and full-tree JSON inventory run in the cleanup branch production workflow; report is uploaded before clean build removes its output. CI pending.
+
+## Gradle modularization — full structural slice
+- First production run 47798975712 failed at generateHalaAssets because NumPy was not installed (previous production workflow installed Pillow only). Added the same five Python dependencies used by existing worldgen verification (Pillow, numpy, matplotlib, scipy, soundfile); no generator or source resources modified.
+- Root build.gradle reduced from 1091 lines to 125; 14 ordered scripts under gradle/verification and gradle/resources. Full recursive byte-for-byte reconstruction against pre-extraction 41e361b build.gradle PASS. No task, flag, source set, dependency, generated texture algorithm, resource gate or evaluation-order changes. Cross-module source-set extensions deliberately stay in original order.
+- CI configuration-only smoke now runs before the build and covers the relocated fixture groups. It lists tasks, never runs Minecraft. Full build and source-set compilation remain pending.
+- Existing workflow path filters that monitor only build.gradle must be extended to cover applicable new modules; next infrastructure slice.
