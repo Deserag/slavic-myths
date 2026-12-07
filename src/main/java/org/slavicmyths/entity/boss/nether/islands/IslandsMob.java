@@ -31,12 +31,11 @@ public final class IslandsMob extends PathfinderMob {
  private static final EntityDataAccessor<Boolean> SECOND=SynchedEntityData.defineId(IslandsMob.class,EntityDataSerializers.BOOLEAN);
  private static final EntityDataAccessor<Integer> EXPOSED=SynchedEntityData.defineId(IslandsMob.class,EntityDataSerializers.INT);
  public final Kind kind;
- private int age,cooldown,anger,alarmCooldown,sequence;
- private double castReach=18;
+ private int cooldown,anger,alarmCooldown,sequence;
+ private final MagmaAttackExecution combat=new MagmaAttackExecution(this);
  private UUID provoker,lastPlayer;
  private BlockPos home;
- private Vec3 origin=Vec3.ZERO,forward=new Vec3(0,0,1);
- private final Set<UUID> struck=new HashSet<>(),participants=new HashSet<>();
+ private final Set<UUID> participants=new HashSet<>();
  private boolean rewarded,journalChecked;
  public void bindNatural(net.minecraft.core.BlockPos at){home=at.immutable();setPersistenceRequired();}
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,net.minecraft.network.chat.Component.translatable("entity.slavicmyths.magma_lord"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
@@ -100,7 +99,7 @@ public final class IslandsMob extends PathfinderMob {
  private void begin(Action a){if(boss()){
    String cue=a==Action.PHASE?"phase":a==Action.WAKE||a==Action.WARN?"wake":a==Action.IDLE?null:a.name().toLowerCase(java.util.Locale.ROOT)+"_charge";
    if(cue!=null)playSound(IslandsSounds.get(cue),.65F,a==Action.PHASE?.8F:1F);
-  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());age=0;struck.clear();origin=position();castReach=getTarget()==null?18:Math.clamp(distanceTo(getTarget()),18,128);forward=getTarget()==null?getLookAngle().multiply(1,0,1).normalize():getTarget().position().subtract(origin).multiply(1,0,1).normalize();navigation.stop();}
+  }entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());combat.begin();navigation.stop();}
  @Override public void tick(){
   // Run before super.tick(): no goal, cast, phase, encounter registration or death loot in Peaceful.
   if(!level().isClientSide&&peacefulBoss()){discard();return;}
@@ -122,13 +121,7 @@ public final class IslandsMob extends PathfinderMob {
   if(target!=null&&(!target.isAlive()||!canAttack(target)||distanceToSqr(target)>(boss()?128*128:32*32))){setTarget(null);target=null;}
   if(home!=null&&distanceToSqr(Vec3.atCenterOf(home))>32*32){setTarget(null);cancelCast();if(tickCount%20==0)navigation.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,1);return;}
   if(action()!=Action.IDLE){
-   navigation.stop();age++;
-   telegraph();
-   // Loss of target cancels hostile casts; phase/warning poses may finish harmlessly.
-   if(target==null&&action()!=Action.PHASE&&action()!=Action.WARN){cancelCast();return;}
-   if(boss()&&age==action().release&&action()!=Action.PHASE&&action()!=Action.WARN&&action()!=Action.WAKE&&action()!=Action.IDLE)playSound(IslandsSounds.get(action().name().toLowerCase(java.util.Locale.ROOT)+"_release"),.75F,1);
-   perform();
-   if(age>=action().duration){boolean heavy=action().heavy();cancelCast();cooldown=boss()?(second()?24:30):30;if(boss()&&second()&&heavy)entityData.set(EXPOSED,60);}
+   combat.tick(target);
    return;
   }
   if(target==null)return;
@@ -143,24 +136,10 @@ public final class IslandsMob extends PathfinderMob {
  @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source){return boss()?IslandsSounds.get("hurt"):super.getHurtSound(source);}
  @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return boss()?IslandsSounds.get("death"):super.getDeathSound();}
  @Override public int getAmbientSoundInterval(){return 240;}
- private void cancelCast(){entityData.set(ACTION,0);age=0;struck.clear();}
- private Vec3 point(double f,double side){return origin.add(forward.scale(f)).add(-forward.z*side,0,forward.x*side);}
- private void mark(ServerLevel s,Vec3 p){BlockPos b=BlockPos.containing(p);if(s.hasChunkAt(b))s.sendParticles(ParticleTypes.SMALL_FLAME,p.x,p.y+.1,p.z,1,0,0,0,0);}
- private void telegraph(){
-  if(!(level() instanceof ServerLevel s)||age%4!=0)return;
-  if(action()==Action.RING&&age>=37&&age<=68){for(int i=0;i<48;i++){double a=i*Math.PI/24;double r=MagmaCombat.ring(age+4);mark(s,origin.add(Math.cos(a)*r,0,Math.sin(a)*r));}return;}
-  if(age>=action().release)return;
-  switch(action()){
-   case FRACTURE->{for(double a:new double[]{-.35,0,.35})for(int f=2;f<=22;f+=2)mark(s,point(f,Math.tan(a)*f));}
-   case ERUPTION->{for(int pulse=0;pulse<3;pulse++)for(int i=0;i<12;i++){double a=i*Math.PI/6;mark(s,point(5+6*pulse+Math.cos(a)*2.2,Math.sin(a)*2.2));}}
-   case RING->{for(int i=0;i<32;i++){double a=i*Math.PI/16;mark(s,origin.add(Math.cos(a)*2,0,Math.sin(a)*2));}}
-   case PULL->{for(int i=0;i<16;i++){double a=i*Math.PI/8;mark(s,origin.add(Math.cos(a)*10,0,Math.sin(a)*10));}}
-   case HANDS->{for(int f=2;f<=castReach;f+=2)mark(s,point(f,0));}
-   case CLAWS,WARN,WAKE,PHASE->s.sendParticles(ParticleTypes.ASH,getX(),getY()+getBbHeight()*.65,getZ(),4,.6,.3,.6,.01);
-   default->{}
-  }
- }
- private boolean victim(LivingEntity e){return e!=this&&e.isAlive()&&participants.contains(e.getUUID())&&canAttack(e)&&!isAlliedTo(e)&&loadedSight(e);}
+ void cancelCast(){entityData.set(ACTION,0);combat.clear();}
+ void finishCast(boolean heavy){cooldown=boss()?(second()?24:30):30;if(boss()&&second()&&heavy)entityData.set(EXPOSED,60);}
+ Iterable<UUID> participantIds(){return participants;}
+ boolean castVictim(LivingEntity e){return e!=this&&e.isAlive()&&participants.contains(e.getUUID())&&canAttack(e)&&!isAlliedTo(e)&&loadedSight(e);}
  private boolean loadedSight(LivingEntity target){
   double distance=distanceTo(target);if(distance>128)return false;
   // Conservative loaded rectangle includes every ray voxel, including diagonal chunk corners.
@@ -168,43 +147,6 @@ public final class IslandsMob extends PathfinderMob {
    for(int cz=net.minecraft.util.Mth.floor(Math.min(getZ(),target.getZ()))>>4;cz<=(net.minecraft.util.Mth.floor(Math.max(getZ(),target.getZ()))>>4);cz++)if(!level().hasChunk(cx,cz))return false;
   return hasLineOfSight(target);
  }
- private List<LivingEntity> castVictims(){
-  var result=new ArrayList<LivingEntity>();if(!(level() instanceof ServerLevel server))return result;
-  double radius=boss()?128:5;
-  for(UUID id:participants)if(server.getEntity(id) instanceof LivingEntity e&&e.position().distanceToSqr(origin)<=radius*radius&&victim(e))result.add(e);
-  return result;
- }
- private void perform(){
-  Action a=action();boolean hit=age==a.release||a==Action.ERUPTION&&(age==39||age==47)||a==Action.RING&&age>=37&&age<=68;
-  if(a==Action.PULL&&age>=27&&age<=34){pull();return;}
-  if(!hit||a.damage==0)return;
-  for(var e:castVictims()){
-   Vec3 d=e.position().subtract(origin);double f=d.dot(forward),side=d.x*(-forward.z)+d.z*forward.x;
-   if(Math.abs(d.y)>2.5)continue;
-   boolean in=switch(a){
-    case CLAWS->d.horizontalDistance()<(boss()?5:getBbWidth()+e.getBbWidth()+1)&&f>0;
-    case FRACTURE->MagmaCombat.fracture(f,side);
-    case HANDS->f>1&&f<castReach+1&&Math.abs(side)<1;
-    case ERUPTION->MagmaCombat.eruption(f,side,(age-31)/8);
-    case RING->Math.abs(d.horizontalDistance()-MagmaCombat.ring(age))<.7&&Math.abs(d.y)<.65;
-    default->false;
-   };
-   // Each cast can hit a participant once, including the three eruption pulses.
-   if(in&&struck.add(e.getUUID())){
-    float raw=boss()?a.damage:(float)getAttributeValue(Attributes.ATTACK_DAMAGE);
-    // Vanilla mobAttack scales difficulty once in Player.hurt, then applies armor.
-    e.hurt(damageSources().mobAttack(this),raw);
-   }
-  }
- }
- private void pull(){for(var e:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(10,2,10),this::victim)){
-  Vec3 delta=origin.subtract(e.position()).multiply(1,0,1);if(delta.lengthSqr()<9||delta.lengthSqr()>100)continue;
-  Vec3 force=delta.normalize().scale(.04),next=e.position().add(e.getDeltaMovement().multiply(6,0,6)).add(force.scale(6));BlockPos b=BlockPos.containing(next);
-  // Check every traversed quarter-block, not only an endpoint across a lava gap.
-  boolean safe=true;for(int i=1;i<=4;i++){BlockPos q=BlockPos.containing(e.position().lerp(next,i/4.0));if(!level().hasChunkAt(q)||!level().getWorldBorder().isWithinBounds(q)||!level().getFluidState(q).isEmpty()||!level().getFluidState(q.below()).isEmpty()||!level().getBlockState(q.below()).isFaceSturdy(level(),q.below(),Direction.UP)){safe=false;break;}}
-  if(safe){for(int dx=-2;dx<=2&&safe;dx++)for(int dz=-2;dz<=2;dz++){var q=b.offset(dx,0,dz);if(!level().hasChunkAt(q)||!level().getFluidState(q.below()).isEmpty()||!level().getBlockState(q.below()).isFaceSturdy(level(),q.below(),Direction.UP)){safe=false;break;}}}
-  if(safe&&level().noCollision(e,e.getBoundingBox().move(next.subtract(e.position()))))e.push(force.x,0,force.z);
- }}
  @Override protected void tickDeath(){
   if(!boss()){super.tickDeath();return;}
   deathTime++;if(!level().isClientSide)bar.removeAllPlayers();
