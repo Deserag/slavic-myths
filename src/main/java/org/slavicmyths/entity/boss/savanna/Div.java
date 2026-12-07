@@ -32,8 +32,8 @@ public final class Div extends PathfinderMob {
     private final long[] ready=new long[14];
     public static int phaseFor(float hp){return hp<=560?3:hp<=1120?2:1;}
     private final DivHazards hazards=new DivHazards(this,this::valid,this::mouth,this::damage,this::lookup,this::inRange,this::hit,this::particleLine,this::ring,this::start);
-    private UUID locked,grabbed;
-    private Vec3 aim=Vec3.ZERO,flightOrigin=Vec3.ZERO;
+    private UUID locked;
+    private final DivAttackExecution combat=new DivAttackExecution(this);
     private int delay,airTicks;
     private long roamAt;
     private Vec3 patrolPoint;
@@ -53,22 +53,22 @@ public final class Div extends PathfinderMob {
     private List<LivingEntity> candidates(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
     private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
     @Override public boolean hurt(DamageSource s,float amount){boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);return hit;}
-    private Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+    Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
     private static Vec3 flat(Vec3 v){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(v);}
-    private void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
-    private Vec3 mouth(){return position().add(0,7.6,0).add(front().scale(1.7));}
-    private boolean inRange(LivingEntity x,double r){return x!=null&&x.getBoundingBox().getCenter().distanceToSqr(position().add(0,2.1,0))<=r*r;}
+    void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
+    Vec3 mouth(){return position().add(0,7.6,0).add(front().scale(1.7));}
+    boolean inRange(LivingEntity x,double r){return x!=null&&x.getBoundingBox().getCenter().distanceToSqr(position().add(0,2.1,0))<=r*r;}
     private float damage(float v){return v*(phase()==3?1.2F:1F);}
-    private boolean hit(LivingEntity x,float amount,boolean curse,double kb){if(!valid(x)||!hasLineOfSight(x))return false;if(!x.hurt(damageSources().mobAttack(this),damage(amount)))return false;if(kb>0)x.knockback(kb,getX()-x.getX(),getZ()-x.getZ());if(curse)mark(x);return true;}
+    boolean hit(LivingEntity x,float amount,boolean curse,double kb){if(!valid(x)||!hasLineOfSight(x))return false;if(!x.hurt(damageSources().mobAttack(this),damage(amount)))return false;if(kb>0)x.knockback(kb,getX()-x.getX(),getZ()-x.getZ());if(curse)mark(x);return true;}
     private void mark(LivingEntity x){hazards.mark(x);}
-    private void area(List<LivingEntity> xs,double r,double min,double max,float dmg,boolean curse,double kb){for(LivingEntity x:xs){double dot=front().dot(flat(x.position().subtract(position())));if(inRange(x,r)&&dot>=min&&dot<=max)hit(x,dmg,curse,kb);}}
-    private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();aim=t.position();flightOrigin=position();if(a!=TAIL)face(aim);getNavigation().stop();ready[a]=level().getGameTime()+(phase()==3?(int)(COOLDOWN[a]*.75):COOLDOWN[a]);playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
-    private void finish(){grabbed=null;patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
+    void area(List<LivingEntity> xs,double r,double min,double max,float dmg,boolean curse,double kb){for(LivingEntity x:xs){double dot=front().dot(flat(x.position().subtract(position())));if(inRange(x,r)&&dot>=min&&dot<=max)hit(x,dmg,curse,kb);}}
+    private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();combat.begin(a,t);getNavigation().stop();ready[a]=level().getGameTime()+(phase()==3?(int)(COOLDOWN[a]*.75):COOLDOWN[a]);playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
+    void finish(){combat.clearCapture();patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
-    private void fly(Vec3 target,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.fly(this,target,speed,value->entityData.set(FLYING,value));}
-    private void particleLine(ServerLevel w,Vec3 a,Vec3 b){int count=Math.min(48,Math.max(1,(int)(a.distanceTo(b)*2)));for(int i=0;i<=count;i++){Vec3 v=a.lerp(b,i/(double)count);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
-    private void ring(ServerLevel w,Vec3 pos,double r){for(int i=0;i<32;i++){double a=i*Math.PI/16;w.sendParticles(ParticleTypes.WITCH,pos.x+r*Math.cos(a),pos.y+.15,pos.z+r*Math.sin(a),1,0,0,0,0);}}
-    private void shoot(LivingEntity t,int count,float dmg,boolean curse){hazards.shoot(t,count,dmg,curse);}
+    void fly(Vec3 target,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.fly(this,target,speed,value->entityData.set(FLYING,value));}
+    void particleLine(ServerLevel w,Vec3 a,Vec3 b){int count=Math.min(48,Math.max(1,(int)(a.distanceTo(b)*2)));for(int i=0;i<=count;i++){Vec3 v=a.lerp(b,i/(double)count);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
+    void ring(ServerLevel w,Vec3 pos,double r){for(int i=0;i<32;i++){double a=i*Math.PI/16;w.sendParticles(ParticleTypes.WITCH,pos.x+r*Math.cos(a),pos.y+.15,pos.z+r*Math.sin(a),1,0,0,0,0);}}
+    void shoot(LivingEntity t,int count,float dmg,boolean curse){hazards.shoot(t,count,dmg,curse);}
     private int choose(ServerLevel w,LivingEntity t){return org.slavicmyths.entity.boss.savanna.ai.DivAttackSelection.choose(this,w,t,a->ready[a],this::front);}
     @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;if(w.getDifficulty()==Difficulty.PEACEFUL){discard();return;}entityData.set(PHASE,phaseFor(getHealth()));bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
         if(tickCount%20==0){Set<ServerPlayer> viewers=new HashSet<>();for(ServerPlayer p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=64*64)viewers.add(p);for(ServerPlayer p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(ServerPlayer p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);}
@@ -85,22 +85,10 @@ public final class Div extends PathfinderMob {
         if(delay==0){int a=choose(w,t);if(a!=IDLE){start(a,t);return;}}
         getLookControl().setLookAt(t,30,30);if(tickCount%8==0)getNavigation().moveTo(t,1.35);
     }
-    private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){int a=action(),n=actionAge()+1;entityData.set(AGE,n);if(t==null){finish();return;}if(n<=8&&a!=TAIL&&a!=FATE){aim=t.position();face(aim);}switch(a){
-        case CLAW->{if(n==13)area(xs,7,.2,1,24,false,.8);}
-        case DOUBLE->{if(n==13||n==26)area(xs,7,.1,1,16,false,.4);}
-        case WING->{if(n==18)area(xs,10,-.3,1,28,false,2);}
-        case TAIL->{if(n==15)area(xs,9,-1,-.15,30,false,1.5);}
-        case CURSED_CLAW->{if(n==15)area(xs,7,.1,1,26,true,1);}
-        case FEATHER->{if(n==15&&hasLineOfSight(t))shoot(t,1,20,true);}
-        case FAN->{if(n==19&&hasLineOfSight(t))shoot(t,7,14,false);}
-        case SCREAM->{if(n>=18&&n<=32&&n%4==2)ring(w,position().add(0,2,0),(n-14)*1.25);if(n==24)area(xs,24,.25,1,24,true,1);}
-        case GAZE->{if(n>=12&&n<28&&n%4==0)particleLine(w,mouth(),aim.add(0,1,0));if(n==28){Vec3 origin=mouth(),end=aim.add(0,1,0);HitResult block=w.clip(new ClipContext(origin,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));Vec3 limit=block.getType()==HitResult.Type.MISS?end:block.getLocation();particleLine(w,origin,limit);for(LivingEntity x:xs)if(inRange(x,42)&&x.getBoundingBox().inflate(.6).clip(origin,limit).isPresent())hit(x,28,false,0);}}
-        case GROUND->{if(n==18){hazards.ground(w,aim);}}
-        case GRAB->{if(n==20&&inRange(t,6)&&hasLineOfSight(t))grabbed=t.getUUID();if(grabbed!=null&&n>=20&&n<48){fly(flightOrigin.add(0,3,0),.35);Vec3 p=position().add(front().scale(2.4)).add(0,3.8,0);if(w.noCollision(t,t.getBoundingBox().move(p.subtract(t.position())))){t.teleportTo(p.x,p.y,p.z);t.setDeltaMovement(Vec3.ZERO);t.fallDistance=0;}else grabbed=null;}if(n==48&&grabbed!=null){hit(t,28,false,0);t.setDeltaMovement(front().scale(1.15).add(0,.35,0));t.hurtMarked=true;grabbed=null;}if(n>=48)fly(flightOrigin,.45);}
-        case DIVE->{if(n<=28)fly(flightOrigin.add(0,7,0),.55);if(n==28){aim=t.position();face(aim);}if(n>=29&&n<=55){fly(aim,.95);if(n==55||position().distanceToSqr(aim)<2.25){area(xs,8,-1,1,32,false,1.5);ring(w,position(),5);entityData.set(AGE,56);}}if(n>=56){BlockPos p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,blockPosition());fly(Vec3.atBottomCenterOf(p),.5);}}
-        default->{}
-    }if(n>=duration(a))finish();}
-    @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();grabbed=null;}
+    void attackAge(int value){entityData.set(AGE,value);}
+    void groundAttack(ServerLevel w,Vec3 aim){hazards.ground(w,aim);}
+    private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){combat.advance(w,t,xs);}
+    @Override public void die(DamageSource s){super.die(s);bar.removeAllPlayers();hazards.clear();combat.clearCapture();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putLongArray("DivReady",ready);CreatureHealthBalance.mark(n);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);long[] a=n.getLongArray("DivReady");System.arraycopy(a,0,ready,0,Math.min(a.length,ready.length));finish();}
