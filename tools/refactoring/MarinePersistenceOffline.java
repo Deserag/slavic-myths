@@ -55,6 +55,82 @@ public final class MarinePersistenceOffline {
         check(MarineBossSaveData.readTurtle(empty,previous).home().equals(previous));
         empty.putDouble("HomeX",4);
         check(MarineBossSaveData.readZmey(empty,previous).home().equals(new Vec3(4,0,0)));
-        System.out.println("PASS "+checks+" marine native save keys, signed/clamped cooldown, owner and home assertions");
+        combatTimelines();
+        System.out.println("PASS "+checks+" marine native save keys and ordered attack/defense assertions");
     }
+
+    // Exercise production timelines against independent original event traces without constructing entities/worlds.
+    private static void combatTimelines(){
+        Vec3 p=new Vec3(1,2,3), f=new Vec3(1,0,0), lock=new Vec3(9,8,7);
+        for(int state=-1;state<=12;state++)for(int tick=-1;tick<=80;tick++)
+            for(boolean locked:new boolean[]{false,true}){
+                java.util.List<String> got=new java.util.ArrayList<>(), expected=new java.util.ArrayList<>();
+                org.slavicmyths.entity.boss.marine.combat.ZhelvaAttackExecution.execute(state,tick,
+                    ()->p,()->f,()->locked?lock:null,(t,a)->got.add("warning:"+t+":"+a),
+                    (at,r,h,d,dot,dir)->got.add(impact(at,r,h,d,dot,dir)),
+                    ()->got.add("wave"),(at,i)->at.add(i,0,0),(at,s)->got.add("swim:"+at+":"+s));
+                if(state!=0&&state!=1){
+                    expected.add("warning:"+tick+":"+state);
+                    if(state==2&&tick==21)expected.add(impact(p.add(f.scale(3.6)).add(0,1.4,0),3.4,2.9,16F,-.2,1));
+                    if((state==3||state==4)&&tick==25)expected.add(impact(p.add(0,1,0),5.4,2.6,13F,0,state==3?0:2));
+                    if(state==5&&tick==32)expected.add("wave");
+                    if(state==7&&tick==36)for(int i=0;i<3;i++)expected.add(impact(p.add(i,0,0),2.6,5.5,11F,-1,1));
+                    if(locked&&state==8&&tick==36)expected.add(impact(lock,3.8,5,12F,-1,1));
+                    if(locked&&state==11&&tick==30)expected.add(impact(lock,2.8,17,10F,-1,1));
+                    if(state==9&&locked&&tick>=19&&tick<=38)expected.add("swim:"+lock+":"+ .31);
+                    if(state==9&&tick==39)expected.add(impact(p.add(f.scale(2.8)),4.2,3.1,17F,-.1,1));
+                    if(state==10&&tick==41)expected.add(impact(p.add(0,1.4,0),5.7,3.6,19F,-1,1));
+                }
+                check(got.equals(expected));
+                boolean exposed=(state==2&&tick>=9&&tick<=27)||(state==5&&tick>=19&&tick<=34)
+                    ||((state==9||state==10)&&tick>=30&&tick<=48);
+                check(org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.exposedHead(state,tick)==exposed);
+                final int a=state;
+                for(boolean head:new boolean[]{false,true})for(boolean frontal:new boolean[]{false,true})
+                    for(boolean origin:new boolean[]{false,true}){
+                        float damage=Float.NaN;
+                        for(float amount:new float[]{.01F,20F,Float.POSITIVE_INFINITY,Float.NaN}){
+                            damage=exposed&&frontal?amount*(head?1.65F:1.38F):a==6?amount*.57F:!frontal&&origin?amount*.84F:amount;
+                            int[] calls={0};
+                            float actual=org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.effectiveDamage(amount,head,frontal,origin,
+                                ()->{calls[0]++;return exposed;},()->{calls[0]++;return a;});
+                            check(Float.floatToIntBits(damage)==Float.floatToIntBits(actual)&&calls[0]==(exposed&&frontal?1:2));
+                        }
+                    }
+            }
+        for(int state=-1;state<=8;state++)for(int tick=-1;tick<=80;tick++)
+            for(int age=0;age<6;age++)for(boolean target:new boolean[]{false,true}){
+                java.util.List<String> got=new java.util.ArrayList<>(), expected=new java.util.ArrayList<>();
+                final int a=age;
+                org.slavicmyths.entity.boss.marine.combat.StratimBirdAttackExecution.execute(state,tick,()->a,
+                    target?()->p:null,(at,s)->got.add("fly:"+at+":"+s),(r,d,k,n)->got.add(hit(r,d,k,n)),
+                    ()->got.add("particles"),()->got.add("clear"));
+                switch(state){
+                    case 2 -> {if(tick==11)expected.add(hit(5,22,.65,1));}
+                    case 3 -> {if(tick>=13&&tick<=17)expected.add(hit(6,25,1,2));}
+                    case 4 -> {
+                        if(target&&tick<29)expected.add("fly:"+p.add(0,1,0)+":"+1.25);
+                        if(tick>=20&&tick<=32)expected.add(hit(5,33,1.35,2));
+                    }
+                    case 5 -> {
+                        if(tick==15)expected.add(hit(13,17,1.6,24));
+                        if(tick>8&&tick<25&&age%3==0)expected.add("particles");
+                    }
+                    case 6 -> {
+                        if(tick%4==0)expected.add("particles");
+                        if(tick==25||tick==45||tick==65)expected.add(hit(17,12,.6,30));
+                        if(tick==35||tick==55)expected.add("clear");
+                    }
+                    default -> {}
+                }
+                check(got.equals(expected));
+            }
+        for(double h:new double[]{Double.NaN,6.99,7,8,9.4,9.41,Double.POSITIVE_INFINITY})
+            for(double v:new double[]{Double.NaN,-3.11,-3.1,0,3.1,3.11,Double.POSITIVE_INFINITY})
+                check(org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.insideWaveBand(h,v)==(h>=7&&h<=9.4&&Math.abs(v)<=3.1));
+    }
+    private static String impact(Vec3 at,double r,double h,float d,double dot,int dir){
+        return at+":"+r+":"+h+":"+d+":"+dot+":"+dir;
+    }
+    private static String hit(double r,float d,double k,int n){return r+":"+d+":"+k+":"+n;}
 }

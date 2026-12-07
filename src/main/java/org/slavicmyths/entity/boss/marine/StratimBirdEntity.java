@@ -202,24 +202,8 @@ public final class StratimBirdEntity extends Monster {
     }
     private void tickAction(LivingEntity target){
         int elapsed=actionTicks();
-        switch(action()){
-            case BEAK -> {if(elapsed==11)hitArea(5,22,.65,1);}
-            case TALONS -> {if(elapsed>=13&&elapsed<=17)hitArea(6,25,1,2);}
-            case DIVE -> {
-                if(target!=null && elapsed<29)fly(target.position().add(0,1,0),1.25);
-                if(elapsed>=20&&elapsed<=32)hitArea(5,33,1.35,2);
-            }
-            case GUST -> {
-                if(elapsed==15)hitArea(13,17,1.6,24);
-                if(elapsed>8&&elapsed<25&&tickCount%3==0)stormParticles();
-            }
-            case STORM -> {
-                if(elapsed%4==0)stormParticles();
-                if(elapsed==25||elapsed==45||elapsed==65)hitArea(17,12,.6,30);
-                if(elapsed==35||elapsed==55)damaged.clear();
-            }
-            default -> {}
-        }
+        org.slavicmyths.entity.boss.marine.combat.StratimBirdAttackExecution.execute(action(),elapsed,
+            () -> tickCount,target==null?null:target::position,this::fly,this::hitArea,this::stormParticles,damaged::clear);
         if(--phaseTicks<=0)begin(target==null?RETURN:CHASE,0);
     }
     @Override public void travel(Vec3 input){
