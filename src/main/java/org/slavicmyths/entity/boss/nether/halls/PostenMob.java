@@ -41,9 +41,9 @@ public final class PostenMob extends PathfinderMob {
  @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  public boolean controller(){return clone<0;}public int mask(){return entityData.get(MASK);}public int stage(){return entityData.get(STAGE);}public int cast(){return entityData.get(CAST);}public float castTime(float partial){return Math.max(0,level().getGameTime()-entityData.get(START)+partial);}
  public void bind(UUID id,BlockPos at){arena=id;body=getUUID();home=at.immutable();manual=false;modeChecked=true;setPersistenceRequired();}
- private void bindManual(ServerLevel world){manual=true;modeChecked=true;arena=UUID.nameUUIDFromBytes(("posten:manual:"+world.dimension().location()+":"+getUUID()).getBytes(StandardCharsets.UTF_8));body=getUUID();home=blockPosition().immutable();setPersistenceRequired();}
+ private void bindManual(ServerLevel world){manual=true;modeChecked=true;arena=PostenEncounterExecution.manualArena(world,getUUID());body=getUUID();home=blockPosition().immutable();setPersistenceRequired();}
  private PostenEncounters journal(ServerLevel world){return manual?PostenEncounters.getManual(world):PostenEncounters.get(world);}
- private boolean canonicalNatural(ServerLevel world){if(!world.dimension().equals(Level.NETHER)||arena==null||home==null||body==null)return false;var plan=HallsWorldgen.plan(world.getSeed(),home.getX(),home.getZ());return arena.equals(plan.arenaId())&&home.equals(plan.arena())&&body.equals(UUID.nameUUIDFromBytes(("posten-body:"+arena).getBytes(StandardCharsets.UTF_8)));}
+ private boolean canonicalNatural(ServerLevel world){return PostenEncounterExecution.canonicalNatural(world,arena,home,body);}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(MASK,0);b.define(CAST,0);b.define(STAGE,0);b.define(START,0L);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));goalSelector.addGoal(2,new LookAtPlayerGoal(this,Player.class,24));targetSelector.addGoal(1,new HurtByTargetGoal(this));targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));}
  @Override protected boolean shouldDespawnInPeaceful(){return true;}
@@ -95,17 +95,15 @@ public final class PostenMob extends PathfinderMob {
  void startCast(int action){entityData.set(CAST,action);entityData.set(START,level().getGameTime());}
  void clearCast(){entityData.set(CAST,0);}
  void rotateMask(){entityData.set(MASK,(mask()+1)%4);}
- private boolean safe(ServerLevel s,Vec3 at){return combat.safe(s,at);}
- private void reconcile(ServerLevel s,PostenEncounters.Snapshot state){
-  int cx=home.getX()>>4,cz=home.getZ()>>4;for(int x=cx-2;x<=cx+2;x++)for(int z=cz-2;z<=cz+2;z++)if(!s.hasChunk(x,z)||!s.areEntitiesLoaded(ChunkPos.asLong(x,z)))return;
-  int i=0;for(var c:state.copies()){if(c.health()<=0||s.getEntity(c.entity())!=null){i++;continue;}BlockPos feet=home.offset(i%2==0?-4:4,0,i<2?-4:4);i++;Vec3 at=null;for(int dy:new int[]{0,1,-1,2,-2,3,-3}){Vec3 candidate=Vec3.atBottomCenterOf(feet.above(dy));if(safe(s,candidate)){at=candidate;break;}}if(at==null)continue;var copy=TYPE.get().create(s);if(copy==null)continue;copy.setUUID(c.entity());copy.manual=manual;copy.modeChecked=true;copy.arena=arena;copy.body=getUUID();copy.home=home;copy.clone=c.mask().ordinal();copy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(PostenEncounters.COPY_HEALTH);copy.entityData.set(MASK,copy.clone);copy.entityData.set(STAGE,1);copy.setHealth(c.health());copy.setPersistenceRequired();copy.moveTo(at.x,at.y,at.z,0,0);s.addFreshEntity(copy);}
- }
+ boolean safe(ServerLevel s,Vec3 at){return combat.safe(s,at);}
+ private void reconcile(ServerLevel s,PostenEncounters.Snapshot state){PostenEncounterExecution.reconcile(this,s,state,home,arena,manual);}
+ void configureCopy(boolean manual,UUID arena,UUID body,BlockPos home,int clone){this.manual=manual;modeChecked=true;this.arena=arena;this.body=body;this.home=home;this.clone=clone;getAttribute(Attributes.MAX_HEALTH).setBaseValue(PostenEncounters.COPY_HEALTH);entityData.set(MASK,clone);entityData.set(STAGE,1);}
  private void deliver(ServerLevel s,PostenEncounters journal){
   if(manual){discard();return;}
   var state=journal.snapshot(arena).orElseThrow();if(state.rewardsClaimed()){discard();return;}if(lastPlayer==null)return;
   var pin=BossRewardInbox.prepare(s.getServer(),"posten:"+arena,"posten",lastPlayer,0,s.getServer().overworld().getGameTime());if(pin==null)return;
   if(journal.claimRewards(arena,getUUID())){var player=s.getServer().getPlayerList().getPlayer(pin.recipient());if(player!=null)BossRewardInbox.reconcile(player);}discard();
  }
- @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);t.putBoolean("PostenManual",manual);if(arena!=null)t.putUUID("PostenArena",arena);if(body!=null)t.putUUID("PostenBody",body);if(home!=null)t.putLong("PostenHome",home.asLong());if(lastPlayer!=null)t.putUUID("PostenWinner",lastPlayer);t.putInt("PostenClone",clone);t.putInt("PostenMask",mask());t.putInt("PostenEnding",ending);}
- @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);manual=t.getBoolean("PostenManual");modeChecked=false;arena=t.hasUUID("PostenArena")?t.getUUID("PostenArena"):null;body=t.hasUUID("PostenBody")?t.getUUID("PostenBody"):null;home=t.contains("PostenHome")?BlockPos.of(t.getLong("PostenHome")):null;lastPlayer=t.hasUUID("PostenWinner")?t.getUUID("PostenWinner"):null;clone=t.contains("PostenClone")?Math.clamp(t.getInt("PostenClone"),-1,3):-1;getAttribute(Attributes.MAX_HEALTH).setBaseValue(clone>=0?PostenEncounters.COPY_HEALTH:PostenEncounters.MAX_HEALTH);entityData.set(MASK,Math.clamp(t.getInt("PostenMask"),0,3));entityData.set(STAGE,controller()?0:1);ending=Math.clamp(t.getInt("PostenEnding"),0,80);registered=false;}
+ @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);PostenSaveData.write(t,manual,arena,body,home,lastPlayer,clone,mask(),ending);}
+ @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);manual=PostenSaveData.manual(t);modeChecked=false;arena=PostenSaveData.arena(t);body=PostenSaveData.body(t);home=PostenSaveData.home(t);lastPlayer=PostenSaveData.winner(t);clone=PostenSaveData.copy(t);getAttribute(Attributes.MAX_HEALTH).setBaseValue(clone>=0?PostenEncounters.COPY_HEALTH:PostenEncounters.MAX_HEALTH);entityData.set(MASK,PostenSaveData.mask(t));entityData.set(STAGE,controller()?0:1);ending=PostenSaveData.ending(t);registered=false;}
 }
