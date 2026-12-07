@@ -402,18 +402,13 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putInt("BiteCooldown",biteCd);tag.putInt("TailCooldown",tailCd);
-        tag.putInt("GrabCooldown",grabCd);tag.putInt("StormCooldown",stormCd);
-        tag.putInt("FlightCooldown",flightCd);
-        if(home!=null){tag.putDouble("HomeX",home.x);tag.putDouble("HomeY",home.y);tag.putDouble("HomeZ",home.z);}
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writeZmey(tag,biteCd,tailCd,grabCd,stormCd,flightCd,home);
     }
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
         super.readAdditionalSaveData(tag);
         var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==1024D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}
-        biteCd=tag.getInt("BiteCooldown");tailCd=tag.getInt("TailCooldown");
-        grabCd=tag.getInt("GrabCooldown");stormCd=tag.getInt("StormCooldown");
-        flightCd=tag.getInt("FlightCooldown");
-        if(tag.contains("HomeX"))home=new Vec3(tag.getDouble("HomeX"),tag.getDouble("HomeY"),tag.getDouble("HomeZ"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readZmey(tag,home);
+        biteCd=saved.bite();tailCd=saved.tail();grabCd=saved.grab();stormCd=saved.storm();flightCd=saved.flight();home=saved.home();
         release();setNoGravity(false);airborneTicks=0;
         entityData.set(AIRBORNE,false);begin(IDLE,0);
     }

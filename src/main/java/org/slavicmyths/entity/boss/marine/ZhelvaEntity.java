@@ -454,20 +454,12 @@ public final class ZhelvaEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("Recovery", recovery);
-        tag.putInt("AttackSelection", selection);
-        if (home != null) {
-            tag.putDouble("HomeX", home.x);
-            tag.putDouble("HomeY", home.y);
-            tag.putDouble("HomeZ", home.z);
-        }
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writeTurtle(tag,recovery,selection,home);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        recovery = Mth.clamp(tag.getInt("Recovery"), 0, 21);
-        selection = Math.max(0, tag.getInt("AttackSelection"));
-        if (tag.contains("HomeX"))
-            home = new Vec3(tag.getDouble("HomeX"), tag.getDouble("HomeY"), tag.getDouble("HomeZ"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readTurtle(tag,home);
+        recovery=saved.recovery();selection=saved.selection();home=saved.home();
         entityData.set(PHASE, phaseAt(getHealth() / Math.max(1, getMaxHealth())));
         lastPhase = battlePhase();
         // Never restore a half-resolved strike that could duplicate server damage.

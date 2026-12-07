@@ -380,15 +380,12 @@ public final class TsarPikeEntity extends Monster {
     @Override public void stopSeenByPlayer(ServerPlayer player){super.stopSeenByPlayer(player);bar.removePlayer(player);}
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putInt("BiteCd",biteCooldown);tag.putInt("GrabCd",grabCooldown);
-        tag.putInt("TailCd",tailCooldown);tag.putInt("LeapCd",leapCooldown);
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writePike(tag,biteCooldown,grabCooldown,tailCooldown,leapCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        biteCooldown=Math.max(0,tag.getInt("BiteCd"));
-        grabCooldown=Math.max(0,tag.getInt("GrabCd"));
-        tailCooldown=Math.max(0,tag.getInt("TailCd"));
-        leapCooldown=Math.max(0,tag.getInt("LeapCd"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readPike(tag);
+        biteCooldown=saved.bite();grabCooldown=saved.grab();tailCooldown=saved.tail();leapCooldown=saved.leap();
         // Hold state is not resurrected across a reload; captives are never stranded.
         victimId=null;entityData.set(OPEN,0F);action(IDLE,0);
     }

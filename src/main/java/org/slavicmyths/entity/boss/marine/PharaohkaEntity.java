@@ -368,26 +368,14 @@ public final class PharaohkaEntity extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putInt("DryTicks",dryTicks);
-        tag.putInt("MeleeCooldown",meleeCooldown);
-        tag.putInt("ShieldCooldown",shieldCooldown);
-        if(summoner!=null) {tag.putUUID("Summoner",summoner);tag.putInt("MinionLife",minionLife);}
-        tag.putInt("DashCooldown",dashCooldown);
-        tag.putInt("SummonCooldown",summonCooldown);
-        tag.putInt("CurrentCooldown",currentCooldown);
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writePharaohka(tag,dryTicks,meleeCooldown,shieldCooldown,summoner,minionLife,dashCooldown,summonCooldown,currentCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        dryTicks=tag.getInt("DryTicks");
-        meleeCooldown=Math.max(0,tag.getInt("MeleeCooldown"));
-        shieldCooldown=Math.max(0,tag.getInt("ShieldCooldown"));
-        summoner=tag.hasUUID("Summoner")?tag.getUUID("Summoner"):null;
-        minionLife=Math.max(0,tag.getInt("MinionLife"));
-        strikeTicks=0;
-        shieldTicks=0;
-        dashCooldown=Math.max(0,tag.getInt("DashCooldown"));
-        summonCooldown=Math.max(0,tag.getInt("SummonCooldown"));
-        currentCooldown=Math.max(0,tag.getInt("CurrentCooldown"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readPharaohka(tag);
+        dryTicks=saved.dry();meleeCooldown=saved.melee();shieldCooldown=saved.shield();summoner=saved.summoner();minionLife=saved.life();
+        strikeTicks=0;shieldTicks=0;
+        dashCooldown=saved.dash();summonCooldown=saved.summon();currentCooldown=saved.current();
         bossBar.setProgress(getHealth()/getMaxHealth());
     }
     @Override protected net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> getDefaultLootTable() {

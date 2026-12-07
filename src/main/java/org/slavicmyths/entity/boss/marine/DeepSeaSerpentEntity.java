@@ -442,16 +442,13 @@ public final class DeepSeaSerpentEntity extends Monster {
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putInt("BiteCd",biteCooldown);
-        tag.putInt("GrabCd",grabCooldown);
-        tag.putInt("VortexCd",vortexCooldown);
+        org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.writeSerpent(tag,biteCooldown,grabCooldown,vortexCooldown);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
         var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1000D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(org.slavicmyths.entity.boss.marine.rules.DeepSeaSerpentRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}
-        biteCooldown=Math.max(0,tag.getInt("BiteCd"));
-        grabCooldown=Math.max(0,tag.getInt("GrabCd"));
-        vortexCooldown=Math.max(0,tag.getInt("VortexCd"));
+        var saved=org.slavicmyths.entity.boss.marine.persistence.MarineBossSaveData.readSerpent(tag);
+        biteCooldown=saved.bite();grabCooldown=saved.grab();vortexCooldown=saved.vortex();
         victimId=null;entityData.set(JAW,0F);
         begin(IDLE,0);
     }
