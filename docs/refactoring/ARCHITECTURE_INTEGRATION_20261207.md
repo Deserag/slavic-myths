@@ -18,3 +18,5 @@
 ## Проверка первого корабля — причина сбоя локализована
 
 CI 47776070366 failed at a stale string assertion requiring `items.renderStatic(`. The port `f19fec3537e2e1c7d83cfd7ad9c8c5d3c78cbf7c` explicitly replaced the inventory chest rendering with native BedBlock/CHEST block-entity rendering, preserving actual block states; the helm already used block-textured eight-spoke geometry. Production renderer unchanged. The static audit now asserts moving-only palette, native bed/chest renderer dispatch, no inventory mesh fallback, geometry-version gate, exact eight-spoke wheel and stationary hull boundary, while retaining every hull/registry/asset check. CI pending. No game launch.
+
+Confirmed exact-head [ship static audit 47786769100](https://github.com/Deserag/slavic-myths/actions/runs/47786769100) SUCCESS on 38ef1dd. Remaining integrated architecture workflow 47786769209 still fails the separate exact desert weapon execution regression (Codex ownership). No combined acceptance or runtime result claimed.
