@@ -12,3 +12,9 @@ Owner approved the visual concept on 2026-12-07. Scope: terrain, blocks, vegetat
 
 ## Current status
 END-01A approved; END-02 pure layout/profile started; END-03 not started. No main merge. 
+
+## Native integration slice
+- Source hooks: actual vanilla End stem only, world seed from server options, possible-biomes set extended even after memoization; generator feature order refreshed. All other sources unchanged.
+- Noise fill replaces native terrain only in the selected chunk-aligned interior; native queries getBaseColumn/getBaseHeight use identical profile. Uses END_STONE placeholder until block phase. No retro-generation hook, no change to End height, dragon, central island or native structure definitions.
+- 128-block native edges (256 between adjacent custom interiors), satellite ring 260–310, high surface 100–118: pilot values changed to respect native 0–127 noise interval and leave more native buffer. Seven stable reserved slots are native until implementation; existing explored chunks will remain native when those slots activate. Exact structure/old-world borders not yet validated in game.
+- Added standalone EndLayoutCheck. Native compile, mixin startup, /locate biome, live city/feature compatibility and chunk parity still NOT_RUN. The standalone check does not prove actual game generation.

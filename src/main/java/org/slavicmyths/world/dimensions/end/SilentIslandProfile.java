@@ -50,11 +50,11 @@ public final class SilentIslandProfile {
         double angle = rng.nextDouble(2 * Math.PI);
         for (int i = 0; i < satellites; i++) {
             double bearing = angle + 2 * Math.PI * i / satellites;
-            int distance = rng.nextInt(285, 341);
+            int distance = rng.nextInt(260, 311);
             int radius = rng.nextBoolean() ? rng.nextInt(10, 26) : rng.nextInt(30, 61);
             // Maintain different elevations without introducing a second biome layer.
             int y = switch (i % 3) {
-                case 0 -> rng.nextInt(105, 137);
+                case 0 -> rng.nextInt(100, 119);
                 case 1 -> rng.nextInt(35, 54);
                 default -> rng.nextInt(63, 90);
             };
