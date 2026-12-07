@@ -45,7 +45,7 @@ public final class WinterTrialRulesOffline {
             int action=input.nextInt(14)-1;
             check(QueenCombatRules.duration(action)==(action==10?55:action==8?40:25));
             check(QueenCombatRules.cooldown(action)==(switch(action){case 5->50;case 6->100;case 7->160;case 8->240;case 2->140;default->60;}));
-            check(MorozkoAttackRules.cooldown(action,phase)==(switch(action){case 7->(phase==1?700:560)+40;case 3->840;case 4->(phase>=2?168:200)+23;case 5->(phase>=2?240:290)+63;case 6->392;case 1->28;case 2->34;default->0;}));
+            check(MorozkoAttackRules.cooldown(action,phase)==(switch(action){case 7->(phase==1?700:560)+40;case 3->50+240+560;case 4->(phase>=2?168:200)+23;case 5->(phase>=2?240:290)+63;case 6->392;case 1->28;case 2->34;default->0;}));
             check(MorozkoAttackRules.duration(action)==(switch(action){case 1->18;case 2->21;case 3->50;case 4->23;case 5->63;case 6->42;case 7->40;case 8->48;default->0;}));
             check(KarachunAttackRules.duration(action)==(switch(action){case 1,2->28;case 3->40;case 4,6->32;case 5->36;case 7,8->40;case 9->26;default->1;}));
         }

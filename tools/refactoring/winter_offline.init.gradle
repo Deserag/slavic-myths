@@ -1,0 +1,16 @@
+// Native NBT objects only; no world/entity construction or game launch.
+gradle.projectsEvaluated {
+ def p=gradle.rootProject
+ def compile=p.tasks.register('compileWinterPersistenceOffline',JavaCompile){
+  dependsOn p.tasks.named('compileJava')
+  source p.file('tools/refactoring/WinterPersistenceOffline.java')
+  classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs)
+  destinationDirectory.set(p.file('build/refactoring/winter-native'))
+  options.release.set(21);options.encoding='UTF-8'
+ }
+ p.tasks.register('winterPersistenceOffline',JavaExec){
+  dependsOn compile
+  classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs,p.file('build/refactoring/winter-native'))
+  mainClass.set('org.slavicmyths.refactoring.WinterPersistenceOffline')
+ }
+}

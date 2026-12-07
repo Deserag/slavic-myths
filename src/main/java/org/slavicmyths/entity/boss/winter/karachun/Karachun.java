@@ -77,14 +77,7 @@ public final class Karachun extends PathfinderMob implements Enemy {
  @Override public void die(DamageSource s){if(!level().isClientSide)yieldTrial();}
  @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
  @Override public void remove(RemovalReason r){if(!level().isClientSide){cleanup();bar.removeAllPlayers();if(session!=null&&phase()<4){var d=NightLedger.get((ServerLevel)level());d.session(session).putBoolean("Cancelled",true);d.setDirty();}}super.remove(r);}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.combat.CreatureHealthBalance.mark(n);n.putFloat("NightMax",getMaxHealth());if(session!=null)n.putUUID("NightSession",session);}
- @Override public void readAdditionalSaveData(CompoundTag n){float oldMax=n.contains("NightMax")?n.getFloat("NightMax"):1200;
-  if(!Float.isFinite(oldMax)||oldMax<=0)oldMax=1200;
-  float newMax=oldMax==1600F?1200F:oldMax;
-  if(n.getInt(org.slavicmyths.combat.CreatureHealthBalance.KEY)<1||oldMax==1600F){
-   if(oldMax==1200F&&n.getInt(org.slavicmyths.combat.CreatureHealthBalance.KEY)<1)newMax=(float)Math.max(100,NightConfig.value("health"));
-   var migrated=n.copy();if(n.contains("Health"))migrated.putFloat("Health",org.slavicmyths.combat.CreatureHealthBalance.proportional(n.getFloat("Health"),oldMax,newMax));
-   org.slavicmyths.combat.CreatureHealthBalance.mark(migrated);n=migrated;
-  }
-  session=null;entityData.set(MAX,newMax);super.readAdditionalSaveData(n);if(n.hasUUID("NightSession")){session=n.getUUID("NightSession");if(level() instanceof ServerLevel w){NightLedger.get(w).session(session).putBoolean("Cancelled",true);NightLedger.get(w).setDirty();}}}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.combat.CreatureHealthBalance.mark(n);org.slavicmyths.entity.boss.winter.karachun.persistence.KarachunSaveData.write(n,getMaxHealth(),session);}
+ @Override public void readAdditionalSaveData(CompoundTag n){var loaded=org.slavicmyths.entity.boss.winter.karachun.persistence.KarachunSaveData.prepare(n,()->NightConfig.value("health"));n=loaded.tag();float newMax=loaded.maximum();
+  session=null;entityData.set(MAX,newMax);super.readAdditionalSaveData(n);if(org.slavicmyths.entity.boss.winter.karachun.persistence.KarachunSaveData.hasSession(n)){session=org.slavicmyths.entity.boss.winter.karachun.persistence.KarachunSaveData.session(n);if(level() instanceof ServerLevel w){NightLedger.get(w).session(session).putBoolean("Cancelled",true);NightLedger.get(w).setDirty();}}}
 }
