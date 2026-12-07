@@ -13,3 +13,5 @@ Baseline f2b2125d3b4b85cb2e36aa4cd81bf2be6cd7a4ec. Nine land-spirit source files
 Main only, no manual build or tests, no intentional balance changes.
 
 DomovoyRelations now owns reputation, offerings, attack penalties, home binding, blessing cooldown and complete original NBT schema. Native interaction and damage callbacks and goal admission delegate to the single component; all original progression, item consumption and location admission retained. No build/test execution.
+
+Six native ability components (Bannik, Igosha, Kikimora, Leshy, Polevik, Poludnitsa) own each original AttackTimeline and transient hit/aim/vanish state. Native public behavior, social admission, goals, phase sync and persisted scalar fields remain compatible. Leshy escape deadline and Igosha load reset delegated; no timing/damage values changed. No build/test execution.

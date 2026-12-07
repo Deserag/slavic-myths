@@ -20,28 +20,16 @@ import org.slavicmyths.registry.ModItems;
 public final class PolevikEntity extends LandSpiritEntity {
     private final Map<UUID,Integer> gifts=new LinkedHashMap<>();private final Map<UUID,Long> until=new HashMap<>();private long nextGift;
     public enum Behavior { FIELD_WANDER, INSPECT, WARNING, DUST_DASH, GRASS_SNARE, RECOVERY }
-    private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.FIELD_WANDER;private boolean snare,hit;private net.minecraft.world.phys.Vec3 direction=net.minecraft.world.phys.Vec3.ZERO;
+    private final PolevikCombat combat=new PolevikCombat(this);private Behavior behavior=Behavior.FIELD_WANDER;
     private final SpiritDisturbances disturbances=new SpiritDisturbances();
     public Behavior behavior(){return behavior;}
+    void setBehavior(Behavior value){behavior=value;}
     public PolevikEntity(EntityType<? extends PolevikEntity> t,Level w){super(t,w);}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,44).add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.ATTACK_DAMAGE,6).add(Attributes.ARMOR,3).add(Attributes.FOLLOW_RANGE,24);}
     public void disturb(Player player){if(friendly(player))return;int count=disturbances.record(player.getUUID());voice("angry",.45F);behavior=Behavior.WARNING;if(count>=3)provoke(player);}
     @Override protected boolean meleeReady(){return false;}
-    @Override protected AttackTimeline attackTimeline(){return attack;}
-    @Override protected void abilityTick(){
-        if(getTarget()==null){attack.cancel();return;}
-        if(Math.abs(getTarget().getY()-getY())>3){chase(.8);return;}
-        if(attack.ready()){
-            if(level().getGameTime()>=nextPower&&attackable(getTarget(),7)){snare=true;attack.start(16,1,20,30);nextPower=level().getGameTime()+240;behavior=Behavior.GRASS_SNARE;voice("power",.5F);}
-            else if(attackable(getTarget(),8)){snare=false;attack.start(12,10,20,35);behavior=Behavior.DUST_DASH;voice("angry",.5F);hit=false;}
-            else{chase(1);return;}
-        }
-        if(attack.phase()==AttackTimeline.Phase.TELEGRAPH){faceTarget();getNavigation().stop();particles(ParticleTypes.HAPPY_VILLAGER,2);}
-        boolean opened=attack.tick();
-        if(opened){direction=getTarget().position().subtract(position()).multiply(1,0,1).normalize();if(snare&&attackable(getTarget(),7)){getTarget().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40));particles(ParticleTypes.HAPPY_VILLAGER,12);}}
-        if(attack.phase()==AttackTimeline.Phase.ACTIVE&&!snare){if(!horizontalCollision)setDeltaMovement(direction.scale(.6).add(0,getDeltaMovement().y,0));if(!hit&&strikeTarget(6,2.3,.5F))hit=true;}
-        if(attack.phase()==AttackTimeline.Phase.RECOVERY){behavior=Behavior.RECOVERY;getNavigation().stop();setDeltaMovement(getDeltaMovement().multiply(.4,1,.4));}
-    }
+    @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
+    @Override protected void abilityTick(){combat.tick();}
     @Override protected void think(){
         if(getTarget()!=null){state(3);return;}
         Block b=level().getBlockState(blockPosition()).getBlock();state(b instanceof CropBlock || b==Blocks.TALL_GRASS || b==Blocks.SHORT_GRASS?1:0);

@@ -19,12 +19,13 @@ import org.slavicmyths.registry.ModItems;
 public final class BannikEntity extends LandSpiritEntity {
     private int warnings;private long nextStone;
     public enum Behavior { DORMANT, WARNING, HOSTILE, STEAM_PREP, STEAM_BURST, SLAP_COMBO, HEAT_ENRAGE, RECOVERY }
-    private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.DORMANT;private boolean steam;
+    private final BannikCombat combat=new BannikCombat(this);private Behavior behavior=Behavior.DORMANT;
     public Behavior behavior(){return behavior;}
+    void setBehavior(Behavior value){behavior=value;}
     public BannikEntity(EntityType<? extends BannikEntity> t,Level w){super(t,w);}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,80).add(Attributes.MOVEMENT_SPEED,.26).add(Attributes.ATTACK_DAMAGE,7).add(Attributes.ARMOR,5).add(Attributes.KNOCKBACK_RESISTANCE,.7).add(Attributes.FOLLOW_RANGE,20);}
     @Override protected boolean meleeReady(){return false;}
-    @Override protected AttackTimeline attackTimeline(){return attack;}
+    @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     public boolean offer(Player p,InteractionHand hand){
         ItemStack s=p.getItemInHand(hand);boolean water=s.getItem()==Items.POTION && s.getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,net.minecraft.world.item.alchemy.PotionContents.EMPTY).is(net.minecraft.world.item.alchemy.Potions.WATER);
         if(s.getItem()!=ModItems.BATH_BROOM.get() && s.getItem()!=Items.BREAD && !water)return false;
@@ -43,22 +44,7 @@ public final class BannikEntity extends LandSpiritEntity {
         getLookControl().setLookAt(p,30,30);int oldWarnings=warnings;warnings+=org.slavicmyths.rpg.PathData.has(p,"quiet_step")?15:20;if(warnings/100>oldWarnings/100){voice("angry",.45F);p.displayClientMessage(Component.translatable("spirit.slavicmyths.bannik_warning"),true);}
         if(warnings>=300)provoke(p);
     }
-    @Override protected void abilityTick(){
-        if(getTarget()==null){attack.cancel();return;}
-        boolean wet=isInWaterOrBubble()||level().isRainingAt(blockPosition());
-        if(steam&&wet&&attack.phase()==AttackTimeline.Phase.TELEGRAPH){attack.cancel();nextPower=level().getGameTime()+240;particles(ParticleTypes.CLOUD,8);return;}
-        if(attack.ready()){
-            if(!wet&&level().getGameTime()>=nextPower&&attackable(getTarget(),5)){steam=true;attack.start(24,1,20,40);behavior=Behavior.STEAM_PREP;state(4);nextPower=level().getGameTime()+240;voice("steam",.6F);}
-            else if(attackable(getTarget(),2.6)){steam=false;attack.start(14,1,18,getHealth()<getMaxHealth()*.35F?34:40);behavior=Behavior.SLAP_COMBO;voice("attack",.5F);}
-            else{chase(1);return;}
-        }
-        if(attack.phase()==AttackTimeline.Phase.TELEGRAPH){faceTarget();getNavigation().stop();if(steam&&tickCount%4==0)particles(ParticleTypes.CLOUD,2);}
-        if(attack.tick()){
-            if(steam){behavior=Behavior.STEAM_BURST;particles(ParticleTypes.CLOUD,45);for(Player player:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(5),p->attackable(p,5)&&p.position().subtract(position()).multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize())>.35)){player.hurt(damageSources().mobAttack(this),4);player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40));}}
-            else strikeTarget(8,2.6,.6F);
-        }
-        if(attack.phase()==AttackTimeline.Phase.RECOVERY){behavior=Behavior.RECOVERY;state(3);getNavigation().stop();}
-    }
+    @Override protected void abilityTick(){combat.tick();}
     @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.addAdditionalSaveData(n);n.putLong("NextStone",nextStone);}
     @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.readAdditionalSaveData(n);nextStone=n.getLong("NextStone");}
     @Override public int getAmbientSoundInterval(){return 560;}

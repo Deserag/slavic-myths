@@ -11,32 +11,14 @@ import net.minecraft.world.level.Level;
 public final class KikimoraEntity extends LandSpiritEntity {
     private long nextNoticeSound;private int attention;private double fleeX,fleeZ;
     public enum Behavior { IDLE, STALK, HIDE, PEEK, AMBUSH, SCRATCH_COMBO, FLEE_REPOSITION, COOLDOWN }
-    private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.IDLE;private boolean firstStrike,secondStrike;
+    private final KikimoraCombat combat=new KikimoraCombat(this);private Behavior behavior=Behavior.IDLE;
     public Behavior behavior(){return behavior;}
+    void setBehavior(Behavior value){behavior=value;}
     public KikimoraEntity(EntityType<? extends KikimoraEntity> t,Level w){super(t,w);}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,75).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.ARMOR,2).add(Attributes.FOLLOW_RANGE,28);}
     @Override protected boolean meleeReady(){return false;}
-    @Override protected AttackTimeline attackTimeline(){return attack;}
-    @Override protected void abilityTick(){
-        if(getTarget()==null){attack.cancel();return;}
-        if(Math.abs(getTarget().getY()-getY())>=3){behavior=Behavior.FLEE_REPOSITION;reposition();attack.cancel();return;}
-        if(attack.ready()){
-            double d=distanceToSqr(getTarget());
-            if(d>=16&&d<=49&&hasLineOfSight(getTarget())){behavior=Behavior.AMBUSH;attack.start(14,28,24,40);getNavigation().stop();voice("attack",.5F);firstStrike=secondStrike=false;}
-            else if(d<16&&hasLineOfSight(getTarget())){behavior=Behavior.SCRATCH_COMBO;attack.start(12,28,24,40);getNavigation().stop();voice("attack",.5F);firstStrike=secondStrike=false;}
-            else{behavior=Behavior.STALK;chase(.85);return;}
-        }
-        if(attack.phase()==AttackTimeline.Phase.TELEGRAPH){faceTarget();getNavigation().stop();state(3);}
-        boolean active=attack.tick();
-        if(active){behavior=Behavior.SCRATCH_COMBO;getNavigation().moveTo(getTarget(),1.6);}
-        if(attack.phase()==AttackTimeline.Phase.ACTIVE){
-            if(attack.elapsed()<=10&&!firstStrike&&strikeTarget(6,2.3,.15F)){firstStrike=true;getTarget().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30));}
-            if(attack.elapsed()>=22&&!secondStrike){faceTarget();if(strikeTarget(4,2.3,.1F))secondStrike=true;}
-        }
-        else if(attack.phase()==AttackTimeline.Phase.RECOVERY){behavior=Behavior.FLEE_REPOSITION;state(4);if(attack.elapsed()%8==0)reposition();}
-        else if(attack.phase()==AttackTimeline.Phase.COOLDOWN){behavior=Behavior.COOLDOWN;state(1);}
-    }
-    private void reposition(){if(getTarget()==null)return;var away=position().subtract(getTarget().position()).multiply(1,0,1).normalize();getNavigation().moveTo(getX()+away.x*6,getY(),getZ()+away.z*6,1.3);}
+    @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
+    @Override protected void abilityTick(){combat.tick();}
     @Override protected void think(){
         Player p=nearby(18);
         if(getTarget()!=null){

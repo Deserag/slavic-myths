@@ -15,32 +15,20 @@ public final class PoludnitsaEntity extends LandSpiritEntity {
     private static final EntityDataAccessor<Integer> FORM=SynchedEntityData.defineId(PoludnitsaEntity.class,EntityDataSerializers.INT);
     private int watch;private long nextSweep;private long nextNoticeSound;
     public enum Behavior { DISTANT_WATCH, APPROACH_THRESHOLD, TRANSFORM, CHASE, SWEEP, HEAT_PRESSURE, RECOVERY, CALM }
-    private final AttackTimeline attack=new AttackTimeline();private Behavior behavior=Behavior.DISTANT_WATCH;private boolean heat;
+    private final PoludnitsaCombat combat=new PoludnitsaCombat(this);private Behavior behavior=Behavior.DISTANT_WATCH;
     public Behavior behavior(){return behavior;}
+    void setBehavior(Behavior value){behavior=value;}
     public PoludnitsaEntity(EntityType<? extends PoludnitsaEntity> t,Level w){super(t,w);}
     @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(FORM,0);}
     public int form(){return entityData.get(FORM);}
+    void setForm(int value){entityData.set(FORM,value);}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,100).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.ATTACK_DAMAGE,7).add(Attributes.ARMOR,4).add(Attributes.FOLLOW_RANGE,32);}
     @Override protected boolean meleeReady(){return false;}
-    @Override protected AttackTimeline attackTimeline(){return attack;}
+    @Override protected AttackTimeline attackTimeline(){return combat.timeline();}
     @Override protected EntityDimensions getDefaultDimensions(Pose pose){return EntityDimensions.scalable(.6F,1.92F+.035F*form());}
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> p){super.onSyncedDataUpdated(p);if(FORM.equals(p))refreshDimensions();}
     @Override public void provoke(Player p){if(morState()!=0)return;super.provoke(p);if(form()==0){entityData.set(FORM,1);windup=20;getNavigation().stop();voice("transform",.65F);}}
-    @Override protected void abilityTick(){
-        if(form()>0 && form()<20){behavior=Behavior.TRANSFORM;windup=1;entityData.set(FORM,form()+1);getNavigation().stop();if(form()%4==0)particles(ParticleTypes.CLOUD,5);if(form()==20)windup=0;return;}
-        if(getTarget()==null){attack.cancel();if(form()==20){entityData.set(FORM,0);behavior=Behavior.CALM;voice("transform",.4F);}return;}
-        if(attack.ready()){
-            if(level().getGameTime()>=nextPower&&attackable(getTarget(),7)){heat=true;attack.start(24,1,16,40);nextPower=level().getGameTime()+240;voice("power",.6F);particles(ParticleTypes.CLOUD,12);}
-            else if(attackable(getTarget(),3)){heat=false;attack.start(20,1,16,30);voice("attack",.5F);}
-            else{behavior=Behavior.CHASE;chase(1.2);return;}
-        }
-        if(attack.phase()==AttackTimeline.Phase.TELEGRAPH){faceTarget();getNavigation().stop();behavior=heat?Behavior.HEAT_PRESSURE:Behavior.SWEEP;}
-        if(attack.tick()){
-            if(heat){particles(ParticleTypes.CLOUD,20);for(Player player:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(6),p->attackable(p,6)))player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60));}
-            else{for(Player player:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(3),p->attackable(p,3)&&p.position().subtract(position()).multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize())>.25))player.hurt(damageSources().mobAttack(this),7);}
-        }
-        if(attack.phase()==AttackTimeline.Phase.RECOVERY){behavior=Behavior.RECOVERY;getNavigation().stop();}
-    }
+    @Override protected void abilityTick(){combat.tick();}
     @Override protected void think(){
         if(form()>0 && form()<20)return;
         if(getTarget()!=null){
