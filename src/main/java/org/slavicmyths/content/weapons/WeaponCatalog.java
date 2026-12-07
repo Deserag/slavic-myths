@@ -1,9 +1,5 @@
 package org.slavicmyths.content.weapons;
 
-import org.slavicmyths.combat.ThrowingWeaponItem;
-import org.slavicmyths.combat.FlailItem;
-import org.slavicmyths.combat.FieldBowItem;
-
 import java.util.*;
 import java.util.function.Supplier;
 import net.minecraft.world.item.*;
@@ -12,6 +8,8 @@ import org.slavicmyths.registry.ModItems;
 import org.slavicmyths.item.ModGear;
 import org.slavicmyths.content.weapons.base.BaseWeaponSpec;
 import org.slavicmyths.content.weapons.base.BaseWeaponItems;
+import org.slavicmyths.content.weapons.base.BaseFlailSpec;
+import org.slavicmyths.content.weapons.base.FieldBowSpec;
 
 /** Actual material families; old spear, silver_spear and flail IDs stay canonical. */
 public final class WeaponCatalog {
@@ -28,7 +26,10 @@ public final class WeaponCatalog {
     public static String weaponId(String material,String type) {
         BaseWeaponSpec spec=BaseWeaponSpec.find(material,type);
         if(spec!=null)return spec.id();
-        if(type.equals("flail")&&material.equals("iron"))return "flail";
+        if(type.equals("flail")) {
+            var flailSpec = BaseFlailSpec.find(material);
+            if(flailSpec != null) return flailSpec.id();
+        }
         return material+"_"+type;
     }
     private static Item.Properties properties(String material) {
@@ -49,11 +50,11 @@ public final class WeaponCatalog {
                 BaseWeaponSpec spec=BaseWeaponSpec.find(m.id(),type);
                 ITEMS.put(id,ModItems.ITEMS.register(id,()->spec!=null
                     ?BaseWeaponItems.create(spec,m.tier(),properties(m.id()))
-                    :new FlailItem(m.tier(),properties(m.id()),m.id().equals("netherite")?1.3F:m.id().equals("perunite")?1.35F:m.id().equals("diamond")?1.15F:1F)));
+                    :BaseWeaponItems.create(BaseFlailSpec.find(m.id()),m.tier(),properties(m.id()))));
             }
         }
-        ITEMS.put("short_bow",ModItems.ITEMS.register("short_bow",()->new FieldBowItem(false,new Item.Properties().durability(300))));
-        ITEMS.put("heavy_bow",ModItems.ITEMS.register("heavy_bow",()->new FieldBowItem(true,new Item.Properties().durability(500))));
+        for(var spec:FieldBowSpec.values())
+            ITEMS.put(spec.id(),ModItems.ITEMS.register(spec.id(),()->BaseWeaponItems.create(spec)));
     }
     public static Item item(String id) {
         return switch(id) {case "spear"->ModItems.SPEAR.get();case "silver_spear"->ModItems.SILVER_SPEAR.get();case "flail"->ModItems.FLAIL.get();default->ITEMS.get(id).get();};

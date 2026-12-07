@@ -49,7 +49,27 @@ public final class WeaponDefinitionCatalogOffline {
                 }
             }
         }
-        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=93)
+        String[] flailIds={"stone_flail","flail","gold_flail","diamond_flail","netherite_flail","silver_flail","perunite_flail"};
+        float[] flailMultipliers={1F,1F,1F,1.15F,1.3F,1F,1.35F};
+        var flails=org.slavicmyths.content.weapons.base.BaseFlailSpec.values();
+        for(int i=0;i<flails.length;i++) {
+            var spec=flails[i];
+            if(!spec.id().equals(flailIds[i])||Float.floatToIntBits(spec.directMultiplier())!=Float.floatToIntBits(flailMultipliers[i])
+                    ||WeaponDefinitionCatalog.find(spec.id()).definition()!=spec)throw new AssertionError("Base flail: "+spec.id());
+            checks++;
+        }
+        var shortBow=org.slavicmyths.content.weapons.base.FieldBowSpec.SHORT;
+        var heavyBow=org.slavicmyths.content.weapons.base.FieldBowSpec.HEAVY;
+        if(!shortBow.id().equals("short_bow")||shortBow.heavy()||shortBow.durability()!=300||shortBow.drawTicks()!=12
+                ||shortBow.velocity()!=2.4F||shortBow.inaccuracy()!=1.1F||shortBow.damageMultiplier()!=.8
+                ||shortBow.range()!=10||shortBow.pitch()!=1.3F
+                ||!heavyBow.id().equals("heavy_bow")||!heavyBow.heavy()||heavyBow.durability()!=500||heavyBow.drawTicks()!=26
+                ||heavyBow.velocity()!=3.6F||heavyBow.inaccuracy()!=.7F||heavyBow.damageMultiplier()!=1.55
+                ||heavyBow.range()!=24||heavyBow.pitch()!=.8F
+                ||WeaponDefinitionCatalog.find(shortBow.id()).definition()!=shortBow
+                ||WeaponDefinitionCatalog.find(heavyBow.id()).definition()!=heavyBow)throw new AssertionError("Field bow profiles");
+        checks++;
+        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=102)
             throw new AssertionError("Typed definition coverage");
         checks++;
         System.out.println("Weapon definition catalog PASS: "+WeaponDefinitionCatalog.ids().size()+" declared IDs, "+checks+" membership and metadata assertions");

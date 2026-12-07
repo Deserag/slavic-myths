@@ -20,7 +20,7 @@ def reverse_base_weapon(rel, text):
 
 if __name__=="__main__":
     for rel in ("src/main/java/org/slavicmyths/registry/ModItems.java",
-                "src/main/java/org/slavicmyths/combat/WeaponCatalog.java"):
+                "src/main/java/org/slavicmyths/content/weapons/WeaponCatalog.java"):
         reverse_base_weapon(rel,(ROOT/rel).read_text(encoding="utf-8"))
     spec=(ROOT/"src/main/java/org/slavicmyths/content/weapons/base/BaseWeaponSpec.java").read_text(encoding="utf-8")
     if "net.minecraft" in spec or "net.neoforged" in spec: raise AssertionError("Native dependency in immutable spec")

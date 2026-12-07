@@ -377,7 +377,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> WOODEN_MACE=ITEMS.register("wooden_mace",()->new org.slavicmyths.combat.MaceItem(Tiers.WOOD,5,1.05F,.2F,.3F,properties()));
     public static final DeferredHolder<Item, Item> STONE_MACE=ITEMS.register("stone_mace",()->new org.slavicmyths.combat.MaceItem(Tiers.STONE,7,.85F,.3F,.4F,properties()));
     public static final DeferredHolder<Item, Item> SILVER_MACE=ITEMS.register("silver_mace",()->new org.slavicmyths.combat.MaceItem(ModGear.SILVER,7,1F,.3F,.4F,properties()));
-    public static final DeferredHolder<Item, Item> FLAIL=ITEMS.register("flail",()->new org.slavicmyths.combat.FlailItem(properties()));
+    public static final DeferredHolder<Item, Item> FLAIL=ITEMS.register("flail",()->org.slavicmyths.content.weapons.base.BaseWeaponItems.create(org.slavicmyths.content.weapons.base.BaseFlailSpec.IRON,net.minecraft.world.item.Tiers.IRON,properties()));
     public static final DeferredHolder<Item, Item> GAMBESON=org.slavicmyths.content.armor.bootstrap.CoreArmorItems.registerGambeson(ITEMS, ModItems::properties);
     public static final DeferredHolder<Item, Item> PLATE_CUIRASS=org.slavicmyths.content.armor.bootstrap.CoreArmorItems.registerPlateCuirass(ITEMS, ModItems::properties);
     public static final DeferredHolder<Item, Item> BANDIT_FIGHTER_EGG=egg("bandit_fighter_spawn_egg",ModEntities.BANDIT_FIGHTER,0x574434,0xb39978);

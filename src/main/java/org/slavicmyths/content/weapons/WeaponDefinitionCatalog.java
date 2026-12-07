@@ -24,6 +24,8 @@ public final class WeaponDefinitionCatalog {
             sorted.put(entry.getKey(),new Entry(entry.getKey(),Family.LEGACY,null));
         for(String id:NON_CREATIVE_IDS)sorted.putIfAbsent(id,new Entry(id,Family.LEGACY,null));
         add(sorted,org.slavicmyths.content.weapons.base.BaseWeaponSpec.values());
+        add(sorted,org.slavicmyths.content.weapons.base.BaseFlailSpec.values());
+        add(sorted,org.slavicmyths.content.weapons.base.FieldBowSpec.values());
         add(sorted,org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec.values());
         add(sorted,org.slavicmyths.content.weapons.winter.WinterWeaponSpec.values());
         add(sorted,org.slavicmyths.content.weapons.desert.DesertWeaponSpec.values());

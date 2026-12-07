@@ -81,3 +81,22 @@ fixture compiles but was not executed. The owner's added presentation/LMB assign
 and actual validation are recorded in [WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md).
 The earlier 72/100 counts above are the preserved initial checkpoint. Next family:
 base flails and field bows. Do not restart the completed armor/accessory/rune code stages.
+
+## 2026-12-07 — base flails and field bows
+
+After the combined architecture merge at `04cd7626a`, the seven material flails and
+two field bows now have immutable `BaseFlailSpec` and `FieldBowSpec` definitions under
+`content/weapons/base`. The canonical iron `flail` still uses the original one-argument
+`FlailItem` constructor at its original `ModItems` registration position. The other
+six flails retain the material loop order, tier suppliers, fire resistance and direct
+multipliers 1 / 1.15 / 1.3 / 1.35. Short/heavy bows retain IDs, registration order,
+durability 300/500, draw 12/26 ticks, velocity 2.4/3.6, inaccuracy 1.1/.7,
+arrow damage multiplier .8/1.55, range 10/24 and pitch 1.3/.8. The native bow
+constructor and boolean `heavy` API remain available.
+
+The definitions are added to `WeaponDefinitionCatalog` after the existing 21 base
+profiles, giving **102 typed / 70 fallback of 172 logical IDs** by source inventory.
+Remaining fallback entries need role classification by actual registration and use;
+ammunition, shields and paired items must not be forced into one weapon profile.
+`compileJava --no-daemon` PASS on this code slice. GameTests, game launch, save/reload,
+multiplayer and rendering remain NOT_RUN under the owner's deferred-testing instruction.
