@@ -21,3 +21,5 @@ RusalkaDive owns native dive countdown, collision/loaded-water admission, bounde
 NochnitsaCombat owns target memory, charging identity and active clock transitions with native dawn/Viy branches, audio and sync retained. VodyanoyRelations owns the original bounded NBT-backed reputation and gift/pressure operations, with native friendship and progression callbacks retained. No build/test execution.
 
 WildlifeFamily owns natural herd/bear family spawn plans, family identity, pending child placement, rollback and original identity NBT fields. Native mother/fawn sync and stats, home/leash and lifecycle retained. Existing child admission/rollback sequence and RNG order preserved. No build/test execution.
+
+WildlifeEncounter owns original reaction, target admission, pack roles, flee/charge/attack timeline and GreyPack/GreyWolf summon controls; native visual state and family membership remain separate. Existing native goal delegates the same tick, and original rage/territory NBT order and reset retained. No build/test execution.
