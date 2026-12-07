@@ -5,7 +5,8 @@ Baseline cd26bc23e541e965787135f566bd8c025f88aebc. Primary bosses Div, Polkan, S
 - [x] Inventory primary bosses and canonical default attributes.
 - [x] Extract ordered Div and Skarapeya attack selection without changing readiness, phase or sequence ordering.
 - [x] Polkan ordered attack selection.
-- [ ] Remaining rules and encounter.
+- [x] Polkan herd creation, hostility and guard execution.
+- [ ] Remaining rules and encounter review.
 - [x] Div and Skarapeya native projectile/hazard lifecycle.
 - [x] Shared native target admission and lookup.
 - [ ] Native attack execution, movement, Polkan threat/herd integration, persistence and registry review.
@@ -24,3 +25,5 @@ SavannaTargeting centralizes ordinary and poison admission separately (different
 PolkanHerdEncounter owns the all-or-nothing native eight-guard spawn transaction, dungeon metadata, placement order and rollback. Existing SavedData registration and success callback retained. PolkanThreat owns per-instance transient deadlines, provocation and deterministic distance/UUID candidate ordering. No spawn or hostility behavior changes intended; build/test deferred.
 
 PolkanGuardExecution owns guard membership, release, formation, target assignment, cooldown and charge/strike tick. The original guardStep entry point remains the compatibility facade used by SavannaAnimal. Package-only read access to candidate selection and command deadline; no independent guard or command clock introduced. No build/test execution.
+
+SavannaMovement canonicalizes forward, flat and yaw calculation and owns Div loaded collision flight, Skarapeya arena-limited retreat, Polkan loaded ground roaming. Native yaw write sequence and flight sync callback order preserved; no intentional numerical edits. Remaining boss attack timelines, residual pursuit/roam, NBT and registry review. No manual build/tests.

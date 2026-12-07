@@ -53,9 +53,9 @@ public final class Div extends PathfinderMob {
     private List<LivingEntity> candidates(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
     private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
     @Override public boolean hurt(DamageSource s,float amount){boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);return hit;}
-    private Vec3 front(){double r=Math.toRadians(getYRot());return new Vec3(-Math.sin(r),0,Math.cos(r));}
-    private static Vec3 flat(Vec3 v){return v.multiply(1,0,1).normalize();}
-    private void face(Vec3 p){Vec3 d=p.subtract(position());float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(y);yBodyRot=y;setYHeadRot(y);}
+    private Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+    private static Vec3 flat(Vec3 v){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(v);}
+    private void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
     private Vec3 mouth(){return position().add(0,7.6,0).add(front().scale(1.7));}
     private boolean inRange(LivingEntity x,double r){return x!=null&&x.getBoundingBox().getCenter().distanceToSqr(position().add(0,2.1,0))<=r*r;}
     private float damage(float v){return v*(phase()==3?1.2F:1F);}
@@ -65,7 +65,7 @@ public final class Div extends PathfinderMob {
     private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t.getUUID();aim=t.position();flightOrigin=position();if(a!=TAIL)face(aim);getNavigation().stop();ready[a]=level().getGameTime()+(phase()==3?(int)(COOLDOWN[a]*.75):COOLDOWN[a]);playSound(SoundEvents.PHANTOM_AMBIENT,1.8F,.65F);}
     private void finish(){grabbed=null;patrolPoint=null;locked=null;entityData.set(ACTION,IDLE);entityData.set(AGE,0);delay=10;setNoGravity(false);entityData.set(FLYING,false);}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
-    private void fly(Vec3 target,double speed){Vec3 d=target.subtract(position());Vec3 v=d.length()<speed?d:d.normalize().scale(speed);if(level().hasChunkAt(BlockPos.containing(position().add(v)))&&level().noCollision(this,getBoundingBox().move(v))){setNoGravity(true);entityData.set(FLYING,true);setDeltaMovement(v);}else{setDeltaMovement(Vec3.ZERO);setNoGravity(false);entityData.set(FLYING,false);}}
+    private void fly(Vec3 target,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.fly(this,target,speed,value->entityData.set(FLYING,value));}
     private void particleLine(ServerLevel w,Vec3 a,Vec3 b){int count=Math.min(48,Math.max(1,(int)(a.distanceTo(b)*2)));for(int i=0;i<=count;i++){Vec3 v=a.lerp(b,i/(double)count);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
     private void ring(ServerLevel w,Vec3 pos,double r){for(int i=0;i<32;i++){double a=i*Math.PI/16;w.sendParticles(ParticleTypes.WITCH,pos.x+r*Math.cos(a),pos.y+.15,pos.z+r*Math.sin(a),1,0,0,0,0);}}
     private void shoot(LivingEntity t,int count,float dmg,boolean curse){hazards.shoot(t,count,dmg,curse);}

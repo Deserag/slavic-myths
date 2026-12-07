@@ -51,10 +51,10 @@ public final class Skarapeya extends Monster {
  @Override public boolean canBeAffected(MobEffectInstance e){var t=e.getEffect();return !t.equals(MobEffects.POISON)&&!t.equals(MobEffects.WITHER)&&!t.equals(MobEffects.MOVEMENT_SLOWDOWN)&&!t.equals(MobEffects.WEAKNESS)&&!t.equals(MobEffects.CONFUSION)&&!t.equals(MobEffects.BLINDNESS)&&!t.equals(ModEffects.SKARAPEYA_STONE)&&!t.equals(ModEffects.SKARAPEYA_BLOOD)&&super.canBeAffected(e);}
  private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.poisonTarget(this,x,SkarapeyaPoison::valid);}
  @Override public boolean hurt(DamageSource s,float amount){float before=getHealth();boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide){if(s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);if(grabbed!=null){escapeDamage+=Math.max(0,before-getHealth());if(escapeDamage>=60)grabbed=null;}}return hit;}
- private Vec3 front(){double y=Math.toRadians(getYRot());return new Vec3(-Math.sin(y),0,Math.cos(y));}
- private static Vec3 flat(Vec3 v){return v.multiply(1,0,1).normalize();}
+ private Vec3 front(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+ private static Vec3 flat(Vec3 v){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(v);}
  private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
- private void face(Vec3 p){Vec3 d=p.subtract(position());float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(y);yBodyRot=y;setYHeadRot(y);}
+ private void face(Vec3 p){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),p);setYRot(y);yBodyRot=y;setYHeadRot(y);}
  private List<LivingEntity> targets(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
  private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
  private boolean near(LivingEntity x,Vec3 p,double r){return horizontal(x.position(),p)<=r&&Math.abs(x.getY()-p.y)<4;}
@@ -72,7 +72,7 @@ public final class Skarapeya extends Monster {
  private void start(int a,LivingEntity t){entityData.set(ACTION,a);entityData.set(AGE,0);locked=t==null?null:t.getUUID();aim=t==null?position():t.position();if(t!=null)face(aim);getNavigation().stop();ready[a]=level().getGameTime()+CD[a];escapeDamage=0;}
  private void finish(){entityData.set(ACTION,IDLE);entityData.set(AGE,0);grabbed=null;locked=null;recovery=10;}
  private int choose(LivingEntity t){return org.slavicmyths.entity.boss.savanna.ai.SkarapeyaAttackSelection.choose(this,t,a->ready[a],()->sequence,()->sequence++);}
- private void retreat(LivingEntity t,double speed){Vec3 away=flat(position().subtract(t.position()));if(away.lengthSqr()<.001)away=front().scale(-1);Vec3 p=position().add(away.scale(7));if(home!=null&&horizontal(home,p)>48)p=home.add(flat(position().subtract(home)).scale(40));getNavigation().moveTo(p.x,p.y,p.z,speed);}
+ private void retreat(LivingEntity t,double speed){org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.retreat(this,t,speed,()->home,this::front);}
  @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;if(w.getDifficulty()==Difficulty.PEACEFUL){discard();return;}if(home==null)home=position();if(horizontal(home,position())>64){finish();hazards.clear();getNavigation().moveTo(home.x,home.y,home.z,1.2);return;}
   int next=SkarapeyaRules.phase(getHealth());if(next>phase()){int old=phase();entityData.set(PHASE,next);finish();switchPoisons(w,next==3);if(old==1)start(TRANSFORM,getTarget());}
   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));var viewers=w.getPlayers(p->p.isAlive()&&distanceToSqr(p)<4096);for(var p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(var p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);

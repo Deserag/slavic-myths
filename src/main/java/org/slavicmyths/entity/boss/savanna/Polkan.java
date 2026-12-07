@@ -62,7 +62,7 @@ public final class Polkan extends PathfinderMob {
         if(globalDelay>0)globalDelay--;
         List<LivingEntity> xs=candidates(w);LivingEntity target=getTarget();if(!xs.contains(target)){target=xs.isEmpty()?null:xs.get(0);setTarget(target);}
         if(action()!=IDLE){LivingEntity locked=actionTarget!=null&&w.getEntity(actionTarget) instanceof LivingEntity l&&hostileTo(l)?l:target;advance(w,locked,xs);return;}
-        if(target==null){entityData.set(RUN,false);if(w.getGameTime()>=nextRoam){nextRoam=w.getGameTime()+160;for(int i=0;i<8;i++){BlockPos p=blockPosition().offset(random.nextInt(31)-15,0,random.nextInt(31)-15);if(!w.hasChunkAt(p))continue;p=w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p);if(Math.abs(p.getY()-getY())<=4&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()){getNavigation().moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,1);break;}}}return;}
+        if(target==null){entityData.set(RUN,false);if(w.getGameTime()>=nextRoam){nextRoam=w.getGameTime()+160;org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.polkanRoam(this,w,random::nextInt);}return;}
         double d=distanceTo(target);
         if(globalDelay==0){
             var selected=org.slavicmyths.entity.boss.savanna.ai.PolkanAttackSelection.choose(this,target,xs,phase,d,a->available(w,a),this::forward,random::nextBoolean,()->PolkanHerd.get(w).losses(getUUID()));
@@ -78,9 +78,9 @@ public final class Polkan extends PathfinderMob {
         playSound(a==COMMAND?SoundEvents.HORSE_ANGRY:SoundEvents.PLAYER_ATTACK_SWEEP,1.2F,.8F);
     }
     private void end(){if(action()==THROW)ready[THROW]=level().getGameTime()+800;entityData.set(ACTION,IDLE);entityData.set(AGE,0);entityData.set(RUN,false);actionTarget=null;getNavigation().stop();globalDelay=12;}
-    private Vec3 forward(){double a=Math.toRadians(getYRot());return new Vec3(-Math.sin(a),0,Math.cos(a));}
-    private void face(LivingEntity x){Vec3 d=x.position().subtract(position());float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(y);yBodyRot=y;setYHeadRot(y);}
-    static Vec3 flat(Vec3 d){return d.multiply(1,0,1).normalize();}
+    private Vec3 forward(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+    private void face(LivingEntity x){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),x.position());setYRot(y);yBodyRot=y;setYHeadRot(y);}
+    static Vec3 flat(Vec3 d){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(d);}
     private void hit(LivingEntity x,float damage,int slow,int weakness,double kb){
         if(!hostileTo(x)||!hasLineOfSight(x))return;
         if(x.hurt(damageSources().mobAttack(this),damage*(phase()==3?1.2F:1F))){
