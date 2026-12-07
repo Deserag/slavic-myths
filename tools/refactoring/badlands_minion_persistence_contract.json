@@ -1,0 +1,53 @@
+{
+  "baseline": "f1072735fe90a9939f6d63a3578828e9288a5e5b",
+  "entities": {
+    "org.slavicmyths.entity.boss.badlands.BasiliskGuard": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/BasiliskGuard.java",
+      "oldSave": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID(\"BasiliskOwner\",owner);n.putInt(\"Life\",life);n.putInt(\"Attack\",attack);}",
+      "oldLoad": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID(\"BasiliskOwner\"))owner=n.getUUID(\"BasiliskOwner\");life=Math.clamp(n.getInt(\"Life\"),1,600);attack=Math.clamp(n.getInt(\"Attack\"),0,25);}",
+      "saveReplacement": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveBasiliskGuard(n,owner,life,attack);}",
+      "loadReplacement": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readBasiliskGuard(n,owner);owner=state.owner();life=state.life();attack=state.attack();}",
+      "saveMethod": "    public static void saveBasiliskGuard(CompoundTag n, UUID owner, int life, int attack){if(owner!=null)n.putUUID(\"BasiliskOwner\",owner);n.putInt(\"Life\",life);n.putInt(\"Attack\",attack);}",
+      "readMethod": "    public static GuardState readBasiliskGuard(CompoundTag n, UUID owner){int life,attack;if(n.hasUUID(\"BasiliskOwner\"))owner=n.getUUID(\"BasiliskOwner\");life=Math.clamp(n.getInt(\"Life\"),1,600);attack=Math.clamp(n.getInt(\"Attack\"),0,25);return new GuardState(owner,life,attack);}",
+      "locals": "int life,attack;",
+      "result": "new GuardState(owner,life,attack)",
+      "tail": ""
+    },
+    "org.slavicmyths.entity.boss.badlands.ClayGolemMinion": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/ClayGolemMinion.java",
+      "oldSave": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID(\"ClayOwner\",owner);n.putInt(\"ClayLife\",life);}",
+      "oldLoad": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.hasUUID(\"ClayOwner\"))owner=n.getUUID(\"ClayOwner\");life=Math.clamp(n.getInt(\"ClayLife\"),1,600);}",
+      "saveReplacement": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveClayGolemMinion(n,owner,life);}",
+      "loadReplacement": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readClayGolemMinion(n,owner);owner=state.owner();life=state.life();}",
+      "saveMethod": "    public static void saveClayGolemMinion(CompoundTag n, UUID owner, int life){if(owner!=null)n.putUUID(\"ClayOwner\",owner);n.putInt(\"ClayLife\",life);}",
+      "readMethod": "    public static ClayState readClayGolemMinion(CompoundTag n, UUID owner){int life;if(n.hasUUID(\"ClayOwner\"))owner=n.getUUID(\"ClayOwner\");life=Math.clamp(n.getInt(\"ClayLife\"),1,600);return new ClayState(owner,life);}",
+      "locals": "int life;",
+      "result": "new ClayState(owner,life)",
+      "tail": ""
+    },
+    "org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/kingdom/CopperTrialGolem.java",
+      "oldSave": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(owner!=null)n.putUUID(\"CopperOwner\",owner);n.putLong(\"CopperExpires\",expires);}",
+      "oldLoad": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);owner=n.hasUUID(\"CopperOwner\")?n.getUUID(\"CopperOwner\"):null;expires=n.getLong(\"CopperExpires\");}",
+      "saveReplacement": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveCopperTrialGolem(n,owner,expires);}",
+      "loadReplacement": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readCopperTrialGolem(n);owner=state.owner();expires=state.expires();}",
+      "saveMethod": "    public static void saveCopperTrialGolem(CompoundTag n, UUID owner, long expires){if(owner!=null)n.putUUID(\"CopperOwner\",owner);n.putLong(\"CopperExpires\",expires);}",
+      "readMethod": "    public static CopperState readCopperTrialGolem(CompoundTag n){UUID owner;long expires;owner=n.hasUUID(\"CopperOwner\")?n.getUUID(\"CopperOwner\"):null;expires=n.getLong(\"CopperExpires\");return new CopperState(owner,expires);}",
+      "locals": "UUID owner;long expires;",
+      "result": "new CopperState(owner,expires)",
+      "tail": ""
+    },
+    "org.slavicmyths.entity.boss.badlands.GriffonVulture": {
+      "path": "src/main/java/org/slavicmyths/entity/boss/badlands/GriffonVulture.java",
+      "oldSave": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(bossOwner!=null)n.putUUID(\"BossOwner\",bossOwner);if(flock!=null)n.putUUID(\"Flock\",flock);if(aggressor!=null)n.putUUID(\"Aggressor\",aggressor);n.putLong(\"AngerUntil\",angerUntil);if(home!=null)n.putLong(\"FlockHome\",home.asLong());n.putInt(\"PendingFlock\",pendingFlock);n.putBoolean(\"DungeonFlock\",dungeonFlock);}",
+      "oldLoad": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);dungeonFlock=n.getBoolean(\"DungeonFlock\");if(n.hasUUID(\"BossOwner\"))bossOwner=n.getUUID(\"BossOwner\");if(n.hasUUID(\"Flock\"))flock=n.getUUID(\"Flock\");if(n.hasUUID(\"Aggressor\"))aggressor=n.getUUID(\"Aggressor\");angerUntil=n.getLong(\"AngerUntil\");if(n.contains(\"FlockHome\"))home=BlockPos.of(n.getLong(\"FlockHome\"));pendingFlock=Math.max(0,Math.min(6,n.getInt(\"PendingFlock\")));motion(REST);}",
+      "saveReplacement": "public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveGriffonVulture(n,bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}",
+      "loadReplacement": "public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readGriffonVulture(n,bossOwner,flock,aggressor,home);dungeonFlock=state.dungeonFlock();bossOwner=state.bossOwner();flock=state.flock();aggressor=state.aggressor();angerUntil=state.angerUntil();home=state.home();pendingFlock=state.pendingFlock();motion(REST);}",
+      "saveMethod": "    public static void saveGriffonVulture(CompoundTag n, UUID bossOwner, UUID flock, UUID aggressor, long angerUntil, BlockPos home, int pendingFlock, boolean dungeonFlock){if(bossOwner!=null)n.putUUID(\"BossOwner\",bossOwner);if(flock!=null)n.putUUID(\"Flock\",flock);if(aggressor!=null)n.putUUID(\"Aggressor\",aggressor);n.putLong(\"AngerUntil\",angerUntil);if(home!=null)n.putLong(\"FlockHome\",home.asLong());n.putInt(\"PendingFlock\",pendingFlock);n.putBoolean(\"DungeonFlock\",dungeonFlock);}",
+      "readMethod": "    public static FlockState readGriffonVulture(CompoundTag n, UUID bossOwner, UUID flock, UUID aggressor, BlockPos home){boolean dungeonFlock;long angerUntil;int pendingFlock;dungeonFlock=n.getBoolean(\"DungeonFlock\");if(n.hasUUID(\"BossOwner\"))bossOwner=n.getUUID(\"BossOwner\");if(n.hasUUID(\"Flock\"))flock=n.getUUID(\"Flock\");if(n.hasUUID(\"Aggressor\"))aggressor=n.getUUID(\"Aggressor\");angerUntil=n.getLong(\"AngerUntil\");if(n.contains(\"FlockHome\"))home=BlockPos.of(n.getLong(\"FlockHome\"));pendingFlock=Math.max(0,Math.min(6,n.getInt(\"PendingFlock\")));return new FlockState(bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}",
+      "locals": "boolean dungeonFlock;long angerUntil;int pendingFlock;",
+      "result": "new FlockState(bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock)",
+      "tail": "motion(REST);"
+    }
+  }
+}

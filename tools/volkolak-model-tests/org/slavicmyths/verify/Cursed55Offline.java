@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 import org.slavicmyths.client.CursedVolkolakModel;
-import org.slavicmyths.volkolak.CursedVolkolak.Move;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak.Move;
 public final class Cursed55Offline {
  private static int checks;
  private static Object field(Object o,String key)throws Exception{var f=o.getClass().getDeclaredField(key);f.setAccessible(true);return f.get(o);}

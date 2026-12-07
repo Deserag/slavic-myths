@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.badlands.GriffonVulture;
+import org.slavicmyths.entity.boss.badlands.GriffonVulture;
 
 /** 16 units per block, forward -Z. Folded and extended wings share pivots. */
 public final class GriffonVultureModel extends EntityModel<GriffonVulture>{

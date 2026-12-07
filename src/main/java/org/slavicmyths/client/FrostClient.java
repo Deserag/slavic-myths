@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.nbt.CompoundTag;

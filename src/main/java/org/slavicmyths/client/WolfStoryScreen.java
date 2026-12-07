@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;

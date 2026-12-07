@@ -12,7 +12,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import org.slavicmyths.bayun.BayunEntity;
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
 import org.slavicmyths.hunt.*;
 import org.slavicmyths.navigation.*;
 import org.slavicmyths.tales.*;
@@ -89,8 +89,8 @@ public final class GuideQuests {
         var world=p.server.overworld();
         if(job.target<2){var kind=job.target==0?BossKind.LIKHO:BossKind.TUGARIN;var nearest=HuntRecords.get(world).bosses.values().stream().limit(4096).filter(b->b.kind==kind&&usable(b,p)).min(Comparator.comparingDouble(b->horizontal(job.origin,b.anchor))).orElse(null);if(nearest!=null){reserveBoss(p,job,nearest);return true;}}
         else{
-            var nearest=NavigationRecords.get(world).encounters.values().stream().limit(4096).filter(e->e.type().equals("nightingale")&&e.dimension().equals(Level.OVERWORLD.location())).filter(e->{var entity=world.getEntity(e.entity());return entity instanceof org.slavicmyths.bandit.NightingaleEntity n&&n.camp!=null&&entity.isAlive()&&!org.slavicmyths.bandit.StrongholdRecords.get(world).nightingaleDead(n.camp);}).min(Comparator.comparingDouble(e->horizontal(job.origin,e.anchor()))).orElse(null);
-            if(nearest!=null){var q=quest(p,job.target);q.putUUID("Target",nearest.entity());if(world.getEntity(nearest.entity()) instanceof org.slavicmyths.bandit.NightingaleEntity n&&n.camp!=null)q.putUUID("Camp",n.camp);q.putLong("Anchor",nearest.anchor().asLong());q.putString("Status","ACTIVE");guide(p,job.target,q);return true;}
+            var nearest=NavigationRecords.get(world).encounters.values().stream().limit(4096).filter(e->e.type().equals("nightingale")&&e.dimension().equals(Level.OVERWORLD.location())).filter(e->{var entity=world.getEntity(e.entity());return entity instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity n&&n.camp!=null&&entity.isAlive()&&!org.slavicmyths.bandit.StrongholdRecords.get(world).nightingaleDead(n.camp);}).min(Comparator.comparingDouble(e->horizontal(job.origin,e.anchor()))).orElse(null);
+            if(nearest!=null){var q=quest(p,job.target);q.putUUID("Target",nearest.entity());if(world.getEntity(nearest.entity()) instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity n&&n.camp!=null)q.putUUID("Camp",n.camp);q.putLong("Anchor",nearest.anchor().asLong());q.putString("Status","ACTIVE");guide(p,job.target,q);return true;}
         }return false;
     }
     private static void reserveBoss(ServerPlayer p,Job job,HuntRecords.Boss boss){var q=quest(p,job.target);q.putString("BossKey",boss.key);q.putLong("Anchor",boss.anchor.asLong());q.putString("Status",boss.active?"ACTIVE":"WAITING");if(boss.active&&boss.target!=null)q.putUUID("Target",boss.target);guide(p,job.target,q);}

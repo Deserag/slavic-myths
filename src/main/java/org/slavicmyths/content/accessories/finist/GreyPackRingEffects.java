@@ -8,7 +8,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.levelgen.Heightmap;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 import org.slavicmyths.content.accessories.FolkAccessoryItem;
 import org.slavicmyths.military.GreyWolfStory;
 import org.slavicmyths.rpg.PathData;
@@ -32,8 +32,8 @@ public static void tick(ServerPlayer p){if(!PathData.data(p).contains("GreyPack"
   for(var wolf:made)if(!w.addFreshEntity(wolf)){made.forEach(Entity::discard);return;}sound(p,"ring_pack_arrive",.45F);for(var wolf:made)w.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,wolf.getX(),wolf.getY()+.4,wolf.getZ(),3,.12,.1,.12,0);
  }
 
-public static boolean enemy(ServerPlayer owner,LivingEntity target){if(!owner.isAlive()||owner.isSpectator()||target==null||target==owner||!target.isAlive()||target.level()!=owner.level()||target instanceof org.slavicmyths.wolf.GreyWolf||target.getType().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","combat_protected")))||target.getPersistentData().getBoolean("GreyPackAlly")||target.isAlliedTo(owner)||target instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isTame())return false;
-  if(target instanceof Player p)return !p.isCreative()&&!p.isSpectator()&&owner.getServer()!=null&&owner.getServer().isPvpAllowed()&&owner.canHarmPlayer(p)&&org.slavicmyths.combat.CombatTargeting.canAttack(owner,target);return target instanceof net.minecraft.world.entity.monster.Enemy||target.getType().is(org.slavicmyths.military.Military.HOSTILES)||target instanceof org.slavicmyths.kurgan.KurganCreature||target instanceof org.slavicmyths.hunt.WorldBoss;
+public static boolean enemy(ServerPlayer owner,LivingEntity target){if(!owner.isAlive()||owner.isSpectator()||target==null||target==owner||!target.isAlive()||target.level()!=owner.level()||target instanceof org.slavicmyths.entity.boss.story.wolf.GreyWolf||target.getType().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","combat_protected")))||target.getPersistentData().getBoolean("GreyPackAlly")||target.isAlliedTo(owner)||target instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isTame())return false;
+  if(target instanceof Player p)return !p.isCreative()&&!p.isSpectator()&&owner.getServer()!=null&&owner.getServer().isPvpAllowed()&&owner.canHarmPlayer(p)&&org.slavicmyths.combat.CombatTargeting.canAttack(owner,target);return target instanceof net.minecraft.world.entity.monster.Enemy||target.getType().is(org.slavicmyths.military.Military.HOSTILES)||target instanceof org.slavicmyths.entity.boss.kurgan.KurganCreature||target instanceof org.slavicmyths.entity.boss.hunt.WorldBoss;
  }
 
 public static LivingEntity target(ServerPlayer p,WildlifeEntity wolf){var d=data(p);long now=now(p);if(d.hasUUID("Enemy")&&d.getLong("EnemyUntil")>now){var e=p.serverLevel().getEntity(d.getUUID("Enemy"));if(e instanceof LivingEntity living&&enemy(p,living)&&wolf.distanceToSqr(living)<=400&&wolf.hasLineOfSight(living))return living;}return null;}

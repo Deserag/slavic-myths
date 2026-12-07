@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
+import org.slavicmyths.entity.boss.story.wolf.GreyWolf;
+
 import java.util.*;
 import java.lang.reflect.*;
 import net.minecraft.core.*;

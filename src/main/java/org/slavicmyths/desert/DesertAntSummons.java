@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.AntMinionEntity;
 
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;

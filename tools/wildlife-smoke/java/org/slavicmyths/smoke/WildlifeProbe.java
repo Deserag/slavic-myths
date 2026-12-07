@@ -11,7 +11,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 import org.slavicmyths.registry.ModEntities;
 @Mod("slavicmyths_smoke")
 public class WildlifeProbe {

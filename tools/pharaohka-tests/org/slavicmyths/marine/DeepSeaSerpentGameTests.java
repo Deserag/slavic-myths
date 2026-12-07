@@ -1,5 +1,7 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+
 import java.lang.reflect.Field;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

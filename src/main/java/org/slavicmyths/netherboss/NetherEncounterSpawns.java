@@ -1,5 +1,11 @@
 package org.slavicmyths.netherboss;
 
+import net.minecraft.world.level.biome.Biomes;
+
+import net.minecraft.resources.ResourceKey;
+
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,10 +26,12 @@ import org.slavicmyths.worldgen.ManualStructureRecords;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class NetherEncounterSpawns {
     private static final int REGION=512, ACTIVATE=112, MIN_DISTANCE=192;
-    private record Definition(String key,String[] ids,Set<String> biomes) {}
-    private static final Set<String> WILD_BIOMES=Set.of("minecraft:nether_wastes","minecraft:soul_sand_valley",
-        "minecraft:crimson_forest","minecraft:warped_forest","minecraft:basalt_deltas",
-        "slavicmyths:navya_grove","slavicmyths:black_cinder","slavicmyths:lost_halls","slavicmyths:burning_islands");
+    private record Definition(String key,String[] ids,Set<ResourceKey<Biome>> biomes) {}
+    private static final Set<ResourceKey<Biome>> WILD_BIOMES = Set.of(
+        Biomes.NETHER_WASTES, Biomes.SOUL_SAND_VALLEY, Biomes.CRIMSON_FOREST,
+        Biomes.WARPED_FOREST, Biomes.BASALT_DELTAS,
+        NetherBiomeCatalog.NAVYA_GROVE, NetherBiomeCatalog.BLACK_CINDER,
+        NetherBiomeCatalog.LOST_HALLS, NetherBiomeCatalog.BURNING_ISLANDS);
     private static final List<Definition> WILDERNESS=List.of(
         new Definition("gneteya_tryaseya",new String[]{"slavicmyths:gneteya","slavicmyths:tryaseya"},WILD_BIOMES),
         new Definition("agneya_ledeya",new String[]{"slavicmyths:agneya","slavicmyths:ledeya"},WILD_BIOMES),
@@ -31,16 +39,18 @@ public final class NetherEncounterSpawns {
         new Definition("neveya",new String[]{"slavicmyths:neveya"},WILD_BIOMES),
         new Definition("lomeya",new String[]{"slavicmyths:lomeya"},WILD_BIOMES));
     private static final List<Definition> POSAD_BOSSES=List.of(
-        new Definition("bauk",new String[]{"slavicmyths:bauk"},Set.of("minecraft:crimson_forest","minecraft:warped_forest","minecraft:nether_wastes")),
-        new Definition("cursed_mytar",new String[]{"slavicmyths:cursed_mytar"},Set.of("minecraft:nether_wastes","minecraft:soul_sand_valley","minecraft:basalt_deltas"))
+        new Definition("bauk",new String[]{"slavicmyths:bauk"},Set.of(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.NETHER_WASTES)),
+        new Definition("cursed_mytar",new String[]{"slavicmyths:cursed_mytar"},Set.of(Biomes.NETHER_WASTES, Biomes.SOUL_SAND_VALLEY, Biomes.BASALT_DELTAS))
     );
     private static long hash(long seed,long x,long z,long salt){long n=seed^x*0x9E3779B97F4A7C15L^z*0xC2B2AE3D27D4EB4FL^salt;n^=n>>>30;n*=0xBF58476D1CE4E5B9L;n^=n>>>27;n*=0x94D049BB133111EBL;return n^(n>>>31);}
-    private static String biome(ServerLevel w,BlockPos pos){return w.getBiome(pos).unwrapKey().map(k->k.location().toString()).orElse("");}
+    private static boolean matchesBiome(ServerLevel w, BlockPos pos, Set<ResourceKey<Biome>> allowed) {
+        return w.getBiome(pos).unwrapKey().map(allowed::contains).orElse(false);
+    }
     private static BlockPos safe(ServerLevel w,BlockPos xz,Definition d){
         if(!w.hasChunkAt(xz))return null;
         for(int y=Math.min(112,w.getMaxBuildHeight()-10);y>=34;y--){
             BlockPos p=new BlockPos(xz.getX(),y,xz.getZ());
-            if(!d.biomes.contains(biome(w,p))||!w.getFluidState(p.below()).isEmpty()||!w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP))continue;
+            if(!matchesBiome(w,p,d.biomes)||!w.getFluidState(p.below()).isEmpty()||!w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP))continue;
             boolean open=true;
             for(int dx=-2;dx<=2&&open;dx++)for(int dz=-2;dz<=2&&open;dz++)for(int dy=0;dy<6;dy++){
                 BlockPos q=p.offset(dx,dy,dz);
@@ -64,8 +74,8 @@ public final class NetherEncounterSpawns {
             if(!w.addFreshEntity(entity)){created.forEach(Entity::discard);return false;}
             created.add(entity);
         }
-        if(created.size()==2&&created.get(0) instanceof org.slavicmyths.sisters.SisterBoss a
-            &&created.get(1) instanceof org.slavicmyths.sisters.SisterBoss b){
+        if(created.size()==2&&created.get(0) instanceof org.slavicmyths.entity.boss.sisters.SisterBoss a
+            &&created.get(1) instanceof org.slavicmyths.entity.boss.sisters.SisterBoss b){
             UUID pair=UUID.nameUUIDFromBytes(encounter.key.getBytes(java.nio.charset.StandardCharsets.UTF_8));
             a.link(pair,b.getUUID());b.link(pair,a.getUUID());
         }

@@ -1,4 +1,7 @@
 package org.slavicmyths.ninemor;
+
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;

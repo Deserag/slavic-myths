@@ -1,22 +1,18 @@
 package org.slavicmyths.netherboss;
 
-import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slavicmyths.commands.CommandTree;
 import org.slavicmyths.worldgen.ManualStructureRecords;
 
 /** Operator diagnostics: only saved encounters and existing structure records are located. */
-@net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class NetherEncounterCommands {
-    @SubscribeEvent public static void register(RegisterCommandsEvent event){
-        CommandDispatcher<CommandSourceStack> dispatcher=event.getDispatcher();
-        dispatcher.register(Commands.literal("netherboss").requires(source->source.hasPermission(2))
+    public static void register(CommandTree tree){
+        tree.add(Commands.literal("netherboss").requires(source->source.hasPermission(2))
             .then(Commands.literal("list").executes(context->list(context.getSource())))
             .then(Commands.literal("nearest").executes(context->nearest(context.getSource(),null))
                 .then(Commands.argument("type",StringArgumentType.word()).executes(context->nearest(context.getSource(),StringArgumentType.getString(context,"type")))))

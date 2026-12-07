@@ -4,10 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import org.slavicmyths.badlands.Aspid;
-import org.slavicmyths.badlands.AspidCombatPose;
-import org.slavicmyths.badlands.AspidCombatPose.Point;
-import org.slavicmyths.badlands.AspidRules.Attack;
+import org.slavicmyths.entity.boss.badlands.Aspid;
+import org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose;
+import org.slavicmyths.entity.boss.badlands.geometry.AspidCombatPose.Point;
+import org.slavicmyths.entity.boss.badlands.rules.AspidRules.Attack;
 
 /** Provisional copper-armored model, evaluated directly from server V2 sockets. */
 public final class AspidModel extends EntityModel<Aspid>{

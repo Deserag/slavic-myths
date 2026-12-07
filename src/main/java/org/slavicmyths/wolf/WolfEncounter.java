@@ -1,4 +1,6 @@
 package org.slavicmyths.wolf;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -16,7 +18,7 @@ import org.slavicmyths.hunt.*;
 /** One bounded loaded terrain attempt per eligible local chunk. Never generates/loads chunks. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class WolfEncounter {
- public static final TagKey<Biome> FORESTS=TagKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","grey_wolf_forests"));
+ public static final TagKey<Biome> FORESTS=BiomeTagCatalog.GREY_WOLF_FORESTS;
  private static final Map<ServerLevel,EncounterRetryCache> CHECKED=new WeakHashMap<>();
  public static boolean eligibleRegion(long seed,int rx,int rz){return new Random(BossRules.seed(seed,rx,rz,BossKind.TUGARIN)^0x1471a19L).nextDouble()<.35;}
  public static int quota(ServerLevel w){long valid=HuntRecords.get(w).bosses.values().stream().filter(b->b.kind==BossKind.TUGARIN&&b.natural&&b.safe).count();return Math.min(12,Math.max(3,(int)(valid*2/5)));}

@@ -1,5 +1,9 @@
 package org.slavicmyths.marinka;
 
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity;
+
+
 import java.util.*;
 
 import net.minecraft.core.*;
@@ -100,7 +104,7 @@ public final class WitchYard extends SavedData {
 
   h.bind(e);b.arena=e.id;b.owner=p.getUUID();b.encounter=UUID.randomUUID();b.debug=debug;b.active=true;b.begin(WitchAction.INTRO);if(!w.addFreshEntity(b)){e.status=Status.READY;release(w,e);return false;}d.setDirty();return true;}
 
- public static void release(ServerLevel w,Entry e){if(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h)h.endEncounter();if(e.standby!=null&&w.getEntity(e.standby) instanceof org.slavicmyths.bogatyr.IlyaEntity h){h.getNavigation().stop();h.begin(org.slavicmyths.bogatyr.BogatyrRules.State.FOLLOW,0);}e.standby=null;}
+ public static void release(ServerLevel w,Entry e){if(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h)h.endEncounter();if(e.standby!=null&&w.getEntity(e.standby) instanceof org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity h){h.getNavigation().stop();h.begin(org.slavicmyths.bogatyr.BogatyrRules.State.FOLLOW,0);}e.standby=null;}
 
  public void victory(ServerLevel w,Entry e,MarinkaEntity boss){if(e.status!=Status.COMBAT||boss.debug)return;e.status=Status.WON;e.wonAt=w.getGameTime();jobs.add(e.id);for(var id:e.participants){var p=w.getServer().getPlayerList().getPlayer(id);if(p==null||p.isSpectator()||p.isCreative()||p.level()!=w||e.radius(p.position())>43||!boss.contributed(id))continue;var n=progress.computeIfAbsent(id,k->new CompoundTag());n.putUUID("Player",id);n.putBoolean("marinka_defeated",true);n.putBoolean("marinka_participation",true);n.putBoolean("dobrynya_released",boss.rescued||(e.hero!=null&&w.getEntity(e.hero) instanceof DobrynyaEntity h&&h.isAlive()));n.putBoolean("dobrynya_anchor_broken",boss.rescued);n.putBoolean("eligibleForFutureRewards",true);n.putLong("DefeatedAt",w.getGameTime());n.putUUID("LastArena",e.id);n.putInt("DefeatCount",n.getInt("DefeatCount")+1);org.slavicmyths.progression.AdvancementMilestones.nativeVictory(p,boss,"defeat_marinka");org.slavicmyths.rewards.RewardLedger.victory(p,1);p.sendSystemMessage(Component.translatable("msg.slavicmyths.basement_open"));}release(w,e);setDirty();}
 

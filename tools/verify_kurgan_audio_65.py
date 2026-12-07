@@ -34,7 +34,7 @@ def main():
   decoded.append(hashlib.sha256(x.tobytes()).hexdigest())
  check(len(decoded)==69 and len(set(decoded))==69,'69 distinct decoded clips, not byte/PCM duplicates')
  check(len({r['source'] for r in rows})==69,'69 separate source takes, no pitch clones')
- path='src/main/java/org/slavicmyths/kurgan/KurganCreature.java';expected=old(path)
+ path='src/main/java/org/slavicmyths/entity/boss/kurgan/KurganCreature.java';expected=old(path)
  expected=expected.replace('    private int actionTick,basicWait,blocks,memory,cloneTime,alignWait;private boolean summoned,riposte,dashHit;','    private int actionTick,basicWait,blocks,memory,cloneTime,alignWait;private boolean summoned,riposte,dashHit;\n    private long nextImpactSoundTick;')
  expected=expected.replace('if(bash)target.knockback(.9F, -aim.x,-aim.z);return hit;', 'if(bash)target.knockback(.9F, -aim.x,-aim.z);if(hit&&level().getGameTime()>=nextImpactSoundTick){playSound(sound("impact"),.65F,1);nextImpactSoundTick=level().getGameTime()+2;}return hit;')
  expected=expected.replace('            case HEAVY:if(strike(target,damage+4,3.8,.65,true))cue("heavy_strike");break;','            // Contact cue now lives in strike; retain the former cue\'s pitch RNG draw.\n            case HEAVY:if(strike(target,damage+4,3.8,.65,true))random.nextFloat();break;')

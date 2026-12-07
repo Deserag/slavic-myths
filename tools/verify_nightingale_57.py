@@ -27,7 +27,7 @@ def main():
   check(bounds[form][1][0]>=1.5-1.85 and bounds[form][1][1]<=1.501,'Idle height fits unchanged 1.85 '+form)
  for i in [1,2]:
   im=Image.open(R/f'src/main/resources/assets/slavicmyths/textures/entity/nightingale_phase{i}.png');im.load();check(im.size==(1024,1024) and im.mode=='RGB','Established native atlas '+str(i))
- for path in ['src/main/java/org/slavicmyths/bandit/NightingaleEntity.java','src/main/java/org/slavicmyths/client/NightingaleRenderer.java','src/main/resources/assets/slavicmyths/textures/entity/nightingale.png','src/main/resources/assets/slavicmyths/models/item/nightingale_dagger_held.json']:
+ for path in ['src/main/java/org/slavicmyths/entity/boss/bandits/NightingaleEntity.java','src/main/java/org/slavicmyths/client/NightingaleRenderer.java','src/main/resources/assets/slavicmyths/textures/entity/nightingale.png','src/main/resources/assets/slavicmyths/models/item/nightingale_dagger_held.json']:
   if not (R/path).exists():continue
   old=subprocess.check_output(['git','show',BASE+':'+path],cwd=R);check((R/path).read_bytes().replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n'),'Preserved '+path)
  jar=R/'build/libs/slavicmyths-1.9.7.8.jar'

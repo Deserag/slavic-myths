@@ -924,9 +924,9 @@ public final class Accessories278GameTests {
             }finally{for(var owner:owners){players.remove(owner.getUUID());t.getLevel().removePlayerImmediately(owner,Entity.RemovalReason.DISCARDED);}enemies.forEach(Entity::discard);}
         });
     }
-    private static List<org.slavicmyths.bandit.BanditEntity> startActualBanditRaid(GameTestHelper t,org.slavicmyths.military.BanditRaids raids,net.minecraft.core.BlockPos anchor){
-        var spawned=new ArrayList<org.slavicmyths.bandit.BanditEntity>();
-        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> observe=event->{if(event.getLevel()==t.getLevel()&&event.getEntity() instanceof org.slavicmyths.bandit.BanditEntity mob)spawned.add(mob);};
+    private static List<org.slavicmyths.entity.boss.bandits.BanditEntity> startActualBanditRaid(GameTestHelper t,org.slavicmyths.military.BanditRaids raids,net.minecraft.core.BlockPos anchor){
+        var spawned=new ArrayList<org.slavicmyths.entity.boss.bandits.BanditEntity>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> observe=event->{if(event.getLevel()==t.getLevel()&&event.getEntity() instanceof org.slavicmyths.entity.boss.bandits.BanditEntity mob)spawned.add(mob);};
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,observe);
         try{t.assertTrue(raids.start(t.getLevel(),anchor,UUID.randomUUID(),true),"native bandit raid starts");}finally{net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observe);}
         var ids=raids.inspect(anchor).getList("Attackers",10).stream().map(tag->((net.minecraft.nbt.CompoundTag)tag).getUUID("Id")).collect(java.util.stream.Collectors.toSet());

@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.sisters.GluheyaBoss;
+import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
 
 /** Phase-dependent geometry comes from GluheyaModel; one consistent texture atlas. */
 public final class GluheyaRenderer extends MobRenderer<GluheyaBoss,GluheyaModel> {

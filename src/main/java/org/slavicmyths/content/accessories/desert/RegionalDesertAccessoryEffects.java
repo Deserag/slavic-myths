@@ -1,4 +1,5 @@
 package org.slavicmyths.content.accessories.desert;
+import org.slavicmyths.entity.boss.desert.AntMinionEntity;
 import org.slavicmyths.content.weapons.desert.HalaSolarStaffItem;
 import org.slavicmyths.content.weapons.desert.DesertWeaponTargeting;
 import org.slavicmyths.content.accessories.AccessoryDefinitions;

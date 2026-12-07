@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.LomeyaBoss;
+import org.slavicmyths.entity.boss.sisters.LomeyaBoss;
 
 /** 2.5.1 articulated cuboid rig. Local Y is down, 16 units = one Minecraft block. */
 public final class LomeyaModel extends EntityModel<LomeyaBoss> {

@@ -38,8 +38,8 @@ public final class WintersEvents {
   if(!t.isAlive()||t==p||t instanceof Player||t.isAlliedTo(p)||p.isAlliedTo(t)||t.isInvulnerable())return false;
   // Any owned companion is ineligible, including other players' pets.
   if(org.slavicmyths.karachun.NightOwners.owner(t)!=null||t instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isTame())return false;
-  if(t instanceof org.slavicmyths.gorynych.Gorynych g&&g.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED)return false;
-  if(t instanceof org.slavicmyths.guardians.GuardianEntity g&&g.state()>=org.slavicmyths.guardians.GuardianRules.PURIFY)return false;
+  if(t instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych g&&g.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED)return false;
+  if(t instanceof org.slavicmyths.entity.boss.guardians.GuardianEntity g&&g.state()>=org.slavicmyths.guardians.GuardianRules.PURIFY)return false;
   if(t instanceof NeutralMob)return t instanceof Mob m&&m.getTarget()==p;
   return t instanceof Enemy||t instanceof Mob m&&m.getTarget()==p;
  }

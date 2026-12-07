@@ -1,4 +1,6 @@
 package org.slavicmyths.sanctuary;
+
+import org.slavicmyths.world.structures.StructureRegistry;
 import java.util.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
@@ -12,11 +14,10 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.swamp.SwampStructures;
 public final class SanctuaryContent {
  public static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}public static net.minecraft.network.chat.MutableComponent text(String s,Object...a){return net.minecraft.network.chat.Component.translatable("sanctuary193."+s,a);}
- public static final DeferredHolder<StructureType<?>,StructureType<SanctuaryStructure>> FIRE=SwampStructures.STRUCTURES.register("sanctuary_unfading_fire",()->()->SanctuaryStructure.codec(false)),SPRING=SwampStructures.STRUCTURES.register("abode_pure_spring",()->()->SanctuaryStructure.codec(true));
- public static final DeferredHolder<StructurePieceType,StructurePieceType> PIECE=SwampStructures.PIECES.register("sanctuary_piece",()->(c,n)->new SanctuaryPiece(c.structureTemplateManager(),n));
+ public static final DeferredHolder<StructureType<?>,StructureType<SanctuaryStructure>> FIRE=StructureRegistry.STRUCTURES.register("sanctuary_unfading_fire",()->()->SanctuaryStructure.codec(false)),SPRING=StructureRegistry.STRUCTURES.register("abode_pure_spring",()->()->SanctuaryStructure.codec(true));
+ public static final DeferredHolder<StructurePieceType,StructurePieceType> PIECE=StructureRegistry.PIECES.register("sanctuary_piece",()->(c,n)->new SanctuaryPiece(c.structureTemplateManager(),n));
  public static final Map<String,DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();public static final Map<String,DeferredHolder<Block,? extends Block>> BLOCKS=new LinkedHashMap<>();
  static{for(String s:List.of("sacred_ember","purifying_ash","flame_vial","fading_flame_charm","ancient_rune_fragment","pure_spring_drop","purified_water_bottle","spring_tear","purification_stone"))ITEMS.put(s,ModItems.ITEMS.register(s,()->new SanctuaryItem(s)));
   for(String s:List.of("unfading_brazier","pure_spring_heart","tainted_spring_node","seal_fire_door","seal_spring_door","carved_fire_pillar","carved_spring_pillar","fire_idol_sun","fire_idol_tree","fire_idol_circle")){var block=ModBlocks.BLOCKS.<Block>register(s,()->Set.of("unfading_brazier","pure_spring_heart","tainted_spring_node").contains(s)?new SanctuaryBlock(s):new SanctuaryDecor(s));BLOCKS.put(s,block);ModItems.ITEMS.register(s,()->new BlockItem(block.get(),new Item.Properties()));}}

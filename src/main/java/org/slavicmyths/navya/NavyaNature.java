@@ -8,12 +8,12 @@ public final class NavyaNature extends Feature<NoneFeatureConfiguration> {
     public NavyaNature(){super(NoneFeatureConfiguration.CODEC);}
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context){
         var w=context.level();var random=context.random();int bx=context.origin().getX()&~15,bz=context.origin().getZ()&~15;
-        var origin=new BlockPos(bx,80,bz);if(NavyaWorldgen.protectedChunk(w,origin))return false;
+        var origin=new BlockPos(bx,NavyaProfile.BIOME_SAMPLE_Y,bz);if(NavyaWorldgen.protectedChunk(w,origin))return false;
         boolean heart=NavyaWorldgen.heartChunk(w,origin),changed=false;
         for(int x=bx;x<bx+16;x++)for(int z=bz;z<bz+16;z++) {
-            if(!w.getBiome(new BlockPos(x,80,z)).is(NavyaWorldgen.BIOME))continue;
+            if(!w.getBiome(new BlockPos(x,NavyaProfile.BIOME_SAMPLE_Y,z)).is(NavyaWorldgen.BIOME))continue;
             var column=NavyaProfile.at(w.getSeed(),x,z);
-            for(int y=33;y<=144;y++) {
+            for(int y=NavyaProfile.MIN_TERRAIN_Y;y<=NavyaProfile.MAX_TERRAIN_Y;y++) {
                 var pos=new BlockPos(x,y,z);var state=w.getBlockState(pos);if(!state.is(Blocks.NETHERRACK))continue;
                 boolean floor=w.isEmptyBlock(pos.above()),ceiling=w.isEmptyBlock(pos.below());
                 String material="navya_stone";
@@ -39,11 +39,11 @@ public final class NavyaNature extends Feature<NoneFeatureConfiguration> {
         }
         if(!heart)for(int attempt=0;attempt<3;attempt++) {
             int x=bx+2+random.nextInt(12),z=bz+2+random.nextInt(12);
-            if(!w.getBiome(new BlockPos(x,80,z)).is(NavyaWorldgen.BIOME))continue;
-            for(int y=144;y>=40;y--) {
+            if(!w.getBiome(new BlockPos(x,NavyaProfile.BIOME_SAMPLE_Y,z)).is(NavyaWorldgen.BIOME))continue;
+            for(int y=NavyaProfile.MAX_TERRAIN_Y;y>=40;y--) {
                 var pos=new BlockPos(x,y,z);
                 if(NavyaBlocks.soil(w.getBlockState(pos)) && w.isEmptyBlock(pos.above())) {
-                    int roll=random.nextInt(12);NavyaTreeFeature.grow(w,pos.above(),random,roll==0?2:roll<5?0:1);break;
+                    int roll=random.nextInt(12);NavyaTreeFeature.grow(w,pos.above(),random,NavyaTreePlan.sizeForRoll(roll));break;
                 }
             }
         }

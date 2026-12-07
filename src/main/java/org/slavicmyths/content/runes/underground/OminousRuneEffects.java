@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.underground.EncounterRules;
-import org.slavicmyths.underground.RoomBoss;
+import org.slavicmyths.entity.boss.underground.RoomBoss;
 import static org.slavicmyths.underground.OminousAura.IMMUNE;
 import static org.slavicmyths.underground.OminousAura.active;
 import static org.slavicmyths.underground.OminousAura.ignores;

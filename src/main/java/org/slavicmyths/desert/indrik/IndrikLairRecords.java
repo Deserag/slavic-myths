@@ -14,7 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.desert.IndrikContent;
-import org.slavicmyths.desert.IndrikEntity;
+import org.slavicmyths.entity.boss.desert.IndrikEntity;
 import static org.slavicmyths.desert.indrik.IndrikLairPlan.*;
 
 @EventBusSubscriber(modid="slavicmyths")

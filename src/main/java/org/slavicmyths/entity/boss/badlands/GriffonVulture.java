@@ -1,0 +1,132 @@
+package org.slavicmyths.entity.boss.badlands;
+import org.slavicmyths.entity.boss.badlands.ai.GriffonVultureFlightAI;
+import org.slavicmyths.entity.boss.badlands.encounter.GriffonFlockEncounter;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
+
+import org.slavicmyths.entity.boss.badlands.GriffonBoss;
+
+
+import org.slavicmyths.world.biomes.BiomePolicies;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import org.slavicmyths.registry.ModEntities;
+
+/** Neutral flock; no autonomous player target goal. */
+public final class GriffonVulture extends PathfinderMob {
+    public static final int REST=0, FLAP=1, GLIDE=2, DIVE=3, STRIKE=4, LAND=5;
+    private static final EntityDataAccessor<Integer> MOTION=SynchedEntityData.defineId(GriffonVulture.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STRIKE_AGE=SynchedEntityData.defineId(GriffonVulture.class,EntityDataSerializers.INT);
+    private UUID flock, aggressor, bossOwner;
+    private int ownerMissing;
+    private boolean dungeonFlock;
+    private long angerUntil;
+    private BlockPos home;
+    private int rest=60,cooldown,strikeAge,flightAge,pendingFlock,spawnRetries;
+    private record FlockData(UUID id,BlockPos home) implements SpawnGroupData {}
+    private final GriffonVultureFlightAI.State flightState=new GriffonVultureFlightAI.State(){
+        public int strikeAge(){return strikeAge;}
+        public void strikeAge(int value){strikeAge=value;}
+        public int flightAge(){return flightAge;}
+        public void flightAge(int value){flightAge=value;}
+        public int rest(){return rest;}
+        public void rest(int value){rest=value;}
+        public int cooldown(){return cooldown;}
+        public void cooldown(int value){cooldown=value;}
+        public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}
+        public void motion(int value){GriffonVulture.this.motion(value);}
+        public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}
+        public int randomInt(int bound){return random.nextInt(bound);}
+    };
+
+    public GriffonVulture(EntityType<? extends GriffonVulture> type,Level world){super(type,world);xpReward=2;}
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.griffonVulture();}
+    @Override protected void registerGoals(){}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(MOTION,REST);b.define(STRIKE_AGE,0);}
+    public int motion(){return entityData.get(MOTION);}
+    public int strikeAge(){return entityData.get(STRIKE_AGE);}
+    private void motion(int m){entityData.set(MOTION,m);setNoGravity(m!=REST&&!isInWater());}
+    @Override public int getMaxSpawnClusterSize(){return 6;}
+    @Override public boolean removeWhenFarAway(double distance){return false;}
+    @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData group){
+        super.finalizeSpawn(w,d,reason,group);
+        FlockData data=group instanceof FlockData f?f:new FlockData(UUID.randomUUID(),blockPosition());
+        if(reason==MobSpawnType.SPAWN_EGG&&group==null){
+            for(var bird:w.getLevel().getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(12),v->v.isAlive()&&v.flock!=null&&v.pendingFlock==0&&v.bossOwner==null)){
+                if(bird.members(w.getLevel()).size()<6){data=new FlockData(bird.flock,bird.home==null?bird.blockPosition():bird.home);break;}
+            }
+        }
+        flock=data.id();home=data.home();rest=30+random.nextInt(80);
+        if(group==null&&(reason==MobSpawnType.NATURAL||reason==MobSpawnType.CHUNK_GENERATION))pendingFlock=3+random.nextInt(4);
+        return data;
+    }
+    public static void placements(RegisterSpawnPlacementsEvent event){
+        event.register(ModEntities.GRIFFON_VULTURE.get(),SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,GriffonVulture::canSpawn,RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+    private static boolean canSpawn(EntityType<GriffonVulture> type,ServerLevelAccessor w,MobSpawnType reason,BlockPos p,RandomSource random){
+        var b=w.getBiome(p);
+        return w.getLevel().dimension()==Level.OVERWORLD&&BiomePolicies.isVanillaBadlands(b)&&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP)&&Mob.checkMobSpawnRules(type,w,reason,p,random);
+    }
+    private List<GriffonVulture> members(ServerLevel w){return GriffonFlockEncounter.naturalMembers(this,w,()->flock,bird->bird.flock);}
+    private boolean formFlock(ServerLevel w){
+        if(!GriffonFlockEncounter.spawnNaturalFlock(this,w,()->pendingFlock,bird->{
+            bird.finalizeSpawn(w,w.getCurrentDifficultyAt(bird.blockPosition()),MobSpawnType.NATURAL,new FlockData(flock,home));
+            bird.motion(FLAP);bird.rest=0;
+        }))return false;
+        pendingFlock=0;rest=0;motion(FLAP);return true;
+    }
+    public boolean belongsTo(UUID owner){return owner.equals(bossOwner);}
+    public void bindBoss(GriffonBoss boss){bossOwner=boss.getUUID();dungeonFlock=org.slavicmyths.dungeon.DungeonGuardians.guardian(boss);flock=bossOwner;home=boss.blockPosition();pendingFlock=0;rest=0;motion(FLAP);}
+    public void bossOrder(ServerPlayer p,long until){if(bossOwner!=null)anger(p.getUUID(),until);}
+    public void releaseBoss(){dungeonFlock=false;bossOwner=null;aggressor=null;angerUntil=0;strikeAge=0;entityData.set(STRIKE_AGE,0);setTarget(null);flock=UUID.randomUUID();home=blockPosition();rest=0;flightAge=0;}
+    private void anger(UUID id,long until){aggressor=id;angerUntil=until;rest=0;}
+    @Override public boolean hurt(DamageSource source,float amount){
+        boolean hit=super.hurt(source,amount);
+        if(hit&&level() instanceof ServerLevel w&&source.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()){
+            GriffonFlockEncounter.retaliate(this,w,p,()->bossOwner,()->members(w),GriffonVulture::anger);
+        }
+        return hit;
+    }
+    private ServerPlayer enemy(ServerLevel w){
+        if(aggressor==null||w.getGameTime()>=angerUntil){aggressor=null;return null;}
+        return GriffonVultureFlightAI.enemy(w,this,aggressor,bossOwner,dungeonFlock);
+    }
+    private void steer(Vec3 destination,double speed){
+        Vec3 v=GriffonVultureFlightAI.steer(this,destination,speed);
+        if(v!=null&&v.horizontalDistanceSqr()>.001){float yaw=(float)(Math.atan2(-v.x,v.z)*180/Math.PI);setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;}
+    }
+    @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
+    @Override public void aiStep(){
+        super.aiStep();
+        if(!(level() instanceof ServerLevel w)||!isAlive())return;
+        if(flock==null)flock=UUID.randomUUID();
+        if(home==null)home=blockPosition();
+        if(isNoAi())return;
+        if(bossOwner!=null){if(w.getEntity(bossOwner) instanceof GriffonBoss boss&&boss.isAlive()){ownerMissing=0;if(!boss.inCombat()){aggressor=null;angerUntil=0;}}else if(!dungeonFlock&&w.hasChunkAt(home)&&++ownerMissing>100)releaseBoss();}
+        if(pendingFlock>0){
+            if(tickCount%20==1&&!formFlock(w)&&++spawnRetries>=5)discard();
+            if(pendingFlock>0)return;
+        }
+        if(cooldown>0)cooldown--;
+        if(tickCount%20==0)GriffonFlockEncounter.propagate(w,()->members(w),()->angerUntil,bird->bird.angerUntil,bird->bird.aggressor,this::anger);
+        if(isInWater()){motion(REST);setDeltaMovement(getDeltaMovement().add(0,.08,0));return;}
+        var target=enemy(w);
+        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,flightState);
+    }
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsMinionPersistence.saveGriffonVulture(n,bossOwner,flock,aggressor,angerUntil,home,pendingFlock,dungeonFlock);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var state=BadlandsMinionPersistence.readGriffonVulture(n,bossOwner,flock,aggressor,home);dungeonFlock=state.dungeonFlock();bossOwner=state.bossOwner();flock=state.flock();aggressor=state.aggressor();angerUntil=state.angerUntil();home=state.home();pendingFlock=state.pendingFlock();motion(REST);}
+}

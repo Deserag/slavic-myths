@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import java.util.function.Predicate;
 import static org.slavicmyths.hunt.BossRules.Move;

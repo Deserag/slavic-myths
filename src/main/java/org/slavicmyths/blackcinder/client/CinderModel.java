@@ -1,4 +1,7 @@
 package org.slavicmyths.blackcinder.client;
+
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+
 import java.util.*;
 import com.google.gson.*;
 import net.minecraft.client.Minecraft;

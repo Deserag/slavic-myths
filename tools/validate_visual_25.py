@@ -163,7 +163,7 @@ def validate() -> dict[str, dict]:
             check(transform in data.get("display", {}), f"{name}: missing {transform} view")
         results[name] = data
 
-    poloz = (ROOT / "src/main/java/org/slavicmyths/poloz/GreatPoloz.java").read_text(encoding="utf-8")
+    poloz = (ROOT / "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java").read_text(encoding="utf-8")
     for name in ("windupFx", "ringFx", "fxNearby", "tailSweep", "summon"):
         check(name in poloz, f"Great Poloz missing particle event {name}")
     print(f"Checked {len(PIXELS)} PNG textures, {len(WEAPONS)} weapon shapes, 16 Bauk states and 125 Nine Mor upper states.")

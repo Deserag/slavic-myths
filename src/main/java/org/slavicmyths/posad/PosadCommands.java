@@ -20,7 +20,6 @@ public final class PosadCommands {
     };
 
     public static void register(org.slavicmyths.commands.CommandTree tree) {
-        PosadBossSearch.register(tree);
         var generate=Commands.literal("generate").requires(source->source.hasPermission(2));
         generate.then(Commands.literal("nether_posad").executes(c->start(c.getSource())));
         String[][] names={{"veche_hall","veche_hall_2_2_2"},{"communal_house","communal_house_2_2_3"},{"druzhinny_dvor","druzhinny_dvor_2_2_4"},{"kuznechny_dvor","kuznechny_dvor_2_2_5"},{"zeleynaya","zeleynaya_2_2_7"},{"granary","granary_2_2_8"},{"menovye_ryady","menovye_ryady_2_2_6"},{"posadnik_terem","posadnik_terem_2_2_9"}};

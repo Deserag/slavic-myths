@@ -1,5 +1,5 @@
 package org.slavicmyths.client;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 /** Generated anatomical master; edit tools/wildlife_overhaul.py. */
 public final class WildlifeGeometry {
  public static void build(WildlifeModel m,WildlifeEntity.Kind kind){switch(kind){

@@ -19,7 +19,7 @@ def main():
   folder='navya' if name in ['navka','rootling','bone_crawler','navya_wisp','grove_guardian'] else 'blackcinder' if name in ['coal_crawler','ash_spirit','pekelnik','sparkling','zharenitsa'] else 'burningislands' if name in ['heat_salamander','slag_crab','vent_golem','magma_lord'] else 'losthalls'
   filename={'navya':'NavyaContent','blackcinder':'CinderContent','burningislands':'IslandsContent','losthalls':'HallsContent'}[folder]
   decl=R/f'src/main/java/org/slavicmyths/{folder}/{filename}.java';code=decl.read_text(encoding='utf-8');assert name in code or name.upper() in code or name=='posten'
-  if name=='posten':decl=R/'src/main/java/org/slavicmyths/losthalls/PostenMob.java';code=decl.read_text(encoding='utf-8');assert '"posten"' in code
+  if name=='posten':decl=R/'src/main/java/org/slavicmyths/entity/boss/nether/halls/PostenMob.java';code=decl.read_text(encoding='utf-8');assert '"posten"' in code
   source[r['entity_id']]={'id':r['entity_id'],'source':decl.relative_to(R).as_posix(),'line':1,'declaration':'verified family map/enum registration'}
   r.update(nature_proposed=nature,traits_proposed=';'.join(traits),source=decl.relative_to(R).as_posix(),source_presence='SOURCE_REGISTERED_NOT_RUNTIME',actual_nature_tag=nature,actual_trait_tags=';'.join(traits),balance_state='OWNER_REVIEW_PROPOSED;HP_DAMAGE_UNCHANGED;RUNTIME_NOT_RUN')
   if folder=='losthalls':r['current_attack_damage_attribute']='7' if name=='oskolnik' else '5' if name!='posten' else 'N/A_NO_ATTACK_DAMAGE_REGISTERED'

@@ -1,4 +1,10 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.badlands.geometry.ClayGolemPose;
+import org.slavicmyths.entity.boss.badlands.geometry.ClayGolemGeometry;
+
+import org.slavicmyths.entity.boss.badlands.ClayGolem;
+import org.slavicmyths.entity.boss.badlands.ClayGolemMinion;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;
@@ -7,7 +13,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.slavicmyths.badlands.*;
-import static org.slavicmyths.badlands.ClayGolemRules.*;
+import static org.slavicmyths.entity.boss.badlands.rules.ClayGolemRules.*;
 public final class ClayGolemRenderer extends EntityRenderer<ClayGolem> {
  private static final ResourceLocation WHITE=ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
  private static final int[][] FACES={{0,1,3,2},{4,6,7,5},{0,4,5,1},{1,5,7,3},{3,7,6,2},{2,6,4,0}};

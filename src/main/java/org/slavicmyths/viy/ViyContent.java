@@ -1,5 +1,7 @@
 package org.slavicmyths.viy;
 
+import org.slavicmyths.entity.registry.SistersEntityRegistry;
+
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
@@ -7,26 +9,19 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModEntities;
 import org.slavicmyths.registry.ModItems;
-import org.slavicmyths.sisters.ViyBoss;
-import org.slavicmyths.sisters.ViyServant;
+import org.slavicmyths.entity.boss.sisters.ViyBoss;
+import org.slavicmyths.entity.boss.sisters.ViyServant;
 
 /** Isolated Viy boss/weak servant registration; no natural spawn or automatic rewards. */
 public final class ViyContent {
     public static final DeferredHolder<EntityType<?>,EntityType<ViyBoss>> VIY=
-        ModEntities.ENTITIES.register("viy",()->EntityType.Builder.of(ViyBoss::new,MobCategory.MONSTER)
-            .sized(2.90F,4.0F).clientTrackingRange(32).updateInterval(2).build("slavicmyths:viy"));
+        SistersEntityRegistry.viy(ModEntities.ENTITIES);
     public static final DeferredHolder<EntityType<?>,EntityType<ViyServant>> VIY_UPYR=
-        ModEntities.ENTITIES.register("viy_grave_upyr",()->EntityType.Builder.<ViyServant>of(
-            (t,w)->new ViyServant(t,w,ViyServant.Kind.UPYR),MobCategory.MONSTER)
-            .sized(ViyServant.Kind.UPYR.width,ViyServant.Kind.UPYR.height).clientTrackingRange(16).build("slavicmyths:viy_grave_upyr"));
+        SistersEntityRegistry.viy_upyr(ModEntities.ENTITIES);
     public static final DeferredHolder<EntityType<?>,EntityType<ViyServant>> VIY_NAV=
-        ModEntities.ENTITIES.register("viy_faceless_nav",()->EntityType.Builder.<ViyServant>of(
-            (t,w)->new ViyServant(t,w,ViyServant.Kind.NAV),MobCategory.MONSTER)
-            .sized(ViyServant.Kind.NAV.width,ViyServant.Kind.NAV.height).clientTrackingRange(16).build("slavicmyths:viy_faceless_nav"));
+        SistersEntityRegistry.viy_nav(ModEntities.ENTITIES);
     public static final DeferredHolder<EntityType<?>,EntityType<ViyServant>> VIY_KORNELAP=
-        ModEntities.ENTITIES.register("viy_kornelap",()->EntityType.Builder.<ViyServant>of(
-            (t,w)->new ViyServant(t,w,ViyServant.Kind.KORNELAP),MobCategory.MONSTER)
-            .sized(ViyServant.Kind.KORNELAP.width,ViyServant.Kind.KORNELAP.height).clientTrackingRange(16).build("slavicmyths:viy_kornelap"));
+        SistersEntityRegistry.viy_kornelap(ModEntities.ENTITIES);
     public static final DeferredHolder<Item,Item> VIY_EYE = ModItems.ITEMS.register("viy_eye", () -> org.slavicmyths.content.accessories.rewards.ViyAccessoryFactory.piece0());
     public static final DeferredHolder<Item,Item> VIY_RING = ModItems.ITEMS.register("viy_ring", () -> org.slavicmyths.content.accessories.rewards.ViyAccessoryFactory.piece1());
     public static final DeferredHolder<Item,Item> VIY_SHARD = ModItems.ITEMS.register("viy_shard", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).stacksTo(64)));

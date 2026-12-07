@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.entity.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
 
 public final class LeshyRenderer extends MobRenderer<LeshyEntity, LeshyModel> {
  private final LeshyModel normal=new LeshyModel(),blighted=new LeshyModel(true);

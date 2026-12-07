@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import org.slavicmyths.client.FolkModelGeometry;
-import org.slavicmyths.auka.AukaBoss;
+import org.slavicmyths.entity.boss.auka.AukaBoss;
 
 /** Jointed four-legged cubic rig shared by the giant Auka wolf and his smaller companions. */
 public final class AukaAnimalModel<T extends LivingEntity> extends EntityModel<T> {

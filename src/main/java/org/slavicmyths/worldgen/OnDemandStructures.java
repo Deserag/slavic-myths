@@ -1,4 +1,6 @@
 package org.slavicmyths.worldgen;
+
+import org.slavicmyths.world.structures.StructureFamilies;
 import java.util.*;
 import java.util.function.*;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,10 +18,10 @@ public final class OnDemandStructures {
   if(accepted!=0)PENDING.put(ManualStructureJobs.lastJob,new Completion(source.getLevel(),family,tier,new ArrayList<>(List.of(complete))));return accepted;
  }
  public static int locate(CommandSourceStack source,String id){
-  String family=id.startsWith("kurgan_")?"kurgan":id.startsWith("bandit_camp_")?"bandit_camp":null;
+  String family=StructureFamilies.legacyFamily(id);
   if(family==null)return ExistingSiteSearch.locate(source,id);
-  int tier=id.endsWith("small")?0:id.endsWith("great")||id.endsWith("large")?2:1;
-  var origin=BlockPos.containing(source.getPosition());var known=ManualStructureRecords.get(source.getLevel()).entries().stream().filter(e->e.family().equals(family)&&e.tier()==tier&&e.arrival().distSqr(origin)<=1024.*1024).min(java.util.Comparator.comparingDouble(e->e.arrival().distSqr(origin)));
+  int tier=StructureFamilies.legacyTier(id);
+  var origin=BlockPos.containing(source.getPosition());var known=SavedSiteSearch.nearestTier(ManualStructureRecords.get(source.getLevel()).entries(), origin, family, tier);
   if(known.isPresent()){source.sendSuccess(()->net.minecraft.network.chat.Component.literal(id+": "+known.get().arrival().toShortString()),false);return 1;}
   if(family.equals("kurgan")){var burial=org.slavicmyths.kurgan.BurialRecords.get(source.getLevel()).instances.values().stream().filter(e->e.plan.tier==tier&&e.origin.distSqr(origin)<=1024.*1024).min(java.util.Comparator.comparingDouble(e->e.origin.distSqr(origin)));if(burial.isPresent()){var e=burial.get();var at=e.origin.offset(0,1,e.plan.radius+2);source.sendSuccess(()->net.minecraft.network.chat.Component.literal(id+": "+at.toShortString()),false);return 1;}}
   return ExistingSiteSearch.locate(source,id);

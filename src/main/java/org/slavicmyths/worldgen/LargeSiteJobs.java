@@ -1,4 +1,12 @@
 package org.slavicmyths.worldgen;
+
+import org.slavicmyths.world.structures.SiteFootprint;
+
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
+import org.slavicmyths.world.biomes.BiomePolicies;
+
+import org.slavicmyths.world.biomes.SettlementClimate;
 import java.util.*;
 import java.util.concurrent.*;
 import net.minecraft.commands.CommandSourceStack;
@@ -35,7 +43,7 @@ public final class LargeSiteJobs {
   SiteChunks chunks;BlockPos origin,arrival;final List<BlockPos> candidates=new ArrayList<>();List<StructurePiece> pieces=List.of();List<ChunkPos> footprint=new ArrayList<>();BoundingBox box;Structure structure;
   int attempt,phase,chunk,piece,y=Integer.MIN_VALUE,index;long notice;boolean reserved;
   Job(CommandSourceStack s,String id){source=s;w=s.getLevel();this.id=id;player=BlockPos.containing(s.getPosition());chunks=new SiteChunks(w);var fallback=new ArrayList<BlockPos>();
-   for(int radius:new int[]{256,384,512,640,768})for(int i=0;i<8;i++){double angle=i*Math.PI/4;var at=new ChunkPos(player.offset((int)(Math.cos(angle)*radius),0,(int)(Math.sin(angle)*radius))).getMiddleBlockPosition(64);var biome=w.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(at.getX()>>2,16,at.getZ()>>2,w.getChunkSource().randomState().sampler());if(biome.is(net.minecraft.tags.BiomeTags.IS_OCEAN)||biome.is(net.minecraft.tags.BiomeTags.IS_RIVER))continue;if(biome.is(net.minecraft.tags.BiomeTags.IS_FOREST)||biome.is(net.minecraft.tags.BiomeTags.IS_TAIGA))fallback.add(at);else candidates.add(at);}
+   for(int radius:new int[]{256,384,512,640,768})for(int i=0;i<8;i++){double angle=i*Math.PI/4;var at=new ChunkPos(player.offset((int)(Math.cos(angle)*radius),0,(int)(Math.sin(angle)*radius))).getMiddleBlockPosition(64);var biome=w.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(at.getX()>>2,16,at.getZ()>>2,w.getChunkSource().randomState().sampler());if(BiomePolicies.isVanillaOceanOrRiver(biome))continue;if(BiomePolicies.isVanillaForestOrTaiga(biome))fallback.add(at);else candidates.add(at);}
    candidates.addAll(fallback);if(candidates.isEmpty())candidates.add(player);select();}
   void select(){origin=candidates.get(attempt);}
 
@@ -43,7 +51,7 @@ public final class LargeSiteJobs {
    int surface=org.slavicmyths.yaga.YagaPlacement.ground(w,origin.getX(),origin.getZ());if(surface<w.getMinBuildHeight()+1)throw new IllegalStateException("Нет сухой площадки");
    boolean spring=id.equals("abode_pure_spring");origin=origin.atY(surface-(spring?20:0));var manager=w.getStructureManager();var list=new ArrayList<StructurePiece>();
    if(id.equals("gorodishche")){
-    String climate=w.getBiome(origin).value().getBaseTemperature()<.25?"cold":w.getBiome(origin).value().getBaseTemperature()>1?"warm":"temperate";
+    String climate=SettlementClimate.palette(w.getBiome(origin).value().getBaseTemperature());
     var plan=org.slavicmyths.gorodishche.CityPlan.make(climate,w.getSeed()^origin.asLong(),origin.getX(),origin.getZ(),(x,z)->surface,true);
     org.slavicmyths.gorodishche.CityPlacement.validate(plan,manager,w,null);list.addAll(org.slavicmyths.gorodishche.CityPlacement.pieces(plan,manager,w.getSeed(),w.getMinBuildHeight(),w.getMaxBuildHeight()));arrival=plan.origin().offset(87,1,175);
    }else if(id.equals("serpent_hill")){
@@ -55,8 +63,8 @@ public final class LargeSiteJobs {
    }
    pieces=List.copyOf(list);var shaped=list.stream().filter(p->!(p instanceof LandFoundationPiece)).toList();var b=shaped.getFirst().getBoundingBox();box=new BoundingBox(b.minX(),b.minY()-(id.equals("gorodishche")||id.equals("serpent_hill")?0:8),b.minZ(),b.maxX(),b.maxY(),b.maxZ());for(var p:shaped)box.encapsulate(p.getBoundingBox());
    if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),0,box.minZ()))||!w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),0,box.maxZ()))||!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Место занято или выходит за границы мира");
-   structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));if(structure==null)throw new IllegalStateException("Нет типа постройки "+id);
-   for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)footprint.add(new ChunkPos(x,z));
+   structure=NativeStructureCatalog.get(w.registryAccess(),id);if(structure==null)throw new IllegalStateException("Нет типа постройки "+id);
+   SiteFootprint.appendChunks(box,footprint);
   }
   void step(){try{
    if(w.getGameTime()>=notice){notice=w.getGameTime()+100;source.sendSuccess(()->Component.literal(id+": этап "+phase+", чанки "+chunk+"/"+footprint.size()),false);}
@@ -70,7 +78,7 @@ public final class LargeSiteJobs {
     if(chunk==footprint.size()){if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка занята другим заданием во время подготовки");ManualStructureRecords.get(w).add(token,"construction",0,arrival,box);reserved=true;phase=3;chunk=piece=0;y=box.minY();}else if(y==Integer.MIN_VALUE)phase=1;return;
    }
    if(phase==3){long until=System.nanoTime()+chunks.budgetNanos();
-    while(chunk<footprint.size()&&System.nanoTime()<until){var cp=footprint.get(chunk);var clip=new BoundingBox(cp.getMinBlockX(),y,cp.getMinBlockZ(),cp.getMaxBlockX(),Math.min(y+3,box.maxY()),cp.getMaxBlockZ());var p=pieces.get(piece++);if(p.getBoundingBox().intersects(clip))p.postProcess(w,w.structureManager(),w.getChunkSource().getGenerator(),w.random,clip,cp,origin);
+    while(chunk<footprint.size()&&System.nanoTime()<until){var cp=footprint.get(chunk);var clip=SiteFootprint.clip(cp,y,Math.min(y+3,box.maxY()));var p=pieces.get(piece++);if(p.getBoundingBox().intersects(clip))p.postProcess(w,w.structureManager(),w.getChunkSource().getGenerator(),w.random,clip,cp,origin);
      if(piece==pieces.size()){piece=0;y+=4;if(y>box.maxY()){chunk++;y=box.minY();}}
     }
     if(chunk<footprint.size())return;

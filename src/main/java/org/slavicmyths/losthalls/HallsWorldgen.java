@@ -1,4 +1,11 @@
 package org.slavicmyths.losthalls;
+
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+
+
+import org.slavicmyths.world.structures.WorldgenStructureGuard;
+
+import org.slavicmyths.world.biomes.NetherBiomeCatalog;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
@@ -18,13 +25,13 @@ import org.slavicmyths.losthalls.LostHallsRooms.*;
 public final class HallsWorldgen {
  public static final net.neoforged.neoforge.registries.DeferredHolder<Feature<?>,Terrain> TERRAIN=ModFeatures.FEATURES.register("lost_halls_terrain",Terrain::new);
  public static void init(){}
- @SubscribeEvent public static void presets(net.neoforged.neoforge.event.server.ServerAboutToStartEvent e){var r=e.getServer().registryAccess();var biome=r.registryOrThrow(Registries.BIOME).getHolder(HallsContent.BIOME);var preset=r.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST).get(net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists.NETHER);if(biome.isPresent()&&preset!=null)((org.slavicmyths.navya.NavyaPresetAccess)(Object)preset).slavicmyths$append(biome.get());}
+ @SubscribeEvent public static void presets(net.neoforged.neoforge.event.server.ServerAboutToStartEvent e){NetherBiomeCatalog.appendToPreset(e.getServer().registryAccess(), NetherBiomeCatalog.LOST_HALLS);}
  public static LostHallsRegionTopology.Plan plan(long seed,int x,int z){return LostHallsRegionTopology.plan(seed,Math.floorDiv(x,192),Math.floorDiv(z,192),76);}
  public static boolean habitat(HallsContent.Kind k,long seed,BlockPos p){var col=HallsGeometry.column(plan(seed,p.getX(),p.getZ()),p.getX(),p.getZ());if(col==null||col.pillar()||p.getY()<=col.floor()||p.getY()>col.ceiling()-2)return false;return switch(k){case SHEPTUN->col.scene()==Scene.CORRIDOR||col.scene()==Scene.JUNCTION;case OSKOLNIK->col.scene()==Scene.LUMINOUS_GROTTO||col.scene()==Scene.LARGE_HALL;case GULOKRYL->col.scene()==Scene.BRIDGE||col.scene()==Scene.LARGE_HALL;case EKHOVIK->col.scene()==Scene.LARGE_HALL;case GRIBOSHMYG->col.scene()==Scene.FUNGUS_HALL;};}
  public static final class Terrain extends Feature<NoneFeatureConfiguration>{public Terrain(){super(NoneFeatureConfiguration.CODEC);}
   @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> c){var w=c.level();int bx=c.origin().getX()&~15,bz=c.origin().getZ()&~15;var chunk=w.getChunk(new BlockPos(bx,76,bz));
    // Structures own their footprint. Never carve a fortress/bastion/portal reference.
-   if(chunk.getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))return false;
+   if(WorldgenStructureGuard.hasReferences(chunk))return false;
    var p=plan(w.getSeed(),bx,bz);boolean changed=false;
    for(int x=bx;x<bx+16;x++)for(int z=bz;z<bz+16;z++){HallsGeometry.Column col=HallsGeometry.column(p,x,z);if(col==null||!w.getBiome(new BlockPos(x,76,z)).is(HallsContent.BIOME))continue;
     for(int y=col.floor()-3;y<=col.ceiling()+2;y++){BlockPos at=new BlockPos(x,y,z);if(!w.ensureCanWrite(at)||w.getBlockEntity(at)!=null)continue;var old=w.getBlockState(at);if(!old.isAir()&&!old.is(Blocks.NETHERRACK)&&!old.is(Blocks.BLACKSTONE)&&!old.is(Blocks.BASALT))continue;

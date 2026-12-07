@@ -1,4 +1,6 @@
 package org.slavicmyths.owl.client;
+
+import org.slavicmyths.entity.boss.winter.WinterOwl;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

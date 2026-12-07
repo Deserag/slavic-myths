@@ -9,16 +9,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slavicmyths.commands.CommandTree;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class IvanWorkshopCommands {
     private static final Map<ServerLevel,Job> JOBS=new IdentityHashMap<>();
-    @SubscribeEvent public static void register(RegisterCommandsEvent event){
-        event.getDispatcher().register(Commands.literal("slavicmyths").then(Commands.literal("dev")
-            .requires(s->s.hasPermission(2)).then(Commands.literal("ivan_workshop")
+    public static void register(CommandTree tree){
+        tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev")
+            .requires(s->s.hasPermission(2)).then(Commands.literal("ivan_workshop_prototype")
             .then(Commands.literal("generate").executes(c->start(c.getSource()))))));
     }
     private static int start(CommandSourceStack source){

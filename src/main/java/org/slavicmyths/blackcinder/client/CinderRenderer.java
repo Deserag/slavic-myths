@@ -1,4 +1,7 @@
 package org.slavicmyths.blackcinder.client;
+
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;

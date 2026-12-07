@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+import org.slavicmyths.entity.boss.winter.morozko.Morozko;
+
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;

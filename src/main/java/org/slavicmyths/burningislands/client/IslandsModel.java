@@ -1,5 +1,8 @@
 package org.slavicmyths.burningislands.client;
 
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
+
 import java.util.*;
 import com.google.gson.*;
 import net.minecraft.client.Minecraft;

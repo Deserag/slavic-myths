@@ -1,5 +1,7 @@
 package org.slavicmyths.chud;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -52,7 +54,7 @@ public final class ChudRegionPlanner {
     public static void clear() { synchronized(CACHE){epoch++;CACHE.clear();SLOTS.clear();}ChudPlacement.clearCache(); }
     public static boolean raw() { return Boolean.TRUE.equals(RAW.get()); }
     public static ChudRegionPlacement placement(Structure.GenerationContext c) {
-        var set=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_city"));
+        var set=NativeStructureCatalog.set(c.registryAccess(),"chud_city");
         return set!=null&&set.placement() instanceof ChudRegionPlacement p?p:null;
     }
     public static Optional<Structure.GenerationStub> find(Structure.GenerationContext c,boolean city) {
@@ -66,7 +68,7 @@ public final class ChudRegionPlanner {
             c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getHeight(),AbandonedConfig.ATTACHED_CHANCE.get());
         long currentEpoch;
         synchronized(CACHE){var saved=CACHE.get(key);if(saved!=null)return saved;currentEpoch=epoch;}
-        var structures=c.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var structures=NativeStructureCatalog.structures(c.registryAccess());
         var city=structures.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_city"));
         var abandoned=structures.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_abandoned"));
         var candidates=new ArrayList<>(placement.candidates(c.seed(),c.chunkPos().x,c.chunkPos().z));

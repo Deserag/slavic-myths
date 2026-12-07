@@ -106,7 +106,7 @@ def generate():
  for s in ('bear','cub','wolf','boar','stag','doe'):
   m=construct(s);geometry[s]=m.parts;cases.append('case '+s.upper()+':\n'+emit(s,m)+'\nbreak;')
  (J/'WildlifeGeometry.java').write_text('''package org.slavicmyths.client;
-import org.slavicmyths.entity.WildlifeEntity;
+import org.slavicmyths.entity.creatures.wildlife.WildlifeEntity;
 /** Generated anatomical master; edit tools/wildlife_overhaul.py. */
 public final class WildlifeGeometry {
  public static void build(WildlifeModel m,WildlifeEntity.Kind kind){switch(kind){

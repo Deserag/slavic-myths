@@ -1,7 +1,7 @@
 package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.hunt.WorldBoss;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 public final class WorldBossRenderer extends MobRenderer<WorldBoss,WorldBossModel>{
  private final ResourceLocation texture;
  private final boolean likho;private final WorldBossModel earth,serpent;private WorldBossModel higher;

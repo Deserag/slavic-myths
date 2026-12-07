@@ -103,7 +103,7 @@ private void load(StructureTemplateManager ignored){boundingBox=new BoundingBox(
             if(mob==null)return;
             mob.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);
             if(!world.noCollision(mob))return;
-            if(mob instanceof org.slavicmyths.entity.LandSpiritEntity spirit)spirit.home=pos;
+            if(mob instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit)spirit.home=pos;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(pos),net.minecraft.world.entity.MobSpawnType.STRUCTURE,null);
             if(elite){mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(112);mob.setHealth(112);mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(9);mob.setCustomName(net.minecraft.network.chat.Component.translatable("entity.slavicmyths.bolotnik_elite"));}
             mob.setPersistenceRequired();world.addFreshEntity(mob);

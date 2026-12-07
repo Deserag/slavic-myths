@@ -42,5 +42,8 @@
   "commands.slavicmyths.kingdom.complete": "Малахитовое царство построено. Вход: %s. Жители появятся при приближении.",
   "commands.slavicmyths.kingdom.error": "Генерация Малахитового царства прервана: %s",
   "commands.slavicmyths.workshop.boss_ready": "Глиняный Иванушка появился в главном зале.",
-  "commands.slavicmyths.workshop.boss_pending": "Глиняный Иванушка появится при посещении фабрики. Сложность должна быть выше мирной."
+  "commands.slavicmyths.workshop.boss_pending": "Глиняный Иванушка появится при посещении фабрики. Сложность должна быть выше мирной.",
+  "command.slavicmyths.help.all.title": "Команды: страница %s из %s (доступно вариантов: %s)",
+  "command.slavicmyths.help.all.invalid": "Страница должна быть от 1 до %s.",
+  "command.slavicmyths.help.all.next": "Следующая страница: /slavicmyths help all %s"
 }

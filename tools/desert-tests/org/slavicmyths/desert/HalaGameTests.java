@@ -1,4 +1,7 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect;
+import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
+import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
@@ -15,7 +18,7 @@ public final class HalaGameTests {
  @GameTest(template="empty") public static void halaProjectileRetaliationAndLock(GameTestHelper h){
   var pos=origin(h);var q=mob(h,HalaContent.BOSS.get(),pos);var a=mob(h,EntityType.SKELETON,pos.add(0,0,6));var b=mob(h,EntityType.ZOMBIE,pos.add(6,0,0));var arrow=EntityType.ARROW.create(h.getLevel());
   h.assertTrue(arrow!=null,"arrow");h.assertTrue(q.getParts()[0].hurt(h.getLevel().damageSources().arrow(arrow,a),20),"part damage");h.assertTrue(q.getTarget()==a,"retaliation before combat");
-  q.action(HalaRules.BEAM);q.invulnerableTime=0;q.hurt(h.getLevel().damageSources().mobAttack(b),50);q.setTarget(b);h.assertTrue(q.getTarget()==a,"target lock failed");arrow.discard();q.discard();a.discard();b.discard();h.succeed();
+  DesertTestAccess.action(q,HalaRules.BEAM);q.invulnerableTime=0;q.hurt(h.getLevel().damageSources().mobAttack(b),50);q.setTarget(b);h.assertTrue(q.getTarget()==a,"target lock failed");arrow.discard();q.discard();a.discard();b.discard();h.succeed();
  }
  @GameTest(template="empty") public static void halaBurnStages(GameTestHelper h){
   var e=mob(h,EntityType.ZOMBIE,origin(h));SolarBurnEffect.apply(e,20);h.assertTrue(SolarBurnEffect.stage(e)==1,"stage I");SolarBurnEffect.apply(e,30);h.assertTrue(SolarBurnEffect.stage(e)==2,"stage II");SolarBurnEffect.apply(e,40);h.assertTrue(SolarBurnEffect.stage(e)==3,"stage III");h.assertTrue(HalaRules.outgoing(3,.1F)==0&&HalaRules.outgoing(2,.1F)<1,"damage rule");h.assertTrue(HalaRules.cool(90,true)<HalaRules.cool(90,false),"water cooling");e.discard();h.succeed();
@@ -54,7 +57,7 @@ public final class HalaGameTests {
  @GameTest(template="empty",timeoutTicks=110) public static void halaBeamDamagesMob(GameTestHelper h){
   var pos=origin(h).add(0,24,0);var q=mob(h,HalaContent.BOSS.get(),pos);var hostile=mob(h,EntityType.HUSK,pos.add(0,0,11));
   hostile.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);hostile.setHealth(100);
-  h.assertTrue(q.hurt(h.getLevel().damageSources().mobAttack(hostile),20),"native aggressor damage failed");h.assertTrue(q.getTarget()==hostile,"native aggressor target not acquired");q.begin(HalaRules.BEAM,hostile);
+  h.assertTrue(q.hurt(h.getLevel().damageSources().mobAttack(hostile),20),"native aggressor damage failed");h.assertTrue(q.getTarget()==hostile,"native aggressor target not acquired");DesertTestAccess.begin(q,HalaRules.BEAM,hostile);
   h.runAfterDelay(72,()->{h.assertTrue(hostile.getHealth()<100&&SolarBurnEffect.stage(hostile)>0,"native solar beam missed stationary hostile mob");q.discard();hostile.discard();h.succeed();});
  }
 }

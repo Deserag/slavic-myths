@@ -1,5 +1,11 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
+
 import java.util.*;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
@@ -10,7 +16,7 @@ import org.slavicmyths.guardians.*;
 import org.slavicmyths.hunt.*;
 import org.slavicmyths.morozko.*;
 import org.slavicmyths.bandit.*;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 
 /** Native NBT/attributes/rules without a Minecraft server, client, or world. */
 public final class CreatureHealthChecks {
@@ -25,14 +31,14 @@ public final class CreatureHealthChecks {
  private static void firebirdLifecycle()throws Exception{
   // Deliberately incomplete level stub: no constructor, world, server thread, ticks or registries.
   var field=sun.misc.Unsafe.class.getDeclaredField("theUnsafe");field.setAccessible(true);var unsafe=(sun.misc.Unsafe)field.get(null);
-  var bird=(org.slavicmyths.firebird.FirebirdEntity)unsafe.allocateInstance(org.slavicmyths.firebird.FirebirdEntity.class);
+  var bird=(org.slavicmyths.entity.boss.story.firebird.FirebirdEntity)unsafe.allocateInstance(org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class);
   var level=unsafe.allocateInstance(net.minecraft.server.level.ServerLevel.class);var world=net.minecraft.world.entity.Entity.class.getDeclaredField("level");world.setAccessible(true);world.set(bird,level);
   var builder=new net.minecraft.network.syncher.SynchedEntityData.Builder(bird);
   for(var entry:Map.<String,Object>of("DATA_SHARED_FLAGS_ID",(byte)0,"DATA_AIR_SUPPLY_ID",300,"DATA_CUSTOM_NAME_VISIBLE",false,"DATA_CUSTOM_NAME",Optional.empty(),"DATA_SILENT",false,"DATA_NO_GRAVITY",false,"DATA_POSE",net.minecraft.world.entity.Pose.STANDING,"DATA_TICKS_FROZEN",0).entrySet()){
    var key=net.minecraft.world.entity.Entity.class.getDeclaredField(entry.getKey());key.setAccessible(true);builder.define((net.minecraft.network.syncher.EntityDataAccessor)key.get(null),entry.getValue());
   }
-  var define=org.slavicmyths.firebird.FirebirdEntity.class.getDeclaredMethod("defineSynchedData",net.minecraft.network.syncher.SynchedEntityData.Builder.class);define.setAccessible(true);define.invoke(bird,builder);var data=net.minecraft.world.entity.Entity.class.getDeclaredField("entityData");data.setAccessible(true);data.set(bird,builder.build());
-  var cue=org.slavicmyths.firebird.FirebirdEntity.class.getDeclaredField("hurtCue");cue.setAccessible(true);cue.setInt(bird,1); // Sound playback unavailable in this fixture.
+  var define=org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class.getDeclaredMethod("defineSynchedData",net.minecraft.network.syncher.SynchedEntityData.Builder.class);define.setAccessible(true);define.invoke(bird,builder);var data=net.minecraft.world.entity.Entity.class.getDeclaredField("entityData");data.setAccessible(true);data.set(bird,builder.build());
+  var cue=org.slavicmyths.entity.boss.story.firebird.FirebirdEntity.class.getDeclaredField("hurtCue");cue.setAccessible(true);cue.setInt(bird,1); // Sound playback unavailable in this fixture.
   var source=new net.minecraft.world.damagesource.DamageSource(net.minecraft.core.Holder.direct(new net.minecraft.world.damagesource.DamageType("fixture",0)));
   for(float hp:new float[]{-1000,0,1,1500,3000,100000,Float.NaN}){bird.setHealth(hp);check(bird.getHealth()>0&&bird.getHealth()<=3000&&bird.isAlive(),"native firebird setHealth guard");}
   bird.setHealth(1500);check(!bird.hurt(source,100000)&&bird.getHealth()==1500,"native environmental overkill blocked");bird.die(source);bird.kill();check(bird.isAlive()&&!bird.isRemoved(),"native die/kill do not kill/discard");near(bird.getMaxHealth(),3000,"native bird ceiling retained");

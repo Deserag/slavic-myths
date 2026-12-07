@@ -4,7 +4,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.*;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 
 /** One articulated rig, two physical stances; rotations never alter the approved old Volkolak. */
 public final class CursedVolkolakModel extends EntityModel<CursedVolkolak> {

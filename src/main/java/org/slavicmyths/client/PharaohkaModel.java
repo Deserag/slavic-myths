@@ -8,7 +8,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
 
 /** True colored ModelPart cuboids, based on the accepted V3 Python silhouette. */
 public final class PharaohkaModel extends EntityModel<PharaohkaEntity> {

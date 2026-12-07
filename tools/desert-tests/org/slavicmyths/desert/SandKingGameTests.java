@@ -1,4 +1,6 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.encounter.SandKingQuicksand;
+import org.slavicmyths.entity.boss.desert.combat.SandKingDamage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

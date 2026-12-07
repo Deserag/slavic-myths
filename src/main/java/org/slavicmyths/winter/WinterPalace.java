@@ -1,5 +1,10 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.entity.boss.winter.icequeen.IceQueen;
+
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -33,7 +38,7 @@ import static org.slavicmyths.winter.WinterEncounterLayout.*;
 public final class WinterPalace {
     static final int X0=-32,X1=32,Z0=0,Z1=49,Y1=62,W=65,D=50,H=63;
     private static final net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> FOREST =
-        net.minecraft.tags.TagKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_forest"));
+        BiomeTagCatalog.WINTER_FOREST;
     private static final Set<String> NATURAL_WINTER = Set.of("frozen_stone","frozen_cobblestone","frozen_granite",
         "frozen_diorite","frozen_andesite","frozen_deepslate","frozen_cobbled_deepslate",
         "ice_pine_log","ice_pine_wood","ice_pine_leaves","ice_pine_sapling",
@@ -450,7 +455,7 @@ public final class WinterPalace {
                         }
                         if(!(manor?manorBorder(w,origin):border(w,origin)))throw new IllegalStateException("Palace outside world bounds");
                         if(!resume&&(!manor||natural)&&!ManualStructureRecords.get(w).overlapping(manor?new BoundingBox(origin.getX()+X0,w.getMinBuildHeight(),origin.getZ()+Z0,origin.getX()+X1,w.getMaxBuildHeight()-1,origin.getZ()+Z1):bounds(w,origin)).isEmpty())throw new SiteRejected("Existing construction");
-                        if(natural&&!resume&&!w.getBiome(manor?origin.offset(0,0,13):centerOf(origin)).is(net.minecraft.tags.TagKey.create(Registries.BIOME,ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_forest"))))
+                        if(natural&&!resume&&!w.getBiome(manor?origin.offset(0,0,13):centerOf(origin)).is(FOREST))
                             throw new SiteRejected("Not winter forest");
                         phase=1;continue;
                     }

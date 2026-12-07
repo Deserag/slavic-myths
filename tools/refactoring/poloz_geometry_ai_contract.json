@@ -1,0 +1,59 @@
+{
+  "baseline": "00990607b88ef5e95dbcca2f90186d258bd7b13a",
+  "owner": "org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;",
+      "new": "import org.slavicmyths.entity.boss.serpent.poloz.geometry.PolozBodyGeometry;\nimport org.slavicmyths.entity.boss.serpent.poloz.network.PolozTrackCodec;\nimport org.slavicmyths.entity.boss.serpent.poloz.ai.PolozAttackAI;\nimport org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;"
+    },
+    {
+      "old": "private void headBox(){double a=Math.toRadians(getYRot()),sx=Math.abs(Math.cos(a)),sz=Math.abs(Math.sin(a));Vec3 forward=Vec3.directionFromRotation(0,getYRot());Vec3 center=position().add(forward.scale(.5625)).add(0,headLift(0),0);double x=(3.5*sx+5.625*sz)/2,z=(3.5*sz+5.625*sx)/2;setBoundingBox(new AABB(center.x-x,center.y,center.z-z,center.x+x,center.y+3,center.z+z));}",
+      "new": "private void headBox(){PolozBodyGeometry.headBox(this);}"
+    },
+    {
+      "old": "public double nearestDistance(Vec3 point){double d=getBoundingBox().distanceToSqr(point);for(var part:parts)d=Math.min(d,part.getBoundingBox().distanceToSqr(point));return d;}",
+      "new": "public double nearestDistance(Vec3 point){return PolozBodyGeometry.nearestDistance(this,point);}"
+    },
+    {
+      "old": "private void updateParts(){if(history.isEmpty())return;var points=new ArrayList<>(history);for(int i=0;i<24;i++){double remaining=PolozRules.offset(i);Vec3 at=points.getLast();for(int j=1;j<points.size();j++){double length=points.get(j-1).distanceTo(points.get(j));if(length>=remaining&&length>0){at=points.get(j-1).lerp(points.get(j),remaining/length);break;}remaining-=length;}var p=parts[i];p.setPos(at);Vec3 tangent=(i==0?position():parts[i-1].position()).subtract(at).multiply(1,0,1).normalize();double width=PolozRules.width(i),length=i<20?1.5:1;double x=(Math.abs(tangent.z)*width+Math.abs(tangent.x)*length)/2,z=(Math.abs(tangent.x)*width+Math.abs(tangent.z)*length)/2;double h=i<20?3:1.4;p.setBoundingBox(new AABB(at.x-x,at.y,at.z-z,at.x+x,at.y+h,at.z+z));}\n  for(int i=0;i<3;i++){var scar=parts[24+i];var body=parts[scar.segment];Vec3 tangent=(scar.segment==0?position():parts[scar.segment-1].position()).subtract(body.position()).normalize();Vec3 side=new Vec3(-tangent.z,0,tangent.x).scale(i==0?-1:1);Vec3 at=body.position().add(i==1?Vec3.ZERO:side.scale(PolozRules.width(scar.segment)/2+.15)).add(0,i==1?2.85:1.4,0);scar.setPos(at);}\n }",
+      "new": "private void updateParts(){PolozBodyGeometry.updateParts(this,history);}"
+    },
+    {
+      "old": "public void initializeBody(){history.clear();Vec3 forward=Vec3.directionFromRotation(0,getYRot());for(int i=0;i<=240;i++)history.add(position().subtract(forward.scale(i*.2)));heading=getYRot();headBox();updateParts();syncTrack();}",
+      "new": "public void initializeBody(){PolozBodyGeometry.initializeHistory(this,history);heading=getYRot();headBox();updateParts();syncTrack();}"
+    },
+    {
+      "old": "private void syncTrack(){CompoundTag n=new CompoundTag();for(int i=0;i<parts.length;i++){var p=parts[i];n.putDouble(\"x\"+i,p.getX());n.putDouble(\"y\"+i,p.getY());n.putDouble(\"z\"+i,p.getZ());}entityData.set(TRACK,n);}",
+      "new": "private void syncTrack(){entityData.set(TRACK,PolozTrackCodec.encode(parts));}"
+    },
+    {
+      "old": "@Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(TRACK)&&level().isClientSide&&parts!=null){trackReceived=level().getGameTime();var n=entityData.get(TRACK);for(int i=0;i<parts.length;i++)if(n.contains(\"x\"+i)){var p=parts[i];boolean first=p.position().equals(Vec3.ZERO);p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();p.setPos(n.getDouble(\"x\"+i),n.getDouble(\"y\"+i),n.getDouble(\"z\"+i));if(first){p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();}}}}",
+      "new": "@Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key.equals(TRACK)&&level().isClientSide&&parts!=null){trackReceived=level().getGameTime();PolozTrackCodec.apply(parts,entityData.get(TRACK));}}"
+    },
+    {
+      "old": "private int choose(){int pool=phase()==1?4:6,start=random.nextInt(pool);for(int k=0;k<pool;k++){int skill=1+(start+k)%pool;if(cooldowns[skill-1]>0)continue;if(skill==1&&getBoundingBox().distanceToSqr(getTarget().position())>36)continue;if(skill==4&&parts[23].getBoundingBox().distanceToSqr(getTarget().position())>81)continue;if(skill==5&&(!ringSpace()||getTarget().distanceTo(this)>20))continue;if(skill==6&&minions.size()+(phase()==3?6:4)>8)continue;return skill;}return 0;}",
+      "new": "private int choose(){return PolozAttackAI.choose(this::phase,random::nextInt,cooldowns,()->getBoundingBox().distanceToSqr(getTarget().position()),()->parts[23].getBoundingBox().distanceToSqr(getTarget().position()),this::ringSpace,()->getTarget().distanceTo(this),minions::size);}"
+    },
+    {
+      "old": "private int windup(int skill){return switch(skill){case 1->30;case 2,3,5->40;default->24;};}",
+      "new": "private int windup(int skill){return PolozAttackAI.windup(skill);}"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/geometry/PolozBodyGeometry.java": [
+      "public static void headBox(GreatPoloz boss){double a=Math.toRadians(boss.getYRot()),sx=Math.abs(Math.cos(a)),sz=Math.abs(Math.sin(a));Vec3 forward=Vec3.directionFromRotation(0,boss.getYRot());Vec3 center=boss.position().add(forward.scale(.5625)).add(0,boss.headLift(0),0);double x=(3.5*sx+5.625*sz)/2,z=(3.5*sz+5.625*sx)/2;boss.setBoundingBox(new AABB(center.x-x,center.y,center.z-z,center.x+x,center.y+3,center.z+z));}",
+      "public static double nearestDistance(GreatPoloz boss, Vec3 point){double d=boss.getBoundingBox().distanceToSqr(point);for(var part:boss.parts)d=Math.min(d,part.getBoundingBox().distanceToSqr(point));return d;}",
+      "public static void updateParts(GreatPoloz boss, ArrayDeque<Vec3> history){if(history.isEmpty())return;var points=new ArrayList<>(history);for(int i=0;i<24;i++){double remaining=PolozRules.offset(i);Vec3 at=points.getLast();for(int j=1;j<points.size();j++){double length=points.get(j-1).distanceTo(points.get(j));if(length>=remaining&&length>0){at=points.get(j-1).lerp(points.get(j),remaining/length);break;}remaining-=length;}var p=boss.parts[i];p.setPos(at);Vec3 tangent=(i==0?boss.position():boss.parts[i-1].position()).subtract(at).multiply(1,0,1).normalize();double width=PolozRules.width(i),length=i<20?1.5:1;double x=(Math.abs(tangent.z)*width+Math.abs(tangent.x)*length)/2,z=(Math.abs(tangent.x)*width+Math.abs(tangent.z)*length)/2;double h=i<20?3:1.4;p.setBoundingBox(new AABB(at.x-x,at.y,at.z-z,at.x+x,at.y+h,at.z+z));}\n  for(int i=0;i<3;i++){var scar=boss.parts[24+i];var body=boss.parts[scar.segment];Vec3 tangent=(scar.segment==0?boss.position():boss.parts[scar.segment-1].position()).subtract(body.position()).normalize();Vec3 side=new Vec3(-tangent.z,0,tangent.x).scale(i==0?-1:1);Vec3 at=body.position().add(i==1?Vec3.ZERO:side.scale(PolozRules.width(scar.segment)/2+.15)).add(0,i==1?2.85:1.4,0);scar.setPos(at);}\n }",
+      "public static void initializeHistory(GreatPoloz boss, ArrayDeque<Vec3> history){history.clear();Vec3 forward=Vec3.directionFromRotation(0,boss.getYRot());for(int i=0;i<=240;i++)history.add(boss.position().subtract(forward.scale(i*.2)));}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/network/PolozTrackCodec.java": [
+      "CompoundTag n=new CompoundTag();for(int i=0;i<parts.length;i++){var p=parts[i];n.putDouble(\"x\"+i,p.getX());n.putDouble(\"y\"+i,p.getY());n.putDouble(\"z\"+i,p.getZ());}",
+      "for(int i=0;i<parts.length;i++)if(n.contains(\"x\"+i)){var p=parts[i];boolean first=p.position().equals(Vec3.ZERO);p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();p.setPos(n.getDouble(\"x\"+i),n.getDouble(\"y\"+i),n.getDouble(\"z\"+i));if(first){p.xo=p.getX();p.yo=p.getY();p.zo=p.getZ();}}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/ai/PolozAttackAI.java": [
+      "{int pool=phase.getAsInt()==1?4:6,start=random.applyAsInt(pool);for(int k=0;k<pool;k++){int skill=1+(start+k)%pool;if(cooldowns[skill-1]>0)continue;if(skill==1&&headDistance.getAsDouble()>36)continue;if(skill==4&&tailDistance.getAsDouble()>81)continue;if(skill==5&&(!ringSpace.getAsBoolean()||targetDistance.getAsDouble()>20))continue;if(skill==6&&minions.getAsInt()+(phase.getAsInt()==3?6:4)>8)continue;return skill;}return 0;}",
+      "{return switch(skill){case 1->30;case 2,3,5->40;default->24;};}"
+    ]
+  }
+}

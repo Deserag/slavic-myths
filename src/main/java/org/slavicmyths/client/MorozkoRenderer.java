@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+import org.slavicmyths.entity.boss.winter.morozko.Morozko;
+
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;

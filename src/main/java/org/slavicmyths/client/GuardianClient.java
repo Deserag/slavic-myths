@@ -1,4 +1,11 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.guardians.FireGuardian;
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.guardians.SpringKeeper;
+import org.slavicmyths.entity.boss.guardians.WaterEcho;
+import org.slavicmyths.entity.boss.guardians.WaterPrison;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;

@@ -1,4 +1,6 @@
 package org.slavicmyths.water;
+import org.slavicmyths.entity.creatures.wildlife.RiverFish;
+import org.slavicmyths.entity.creatures.water.VodyanoyEntity;
 import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.common.Tags;
 import net.minecraft.world.item.*;

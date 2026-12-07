@@ -9,7 +9,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.ZhelvaEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
 import org.slavicmyths.marine.ZhelvaGeometryProfile;
 
 /**

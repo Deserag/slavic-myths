@@ -1,4 +1,8 @@
 package org.slavicmyths.bandit;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ServerLevelAccessor;

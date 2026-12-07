@@ -1,4 +1,7 @@
 package org.slavicmyths.dozhinnik;
+
+import org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikBoss;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

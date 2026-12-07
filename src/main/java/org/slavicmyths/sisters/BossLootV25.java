@@ -14,9 +14,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import org.slavicmyths.morovoy.MorovoyFireZmeyContent;
-import org.slavicmyths.morovoy.MorovoyRaven;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven;
 import org.slavicmyths.morovoy.MorovoyRavenContent;
-import org.slavicmyths.ninemor.NineMorSerpent;
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
 import org.slavicmyths.viy.ViyContent;
 
 /** Single authority for the former BossLoot25 and BossLootV25 supplemental drops. */

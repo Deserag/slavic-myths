@@ -3,7 +3,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.Zombie;
-import org.slavicmyths.netherboss.NetherRetainer;
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
 /** Separate authored shadow/armored retainer atlases; never the default green zombie skin. */
 public final class NetherRetainerRenderer extends ZombieRenderer {
  public NetherRetainerRenderer(EntityRendererProvider.Context context){super(context);}

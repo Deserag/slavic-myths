@@ -1,4 +1,8 @@
 package org.slavicmyths.morozko;
+
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+import org.slavicmyths.entity.boss.winter.morozko.Morozko;
+
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.InteractionResult;

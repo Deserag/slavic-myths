@@ -1,15 +1,46 @@
 package org.slavicmyths.desert;
+
+/** Compatibility facade; authoritative rules are in entity/boss/desert/rules. */
 public final class IndrikRules {
- public static final int IDLE=0,WALK=1,RUN=2,CLAW=3,TAIL=4,QUAKE=5,BURROW=6,CHARGE=7,MINERAL=8,ROAR=9,ENRAGED=10,DEATH=11,HURT=12;
- public static final int[] LENGTH={40,32,20,40,48,64,120,48,58,60,40,20,10};
- public static final int[] RELEASE={0,0,0,22,27,37,94,15,30,30,0,0,0};
- public static final int[] COOLDOWN={0,0,0,55,95,180,300,160,125,240,0,0,0};
- public static final float HP=1100, INTERNAL_HP=1024;
- public static float logicalHealth(float health,float max){return health/max*HP;}
- public static float internalDamage(float amount,float max){return amount*max/HP;}
- public static final float SCALE=.25F;
- public static int phase(float fraction){return fraction>.70F?1:fraction>.35F?2:3;}
- public static boolean underground(float p){return p>=.22F&&p<=.78F;}
- public static int charges(int phase){return Math.clamp(phase,1,3);}
- private IndrikRules(){}
+    private IndrikRules() {}
+
+    public static final int IDLE = org.slavicmyths.entity.boss.desert.rules.IndrikRules.IDLE;
+    public static final int WALK = org.slavicmyths.entity.boss.desert.rules.IndrikRules.WALK;
+    public static final int RUN = org.slavicmyths.entity.boss.desert.rules.IndrikRules.RUN;
+    public static final int CLAW = org.slavicmyths.entity.boss.desert.rules.IndrikRules.CLAW;
+    public static final int TAIL = org.slavicmyths.entity.boss.desert.rules.IndrikRules.TAIL;
+    public static final int QUAKE = org.slavicmyths.entity.boss.desert.rules.IndrikRules.QUAKE;
+    public static final int BURROW = org.slavicmyths.entity.boss.desert.rules.IndrikRules.BURROW;
+    public static final int CHARGE = org.slavicmyths.entity.boss.desert.rules.IndrikRules.CHARGE;
+    public static final int MINERAL = org.slavicmyths.entity.boss.desert.rules.IndrikRules.MINERAL;
+    public static final int ROAR = org.slavicmyths.entity.boss.desert.rules.IndrikRules.ROAR;
+    public static final int ENRAGED = org.slavicmyths.entity.boss.desert.rules.IndrikRules.ENRAGED;
+    public static final int DEATH = org.slavicmyths.entity.boss.desert.rules.IndrikRules.DEATH;
+    public static final int HURT = org.slavicmyths.entity.boss.desert.rules.IndrikRules.HURT;
+    public static final int[] LENGTH = org.slavicmyths.entity.boss.desert.rules.IndrikRules.LENGTH;
+    public static final int[] RELEASE = org.slavicmyths.entity.boss.desert.rules.IndrikRules.RELEASE;
+    public static final int[] COOLDOWN = org.slavicmyths.entity.boss.desert.rules.IndrikRules.COOLDOWN;
+    public static final float HP = org.slavicmyths.entity.boss.desert.rules.IndrikRules.HP;
+    public static final float INTERNAL_HP = org.slavicmyths.entity.boss.desert.rules.IndrikRules.INTERNAL_HP;
+    public static final float SCALE = org.slavicmyths.entity.boss.desert.rules.IndrikRules.SCALE;
+
+    public static float logicalHealth(float health, float max) {
+        return org.slavicmyths.entity.boss.desert.rules.IndrikRules.logicalHealth(health, max);
+    }
+
+    public static float internalDamage(float amount, float max) {
+        return org.slavicmyths.entity.boss.desert.rules.IndrikRules.internalDamage(amount, max);
+    }
+
+    public static int phase(float fraction) {
+        return org.slavicmyths.entity.boss.desert.rules.IndrikRules.phase(fraction);
+    }
+
+    public static boolean underground(float p) {
+        return org.slavicmyths.entity.boss.desert.rules.IndrikRules.underground(p);
+    }
+
+    public static int charges(int phase) {
+        return org.slavicmyths.entity.boss.desert.rules.IndrikRules.charges(phase);
+    }
 }

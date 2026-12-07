@@ -1,0 +1,23 @@
+// Offline production NBT and historical scoped Likho policy checks. No game/world launch.
+gradle.projectsEvaluated {
+ def p=gradle.rootProject
+ def compile=p.tasks.register('compileHigherMorArchitectureOffline',JavaCompile){
+  dependsOn p.tasks.named('compileJava')
+  source p.files('tools/refactoring/HigherMorPersistenceOffline.java','tools/likho193-offline/Likho193Offline.java','tools/likho93-offline/Likho93Offline.java')
+  classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs)
+  destinationDirectory.set(p.file('build/refactoring/higher-mor-native'))
+  options.release.set(21);options.encoding='UTF-8'
+ }
+ [
+  higherMorPersistenceOffline:'org.slavicmyths.refactoring.HigherMorPersistenceOffline',
+  higherMorLikho193Offline:'org.slavicmyths.verify.Likho193Offline',
+  higherMorLikho93Offline:'org.slavicmyths.verify.Likho93Offline'
+ ].each { taskName, className ->
+  p.tasks.register(taskName,JavaExec){
+   dependsOn compile
+   classpath=p.sourceSets.main.compileClasspath+p.files(p.sourceSets.main.output.classesDirs,p.file('build/refactoring/higher-mor-native'))
+   mainClass.set(className)
+   workingDir p.projectDir
+  }
+ }
+}

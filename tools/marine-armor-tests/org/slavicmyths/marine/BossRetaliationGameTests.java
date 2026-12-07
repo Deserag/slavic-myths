@@ -15,8 +15,8 @@ public final class BossRetaliationGameTests {
    var b=boss(t,row[0]);var cow=EntityType.COW.create(t.getLevel());
    // Arena defaults are centered at the origin for these unbound test entities.
    b.moveTo(0,2,0);cow.moveTo(0,2,2);
-   if(b instanceof org.slavicmyths.morozko.Morozko f){f.session=java.util.UUID.randomUUID();f.anchor=b.position();phase(b);}
-   if(b instanceof org.slavicmyths.karachun.Karachun n){n.session=java.util.UUID.randomUUID();n.anchor=b.position();phase(b);}
+   if(b instanceof org.slavicmyths.entity.boss.winter.morozko.Morozko f){f.session=java.util.UUID.randomUUID();f.anchor=b.position();phase(b);}
+   if(b instanceof org.slavicmyths.entity.boss.winter.karachun.Karachun n){n.session=java.util.UUID.randomUUID();n.anchor=b.position();phase(b);}
    b.setLastHurtByMob(cow);
    var valid=method(b.getClass(),row[1],LivingEntity.class);
    t.assertTrue((boolean)valid.invoke(b,cow),row[0]+" rejects recent mob attacker");
@@ -38,15 +38,15 @@ public final class BossRetaliationGameTests {
  public static void sistersAndEarthAttacksDamageMobAggressors(GameTestHelper t){
   try{for(String id:new String[]{"gneteya","tryaseya","earth_spirit"}){
    var b=boss(t,id);var cow=MarineNewWeaponGameTests.target(t);b.moveTo(cow.position().add(0,0,-2));b.setYRot(0);b.setLastHurtByMob(cow);b.setTarget(cow);
-   if(b instanceof org.slavicmyths.sisters.SisterBoss s){
+   if(b instanceof org.slavicmyths.entity.boss.sisters.SisterBoss s){
     // Both sisters' resolution paths must accept LivingEntity; SLAM is deterministic.
     var state=b.getClass().getDeclaredField("SLAM");state.setAccessible(true);
     method(b.getClass(),"begin",int.class,LivingEntity.class).invoke(b,state.getInt(null),cow);
-    method(b.getClass(),"resolve",net.minecraft.server.level.ServerLevel.class,LivingEntity.class,org.slavicmyths.sisters.SisterBoss.class).invoke(b,t.getLevel(),cow,null);
+    method(b.getClass(),"resolve",net.minecraft.server.level.ServerLevel.class,LivingEntity.class,org.slavicmyths.entity.boss.sisters.SisterBoss.class).invoke(b,t.getLevel(),cow,null);
    }else{
     // Exercise the shared damage path used by waves, spikes and thrown rocks.
     var actor=org.slavicmyths.earth.EarthContent.ACTOR.get().create(t.getLevel());
-    method(actor.getClass(),"damage",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.earth.EarthSpirit.class,LivingEntity.class,float.class,double.class,Vec3.class).invoke(actor,t.getLevel(),b,cow,10F,0D,b.position());actor.discard();
+    method(actor.getClass(),"damage",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.elemental.EarthSpirit.class,LivingEntity.class,float.class,double.class,Vec3.class).invoke(actor,t.getLevel(),b,cow,10F,0D,b.position());actor.discard();
    }
    t.assertTrue(cow.getHealth()<100,id+" cannot damage mob attacker");cow.discard();b.discard();
   }}catch(Exception e){throw new RuntimeException(e);}t.succeed();
@@ -59,8 +59,8 @@ public final class BossRetaliationGameTests {
    for(String id:new String[]{"extinguished_flame_guardian","defiled_spring_keeper"}){
     var b=boss(t,id);var attacker=EntityType.COW.create(t.getLevel());b.moveTo(0,2,0);attacker.moveTo(0,2,2);
     var layout=new net.minecraft.nbt.CompoundTag();layout.putIntArray("ArenaBounds",new int[]{-10,-5,-10,10,10,10});
-    var field=org.slavicmyths.guardians.GuardianEntity.class.getDeclaredField("layout");field.setAccessible(true);field.set(b,layout);
-    b.setLastHurtByMob(attacker);var guard=(org.slavicmyths.guardians.GuardianEntity)b;
+    var field=org.slavicmyths.entity.boss.guardians.GuardianEntity.class.getDeclaredField("layout");field.setAccessible(true);field.set(b,layout);
+    b.setLastHurtByMob(attacker);var guard=(org.slavicmyths.entity.boss.guardians.GuardianEntity)b;
     t.assertTrue(guard.candidate(attacker),id+" rejects attacker inside arena");
     attacker.setPos(30,2,0);t.assertTrue(!guard.candidate(attacker),id+" follows attacker outside arena");
     attacker.discard();b.discard();

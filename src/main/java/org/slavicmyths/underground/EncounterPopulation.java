@@ -1,4 +1,9 @@
 package org.slavicmyths.underground;
+
+import org.slavicmyths.entity.boss.underground.EncounterMob;
+import org.slavicmyths.entity.boss.underground.Podzemnik;
+import org.slavicmyths.entity.boss.underground.RoomBoss;
+
 import java.util.*;
 import java.nio.charset.StandardCharsets;
 import net.minecraft.core.*;

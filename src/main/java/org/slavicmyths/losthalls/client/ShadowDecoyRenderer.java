@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.losthalls.ShadowDecoy;
+import org.slavicmyths.entity.boss.nether.halls.ShadowDecoy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 /** Uses owner skin as a read-only client reference; never copies equipment stacks. */

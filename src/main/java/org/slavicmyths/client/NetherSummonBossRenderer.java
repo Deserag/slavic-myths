@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.netherboss.NetherSummonBoss;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
 
 /** Native renderer for the original 53/54-cuboid Nether boss models. WIP VFX layers. */
 public final class NetherSummonBossRenderer extends MobRenderer<NetherSummonBoss,NetherSummonBossModel> {

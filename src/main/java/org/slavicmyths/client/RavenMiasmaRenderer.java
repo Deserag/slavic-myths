@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import org.slavicmyths.morovoy.MorovoyRavenContent;
-import org.slavicmyths.morovoy.RavenMiasma;
+import org.slavicmyths.entity.boss.mor.morovoy.RavenMiasma;
 
 /** No opaque proxy block: the client draws bounded border particles in RavenMiasma.tick. */
 public final class RavenMiasmaRenderer extends EntityRenderer<RavenMiasma> {

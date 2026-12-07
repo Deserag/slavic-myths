@@ -109,7 +109,7 @@ public static void animalTick(EntityTickEvent.Post e){
 public static boolean animal(LivingEntity e){
         if(e instanceof TamableAnimal pet&&pet.isTame()||org.slavicmyths.combat.CombatTargeting.affiliation(e)!=null)return false;
         String id=BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
-        return e instanceof org.slavicmyths.husbandry.YardAnimal||CreatureProperties.nature(e)==CreatureProperties.Nature.ANIMAL||e instanceof org.slavicmyths.entity.WildlifeEntity||e instanceof org.slavicmyths.savanna.SavannaAnimal||Set.of("black_hyena","veteran_hyena","steppe_pack_jackal","great_griffon_vulture","tsar_pike","northern_wolverine","mother_bear").contains(id);
+        return e instanceof org.slavicmyths.husbandry.YardAnimal||CreatureProperties.nature(e)==CreatureProperties.Nature.ANIMAL||e instanceof org.slavicmyths.entity.creatures.wildlife.WildlifeEntity||e instanceof org.slavicmyths.entity.boss.savanna.SavannaAnimal||Set.of("black_hyena","veteran_hyena","steppe_pack_jackal","great_griffon_vulture","tsar_pike","northern_wolverine","mother_bear").contains(id);
     }
 
 public static void markCarcass(ServerPlayer p,LivingEntity animal,org.slavicmyths.textile.Carcass carcass){

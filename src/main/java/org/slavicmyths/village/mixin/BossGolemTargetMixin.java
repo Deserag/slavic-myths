@@ -2,7 +2,7 @@ package org.slavicmyths.village.mixin;
 
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import org.slavicmyths.hunt.WorldBoss;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 import org.slavicmyths.hunt.BossKind;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

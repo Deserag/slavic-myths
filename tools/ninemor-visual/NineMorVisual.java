@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
 import java.nio.file.*;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.screens.TitleScreen;

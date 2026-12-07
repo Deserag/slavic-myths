@@ -1,4 +1,8 @@
 package org.slavicmyths.maslenitsa;
+
+import org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaBoss;
+import org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaPreview;
+
 import net.minecraft.world.entity.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModEntities;

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slavicmyths.commands.CommandTree;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
@@ -92,8 +92,8 @@ public final class IvanWorkshop {
         return state;
     }
 
-    @SubscribeEvent public static void register(RegisterCommandsEvent event){
-        event.getDispatcher().register(Commands.literal("slavicmyths")
+    public static void register(CommandTree tree){
+        tree.add(Commands.literal("slavicmyths")
             .then(Commands.literal("dev").requires(s->s.hasPermission(2))
                 .then(Commands.literal("ivan_workshop")
                     .then(Commands.literal("generate").executes(c->start(c.getSource()))))));

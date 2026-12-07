@@ -12,7 +12,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.Level;
-import org.slavicmyths.entity.DomovoyEntity;
+import org.slavicmyths.entity.creatures.spirits.DomovoyEntity;
 
 public final class HearthBlock extends Block {
     public HearthBlock(Properties properties) { super(properties); }

@@ -55,10 +55,10 @@ public final class BossAuditVisual {
  }
  static void configureVisualFixture(Mob mob,ServerPlayer camera){
   // Isolated pose fixtures only: these are not successful encounter-entry tests.
-  if(mob instanceof org.slavicmyths.karachun.Karachun k){k.session=UUID.randomUUID();k.owner=camera.getUUID();k.anchor=mob.position();}
-  if(mob instanceof org.slavicmyths.morozko.Morozko m){m.session=UUID.randomUUID();m.owner=camera.getUUID();m.anchor=mob.position();}
-  if(mob instanceof org.slavicmyths.marinka.MarinkaEntity m){m.owner=camera.getUUID();m.active=true;}
-  if(mob instanceof org.slavicmyths.burningislands.IslandsMob m)m.bindArena(mob.blockPosition().offset(index+1,0,0));
+  if(mob instanceof org.slavicmyths.entity.boss.winter.karachun.Karachun k){k.session=UUID.randomUUID();k.owner=camera.getUUID();k.anchor=mob.position();}
+  if(mob instanceof org.slavicmyths.entity.boss.winter.morozko.Morozko m){m.session=UUID.randomUUID();m.owner=camera.getUUID();m.anchor=mob.position();}
+  if(mob instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity m){m.owner=camera.getUUID();m.active=true;}
+  if(mob instanceof org.slavicmyths.entity.boss.nether.islands.IslandsMob m)m.bindArena(mob.blockPosition().offset(index+1,0,0));
  }
  static double clientFrame(Mob mob){try{for(String method:new String[]{"actionFrame","attackPoseTicks","attackTicks"})try{return ((Number)(method.equals("actionFrame")?mob.getClass().getMethod(method).invoke(mob):mob.getClass().getMethod(method,float.class).invoke(mob,0F))).doubleValue();}catch(NoSuchMethodException ignored){}}catch(Exception ignored){}return -1;}
  static boolean clientPoseMatches(Shot shot,Mob client)throws Exception{if(client==null)return false;int expected=Integer.parseInt(shot.mode.split("_")[1]);int action=shot.id.equals("agneya")?(clientFrame(client)>=0?1:0):InterruptionAudit.state(client);return action==expected&&clientFrame(client)>=Integer.parseInt(shot.mode.split("_")[2]);}
@@ -70,7 +70,7 @@ public final class BossAuditVisual {
    int count=Integer.parseInt(shot.mode.substring(12));
    for(var old:w.getEntitiesOfClass(Mob.class,new net.minecraft.world.phys.AABB(36,60,36,164,160,164),m->m!=actor))old.discard();
    if(count==0)actor.discard();else sceneActors.add(actor);
-   for(int n=1;n<count;n++){var other=(Mob)actor.getType().create(w);other.setNoAi(true);double radius=Math.max(4,actor.getBbWidth()*.65+2),angle=2*Math.PI*(n-1)/Math.max(1,count-1);other.moveTo(100+Math.sin(angle)*radius,70,100+Math.cos(angle)*radius,0,0);configureVisualFixture(other,s.getPlayerList().getPlayers().getFirst());if(other instanceof org.slavicmyths.burningislands.IslandsMob m)m.bindArena(other.blockPosition().offset(index*16+n,0,0));w.addFreshEntity(other);sceneActors.add(other);}
+   for(int n=1;n<count;n++){var other=(Mob)actor.getType().create(w);other.setNoAi(true);double radius=Math.max(4,actor.getBbWidth()*.65+2),angle=2*Math.PI*(n-1)/Math.max(1,count-1);other.moveTo(100+Math.sin(angle)*radius,70,100+Math.cos(angle)*radius,0,0);configureVisualFixture(other,s.getPlayerList().getPlayers().getFirst());if(other instanceof org.slavicmyths.entity.boss.nether.islands.IslandsMob m)m.bindArena(other.blockPosition().offset(index*16+n,0,0));w.addFreshEntity(other);sceneActors.add(other);}
   }
   if(shot.mode.equals("hurt"))actor.hurt(actor.damageSources().magic(),5);
   if(shot.mode.equals("death"))actor.setHealth(0);

@@ -1,5 +1,9 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.mor.higher.HigherRules;
+import org.slavicmyths.entity.boss.mor.higher.HigherSnapshot;
+
+
 import java.util.*;
 import java.nio.file.*;
 import java.lang.reflect.*;

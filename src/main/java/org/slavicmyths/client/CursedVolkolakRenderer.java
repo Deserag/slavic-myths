@@ -1,7 +1,7 @@
 package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.volkolak.CursedVolkolak;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
 public final class CursedVolkolakRenderer extends MobRenderer<CursedVolkolak,CursedVolkolakModel>{
  public static final float DEPTH_SCALE=.68F;
  public CursedVolkolakRenderer(EntityRendererProvider.Context context){super(context,new CursedVolkolakModel(),.8F);addLayer(new CursedVolkolakEyes(this));}

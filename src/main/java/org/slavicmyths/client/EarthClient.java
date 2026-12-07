@@ -1,5 +1,10 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.elemental.EarthActor;
+import org.slavicmyths.entity.boss.elemental.EarthServant;
+import org.slavicmyths.entity.boss.elemental.EarthSpirit;
+
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.*;

@@ -1,6 +1,11 @@
 package org.slavicmyths.earth;
 import org.slavicmyths.content.runes.earth.EarthRune;
 
+import org.slavicmyths.entity.boss.elemental.EarthActor;
+import org.slavicmyths.entity.boss.elemental.EarthServant;
+import org.slavicmyths.entity.boss.elemental.EarthSpirit;
+
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;

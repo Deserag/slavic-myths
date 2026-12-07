@@ -35,85 +35,12 @@ public final class CommandTree {
         contributions.add(builder.build());
     }
 
-    /** Deterministic migration; only confirmed equivalent handlers are folded together. */
     public static String canonical(String old) {
-        String p=old.trim();
-        if(p.equals("smclass")||p.startsWith("smclass "))p="slavicmyths dev class"+p.substring(7);
-        else if(p.startsWith("locate structure slavicmyths:chud_"))
-            p=p.endsWith("chud_city")?"slavicmyths dev city search":"slavicmyths dev abandoned search";
-        else if(p.startsWith("locate structure slavicmyths:"))p="slavicmyths dev site locate "+p.substring("locate structure slavicmyths:".length());
-        else {
-            if(p.equals("sm")||p.startsWith("sm "))p="slavicmyths"+p.substring(2);
-            String[] parts=p.split(" ",3);
-            if(parts.length>1&&!Set.of("dev","hero","navigation","kalin","kartaus","wolf_decision").contains(parts[1]))
-                p="slavicmyths dev "+p.substring(12);
-        }
-        p=p.replace("slavicmyths wolf_decision","slavicmyths wolf decision")
-            .replace("slavicmyths dev debug_171","slavicmyths dev bogatyr")
-            .replace("slavicmyths dev navigation clear-owned","slavicmyths dev navigation clear_owned")
-            .replace("slavicmyths dev navigation searcharea create-test","slavicmyths dev navigation searcharea create_test")
-            .replace("slavicmyths dev locate kurgan","slavicmyths dev kurgan locate")
-            .replace("slavicmyths dev generate kurgan","slavicmyths dev kurgan generate")
-            .replace("slavicmyths dev generate bandit_camp medium","slavicmyths dev generate bandit_camp fortified")
-            .replace("slavicmyths dev city debug_plan","slavicmyths dev city info")
-            .replace("slavicmyths dev abandoned inspect","slavicmyths dev abandoned info")
-            .replace("slavicmyths dev abandoned debug","slavicmyths dev abandoned validate");
-        if(p.startsWith("slavicmyths dev growtree ")&&p.endsWith(" random"))p=p.substring(0,p.length()-7);
-        return generationPath(p);
+        return CommandPathPolicy.canonical(old);
     }
 
-    private static final Map<String,String> GENERATION=Map.ofEntries(
-        Map.entry("bayun generate","bayun"),Map.entry("yaga generate","yaga"),
-        Map.entry("city generate","city"),Map.entry("abandoned generate","abandoned"),
-        Map.entry("depths generate","depths"),Map.entry("kurgan generate","kurgan"),
-        Map.entry("generate_fire_sanctuary","fire_sanctuary"),Map.entry("generate_pure_spring","pure_spring"),
-        Map.entry("generate_serpent_hill","serpent_hill"),Map.entry("witch_yard place","witch_yard"),
-        Map.entry("skim_valley place","skim_valley"),Map.entry("place barracks","barracks"),
-        Map.entry("place village","village"),
-        Map.entry("test village_showcase","village_showcase"),Map.entry("test gorodishche_showcase","gorodishche_showcase"),
-        Map.entry("encounter courtyard","courtyard"),Map.entry("bogatyr courtyard","courtyard_debug"));
-    private static String generationPath(String p) {
-        String root="slavicmyths dev ";if(!p.startsWith(root))return p;
-        String rest=p.substring(root.length());
-        for(var e:GENERATION.entrySet())if(rest.equals(e.getKey())||rest.startsWith(e.getKey()+" "))
-            return root+"generate "+e.getValue()+rest.substring(e.getKey().length());
-        return p;
-    }
-    private static String generationOrigin(String p) {
-        String root="slavicmyths dev generate ";if(!p.startsWith(root))return p;
-        String rest=p.substring(root.length());
-        for(var e:GENERATION.entrySet())if(rest.equals(e.getValue())||rest.startsWith(e.getValue()+" "))
-            return "slavicmyths dev "+e.getKey()+rest.substring(e.getValue().length());
-        return p;
-    }
-
-    private static boolean explicitFold(String path) {
-        return path.startsWith("locate structure slavicmyths:chud_")
-            ||path.startsWith("slavicmyths locate kurgan ")||path.startsWith("slavicmyths generate kurgan ")
-            ||path.startsWith("slavicmyths generate bandit_camp medium")
-            ||path.startsWith("slavicmyths city debug_plan")||path.startsWith("slavicmyths abandoned inspect")
-            ||path.startsWith("slavicmyths abandoned debug")||path.startsWith("slavicmyths dev growtree ")&&path.endsWith(" random");
-    }
-
-    /** Context gates only reject sources that the original handlers could not serve. */
-    public static boolean playerOnly(String p) {
-        p=generationOrigin(p);
-        return p.startsWith("slavicmyths hero")||p.startsWith("slavicmyths wolf ")
-            ||p.startsWith("slavicmyths kalin")||p.startsWith("slavicmyths kartaus")
-            ||p.equals("slavicmyths navigation")
-            ||p.startsWith("slavicmyths dev navigation ")&&!p.endsWith(" stats")
-            ||p.startsWith("slavicmyths dev boss ")||p.startsWith("slavicmyths dev hunt ")
-            ||p.startsWith("slavicmyths dev tp_")||p.startsWith("slavicmyths dev spawn_nightingale")
-            ||p.startsWith("slavicmyths dev growtree ")||p.startsWith("slavicmyths dev rusalka_preview ")
-            ||p.startsWith("slavicmyths dev bogatyr ")||p.startsWith("slavicmyths dev encounter ")
-            ||p.startsWith("slavicmyths dev witch_yard ")||p.startsWith("slavicmyths dev skim_valley ")
-            ||p.startsWith("slavicmyths dev sivka ")||p.startsWith("slavicmyths dev test grey_wolf")
-            ||p.startsWith("slavicmyths dev test mor_block ")||p.startsWith("slavicmyths dev debug military_quests")
-            ||p.startsWith("slavicmyths dev city tp ")||p.startsWith("slavicmyths dev abandoned tp ")
-            ||p.startsWith("slavicmyths dev depths ")&&!p.endsWith(" status")
-            ||p.equals("slavicmyths dev yaga generate")||p.equals("slavicmyths dev yaga status")
-            ||p.equals("slavicmyths dev swamp")
-            ||p.equals("slavicmyths dev clear_kurgan_curse");
+    public static boolean playerOnly(String path) {
+        return CommandPathPolicy.playerOnly(path);
     }
 
     private static void flatten(CommandNode<CommandSourceStack> n,String path,Predicate<CommandSourceStack> ancestors,List<Original> out) {
@@ -138,7 +65,7 @@ public final class CommandTree {
             else {
                 // Same structural parents compose; executable collisions require an explicit migration.
                 if(prior.prototype.getCommand()!=null&&old.node().getCommand()!=null&&
-                    (prior.originalPath.equals(old.path())||!explicitFold(prior.originalPath)&&!explicitFold(old.path())))
+                    (prior.originalPath.equals(old.path())||!CommandPathPolicy.explicitFold(prior.originalPath)&&!CommandPathPolicy.explicitFold(old.path())))
                     throw new IllegalStateException("Duplicate canonical action: "+path);
                 prior.allowed=prior.allowed.or(allowed);
             }
@@ -181,12 +108,17 @@ public final class CommandTree {
             addRedirect("slavicmyths debug chud_city",city);
             addRedirect("slavicmyths dev debug chud_city",city);
         }
-        CommandHelp.attach(nodes.get("slavicmyths"),nodes.keySet().stream().filter(p->!aliases.containsKey(p)).toList());
+        Set<String> canonicalPaths = nodes.keySet().stream()
+            .filter(path -> !aliases.containsKey(path))
+            .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
+        CommandHelp.attach(nodes.get("slavicmyths"), Collections.unmodifiableSet(canonicalPaths));
         // Exactly one real registration of our canonical root. The remaining roots are compatibility only.
         dispatcher.getRoot().addChild(nodes.get("slavicmyths"));
         dispatcher.register(Commands.literal("sm").redirect(nodes.get("slavicmyths")));
-        if(nodes.containsKey("smclass"))dispatcher.getRoot().addChild(nodes.get("smclass"));
-        if(nodes.containsKey("locate"))dispatcher.getRoot().addChild(nodes.get("locate"));
+        // Compatibility roots retain the original spelling, requirements and argument types.
+        for (String legacyRoot : List.of("smclass","locate","netherboss","slavicmyths_ores_count","sisters_artifact")) {
+            if (nodes.containsKey(legacyRoot)) dispatcher.getRoot().addChild(nodes.get(legacyRoot));
+        }
     }
 
     private void attach(String path) {

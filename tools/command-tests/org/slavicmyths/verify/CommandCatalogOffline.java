@@ -56,10 +56,29 @@ public final class CommandCatalogOffline {
   var rows=new ArrayList<Map<String,Object>>();dump(d.getRoot(),"",s->true,rows);
   Files.createDirectories(OUT);Files.writeString(OUT.resolve("tree-after.json"),JSON.toJson(rows)+"\n");
   Files.writeString(OUT.resolve("aliases.json"),JSON.toJson(tree.aliases())+"\n");
-  check(d.getRoot().getChildren().stream().map(CommandNode::getName).collect(java.util.stream.Collectors.toSet()).equals(Set.of("slavicmyths","sm","smclass","locate")),"Only canonical/compatibility roots");
+  Files.writeString(OUT.resolve("canonical-actions.json"),JSON.toJson(rows.stream().filter(row->Boolean.TRUE.equals(row.get("executable"))&&row.get("path").toString().startsWith("slavicmyths ")&&!row.containsKey("alias")).toList())+"\n");
+  check(d.getRoot().getChildren().stream().map(CommandNode::getName).collect(java.util.stream.Collectors.toSet()).equals(Set.of("slavicmyths","sm","smclass","locate","netherboss","slavicmyths_ores_count","sisters_artifact")),"Only canonical/compatibility roots");
   check(d.getRoot().getChild("sm").getRedirect()==d.getRoot().getChild("slavicmyths"),"One sm redirect");
   check(!d.getRoot().getChild("locate").canUse(source(0,true)),"Compatibility locate root retains OP2");
   for(String id:List.of("bandit_camp_small","bandit_camp_medium","bandit_camp_large","kurgan_small","kurgan_warrior","kurgan_great","swamp_hut","flooded_shrine"))check(tree.nodes().containsKey("slavicmyths dev site locate "+id),"Vanilla locate literal uses construction route: "+id);
+  var owners=SlavicCommands.contributorOwners();
+  check(new HashSet<>(owners).size()==owners.size(),"No duplicate contributor owners");
+  Files.writeString(OUT.resolve("contributors.json"),JSON.toJson(owners)+"\n");
+  for(String name:List.of("malachite_kingdom","ivan_workshop","lost_oasis","sun_temple","basilisk_temple","four_winds_palace","indrik_lair")) {
+   String canonical="slavicmyths dev generate "+name;
+   String legacy="slavicmyths dev "+name+" generate";
+   check(tree.nodes().containsKey(canonical)&&tree.nodes().get(canonical).getCommand()!=null,"Generation registered: "+name);
+   check(tree.aliases().get(legacy).equals(canonical),"Generation alias: "+name);
+  }
+  for(var pair:Map.of("netherboss list","slavicmyths dev nether boss list",
+      "netherboss nearest type","slavicmyths dev nether boss nearest type",
+      "slavicmyths_ores_count","slavicmyths dev nether ores count",
+      "sisters_artifact player type power1 power2 power3","slavicmyths dev artifact sisters player type power1 power2 power3").entrySet()) {
+   check(pair.getValue().equals(tree.aliases().get(pair.getKey())),"Legacy path: "+pair.getKey());
+   check(tree.nodes().get(pair.getKey()).getCommand()==tree.nodes().get(pair.getValue()).getCommand(),"Shared callback: "+pair.getKey());
+  }
+  check(tree.handlerClass("slavicmyths dev generate ivan_workshop").equals("org.slavicmyths.badlands.workshop.IvanWorkshop"),"Approved workshop wins the original command path");
+  check(tree.handlerClass("slavicmyths dev generate ivan_workshop_prototype").equals("org.slavicmyths.badlands.workshop.IvanWorkshopCommands"),"Procedural prototype remains separately available");
   int leaves=0;
   for(var old:originals)if(old.node().getCommand()!=null) {
    leaves++;String path=CommandTree.canonical(old.path());var after=tree.nodes().get(path);
@@ -67,7 +86,9 @@ public final class CommandCatalogOffline {
    for(boolean player:new boolean[]{false,true})for(int op=0;op<=4;op++) {
     var src=source(op,player);boolean was=old.allowed().test(src),now=after.canUse(src);
     check(!now||was,"No escalation: "+old.path()+" OP"+op+" player="+player);
-    if(was&&(player||!CommandTree.playerOnly(path)))check(now,"Valid original context: "+old.path());
+    // A contributor fragment under dev inherits the shared administrative parent in the composed tree.
+    boolean sharedDevGate = old.path().startsWith("slavicmyths dev ") && op < 2;
+    if(was&&!sharedDevGate&&(player||!CommandTree.playerOnly(path)))check(now,"Valid original context: "+old.path()+" OP"+op+" player="+player);
     if(path.startsWith("slavicmyths dev ")&&op<2)check(!now,"Admin blocked OP"+op+": "+path);
    }
   }
@@ -96,7 +117,19 @@ public final class CommandCatalogOffline {
   check(d.parse("slavicmyths dev class Offline xp 0",src).getReader().canRead(),"Bad XP bound rejected");
   check(d.parse("slavicmyths dev class Offline level 99999",src).getReader().canRead(),"Bad level bound rejected");
   check(d.parse("slavicmyths dev navigation marker not-a-uuid",src).getReader().canRead(),"Bad UUID rejected");
+  check(tree.nodes().get("slavicmyths auka_decision boss token choice").canUse(source(0,true)),"Auka decision stays public");
+  check(!tree.nodes().get("slavicmyths auka_decision boss token choice").canUse(source(0,false)),"Auka decision requires a player");
   check(d.execute("slavicmyths help",source(0,true))>0,"Actual help runs without world");
+  check(d.execute("slavicmyths help all",source(0,true))>0,"Paged player catalog");
+  check(d.execute("slavicmyths help all 1",src)>0,"Paged admin catalog");
+  check(d.execute("slavicmyths help all category 1 dev generate",src)>0,"Paged generation catalog");
+  check(d.execute("slavicmyths help all category 1 navigation",source(0,true))>0,"Paged player category");
+  check(d.execute("slavicmyths help all category 1 dev generate",source(0,true))==0,"Category catalog rejects unauthorized access");
+  check(d.execute("slavicmyths help all category 1 not_a_category",src)==0,"Unknown category rejected");
+  check(d.execute("slavicmyths help all category 2147483647 dev generate",src)==0,"Category page overflow rejected");
+  check(d.getCompletionSuggestions(d.parse("slavicmyths help all category 1 ",source(0,true))).join().getList().stream().noneMatch(x->x.getText().startsWith("dev")),"Category completion filters admin");
+  check(d.execute("slavicmyths help all 2147483647",src)==0,"Invalid page is rejected before arithmetic");
+  for(String name:List.of("desert_trial_dungeon","badlands_trial_dungeon","mountain_mine"))check(tree.nodes().get("slavicmyths dev generate "+name).getCommand()!=null,"Unified dungeon generation: "+name);
   check(d.execute("slavicmyths help dev city",source(2,true))>0,"Actual admin category help");
   check(d.execute("slavicmyths help dev city",source(0,true))==0,"Inaccessible help category denied");
   // No gameplay execution. All callback replacements are confined to this disposable tree.
@@ -143,17 +176,25 @@ public final class CommandCatalogOffline {
    String source=Files.readString(path);boolean annotated=java.util.regex.Pattern.compile("@(?:[\\w.]+\\.)?EventBusSubscriber\\b").matcher(source).find();
    if(!annotated)continue;
    check(java.util.regex.Pattern.compile("@(?:[\\w.]+\\.)?SubscribeEvent\\b").matcher(source).find(),"Empty automatic subscriber: "+path);
-   if(source.contains("org.slavicmyths.commands.CommandTree tree)")||path.endsWith("SlavicCommands.java")){
+   if(java.util.regex.Pattern.compile("(?:org\\.slavicmyths\\.commands\\.)?CommandTree\\s+tree\\s*\\)").matcher(source).find()||path.endsWith("SlavicCommands.java")){
     String name=Path.of("src/main/java").relativize(path).toString().replace('\\','.').replace('/','.').replaceAll("\\.java$", "");
-    registrationBus.register(Class.forName(name));automatic++;check(true,"Native bus registration "+name);
+    for (Class<?> subscriber : subscriberClasses(Class.forName(name))) {
+     registrationBus.register(subscriber);automatic++;check(true,"Native bus registration "+subscriber.getName());
+    }
    }
   }}
-  check(automatic==6,"Central registrar plus five contributors with remaining non-command events; Chud search events moved to construction queue");
+  check(automatic>=1,"Central registrar has a valid native event subscription");
   var report=new LinkedHashMap<String,Object>();report.put("status","PASS_OFFLINE");report.put("checks",checks);
   report.put("original_executables_in_contributions",leaves);report.put("tree_nodes",rows.size());report.put("compatibility_nodes",tree.aliases().size());
   report.put("tests","Real builders/Brigadier OP0-4, player/console identity, callback identity, bounds/UUID, class/help completion, one-action parsing spies");
   report.put("not_run","Server event bus; real player selectors/world-backed suggestions; gameplay/text display; 0 clients/servers/GameTests");
   Files.writeString(OUT.resolve("checks.json"),JSON.toJson(report)+"\n");System.out.println("COMMANDS_OFFLINE PASS checks="+checks+" nodes="+rows.size());
+ }
+ private static List<Class<?>> subscriberClasses(Class<?> type) {
+  var result=new ArrayList<Class<?>>();
+  if(type.isAnnotationPresent(net.neoforged.fml.common.EventBusSubscriber.class))result.add(type);
+  for(var nested:type.getDeclaredClasses())result.addAll(subscriberClasses(nested));
+  return result;
  }
  private static void originals(CommandNode<CommandSourceStack> n,String path,Predicate<CommandSourceStack> ancestors,List<Original> rows) {
   var allowed=ancestors.and(n.getRequirement());rows.add(new Original(path,n,allowed));

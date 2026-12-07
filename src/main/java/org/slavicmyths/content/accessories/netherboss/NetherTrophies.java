@@ -1,6 +1,10 @@
 package org.slavicmyths.content.accessories.netherboss;
 import org.slavicmyths.netherboss.*;
 
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
+
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enemy;

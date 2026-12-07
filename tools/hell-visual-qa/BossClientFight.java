@@ -16,7 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import org.slavicmyths.netherboss.NetherSummonBoss;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
 import org.slavicmyths.registry.ModEntities;
 
 /** Two actual networked Minecraft clients, hosted VM only. Explicitly modified diagnostic arenas. */
@@ -30,7 +30,7 @@ public final class BossClientFight {
  private static boolean peerOpened,peerJoined,peerSawTwo,playerHurt;
  private static float lastHealth=200;
  private static final java.util.Map<String,Integer> DAMAGE=new java.util.concurrent.ConcurrentHashMap<>();
- public static void recordDamage(org.slavicmyths.netherboss.NetherSummonBoss boss,float amount){if(amount>0)DAMAGE.merge((boss.isMorova()?"morova":"trizna")+"/phase"+boss.phase()+"/action"+boss.action(),1,Integer::sum);}
+ public static void recordDamage(org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss boss,float amount){if(amount>0)DAMAGE.merge((boss.isMorova()?"morova":"trizna")+"/phase"+boss.phase()+"/action"+boss.action(),1,Integer::sum);}
  public static void openLoopback(net.minecraft.server.MinecraftServer server){
   if(!Boolean.getBoolean("hellvisual.mp"))return;
   try{server.setUsesAuthentication(false);server.getConnection().startTcpServerListener(java.net.InetAddress.getByName("127.0.0.1"),25591);System.out.println("BOSS_MP_LOOPBACK_READY 127.0.0.1:25591");}

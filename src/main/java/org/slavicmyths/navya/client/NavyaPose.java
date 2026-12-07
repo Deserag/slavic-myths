@@ -3,7 +3,7 @@ package org.slavicmyths.navya.client;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.navya.*;
 import org.slavicmyths.navya.NavyaContent.Kind;
-import org.slavicmyths.navya.NavyaMob.Action;
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob.Action;
 
 /** Poses actual joint pivots, shared by production rendering and source-frame QA. */
 public final class NavyaPose {

@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.sisters.LomeyaBoss;
+import org.slavicmyths.entity.boss.sisters.LomeyaBoss;
 
 /** Localized articulated renderer; no temporary Agneya or Lideya model substitutions. */
 public final class LomeyaRenderer extends MobRenderer<LomeyaBoss,LomeyaModel> {

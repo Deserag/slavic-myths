@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
@@ -25,7 +26,7 @@ public final class StormIdolGameTests {
   var w=h.getLevel();Vec3 p=Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(2,2,2)));var q=StormIdolContent.BOSS.get().create(w);var a=EntityType.SKELETON.create(w);var b=EntityType.ZOMBIE.create(w);
   h.assertTrue(q!=null&&a!=null&&b!=null,"spawn");q.moveTo(p);a.moveTo(p.add(0,0,6));b.moveTo(p.add(6,0,0));q.setNoAi(true);a.setNoAi(true);b.setNoAi(true);w.addFreshEntity(q);w.addFreshEntity(a);w.addFreshEntity(b);
   h.assertTrue(q.hurt(w.damageSources().mobAttack(a),20),"damage");h.assertTrue(q.getTarget()==a,"retaliation");
-  q.begin(LAUNCH,a);q.setTarget(b);h.assertTrue(q.getTarget()==a&&q.threatAttackLocked(),"attack target lock");
+  DesertTestAccess.begin(q,LAUNCH,a);q.setTarget(b);h.assertTrue(q.getTarget()==a&&q.threatAttackLocked(),"attack target lock");
   q.discard();a.discard();b.discard();h.succeed();
  }
 }

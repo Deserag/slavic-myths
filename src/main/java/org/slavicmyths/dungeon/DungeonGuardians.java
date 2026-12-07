@@ -25,7 +25,7 @@ public final class DungeonGuardians {
         if(type==null||!(type.create(w) instanceof Mob mob))return null;
         mob.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);
         mob.setPersistenceRequired();
-        if(mob instanceof org.slavicmyths.underground.EncounterMob old)old.bind(pos,"");
+        if(mob instanceof org.slavicmyths.entity.boss.underground.EncounterMob old)old.bind(pos,"");
         if(!w.noCollision(mob))return null;
         var tag=mob.getPersistentData();
         tag.putUUID(GROUP,group);tag.putLong(ORIGIN,origin.asLong());tag.putInt(FLOOR,floor);
@@ -40,8 +40,8 @@ public final class DungeonGuardians {
         return mob;
     }
     private static double baseLogicalHealth(LivingEntity mob){
-        if(mob instanceof org.slavicmyths.desert.IndrikEntity)return org.slavicmyths.desert.IndrikRules.HP;
-        if(mob instanceof org.slavicmyths.desert.StormIdolEntity)return org.slavicmyths.desert.StormIdolRules.HP;
+        if(mob instanceof org.slavicmyths.entity.boss.desert.IndrikEntity)return org.slavicmyths.desert.IndrikRules.HP;
+        if(mob instanceof org.slavicmyths.entity.boss.desert.StormIdolEntity)return org.slavicmyths.desert.StormIdolRules.HP;
         return mob.getMaxHealth();
     }
     public static boolean barVisible(LivingEntity boss,net.minecraft.server.level.ServerPlayer player){
@@ -63,7 +63,7 @@ public final class DungeonGuardians {
     public static double logicalHealth(LivingEntity e){return guardian(e)?Math.max(e.getMaxHealth(),e.getPersistentData().getDouble(HP)):e.getMaxHealth();}
     private static UUID group(Entity e){
         if(guardian(e))return e.getPersistentData().getUUID(GROUP);
-        if(e instanceof org.slavicmyths.desert.AntMinionEntity a&&!a.playerBound()&&a.ownerId()!=null&&a.level() instanceof ServerLevel w){
+        if(e instanceof org.slavicmyths.entity.boss.desert.AntMinionEntity a&&!a.playerBound()&&a.ownerId()!=null&&a.level() instanceof ServerLevel w){
             Entity owner=w.getEntity(a.ownerId());if(guardian(owner))return owner.getPersistentData().getUUID(GROUP);
         }
         return null;
@@ -83,7 +83,7 @@ public final class DungeonGuardians {
     @SubscribeEvent public static void health(LivingDamageEvent.Pre e){
         LivingEntity target=e.getEntity();
         if(target.level().isClientSide||!guardian(target)||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-        if(target instanceof org.slavicmyths.desert.IndrikEntity||target instanceof org.slavicmyths.desert.StormIdolEntity){e.setNewDamage(e.getNewDamage()/1.5F);return;}
+        if(target instanceof org.slavicmyths.entity.boss.desert.IndrikEntity||target instanceof org.slavicmyths.entity.boss.desert.StormIdolEntity){e.setNewDamage(e.getNewDamage()/1.5F);return;}
         double logical=logicalHealth(target);
         if(logical>target.getMaxHealth())e.setNewDamage((float)(e.getNewDamage()*target.getMaxHealth()/logical));
     }

@@ -95,7 +95,7 @@ public final class GuideTests {
  @GameTest(template="empty",batch="bayun_routes",timeoutTicks=160) public static void bayun_authenticated_three_routes(GameTestHelper t)throws Exception{
   var a=player(t);var cat=org.slavicmyths.bayun.BayunContent.ENTITY.get().create(t.getLevel());cat.home=a.blockPosition();cat.moveTo(a.position().add(1,0,0));cat.setNoAi(true);cat.setNoGravity(true);t.getLevel().addFreshEntity(cat);a.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.MILK_BUCKET));cat.interact(a,InteractionHand.MAIN_HAND);cat.bond(a).putInt("Trust",85);a.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);bayunRoute(t,a,cat,0);
  }
- static void bayunRoute(GameTestHelper t,ServerPlayer p,org.slavicmyths.bayun.BayunEntity cat,int target){
+ static void bayunRoute(GameTestHelper t,ServerPlayer p,org.slavicmyths.entity.boss.story.bayun.BayunEntity cat,int target){
   cat.interact(p,InteractionHand.MAIN_HAND);org.slavicmyths.bayun.BayunNetwork.open(p,cat);var nonce=p.getPersistentData().getUUID("BayunMenu");org.slavicmyths.bayun.BayunNetwork.choose(p,new org.slavicmyths.bayun.BayunNetwork.Choice(cat.getId(),nonce,1,7+target));check(t,GuideQuests.snapshot(p).contains(GuideQuests.TARGETS[target]),"authenticated Bayun route "+GuideQuests.TARGETS[target]);
   if(target==2){cat.discard();t.succeed();}else t.runAfterDelay(25,()->bayunRoute(t,p,cat,target+1));
  }

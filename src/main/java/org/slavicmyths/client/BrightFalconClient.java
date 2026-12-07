@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.BannerEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+
 import com.mojang.blaze3d.vertex.*;import com.mojang.math.Axis;import net.minecraft.client.*;import net.minecraft.client.renderer.*;import net.minecraft.client.renderer.entity.*;import net.minecraft.client.renderer.texture.OverlayTexture;import net.minecraft.client.model.geom.ModelPart;import net.minecraft.resources.ResourceLocation;import net.minecraft.world.phys.Vec3;import net.neoforged.api.distmarker.Dist;import net.neoforged.bus.api.SubscribeEvent;import net.neoforged.fml.common.EventBusSubscriber;import net.neoforged.neoforge.client.event.*;import org.slavicmyths.finist.*;
 public final class BrightFalconClient {
  public static class Registration{

@@ -47,13 +47,13 @@ public final class WinterAccessories {
  private static boolean winterHit(net.minecraft.world.damagesource.DamageSource source,ServerPlayer p){
   if(source.getDirectEntity() instanceof org.slavicmyths.combat.WeaponProjectile projectile)return projectile.getItem().is(WINTER);
   if(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)return arrow.getPersistentData().getBoolean(WinterRanged.SHOT);
-  if(source.getDirectEntity() instanceof org.slavicmyths.morozko.FrostShard shard)return shard.winterWeapon();
-  if(source.getDirectEntity() instanceof org.slavicmyths.morozko.FrostHazard hazard)return hazard.winterWeapon();
-  if(source.getDirectEntity() instanceof org.slavicmyths.icequeen.QueenMinion minion)return minion.playerBound();
+  if(source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.morozko.FrostShard shard)return shard.winterWeapon();
+  if(source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.morozko.FrostHazard hazard)return hazard.winterWeapon();
+  if(source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion minion)return minion.playerBound();
   return p.getMainHandItem().is(WINTER);
  }
  private static boolean weaponHit(net.minecraft.world.damagesource.DamageSource source,ServerPlayer p){
-  return source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile || source.getDirectEntity() instanceof org.slavicmyths.morozko.FrostHazard h&&h.winterWeapon() || source.getDirectEntity() instanceof org.slavicmyths.icequeen.QueenMinion m&&m.playerBound() || source.getDirectEntity()==p&&!source.getMsgId().equals("winter_frostbite");
+  return source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile || source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.morozko.FrostHazard h&&h.winterWeapon() || source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m&&m.playerBound() || source.getDirectEntity()==p&&!source.getMsgId().equals("winter_frostbite");
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){
   if(e.getEntity().level().isClientSide||e.getNewDamage()<=0)return;
@@ -79,7 +79,7 @@ public final class WinterAccessories {
   var n=t.getPersistentData().getCompound(COLD);return t.level().getGameTime()<n.getLong("Until")?n.getInt("Stacks"):0;
  }
  public static void apply(ServerPlayer p,LivingEntity t,int duration){
-  if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.morozko.PlayerDouble)return;
+  if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble)return;
   duration=RegionalWinterAccessories.frostDuration(p,duration);
   long now=t.level().getGameTime();var n=t.getPersistentData().getCompound(COLD);int count=stacks(t);
   if(count==0||now>=n.getLong("AddAt")){count=Math.min(5,count+1);n.putLong("AddAt",now+10);}
@@ -88,7 +88,7 @@ public final class WinterAccessories {
   t.getPersistentData().put(COLD,n);
  }
  public static void addStacks(ServerPlayer p,LivingEntity t,int duration,int amount){
-  if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.morozko.PlayerDouble)return;
+  if(SnowArmor.full(t)||!CombatTargeting.canAttack(p,t)||t instanceof org.slavicmyths.entity.boss.winter.morozko.PlayerDouble)return;
   long now=t.level().getGameTime();int count=Math.min(5,stacks(t)+amount);var n=t.getPersistentData().getCompound(COLD);
   n.putInt("Stacks",count);n.putLong("Until",now+RegionalWinterAccessories.frostDuration(p,duration));n.putLong("AddAt",now+10);n.putUUID("Owner",p.getUUID());if(n.getLong("Next")<now)n.putLong("Next",now+20);t.getPersistentData().put(COLD,n);
  }

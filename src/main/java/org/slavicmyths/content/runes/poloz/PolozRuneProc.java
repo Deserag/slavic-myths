@@ -2,7 +2,7 @@ package org.slavicmyths.content.runes.poloz;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.LivingEntity;
-import org.slavicmyths.poloz.GreatPoloz;
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
 import static org.slavicmyths.poloz.PolozRewardEvents.eligible;
 import static org.slavicmyths.poloz.PolozRewardEvents.fissure;
 

@@ -5,7 +5,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.slavicmyths.swamp.BolotnikEntity;
+import org.slavicmyths.entity.creatures.water.BolotnikEntity;
 /** Separate broad root-and-bark silhouette, not a recolored water spirit. */
 public final class BolotnikRenderer extends MobRenderer<BolotnikEntity,BolotnikRenderer.Model>{
  public BolotnikRenderer(EntityRendererProvider.Context context){super(context,new Model(),.65F);}

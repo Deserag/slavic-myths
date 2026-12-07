@@ -33,8 +33,8 @@ public final class PosadDiagnosticEncounters {
    if(!valid)continue;UUID encounter=UUID.randomUUID();
    for(var actor:actors){actor.getPersistentData().putUUID("PosadTestEncounter",encounter);actor.getPersistentData().putBoolean("PosadTestDiagnostic",true);if(actor instanceof Mob mob)mob.setPersistenceRequired();}
    if(kind==PosadTestProofs.Kind.FEVER_SISTERS){
-    ((org.slavicmyths.sisters.SisterBoss)actors.get(0)).link(encounter,actors.get(1).getUUID());
-    ((org.slavicmyths.sisters.SisterBoss)actors.get(1)).link(encounter,actors.get(0).getUUID());
+    ((org.slavicmyths.entity.boss.sisters.SisterBoss)actors.get(0)).link(encounter,actors.get(1).getUUID());
+    ((org.slavicmyths.entity.boss.sisters.SisterBoss)actors.get(1)).link(encounter,actors.get(0).getUUID());
    }
    var inserted=new ArrayList<LivingEntity>();
    for(var actor:actors){if(!world.addFreshEntity(actor)){for(var previous:inserted)previous.discard();source.sendFailure(Component.translatable("posad.test.encounter.rejected"));return 0;}inserted.add(actor);}

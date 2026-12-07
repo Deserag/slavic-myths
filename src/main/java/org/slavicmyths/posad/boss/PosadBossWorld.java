@@ -1,5 +1,8 @@
 package org.slavicmyths.posad.boss;
 
+import org.slavicmyths.entity.boss.nether.posad.PosadBoss;
+
+
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;

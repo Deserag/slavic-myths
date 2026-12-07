@@ -1,5 +1,8 @@
 package org.slavicmyths.bayun;
 
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
+
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;

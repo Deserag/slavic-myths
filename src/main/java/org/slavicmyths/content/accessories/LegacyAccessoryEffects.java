@@ -58,7 +58,7 @@ public static void death(LivingDeathEvent event){
 
 public static boolean isHuntAnimal(LivingEntity victim){
   if(victim instanceof net.minecraft.world.entity.TamableAnimal pet&&pet.isTame())return false;
-  if(victim instanceof org.slavicmyths.entity.WildlifeEntity)return !victim.getPersistentData().getBoolean("GreyPackAlly")&&!victim.getPersistentData().getBoolean("summonedByGreyWolf");
+  if(victim instanceof org.slavicmyths.entity.creatures.wildlife.WildlifeEntity)return !victim.getPersistentData().getBoolean("GreyPackAlly")&&!victim.getPersistentData().getBoolean("summonedByGreyWolf");
   return victim instanceof net.minecraft.world.entity.animal.Animal||victim instanceof net.minecraft.world.entity.animal.WaterAnimal;
  }
  private LegacyAccessoryEffects() {}

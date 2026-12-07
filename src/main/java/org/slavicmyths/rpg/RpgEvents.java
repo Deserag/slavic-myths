@@ -6,6 +6,9 @@ import org.slavicmyths.content.runes.RuneDefinition;
 import org.slavicmyths.content.runes.RuneEffects;
 import org.slavicmyths.content.runes.RuneRuntime;
 import org.slavicmyths.content.runes.Runes;
+import org.slavicmyths.entity.creatures.spirits.LeshyEntity;
+import org.slavicmyths.entity.creatures.spirits.DomovoyEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
@@ -21,7 +24,6 @@ import net.neoforged.neoforge.event.entity.player.*;
 
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.Mod;
-import org.slavicmyths.entity.*;
 import org.slavicmyths.registry.ModItems;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class RpgEvents {

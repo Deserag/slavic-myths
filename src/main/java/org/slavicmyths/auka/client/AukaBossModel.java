@@ -6,7 +6,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import org.slavicmyths.client.FolkModelGeometry;
-import org.slavicmyths.auka.AukaBoss;
+import org.slavicmyths.entity.boss.auka.AukaBoss;
 
 /** Three separately authored voxel silhouettes; joint rotations follow the server attack timeline. */
 public final class AukaBossModel extends EntityModel<AukaBoss> {

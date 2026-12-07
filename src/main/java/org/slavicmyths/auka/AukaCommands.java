@@ -1,4 +1,5 @@
 package org.slavicmyths.auka;
+import org.slavicmyths.entity.boss.auka.AukaBoss;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;

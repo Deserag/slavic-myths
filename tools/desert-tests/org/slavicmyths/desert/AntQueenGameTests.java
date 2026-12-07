@@ -1,4 +1,5 @@
 package org.slavicmyths.desert;
+import org.slavicmyths.entity.boss.desert.DesertTestAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
@@ -35,7 +36,7 @@ public final class AntQueenGameTests {
   var pos=origin(h);var q=mob(h,AntContent.QUEEN.get(),pos);var a=mob(h,EntityType.ZOMBIE,pos.add(0,0,4));var b=mob(h,EntityType.SKELETON,pos.add(4,0,0));
   h.assertTrue(q.hurt(h.getLevel().damageSources().mobAttack(a),20),"first hit rejected");
   h.assertTrue(q.getTarget()==a,"initial threat not acquired");
-  q.action(AntRules.SUMMON);q.invulnerableTime=0;
+  DesertTestAccess.action(q,AntRules.SUMMON);q.invulnerableTime=0;
   h.assertTrue(q.hurt(h.getLevel().damageSources().mobAttack(b),50),"second hit rejected");
   q.setTarget(b);h.assertTrue(q.getTarget()==a,"target changed during telegraph");
   q.discard();a.discard();b.discard();h.succeed();

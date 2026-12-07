@@ -6,6 +6,10 @@ import org.slavicmyths.content.accessories.winter.RegionalWinterAccessories;
 import static org.slavicmyths.content.weapons.winter.WinterAbilityTuning.*;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
 
+import org.slavicmyths.entity.boss.winter.morozko.FrostHazard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
+
+
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;

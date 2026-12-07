@@ -1,4 +1,7 @@
 package org.slavicmyths.bogatyr;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;

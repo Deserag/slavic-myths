@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 import org.slavicmyths.client.CursedVolkolakModel;
-import org.slavicmyths.volkolak.CursedVolkolak.Move;
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak.Move;
 
 /** Real baked ModelPart/UV and production animation sampling. No world, bootstrap or game. */
 public final class Cursed76Native {

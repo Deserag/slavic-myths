@@ -1,5 +1,8 @@
 package org.slavicmyths.poloz;
 
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+
+
 import java.util.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;

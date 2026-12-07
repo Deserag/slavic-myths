@@ -1,4 +1,10 @@
 package org.slavicmyths.skim;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.marinka.DobrynyaEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity;
+
 import java.util.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.*;

@@ -40,7 +40,7 @@ tip=next(i for i,(p,s,c,r,g) in enumerate(base) if g=="staff" and c=="#ffb52d" a
 folder=ROOT/"hala"
 folder.mkdir(parents=True,exist_ok=True)
 # Collision data is derived from the same float32 frames at each game tick.
-rules=(Path(__file__).resolve().parents[2]/"src/main/java/org/slavicmyths/desert/HalaRules.java").read_text()
+rules=(Path(__file__).resolve().parents[2]/"src/main/java/org/slavicmyths/entity/boss/desert/rules/HalaRules.java").read_text()
 lengths=[int(x) for x in re.search(r"LENGTH\s*=\s*\{([^}]+)\}",rules).group(1).split(",")]
 assert len(lengths)==len(ACTIONS) and all(n>0 for n in lengths)
 group_ids=np.array([groups.index(group(b)) for b in base])

@@ -16,12 +16,12 @@ public final class BossVictoryCredit {
  public static UUID recent(CompoundTag data,long now){var n=data.getCompound(KEY);long at=n.getLong("At");return n.hasUUID("Player")&&now>=at&&now-at<=200?n.getUUID("Player"):null;}
  private static ServerPlayer owner(DamageSource source){
   if(source.getEntity() instanceof ServerPlayer p)return p;
-  if(source.getEntity() instanceof org.slavicmyths.entity.WildlifeEntity wolf)return wolf.ringOwner();
+  if(source.getEntity() instanceof org.slavicmyths.entity.creatures.wildlife.WildlifeEntity wolf)return wolf.ringOwner();
   if(source.getEntity() instanceof OwnableEntity pet&&pet.getOwner() instanceof ServerPlayer p)return p;
   return null;
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
-  var boss=e.getEntity();if(!(boss instanceof org.slavicmyths.hunt.WorldBoss||boss instanceof org.slavicmyths.bandit.NightingaleEntity)||!(boss.level() instanceof ServerLevel w)||!Float.isFinite(e.getNewDamage())||e.getNewDamage()<=0)return;
+  var boss=e.getEntity();if(!(boss instanceof org.slavicmyths.entity.boss.hunt.WorldBoss||boss instanceof org.slavicmyths.entity.boss.bandits.NightingaleEntity)||!(boss.level() instanceof ServerLevel w)||!Float.isFinite(e.getNewDamage())||e.getNewDamage()<=0)return;
   var p=owner(e.getSource());if(p==null)return;
   if(AdvancementMilestones.eligible(p)&&AdvancementMilestones.combatDeath(e.getSource()))remember(boss.getPersistentData(),p.getUUID(),w.getGameTime());else boss.getPersistentData().remove(KEY);
  }

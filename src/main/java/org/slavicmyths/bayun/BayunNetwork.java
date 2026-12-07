@@ -1,5 +1,8 @@
 package org.slavicmyths.bayun;
 
+import org.slavicmyths.entity.boss.story.bayun.BayunEntity;
+
+
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;

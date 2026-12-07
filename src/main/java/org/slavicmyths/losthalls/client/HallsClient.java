@@ -1,4 +1,8 @@
 package org.slavicmyths.losthalls.client;
+
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+import org.slavicmyths.entity.boss.nether.halls.ShadowDecoy;
+
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.*;

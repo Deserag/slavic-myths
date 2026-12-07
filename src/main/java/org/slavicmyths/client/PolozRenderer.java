@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz;
+import org.slavicmyths.entity.boss.serpent.poloz.PolozGlob;
+import org.slavicmyths.entity.boss.serpent.poloz.PolozPart;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.*;

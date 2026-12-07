@@ -1,7 +1,7 @@
 package org.slavicmyths.client;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.bandit.NightingaleEntity;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
 public final class NightingaleRenderer extends MobRenderer<NightingaleEntity,NightingaleModel> {
  private final NightingaleModel first,second;
  public NightingaleRenderer(EntityRendererProvider.Context manager){super(manager,new NightingaleModel(false),.6F);first=model;second=new NightingaleModel(true);}

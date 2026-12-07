@@ -6,7 +6,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import org.slavicmyths.client.FolkModelGeometry;
-import org.slavicmyths.wolverine.NorthernWolverine;
+import org.slavicmyths.entity.boss.winter.NorthernWolverine;
 
 /** Authored cuboid anatomy: long mustelid torso, articulated legs, muzzle, fangs and icy dorsal spines. */
 public final class WolverineModel extends EntityModel<NorthernWolverine> {

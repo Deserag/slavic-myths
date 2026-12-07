@@ -1,5 +1,8 @@
 package org.slavicmyths.maslenitsa;
 
+import org.slavicmyths.entity.boss.seasonal.maslenitsa.MaslenitsaBoss;
+
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;

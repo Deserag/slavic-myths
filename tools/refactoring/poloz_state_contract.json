@@ -1,0 +1,64 @@
+{
+  "baseline": "8093af265df592b26070a78a74cecb95f13b0fed",
+  "owner": "org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;",
+      "new": "import org.slavicmyths.entity.boss.serpent.poloz.combat.PolozDamageLedger;\nimport org.slavicmyths.entity.boss.serpent.poloz.persistence.PolozPersistence;\nimport org.slavicmyths.entity.boss.serpent.poloz.rules.PolozRules;"
+    },
+    {
+      "old": "private final Map<UUID,Long> hitTimes=new HashMap<>(),participants=new HashMap<>();",
+      "new": "private final Map<UUID,Long> participants=new HashMap<>();\n private final PolozDamageLedger damageLedger=new PolozDamageLedger();"
+    },
+    {
+      "old": "private final Set<UUID> projectiles=new HashSet<>(),attackHits=new HashSet<>();",
+      "new": "private final Set<UUID> attackHits=new HashSet<>();"
+    },
+    {
+      "old": "private long ordinaryWindow;private float ordinaryDamage;\n private UUID rainVolley",
+      "new": "private UUID rainVolley"
+    },
+    {
+      "old": "if(key==null||now-hitTimes.getOrDefault(key,-100L)<6||direct instanceof net.minecraft.world.entity.projectile.Projectile&&projectiles.contains(direct.getUUID()))return false;\n  hitTimes.put(key,now);if(direct instanceof net.minecraft.world.entity.projectile.Projectile)projectiles.add(direct.getUUID());",
+      "new": "if(!damageLedger.accept(key,now,direct instanceof net.minecraft.world.entity.projectile.Projectile,()->direct.getUUID()))return false;"
+    },
+    {
+      "old": "if(now-ordinaryWindow>=20){ordinaryWindow=now;ordinaryDamage=0;}amount=Math.min(amount,Math.min(4,Math.max(0,12-ordinaryDamage)));",
+      "new": "amount=damageLedger.capOrdinary(now,amount);"
+    },
+    {
+      "old": "if(ordinary)ordinaryDamage+=amount;",
+      "new": "if(ordinary)damageLedger.recordOrdinary(amount);"
+    },
+    {
+      "old": "hitTimes.entrySet().removeIf(e->w.getGameTime()-e.getValue()>100);if(projectiles.size()>512)projectiles.clear();",
+      "new": "damageLedger.prune(w::getGameTime);"
+    },
+    {
+      "old": "var list=new ListTag();for(var at:history){var t=new CompoundTag();t.putDouble(\"X\",at.x);t.putDouble(\"Y\",at.y);t.putDouble(\"Z\",at.z);list.add(t);}n.put(\"PolozHistory\",list);var ms=new ListTag();for(UUID id:minions)ms.add(StringTag.valueOf(id.toString()));n.put(\"PolozMinions\",ms);var ps=new CompoundTag();participants.forEach((id,t)->ps.putLong(id.toString(),t));n.put(\"PolozParticipants\",ps);",
+      "new": "PolozPersistence.writeCollections(n,history,minions,participants);"
+    },
+    {
+      "old": "history.clear();for(var tag:n.getList(\"PolozHistory\",Tag.TAG_COMPOUND)){if(history.size()>=600)break;var t=(CompoundTag)tag;Vec3 v=new Vec3(t.getDouble(\"X\"),t.getDouble(\"Y\"),t.getDouble(\"Z\"));if(Double.isFinite(v.x)&&Double.isFinite(v.y)&&Double.isFinite(v.z))history.add(v);}minions.clear();for(var tag:n.getList(\"PolozMinions\",Tag.TAG_STRING))if(minions.size()<8)try{minions.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}participants.clear();var ps=n.getCompound(\"PolozParticipants\");for(String id:ps.getAllKeys())try{participants.put(UUID.fromString(id),ps.getLong(id));}catch(IllegalArgumentException ignored){}",
+      "new": "PolozPersistence.readCollections(n,history,minions,participants);"
+    },
+    {
+      "old": "int[] cds=n.getIntArray(\"PolozCooldowns\");for(int i=0;i<Math.min(6,cds.length);i++)cooldowns[i]=Math.clamp(cds[i],0,1100);",
+      "new": "PolozPersistence.readCooldowns(n,cooldowns);"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/combat/PolozDamageLedger.java": [
+      "public boolean accept(UUID key,long now,boolean projectile,Supplier<UUID> direct){if(key==null||now-hitTimes.getOrDefault(key,-100L)<6||projectile&&projectiles.contains(direct.get()))return false;\n  hitTimes.put(key,now);if(projectile)projectiles.add(direct.get());return true;}",
+      "public float capOrdinary(long now,float amount){if(now-ordinaryWindow>=20){ordinaryWindow=now;ordinaryDamage=0;}amount=Math.min(amount,Math.min(4,Math.max(0,12-ordinaryDamage)));return amount;}",
+      "public void recordOrdinary(float amount){ordinaryDamage+=amount;}",
+      "public void prune(LongSupplier time){hitTimes.entrySet().removeIf(e->time.getAsLong()-e.getValue()>100);if(projectiles.size()>512)projectiles.clear();}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/persistence/PolozPersistence.java": [
+      "public static void writeCollections(CompoundTag n,ArrayDeque<Vec3> history,Set<UUID> minions,Map<UUID,Long> participants){var list=new ListTag();for(var at:history){var t=new CompoundTag();t.putDouble(\"X\",at.x);t.putDouble(\"Y\",at.y);t.putDouble(\"Z\",at.z);list.add(t);}n.put(\"PolozHistory\",list);var ms=new ListTag();for(UUID id:minions)ms.add(StringTag.valueOf(id.toString()));n.put(\"PolozMinions\",ms);var ps=new CompoundTag();participants.forEach((id,t)->ps.putLong(id.toString(),t));n.put(\"PolozParticipants\",ps);}",
+      "public static void readCollections(CompoundTag n,ArrayDeque<Vec3> history,Set<UUID> minions,Map<UUID,Long> participants){history.clear();for(var tag:n.getList(\"PolozHistory\",Tag.TAG_COMPOUND)){if(history.size()>=600)break;var t=(CompoundTag)tag;Vec3 v=new Vec3(t.getDouble(\"X\"),t.getDouble(\"Y\"),t.getDouble(\"Z\"));if(Double.isFinite(v.x)&&Double.isFinite(v.y)&&Double.isFinite(v.z))history.add(v);}minions.clear();for(var tag:n.getList(\"PolozMinions\",Tag.TAG_STRING))if(minions.size()<8)try{minions.add(UUID.fromString(tag.getAsString()));}catch(IllegalArgumentException ignored){}participants.clear();var ps=n.getCompound(\"PolozParticipants\");for(String id:ps.getAllKeys())try{participants.put(UUID.fromString(id),ps.getLong(id));}catch(IllegalArgumentException ignored){}}",
+      "public static void readCooldowns(CompoundTag n,int[] cooldowns){int[] cds=n.getIntArray(\"PolozCooldowns\");for(int i=0;i<Math.min(6,cds.length);i++)cooldowns[i]=Math.clamp(cds[i],0,1100);}"
+    ]
+  }
+}

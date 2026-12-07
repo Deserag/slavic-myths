@@ -1,5 +1,9 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.mor.higher.HigherRules;
+import org.slavicmyths.entity.boss.mor.higher.MorPresenceRules;
+
+
 import java.util.*;
 import org.slavicmyths.hunt.*;
 import org.slavicmyths.mor.*;

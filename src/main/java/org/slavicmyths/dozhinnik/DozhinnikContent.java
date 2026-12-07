@@ -1,4 +1,7 @@
 package org.slavicmyths.dozhinnik;
+
+import org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikBoss;
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;

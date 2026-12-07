@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
 import java.util.*;
 import java.nio.file.*;
 import java.lang.reflect.*;

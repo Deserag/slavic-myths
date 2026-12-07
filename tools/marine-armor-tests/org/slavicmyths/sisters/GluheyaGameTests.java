@@ -1,5 +1,9 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
+import org.slavicmyths.entity.boss.sisters.rules.GluheyaAttackRules;
+
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -23,11 +27,11 @@ public final class GluheyaGameTests {
         t.getLevel().addFreshEntity(boss);
         t.assertTrue(SistersContent.GLUHEYA_EGG.get() instanceof SpawnEggItem,"Gluheya spawn egg missing");
         t.assertTrue(Math.abs(boss.getBbHeight()-3.75F)<.02F,"Gluheya hitbox changed");
-        t.assertTrue(boss.getMaxHealth()==1600F&&!boss.secondPhase(),"Gluheya initial phase or health changed");
-        boss.setHealth(801F);
+        t.assertTrue(boss.getMaxHealth()==1400F&&!boss.secondPhase(),"Gluheya initial phase or health changed");
+        boss.setHealth(701F);
         boss.tick();
         t.assertTrue(!boss.secondPhase()&&boss.action()!=GluheyaBoss.SHIFT,"Premature phase change");
-        boss.setHealth(800F);
+        boss.setHealth(700F);
         boss.tick();
         t.assertTrue(boss.action()==GluheyaBoss.SHIFT,"Phase transition not started");
         boss.tick();
@@ -40,10 +44,10 @@ public final class GluheyaGameTests {
 
     @GameTest(template="empty")
     public static void silenceRingOnlyWhenTargetWithinItsRange(GameTestHelper t){
-        t.assertTrue(GluheyaBoss.phaseOneAttack(2,81D)==GluheyaBoss.SILENCE_RING,"Ring unavailable in range");
-        t.assertTrue(GluheyaBoss.phaseOneAttack(2,121D)==GluheyaBoss.FAST_WAVE,"Ring chosen outside its range");
-        t.assertTrue(GluheyaBoss.phaseOneAttack(1,121D)==GluheyaBoss.LONG_BELL,"Long bell selection changed");
-        t.assertTrue(GluheyaBoss.phaseOneAttack(3,121D)==GluheyaBoss.BELL_STORM,"Bell storm selection changed");
+        t.assertTrue(GluheyaAttackRules.phaseOneAttack(2,81D)==GluheyaBoss.SILENCE_RING,"Ring unavailable in range");
+        t.assertTrue(GluheyaAttackRules.phaseOneAttack(2,121D)==GluheyaBoss.FAST_WAVE,"Ring chosen outside its range");
+        t.assertTrue(GluheyaAttackRules.phaseOneAttack(1,121D)==GluheyaBoss.LONG_BELL,"Long bell selection changed");
+        t.assertTrue(GluheyaAttackRules.phaseOneAttack(3,121D)==GluheyaBoss.BELL_STORM,"Bell storm selection changed");
         t.succeed();
     }
 }

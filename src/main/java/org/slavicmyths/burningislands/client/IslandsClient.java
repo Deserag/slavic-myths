@@ -1,4 +1,7 @@
 package org.slavicmyths.burningislands.client;
+
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;

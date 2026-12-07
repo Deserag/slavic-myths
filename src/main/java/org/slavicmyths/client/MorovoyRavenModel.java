@@ -9,7 +9,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import org.slavicmyths.morovoy.MorovoyRaven;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven;
 
 /**
  * Issue #391: four independently articulated raven wings; 16 model units = one block.

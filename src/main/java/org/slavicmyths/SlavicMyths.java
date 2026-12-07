@@ -62,9 +62,9 @@ public final class SlavicMyths {
         org.slavicmyths.losthalls.HallsContent.init(bus);
         org.slavicmyths.losthalls.HallsWorldgen.init();
         org.slavicmyths.losthalls.HallsBolt.init();
-        org.slavicmyths.losthalls.PostenMob.init(bus);
+        org.slavicmyths.entity.boss.nether.halls.PostenMob.init(bus);
         org.slavicmyths.losthalls.ShadowFace.init();
-        org.slavicmyths.losthalls.ShadowDecoy.init(bus);
+        org.slavicmyths.entity.boss.nether.halls.ShadowDecoy.init(bus);
         org.slavicmyths.blackcinder.ZharenitsaSeals.init();
         org.slavicmyths.blackcinder.CinderWorldgen.init(bus);
         org.slavicmyths.navya.NavyaFeatures.init();
@@ -102,7 +102,7 @@ public final class SlavicMyths {
         org.slavicmyths.dungeon.TrialKeys.init();
         org.slavicmyths.badlands.mine.MountainMineStructure.init();
         org.slavicmyths.badlands.kingdom.MalachiteStructure.init();
-        org.slavicmyths.badlands.kingdom.MalachiteGuard.init(bus);
+        org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard.init(bus);
         org.slavicmyths.badlands.temple.BasiliskTempleStructure.init();
         org.slavicmyths.desert.temple.SunTempleStructure.init();
         org.slavicmyths.desert.oasis.LostOasisStructure.init();
@@ -143,7 +143,6 @@ public final class SlavicMyths {
         org.slavicmyths.morovoy.MorovoyStaff.init();
         org.slavicmyths.morovoy.MorovoyRavenContent.init(bus);
         org.slavicmyths.content.accessories.sisters.SisterArtifacts.init(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.content.accessories.sisters.SisterArtifactCommands::register);
         org.slavicmyths.content.armor.sisters.SistersArmor.init();
         org.slavicmyths.content.runes.sisters.TremorRune.init();
         org.slavicmyths.content.runes.sisters.SisterRunes.init();
@@ -176,7 +175,7 @@ public final class SlavicMyths {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::block);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::rescue);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.badlands.BasiliskStone::leftBlock);
-        bus.addListener(org.slavicmyths.badlands.BasiliskNetwork::register);
+        bus.addListener(org.slavicmyths.entity.boss.badlands.network.BasiliskNetwork::register);
         org.slavicmyths.auka.AukaContent.init(bus);
         org.slavicmyths.sanctuary.SanctuaryContent.init(bus);
         org.slavicmyths.guardians.GuardianContent.init(bus);
@@ -250,8 +249,8 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.hunt.HuntSpawns::placements);
         bus.addListener(org.slavicmyths.world.SpiritSpawns::registerPlacements);
         bus.addListener(org.slavicmyths.world.WildlifeSpawns::placements);
-        bus.addListener(org.slavicmyths.badlands.GriffonBoss::placements);
-        bus.addListener(org.slavicmyths.badlands.GriffonVulture::placements);
+        bus.addListener(org.slavicmyths.entity.boss.badlands.GriffonBoss::placements);
+        bus.addListener(org.slavicmyths.entity.boss.badlands.GriffonVulture::placements);
         bus.addListener(org.slavicmyths.savanna.SavannaSpawns::placements);
         bus.addListener(org.slavicmyths.water.WaterSpawns::placements);
         bus.addListener(org.slavicmyths.world.LandEncounters::placements);

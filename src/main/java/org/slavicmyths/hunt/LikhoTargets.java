@@ -1,4 +1,5 @@
 package org.slavicmyths.hunt;
+import org.slavicmyths.entity.boss.hunt.WorldBoss;
 
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enemy;

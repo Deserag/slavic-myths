@@ -86,7 +86,7 @@ for id,hp in [('pike',8),('carp',6),('crayfish',4)]:stat(id,hp,'UNVERIFIED',0,0,
 
 def klass(row):
     d=row['declaration']
-    if 'wildlife(' in d:return 'org.slavicmyths.entity.WildlifeEntity'
+    if 'wildlife(' in d:return 'org.slavicmyths.entity.creatures.wildlife.WildlifeEntity'
     m=re.search(r'of\(([\w.]+)::new',d) or re.search(r'new ([\w.]+)\(',d)
     if not m:return 'UNVERIFIED'
     name=m[1]

@@ -1,4 +1,8 @@
 package org.slavicmyths.badlands.temple;
+
+import org.slavicmyths.world.structures.StructureTerrain;
+
+import org.slavicmyths.world.structures.StructureRegistry;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -6,12 +10,11 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import org.slavicmyths.swamp.SwampStructures;
 import org.slavicmyths.worldgen.*;
 public final class BasiliskTempleStructure extends Structure {
     public static final MapCodec<BasiliskTempleStructure> CODEC=simpleCodec(BasiliskTempleStructure::new);
-    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<BasiliskTempleStructure>> TYPE=SwampStructures.STRUCTURES.register("basilisk_temple",()->()->CODEC);
-    public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=SwampStructures.PIECES.register("basilisk_temple",()->(ctx,n)->new BasiliskTemplePiece(n));
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructureType<?>,StructureType<BasiliskTempleStructure>> TYPE=StructureRegistry.STRUCTURES.register("basilisk_temple",()->()->CODEC);
+    public static final net.neoforged.neoforge.registries.DeferredHolder<StructurePieceType,StructurePieceType> PIECE=StructureRegistry.PIECES.register("basilisk_temple",()->(ctx,n)->new BasiliskTemplePiece(n));
     public static void init(){}
     public BasiliskTempleStructure(StructureSettings settings){super(settings);}
     @Override public StructureType<?> type(){return TYPE.get();}
@@ -23,12 +26,12 @@ public final class BasiliskTempleStructure extends Structure {
     }
     private Optional<GenerationStub> candidate(GenerationContext c,int x,int z){
         try(var samples=StructureCoverageService.sampleTerrain(c)){
-            int center=StructureCoverageService.baseHeight(c.chunkGenerator(),x,z,Heightmap.Types.OCEAN_FLOOR_WG,c.heightAccessor(),c.randomState());
+            int center=StructureTerrain.cachedHeight(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
             if(!biomes().contains(c.biomeSource().getNoiseBiome(x>>2,center>>2,z>>2,c.randomState().sampler())))return Optional.empty();
             int[] heights=new int[25];int i=0;
             for(int dx=-28;dx<=28;dx+=14)for(int dz=-28;dz<=28;dz+=14){
-                int h=StructureCoverageService.baseHeight(c.chunkGenerator(),x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG,c.heightAccessor(),c.randomState());
-                int water=StructureCoverageService.baseHeight(c.chunkGenerator(),x+dx,z+dz,Heightmap.Types.WORLD_SURFACE_WG,c.heightAccessor(),c.randomState());
+                int h=StructureTerrain.cachedHeight(c,x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG);
+                int water=StructureTerrain.cachedHeight(c,x+dx,z+dz,Heightmap.Types.WORLD_SURFACE_WG);
                 var b=c.biomeSource().getNoiseBiome((x+dx)>>2,h>>2,(z+dz)>>2,c.randomState().sampler());
                 if(h!=water)return Optional.empty();
                 heights[i++]=h;

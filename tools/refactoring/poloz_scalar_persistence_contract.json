@@ -1,0 +1,51 @@
+{
+  "baseline": "3c0f96864162f2af87f282a1449a7e1434e91dbd",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java": [
+      {
+        "old": "if(focus!=null)n.putUUID(\"PolozTarget\",focus);n.putInt(\"PolozPhase\",phase());n.putInt(\"PolozAction\",action());n.putInt(\"PolozAttackAge\",attackAge);n.putInt(\"PolozRest\",rest);n.putIntArray(\"PolozCooldowns\",cooldowns);n.putFloat(\"PolozHeading\",heading);n.putLong(\"PolozPhaseStart\",entityData.get(PHASE_START));n.putBoolean(\"PolozFinished\",finished);",
+        "new": "PolozPersistence.writeState(n,focus,this::phase,this::action,attackAge,rest,cooldowns,heading,()->entityData.get(PHASE_START),finished);"
+      },
+      {
+        "old": "n.putDouble(\"AimX\",aim.x);n.putDouble(\"AimZ\",aim.z);n.putDouble(\"MarkX\",mark.x);n.putDouble(\"MarkY\",mark.y);n.putDouble(\"MarkZ\",mark.z);",
+        "new": "PolozPersistence.writeAim(n,aim,mark);"
+      },
+      {
+        "old": "deferredTarget=n.hasUUID(\"PolozTarget\")?n.getUUID(\"PolozTarget\"):null;entityData.set(PHASE,Math.max(Math.clamp(n.getInt(\"PolozPhase\"),1,3),PolozRules.phase(getHealth())));entityData.set(ACTION,Math.clamp(n.getInt(\"PolozAction\"),0,6));attackAge=Math.clamp(n.getInt(\"PolozAttackAge\"),0,150);entityData.set(CLOCK,(int)level().getGameTime()-attackAge);rest=Math.clamp(n.getInt(\"PolozRest\"),0,1100);PolozPersistence.readCooldowns(n,cooldowns);heading=n.getFloat(\"PolozHeading\");entityData.set(PHASE_START,n.getLong(\"PolozPhaseStart\"));finished=n.getBoolean(\"PolozFinished\");",
+        "new": "var saved=new PolozPersistence.EntityTag(n);deferredTarget=saved.focus();entityData.set(PHASE,saved.phase(this::getHealth));entityData.set(ACTION,saved.action());attackAge=saved.attackAge();entityData.set(CLOCK,(int)level().getGameTime()-attackAge);rest=saved.rest();PolozPersistence.readCooldowns(n,cooldowns);heading=saved.heading();entityData.set(PHASE_START,saved.phaseStart());finished=saved.finished();"
+      },
+      {
+        "old": "aim=new Vec3(n.getDouble(\"AimX\"),0,n.getDouble(\"AimZ\")).normalize();mark=new Vec3(n.getDouble(\"MarkX\"),n.getDouble(\"MarkY\"),n.getDouble(\"MarkZ\"));",
+        "new": "aim=saved.aim();mark=saved.mark();"
+      }
+    ],
+    "src/main/java/org/slavicmyths/poloz/PolozEvent.java": [
+      {
+        "old": "import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozChunkTickets;",
+        "new": "import org.slavicmyths.entity.boss.serpent.poloz.encounter.PolozChunkTickets;\nimport org.slavicmyths.entity.boss.serpent.poloz.persistence.PolozEventPersistence;"
+      },
+      {
+        "old": "@Override public CompoundTag save(CompoundTag n,HolderLookup.Provider lookup){var refundTags=new CompoundTag();hornRefunds.forEach((id,used)->refundTags.putBoolean(id.toString(),used));n.put(\"HornRefunds\",refundTags);var participantTags=new ListTag();for(UUID id:participants)participantTags.add(StringTag.valueOf(id.toString()));n.put(\"Participants\",participantTags);n.putString(\"State\",state.name());if(event!=null)n.putUUID(\"Event\",event);if(boss!=null)n.putUUID(\"Boss\",boss);if(owner!=null)n.putUUID(\"Owner\",owner);if(token!=null)n.putUUID(\"Token\",token);n.putLong(\"Ritual\",ritual.asLong());n.putLong(\"Spawn\",spawn.asLong());n.putInt(\"Elapsed\",elapsed);n.putLong(\"Cooldown\",cooldownUntil);n.putInt(\"Cost\",cost);n.putBoolean(\"PreviousHorn\",previousHorn);n.putBoolean(\"RefundPending\",refundPending);n.putFloat(\"Yaw\",yaw);n.putInt(\"EmptyTicks\",emptyTicks);return n;}",
+        "new": "@Override public CompoundTag save(CompoundTag n,HolderLookup.Provider lookup){return PolozEventPersistence.write(n,this,()->yaw);}"
+      },
+      {
+        "old": "public static PolozEvent load(CompoundTag n,HolderLookup.Provider lookup){var d=new PolozEvent();var refundTags=n.getCompound(\"HornRefunds\");for(String id:refundTags.getAllKeys())try{d.hornRefunds.put(UUID.fromString(id),refundTags.getBoolean(id));}catch(IllegalArgumentException ignored){}for(var participant:n.getList(\"Participants\",Tag.TAG_STRING))try{d.participants.add(UUID.fromString(participant.getAsString()));}catch(IllegalArgumentException ignored){}try{d.state=State.valueOf(n.getString(\"State\"));}catch(IllegalArgumentException ignored){}d.event=n.hasUUID(\"Event\")?n.getUUID(\"Event\"):null;d.boss=n.hasUUID(\"Boss\")?n.getUUID(\"Boss\"):null;d.owner=n.hasUUID(\"Owner\")?n.getUUID(\"Owner\"):null;d.token=n.hasUUID(\"Token\")?n.getUUID(\"Token\"):null;d.ritual=BlockPos.of(n.getLong(\"Ritual\"));d.spawn=BlockPos.of(n.getLong(\"Spawn\"));d.elapsed=Math.max(0,n.getInt(\"Elapsed\"));d.cooldownUntil=n.getLong(\"Cooldown\");d.cost=Math.clamp(n.getInt(\"Cost\"),0,4);d.previousHorn=n.getBoolean(\"PreviousHorn\");d.refundPending=n.getBoolean(\"RefundPending\");d.yaw=n.getFloat(\"Yaw\");d.emptyTicks=Math.clamp(n.getInt(\"EmptyTicks\"),0,6000);return d;}",
+        "new": "public static PolozEvent load(CompoundTag n,HolderLookup.Provider lookup){var d=new PolozEvent();PolozEventPersistence.read(n,d,value->d.yaw=value);return d;}"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/persistence/PolozPersistence.java": [
+      "public static void writeState(CompoundTag n,UUID focus,IntSupplier phase,IntSupplier action,int attackAge,int rest,int[] cooldowns,float heading,LongSupplier phaseStart,boolean finished){if(focus!=null)n.putUUID(\"PolozTarget\",focus);n.putInt(\"PolozPhase\",phase.getAsInt());n.putInt(\"PolozAction\",action.getAsInt());n.putInt(\"PolozAttackAge\",attackAge);n.putInt(\"PolozRest\",rest);n.putIntArray(\"PolozCooldowns\",cooldowns);n.putFloat(\"PolozHeading\",heading);n.putLong(\"PolozPhaseStart\",phaseStart.getAsLong());n.putBoolean(\"PolozFinished\",finished);}",
+      "public static void writeAim(CompoundTag n,Vec3 aim,Vec3 mark){n.putDouble(\"AimX\",aim.x);n.putDouble(\"AimZ\",aim.z);n.putDouble(\"MarkX\",mark.x);n.putDouble(\"MarkY\",mark.y);n.putDouble(\"MarkZ\",mark.z);}",
+      " public record EntityTag(CompoundTag tag){\n  public UUID focus(){return tag.hasUUID(\"PolozTarget\")?tag.getUUID(\"PolozTarget\"):null;}\n  public int phase(DoubleSupplier health){return Math.max(Math.clamp(tag.getInt(\"PolozPhase\"),1,3),PolozRules.phase((float)health.getAsDouble()));}\n  public int action(){return Math.clamp(tag.getInt(\"PolozAction\"),0,6);}\n  public int attackAge(){return Math.clamp(tag.getInt(\"PolozAttackAge\"),0,150);}\n  public int rest(){return Math.clamp(tag.getInt(\"PolozRest\"),0,1100);}\n  public float heading(){return tag.getFloat(\"PolozHeading\");}\n  public long phaseStart(){return tag.getLong(\"PolozPhaseStart\");}\n  public boolean finished(){return tag.getBoolean(\"PolozFinished\");}\n  public Vec3 aim(){return new Vec3(tag.getDouble(\"AimX\"),0,tag.getDouble(\"AimZ\")).normalize();}\n  public Vec3 mark(){return new Vec3(tag.getDouble(\"MarkX\"),tag.getDouble(\"MarkY\"),tag.getDouble(\"MarkZ\"));}\n }"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/persistence/PolozEventPersistence.java": [
+      "public static CompoundTag write(CompoundTag n,PolozEvent d,YawReader yaw){var refundTags=new CompoundTag();d.hornRefunds.forEach((id,used)->refundTags.putBoolean(id.toString(),used));n.put(\"HornRefunds\",refundTags);var participantTags=new ListTag();for(UUID id:d.participants)participantTags.add(StringTag.valueOf(id.toString()));n.put(\"Participants\",participantTags);n.putString(\"State\",d.state.name());if(d.event!=null)n.putUUID(\"Event\",d.event);if(d.boss!=null)n.putUUID(\"Boss\",d.boss);if(d.owner!=null)n.putUUID(\"Owner\",d.owner);if(d.token!=null)n.putUUID(\"Token\",d.token);n.putLong(\"Ritual\",d.ritual.asLong());n.putLong(\"Spawn\",d.spawn.asLong());n.putInt(\"Elapsed\",d.elapsed);n.putLong(\"Cooldown\",d.cooldownUntil);n.putInt(\"Cost\",d.cost);n.putBoolean(\"PreviousHorn\",d.previousHorn);n.putBoolean(\"RefundPending\",d.refundPending);n.putFloat(\"Yaw\",yaw.get());n.putInt(\"EmptyTicks\",d.emptyTicks);return n;}",
+      "public static void read(CompoundTag n,PolozEvent d,YawWriter yaw){var refundTags=n.getCompound(\"HornRefunds\");for(String id:refundTags.getAllKeys())try{d.hornRefunds.put(UUID.fromString(id),refundTags.getBoolean(id));}catch(IllegalArgumentException ignored){}for(var participant:n.getList(\"Participants\",Tag.TAG_STRING))try{d.participants.add(UUID.fromString(participant.getAsString()));}catch(IllegalArgumentException ignored){}try{d.state=PolozEvent.State.valueOf(n.getString(\"State\"));}catch(IllegalArgumentException ignored){}d.event=n.hasUUID(\"Event\")?n.getUUID(\"Event\"):null;d.boss=n.hasUUID(\"Boss\")?n.getUUID(\"Boss\"):null;d.owner=n.hasUUID(\"Owner\")?n.getUUID(\"Owner\"):null;d.token=n.hasUUID(\"Token\")?n.getUUID(\"Token\"):null;d.ritual=BlockPos.of(n.getLong(\"Ritual\"));d.spawn=BlockPos.of(n.getLong(\"Spawn\"));d.elapsed=Math.max(0,n.getInt(\"Elapsed\"));d.cooldownUntil=n.getLong(\"Cooldown\");d.cost=Math.clamp(n.getInt(\"Cost\"),0,4);d.previousHorn=n.getBoolean(\"PreviousHorn\");d.refundPending=n.getBoolean(\"RefundPending\");yaw.set(n.getFloat(\"Yaw\"));d.emptyTicks=Math.clamp(n.getInt(\"EmptyTicks\"),0,6000);}"
+    ]
+  },
+  "root": "src/main/java/org/slavicmyths/entity/boss/serpent/poloz/GreatPoloz.java",
+  "event": "src/main/java/org/slavicmyths/poloz/PolozEvent.java",
+  "owner": "org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz"
+}

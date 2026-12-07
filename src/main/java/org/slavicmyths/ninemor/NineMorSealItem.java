@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;

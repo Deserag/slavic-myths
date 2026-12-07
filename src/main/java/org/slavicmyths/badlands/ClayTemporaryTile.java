@@ -1,4 +1,7 @@
 package org.slavicmyths.badlands;
+
+import org.slavicmyths.entity.boss.badlands.ClayGolem;
+
 import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;

@@ -25,10 +25,10 @@ public final class Feedback183Checks {
  var output=new LinkedHashMap<String,List<Map<String,Object>>>();
  for(String name:List.of("ilya","alyosha","dobrynya","finist")){
   Object model;ModelPart root;Map<String,ModelPart> nodes;
-  if(name.equals("ilya")){var m=new BogatyrClient.Model<org.slavicmyths.bogatyr.CombatEntity>(IlyaMesh.create(),true);model=m;var f=m.getClass().getDeclaredField("nodes");f.setAccessible(true);nodes=(Map<String,ModelPart>)f.get(m);var rf=m.getClass().getDeclaredField("root");rf.setAccessible(true);root=(ModelPart)rf.get(m);}
-  else if(name.equals("alyosha")){var m=new SkimModel<org.slavicmyths.skim.SkimActor>(AlyoshaMesh.create(),false);model=m;root=m.root;nodes=m.nodes;}
+  if(name.equals("ilya")){var m=new BogatyrClient.Model<org.slavicmyths.entity.boss.bogatyr.core.CombatEntity>(IlyaMesh.create(),true);model=m;var f=m.getClass().getDeclaredField("nodes");f.setAccessible(true);nodes=(Map<String,ModelPart>)f.get(m);var rf=m.getClass().getDeclaredField("root");rf.setAccessible(true);root=(ModelPart)rf.get(m);}
+  else if(name.equals("alyosha")){var m=new SkimModel<org.slavicmyths.entity.boss.bogatyr.skim.SkimActor>(AlyoshaMesh.create(),false);model=m;root=m.root;nodes=m.nodes;}
   else if(name.equals("dobrynya")){var m=new WitchModel<net.minecraft.world.entity.LivingEntity>(DobrynyaMesh.create(),0);model=m;root=m.root;nodes=m.nodes;}
-  else {var m=new FinistModel<org.slavicmyths.finist.FalconActor>(FinistMesh.create(),false);model=m;root=m.root;nodes=m.nodes;}
+  else {var m=new FinistModel<org.slavicmyths.entity.boss.bogatyr.finist.FalconActor>(FinistMesh.create(),false);model=m;root=m.root;nodes=m.nodes;}
   Class<? extends Enum> state=(Class<? extends Enum>)Class.forName(name.equals("ilya")?"org.slavicmyths.bogatyr.BogatyrRules$State":name.equals("alyosha")?"org.slavicmyths.skim.SkimAction":name.equals("dobrynya")?"org.slavicmyths.marinka.WitchAction":"org.slavicmyths.finist.FalconAction");
   String weapon=name.equals("ilya")?"mace":name.equals("alyosha")?"saber":name.equals("dobrynya")?"spear":"weapon";
   check(connected(nodes.get(weapon)),"Disconnected production weapon cube components: "+name);

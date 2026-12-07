@@ -1,4 +1,9 @@
 package org.slavicmyths.badlands;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
+
+import org.slavicmyths.entity.boss.badlands.Basilisk;
+
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -7,8 +12,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.combat.BossBarPalette;
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import org.slavicmyths.entity.boss.shared.BossBarPalette;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 
 @GameTestHolder("slavicmyths_accessories278")
 @PrefixGameTestTemplate(false)

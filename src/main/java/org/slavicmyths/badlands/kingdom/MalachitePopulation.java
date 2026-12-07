@@ -1,5 +1,8 @@
 package org.slavicmyths.badlands.kingdom;
 
+import org.slavicmyths.entity.boss.badlands.kingdom.MalachiteGuard;
+
+
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.core.*;

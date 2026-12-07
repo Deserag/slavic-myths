@@ -1,4 +1,7 @@
 package org.slavicmyths.navya;
+
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.*;

@@ -1,4 +1,7 @@
 package org.slavicmyths.kurgan;
+
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.*;

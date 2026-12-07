@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;

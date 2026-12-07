@@ -2,6 +2,10 @@ package org.slavicmyths.verify;
 import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
 import org.slavicmyths.content.runes.netherboss.NetherBossRunes;
 
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
+
+
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.*;

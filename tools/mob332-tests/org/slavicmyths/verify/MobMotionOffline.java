@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
+
 import java.util.*;
 import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.client.MobMotion;
@@ -21,7 +24,7 @@ public final class MobMotionOffline {
   NavyaPose.pose(rig,NavyaContent.Kind.CRAWLER,NavyaMob.Action.IDLE,0,0,2,.8F,0,0,0,0);
   check(Math.abs(rig.nodes().get("shin_left0").zRot-rig.nodes().get("shin_left1").zRot)>.01,"synchronous legs");
   var coal=new org.slavicmyths.blackcinder.client.CinderModel(com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(MobMotionOffline.class.getResourceAsStream("/assets/slavicmyths/cinder_rigs/coal_crawler.json"),java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject());
-  for(int sample=0;sample<192;sample++){float walk=sample*.2F;NavyaPose.pose(rig,NavyaContent.Kind.CRAWLER,NavyaMob.Action.IDLE,0,sample,walk,.8F,0,0,0,0);coal.pose(org.slavicmyths.blackcinder.CinderContent.Kind.COAL_CRAWLER,org.slavicmyths.blackcinder.CinderMob.Action.IDLE,0,false,false,walk,.8F,sample,0,0,0,0);
+  for(int sample=0;sample<192;sample++){float walk=sample*.2F;NavyaPose.pose(rig,NavyaContent.Kind.CRAWLER,NavyaMob.Action.IDLE,0,sample,walk,.8F,0,0,0,0);coal.pose(org.slavicmyths.blackcinder.CinderContent.Kind.COAL_CRAWLER,org.slavicmyths.entity.boss.nether.cinder.CinderMob.Action.IDLE,0,false,false,walk,.8F,sample,0,0,0,0);
    for(int side=0;side<2;side++)for(int leg=0;leg<4;leg++){float phase=walk*.8F+((side+leg)%2)*(float)Math.PI;float y=sole(rig.root(),"toe_"+(side==0?"left":"right")+leg,2);if(!MobMotion.step(phase,.6F,7,3.5F).swing())check(Math.abs(y-24)<.002,"bone sole drift "+y);}
    for(int leg=0;leg<4;leg++){float phase=walk*.55F+((leg==0||leg==3)?0:(float)Math.PI);float y=sole(coal.root(),"foot"+leg,1);if(!MobMotion.step(phase,.72F,7,3.5F).swing())check(Math.abs(y-24)<.002,"coal sole drift "+y);}
   }

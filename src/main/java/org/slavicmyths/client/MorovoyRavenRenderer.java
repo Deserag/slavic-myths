@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.morovoy.MorovoyRaven;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven;
 import org.slavicmyths.morovoy.MorovoyRavenContent;
 
 /**

@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import org.slavicmyths.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
 import org.slavicmyths.marine.StratimBirdContent;
 
 public final class StratimBirdRenderer extends MobRenderer<StratimBirdEntity,StratimBirdModel>{

@@ -1,5 +1,9 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;

@@ -61,7 +61,7 @@ public final class WinterArchitectureGameTests {
         t.assertTrue(org.slavicmyths.rpg.PathData.data(bowPlayer).getLong("CD_winter_bow_2")==bowPlayer.server.overworld().getGameTime()+100,"Winter ice arrow cooldown");
         bowHandler.onWeaponAction(bowPlayer,bow,WeaponInputHandler.Action.SHIFT_LEFT_CLICK);
         t.assertTrue(arrows(bowPlayer)==1 && bow.getDamageValue()==1,"Winter ice arrow repeated cost");
-        for(var shard:t.getLevel().getEntitiesOfClass(org.slavicmyths.morozko.FrostShard.class,bowPlayer.getBoundingBox().inflate(4),entity->entity.getOwner()==bowPlayer))shard.discard();
+        for(var shard:t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.boss.winter.morozko.FrostShard.class,bowPlayer.getBoundingBox().inflate(4),entity->entity.getOwner()==bowPlayer))shard.discard();
 
         var volleyPlayer=Issue217GameTests.player(t,"WinterVolley");
         var volley=Issue225GameTests.item("winter_hunt_bow");
@@ -91,7 +91,7 @@ public final class WinterArchitectureGameTests {
             t.assertTrue(org.slavicmyths.rpg.PathData.data(crossPlayer).getLong("CD_winter_crossbow_fire")==crossPlayer.server.overworld().getGameTime()+25,"Crossbow fire cooldown");
             handler.onWeaponAction(crossPlayer,crossbow,WeaponInputHandler.Action.SHIFT_LEFT_CLICK);
             t.assertTrue(arrows(crossPlayer)==1 && crossbow.getDamageValue()==1,"Crossbow repeated fire cost");
-            for(var shard:t.getLevel().getEntitiesOfClass(org.slavicmyths.morozko.FrostShard.class,crossPlayer.getBoundingBox().inflate(64),entity->entity.getOwner()==crossPlayer||entity.getOwner()==bowPlayer))shard.discard();
+            for(var shard:t.getLevel().getEntitiesOfClass(org.slavicmyths.entity.boss.winter.morozko.FrostShard.class,crossPlayer.getBoundingBox().inflate(64),entity->entity.getOwner()==crossPlayer||entity.getOwner()==bowPlayer))shard.discard();
             t.succeed();
         });
     }

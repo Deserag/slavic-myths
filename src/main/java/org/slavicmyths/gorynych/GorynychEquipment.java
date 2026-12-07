@@ -1,4 +1,8 @@
 package org.slavicmyths.gorynych;
+
+import org.slavicmyths.entity.boss.serpent.gorynych.BreathCloud;
+import org.slavicmyths.entity.boss.serpent.gorynych.Gorynych;
+
 import java.util.*;
 import net.minecraft.nbt.*;
 import net.minecraft.server.level.*;

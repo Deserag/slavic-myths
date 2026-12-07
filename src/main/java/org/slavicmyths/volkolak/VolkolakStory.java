@@ -1,4 +1,9 @@
 package org.slavicmyths.volkolak;
+
+import org.slavicmyths.entity.boss.hunt.CursedVolkolak;
+
+
+import org.slavicmyths.world.biomes.BiomePolicies;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.core.*;
@@ -17,7 +22,7 @@ import org.slavicmyths.registry.*;
 public final class VolkolakStory {
  public static String phase(ServerPlayer p){String value=GreyWolfStory.quest(p,3).getString("Phase");return value.isEmpty()?"TRACK":value;}
  public static VolkolakRecords.Encounter record(ServerPlayer p){var q=GreyWolfStory.quest(p,3);return q.hasUUID("Encounter")?VolkolakRecords.get(p.getServer().overworld()).encounters.get(q.getUUID("Encounter")):null;}
- private static boolean forest(ServerLevel w,BlockPos pos){var biome=w.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(pos.getX()>>2,16,pos.getZ()>>2,w.getChunkSource().randomState().sampler());return biome.is(BiomeTags.IS_FOREST)||biome.is(BiomeTags.IS_TAIGA);}
+ private static boolean forest(ServerLevel w,BlockPos pos){var biome=w.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(pos.getX()>>2,16,pos.getZ()>>2,w.getChunkSource().randomState().sampler());return BiomePolicies.isVanillaForestOrTaiga(biome);}
  public static BlockPos hint(BlockPos pos,long seed,int min,int max){var r=new Random(seed);double a=r.nextDouble()*Math.PI*2,d=min+r.nextDouble()*(max-min);return new BlockPos((int)Math.round((pos.getX()+Math.cos(a)*d)/20)*20,64,(int)Math.round((pos.getZ()+Math.sin(a)*d)/20)*20);}
  public static void ensure(ServerPlayer p,BlockPos wolf){if(p.level().dimension()!=Level.OVERWORLD||GreyWolfStory.stage(p,3)!=GreyWolfStory.Stage.ACTIVE)return;var w=p.serverLevel();var data=VolkolakRecords.get(w);var q=GreyWolfStory.quest(p,3);var e=record(p);
   if(e==null){UUID id=UUID.nameUUIDFromBytes((w.getSeed()+":"+wolf.asLong()).getBytes(StandardCharsets.UTF_8));e=data.encounters.get(id);if(e==null){if(data.encounters.size()>=4096)return;var r=new Random(w.getSeed()^wolf.asLong()^0x143L);for(int n=0;n<128;n++){double a=r.nextDouble()*Math.PI*2,d=720+r.nextDouble()*760;BlockPos candidate=wolf.offset((int)(Math.cos(a)*d),0,(int)(Math.sin(a)*d));if(!forest(w,candidate)||!w.getWorldBorder().isWithinBounds(candidate))continue;e=new VolkolakRecords.Encounter();e.id=id;e.wolf=wolf;e.anchor=new BlockPos(candidate.getX(),0,candidate.getZ());data.encounters.put(id,e);data.setDirty();break;}}if(e==null)return;q.putUUID("Encounter",e.id);q.putLong("Hint",hint(e.anchor,e.id.getLeastSignificantBits()^p.getUUID().getLeastSignificantBits(),130,230).asLong());q.putString("Phase",e.stage.equals("ESCAPED")||e.stage.equals("RESOLVED")?"FIND_CURSE":"TRACK");}

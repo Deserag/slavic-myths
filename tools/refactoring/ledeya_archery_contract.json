@@ -1,0 +1,57 @@
+{
+  "baseline": "94e56428a31ee20beca6cad0bb8759c8231f356d",
+  "path": "src/main/java/org/slavicmyths/entity/boss/sisters/LedeyaBoss.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;",
+      "new": "import org.slavicmyths.entity.boss.sisters.rules.SistersEntityAttributes;\nimport org.slavicmyths.entity.boss.sisters.combat.LedeyaArchery;"
+    },
+    {
+      "old": "private final java.util.ArrayList<Arrow> signals = new java.util.ArrayList<>(3);",
+      "new": "private final LedeyaArchery archery = new LedeyaArchery();"
+    },
+    {
+      "old": "private Arrow arrow(Vec3 origin, double damage, boolean tipped) {\n        ItemStack stack = new ItemStack(tipped ? Items.TIPPED_ARROW : Items.ARROW);\n        if (tipped) {\n            MobEffectInstance effect = switch (getRandom().nextInt(4)) {\n                case 0 -> new MobEffectInstance(MobEffects.POISON, 90);\n                case 1 -> new MobEffectInstance(MobEffects.WITHER, 65);\n                case 2 -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 1);\n                default -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 70, 1);\n            };\n            stack.set(DataComponents.POTION_CONTENTS, new PotionContents(\n                Optional.empty(), Optional.empty(), List.of(effect)));\n        }\n        Arrow arrow = new Arrow(level(), this, stack, new ItemStack(Items.BOW));\n        arrow.setPos(origin.x, origin.y, origin.z);\n        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;\n        arrow.setBaseDamage(damage);\n        return arrow;\n    }",
+      "new": "private Arrow arrow(Vec3 origin,double damage,boolean tipped){return LedeyaArchery.arrow(this,origin,damage,tipped);}"
+    },
+    {
+      "old": "private void fireAt(LivingEntity target, boolean rapid) {\n        Vec3 origin = position().add(0, 3.55, 0);\n        Vec3 aim = target.getEyePosition().subtract(origin);\n        double lift = aim.horizontalDistance() * .11;\n        Arrow arrow = arrow(origin, rapid ? 1.4 : 2.6, true);\n        arrow.shoot(aim.x, aim.y + lift, aim.z, rapid ? 2.1F : 2.4F, rapid ? 3F : .7F);\n        if (level().addFreshEntity(arrow)) playSound(SoundEvents.ARROW_SHOOT, 1F, rapid ? 1.22F : .9F);\n    }",
+      "new": "private void fireAt(LivingEntity target,boolean rapid){LedeyaArchery.fireAt(this,target,rapid);}"
+    },
+    {
+      "old": "private boolean clearColumn(Vec3 bottom, Vec3 top) {\n        return level().hasChunkAt(BlockPos.containing(top))\n            && level().clip(new ClipContext(bottom, top, ClipContext.Block.COLLIDER,\n                ClipContext.Fluid.NONE, this)).getType() == HitResult.Type.MISS;\n    }",
+      "new": "private boolean clearColumn(Vec3 bottom,Vec3 top){return LedeyaArchery.clearColumn(this,bottom,top);}"
+    },
+    {
+      "old": "private void warnRain(ServerLevel world) {\n        for (int i = 0; i < 12; i++) {\n            double angle = i * Math.PI / 6;\n            world.sendParticles(ParticleTypes.SNOWFLAKE, rainCenter.x + 2.3 * Math.cos(angle),\n                rainCenter.y + .1, rainCenter.z + 2.3 * Math.sin(angle), 1, 0, 0, 0, 0);\n        }\n    }",
+      "new": "private void warnRain(ServerLevel world){LedeyaArchery.warnRain(world,rainCenter);}"
+    },
+    {
+      "old": "private void releaseRain(ServerLevel world) {\n        for (int i = 0; i < 9; i++) {\n            double angle = i * Math.PI / 4;\n            double radius = i == 8 ? 0 : 1.75;\n            Vec3 floor = rainCenter.add(radius * Math.cos(angle), 0, radius * Math.sin(angle));\n            Vec3 origin = floor.add(0, 8, 0);\n            if (!clearColumn(floor, origin)) continue;\n            Arrow arrow = arrow(origin, 1.9, true);\n            arrow.shoot(0, -1, 0, 1.25F, 0);\n            world.addFreshEntity(arrow);\n        }\n        world.playSound(null, BlockPos.containing(rainCenter), SoundEvents.ARROW_SHOOT, getSoundSource(), 1F, .78F);\n    }",
+      "new": "private void releaseRain(ServerLevel world){LedeyaArchery.releaseRain(this,world,()->rainCenter,this::getSoundSource);}"
+    },
+    {
+      "old": "private void clearSignals() {\n        signals.forEach(Arrow::discard);\n        signals.clear();\n    }",
+      "new": "private void clearSignals(){archery.clearSignals();}"
+    },
+    {
+      "old": "                    for (int i = -1; i <= 1; i++) {\n                        Arrow signal = arrow(origin, 0, false);\n                        signal.shoot(i * .13, 1, 0, 1.15F, 0);\n                        if (world.addFreshEntity(signal)) signals.add(signal);\n                    }\n",
+      "new": "                    archery.fireSignals(this,world,origin);\n"
+    },
+    {
+      "old": "!signals.isEmpty()",
+      "new": "archery.hasSignals()"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/sisters/combat/LedeyaArchery.java": [
+      "public static Arrow arrow(LedeyaBoss boss,Vec3 origin,double damage,boolean tipped){\n        ItemStack stack = new ItemStack(tipped ? Items.TIPPED_ARROW : Items.ARROW);\n        if (tipped) {\n            MobEffectInstance effect = switch (boss.getRandom().nextInt(4)) {\n                case 0 -> new MobEffectInstance(MobEffects.POISON, 90);\n                case 1 -> new MobEffectInstance(MobEffects.WITHER, 65);\n                case 2 -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 90, 1);\n                default -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 70, 1);\n            };\n            stack.set(DataComponents.POTION_CONTENTS, new PotionContents(\n                Optional.empty(), Optional.empty(), List.of(effect)));\n        }\n        Arrow arrow = new Arrow(boss.level(), boss, stack, new ItemStack(Items.BOW));\n        arrow.setPos(origin.x, origin.y, origin.z);\n        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;\n        arrow.setBaseDamage(damage);\n        return arrow;\n    }",
+      "public static void fireAt(LedeyaBoss boss,LivingEntity target,boolean rapid){\n        Vec3 origin = boss.position().add(0, 3.55, 0);\n        Vec3 aim = target.getEyePosition().subtract(origin);\n        double lift = aim.horizontalDistance() * .11;\n        Arrow arrow = arrow(boss,origin, rapid ? 1.4 : 2.6, true);\n        arrow.shoot(aim.x, aim.y + lift, aim.z, rapid ? 2.1F : 2.4F, rapid ? 3F : .7F);\n        if (boss.level().addFreshEntity(arrow)) boss.playSound(SoundEvents.ARROW_SHOOT, 1F, rapid ? 1.22F : .9F);\n    }",
+      "public static boolean clearColumn(LedeyaBoss boss,Vec3 bottom,Vec3 top){\n        return boss.level().hasChunkAt(BlockPos.containing(top))\n            && boss.level().clip(new ClipContext(bottom, top, ClipContext.Block.COLLIDER,\n                ClipContext.Fluid.NONE, boss)).getType() == HitResult.Type.MISS;\n    }",
+      "public static void warnRain(ServerLevel world,Vec3 rainCenter){\n        for (int i = 0; i < 12; i++) {\n            double angle = i * Math.PI / 6;\n            world.sendParticles(ParticleTypes.SNOWFLAKE, rainCenter.x + 2.3 * Math.cos(angle),\n                rainCenter.y + .1, rainCenter.z + 2.3 * Math.sin(angle), 1, 0, 0, 0, 0);\n        }\n    }",
+      "public static void releaseRain(LedeyaBoss boss,ServerLevel world,Supplier<Vec3> center,Supplier<SoundSource> soundSource){\n        for (int i = 0; i < 9; i++) {\n            double angle = i * Math.PI / 4;\n            double radius = i == 8 ? 0 : 1.75;\n            Vec3 floor = center.get().add(radius * Math.cos(angle), 0, radius * Math.sin(angle));\n            Vec3 origin = floor.add(0, 8, 0);\n            if (!clearColumn(boss,floor, origin)) continue;\n            Arrow arrow = arrow(boss,origin, 1.9, true);\n            arrow.shoot(0, -1, 0, 1.25F, 0);\n            world.addFreshEntity(arrow);\n        }\n        world.playSound(null, BlockPos.containing(center.get()), SoundEvents.ARROW_SHOOT, soundSource.get(), 1F, .78F);\n    }",
+      "public void clearSignals(){\n        signals.forEach(Arrow::discard);\n        signals.clear();\n    }",
+      "public void fireSignals(LedeyaBoss boss,ServerLevel world,Vec3 origin){\n                    for (int i = -1; i <= 1; i++) {\n                        Arrow signal = arrow(boss,origin, 0, false);\n                        signal.shoot(i * .13, 1, 0, 1.15F, 0);\n                        if (world.addFreshEntity(signal)) signals.add(signal);\n                    }\n    }"
+    ]
+  }
+}

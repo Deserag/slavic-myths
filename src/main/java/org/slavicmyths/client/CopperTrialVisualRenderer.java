@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.slavicmyths.badlands.kingdom.CopperTrialVisual;
+import org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialVisual;
 
 /** Stepped crystal/ore meshes; no world block changes, no per-frame mesh allocation. */
 public final class CopperTrialVisualRenderer extends EntityRenderer<CopperTrialVisual> {

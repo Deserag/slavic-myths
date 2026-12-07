@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.creatures.water.RusalkaEntity;
 
 import java.util.*;
 import com.mojang.blaze3d.vertex.*;

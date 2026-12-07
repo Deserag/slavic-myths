@@ -1,4 +1,8 @@
 package org.slavicmyths.bogatyr;
+
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
 import java.util.EnumSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.goal.Goal;

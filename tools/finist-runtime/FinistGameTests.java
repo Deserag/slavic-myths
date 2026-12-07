@@ -1,4 +1,8 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+import org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity;
+
 import java.util.*;import net.minecraft.core.BlockPos;import net.minecraft.gametest.framework.*;import net.minecraft.nbt.CompoundTag;import net.minecraft.server.level.*;import net.minecraft.world.entity.*;import net.minecraft.world.item.*;import net.minecraft.world.level.GameType;import net.minecraft.world.level.block.Blocks;import net.minecraft.world.phys.Vec3;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.finist.*;import org.slavicmyths.skim.*;
 @GameTestHolder("slavicmyths_finist") @PrefixGameTestTemplate(false)
 public final class FinistGameTests {

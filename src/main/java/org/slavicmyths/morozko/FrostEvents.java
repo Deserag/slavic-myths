@@ -1,4 +1,9 @@
 package org.slavicmyths.morozko;
+
+import org.slavicmyths.entity.boss.winter.morozko.IceDouble;
+import org.slavicmyths.entity.boss.winter.morozko.Morozko;
+import org.slavicmyths.entity.boss.winter.morozko.PlayerDouble;
+
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.effect.*;

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import org.slavicmyths.entity.BannikEntity;
+import org.slavicmyths.entity.creatures.spirits.BannikEntity;
 public final class BathStoveBlock extends Block {
     public BathStoveBlock(Properties p){super(p);}
     @Override public InteractionResult useWithoutItem(BlockState s,Level w,BlockPos pos,Player p,BlockHitResult hit){return useItemOn(p.getItemInHand(InteractionHand.MAIN_HAND),s,w,pos,p,InteractionHand.MAIN_HAND,hit).result();}

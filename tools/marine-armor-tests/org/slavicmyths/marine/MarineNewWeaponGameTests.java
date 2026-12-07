@@ -184,12 +184,12 @@ public final class MarineNewWeaponGameTests {
  } @GameTest(template="empty",timeoutTicks=40) public static void higherMorRetaliatesInsteadOfSwitchingToNearbyPlayer(GameTestHelper t){
   var p=player(t);var cow=target(t);
   var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","ovinnik"));
-  var boss=(org.slavicmyths.entity.LandSpiritEntity)type.create(t.getLevel());
+  var boss=(org.slavicmyths.entity.creatures.spirits.LandSpiritEntity)type.create(t.getLevel());
   boss.moveTo(cow.getX()+2,cow.getY(),cow.getZ());boss.setHealth(boss.getMaxHealth());boss.morSync(2,0,0);boss.tickCount=10;t.getLevel().addFreshEntity(boss);
   t.assertTrue(!org.slavicmyths.mor.MorRetaliation.valid(boss,cow),"Passive bystander became retaliation target");
   boss.setLastHurtByMob(cow);boss.setTarget(p);
   t.assertTrue(org.slavicmyths.mor.MorRetaliation.valid(boss,cow),"Real non-player aggressor rejected");
-  new org.slavicmyths.mor.HigherMor(boss).tick();
+  new org.slavicmyths.entity.boss.mor.higher.HigherMor(boss).tick();
   t.assertTrue(boss.getTarget()==cow,"Nearby player overrode the attacking mob");
   boss.tickCount+=201;
   t.assertTrue(!org.slavicmyths.mor.MorRetaliation.valid(boss,cow),"Expired provocation retained forever");
@@ -205,7 +205,7 @@ public final class MarineNewWeaponGameTests {
    t.assertTrue(boss.getTarget()==tank,"Boss switched immediately inside minimum focus time");
   });
   t.runAfterDelay(85,()->{
-   t.assertTrue(boss.getTarget()==striker,"Boss ignored high damage: sight="+boss.hasLineOfSight(striker)+" found="+(t.getLevel().getPlayerByUUID(striker.getUUID())==striker)+" age="+boss.tickCount+" target="+boss.getTarget()+" busy="+org.slavicmyths.combat.BossThreat.attacking(boss)+" health="+boss.getHealth());
+   t.assertTrue(boss.getTarget()==striker,"Boss ignored high damage: sight="+boss.hasLineOfSight(striker)+" found="+(t.getLevel().getPlayerByUUID(striker.getUUID())==striker)+" age="+boss.tickCount+" target="+boss.getTarget()+" busy="+org.slavicmyths.entity.boss.targeting.BossThreat.attacking(boss)+" health="+boss.getHealth());
    boss.invulnerableTime=0;boss.hurt(tank.damageSources().playerAttack(tank),1);
    t.assertTrue(boss.getTarget()==striker,"Tiny hit caused target oscillation");
    boss.discard();tank.discard();striker.discard();t.succeed();
@@ -226,7 +226,7 @@ public final class MarineNewWeaponGameTests {
  @GameTest(template="empty",timeoutTicks=140) public static void morovoyFireZmeyFinishesDeathAndDisappears(GameTestHelper t){
   var boss=org.slavicmyths.morovoy.MorovoyFireZmeyContent.BOSS.get().create(t.getLevel());boss.moveTo(t.absoluteVec(new Vec3(3,10,3)));boss.setNoAi(true);t.getLevel().addFreshEntity(boss);
   boss.die(boss.damageSources().genericKill());
-  t.assertTrue(boss.state()==org.slavicmyths.morovoy.MorovoyFireZmey.DYING,"Death animation did not begin");
+  t.assertTrue(boss.state()==org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey.DYING,"Death animation did not begin");
   t.runAfterDelay(110,()->{t.assertTrue(boss.isRemoved(),"Fire serpent corpse remained after death animation");t.succeed();});
  } @GameTest(template="empty",timeoutTicks=40) public static void aquaticEggCannotLeaveBossOnDryLand(GameTestHelper t){
   var boss=ZhelvaContent.BOSS.get().create(t.getLevel());boss.moveTo(t.absoluteVec(new Vec3(3,10,3)));
@@ -241,12 +241,12 @@ public final class MarineNewWeaponGameTests {
  }
  @GameTest(template="empty",timeoutTicks=40) public static void bossBarsShowLogicalHealthAndKeepTierColor(GameTestHelper t){
   var boss=org.slavicmyths.sisters.SistersContent.LOMEYA.get().create(t.getLevel());
-  var bar=new org.slavicmyths.combat.CreatureBossBar(boss,net.minecraft.network.chat.Component.literal("Ломея"),net.minecraft.world.BossEvent.BossBarColor.RED,net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
+  var bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(boss,net.minecraft.network.chat.Component.literal("Ломея"),net.minecraft.world.BossEvent.BossBarColor.RED,net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
   bar.setProgress(.5F);bar.setColor(net.minecraft.world.BossEvent.BossBarColor.BLUE);
   t.assertTrue(bar.getName().getString().contains("1000 / 2000 HP"),"Numeric boss health is wrong");
   t.assertTrue(bar.getColor()==net.minecraft.world.BossEvent.BossBarColor.PURPLE,"Phase change overrode tier color");
   var zmey=org.slavicmyths.morovoy.MorovoyFireZmeyContent.BOSS.get().create(t.getLevel());
-  var scaled=new org.slavicmyths.combat.CreatureBossBar(zmey,net.minecraft.network.chat.Component.literal("Змей"),net.minecraft.world.BossEvent.BossBarColor.RED,net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);scaled.setProgress(.5F);
+  var scaled=new org.slavicmyths.entity.boss.shared.CreatureBossBar(zmey,net.minecraft.network.chat.Component.literal("Змей"),net.minecraft.world.BossEvent.BossBarColor.RED,net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);scaled.setProgress(.5F);
   t.assertTrue(scaled.getName().getString().contains("1100 / 2200 HP"),"Internal capped health leaked into the boss label");boss.discard();zmey.discard();t.succeed();
  } @GameTest(template="empty",timeoutTicks=40) public static void pairedSistersUseRoleHealthWithoutChangingSoloSisters(GameTestHelper t){
   var world=t.getLevel();
@@ -320,7 +320,7 @@ public final class MarineNewWeaponGameTests {
  }
  @GameTest(template="empty",timeoutTicks=60)
  public static void lomeyaDamagesMobRetaliationTarget(GameTestHelper t){
-  var boss=(org.slavicmyths.sisters.LomeyaBoss)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","lomeya")).create(t.getLevel());
+  var boss=(org.slavicmyths.entity.boss.sisters.LomeyaBoss)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","lomeya")).create(t.getLevel());
   var cow=target(t);boss.moveTo(cow.position().add(0,0,-2));boss.setYRot(0);boss.setLastHurtByMob(cow);boss.setTarget(cow);
   try{var damage=boss.getClass().getDeclaredMethod("damage",net.minecraft.world.entity.LivingEntity.class,float.class,boolean.class);damage.setAccessible(true);damage.invoke(boss,cow,10F,false);}catch(ReflectiveOperationException e){throw new RuntimeException(e);}
   t.assertTrue(cow.getHealth()<100,"Lomeya selected a mob but could not damage it");cow.discard();boss.discard();t.succeed();
@@ -339,12 +339,12 @@ public final class MarineNewWeaponGameTests {
  } @GameTest(template="empty",timeoutTicks=40)
  public static void posadBossesDamageMobTargets(GameTestHelper t){
   for(String id:new String[]{"cursed_mytar","bauk"}){
-   var boss=(org.slavicmyths.posad.boss.PosadBoss)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",id)).create(t.getLevel());
+   var boss=(org.slavicmyths.entity.boss.nether.posad.PosadBoss)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",id)).create(t.getLevel());
    var cow=target(t);boss.moveTo(cow.position().add(0,0,-2));boss.setYRot(0);boss.setLastHurtByMob(cow);boss.setTarget(cow);
    try{
-    var begin=boss.getClass().getDeclaredMethod("begin",org.slavicmyths.posad.boss.PosadBoss.Move.class,int.class,int.class);begin.setAccessible(true);
+    var begin=boss.getClass().getDeclaredMethod("begin",org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.class,int.class,int.class);begin.setAccessible(true);
     var hit=boss.getClass().getDeclaredMethod("applyHit");hit.setAccessible(true);
-    for(var move:id.equals("cursed_mytar")?new org.slavicmyths.posad.boss.PosadBoss.Move[]{org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_SICKLE,org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_COINS,org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_CHAIN}:new org.slavicmyths.posad.boss.PosadBoss.Move[]{org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_BITE,org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_PAW,org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_SLAM,org.slavicmyths.posad.boss.PosadBoss.Move.WINDUP_GRAB}){
+    for(var move:id.equals("cursed_mytar")?new org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move[]{org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_SICKLE,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_COINS,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_CHAIN}:new org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move[]{org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_BITE,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_PAW,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_SLAM,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_GRAB}){
      cow.invulnerableTime=0;cow.setHealth(100);begin.invoke(boss,move,40,20);hit.invoke(boss);
      t.assertTrue(cow.getHealth()<100,id+" cannot hit mob with "+move);
     }

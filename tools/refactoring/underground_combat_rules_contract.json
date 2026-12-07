@@ -1,0 +1,45 @@
+{
+  "baseline": "ca760cd3b61aa5979f711a2ebb720fa2ea7d7235",
+  "edits": {
+    "src/main/java/org/slavicmyths/underground/EncounterRules.java": [
+      {
+        "old": " public static final float HEAVY_DAMAGE=32,STONE_DAMAGE=5.5F;",
+        "new": " public static final float HEAVY_DAMAGE=org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules.HEAVY_DAMAGE,STONE_DAMAGE=org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules.STONE_DAMAGE;"
+      },
+      {
+        "old": " public static boolean inCone(double dot,double distance,boolean controlled){return distance<=3.1&&dot>=Math.cos(Math.toRadians(55))&&!controlled;}",
+        "new": " public static boolean inCone(double dot,double distance,boolean controlled){return org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules.inCone(dot,distance,controlled);}"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/ThrownStone.java": [
+      {
+        "old": "import org.slavicmyths.underground.EncounterRules;",
+        "new": "import org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules;"
+      },
+      {
+        "old": "EncounterRules.STONE_DAMAGE",
+        "new": "UndergroundAttackRules.STONE_DAMAGE"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/combat/LargePodzemnikCombat.java": [
+      {
+        "old": "import org.slavicmyths.underground.EncounterRules;",
+        "new": "import org.slavicmyths.entity.boss.underground.rules.UndergroundAttackRules;"
+      },
+      {
+        "old": "EncounterRules.inCone",
+        "new": "UndergroundAttackRules.inCone"
+      },
+      {
+        "old": "EncounterRules.HEAVY_DAMAGE",
+        "new": "UndergroundAttackRules.HEAVY_DAMAGE"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/rules/UndergroundAttackRules.java": [
+      " public static final float HEAVY_DAMAGE=32,STONE_DAMAGE=5.5F;",
+      " public static boolean inCone(double dot,double distance,boolean controlled){return distance<=3.1&&dot>=Math.cos(Math.toRadians(55))&&!controlled;}"
+    ]
+  }
+}

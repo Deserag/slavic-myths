@@ -1,4 +1,7 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.serpent.poloz.PolozStoneSpike;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;

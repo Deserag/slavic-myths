@@ -1,4 +1,8 @@
 package org.slavicmyths.hellqa;
+
+import org.slavicmyths.entity.boss.nether.halls.PostenMob;
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
 import java.util.*;import net.minecraft.core.*;import net.minecraft.gametest.framework.*;import net.minecraft.server.level.*;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.level.*;import net.minecraft.world.level.block.*;import net.minecraft.nbt.*;import net.neoforged.neoforge.gametest.*;import org.slavicmyths.burningislands.*;import org.slavicmyths.losthalls.*;import org.slavicmyths.trophy.*;
 @GameTestHolder("slavicmyths_hellqa") @PrefixGameTestTemplate(false)
 public final class HellBossQaTests {

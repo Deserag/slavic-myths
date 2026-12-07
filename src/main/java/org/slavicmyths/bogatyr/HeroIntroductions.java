@@ -1,5 +1,9 @@
 package org.slavicmyths.bogatyr;
 
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+import org.slavicmyths.entity.boss.bogatyr.core.IlyaEntity;
+
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -78,11 +82,11 @@ public final class HeroIntroductions {
  }
  private static void consume(ServerPlayer p,Item item,int count){for(int i=0;i<p.getInventory().getContainerSize()&&count>0;i++){var s=p.getInventory().getItem(i);if(s.is(item)){int take=Math.min(count,s.getCount());s.shrink(take);count-=take;}}p.getInventory().setChanged();}
  private static void clearMeeting(ServerLevel w,Mob npc,String hero){var data=TaleData.get(w);var participants=npc.getPersistentData().getCompound("HeroParticipants");for(String key:participants.getAllKeys())try{UUID player=UUID.fromString(key);var n=state(data,player,hero);if(n.hasUUID("Npc")&&n.getUUID("Npc").equals(npc.getUUID())){n.remove("Npc");if(!n.getBoolean("Helped"))n.remove("Met");data.player(player).getCompound("Hints").remove(entry(hero));}}catch(IllegalArgumentException ignored){}data.setDirty();}
- private static String bossHero(LivingEntity e){return e instanceof IdolishcheEntity?IDS.get(0):e instanceof org.slavicmyths.marinka.MarinkaEntity?IDS.get(1):e instanceof org.slavicmyths.skim.SkimBeastEntity?IDS.get(2):e instanceof org.slavicmyths.finist.KartausEntity?IDS.get(3):null;}
+ private static String bossHero(LivingEntity e){return e instanceof IdolishcheEntity?IDS.get(0):e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity?IDS.get(1):e instanceof org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity?IDS.get(2):e instanceof org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity?IDS.get(3):null;}
  @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
   var enemy=e.getEntity();String hero=bossHero(enemy);if(hero==null||!(enemy.level() instanceof ServerLevel)||e.getNewDamage()<=0)return;
   var n=TaleData.compound(enemy.getPersistentData(),"HeroHelpDamage");
-  UUID encounter=enemy instanceof IdolishcheEntity b?b.encounter:enemy instanceof org.slavicmyths.marinka.MarinkaEntity b?b.encounter:enemy instanceof org.slavicmyths.skim.SkimBeastEntity b?b.encounter:((org.slavicmyths.finist.KartausEntity)enemy).encounter;
+  UUID encounter=enemy instanceof IdolishcheEntity b?b.encounter:enemy instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity b?b.encounter:enemy instanceof org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity b?b.encounter:((org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity)enemy).encounter;
   String attempt=String.valueOf(encounter);if(!n.getString("Attempt").equals(attempt)){n.remove("Total");n.remove("Scores");n.putString("Attempt",attempt);}
   double room=Math.max(0,enemy.getMaxHealth()-n.getDouble("Total")),amount=Math.min(room,e.getNewDamage());n.putDouble("Total",n.getDouble("Total")+amount);
   if(e.getSource().getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()&&state(p,hero).getBoolean("Met")&&p.distanceToSqr(enemy)<=128*128){var scores=TaleData.compound(n,"Scores");String key=p.getUUID().toString();if(scores.contains(key)||scores.size()<64)scores.putDouble(key,scores.getDouble(key)+amount);}

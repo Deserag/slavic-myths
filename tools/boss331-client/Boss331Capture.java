@@ -1,4 +1,7 @@
 package org.slavicmyths.verify;
+
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.client.*;

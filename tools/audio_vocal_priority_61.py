@@ -1,8 +1,8 @@
 """Bounded audio-only priorities; exact source edit, unchanged explicit RNG draws."""
-NIGHTINGALE='src/main/java/org/slavicmyths/bandit/NightingaleEntity.java'
+NIGHTINGALE='src/main/java/org/slavicmyths/entity/boss/bandits/NightingaleEntity.java'
 NOCHNITSA='src/main/java/org/slavicmyths/nochnitsa/NochnitsaEntity.java'
-KARACHUN='src/main/java/org/slavicmyths/karachun/Karachun.java'
-MARINKA='src/main/java/org/slavicmyths/marinka/MarinkaEntity.java'
+KARACHUN='src/main/java/org/slavicmyths/entity/boss/winter/karachun/Karachun.java'
+MARINKA='src/main/java/org/slavicmyths/entity/boss/bogatyr/marinka/MarinkaEntity.java'
 PATHS={NIGHTINGALE,NOCHNITSA,KARACHUN,MARINKA}
 
 def edit(path,text):

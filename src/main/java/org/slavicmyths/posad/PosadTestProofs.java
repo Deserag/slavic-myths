@@ -49,7 +49,7 @@ public final class PosadTestProofs {
   row.putLong("Last",world.getGameTime());participants.put(id,row);data.put(DAMAGE,participants);
  }
  private static UUID encounter(LivingEntity boss,Kind kind){
-  if(kind==Kind.FEVER_SISTERS&&boss instanceof org.slavicmyths.sisters.SisterBoss sister)return sister.encounterId();
+  if(kind==Kind.FEVER_SISTERS&&boss instanceof org.slavicmyths.entity.boss.sisters.SisterBoss sister)return sister.encounterId();
   if(kind==Kind.ELEMENT_SISTERS)return boss.getPersistentData().hasUUID("PosadTestEncounter")?boss.getPersistentData().getUUID("PosadTestEncounter"):null;
   return boss.getUUID();
  }

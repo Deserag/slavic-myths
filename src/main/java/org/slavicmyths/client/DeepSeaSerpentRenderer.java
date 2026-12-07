@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.DeepSeaSerpentContent;
-import org.slavicmyths.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
 
 /** Colored voxel cuboids; the entire 27-block body is actually linked and bends. */
 public final class DeepSeaSerpentRenderer extends MobRenderer<DeepSeaSerpentEntity,DeepSeaSerpentModel> {

@@ -1,4 +1,5 @@
 package org.slavicmyths.water;
+import org.slavicmyths.entity.creatures.wildlife.RiverFish;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.*;

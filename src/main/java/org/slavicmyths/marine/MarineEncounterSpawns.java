@@ -1,5 +1,16 @@
 package org.slavicmyths.marine;
 
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
+
+import org.slavicmyths.world.biomes.BiomePolicies;
+
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -24,7 +35,7 @@ public final class MarineEncounterSpawns {
         for(var player:world.players()) {
             if(player.isSpectator())continue;
             var biome=world.getBiome(player.blockPosition());
-            if(!biome.is(BiomeTags.IS_OCEAN)&&!biome.is(BiomeTags.IS_RIVER))continue;
+            if(!BiomePolicies.isVanillaOceanOrRiver(biome))continue;
             attempt(world,player.blockPosition(),types.get(index));
         }
     }
@@ -70,9 +81,8 @@ public final class MarineEncounterSpawns {
             int y=type==StratimBirdContent.BOSS.get()?surface:
                 type==ZhelvaContent.BOSS.get()?floor:surface-4-world.random.nextInt(8);
             var pos=new BlockPos(x,y,z);
-            var habitat=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths", "spawn_"+
-                    net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()));
+            var habitat=BiomeTagCatalog.marineSpawn(
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type));
             if(!world.getBiome(pos).is(habitat))continue;
             if(origin.distSqr(pos)<32*32)continue;
             // The normal placement predicate still owns biome, depth, clearance and difficulty.

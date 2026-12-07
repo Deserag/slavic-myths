@@ -8,7 +8,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.*;
 import org.slavicmyths.viy.ViyContent;
-import org.slavicmyths.sisters.ViyBoss;
+import org.slavicmyths.entity.boss.sisters.ViyBoss;
 import java.nio.file.*;
 @Mod(value="slavicmyths_posadnative",dist=Dist.CLIENT)
 @EventBusSubscriber(modid="slavicmyths_posadnative",value=Dist.CLIENT)

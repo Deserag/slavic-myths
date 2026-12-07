@@ -10,7 +10,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
-import org.slavicmyths.sisters.AgneyaBoss;
+import org.slavicmyths.entity.boss.sisters.AgneyaBoss;
 import net.minecraft.world.item.Items;
 
 /**

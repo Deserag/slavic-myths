@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
 
 /** Procedural articulated voxel seabird: volumetric chest, beak, feathered wings and talons. */
 public final class StratimBirdModel extends EntityModel<StratimBirdEntity> {

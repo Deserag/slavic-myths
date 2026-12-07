@@ -3,7 +3,7 @@ package org.slavicmyths.client;
 import java.util.Map;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import static org.slavicmyths.bandit.NightingaleEntity.*;
+import static org.slavicmyths.entity.boss.bandits.NightingaleEntity.*;
 
 /** Pose-only client choreography. NightingaleEntity owns physics, clocks and all hits. */
 final class NightingalePoses {

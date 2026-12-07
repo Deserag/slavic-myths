@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskGeometry;
+
+import org.slavicmyths.entity.boss.badlands.Basilisk;
+import org.slavicmyths.entity.boss.badlands.BasiliskGuard;
+
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;

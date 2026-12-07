@@ -1,4 +1,7 @@
 package org.slavicmyths.military;
+
+import org.slavicmyths.entity.boss.bandits.BanditEntity;
+
 import java.util.*;
 import com.google.gson.*;
 import net.minecraft.core.*;

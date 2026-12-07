@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.FalconActor;
+import org.slavicmyths.entity.boss.bogatyr.finist.FinistEntity;
+
 import java.util.*;import com.mojang.blaze3d.vertex.*;import net.minecraft.client.model.EntityModel;import net.minecraft.client.model.geom.ModelPart;import net.minecraft.util.Mth;import org.slavicmyths.finist.*;
 public final class FinistModel<T extends FalconActor> extends EntityModel<T>{
  public final ModelPart root;public final Map<String,ModelPart> nodes=new HashMap<>();private final boolean boss;

@@ -4,7 +4,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.sisters.AgneyaBoss;
+import org.slavicmyths.entity.boss.sisters.AgneyaBoss;
 
 /** Testable live renderer for the approved Agneya V6 visual model. */
 public final class AgneyaRenderer extends MobRenderer<AgneyaBoss, AgneyaModelV7> {

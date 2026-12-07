@@ -1,4 +1,10 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.finist.FalconActor;
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity;
+import org.slavicmyths.entity.boss.bogatyr.kalin.KalinSoldier;
+import org.slavicmyths.entity.boss.bogatyr.kalin.WarHorse;
+
 import java.util.*;import com.mojang.blaze3d.vertex.*;import net.minecraft.client.model.EntityModel;import net.minecraft.client.model.geom.ModelPart;import net.minecraft.util.Mth;import net.minecraft.world.entity.LivingEntity;import org.slavicmyths.kalin.*;import org.slavicmyths.finist.*;
 public final class KalinModel<T extends LivingEntity> extends EntityModel<T>{
  public final ModelPart root;public final Map<String,ModelPart> nodes=new LinkedHashMap<>();private final boolean horse;

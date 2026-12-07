@@ -1,5 +1,8 @@
 package org.slavicmyths.firebird;
 
+import org.slavicmyths.entity.boss.story.firebird.FirebirdEntity;
+
+
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;

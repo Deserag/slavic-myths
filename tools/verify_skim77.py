@@ -125,7 +125,7 @@ expected_eye=np.zeros((512,512),bool)
 for (x,y,w,h),tag in ids:expected_eye[y:y+h,x:x+w]=True
 red_colors={tuple(bytes.fromhex(c[1:])) for c in PAL['scar']};expected_rage=np.array([[tuple(pixel[:3]) in red_colors and pixel[3]>0 for pixel in row] for row in body])
 check('glow_masks_are_local',eye_pixels.shape==body.shape and rage_pixels.shape==body.shape and np.array_equal(eye_pixels[:,:,3]>0,expected_eye) and np.array_equal(rage_pixels[:,:,3]>0,expected_rage),{'eyes':'only two actual eye cube nets','rage':'only existing red scar/band pixels','unused':'transparent','no_whole_face_or_body_glow':True})
-check('server_logic_exact',sha(R/'src/main/java/org/slavicmyths/skim/SkimBeastEntity.java')==source['files']['src/main/java/org/slavicmyths/skim/SkimBeastEntity.java'],'AI, all hit windows11/19/30,29,22,28,24,hold18..44/hits21/31/41/throw45,AABB,save/ID,audio callsites frozen')
+check('server_logic_exact',sha(R/'src/main/java/org/slavicmyths/entity/boss/bogatyr/skim/SkimBeastEntity.java')==source['files']['src/main/java/org/slavicmyths/entity/boss/bogatyr/skim/SkimBeastEntity.java'],'AI, all hit windows11/19/30,29,22,28,24,hold18..44/hits21/31/41/throw45,AABB,save/ID,audio callsites frozen')
 result={'status':'PASS_OFFLINE' if all(x['status']=='PASS' for x in C.values()) else 'FAIL','contracts':C,'native_poses':len(poses),'alyosha_pairs':len(a['alyosha']),'changed':changed,'new':sorted(new),'runtime':'NOT_RUN,OWNER_PENDING','polymc':'NOT_UPDATED'}
 (O/'offline-checks.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print('SKIM77',sum(v['status']=='PASS' for v in C.values()),'PASS /',len(C),'contracts; native poses',len(poses))
 if result['status']!='PASS_OFFLINE':raise SystemExit(1)

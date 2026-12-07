@@ -121,7 +121,7 @@ public static void death(LivingDeathEvent e){
         if(e.getEntity() instanceof ServerPlayer p&&!p.isCreative()&&!p.isSpectator()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&equipped(p,"second_wind_charm")&&ready(p,"SecondWind")&&!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&!e.getSource().is(DamageTypes.GENERIC_KILL)){
             cooldown(p,"SecondWind",12000);p.setHealth(Math.max(1,p.getMaxHealth()*.30F));e.setCanceled(true);p.getCooldowns().addCooldown(item("second_wind_charm"),12000);return;
         }
-        if(e.getSource().getEntity() instanceof ServerPlayer p&&eligible(p)&&e.getEntity() instanceof org.slavicmyths.entity.LandSpiritEntity spirit&&spirit.morState()==2&&!spirit.morClone()&&!spirit.getPersistentData().hasUUID("summonedByPolozUUID")&&!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)){
+        if(e.getSource().getEntity() instanceof ServerPlayer p&&eligible(p)&&e.getEntity() instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit&&spirit.morState()==2&&!spirit.morClone()&&!spirit.getPersistentData().hasUUID("summonedByPolozUUID")&&!e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)){
             int kind=spirit.mor.kind();if(kind>=1&&kind<=6)state(p).putInt(P+"MorVictories",morVictories(p)|(1<<(kind-1)));
         }
     }
@@ -135,7 +135,7 @@ public static boolean reflectionRoll(ServerPlayer p,LivingEntity caster){return 
 public static void projectile(ProjectileImpactEvent e){
         if(!(e.getRayTraceResult() instanceof EntityHitResult hit)||!(hit.getEntity() instanceof ServerPlayer p))return;
         Projectile pr=e.getProjectile();if(pr.level().isClientSide||reflected(pr)||!(pr.getOwner() instanceof LivingEntity caster))return;
-        if(!(pr instanceof org.slavicmyths.mor.MorBolt||pr instanceof org.slavicmyths.morozko.FrostShard))return;
+        if(!(pr instanceof org.slavicmyths.mor.MorBolt||pr instanceof org.slavicmyths.entity.boss.winter.morozko.FrostShard))return;
         if(pr instanceof org.slavicmyths.mor.MorBolt bolt&&bolt.root())return;
         if(!reflectionRoll(p,caster))return;
         Vec3 direction=caster.getEyePosition().subtract(hit.getLocation()).normalize();

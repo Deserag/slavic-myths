@@ -1,5 +1,13 @@
 package org.slavicmyths.combat;
 
+import org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity;
+import org.slavicmyths.entity.boss.marine.OceanZmeyEntity;
+import org.slavicmyths.entity.boss.marine.PharaohkaEntity;
+import org.slavicmyths.entity.boss.marine.StratimBirdEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
+import org.slavicmyths.entity.boss.targeting.BossThreat;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
@@ -12,15 +20,15 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber(modid="slavicmyths")
 public final class LargeMobRecovery {
     private static boolean supported(Mob m) {
-        return m instanceof org.slavicmyths.gorynych.Gorynych
-            || m instanceof org.slavicmyths.morovoy.MorovoyRaven
-            || m instanceof org.slavicmyths.morovoy.MorovoyFireZmey
-            || m instanceof org.slavicmyths.marine.OceanZmeyEntity
-            || m instanceof org.slavicmyths.marine.DeepSeaSerpentEntity
-            || m instanceof org.slavicmyths.marine.StratimBirdEntity
-            || m instanceof org.slavicmyths.marine.ZhelvaEntity
-            || m instanceof org.slavicmyths.marine.TsarPikeEntity
-            || m instanceof org.slavicmyths.marine.PharaohkaEntity;
+        return m instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych
+            || m instanceof org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven
+            || m instanceof org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey
+            || m instanceof org.slavicmyths.entity.boss.marine.OceanZmeyEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.DeepSeaSerpentEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.StratimBirdEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.ZhelvaEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.TsarPikeEntity
+            || m instanceof org.slavicmyths.entity.boss.marine.PharaohkaEntity;
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
         if(event.getEntity() instanceof Mob m && !m.level().isClientSide && m.tickCount%10==0
@@ -50,7 +58,7 @@ public final class LargeMobRecovery {
     }    public static boolean recover(Mob m) {
         if(m.level().isClientSide || !m.isAlive() || m.isRemoved() || m.noPhysics
                 || m.isPassenger() || m.isVehicle())return false;
-        if(m instanceof org.slavicmyths.gorynych.Gorynych g && !g.fighting()
+        if(m instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych g && !g.fighting()
                 && g.state()!=org.slavicmyths.gorynych.GorynychRules.PATROL)return false;
         var original=m.getBoundingBox().deflate(.001);
         if(!loaded(m,original))return false;

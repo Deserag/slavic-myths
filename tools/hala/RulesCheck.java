@@ -1,5 +1,5 @@
 import org.slavicmyths.desert.HalaRules;
-import org.slavicmyths.desert.HalaGeometry;
+import org.slavicmyths.entity.boss.desert.geometry.HalaGeometry;
 public class RulesCheck {
  public static void main(String[] args){
   var g=HalaGeometry.INSTANCE;if(g.count!=2781||g.groups.length<12)throw new AssertionError("geometry count");

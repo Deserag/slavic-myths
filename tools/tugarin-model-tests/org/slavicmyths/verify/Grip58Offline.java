@@ -8,8 +8,8 @@ import net.minecraft.client.model.geom.ModelPart;
 import org.joml.Vector3f;
 import org.slavicmyths.client.WorldBossModel;
 import org.slavicmyths.client.NightingaleModel;
-import org.slavicmyths.bandit.NightingaleEntity;
-import static org.slavicmyths.bandit.NightingaleEntity.*;
+import org.slavicmyths.entity.boss.bandits.NightingaleEntity;
+import static org.slavicmyths.entity.boss.bandits.NightingaleEntity.*;
 import org.slavicmyths.hunt.BossRules.Move;
 public final class Grip58Offline {
  private static int checks;

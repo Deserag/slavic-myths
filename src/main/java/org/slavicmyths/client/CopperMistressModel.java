@@ -5,8 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import org.slavicmyths.badlands.kingdom.CopperMistress;
-import org.slavicmyths.badlands.kingdom.CopperMistress.Skill;
+import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress;
+import org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress.Skill;
 
 /** Compact authored cuboids: enlarged player silhouette, separate hair, hands, crown and summoned tools. */
 public final class CopperMistressModel extends EntityModel<CopperMistress> {

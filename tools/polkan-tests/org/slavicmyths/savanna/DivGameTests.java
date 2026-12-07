@@ -1,4 +1,8 @@
 package org.slavicmyths.savanna;
+
+import org.slavicmyths.entity.boss.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.DivCurse;
+
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;

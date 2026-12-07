@@ -1,0 +1,245 @@
+package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
+import org.slavicmyths.entity.boss.badlands.effect.CopperTrialHazards;
+import org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;
+import org.slavicmyths.entity.boss.badlands.encounter.BadlandsSummons;
+import org.slavicmyths.entity.boss.badlands.persistence.BadlandsBossPersistence;
+import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
+
+import org.slavicmyths.entity.boss.shared.CreatureBossBar;
+
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.*;
+import org.slavicmyths.combat.*;
+
+public final class CopperMistress extends Monster {
+    public static final float HP=1600, FLOOR=159;
+    public enum Skill {
+        IDLE(0,0,1), HAMMERS(200,480,1), PICK(48,320,1), WATER(90,400,2),
+        FIRE(100,440,2), ORE(100,160,1), RISE(90,240,1), FALL(90,280,2),
+        WAVE(72,600,3), GOLEMS(44,700,1), BARRIER(120,600,2),
+        PULL(90,360,2), LINK(90,500,2), REPEL(44,360,2), YIELD(0,0,4);
+        final int duration,cooldown,phase;
+        Skill(int duration,int cooldown,int phase){this.duration=duration;this.cooldown=cooldown;this.phase=phase;}
+    }
+    private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.INT),
+        AGE=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.INT),
+        PHASE=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<BlockPos> HAMMER_A=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.BLOCK_POS),HAMMER_B=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.BLOCK_POS);
+    private static final EntityDataAccessor<Integer> HAMMER_A_T=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.INT),HAMMER_B_T=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(CopperMistress.class,EntityDataSerializers.BOOLEAN);
+    private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.copper_mistress","Хозяйка Медной горы"),BossEvent.BossBarColor.GREEN,BossEvent.BossBarOverlay.PROGRESS);
+    private final long[] ready=new long[Skill.values().length];
+    private final Set<UUID> participants=new LinkedHashSet<>();
+    private final Set<UUID> rewardClaims=new HashSet<>();
+    private final List<UUID> summons=new ArrayList<>();
+    private final CopperTrialHazards hazards=new CopperTrialHazards();
+    private final Set<UUID> waveHits=new HashSet<>();
+    private Vec3 home,aim=Vec3.ZERO;
+    private UUID marked,linked;
+    private int rest=30,idleTicks;
+    private Skill queuedCombo;
+    private boolean comboCast;
+    private long targetCacheTick=Long.MIN_VALUE;
+    private List<ServerPlayer> targetCache=List.of();
+    public CopperMistress(EntityType<? extends CopperMistress> type,Level world){
+        super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
+    }
+    public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.copperMistress();}
+    @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
+    @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
+    @Override protected void registerGoals(){}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){
+        super.defineSynchedData(b);b.define(ACTION,0);b.define(AGE,0);b.define(PHASE,1);b.define(ACTIVE,false);b.define(HAMMER_A,BlockPos.ZERO);b.define(HAMMER_B,BlockPos.ZERO);b.define(HAMMER_A_T,-100);b.define(HAMMER_B_T,-100);
+    }
+    public Skill skill(){return Skill.values()[Math.clamp(entityData.get(ACTION),0,Skill.values().length-1)];}
+    public int age(){return entityData.get(AGE);}
+    public BlockPos hammerTarget(int i){return entityData.get(i==0?HAMMER_A:HAMMER_B);}
+    public int hammerStart(int i){return entityData.get(i==0?HAMMER_A_T:HAMMER_B_T);}
+    public int phase(){return entityData.get(PHASE);}
+    public boolean fighting(){return entityData.get(ACTIVE)&&!passed();}
+    public boolean passed(){return skill()==Skill.YIELD;}
+    @Override public boolean removeWhenFarAway(double d){return false;}
+    @Override public boolean isPushable(){return false;}
+    @Override public void setHealth(float hp){super.setHealth(Math.max(FLOOR,hp));}
+    @Override public boolean hurt(DamageSource s,float amount){
+        if(passed()||!Float.isFinite(amount)||amount<=0||!(level() instanceof ServerLevel w))return false;
+        if(!(s.getEntity() instanceof ServerPlayer p)||!valid(p))return false;
+        boolean hit=super.hurt(s,amount*(skill()==Skill.BARRIER?.50F:1F));
+        if(hit){
+            participants.add(p.getUUID());entityData.set(ACTIVE,true);setTarget(p);
+            if(getHealth()<=FLOOR)finish(w);
+        }
+        return hit;
+    }
+    @Override public void die(DamageSource source){if(level() instanceof ServerLevel w)finish(w);}
+    @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
+    private boolean valid(ServerPlayer p){
+        return p!=null&&p.level()==level()&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
+            &&distanceToSqr(p)<48*48&&(home==null||p.position().distanceToSqr(home)<32*32)
+            &&(!getPersistentData().contains("SlavicMalachiteOrigin")||inArena(p.position()))
+            &&CombatTargeting.canAttack(this,p,CombatTargeting.Context.AREA);
+    }
+    private boolean inArena(Vec3 p){
+        BlockPos o=BlockPos.of(getPersistentData().getLong("SlavicMalachiteOrigin"));
+        return p.x>=o.getX()+66&&p.x<=o.getX()+126&&p.z>=o.getZ()+90&&p.z<=o.getZ()+144
+            &&p.y>=o.getY()+4&&p.y<=o.getY()+23;
+    }
+    public List<ServerPlayer> targets(ServerLevel w){
+        if(targetCacheTick!=w.getGameTime()){targetCacheTick=w.getGameTime();targetCache=w.getEntitiesOfClass(ServerPlayer.class,getBoundingBox().inflate(48),this::valid);}
+        return targetCache;
+    }
+    private ServerPlayer player(ServerLevel w,UUID id){
+        if(id==null)return null;ServerPlayer p=w.getServer().getPlayerList().getPlayer(id);return valid(p)?p:null;
+    }
+    private static Vec3 flat(Vec3 v){return v.multiply(1,0,1);}
+    private Vec3 forward(){return flat(Vec3.directionFromRotation(0,getYRot())).normalize();}
+    private void face(Vec3 p){Vec3 d=flat(p.subtract(position()));if(d.lengthSqr()>.01){setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=yHeadRot=getYRot();}}
+    private void stop(){getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
+    private boolean clear(ServerLevel w,Vec3 a,Vec3 b){
+        return w.clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;
+    }
+    private void hit(ServerPlayer p,float damage){if(valid(p))p.hurt(damageSources().mobAttack(this),damage);}
+    private void ring(ServerLevel w,Vec3 pos,double r,ParticleOptions type){
+        for(int i=0;i<12;i++){double a=i*Math.PI/6;Vec3 q=pos.add(r*Math.cos(a),.12,r*Math.sin(a));w.sendParticles(type,q.x,q.y,q.z,1,0,0,0,0);}
+    }
+    private void fx(ServerLevel w,ParticleOptions type,Vec3 p,int n,double spread){
+        w.sendParticles(type,p.x,p.y,p.z,n,spread,spread,spread,.025);
+    }
+    private static BlockParticleOption ore(){return new BlockParticleOption(ParticleTypes.BLOCK,Blocks.COPPER_ORE.defaultBlockState());}
+    private void area(ServerLevel w,Vec3 at,double r,float damage,Skill kind){BadlandsAreaCombat.copperArea(w,at,r,damage,kind,this::targets,this::clear,this::hit);}
+    private void mark(ServerLevel w,Vec3 pos,Skill kind,int delay){hazards.mark(w,this,pos,kind,delay,this::inArena);}
+    private void strikeTick(ServerLevel w){hazards.strikeTick(w,this::ring,this::fx,this::area);}
+    private void shotTick(ServerLevel w){hazards.shotTick(w,this,this::clear,this::targets,this::hit,this::fx);}
+    private void begin(Skill a,ServerPlayer p,ServerLevel w){
+        entityData.set(ACTION,a.ordinal());entityData.set(AGE,0);marked=p.getUUID();linked=null;aim=p.position();waveHits.clear();
+        entityData.set(HAMMER_A_T,-100);entityData.set(HAMMER_B_T,-100);
+        if(a==Skill.LINK){var others=targets(w).stream().filter(q->q!=p).toList();if(!others.isEmpty())linked=others.get(random.nextInt(others.size())).getUUID();}
+        ready[a.ordinal()]=w.getGameTime()+Math.max(a.duration+20,phase()==3?(int)(a.cooldown*.8):a.cooldown);
+        face(aim);stop();
+    }
+    private void choose(ServerLevel w,ServerPlayer p){
+        Skill selected=CopperMistressAttackAI.choose(Skill.values(),Skill.IDLE,Skill.YIELD,Skill.LINK,Skill.PICK,Skill.REPEL,Skill.GOLEMS,skill->skill.phase,this::phase,ready,w::getGameTime,()->targets(w).size(),()->distanceToSqr(p),summons::size,random::nextInt);
+        if(selected!=null)begin(selected,p,w);
+    }
+    private void pull(ServerLevel w,ServerPlayer p,Vec3 to){
+        if(p==null||!CombatTargeting.canControl(this,p)||!clear(w,p.getEyePosition(),to.add(0,1,0)))return;
+        Vec3 d=flat(to.subtract(p.position()));if(d.lengthSqr()<1)return;
+        double metal=0;
+        for(var item:p.getArmorSlots()){
+            String id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()).getPath();
+            if(id.contains("iron")||id.contains("gold")||id.contains("chainmail")||id.contains("copper"))metal+=1;
+            else if(id.contains("netherite"))metal+=.5;
+        }
+        Vec3 v=d.normalize().scale(Math.min(.30,d.length()*.10)*(.65+.16*metal));
+        p.setDeltaMovement(p.getDeltaMovement().add(v).multiply(.83,1,.83));p.hurtMarked=true;
+        fx(w,ParticleTypes.HAPPY_VILLAGER,p.position().add(0,1,0),3,.25);
+    }
+    private void summon(ServerLevel w){BadlandsSummons.summonCopper(this,w,summons,this::phase,random::nextDouble,g->fx(w,ore(),g.position(),20,.4));}
+    private void cast(ServerLevel w,ServerPlayer p){
+        int t=age();Skill a=skill();ServerPlayer chosen=player(w,marked),other=player(w,linked);
+        if(t<26&&t%5==0)ring(w,position(),a==Skill.WAVE?5:1.7,ParticleTypes.HAPPY_VILLAGER);
+        switch(a){
+            case HAMMERS -> {
+                if(t>=20&&t<=160&&t%20==0){var ps=targets(w);if(!ps.isEmpty()){ServerPlayer q=ps.get((t/20)%ps.size());int i=(t/20)&1;entityData.set(i==0?HAMMER_A:HAMMER_B,BlockPos.containing(q.position()));entityData.set(i==0?HAMMER_A_T:HAMMER_B_T,t);mark(w,q.position(),a,18);}}
+            }
+            case PICK -> {if(t==30){for(var q:targets(w)){Vec3 d=flat(q.position().subtract(position()));if(d.lengthSqr()<=36&&d.normalize().dot(forward())>=0&&Math.abs(q.getY()-getY())<3&&clear(w,getEyePosition(),q.getEyePosition()))hit(q,22);}for(int i=-8;i<=8;i++){Vec3 f=forward().yRot(i*.18F);fx(w,ore(),position().add(f.scale(4)).add(0,1,0),3,.2);}}}
+            case WATER -> {if(t==25){Vec3 dir=flat(aim.subtract(position())).normalize();for(int i=1;i<=5;i++)mark(w,position().add(dir.scale(i*2)),a,i*5);}}
+            case FIRE,RISE,FALL -> {if(t==24||t==55&&phase()==3){for(var q:targets(w).stream().limit(4).toList()){mark(w,q.position(),a,22);if(a==Skill.RISE)mark(w,q.position().add(flat(q.getDeltaMovement()).scale(8)),a,30);}}}
+            case ORE -> {if(t>=25&&t<=75&&t%8==1&&hazards.shotCount()<12){Vec3 from=position().add(0,2.5,0).subtract(forward().scale(.45));Vec3 v=p.getEyePosition().subtract(from).normalize().scale(.65);int material=random.nextInt(3);var state=switch(material){case 1->Blocks.IRON_ORE.defaultBlockState();case 2->Blocks.GOLD_ORE.defaultBlockState();default->Blocks.COPPER_ORE.defaultBlockState();};
+                UUID visual=CopperTrialVisual.spawn(this,from,2,35,0,material);
+                hazards.spawnShot(from,v,visual,new BlockParticleOption(ParticleTypes.BLOCK,state));}}
+            case WAVE -> {if(t>=30&&t<=60&&t%3==0){double r=(t-27)*.35;ring(w,position(),r,ore());for(var q:targets(w)){double d=flat(q.position().subtract(position())).length();if(Math.abs(d-r)<1.1&&Math.abs(q.getY()-getY())<3&&clear(w,getEyePosition(),q.getEyePosition())&&waveHits.add(q.getUUID()))hit(q,24);}}}
+            case GOLEMS -> {if(t==30)summon(w);}
+            case BARRIER -> {if(t%8==0)ring(w,position(),1.7,ParticleTypes.END_ROD);}
+            case PULL -> {if(chosen!=null){if(t<40&&t%5==0)ring(w,chosen.position(),.8,ParticleTypes.HAPPY_VILLAGER);if(t>=40&&t<=65)pull(w,chosen,position());if(t==70&&distanceToSqr(chosen)<25&&clear(w,getEyePosition(),chosen.getEyePosition()))hit(chosen,12);}}
+            case LINK -> {if(chosen!=null&&other!=null){if(t<40&&t%5==0){ring(w,chosen.position(),.8,ParticleTypes.END_ROD);ring(w,other.position(),.8,ParticleTypes.HAPPY_VILLAGER);}if(t>=40&&t<=75){Vec3 aPos=chosen.position(),bPos=other.position();if(aPos.distanceToSqr(bPos)<2.25){hit(chosen,12);hit(other,12);linked=null;}else {pull(w,chosen,bPos);pull(w,other,aPos);}}}}
+            case REPEL -> {if(t==28){ring(w,position(),5,ParticleTypes.CLOUD);for(var q:targets(w))if(distanceToSqr(q)<25&&CombatTargeting.canControl(this,q)&&clear(w,getEyePosition(),q.getEyePosition()))q.knockback(1.7,getX()-q.getX(),getZ()-q.getZ());}}
+            default -> {}
+        }
+        if(t>=a.duration){
+            queuedCombo=null;
+            if(phase()==3&&!comboCast&&random.nextFloat()<.45F){
+                queuedCombo=switch(a){case PULL->Skill.PICK;case WATER->Skill.RISE;case FIRE->Skill.HAMMERS;case FALL->Skill.WAVE;case BARRIER->Skill.GOLEMS;case LINK->Skill.ORE;default->null;};
+            }
+            comboCast=false;entityData.set(ACTION,0);entityData.set(AGE,0);rest=phase()==3?18:28;
+        }
+    }
+    private void cleanup(ServerLevel w){
+        hazards.clear(w);queuedCombo=null;comboCast=false;for(UUID id:summons)if(w.getEntity(id) instanceof CopperTrialGolem g)g.discard();
+        summons.clear();marked=linked=null;setTarget(null);stop();bar.removeAllPlayers();
+    }
+    private void finish(ServerLevel w){
+        if(passed())return;
+        setHealth(FLOOR);entityData.set(ACTIVE,false);entityData.set(PHASE,4);entityData.set(ACTION,Skill.YIELD.ordinal());entityData.set(AGE,0);
+        cleanup(w);
+        for(UUID id:participants){ServerPlayer p=w.getServer().getPlayerList().getPlayer(id);if(p==null||p.level()!=w)continue;
+            p.sendSystemMessage(Component.translatableWithFallback("message.slavicmyths.copper_mistress.passed","Гора признала тебя. Испытание пройдено."));
+            var adv=w.getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","copper_mistress_trial"));
+            if(adv!=null)p.getAdvancements().award(adv,"passed");
+        }
+    }
+    /** Existing trial-success state, not a kill reward: each participant may claim the two crafting seals once. */
+    @Override protected net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player,net.minecraft.world.InteractionHand hand){
+        if(!passed())return super.mobInteract(player,hand);
+        if(player instanceof ServerPlayer p&&hand==net.minecraft.world.InteractionHand.MAIN_HAND&&participants.contains(p.getUUID())&&rewardClaims.add(p.getUUID())){
+            var reward=new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MALACHITE_SEAL.get(),2);
+            p.getInventory().add(reward);
+            if(!reward.isEmpty())p.drop(reward,false);
+            p.displayClientMessage(Component.translatableWithFallback("message.slavicmyths.copper_mistress.reward","Хозяйка Медной горы вручила вам две малахитовые печати."),false);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+    }
+    @Override public void aiStep(){
+        super.aiStep();if(!(level() instanceof ServerLevel w))return;
+        if(home==null)home=position();
+        if(passed()){stop();return;}
+        if(getHealth()<=FLOOR){finish(w);return;}
+        if(!fighting())return;
+        var ps=targets(w);
+        if(ps.isEmpty()){
+            cleanup(w);entityData.set(ACTION,0);entityData.set(AGE,0);
+            if(++idleTicks>=200){setHealth(HP);participants.clear();entityData.set(ACTIVE,false);Arrays.fill(ready,0);idleTicks=0;}
+            return;
+        }
+        idleTicks=0;bar.setProgress(getHealth()/getMaxHealth());
+        if(tickCount%20==0){for(var old:List.copyOf(bar.getPlayers()))if(!ps.contains(old))bar.removePlayer(old);for(var q:ps)bar.addPlayer(q);}
+        int phase=getHealth()>getMaxHealth()*.7F?1:getHealth()>getMaxHealth()*.35F?2:3;entityData.set(PHASE,phase);
+        ServerPlayer p=ps.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow();setTarget(p);
+        if(tickCount%20==0)summons.removeIf(id->!(w.getEntity(id) instanceof CopperTrialGolem g)||!g.isAlive());
+        strikeTick(w);shotTick(w);
+        if(skill()!=Skill.IDLE){stop();entityData.set(AGE,age()+1);cast(w,p);return;}
+        face(p.position());if(rest>0)rest--;
+        if(distanceToSqr(p)>49&&p.position().distanceToSqr(home)<22*22){if(tickCount%10==0)getNavigation().moveTo(p,1.0);}
+        else stop();
+        if(rest==0){
+            Skill next=queuedCombo;queuedCombo=null;
+            if(CopperMistressAttackAI.canQueue(next,Skill.PICK,Skill.GOLEMS,ready,w::getGameTime,()->distanceToSqr(p),summons::size)){
+                comboCast=true;begin(next,p,w);
+            }else choose(w,p);
+        }
+    }
+    @Override public void remove(RemovalReason r){if(level() instanceof ServerLevel w)cleanup(w);super.remove(r);}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);BadlandsBossPersistence.saveCopperMistress(n,passed(),fighting(),home,ready,participants,rewardClaims);}
+    @Override public void readAdditionalSaveData(CompoundTag n){
+        super.readAdditionalSaveData(n);var auditHp=getAttribute(Attributes.MAX_HEALTH);if(auditHp!=null&&auditHp.getBaseValue()==1400D){float oldHp=getHealth(),oldMax=getMaxHealth();auditHp.setBaseValue(1600D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(oldHp,oldMax,getMaxHealth()));}home=BadlandsBossPersistence.readCopperHome(n,home);
+        entityData.set(ACTIVE,n.getBoolean("CopperActive"));if(n.getBoolean("CopperPassed")){entityData.set(ACTION,Skill.YIELD.ordinal());entityData.set(PHASE,4);entityData.set(ACTIVE,false);setHealth(FLOOR);}
+        BadlandsBossPersistence.readCopperClaims(n,ready,participants,rewardClaims);
+    }
+}

@@ -1,10 +1,11 @@
 package org.slavicmyths.badlands;
-import static org.slavicmyths.badlands.BasiliskRules.*;
+import org.slavicmyths.entity.boss.badlands.geometry.BasiliskPose;
+import static org.slavicmyths.entity.boss.badlands.rules.BasiliskRules.*;
 public final class BasiliskContractTest {
     private static void check(boolean ok,String name){if(!ok)throw new AssertionError(name);}
     public static void main(String[] args){
-        check(healthForPlayers(1)==1200&&healthForPlayers(6)==3000&&healthForPlayers(100)==3000,"health");
-        check(phase(601,1200)==1&&phase(600,1200)==2&&phase(780,1560)==2,"phase");
+        check(healthForPlayers(1)==1400&&healthForPlayers(2)==1640&&healthForPlayers(6)==2600&&healthForPlayers(100)==2600,"health");
+        check(phase(701,1400)==1&&phase(700,1400)==2&&phase(820,1640)==2,"phase");
         check(Attack.values().length==12&&!Attack.ULTIMATE.allowed(1)&&Attack.ULTIMATE.allowed(2),"attacks");
         check(Attack.CLAWS.contact(14)&&Attack.CLAWS.contact(30)&&!Attack.CLAWS.contact(15),"separate hits");
         check(gazeActive(Attack.ULTIMATE,40)&&!gazeActive(Attack.ULTIMATE,160),"ultimate timing");

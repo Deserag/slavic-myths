@@ -1,5 +1,8 @@
 package org.slavicmyths.winter;
 
+import org.slavicmyths.entity.boss.winter.captain.ShipCaptain;
+
+
 import java.io.*;
 import java.util.*;
 import java.util.zip.*;
@@ -132,7 +135,6 @@ public final class FrozenShip {
         JOBS.put(world,new Job(world,origin,true,null,false,false));return true;
     }
     public static void register(CommandTree tree){
-        WinterPalace.register(tree);
         tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev")
             .then(Commands.literal("generate").then(Commands.literal("frozen_ship")
                 .requires(s->s.hasPermission(2)).executes(c->manual(c.getSource(),null))

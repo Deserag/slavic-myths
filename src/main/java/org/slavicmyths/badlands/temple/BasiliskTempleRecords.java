@@ -10,7 +10,7 @@ import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import org.slavicmyths.badlands.Basilisk;
+import org.slavicmyths.entity.boss.badlands.Basilisk;
 import org.slavicmyths.registry.ModEntities;
 @EventBusSubscriber(modid="slavicmyths")
 public final class BasiliskTempleRecords extends SavedData {

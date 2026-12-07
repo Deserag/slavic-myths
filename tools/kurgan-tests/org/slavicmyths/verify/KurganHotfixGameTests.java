@@ -1,5 +1,8 @@
 package org.slavicmyths.verify;
 
+import org.slavicmyths.entity.boss.kurgan.KurganCreature;
+
+
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.core.BlockPos;

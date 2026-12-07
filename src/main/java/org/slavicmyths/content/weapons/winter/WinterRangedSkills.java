@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import org.slavicmyths.combat.WeaponInputHandler;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
-import org.slavicmyths.morozko.FrostShard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
 import org.slavicmyths.rpg.PathData;
 
 /** Server-authoritative ammunition, ranged skills, charge state and projectile trails. */

@@ -55,7 +55,7 @@ def main():
   for e in PLAN|ALIASES:check(bool(data.get(events[e]['subtitle'])),'RU/EN subtitle '+lang+' '+e)
  # All pre-existing resources except exact maps/credits remain byte frozen.
  names=subprocess.check_output(['git','ls-tree','-r',BASE,'src/main/resources','src/main/java'],cwd=R).decode().splitlines()
- skip={'src/main/java/org/slavicmyths/entity/DomovoyEntity.java','src/main/java/org/slavicmyths/entity/WildlifeEntity.java','src/main/java/org/slavicmyths/registry/ModSounds.java','src/main/java/org/slavicmyths/bandit/BanditEntity.java','src/main/resources/assets/slavicmyths/sounds.json',*[f'src/main/resources/assets/slavicmyths/lang/{l}.json' for l in ['ru_ru','en_us']]}
+ skip={'src/main/java/org/slavicmyths/entity/DomovoyEntity.java','src/main/java/org/slavicmyths/entity/WildlifeEntity.java','src/main/java/org/slavicmyths/registry/ModSounds.java','src/main/java/org/slavicmyths/entity/boss/bandits/BanditEntity.java','src/main/resources/assets/slavicmyths/sounds.json',*[f'src/main/resources/assets/slavicmyths/lang/{l}.json' for l in ['ru_ru','en_us']]}
  for entry in names:
   metadata,n=entry.split('\t');blob=metadata.split()[2]
   if n in __import__('volkolak_hunt_audio_61').PATHS:
@@ -80,7 +80,7 @@ def main():
   else:expected=expected.replace('public static final DeferredHolder<SoundEvent,SoundEvent> DOMOVOY_HURT','public static final DeferredHolder<SoundEvent,SoundEvent> DOMOVOY_REFUSE = sound("domovoy_refuse");\n    public static final DeferredHolder<SoundEvent,SoundEvent> DOMOVOY_THANKS = sound("domovoy_thanks");\n    public static final DeferredHolder<SoundEvent,SoundEvent> DOMOVOY_HURT').replace('"alert","roar","attack","impact"','"alert","roar","attack","impact","step"')
   if 'ModSounds' in path:expected=__import__('volkolak_hunt_audio_61').registry_edit(__import__('bandit_audio_contract_61').registry_edit(expected))
   check((R/path).read_text(encoding='utf-8')==expected,'Exact audio-only source diff '+path)
- path='src/main/java/org/slavicmyths/bandit/BanditEntity.java';expected=__import__('bandit_audio_contract_61').source_edit(old(path).decode('utf-8').replace('\r\n','\n'));check((R/path).read_text(encoding='utf-8')==expected,'Full bandit audio-only diff: unchanged attacks/damage/timers/AI/NBT')
+ path='src/main/java/org/slavicmyths/entity/boss/bandits/BanditEntity.java';expected=__import__('bandit_audio_contract_61').source_edit(old(path).decode('utf-8').replace('\r\n','\n'));check((R/path).read_text(encoding='utf-8')==expected,'Full bandit audio-only diff: unchanged attacks/damage/timers/AI/NBT')
  version=next(l.split('=',1)[1].strip() for l in (R/'gradle.properties').read_text().splitlines() if l.startswith('mod_version='))
  jar=R/f'build/libs/slavicmyths-{version}.jar'
  with zipfile.ZipFile(jar) as z:

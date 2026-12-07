@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.TsarPikeContent;
-import org.slavicmyths.marine.TsarPikeEntity;
+import org.slavicmyths.entity.boss.marine.TsarPikeEntity;
 
 /** Procedural V1 ModelPart fish; colors are baked per real cuboid material. */
 public final class TsarPikeRenderer extends MobRenderer<TsarPikeEntity,TsarPikeModel> {

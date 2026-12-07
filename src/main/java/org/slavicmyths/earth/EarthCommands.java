@@ -1,4 +1,7 @@
 package org.slavicmyths.earth;
+
+import org.slavicmyths.entity.boss.elemental.EarthSpirit;
+
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;

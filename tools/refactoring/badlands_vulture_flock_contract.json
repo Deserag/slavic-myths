@@ -1,0 +1,28 @@
+{
+  "baseline": "a7bff5806b37f2c4a00325abcc2f9a02c52d6e96",
+  "path": "src/main/java/org/slavicmyths/entity/boss/badlands/GriffonVulture.java",
+  "canonical": "src/main/java/org/slavicmyths/entity/boss/badlands/encounter/GriffonFlockEncounter.java",
+  "rewrites": [
+    {
+      "old": "private List<GriffonVulture> members(ServerLevel w){return w.getEntitiesOfClass(GriffonVulture.class,getBoundingBox().inflate(72),v->v.isAlive()&&flock!=null&&flock.equals(v.flock));}",
+      "replacement": "private List<GriffonVulture> members(ServerLevel w){return GriffonFlockEncounter.naturalMembers(this,w,()->flock,bird->bird.flock);}"
+    },
+    {
+      "old": "            long until=w.getGameTime()+600;\n            anger(p.getUUID(),until);\n            if(bossOwner!=null&&w.getEntity(bossOwner) instanceof GriffonBoss boss)boss.provoke(p);\n            for(var bird:members(w))bird.anger(p.getUUID(),until);",
+      "replacement": "            GriffonFlockEncounter.retaliate(this,w,p,()->bossOwner,()->members(w),GriffonVulture::anger);"
+    },
+    {
+      "old": "if(tickCount%20==0)for(var bird:members(w))if(bird.angerUntil>angerUntil&&bird.aggressor!=null&&bird.angerUntil>w.getGameTime())anger(bird.aggressor,bird.angerUntil);",
+      "replacement": "if(tickCount%20==0)GriffonFlockEncounter.propagate(w,()->members(w),()->angerUntil,bird->bird.angerUntil,bird->bird.aggressor,this::anger);"
+    },
+    {
+      "old": "    private record FlockData(UUID id,BlockPos home) implements SpawnGroupData {}\n",
+      "replacement": "    private record FlockData(UUID id,BlockPos home) implements SpawnGroupData {}\n    private final GriffonVultureFlightAI.State flightState=new GriffonVultureFlightAI.State(){\n        public int strikeAge(){return strikeAge;}\n        public void strikeAge(int value){strikeAge=value;}\n        public int flightAge(){return flightAge;}\n        public void flightAge(int value){flightAge=value;}\n        public int rest(){return rest;}\n        public void rest(int value){rest=value;}\n        public int cooldown(){return cooldown;}\n        public void cooldown(int value){cooldown=value;}\n        public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}\n        public void motion(int value){GriffonVulture.this.motion(value);}\n        public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}\n        public int randomInt(int bound){return random.nextInt(bound);}\n    };\n"
+    },
+    {
+      "old": "        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,new GriffonVultureFlightAI.State(){\n            public int strikeAge(){return strikeAge;}\n            public void strikeAge(int value){strikeAge=value;}\n            public int flightAge(){return flightAge;}\n            public void flightAge(int value){flightAge=value;}\n            public int rest(){return rest;}\n            public void rest(int value){rest=value;}\n            public int cooldown(){return cooldown;}\n            public void cooldown(int value){cooldown=value;}\n            public void syncStrike(int value){entityData.set(STRIKE_AGE,value);}\n            public void motion(int value){GriffonVulture.this.motion(value);}\n            public void steer(Vec3 destination,double speed){GriffonVulture.this.steer(destination,speed);}\n            public int randomInt(int bound){return random.nextInt(bound);}\n        });\n    }\n",
+      "replacement": "        GriffonVultureFlightAI.advance(this,w,target,home,dungeonFlock,flightState);\n    }\n"
+    }
+  ],
+  "helper": "\n    @FunctionalInterface public interface Anger {void apply(UUID id,long until);}\n    @FunctionalInterface public interface BirdAnger {void apply(GriffonVulture bird,UUID id,long until);}\n\n    /** Natural membership and retaliation; live readers preserve propagation and native event order. */\n    public static List<GriffonVulture> naturalMembers(GriffonVulture leader,ServerLevel w,Supplier<UUID> flock,Function<GriffonVulture,UUID> memberFlock){\n        return w.getEntitiesOfClass(GriffonVulture.class,leader.getBoundingBox().inflate(72),v->v.isAlive()&&flock.get()!=null&&flock.get().equals(memberFlock.apply(v)));\n    }\n\n    public static void retaliate(GriffonVulture leader,ServerLevel w,ServerPlayer p,Supplier<UUID> bossOwner,Supplier<List<GriffonVulture>> members,BirdAnger anger){\n        long until=w.getGameTime()+600;\n        anger.apply(leader,p.getUUID(),until);\n        if(bossOwner.get()!=null&&w.getEntity(bossOwner.get()) instanceof GriffonBoss boss)boss.provoke(p);\n        for(var bird:members.get())anger.apply(bird,p.getUUID(),until);\n    }\n\n    public static void propagate(ServerLevel w,Supplier<List<GriffonVulture>> members,LongSupplier angerUntil,ToLongFunction<GriffonVulture> memberUntil,Function<GriffonVulture,UUID> aggressor,Anger anger){\n        for(var bird:members.get())if(memberUntil.applyAsLong(bird)>angerUntil.getAsLong()&&aggressor.apply(bird)!=null&&memberUntil.applyAsLong(bird)>w.getGameTime())anger.apply(aggressor.apply(bird),memberUntil.applyAsLong(bird));\n    }\n"
+}

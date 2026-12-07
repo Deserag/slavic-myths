@@ -14,7 +14,7 @@ import org.slavicmyths.combat.WeaponProjectile;
 import org.slavicmyths.combat.WeaponInputHandler.Action;
 import org.slavicmyths.morozko.FrostWorld;
 import org.slavicmyths.morozko.FrostVisuals;
-import org.slavicmyths.morozko.FrostShard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
 import org.slavicmyths.rpg.PathData;
 
 /** Server execution for winter melee definitions; item construction and tooltips stay in the item. */

@@ -1,0 +1,40 @@
+{
+  "baseline": "8b2f8892d1f6951d5ddc7397d825d33e680bea40",
+  "entities": {
+    "AntQueenEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,QUEEN_HP).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.20);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.antQueen();}",
+      "canonical": "    public static AttributeSupplier.Builder antQueen(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,AntRules.QUEEN_HP).add(Attributes.ATTACK_DAMAGE,20).add(Attributes.ARMOR,12).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.20);}"
+    },
+    "AntMinionEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(boolean f){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,f?FLYING_HP:WORKER_HP).add(Attributes.ATTACK_DAMAGE,f?3:4).add(Attributes.ARMOR,0).add(Attributes.MOVEMENT_SPEED,f?.38:.32).add(Attributes.FOLLOW_RANGE,f?32:24);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(boolean f){return DesertEntityAttributes.antMinion(f);}",
+      "canonical": "    public static AttributeSupplier.Builder antMinion(boolean f){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,f?AntRules.FLYING_HP:AntRules.WORKER_HP).add(Attributes.ATTACK_DAMAGE,f?3:4).add(Attributes.ARMOR,0).add(Attributes.MOVEMENT_SPEED,f?.38:.32).add(Attributes.FOLLOW_RANGE,f?32:24);}"
+    },
+    "HalaEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,5).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.23);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.hala();}",
+      "canonical": "    public static AttributeSupplier.Builder hala(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,HalaRules.HP).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,5).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.23);}"
+    },
+    "IndrikEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.ARMOR,16).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.25);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.indrik();}",
+      "canonical": "    public static AttributeSupplier.Builder indrik(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,IndrikRules.INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,18).add(Attributes.ARMOR,16).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.25);}"
+    },
+    "LamyaEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.ARMOR,20).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.29);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.lamya();}",
+      "canonical": "    public static AttributeSupplier.Builder lamya(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,LamyaRules.INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.ARMOR,20).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.29);}"
+    },
+    "SandKingEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.27);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.sandKing();}",
+      "canonical": "    public static AttributeSupplier.Builder sandKing(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,800).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,14).add(Attributes.ARMOR_TOUGHNESS,8).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,48).add(Attributes.MOVEMENT_SPEED,.27);}"
+    },
+    "StormIdolEntity": {
+      "old": " public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.28);}",
+      "replacement": " public static AttributeSupplier.Builder attributes(){return DesertEntityAttributes.stormIdol();}",
+      "canonical": "    public static AttributeSupplier.Builder stormIdol(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,StormIdolRules.INTERNAL_HP).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,6).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.FOLLOW_RANGE,64).add(Attributes.MOVEMENT_SPEED,.28);}"
+    }
+  }
+}

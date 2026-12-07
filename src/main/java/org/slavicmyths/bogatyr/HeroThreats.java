@@ -1,5 +1,8 @@
 package org.slavicmyths.bogatyr;
 
+import org.slavicmyths.entity.boss.bogatyr.core.IdolishcheEntity;
+
+
 import java.util.Comparator;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
@@ -10,22 +13,22 @@ public final class HeroThreats {
     public static boolean allowed(Mob hero, ServerPlayer owner, LivingEntity enemy) {
         if (owner == null || !owner.isAlive() || owner.isSpectator() || owner.level() != hero.level()
                 || enemy == null || !enemy.isAlive() || enemy == hero || hero.isAlliedTo(enemy)
-                || !(enemy instanceof Enemy) && !(enemy instanceof org.slavicmyths.karachun.NightRaven r&&!r.allied()) && !debugEnemy(enemy) && !blighted(enemy) && !(enemy instanceof org.slavicmyths.hunt.WorldBoss worldBoss&&worldBoss.kind()==org.slavicmyths.hunt.BossKind.TUGARIN)
-                || enemy instanceof org.slavicmyths.karachun.NightRaven r&&r.allied()
-                || enemy instanceof org.slavicmyths.gorynych.Gorynych gorynych&&gorynych.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED
-                || enemy instanceof org.slavicmyths.guardians.GuardianEntity guardian&&guardian.state()>=org.slavicmyths.guardians.GuardianRules.PURIFY
-                || enemy instanceof org.slavicmyths.earth.EarthSpirit) return false;
+                || !(enemy instanceof Enemy) && !(enemy instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&!r.allied()) && !debugEnemy(enemy) && !blighted(enemy) && !(enemy instanceof org.slavicmyths.entity.boss.hunt.WorldBoss worldBoss&&worldBoss.kind()==org.slavicmyths.hunt.BossKind.TUGARIN)
+                || enemy instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied()
+                || enemy instanceof org.slavicmyths.entity.boss.serpent.gorynych.Gorynych gorynych&&gorynych.state()>=org.slavicmyths.gorynych.GorynychRules.EXHAUSTED
+                || enemy instanceof org.slavicmyths.entity.boss.guardians.GuardianEntity guardian&&guardian.state()>=org.slavicmyths.guardians.GuardianRules.PURIFY
+                || enemy instanceof org.slavicmyths.entity.boss.elemental.EarthSpirit) return false;
         if (enemy instanceof NeutralMob && (!(enemy instanceof Mob m)
                 || m.getTarget() != owner && m.getTarget() != hero)) return false;
         return true;
     }
-    public static boolean blighted(LivingEntity e){return e instanceof org.slavicmyths.entity.LandSpiritEntity s&&s.morState()==2;}
+    public static boolean blighted(LivingEntity e){return e instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity s&&s.morState()==2;}
     public static boolean debugEnemy(LivingEntity e) {
         return e instanceof IdolishcheEntity b&&b.debug
-                ||e instanceof org.slavicmyths.marinka.MarinkaEntity m&&m.debug&&m.arena==null&&!m.falseBody()
-                ||e instanceof org.slavicmyths.skim.SkimBeastEntity s&&s.arena==null
-                ||e instanceof org.slavicmyths.finist.KartausEntity k&&k.encounter==null
-                ||e instanceof org.slavicmyths.kalin.KalinEntity c&&c.encounter==null;
+                ||e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity m&&m.debug&&m.arena==null&&!m.falseBody()
+                ||e instanceof org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity s&&s.arena==null
+                ||e instanceof org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity k&&k.encounter==null
+                ||e instanceof org.slavicmyths.entity.boss.bogatyr.kalin.KalinEntity c&&c.encounter==null;
     }
     public static boolean availableHero(LivingEntity e) {
         if(e==null)return false;

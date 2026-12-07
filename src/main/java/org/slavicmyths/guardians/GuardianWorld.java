@@ -1,4 +1,8 @@
 package org.slavicmyths.guardians;
+
+import org.slavicmyths.entity.boss.guardians.GuardianEntity;
+import org.slavicmyths.entity.boss.guardians.SpringKeeper;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;

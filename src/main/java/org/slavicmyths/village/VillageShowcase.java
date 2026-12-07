@@ -1,5 +1,7 @@
 package org.slavicmyths.village;
 
+import org.slavicmyths.world.biomes.SettlementClimate;
+
 import com.google.gson.*;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.io.*;
@@ -50,7 +52,7 @@ public final class VillageShowcase {
                 }).executes(c->individual(c.getSource(),net.minecraft.commands.arguments.ResourceLocationArgument.getId(c,"template").toString()))))));
 
     }
-    private static String climate(CommandSourceStack s){var b=s.getLevel().getBiome(BlockPos.containing(s.getPosition())).value();return b.getBaseTemperature()<.25F?"cold":b.getBaseTemperature()>1F?"warm":"temperate";}
+    private static String climate(CommandSourceStack s){var b=s.getLevel().getBiome(BlockPos.containing(s.getPosition())).value();return SettlementClimate.palette(b.getBaseTemperature());}
     private static Planned plan(ServerLevel level,Entry e,int x,int z,int ground,Rotation rotation)throws IOException{
         var template=level.getStructureManager().get(e.id()).orElseThrow(()->new IOException("Missing template "+e.id()));
         var size=template.getSize();if(size.getX()<1||size.getY()<1||size.getZ()<1)throw new IOException("Empty template "+e.id());

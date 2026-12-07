@@ -4,7 +4,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
 import org.slavicmyths.client.FolkModelGeometry;
-import org.slavicmyths.owl.WinterOwl;
+import org.slavicmyths.entity.boss.winter.WinterOwl;
 public final class WinterOwlModel extends EntityModel<WinterOwl>{
  private final FolkModelGeometry g=new FolkModelGeometry();
  private ModelPart part(ModelPart parent,float x,float y,float z){ModelPart p=g.part(256,256);p.setPos(x,y,z);if(parent!=null)g.attach(parent,p);return p;}

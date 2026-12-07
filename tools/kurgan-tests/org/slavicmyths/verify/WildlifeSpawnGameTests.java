@@ -28,8 +28,8 @@ public final class WildlifeSpawnGameTests {
  public static void families(GameTestHelper test) {
   var random=RandomSource.create(990099);int bears=0,stags=0,does=0,families=0;
   for(int i=0;i<1000;i++){
-   var bear=org.slavicmyths.entity.WildlifeFamilyPlan.bear(random,false);if(bear.babies()>0){bears++;test.assertTrue(bear.babies()<=2,"Too many cubs");}
-   var deer=org.slavicmyths.entity.WildlifeFamilyPlan.deer(random);if(deer.babies()>0)families++;else if(deer.adult()==org.slavicmyths.entity.WildlifeFamilyPlan.Adult.STAG)stags++;else does++;
+   var bear=org.slavicmyths.entity.spawn.WildlifeFamilyPlan.bear(random,false);if(bear.babies()>0){bears++;test.assertTrue(bear.babies()<=2,"Too many cubs");}
+   var deer=org.slavicmyths.entity.spawn.WildlifeFamilyPlan.deer(random);if(deer.babies()>0)families++;else if(deer.adult()==org.slavicmyths.entity.spawn.WildlifeFamilyPlan.Adult.STAG)stags++;else does++;
   }
   test.assertTrue(bears>=60&&bears<=140&&families>=60&&families<=140,"Family probability drift");
   test.assertTrue(stags>=380&&stags<=520&&does>=380&&does<=520,"Deer adult probability drift");
@@ -44,19 +44,19 @@ public final class WildlifeSpawnGameTests {
   var mother=ModEntities.BROWN_BEAR.get().create(world);mother.moveTo(origin.getX()+.5,origin.getY(),origin.getZ()+.5,0,0);test.assertTrue(world.addFreshEntity(mother),"Mother insertion failed");
   boolean placed=mother.family(2);test.assertTrue(placed&&mother.isMother()&&mother.getMaxHealth()==120,"Mother stats/composition placed="+placed+" flag="+mother.isMother()+" hp="+mother.getMaxHealth());
   test.assertTrue(!mother.family(1),"Family retry duplicated cubs");
-  var children=world.getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,mother.getBoundingBox().inflate(6),a->mother.getUUID().equals(a.parentId()));
+  var children=world.getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,mother.getBoundingBox().inflate(6),a->mother.getUUID().equals(a.parentId()));
   test.assertTrue(children.size()==2&&children.stream().allMatch(a->a.getMaxHealth()==12&&a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)==0),"Cub attributes/ownership count="+children.size()+" values="+children.stream().map(a->a.kind()+" hp="+a.getMaxHealth()+" damage="+a.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)).toList());
   var attacker=net.minecraft.world.entity.EntityType.PIG.create(world);attacker.moveTo(origin.getX()+3,origin.getY(),origin.getZ()+3,0,0);world.addFreshEntity(attacker);
   var unrelated=ModEntities.BROWN_BEAR.get().create(world);unrelated.moveTo(origin.getX()-3,origin.getY(),origin.getZ()-3,0,0);world.addFreshEntity(unrelated);
   test.assertTrue(children.getFirst().hurt(world.damageSources().mobAttack(attacker),1),"Cub threat did not damage cub");
   test.assertTrue(mother.getTarget()==attacker&&unrelated.getTarget()==null,"Cub threat enrages unrelated bear or ignores owning mother");
   int entityAge=mother.tickCount;mother.tickCount=999999;test.assertTrue(mother.actionProgress(0)<.1F,"Animation clock depends on entity tracking age");mother.tickCount=entityAge;
-  try{var field=org.slavicmyths.entity.WildlifeEntity.class.getDeclaredField("motherBar");field.setAccessible(true);var bar=(net.minecraft.server.level.ServerBossEvent)field.get(mother);mother.aiStep();test.assertTrue(bar.isVisible(),"Mother combat bar absent");mother.setTarget(null);mother.aiStep();test.assertTrue(!bar.isVisible(),"Mother bar remains after combat");}catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
+  try{var field=org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class.getDeclaredField("motherBar");field.setAccessible(true);var bar=(net.minecraft.server.level.ServerBossEvent)field.get(mother);mother.aiStep();test.assertTrue(bar.isVisible(),"Mother combat bar absent");mother.setTarget(null);mother.aiStep();test.assertTrue(!bar.isVisible(),"Mother bar remains after combat");}catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
   attacker.discard();unrelated.discard();
   var saved=new net.minecraft.nbt.CompoundTag();mother.saveWithoutId(saved);var restored=ModEntities.BROWN_BEAR.get().create(world);restored.load(saved);
   test.assertTrue(restored.isMother()&&restored.getMaxHealth()==120&&!restored.family(1),"Mother NBT reload / family idempotence");children.forEach(net.minecraft.world.entity.Entity::discard);mother.discard();
   var doe=ModEntities.DOE.get().create(world);doe.moveTo(origin.getX()+.5,origin.getY(),origin.getZ()+.5,0,0);world.addFreshEntity(doe);test.assertTrue(doe.family(1),"Doe family fails");
-  var fawns=world.getEntitiesOfClass(org.slavicmyths.entity.WildlifeEntity.class,doe.getBoundingBox().inflate(6),a->doe.getUUID().equals(a.parentId()));
+  var fawns=world.getEntitiesOfClass(org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.class,doe.getBoundingBox().inflate(6),a->doe.getUUID().equals(a.parentId()));
   test.assertTrue(fawns.size()==1&&fawns.getFirst().isFawn()&&fawns.getFirst().getMaxHealth()==12&&fawns.getFirst().getBbHeight()<doe.getBbHeight(),"Fawn scale/stats");fawns.forEach(net.minecraft.world.entity.Entity::discard);doe.discard();
   var blocked=ModEntities.BROWN_BEAR.get().create(world);blocked.moveTo(origin.getX()+.5,origin.getY(),origin.getZ()+.5,0,0);
   for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)for(int y=0;y<=2;y++)world.setBlock(origin.offset(x,y,z),Blocks.STONE.defaultBlockState(),2);

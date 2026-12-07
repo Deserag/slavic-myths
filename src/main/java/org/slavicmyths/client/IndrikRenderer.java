@@ -1,4 +1,8 @@
 package org.slavicmyths.client;
+import org.slavicmyths.entity.boss.desert.geometry.IndrikGeometry;
+
+import org.slavicmyths.entity.boss.desert.IndrikEntity;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;

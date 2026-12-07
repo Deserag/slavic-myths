@@ -5,7 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantments;
-import org.slavicmyths.combat.BossBarPalette;
+import org.slavicmyths.entity.boss.shared.BossBarPalette;
 import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.content.runes.TrialRunes;
 

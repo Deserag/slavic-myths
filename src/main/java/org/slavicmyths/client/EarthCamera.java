@@ -1,5 +1,9 @@
 package org.slavicmyths.client;
 
+import org.slavicmyths.entity.boss.elemental.EarthActor;
+import org.slavicmyths.entity.boss.elemental.EarthSpirit;
+
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;

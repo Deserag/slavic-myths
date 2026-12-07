@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.netherboss.NetherSummonBoss;
+import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
 
 /** A real, selectively masked emissive pass: never fullbright armor or a billboard. */
 public final class NetherBossGlowLayer extends RenderLayer<NetherSummonBoss,NetherSummonBossModel> {

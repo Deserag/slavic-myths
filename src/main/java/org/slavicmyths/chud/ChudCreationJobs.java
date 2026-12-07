@@ -1,5 +1,7 @@
 package org.slavicmyths.chud;
 
+import org.slavicmyths.world.structures.SiteFootprint;
+
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.function.Consumer;
@@ -83,7 +85,7 @@ public final class ChudCreationJobs {
     }
     if(section==sections.size()){section=voxel=0;if(phase==2){if(!ManualStructureRecords.get(world).overlapping(box).isEmpty())throw new IllegalStateException("Область занята другим заданием во время подготовки");ManualStructureRecords.get(world).add(id,"construction",0,entrance,box);reserved=true;phase=3;}else{phase=4;chunk=0;}}return;
    }
-   if(phase==4){if(chunk<footprint.size()){var pos=footprint.get(chunk++);var clip=new BoundingBox(pos.getMinBlockX(),world.getMinBuildHeight(),pos.getMinBlockZ(),pos.getMaxBlockX(),world.getMaxBuildHeight()-1,pos.getMaxBlockZ());if(piece instanceof ChudPiece p){if(p.repairsRoof())p.roofCover().repair(world,clip,pos);p.finishManual(world,clip,pos);}else {var p=(AbandonedPiece)piece;if(p.repairsRoof())p.roofCover().repair(world,clip,pos);p.finishManual(world,clip,pos);}return;}
+   if(phase==4){if(chunk<footprint.size()){var pos=footprint.get(chunk++);var clip=SiteFootprint.clip(pos,world.getMinBuildHeight(),world.getMaxBuildHeight()-1);if(piece instanceof ChudPiece p){if(p.repairsRoof())p.roofCover().repair(world,clip,pos);p.finishManual(world,clip,pos);}else {var p=(AbandonedPiece)piece;if(p.repairsRoof())p.roofCover().repair(world,clip,pos);p.finishManual(world,clip,pos);}return;}
     var pieces=new ArrayList<StructurePiece>();pieces.add(piece);if(access(piece)!=null)pieces.add(new ChudAccessPiece(access(piece)));
     var start=new StructureStart(structure,owner,0,new PiecesContainer(pieces));world.getChunkSource().getChunkNow(owner.x,owner.z).setStartForStructure(structure,start);
     for(var pos:footprint){var c=world.getChunkSource().getChunkNow(pos.x,pos.z);c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}

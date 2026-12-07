@@ -8,7 +8,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import org.slavicmyths.posad.boss.PosadBoss;
+import org.slavicmyths.entity.boss.nether.posad.PosadBoss;
 import org.slavicmyths.registry.ModEntities;
 
 /** Dedicated 3D rigs, textures and animation poses; does not modify wildlife rendering. */

@@ -11,7 +11,7 @@ public final class NavyaTreeFeature extends Feature<NoneFeatureConfiguration> {
     public NavyaTreeFeature() { super(NoneFeatureConfiguration.CODEC); }
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         int roll=context.random().nextInt(12);
-        return grow(context.level(),context.origin(),context.random(),roll==0?2:roll<5?0:1);
+        return grow(context.level(),context.origin(),context.random(),NavyaTreePlan.sizeForRoll(roll));
     }
     public static boolean grow(WorldGenLevel world,BlockPos origin,RandomSource random,int size) {
         if(!NavyaBlocks.soil(world.getBlockState(origin.below()))) return false;

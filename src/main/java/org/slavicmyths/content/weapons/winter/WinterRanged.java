@@ -17,7 +17,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.slavicmyths.combat.WeaponInputHandler;
-import org.slavicmyths.morozko.FrostShard;
+import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
 import org.slavicmyths.rpg.PathData;
 
 @EventBusSubscriber(modid="slavicmyths")

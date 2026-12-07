@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.slavicmyths.client.LedeyaGeometry.Joint;
-import org.slavicmyths.sisters.LedeyaBoss;
+import org.slavicmyths.entity.boss.sisters.LedeyaBoss;
 
 public final class LedeyaRenderer extends MobRenderer<LedeyaBoss, LedeyaRenderer.Model> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(

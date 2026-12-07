@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.slavicmyths.savanna.PolkanMissile;
+import org.slavicmyths.entity.boss.savanna.PolkanMissile;
 public final class PolkanMissileRenderer extends EntityRenderer<PolkanMissile>{
     private final ModelPart spear,arrow;
     public PolkanMissileRenderer(EntityRendererProvider.Context c){super(c);FolkModelGeometry g=new FolkModelGeometry();spear=PolkanWeapons.spear(g,null,0,0,0);arrow=PolkanWeapons.arrow(g,null,0,0,0);}

@@ -1,4 +1,7 @@
 package org.slavicmyths.kupala;
+
+import org.slavicmyths.entity.boss.seasonal.kupala.KupalaBoss;
+
 import net.minecraft.world.entity.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModEntities;

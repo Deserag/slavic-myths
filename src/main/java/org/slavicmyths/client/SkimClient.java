@@ -1,4 +1,9 @@
 package org.slavicmyths.client;
+
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaArrow;
+import org.slavicmyths.entity.boss.bogatyr.skim.AlyoshaEntity;
+import org.slavicmyths.entity.boss.bogatyr.skim.SkimBeastEntity;
+
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;

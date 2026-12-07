@@ -2,7 +2,7 @@ package org.slavicmyths.registry;
 
 import java.util.Map;
 import java.util.Set;
-import org.slavicmyths.combat.BossBarPalette;
+import org.slavicmyths.entity.boss.shared.BossBarPalette;
 
 /** Display-only order: ordinary creatures first, then boss ranks; no changes to creature balance. */
 public final class MobEggOrder {

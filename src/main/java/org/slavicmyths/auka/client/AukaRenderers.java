@@ -3,9 +3,9 @@ package org.slavicmyths.auka.client;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import org.slavicmyths.auka.AukaBoss;
+import org.slavicmyths.entity.boss.auka.AukaBoss;
 import org.slavicmyths.auka.AukaContent;
-import org.slavicmyths.auka.AukaMinion;
+import org.slavicmyths.entity.boss.auka.AukaMinion;
 
 public final class AukaRenderers {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/auka.png");

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.combat.CombatTargeting;
 import org.slavicmyths.combat.MythDamageSources;
 import org.slavicmyths.content.accessories.FolkAccessoryItem;
-import org.slavicmyths.losthalls.ShadowDecoy;
+import org.slavicmyths.entity.boss.nether.halls.ShadowDecoy;
 import org.slavicmyths.registry.ModItems;
 import org.slavicmyths.rpg.PathData;
 import org.slavicmyths.rpg.classes.ClassControl;

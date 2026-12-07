@@ -1,0 +1,57 @@
+{
+  "baseline": "081be37be314a890040b5868825606b9447993cc",
+  "edits": {
+    "src/main/java/org/slavicmyths/underground/UndergroundMobs.java": [
+      {
+        "old": " public static final DeferredHolder<EntityType<?>,EntityType<Podzemnik>> PODZEMNIK=ModEntities.ENTITIES.register(\"podzemnik\",()->EntityType.Builder.of(Podzemnik::new,MobCategory.MONSTER).sized(.68F,1.68F).clientTrackingRange(10).build(\"slavicmyths:podzemnik\"));",
+        "new": " public static final DeferredHolder<EntityType<?>,EntityType<Podzemnik>> PODZEMNIK=org.slavicmyths.entity.registry.UndergroundEntityRegistry.podzemnik(ModEntities.ENTITIES);"
+      },
+      {
+        "old": " public static final DeferredHolder<EntityType<?>,EntityType<Kladovik>> KLADOVIK=ModEntities.ENTITIES.register(\"kladovik\",()->EntityType.Builder.of(Kladovik::new,MobCategory.MONSTER).sized(.82F,1.4F).clientTrackingRange(12).build(\"slavicmyths:kladovik\"));",
+        "new": " public static final DeferredHolder<EntityType<?>,EntityType<Kladovik>> KLADOVIK=org.slavicmyths.entity.registry.UndergroundEntityRegistry.kladovik(ModEntities.ENTITIES);"
+      },
+      {
+        "old": " public static final DeferredHolder<EntityType<?>,EntityType<LargePodzemnik>> LARGE=ModEntities.ENTITIES.register(\"large_podzemnik\",()->EntityType.Builder.of(LargePodzemnik::new,MobCategory.MONSTER).sized(1.45F,2.8F).clientTrackingRange(14).build(\"slavicmyths:large_podzemnik\"));",
+        "new": " public static final DeferredHolder<EntityType<?>,EntityType<LargePodzemnik>> LARGE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.large(ModEntities.ENTITIES);"
+      },
+      {
+        "old": " public static final DeferredHolder<EntityType<?>,EntityType<ThrownStone>> STONE=ModEntities.ENTITIES.register(\"kladovik_stone\",()->EntityType.Builder.<ThrownStone>of(ThrownStone::new,MobCategory.MISC).sized(.35F,.35F).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:kladovik_stone\"));",
+        "new": " public static final DeferredHolder<EntityType<?>,EntityType<ThrownStone>> STONE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.stone(ModEntities.ENTITIES);"
+      },
+      {
+        "old": " public static final DeferredHolder<EntityType<?>,EntityType<StoneSpike>> SPIKE=ModEntities.ENTITIES.register(\"kladovik_spike\",()->EntityType.Builder.<StoneSpike>of(StoneSpike::new,MobCategory.MISC).sized(.5F,1.1F).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:kladovik_spike\"));",
+        "new": " public static final DeferredHolder<EntityType<?>,EntityType<StoneSpike>> SPIKE=org.slavicmyths.entity.registry.UndergroundEntityRegistry.spike(ModEntities.ENTITIES);"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/EncounterMob.java": [
+      {
+        "old": " public static AttributeSupplier.Builder attributes(double hp,double speed,double damage,double range,double kb){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,hp).add(Attributes.MOVEMENT_SPEED,speed).add(Attributes.ATTACK_DAMAGE,damage).add(Attributes.FOLLOW_RANGE,range).add(Attributes.KNOCKBACK_RESISTANCE,kb);}",
+        "new": " public static AttributeSupplier.Builder attributes(double hp,double speed,double damage,double range,double kb){return org.slavicmyths.entity.boss.underground.rules.UndergroundAttributes.create(hp,speed,damage,range,kb);}"
+      },
+      {
+        "old": " public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(home!=null)n.putLong(\"EncounterHome\",home.asLong());n.putString(\"EncounterKey\",encounterKey);n.putBoolean(\"EncounterRage\",raged());var c=new CompoundTag();cooldowns.forEach((a,v)->c.putInt(a.name(),v));n.put(\"EncounterCooldowns\",c);n.putString(\"EncounterAction\",action().name());}",
+        "new": " public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.write(n,home,encounterKey,this::raged,cooldowns,this::action);}"
+      },
+      {
+        "old": " public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.contains(\"EncounterHome\"))bind(BlockPos.of(n.getLong(\"EncounterHome\")),n.getString(\"EncounterKey\"));entityData.set(RAGED,n.getBoolean(\"EncounterRage\"));for(Action a:Action.values())cooldowns.put(a,Math.max(0,n.getCompound(\"EncounterCooldowns\").getInt(a.name())));if(!n.getString(\"EncounterAction\").equals(\"IDLE\")){for(Action a:Action.values())cooldowns.merge(a,200,Math::max);}noPhysics=false;setInvisible(false);begin(Action.RECOVER,20);}",
+        "new": " public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);org.slavicmyths.entity.boss.underground.persistence.UndergroundPersistence.read(n,this::bind,v->entityData.set(RAGED,v),cooldowns);noPhysics=false;setInvisible(false);begin(Action.RECOVER,20);}"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/registry/UndergroundEntityRegistry.java": [
+      " public static DeferredHolder<EntityType<?>,EntityType<Podzemnik>> podzemnik(DeferredRegister<EntityType<?>> entities){return entities.register(\"podzemnik\",()->EntityType.Builder.of(Podzemnik::new,MobCategory.MONSTER).sized(.68F,1.68F).clientTrackingRange(10).build(\"slavicmyths:podzemnik\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<Kladovik>> kladovik(DeferredRegister<EntityType<?>> entities){return entities.register(\"kladovik\",()->EntityType.Builder.of(Kladovik::new,MobCategory.MONSTER).sized(.82F,1.4F).clientTrackingRange(12).build(\"slavicmyths:kladovik\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<LargePodzemnik>> large(DeferredRegister<EntityType<?>> entities){return entities.register(\"large_podzemnik\",()->EntityType.Builder.of(LargePodzemnik::new,MobCategory.MONSTER).sized(1.45F,2.8F).clientTrackingRange(14).build(\"slavicmyths:large_podzemnik\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<ThrownStone>> stone(DeferredRegister<EntityType<?>> entities){return entities.register(\"kladovik_stone\",()->EntityType.Builder.<ThrownStone>of(ThrownStone::new,MobCategory.MISC).sized(.35F,.35F).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:kladovik_stone\"));}",
+      " public static DeferredHolder<EntityType<?>,EntityType<StoneSpike>> spike(DeferredRegister<EntityType<?>> entities){return entities.register(\"kladovik_spike\",()->EntityType.Builder.<StoneSpike>of(StoneSpike::new,MobCategory.MISC).sized(.5F,1.1F).clientTrackingRange(8).updateInterval(1).build(\"slavicmyths:kladovik_spike\"));}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/rules/UndergroundAttributes.java": [
+      " public static AttributeSupplier.Builder create(double hp,double speed,double damage,double range,double kb){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,hp).add(Attributes.MOVEMENT_SPEED,speed).add(Attributes.ATTACK_DAMAGE,damage).add(Attributes.FOLLOW_RANGE,range).add(Attributes.KNOCKBACK_RESISTANCE,kb);}"
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/persistence/UndergroundPersistence.java": [
+      " public static void write(CompoundTag n,BlockPos home,String encounterKey,BooleanSupplier rage,Map<Action,Integer> cooldowns,Supplier<Action> action){if(home!=null)n.putLong(\"EncounterHome\",home.asLong());n.putString(\"EncounterKey\",encounterKey);n.putBoolean(\"EncounterRage\",rage.getAsBoolean());var c=new CompoundTag();cooldowns.forEach((a,v)->c.putInt(a.name(),v));n.put(\"EncounterCooldowns\",c);n.putString(\"EncounterAction\",action.get().name());}",
+      " public static void read(CompoundTag n,BiConsumer<BlockPos,String> bind,Consumer<Boolean> rage,Map<Action,Integer> cooldowns){if(n.contains(\"EncounterHome\"))bind.accept(BlockPos.of(n.getLong(\"EncounterHome\")),n.getString(\"EncounterKey\"));rage.accept(n.getBoolean(\"EncounterRage\"));for(Action a:Action.values())cooldowns.put(a,Math.max(0,n.getCompound(\"EncounterCooldowns\").getInt(a.name())));if(!n.getString(\"EncounterAction\").equals(\"IDLE\")){for(Action a:Action.values())cooldowns.merge(a,200,Math::max);}}"
+    ]
+  }
+}

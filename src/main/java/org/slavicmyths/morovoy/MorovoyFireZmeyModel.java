@@ -1,5 +1,8 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;

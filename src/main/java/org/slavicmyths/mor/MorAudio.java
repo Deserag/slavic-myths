@@ -1,7 +1,7 @@
 package org.slavicmyths.mor;
 
 import net.minecraft.sounds.*;
-import org.slavicmyths.entity.LandSpiritEntity;
+import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 
 /** Actual 1.21.1 vanilla events; no synthetic silence, music or external audio. */
 public final class MorAudio {

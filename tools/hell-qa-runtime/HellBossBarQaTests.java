@@ -1,4 +1,7 @@
 package org.slavicmyths.hellqa;
+
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerBossEvent;

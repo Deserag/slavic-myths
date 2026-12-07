@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent;
+
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;

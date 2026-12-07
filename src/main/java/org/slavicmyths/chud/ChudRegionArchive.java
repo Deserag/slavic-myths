@@ -1,5 +1,7 @@
 package org.slavicmyths.chud;
 
+import org.slavicmyths.world.structures.NativeStructureCatalog;
+
 import java.util.*;
 import java.util.concurrent.*;
 import net.minecraft.core.BlockPos;
@@ -63,7 +65,7 @@ public final class ChudRegionArchive {
             ChudRegionPlanner.Selected selected=null;
             for(var piece:start.getPieces())if(piece instanceof ChudPiece p)selected=new ChudRegionPlanner.Selected(start.getChunkPos(),p.access==null?p.plan.world(p.plan.points.get(ChudPlan.Role.ENTRANCE)):p.access.mouth,p.plan,p.abandoned,p.access,p.roofShell,true);else if(piece instanceof AbandonedPiece p)selected=new ChudRegionPlanner.Selected(start.getChunkPos(),p.access==null?p.plan.world(p.plan.targets.get("entrance")):p.access.mouth,null,p.plan,p.access,14,true);
             if(selected==null)continue;
-            var placement=world.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_city"));if(placement==null||!(placement.placement() instanceof org.slavicmyths.worldgen.ChudRegionPlacement p)||!p.candidates(world.getSeed(),start.getChunkPos().x,start.getChunkPos().z).contains(start.getChunkPos()))continue;
+            var placement=NativeStructureCatalog.set(world.registryAccess(),"chud_city");if(placement==null||!(placement.placement() instanceof org.slavicmyths.worldgen.ChudRegionPlacement p)||!p.candidates(world.getSeed(),start.getChunkPos().x,start.getChunkPos().z).contains(start.getChunkPos()))continue;
             var region=new Region(Math.floorDiv(start.getChunkPos().x,p.spacing()),Math.floorDiv(start.getChunkPos().z,p.spacing()));
             synchronized(binding.regions){var existing=binding.regions.get(region);var old=existing==null||!existing.isDone()?null:existing.getNow(null);if(old!=null&&old.selected()!=null&&!old.selected().owner().equals(selected.owner()))binding.regions.put(region,CompletableFuture.completedFuture(new Existing(true,null)));else binding.regions.put(region,CompletableFuture.completedFuture(new Existing(false,selected)));while(binding.regions.size()>512)binding.regions.remove(binding.regions.keySet().iterator().next());}
         }

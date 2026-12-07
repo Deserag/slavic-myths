@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import org.slavicmyths.commands.CommandTree;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import static org.slavicmyths.badlands.kingdom.MalachitePlan.*;
@@ -16,8 +16,8 @@ import static org.slavicmyths.badlands.kingdom.MalachitePlan.*;
 @EventBusSubscriber(modid="slavicmyths")
 public final class MalachiteCommands {
     private static final Map<ServerLevel,Job> JOBS=new IdentityHashMap<>();
-    @SubscribeEvent public static void register(RegisterCommandsEvent e){
-        e.getDispatcher().register(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2))
+    public static void register(CommandTree tree){
+        tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2))
             .then(Commands.literal("malachite_kingdom")
                 .then(Commands.literal("generate").executes(c->start(c.getSource())))
                 .then(Commands.literal("status").executes(c->status(c.getSource())))

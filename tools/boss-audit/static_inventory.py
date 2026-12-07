@@ -5,7 +5,7 @@ R=Path(__file__).resolve().parents[2];S=R/'src/main/java';OUT=R/'docs/qa/boss-au
 registry=R/'work/boss-audit/evidence/registry.json'
 if not registry.exists():registry=OUT/'REGISTRY.json'
 raw=json.loads(registry.read_text(encoding='utf-8'))
-palette=(S/'org/slavicmyths/combat/BossBarPalette.java').read_text(encoding='utf-8');known=set(re.findall(r'Map.entry\("([^"\n]+)"',palette));known.add('nine_mor_serpent')
+palette=(S/'org/slavicmyths/entity/boss/shared/BossBarPalette.java').read_text(encoding='utf-8');known=set(re.findall(r'Map.entry\("([^"\n]+)"',palette));known.add('nine_mor_serpent')
 all_sources=list(S.rglob('*.java'));bosses=[];matrix=[];scales=[]
 for row in raw['bosses']:
  identifier=row['entity_id'].split(':')[1]

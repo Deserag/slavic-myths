@@ -1,5 +1,7 @@
 package org.slavicmyths.worldgen;
 
+import org.slavicmyths.world.structures.SiteFootprint;
+
 import java.util.*;
 import net.minecraft.commands.*;
 import net.minecraft.core.*;
@@ -65,7 +67,7 @@ public final class ManualStructureJobs {
   void setCore(){if(kurgan!=null){var b=planBounds;core=new BoundingBox(anchor.getX()+b.x0,world.getMinBuildHeight(),anchor.getZ()+b.z0,anchor.getX()+b.x1,world.getMaxBuildHeight()-1,anchor.getZ()+b.z1);}else{int size=tier==0?28:tier==1?46:84;core=new BoundingBox(anchor.getX(),world.getMinBuildHeight(),anchor.getZ(),anchor.getX()+size,world.getMaxBuildHeight()-1,anchor.getZ()+size);}}
   void prepare(BoundingBox box){
    if(!world.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),0,box.minZ()))||!world.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),0,box.maxZ())))throw new IllegalStateException("Область выходит за границу мира.");
-   requested.clear();for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)requested.add(new ChunkPos(x,z));requested.sort(Comparator.comparingLong(p->{long dx=p.x-(anchor.getX()>>4),dz=p.z-(anchor.getZ()>>4);return dx*dx+dz*dz;}));loadIndex=0;waitTicks=0;phase=Phase.PREPARE_CHUNKS;
+   requested.clear();SiteFootprint.appendChunks(box,requested);requested.sort(Comparator.comparingLong(p->{long dx=p.x-(anchor.getX()>>4),dz=p.z-(anchor.getZ()>>4);return dx*dx+dz*dz;}));loadIndex=0;waitTicks=0;phase=Phase.PREPARE_CHUNKS;
   }
   String progress(){String stage=switch(phase){case PREPARE_CHUNKS->"Загрузка территории";case SURVEY->"Выбор площадки";case SCAN->"Планирование грунта";case BUILD_PIECES->"Подготовка шаблонов";case PREFLIGHT->"Проверка конечного места";case TERRAFORM->"Подготовка грунта";case PLACE_STRUCTURE->"Размещение структуры";case FINALIZE->"Завершение";};int complete=phase==Phase.PREPARE_CHUNKS?loadIndex:phase==Phase.PLACE_STRUCTURE?clipIndex:column;int total=phase==Phase.PREPARE_CHUNKS?requested.size():phase==Phase.PLACE_STRUCTURE?clips.size():ground==null?0:ground.length;return stage+(total>0?": "+Math.min(100,complete*100L/total)+"%":"")+", изменено блоков: "+changed;}
   void step(){if(done)return;if(world.getGameTime()>=nextProgress){nextProgress=world.getGameTime()+100;source.sendSuccess(()->Component.literal(progress()),false);}long begin=System.nanoTime();Phase measuredPhase=phase;try{
@@ -128,7 +130,7 @@ public final class ManualStructureJobs {
    if(kurgan!=null){var soil=KurganEarthwork.prepared(bounds.minX()-anchor.getX(),bounds.minZ()-anchor.getZ(),width,depth,ground,top);var piece=new KurganDungeonPiece(kurgan,anchor,id,soil);pieces.add(piece);entrance=piece.arrival();}
    else {pieces.addAll(ManualCampLayout.create(world,tier,anchor,id,seed));entrance=anchor.offset(tier==2?39:10,1,2);}
    BoundingBox box=pieces.get(0).getBoundingBox();box=new BoundingBox(box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ());for(var p:pieces)box.encapsulate(p.getBoundingBox());
-   placedBounds=box;for(int x=box.minX()>>4;x<=box.maxX()>>4;x++)for(int z=box.minZ()>>4;z<=box.maxZ()>>4;z++)for(int y=Math.max(world.getMinBuildHeight(),box.minY());y<=box.maxY();y+=4)clips.add(new BoundingBox(x*16,y,z*16,x*16+15,Math.min(y+3,box.maxY()),z*16+15));
+   placedBounds=box;SiteFootprint.appendClips(box,Math.max(world.getMinBuildHeight(),box.minY()),4,clips);
   }
   int preflightFloor(int index){int floor=Math.min(ground[index],top[index]);if(core.isInside(new BlockPos(x(index),core.minY(),z(index))))floor=Math.min(floor,kurgan==null?target-(tier==2?5:0):target+planBounds.y0);return floor;}
   int preflightCeiling(int index){int ceiling=clearTop[index];if(core.isInside(new BlockPos(x(index),core.minY(),z(index))))ceiling=Math.max(ceiling,kurgan==null?target+32:target+planBounds.y1);return ceiling;}

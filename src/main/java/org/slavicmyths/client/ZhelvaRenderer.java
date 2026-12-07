@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.ZhelvaContent;
-import org.slavicmyths.marine.ZhelvaEntity;
+import org.slavicmyths.entity.boss.marine.ZhelvaEntity;
 
 /** White albedo is intentionally tinted by each real baked, colored cuboid. */
 public final class ZhelvaRenderer extends MobRenderer<ZhelvaEntity, ZhelvaModel> {

@@ -1,6 +1,6 @@
 package org.slavicmyths.content.weapons.steppe;
-import org.slavicmyths.savanna.SkarapeyaPoison;
-import org.slavicmyths.savanna.DivCurse;
+import org.slavicmyths.entity.boss.savanna.SkarapeyaPoison;
+import org.slavicmyths.entity.boss.savanna.DivCurse;
 
 
 import java.util.*;

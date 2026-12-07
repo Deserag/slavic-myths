@@ -1,5 +1,9 @@
 package org.slavicmyths.dozhinnik;
 
+import org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikBoss;
+import org.slavicmyths.entity.boss.seasonal.dozhinnik.DozhinnikRoot;
+
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;

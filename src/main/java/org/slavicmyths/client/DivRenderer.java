@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.Div;
 public final class DivRenderer extends MobRenderer<Div,DivModel>{
     static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/savanna/div_palette.png");
     private static final ResourceLocation EYES=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/savanna/div_eyes.png");

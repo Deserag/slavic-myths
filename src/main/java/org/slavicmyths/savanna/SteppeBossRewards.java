@@ -1,6 +1,9 @@
 package org.slavicmyths.savanna;
 
 import org.slavicmyths.content.weapons.steppe.SteppeWeapons;
+import org.slavicmyths.entity.boss.savanna.Div;
+import org.slavicmyths.entity.boss.savanna.Polkan;
+import org.slavicmyths.entity.boss.savanna.Skarapeya;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;

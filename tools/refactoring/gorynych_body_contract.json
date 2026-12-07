@@ -1,0 +1,35 @@
+{
+  "baseline": "d88c5081a0d55a8fb93287f1eb82bad5405dc9b9",
+  "path": "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/Gorynych.java",
+  "edits": [
+    {
+      "old": "import org.slavicmyths.entity.boss.serpent.gorynych.combat.GorynychHeadCombat;",
+      "new": "import org.slavicmyths.entity.boss.serpent.gorynych.combat.GorynychHeadCombat;\nimport org.slavicmyths.entity.boss.serpent.gorynych.combat.GorynychBodyCombat;"
+    },
+    {
+      "old": "private final List<Vec3> marks=new ArrayList<>();",
+      "new": "private final GorynychBodyCombat bodyCombat=new GorynychBodyCombat();"
+    },
+    {
+      "old": "private int bodyAge,bodyRest=80,patrolAt,airAge;private Vec3 bodyAim=Vec3.ZERO;",
+      "new": "private int patrolAt,airAge;"
+    },
+    {
+      "old": "()->bodyAge,marks",
+      "new": "bodyCombat::age,bodyCombat.marks()"
+    },
+    {
+      "old": "entityData.set(BODY,0);bodyAge=0;",
+      "new": "entityData.set(BODY,0);bodyCombat.resetAge();"
+    },
+    {
+      "old": "private void bodyTick(){if(bodyRest>0)bodyRest--;if(bodyAction()==0){if(bodyRest==0&&getTarget()!=null&&danger()<2){int action=flying()?3+getRandom().nextInt(5):1+getRandom().nextInt(2);entityData.set(BODY,action);bodyAge=0;bodyAim=getTarget().position();marks.clear();if(action==2||action==3){int count=action==3?7:5;for(int i=0;i<count;i++){var p=bodyAim.add((i%3-1)*3,0,(i/3-1)*3);if(visible(getEyePosition(),p.add(0,1,0)))marks.add(p);}}sound(action==1||action==7?\"tail_sweep\":action==2?\"ground_spikes_warn\":action==3?\"head_mor_charge\":action==4?\"head_fire_charge\":action==5?\"wind_gust\":\"dive\");}return;}\n  bodyAge++;int action=bodyAction();if(bodyAge<32&&tickCount%4==0){if(marks.isEmpty())particle(action==4?1:2,bodyAim,12);else for(var p:marks)particle(action==3?0:2,p,6);}\n  if(bodyAge==32){if(action==1||action==7){for(var t:targets()){var d=t.position().subtract(position());double behind=d.normalize().dot(getLookAngle());if(d.length()<11&&behind<.35&&hit(t,12,2))t.knockback(.8,getX()-t.getX(),getZ()-t.getZ());}}else if(action==2){sound(\"ground_spikes_impact\");for(var p:marks){for(int y=0;y<5;y++)particle(2,p.add(0,y,0),8);for(var t:targets())if(t.position().distanceToSqr(p)<2.25)hit(t,10,2);}}else if(action==3){for(var p:marks)shot(0,p.add(0,.2,0),position().add(0,2,0));}else if(action==5){for(var t:targets())if(distanceToSqr(t)<400&&t.position().subtract(position()).normalize().dot(bodyAim.subtract(position()).normalize())>.85&&hit(t,6,2)){var direction=t.position().subtract(position()).normalize();t.setDeltaMovement(t.getDeltaMovement().add(direction.scale(.7)).add(0,.3,0));t.hurtMarked=true;}cloud(2,bodyAim,3);}else if(action==6&&visible(position(),bodyAim.add(0,5,0))){var aim=bodyAim.add(0,1,0);Vec3 delta=aim.subtract(position());for(int i=0;i<10;i++){var step=delta.scale(.1);if(!level().noCollision(this,getBoundingBox().move(step)))break;move(MoverType.SELF,step);}for(var t:targets())if(distanceToSqr(t)<144)hit(t,12,2);sound(\"land\");entityData.set(FLY,false);airAge=0;}}\n  if(action==4&&bodyAge>=32&&bodyAge<=80&&bodyAge%12==8)shot(1,bodyAim.add(getRandom().nextInt(5)-2,1,getRandom().nextInt(5)-2),parts[1].position());\n  if(bodyAge>100){entityData.set(BODY,0);bodyRest=flying()?160:300;}\n }",
+      "new": "private void bodyTick(){bodyCombat.tick(this,this::targets,this::danger,this::visible,this::hit,this::shot,value->entityData.set(BODY,value),()->{entityData.set(FLY,false);airAge=0;});}"
+    }
+  ],
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/serpent/gorynych/combat/GorynychBodyCombat.java": [
+      "public void tick(Gorynych boss,Supplier<List<LivingEntity>> targets,IntSupplier danger,GorynychGrabAttack.Sight visible,GorynychGrabAttack.Hit hit,GorynychHeadCombat.Shot shot,IntConsumer actionSync,Runnable land){if(bodyRest>0)bodyRest--;if(boss.bodyAction()==0){if(bodyRest==0&&boss.getTarget()!=null&&danger.getAsInt()<2){int action=boss.flying()?3+boss.getRandom().nextInt(5):1+boss.getRandom().nextInt(2);actionSync.accept(action);bodyAge=0;bodyAim=boss.getTarget().position();marks.clear();if(action==2||action==3){int count=action==3?7:5;for(int i=0;i<count;i++){var p=bodyAim.add((i%3-1)*3,0,(i/3-1)*3);if(visible.test(boss.getEyePosition(),p.add(0,1,0)))marks.add(p);}}boss.sound(action==1||action==7?\"tail_sweep\":action==2?\"ground_spikes_warn\":action==3?\"head_mor_charge\":action==4?\"head_fire_charge\":action==5?\"wind_gust\":\"dive\");}return;}\n  bodyAge++;int action=boss.bodyAction();if(bodyAge<32&&boss.tickCount%4==0){if(marks.isEmpty())boss.particle(action==4?1:2,bodyAim,12);else for(var p:marks)boss.particle(action==3?0:2,p,6);}\n  if(bodyAge==32){if(action==1||action==7){for(var t:targets.get()){var d=t.position().subtract(boss.position());double behind=d.normalize().dot(boss.getLookAngle());if(d.length()<11&&behind<.35&&hit.apply(t,12,2))t.knockback(.8,boss.getX()-t.getX(),boss.getZ()-t.getZ());}}else if(action==2){boss.sound(\"ground_spikes_impact\");for(var p:marks){for(int y=0;y<5;y++)boss.particle(2,p.add(0,y,0),8);for(var t:targets.get())if(t.position().distanceToSqr(p)<2.25)hit.apply(t,10,2);}}else if(action==3){for(var p:marks)shot.fire(0,p.add(0,.2,0),boss.position().add(0,2,0));}else if(action==5){for(var t:targets.get())if(boss.distanceToSqr(t)<400&&t.position().subtract(boss.position()).normalize().dot(bodyAim.subtract(boss.position()).normalize())>.85&&hit.apply(t,6,2)){var direction=t.position().subtract(boss.position()).normalize();t.setDeltaMovement(t.getDeltaMovement().add(direction.scale(.7)).add(0,.3,0));t.hurtMarked=true;}boss.cloud(2,bodyAim,3);}else if(action==6&&visible.test(boss.position(),bodyAim.add(0,5,0))){var aim=bodyAim.add(0,1,0);Vec3 delta=aim.subtract(boss.position());for(int i=0;i<10;i++){var step=delta.scale(.1);if(!boss.level().noCollision(boss,boss.getBoundingBox().move(step)))break;boss.move(MoverType.SELF,step);}for(var t:targets.get())if(boss.distanceToSqr(t)<144)hit.apply(t,12,2);boss.sound(\"land\");land.run();}}\n  if(action==4&&bodyAge>=32&&bodyAge<=80&&bodyAge%12==8)shot.fire(1,bodyAim.add(boss.getRandom().nextInt(5)-2,1,boss.getRandom().nextInt(5)-2),boss.parts[1].position());\n  if(bodyAge>100){actionSync.accept(0);bodyRest=boss.flying()?160:300;}\n }"
+    ]
+  }
+}

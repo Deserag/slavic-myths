@@ -15,7 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import org.slavicmyths.desert.HalaContent;
-import org.slavicmyths.desert.HalaEntity;
+import org.slavicmyths.entity.boss.desert.HalaEntity;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class SunTempleRecords extends SavedData {

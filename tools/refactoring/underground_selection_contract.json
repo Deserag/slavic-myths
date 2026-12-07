@@ -1,0 +1,30 @@
+{
+  "baseline": "30d035eb5f99e3243e4e1c12092413ffb9c5b9ba",
+  "edits": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/Podzemnik.java": [
+      {
+        "old": " protected void choose(){double d=distanceTo(getTarget());if(variant()==1&&d<2.8&&ready(Action.MINER_HEAVY))begin(Action.MINER_HEAVY,34);else if(d<2.4&&ready(Action.MELEE))begin(Action.MELEE,variant()==1?28:25);else if(variant()==0&&d>=3&&d<=5&&ready(Action.LUNGE)&&safe(blockPosition().relative(getDirection(),2)))begin(Action.LUNGE,22);}",
+        "new": " protected void choose(){double d=distanceTo(getTarget());org.slavicmyths.entity.boss.underground.ai.UndergroundAttackSelection.podzemnik(d,this::variant,this::ready,()->safe(blockPosition().relative(getDirection(),2)),this::begin);}"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/Kladovik.java": [
+      {
+        "old": " protected void choose(){double d=distanceTo(getTarget());if(d<4&&ready(Action.COIN_WAVE))begin(Action.COIN_WAVE,25);else if(d>=2&&d<=9&&ready(Action.SPIKES)){spikePoints.clear();var dir=aimDirection(getTarget().position());for(int n=2;n<=6;n+=2){var p=BlockPos.containing(position().add(dir.scale(n)));if(safe(p)&&hasClearLine(position().add(0,.5,0),p.getCenter()))spikePoints.add(p);}if(!spikePoints.isEmpty())begin(Action.SPIKES,38);}\n  else if(d>=3&&d<=12&&ready(Action.BURROW)){start=position();emerge=start;safeEmerge=false;for(int i=0;i<12;i++){double angle=i*Math.PI/6;var p=BlockPos.containing(getTarget().position().add(Math.cos(angle)*2.5,0,Math.sin(angle)*2.5));var path=getNavigation().createPath(p,0);if(safe(p)&&Math.abs(p.getY()-getY())<.6&&hasClearLine(position().add(0,.8,0),p.getCenter())&&path!=null&&path.canReach()){emerge=new Vec3(p.getX()+.5,p.getY(),p.getZ()+.5);safeEmerge=true;break;}}begin(Action.BURROW,90);}\n  else if(d>=5&&d<=16&&ready(Action.THROW)){doubleThrow=raged()&&random.nextFloat()<.25;begin(Action.THROW,doubleThrow?38:28);}else if(d<2.5&&ready(Action.MELEE))begin(Action.MELEE,24);\n }\n",
+        "new": " protected void choose(){double d=distanceTo(getTarget());Action selected=org.slavicmyths.entity.boss.underground.ai.UndergroundAttackSelection.kladovik(d,this::ready);if(selected==Action.COIN_WAVE)begin(Action.COIN_WAVE,25);else if(selected==Action.SPIKES){spikePoints.clear();var dir=aimDirection(getTarget().position());for(int n=2;n<=6;n+=2){var p=BlockPos.containing(position().add(dir.scale(n)));if(safe(p)&&hasClearLine(position().add(0,.5,0),p.getCenter()))spikePoints.add(p);}if(!spikePoints.isEmpty())begin(Action.SPIKES,38);}\n  else if(selected==Action.BURROW){start=position();emerge=start;safeEmerge=false;for(int i=0;i<12;i++){double angle=i*Math.PI/6;var p=BlockPos.containing(getTarget().position().add(Math.cos(angle)*2.5,0,Math.sin(angle)*2.5));var path=getNavigation().createPath(p,0);if(safe(p)&&Math.abs(p.getY()-getY())<.6&&hasClearLine(position().add(0,.8,0),p.getCenter())&&path!=null&&path.canReach()){emerge=new Vec3(p.getX()+.5,p.getY(),p.getZ()+.5);safeEmerge=true;break;}}begin(Action.BURROW,90);}\n  else if(selected==Action.THROW){doubleThrow=raged()&&random.nextFloat()<.25;begin(Action.THROW,doubleThrow?38:28);}else if(selected==Action.MELEE)begin(Action.MELEE,24);\n }\n"
+      }
+    ],
+    "src/main/java/org/slavicmyths/entity/boss/underground/LargePodzemnik.java": [
+      {
+        "old": " protected void choose(){double d=distanceTo(getTarget());if(d>=5&&d<=12&&ready(Action.CHARGE)&&clearCharge(getTarget().position().subtract(position()).normalize())){chargeHits.clear();begin(Action.CHARGE,42);sound(\"warning\",.8F);}else if(d>=2&&d<=9&&ready(Action.TREMOR)){begin(Action.TREMOR,34);sound(\"warning\",.7F);}else if(d<3.1&&ready(Action.HEAVY)&&!OminousAura.knocked(getTarget())){begin(Action.HEAVY,raged()?62:70);sound(\"warning\",.6F);}else if(d<3&&ready(Action.MELEE))begin(Action.MELEE,35);}",
+        "new": " protected void choose(){double d=distanceTo(getTarget());Action selected=org.slavicmyths.entity.boss.underground.ai.UndergroundAttackSelection.large(d,this::ready,()->clearCharge(getTarget().position().subtract(position()).normalize()),()->OminousAura.knocked(getTarget()));if(selected==Action.CHARGE){chargeHits.clear();begin(Action.CHARGE,42);sound(\"warning\",.8F);}else if(selected==Action.TREMOR){begin(Action.TREMOR,34);sound(\"warning\",.7F);}else if(selected==Action.HEAVY){begin(Action.HEAVY,raged()?62:70);sound(\"warning\",.6F);}else if(selected==Action.MELEE)begin(Action.MELEE,35);}"
+      }
+    ]
+  },
+  "helpers": {
+    "src/main/java/org/slavicmyths/entity/boss/underground/ai/UndergroundAttackSelection.java": [
+      " public static void podzemnik(double d,IntSupplier variant,Predicate<Action> ready,BooleanSupplier safe,BiConsumer<Action,Integer> begin){if(variant.getAsInt()==1&&d<2.8&&ready.test(Action.MINER_HEAVY))begin.accept(Action.MINER_HEAVY,34);else if(d<2.4&&ready.test(Action.MELEE))begin.accept(Action.MELEE,variant.getAsInt()==1?28:25);else if(variant.getAsInt()==0&&d>=3&&d<=5&&ready.test(Action.LUNGE)&&safe.getAsBoolean())begin.accept(Action.LUNGE,22);}",
+      " public static Action kladovik(double d,Predicate<Action> ready){if(d<4&&ready.test(Action.COIN_WAVE))return Action.COIN_WAVE;else if(d>=2&&d<=9&&ready.test(Action.SPIKES))return Action.SPIKES;else if(d>=3&&d<=12&&ready.test(Action.BURROW))return Action.BURROW;else if(d>=5&&d<=16&&ready.test(Action.THROW))return Action.THROW;else if(d<2.5&&ready.test(Action.MELEE))return Action.MELEE;return Action.IDLE;}",
+      " public static Action large(double d,Predicate<Action> ready,BooleanSupplier clearCharge,BooleanSupplier knocked){if(d>=5&&d<=12&&ready.test(Action.CHARGE)&&clearCharge.getAsBoolean())return Action.CHARGE;else if(d>=2&&d<=9&&ready.test(Action.TREMOR))return Action.TREMOR;else if(d<3.1&&ready.test(Action.HEAVY)&&!knocked.getAsBoolean())return Action.HEAVY;else if(d<3&&ready.test(Action.MELEE))return Action.MELEE;return Action.IDLE;}"
+    ]
+  }
+}

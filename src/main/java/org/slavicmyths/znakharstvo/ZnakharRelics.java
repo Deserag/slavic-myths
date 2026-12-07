@@ -137,7 +137,7 @@ public final class ZnakharRelics {
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent event){
         LivingEntity mob=event.getEntity();
         if(mob.level().isClientSide||!(event.getSource().getEntity() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()
-            ||mob.getType().is(CombatTargeting.PROXY)||mob instanceof org.slavicmyths.entity.LandSpiritEntity spirit&&spirit.morClone())return;
+            ||mob.getType().is(CombatTargeting.PROXY)||mob instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit&&spirit.morClone())return;
         String id=BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString();
         Kind kind=switch(id){case "slavicmyths:nine_mor_serpent"->Kind.DEATH_CALL;case "slavicmyths:leshy"->Kind.NATURE;case "slavicmyths:auka"->Kind.FROST;default->null;};
         if(kind!=null)event.getDrops().add(new ItemEntity(mob.level(),mob.getX(),mob.getY(),mob.getZ(),new ItemStack(ZnakharContent.item("relic_"+kind.id))));

@@ -1,5 +1,9 @@
 package org.slavicmyths.morovoy;
 
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyFireZmey;
+import org.slavicmyths.entity.boss.mor.morovoy.MorovoyRaven;
+
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;

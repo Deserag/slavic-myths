@@ -16,7 +16,7 @@ def log(name,needle):
  text=(O/name).read_text(encoding='utf8',errors='replace');check(needle in text,name+' missing '+needle);return text
 log('clean-build-final.log','BUILD SUCCESSFUL');log('runtime-final-02.log','All 44 required tests passed');log('marinka-regression-02.log','All 36 required tests passed');log('ilya-regression.log','All 48 required tests passed');log('difficulty-01.log','All 1 required tests passed');log('restart-read-01.log','SKIM_RESTART_READ PASS');log('restart-write-01.log','SKIM_RESTART_WRITE');log('offline-final.log','SKIM OFFLINE PASS')
 jar=R/'build/libs/slavicmyths-1.7.3.jar';baseline=R/'release/slavicmyths-1.7.2.jar';check(jar.is_file(),'JAR absent')
-allowed={'META-INF/MANIFEST.MF','META-INF/neoforge.mods.toml','assets/slavicmyths/lang/ru_ru.json','assets/slavicmyths/lang/en_us.json','assets/slavicmyths/sounds.json','org/slavicmyths/SlavicMyths.class','org/slavicmyths/marinka/StoryPolicy.class','org/slavicmyths/marinka/DobrynyaEntity.class','org/slavicmyths/marinka/MarinkaEntity.class','org/slavicmyths/bogatyr/IlyaEntity.class'}
+allowed={'META-INF/MANIFEST.MF','META-INF/neoforge.mods.toml','assets/slavicmyths/lang/ru_ru.json','assets/slavicmyths/lang/en_us.json','assets/slavicmyths/sounds.json','org/slavicmyths/SlavicMyths.class','org/slavicmyths/marinka/StoryPolicy.class','org/slavicmyths/entity/boss/bogatyr/marinka/DobrynyaEntity.class','org/slavicmyths/entity/boss/bogatyr/marinka/MarinkaEntity.class','org/slavicmyths/entity/boss/bogatyr/core/IlyaEntity.class'}
 changed=[];same=0
 with zipfile.ZipFile(jar) as z,zipfile.ZipFile(baseline) as old:
  names=set(z.namelist());prior=set(old.namelist());check(prior<=names,'Lost prior JAR entries')
