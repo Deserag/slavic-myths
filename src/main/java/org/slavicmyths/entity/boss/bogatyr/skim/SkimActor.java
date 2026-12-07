@@ -22,15 +22,15 @@ public abstract class SkimActor extends PathfinderMob {
  public int duration(){return entityData.get(LENGTH);}public float clipAge(float partial){return age(partial)*(duration()>0?action().ticks/(float)duration():1);}
  public boolean frame(int f){double scale=duration()>0?action().ticks/(double)duration():1;return age()*scale>=f&&(age()-1)*scale<f;}
  public void begin(SkimAction a){begin(a,a.ticks);}public void begin(SkimAction a,int ticks){entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());entityData.set(LENGTH,ticks);getNavigation().stop();}
- public boolean ready(String k){return level().getGameTime()>=cooldowns.getOrDefault(k,0L);}public void cooldown(String k,int t){cooldowns.put(k,level().getGameTime()+t);}
+ public boolean ready(String k){return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.ready(cooldowns,k,level().getGameTime());}public void cooldown(String k,int t){org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.set(cooldowns,k,level().getGameTime(),t);}
  @Override public boolean hasLineOfSight(Entity target){return target instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz p?org.slavicmyths.poloz.PolozAim.sight(this,p):super.hasLineOfSight(target);}
-    public Vec3 heading(){double a=Math.toRadians(getYRot());return new Vec3(-Math.sin(a),0,Math.cos(a));}
+    public Vec3 heading(){return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.heading(getYRot());}
  public void face(LivingEntity e){setYRot((float)Math.toDegrees(Math.atan2(org.slavicmyths.poloz.PolozAim.point(this,e).z-getZ(),org.slavicmyths.poloz.PolozAim.point(this,e).x-getX()))-90);yBodyRot=getYRot();getLookControl().setLookAt(e,25,20);}
- public double edge(LivingEntity e){if(e instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz)return org.slavicmyths.poloz.PolozAim.edge(this,e);return Math.max(0,Math.sqrt(e.getBoundingBox().distanceToSqr(position()))-getBbWidth()/2);}
- public boolean cone(LivingEntity e,double r,double angle){var d=org.slavicmyths.poloz.PolozAim.point(this,e).subtract(position()).multiply(1,0,1);return edge(e)<=r&&(d.lengthSqr()<.01||d.normalize().dot(heading())>=Math.cos(Math.toRadians(angle/2)));}
+ public double edge(LivingEntity e){if(e instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz)return org.slavicmyths.poloz.PolozAim.edge(this,e);return Math.max(0,org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.edge(this,e));}
+ public boolean cone(LivingEntity e,double r,double angle){var d=org.slavicmyths.poloz.PolozAim.point(this,e).subtract(position()).multiply(1,0,1);return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.cone(d,edge(e),r,angle,.01,this::heading);}
  public void cue(String k){if(!level().isClientSide){float pitch=.96F+random.nextFloat()*.08F;playSound(SkimContent.sound(k),.8F,k.equals("skim.roar")?1:pitch);}}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  @Override public boolean removeWhenFarAway(double d){return false;}
- @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);var c=new CompoundTag();cooldowns.forEach(c::putLong);n.put("SkimCooldowns",c);n.putString("SkimAction",action().name());}
- @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);cooldowns.clear();var c=n.getCompound("SkimCooldowns");for(var k:c.getAllKeys())cooldowns.put(k,c.getLong(k));begin(SkimAction.IDLE);}
+ @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.write(n,"SkimCooldowns",cooldowns);n.putString("SkimAction",action().name());}
+ @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.read(n,"SkimCooldowns",cooldowns,true);begin(SkimAction.IDLE);}
 }

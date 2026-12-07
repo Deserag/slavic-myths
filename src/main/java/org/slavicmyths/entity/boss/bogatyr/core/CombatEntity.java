@@ -24,17 +24,17 @@ public abstract class CombatEntity extends net.minecraft.world.entity.Pathfinder
     public int duration(){return entityData.get(DURATION);}
     public void resume(State s,int total,int elapsed){begin(s,total);entityData.set(START,level().getGameTime()-Math.clamp(elapsed,0,total));}
     public void begin(State s,int duration){entityData.set(STATE,s.ordinal());entityData.set(START,level().getGameTime());entityData.set(DURATION,duration);getNavigation().stop();}
-    public boolean ready(String key){return level().getGameTime()>=cooldowns.getOrDefault(key,0L);}
-    public void cooldown(String key,int ticks){cooldowns.put(key,level().getGameTime()+ticks);}
-    public double edge(LivingEntity target){if(target instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz)return org.slavicmyths.poloz.PolozAim.edge(this,target);return Math.sqrt(target.getBoundingBox().distanceToSqr(position()))-getBbWidth()/2;}
-    public boolean cone(LivingEntity t,double reach,double degrees,Vec3 heading){var d=org.slavicmyths.poloz.PolozAim.point(this,t).subtract(position()).multiply(1,0,1);return edge(t)<=reach&&(d.lengthSqr()<.001||d.normalize().dot(heading)>=Math.cos(Math.toRadians(degrees/2)));}
+    public boolean ready(String key){return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.ready(cooldowns,key,level().getGameTime());}
+    public void cooldown(String key,int ticks){org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.set(cooldowns,key,level().getGameTime(),ticks);}
+    public double edge(LivingEntity target){if(target instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz)return org.slavicmyths.poloz.PolozAim.edge(this,target);return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.edge(this,target);}
+    public boolean cone(LivingEntity t,double reach,double degrees,Vec3 heading){var d=org.slavicmyths.poloz.PolozAim.point(this,t).subtract(position()).multiply(1,0,1);return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.cone(d,edge(t),reach,degrees,.001,()->heading);}
     @Override public boolean hasLineOfSight(Entity target){return target instanceof org.slavicmyths.entity.boss.serpent.poloz.GreatPoloz p?org.slavicmyths.poloz.PolozAim.sight(this,p):super.hasLineOfSight(target);}
-    public Vec3 heading(){double a=Math.toRadians(getYRot());return new Vec3(-Math.sin(a),0,Math.cos(a));}
+    public Vec3 heading(){return org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCombatGeometry.heading(getYRot());}
     public void face(LivingEntity t){getLookControl().setLookAt(t,30,25);double a=Math.atan2(org.slavicmyths.poloz.PolozAim.point(this,t).z-getZ(),org.slavicmyths.poloz.PolozAim.point(this,t).x-getX());setYRot((float)Math.toDegrees(a)-90);yBodyRot=getYRot();}
     public void cue(String cue){if(!level().isClientSide)playSound(BogatyrContent.sound(this instanceof IlyaEntity?"ilya_muromets":"idolishche_poganoe",cue),cue.contains("step")?.5F:1,1);}
     public void dust(int count){if(level() instanceof ServerLevel w)w.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF,getX(),getY()+.2,getZ(),Math.min(count,BogatyrConfig.PARTICLES.get()),1,.15,1,.03);}
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putString("CombatState",state().name());n.putInt("CombatDuration",duration());n.putInt("CombatElapsed",elapsed());n.putInt("CombatRemaining",Math.max(0,duration()-elapsed()));var cds=new CompoundTag();cooldowns.forEach((k,v)->cds.putLong(k,v));n.put("CombatCooldowns",cds);}
-    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);var cds=n.getCompound("CombatCooldowns");for(String k:cds.getAllKeys())cooldowns.put(k,cds.getLong(k));begin(State.IDLE,0);}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putString("CombatState",state().name());n.putInt("CombatDuration",duration());n.putInt("CombatElapsed",elapsed());n.putInt("CombatRemaining",Math.max(0,duration()-elapsed()));org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.write(n,"CombatCooldowns",cooldowns);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);org.slavicmyths.entity.boss.bogatyr.shared.BogatyrCooldowns.read(n,"CombatCooldowns",cooldowns,false);begin(State.IDLE,0);}
     @Override public boolean removeWhenFarAway(double distance){return false;}
     @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
 }

@@ -1,0 +1,15 @@
+# Bogatyr entity architecture — main
+
+Baseline cef152bf60005b362588e2c196092f05d9ae4b56. Five native subfamilies: core (Ilya/Idolishche), finist (Finist/Kartaus), kalin (Kalin/soldiers/horse), marinka (Dobrynya/Marinka), skim (Alyosha/Skim). Four native shared actor facades retain their original tracked IDs and animation protocols. Existing external family rule/content/encounter ledgers remain distinct owners.
+
+- [x] Inventory five subfamilies and four shared actor facades.
+- [x] Common primitive combat geometry and absolute cooldown/NBT operations, with distinct Poloz admission, edge clamps, cone tolerances and reload map-clear policies retained.
+- [ ] Core encounter combat and state.
+- [ ] Finist and Kartaus.
+- [ ] Kalin and native helpers.
+- [ ] Dobrynya and Marinka.
+- [ ] Alyosha and Skim.
+- [ ] Factory/attribute, native sync and ownership review.
+- [ ] Deferred build, exact-source contracts and gameplay acceptance.
+
+Main only; no manual build or tests; no intentional gameplay or balance changes.
