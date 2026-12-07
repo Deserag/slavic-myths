@@ -109,4 +109,38 @@ public final class MarineTargeting {
         }
         if (aquatic != null) owner.setTarget(aquatic);
     }
+
+    public static void pikeSelect(Monster owner,Predicate<LivingEntity> prey) {
+        if (org.slavicmyths.combat.BossRetaliation.select(owner, 48)) return;
+        if (owner.tickCount%12!=0) return;
+        LivingEntity current=owner.getTarget();
+        if (current!=null && (!prey.test(current)||owner.distanceToSqr(current)>48*48)) {
+            current=null;owner.setTarget(null);
+        }
+        LivingEntity nearest=null;
+        double best=32*32;
+        for (LivingEntity e:owner.level().getEntitiesOfClass(LivingEntity.class,
+                owner.getBoundingBox().inflate(32),prey)) {
+            double distance=owner.distanceToSqr(e);
+            if (distance>=best || !owner.hasLineOfSight(e)) continue;
+            // A player on the nearby bank is reachable only if it is close to the surface.
+            if (!e.isInWaterOrBubble() &&
+                (distance>100 || Math.abs(e.getY()-owner.getY())>4.0)) continue;
+            nearest=e;best=distance;
+        }
+        if (nearest==null) {if(current==null)owner.setTarget(null);return;}
+        if (current==null || !owner.hasLineOfSight(current)
+                || (nearest!=current && best<owner.distanceToSqr(current)*.55))
+            owner.setTarget(nearest);
+    }
+
+    public static boolean pharaohkaValid(Monster owner,LivingEntity candidate,Predicate<LivingEntity> inWater) {
+        return candidate.isAlive() && !candidate.isSpectator()
+            && !(candidate instanceof Player player && player.isCreative())
+            && (candidate == owner.getLastHurtByMob() && org.slavicmyths.combat.CombatTargeting.canAttack(owner,candidate,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE)
+                || inWater.test(candidate)
+                || candidate instanceof Player
+                    && owner.distanceToSqr(candidate)<144
+                    && Math.abs(candidate.getY()-owner.getY())<5);
+    }
 }

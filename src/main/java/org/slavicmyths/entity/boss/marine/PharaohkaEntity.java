@@ -216,13 +216,7 @@ public final class PharaohkaEntity extends Monster {
     }
 
     private boolean validTarget(LivingEntity candidate) {
-        return candidate.isAlive() && !candidate.isSpectator()
-            && !(candidate instanceof Player player && player.isCreative())
-            && (candidate == getLastHurtByMob() && org.slavicmyths.combat.CombatTargeting.canAttack(this,candidate,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE)
-                || isTargetInWater(candidate)
-                || candidate instanceof Player
-                    && distanceToSqr(candidate)<144
-                    && Math.abs(candidate.getY()-getY())<5);
+        return org.slavicmyths.entity.boss.marine.ai.MarineTargeting.pharaohkaValid(this,candidate,this::isTargetInWater);
     }
 
     private boolean inMeleeRange(LivingEntity target,double reach) {

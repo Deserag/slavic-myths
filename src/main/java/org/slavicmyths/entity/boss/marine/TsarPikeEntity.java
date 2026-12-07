@@ -101,27 +101,7 @@ public final class TsarPikeEntity extends Monster {
         return org.slavicmyths.entity.boss.marine.ai.MarineTargeting.aquaticPrey(this,e);
     }
     private void searchPrey() {
-        if (org.slavicmyths.combat.BossRetaliation.select(this, 48)) return;
-        if (tickCount%12!=0) return;
-        LivingEntity current=getTarget();
-        if (current!=null && (!prey(current)||distanceToSqr(current)>48*48)) {
-            current=null;setTarget(null);
-        }
-        LivingEntity nearest=null;
-        double best=32*32;
-        for (LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-                getBoundingBox().inflate(32),this::prey)) {
-            double distance=distanceToSqr(e);
-            if (distance>=best || !hasLineOfSight(e)) continue;
-            // A player on the nearby bank is reachable only if it is close to the surface.
-            if (!e.isInWaterOrBubble() &&
-                (distance>100 || Math.abs(e.getY()-getY())>4.0)) continue;
-            nearest=e;best=distance;
-        }
-        if (nearest==null) {if(current==null)setTarget(null);return;}
-        if (current==null || !hasLineOfSight(current)
-                || (nearest!=current && best<distanceToSqr(current)*.55))
-            setTarget(nearest);
+        org.slavicmyths.entity.boss.marine.ai.MarineTargeting.pikeSelect(this,this::prey);
     }
     private boolean inWater(){return isInWaterOrBubble() ||
         level().getFluidState(blockPosition()).is(FluidTags.WATER);}
@@ -183,20 +163,7 @@ public final class TsarPikeEntity extends Monster {
             return;
         }
         double distance=distanceToSqr(target);
-        getLookControl().setLookAt(target,30,30);
-        if(wet && tickCount%6==0) getNavigation().moveTo(target,1.45);
-        if(wet && hasLineOfSight(target) && distance>4){
-            Vec3 toward=target.position().add(0,target.getBbHeight()*.5,0)
-                .subtract(position().add(0,getBbHeight()*.5,0));
-            if(toward.lengthSqr()>.01){
-                Vec3 candidate=getDeltaMovement().scale(.70).add(toward.normalize().scale(.08));
-                if(candidate.lengthSqr()>.32*.32)candidate=candidate.normalize().scale(.32);
-                BlockPos ahead=BlockPos.containing(position().add(candidate.scale(3)));
-                if(level().getFluidState(ahead).is(FluidTags.WATER)){
-                    setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(this,candidate));hasImpulse=true;
-                }
-            }
-        }
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.pikePursuit(this,target,wet,distance);
         switch(org.slavicmyths.entity.boss.marine.rules.TsarPikeRules.select(wet,tailCooldown,grabCooldown,leapCooldown,biteCooldown,distance,
             ()->rearOrSideTarget(target),
             ()->target.getBbWidth()<1.7F && target.getBbHeight()<2.4F && !coolingDown(target),

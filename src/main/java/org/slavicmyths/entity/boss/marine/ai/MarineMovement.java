@@ -243,4 +243,21 @@ public final class MarineMovement {
         BlockPos pos=target.blockPosition();
         return target.isInWaterOrBubble() || owner.level().getFluidState(pos.below()).is(FluidTags.WATER);
     }
+
+    public static void pikePursuit(Monster owner,LivingEntity target,boolean wet,double distance) {
+        owner.getLookControl().setLookAt(target,30,30);
+        if(wet && owner.tickCount%6==0) owner.getNavigation().moveTo(target,1.45);
+        if(wet && owner.hasLineOfSight(target) && distance>4){
+            Vec3 toward=target.position().add(0,target.getBbHeight()*.5,0)
+                .subtract(owner.position().add(0,owner.getBbHeight()*.5,0));
+            if(toward.lengthSqr()>.01){
+                Vec3 candidate=owner.getDeltaMovement().scale(.70).add(toward.normalize().scale(.08));
+                if(candidate.lengthSqr()>.32*.32)candidate=candidate.normalize().scale(.32);
+                BlockPos ahead=BlockPos.containing(owner.position().add(candidate.scale(3)));
+                if(owner.level().getFluidState(ahead).is(FluidTags.WATER)){
+                    owner.setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(owner,candidate));owner.hasImpulse =true;
+                }
+            }
+        }
+    }
 }
