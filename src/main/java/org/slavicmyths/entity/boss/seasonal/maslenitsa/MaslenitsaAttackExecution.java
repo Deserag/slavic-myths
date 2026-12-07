@@ -32,7 +32,7 @@ import org.slavicmyths.combat.CreatureHealthBalance;
 import static org.slavicmyths.maslenitsa.MaslenitsaRules.Skill;
 
 import java.util.function.Consumer;
-import java.util.function.IntFunction;
+import java.util.function.DoubleFunction;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -44,13 +44,13 @@ final class MaslenitsaAttackExecution {
  private final Supplier<Vec3> origin,aim,skyOrigin,skyAim;
  private final Consumer<Vec3> setSkyAim;
  private final Supplier<UUID> aerialTarget;
- private final IntFunction<List<Player>> players;
+ private final DoubleFunction<List<Player>> players;
  private final Predicate<Player> eligible;
  private final List<Vec3> marks;
  private final Set<UUID> ringHits;
  MaslenitsaAttackExecution(MaslenitsaBoss owner,Supplier<Vec3> origin,Supplier<Vec3> aim,Supplier<Vec3> skyOrigin,
       Supplier<Vec3> skyAim,Consumer<Vec3> setSkyAim,Supplier<UUID> aerialTarget,
-      IntFunction<List<Player>> players,Predicate<Player> eligible,List<Vec3> marks,Set<UUID> ringHits){
+      DoubleFunction<List<Player>> players,Predicate<Player> eligible,List<Vec3> marks,Set<UUID> ringHits){
   this.owner=owner;this.origin=origin;this.aim=aim;this.skyOrigin=skyOrigin;this.skyAim=skyAim;this.setSkyAim=setSkyAim;
   this.aerialTarget=aerialTarget;this.players=players;this.eligible=eligible;this.marks=marks;this.ringHits=ringHits;
  }

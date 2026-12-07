@@ -7,7 +7,9 @@ Existing rule classes contain shared renderer timings and terrain/element contra
 - [x] Inventory primary facades and existing rule ownership.
 - [x] Canonical native attribute builders in seasonal/rules/SeasonalAttributes.
 - [x] Separate ordered attack selection for all three bosses in their own ai packages; original phase reads, post-increment cursors, repeated ranged checks and lazy native RNG retained.
-- [ ] Native combat execution, movement/targeting, encounter and persistence boundaries.
+- [x] Native combat execution for all three primary bosses.
+- [x] Kupala per-instance threat ledger.
+- [ ] Remaining movement/targeting, encounter and persistence boundaries.
 - [ ] Native sync and registration review.
 - [ ] Deferred build, source-contract reconciliation and runtime acceptance.
 
@@ -18,3 +20,5 @@ Kupala: per-entity threat ledger (decay, ranged history, score, prune and target
 Dozhinnik: full attack execution and terrain shapes moved to a per-entity component. Preserve lease placement order, failure handling, actual root placement/contact, wave journals, locked target/aim, temporary rotation for maze and native damage. Existing terrain SavedData and root effect stay their owners. No resource or balance changes intended; build/test deferred.
 
 Maslenitsa: native ground/aerial attacks, 3D telegraphs, musical cues, hit volumes and effects moved into a dedicated per-boss executor. Existing target marks, beam aim, dedup journals, target eligibility, phase clocks and attack reset remain authoritative on the boss. The original effect acceptance and hit-journal mutation order are preserved. Source review only; compile/runtime deferred. All three primary seasonal attack executors now extracted. Remaining native navigation, save schema, registration and sync review.
+
+Source review corrected the Maslenitsa player-query callback to DoubleFunction: native reach values are doubles, and fractional query radii must not be truncated. No build/test execution.
