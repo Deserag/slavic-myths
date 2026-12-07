@@ -137,4 +137,69 @@ public final class MarineAreaAttacks {
         }
         if(phaseTicks.getAsInt()==11)splash.accept(24);
     }
+
+    @FunctionalInterface
+    public interface WaveBand {
+        boolean test(double radius,double vertical);
+    }
+
+    public static void stratimHitArea(Monster owner,double radius,float damage,double push,int limit,Predicate<LivingEntity> prey,Set<UUID> damaged) {
+        if(!(owner.level() instanceof ServerLevel))return;
+        for(LivingEntity e:owner.level().getEntitiesOfClass(LivingEntity.class,
+            owner.getBoundingBox().inflate(radius),prey)){
+            if(damaged.size()>=limit)break;
+            if(owner.distanceToSqr(e)>radius*radius || !owner.hasLineOfSight(e)||!damaged.add(e.getUUID()))continue;
+            if(e.hurt(owner.damageSources().mobAttack(owner),damage)){
+                Vec3 v=e.position().subtract(owner.position());
+                if(v.lengthSqr()>.01){v=v.normalize().scale(push);e.push(v.x,Math.max(.12,v.y*.4),v.z);e.hurtMarked=true;}
+            }
+        }
+    }
+
+    public static void stratimStormParticles(Monster owner,IntSupplier actionTicks) {
+        if(owner.level() instanceof ServerLevel s){
+            for(int i=0;i<9;i++){
+                double a=owner.tickCount*.19+i*Math.PI*2/9;
+                double r=3+actionTicks.getAsInt()*.12;
+                s.sendParticles(ParticleTypes.CLOUD,owner.getX()+Math.cos(a)*r,
+                    owner.getY()+Math.sin(a*2)*1.2,owner.getZ()+Math.sin(a)*r,2,.3,.2,.3,.04);
+            }
+        }
+    }
+
+    public static void zhelvaImpact(Monster owner,Vec3 center,double horizontal,double height,float damage,double directionalDot,int direction,Supplier<Vec3> forward,Supplier<Vec3> side,Predicate<LivingEntity> valid,Set<UUID> damagedThisAction) {
+        Vec3 facing = forward.get();
+        for (LivingEntity victim : owner.level().getEntitiesOfClass(LivingEntity.class,
+            new AABB(center, center).inflate(horizontal, height, horizontal), valid)) {
+            Vec3 delta = victim.position().add(0, victim.getBbHeight() * .45, 0).subtract(center);
+            Vec3 flat = delta.multiply(1, 0, 1);
+            if (Math.abs(delta.y) > height || flat.lengthSqr() > horizontal * horizontal) continue;
+            if (flat.lengthSqr() > .1) {
+                double facingValue = direction == 1 ? facing.dot(flat.normalize())
+                    : direction == -1 ? -facing.dot(flat.normalize())
+                    : side.get().dot(flat.normalize());
+                if (direction == 2) facingValue = -facingValue;
+                if (facingValue < directionalDot) continue;
+            }
+            if (!damagedThisAction.add(victim.getUUID())) continue;
+            if (victim.hurt(owner.damageSources().mobAttack(owner), damage)) {
+                Vec3 knockback = flat.lengthSqr() < .01 ? facing : flat.normalize();
+                victim.push(knockback.x * .75, .24, knockback.z * .75);
+            }
+        }
+    }
+
+    public static void zhelvaWaveImpact(Monster owner,Predicate<LivingEntity> valid,Set<UUID> damagedThisAction,WaveBand insideWaveBand) {
+        Vec3 center = owner.position().add(0, 1, 0);
+        for (LivingEntity victim : owner.level().getEntitiesOfClass(LivingEntity.class,
+            new AABB(center, center).inflate(9.4, 3.1, 9.4), valid)) {
+            Vec3 delta = victim.position().add(0, victim.getBbHeight() * .45, 0).subtract(center);
+            if (!insideWaveBand.test(delta.horizontalDistance(), delta.y)) continue;
+            if (!damagedThisAction.add(victim.getUUID())) continue;
+            if (victim.hurt(owner.damageSources().mobAttack(owner), 11F)) {
+                Vec3 outward = delta.multiply(1, 0, 1).normalize();
+                victim.push(outward.x * 1.0, .3, outward.z * 1.0);
+            }
+        }
+    }
 }

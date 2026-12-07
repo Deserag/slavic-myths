@@ -118,9 +118,7 @@ public final class ZhelvaEntity extends Monster {
     @Override public PartEntity<?>[] getParts() { return parts; }
     @Override public void setId(int id) {
         super.setId(id);
-        if (parts != null)
-            for (int i = 0; i < parts.length; i++)
-                if (parts[i] != null) parts[i].setId(id + i + 1);
+        org.slavicmyths.entity.boss.marine.geometry.MarinePartIdentity.assign(id,parts);
     }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public Component getName() {
@@ -212,41 +210,13 @@ public final class ZhelvaEntity extends Monster {
     }
     private void impact(Vec3 center, double horizontal, double height, float damage,
                         double directionalDot, int direction) {
-        Vec3 facing = forward();
-        for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class,
-            new AABB(center, center).inflate(horizontal, height, horizontal), this::valid)) {
-            Vec3 delta = victim.position().add(0, victim.getBbHeight() * .45, 0).subtract(center);
-            Vec3 flat = delta.multiply(1, 0, 1);
-            if (Math.abs(delta.y) > height || flat.lengthSqr() > horizontal * horizontal) continue;
-            if (flat.lengthSqr() > .1) {
-                double facingValue = direction == 1 ? facing.dot(flat.normalize())
-                    : direction == -1 ? -facing.dot(flat.normalize())
-                    : side().dot(flat.normalize());
-                if (direction == 2) facingValue = -facingValue;
-                if (facingValue < directionalDot) continue;
-            }
-            if (!damagedThisAction.add(victim.getUUID())) continue;
-            if (victim.hurt(damageSources().mobAttack(this), damage)) {
-                Vec3 knockback = flat.lengthSqr() < .01 ? facing : flat.normalize();
-                victim.push(knockback.x * .75, .24, knockback.z * .75);
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.zhelvaImpact(this,center,horizontal,height,damage,directionalDot,direction,this::forward,this::side,this::valid,damagedThisAction);
     }
     public static boolean insideWaveBand(double horizontal, double vertical) {
         return org.slavicmyths.entity.boss.marine.rules.ZhelvaRules.insideWaveBand(horizontal, vertical);
     }
     private void waveImpact() {
-        Vec3 center = position().add(0, 1, 0);
-        for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class,
-            new AABB(center, center).inflate(9.4, 3.1, 9.4), this::valid)) {
-            Vec3 delta = victim.position().add(0, victim.getBbHeight() * .45, 0).subtract(center);
-            if (!insideWaveBand(delta.horizontalDistance(), delta.y)) continue;
-            if (!damagedThisAction.add(victim.getUUID())) continue;
-            if (victim.hurt(damageSources().mobAttack(this), 11F)) {
-                Vec3 outward = delta.multiply(1, 0, 1).normalize();
-                victim.push(outward.x * 1.0, .3, outward.z * 1.0);
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.zhelvaWaveImpact(this,this::valid,damagedThisAction,ZhelvaEntity::insideWaveBand);
     }
     static Vec3 vortexCenter(Vec3 center, int index) {
         double angle = Math.PI * 2 * index / 3;

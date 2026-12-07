@@ -81,7 +81,7 @@ public final class OceanZmeyEntity extends Monster {
     @Override public net.neoforged.neoforge.entity.PartEntity<?>[] getParts(){return parts;}
     @Override public void setId(int id){
         super.setId(id);
-        if(parts!=null)for(int i=0;i<parts.length;i++)if(parts[i]!=null)parts[i].setId(id+i+1);
+        org.slavicmyths.entity.boss.marine.geometry.MarinePartIdentity.assign(id,parts);
     }
 
     public OceanZmeyEntity(EntityType<? extends OceanZmeyEntity> type,Level level){

@@ -66,8 +66,7 @@ public final class StratimBirdEntity extends Monster {
     @Override public net.neoforged.neoforge.entity.PartEntity<?>[] getParts(){return sections;}
     @Override public void setId(int id){
         super.setId(id);
-        if(sections!=null)for(int i=0;i<sections.length;i++)
-            if(sections[i]!=null)sections[i].setId(id+i+1);
+        org.slavicmyths.entity.boss.marine.geometry.MarinePartIdentity.assign(id,sections);
     }
     private static void place(HitSection part,Vec3 center){
         part.setPos(center.x,center.y-part.getBbHeight()*.5,center.z);
@@ -144,26 +143,10 @@ public final class StratimBirdEntity extends Monster {
         });
     }
     private void hitArea(double radius,float damage,double push,int limit){
-        if(!(level() instanceof ServerLevel))return;
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(radius),this::prey)){
-            if(damaged.size()>=limit)break;
-            if(distanceToSqr(e)>radius*radius || !hasLineOfSight(e)||!damaged.add(e.getUUID()))continue;
-            if(e.hurt(damageSources().mobAttack(this),damage)){
-                Vec3 v=e.position().subtract(position());
-                if(v.lengthSqr()>.01){v=v.normalize().scale(push);e.push(v.x,Math.max(.12,v.y*.4),v.z);e.hurtMarked=true;}
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.stratimHitArea(this,radius,damage,push,limit,this::prey,damaged);
     }
     private void stormParticles(){
-        if(level() instanceof ServerLevel s){
-            for(int i=0;i<9;i++){
-                double a=tickCount*.19+i*Math.PI*2/9;
-                double r=3+actionTicks()*.12;
-                s.sendParticles(ParticleTypes.CLOUD,getX()+Math.cos(a)*r,
-                    getY()+Math.sin(a*2)*1.2,getZ()+Math.sin(a)*r,2,.3,.2,.3,.04);
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.stratimStormParticles(this,this::actionTicks);
     }
     private void tickAction(LivingEntity target){
         int elapsed=actionTicks();

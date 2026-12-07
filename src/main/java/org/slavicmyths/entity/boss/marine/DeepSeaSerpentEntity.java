@@ -90,9 +90,7 @@ public final class DeepSeaSerpentEntity extends Monster {
     @Override public PartEntity<?>[] getParts(){return segments;}
     @Override public void setId(int id){
         super.setId(id);
-        if(segments!=null)
-            for(int i=0;i<segments.length;i++)
-                if(segments[i]!=null)segments[i].setId(id+i+1);
+        org.slavicmyths.entity.boss.marine.geometry.MarinePartIdentity.assign(id,segments);
     }
     private static double sectionRadius(double t){return org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.sectionRadius(t);}
     /** Matches the articulated yaw law in DeepSeaSerpentModel.setupAnim. */
