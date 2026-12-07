@@ -34,6 +34,8 @@ No additional generic ability engine was introduced. A remaining architectural b
 - [x] Make the rank arrays in `ClassDefinitions.Skill` defensive copies so callers cannot mutate the canonical balance table. Route branch multipliers through `ClassBalance.branch` and isolate equipment modifiers in `ClassEquipmentPolicy` without changing the order of the armor and accessory adjustments. Passive trigger duration/cooldown and two ultimate ranges/healing now read their existing definitions instead of repeated literals. Static comparison: all 49 skill, evolution and branch definition rows are unchanged.
 - [x] Centralize eleven transient RPG NBT keys shared by skill execution, events, trial accounting and XP credit in `ClassRuntimeStateKeys`. Preserve every persisted key string and its existing consumer/writer pairing.
 - [x] Put the next-rank level requirement in `ClassLearningRules.requiredLevel`; server eligibility and both class-screen explanations call the same rule.
+- [x] Name the eight stable class network action numbers in `ClassNetwork`; client senders and server dispatch now share one wire-action owner. Packet field order, registrar version and numeric values are unchanged.
+- [x] Give the level-40 mastery gate one owner, `ClassDefinitions.ULTIMATE_LEVEL`, used by trial eligibility, selection, activation and the mastery screen.
 - [ ] CLASS-REWORK-01 numerical changes await owner approval of [the proposal](CLASS_REWORK_01_PROPOSAL.md). Existing balance and skill behavior remain unchanged.
 - [ ] Build, offline checks, GameTests, client/server visual acceptance and multiplayer/save reload remain NOT_RUN under current instruction.
 

@@ -25,7 +25,7 @@ public final class ClassDefinitions {
     }
     public record Branch(String id,String parent,String base,int level,String enhancedSkill,double multiplier){}
     public static final List<String> BASES=List.of("druzhinnik","vedun","razboinik");
-    public static final int FIRST_LEVEL=10,SECOND_LEVEL=25,MAX_LEVEL=50,MAX_XP_GRANT=1_000_000;
+    public static final int FIRST_LEVEL=10,SECOND_LEVEL=25,ULTIMATE_LEVEL=40,MAX_LEVEL=50,MAX_XP_GRANT=1_000_000;
     public static final Map<String,Skill> SKILLS;
     public static final Map<String,Branch> BRANCHES;
     static {

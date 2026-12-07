@@ -10,6 +10,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.Event;
 
 public final class ClassNetwork {
+    /** Stable wire action values; these integers are part of the existing client/server protocol. */
+    public static final int CHOOSE_BASE=0,LEARN=1,EQUIP=2,ADVANCE=3,ACTIVATE=4,HUD=5,OPEN_SCREEN=6,ULTIMATE=7;
     public record Intent(int action,String id,int slot) implements CustomPacketPayload {
         public static final Type<Intent> TYPE=new Type<>(ClassState.id("class_intent"));
         public static final StreamCodec<FriendlyByteBuf,Intent> CODEC=StreamCodec.of((b,p)->{b.writeVarInt(p.action);b.writeUtf(p.id,64);b.writeVarInt(p.slot);},b->new Intent(b.readVarInt(),b.readUtf(64),b.readVarInt()));
@@ -26,17 +28,17 @@ public final class ClassNetwork {
         r.playToServer(Intent.TYPE,Intent.CODEC,(i,c)->{if(c.player() instanceof ServerPlayer p)handle(p,i);});
     }
     public static boolean handle(ServerPlayer p,Intent i){
-        if(!p.isAlive()||p.isSpectator()||i.id().length()>64||i.action()<0||i.action()>7||i.action()==4&&(i.slot()<0||i.slot()>2))return false;
-        long now=ClassState.now(p);var temp=p.getPersistentData();String gate=i.action()==4?"ClassSkillRequest"+i.slot()+"Until":"ClassRequestUntil";if(temp.getLong(gate)>now)return false;temp.putLong(gate,now+2);
+        if(!p.isAlive()||p.isSpectator()||i.id().length()>64||i.action()<CHOOSE_BASE||i.action()>ULTIMATE||i.action()==ACTIVATE&&(i.slot()<0||i.slot()>2))return false;
+        long now=ClassState.now(p);var temp=p.getPersistentData();String gate=i.action()==ACTIVATE?"ClassSkillRequest"+i.slot()+"Until":"ClassRequestUntil";if(temp.getLong(gate)>now)return false;temp.putLong(gate,now+2);
         return switch(i.action()){
-            case 0 -> ClassState.choose(p,i.id());
-            case 1 -> ClassState.learn(p,i.id());
-            case 2 -> ClassState.equip(p,i.id(),i.slot());
-            case 3 -> ClassState.advance(p,i.id());
-            case 4 -> ClassRuntime.activate(p,i.slot());
-            case 5 -> {ClassState.data(p).putBoolean("Hud",i.slot()!=0);ClassState.sync(p);yield true;}
-            case 6 -> {open(p);yield true;}
-            case 7 -> ClassUltimateRuntime.activate(p);
+            case CHOOSE_BASE -> ClassState.choose(p,i.id());
+            case LEARN -> ClassState.learn(p,i.id());
+            case EQUIP -> ClassState.equip(p,i.id(),i.slot());
+            case ADVANCE -> ClassState.advance(p,i.id());
+            case ACTIVATE -> ClassRuntime.activate(p,i.slot());
+            case HUD -> {ClassState.data(p).putBoolean("Hud",i.slot()!=0);ClassState.sync(p);yield true;}
+            case OPEN_SCREEN -> {open(p);yield true;}
+            case ULTIMATE -> ClassUltimateRuntime.activate(p);
             default -> false;
         };
     }

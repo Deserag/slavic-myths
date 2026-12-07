@@ -69,7 +69,7 @@ public final class ClassScreen extends Screen {
  private void initCard(CompoundTag d){
   card=camera.card(tree,selected,Math.min(280,width-80),Math.min(220,height-24));var s=ClassDefinitions.SKILLS.get(selected);int x=card.x()+6,y=card.bottom()-26,w=card.width()-12;
   button(card.right()-23,card.y()+2,20,Component.literal("×"),b->{selected="";refresh();});
-  var learn=button(x,y,w/2-2,tr(d.getCompound("Ranks").getInt(selected)==0?"study":"upgrade"),b->ClassNetwork.send(1,selected,0));learn.active=ClassState.blocker(d,selected,creative()).isEmpty();String blocker=ClassState.blocker(d,selected,creative());if(!blocker.isEmpty())tip(learn,reason(d,s,blocker));
+  var learn=button(x,y,w/2-2,tr(d.getCompound("Ranks").getInt(selected)==0?"study":"upgrade"),b->ClassNetwork.send(ClassNetwork.LEARN,selected,0));learn.active=ClassState.blocker(d,selected,creative()).isEmpty();String blocker=ClassState.blocker(d,selected,creative());if(!blocker.isEmpty())tip(learn,reason(d,s,blocker));
   var assign=button(x+w/2+2,y,w/2-2,tr("quick_assign"),b->{int target=s.kind()==ClassDefinitions.Kind.ACTIVE?0:3;for(int i=0;i<5;i++)if(slotId(d,i).equals(selected))target=i;openSlot(target,selected);});assign.active=d.getCompound("Ranks").getInt(selected)>0&&(s.kind()==ClassDefinitions.Kind.ACTIVE||s.kind()==ClassDefinitions.Kind.PASSIVE);
  }
 
@@ -90,7 +90,7 @@ public final class ClassScreen extends Screen {
   if(slot<3){var kb=button(x,by,w-16,tr("quick_key",draftKey==null?ClassClient.ACTIVE[slot].getTranslatedKeyMessage():draftLabel()),b->{capturing=true;refresh();});tip(kb,tr("conflict_named",joined(keyConflicts(ClassClient.ACTIVE[slot],draftKey==null?ClassClient.ACTIVE[slot].getKey():draftKey))));}
   button(x,popup.bottom()-53,(w-20)/2,tr("quick_clear"),b->{draftSkill="";refresh();});
   if(slot<3)button(x+(w-20)/2+4,popup.bottom()-53,(w-20)/2,tr("quick_unbind"),b->{draftKey=InputConstants.UNKNOWN;draftModifier=KeyModifier.NONE;refresh();});
-  var save=button(x,popup.bottom()-28,(w-20)/2,tr("save"),b->{if(slot<3&&draftKey!=null){ClassClient.ACTIVE[slot].setKeyModifierAndCode(draftModifier,draftKey);net.minecraft.client.KeyMapping.resetMapping();minecraft.options.save();}if(!slotId(ClassClient.data(),slot).equals(draftSkill))ClassNetwork.send(2,draftSkill,slot);closeSlot();});save.active=validDraft(d)&&(slot!=4||ClassState.secondPassive(d));
+  var save=button(x,popup.bottom()-28,(w-20)/2,tr("save"),b->{if(slot<3&&draftKey!=null){ClassClient.ACTIVE[slot].setKeyModifierAndCode(draftModifier,draftKey);net.minecraft.client.KeyMapping.resetMapping();minecraft.options.save();}if(!slotId(ClassClient.data(),slot).equals(draftSkill))ClassNetwork.send(ClassNetwork.EQUIP,draftSkill,slot);closeSlot();});save.active=validDraft(d)&&(slot!=4||ClassState.secondPassive(d));
   button(x+(w-20)/2+4,popup.bottom()-28,(w-20)/2,tr("cancel"),b->closeSlot());
  }
  private void closeSlot(){slot=-1;capturing=false;draftKey=null;refresh();}
@@ -111,7 +111,7 @@ public final class ClassScreen extends Screen {
  private List<Component> keyConflicts(net.minecraft.client.KeyMapping current,InputConstants.Key key){var result=new ArrayList<Component>();for(var other:minecraft.options.keyMappings)if(other!=current&&ClassClient.conflictsWith(current,key,draftKey==null?current.getKeyModifier():draftModifier,other))result.add(Component.translatable(other.getName()));return result;}
  private List<ClassDefinitions.Branch> branches(CompoundTag d){String parent=d.getString("First").isEmpty()?d.getString("Base"):d.getString("First");return ClassDefinitions.BRANCHES.values().stream().filter(b->b.parent().equals(parent)).toList();}
  private void initBranches(CompoundTag d){int n=0;for(var branch:branches(d)){int x=12+n*(width-24)/2,w=(width-32)/2;var b=button(x,height-32,w,tr("choose",Component.translatable("class.slavicmyths."+branch.id())),v->{confirmation=branch.id();refresh();});String field=branch.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second";b.active=d.getString(field).isEmpty()&&(creative()||d.getInt("Level")>=branch.level());n++;}}
- private void initConfirmation(){int w=Math.min(330,width-24),x=(width-w)/2,y=(height-116)/2;button(x+8,y+86,(w-20)/2,tr("cancel"),b->{confirmation="";refresh();});button(x+12+(w-20)/2,y+86,(w-20)/2,tr("confirm"),b->{ClassNetwork.send(ClassDefinitions.BASES.contains(confirmation)?0:3,confirmation,0);confirmation="";refresh();});}
+ private void initConfirmation(){int w=Math.min(330,width-24),x=(width-w)/2,y=(height-116)/2;button(x+8,y+86,(w-20)/2,tr("cancel"),b->{confirmation="";refresh();});button(x+12+(w-20)/2,y+86,(w-20)/2,tr("confirm"),b->{ClassNetwork.send(ClassDefinitions.BASES.contains(confirmation)?ClassNetwork.CHOOSE_BASE:ClassNetwork.ADVANCE,confirmation,0);confirmation="";refresh();});}
  @Override public void render(GuiGraphics g,int mx,int my,float delta){
   renderBackground(g,mx,my,delta);var d=ClassClient.data();String base=d.getString("Base");
   if(base.isEmpty())renderChoice(g);else{
