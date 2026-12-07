@@ -34,7 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.trophy.TrophyHeads;
 
 public final class NorthernWolverine extends Monster {
-    public static final int IDLE=0, CLAWS=1, BITE=2, SWEEP=3, SPIKES=4, BURROW=5, GRIP=6, ROAR=7, RECOVERY=8;
+    public static final int IDLE=org.slavicmyths.entity.boss.winter.rules.WolverineRules.IDLE, CLAWS=org.slavicmyths.entity.boss.winter.rules.WolverineRules.CLAWS, BITE=org.slavicmyths.entity.boss.winter.rules.WolverineRules.BITE, SWEEP=org.slavicmyths.entity.boss.winter.rules.WolverineRules.SWEEP, SPIKES=org.slavicmyths.entity.boss.winter.rules.WolverineRules.SPIKES, BURROW=org.slavicmyths.entity.boss.winter.rules.WolverineRules.BURROW, GRIP=org.slavicmyths.entity.boss.winter.rules.WolverineRules.GRIP, ROAR=org.slavicmyths.entity.boss.winter.rules.WolverineRules.ROAR, RECOVERY=org.slavicmyths.entity.boss.winter.rules.WolverineRules.RECOVERY;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CLOCK=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PHASE_TWO=SynchedEntityData.defineId(NorthernWolverine.class,EntityDataSerializers.BOOLEAN);
@@ -79,7 +79,7 @@ public final class NorthernWolverine extends Monster {
         getNavigation().stop();
         playSound(kind==ROAR?SoundEvents.RAVAGER_ROAR:SoundEvents.POLAR_BEAR_WARNING,1.4F,kind==ROAR?.68F:.85F);
     }
-    private float strength(float amount){return buffTicks>0?amount*1.2F:amount;}
+    private float strength(float amount){return org.slavicmyths.entity.boss.winter.rules.WolverineRules.strength(amount,buffTicks);}
     private void strike(float amount,double reach,double arc,float knock){
         if(!(level() instanceof ServerLevel world))return;
         Vec3 facing=getLookAngle().multiply(1,0,1).normalize();
@@ -95,7 +95,7 @@ public final class NorthernWolverine extends Monster {
         for(Player p:world.getEntitiesOfClass(Player.class,getBoundingBox().inflate(12),e->!e.isCreative()&&!e.isSpectator())){
             double distance=Math.sqrt(distanceToSqr(p));
             if(distance>12||!getSensing().hasLineOfSight(p))continue;
-            float damage=distance<=3?12:distance<=6?8:distance<=9?5:3;
+            float damage=org.slavicmyths.entity.boss.winter.rules.WolverineRules.roarDamage(distance);
             p.hurt(damageSources().mobAttack(this),damage);
             if(distance<=6)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,distance<=3?70:60,1),this);
             else p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,distance<=9?80:40,0),this);
@@ -131,10 +131,10 @@ public final class NorthernWolverine extends Monster {
             }
             if(age==30)strike(15,3.6,-.2F,.8F);
         }
-        int duration=switch(a){case CLAWS->36;case BITE->32;case SWEEP->34;case SPIKES->38;case GRIP->40;case BURROW->46;case ROAR->52;default->20;};
+        int duration=org.slavicmyths.entity.boss.winter.rules.WolverineRules.duration(a);
         if(age>=duration){
             entityData.set(ACTION,IDLE);
-            attackCooldown=(int)((phaseTwo()?28:38)*(buffTicks>0?.8333333:1));
+            attackCooldown=org.slavicmyths.entity.boss.winter.rules.WolverineRules.recovery(phaseTwo(),buffTicks);
         }
     }
     @Override public void tick(){
@@ -142,7 +142,7 @@ public final class NorthernWolverine extends Monster {
         setBoundingBox(makeBoundingBox());
         if(level().isClientSide||!isAlive())return;
         bar.setProgress(getHealth()/getMaxHealth());
-        if(!phaseTwo()&&getHealth()<=getMaxHealth()*.5F){entityData.set(PHASE_TWO,true);attackCooldown=35;playSound(SoundEvents.POLAR_BEAR_WARNING,2F,.6F);}
+        if(!phaseTwo()&&org.slavicmyths.entity.boss.winter.rules.WolverineRules.phaseTwo(getHealth(),getMaxHealth())){entityData.set(PHASE_TWO,true);attackCooldown=35;playSound(SoundEvents.POLAR_BEAR_WARNING,2F,.6F);}
         if(buffTicks>0)buffTicks--;
         if(roarCooldown>0)roarCooldown--;
         if(attackCooldown>0)attackCooldown--;
@@ -150,13 +150,8 @@ public final class NorthernWolverine extends Monster {
         LivingEntity target=getTarget();
         if(target==null||!target.isAlive())return;
         double distance=distanceTo(target);
-        if(phaseTwo()&&roarCooldown==0&&distance<=12){begin(ROAR);return;}
-        if(attackCooldown>0)return;
-        if(phaseTwo()&&distance>=5&&distance<14){begin(BURROW);return;}
-        if(distance<=3.6){
-            int roll=random.nextInt(phaseTwo()?5:3);
-            begin(switch(roll){case 0->CLAWS;case 1->BITE;case 2->SWEEP;case 3->SPIKES;default->GRIP;});
-        }
+        int selected=org.slavicmyths.entity.boss.winter.rules.WolverineRules.choose(this::phaseTwo,roarCooldown,attackCooldown,distance,random::nextInt);
+        if(selected!=IDLE)begin(selected);
     }
     @Override public boolean doHurtTarget(net.minecraft.world.entity.Entity victim){return false;}
     @Override public void startSeenByPlayer(ServerPlayer player){super.startSeenByPlayer(player);bar.addPlayer(player);}
@@ -167,5 +162,5 @@ public final class NorthernWolverine extends Monster {
         bar.removeAllPlayers();
     }
     @Override public void addAdditionalSaveData(CompoundTag data){super.addAdditionalSaveData(data);data.putInt("WolverineRoar",roarCooldown);data.putInt("WolverineBuff",buffTicks);data.putInt("WolverineAttack",attackCooldown);data.putBoolean("WolverinePhaseTwo",phaseTwo());}
-    @Override public void readAdditionalSaveData(CompoundTag data){super.readAdditionalSaveData(data);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==800D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(900);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}roarCooldown=Math.max(0,data.getInt("WolverineRoar"));buffTicks=Math.max(0,data.getInt("WolverineBuff"));attackCooldown=Math.max(0,data.getInt("WolverineAttack"));entityData.set(PHASE_TWO,data.getBoolean("WolverinePhaseTwo")||getHealth()<=getMaxHealth()*.5F);entityData.set(ACTION,IDLE);}
+    @Override public void readAdditionalSaveData(CompoundTag data){super.readAdditionalSaveData(data);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==800D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(org.slavicmyths.entity.boss.winter.rules.WolverineRules.MAX_HP);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}roarCooldown=Math.max(0,data.getInt("WolverineRoar"));buffTicks=Math.max(0,data.getInt("WolverineBuff"));attackCooldown=Math.max(0,data.getInt("WolverineAttack"));entityData.set(PHASE_TWO,data.getBoolean("WolverinePhaseTwo")||org.slavicmyths.entity.boss.winter.rules.WolverineRules.phaseTwo(getHealth(),getMaxHealth()));entityData.set(ACTION,IDLE);}
 }

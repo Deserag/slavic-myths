@@ -4,7 +4,6 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import org.slavicmyths.entity.boss.winter.captain.ShipCaptain;
 import org.slavicmyths.icequeen.QueenContent;
 import org.slavicmyths.icequeen.QueenRules;
 import org.slavicmyths.morozko.FrostRules;
@@ -13,7 +12,7 @@ import org.slavicmyths.morozko.FrostRules;
 public final class WinterBossAttributes {
     private WinterBossAttributes() {}
     public static AttributeSupplier.Builder captain() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,ShipCaptain.MAX_HP).add(Attributes.ARMOR,14).add(Attributes.ATTACK_DAMAGE,ShipCaptain.AXE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.75);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.MAX_HP).add(Attributes.ARMOR,14).add(Attributes.ATTACK_DAMAGE,org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.AXE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.75);
     }
 
     public static AttributeSupplier.Builder queen() {
@@ -33,13 +32,13 @@ public final class WinterBossAttributes {
     }
 
     public static AttributeSupplier.Builder wolverine() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,900)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,WolverineRules.MAX_HP)
             .add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,10).add(Attributes.ARMOR_TOUGHNESS,4)
             .add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.FOLLOW_RANGE,48)
             .add(Attributes.KNOCKBACK_RESISTANCE,.85).add(Attributes.STEP_HEIGHT,1.1);
     }
 
     public static AttributeSupplier.Builder owl(boolean spirit) {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,spirit?35:1100).add(Attributes.ARMOR,spirit?0:10).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FLYING_SPEED,.55).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ATTACK_DAMAGE,spirit?5:16).add(Attributes.KNOCKBACK_RESISTANCE,spirit?0:.8);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,spirit?OwlRules.SPIRIT_HP:OwlRules.BOSS_HP).add(Attributes.ARMOR,spirit?0:10).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FLYING_SPEED,.55).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ATTACK_DAMAGE,spirit?5:16).add(Attributes.KNOCKBACK_RESISTANCE,spirit?0:.8);
     }
 }

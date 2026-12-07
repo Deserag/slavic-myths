@@ -30,8 +30,8 @@ import org.slavicmyths.registry.ModSounds;
 import org.slavicmyths.wolf.WolfBleeding;
 
 public final class ShipCaptain extends Monster {
-    public static final float MAX_HP=1200F, AXE_DAMAGE=19F, DOUBLE_DAMAGE=26F, THROW_DAMAGE=20F,
-        SPIN_DAMAGE=8F, SLAM_DAMAGE=24F, VOLLEY_DAMAGE=9F, DASH_DAMAGE=18F;
+    public static final float MAX_HP=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.MAX_HP, AXE_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.AXE_DAMAGE, DOUBLE_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.DOUBLE_DAMAGE, THROW_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.THROW_DAMAGE,
+        SPIN_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.SPIN_DAMAGE, SLAM_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.SLAM_DAMAGE, VOLLEY_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.VOLLEY_DAMAGE, DASH_DAMAGE=org.slavicmyths.entity.boss.winter.captain.rules.CaptainRules.DASH_DAMAGE;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FRAME=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> AXES=SynchedEntityData.defineId(ShipCaptain.class,EntityDataSerializers.INT);
