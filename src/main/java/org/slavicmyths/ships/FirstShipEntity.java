@@ -498,20 +498,7 @@ public final class FirstShipEntity extends Boat {
     @Override protected Component getTypeName() { return Component.translatable("entity.slavicmyths.ship_wooden_7x11_entity"); }
 
     private ListTag storeModules(HolderLookup.Provider registries) {
-        ListTag list = new ListTag();
-        for (var entry : kind.entrySet()) {
-            int tile = entry.getKey(), type = entry.getValue();
-            SimpleContainer slots = inventory.get(tile);
-            if (slots == null) continue;
-            CompoundTag data = new CompoundTag();
-            data.putInt("Cell", tile);
-            data.putInt("Kind", type);
-            data.put("Items", slots.createTag(registries));
-            SimpleContainerData heat = furnaces.get(tile);
-            if (heat != null) data.putIntArray("Heat", new int[]{heat.get(0), heat.get(1), heat.get(2), heat.get(3)});
-            list.add(data);
-        }
-        return list;
+        return ShipCargoPersistence.storeModules(registries, kind, inventory, furnaces);
     }
 
     /** Validate the complete payload before changing a live entity or consuming an item. */
@@ -546,37 +533,11 @@ public final class FirstShipEntity extends Boat {
             // saved future medium/large vessel as a small one.
             if (!loadedDesign.hullSize().equals("small")) return false;
         } catch (IllegalArgumentException invalid) { return false; }
-        ListTag list = pack.getList("Modules", Tag.TAG_COMPOUND);
-        if (list.size() > CELLS * 2) return false;
-        Map<Integer, SimpleContainer> loaded = new HashMap<>();
-        Map<Integer, Integer> types = new HashMap<>();
-        Map<Integer, SimpleContainerData> heatMap = new HashMap<>();
-        Set<Integer> seen = new HashSet<>();
-        try {
-            for (int i = 0; i < list.size(); i++) {
-                CompoundTag value = list.getCompound(i);
-                int tile = value.getInt("Cell"), type = value.getInt("Kind");
-                if (tile < 0 || tile >= CELLS * 2 || type < 1 || type > 4 || !seen.add(tile)
-                        || !value.contains("Items", Tag.TAG_LIST)) return false;
-                int x = tile % FirstShipHull.WIDTH, z = (tile % CELLS) / FirstShipHull.WIDTH;
-                double localX = x + .5D - FirstShipHull.WIDTH / 2D;
-                double localZ = z + .5D - FirstShipHull.LENGTH / 2D;
-                if (tileAt(localX, localZ, tile / CELLS) != tile) return false;
-                ListTag stored = value.getList("Items", Tag.TAG_COMPOUND);
-                if (stored.size() > (type == 4 ? 3 : 27)) return false;
-                SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : 27);
-                slots.fromTag(stored, registryAccess());
-                if (!stored.equals(slots.createTag(registryAccess()))) return false;
-                loaded.put(tile, slots);
-                types.put(tile, type);
-                if (type == 4) {
-                    SimpleContainerData heat = new SimpleContainerData(4);
-                    int[] ticks = value.getIntArray("Heat");
-                    for (int n = 0; n < Math.min(4, ticks.length); n++) heat.set(n, Math.max(0, ticks[n]));
-                    heatMap.put(tile, heat);
-                }
-            }
-        } catch (RuntimeException malformed) { return false; }
+        ShipCargoPersistence.DecodedModules modules = ShipCargoPersistence.decodeModules(pack, this::registryAccess);
+        if (modules == null) return false;
+        Map<Integer, SimpleContainer> loaded = modules.loaded();
+        Map<Integer, Integer> types = modules.types();
+        Map<Integer, SimpleContainerData> heatMap = modules.heatMap();
         if (pack.contains("BlockCargo", Tag.TAG_LIST)) {
             pendingBlockCargo = pack.getList("BlockCargo", Tag.TAG_COMPOUND).copy();
             if (loadedModular == null ? pendingBlockCargo.size() > CELLS * 2
@@ -1517,22 +1478,11 @@ public final class FirstShipEntity extends Boat {
     }
 
     private void writeMovingItems(CompoundTag be, SimpleContainer slots) {
-        net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(
-                slots.getContainerSize(), ItemStack.EMPTY);
-        for (int i = 0; i < items.size(); i++) items.set(i, slots.getItem(i).copy());
-        net.minecraft.world.ContainerHelper.saveAllItems(be, items, registryAccess());
+        ShipCargoPersistence.writeMovingItems(be, slots, registryAccess());
     }
 
     private SimpleContainerData movingCargoHeat(int index, CompoundTag initial) {
-        return movingCargoHeat.computeIfAbsent(index, ignored -> {
-            SimpleContainerData data = new SimpleContainerData(4);
-            int[] values = initial.getIntArray("FirstShipHeat");
-            if (values.length == 0) values = new int[]{
-                    initial.getShort("BurnTime"), initial.getShort("BurnTime"),
-                    initial.getShort("CookTime"), initial.getShort("CookTimeTotal")};
-            for (int i = 0; i < Math.min(4, values.length); i++) data.set(i, values[i]);
-            return data;
-        });
+        return ShipCargoPersistence.movingCargoHeat(movingCargoHeat, index, initial);
     }
 
 
@@ -1919,35 +1869,7 @@ public final class FirstShipEntity extends Boat {
 
     /** Encodes only installed cargo TYPES to clients; contents stay server-side. */
     private void syncMovingCargo() {
-        if (movingBody == null) { entityData.set(MOTION_CARGO_VIEW, ""); return; }
-        StringBuilder view = new StringBuilder();
-        for (int n = 0; n < movingBody.cargoCount(); n++) {
-            CompoundTag c = movingBody.cargoEntry(n);
-            if (view.length() > 0) view.append(';');
-            view.append(c.getInt("X")).append(',').append(c.getInt("Y")).append(',')
-                    .append(c.getInt("Z")).append(',').append(c.getInt("Kind"));
-            // BlockId and the serialized vanilla block properties are public;
-            // inventories remain exclusively on the server in the body NBT.
-            view.append(',');
-            if (c.getInt("Kind") == 6) view.append(c.getString("BlockId"));
-            view.append(',');
-            CompoundTag properties = c.getCompound("State");
-            java.util.List<String> keys = new java.util.ArrayList<>(properties.getAllKeys());
-            java.util.Collections.sort(keys);
-            for (String key : keys) {
-                if (!properties.contains(key, Tag.TAG_STRING)) continue;
-                if (view.charAt(view.length() - 1) != ',') view.append('|');
-                view.append(key).append('=').append(properties.getString(key));
-            }
-        }
-        for (BlockPos door : movingBody.openDoors()) {
-            for (BlockPos half : new BlockPos[]{door, door.above()}) {
-                if (view.length() > 0) view.append(';');
-                view.append(half.getX()).append(',').append(half.getY()).append(',')
-                        .append(half.getZ()).append(",7,,open=true");
-            }
-        }
-        entityData.set(MOTION_CARGO_VIEW, view.toString());
+        entityData.set(MOTION_CARGO_VIEW, ShipCargoView.encode(movingBody));
     }
 
     private boolean hasOpenShipMenus(net.minecraft.server.level.ServerLevel server) {

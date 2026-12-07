@@ -20,3 +20,5 @@ Baseline 8cc939048c91f247f1ce6469d83b060b2e38a0ad. The current owner-assigned ar
 - [ ] Review passenger/motion and client dependencies without changing native behavior.
 - [ ] Review remaining ship/raft implementations and cross-module boundaries.
 - [ ] Deferred build, exact-source gates, old-save round trips, multiplayer/visual and performance acceptance. No manual build/tests or game launch.
+
+Cargo slice: ShipCargoPersistence owns legacy module encode/validation and decoded maps, moving item NBT and heat fallback; original native load commit, pending cargo validation and quarantine remain ordered in FirstShipEntity. ShipCargoView owns public cargo types/properties/door projection, excludes inventory. No schema, smelting, movement or balance changes. Source delegate reversal matched original; manual tests/build deferred.
