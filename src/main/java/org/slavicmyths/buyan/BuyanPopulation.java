@@ -29,74 +29,20 @@ import org.slavicmyths.village.VillageRoles;
 /** Population exists only at completed Buyan islands, never in general village generation. */
 @EventBusSubscriber(modid = "slavicmyths")
 public final class BuyanPopulation {
-    private static final String DATA_NAME = "slavicmyths_buyan_population_v1";
-    private static final int CITIZENS = 24;
-    private static final int PRINCE = CITIZENS;
-    private static final int TOTAL = CITIZENS + 1;
-    private static final String[] ROLES = {
-        "zemledelec", "zemledelec", "zemledelec", "zemledelec",
-        "rybak", "rybak", "rybak", "kuznec", "kuznec",
-        "tkach", "tkach", "travnik", "travnik",
-        "kupec", "kupec", "kupec",
-        "obychny", "obychny", "obychny", "obychny",
-        "obychny", "obychny", "obychny", "obychny"
-    };
-
     private BuyanPopulation() {}
-
-    private static final class PopulationRecord extends SavedData {
-        private final Map<Long, Long> occupied = new HashMap<>();
-
-        private static PopulationRecord get(ServerLevel level) {
-            return level.getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(PopulationRecord::new, PopulationRecord::load), DATA_NAME);
-        }
-
-        private static PopulationRecord load(CompoundTag tag, HolderLookup.Provider registries) {
-            PopulationRecord result = new PopulationRecord();
-            ListTag sites = tag.getList("Sites", Tag.TAG_COMPOUND);
-            for (int i = 0; i < sites.size(); ++i) {
-                CompoundTag site = sites.getCompound(i);
-                result.occupied.put(site.getLong("Key"), site.getLong("Mask"));
-            }
-            return result;
-        }
-
-        @Override
-        public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-            ListTag sites = new ListTag();
-            for (var entry : occupied.entrySet()) {
-                CompoundTag site = new CompoundTag();
-                site.putLong("Key", entry.getKey());
-                site.putLong("Mask", entry.getValue());
-                sites.add(site);
-            }
-            tag.put("Sites", sites);
-            return tag;
-        }
-
-        private boolean contains(long site, int slot) {
-            return (occupied.getOrDefault(site, 0L) & (1L << slot)) != 0;
-        }
-
-        private void mark(long site, int slot) {
-            occupied.merge(site, 1L << slot, (a, b) -> a | b);
-            setDirty();
-        }
-    }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         if (event.getServer().getTickCount() % 100 != 0) return;
         for (ServerLevel world : event.getServer().getAllLevels()) {
             if (world.players().isEmpty()) continue;
-            PopulationRecord record = PopulationRecord.get(world);
+            BuyanPopulationRecord record = BuyanPopulationRecord.get(world);
             for (BuyanState.Site site : BuyanState.get(world).completedSites()) {
                 if (!nearPlayer(world, site) || !ready(world, site)) continue;
                 BuyanCityPlan.Layout city = BuyanCityPlan.savedLayout(world, site);
                 long key = new BlockPos(site.x(), 0, site.z()).asLong();
                 int budget = 4;
-                for (int slot = 0; slot < TOTAL && budget > 0; ++slot) {
+                for (int slot = 0; slot < BuyanResidentRoles.TOTAL && budget > 0; ++slot) {
                     if (record.contains(key, slot)) continue;
                     if (trySpawn(world, site, city, slot)) {
                         record.mark(key, slot);
@@ -134,9 +80,9 @@ public final class BuyanPopulation {
                                     BuyanCityPlan.Layout city, int slot) {
         UUID id = identity(world, site, slot);
         if (world.getEntity(id) != null) return true;
-        String role = slot == PRINCE ? "knyaz" : ROLES[slot];
+        String role = BuyanResidentRoles.role(slot);
         BlockPos anchor;
-        if (slot == PRINCE) {
+        if (slot == BuyanResidentRoles.PRINCE) {
             anchor = BuyanTerem.princeHome(world, site);
         } else {
             BuyanCityHousing.Building house = BuyanCityHousing.buildings().get(slot % 8);
@@ -151,15 +97,15 @@ public final class BuyanPopulation {
         if (villager == null) return false;
         villager.setUUID(id);
         villager.setPos(spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D);
-        villager.setVillagerData(new VillagerData(VillagerType.PLAINS, profession(role), 1));
+        villager.setVillagerData(new VillagerData(VillagerType.PLAINS, BuyanResidentRoles.profession(role), 1));
         villager.setData(VillageRoles.BUYAN_ROLE, role);
         villager.setPersistenceRequired();
-        villager.restrictTo(anchor, slot == PRINCE ? 24 : 40);
-        villager.setCustomName(Component.literal(display(role)));
-        villager.setCustomNameVisible(slot == PRINCE);
+        villager.restrictTo(anchor, slot == BuyanResidentRoles.PRINCE ? 24 : 40);
+        villager.setCustomName(Component.literal(BuyanResidentRoles.display(role)));
+        villager.setCustomNameVisible(slot == BuyanResidentRoles.PRINCE);
         if (!world.addFreshEntity(villager)) return false;
 
-        if (slot < CITIZENS) {
+        if (slot < BuyanResidentRoles.CITIZENS) {
             BuyanCityHousing.Building building = BuyanCityHousing.buildings().get(slot % 8);
             addWorkstation(world, site, city, building, slot, role);
         } else {
@@ -199,7 +145,7 @@ public final class BuyanPopulation {
     private static void addWorkstation(ServerLevel world, BuyanState.Site site,
                                        BuyanCityPlan.Layout city, BuyanCityHousing.Building b,
                                        int slot, String role) {
-        Block workplace = workstation(role);
+        Block workplace = BuyanResidentRoles.workstation(role);
         if (workplace == null) return;
         int x = slot / 8 == 0 ? 6 : 7;
         int z = slot / 8 == 0 ? 3 : 11;
@@ -222,40 +168,4 @@ public final class BuyanPopulation {
         return world.setBlock(pos, station.defaultBlockState(), 3);
     }
 
-    private static Block workstation(String role) {
-        return switch (role) {
-            case "zemledelec" -> Blocks.COMPOSTER;
-            case "rybak" -> Blocks.BARREL;
-            case "kuznec" -> Blocks.BLAST_FURNACE;
-            case "tkach" -> Blocks.LOOM;
-            case "travnik" -> Blocks.BREWING_STAND;
-            case "kupec", "knyaz" -> Blocks.LECTERN;
-            default -> null;
-        };
-    }
-
-    private static VillagerProfession profession(String role) {
-        return switch (role) {
-            case "zemledelec" -> VillagerProfession.FARMER;
-            case "rybak" -> VillagerProfession.FISHERMAN;
-            case "kuznec" -> VillagerProfession.ARMORER;
-            case "tkach" -> VillagerProfession.SHEPHERD;
-            case "travnik" -> VillagerProfession.CLERIC;
-            case "kupec", "knyaz" -> VillagerProfession.LIBRARIAN;
-            default -> VillagerProfession.NONE;
-        };
-    }
-
-    private static String display(String role) {
-        return switch (role) {
-            case "zemledelec" -> "Земледелец Буяна";
-            case "rybak" -> "Рыбак Буяна";
-            case "kuznec" -> "Кузнец Буяна";
-            case "tkach" -> "Ткач Буяна";
-            case "travnik" -> "Травник Буяна";
-            case "kupec" -> "Купец Буяна";
-            case "knyaz" -> "Князь Буяна";
-            default -> "Житель Буяна";
-        };
-    }
 }

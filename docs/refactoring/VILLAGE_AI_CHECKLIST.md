@@ -13,3 +13,5 @@ No manual build or tests. No changes to economic values, trade offers, productio
 GuardPatrol owns anchor refresh, workstation grace/demotion, bounded patrol, path cooldown and exact owned WALK_TARGET. GuardCombat owns native target and banner priority memory, attack clocks, line-of-fire and impacts. Existing CORE behavior, role/equipment facade, damage modifiers and cleanup retained. No balance or trade changes. No build/test execution.
 
 BanditRaidPlacement owns the native raid party size selection, bounded loaded-site placement and insufficient-party rollback. BanditRaids remains the sole persistent settlement event ledger and reward/lifecycle owner. Original random draws, NBT fields and admission ordering retained. No build/test execution.
+
+BuyanPopulationRecord owns the original persisted resident slot bitmask and SavedData name/schema. BuyanResidentRoles owns the 24 citizen slots plus prince, native professions, workstations and display names. Population scheduler retains deterministic UUID, loaded placement and original per-site budget. Trade offers and world construction remain untouched. No build/test execution.
