@@ -69,6 +69,9 @@ public final class EndIslandTerrain {
         if (plan.region().kind() == EndRegionLayout.Kind.OBSIDIAN_RIDGES) {
             return ObsidianRidgeMaterials.state(plan.region().seed(), column, x, y, z);
         }
+        if (plan.region().kind() == EndRegionLayout.Kind.FORGOTTEN_LANDS) {
+            return ForgottenLandBlocks.material(ForgottenLandRules.material(plan.region().seed(), y == column.topY(), x, y, z));
+        }
         if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
         return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {
             case STONE -> SilentIslandBlocks.STONE.get().defaultBlockState();

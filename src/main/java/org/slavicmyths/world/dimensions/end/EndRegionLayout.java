@@ -76,7 +76,7 @@ public final class EndRegionLayout {
     public static Region region(long seed, int cellX, int cellZ) {
         Kind reserved = reservedKind(seed, cellX, cellZ);
         Kind active = switch (reserved) {
-            case SILENT_ISLANDS, OBSIDIAN_RIDGES -> reserved;
+            case SILENT_ISLANDS, OBSIDIAN_RIDGES, FORGOTTEN_LANDS -> reserved;
             default -> Kind.VANILLA;
         };
         return new Region(seed, cellX, cellZ, active);

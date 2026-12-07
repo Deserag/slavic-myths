@@ -10,9 +10,11 @@ import net.minecraft.world.level.biome.Biome;
 public final class EndBiomeCatalog {
     public static final ResourceKey<Biome> SILENT_ISLANDS = key("silent_islands");
     public static final ResourceKey<Biome> OBSIDIAN_RIDGES = key("obsidian_ridges");
+    public static final ResourceKey<Biome> FORGOTTEN_LANDS = key("forgotten_lands");
     public static final Map<EndRegionLayout.Kind, ResourceKey<Biome>> ACTIVE = Map.of(
         EndRegionLayout.Kind.SILENT_ISLANDS, SILENT_ISLANDS,
-        EndRegionLayout.Kind.OBSIDIAN_RIDGES, OBSIDIAN_RIDGES);
+        EndRegionLayout.Kind.OBSIDIAN_RIDGES, OBSIDIAN_RIDGES,
+        EndRegionLayout.Kind.FORGOTTEN_LANDS, FORGOTTEN_LANDS);
 
     private static ResourceKey<Biome> key(String id) {
         return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("slavicmyths", id));

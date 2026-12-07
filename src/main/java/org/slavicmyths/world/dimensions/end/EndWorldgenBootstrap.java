@@ -41,7 +41,7 @@ public final class EndWorldgenBootstrap {
         var source = (EndGenerationContext.Access) generator.getBiomeSource();
         source.slavicmyths$bindEnd(new EndGenerationContext(server.getWorldData().worldGenOptions().seed(), biomes));
         generator.refreshFeaturesPerStep();
-        LOGGER.info("Slavic Myths End expansion bound: silent_islands, obsidian_ridges");
+        LOGGER.info("Slavic Myths End expansion bound: {}", EndBiomeCatalog.ACTIVE.values());
     }
 
     private EndWorldgenBootstrap() {}

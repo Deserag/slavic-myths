@@ -21,6 +21,8 @@ public final class ModFeatures {
             FEATURES.register("silent_island_nature", org.slavicmyths.world.dimensions.end.SilentIslandNatureFeature::new);
     public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.ObsidianRidgeNatureFeature> OBSIDIAN_RIDGE_NATURE =
             FEATURES.register("obsidian_ridge_nature", org.slavicmyths.world.dimensions.end.ObsidianRidgeNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.ForgottenLandNatureFeature> FORGOTTEN_LAND_NATURE =
+            FEATURES.register("forgotten_land_nature", org.slavicmyths.world.dimensions.end.ForgottenLandNatureFeature::new);
     private ModFeatures() { }
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BATHHOUSE = FEATURES.register("bathhouse", () -> new org.slavicmyths.world.HomesteadFeature(false));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OLD_BARN = FEATURES.register("old_barn", () -> new org.slavicmyths.world.HomesteadFeature(true));

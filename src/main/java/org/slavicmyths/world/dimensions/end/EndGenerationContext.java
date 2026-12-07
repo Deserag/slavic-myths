@@ -39,6 +39,7 @@ public final class EndGenerationContext {
             result = switch (region.kind()) {
                 case SILENT_ISLANDS -> SilentIslandProfile.create(region);
                 case OBSIDIAN_RIDGES -> ObsidianRidgeProfile.create(region);
+                case FORGOTTEN_LANDS -> ForgottenLandProfile.create(region);
                 default -> throw new IllegalArgumentException("No terrain profile: " + region.kind());
             };
             plans.put(key, result);
