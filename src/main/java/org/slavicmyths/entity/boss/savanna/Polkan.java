@@ -27,12 +27,11 @@ public final class Polkan extends PathfinderMob {
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.polkan","Полкан"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
     private final PolkanThreat threat=new PolkanThreat(this,this::valid);
     private final long[] ready=new long[12];
-    private final Set<UUID> chargeHits=new HashSet<>();
+    private final PolkanAttackExecution combat=new PolkanAttackExecution(this);
     private boolean herdCreated;
-    private UUID spearId,actionTarget;
-    private int throwsDone,spearWait,globalDelay;
-    private long nextRoam,commandUntil;
-    private Vec3 chargeDirection=Vec3.ZERO;
+    private UUID actionTarget;
+    private int globalDelay;
+    private long nextRoam;
     public Polkan(EntityType<? extends Polkan> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;}
     public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.savanna.rules.SavannaBossAttributes.polkan();}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -72,16 +71,16 @@ public final class Polkan extends PathfinderMob {
     }
     private boolean available(ServerLevel w,int a){return w.getGameTime()>=ready[a];}
     private void begin(ServerLevel w,int a,LivingEntity t,int cooldown){
-        ready[a]=w.getGameTime()+(a==THROW?cooldown:phase()==3?(int)(cooldown*.75):cooldown);entityData.set(ACTION,a);entityData.set(AGE,0);actionTarget=t.getUUID();getNavigation().stop();entityData.set(RUN,a==CHARGE);chargeHits.clear();throwsDone=0;spearWait=0;
+        ready[a]=w.getGameTime()+(a==THROW?cooldown:phase()==3?(int)(cooldown*.75):cooldown);entityData.set(ACTION,a);entityData.set(AGE,0);actionTarget=t.getUUID();getNavigation().stop();entityData.set(RUN,a==CHARGE);combat.reset();
         if(a!=KICK)face(t);
-        if(a==CHARGE)chargeDirection=flat(t.position().subtract(position()));
+        if(a==CHARGE)combat.aimCharge(t);
         playSound(a==COMMAND?SoundEvents.HORSE_ANGRY:SoundEvents.PLAYER_ATTACK_SWEEP,1.2F,.8F);
     }
-    private void end(){if(action()==THROW)ready[THROW]=level().getGameTime()+800;entityData.set(ACTION,IDLE);entityData.set(AGE,0);entityData.set(RUN,false);actionTarget=null;getNavigation().stop();globalDelay=12;}
-    private Vec3 forward(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
-    private void face(LivingEntity x){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),x.position());setYRot(y);yBodyRot=y;setYHeadRot(y);}
+    void end(){if(action()==THROW)ready[THROW]=level().getGameTime()+800;entityData.set(ACTION,IDLE);entityData.set(AGE,0);entityData.set(RUN,false);actionTarget=null;getNavigation().stop();globalDelay=12;}
+    Vec3 forward(){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.forward(getYRot());}
+    void face(LivingEntity x){float y=org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.yaw(position(),x.position());setYRot(y);yBodyRot=y;setYHeadRot(y);}
     static Vec3 flat(Vec3 d){return org.slavicmyths.entity.boss.savanna.ai.SavannaMovement.flat(d);}
-    private void hit(LivingEntity x,float damage,int slow,int weakness,double kb){
+    void hit(LivingEntity x,float damage,int slow,int weakness,double kb){
         if(!hostileTo(x)||!hasLineOfSight(x))return;
         if(x.hurt(damageSources().mobAttack(this),damage*(phase()==3?1.2F:1F))){
             if(kb>0)x.knockback(kb,getX()-x.getX(),getZ()-x.getZ());
@@ -89,35 +88,17 @@ public final class Polkan extends PathfinderMob {
             if(weakness>0)x.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,weakness,0));
         }
     }
-    private void area(List<LivingEntity> xs,double r,double minDot,float damage,int slow,int weak,double kb){for(LivingEntity x:xs)if(distanceToSqr(x)<=r*r&&forward().dot(flat(x.position().subtract(position())))>=minDot)hit(x,damage,slow,weak,kb);}
-    private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){
-        int a=action(),n=actionAge()+1;entityData.set(AGE,n);if(t==null&&a!=THROW){end();return;}
-        if(t!=null&&a!=CHARGE&&a!=KICK){face(t);getLookControl().setLookAt(t,45,30);}
-        switch(a){
-            case THRUST->{if(n==12&&distanceTo(t)<=5)hit(t,20,0,0,.7);if(n>=24)end();}
-            case SWEEP->{if(n==16)area(xs,5,0,24,0,0,1.5);if(n>=30)end();}
-            case STOMP->{if(n==23){area(xs,5,-1,22,0,100,1);w.sendParticles(ParticleTypes.CLOUD,getX(),getY()+.2,getZ(),45,2,.15,2,.04);}if(n>=36)end();}
-            case KICK->{if(n==12)for(LivingEntity x:xs)if(distanceToSqr(x)<=16&&forward().dot(flat(x.position().subtract(position())))<-.25)hit(x,24,0,0,1.7);if(n>=25)end();}
-            case CHARGE->{if(n>=12&&n<=35){if(horizontalCollision||!onGround()){end();return;}setDeltaMovement(chargeDirection.x*.76,getDeltaMovement().y,chargeDirection.z*.76);for(LivingEntity x:xs)if(distanceToSqr(x)<16&&chargeDirection.dot(flat(x.position().subtract(position())))>-.1&&chargeHits.add(x.getUUID()))hit(x,26,60,0,1.7);}if(n>=43)end();}
-            case BOW,VOLLEY,RUNE_BOW->{if(phase()>=2&&n%5==1&&distanceTo(t)<18){Vec3 away=flat(position().subtract(t.position()));Vec3 side=new Vec3(-away.z,0,away.x);getNavigation().moveTo(getX()+away.x*5+side.x*3,getY(),getZ()+away.z*5+side.z*3,1.45);entityData.set(RUN,true);}if(n==22||(a==VOLLEY&&(n==39||n==56)))launch(w,t,a==RUNE_BOW?24:16,false);if(n>=(a==VOLLEY?68:34))end();}
-            case THROW->{if(spearId!=null){if(w.getEntity(spearId) instanceof PolkanMissile m&&m.isAlive()){if(++spearWait>90){m.discard();spearReturned();}return;}if(++spearWait>90)spearReturned();else return;}
-                if(throwsDone>=3||t==null){if(n>=12)end();return;}if(n>=16){LivingEntity next=xs.isEmpty()?t:xs.get(throwsDone%xs.size());if(distanceTo(next)<=48&&hasLineOfSight(next)&&launch(w,next,34,true)){throwsDone++;spearWait=0;entityData.set(AGE,0);}else end();}}
-            case COMMAND->{if(n==20){commandUntil=w.getGameTime()+160;for(SavannaAnimal g:guards(w)){g.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,160,0));g.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,160,0));}}if(n>=35)end();}
-            case GUARD->{if(n==16)addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,120,0));if(n>=30)end();}
-            default->end();
-        }
-    }
-    private boolean launch(ServerLevel w,LivingEntity t,float damage,boolean spear){
-        if(t==null||!hostileTo(t)||!hasLineOfSight(t))return false;PolkanMissile m=ModEntities.POLKAN_MISSILE.get().create(w);if(m==null)return false;
-        Vec3 origin=handPosition();Vec3 delta=t.getBoundingBox().getCenter().subtract(origin);double flight=delta.length()/2.9;Vec3 aim=spear?delta:delta.add(0,.5*.035*flight*flight,0);m.init(this,spear,damage*(phase()==3?1.2F:1F),origin,aim.normalize().scale(spear?2.1:2.9));
-        if(!w.addFreshEntity(m))return false;if(spear){spearId=m.getUUID();entityData.set(SPEAR_OUT,true);}playSound(spear?SoundEvents.TRIDENT_THROW.value():SoundEvents.ARROW_SHOOT,1,.85F);return true;
-    }
+    void area(List<LivingEntity> xs,double r,double minDot,float damage,int slow,int weak,double kb){for(LivingEntity x:xs)if(distanceToSqr(x)<=r*r&&forward().dot(flat(x.position().subtract(position())))>=minDot)hit(x,damage,slow,weak,kb);}
+    void attackAge(int value){entityData.set(AGE,value);}
+    void attackRun(boolean value){entityData.set(RUN,value);}
+    void attackSpear(boolean value){entityData.set(SPEAR_OUT,value);}
+    private void advance(ServerLevel w,LivingEntity t,List<LivingEntity> xs){combat.advance(w,t,xs);}
     Vec3 handPosition(){Vec3 f=forward(),side=new Vec3(-f.z,0,f.x);return position().add(0,2.65,0).add(f.scale(.65)).add(side.scale(.45));}
-    boolean ownsSpear(UUID id){return id.equals(spearId)&&action()==THROW;}
-    void spearReturned(){spearId=null;entityData.set(SPEAR_OUT,false);spearWait=0;entityData.set(AGE,0);}
-    private List<SavannaAnimal> guards(ServerLevel w){return w.getEntitiesOfClass(SavannaAnimal.class,getBoundingBox().inflate(64),g->getUUID().equals(g.polkanOwner)&&g.isAlive());}
+    boolean ownsSpear(UUID id){return combat.ownsSpear(id);}
+    void spearReturned(){combat.spearReturned();}
+    List<SavannaAnimal> guards(ServerLevel w){return w.getEntitiesOfClass(SavannaAnimal.class,getBoundingBox().inflate(64),g->getUUID().equals(g.polkanOwner)&&g.isAlive());}
     static void guardStep(SavannaAnimal g,ServerLevel w){PolkanGuardExecution.tick(g,w);}
-    long commandDeadline(){return commandUntil;}
+    long commandDeadline(){return combat.commandDeadline();}
     @Override public void die(DamageSource s){super.die(s);if(level() instanceof ServerLevel w){PolkanHerd.get(w).finish(getUUID());for(SavannaAnimal g:guards(w)){Vec3 away=flat(g.position().subtract(position()));g.releasePolkan();g.getNavigation().moveTo(g.getX()+away.x*10,g.getY(),g.getZ()+away.z*10,1.4);}}bar.removeAllPlayers();}
     @Override public void remove(RemovalReason r){bar.removeAllPlayers();if(level() instanceof ServerLevel w&&r.shouldDestroy())PolkanHerd.get(w).finish(getUUID());super.remove(r);}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putBoolean("HerdCreated",herdCreated);n.putLongArray("PolkanReady",ready);CreatureHealthBalance.mark(n);}
