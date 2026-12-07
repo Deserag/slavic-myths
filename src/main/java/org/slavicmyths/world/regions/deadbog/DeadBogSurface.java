@@ -13,6 +13,7 @@ public final class DeadBogSurface extends Feature<NoneFeatureConfiguration> {
     public DeadBogSurface() { super(NoneFeatureConfiguration.CODEC); }
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         var w = context.level();
+        if (!w.getLevel().dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) return false;
         int bx = context.origin().getX() & ~15, bz = context.origin().getZ() & ~15;
         if (w.getChunk(new BlockPos(bx, 64, bz)).getAllReferences().values().stream().anyMatch(s -> !s.isEmpty())) return false;
         var peat = DeadBogContent.get("deadbog_peat").defaultBlockState();
