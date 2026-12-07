@@ -4,7 +4,7 @@ Baseline cef152bf60005b362588e2c196092f05d9ae4b56. Five native subfamilies: core
 
 - [x] Inventory five subfamilies and four shared actor facades.
 - [x] Common primitive combat geometry and absolute cooldown/NBT operations, with distinct Poloz admission, edge clamps, cone tolerances and reload map-clear policies retained.
-- [ ] Core encounter combat and state.
+- [x] Core encounter combat and state (principal source boundaries).
 - [ ] Finist and Kartaus.
 - [ ] Kalin and native helpers.
 - [ ] Dobrynya and Marinka.
@@ -19,3 +19,5 @@ IlyaAttackExecution owns native action impacts, finish transitions and taunt del
 IdolishcheAttackExecution owns native skill priority, attack timeline, locked heading, capture/rescue, minion feeding, poison and hit journals, and interrupt accumulation. Existing multipart hands, public state/methods, encounter journal, target policy, contribution/reward and native tracked IDs remain with IdolishcheEntity. Preserved cleanup sequence and original state reset boundaries. Ilya/Idolishche principal combat/recovery extraction complete; remaining family ownership review. Source-only, uncompiled.
 
 Post-extraction source review corrected the poison tick target predicate to use the native owner. Idolishche tracked declarations/defaults compared with baseline and unchanged. Compile still deferred.
+
+IdolishcheThreat owns taunt deadlines, player/ranged-hit journals, pressure and original ordered target selection; native reward contribution and encounter reset remain separate. Existing reset deliberately clears only hit/pressure journals, not taunt deadlines. Core main combat/recovery/threat slice complete. No compile or runtime acceptance.

@@ -37,16 +37,11 @@ public final class IdolishcheEntity extends CombatEntity {
     public Vec3 origin=Vec3.ZERO;
     public boolean active,debug=true,intro,recorded;
     public int feeds,hunger;
-    private long startTick,lastPlayerHit,tauntUntil,tauntImmune,comboUntil,lastValidTick,introStart;
+    private long startTick,lastPlayerHit,comboUntil,lastValidTick,introStart;
+    private final IdolishcheThreat threat=new IdolishcheThreat(this);
     private final IdolishcheAttackExecution combat=new IdolishcheAttackExecution(this);
-    private UUID taunted;
-    private final Map<UUID,Long> playerHits=new HashMap<>();
-    private final Map<UUID,Long> rangedHits=new HashMap<>();
-    private record Pressure(long tick,UUID target,float damage){}
-    private final Deque<Pressure> pressure=new ArrayDeque<>();
-    public boolean ownerActive(UUID owner){return owner!=null&&level().getGameTime()-playerHits.getOrDefault(owner,-10000L)<=240;}
-    public void outgoingHit(LivingEntity target,float damage){long now=level().getGameTime();while(!pressure.isEmpty()&&now-pressure.peekFirst().tick>300)pressure.removeFirst();pressure.addLast(new Pressure(now,target.getUUID(),damage));}
-    private boolean staticTank(){float total=0,hero=0;long now=level().getGameTime();for(var e:pressure)if(now-e.tick<=300){total+=e.damage;if(level() instanceof ServerLevel w&&w.getEntity(e.target) instanceof IlyaEntity)hero+=e.damage;}return total>=40&&hero/total>.7F;}
+    public boolean ownerActive(UUID player){return threat.ownerActive(player);}
+    public void outgoingHit(LivingEntity target,float damage){threat.outgoingHit(target,damage);}
     private final Map<UUID,Long> contributions=new HashMap<>();
     private final Set<UUID> alliesAtStart=new HashSet<>();
     public String lastDamageReport="No measured player hit";
@@ -75,7 +70,7 @@ public boolean rage(){return entityData.get(RAGE);}
     public void contribution(ServerPlayer p){if(active&&!p.isCreative()&&!p.isSpectator())contributions.put(p.getUUID(),level().getGameTime());}
     boolean valid(LivingEntity t){if(t==null||!t.isAlive()||t.level()!=level()||t.position().distanceToSqr(origin)>72*72)return false;if(org.slavicmyths.combat.BossRetaliation.recent(this,t))return true;if(t instanceof ServerPlayer p)return !p.isSpectator()&&!p.isCreative();if(debug&&org.slavicmyths.bogatyr.HeroThreats.availableHero(t))return true;return t instanceof IlyaEntity h&&!h.recovering()&&encounter.equals(h.encounter);}
     List<LivingEntity> targets(double r){return level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(r),this::valid);}
-    public void taunt(IlyaEntity h,boolean crisis){long now=level().getGameTime();if(now<tauntImmune&&!crisis)return;taunted=h.getUUID();tauntUntil=now+(now<tauntImmune?60:120);tauntImmune=tauntUntil+260;setTarget(h);}
+    public void taunt(IlyaEntity h,boolean crisis){threat.taunt(h,crisis);}
     public void heroMace(IlyaEntity h){combat.heroMace(h);}
     public static DamageSource source(LivingEntity owner,String attack){var type=ResourceKey.create(Registries.DAMAGE_TYPE,BogatyrContent.id("idolishche_"+attack));return new DamageSource(owner.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(type),owner);}
     @Override public void begin(State s,int d){super.begin(s,d);combat.begin(s);}
@@ -91,10 +86,7 @@ public boolean rage(){return entityData.get(RAGE);}
         if(combat.hasVictim())holdVictim(w);
         step(w);if(duration()>0&&elapsed()>=duration())finish(w);
         if(duration()>0)return;
-        if(tickCount%8==0){LivingEntity t=null;if(taunted!=null&&w.getGameTime()<tauntUntil&&w.getEntity(taunted) instanceof LivingEntity h&&valid(h))t=h;
-            if(t==null){rangedHits.entrySet().removeIf(x->w.getGameTime()-x.getValue()>160);t=targets(36).stream().filter(e->e instanceof ServerPlayer&&rangedHits.containsKey(e.getUUID())&&hasLineOfSight(e)).max(Comparator.comparingLong(e->rangedHits.get(e.getUUID()))).orElse(null);}
-            if(t==null&&staticTank())t=targets(36).stream().filter(e->e instanceof ServerPlayer&&hasLineOfSight(e)).min(Comparator.comparingDouble(this::distanceToSqr)).orElse(t);
-            if(t==null)t=targets(36).stream().filter(this::hasLineOfSight).min(Comparator.comparingDouble(e->distanceToSqr(e)+(e instanceof IlyaEntity?35:0))).orElse(null);setTarget(t);if(t!=null){face(t);choose(w,t);}else if(tickCount%16==0)getNavigation().stop();}
+        if(tickCount%8==0){LivingEntity t=threat.select(w);setTarget(t);if(t!=null){face(t);choose(w,t);}else if(tickCount%16==0)getNavigation().stop();}
         if(tickCount%16==0&&valid(getTarget())&&duration()==0){var t=getTarget();if(edge(t)>3.6&&position().distanceToSqr(origin)<23*23)getNavigation().moveTo(t,1);else getNavigation().stop();}
         if(getDeltaMovement().horizontalDistanceSqr()>.0005&&tickCount%18==9)cue("step_heavy_01");if(tickCount%900==0)cue(random.nextBoolean()?"idle_growl_01":"idle_growl_02");
         if((w.getGameTime()-startTick)%1200==0&&w.getGameTime()-lastPlayerHit>=240)hunger=Math.min(2,hunger+1);
@@ -108,9 +100,9 @@ public boolean rage(){return entityData.get(RAGE);}
     private void holdVictim(ServerLevel w){combat.holdVictim(w);}
     public void release(boolean rescued){combat.release(rescued);}
     public void struggle(ServerPlayer p){combat.struggle(p);}
-    public void registeredHit(DamageSource s,float raw,float actual){if(actual<=0)return;if(s.getEntity() instanceof ServerPlayer p){contribution(p);playerHits.put(p.getUUID(),level().getGameTime());if(s.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))rangedHits.put(p.getUUID(),level().getGameTime());lastPlayerHit=level().getGameTime();combat.registeredDamage(raw);if(state()==State.STUNNED&&duration()==50&&ready("combo")){var h=level().getEntitiesOfClass(IlyaEntity.class,getBoundingBox().inflate(4),h1->h1.isAlive()&&!h1.recovering()&&h1.edge(this)<=3.3&&hasLineOfSight(h1)&&encounter.equals(h1.encounter)).stream().findFirst().orElse(null);if(h!=null){cooldown("combo",700);comboUntil=level().getGameTime()+24;h.jointStrikeBoss=getUUID();h.jointStrikeUntil=comboUntil;h.setTarget(this);h.face(this);h.begin(State.MACE_WINDUP,31);h.cooldown("mace",42);p.getPersistentData().putLong("IdolComboUntil",comboUntil);p.getPersistentData().putUUID("IdolComboBoss",getUUID());}}}if(ready("hurt_sound")){cooldown("hurt_sound",32);cue(random.nextBoolean()?"hurt_01":"hurt_02");}}
+    public void registeredHit(DamageSource s,float raw,float actual){if(actual<=0)return;if(s.getEntity() instanceof ServerPlayer p){contribution(p);threat.record(s,p);lastPlayerHit=level().getGameTime();combat.registeredDamage(raw);if(state()==State.STUNNED&&duration()==50&&ready("combo")){var h=level().getEntitiesOfClass(IlyaEntity.class,getBoundingBox().inflate(4),h1->h1.isAlive()&&!h1.recovering()&&h1.edge(this)<=3.3&&hasLineOfSight(h1)&&encounter.equals(h1.encounter)).stream().findFirst().orElse(null);if(h!=null){cooldown("combo",700);comboUntil=level().getGameTime()+24;h.jointStrikeBoss=getUUID();h.jointStrikeUntil=comboUntil;h.setTarget(this);h.face(this);h.begin(State.MACE_WINDUP,31);h.cooldown("mace",42);p.getPersistentData().putLong("IdolComboUntil",comboUntil);p.getPersistentData().putUUID("IdolComboBoss",getUUID());}}}if(ready("hurt_sound")){cooldown("hurt_sound",32);cue(random.nextBoolean()?"hurt_01":"hurt_02");}}
     private void clean(ServerLevel w){release(true);combat.clearMinions(w);for(var h:w.getEntitiesOfClass(IlyaEntity.class,getBoundingBox().inflate(80),h->encounter.equals(h.encounter)))h.endEncounter();bar.removeAllPlayers();combat.clearPoison();}
-    public void reset(){if(level() instanceof ServerLevel w){clean(w);active=false;entityData.set(ACTIVE,false);feeds=0;hunger=0;contributions.clear();playerHits.clear();rangedHits.clear();pressure.clear();alliesAtStart.clear();intro=false;setTarget(null);entityData.set(RAGE,false);setHealth(getMaxHealth());getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(.24);cooldowns.clear();begin(State.IDLE,0);}}
+    public void reset(){if(level() instanceof ServerLevel w){clean(w);active=false;entityData.set(ACTIVE,false);feeds=0;hunger=0;contributions.clear();threat.reset();alliesAtStart.clear();intro=false;setTarget(null);entityData.set(RAGE,false);setHealth(getMaxHealth());getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(.24);cooldowns.clear();begin(State.IDLE,0);}}
     @Override public void die(DamageSource s){boolean advancementWasDead=dead;org.slavicmyths.progression.AdvancementMilestones.beginDeath(this);if(level() instanceof ServerLevel w){if(!debug&&!recorded&&!s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)){recorded=true;for(var e:contributions.entrySet()){var p=w.getServer().getPlayerList().getPlayer(e.getKey());if(p!=null&&!p.isCreative()&&!p.isSpectator()&&p.level()==w&&p.position().distanceToSqr(origin)<=72*72&&w.getGameTime()-e.getValue()<=900)BogatyrLedger.get(w).victory(p,this,alliesAtStart.contains(p.getUUID()));}}clean(w);active=false;entityData.set(ACTIVE,false);}super.die(s);begin(State.DEATH,110);cue("death_01");org.slavicmyths.progression.AdvancementMilestones.endDeath(this,!advancementWasDead&&dead,s);}
     @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
     @Override protected void tickDeath(){deathTime++;if(deathTime==65)dust(40);if(deathTime>=110&&!level().isClientSide)remove(RemovalReason.KILLED);}
