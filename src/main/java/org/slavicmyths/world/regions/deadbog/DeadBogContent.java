@@ -62,6 +62,9 @@ public final class DeadBogContent {
         add("deadbog_hanging_moss", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.MOSS));
         add("deadbog_bracket_fungus", () -> new DeadBogBracketBlock());
         add("deadbog_bog_lily", () -> new WaterlilyBlock(props(Blocks.LILY_PAD)));
+        add("deadbog_tangled_roots", () -> new DeadBogCaveDecorationBlock(DeadBogCaveDecorationBlock.Kind.ROOTS));
+        add("deadbog_stalactite", () -> new DeadBogCaveDecorationBlock(DeadBogCaveDecorationBlock.Kind.STALACTITE));
+        add("deadbog_glowing_cave_mushroom", () -> new DeadBogCaveDecorationBlock(DeadBogCaveDecorationBlock.Kind.MUSHROOM));
         ModFeatures.FEATURES.register("deadbog_surface", DeadBogSurface::new);
         ModFeatures.FEATURES.register("deadbog_nature", DeadBogNatureFeature::new);
         ModFeatures.FEATURES.register("deadbog_caves", DeadBogCaveFeature::new);

@@ -61,11 +61,19 @@ public final class DeadBogCaveFeature extends Feature<NoneFeatureConfiguration> 
     private static boolean ceiling(WorldGenLevel w, BlockPos p, int bx, int bz, int top, RandomSource r) {
         boolean changed = coat(w, p, Direction.UP, bx, bz, top, false, r);
         if (!writable(w, p, bx, bz) || !w.isEmptyBlock(p)) return changed;
-        int roll = r.nextInt(8);
+        int roll = r.nextInt(12);
         if (roll < 2) return changed;
-        var plant = roll == 2 ? Blocks.HANGING_ROOTS.defaultBlockState()
-            : block(roll == 3 ? "ghost_vine" : roll < 6 ? "hanging_moss" : "bog_vine");
-        int length = roll == 2 ? 1 : 1 + r.nextInt(MAX_VINE);
+        if (roll < 6) {
+            var decoration = block(roll < 4 ? "tangled_roots" : "stalactite");
+            if (decoration.canSurvive(w, p)) {
+                w.setBlock(p, decoration, 2);
+                return true;
+            }
+            return changed;
+        }
+        var plant = roll == 6 ? Blocks.HANGING_ROOTS.defaultBlockState()
+            : block(roll == 7 ? "ghost_vine" : roll < 10 ? "hanging_moss" : "bog_vine");
+        int length = roll == 6 ? 1 : 1 + r.nextInt(MAX_VINE);
         for (int i = 0; i < length; i++) {
             var q = p.below(i);
             if (!writable(w, q, bx, bz) || !w.isEmptyBlock(q) || !plant.canSurvive(w, q)) break;
@@ -78,8 +86,13 @@ public final class DeadBogCaveFeature extends Feature<NoneFeatureConfiguration> 
     private static boolean floor(WorldGenLevel w, BlockPos p, int bx, int bz, int top, boolean wet, RandomSource r) {
         boolean changed = coat(w, p, Direction.DOWN, bx, bz, top, wet, r);
         if (wet || !writable(w, p, bx, bz) || !w.isEmptyBlock(p) || r.nextInt(3) != 0) return changed;
-        var plant = block(r.nextInt(4) == 0 ? "lightflower" : "moss_carpet");
-        if (plant.canSurvive(w, p) && w.getBlockState(p.below()).is(block("moss").getBlock())) {
+        int roll = r.nextInt(6);
+        var plant = block(roll < 3 ? "glowing_cave_mushroom" : roll == 3 ? "lightflower" : "moss_carpet");
+        var below = w.getBlockState(p.below());
+        boolean moss = below.is(block("moss").getBlock());
+        boolean regionalRock = below.is(block("stone").getBlock()) || below.is(block("black_slate").getBlock())
+            || below.is(block("rooted_stone").getBlock());
+        if (plant.canSurvive(w, p) && (moss || (roll < 3 && regionalRock))) {
             w.setBlock(p, plant, 2);
             changed = true;
         }
