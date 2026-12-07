@@ -74,11 +74,11 @@ final class ShipCargoPersistence {
         return new DecodedModules(loaded, types, heatMap);
     }
 
-    static void writeMovingItems(CompoundTag be, SimpleContainer slots, HolderLookup.Provider registries) {
+    static void writeMovingItems(CompoundTag be, SimpleContainer slots, Supplier<HolderLookup.Provider> registries) {
         net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(
                 slots.getContainerSize(), ItemStack.EMPTY);
         for (int i = 0; i < items.size(); i++) items.set(i, slots.getItem(i).copy());
-        net.minecraft.world.ContainerHelper.saveAllItems(be, items, registries);
+        net.minecraft.world.ContainerHelper.saveAllItems(be, items, registries.get());
     }
 
     static SimpleContainerData movingCargoHeat(Map<Integer, SimpleContainerData> movingCargoHeat, int index, CompoundTag initial) {

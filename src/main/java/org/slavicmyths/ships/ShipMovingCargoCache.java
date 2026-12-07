@@ -46,7 +46,7 @@ final class ShipMovingCargoCache {
                 CompoundTag entry = body.get().cargoEntry(index);
                 if (entry == null) return;
                 CompoundTag be = entry.getCompound("BlockEntity").copy();
-                ShipCargoPersistence.writeMovingItems(be, this, registries.get());
+                ShipCargoPersistence.writeMovingItems(be, this, registries);
                 body.get().updateCargoEntry(index, be);
             }
         };

@@ -336,57 +336,12 @@ public final class RaftBoatEntity extends Boat {
         return InteractionResult.FAIL;
     }
 
-    private static int fuelTicks(ItemStack item) {
-        if (item.is(Items.COAL) || item.is(Items.CHARCOAL)) return 1600;
-        if (item.is(Items.BLAZE_ROD)) return 2400;
-        if (item.is(ItemTags.LOGS)) return 300;
-        if (item.is(ItemTags.PLANKS)) return 300;
-        if (item.is(Items.STICK)) return 100;
-        return 0; // Only tested non-container fuels; no lava-bucket loss.
-    }
-
     /** Fixed-slot vanilla SMELTING recipe logic; recipes and ItemStack data stay with vessel. */
     private void tickShipFurnaces() {
         for (var entry : smelting.entrySet()) {
             SimpleContainer slots = inventories.get(entry.getKey());
             if (slots == null || slots.getContainerSize() != 3) continue;
-            SimpleContainerData state = entry.getValue();
-            int lit = Math.max(0, state.get(0) - 1);
-            if (lit > 0) state.set(0, lit);
-            else state.set(0, 0);
-            ItemStack source = slots.getItem(0), fuel = slots.getItem(1), output = slots.getItem(2);
-            if (source.isEmpty()) { state.set(2, 0); continue; }
-            var found = level().getRecipeManager().getRecipeFor(
-                    RecipeType.SMELTING, new SingleRecipeInput(source), level());
-            if (found.isEmpty()) { state.set(2, 0); continue; }
-            SmeltingRecipe recipe = found.get().value();
-            ItemStack result = recipe.assemble(new SingleRecipeInput(source), registryAccess());
-            if (result.isEmpty() || (!output.isEmpty() && (!ItemStack.isSameItemSameComponents(output, result) ||
-                    output.getCount() + result.getCount() > output.getMaxStackSize()))) {
-                state.set(2, 0);
-                continue;
-            }
-            if (lit == 0 && !fuel.isEmpty()) {
-                int burn = fuelTicks(fuel);
-                if (burn > 0) {
-                    fuel.shrink(1);
-                    state.set(0, burn);
-                    state.set(1, burn);
-                    lit = burn;
-                }
-            }
-            if (lit > 0) {
-                int progress = state.get(2) + 1;
-                int total = Math.max(1, recipe.getCookingTime());
-                state.set(3, total);
-                if (progress >= total) {
-                    source.shrink(1);
-                    if (output.isEmpty()) slots.setItem(2, result.copy());
-                    else output.grow(result.getCount());
-                    state.set(2, 0);
-                    slots.setChanged();
-                } else state.set(2, progress);
-            } else state.set(2, 0);
+            VesselFurnaceRuntime.tick(slots, entry.getValue(), false, this::level, this::registryAccess);
         }
     }
 
