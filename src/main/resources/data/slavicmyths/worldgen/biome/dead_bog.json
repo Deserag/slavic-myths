@@ -74,7 +74,9 @@
       "minecraft:underwater_magma",
       "minecraft:disk_clay"
     ],
-    [],
+    [
+      "slavicmyths:deadbog_caves"
+    ],
     [
       "minecraft:spring_water",
       "minecraft:spring_lava"
