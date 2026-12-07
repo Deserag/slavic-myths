@@ -25,7 +25,7 @@ public final class SkimBeastEntity extends SkimActor {
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.skim_beast"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public UUID arena,owner,encounter=UUID.randomUUID(),victim;public int stamina=100,phase=1;public boolean rageUsed,recorded;
  public final Map<UUID,Double> threat=new HashMap<>();public final Map<UUID,Integer> attendance=new HashMap<>();public final Set<UUID> contributors=new HashSet<>();
- private final Deque<Long> misses=new ArrayDeque<>();private long lastTarget,lastValid,adaptUntil,tauntUntil,exhaustLock,majorAt;private UUID taunter;private final SkimBeastAttackExecution combat=new SkimBeastAttackExecution(this);private float rescue;private int deathAge;
+ private final SkimBeastThreat threatPolicy=new SkimBeastThreat(this);private long lastValid,exhaustLock,majorAt;private final SkimBeastAttackExecution combat=new SkimBeastAttackExecution(this);private float rescue;private int deathAge;
  @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH));}
 public SkimBeastEntity(EntityType<? extends SkimBeastEntity> t,Level w){super(t,w);}
  @Override protected AABB makeBoundingBox(){var h=heading();double x=Math.abs(h.x)*2.4+Math.abs(h.z)*1.05,z=Math.abs(h.z)*2.4+Math.abs(h.x)*1.05;return new AABB(getX()+h.x*.55-x,getY(),getZ()+h.z*.55-z,getX()+h.x*.55+x,getY()+2.95,getZ()+h.z*.55+z);}
@@ -36,20 +36,16 @@ public SkimBeastEntity(EntityType<? extends SkimBeastEntity> t,Level w){super(t,
  public SkimValley.Entry valley(){return arena!=null&&level() instanceof ServerLevel w?SkimValley.get(w).valleys.get(arena):null;}
  public boolean active(){var e=valley();return e!=null&&(e.status==SkimValley.Status.ACTIVE||e.status==SkimValley.Status.STARTING);}
  public boolean heavy(){return action()==SkimAction.LEAP||action()==SkimAction.ROAR||action()==SkimAction.FLANK||action()==SkimAction.CLAWS||action()==SkimAction.GRIP;}
- public void addThreat(LivingEntity e,double value){if(valid(e))threat.merge(e.getUUID(),value,Double::sum);}
- public void taunt(AlyoshaEntity h){addThreat(h,30);taunter=h.getUUID();tauntUntil=level().getGameTime()+90;}
+ public void addThreat(LivingEntity e,double value){threatPolicy.addThreat(e,value);}
+ public void taunt(AlyoshaEntity h){threatPolicy.taunt(h);}
  public void fatigue(int value){if(ready("allyFatigue")){stamina=Math.max(0,stamina-value);cooldown("allyFatigue",100);}}
- public void miss(){long now=level().getGameTime();misses.add(now);while(!misses.isEmpty()&&misses.peek()<now-200)misses.remove();if(misses.size()>=2)adaptUntil=now+160;}
+ public void miss(){threatPolicy.miss();}
  public boolean valid(LivingEntity e){if(e==null||!e.isAlive()||e.level()!=level())return false;var v=valley();if(org.slavicmyths.combat.BossRetaliation.recent(this,e)&&(v==null?distanceToSqr(e)<=36*36:v.inside(e.position(),32)))return true;if(arena==null&&org.slavicmyths.bogatyr.HeroThreats.availableHero(e))return distanceToSqr(e)<=36*36;if(e instanceof ServerPlayer p)return !p.isCreative()&&!p.isSpectator()&&(v==null||v.inside(p.position(),32));return e instanceof AlyoshaEntity h&&h.owner!=null&&level() instanceof ServerLevel sw&&sw.getServer().getPlayerList().getPlayer(h.owner) instanceof ServerPlayer allyOwner&&allyOwner.isAlive()&&allyOwner.level()==level()&&!allyOwner.isCreative()&&!allyOwner.isSpectator()&&!h.recovering()&&(v==null||h.owner.equals(owner))&&distanceToSqr(h)<=36*36;}
- private List<LivingEntity> candidates(ServerLevel w){return w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(36),this::valid);}
- private void target(ServerLevel w){long now=w.getGameTime();var list=candidates(w);for(var e:list)threat.putIfAbsent(e.getUUID(),e instanceof ServerPlayer?12D:8D);
-  if(valid(getTarget())&&now-lastTarget<30&&distanceToSqr(getTarget())<=324)return;
-  var next=list.stream().max(Comparator.comparingDouble(e->{double t=threat.getOrDefault(e.getUUID(),1D);if(e.getUUID().equals(taunter)&&now<tauntUntil)t*=1.8;if(e instanceof ServerPlayer&&now<adaptUntil)t=1.3*(t+threat.values().stream().mapToDouble(Double::doubleValue).max().orElse(0));return t;})).orElse(null);if(next!=getTarget()){setTarget(next);lastTarget=now;}
- }
+ private void target(ServerLevel w){threatPolicy.target(w);}
  @Override public void tick(){super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;long now=w.getGameTime();var v=valley();if(arena!=null&&(v==null||!getUUID().equals(v.boss)||!active())){release();discard();return;}
   if(tickCount%20==0){bar.setProgress(getHealth()/750);var players=w.getPlayers(p->!p.isSpectator()&&distanceToSqr(p)<6400&&(v==null||v.inside(p.position(),36)));for(var p:new ArrayList<>(bar.getPlayers()))if(!players.contains(p))bar.removePlayer(p);for(var p:players)bar.addPlayer(p);if(v!=null)for(var p:players)if(!p.isCreative()&&v.inside(p.position(),32)){attendance.merge(p.getUUID(),20,Integer::sum);v.participants.add(p.getUUID());SkimValley.get(w).setDirty();}}
   if(v!=null){boolean player=w.getPlayers(p->!p.isCreative()&&!p.isSpectator()&&v.inside(p.position(),32)).size()>0;if(player){lastValid=now;v.lastPlayerAt=now;}if(tickCount%40==0){v.bossPos=blockPosition();SkimValley.get(w).setDirty();}else if(now-lastValid>1200){SkimValley.abort(w,v);return;}else if(now-lastValid>600){release();setTarget(null);getNavigation().moveTo(v.at(0,1,-20).getX()+.5,v.center.getY()+1,v.at(0,1,-20).getZ()+.5,1);return;}}
-  if(tickCount%20==0){var list=candidates(w);threat.entrySet().removeIf(e->list.stream().noneMatch(t->t.getUUID().equals(e.getKey())));threat.replaceAll((id,value)->getTarget()!=null&&id.equals(getTarget().getUUID())?value:value*.9);}
+  if(tickCount%20==0)threatPolicy.decay(w);
   if(tickCount%15==0)target(w);if(!valid(getTarget())){release();setTarget(null);}if(action()==SkimAction.AWAKEN&&age()>=60){if(v!=null){v.status=SkimValley.Status.ACTIVE;SkimValley.get(w).setDirty();}begin(SkimAction.IDLE);}
   phase=Math.max(phase,getHealth()<=getMaxHealth()*.30F?3:getHealth()<=getMaxHealth()*.70F?2:1);entityData.set(PHASE,phase);
   if(phase==3&&!rageUsed&&(action()==SkimAction.IDLE||action()==SkimAction.RECOVER)){rageUsed=true;release();begin(SkimAction.RAGE);cue("skim.rage");}

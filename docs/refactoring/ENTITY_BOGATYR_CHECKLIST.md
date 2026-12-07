@@ -35,3 +35,5 @@ KalinAttackExecution owns mounted/ground action sequencing, cast selection, parr
 BogatyrEntityRegistry owns 22 original factory expressions; BogatyrAttributes owns 19 original attribute builders. Original content registration holders/listener order, IDs, dimensions, tracking and values retained. Kalin extracted distance queries qualified in source review. No build/test execution.
 
 KalinArmyEncounter owns soldier spawn placement, pruning and removal through the original public membership set. FinistAttackExecution now owns active sword, mark, inspiration and leap dispatch with original native sync callbacks. No manual build/test execution.
+
+KartausProps owns anchor/curse lifecycle, guard planning/spawning and prop admission; original public membership sets and synced guard positions remain native. SkimBeastThreat owns score policy, taunt/adaptation deadlines and miss journal, using the original public threat map. No build/test execution.
