@@ -82,17 +82,13 @@ public final class FirstShipEntity extends Boat {
     private int geometryVersion = 5;
     private ShipDesign design = ShipDesign.defaults();
     private ShipBuildConfiguration modularConfiguration;
-    private double nextHelmAllowedTick = -100D;
+    private final ShipHelmState helm = new ShipHelmState();
     private boolean legacyConversionTried;
     private boolean legacySailUpgradePending;
     private boolean visualSailUpgradeTried;
     /** New ships opt into the new body; older worlds stay in their proven mode. */
     private boolean smoothEnabled;
     private ShipMovingContraption movingBody;
-    private ShipRigidMotion.Control helmControl = ShipRigidMotion.Control.IDLE;
-    private int flightLift;
-    private long flightLiftTick = -100L;
-    private long helmControlTick = -100L;
     private record PendingDismount(double localX, double localZ,
                                    double deckOffsetY, long expires) {}
     private final java.util.Map<java.util.UUID, PendingDismount> pendingDismounts =
@@ -379,9 +375,7 @@ public final class FirstShipEntity extends Boat {
     @Override protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         if (isNativeHull()) {
-            nextHelmAllowedTick = -100D;
-            helmControl = ShipRigidMotion.Control.IDLE;
-            helmControlTick = -100L;
+            helm.resetSteering();
             if (isMoving() && passenger instanceof ServerPlayer player) {
                 Vec3 target = getDismountLocationForPassenger(player);
                 FirstShipHull.Point local = FirstShipHull.toLocal(target.x, target.z,
@@ -1243,7 +1237,7 @@ public final class FirstShipEntity extends Boat {
             clearMovingCargoCache();
             entityData.set(MOVING, false);
             syncMovingCargo();
-            helmControl = ShipRigidMotion.Control.IDLE;
+            helm.stop();
             player.displayClientMessage(Component.literal("Корабль пришвартован. Нажмите на кровать ещё раз"), true);
             return true;
         }
@@ -1601,8 +1595,7 @@ public final class FirstShipEntity extends Boat {
             movingMining.values().removeIf(
                     mining -> level().getGameTime() - mining.tick() > 40L);
         }
-        ShipRigidMotion.Control control = level().getGameTime() - helmControlTick <= 10L
-                ? helmControl : ShipRigidMotion.Control.IDLE;
+        ShipRigidMotion.Control control = helm.controlAt(level().getGameTime());
         double oldX = getX(), oldY = getY(), oldZ = getZ();
         float oldYaw = getYRot();
         ShipRigidMotion.Control propulsion = modularConfiguration == null
@@ -1612,7 +1605,7 @@ public final class FirstShipEntity extends Boat {
                         control.rudder());
         feedFlightFurnaces();
         tickFlightFuel();
-        movingBody.advanceFlight(server, level().getGameTime() - flightLiftTick <= 10L ? flightLift : 0,
+        movingBody.advanceFlight(server, helm.liftAt(level().getGameTime()),
                 Math.abs(movingBody.motion().speed()) > .01D);
         ShipRigidMotion.Frame frame = movingBody.tick(server,
                 movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
@@ -1625,7 +1618,7 @@ public final class FirstShipEntity extends Boat {
             clearMovingCargoCache();
             entityData.set(MOVING, false);
             syncMovingCargo();
-            helmControl = ShipRigidMotion.Control.IDLE;
+            helm.stop();
             if (getFirstPassenger() instanceof ServerPlayer driver)
                 driver.displayClientMessage(Component.literal(
                         "Корабль остановлен и восстановлен: впереди препятствие или мелководье"), true);
@@ -1722,7 +1715,7 @@ public final class FirstShipEntity extends Boat {
         clearMovingCargoCache();
         entityData.set(MOVING, true);
         syncMovingCargo();
-        helmControlTick = -100L;
+        helm.invalidateControlClock();
         if (!ShipMovingClearance.clearPose(server, prepared.pose(),
                 prepared.waterlineY(), prepared.palette())) {
             if (prepared.park(server)) {
@@ -1734,7 +1727,7 @@ public final class FirstShipEntity extends Boat {
             }
             // A failed restore is recoverable: retain its saved palette/NBT
             // rather than abandoning the detached structure.
-            helmControl = ShipRigidMotion.Control.IDLE;
+            helm.stop();
         }
         return true;
     }
@@ -1747,8 +1740,8 @@ public final class FirstShipEntity extends Boat {
             if (!movingBody.startFlight()) return false;
         }
         if (movingBody == null || movingBody.mode() != ShipMovingContraption.TravelMode.AIR) return false;
-        flightLift = action == FirstShipNetwork.LIFT_UP ? 1 : action == FirstShipNetwork.LIFT_DOWN ? -1 : 0;
-        flightLiftTick = level().getGameTime();
+        helm.setLift(action == FirstShipNetwork.LIFT_UP ? 1 : action == FirstShipNetwork.LIFT_DOWN ? -1 : 0);
+        helm.stampLift(level().getGameTime());
         return true;
     }
 
@@ -1809,8 +1802,8 @@ public final class FirstShipEntity extends Boat {
         if (movingBody == null) return false;
         ShipRigidMotion.Control decoded = ShipHelmInput.decode(action);
         if (decoded == null) return false;
-        helmControl = decoded;
-        helmControlTick = level().getGameTime();
+        helm.setControl(decoded);
+        helm.stampControl(level().getGameTime());
         return true;
     }
 
@@ -1831,7 +1824,7 @@ public final class FirstShipEntity extends Boat {
             return false;
         }
         if (action > FirstShipNetwork.RIGHT
-                || level().getGameTime() + 1e-6D < nextHelmAllowedTick) return false;
+                || level().getGameTime() + 1e-6D < helm.nextAllowedTick()) return false;
         int nextTurn = quarterTurns;
         BlockPos nextAnchor = blockAnchor;
         if (action == FirstShipNetwork.LEFT) nextTurn = Math.floorMod(quarterTurns - 1, 4);
@@ -1875,7 +1868,7 @@ public final class FirstShipEntity extends Boat {
         if (!moved) {
             driver.displayClientMessage(Component.literal(
                     "Ход заблокирован: мелководье, препятствие, изменённый корпус или груз"), true);
-            nextHelmAllowedTick = level().getGameTime() + 3D;
+            helm.setNextAllowedTick(level().getGameTime() + 3D);
             return false;
         }
         initializeNativeHull(nextAnchor, nextTurn);
@@ -1884,8 +1877,8 @@ public final class FirstShipEntity extends Boat {
         positionRider(driver);
         // Fractional tick scheduling produces 10/8.70/7.69 tick steps
         // (tier I fabrics). Do not round every step or the bonuses vanish.
-        nextHelmAllowedTick = new ShipRigging(rigLevel, fabricQuality)
-                .nextAvailableTick(nextHelmAllowedTick, level().getGameTime());
+        helm.setNextAllowedTick(new ShipRigging(rigLevel, fabricQuality)
+                .nextAvailableTick(helm.nextAllowedTick(), level().getGameTime()));
         for (ServerPlayer p : walkers) {
             FirstShipHull.Point oldLocal = localPositions.get(p);
             FirstShipHull.Point target = FirstShipHull.toWorld(

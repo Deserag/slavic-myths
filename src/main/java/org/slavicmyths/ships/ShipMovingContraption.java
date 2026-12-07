@@ -411,26 +411,12 @@ public final class ShipMovingContraption {
         tag.putDouble("TurnSpeed", motion.angularVelocity());
         tag.putBoolean("Detached", detached);
         tag.putBoolean("Parked", parked);
-        int[] doors = new int[openDoors.size() * 3];
-        int index = 0;
-        for (BlockPos door : openDoors) {
-            doors[index++] = door.getX();
-            doors[index++] = door.getY();
-            doors[index++] = door.getZ();
-        }
-        tag.putIntArray("OpenDoors", doors);
+        tag.putIntArray("OpenDoors", ShipMovingPersistence.encodeDoors(openDoors));
         return tag;
     }
 
     public static ShipMovingContraption load(CompoundTag tag) {
-        if (tag == null || tag.getInt("Version") != 1
-                || tag.contains("TravelMode", Tag.TAG_STRING)
-                    && !TravelMode.WATER.name().equals(tag.getString("TravelMode"))
-                    && !TravelMode.AIR.name().equals(tag.getString("TravelMode"))
-                || !tag.contains("Cargo", Tag.TAG_LIST)
-                || !tag.contains("X", Tag.TAG_DOUBLE)
-                || !tag.contains("Z", Tag.TAG_DOUBLE)
-                || !tag.contains("Yaw", Tag.TAG_DOUBLE)) return null;
+        if (!ShipMovingPersistence.validHeader(tag)) return null;
         try {
             ShipRigidMotion.Pose pose = new ShipRigidMotion.Pose(
                     tag.getDouble("X"), tag.getDouble("Z"), tag.getDouble("Yaw"));
@@ -467,11 +453,7 @@ public final class ShipMovingContraption {
                     body.fuelReserve = tag.getDouble("FlightFuel");
                     if (!Double.isFinite(body.fuelReserve) || body.fuelReserve < 0D || body.fuelReserve > 1D) return null;
                 }
-                int[] doors = tag.getIntArray("OpenDoors");
-                if (doors.length % 3 != 0 || doors.length > 192) return null;
-                for (int i = 0; i < doors.length; i += 3)
-                    if (!body.toggleDoor(new BlockPos(doors[i], doors[i + 1], doors[i + 2])))
-                        return null;
+                if (!ShipMovingPersistence.restoreDoors(tag, body::toggleDoor)) return null;
                 return body;
             }
             ShipRigidMotion motion = new ShipRigidMotion(pose);
