@@ -35,3 +35,6 @@ This is a repository-only task, separate from ongoing worldgen/entity and weapon
 - Both remaining ship workflows completed SUCCESS on 41e361b: 47798488980 and 47798489170. All eight relocation workflows passed on their respective commits.
 - Extract contiguous ship and marine/winter fixture configuration into gradle/verification/ships.gradle and marine-winter.gradle, retaining evaluation order. Exact textual reconstruction of original build.gradle PASS. Existing task/property/run names and sources unchanged; no game launch.
 - Production Java 21 workflow now also runs on this cleanup branch; configuration-only fixture smoke check added. Build and runtime configuration verification pending.
+
+## Tool inventory gate
+Added read-only tools/audit/repository_tool_inventory.py. Scans every tracked text source, maps literal file/directory paths and weak filename/class-name hints, records CI/Gradle/source/docs evidence and unresolved path candidates. No static absence is treated as permission to delete. Self-test and full-tree JSON inventory run in the cleanup branch production workflow; report is uploaded before clean build removes its output. CI pending.
