@@ -16,8 +16,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 public final class FrostContent {
  public static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
- public static final DeferredHolder<EntityType<?>,EntityType<Morozko>> BOSS=ModEntities.ENTITIES.register("morozko",()->EntityType.Builder.of(Morozko::new,MobCategory.MONSTER).sized(1.35f,3.15f).clientTrackingRange(16).build("slavicmyths:morozko"));
- public static final DeferredHolder<EntityType<?>,EntityType<IceDouble>> DOUBLE=ModEntities.ENTITIES.register("morozko_ice_double",()->EntityType.Builder.of(IceDouble::new,MobCategory.MONSTER).sized(1.35f,3.15f).clientTrackingRange(16).build("slavicmyths:morozko_ice_double"));
+ public static final DeferredHolder<EntityType<?>,EntityType<Morozko>> BOSS=ModEntities.ENTITIES.register("morozko",org.slavicmyths.entity.registry.WinterBossEntityRegistry::morozko);
+ public static final DeferredHolder<EntityType<?>,EntityType<IceDouble>> DOUBLE=ModEntities.ENTITIES.register("morozko_ice_double",org.slavicmyths.entity.registry.WinterBossEntityRegistry::iceDouble);
  public static final DeferredHolder<EntityType<?>,EntityType<PlayerDouble>> MIRROR_ENTITY=ModEntities.ENTITIES.register("player_ice_double",()->EntityType.Builder.of(PlayerDouble::new,MobCategory.CREATURE).sized(.6f,1.8f).noSave().clientTrackingRange(16).build("slavicmyths:player_ice_double"));
  public static final DeferredHolder<EntityType<?>,EntityType<FrostShard>> SHARD=ModEntities.ENTITIES.register("morozko_ice_bolt",()->EntityType.Builder.<FrostShard>of(FrostShard::new,MobCategory.MISC).sized(.25f,.4f).noSave().clientTrackingRange(16).updateInterval(1).build("slavicmyths:morozko_ice_bolt"));
  public static final DeferredHolder<EntityType<?>,EntityType<FrostHazard>> HAZARD=ModEntities.ENTITIES.register("morozko_icicle",()->EntityType.Builder.<FrostHazard>of(FrostHazard::new,MobCategory.MISC).sized(.65f,2.4f).noSave().clientTrackingRange(16).updateInterval(1).build("slavicmyths:morozko_icicle"));

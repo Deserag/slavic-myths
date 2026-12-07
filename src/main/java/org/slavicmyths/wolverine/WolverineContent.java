@@ -13,8 +13,7 @@ import org.slavicmyths.registry.ModItems;
 public final class WolverineContent {
     public static final DeferredHolder<EntityType<?>, EntityType<NorthernWolverine>> BOSS =
         ModEntities.ENTITIES.register("northern_wolverine",
-            () -> EntityType.Builder.of(NorthernWolverine::new, MobCategory.MONSTER)
-                .sized(2.35F, 2.8F).clientTrackingRange(20).updateInterval(1).build("slavicmyths:northern_wolverine"));
+            org.slavicmyths.entity.registry.WinterBossEntityRegistry::northernWolverine);
     public static final DeferredHolder<Item, Item> EGG =
         ModItems.ITEMS.register("northern_wolverine_spawn_egg",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(BOSS, 0xF2F4F7, 0x414C62, new Item.Properties()));

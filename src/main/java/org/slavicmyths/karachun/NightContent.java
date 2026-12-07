@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 public final class NightContent {
  public static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
- public static final DeferredHolder<EntityType<?>,EntityType<Karachun>> BOSS=ModEntities.ENTITIES.register("karachun",()->EntityType.Builder.of(Karachun::new,MobCategory.MONSTER).sized(1.5f,3.95f).clientTrackingRange(16).build("slavicmyths:karachun"));
+ public static final DeferredHolder<EntityType<?>,EntityType<Karachun>> BOSS=ModEntities.ENTITIES.register("karachun",org.slavicmyths.entity.registry.WinterBossEntityRegistry::karachun);
  public static final DeferredHolder<EntityType<?>,EntityType<NightRaven>> RAVEN=ModEntities.ENTITIES.register("karachun_raven",()->EntityType.Builder.of(NightRaven::new,MobCategory.CREATURE).sized(.6f,.65f).noSave().clientTrackingRange(12).updateInterval(2).build("slavicmyths:karachun_raven"));
  public static final DeferredHolder<EntityType<?>,EntityType<NightBlade>> BLADE=ModEntities.ENTITIES.register("karachun_blade",()->EntityType.Builder.<NightBlade>of(NightBlade::new,MobCategory.MISC).sized(.7f,.7f).noSave().clientTrackingRange(12).updateInterval(1).build("slavicmyths:karachun_blade"));
  public static final DeferredHolder<Item,Item> TOTEM=ModItems.ITEMS.register("karachun_trial_totem",NightTotem::new),SCYTHE=ModItems.ITEMS.register("karachun_scythe",NightScythe::new),RUNE=ModItems.ITEMS.register("rune_of_waning",NightItem::new),SHARD=ModItems.ITEMS.register("shard_of_last_night",NightItem::new),WING=ModItems.ITEMS.register("black_wing_amulet",()->new org.slavicmyths.item.FolkAccessoryItem(new Item.Properties().rarity(Rarity.EPIC),"necklace"));
