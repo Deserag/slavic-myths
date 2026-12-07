@@ -65,13 +65,7 @@ public final class TsarPikeEntity extends Monster {
         xpReward=55;
     }
     public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,600)
-            .add(Attributes.MOVEMENT_SPEED,.54)
-            .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE)
-            .add(Attributes.ARMOR,6)
-            .add(Attributes.FOLLOW_RANGE,32)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.75);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.tsarPike();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);

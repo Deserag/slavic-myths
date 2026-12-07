@@ -94,6 +94,7 @@ jobs:
       - run: python tools/refactoring/ninemor_sync_contract.py
       - run: python tools/refactoring/winter_boss_contract.py
       - run: python tools/refactoring/winter_sync_contract.py
+      - run: python tools/refactoring/marine_boss_contract.py
       - name: Winter boss rule differential
         run: |
           mkdir -p build/refactoring/winter

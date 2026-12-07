@@ -148,14 +148,7 @@ public final class DeepSeaSerpentEntity extends Monster {
     @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
  public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1400)
-            .add(Attributes.MOVEMENT_SPEED,.54)
-            .add(Attributes.ATTACK_DAMAGE,BASE_DAMAGE)
-            .add(Attributes.ARMOR,9)
-            .add(Attributes.ARMOR_TOUGHNESS,2)
-            .add(Attributes.FOLLOW_RANGE,48)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.85);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.deepSeaSerpent();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);

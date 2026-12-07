@@ -96,12 +96,8 @@ public final class StratimBirdEntity extends Monster {
         sections[7]=new HitSection(this,2.5F,1.5F);
         updateHitSections();
     }
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1024).add(Attributes.ARMOR,8)
-            .add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.ATTACK_DAMAGE,22)
-            .add(Attributes.MOVEMENT_SPEED,.65).add(Attributes.FLYING_SPEED,.65)
-            .add(Attributes.FOLLOW_RANGE,64).add(Attributes.KNOCKBACK_RESISTANCE,.75);
+    public static AttributeSupplier.Builder attributes() {
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.stratimBird();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);builder.define(ACTION,PATROL);builder.define(START,0);

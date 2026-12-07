@@ -25,10 +25,7 @@ import net.minecraft.world.phys.AABB;
 /** Isolated marine boss. No existing serpent entities or IDs are modified. */
 public final class DeepSeaSerpentContent {
     public static final DeferredHolder<EntityType<?>, EntityType<DeepSeaSerpentEntity>> BOSS =
-        ModEntities.ENTITIES.register("deep_sea_serpent", () ->
-            EntityType.Builder.of(DeepSeaSerpentEntity::new, MobCategory.MONSTER)
-                .sized(3.0F, 3.4F).clientTrackingRange(48).updateInterval(1)
-                .build("slavicmyths:deep_sea_serpent"));
+        ModEntities.ENTITIES.register("deep_sea_serpent", org.slavicmyths.entity.registry.MarineBossEntityRegistry::deepSeaSerpent);
 
     public static final DeferredHolder<Item, Item> EGG = ModItems.ITEMS.register(
         "deep_sea_serpent_spawn_egg", () ->

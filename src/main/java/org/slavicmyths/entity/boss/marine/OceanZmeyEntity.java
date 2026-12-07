@@ -105,12 +105,8 @@ public final class OceanZmeyEntity extends Monster {
     }
     @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
- public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH,1800).add(Attributes.MOVEMENT_SPEED,.46)
-            .add(Attributes.ATTACK_DAMAGE,26).add(Attributes.ARMOR,13)
-            .add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.FOLLOW_RANGE,64)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.95);
+ public static AttributeSupplier.Builder attributes() {
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.oceanZmey();
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);

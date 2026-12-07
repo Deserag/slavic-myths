@@ -75,13 +75,7 @@ public final class PharaohkaEntity extends Monster {
 
     public boolean leader() { return getType() == PharaohkaContent.LEADER.get(); }
     public static AttributeSupplier.Builder attributes(boolean leader) {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, leader ? 550.0 : 32.0)
-            .add(Attributes.MOVEMENT_SPEED, leader ? .44 : .35)
-            .add(Attributes.ATTACK_DAMAGE, leader ? BOSS_BASE_DAMAGE : 5.0)
-            .add(Attributes.ARMOR, leader ? 12.0 : 3.0)
-            .add(Attributes.FOLLOW_RANGE, leader ? 40.0 : 28.0)
-            .add(Attributes.KNOCKBACK_RESISTANCE, leader ? .65 : .15);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.pharaohka(leader);
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {

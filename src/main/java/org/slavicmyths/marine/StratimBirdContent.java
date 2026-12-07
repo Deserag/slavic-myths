@@ -27,10 +27,7 @@ import net.minecraft.world.phys.AABB;
 
 public final class StratimBirdContent {
     public static final DeferredHolder<EntityType<?>,EntityType<StratimBirdEntity>> BOSS=
-        ModEntities.ENTITIES.register("stratim_bird",()->
-            EntityType.Builder.of(StratimBirdEntity::new,MobCategory.MONSTER)
-                .sized(4.5F,4.0F).clientTrackingRange(48).updateInterval(1)
-                .build("slavicmyths:stratim_bird"));
+        ModEntities.ENTITIES.register("stratim_bird",org.slavicmyths.entity.registry.MarineBossEntityRegistry::stratimBird);
     public static final DeferredHolder<Item,Item> EGG=ModItems.ITEMS.register(
         "stratim_bird_spawn_egg",()->
             new DeferredSpawnEggItem(BOSS,0x244858,0xC7D5CC,new Item.Properties()){

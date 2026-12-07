@@ -1,0 +1,23 @@
+# Marine bosses — architecture checklist
+
+Baseline ed6c9edc2c1b59b4f976587c8638e4f64259e444. Preserve balance, native IDs, multipart identity/order, dimensions, tracking, spawn rules, NBT, all rewards and equipment call sites. No game launch.
+
+- [x] Inventory six native entity classes / seven registered variants.
+- [x] Canonical native factories: MarineBossEntityRegistry. Original deferred holder and subscriber order unchanged; no item/trophy/bootstrap, loot or worldgen changes.
+- [x] Canonical six attribute builders: MarineBossAttributes, distinct Pharaohka leader/ordinary values.
+- [ ] Per-family pure action/phase/target policy and differential tests.
+- [ ] Native movement, attack execution, grab/hold and encounter/summon state.
+- [ ] Multipart geometry and native ID/sync review; preserve PartEntity hierarchy and setId allocation.
+- [ ] Native persistence, legacy health migration and historical test review.
+- [ ] Full Java 21 build and source/offline regression. Runtime NOT_RUN.
+
+| Owner | Scope |
+|---|---|
+| DeepSeaSerpentEntity | Water movement, 16 multipart segments, bite/grab/hold/release/vortex, ship interactions |
+| OceanZmeyEntity | 16 multipart segments, water/air transition and storm, grab/hold |
+| StratimBirdEntity | Flight/chase/return, multipart hit sections, beak/talon/dive/gust/storm |
+| TsarPikeEntity | Water movement, bite/grab/hold, targeting and cooldowns |
+| ZhelvaEntity | Turtle multipart shell, damage-part admission, phase, sweep, underwater movement |
+| PharaohkaEntity | Ordinary and leader variants, shield/guard, summoned allies, sea navigation |
+
+Keep native placement/reward subscribers in existing Content classes; factory suppliers delegate only. Mixed equipment classes remain Codex-owned. Exact source restoration for this slice integrated into entity migration gate. CI pending.

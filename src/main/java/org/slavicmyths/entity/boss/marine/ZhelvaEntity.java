@@ -105,14 +105,7 @@ public final class ZhelvaEntity extends Monster {
         parts[5] = new Part(this, 1.2F, .85F, false);
     }
     public static AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, HEALTH)
-            .add(Attributes.ATTACK_DAMAGE, BASE_DAMAGE)
-            .add(Attributes.MOVEMENT_SPEED, .23)
-            .add(Attributes.ARMOR, 14)
-            .add(Attributes.ARMOR_TOUGHNESS, 2)
-            .add(Attributes.FOLLOW_RANGE, 48)
-            .add(Attributes.KNOCKBACK_RESISTANCE, .90);
+        return org.slavicmyths.entity.boss.marine.rules.MarineBossAttributes.zhelva();
     }
     @Override protected void registerGoals() {}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {

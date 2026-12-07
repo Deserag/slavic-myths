@@ -73,6 +73,7 @@ from higher_mor_rules_contract import restore_higher_mor_rules
 from morovoy_registry_rules_contract import restore_morovoy_rules
 from ninemor_rules_registry_contract import restore_ninemor_rules
 from winter_boss_contract import restore_winter_boss
+from marine_boss_contract import restore_marine_boss
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tools/refactoring/entity_migrations.json"
@@ -176,6 +177,7 @@ def main():
         before = original(row["baseline"], old)
         if row["new"] == "org.slavicmyths.entity.boss.targeting.BossThreat":
             current = restore_boss_threat_slice(current)
+        current = restore_marine_boss(new, current)
         current = restore_winter_boss(new, current)
         current = restore_ninemor_rules(new, current)
         current = restore_morovoy_rules(new, current)
@@ -248,6 +250,7 @@ def main():
         after = restore_poloz_registry(path, after)
         after = restore_gorynych(path, after)
         after = restore_sisters_registry(path, after)
+        after = restore_marine_boss(path, after)
         after = restore_winter_boss(path, after)
         after = restore_ninemor_rules(path, after)
         after = restore_morovoy_rules(path, after)
