@@ -21,12 +21,12 @@ public final class SilentIslandProfile {
             islands = List.copyOf(islands);
         }
 
-        public Optional<Column> columnAt(int x, int z) {
+        public Optional<SilentIslandProfile.Column> columnAt(int x, int z) {
             if (!region.contains(x, z)) {
                 return Optional.empty();
             }
             for (Island island : islands) {
-                Column column = sample(island, x, z);
+                SilentIslandProfile.Column column = sample(island, x, z);
                 if (column != null) {
                     return Optional.of(column);
                 }

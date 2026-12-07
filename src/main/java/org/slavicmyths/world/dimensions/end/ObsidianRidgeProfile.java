@@ -27,12 +27,12 @@ public final class ObsidianRidgeProfile {
             islands = List.copyOf(islands);
         }
 
-        @Override public Optional<Column> columnAt(int x, int z) {
+        @Override public Optional<ObsidianRidgeProfile.Column> columnAt(int x, int z) {
             if (!region.contains(x, z)) {
                 return Optional.empty();
             }
             for (Island island : islands) {
-                Column column = sample(island, x, z);
+                ObsidianRidgeProfile.Column column = sample(island, x, z);
                 if (column != null) {
                     return Optional.of(column);
                 }

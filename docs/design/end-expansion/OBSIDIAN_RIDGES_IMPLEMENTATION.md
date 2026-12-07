@@ -9,3 +9,11 @@ Owner accepted visual concept and reuse of existing blocks, 2026-12-07.
 
 ## Follow-up
 RU/EN and native is_end tag added. Shared height query now scans solid mask for clipped height accessors (arch/cave gaps). Extended standalone EndLayoutCheck for actual active neighbor kinds and ridge masks. Test code added, execution NOT_RUN at this point; native compile and game NOT_RUN. Next: review vegetation/crystal decoration with reused assets, then actual resource/worldgen acceptance. No main merge.
+
+## Standalone Java 21 verification (2026-12-07)
+The first javac check found nested interface Column name shadowing in concrete Plan records; explicit profile-specific Column types fix it and preserve typed callers. Recompiled and ran six pure Java sources (DeterministicNoise, EndRegionLayout, EndTerrainProfile, SilentIslandProfile, ObsidianRidgeProfile, EndLayoutCheck).
+```
+RIDGES regions=694 islands=3835 silent_neighbors=569 native_neighbors=2028 arch_columns=26679 cave_columns=12332
+PASS checks=2187225 regions=2313 islands=13882 native_neighbors=6812 reserved_future_neighbors=3809
+```
+Seven seeds, 41x41 cells/seed, sampled column masks and footprint separation. Neighbor counts are directed cell occurrences, not actual in-game terrain adjacency. Previous Silent Islands count preserved. Native compile, game, structure and resource acceptance remain NOT_RUN. No new flora in this slice.
