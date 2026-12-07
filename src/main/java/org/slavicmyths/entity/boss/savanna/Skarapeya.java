@@ -49,14 +49,14 @@ public final class Skarapeya extends Monster {
  @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Скарапея");}
  @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){var result=super.finalizeSpawn(w,d,reason,data);setHealth(HP);return result;}
  @Override public boolean canBeAffected(MobEffectInstance e){var t=e.getEffect();return !t.equals(MobEffects.POISON)&&!t.equals(MobEffects.WITHER)&&!t.equals(MobEffects.MOVEMENT_SLOWDOWN)&&!t.equals(MobEffects.WEAKNESS)&&!t.equals(MobEffects.CONFUSION)&&!t.equals(MobEffects.BLINDNESS)&&!t.equals(ModEffects.SKARAPEYA_STONE)&&!t.equals(ModEffects.SKARAPEYA_BLOOD)&&super.canBeAffected(e);}
- private boolean valid(LivingEntity x){return x!=null&&x!=this&&x.level()==level()&&SkarapeyaPoison.valid(x)&&!isAlliedTo(x)&&canAttack(x);}
+ private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.poisonTarget(this,x,SkarapeyaPoison::valid);}
  @Override public boolean hurt(DamageSource s,float amount){float before=getHealth();boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide){if(s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);if(grabbed!=null){escapeDamage+=Math.max(0,before-getHealth());if(escapeDamage>=60)grabbed=null;}}return hit;}
  private Vec3 front(){double y=Math.toRadians(getYRot());return new Vec3(-Math.sin(y),0,Math.cos(y));}
  private static Vec3 flat(Vec3 v){return v.multiply(1,0,1).normalize();}
  private static double horizontal(Vec3 a,Vec3 b){return Math.hypot(a.x-b.x,a.z-b.z);}
  private void face(Vec3 p){Vec3 d=p.subtract(position());float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));setYRot(y);yBodyRot=y;setYHeadRot(y);}
- private List<LivingEntity> targets(ServerLevel w){return w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(64),x->valid(x)&&(x instanceof Player||x==getTarget())&&distanceToSqr(x)<=4096);}
- private LivingEntity lookup(ServerLevel w,UUID id){return id!=null&&w.getEntity(id) instanceof LivingEntity x&&valid(x)?x:null;}
+ private List<LivingEntity> targets(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
+ private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
  private boolean near(LivingEntity x,Vec3 p,double r){return horizontal(x.position(),p)<=r&&Math.abs(x.getY()-p.y)<4;}
  private boolean hit(LivingEntity x,float damage,int a,int b,double knock){if(!valid(x)||!hasLineOfSight(x)||!x.hurt(damageSources().mobAttack(this),damage))return false;if(knock>0)x.knockback(knock,getX()-x.getX(),getZ()-x.getZ());poison(x,a,b);return true;}
  private void poison(LivingEntity x,int a,int b){if(a>=0)SkarapeyaPoison.apply(x,a);if(b>=0&&b!=a)SkarapeyaPoison.apply(x,b);}

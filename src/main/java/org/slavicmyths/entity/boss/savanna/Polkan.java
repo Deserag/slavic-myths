@@ -64,7 +64,7 @@ public final class Polkan extends PathfinderMob {
         List<SavannaAnimal> added=new ArrayList<>();for(SavannaAnimal a:guards){if(!w.addFreshEntity(a)){added.forEach(Entity::discard);return false;}added.add(a);}
         PolkanHerd.get(w).register(getUUID(),guards);herdCreated=true;setHealth(dungeon?getMaxHealth():MAX_HP);return true;
     }
-    private boolean valid(LivingEntity x){return x!=null&&x!=this&&x.isAlive()&&x.level()==level()&&!(x instanceof Polkan)&&!(x instanceof SavannaAnimal a&&a.polkanGuard())&&(!(x instanceof Player p)||!p.isCreative()&&!p.isSpectator())&&!isAlliedTo(x)&&canAttack(x);}
+    private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.ordinary(this,x,v->!(v instanceof Polkan)&&!(v instanceof SavannaAnimal a&&a.polkanGuard()));}
     public void provoke(LivingEntity x){if(valid(x)){threats.put(x.getUUID(),level().getGameTime()+600);if(getTarget()==null)setTarget(x);}}
     public boolean hostileTo(LivingEntity x){return valid(x)&&threats.getOrDefault(x.getUUID(),-1L)>=level().getGameTime();}
     @Override public boolean hurt(DamageSource s,float amount){

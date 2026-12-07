@@ -49,9 +49,9 @@ public final class Div extends PathfinderMob {
     @Override public int getMaxSpawnClusterSize(){return 1;}
     @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Див");}
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor w,DifficultyInstance d,MobSpawnType reason,SpawnGroupData data){SpawnGroupData result=super.finalizeSpawn(w,d,reason,data);setHealth(MAX_HP);return result;}
-    private boolean valid(LivingEntity x){return x!=null&&x!=this&&x.isAlive()&&x.level()==level()&&!(x instanceof Div)&&(!(x instanceof Player p)||!p.isCreative()&&!p.isSpectator())&&!isAlliedTo(x)&&canAttack(x);}
-    private List<LivingEntity> candidates(ServerLevel w){return w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(64),x->valid(x)&&(x instanceof Player||x==getTarget())&&distanceToSqr(x)<=64*64);}
-    private LivingEntity lookup(ServerLevel w,UUID id){return id!=null&&w.getEntity(id) instanceof LivingEntity l&&valid(l)?l:null;}
+    private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.ordinary(this,x,v->!(v instanceof Div));}
+    private List<LivingEntity> candidates(ServerLevel w){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.nearby(this,w,this::valid);}
+    private LivingEntity lookup(ServerLevel w,UUID id){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.resolve(w,id,this::valid);}
     @Override public boolean hurt(DamageSource s,float amount){boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity x&&valid(x))setTarget(x);return hit;}
     private Vec3 front(){double r=Math.toRadians(getYRot());return new Vec3(-Math.sin(r),0,Math.cos(r));}
     private static Vec3 flat(Vec3 v){return v.multiply(1,0,1).normalize();}

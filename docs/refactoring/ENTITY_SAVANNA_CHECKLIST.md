@@ -6,7 +6,9 @@ Baseline cd26bc23e541e965787135f566bd8c025f88aebc. Primary bosses Div, Polkan, S
 - [x] Extract ordered Div and Skarapeya attack selection without changing readiness, phase or sequence ordering.
 - [x] Polkan ordered attack selection.
 - [ ] Remaining rules and encounter.
-- [ ] Native execution, movement, projectile/hazard lifecycles, persistence and registry review.
+- [x] Div and Skarapeya native projectile/hazard lifecycle.
+- [x] Shared native target admission and lookup.
+- [ ] Native attack execution, movement, Polkan threat/herd integration, persistence and registry review.
 - [ ] Deferred compile, contracts and runtime.
 
 Existing IDs, phase constants, health, cooldowns and synced data unchanged. No new tests or manual build.
@@ -16,3 +18,5 @@ Polkan selector preserves branch priority, lazy cooldown/LOS/random/herd-loss re
 DivHazards now owns the transient shot/zone/doom lists, including nearest collision, curse scheduling, delayed strike, charge display and death cleanup. Original tick order, hit callbacks, loaded-chunk check, target filters and accepted curse order retained. No persistence or balance changes intended; build/test deferred.
 
 SkarapeyaHazards owns zones, waves, bolts and shared poison exposure admission. Preserved original caps, time windows, per-wave hit UUIDs, chunk gates, collision/impact order and cleanup semantics (exposed history deliberately not cleared). Native poison, hit and particle callbacks retain their original order. Source inspection only.
+
+SavannaTargeting centralizes ordinary and poison admission separately (different native alive checks), shared 64-block candidate query and UUID resolution. Polkan's hostile threat and species/guard exclusions are retained. No target selection semantics intentionally changed. Build/test deferred.
