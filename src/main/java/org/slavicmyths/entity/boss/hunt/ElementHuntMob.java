@@ -46,7 +46,7 @@ public final class ElementHuntMob extends HuntMob {
  public boolean serpent(){return getType()==ModEntities.FIRE_SERPENT.get();}
  @Override public HuntTarget huntTarget(){return serpent()?HuntTarget.FIRE_SERPENT:HuntTarget.PODVEY;}
  @Override public boolean oven(){return false;}
- public static AttributeSupplier.Builder attributes(boolean fire){AttributeSupplier.Builder a=createMobAttributes().add(Attributes.MAX_HEALTH,fire?200:160).add(Attributes.ATTACK_DAMAGE,7).add(Attributes.MOVEMENT_SPEED,fire?.24:.29).add(Attributes.ARMOR,fire?5:4).add(Attributes.KNOCKBACK_RESISTANCE,fire?.35:.75).add(Attributes.FOLLOW_RANGE,fire?40:38);return fire?a.add(Attributes.FLYING_SPEED,.34):a;}
+ public static AttributeSupplier.Builder attributes(boolean fire){return HuntEntityAttributes.elemental(fire);}
  @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(MOVE,0);builder.define(SINCE,0);}
  public State move(){return State.values()[entityData.get(MOVE)];}public float moveElapsed(float partial){return Math.max(0,(int)level().getGameTime()-entityData.get(SINCE)+partial);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new org.slavicmyths.mor.MorGoal(this));goalSelector.addGoal(1,new FloatGoal(this));goalSelector.addGoal(1,new Fight());goalSelector.addGoal(5,new LookAtPlayerGoal(this,Player.class,16));goalSelector.addGoal(6,new RandomLookAroundGoal(this));targetSelector.addGoal(1,new HurtByTargetGoal(this));targetSelector.addGoal(2,new NearestAttackableTargetGoal<Player>(this,Player.class,true).setUnseenMemoryTicks(220));}

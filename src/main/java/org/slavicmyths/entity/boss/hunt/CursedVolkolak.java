@@ -35,7 +35,7 @@ public final class CursedVolkolak extends Monster {
  public UUID encounter;public BlockPos home;
  private UUID lockedTarget,alertedTarget;private final CursedVolkolakCombat combat=new CursedVolkolakCombat(this);private final CursedVolkolakCapture captureState=new CursedVolkolakCapture(this);private int cycles,outside,unseen,recovery,stanceLockedUntil;private boolean escapeCommitted;private long nextAmbient,nextHurt,nextIdle;
  public CursedVolkolak(EntityType<? extends CursedVolkolak> type,Level level){super(type,level);xpReward=0;setPersistenceRequired();}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,700).add(Attributes.ATTACK_DAMAGE,15).add(Attributes.MOVEMENT_SPEED,.42).add(Attributes.ARMOR,7).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.6).add(Attributes.STEP_HEIGHT,1);}
+ public static AttributeSupplier.Builder attributes(){return HuntEntityAttributes.cursedVolkolak();}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(MOVE,0);b.define(START,0);b.define(PHASE,1);b.define(HELD,-1);b.define(UPRIGHT,false);}
  public Move move(){return Move.values()[Math.clamp(entityData.get(MOVE),0,Move.values().length-1)];}
  public float animationTicks(float partial){return Math.max(0,(int)level().getGameTime()-entityData.get(START)+partial);}

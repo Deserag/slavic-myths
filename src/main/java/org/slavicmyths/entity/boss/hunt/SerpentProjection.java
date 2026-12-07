@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 public final class SerpentProjection extends PathfinderMob {
  public UUID parent;public long until;public Vec3 drift=Vec3.ZERO;
  public SerpentProjection(EntityType<? extends SerpentProjection> t,Level w){super(t,w);setNoGravity(true);xpReward=0;}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,1).add(Attributes.MOVEMENT_SPEED,0);}
+ public static AttributeSupplier.Builder attributes(){return HuntEntityAttributes.projection();}
  @Override protected void registerGoals(){}
  @Override public boolean causeFallDamage(float d,float m,net.minecraft.world.damagesource.DamageSource source){return false;}
  @Override public boolean isAttackable(){return true;}

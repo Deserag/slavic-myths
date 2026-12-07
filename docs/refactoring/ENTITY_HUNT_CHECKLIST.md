@@ -19,3 +19,5 @@ HuntAttackExecution owns native Ovinnik/old Volkolak move priority, strike admis
 ElementHuntCombat owns native elemental action scheduler, cooldowns, movement, alignment, memory, water recovery and original ElementReady NBT. Original goal and sync declarations retained. Source review corrected HuntAttackExecution basic wait and restored private base cue dispatch (separate elemental cue behavior). No compile/test execution.
 
 HuntEntityRegistry owns all ten deferred factory expressions for the seven primary types, projection and two projectile types; original holders/listener order stay native. IDs, dimensions, eye heights, tracking and update intervals are retained. No build/test execution.
+
+HuntEntityAttributes centralizes the five original attribute builders (eight registered living variants) behind compatible native methods. No default numbers or attribute order changed; health migrations remain native. No build/test execution.

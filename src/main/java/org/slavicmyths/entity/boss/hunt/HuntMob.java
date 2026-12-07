@@ -53,7 +53,7 @@ public abstract class HuntMob extends LandSpiritEntity {
  protected boolean miniBoss(){return true;}
  protected boolean showsHuntBar(){return true;}
  public HuntTarget huntTarget(){return oven()?HuntTarget.OVINNIK:HuntTarget.VOLKOLAK;}
- public static AttributeSupplier.Builder attributes(boolean o){return createMobAttributes().add(Attributes.MAX_HEALTH,o?250:300).add(Attributes.ATTACK_DAMAGE,o?10:9).add(Attributes.MOVEMENT_SPEED,o?.245:.335).add(Attributes.ARMOR,o?10:7).add(Attributes.ARMOR_TOUGHNESS,o?2:0).add(Attributes.KNOCKBACK_RESISTANCE,o?.55:.25).add(Attributes.FOLLOW_RANGE,o?32:36);}
+ public static AttributeSupplier.Builder attributes(boolean o){return HuntEntityAttributes.basic(o);}
  @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(ACTION,0);builder.define(START,0);builder.define(RAGE,false);}
  public Move action(){return Move.values()[entityData.get(ACTION)];}public boolean rage(){return entityData.get(RAGE);}public float elapsed(float partial){return Math.max(0,(int)level().getGameTime()-entityData.get(START)+partial);}
  @Override protected boolean usesSpiritSchedule(){return false;}
