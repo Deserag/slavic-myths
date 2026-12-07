@@ -61,14 +61,7 @@ public final class NineMorNamedItems {
             lines.add(Component.translatable("tooltip.slavicmyths.nine_mor.shield.active"));
         }
     }
-    public static final class Amulet extends Item implements top.theillusivec4.curios.api.type.capability.ICurioItem {
-        public Amulet(Properties properties) { super(properties); }
-        @Override public Component getName(ItemStack stack) { return Component.translatableWithFallback(getDescriptionId(), "Оберег Девятой Жизни"); }
-        @Override public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
-            lines.add(Component.translatable("item.slavicmyths.nine_mor_amulet.effect"));
-        }
-        @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext context, ItemStack stack) { return "necklace".equals(context.identifier()); }
-    }
+    public static final class Amulet extends org.slavicmyths.content.accessories.ninemor.NineMorAmulet { public Amulet(Properties properties){super(properties);} }
     public static final class Reward extends Item {
         private final String fallback;
         public Reward(Properties properties, String fallback) { super(properties); this.fallback = fallback; }

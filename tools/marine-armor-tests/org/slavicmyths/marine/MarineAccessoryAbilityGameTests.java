@@ -1,4 +1,6 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.accessories.marine.MarineAccessories;
+import org.slavicmyths.content.accessories.marine.MarineAccessoryAbilities;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.gametest.framework.*;

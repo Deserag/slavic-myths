@@ -63,17 +63,96 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     private int tab;
     private int woodChoice,woodPage;
     private int appearanceSection,sailColor,sailType,sailSize,sailMast=-1;
-    private boolean copyBanner;
+    private boolean copyBanner,patternEditor;
+    private int patternCategory,patternPage,patternChoice,layerChoice,layerPage,layerColor,costPage;
+    private ShipBuildConfiguration sailDraft;
+    private org.slavicmyths.ships.ShipSailAppearance copiedSails;
+
     private String lastBanner="";
     private ShipBuildConfiguration sailPreview(){
         var c=currentConfig();if(c==null||c.withdrawn())return null;
         try{
+            if(sailDraft!=null)c=sailDraft;
             var current=sailMast<0?c.sails():c.sails().forMast(sailMast);
             var look=copyBanner?org.slavicmyths.ships.ShipSailAppearance.fromBanner(menu.bannerTemplate(),sailColor,sailType):current.withColor(sailColor).withType(sailType);
             var next=c.withTallRig().withSails(sailMast<0?look:c.sails().withMast(sailMast,look));
             if(sailSize>0){if(sailMast>=0)next=next.withSail(sailMast,sailSize);else for(int mast=0;mast<c.sailTiers().size();mast++)next=next.withSail(mast,sailSize);}
             return next;
         }catch(IllegalArgumentException ex){return null;}
+    }
+    private void captureSails(){sailDraft=sailPreview();}
+    private org.slavicmyths.ships.ShipSailAppearance selectedLook(){
+        var next=sailPreview();if(next==null)return org.slavicmyths.ships.ShipSailAppearance.DEFAULT;
+        return sailMast<0?next.sails():next.sails().forMast(sailMast);
+    }
+    private void editLayers(int operation){
+        captureSails();if(sailDraft==null)return;
+        var look=sailMast<0?sailDraft.sails():sailDraft.sails().forMast(sailMast);
+        var marks=new ArrayList<>(look.marks());
+        var catalogue=org.slavicmyths.ships.ShipSailPatterns.catalogue(minecraft.player.registryAccess(),patternCategory);
+        boolean selected=layerChoice>=0&&layerChoice<marks.size();
+        if(operation==0&&marks.size()<16&&!catalogue.isEmpty()){marks.add(new org.slavicmyths.ships.ShipSailAppearance.Mark(catalogue.get(Math.min(patternChoice,catalogue.size()-1)).toString(),layerColor));layerChoice=marks.size()-1;}
+        if(operation==1&&selected&&!catalogue.isEmpty())marks.set(layerChoice,new org.slavicmyths.ships.ShipSailAppearance.Mark(catalogue.get(Math.min(patternChoice,catalogue.size()-1)).toString(),marks.get(layerChoice).color()));
+        if(operation==2&&selected)marks.remove(layerChoice);
+        if(operation==3&&selected&&layerChoice>0){java.util.Collections.swap(marks,layerChoice,layerChoice-1);layerChoice--;}
+        if(operation==4&&selected&&layerChoice+1<marks.size()){java.util.Collections.swap(marks,layerChoice,layerChoice+1);layerChoice++;}
+        if(operation==5)marks.clear();
+        if(operation==6&&selected){var mark=marks.get(layerChoice);marks.set(layerChoice,new org.slavicmyths.ships.ShipSailAppearance.Mark(mark.id(),layerColor));}
+        var changed=new org.slavicmyths.ships.ShipSailAppearance(look.color(),look.type(),marks);
+        sailDraft=sailDraft.withSails(sailMast<0?changed:sailDraft.sails().withMast(sailMast,changed));
+        copyBanner=false;layerChoice=Math.min(layerChoice,Math.max(0,marks.size()-1));layerPage=layerChoice/4;rebuild();
+    }
+    private Button sailButton(String text,int x,int y,int width,Runnable action){
+        var button=ShipyardWidgets.builder(Component.literal(text),b->action.run()).bounds(leftPos+x,topPos+y,width,18).build();
+        addRenderableWidget(button);return button;
+    }
+    private void resetSailDraft(){
+        sailDraft=null;copyBanner=false;sailSize=0;layerChoice=0;layerPage=0;
+        var c=currentConfig();if(c!=null){var look=sailMast<0?c.sails():c.sails().forMast(sailMast);sailColor=look.color();sailType=look.type();}
+    }
+    private void patternControls(){
+        if(minecraft.player==null)return;
+        String[] categories={"Все","Славянские","Ванильные"};
+        for(int i=0;i<3;i++){final int category=i;sailButton(categories[i],178+i*90,102,86,()->{patternCategory=category;patternPage=0;patternChoice=0;rebuild();});}
+        var catalogue=org.slavicmyths.ships.ShipSailPatterns.catalogue(minecraft.player.registryAccess(),patternCategory);
+        patternPage=Math.max(0,Math.min(patternPage,(Math.max(1,catalogue.size())-1)/4));
+        for(int row=0;row<4;row++){
+            int index=patternPage*4+row;if(index>=catalogue.size())break;final int choice=index;
+            var label=org.slavicmyths.ships.ShipSailPatterns.label(minecraft.player.registryAccess(),catalogue.get(index));
+            var button=ShipyardWidgets.builder(label,b->{patternChoice=choice;rebuild();}).bounds(leftPos+178,topPos+126+row*20,132,18).selected(patternChoice==index).build();addRenderableWidget(button);
+        }
+        sailButton("‹",178,208,28,()->{patternPage--;rebuild();}).active=patternPage>0;
+        sailButton((patternPage+1)+" / "+Math.max(1,(catalogue.size()+3)/4),208,208,72,()->{}).active=false;
+        sailButton("›",282,208,28,()->{patternPage++;rebuild();}).active=(patternPage+1)*4<catalogue.size();
+        var marks=selectedLook().marks();layerPage=Math.max(0,Math.min(layerPage,(Math.max(1,marks.size())-1)/4));
+        for(int row=0;row<4;row++){
+            int index=layerPage*4+row;if(index>=marks.size())break;final int choice=index;var mark=marks.get(index);
+            var name=org.slavicmyths.ships.ShipSailPatterns.label(minecraft.player.registryAccess(),net.minecraft.resources.ResourceLocation.parse(mark.id()));
+            var dye=net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.byId(mark.color()));
+            var button=ShipyardWidgets.builder(Component.literal((index+1)+". ").append(name),b->{layerChoice=choice;layerColor=mark.color();rebuild();}).bounds(leftPos+318,topPos+126+row*20,132,18).style(6).icon(new ItemStack(dye)).selected(layerChoice==index).build();
+            button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(name.copy().append(" · ").append(dye.getDescription())));addRenderableWidget(button);
+        }
+        sailButton("‹",318,208,28,()->{layerPage--;rebuild();}).active=layerPage>0;
+        sailButton(marks.size()+" / 16",348,208,72,()->{}).active=false;
+        sailButton("›",422,208,28,()->{layerPage++;rebuild();}).active=(layerPage+1)*4<marks.size();
+        String[] operations={"+","Заменить","−","↑","↓","Очистить","Цвет слоя"};
+        String[] hints={"Добавить выбранный рисунок: до 16 слоёв","Заменить рисунок выбранного слоя","Удалить выбранный слой без возврата ресурсов","Поднять слой: бесплатно","Опустить слой: бесплатно","Удалить все рисунки без возврата ресурсов","Применить цвет из палитры к выбранному слою"};
+        int[] widths={24,62,24,24,24,64,64};int x=178;
+        for(int i=0;i<operations.length;i++){final int op=i;
+            if(i==6){sailButton(operations[i],318,80,132,()->editLayers(op)).active=!marks.isEmpty();continue;}
+            var button=sailButton(operations[i],x,232,widths[i],()->editLayers(op));
+            button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(hints[i])));
+            button.active=i==0?marks.size()<16:!marks.isEmpty();x+=widths[i]+3;
+        }
+    }
+    private boolean scrollSails(double x,double y,double horizontal,double vertical){
+        if(tab==2&&appearanceSection==1&&patternEditor&&y>=topPos+102&&y<=topPos+226){
+            if(x>=leftPos+178&&x<leftPos+312)patternPage+=vertical>0?-1:1;
+            else if(x>=leftPos+318&&x<leftPos+452)layerPage+=vertical>0?-1:1;
+            else return false;
+            rebuild();return true;
+        }
+        return false;
     }
     private List<String> woods=List.of();
     private ShipBuildConfiguration woodPreview(){
@@ -155,7 +234,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         tab = id;
         chosen = 0;
         modCategory = 0;
-        if(id==2){woods=org.slavicmyths.ships.ShipWoodTypes.available();var c=currentConfig();
+        if(id==2){sailDraft=null;woods=org.slavicmyths.ships.ShipWoodTypes.available();var c=currentConfig();
             woodChoice=c==null?0:Math.max(0,woods.indexOf(c.wood()));woodPage=woodChoice/8;
             if(c!=null){sailColor=c.sails().color();sailType=c.sails().type();}sailSize=0;copyBanner=false;sailMast=-1;}
         rebuild();
@@ -192,28 +271,44 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             addRenderableWidget(ShipyardWidgets.builder(Component.literal("Паруса"),b->{appearanceSection=1;rebuild();}).bounds(leftPos+87,topPos+80,63,18).selected(appearanceSection==1).build());
             if(appearanceSection==1){
                 addRenderableWidget(ShipyardWidgets.builder(Component.literal(sailMast<0?"Все паруса":"Мачта "+(sailMast+1)),b->{
-                    var config=currentConfig();int count=config==null?1:config.sailTiers().size();sailMast=(sailMast+2)%(count+1)-1;
+                    captureSails();var config=sailDraft;int count=config==null?1:config.sailTiers().size();sailMast=(sailMast+2)%(count+1)-1;
                     if(config!=null){var look=sailMast<0?config.sails():config.sails().forMast(sailMast);sailColor=look.color();sailType=look.type();}
                     sailSize=0;copyBanner=false;rebuild();}).bounds(leftPos+18,topPos+102,132,18).build());
                 for(var color:net.minecraft.world.item.DyeColor.values()){
                     final int id=color.getId();var item=net.minecraft.world.item.DyeItem.byColor(color);
-                    addRenderableWidget(ShipyardWidgets.builder(item.getDescription(),b->{sailColor=id;rebuild();})
-                        .bounds(leftPos+18+(id%4)*33,topPos+124+(id/4)*24,30,22).style(7).icon(new ItemStack(item)).selected(sailColor==id).build());
+                    addRenderableWidget(ShipyardWidgets.builder(item.getDescription(),b->{if(patternEditor)layerColor=id;else{captureSails();sailColor=id;}rebuild();})
+                        .bounds(leftPos+18+(id%4)*33,topPos+124+(id/4)*24,30,22).style(7).icon(new ItemStack(item)).selected((patternEditor?layerColor:sailColor)==id).build());
                 }
                 for(int i=0;i<org.slavicmyths.ships.ShipSailAppearance.TYPES.length;i++){
                     final int id=i;
-                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(org.slavicmyths.ships.ShipSailAppearance.TYPES[i]),b->{sailType=id;rebuild();})
+                    addRenderableWidget(ShipyardWidgets.builder(Component.literal(org.slavicmyths.ships.ShipSailAppearance.TYPES[i]),b->{captureSails();sailType=id;rebuild();})
                         .bounds(leftPos+18,topPos+224+i*23,132,20).selected(sailType==i).build());
                 }
                 var c=currentConfig();int max=c==null?1:c.shipClass().maxSailTier;
                 Button size=ShipyardWidgets.builder(Component.literal(max==1?"Размер: I":"Размер: "+(sailSize==0?"текущий":sailSize)),b->{sailSize=(sailSize+1)%(max+1);rebuild();})
                     .bounds(leftPos+18,topPos+307,132,22).build();
                 size.active=c!=null&&max>1;size.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Предел размера для этого класса: "+max+". Размер влияет на тягу.")));addRenderableWidget(size);
-                Button banner=ShipyardWidgets.builder(Component.literal(copyBanner?"Узор: со знамени":"Узор со знамени"),b->{copyBanner=!copyBanner;rebuild();})
+                Button banner=ShipyardWidgets.builder(Component.literal(copyBanner?"Узор: со знамени":"Узор со знамени"),b->{captureSails();copyBanner=!copyBanner;rebuild();})
                     .bounds(leftPos+472,topPos+204,110,20).selected(copyBanner).build();
                 banner.active=menu.bannerTemplate().getItem() instanceof net.minecraft.world.item.BannerItem;
                 banner.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Новый узор расходует одно знамя в выживании. Цвет и размер выбираются отдельно.")));
                 addRenderableWidget(banner);
+                sailButton(patternEditor?"Предпросмотр":"Рисунки и слои",178,80,132,()->{patternEditor=!patternEditor;rebuild();});
+                if(patternEditor)patternControls();
+                int pages=Math.max(1,(costs().size()+5)/6);costPage=Math.max(0,Math.min(costPage,pages-1));
+                if(pages>1){
+                    sailButton("‹",472,184,30,()->{costPage--;rebuild();}).active=costPage>0;
+                    sailButton((costPage+1)+"/"+pages,504,184,46,()->{}).active=false;
+                    sailButton("›",552,184,30,()->{costPage++;rebuild();}).active=costPage+1<pages;
+                }
+                sailButton("Копия",472,263,52,()->{copiedSails=selectedLook();rebuild();});
+                sailButton("Вставить",528,263,54,()->{
+                    captureSails();if(sailDraft==null||copiedSails==null)return;
+                    sailDraft=sailDraft.withSails(sailMast<0?copiedSails:sailDraft.sails().withMast(sailMast,copiedSails));
+                    sailColor=copiedSails.color();sailType=copiedSails.type();copyBanner=false;rebuild();
+                }).active=copiedSails!=null;
+                sailButton("На все",472,286,40,()->{captureSails();if(sailDraft!=null){var look=selectedLook();sailDraft=sailDraft.withSails(new org.slavicmyths.ships.ShipSailAppearance(look.color(),look.type(),look.marks()));copyBanner=false;rebuild();}});
+                sailButton("Отмена",540,286,42,()->{resetSailDraft();rebuild();});
                 primary=ShipyardWidgets.builder(Component.literal("Применить"),b->execute()).bounds(leftPos+472,topPos+319,110,24).style(3).build();
                 addRenderableWidget(primary);updateButton();return;
             }
@@ -284,6 +379,11 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
 
     private void execute() {
         if (minecraft == null || minecraft.gameMode == null || !allowed()) return;
+        if(tab==2&&appearanceSection==1){
+            var old=currentConfig();var next=sailPreview();if(old==null||next==null)return;
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new org.slavicmyths.ships.FirstShipNetwork.SailRefit(menu.containerId,old.wire(),next.wire(),copyBanner));
+            return;
+        }
         int action;
         if (tab == 2) action=appearanceSection==0?400+woodChoice:700+(sailMast+1)*2048+sailColor*64+sailType*16+sailSize*2+(copyBanner?1:0);
         else if (tab == 0) {
@@ -345,8 +445,8 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
             if(appearanceSection==1){
                 if(old!=null&&next!=null){
                     addModularCosts(list,ShipyardModular.costs(old,next));
-                    int dyes=org.slavicmyths.ships.ShipSailAppearance.dyeCost(old,next),cloth=org.slavicmyths.ships.ShipSailAppearance.clothCost(old,next);
-                    if(dyes>0)list.add(itemCost("Краситель",net.minecraft.world.item.DyeItem.byColor(net.minecraft.world.item.DyeColor.byId(sailColor)),dyes));
+                    int cloth=org.slavicmyths.ships.ShipSailAppearance.clothCost(old,next);
+                    org.slavicmyths.ships.ShipSailAppearance.dyeCosts(old,next,copyBanner).forEach((item,count)->list.add(itemCost(item.getDescription().getString(),item,count)));
                     if(cloth>0)list.add(itemCost("Полотно",Items.WHITE_WOOL,cloth));
                     if(copyBanner&&org.slavicmyths.ships.ShipSailAppearance.marksChanged(old,next))list.add(new Cost("Знамя",menu.bannerTemplate().copyWithCount(1),1,menu.bannerTemplate().getCount()));
                 }
@@ -449,7 +549,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         if(tab==2){var old=currentConfig();var next=appearanceSection==0?woodPreview():sailPreview();
             return old!=null&&next!=null&&!old.equals(next)&&!old.sailTiers().isEmpty()
                 &&org.slavicmyths.ships.ShipWoodTypes.canPay(minecraft.player,old,next)
-                &&org.slavicmyths.ships.ShipSailAppearance.canPay(minecraft.player,old,next)
+                &&org.slavicmyths.ships.ShipSailAppearance.canPay(minecraft.player,old,next,copyBanner)
                 &&ShipyardModular.canPay(minecraft.player,ShipyardModular.costs(old,next));}
         if (tab == 0 && !menu.inspected().isEmpty()) return false;
         if (tab == 1 && vesselKind() == 0 && currentConfig() == null) return false;
@@ -502,7 +602,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         if (lastKind != kind || !key.equals(lastSelectedShip)) {
             lastKind = kind;
             lastSelectedShip = key;
-            chosen = 0;
+            chosen = 0;sailDraft=null;
             if(tab==2&&shown!=null){
                 if(sailMast>=shown.sailTiers().size())sailMast=-1;
                 var look=sailMast<0?shown.sails():shown.sails().forMast(sailMast);sailColor=look.color();sailType=look.type();sailSize=0;copyBanner=false;
@@ -557,10 +657,11 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         if(design!=null&&design.withdrawn())design=null;
         String heading=tab==2?(design==null?"Поместите корабль в ячейку":(appearanceSection==0?org.slavicmyths.ships.ShipWoodTypes.label(design.wood()):org.slavicmyths.ships.ShipSailAppearance.TYPES[sailType]+" парус")):tab==0?(createRafts?VESSELS[chosen]:CLASS_NAMES[chosen]):currentConfig()!=null?MODULAR_OPTIONS[chosen]:"Выберите судно";
         centered(g,heading,310,65,DARK);
-        drawBlueprint(g,design);
-        if(tab==2){
+        boolean editing=tab==2&&appearanceSection==1&&patternEditor;
+        if(!editing)drawBlueprint(g,design);
+        if(tab==2&&!editing){
             g.drawWordWrap(font,Component.literal(design==null?"Выберите упакованный корабль или оставьте один свободный корабль рядом с верстаком.":(appearanceSection==0?"Меняется дерево конструкции. Груз и оснастка сохраняются.":"Размеры: "+design.sailTiers()+". Слоёв узора: "+(sailMast<0?design.sails():design.sails().forMast(sailMast)).marks().size())),184,228,252,DARK);
-        }else if(design!=null){
+        }else if(tab!=2&&design!=null){
             centered(g,"Длина: "+design.length(),251,239,DARK);
             centered(g,"Ширина: "+design.width(),386,239,DARK);
             centered(g,design.sailTiers().size()+" мачт · "+design.decks()+" пал.",310,218,0xff6d614b);
@@ -569,8 +670,10 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
         g.drawString(font,"Материалы",475,65,DARK,false);
         var requirements=costs();
         boolean creative=minecraft!=null&&minecraft.player!=null&&minecraft.player.getAbilities().instabuild;
-        for(int i=0;i<requirements.size();i++){
-            var cost=requirements.get(i);int y=83+i*17;
+        int start=tab==2&&appearanceSection==1?Math.min(costPage*6,Math.max(0,requirements.size()-1)):0;
+        int limit=tab==2&&appearanceSection==1?Math.min(requirements.size(),start+6):requirements.size();
+        for(int i=start;i<limit;i++){
+            var cost=requirements.get(i);int y=83+(i-start)*17;
             g.renderItem(cost.icon(),474,y);
             g.drawString(font,font.plainSubstrByWidth(cost.title(),69),493,y,DARK,false);
             g.drawString(font,creative?"×"+cost.need():cost.have()+"/"+cost.need(),493,y+8,
@@ -674,6 +777,7 @@ public final class ShipyardScreen extends AbstractContainerScreen<ShipyardMenu> 
     }
 
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+        if(scrollSails(logicalX(x),logicalY(y),horizontal,vertical))return true;
         return super.mouseScrolled(logicalX(x), logicalY(y), horizontal, vertical);
     }
 

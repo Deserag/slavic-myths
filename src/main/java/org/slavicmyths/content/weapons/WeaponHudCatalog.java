@@ -91,7 +91,8 @@ public final class WeaponHudCatalog {
                 slot("morozko_staff_stream", "R", FROST, "StreamReady"),
                 slot("morozko_staff_icicles", "S+L", FROST, "IcicleReady"),
                 slot("morozko_staff_wave", "S+R", FROST, "WaveReady")));
-        add(result, "karachun_scythe", List.of(slot("karachun_scythe_last_breath", "S+L", NIGHT, "BreathReady"),
+        add(result, "karachun_scythe", List.of(slot("karachun_scythe_swing", "L", NIGHT, "SwingReady"),
+                slot("karachun_scythe_last_breath", "S+L", NIGHT, "BreathReady"),
                 slot("karachun_scythe_black_harvest", "S+R", NIGHT, "HarvestReady")));
         add(result, "morovoy_staff", Mode.FIRE, List.of(slot("morovoy_staff_shot_mor", "L", KEY, "MorStaff25_bolt"),
                 slot("morovoy_staff_switch", "R", READY),
@@ -131,7 +132,7 @@ public final class WeaponHudCatalog {
         add(result, "nine_mor_shield", List.of(slot("nine_mor_shield_soul_dome", "S+R", KEY, "SlavicNineMorDomeReady")));
         add(result, "three_breath_crossbow", List.of(slot("three_breath_crossbow_triple_volley", "R", READY),
                 slot("three_breath_crossbow_mode_switch", "S+R", READY),
-                slot("mode", "S+L", READY)));
+                slot("three_breath_crossbow_mode_switch", "S+L", READY)));
         add(result, "serpent_crossbow", List.of(slot("serpent_crossbow_serpent_bolt", "R", NATIVE)));
         add(result, "finist_bow", List.of(slot("finist_bow_homing_target", "R", READY),
                 slot("finist_bow_manual_aim", "S+R", READY)));

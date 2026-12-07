@@ -7,7 +7,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
 import net.minecraft.network.chat.*;
 import org.slavicmyths.poloz.PolozContent;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.yaga.*;
 import org.slavicmyths.tales.*;
 public final class Quest185Story {

@@ -58,6 +58,6 @@
   "protected_sources_sha256": {
     "src/main/java/org/slavicmyths/kurgan/KurganCreature.java": "9212e575163b3d13fd2ffecb1400db1c4364147f1a05af42042efe45ae8405af",
     "src/main/java/org/slavicmyths/equipment/UniqueEquipment.java": "e0fdf7c7b2aa09627e168725c8b7ffa86136e9de8e6cba5a1ccd01b162ce5705",
-    "src/main/java/org/slavicmyths/item/ArmorSetHealth.java": "ae62b6b20c7b802960f9552d8ae0159a981aeaffbaa3d821e5726f9670c6f58b"
+    "src/main/java/org/slavicmyths/content/armor/ArmorSetHealth.java": "ae62b6b20c7b802960f9552d8ae0159a981aeaffbaa3d821e5726f9670c6f58b"
   }
 }

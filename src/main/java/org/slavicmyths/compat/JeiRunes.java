@@ -1,4 +1,6 @@
 package org.slavicmyths.compat;
+import org.slavicmyths.content.runes.RuneCraftRecipe;
+import org.slavicmyths.content.runes.RuneFoundation;
 
 import mezz.jei.api.*;
 import mezz.jei.api.constants.VanillaTypes;

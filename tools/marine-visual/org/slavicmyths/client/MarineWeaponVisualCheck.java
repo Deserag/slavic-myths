@@ -1,4 +1,5 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.armor.marine.MarineArmor;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;

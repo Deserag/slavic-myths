@@ -1,0 +1,42 @@
+[
+  [
+    "    public enum SetKind {\n        DESERT(RegionalArmorDefinition.DESERT),\n        MALACHITE(RegionalArmorDefinition.MALACHITE),\n        EARTH_WORLD(RegionalArmorDefinition.EARTH_WORLD),\n        ROGUE(RegionalArmorDefinition.ROGUE),\n        VEDUN(RegionalArmorDefinition.VEDUN);\n\n        public final String key;\n        final RegionalArmorDefinition definition;\n\n        SetKind(RegionalArmorDefinition definition) {\n            this.definition = definition;\n            this.key = definition.key();\n        }\n    }\n",
+    "    public enum SetKind {\n        DESERT(\"desert\",new int[]{5,9,7,4},new int[]{3,6,5,2},2.5F,0F),\n        MALACHITE(\"malachite\",new int[]{4,9,8,4},new int[]{4,6,5,3},3.5F,.125F),\n        EARTH_WORLD(\"earth_world\",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F),\n        ROGUE(\"rogue\",new int[]{4,7,6,3},new int[]{2,4,4,2},2F,.025F),\n        VEDUN(\"vedun\",new int[]{3,7,5,3},new int[]{3,5,4,2},1.5F,.05F);\n        public final String key;\n        final int[] armor,hp;\n        final float toughness,knockback;\n        SetKind(String key,int[] armor,int[] hp,float toughness,float knockback){\n            this.key=key;this.armor=armor;this.hp=hp;this.toughness=toughness;this.knockback=knockback;\n        }\n    }\n"
+  ],
+  [
+    "kind.definition.armor(0)",
+    "kind.armor[0]"
+  ],
+  [
+    "kind.definition.armor(1)",
+    "kind.armor[1]"
+  ],
+  [
+    "kind.definition.armor(2)",
+    "kind.armor[2]"
+  ],
+  [
+    "kind.definition.armor(3)",
+    "kind.armor[3]"
+  ],
+  [
+    "kind.definition.toughness()",
+    "kind.toughness"
+  ],
+  [
+    "kind.definition.knockback()",
+    "kind.knockback"
+  ],
+  [
+    "kind.definition.health(index(getType()))",
+    "kind.hp[index(getType())]"
+  ],
+  [
+    "kind.definition.durability(index(type))",
+    "new int[]{550,800,750,650}[index(type)]+(kind==SetKind.EARTH_WORLD?500:kind==SetKind.MALACHITE?100:0)"
+  ],
+  [
+    "            if(kind==SetKind.DESERT)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,\n                new AttributeModifier(id(key+\"_speed\"),kind.definition.speed(index(getType())),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);\n            if((kind==SetKind.EARTH_WORLD||kind==SetKind.ROGUE)&&getType()==Type.BOOTS)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,\n                new AttributeModifier(id(key+\"_speed\"),kind.definition.speed(index(getType())),AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);\n",
+    "            if(kind==SetKind.DESERT)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,\n                new AttributeModifier(id(key+\"_speed\"),new double[]{.03,.04,.04,.04}[index(getType())],AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);\n            if((kind==SetKind.EARTH_WORLD||kind==SetKind.ROGUE)&&getType()==Type.BOOTS)mods=mods.withModifierAdded(Attributes.MOVEMENT_SPEED,\n                new AttributeModifier(id(key+\"_speed\"),.25,AttributeModifier.Operation.ADD_MULTIPLIED_BASE),slot);\n"
+  ]
+]

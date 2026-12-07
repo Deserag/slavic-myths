@@ -1,0 +1,9 @@
+// Offline JVM checks only. Requires -PbarrelOfflineCheck; no game run is configured.
+gradle.projectsEvaluated {
+    def p=gradle.rootProject
+    p.tasks.register('exportWeaponPresentationOffline',JavaExec) {
+        dependsOn p.tasks.named('barrelOfflineClasses')
+        classpath=p.sourceSets.barrelOffline.runtimeClasspath
+        mainClass.set('org.slavicmyths.content.weapons.WeaponPresentationAuditOffline')
+    }
+}

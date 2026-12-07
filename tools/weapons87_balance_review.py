@@ -15,8 +15,8 @@ def main():
     public static int cooldownTicks(boolean activeRune) { return activeRune?RUNE_COOLDOWN:PULSE_COOLDOWN; }
 '''
  old=old.replace('public final class StormStaffItem extends Item {\n','public final class StormStaffItem extends Item {\n'+members)
- old=old.replace('3.0F*(org.slavicmyths.rpg.PathData.has(player,"staff_power")?1.12F:1)*(org.slavicmyths.rpg.Runes.has(stack,"thunder")?1.15F:1)','pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.rpg.Runes.has(stack,"thunder"))')
- old=old.replace('((org.slavicmyths.rpg.Runes.has(stack,"midday") && org.slavicmyths.rpg.RuneEffects.day(player)) || (org.slavicmyths.rpg.Runes.has(stack,"shadow") && org.slavicmyths.rpg.RuneEffects.dark(player)))?72:80','cooldownTicks((org.slavicmyths.rpg.Runes.has(stack,"midday") && org.slavicmyths.rpg.RuneEffects.day(player)) || (org.slavicmyths.rpg.Runes.has(stack,"shadow") && org.slavicmyths.rpg.RuneEffects.dark(player)))')
+ old=old.replace('3.0F*(org.slavicmyths.rpg.PathData.has(player,"staff_power")?1.12F:1)*(org.slavicmyths.content.runes.Runes.has(stack,"thunder")?1.15F:1)','pulseDamage(org.slavicmyths.rpg.PathData.has(player,"staff_power"),org.slavicmyths.content.runes.Runes.has(stack,"thunder"))')
+ old=old.replace('((org.slavicmyths.content.runes.Runes.has(stack,"midday") && org.slavicmyths.content.runes.RuneEffects.day(player)) || (org.slavicmyths.content.runes.Runes.has(stack,"shadow") && org.slavicmyths.content.runes.RuneEffects.dark(player)))?72:80','cooldownTicks((org.slavicmyths.content.runes.Runes.has(stack,"midday") && org.slavicmyths.content.runes.RuneEffects.day(player)) || (org.slavicmyths.content.runes.Runes.has(stack,"shadow") && org.slavicmyths.content.runes.RuneEffects.dark(player)))')
  import difflib
  assert (R/staff).read_text(encoding='utf-8')==old,'Staff changed beyond approved pulse/CD/helper extraction\n'+''.join(difflib.unified_diff(old.splitlines(True),(R/staff).read_text(encoding='utf-8').splitlines(True)))
  from weapons87_balance_b import TEXT

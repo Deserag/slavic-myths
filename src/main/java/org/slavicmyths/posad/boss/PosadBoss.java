@@ -336,13 +336,13 @@ public final class PosadBoss extends Monster {
                 ServerPlayer winner = server.getServer().getPlayerList().getPlayer(playerId);
                 if (winner == null || winner.distanceToSqr(this) > 128D * 128D) continue;
                 if (kind == Kind.MYTAR) {
-                    spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.netherboss.NetherProgressionRunes.item("unpaid_debt")));
+                    spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.item("unpaid_debt")));
                     spawnAtLocation(ledger.mint(org.slavicmyths.registry.ModItems.MYTAR_SEAL.get(), getUUID(), playerId));
                     spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MYTAR_CHAIN.get()));
                     if (ledger.sickle(winner, random)) spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MYTAR_SICKLE.get()));
                     if (random.nextFloat() < .15F) spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MYTAR_PURSE.get()));
                 } else {
-                    spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.netherboss.NetherProgressionRunes.item("beast_hunger")));
+                    spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.item("beast_hunger")));
                     spawnAtLocation(ledger.mint(org.slavicmyths.registry.ModItems.BAUK_FANG.get(), getUUID(), playerId));
                     spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.BAUK_HIDE.get()));
                     spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.BAUK_WOOL.get()));

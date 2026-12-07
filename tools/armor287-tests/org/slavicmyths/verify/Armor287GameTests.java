@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.armor.unique.UniqueEquipmentRules;
+import org.slavicmyths.content.armor.unique.WindBootsMomentum;
 
 import java.util.*;
 import java.nio.file.*;
@@ -17,7 +19,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.registry.ModItems;
-import org.slavicmyths.equipment.*;
+import org.slavicmyths.content.armor.unique.*;
 
 @GameTestHolder("slavicmyths_armor287") @PrefixGameTestTemplate(false)
 public final class Armor287GameTests {
@@ -33,7 +35,7 @@ public final class Armor287GameTests {
  @GameTest(template="empty",timeoutTicks=200) public static void all34RegistryAttributesSlotsRepeatAndCodec(GameTestHelper t)throws Exception{
   var rows=new JsonArray();int armor=0,clothes=0,shields=0,belts=0;
   for(String id:ids()){
-   var p=player(t);var i=item(id);t.assertTrue(i!=Items.AIR,"missing "+id);var s=new ItemStack(i);var row=new JsonObject();row.addProperty("id",id);row.addProperty("class",i.getClass().getName());row.addProperty("durability",s.getMaxDamage());row.addProperty("enchantability",i.getEnchantmentValue());row.addProperty("rune_capacity",org.slavicmyths.rpg.Runes.capacity(s));row.add("before",attrs(p));
+   var p=player(t);var i=item(id);t.assertTrue(i!=Items.AIR,"missing "+id);var s=new ItemStack(i);var row=new JsonObject();row.addProperty("id",id);row.addProperty("class",i.getClass().getName());row.addProperty("durability",s.getMaxDamage());row.addProperty("enchantability",i.getEnchantmentValue());row.addProperty("rune_capacity",org.slavicmyths.content.runes.Runes.capacity(s));row.add("before",attrs(p));
    EquipmentSlot slot=null;
    if(i instanceof ArmorItem a){armor++;slot=a.getEquipmentSlot();row.addProperty("defense",a.getDefense());row.addProperty("toughness",a.getToughness());var material=a.getMaterial().value();row.addProperty("material_knockback",material.knockbackResistance());var repairs=new JsonArray();for(var candidate:material.repairIngredient().get().getItems()){t.assertTrue(i.isValidRepairItem(s,candidate),"repair rejected "+id);repairs.add(BuiltInRegistries.ITEM.getKey(candidate.getItem()).toString());}row.add("repair",repairs);}
    else if(i instanceof org.slavicmyths.textile.ClothingItem clothing){clothes++;slot=clothing.getEquipmentSlot();t.assertTrue(!s.isDamageableItem(),"clothing acquired durability "+id);}
@@ -53,7 +55,7 @@ public final class Armor287GameTests {
   t.assertTrue(armor==22&&clothes==7&&shields==4&&belts==1,"classification "+armor+"/"+clothes+"/"+shields+"/"+belts);var out=new JsonObject();out.add("items",rows);out.addProperty("limits","server API operations and stack codec; not GUI/natural acquisition/real relog/MP");Files.writeString(Path.of("../docs/implementation/armor287-20261026/native.json"),new GsonBuilder().setPrettyPrinting().create().toJson(out));t.succeed();
  }
  @GameTest(template="empty") public static void all22NativeAnvilRepairAndEnchantmentEligibility(GameTestHelper t)throws Exception{
-  int count=0;for(String id:ids())if(item(id) instanceof ArmorItem a){var p=player(t);p.giveExperienceLevels(100);var s=new ItemStack(a);s.setDamageValue(Math.max(2,s.getMaxDamage()/2));org.slavicmyths.item.ItemState.runes(s,1,List.of("heat"));s.set(DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Donor287"));var ench=t.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING);t.assertTrue(ench.value().canEnchant(s),"Unbreaking eligibility "+id);s.enchant(ench,2);var material=a.getMaterial().value().repairIngredient().get().getItems()[0].copy();var menu=new AnvilMenu(1,p.getInventory());menu.getSlot(0).set(s);menu.getSlot(1).set(material);menu.setItemName("Donor287");menu.createResult();var result=menu.getSlot(2).getItem();t.assertTrue(!result.isEmpty()&&result.getDamageValue()<s.getDamageValue(),"native anvil result "+id);t.assertTrue(result.getEnchantments().getLevel(ench)==2&&result.getHoverName().getString().equals("Donor287")&&org.slavicmyths.rpg.Runes.has(result,"heat"),"repair lost components "+id);menu.getSlot(1).set(new ItemStack(Items.DIRT));menu.createResult();t.assertTrue(menu.getSlot(2).getItem().isEmpty(),"dirt repairs armor "+id);count++;}t.assertTrue(count==22,"repair count");t.succeed();
+  int count=0;for(String id:ids())if(item(id) instanceof ArmorItem a){var p=player(t);p.giveExperienceLevels(100);var s=new ItemStack(a);s.setDamageValue(Math.max(2,s.getMaxDamage()/2));org.slavicmyths.item.ItemState.runes(s,1,List.of("heat"));s.set(DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Donor287"));var ench=t.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING);t.assertTrue(ench.value().canEnchant(s),"Unbreaking eligibility "+id);s.enchant(ench,2);var material=a.getMaterial().value().repairIngredient().get().getItems()[0].copy();var menu=new AnvilMenu(1,p.getInventory());menu.getSlot(0).set(s);menu.getSlot(1).set(material);menu.setItemName("Donor287");menu.createResult();var result=menu.getSlot(2).getItem();t.assertTrue(!result.isEmpty()&&result.getDamageValue()<s.getDamageValue(),"native anvil result "+id);t.assertTrue(result.getEnchantments().getLevel(ench)==2&&result.getHoverName().getString().equals("Donor287")&&org.slavicmyths.content.runes.Runes.has(result,"heat"),"repair lost components "+id);menu.getSlot(1).set(new ItemStack(Items.DIRT));menu.createResult();t.assertTrue(menu.getSlot(2).getItem().isEmpty(),"dirt repairs armor "+id);count++;}t.assertTrue(count==22,"repair count");t.succeed();
  }
  private static List<Item> set(String family){return switch(family){case "iron"->List.of(Items.IRON_HELMET,Items.IRON_CHESTPLATE,Items.IRON_LEGGINGS,Items.IRON_BOOTS);case "diamond"->List.of(Items.DIAMOND_HELMET,Items.DIAMOND_CHESTPLATE,Items.DIAMOND_LEGGINGS,Items.DIAMOND_BOOTS);case "netherite"->List.of(Items.NETHERITE_HELMET,Items.NETHERITE_CHESTPLATE,Items.NETHERITE_LEGGINGS,Items.NETHERITE_BOOTS);default->List.of(item(family+"_helmet"),item(family+"_chestplate"),item(family+"_leggings"),item(family+"_boots"));};}
  @GameTest(template="empty") public static void sixFullSetsDamageHealthAndNoFreeHeal(GameTestHelper t)throws Exception{

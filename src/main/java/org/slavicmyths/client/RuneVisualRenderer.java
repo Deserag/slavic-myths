@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
-import org.slavicmyths.rpg.RuneVisual;
+import org.slavicmyths.content.runes.RuneVisual;
 
 public final class RuneVisualRenderer extends EntityRenderer<RuneVisual> {
     private static final ResourceLocation SHIELD=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/rune_shield.png");

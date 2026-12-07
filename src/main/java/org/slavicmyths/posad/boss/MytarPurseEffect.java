@@ -6,7 +6,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import org.slavicmyths.item.FolkAccessoryItem;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 import org.slavicmyths.registry.ModItems;
 
 /** Only attracts coins that the game already associates with the equipping player. */

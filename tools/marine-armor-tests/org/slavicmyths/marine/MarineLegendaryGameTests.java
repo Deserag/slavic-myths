@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 
 @GameTestHolder("slavicmyths_marine_armor")
 @PrefixGameTestTemplate(false)

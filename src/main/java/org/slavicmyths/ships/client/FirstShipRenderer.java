@@ -142,10 +142,21 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
                 BlockPos p = entry.getKey();
                 pose.pushPose();
                 pose.translate(p.getX() - .5D, p.getY(), p.getZ() - .5D);
-                if (state.is(Blocks.CHEST)) {
-                    items.renderStatic(new ItemStack(Items.CHEST),
-                            ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY,
-                            pose, buffers, ship.level(), ship.getId());
+                if (state.getBlock() instanceof net.minecraft.world.level.block.BedBlock
+                        || state.is(Blocks.CHEST)) {
+                    // renderSingleBlock uses the full inventory bed model for
+                    // each half. Render the actual HEAD/FOOT or chest type instead.
+                    FirstShipHull.Point world = FirstShipHull.toWorld(p.getX(), p.getZ(),
+                            ship.getX(), ship.getZ(), yaw);
+                    BlockPos worldPos = BlockPos.containing(world.x(), ship.getY() + p.getY(), world.z());
+                    var block = (net.minecraft.world.level.block.EntityBlock)state.getBlock();
+                    var tile = block.newBlockEntity(worldPos, state);
+                    if (tile != null) {
+                        tile.setLevel(ship.level());
+                        var renderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(tile);
+                        if (renderer != null) renderer.render(tile, partialTick, pose, buffers,
+                                light, OverlayTexture.NO_OVERLAY);
+                    }
                 } else Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                         state, pose, buffers, light, OverlayTexture.NO_OVERLAY);
                 pose.popPose();

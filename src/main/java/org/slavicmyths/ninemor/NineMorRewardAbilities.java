@@ -36,7 +36,7 @@ public final class NineMorRewardAbilities {
   if(stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getLong(DOME)!=deadline)
    net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,stack,n->n.putLong(DOME,deadline));
  }
- private static final String NINTH_LIFE="SlavicNineMorNinthLifeReady";
+
  private static final DustParticleOptions MOR=new DustParticleOptions(new Vector3f(.44F,.13F,.72F),1.25F);
 
  @SubscribeEvent public static void critical(CriticalHitEvent event){
@@ -144,27 +144,7 @@ public final class NineMorRewardAbilities {
   return InteractionResultHolder.consume(stack);
  }
 
- @SubscribeEvent public static void ninthLife(LivingDamageEvent.Pre event){
-  if(!(event.getEntity() instanceof ServerPlayer player)||player.isCreative()||player.isSpectator()||event.getNewDamage()<=0)return;
-  if(event.getNewDamage()<player.getHealth()+player.getAbsorptionAmount())return;
-  long now=player.serverLevel().getServer().overworld().getGameTime();
-  var saved=org.slavicmyths.rpg.PathData.data(player);
-  long previous=player.getPersistentData().getLong(NINTH_LIFE);
-  if(previous>saved.getLong(NINTH_LIFE))saved.putLong(NINTH_LIFE,previous);
-  player.getPersistentData().remove(NINTH_LIFE);
-  if(now<saved.getLong(NINTH_LIFE))return;
-  boolean equipped=CuriosApi.getCuriosInventory(player)
-      .map(inv->inv.findCurios(stack->stack.is(NineMorContent.AMULET.get())).stream()
-          .anyMatch(curio->"necklace".equals(curio.slotContext().identifier()))).orElse(false);
-  if(!equipped)return;
-  saved.putLong(NINTH_LIFE,now+6000L);
-  event.setNewDamage(0F);
-  player.setHealth(Math.max(1F,player.getHealth()));
-  player.addEffect(new MobEffectInstance(MobEffects.REGENERATION,100,1));
-  player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,1));
-  player.serverLevel().sendParticles(MOR,player.getX(),player.getEyeY(),player.getZ(),65,.7D,1.2D,.7D,.05D);
-  player.playSound(SoundEvents.TOTEM_USE,1F,.7F);
- }
+ @SubscribeEvent public static void ninthLife(LivingDamageEvent.Pre event){org.slavicmyths.content.accessories.ninemor.NinthLifeEffects.ninthLife(event,MOR);}
 
  @SubscribeEvent public static void barrier(LivingShieldBlockEvent event){
   if(!event.getOriginalBlock()||!(event.getEntity() instanceof ServerPlayer player)

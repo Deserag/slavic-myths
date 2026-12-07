@@ -12,7 +12,7 @@ def load(p):return json.loads(p.read_text(encoding='utf-8'))
 def source(p):return (J/p).read_text(encoding='utf-8')
 ids=['unbreakable_iv','perun_rage_iv','forest_spirit_iv','mastery_iv'];items=['blank_rune_4']+['rune_'+id for id in ids]
 source_ids=lambda s:re.findall(r'"([a-z_0-9]+)"',s.split('IDS={',1)[1].split('};',1)[0])
-old=source_ids(subprocess.check_output(['git','show','b76160800223267abc04e7c6d46812dfba8976dc:src/main/java/org/slavicmyths/rpg/Runes.java'],cwd=R).decode())
+old=source_ids(subprocess.check_output(['git','show','b76160800223267abc04e7c6d46812dfba8976dc:src/main/java/org/slavicmyths/content/runes/Runes.java'],cwd=R).decode())
 now=source_ids(source('rpg/Runes.java'));prior=['counterstrike_iii','hunter_iii','last_stand_iii','depths_iii','veles_oath_iv']
 require(now==old+prior+ids and len(now)==len(set(now))==46,'37 original IDs + five prior + exactly four new IV')
 allowed=['rpg/AdvancedRuneRules.java','rpg/AdvancedRunes.java','rpg/RuneBase.java','rpg/RuneFoundation.java','rpg/Runes.java','rpg/RpgEvents.java','rpg/RuneRuntime.java','industry/IndustryAccessories.java','compat/JeiRunes.java','rpg/CraftRuneRules.java','rpg/CraftRunes.java']
@@ -54,7 +54,7 @@ for id in prior[:4]:require((RES/f'data/slavicmyths/recipe/rune_rework_{id}.json
 for item in items:require('\n'+item+'\tmagic\trunes_IV' in (RES/'assets/slavicmyths/creative_catalog.tsv').read_text(),'explicit creative placement '+item)
 require('tier<=4' in source('compat/JeiRunes.java') and 'getAllRecipesFor(RuneCraftRecipe.TYPE.get())' in source('compat/JeiRunes.java'),'JEI IV subtype and recipe discovery')
 require('b.equals(s.get(org.slavicmyths.item.ItemState.RUNE_BASE.get()))' in source('rpg/RuneCraftRecipe.java'),'native recipe matches exact base component')
-require('container.setBlockedDamage(event);org.slavicmyths.rpg.AdvancedRunes.blocked' in source('equipment/mixin/WardBlockMixin.java') and 'getDamageContainer().getBlockedDamage()<=0' in source('rpg/AdvancedRunes.java'),'Counterstrike uses existing final accepted block hook')
+require('container.setBlockedDamage(event);org.slavicmyths.content.runes.AdvancedRunes.blocked' in source('equipment/mixin/WardBlockMixin.java') and 'getDamageContainer().getBlockedDamage()<=0' in source('rpg/AdvancedRunes.java'),'Counterstrike uses existing final accepted block hook')
 require('!CraftRunes.defending(victim,source)' in source('rpg/AdvancedRunes.java'),'IV suppresses III pending/cooldown')
 require('defendedDamage(e.getNewDamage(),absorption)' in source('rpg/CraftRunes.java'),'defense after armor and accounted absorption')
 require('s.attackAt=-1;' in source('rpg/CraftRunes.java') and 'target.getUUID().equals(s.target)' in source('rpg/CraftRunes.java'),'one direct target per attack marker; duplicate Post cannot advance series')

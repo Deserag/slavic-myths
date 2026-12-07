@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import org.slavicmyths.savanna.SteppeArmor;
+import org.slavicmyths.content.armor.savanna.SteppeArmor;
 
 /** Articulated steppe leather, layered pelts and asymmetric shoulders. */
 public final class SteppeArmorModel implements IClientItemExtensions {

@@ -43,7 +43,7 @@ public final class ManualNetherBuildings {
   if(!records.overlapping(bounds).isEmpty()){source.sendFailure(Component.literal("Место уже занято зарегистрированной постройкой."));return 0;}
   for(var at:BlockPos.betweenClosed(a,b)){
    var old=world.getBlockState(at);
-   if(old.hasBlockEntity()||old.is(Blocks.BEDROCK)||org.slavicmyths.rpg.tools.ToolLogOrigins.get(world).blocked(at)||!(org.slavicmyths.worldgen.ManualStructureJobs.natural(old))){source.sendFailure(Component.literal("Защищённый/чужой блок: "+at.toShortString()+" "+old));return 0;}
+   if(old.hasBlockEntity()||old.is(Blocks.BEDROCK)||org.slavicmyths.content.runes.tools.ToolLogOrigins.get(world).blocked(at)||!(org.slavicmyths.worldgen.ManualStructureJobs.natural(old))){source.sendFailure(Component.literal("Защищённый/чужой блок: "+at.toShortString()+" "+old));return 0;}
   }
   java.util.Map<BlockPos,BlockState> foundation;
   try{foundation=org.slavicmyths.worldgen.ManualTerrain.foundation(world,a,b);}catch(IllegalArgumentException failure){source.sendFailure(Component.literal(failure.getMessage()));return 0;}

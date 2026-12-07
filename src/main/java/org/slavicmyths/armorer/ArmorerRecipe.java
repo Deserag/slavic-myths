@@ -63,8 +63,8 @@ public final class ArmorerRecipe implements Recipe<ArmorerInput> {
         if(copyComponents)for(ItemStack stack:input.items())if(ingredients.getFirst().test(stack)) {
             ItemStack result=stack.transmuteCopy(output.getItem(),output.getCount());
             result.applyComponents(output.getComponentsPatch());
-            if(org.slavicmyths.equipment.UniqueEquipment.unique(result) && stack.isDamageableItem() && result.isDamageableItem())
-                result.setDamageValue(org.slavicmyths.equipment.UniqueEquipmentRules.upgradedDamage(stack.getDamageValue(),stack.getMaxDamage(),result.getMaxDamage()));
+            if(org.slavicmyths.content.armor.unique.UniqueEquipment.unique(result) && stack.isDamageableItem() && result.isDamageableItem())
+                result.setDamageValue(org.slavicmyths.content.armor.unique.UniqueEquipmentRules.upgradedDamage(stack.getDamageValue(),stack.getMaxDamage(),result.getMaxDamage()));
             return result;
         }
         return output.copy();

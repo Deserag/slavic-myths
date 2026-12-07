@@ -1,4 +1,5 @@
 package org.slavicmyths.winters;
+import org.slavicmyths.content.accessories.winters.*;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;

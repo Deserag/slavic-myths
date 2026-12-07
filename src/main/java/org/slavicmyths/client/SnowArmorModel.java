@@ -15,7 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import org.slavicmyths.winter.SnowArmor;
+import org.slavicmyths.content.armor.winter.SnowArmor;
 
 /** Stepped ice crown and individually articulated winter armor plates. */
 public final class SnowArmorModel implements IClientItemExtensions {

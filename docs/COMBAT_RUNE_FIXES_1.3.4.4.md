@@ -80,9 +80,9 @@ Production: `build/libs/slavicmyths-1.3.4.4.jar`; SHA256 `488fe8606a920486bb4295
 - `src/main/java/org/slavicmyths/depth/ThrownNet.java`
 - `src/main/java/org/slavicmyths/depth/VodyanoyNetItem.java`
 - `src/main/java/org/slavicmyths/item/SpearItem.java`
-- `src/main/java/org/slavicmyths/rpg/RareRuneRules.java`
-- `src/main/java/org/slavicmyths/rpg/RareRuneRuntime.java`
-- `src/main/java/org/slavicmyths/rpg/RuneVisual.java`
+- `src/main/java/org/slavicmyths/content/runes/RareRuneRules.java`
+- `src/main/java/org/slavicmyths/content/runes/RareRuneRuntime.java`
+- `src/main/java/org/slavicmyths/content/runes/RuneVisual.java`
 - `src/main/resources/assets/slavicmyths/lang/en_us.json`
 - `src/main/resources/assets/slavicmyths/lang/ru_ru.json`
 - `src/main/resources/assets/slavicmyths/models/item/tugarin_sword.json`

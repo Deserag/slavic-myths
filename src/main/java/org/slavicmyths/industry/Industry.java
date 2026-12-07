@@ -1,4 +1,6 @@
 package org.slavicmyths.industry;
+import org.slavicmyths.content.accessories.industry.IndustryAccessories;
+import org.slavicmyths.content.runes.industry.MiningRunes;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

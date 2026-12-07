@@ -64,11 +64,11 @@ public final class ClientSetup {
 
         bus.addListener(org.slavicmyths.navya.NavyaClient::renderers);
 
-        bus.addListener(org.slavicmyths.nethersmithing.client.NetherArmorClient::register);
+        bus.addListener(org.slavicmyths.client.armor.nethersmithing.NetherArmorClient::register);
 
-        bus.addListener(org.slavicmyths.sisters.client.SistersArmorClient::register);
+        bus.addListener(org.slavicmyths.client.armor.sisters.SistersArmorClient::register);
 
-        bus.addListener(org.slavicmyths.nethersmithing.client.NetherArmorGlow::layers);
+        bus.addListener(org.slavicmyths.client.armor.nethersmithing.NetherArmorGlow::layers);
 
         bus.addListener(KalinClient::renderers);
 
@@ -297,7 +297,7 @@ public final class ClientSetup {
 
                     org.slavicmyths.registry.ModItems.PERUNITE_SHIELD.get(),
 
-                    org.slavicmyths.equipment.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") }) {
+                    org.slavicmyths.content.armor.unique.UniqueEquipment.WARD_SHIELD.get(),org.slavicmyths.rewards.RewardContent.item("gift_ilya_shield") }) {
 
                 net.minecraft.client.renderer.item.ItemProperties.register(shield, net.minecraft.resources.ResourceLocation.parse("blocking"),
 
@@ -378,7 +378,7 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(org.slavicmyths.mor.MorContent.BOLT.get(),MorBoltRenderer::new);
 
-        event.registerEntityRenderer(org.slavicmyths.rpg.RuneVisual.TYPE.get(),RuneVisualRenderer::new);
+        event.registerEntityRenderer(org.slavicmyths.content.runes.RuneVisual.TYPE.get(),RuneVisualRenderer::new);
 
         org.slavicmyths.client.HusbandryRenderer.register(event);
 
@@ -545,7 +545,7 @@ public final class ClientSetup {
             event.<org.slavicmyths.rpg.RpgMenu,net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<org.slavicmyths.rpg.RpgMenu>>register(org.slavicmyths.rpg.RpgMenu.TYPE.get(),(menu,inventory,title)->menu.anvil?new RuneAnvilScreen(menu,inventory,title):new RpgScreen(menu,inventory,title));
 
             event.register(org.slavicmyths.yaga.YagaMenu.TYPE.get(),YagaScreen::new);
-            event.register(org.slavicmyths.accessories.ExchangeAccessoryMenu.TYPE.get(),ExchangeAccessoryScreen::new);
+            event.register(org.slavicmyths.content.accessories.ExchangeAccessoryMenu.TYPE.get(),ExchangeAccessoryScreen::new);
 
             event.register(org.slavicmyths.hunt.PouchMenu.TYPE.get(),PouchScreen::new);
 

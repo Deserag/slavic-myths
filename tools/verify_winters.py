@@ -39,11 +39,11 @@ def main():
    for key in ['item.slavicmyths.amulet_two_winters','effect.slavicmyths.nether_aura','winters.slavicmyths.controls','winters.slavicmyths.mode','winters.slavicmyths.cooldown','winters.slavicmyths.aura_3']:need(key in language,'localized '+key)
   for recipe,cat in [('original','equipment'),('copy','misc')]:
    v=json.loads(z.read('data/slavicmyths/recipe/two_winters_'+recipe+'.json'));need(v=={'type':'slavicmyths:two_winters','category':cat},'disjoint recipe category')
- for p in (R/'src/main/java/org/slavicmyths/winters').glob('*.java'):need('net.minecraft.client.' not in p.read_text(encoding='utf-8'),'common/client isolation '+p.name)
- events=(R/'src/main/java/org/slavicmyths/winters/WintersEvents.java').read_text(encoding='utf-8')
+ for p in (R/'src/main/java/org/slavicmyths/content/accessories/winters').glob('*.java'):need('net.minecraft.client.' not in p.read_text(encoding='utf-8'),'common/client isolation '+p.name)
+ events=(R/'src/main/java/org/slavicmyths/content/accessories/winters/WintersEvents.java').read_text(encoding='utf-8')
  need('p.tickCount%20!=0' in events,'bounded periodic inventory checks')
  need(events.count('getEntitiesOfClass(')==1,'one local target search only on cast')
- need('WintersTemplates.get(s).contains' in (R/'src/main/java/org/slavicmyths/winters/WintersRecipe.java').read_text(encoding='utf-8'),'server receipt required')
+ need('WintersTemplates.get(s).contains' in (R/'src/main/java/org/slavicmyths/content/accessories/winters/WintersRecipe.java').read_text(encoding='utf-8'),'server receipt required')
  need('p.removeEffect(MobEffects.WEAKNESS)' not in events,'foreign Weakness not removed')
  result={'status':'PASS','version':'1.9.7','checks':checks,'sha256':sha(J),'baseline_sha256':sha(old),'changed_old_resources':changed,'event_subscribers':subscribers(J),'client_starts':0,'server_starts':0,'runtime':'NOT_RUN','offline':'ten suites; native recipe/metadata, receipt NBT and rules checks are not live game/relog/shift-click tests'}
  O.mkdir(parents=True,exist_ok=True);(O/'resource-gates.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(result,ensure_ascii=False))

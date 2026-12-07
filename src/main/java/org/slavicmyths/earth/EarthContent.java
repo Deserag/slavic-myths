@@ -1,4 +1,5 @@
 package org.slavicmyths.earth;
+import org.slavicmyths.content.runes.earth.EarthRune;
 
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
@@ -35,7 +36,7 @@ public final class EarthContent {
     }
     public static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
     public static SoundEvent sound(String cue){return SOUNDS.get(cue).get();}
-    public static void init(){org.slavicmyths.rpg.RuneDefinition.ALL.put("earth_heart_iii",new org.slavicmyths.rpg.RuneDefinition("earth_heart_iii",Map.of(),Set.of("armor")));}
+    public static void init(){org.slavicmyths.content.runes.RuneDefinition.ALL.put("earth_heart_iii",new org.slavicmyths.content.runes.RuneDefinition("earth_heart_iii",Map.of(),Set.of("armor")));}
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
         e.put(BOSS.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,EarthRules.HEALTH).add(Attributes.MOVEMENT_SPEED,EarthRules.SPEED).add(Attributes.ATTACK_DAMAGE,EarthRules.MELEE_RAW).add(Attributes.FOLLOW_RANGE,38).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.STEP_HEIGHT,1).build());
         e.put(SERVANT.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,EarthRules.SERVANT_HEALTH).add(Attributes.MOVEMENT_SPEED,EarthRules.SERVANT_SPEED).add(Attributes.ATTACK_DAMAGE,EarthRules.SERVANT_RAW).add(Attributes.FOLLOW_RANGE,18).build());

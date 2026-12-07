@@ -91,13 +91,13 @@ public final class MarineNewWeaponGameTests {
   String[] categories={"spear","spear","heavy","staff","shield"};
   for(int i=0;i<items.length;i++){
    var stack=new ItemStack(items[i]);
-   t.assertTrue(org.slavicmyths.rpg.Runes.capacity(stack)==3,"Marine weapon must support three sockets: "+stack);
-   t.assertTrue(org.slavicmyths.rpg.Runes.category(stack).equals(categories[i]),"Wrong rune category: "+stack);
-   String rune=java.util.Arrays.stream(org.slavicmyths.rpg.Runes.IDS).filter(id->org.slavicmyths.rpg.Runes.compatible(stack,id)).findFirst().orElseThrow();
-   t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,3,3,List.of(),rune,true).isEmpty(),"Existing installation rejected rune");
-   org.slavicmyths.rpg.Runes.write(stack,3,List.of(rune));
-   t.assertTrue(org.slavicmyths.rpg.Runes.has(stack.copy(),rune),"Copied weapon lost rune state");
-   t.assertTrue(org.slavicmyths.rpg.Runes.installationReason(1,3,3,List.of(rune,rune,rune),rune,true).length()>0,"Full sockets accepted another rune");
+   t.assertTrue(org.slavicmyths.content.runes.Runes.capacity(stack)==3,"Marine weapon must support three sockets: "+stack);
+   t.assertTrue(org.slavicmyths.content.runes.Runes.category(stack).equals(categories[i]),"Wrong rune category: "+stack);
+   String rune=java.util.Arrays.stream(org.slavicmyths.content.runes.Runes.IDS).filter(id->org.slavicmyths.content.runes.Runes.compatible(stack,id)).findFirst().orElseThrow();
+   t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,3,3,List.of(),rune,true).isEmpty(),"Existing installation rejected rune");
+   org.slavicmyths.content.runes.Runes.write(stack,3,List.of(rune));
+   t.assertTrue(org.slavicmyths.content.runes.Runes.has(stack.copy(),rune),"Copied weapon lost rune state");
+   t.assertTrue(org.slavicmyths.content.runes.Runes.installationReason(1,3,3,List.of(rune,rune,rune),rune,true).length()>0,"Full sockets accepted another rune");
   }
   t.succeed();
  }
@@ -214,13 +214,13 @@ public final class MarineNewWeaponGameTests {
   var world=t.getLevel().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
   var p=FakePlayerFactory.get(world,new GameProfile(UUID.randomUUID(),"AuraRegressionQA"));p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
   p.setHealth(p.getMaxHealth());
-  var state=org.slavicmyths.winters.WintersEvents.data(p);
-  long now=org.slavicmyths.winters.WintersEvents.now(p);
+  var state=org.slavicmyths.content.accessories.winters.WintersEvents.data(p);
+  long now=org.slavicmyths.content.accessories.winters.WintersEvents.now(p);
   state.putLong("AuraStart",now-1300);state.putInt("AuraStage",-1);
-  org.slavicmyths.winters.WintersEvents.aura(p);
-  t.assertTrue(p.hasEffect(org.slavicmyths.winters.WintersContent.AURA),"Survival Nether aura is missing");
-  p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);org.slavicmyths.winters.WintersEvents.aura(p);
-  t.assertTrue(!p.hasEffect(org.slavicmyths.winters.WintersContent.AURA)&&!state.contains("AuraStart"),"Creative retains Nether punishment");
+  org.slavicmyths.content.accessories.winters.WintersEvents.aura(p);
+  t.assertTrue(p.hasEffect(org.slavicmyths.content.accessories.winters.WintersContent.AURA),"Survival Nether aura is missing");
+  p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);org.slavicmyths.content.accessories.winters.WintersEvents.aura(p);
+  t.assertTrue(!p.hasEffect(org.slavicmyths.content.accessories.winters.WintersContent.AURA)&&!state.contains("AuraStart"),"Creative retains Nether punishment");
   p.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=140) public static void morovoyFireZmeyFinishesDeathAndDisappears(GameTestHelper t){

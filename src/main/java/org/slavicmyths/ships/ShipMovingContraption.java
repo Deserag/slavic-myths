@@ -36,7 +36,7 @@ public final class ShipMovingContraption {
     private double rudderEfficiency;
     private double extraMass;
     private final Set<BlockPos> openDoors = new HashSet<>();
-    private final int waterlineY;
+    private int waterlineY;
     private TravelMode mode;
     private double airY, verticalSpeed, fuelReserve;
     private double flightSize = 1D, sailHelp;
@@ -60,16 +60,44 @@ public final class ShipMovingContraption {
             (from, to) -> from == to || ShipMovingClearance.clearAirSweep(world,
                 new ShipRigidMotion.SpatialPose(pose().x(), from, pose().z(), pose().yaw(), 0, 0),
                 new ShipRigidMotion.SpatialPose(pose().x(), to, pose().z(), pose().yaw(), 0, 0), palette));
-        double previousY = airY;
         airY = step.y(); verticalSpeed = step.velocity();
-        if (powered && lift < 0 && airY <= waterlineY + .08D && previousY >= waterlineY
-                && ShipMovingClearance.clearPose(world, pose(), waterlineY, palette)) {
-            mode = TravelMode.WATER; airY = waterlineY; verticalSpeed = 0D;
-            motion.disableFlightSpeed();
-        }
+        if (lift < 0 || verticalSpeed < 0D) tryWaterLanding(world);
         if (powered) fuelReserve = Math.max(0D, fuelReserve -
             ShipAirMotion.fuelPerTick(flightSize, sailHelp, cruising, lift > 0));
     }
+    /**
+     * Land at the actual current water level, not just at the height of the
+     * departure point. The full existing water clearance must still pass.
+     * Never teleport a ship down from altitude or materialize it on land.
+     */
+    public boolean tryWaterLanding(ServerLevel world) {
+        if (mode != TravelMode.AIR || !detached || parked) return false;
+        int target = (int)Math.round(airY);
+        if (Math.abs(airY - target) > ShipAirMotion.MAX_RISE) return false;
+        BlockPos below = BlockPos.containing(pose().x(), target - 1, pose().z());
+        if (!world.hasChunkAt(below)
+                || !world.getFluidState(below).is(net.minecraft.tags.FluidTags.WATER)
+                || !ShipMovingClearance.clearPose(world, pose(), target, palette)) return false;
+        waterlineY = target;
+        mode = TravelMode.WATER;
+        airY = target;
+        verticalSpeed = 0D;
+        motion.disableFlightSpeed();
+        return true;
+    }
+
+    public boolean tryWaterLandingAtRest(ServerLevel world) {
+        return Math.abs(verticalSpeed) <= .02D && tryWaterLanding(world);
+    }
+
+    public boolean canPackGrounded(ServerLevel world) {
+        return mode == TravelMode.AIR && detached && !parked
+                && Math.abs(verticalSpeed) <= .02D
+                && Math.abs(motion.speed()) <= .006D
+                && Math.abs(motion.angularVelocity()) <= .12D
+                && ShipMovingClearance.groundedForPacking(world, spatialPose(), palette);
+    }
+
     private final ShipRigidMotion motion;
     private boolean detached;
     private boolean parked;
@@ -333,10 +361,15 @@ public final class ShipMovingContraption {
      * swept-volume validation, and persist in the normal ship save payload.
      */
     public boolean placeMovingCargo(ServerLevel world, BlockPos local, BlockState state) {
+        return placeMovingCargo(world, local, state, true);
+    }
+
+    public boolean placeMovingCargo(ServerLevel world, BlockPos local, BlockState state,
+            boolean mergeChest) {
         if (mode == TravelMode.AIR || modular == null || world == null || !detached || parked
                 || local == null || state == null) return false;
         ListTag next = ShipModularBlockHull.withAddedMovingCargo(
-                world, modular, cargo, local, state);
+                world, modular, cargo, local, state, mergeChest);
         if (next == null) return false;
         Map<BlockPos, BlockState> nextPalette =
                 ShipModularBlockHull.localMotionPalette(modular, next);
@@ -357,6 +390,27 @@ public final class ShipMovingContraption {
             }
         }
         return true;
+    }
+
+    public boolean toggleTrapdoor(BlockPos local) {
+        if (modular == null || !detached || parked || local == null) return false;
+        BlockState state = palette.get(local);
+        if (state == null || !(state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock)
+                || state.is(net.minecraft.world.level.block.Blocks.IRON_TRAPDOOR)) return false;
+        var property = net.minecraft.world.level.block.TrapDoorBlock.OPEN;
+        BlockState changed = state.setValue(property, !state.getValue(property));
+        for (int i = 0; i < cargo.size(); i++) {
+            CompoundTag row = cargo.getCompound(i).copy();
+            if (row.getInt("Kind") != 6 || row.getInt("X") != local.getX()
+                    || row.getInt("Y") != local.getY() || row.getInt("Z") != local.getZ()) continue;
+            CompoundTag properties = row.getCompound("State");
+            properties.putString("open", Boolean.toString(changed.getValue(property)));
+            row.put("State", properties);
+            cargo.set(i, row);
+            palette.put(local, changed);
+            return true;
+        }
+        return false;
     }
 
     public boolean toggleDoor(BlockPos local) {

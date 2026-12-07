@@ -1,4 +1,6 @@
 package org.slavicmyths.finist;
+import org.slavicmyths.content.accessories.finist.FinistQuiver;
+import org.slavicmyths.content.accessories.finist.GreyPackRing;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModItems;

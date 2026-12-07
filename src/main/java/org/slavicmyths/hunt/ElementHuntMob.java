@@ -121,7 +121,7 @@ public final class ElementHuntMob extends HuntMob {
   // A combat copy has no kill score, vanilla kill statistic, quest callback, loot or XP.
   // Avoid LivingEntity.die entirely: cancelling only loot events would still award kills.
   if(morClone()){if(dead)return;dead=true;setHealth(0);mor.cleanup();cue(SoundEvents.FIRE_EXTINGUISH);getNavigation().stop();setDeltaMovement(Vec3.ZERO);setPose(Pose.DYING);if(!level().isClientSide)level().broadcastEntityEvent(this,(byte)3);return;}
-  boolean before=dead;super.die(d);if(!before&&dead&&!level().isClientSide){cue(serpent()?SoundEvents.FIRE_EXTINGUISH:SoundEvents.ELYTRA_FLYING);if(d.getEntity() instanceof Player)org.slavicmyths.item.FolkAccessoryItem.award((LivingEntity)d.getEntity(),serpent()?"fire_in_the_sky":"catch_the_wind");}
+  boolean before=dead;super.die(d);if(!before&&dead&&!level().isClientSide){cue(serpent()?SoundEvents.FIRE_EXTINGUISH:SoundEvents.ELYTRA_FLYING);if(d.getEntity() instanceof Player)org.slavicmyths.content.accessories.FolkAccessoryItem.award((LivingEntity)d.getEntity(),serpent()?"fire_in_the_sky":"catch_the_wind");}
  }
  @Override protected void tickDeath(){if(!morClone()){super.tickDeath();return;}deathTime++;if(deathTime>=10&&!level().isClientSide){((ServerLevel)level()).sendParticles(org.slavicmyths.mor.MorContent.SPARK.get(),getX(),getY()+.5,getZ(),8,.4,.3,.4,.01);remove(RemovalReason.KILLED);}}
  @Override public void setCustomName(net.minecraft.network.chat.Component name){if(morClone()&&name!=null)return;super.setCustomName(name);}

@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slavicmyths.netherstructures.NetherBridgeTerrain;
-import org.slavicmyths.rpg.tools.ToolLogOrigins;
+import org.slavicmyths.content.runes.tools.ToolLogOrigins;
 import org.slavicmyths.worldgen.ManualStructureRecords;
 
 /**

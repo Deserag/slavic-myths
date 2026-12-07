@@ -1,4 +1,11 @@
 package org.slavicmyths.rpg;
+import org.slavicmyths.content.runes.AdvancedRunes;
+import org.slavicmyths.content.runes.CraftRunes;
+import org.slavicmyths.content.runes.RuneBalance;
+import org.slavicmyths.content.runes.RuneDefinition;
+import org.slavicmyths.content.runes.RuneEffects;
+import org.slavicmyths.content.runes.RuneRuntime;
+import org.slavicmyths.content.runes.Runes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
@@ -35,7 +42,7 @@ public final class RpgEvents {
  }
  @SubscribeEvent public static void blockConfirmation(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
   if(!(e.getEntity() instanceof ServerPlayer))return;
-  org.slavicmyths.rpg.tools.ToolRuneRuntime.tick((ServerPlayer)e.getEntity());CraftRunes.tick((ServerPlayer)e.getEntity());RuneEffects.finishShock((ServerPlayer)e.getEntity());
+  org.slavicmyths.content.runes.tools.ToolRuneRuntime.tick((ServerPlayer)e.getEntity());CraftRunes.tick((ServerPlayer)e.getEntity());RuneEffects.finishShock((ServerPlayer)e.getEntity());
   if(!e.getEntity().getPersistentData().contains("SlavicPendingBlock"))return;
   ServerPlayer p=(ServerPlayer)e.getEntity();CompoundTag n=p.getPersistentData().getCompound("SlavicPendingBlock");p.getPersistentData().remove("SlavicPendingBlock");
   if(p.getStats().getValue(Stats.CUSTOM.get(Stats.DAMAGE_BLOCKED_BY_SHIELD))<=n.getInt("Before"))return;Entity a=p.level().getEntity(n.getInt("Attacker"));RuneEffects.block(p,a instanceof LivingEntity?(LivingEntity)a:null,org.slavicmyths.item.ItemState.snapshot(p.registryAccess(),n.getCompound("Shield")));

@@ -3,11 +3,11 @@ on:
   push:
     branches: [integration/ocean-updates]
     paths:
-      - 'src/main/java/org/slavicmyths/marine/MarineRunes.java'
+      - 'src/main/java/org/slavicmyths/content/runes/marine/MarineRunes.java'
       - 'src/main/java/org/slavicmyths/marine/MarineConsumables.java'
-      - 'src/main/java/org/slavicmyths/rpg/Runes.java'
-      - 'src/main/java/org/slavicmyths/rpg/RuneDefinition.java'
-      - 'src/main/java/org/slavicmyths/rpg/RuneRework.java'
+      - 'src/main/java/org/slavicmyths/content/runes/Runes.java'
+      - 'src/main/java/org/slavicmyths/content/runes/RuneDefinition.java'
+      - 'src/main/java/org/slavicmyths/content/runes/RuneRework.java'
       - 'src/main/java/org/slavicmyths/SlavicMyths.java'
       - 'src/main/resources/assets/slavicmyths/lang/**'
       - 'src/main/resources/assets/slavicmyths/creative_catalog.tsv'

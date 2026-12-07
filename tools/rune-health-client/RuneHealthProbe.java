@@ -16,8 +16,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
-import org.slavicmyths.rpg.Runes;
-import org.slavicmyths.item.ArmorSetHealth;
+import org.slavicmyths.content.runes.Runes;
+import org.slavicmyths.content.armor.ArmorSetHealth;
 /** Opt-in real client, disposable world; never in production JAR. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class RuneHealthProbe {

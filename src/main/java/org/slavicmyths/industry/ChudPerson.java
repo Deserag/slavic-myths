@@ -1,4 +1,6 @@
 package org.slavicmyths.industry;
+import org.slavicmyths.content.accessories.industry.IndustryAccessories;
+import org.slavicmyths.content.runes.industry.MiningRunes;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

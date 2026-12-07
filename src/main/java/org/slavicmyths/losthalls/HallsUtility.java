@@ -16,11 +16,11 @@ public final class HallsUtility {
  public static final class TuningFork extends Item {
   public TuningFork(){super(new Properties().stacksTo(1));}
   @Override public InteractionResultHolder<ItemStack> use(Level w,Player p,InteractionHand h){
-   ItemStack stack=p.getItemInHand(h);if(p.getCooldowns().isOnCooldown(this)||org.slavicmyths.rpg.PathData.data(p).getLong("HallsForkReady")>org.slavicmyths.rpg.RareRuneRuntime.now(p))return InteractionResultHolder.fail(stack);
+   ItemStack stack=p.getItemInHand(h);if(p.getCooldowns().isOnCooldown(this)||org.slavicmyths.rpg.PathData.data(p).getLong("HallsForkReady")>org.slavicmyths.content.runes.RareRuneRuntime.now(p))return InteractionResultHolder.fail(stack);
    if(w instanceof ServerLevel server){
     var found=server.dimension().equals(Level.NETHER)?LostHallsRooms.get(server).nearest(p.blockPosition(),at->server.hasChunkAt(at)&&server.isEmptyBlock(at)&&server.isEmptyBlock(at.above())&&server.getFluidState(at).isEmpty()&&server.getBlockState(at.below()).isFaceSturdy(server,at.below(),Direction.UP)):java.util.Optional.<LostHallsRooms.Node>empty();
     p.displayClientMessage(found.map(n->Component.translatable("halls.fork.found",n.anchor().getX(),n.anchor().getY(),n.anchor().getZ())).orElseGet(()->Component.translatable("halls.fork.none")),true);
-    w.playSound(null,p.blockPosition(),found.isPresent()?SoundEvents.AMETHYST_BLOCK_CHIME:SoundEvents.AMETHYST_BLOCK_HIT,SoundSource.PLAYERS,.6F,found.isPresent()?1.1F:.6F);p.getCooldowns().addCooldown(this,400);org.slavicmyths.rpg.PathData.data(p).putLong("HallsForkReady",org.slavicmyths.rpg.RareRuneRuntime.now(p)+400);
+    w.playSound(null,p.blockPosition(),found.isPresent()?SoundEvents.AMETHYST_BLOCK_CHIME:SoundEvents.AMETHYST_BLOCK_HIT,SoundSource.PLAYERS,.6F,found.isPresent()?1.1F:.6F);p.getCooldowns().addCooldown(this,400);org.slavicmyths.rpg.PathData.data(p).putLong("HallsForkReady",org.slavicmyths.content.runes.RareRuneRuntime.now(p)+400);
    }return InteractionResultHolder.sidedSuccess(stack,w.isClientSide);
   }
  }

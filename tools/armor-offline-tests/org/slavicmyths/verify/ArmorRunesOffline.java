@@ -4,7 +4,7 @@ import java.util.*;
 import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import org.slavicmyths.item.ItemState.RuneState;
 import net.minecraft.nbt.NbtOps;
 import io.netty.buffer.Unpooled;
@@ -21,7 +21,7 @@ public final class ArmorRunesOffline {
    int cap=entry.getValue();var installed=new ArrayList<String>();
    for(int i=0;i<cap;i++){
     String id=Runes.IDS[i];check(Runes.installationReason(1,cap,cap,installed,id,true).isEmpty(),"Admit "+entry.getKey());installed.add(id);
-    check(Runes.installationReason(1,cap,cap,installed,id,true).equals(org.slavicmyths.rpg.RuneBalance.modern(id)?(installed.size()>=cap?"socket_full":""):"duplicate_rune"),"Duplicate admission");
+    check(Runes.installationReason(1,cap,cap,installed,id,true).equals(org.slavicmyths.content.runes.RuneBalance.modern(id)?(installed.size()>=cap?"socket_full":""):"duplicate_rune"),"Duplicate admission");
    }
    check(Runes.installationReason(1,cap,cap,installed,Runes.IDS[cap],true).equals(cap==0?"unsupported":"socket_full"),"Limit "+entry.getKey());
    if(cap>0){
@@ -32,7 +32,7 @@ public final class ArmorRunesOffline {
     check(Runes.installationReason(1,cap,3,installed,Runes.IDS[cap],true).equals("socket_full"),"Forged overflow");
    }
   }
-  for(int slots=0;slots<=3;slots++)for(int occupied=0;occupied<=slots;occupied++){
+  for(int slots=0;slots<=4;slots++)for(int occupied=0;occupied<=slots;occupied++){
    var ids=new ArrayList<>(Arrays.asList(Runes.IDS).subList(0,occupied));var state=new RuneState(slots,ids);ids.clear();
    check(state.runes().size()==occupied,"Immutable caller list");
    try{state.runes().add("wind");throw new AssertionError("Mutable list");}catch(UnsupportedOperationException expected){checks++;}
@@ -40,7 +40,9 @@ public final class ArmorRunesOffline {
    check(RuneState.CODEC.parse(NbtOps.INSTANCE,RuneState.CODEC.encodeStart(NbtOps.INSTANCE,state).getOrThrow()).getOrThrow().equals(state),"NBT roundtrip");
    var codec=ByteBufCodecs.fromCodec(RuneState.CODEC);var buf=Unpooled.buffer();try{codec.encode(buf,state);check(codec.decode(buf).equals(state),"Packet roundtrip");}finally{buf.release();}
   }
-  for(String invalid:List.of("{\"slots\":4,\"runes\":[]}","{\"slots\":0,\"runes\":[\"life\"]}","{\"slots\":1,\"runes\":[\"life\",\"wind\"]}","{\"slots\":3,\"runes\":[\"life\",\"life\"]}"))check(RuneState.CODEC.parse(JsonOps.INSTANCE,JsonParser.parseString(invalid)).error().isPresent(),"Invalid component");
+  for(String invalid:List.of("{\"slots\":5,\"runes\":[]}","{\"slots\":0,\"runes\":[\"life\"]}","{\"slots\":1,\"runes\":[\"life\",\"wind\"]}","{\"slots\":-1,\"runes\":[]}"))check(RuneState.CODEC.parse(JsonOps.INSTANCE,JsonParser.parseString(invalid)).error().isPresent(),"Invalid component");
+  var repeated=new RuneState(4,List.of("life","life"));
+  check(RuneState.CODEC.parse(JsonOps.INSTANCE,RuneState.CODEC.encodeStart(JsonOps.INSTANCE,repeated).getOrThrow()).getOrThrow().equals(repeated),"Repeated rune persistence preserved");
   System.out.println("ARMOR_OFFLINE_CHECKS="+checks);
  }
 }

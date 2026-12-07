@@ -43,7 +43,7 @@ public final class ClassUltimateRuntime {
         var a=new Action(p,u);LivingEntity t;
         switch(u.skill()){
             case "earth_thunder"->{if(!p.onGround()||enemies(p,p.position(),8,1).isEmpty()){feedback(p,"position");return false;}p.setDeltaMovement(p.getDeltaMovement().add(0,.8,0));p.hurtMarked=true;}
-            case "unyielding_flurry"->{if(!java.util.Set.of("sword","dagger","spear","heavy").contains(org.slavicmyths.rpg.Runes.category(p.getMainHandItem()))){feedback(p,"weapon");return false;}}
+            case "unyielding_flurry"->{if(!java.util.Set.of("sword","dagger","spear","heavy").contains(org.slavicmyths.content.runes.Runes.category(p.getMainHandItem()))){feedback(p,"weapon");return false;}}
             case "living_wall"->{if(!p.isBlocking()||!(p.getUseItem().getItem() instanceof ShieldItem)){feedback(p,"shield");return false;}}
             case "banner_of_druzhina"->{t=target(p,10);a.target=t==null?null:t.getUUID();a.members.add(p.getUUID());for(var ally:p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(10),v->v!=p&&v.isAlive()&&friendly(p,v)&&p.distanceToSqr(v)<=100&&p.hasLineOfSight(v)).stream().sorted(Comparator.comparingDouble(p::distanceToSqr)).limit(5).toList()){a.members.add(ally.getUUID());if(ally instanceof Mob mob&&!(ally instanceof Villager)&&t!=null&&CombatTargeting.canAttack(mob,t)){a.previous.put(mob.getUUID(),mob.getTarget()==null?new UUID(0,0):mob.getTarget().getUUID());mob.setTarget(t);}}}
             case "sacred_circle"->{}

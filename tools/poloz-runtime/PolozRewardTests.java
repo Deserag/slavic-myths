@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.poloz.*;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 @GameTestHolder("slavicmyths_poloz") @PrefixGameTestTemplate(false)
 public final class PolozRewardTests {
  @GameTest(template="empty",timeoutTicks=30,batch="poloz_rewards") public static void upgradeComponents(GameTestHelper t){

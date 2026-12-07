@@ -1,6 +1,6 @@
 package org.slavicmyths.content.weapons.desert;
 
-import org.slavicmyths.desert.RegionalDesertAccessories;
+import org.slavicmyths.content.accessories.desert.RegionalDesertAccessories;
 
 import java.util.List;
 import java.util.LinkedHashSet;

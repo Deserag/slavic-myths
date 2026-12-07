@@ -4,7 +4,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.slavicmyths.winters.*;
+import org.slavicmyths.content.accessories.winters.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class WintersClient {
  @SubscribeEvent public static void tooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e){

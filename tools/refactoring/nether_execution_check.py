@@ -12,7 +12,7 @@ for name, entry in fixture["files"].items():
     old_header = "package org.slavicmyths.nethersmithing;\n"
     if name == "InfernalBow.java":
         old_header += "\n"
-    old_header += "import org.slavicmyths.nethersmithing.NetherWeaponSpec.Effects;\n"
+    old_header += "import org.slavicmyths.content.weapons.nether.NetherWeaponSpec.Effects;\n"
     s = re.sub(r"\Apackage org\.slavicmyths\.content\.weapons\.nether;[\s\S]*?"
                r"import org\.slavicmyths\.content\.weapons\.nether\.NetherWeaponSpec\.Effects;\n",
                lambda _: old_header, s, count=1)

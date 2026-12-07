@@ -1,4 +1,6 @@
 package org.slavicmyths.dungeon;
+import org.slavicmyths.content.runes.Runes;
+import org.slavicmyths.content.runes.TrialRunes;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;

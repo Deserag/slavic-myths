@@ -1,5 +1,6 @@
 import java.util.*;
 import org.slavicmyths.rpg.*;
+import org.slavicmyths.content.runes.*;
 import org.slavicmyths.item.ItemState.RuneState;
 import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonParser;
@@ -53,6 +54,18 @@ public class RunesCraftOffline {
   check(!CraftRuneRules.forest(10,20,119,0,0)&&CraftRuneRules.forest(10,20,120,0,0)&&!CraftRuneRules.forest(10.01,20,120,0,0)&&!CraftRuneRules.forest(0,20,120,0,0)&&!CraftRuneRules.forest(10,20,120,0,121),"forest health/quiet/CD");
   var healing=new CraftRuneRules.Healing();healing.start(120);int pulses=0;for(int t=120;t<=500;t++){boolean pulse=healing.pulse(t);if(pulse){pulses++;check(t==120+60*pulses,"three-second cadence");}}check(pulses==4,"exact four HP");healing.start(1000);check(healing.pulse(1060),"first heal");healing.stop();check(!healing.pulse(1200),"damage/equipment cancellation");
   check(AdvancedRuneRules.lastStand(7,20,1,true),"previous agreed III threshold preserved");near(AdvancedRuneRules.mining(false,true,true),1.30,"previous III cap preserved");
+  var missing=new TreeSet<>(RuneKey.IDS);missing.removeAll(RuneDefinition.ALL.keySet());
+  check(missing.equals(Set.of("mining_1","mining_2","fortune_1","ominous_aura","earth_heart_iii")),"only original late registry contributors are absent before module init");
+  check(RuneDefinition.ALL.size()==100,"original bootstrap registry count");
+  for(var entry:RuneDefinition.ALL.entrySet())check(RuneKey.IDS.contains(entry.getKey())&&entry.getKey().equals(entry.getValue().id()),"native registry identity parity");
+  for(var definition:LegacyRuneDefinitions.DEFINITIONS)check(RuneDefinition.ALL.get(definition.id()).parameters().equals(definition.parameters())&&RuneDefinition.ALL.get(definition.id()).categories().equals(definition.categories()),"native legacy parameter facade parity");
+  var extension=new RuneDefinition("offline_extension",Map.of(),Set.of("sword"));
+  try {RuneDefinition.ALL.put(extension.id(),extension);check(RuneDefinition.ALL.get(extension.id())==extension,"legacy late registry extension API remains live");}
+  finally {RuneDefinition.ALL.remove(extension.id());}
+  String firstId=Runes.IDS[0];
+  try {Runes.IDS[0]="offline_extension";check(Runes.installationReason(1,3,3,List.of(),"offline_extension",true).isEmpty(),"admission observes legacy live ID adapter");check(Runes.installationReason(1,3,3,List.of(),firstId,true).equals("need_rune"),"admission does not silently substitute immutable bootstrap snapshot");}
+  finally {Runes.IDS[0]=firstId;}
+  check(RuneKey.IDS.get(0).equals(firstId),"immutable identity catalog unaffected by compatibility array mutation");
   System.out.println("RUNES_CRAFT_OFFLINE_CHECKS="+checks);
  }
 }

@@ -189,6 +189,6 @@ public final class CombatTargeting {
     public static boolean isThreatToSettlement(LivingEntity defender,LivingEntity target){return isEnemy(defender,target,Context.SETTLEMENT);}
     public static boolean isHostileCombatTarget(LivingEntity owner,LivingEntity target){return isHostileTo(owner,target);}
     public static boolean isHostileTo(LivingEntity owner,LivingEntity target){return isEnemy(owner,target,Context.ACQUIRE);}
-    public static boolean controlResistant(LivingEntity target){return org.slavicmyths.rpg.classes.ClassControl.resistant(target)||target.getType().is(org.slavicmyths.rpg.RareRuneRuntime.IMMUNE);}
+    public static boolean controlResistant(LivingEntity target){return org.slavicmyths.rpg.classes.ClassControl.resistant(target)||target.getType().is(org.slavicmyths.content.runes.RareRuneRuntime.IMMUNE);}
     private CombatTargeting(){}
 }

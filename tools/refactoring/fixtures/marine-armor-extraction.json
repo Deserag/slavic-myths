@@ -1,0 +1,62 @@
+[
+  [
+    "MarineArmorDefinition.MATERIAL_ID",
+    "\"marine_armor\""
+  ],
+  [
+    "MarineArmorDefinition.ENCHANTMENT_VALUE, SoundEvents",
+    "18, SoundEvents"
+  ],
+  [
+    "MarineArmorDefinition.TOUGHNESS, MarineArmorDefinition.KNOCKBACK_RESISTANCE",
+    "3F, 0.05F"
+  ],
+  [
+    "MarineArmorDefinition.HELMET.itemId()",
+    "\"tide_helmet\""
+  ],
+  [
+    "ArmorItem.Type.HELMET, MarineArmorDefinition.HELMET.defense()",
+    "ArmorItem.Type.HELMET, 3"
+  ],
+  [
+    "ArmorItem.Type.HELMET, MarineArmorDefinition.HELMET.durability()",
+    "ArmorItem.Type.HELMET, 407"
+  ],
+  [
+    "MarineArmorDefinition.CHESTPLATE.itemId()",
+    "\"abyss_chestplate\""
+  ],
+  [
+    "ArmorItem.Type.CHESTPLATE, MarineArmorDefinition.CHESTPLATE.defense()",
+    "ArmorItem.Type.CHESTPLATE, 9"
+  ],
+  [
+    "ArmorItem.Type.CHESTPLATE, MarineArmorDefinition.CHESTPLATE.durability()",
+    "ArmorItem.Type.CHESTPLATE, 592"
+  ],
+  [
+    "MarineArmorDefinition.LEGGINGS.itemId()",
+    "\"storm_leggings\""
+  ],
+  [
+    "ArmorItem.Type.LEGGINGS, MarineArmorDefinition.LEGGINGS.defense()",
+    "ArmorItem.Type.LEGGINGS, 7"
+  ],
+  [
+    "ArmorItem.Type.LEGGINGS, MarineArmorDefinition.LEGGINGS.durability()",
+    "ArmorItem.Type.LEGGINGS, 555"
+  ],
+  [
+    "MarineArmorDefinition.BOOTS.itemId()",
+    "\"waterwalk_boots\""
+  ],
+  [
+    "ArmorItem.Type.BOOTS, MarineArmorDefinition.BOOTS.defense()",
+    "ArmorItem.Type.BOOTS, 3"
+  ],
+  [
+    "ArmorItem.Type.BOOTS, MarineArmorDefinition.BOOTS.durability()",
+    "ArmorItem.Type.BOOTS, 481"
+  ]
+]

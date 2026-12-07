@@ -56,7 +56,7 @@ public final class ItemState {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RuneState>> RUNES = component("runes", RuneState.CODEC);
     public static final Codec<List<String>> LEGACY_RUNE_SPECIALS_CODEC=RuneState.LEGACY_SPECIALS_CODEC;
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> LEGACY_RUNE_SPECIALS=component("legacy_rune_specials",LEGACY_RUNE_SPECIALS_CODEC);
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<org.slavicmyths.rpg.RuneBase>> RUNE_BASE = component("rune_base", org.slavicmyths.rpg.RuneBase.CODEC);
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<org.slavicmyths.content.runes.RuneBase>> RUNE_BASE = component("rune_base", org.slavicmyths.content.runes.RuneBase.CODEC);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<HuntTarget>> HUNT_TARGET = component("hunt_target", TARGET_CODEC);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> CLOTH_READY = component("cloth_ready", Codec.LONG);
     private static final Codec<ItemContainerContents> NINE_SLOTS = ItemContainerContents.CODEC.validate(contents ->
@@ -96,7 +96,7 @@ public final class ItemState {
         CompoundTag old = legacy(stack).getCompound("SlavicRunes");
         int slots = Math.clamp(old.getInt("Slots"),0,4);
         List<String> ids = new ArrayList<>(); ListTag list = old.getList("Runes",Tag.TAG_STRING);
-        for (int i=0;i<list.size() && ids.size()<slots;i++) if (java.util.Arrays.asList(org.slavicmyths.rpg.Runes.IDS).contains(list.getString(i))) ids.add(list.getString(i));
+        for (int i=0;i<list.size() && ids.size()<slots;i++) if (java.util.Arrays.asList(org.slavicmyths.content.runes.Runes.IDS).contains(list.getString(i))) ids.add(list.getString(i));
         return new RuneState(slots,ids);
     }
     public static void runes(ItemStack stack, int slots, List<String> ids) {

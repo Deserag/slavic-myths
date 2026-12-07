@@ -54,7 +54,7 @@ public final class ZnakharDolls {
         CustomData.update(DataComponents.CUSTOM_DATA,out,n->{n.putUUID(SAMPLE,source.getUUID(SAMPLE));n.putString(NAME,source.getString(NAME));});
         return out;
     }
-    private static boolean protectedTarget(LivingEntity e){return e.getType().is(CombatTargeting.BOSS)||e.getType().is(CombatTargeting.PROXY)||CombatTargeting.sceneProtected(e)||org.slavicmyths.rpg.AdvancedRunes.boss(e);}
+    private static boolean protectedTarget(LivingEntity e){return e.getType().is(CombatTargeting.BOSS)||e.getType().is(CombatTargeting.PROXY)||CombatTargeting.sceneProtected(e)||org.slavicmyths.content.runes.AdvancedRunes.boss(e);}
     private static CompoundTag persisted(Player p){
         var root=p.getPersistentData();
         if(!root.contains(Player.PERSISTED_NBT_TAG,10))root.put(Player.PERSISTED_NBT_TAG,new CompoundTag());

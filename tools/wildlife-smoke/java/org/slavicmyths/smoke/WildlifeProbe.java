@@ -51,7 +51,7 @@ public class WildlifeProbe {
    slot("charm",0,new net.minecraft.item.ItemStack(org.slavicmyths.registry.ModItems.RETRIBUTION_CHARM.get()));
    player.setGameMode(GameType.SURVIVAL);player.invulnerableTime=0;player.hurt(net.minecraft.util.DamageSource.GENERIC,1000);
    check(player.isAlive()&&player.getHealth()==4,"lethal damage prevented");
-   check(org.slavicmyths.item.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.RETRIBUTION_CHARM.get()).isEmpty(),"death charm consumed exactly once");player.setGameMode(GameType.CREATIVE);
+   check(org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.RETRIBUTION_CHARM.get()).isEmpty(),"death charm consumed exactly once");player.setGameMode(GameType.CREATIVE);
   }
   if(serverTicks==800){
    slot("necklace",0,new net.minecraft.item.ItemStack(org.slavicmyths.registry.ModItems.VELES_AMULET.get()));
@@ -87,11 +87,11 @@ public class WildlifeProbe {
    player.setGameMode(GameType.SURVIVAL);player.invulnerableTime=0;player.hurt(net.minecraft.util.DamageSource.OUT_OF_WORLD,1000);
   }
   if(serverTicks==1630)player=player.server.getPlayerList().respawn(player,false);
-  if(serverTicks==1640){check(!org.slavicmyths.item.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"keepInventory retains ring after actual death and respawn");player.teleportTo(player.getLevel(),0,151,4,180,0);}
+  if(serverTicks==1640){check(!org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"keepInventory retains ring after actual death and respawn");player.teleportTo(player.getLevel(),0,151,4,180,0);}
   if(serverTicks==1700){player.getLevel().getGameRules().getRule(net.minecraft.world.GameRules.RULE_KEEPINVENTORY).set(false,player.server);player.invulnerableTime=0;player.hurt(net.minecraft.util.DamageSource.OUT_OF_WORLD,1000);}
   if(serverTicks==1710)player=player.server.getPlayerList().respawn(player,false);
   if(serverTicks==1720){
-   check(org.slavicmyths.item.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"normal death removes ring from accessory slot");
+   check(org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"normal death removes ring from accessory slot");
    player.setGameMode(GameType.CREATIVE);player.teleportTo(player.getLevel(),0,151,4,180,0);slot("ring",0,new net.minecraft.item.ItemStack(org.slavicmyths.registry.ModItems.PERUN_RING.get()));player.getPersistentData().putBoolean("WildlifeEquipmentSaved",true);
   }
  }
@@ -100,7 +100,7 @@ public class WildlifeProbe {
   top.theillusivec4.curios.api.CuriosApi.getCuriosHelper().getCuriosHandler(player).ifPresent(h->{check(h.getCurios().containsKey(name),"slot "+name);h.getCurios().get(name).getStacks().setStackInSlot(index,stack);});
  }
  private void equipmentStart(){
-  if(player.getPersistentData().getBoolean("WildlifeEquipmentSaved"))check(!org.slavicmyths.item.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"ring survived real client restart");
+  if(player.getPersistentData().getBoolean("WildlifeEquipmentSaved"))check(!org.slavicmyths.content.accessories.FolkAccessoryItem.equipped(player,org.slavicmyths.registry.ModItems.PERUN_RING.get()).isEmpty(),"ring survived real client restart");
   slot("ring",0,new net.minecraft.item.ItemStack(org.slavicmyths.registry.ModItems.PERUN_RING.get()));
   slot("ring",1,new net.minecraft.item.ItemStack(org.slavicmyths.registry.ModItems.RESIN_RING.get()));
   player.getLevel().getGameRules().getRule(net.minecraft.world.GameRules.RULE_NATURAL_REGENERATION).set(false,player.server);

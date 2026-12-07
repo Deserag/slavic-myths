@@ -128,7 +128,7 @@ Resolver использует восемь nature tags; кеширует тол�
 | slavicmyths:poloz_glob | нет | NO_PHYSIOLOGY | — | src/main/java/org/slavicmyths/poloz/PolozContent.java:12 |
 | slavicmyths:poloz_stone_spike | нет | NO_PHYSIOLOGY | — | src/main/java/org/slavicmyths/poloz/PolozContent.java:13 |
 | slavicmyths:poludnitsa | да | SPIRIT | — | src/main/java/org/slavicmyths/registry/ModEntities.java:27 |
-| slavicmyths:rune_visual | нет | NO_PHYSIOLOGY | — | src/main/java/org/slavicmyths/rpg/RuneVisual.java:20 |
+| slavicmyths:rune_visual | нет | NO_PHYSIOLOGY | — | src/main/java/org/slavicmyths/content/runes/RuneVisual.java:20 |
 | slavicmyths:rusalka | да | SPIRIT | WATER_AFFINITY | src/main/java/org/slavicmyths/registry/ModEntities.java:99 |
 | slavicmyths:serpent_projection | да | PROJECTION | BLOODLESS, PROJECTION | src/main/java/org/slavicmyths/registry/ModEntities.java:116 |
 | slavicmyths:sivka_burka | да | ANIMAL | STORY_PROTECTED | src/main/java/org/slavicmyths/sivka/SivkaContent.java:18 |

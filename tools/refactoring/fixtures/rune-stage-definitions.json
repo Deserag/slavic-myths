@@ -1,0 +1,330 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/AdvancedRuneRules.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.ADVANCEDRUNERULES_IDS",
+        "List.of(\"counterstrike_iii\",\"hunter_iii\",\"last_stand_iii\",\"depths_iii\",\"veles_oath_iv\",\"unbreakable_iv\",\"perun_rage_iv\",\"forest_spirit_iv\",\"mastery_iv\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/CraftRuneRules.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.CRAFTRUNERULES_IDS",
+        "Set.of(\"unbreakable_iv\",\"perun_rage_iv\",\"forest_spirit_iv\",\"mastery_iv\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/industry/MiningRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.MININGRUNES_IDS",
+        "Set.of(\"mining_1\",\"mining_2\",\"fortune_1\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RareRuneRules.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.RARERUNERULES_IDS",
+        "List.of(\"floating_weapon\",\"flight\",\"rare_protection\",\"death\",\"berserker\",\"sacrifice\")"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.RARERUNERULES_ACTIVE",
+        "List.of(\"floating_weapon\",\"flight\",\"sacrifice\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RitualRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.RITUALRUNES_IDS",
+        "List.of(\"eternal_flame\",\"elemental_union\",\"unyielding\")"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.RITUALRUNES_MELEE",
+        "Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"whip\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/Runes.java",
+    "pairs": [
+      [
+        "RuneKey.IDS.toArray(String[]::new)",
+        "{\"thunder\",\"heat\",\"forest\",\"midday\",\"shadow\",\"protection\",\"life\",\"wind\",\"strength\",\"speed\",\"resilience\",\"crushing\",\"blood\",\"fortitude\",\"floating_weapon\",\"flight\",\"rare_protection\",\"death\",\"berserker\",\"sacrifice\",\"mining_1\",\"mining_2\",\"fortune_1\",\"ominous_aura\",\"earth_heart_iii\",\"stomp\",\"dispelling\",\"pursuit\",\"suppression\",\"battle_line\",\"earth_lord_iv\",\"frost_resistance\",\"frost\",\"waning\",\"mor_breath\",\"dragon_flame\",\"storm_strike\",\"counterstrike_iii\",\"hunter_iii\",\"last_stand_iii\",\"depths_iii\",\"veles_oath_iv\",\"unbreakable_iv\",\"perun_rage_iv\",\"forest_spirit_iv\",\"mastery_iv\",\"miner_iii\",\"excavator_iii\",\"farmer_iii\",\"lumberjack_iii\",\"miner_iv\",\"excavator_iv\",\"farmer_iv\",\"lumberjack_iv\",\"ash_mantle\",\"magma_1\",\"magma_2\",\"shadow_face\",\"morova_lingering\",\"trizna_ember_ward\",\"tremor_iii\",\"tide\",\"abyss\",\"storm\",\"navya_roots\",\"unpaid_debt\",\"beast_hunger\",\"crushing_pressure\",\"icy_fever\",\"fiery_retribution\",\"silence\",\"fracture\",\"deadly_harvest\",\"cursed_gaze\",\"eternal_flame\",\"elemental_union\",\"unyielding\",\"trial_health\",\"trial_guard\",\"trial_might\",\"trial_recovery\",\"trial_tempering\",\"trial_vitality\",\"trial_blood\",\"trial_fire\",\"trial_ice\",\"trial_toxin\",\"trial_mor\",\"trial_focus\",\"trial_laceration\",\"trial_frostbite\",\"trial_poison\",\"trial_stagger\",\"trial_thunder\",\"trial_ignition\",\"trial_mastery\",\"trial_fortress\",\"trial_steel\",\"trial_echo\",\"trial_titan\",\"trial_bastion\",\"trial_elements\",\"trial_time\",\"trial_doom\",\"trial_immortal\"}"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.SISTERRUNES_MELEE",
+        "Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"whip\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/tools/ToolRuneRules.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.TOOLRUNERULES_IDS",
+        "List.of(\"miner_iii\",\"excavator_iii\",\"farmer_iii\",\"lumberjack_iii\",\"miner_iv\",\"excavator_iv\",\"farmer_iv\",\"lumberjack_iv\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/TrialRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.TRIALRUNES_IDS",
+        "List.of(\"trial_health\",\"trial_guard\",\"trial_might\",\"trial_recovery\",\"trial_tempering\",\"trial_vitality\",\"trial_blood\",\"trial_fire\",\"trial_ice\",\"trial_toxin\",\"trial_mor\",\"trial_focus\",\"trial_laceration\",\"trial_frostbite\",\"trial_poison\",\"trial_stagger\",\"trial_thunder\",\"trial_ignition\",\"trial_mastery\",\"trial_fortress\",\"trial_steel\",\"trial_echo\",\"trial_titan\",\"trial_bastion\",\"trial_elements\",\"trial_time\",\"trial_doom\",\"trial_immortal\")"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.TRIALRUNES_ARMOR",
+        "Set.of(\"trial_health\",\"trial_guard\",\"trial_tempering\",\"trial_vitality\",\"trial_fortress\",\"trial_steel\",\"trial_titan\",\"trial_bastion\",\"trial_immortal\")"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.TRIALRUNES_WEAPON",
+        "Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"whip\",\"bow\",\"staff\")"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RuneDefinition.java",
+    "pairs": [
+      [
+        "LegacyRuneDefinitions.DEFINITIONS.stream().map(d->new RuneDefinition(d.id(),d.parameters(),d.categories())).toList()",
+        "List.of(new RuneDefinition(\"thunder\",Map.ofEntries(Map.entry(\"hit_cooldown\",140.0),Map.entry(\"heavy_damage\",2.0),Map.entry(\"dagger_damage\",1.0),Map.entry(\"hit_damage\",1.5),Map.entry(\"chain_radius\",2.0),Map.entry(\"chain_damage\",1.0),Map.entry(\"shield_cooldown\",180.0),Map.entry(\"shield_damage\",1.5),Map.entry(\"staff_bonus\",1.15)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"heat\",Map.ofEntries(Map.entry(\"hit_cooldown\",180.0),Map.entry(\"fire_seconds\",2.0),Map.entry(\"shield_cooldown\",200.0),Map.entry(\"shield_fire_seconds\",1.0),Map.entry(\"staff_cooldown\",200.0),Map.entry(\"staff_fire_seconds\",2.0)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"forest\",Map.ofEntries(Map.entry(\"melee_damage\",1.0),Map.entry(\"shield_cooldown\",240.0),Map.entry(\"shield_duration\",60.0),Map.entry(\"shield_level\",0.0),Map.entry(\"staff_cooldown\",600.0),Map.entry(\"staff_regeneration\",80.0),Map.entry(\"staff_level\",0.0),Map.entry(\"arrow_speed\",0.08)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"midday\",Map.ofEntries(Map.entry(\"melee_damage\",1.0),Map.entry(\"shield_cooldown\",240.0),Map.entry(\"shield_duration\",40.0),Map.entry(\"shield_level\",0.0),Map.entry(\"bow_multiplier\",1.12),Map.entry(\"staff_cooldown\",0.9)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"shadow\",Map.ofEntries(Map.entry(\"light_threshold\",7.0),Map.entry(\"staff_cooldown\",0.9),Map.entry(\"dagger_damage\",1.25),Map.entry(\"speed_cooldown\",200.0),Map.entry(\"speed_duration\",60.0),Map.entry(\"speed_level\",0.0),Map.entry(\"bow_multiplier\",1.1)),Set.of(\"sword\",\"dagger\",\"bow\",\"staff\")),new RuneDefinition(\"protection\",Map.ofEntries(Map.entry(\"hit_cooldown\",300.0),Map.entry(\"hit_duration\",40.0),Map.entry(\"hit_level\",0.0),Map.entry(\"shield_cooldown\",240.0),Map.entry(\"shield_duration\",60.0),Map.entry(\"shield_level\",0.0),Map.entry(\"staff_cooldown\",300.0),Map.entry(\"staff_duration\",40.0),Map.entry(\"staff_level\",0.0)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"wind\",Map.ofEntries(Map.entry(\"hit_cooldown\",140.0),Map.entry(\"spear_force\",0.45),Map.entry(\"weapon_force\",0.25),Map.entry(\"shield_cooldown\",160.0),Map.entry(\"shield_force\",0.4),Map.entry(\"staff_cooldown\",160.0),Map.entry(\"staff_force\",0.5),Map.entry(\"arrow_speed\",0.08)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")),new RuneDefinition(\"life\",Map.ofEntries(Map.entry(\"shield_health_threshold\",0.5),Map.entry(\"shield_cooldown\",600.0),Map.entry(\"shield_regeneration\",80.0),Map.entry(\"shield_level\",0.0),Map.entry(\"staff_cooldown\",900.0),Map.entry(\"staff_healing\",2.0),Map.entry(\"kill_cooldown\",800.0),Map.entry(\"kill_healing\",3.0)),Set.of(\"sword\",\"dagger\",\"spear\",\"heavy\",\"bow\",\"shield\",\"staff\")))"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java",
+    "pairs": [
+      [
+        "=org.slavicmyths.content.runes.RuneKey.CRUSHING_PRESSURE.id()",
+        "=\"crushing_pressure\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.ICY_FEVER.id()",
+        "=\"icy_fever\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.FIERY_RETRIBUTION.id()",
+        "=\"fiery_retribution\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.SILENCE.id()",
+        "=\"silence\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.FRACTURE.id()",
+        "=\"fracture\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.DEADLY_HARVEST.id()",
+        "=\"deadly_harvest\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.CURSED_GAZE.id()",
+        "=\"cursed_gaze\""
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneFamilyDefinitions.SISTERRUNES_IDS",
+        "List.of(PRESSURE,ICE,FIRE,SILENCE,FRACTURE,HARVEST,GAZE)"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/netherboss/NetherProgressionRunes.java",
+    "pairs": [
+      [
+        "=org.slavicmyths.content.runes.RuneKey.NAVYA_ROOTS.id()",
+        "=\"navya_roots\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.UNPAID_DEBT.id()",
+        "=\"unpaid_debt\""
+      ],
+      [
+        "=org.slavicmyths.content.runes.RuneKey.BEAST_HUNGER.id()",
+        "=\"beast_hunger\""
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/industry/MiningRunes.java",
+    "pairs": [
+      [
+        "MiningRuneDefinitions.REGISTRATION_IDS",
+        "List.of(\"mining_1\",\"mining_2\",\"fortune_1\")"
+      ],
+      [
+        "MiningRuneDefinitions.CATEGORIES",
+        "Set.of(\"pickaxe\")"
+      ],
+      [
+        "return MiningRuneDefinitions.itemId(id);",
+        "return id.startsWith(\"mining\")?\"mining_rune_\"+id.charAt(id.length()-1):\"fortune_rune_1\";"
+      ],
+      [
+        "MiningRuneDefinitions.tierLabel(id)",
+        "id.equals(\"mining_2\")?\"II\":\"I\""
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/AdvancedRunes.java",
+    "pairs": [
+      [
+        "return RuneIdentityRules.iv(id);",
+        "return id.equals(\"earth_lord_iv\")||id.equals(\"veles_oath_iv\");"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/sisters/SisterRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneIds.CRUSHING_PRESSURE",
+        "org.slavicmyths.content.runes.RuneKey.CRUSHING_PRESSURE.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.ICY_FEVER",
+        "org.slavicmyths.content.runes.RuneKey.ICY_FEVER.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.FIERY_RETRIBUTION",
+        "org.slavicmyths.content.runes.RuneKey.FIERY_RETRIBUTION.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.SILENCE",
+        "org.slavicmyths.content.runes.RuneKey.SILENCE.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.FRACTURE",
+        "org.slavicmyths.content.runes.RuneKey.FRACTURE.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.DEADLY_HARVEST",
+        "org.slavicmyths.content.runes.RuneKey.DEADLY_HARVEST.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.CURSED_GAZE",
+        "org.slavicmyths.content.runes.RuneKey.CURSED_GAZE.id()"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/netherboss/NetherProgressionRunes.java",
+    "pairs": [
+      [
+        "org.slavicmyths.content.runes.RuneIds.NAVYA_ROOTS",
+        "org.slavicmyths.content.runes.RuneKey.NAVYA_ROOTS.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.UNPAID_DEBT",
+        "org.slavicmyths.content.runes.RuneKey.UNPAID_DEBT.id()"
+      ],
+      [
+        "org.slavicmyths.content.runes.RuneIds.BEAST_HUNGER",
+        "org.slavicmyths.content.runes.RuneKey.BEAST_HUNGER.id()"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/TrialRunes.java",
+    "pairs": [
+      [
+        "return TrialRuneDefinitions.rank(id);",
+        "int n=IDS.indexOf(id);return n<5?0:n<12?1:n<21?2:3;"
+      ],
+      [
+        "int[][] weights=TrialRuneDefinitions.rewardWeights();",
+        "int[][] weights={{65,30,4,1},{30,50,17,3},{10,35,40,15}};"
+      ],
+      [
+        "TrialRuneDefinitions.rewardChances()",
+        "new double[]{.35,.65,1}"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/netherboss/NetherProgressionRunes.java",
+    "pairs": [
+      [
+        "ROOT_CD=NetherRuneDefinitions.ROOT_COOLDOWN_TICKS,DEBT_CD=NetherRuneDefinitions.DEBT_COOLDOWN_TICKS,HUNGER_CD=NetherRuneDefinitions.HUNGER_COOLDOWN_TICKS",
+        "ROOT_CD=500,DEBT_CD=160,HUNGER_CD=100"
+      ],
+      [
+        "NetherRuneDefinitions.IDS",
+        "List.of(ROOTS,DEBT,HUNGER)"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RuneFoundation.java",
+    "pairs": [
+      [
+        "RuneFoundationDefinitions.MATERIAL_IDS",
+        "List.of(\"iron_dust\",\"gold_dust\",\"coal_dust\",\"lapis_dust\",\"diamond_dust\",\"perunite_dust\",\"soul_fragment\",\"soul\",\"empowered_soul\",\"bound_soul\")"
+      ],
+      [
+        "durability(RuneFoundationDefinitions.CHISEL_DURABILITY)",
+        "durability(192)"
+      ],
+      [
+        "RuneFoundationDefinitions.material(tier)",
+        "tier==1?\"iron\":tier==2?\"diamond\":\"perunite\""
+      ],
+      [
+        "RuneFoundationDefinitions.tierLabel(b.tier())",
+        "new String[]{\"\",\"I\",\"II\",\"III\",\"IV\"}[b.tier()]"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/runes/RuneBalance.java",
+    "pairs": [
+      [
+        "new Definition(RuneIds.STRENGTH,",
+        "new Definition(\"strength\","
+      ],
+      [
+        "new Definition(RuneIds.SPEED,",
+        "new Definition(\"speed\","
+      ],
+      [
+        "new Definition(RuneIds.RESILIENCE,",
+        "new Definition(\"resilience\","
+      ],
+      [
+        "new Definition(RuneIds.HEAT,",
+        "new Definition(\"heat\","
+      ],
+      [
+        "new Definition(RuneIds.CRUSHING,",
+        "new Definition(\"crushing\","
+      ],
+      [
+        "new Definition(RuneIds.WIND,",
+        "new Definition(\"wind\","
+      ],
+      [
+        "new Definition(RuneIds.BLOOD,",
+        "new Definition(\"blood\","
+      ],
+      [
+        "new Definition(RuneIds.FORTITUDE,",
+        "new Definition(\"fortitude\","
+      ]
+    ]
+  }
+]

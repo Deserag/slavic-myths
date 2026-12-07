@@ -70,7 +70,7 @@ public final class WinterWeaponSpecOffline {
             for (int i = 0; i < slots.size(); i++) {
                 var old = entry.get(i);
                 var actual = slots.get(i);
-                need(actual.icon().equals(old[2]), id + " icon " + i);
+                need(actual.icon().equals(old[2].equals("crit")?"critical_strike":old[2]), id + " icon " + i);
                 need(actual.label().equals(old[3].equals("-") ? "" : old[3]), id + " label " + i);
                 need(actual.deadline() == !old[4].equals("-"), id + " readiness " + i);
                 if (actual.deadline()) {

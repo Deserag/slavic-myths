@@ -1,7 +1,7 @@
 package org.slavicmyths.content.weapons.desert;
 
 import org.slavicmyths.desert.DesertAntSummons;
-import org.slavicmyths.desert.RegionalDesertAccessories;
+import org.slavicmyths.content.accessories.desert.RegionalDesertAccessories;
 
 import java.util.*;
 import net.minecraft.core.particles.*;

@@ -1,4 +1,5 @@
 package org.slavicmyths.netherboss;
+import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
 
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;

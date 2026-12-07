@@ -37,7 +37,7 @@ FACTS={
 'mor_horn':('ENCOUNTER_KEY','Владение рогом разрешает60tick call; Overworld, один world event; первый вызов без dust, повтор с платой по commit; нет отдельного story gate','poloz/MorHorn.java;poloz/PolozEvent.java','Штатный крафт/источник рога → удерживать60ticks без прерывания → встреча Полоза; факт владения, не новая проверка истории'),
 'obereg_ohotnika':('DETECTOR','ПКМ bounded HuntItems.detect; CD400; not Curios','hunt/HuntItems.java','Штатный рецепт → ПКМ → ближайшая подходящая охотничья цель'),
 'hunter_charm':('DETECTOR','ПКМ HuntItems.detect; CD400; tooltip corrected in #278; not passive','item/SimpleCharmItem.java;hunt/HuntItems.java','Штатный рецепт → ПКМ → поиск; #278 already fixed text, no duplicate edit'),
-'amulet_two_winters':('INVENTORY_ACTIVE','Существующие режимы/инвентарный passive и Nether use; не переносить в Curios','winters/WintersItem.java;winters/WintersEvents.java;winters/WintersRules.java','Морозко+Карачун → поздний амулет → выбранный режим; отдельные cooldown/условия')
+'amulet_two_winters':('INVENTORY_ACTIVE','Существующие режимы/инвентарный passive и Nether use; не переносить в Curios','content/accessories/winters/WintersItem.java;content/accessories/winters/WintersEvents.java;content/accessories/winters/WintersRules.java','Морозко+Карачун → поздний амулет → выбранный режим; отдельные cooldown/условия')
 }
 def run():
  OUT.mkdir(parents=True,exist_ok=True)
@@ -74,7 +74,7 @@ def run():
    path='Яга/Баюн → поручение знакомства с соответствующим героем → выполнить помощь (Helped) → получить его токен → вызов/отзыв; possession не заменяет Helped'
   if id=='wolf_call':acquiring=['quest185/Quest185Story.java:reward(8)/claim'];survival='QUEST_185_REWARD_8_WOLF_UNLOCKED'
   if id=='sivka_whistle':acquiring=['sivka/SivkaBonds.java:give/stamp'];survival='PERSONAL_SIVKA_BOND'
-  if id=='amulet_two_winters':recipes=['src/main/resources/data/slavicmyths/recipe/two_winters_original.json','src/main/resources/data/slavicmyths/recipe/two_winters_copy.json'];acquiring=['winters/WintersRecipe.java'];survival='CUSTOM_PERSONAL_RECIPE'
+  if id=='amulet_two_winters':recipes=['src/main/resources/data/slavicmyths/recipe/two_winters_original.json','src/main/resources/data/slavicmyths/recipe/two_winters_copy.json'];acquiring=['content/accessories/winters/WintersRecipe.java'];survival='CUSTOM_PERSONAL_RECIPE'
   if id.startswith('gorynych_') and id.endswith('_breath_bottle'):acquiring=['gorynych/BreathCloud.java:interact'];ingredients.append('src/main/resources/data/slavicmyths/recipe/gorynych_upgrade.json');survival='BOSS_CLOUD_COLLECTION_3_USES'
   if id in ['mor_ward','tracker_sense']:acquiring=['quest185/Quest185Story.java:UtilityRecipes/reward','equipment/mixin/Quest185CraftingMixin.java','equipment/mixin/Quest185CrafterMixin.java'];survival='QUEST_GATED_PERSONAL_RECIPE'
   for code in acquiring:assert code.split(':')[0] in java,(id,code)

@@ -11,9 +11,9 @@ public abstract class WintersInventoryMixin {
  @Inject(method="setChanged",at=@At("RETURN"))
  private void winters$changed(CallbackInfo ci){
   if(player instanceof ServerPlayer p&&p.server.getPlayerList().getPlayer(p.getUUID())==p){
-   boolean before=org.slavicmyths.winters.WintersEvents.present(p);
-   boolean after=p.isAlive()&&org.slavicmyths.winters.WintersEvents.inventory(p);
-   if(before!=after){org.slavicmyths.winters.WintersEvents.refresh(p);org.slavicmyths.winters.WintersEvents.aura(p);}
+   boolean before=org.slavicmyths.content.accessories.winters.WintersEvents.present(p);
+   boolean after=p.isAlive()&&org.slavicmyths.content.accessories.winters.WintersEvents.inventory(p);
+   if(before!=after){org.slavicmyths.content.accessories.winters.WintersEvents.refresh(p);org.slavicmyths.content.accessories.winters.WintersEvents.aura(p);}
   }
  }
 }

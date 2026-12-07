@@ -11,7 +11,7 @@ public final class DesertWeaponState {
     private DesertWeaponState() {}
     public static void mirror(ServerPlayer p, ItemStack stack, DesertWeaponSpec spec) {
         var n=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();var saved=PathData.data(p);boolean changed=false;
-        for(int i=1;i<=3;i++){String k=DesertWeaponSpec.cooldownKey(spec.id,i);long d=saved.getLong(k);if(n.getLong(k)!=d){n.putLong(k,d);changed=true;}}
+        for(int i=spec==DesertWeaponSpec.SAND_SLING?0:1;i<=3;i++){String k=DesertWeaponSpec.cooldownKey(spec.id,i);long d=saved.getLong(k);if(n.getLong(k)!=d){n.putLong(k,d);changed=true;}}
         if(changed)stack.set(DataComponents.CUSTOM_DATA,CustomData.of(n));
     }
 }

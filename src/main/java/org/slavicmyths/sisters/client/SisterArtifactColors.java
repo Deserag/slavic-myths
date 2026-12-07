@@ -6,7 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.slavicmyths.sisters.SisterArtifacts;
+import org.slavicmyths.content.accessories.sisters.SisterArtifacts;
 
 /** The real pixel icon is determined by the distinct installed sister powers. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)

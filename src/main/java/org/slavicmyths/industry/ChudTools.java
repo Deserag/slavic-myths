@@ -38,7 +38,7 @@ public final class ChudTools {
   ItemStack stack=p.getItemInHand(hand);if(!p.isShiftKeyDown())return InteractionResultHolder.pass(stack);
   // Only air use: item.use is not invoked for accepted native block actions.
   if(!w.isClientSide){
-   org.slavicmyths.rpg.tools.ToolRuneRuntime.clear((net.minecraft.server.level.ServerPlayer)p);
+   org.slavicmyths.content.runes.tools.ToolRuneRuntime.clear((net.minecraft.server.level.ServerPlayer)p);
    if(stack.is(PICKAXE.get())){boolean nextSilk=!silk(stack);CustomData.update(DataComponents.CUSTOM_DATA,stack,n->n.putBoolean("ChudSilk",nextSilk));}
    else {Item next=stack.is(AXE.get())?MULTI_PICK.get():stack.is(MULTI_PICK.get())?SHOVEL.get():AXE.get();stack=stack.transmuteCopy(next);p.setItemInHand(hand,stack);}
    w.playSound(null,p.blockPosition(),SoundEvents.IRON_TRAPDOOR_CLOSE,SoundSource.PLAYERS,.5F,1.2F);

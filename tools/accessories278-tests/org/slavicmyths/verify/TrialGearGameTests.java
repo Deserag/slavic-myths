@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.runes.Runes;
+import org.slavicmyths.content.runes.TrialRunes;
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.item.*;

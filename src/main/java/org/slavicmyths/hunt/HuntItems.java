@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.Difficulty;
 import net.minecraft.server.level.ServerLevel;
 import org.slavicmyths.registry.*;
-import org.slavicmyths.item.FolkAccessoryItem;
+import org.slavicmyths.content.accessories.FolkAccessoryItem;
 public final class HuntItems extends Item {
  public enum Role{ASH,SPARK,FANG,CLAW,HORN,DETECTOR,POUCH,VESSEL}
  public final Role role;

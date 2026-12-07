@@ -31,7 +31,7 @@ public final class MagmaRewards {
  }
  public static void expect(ServerPlayer p){p.getPersistentData().putLong(RECONCILE,p.getServer().overworld().getGameTime()+160);}
  public static List<ItemStack> batch(int cores){
-  var soul=new ItemStack(org.slavicmyths.rpg.RuneFoundation.item("soul"));
+  var soul=new ItemStack(org.slavicmyths.content.runes.RuneFoundation.item("soul"));
   var data=new CompoundTag();data.putBoolean("slavicmyths_infected_medium",true);
   soul.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(data));
   soul.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.translatable("item.slavicmyths.infected_medium_soul"));

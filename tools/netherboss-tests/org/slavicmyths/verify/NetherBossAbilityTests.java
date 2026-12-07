@@ -1,4 +1,6 @@
 package org.slavicmyths.verify;
+import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
+import org.slavicmyths.content.runes.netherboss.NetherBossRunes;
 
 import java.util.*;
 import net.minecraft.gametest.framework.*;
@@ -8,7 +10,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.*;
 import org.slavicmyths.netherboss.*;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 import top.theillusivec4.curios.api.CuriosApi;
 
 @GameTestHolder("slavicmyths_netherboss") @PrefixGameTestTemplate(false)

@@ -42,9 +42,9 @@ public final class ModEffects {
    addAttributeModifier(Attributes.ATTACK_DAMAGE,ResourceLocation.fromNamespaceAndPath("slavicmyths","157d7501-d09e-4eaf-973c-9725920872e9"),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,amplifier->amplifier>0?-.15:-.10);
   }
  }
- public static final DeferredHolder<MobEffect,MobEffect> RUNE_PRESSURE=EFFECTS.register("rune_pressure",org.slavicmyths.sisters.SisterRunes.PressureEffect::new);
- public static final DeferredHolder<MobEffect,MobEffect> RUNE_FRACTURE=EFFECTS.register("rune_fracture",org.slavicmyths.sisters.SisterRunes.FractureRuneEffect::new);
- public static final DeferredHolder<MobEffect,MobEffect> RUNE_SILENCE=EFFECTS.register("rune_silence",org.slavicmyths.sisters.SisterRunes.SilenceEffect::new);
- public static final DeferredHolder<MobEffect,MobEffect> RUNE_HARVEST=EFFECTS.register("rune_harvest",org.slavicmyths.sisters.SisterRunes.HarvestEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> RUNE_PRESSURE=EFFECTS.register("rune_pressure",org.slavicmyths.content.runes.sisters.SisterRunes.PressureEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> RUNE_FRACTURE=EFFECTS.register("rune_fracture",org.slavicmyths.content.runes.sisters.SisterRunes.FractureRuneEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> RUNE_SILENCE=EFFECTS.register("rune_silence",org.slavicmyths.content.runes.sisters.SisterRunes.SilenceEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> RUNE_HARVEST=EFFECTS.register("rune_harvest",org.slavicmyths.content.runes.sisters.SisterRunes.HarvestEffect::new);
  private ModEffects(){}
 }

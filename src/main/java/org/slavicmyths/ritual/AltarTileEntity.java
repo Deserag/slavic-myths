@@ -23,7 +23,7 @@ public final class AltarTileEntity extends BlockEntity {
     public void offer(Player player, InteractionHand hand) {
         if (!(level instanceof ServerLevel)) return;
         Knowledge.award(player, "altar");
-        if (org.slavicmyths.znakharstvo.ZnakharJewelry.offer(player, hand, step == 0)) return;
+        if (org.slavicmyths.content.accessories.znakharstvo.ZnakharJewelry.offer(player, hand, step == 0)) return;
         ItemStack held = player.getItemInHand(hand);
         if (step == 0) {
             rite = Rituals.FIRST;

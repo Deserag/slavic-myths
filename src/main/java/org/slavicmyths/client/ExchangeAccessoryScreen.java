@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import org.slavicmyths.accessories.ExchangeAccessoryMenu;
+import org.slavicmyths.content.accessories.ExchangeAccessoryMenu;
 
 public final class ExchangeAccessoryScreen extends AbstractContainerScreen<ExchangeAccessoryMenu>{
     private final List<Button> buy=new ArrayList<>();

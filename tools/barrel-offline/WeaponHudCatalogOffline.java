@@ -45,6 +45,14 @@ public final class WeaponHudCatalogOffline {
         public String icon(int slot){return id+"_"+slot;}
         public String keyLabel(int i){if(this==GREAT_BOW)return new String[]{"R","L","S+L","S+R"}[i];return rank==2?new String[]{"L","R","S+L","S+R"}[i]:i==0?"R":"S+L";}
     }
+    // Explicit owner-authorized presentation corrections; inputs and clocks use the frozen oracle.
+    private static String approvedIcon(String id,String icon) {
+        if(icon.equals("crit"))return "critical_strike";
+        if(icon.equals("mode"))return "three_breath_crossbow_mode_switch";
+        if(icon.equals("shot")&&id.equals("shadow_throwing_knife"))return "shadow_knife_throw";
+        if(icon.equals("shot")&&id.equals("volcanic_heart_flail"))return "volcanic_flail_cast";
+        return icon;
+    }
     private static final long VANILLA=Long.MIN_VALUE;
     private record Skill(String icon, String label, long remaining) {}
     private static List<Skill> legacy(String id, CompoundTag tag, long now, WeaponHudCatalog.Flags flags,
@@ -88,6 +96,8 @@ switch(id) {
                 skills.add(new Skill("dagger_throw","R",tag.getLong(org.slavicmyths.content.weapons.desert.DesertWeaponSpec.cooldownKey("stinger_dagger",1))-now));
             }
             case "sand_sling" -> {
+                // Owner-requested missing primary HUD slot; existing deadline arithmetic.
+                skills.add(new Skill("sling_basic_shot","L",tag.getLong(org.slavicmyths.content.weapons.desert.DesertWeaponSpec.cooldownKey("sand_sling",0))-now));
                 skills.add(new Skill("sling_shot","R",tag.getLong(org.slavicmyths.content.weapons.desert.DesertWeaponSpec.cooldownKey("sand_sling",1))-now));
             }
             case "desert_glass_blade" -> {
@@ -159,6 +169,8 @@ switch(id) {
                 skills.add(new Skill("morozko_staff_wave","S+R",frost.applyAsLong("WaveReady")));
             }
             case "karachun_scythe" -> {
+                // Owner-requested missing primary HUD slot; existing synchronized ledger.
+                skills.add(new Skill("karachun_scythe_swing","L",night.applyAsLong("SwingReady")));
                 skills.add(new Skill("karachun_scythe_last_breath","S+L",night.applyAsLong("BreathReady")));
                 skills.add(new Skill("karachun_scythe_black_harvest","S+R",night.applyAsLong("HarvestReady")));
             }
@@ -262,7 +274,11 @@ switch(id) {
             if(actual==null||!actual.name.equals(old.name)||actual.rank!=old.rank||actual.durability!=old.durability
                     ||actual.damage!=old.damage||actual.speed!=old.speed||actual.bow()!=old.bow()
                     ||!actual.skills.equals(java.util.Arrays.asList(old.skills)))throw new AssertionError("Badlands metadata "+old.id);
-            for(int slot=0;slot<old.skills.length;slot++)if(actual.cooldownTicks(slot)!=old.cooldown(slot))throw new AssertionError("Badlands cooldown "+old.id+":"+slot);
+            for(int slot=0;slot<old.skills.length;slot++) {
+                // Owner-authorized primary LMB correction; preserve the historical oracle above.
+                boolean primary=slot==0&&java.util.Set.of(BadlandsLegacy.HEART,BadlandsLegacy.FURNACE,BadlandsLegacy.GAUNTLETS,BadlandsLegacy.CROWN).contains(old);
+                if(actual.cooldownTicks(slot)!=(primary?50:old.cooldown(slot)))throw new AssertionError("Badlands cooldown "+old.id+":"+slot);
+            }
             for(var action:org.slavicmyths.combat.abilities.WeaponActionSpec.values())
                 if(actual.slot(action)!=old.slot(action))throw new AssertionError("Badlands input "+old.id);
             for(int slot=-3;slot<7;slot++)if(!actual.key(slot).equals(old.key(slot))||!actual.icon(slot).equals(old.icon(slot)))throw new AssertionError("Badlands saved key "+old.id);
@@ -292,7 +308,7 @@ switch(id) {
                 for(int i=0;i<actual.size();i++) {
                     var a=actual.get(i);var e=expected.get(i);
                     long remaining=a.cooldown().remaining(tag::getLong,now,frost,night);
-                    if(!a.icon().equals(e.icon())||!a.label().equals(e.label())||remaining!=e.remaining()) {
+                    if(!a.icon().equals(approvedIcon(id,e.icon()))||!a.label().equals(e.label())||remaining!=e.remaining()) {
                         throw new AssertionError(id+" mode="+mode+" slot="+i+" expected="+e+" actual="+a+" remaining="+remaining);
                     }
                     checks++;

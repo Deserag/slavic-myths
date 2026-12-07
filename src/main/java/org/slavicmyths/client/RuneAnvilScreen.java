@@ -1,4 +1,6 @@
 package org.slavicmyths.client;
+import org.slavicmyths.content.runes.RuneDefinition;
+import org.slavicmyths.content.runes.Runes;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;

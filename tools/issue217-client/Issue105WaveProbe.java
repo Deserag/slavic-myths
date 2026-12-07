@@ -13,7 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import org.slavicmyths.rpg.Runes;
+import org.slavicmyths.content.runes.Runes;
 
 /** Opt-in actual PlayerRenderer capture. Does not control the user's desktop.
  * Only the pre-existing disposable VisualQA world; never a personal save.

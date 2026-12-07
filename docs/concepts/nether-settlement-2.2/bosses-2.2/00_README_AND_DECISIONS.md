@@ -23,7 +23,7 @@
 ## Реальные исходные опоры для Codex
 * AGENTS.md + docs/requirements/README.md и 03-MOBS-BOSSES, 05-WEAPONS-COMBAT, 06-TOOLS-EQUIPMENT, 07-LOOT-REWARDS, 08-NPC-QUESTS, 10-ART-AUDIO-UI, 12-SAVES-MP-PERFORMANCE, 13-TEST-GATES.
 * src/main/java/org/slavicmyths/client/WildlifeGeometry.java и tools/wildlife_overhaul.py — существующая анатомическая медвежья база. Не редактировать generated WildlifeGeometry для нового босса и не ломать обычных медведей.
-* src/main/java/org/slavicmyths/accessories/Accessories.java, docs/implementation/accessories-148/audit/REPORT.md, Curios API 9.5.1.
+* src/main/java/org/slavicmyths/content/accessories/Accessories.java, docs/implementation/accessories-148/audit/REPORT.md, Curios API 9.5.1.
 * slavicmyths:ancient_coin уже зарегистрирован, не создавать второй валютный ID. Механизмы навигации/поиска из #236, #283, #295–297 использовать как проверенные идеи, не скопировать их ошибки.
 * #343 и #358: не менять фиксированную сетку города 113x113 и существующие постройки; #357: не трогать мирную модель/AI/50HP/70HP жителей. #353/#354: не затрагивать боссов версии 2.1.x.
 

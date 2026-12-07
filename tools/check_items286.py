@@ -16,7 +16,7 @@ def main():
     catalog=json.loads((O/'summary.json').read_text(encoding='utf8'))
     check(catalog['catalog']==923 and catalog['candidate441']==441,'full catalog triage 923/441')
     check(not catalog['unresolved_dynamic_registration'],'all detailed entries have literal or dynamic family source evidence')
-    for file in ['registry/ModItems.java','item/ItemState.java','kurgan/KurganCreature.java','equipment/UniqueEquipment.java','equipment/UniqueEquipmentEvents.java','equipment/UniqueEquipmentRules.java','mor/MorFlaskItem.java','quest185/Quest185Item.java','sanctuary/SanctuaryItem.java','item/PassiveCharm.java','item/StormProtection.java','industry/ChudTools.java','industry/ChudPerson.java','village/VillageTrades.java','yaga/YagaServices.java','brewing/BeverageItem.java']:
+    for file in ['registry/ModItems.java','item/ItemState.java','kurgan/KurganCreature.java','content/armor/unique/UniqueEquipment.java','content/armor/unique/UniqueEquipmentEvents.java','content/armor/unique/UniqueEquipmentRules.java','mor/MorFlaskItem.java','quest185/Quest185Item.java','sanctuary/SanctuaryItem.java','item/PassiveCharm.java','item/StormProtection.java','industry/ChudTools.java','industry/ChudPerson.java','village/VillageTrades.java','yaga/YagaServices.java','brewing/BeverageItem.java']:
         path='src/main/java/org/slavicmyths/'+file
         check((R/path).read_bytes().replace(b'\r\n',b'\n')==git('show',BASE+':'+path).replace(b'\r\n',b'\n'),'unchanged protected source '+file)
     # Source rules compiled normally, without any Minecraft dependency or bootstrap.

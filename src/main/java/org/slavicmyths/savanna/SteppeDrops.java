@@ -1,4 +1,5 @@
 package org.slavicmyths.savanna;
+import org.slavicmyths.content.armor.savanna.SteppeArmor;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

@@ -234,6 +234,9 @@ public final class ShipyardModular {
 
     public static ItemStack modify(Player player, ItemStack original,
             ShipBuildConfiguration next) {
+        return modify(player,original,next,false);
+    }
+    public static ItemStack modify(Player player,ItemStack original,ShipBuildConfiguration next,boolean imported) {
         if (player.level().isClientSide || original.isEmpty() || next == null
                 || next.withdrawn()) return ItemStack.EMPTY;
         ShipBuildConfiguration old = configuration(original);
@@ -251,10 +254,10 @@ public final class ShipyardModular {
         if (ShipModularBlockHull.localMotionPalette(next, cargo).isEmpty())
             return ItemStack.EMPTY;
         Materials price = costs(old, next);
-        if (!canPay(player, price) || !ShipWoodTypes.canPay(player,old,next) || !ShipSailAppearance.canPay(player,old,next)) return ItemStack.EMPTY;
+        if (!canPay(player, price) || !ShipWoodTypes.canPay(player,old,next) || !ShipSailAppearance.canPay(player,old,next,imported)) return ItemStack.EMPTY;
         pay(player, price);
         ShipWoodTypes.pay(player,old,next);
-        ShipSailAppearance.pay(player,old,next);
+        ShipSailAppearance.pay(player,old,next,imported);
         return result;
     }
 

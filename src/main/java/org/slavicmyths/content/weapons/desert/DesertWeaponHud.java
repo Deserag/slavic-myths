@@ -14,7 +14,8 @@ public final class DesertWeaponHud {
         return switch (definition) {
             case SCORPION_DOUBLE -> List.of(slot("scorpion_double_strike", "R", KEY, DesertWeaponSpec.cooldownKey(definition.id,1)));
             case STINGER_DAGGER -> List.of(slot("dagger_throw", "R", KEY, DesertWeaponSpec.cooldownKey(definition.id,1)));
-            case SAND_SLING -> List.of(slot("sling_shot", "R", KEY, DesertWeaponSpec.cooldownKey(definition.id,1)));
+            case SAND_SLING -> List.of(slot("sling_basic_shot", "L", KEY, DesertWeaponSpec.cooldownKey(definition.id,0)),
+                slot("sling_shot", "R", KEY, DesertWeaponSpec.cooldownKey(definition.id,1)));
             case GLASS_BLADE -> List.of(slot("glass_dash", "R", KEY, DesertWeaponSpec.cooldownKey(definition.id,1)));
             case HALA_STAFF -> List.of(slot("hala_beam", "R", INDEPENDENT, IndependentCooldownState.key(definition.id,false)),
                 slot("hala_burst", "S+R", INDEPENDENT, IndependentCooldownState.key(definition.id,true)));

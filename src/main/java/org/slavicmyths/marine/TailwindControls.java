@@ -1,4 +1,5 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.accessories.marine.MarineAccessories;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

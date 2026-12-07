@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import org.slavicmyths.marine.MarineArmor;
+import org.slavicmyths.content.armor.marine.MarineArmor;
 
 /** Streamlined marine armor: closed diving mask, compact shell plates and symmetric long flippers. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)

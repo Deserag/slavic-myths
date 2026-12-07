@@ -1,12 +1,14 @@
 """Static regression: optional regional armor, first-clear material budgets, retained bases."""
+from refactoring.equipment_source import read_text as equipment_source_text
 import json
+import re
 from pathlib import Path
 from collections import Counter
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "src/main/resources/data/slavicmyths/recipe"
 J = ROOT / "src/main/java/org/slavicmyths"
 SLOTS = ("helmet", "chestplate", "leggings", "boots")
-def read(name): return json.loads((D / (name + ".json")).read_text(encoding="utf-8"))
+def read(name): return json.loads(equipment_source_text(D / (name + ".json"), encoding="utf-8"))
 def count(names):
     total = Counter()
     for name in names:
@@ -32,11 +34,20 @@ for slot in SLOTS:
 r = read("winter_armor_ingot")
 assert r["result"]["count"] == 4
 exact(count(["winter_armor_ingot"]), {"winter_steel_ingot": 4, "gluheya_frost_shard": 1, "wolverine_frost_fang": 1, "auka_frost_core": 1})
-source = (J / "regionalarmor/RegionalArmor.java").read_text(encoding="utf-8")
-assert 'MALACHITE("malachite",new int[]{4,9,8,4},new int[]{4,6,5,3},3.5F,.125F)' in source
-assert 'EARTH_WORLD("earth_world",new int[]{6,12,10,6},new int[]{5,9,7,5},4.5F,.175F)' in source
-poloz = (J / "poloz/PolozRewards.java").read_text(encoding="utf-8")
+source = equipment_source_text(J / "content/armor/regional/RegionalArmorDefinition.java", encoding="utf-8")
+for name, key, defense, health, toughness, knockback in (
+    ("MALACHITE", "malachite", [4,9,8,4], [4,6,5,3], "3.5F", ".125F"),
+    ("EARTH_WORLD", "earth_world", [6,12,10,6], [5,9,7,5], "4.5F", ".175F"),
+):
+    pattern = name + r'\s*=\s*new RegionalArmorDefinition\("' + key + r'",\s*List.of\((.*?)\),\s*' + re.escape(toughness) + r',\s*' + re.escape(knockback) + r'\)'
+    match = re.search(pattern, source, re.S)
+    assert match, name + " material metadata"
+    pieces = re.findall(r'new Piece\(([^)]+)\)', match[1])
+    assert len(pieces) == 4
+    assert [int(piece.split(',')[0]) for piece in pieces] == defense
+    assert [int(piece.split(',')[1]) for piece in pieces] == health
+poloz = equipment_source_text(J / "poloz/PolozRewards.java", encoding="utf-8")
 assert "new ArmorItem(MATERIAL,type" in poloz and "Items.NETHERITE_HELMET" in poloz
-gorynych = (J / "gorynych/GorynychUpgrade.java").read_text(encoding="utf-8")
+gorynych = equipment_source_text(J / "gorynych/GorynychUpgrade.java", encoding="utf-8")
 assert "Items.DIAMOND_HELMET" in gorynych and "PERUNITE_HELMET" in gorynych
 print("Armor progression static checks PASS; runtime combat and drop availability require GameTests.")

@@ -3,7 +3,7 @@ package org.slavicmyths.verify;
 import java.util.*;
 import net.minecraft.world.item.*;
 import org.slavicmyths.item.*;
-import org.slavicmyths.accessories.AccessoryRules;
+import org.slavicmyths.content.accessories.AccessoryRules;
 import top.theillusivec4.curios.api.SlotContext;
 
 /** Existing production rules only; registry-dependent item checks are GameTests. */

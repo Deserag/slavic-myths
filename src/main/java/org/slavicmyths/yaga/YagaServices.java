@@ -58,7 +58,7 @@ public final class YagaServices {
  }
  public static boolean killed(ServerPlayer p,String id){net.minecraft.advancements.AdvancementHolder a=p.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));return a!=null&&p.getAdvancements().getOrStartProgress(a).isDone();}
  public static void give(ServerPlayer p,ItemStack reward){if(!reward.isEmpty()&&!p.getInventory().add(reward))p.drop(reward,false);}
- public static void award(ServerPlayer p,String id){org.slavicmyths.item.FolkAccessoryItem.award(p,id);}
+ public static void award(ServerPlayer p,String id){org.slavicmyths.content.accessories.FolkAccessoryItem.award(p,id);}
  public static boolean fail(ServerPlayer p,String key){p.displayClientMessage(Component.translatable("yaga.fail."+key),true);return false;}
  private YagaServices(){}
 }

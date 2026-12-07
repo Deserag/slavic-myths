@@ -1,6 +1,7 @@
 # Архитектурный аудит — рабочий чек-лист и handoff
 Ветка: refactor/architecture-audit. База: feature/accessory-audit @ 1d785cf9024e22f06d0a74c60ca8cd58c9a83ccc (2026-12-05). База содержит feature/boss-audit (79 коммитов впереди, 0 позади при проверке). Другие параллельные изменения не гарантированы. Не подтягивать их без согласования.
 Целевой стандарт: [ARCHITECTURE_STANDARD.md](ARCHITECTURE_STANDARD.md). Прочитать AGENTS.md.
+Актуальный статус после синхронизации: [CURRENT_REMAINING_WORK.md](CURRENT_REMAINING_WORK.md); исторические next-step записи ниже не заменяют его.
 [x] — выполнен указанный артефакт/проверка; [ ] — не завершено. Публикация кода не означает прохождение тестов.
 
 ## P0. Базовая инвентаризация и проверяемость
@@ -20,10 +21,10 @@
 - [ ] Спроектировать типизированный balance bootstrap/reload lifecycle; выбрать один небольшой boss/weapon pilot, сохранить поведение и старые сохранения; тесты равенства значений.
 - [x] Закрытый кодовый срез: дополнительные легендарные навыки (19 действий, 16 оружий), общие action IDs, каталог метаданных и effective tuning, независимые cooldown keys, HUD/tooltip/input adapters, тесты и ресурсный gate. CI ecee0a5 PASS; [отчёт](LEGENDARY_ABILITY_CATALOG.md). Игровая приёмка остаётся отдельной задачей.
 - [x] Начальная карта оставшихся ledger families / clocks: [WEAPON_COOLDOWN_LEDGER_MAP.md](WEAPON_COOLDOWN_LEDGER_MAP.md). Проверены ключевые writers/readers; полное покрытие всех игровых навыков ещё открыто.
-- [ ] Единый WeaponDefinition / AbilityDefinition: покрыть 4 input, существующие обработчики, cooldown provenance, tooltips/HUD, sound/animation hooks; миграция по семействам.
+- [ ] Довести покрытие WeaponDefinition / AbilityDefinition: общий каталог уже существует (172 ID, 72 typed / 100 LEGACY). Сначала классифицировать реальное оружие, боеприпасы и служебные варианты в LEGACY, затем мигрировать оставшиеся семейства с сохранением input/cooldown/HUD/animation контрактов.
 - [ ] Боссы: общие атрибуты, фазовые контракты, targeting, damage, здоровье и multiplayer scaling; начать с AspidRules как положительного образца, сравнить GreatPoloz.
-- [ ] Руны: RuneDefinition, RuneBalance, Runes и региональные реализации; единый источник данных с тестами совместимости и stacking.
-- [ ] Броня/украшения: единая схема метаданных, правила эффектов, получение; не ребалансировать.
+- [x] Руны: полный кодовый этап каталогов, установки/состояния/операций, всех семейств эффектов и UI/server границ завершён; [карта и проверки](RUNE_ARCHITECTURE_COMPLETION.md). Чистая сборка и 111,491 native/existing + 453,993 differential checks PASS; CI 47661147489 SUCCESS на 0a2eec45f. Игровая приёмка NOT_RUN.
+- [x] Броня/украшения: кодовый архитектурный этап завершён без ребаланса; [отчёт](EQUIPMENT_OWNERSHIP_COMPLETION.md), CI 47649740699 PASS. Игровая приёмка NOT_RUN.
 
 ## P1. Системы и организация
 - [x] Storage pilot 1: централизовать предикат меню/контейнерного доступа и лимит стека в Household.Kind; выделить tickFermentation и tickDrying в StorageTile. Исходные Kind IDs, capacity и tag сверены; строки save/load/drop/interact не изменены. Это частичный срез, не полная миграция.
@@ -108,3 +109,101 @@
 - 2026-12-07 — каталог определений после дополнительной дедупликации: 162 ID вкладки оружия берутся из `CreativeCatalog`, типизированные региональные ID — из `*WeaponSpec`, ручной список содержит лишь 9 вне-вкладочных исключений. Три отдельно перечисленных staff ID уже присутствовали в CreativeCatalog и удалены как дубли. Статическая сверка объединённого набора до/после — те же 172 ID; `compileJava` PASS. Игровые проверки не запускались.
 
 - 2026-12-07 — граница пустынных миньонов: `DesertWeaponSkills` больше не создаёт и не перебирает `AntMinionEntity`/`AntContent` напрямую. Отбор своих муравьёв, замена при вызове и команда вынесены в `desert/DesertAntSummons`; дальность и число остаются параметрами оружия. Сохранены порядок удаления, проверки коллизии, bind/command/addFreshEntity и возврат `spawned > 0`. Frozen inverse-check обновлён отдельным fixture; статическое восстановление исходного `DesertWeaponSkills` из нового кода дало точное совпадение с HEAD до переноса. `compileJava` PASS; GameTests/игра NOT_RUN.
+- 2026-12-06 — owner-authorized ship fixes port from d86bbaa44 onto weapon architecture baseline af7030f96. Three-way application retains the target ship type localization and all unrelated RU/EN values. 17 ship classes, 60 pattern resources, server-authoritative editor/payment and post-flight/deck/render fixes plus regression probes. Production build PASS; 57/57 ship GameTests PASS; language audit PASS (8725 each). Clean Java 21 build and client probe/safety compilation PASS; development-only code excluded from production JAR. Client visual and real two-client acceptance NOT_RUN. See [port record](../../design/ships/ARCHITECTURE_PORT_20261206.md). The previously pending equipment/refactoring work is unchanged.
+
+- 2026-12-06 — owner equipment slice: 105 armor/accessory/rune and armor-client classes relocated by ownership, consumers/mixin configuration/source-reading tools updated; original class bodies and 13054 resources verified. See [current architecture and remaining work](EQUIPMENT_ARCHITECTURE_20261206.md). Boss work stays separate. Java compile and clean build PASS; four offline suites PASS (96128 checks). Marine/armor287/accessories278 test source-set compilation PASS (no server launch). No Minecraft launch. Shared metadata/bootstrap consolidation remains open.
+
+- 2026-12-06 — owner redistributed next stages: root [ownership index](../../ARCHITECTURE_WORK_SPLIT.md), Codex equipment definitions/effects/item bootstrap, ChatGPT entity contracts/AI/entity bootstrap. Codex started immutable seven-item base accessory catalog with preserved facade/order/slots and independent Java 21 contract PASS. Detailed continuation: [equipment definitions checklist](EQUIPMENT_DEFINITIONS_CHECKLIST.md). Java 21 build, original-body/resource gate PASS; no Minecraft launch.
+
+- 2026-12-06 — Codex regional armor definition slice: static equipment metadata map; pure immutable definitions for 5 RegionalArmor sets/20 pieces, existing SetKind and registration facade retained. Independent 106-value/immutability checks and exact source-reconstruction/resource gate PASS. Java 21 build, armor287 compilation, armor offline 173 checks and recipe/progression gate PASS. Next family: marine armor metadata; bosses/entities untouched. See EQUIPMENT_DEFINITIONS_CHECKLIST.md.
+
+- 2026-12-06 — Codex marine definitions: four marine armor pieces and six accessory identities/Curios slots extracted into pure definitions; original registration facades/suppliers/effects/state unchanged. 22 armor checks, independent accessory contract, original source/resource gate and existing static asset gate PASS. Final Java 21 build/marine test compilation PASS (1m45s), no game launch. Next assigned work: winter/nether/Sisters armor metadata, then remaining equipment definitions.
+
+- 2026-12-06 — Codex completed the latest armor/jewelry/accessory code architecture
+  assignment: 125 accessory definitions, remaining armor/material catalogs, jewelry,
+  industry and Sisters definitions; 22 effect/state separation steps, 12 bootstrap
+  boundaries, 36 core item registrations and 26 additional relocations. Public adapters,
+  initialization order, state/network contracts and resources retained. Java 21 clean
+  and final build PASS; four existing offline suites 96,128 checks + Two Winters
+  4,853 checks PASS; five fixture source-set compilations, independent metadata,
+  source/resource, progression and static asset gates PASS. No Minecraft/GameTest
+  server launched. [Completion report](EQUIPMENT_OWNERSHIP_COMPLETION.md) and root
+  ownership index supersede earlier equipment next-step notes. Entity/boss branch
+  remains separate; in-game acceptance/performance are NOT_RUN.
+
+- Equipment closure publication: code `9f25c9459` pushed without force; GitHub Actions
+  [47649740699](https://github.com/Deserag/slavic-myths/actions/runs/47649740699) SUCCESS
+  on that exact code. Production JAR relocation/fixture exclusion check PASS.
+  Automatically triggered ship workflow 47649740812 cancelled; headless server step
+  SKIPPED, preserving the no-game-launch scope. No other branch integrated.
+
+- 2026-12-06 — owner continuation after armor/accessory closure: Codex started the
+  existing open P0 rune architecture item. Added reproducible lexical ownership map
+  (40 original sources, 42 after this slice), pure MarineRuneDefinition and a package
+  private MarineRuneEffects executor behind unchanged public/subscriber facade.
+  17 execution/state members moved with token-preservation proof; actual item eligibility,
+  persisted keys, clocks, vision provenance and chain ordering retained. Central
+  RuneDefinition marine IDs/categories read the same pure bootstrap catalog.
+  Independent 35 baseline checks, source/resource gates PASS. Clean Java 21 build
+  6m43s, four existing offline suites 96,128 checks and three fixture source-set
+  compilations PASS. Final build/CI publication recorded in the
+  [active rune checklist](RUNE_ARCHITECTURE_CHECKLIST.md). Whole rune stage remains
+  OPEN; next small slice is mining bootstrap metadata. No game launch.
+
+- Marine rune slice publication: `d85052f3a`, CI
+  [47651808903](https://github.com/Deserag/slavic-myths/actions/runs/47651808903)
+  SUCCESS; production JAR class/fixture exclusion check PASS. Marine slice closed,
+  overall P0 runes remains OPEN; continue mining metadata per the active checklist.
+
+- 2026-12-06 — owner required completion of ALL rune architecture, not another partial
+  family. Full implementation: canonical 105 compile-time/typed IDs; immutable family,
+  legacy/mining/trial/Nether/foundation metadata; pure admission, native socket state,
+  inventory transaction and presentation boundaries. Regional and external rune procs
+  (dragon, Poloz, winter, cinder, shadow, ominous and trophy reward runes) moved behind
+  original callbacks. UI no longer references rune server executors. 31 verified source
+  boundaries / 271 member-adapter records; six fixture compilations; clean Java 21
+  build 5m35s, 111,491 existing/native assertions and 453,993 independent differential
+  assertions PASS. JAR 80 rune source owners present, offline fixtures excluded;
+  historical 105-body/13,054-resource, asset/progression and equipment gates PASS.
+  [Full record](RUNE_ARCHITECTURE_COMPLETION.md). No game launch, rebalance, codec/ID
+  migration or other-branch integration. Publication/CI remains the final step.
+
+- Full rune assignment closed after verification: code `0a2eec45f`, GitHub Actions
+  [47661147489](https://github.com/Deserag/slavic-myths/actions/runs/47661147489)
+  SUCCESS. All allocated rune code families and core boundaries completed; no further
+  mining/regional code slice pending. Current owner index and full completion record
+  supersede historical pilot next-step notes. Game acceptance remains NOT_RUN.
+
+- 2026-12-06 — owner requested Git synchronization and remaining-work report. Fetch/pull
+  current upstream: already up to date at 9e568d09b; no incoming code or local edits.
+  Entity branch fetched at 0130a4727 with exact-head CI SUCCESS, not merged. Fresh
+  inventory/source-boundary checks PASS; compiled catalog query confirms 172 IDs /
+  72 typed / 100 LEGACY (not 100 broken weapons). Current remaining work recorded in
+  CURRENT_REMAINING_WORK.md and the ownership index. Documentation-only update;
+  no new Java build, game launch, branch integration or performance claim.
+
+
+- 2026-12-06 — remaining native weapon continuation: 100-ID reference inventory and
+  spear/throwing dependency map recorded in [LEGACY_WEAPON_CONTINUATION.md](LEGACY_WEAPON_CONTINUATION.md).
+  ThrowingWeaponRules isolates six existing calculations; unchanged item lifecycle
+  verified by frozen source reconstruction. 173,405 independent numerical checks PASS;
+  Java 21 incremental build, catalog 3,076, abilities 613, HUD 307,200 checks and weapon
+  fixture compilation PASS. Game not started. Typed coverage remains 72/172; next step
+  is base-family immutable definitions and native registry/tier/attribute parity.
+
+
+- 2026-12-06 — base spear/throwing definitions implemented: +21 typed entries,
+  coverage 93/172, 79 fallbacks remain. Owner additionally authorized icon correction
+  and ordinary LMB at most 50 ticks, explicitly excluding Shift-LMB. Four 100-tick
+  primary attacks now 50 ticks; ten generic HUD slots corrected, two missing primary
+  slots added. Eight new sprites; existing art preserved. All 172 model roots and 184
+  skill icons verified in JAR, Java 21 build and offline checks PASS; game NOT_RUN.
+  Full evidence, limitations and next family: [WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md).
+
+
+- 2026-12-06 — weapon continuation accepted by automated checks: exact code HEAD
+  4e8ada036, [CI 47685586004 SUCCESS](https://github.com/Deserag/slavic-myths/actions/runs/47685586004).
+  Clean Java 21 build, six fixture compilations, complete weapon/JAR audit and
+  armor/accessory/rune gates PASS. Initial Python package-import issue fixed and
+  verified in both invocation modes. No game launch. Architectural remainder is
+  79 fallback definitions; next family remains base flails and field bows.

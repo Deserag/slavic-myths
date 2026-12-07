@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.*;
 import org.slavicmyths.garden.Gardens;
-import org.slavicmyths.rpg.RuneFoundation;
+import org.slavicmyths.content.runes.RuneFoundation;
 
 /** Standard NeoForge tabs. Existing tab IDs and category indices remain compatible. */
 public final class ModItemGroup {

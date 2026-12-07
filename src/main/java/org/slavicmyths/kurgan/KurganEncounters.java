@@ -103,7 +103,7 @@ public final class KurganEncounters {
         boolean accepted=state!=null&&state.death(mob.getUUID());if(accepted)data.setDirty();
         if(accepted&&natural&&i.plan.tier==2&&source!=null&&source.getEntity() instanceof ServerPlayer p){
             float chance=mob.kind==Kind.PRINCE||mob.kind==Kind.VOEVODA?.5F:.1F;
-            if(mob.getRandom().nextFloat()<chance){var specs=org.slavicmyths.accessories.EarlyAccessories.SPECS;boolean uncommon=mob.getRandom().nextFloat()<(mob.kind.boss()?.35F:.1F);var candidates=specs.stream().filter(s->s.uncommon()==uncommon).toList();mob.spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.accessories.EarlyAccessories.item(candidates.get(mob.getRandom().nextInt(candidates.size())).id())));}
+            if(mob.getRandom().nextFloat()<chance){var specs=org.slavicmyths.content.accessories.EarlyAccessories.SPECS;boolean uncommon=mob.getRandom().nextFloat()<(mob.kind.boss()?.35F:.1F);var candidates=specs.stream().filter(s->s.uncommon()==uncommon).toList();mob.spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item(candidates.get(mob.getRandom().nextInt(candidates.size())).id())));}
         }
         if((mob.kind==Kind.PRINCE||i.plan.tier==1&&mob.kind==Kind.VOEVODA)&&!i.bossDefeated){i.bossDefeated=true;data.setDirty();KurganCurse.sourceDefeated(world,i.id);if(accepted)org.slavicmyths.progression.EncounterMilestoneCredit.victory(mob,source,"kurgan_rest");}
     }

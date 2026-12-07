@@ -165,7 +165,7 @@ public final class BossRewardWeapons {
                 lines.add(Component.translatable("tooltip.slavicmyths.sisters.lomeya.shift").withStyle(net.minecraft.ChatFormatting.AQUA));
                 lines.add(Component.literal("Пассивный навык — второй молот отображается автоматически и усиливает заряженный удар.").withStyle(net.minecraft.ChatFormatting.GRAY));
             }
-            lines.add(Component.translatable("tooltip.slavicmyths.weapon.rune_slots", org.slavicmyths.rpg.Runes.slots(stack)).withStyle(net.minecraft.ChatFormatting.GRAY));
+            lines.add(Component.translatable("tooltip.slavicmyths.weapon.rune_slots", org.slavicmyths.content.runes.Runes.slots(stack)).withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
     @SubscribeEvent public static void prepareDualHammer(AttackEntityEvent event){

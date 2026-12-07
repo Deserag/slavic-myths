@@ -1,0 +1,202 @@
+[
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/bootstrap/BaseArmorMaterials.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.BASE_PERUNITE.materialId()",
+        "\"perunite\""
+      ],
+      [
+        "ArmorDefinitions.BASE_PERUNITE.enchantment(), SoundEvents",
+        "13, SoundEvents"
+      ],
+      [
+        "ArmorDefinitions.BASE_PERUNITE.toughness(), ArmorDefinitions.BASE_PERUNITE.knockback()",
+        "1.5F, 0"
+      ],
+      [
+        "ArmorItem.Type.HELMET, ArmorDefinitions.BASE_PERUNITE.defense(0)",
+        "ArmorItem.Type.HELMET, 3"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE, ArmorDefinitions.BASE_PERUNITE.defense(1)",
+        "ArmorItem.Type.CHESTPLATE, 7"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS, ArmorDefinitions.BASE_PERUNITE.defense(2)",
+        "ArmorItem.Type.LEGGINGS, 6"
+      ],
+      [
+        "ArmorItem.Type.BOOTS, ArmorDefinitions.BASE_PERUNITE.defense(3)",
+        "ArmorItem.Type.BOOTS, 2"
+      ],
+      [
+        "armor(ArmorDefinitions.BASE_GAMBESON, false)",
+        "armor(\"gambeson\", 4, 0, false)"
+      ],
+      [
+        "armor(ArmorDefinitions.BASE_PLATE, true)",
+        "armor(\"plate\", 7, 1, true)"
+      ],
+      [
+        "armor(ArmorDefinitions.MaterialDefinition definition, boolean plate)",
+        "armor(String id, int defense, float toughness, boolean plate)"
+      ],
+      [
+        "register(definition.materialId(), () -> new ArmorMaterial(",
+        "register(id, () -> new ArmorMaterial("
+      ],
+      [
+        "definition.enchantment(), plate ?",
+        "9, plate ?"
+      ],
+      [
+        "ResourceLocation.fromNamespaceAndPath(\"slavicmyths\", definition.materialId())",
+        "ResourceLocation.fromNamespaceAndPath(\"slavicmyths\", id)"
+      ],
+      [
+        "definition.toughness(), definition.knockback()",
+        "toughness, plate ? .05F : 0"
+      ],
+      [
+        "ArmorItem.Type.HELMET, definition.defense(0)",
+        "ArmorItem.Type.HELMET, defense"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE, definition.defense(1)",
+        "ArmorItem.Type.CHESTPLATE, defense"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS, definition.defense(2)",
+        "ArmorItem.Type.LEGGINGS, defense"
+      ],
+      [
+        "ArmorItem.Type.BOOTS, definition.defense(3)",
+        "ArmorItem.Type.BOOTS, defense"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/unique/UniqueEquipment.java",
+    "pairs": [
+      [
+        "material(ArmorDefinitions.UNIQUE_WIND, Items.LEATHER)",
+        "material(\"wind\", 2, 0, 0, Items.LEATHER)"
+      ],
+      [
+        "material(ArmorDefinitions.UNIQUE_BOGATYR, null)",
+        "material(\"bogatyr\", 8, 3, .20F, null)"
+      ],
+      [
+        "material(ArmorDefinitions.UNIQUE_SIGHT, null)",
+        "material(\"clear_sight\", 3, 1, 0, null)"
+      ],
+      [
+        "material(ArmorDefinitions.UNIQUE_LEGS, null)",
+        "material(\"indomitability\", 6, 2, .10F, null)"
+      ],
+      [
+        "material(ArmorDefinitions.MaterialDefinition definition,Item repair)",
+        "material(String id,int defense,float toughness,float kb,Item repair)"
+      ],
+      [
+        "register(definition.materialId(),",
+        "register(\"unique_\"+id,"
+      ],
+      [
+        "definition.enchantment(), SoundEvents",
+        "15, SoundEvents"
+      ],
+      [
+        "definition.materialId()",
+        "\"unique_\"+id"
+      ],
+      [
+        "definition.toughness(),definition.knockback()",
+        "toughness,kb"
+      ],
+      [
+        "ArmorItem.Type.HELMET,definition.defense(0)",
+        "ArmorItem.Type.HELMET,defense"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,definition.defense(1)",
+        "ArmorItem.Type.CHESTPLATE,defense"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,definition.defense(2)",
+        "ArmorItem.Type.LEGGINGS,defense"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,definition.defense(3)",
+        "ArmorItem.Type.BOOTS,defense"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/rewards/DragonArmorFactory.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.DRAGON.materialId()",
+        "\"dragon\""
+      ],
+      [
+        "ArmorItem.Type.HELMET,ArmorDefinitions.DRAGON.defense(0)",
+        "ArmorItem.Type.HELMET,4"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,ArmorDefinitions.DRAGON.defense(1)",
+        "ArmorItem.Type.CHESTPLATE,9"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,ArmorDefinitions.DRAGON.defense(2)",
+        "ArmorItem.Type.LEGGINGS,8"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,ArmorDefinitions.DRAGON.defense(3)",
+        "ArmorItem.Type.BOOTS,4"
+      ],
+      [
+        "ArmorDefinitions.DRAGON.enchantment(),SoundEvents",
+        "18,SoundEvents"
+      ],
+      [
+        "ArmorDefinitions.DRAGON.toughness(),ArmorDefinitions.DRAGON.knockback()",
+        "3,.1f"
+      ]
+    ]
+  },
+  {
+    "file": "src/main/java/org/slavicmyths/content/armor/rewards/PolozArmorFactory.java",
+    "pairs": [
+      [
+        "ArmorDefinitions.POLOZ.materialId()",
+        "\"poloz_armor\""
+      ],
+      [
+        "ArmorItem.Type.HELMET,ArmorDefinitions.POLOZ.defense(0)",
+        "ArmorItem.Type.HELMET,4"
+      ],
+      [
+        "ArmorItem.Type.CHESTPLATE,ArmorDefinitions.POLOZ.defense(1)",
+        "ArmorItem.Type.CHESTPLATE,9"
+      ],
+      [
+        "ArmorItem.Type.LEGGINGS,ArmorDefinitions.POLOZ.defense(2)",
+        "ArmorItem.Type.LEGGINGS,7"
+      ],
+      [
+        "ArmorItem.Type.BOOTS,ArmorDefinitions.POLOZ.defense(3)",
+        "ArmorItem.Type.BOOTS,4"
+      ],
+      [
+        "ArmorDefinitions.POLOZ.enchantment(),net.minecraft.sounds",
+        "15,net.minecraft.sounds"
+      ],
+      [
+        "ArmorDefinitions.POLOZ.toughness(),ArmorDefinitions.POLOZ.knockback()",
+        "3.5F,.10F"
+      ]
+    ]
+  }
+]

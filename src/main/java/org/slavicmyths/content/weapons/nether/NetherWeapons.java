@@ -1,6 +1,6 @@
 package org.slavicmyths.content.weapons.nether;
 
-import org.slavicmyths.nethersmithing.NetherArmor;
+import org.slavicmyths.content.armor.nethersmithing.NetherArmor;
 import org.slavicmyths.nethersmithing.NetherSmithing;
 
 

@@ -1,4 +1,6 @@
 package org.slavicmyths.military;
+import org.slavicmyths.content.runes.RuneBalance;
+import org.slavicmyths.content.runes.RuneFoundation;
 
 import java.util.*;
 import net.minecraft.core.*;
