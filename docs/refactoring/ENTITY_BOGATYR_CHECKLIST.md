@@ -27,3 +27,5 @@ Finist falcon watch/dive/intercept controller and Kalin lance flight/collision e
 Kartaus native wave/chain and action impacts, Dobrynya native spear/ward/transformation/recovery timeline extracted. Existing owner state, synchronized fields and encounter callbacks retained. No build/test execution.
 
 MarinkaAttackExecution owns spell impacts, offensive budget, footprint and flight/aim state; native clone/arena/ward lifecycle remains authoritative. AlyoshaAttackExecution owns dodge planning, saber/bow/taunt impacts and accuracy/daring state, retaining original NBT deadline. No build/test execution.
+
+SkimBeastAttackExecution owns native attacks, locked leap and flank motion; public capture and stamina remain native. FinistLeapExecution owns collision-checked leap planning and motion; synced morph and committed target stay native. No build/test execution.
