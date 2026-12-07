@@ -110,7 +110,40 @@ def expected_body(source, row, renames):
     return normalized(source, renames)
 
 
+
+def restore_boss_threat_policies(source):
+    directory = ROOT / "src/main/java/org/slavicmyths/entity/boss/targeting"
+    player = (directory / "PlayerBossThreatPolicy.java").read_text(encoding="utf-8")
+    living = (directory / "LivingBossThreatPolicy.java").read_text(encoding="utf-8")
+    entries = (directory / "BossThreatEntries.java").read_text(encoding="utf-8")
+
+    def section(text, start, end):
+        assert text.count(start) == 1, start
+        begin = text.index(start)
+        return text[begin:text.index(end, begin + len(start))]
+
+    def replace_once(text, old, new):
+        assert text.count(old) == 1, old
+        return text.replace(old, new, 1)
+
+    admission = section(player, " private static final net.minecraft.tags.TagKey", " static void damage(BossThreatLedger<Mob> ENCOUNTERS,LivingDamageEvent.Post event){\n")
+    decay = section(entries, " static void decay", "\n}").replace(" static void decay", " private static void decay", 1) + "\n"
+    living_damage = section(living, " static void damage(", " static void select(").replace(" static void damage(BossThreatLedger<Mob> ENCOUNTERS,", " private static void livingBossDamage(", 1)
+    living_select = section(living, " static void select(", "\n}").replace(" static void select(BossThreatLedger<Mob> ENCOUNTERS,", " public static void selectLivingBoss(", 1) + "\n"
+    player_damage = section(player, " static void damage(BossThreatLedger<Mob> ENCOUNTERS,LivingDamageEvent.Post event){\n", " static void tick(")[len(" static void damage(BossThreatLedger<Mob> ENCOUNTERS,LivingDamageEvent.Post event){\n"):]
+    player_tick = section(player, " static void tick(", " static void changing(BossThreatLedger<Mob> ENCOUNTERS,Mob b,LivingChangeTargetEvent event){\n").replace(" static void tick(BossThreatLedger<Mob> ENCOUNTERS,", " @SubscribeEvent public static void tick(", 1)
+    player_change = section(player, " static void changing(BossThreatLedger<Mob> ENCOUNTERS,Mob b,LivingChangeTargetEvent event){\n", "\n}")[len(" static void changing(BossThreatLedger<Mob> ENCOUNTERS,Mob b,LivingChangeTargetEvent event){\n"):] + "\n"
+    source = replace_once(source, " public static boolean attacking", admission + decay + " public static boolean attacking")
+    source = replace_once(source, " public static void selectSandKing", living_damage + " public static void selectSandKing")
+    source = replace_once(source, " public static void selectLivingBoss(Mob b){LivingBossThreatPolicy.select(ENCOUNTERS,b);}\n", living_select)
+    source = replace_once(source, "LivingBossThreatPolicy.damage(ENCOUNTERS,livingBoss,adapter,event)", "livingBossDamage(livingBoss,adapter,event)")
+    source = replace_once(source, "  PlayerBossThreatPolicy.damage(ENCOUNTERS,event);\n }\n", player_damage)
+    source = replace_once(source, " @SubscribeEvent public static void tick(EntityTickEvent.Post event){PlayerBossThreatPolicy.tick(ENCOUNTERS,event);}\n", player_tick)
+    source = replace_once(source, "  PlayerBossThreatPolicy.changing(ENCOUNTERS,b,event);\n }\n", player_change)
+    return source
+
 def restore_boss_threat_slice(source):
+    source = restore_boss_threat_policies(source)
     # Explicit inverse of the reviewed ledger/scoring extraction. The original
     # package-migration baseline remains authoritative for all other code.
     rewrites = [
