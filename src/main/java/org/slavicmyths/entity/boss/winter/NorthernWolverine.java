@@ -41,7 +41,7 @@ public final class NorthernWolverine extends Monster {
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this, Component.translatable("entity.slavicmyths.northern_wolverine"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     private int attackCooldown=35,roarCooldown=120,buffTicks=0;
     private boolean hitA,hitB;
-    private Vec3 burrowDestination=Vec3.ZERO;
+    private final WolverineCombat combat=new WolverineCombat(this);
 
     public NorthernWolverine(EntityType<? extends NorthernWolverine> type,Level level) {
         super(type,level);
@@ -79,58 +79,18 @@ public final class NorthernWolverine extends Monster {
         getNavigation().stop();
         playSound(kind==ROAR?SoundEvents.RAVAGER_ROAR:SoundEvents.POLAR_BEAR_WARNING,1.4F,kind==ROAR?.68F:.85F);
     }
-    private float strength(float amount){return org.slavicmyths.entity.boss.winter.rules.WolverineRules.strength(amount,buffTicks);}
-    private void strike(float amount,double reach,double arc,float knock){
-        if(!(level() instanceof ServerLevel world))return;
-        Vec3 facing=getLookAngle().multiply(1,0,1).normalize();
-        for(LivingEntity victim:world.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(reach), e->e!=this&&e.isAlive()&&!(e instanceof Player p&&(p.isCreative()||p.isSpectator())))){
-            Vec3 to=victim.position().subtract(position()).multiply(1,0,1);
-            if(to.lengthSqr()>reach*reach||to.lengthSqr()<.001||facing.dot(to.normalize())<arc||!getSensing().hasLineOfSight(victim))continue;
-            if(victim.hurt(damageSources().mobAttack(this),strength(amount))&&knock>0)victim.knockback(knock,getX()-victim.getX(),getZ()-victim.getZ());
-        }
-    }
-    private void roar(){
-        if(!(level() instanceof ServerLevel world))return;
-        world.sendParticles(ParticleTypes.SNOWFLAKE,getX(),getY()+1.4,getZ(),120,4.5,1.1,4.5,.18);
-        for(Player p:world.getEntitiesOfClass(Player.class,getBoundingBox().inflate(12),e->!e.isCreative()&&!e.isSpectator())){
-            double distance=Math.sqrt(distanceToSqr(p));
-            if(distance>12||!getSensing().hasLineOfSight(p))continue;
-            float damage=org.slavicmyths.entity.boss.winter.rules.WolverineRules.roarDamage(distance);
-            p.hurt(damageSources().mobAttack(this),damage);
-            if(distance<=6)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,distance<=3?70:60,1),this);
-            else p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,distance<=9?80:40,0),this);
-        }
-        buffTicks=200;
-        roarCooldown=700;
-    }
+    float strength(float amount){return org.slavicmyths.entity.boss.winter.rules.WolverineRules.strength(amount,buffTicks);}
+    void roarCompleted(){buffTicks=200;roarCooldown=700;}
     private void animateCombat(){
         int age=actionTicks(),a=action();
         if(a==IDLE)return;
-        if(a==CLAWS){if(age==11||age==21)strike(10,3.7,.1F,.15F);}
-        if(a==BITE&&age==16)strike(15,3.3,.65F,.7F);
-        if(a==SWEEP&&age==17)strike(11,4.2,-.3F,.9F);
-        if(a==SPIKES&&age==22)strike(14,3.8,-.6F,.85F);
-        if(a==GRIP&&age==20)strike(18,2.9,.45F,1.25F);
-        if(a==ROAR&&age==30)roar();
-        if(a==BURROW){
-            if(age==15&&getTarget()!=null)burrowDestination=getTarget().position();
-            if(age==24&&level() instanceof ServerLevel world&&burrowDestination!=Vec3.ZERO){
-                Vec3 target=burrowDestination;
-                double phase=random.nextDouble()*Math.PI*2;
-                for(int i=0;i<8;i++){
-                    double angle=phase+i*Math.PI/4;
-                    Vec3 landing=new Vec3(target.x+Math.cos(angle)*3.1,target.y,target.z+Math.sin(angle)*3.1);
-                    net.minecraft.core.BlockPos feet=net.minecraft.core.BlockPos.containing(landing);
-                    if(!world.hasChunkAt(feet)||!world.getWorldBorder().isWithinBounds(feet))continue;
-                    if(!world.getBlockState(feet.below()).isSolid())continue;
-                    if(!world.noCollision(this,getBoundingBox().move(landing.subtract(position()))))continue;
-                    teleportTo(landing.x,landing.y,landing.z);
-                    world.sendParticles(ParticleTypes.SNOWFLAKE,getX(),getY()+.4,getZ(),70,1.6,.5,1.6,.08);
-                    break;
-                }
-            }
-            if(age==30)strike(15,3.6,-.2F,.8F);
-        }
+        if(a==CLAWS){if(age==11||age==21)combat.strike(10,3.7,.1F,.15F);}
+        if(a==BITE&&age==16)combat.strike(15,3.3,.65F,.7F);
+        if(a==SWEEP&&age==17)combat.strike(11,4.2,-.3F,.9F);
+        if(a==SPIKES&&age==22)combat.strike(14,3.8,-.6F,.85F);
+        if(a==GRIP&&age==20)combat.strike(18,2.9,.45F,1.25F);
+        if(a==ROAR&&age==30)combat.roar();
+        if(a==BURROW)combat.burrow(age);
         int duration=org.slavicmyths.entity.boss.winter.rules.WolverineRules.duration(a);
         if(age>=duration){
             entityData.set(ACTION,IDLE);
