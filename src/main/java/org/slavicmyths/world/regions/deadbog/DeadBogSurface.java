@@ -49,9 +49,17 @@ public final class DeadBogSurface extends Feature<NoneFeatureConfiguration> {
             double wetness = noise(seed ^ SOIL_SALT, x, z, 9);
             double strata = noise(seed ^ STONE_SALT, x, z, 17);
             boolean shore = adjacentWater(w, surface, bx, bz);
-            if (w.ensureCanWrite(surface) && ground(s)) {
-                BlockState top = !dry ? peat : wetness > .72 && shore ? mire
+            if (w.ensureCanWrite(surface) && bog(w, surface) && ground(s)) {
+                var lower = surface.below();
+                var base = surface.below(2);
+                boolean supported = w.getBlockState(lower).isFaceSturdy(w, lower, net.minecraft.core.Direction.UP);
+                BlockState top = !dry ? peat : wetness > .72 && shore && supported ? mire
                     : wetness < .32 ? moss : soil;
+                if (top.is(mire.getBlock()) && wetness > .86 && w.ensureCanWrite(lower)
+                        && bog(w, lower) && ground(w.getBlockState(lower))
+                        && w.getBlockState(base).isFaceSturdy(w, base, net.minecraft.core.Direction.UP)) {
+                    w.setBlock(lower, mire, 2);
+                }
                 w.setBlock(surface, top, 2);
                 changed = true;
             }

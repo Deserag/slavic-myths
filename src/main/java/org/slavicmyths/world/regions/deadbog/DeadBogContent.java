@@ -2,14 +2,10 @@ package org.slavicmyths.world.regions.deadbog;
 
 import java.util.*;
 import java.util.function.Supplier;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 
@@ -18,7 +14,8 @@ public final class DeadBogContent {
     static {
         add("deadbog_peat_soil", () -> new Block(props(Blocks.MUD)));
         add("deadbog_peat", () -> new Block(props(Blocks.DIRT)));
-        add("deadbog_mire", () -> new MireBlock(props(Blocks.MUD).noCollission().noOcclusion()));
+        add("deadbog_mire", () -> new DeadBogMireBlock(props(Blocks.MUD).noCollission().noOcclusion()
+            .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)));
         add("deadbog_moss", () -> new Block(props(Blocks.MOSS_BLOCK)));
         add("deadbog_moss_carpet", () -> new CarpetBlock(props(Blocks.MOSS_CARPET)));
         add("deadbog_stone", () -> new Block(props(Blocks.STONE)));
@@ -78,11 +75,4 @@ public final class DeadBogContent {
     public static Block get(String id) { return Objects.requireNonNull(BLOCKS.get(id), id).get(); }
     public static void init() {}
     private DeadBogContent() {}
-
-    private static final class MireBlock extends Block {
-        MireBlock(BlockBehaviour.Properties properties) { super(properties); }
-        @Override protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-            entity.makeStuckInBlock(state, new Vec3(.48, .72, .48));
-        }
-    }
 }

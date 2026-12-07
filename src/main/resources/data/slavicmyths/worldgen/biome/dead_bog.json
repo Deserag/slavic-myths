@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 9016715,
+    "fog_color": 6911588,
     "foliage_color": 5202750,
     "grass_color_modifier": "none",
     "mood_sound": {
@@ -26,7 +26,11 @@
     "sky_color": 9018266,
     "water_color": 3492930,
     "water_fog_color": 1912877,
-    "grass_color": 6449986
+    "grass_color": 6449986,
+    "additions_sound": {
+      "sound": "minecraft:block.pointed_dripstone.drip_water",
+      "tick_chance": 0.004
+    }
   },
   "features": [
     [],
