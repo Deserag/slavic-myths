@@ -46,13 +46,11 @@ public final class NetherSummonBoss extends Monster {
     private static final EntityDataAccessor<Float> AIM=SynchedEntityData.defineId(NetherSummonBoss.class,EntityDataSerializers.FLOAT);
     private final int kind;
     private final ServerBossEvent bossBar;
-    private int actionTicks=0, actionCooldown=80;
-    private boolean actionResolved;
     private final NetherBossCombat combat=new NetherBossCombat(this);
-    private net.minecraft.world.phys.Vec3 attackAim=new net.minecraft.world.phys.Vec3(0,0,1);
+    private final RitualAttackSchedule schedule=new RitualAttackSchedule(this,combat);
     public int transitionTicks(){return entityData.get(TRANSITION);}
     public static net.minecraft.core.particles.DustParticleOptions plagueParticle(){return new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.32F,.44F,.31F),1.3F);}
-    public int actionTicks(){return actionTicks;}
+    public int actionTicks(){return schedule.actionTicks();}
     public int actionFrame(){return entityData.get(FRAME);}
     public net.minecraft.world.phys.Vec3 attackDirection(){double angle=entityData.get(AIM);return new net.minecraft.world.phys.Vec3(Math.cos(angle),0,Math.sin(angle));}
     public boolean hasCopies(){return entityData.get(COPIES)>0;}
@@ -118,26 +116,12 @@ public final class NetherSummonBoss extends Monster {
             if(level() instanceof ServerLevel world)world.sendParticles(isMorova()?plagueParticle():ParticleTypes.FLAME,getX(),getY()+1,getZ(),32,.8,.7,.8,.03);
         }
         entityData.set(PHASE,next);
-        if(transitionTicks()>0&&actionTicks==0){getNavigation().stop();return;}
-        if(actionTicks>0){
-            getNavigation().stop();
-            actionTicks--;entityData.set(FRAME,entityData.get(FRAME)+1);
-            if(actionTicks==12&&!actionResolved){actionResolved=true;resolveAction();}
-            if(actionTicks==0)entityData.set(ACTION,0);
-            return;
-        }
-        if(actionCooldown>0){actionCooldown--;if(getTarget()!=null&&action()==0)getNavigation().moveTo(getTarget(),1.0);return;}
-        LivingEntity victim=getTarget();
-        if(victim==null||!victim.isAlive()||!canAttack(victim)){setTarget(null);actionCooldown=15;return;}
-        if(distanceToSqr(victim)>144||!hasLineOfSight(victim)){getNavigation().moveTo(victim,1.15);actionCooldown=10;return;}
-        getNavigation().stop();
-        getLookControl().setLookAt(victim,30,30);
-        entityData.set(ACTION,combat.choose());entityData.set(FRAME,0);
-        attackAim=victim.position().subtract(position()).multiply(1,0,1).normalize();entityData.set(AIM,(float)Math.atan2(attackAim.z,attackAim.x));
-        actionResolved=false;actionTicks=action()==NetherBossCombat.SPLIT?48:42;actionCooldown=next==3?44:next==2?60:80;
-        playSound(NetherBossSounds.cue(isMorova(),"windup"),1.3F,1F);
+        schedule.tick(next);
     }
-    private void resolveAction(){combat.resolve(action(),attackAim);}
+    void advanceFrame(){entityData.set(FRAME,entityData.get(FRAME)+1);}
+    void resetFrame(){entityData.set(FRAME,0);}
+    void setAction(int action){entityData.set(ACTION,action);}
+    void setAim(net.minecraft.world.phys.Vec3 aim){entityData.set(AIM,(float)Math.atan2(aim.z,aim.x));}
     @Override protected void dropCustomDeathLoot(ServerLevel world,DamageSource source,boolean recent){super.dropCustomDeathLoot(world,source,recent);NetherBossRewards.grant(this,world,source);}
     @Override public void die(DamageSource source){combat.clear();bossBar.removeAllPlayers();super.die(source);endEncounter();}
     private void endEncounter(){
@@ -150,19 +134,17 @@ public final class NetherSummonBoss extends Monster {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);tag.putInt("NetherBossPhase",phase());tag.putInt("BossTransition",transitionTicks());
-        tag.putInt("NetherBossAction",action());tag.putInt("NetherBossActionTicks",actionTicks);
-        tag.putInt("NetherBossCooldown",actionCooldown);tag.putBoolean("NetherBossResolved",actionResolved);
+        tag.putInt("NetherBossAction",action());schedule.writeTiming(tag);
         tag.putInt("BossCopies",entityData.get(COPIES));tag.putInt("BossFrame",entityData.get(FRAME));
-        tag.putDouble("AttackAimX",attackAim.x);tag.putDouble("AttackAimZ",attackAim.z);combat.save(tag);
+        schedule.writeAim(tag);combat.save(tag);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==(isMorova()?1350D:1800D)){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(isMorova()?1600D:2200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var ar=getAttribute(Attributes.ARMOR);if(ar!=null&&ar.getBaseValue()==(isMorova()?8D:17D))ar.setBaseValue(isMorova()?10D:18D);var dmg=getAttribute(Attributes.ATTACK_DAMAGE);if(dmg!=null&&dmg.getBaseValue()==(isMorova()?6D:12D))dmg.setBaseValue(isMorova()?7D:15D);entityData.set(PHASE,Math.max(1,Math.min(3,tag.getInt("NetherBossPhase"))));
         entityData.set(TRANSITION,Math.clamp(tag.getInt("BossTransition"),0,40));
-        actionTicks=Math.clamp(tag.getInt("NetherBossActionTicks"),0,48);
-        actionCooldown=Math.clamp(tag.getInt("NetherBossCooldown"),0,80);actionResolved=tag.getBoolean("NetherBossResolved");
-        entityData.set(ACTION,actionTicks>0?Math.clamp(tag.getInt("NetherBossAction"),0,12):0);
+        schedule.readTiming(tag);
+        entityData.set(ACTION,schedule.readAction(tag));
         entityData.set(COPIES,Math.clamp(tag.getInt("BossCopies"),0,120));entityData.set(FRAME,Math.clamp(tag.getInt("BossFrame"),0,48));
-        attackAim=new net.minecraft.world.phys.Vec3(tag.getDouble("AttackAimX"),0,tag.getDouble("AttackAimZ")).normalize();entityData.set(AIM,(float)Math.atan2(attackAim.z,attackAim.x));combat.load(tag);
+        schedule.readAim(tag);combat.load(tag);
     }
     @Override protected SoundEvent getAmbientSound(){return NetherBossSounds.cue(isMorova(),"ambient");}
     @Override protected SoundEvent getHurtSound(DamageSource source){return NetherBossSounds.cue(isMorova(),"hurt");}
