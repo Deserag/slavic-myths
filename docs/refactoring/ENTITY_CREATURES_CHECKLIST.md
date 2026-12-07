@@ -17,3 +17,5 @@ DomovoyRelations now owns reputation, offerings, attack penalties, home binding,
 Six native ability components (Bannik, Igosha, Kikimora, Leshy, Polevik, Poludnitsa) own each original AttackTimeline and transient hit/aim/vanish state. Native public behavior, social admission, goals, phase sync and persisted scalar fields remain compatible. Leshy escape deadline and Igosha load reset delegated; no timing/damage values changed. No build/test execution.
 
 RusalkaDive owns native dive countdown, collision/loaded-water admission, bounded physical travel and persisted deadline. Existing attack timeline is shared by reference, song/preview/encounter and synced actions retain native owners; distinct no-target tick-only reset versus full load/hurt reset preserved. No build/test execution.
+
+NochnitsaCombat owns target memory, charging identity and active clock transitions with native dawn/Viy branches, audio and sync retained. VodyanoyRelations owns the original bounded NBT-backed reputation and gift/pressure operations, with native friendship and progression callbacks retained. No build/test execution.
