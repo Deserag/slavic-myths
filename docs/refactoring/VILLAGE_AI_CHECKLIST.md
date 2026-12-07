@@ -15,3 +15,5 @@ GuardPatrol owns anchor refresh, workstation grace/demotion, bounded patrol, pat
 BanditRaidPlacement owns the native raid party size selection, bounded loaded-site placement and insufficient-party rollback. BanditRaids remains the sole persistent settlement event ledger and reward/lifecycle owner. Original random draws, NBT fields and admission ordering retained. No build/test execution.
 
 BuyanPopulationRecord owns the original persisted resident slot bitmask and SavedData name/schema. BuyanResidentRoles owns the 24 citizen slots plus prince, native professions, workstations and display names. Population scheduler retains deterministic UUID, loaded placement and original per-site budget. Trade offers and world construction remain untouched. No build/test execution.
+
+GuardThreatPolicy owns native hostility admission, damage-alert fanout and the original saved aggressor marker; GuardBehavior.hostile stays the public facade for all external callers. Source review corrected package visibility for the two Buyan resident slot constants used by the scheduler. No build/test execution.

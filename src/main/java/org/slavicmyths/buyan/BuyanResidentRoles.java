@@ -7,8 +7,8 @@ import net.minecraft.world.level.block.Blocks;
 /** Single resident slot roster and native role metadata; trade definitions remain separate. */
 final class BuyanResidentRoles {
     static final int CITIZENS = 24;
-    private static final int PRINCE = CITIZENS;
-    private static final int TOTAL = CITIZENS + 1;
+    static final int PRINCE = CITIZENS;
+    static final int TOTAL = CITIZENS + 1;
     private static final String[] ROLES = {
         "zemledelec", "zemledelec", "zemledelec", "zemledelec",
         "rybak", "rybak", "rybak", "kuznec", "kuznec",
