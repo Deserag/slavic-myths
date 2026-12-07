@@ -16,7 +16,8 @@ public final class SilentFloraBlock extends BushBlock {
 
     @Override protected MapCodec<? extends BushBlock> codec() { return CODEC; }
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter world, BlockPos pos) {
-        return SilentIslandBlocks.substrate(state) || super.mayPlaceOn(state, world, pos);
+        return SilentIslandBlocks.substrate(state) || state.is(ObsidianRidgeBlocks.MOSS.get())
+            || super.mayPlaceOn(state, world, pos);
     }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
