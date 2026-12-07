@@ -19,3 +19,5 @@ BuyanPopulationRecord owns the original persisted resident slot bitmask and Save
 GuardThreatPolicy owns native hostility admission, damage-alert fanout and the original saved aggressor marker; GuardBehavior.hostile stays the public facade for all external callers. Source review corrected package visibility for the two Buyan resident slot constants used by the scheduler. No build/test execution.
 
 BuyanResidentPlacement owns deterministic UUID generation, bounded loaded-site placement and supported workstation setup. Original spawn admission and post-insertion ordering retained; scheduler owns cadence, readiness and consumed-slot commit only. No worldgen or trade changes. No build/test execution.
+
+VillageWorkPlanner owns native task selection, profession-specific target discovery and target/storage admission, with the original planner state and priority preserved. Existing inventory/production execution stays in VillageWork, and WorkPolicy/InventoryTransactions remain unchanged. No new economics, recipes, cooldowns or work behavior priorities. No build/test execution.
