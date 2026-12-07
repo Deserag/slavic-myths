@@ -243,21 +243,7 @@ public final class TsarPikeEntity extends Monster {
         }
     }
     private void tickSweep(){
-        if(phaseTicks>11)return;
-        Vec3 behind=position().subtract(forward().scale(2.6));
-        AABB area=new AABB(behind,behind).inflate(3.3,1.6,3.3);
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,area,this::prey)){
-            if(swept.contains(e.getUUID()) || !hasLineOfSight(e))continue;
-            if(e.position().subtract(position()).dot(forward())>1.0)continue;
-            swept.add(e.getUUID());
-            e.hurt(damageSources().mobAttack(this),TAIL_DAMAGE);
-            Vec3 away=e.position().subtract(position()).multiply(1,0,1);
-            if(away.lengthSqr()>.01){
-                Vec3 push=away.normalize().scale(1.25);
-                e.push(push.x,.25,push.z);e.hurtMarked=true;
-            }
-        }
-        if(phaseTicks==11)splash(24);
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.pikeSweep(this,() -> phaseTicks,this::forward,this::prey,swept,this::splash);
     }
     private boolean rearOrSideTarget(LivingEntity e){
         Vec3 to=e.position().subtract(position()).multiply(1,0,1);

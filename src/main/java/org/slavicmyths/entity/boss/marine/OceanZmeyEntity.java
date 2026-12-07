@@ -203,22 +203,7 @@ public final class OceanZmeyEntity extends Monster {
         return true;
     }
     private void damageArc(double distance,double width,float damage,boolean rear){
-        Vec3 center=rear?position().subtract(forward().scale(5)):headPosition();
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            new AABB(center,center).inflate(distance,3,distance),this::attackable)){
-            if(!hit.add(e.getUUID()))continue;
-            Vec3 offset=e.position().subtract(center);
-            if(offset.lengthSqr()>distance*distance+9 || Math.abs(offset.y)>4){
-                hit.remove(e.getUUID());continue;
-            }
-            Vec3 d=offset.multiply(1,0,1);
-            if(d.lengthSqr()>.1 && forward().dot(d.normalize())*(rear?-1:1)<width){
-                hit.remove(e.getUUID());continue;
-            }
-            e.hurt(damageSources().mobAttack(this),damage);
-            Vec3 impulse=d.lengthSqr()>.1?d.normalize().scale(rear?1.7:.9):forward();
-            e.push(impulse.x,.35,impulse.z);
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanArc(this,distance,width,damage,rear,this::forward,this::headPosition,this::attackable,hit);
     }
     private LivingEntity victim(){
         if(grabbed==null || !(level() instanceof ServerLevel server))return null;
@@ -246,37 +231,7 @@ public final class OceanZmeyEntity extends Monster {
         return origin.add(Math.cos(angle)*9,0,Math.sin(angle)*9);
     }
     private void storm(){
-        if(!(level() instanceof ServerLevel server))return;
-        Vec3[] centers=new Vec3[5];
-        for(int i=0;i<centers.length;i++){
-            Vec3 center=stormCenter(position(),tickCount,i);
-            centers[i]=center;
-            server.sendParticles(ParticleTypes.SPLASH,center.x,center.y+2,center.z,
-                30,2.4,3,2.4,.18);
-            server.sendParticles(ParticleTypes.CLOUD,center.x,center.y+4,center.z,
-                18,1.4,2,1.4,.06);
-        }
-        // Only the five visible funnels can damage or pull a victim.
-        // Previously every entity in a 15-block sphere was hit, including
-        // players standing safely between the telegraphed storm funnels.
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(15,8,15),this::attackable)){
-            for(Vec3 center:centers){
-                Vec3 from=e.position().subtract(center);
-                Vec3 horizontal=from.multiply(1,0,1);
-                double radius=horizontal.length();
-                if(radius>4.5 || Math.abs(from.y)>5)continue;
-                double strength=.12+.16*(1-radius/4.5);
-                Vec3 inward=radius>.01?horizontal.scale(-strength/radius):Vec3.ZERO;
-                Vec3 orbit=radius>.01?new Vec3(-horizontal.z,0,horizontal.x)
-                    .scale(.16/radius):Vec3.ZERO;
-                e.setDeltaMovement(e.getDeltaMovement().add(
-                    inward.x+orbit.x,.10,inward.z+orbit.z));
-                e.hurtMarked=true;
-                if(tickCount%20==0)e.hurt(damageSources().mobAttack(this),8);
-                break;
-            }
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.oceanStorm(this,this::attackable,OceanZmeyEntity::stormCenter);
     }
     private void updateParts(){
         org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.oceanZmey(forward(),position().add(0,1.6,0),tickCount,parts.length,SEGMENTS,BODY_LENGTH,

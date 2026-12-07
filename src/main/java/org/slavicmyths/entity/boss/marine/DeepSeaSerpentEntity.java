@@ -336,46 +336,7 @@ public final class DeepSeaSerpentEntity extends Monster {
         entityData.set(JAW,.55F);
     }
     private void tickVortex(){
-        int elapsed=48-phaseTicks;
-        if(elapsed==1)bubbles(15);
-        if(elapsed==20)bubbles(30);
-        // A rotating ring of bubble trails distinguishes the vortex from a plain splash.
-        if(elapsed%3==0 && level() instanceof ServerLevel server){
-            for(int i=0;i<10;i++){
-                double angle=elapsed*.27+i*Math.PI*2/10.0;
-                double radius=3.0+Math.min(6.0,elapsed*.16);
-                Vec3 point=center().add(Math.cos(angle)*radius,.3*Math.sin(angle*2),
-                    Math.sin(angle)*radius);
-                server.sendParticles(ParticleTypes.BUBBLE,point.x,point.y,point.z,
-                    2,.12,.12,.12,.025);
-            }
-        }
-        if(elapsed>=20 && elapsed<34){
-            for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-                getBoundingBox().inflate(12),this::prey)){
-                Vec3 to=center().subtract(e.getEyePosition());
-                if(to.lengthSqr()>144 || !hasLineOfSight(e))continue;
-                if(e.isInWaterOrBubble() && to.lengthSqr()>.3){
-                    Vec3 drift=to.normalize().scale(.055);
-                    e.push(drift.x,Math.max(-.05,Math.min(.05,drift.y)),drift.z);
-                    e.hurtMarked=true;
-                }
-            }
-        }
-        if(elapsed>=34 && elapsed<39){
-            for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-                getBoundingBox().inflate(10),this::prey)){
-                Vec3 away=e.position().subtract(position());
-                if(away.lengthSqr()>121 || !hasLineOfSight(e)
-                    || !vortexHit.add(e.getUUID()))continue;
-                e.hurt(damageSources().mobAttack(this),VORTEX_DAMAGE);
-                if(away.lengthSqr()>.1){
-                    Vec3 push=away.normalize().scale(1.0);
-                    e.push(push.x,.32,push.z);e.hurtMarked=true;
-                }
-            }
-            if(elapsed==34)bubbles(45);
-        }
+        org.slavicmyths.entity.boss.marine.combat.MarineAreaAttacks.serpentVortex(this,phaseTicks,this::center,this::prey,vortexHit,this::bubbles);
     }
     private void seekWater(){
         for(int d=1;d<=7;d++)for(int x=-d;x<=d;x++)for(int z=-d;z<=d;z++){
