@@ -21,3 +21,5 @@ IdolishcheAttackExecution owns native skill priority, attack timeline, locked he
 Post-extraction source review corrected the poison tick target predicate to use the native owner. Idolishche tracked declarations/defaults compared with baseline and unchanged. Compile still deferred.
 
 IdolishcheThreat owns taunt deadlines, player/ranged-hit journals, pressure and original ordered target selection; native reward contribution and encounter reset remain separate. Existing reset deliberately clears only hit/pressure journals, not taunt deadlines. Core main combat/recovery/threat slice complete. No compile or runtime acceptance.
+
+Finist falcon watch/dive/intercept controller and Kalin lance flight/collision extracted. Existing sync writes and projectile cleanup retained; no new native entity types. Further family boundaries remain open. No build/test execution.
