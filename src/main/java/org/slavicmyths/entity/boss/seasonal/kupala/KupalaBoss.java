@@ -42,7 +42,7 @@ public final class KupalaBoss extends Monster {
  private long lastTargetCheck=-1000;
  private boolean parried;
  public KupalaBoss(EntityType<? extends KupalaBoss> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,12).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.FOLLOW_RANGE,TARGET_RANGE).add(Attributes.KNOCKBACK_RESISTANCE,1);}
+ public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.seasonal.rules.SeasonalAttributes.kupala();}
  @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ATTACK,0);b.define(START,0L);b.define(ACTIVE,false);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
@@ -97,20 +97,8 @@ public final class KupalaBoss extends Monster {
   if(a.aerial)playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK,1F,.7F);
   else if(a.guard)playSound(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK,1F,.85F);
  }
- private static final Skill[] THIRD={Skill.WHIRLWIND,Skill.SIX_BLADES,Skill.DUAL_FALL,Skill.UNITY};
  private Skill choose(Player p){
-  double dist=distanceTo(p);boolean air=airTarget(p.getY()-getY(),p.isFallFlying()||p.getAbilities().flying);
-  if(air&&dist<=TARGET_RANGE)return form()==3?Skill.SKY_PURSUIT:Skill.SKY_CUT;
-  if(!air&&rangedRecently(p)&&dist>=8&&dist<=20&&parryCooldown==0&&random.nextFloat()<.24F)return Skill.PARRY;
-  if(!air&&rangedRecently(p)&&dist>6&&dist<=22)return Skill.HUNT;
-  if(dist>5.5){
-   if(!air&&dist<=12)return form()>=2&&lastSkill!=Skill.DOUBLE_DASH.id?Skill.DOUBLE_DASH:Skill.LUNGE;
-   return Skill.NONE;
-  }
-  if(form()==3)return THIRD[Math.floorMod(thirdIndex++,THIRD.length)];
-  List<Skill> choices=new ArrayList<>(List.of(Skill.FIRE_SWEEP,Skill.WATER_LOW,Skill.CROSS,Skill.LUNGE));
-  if(form()==2){choices.add(Skill.DANCE);choices.add(Skill.FIRE_WHEEL);if(parryCooldown==0)choices.add(Skill.WATER_COUNTER);choices.add(Skill.DOUBLE_DASH);}
-  choices.removeIf(s->s.id==lastSkill);return choices.get(random.nextInt(choices.size()));
+  return org.slavicmyths.entity.boss.seasonal.kupala.ai.KupalaAttackSelection.choose(this,p,this::form,lastSkill,parryCooldown,this::rangedRecently,random::nextFloat,()->thirdIndex++,random::nextInt);
  }
  @Override public void aiStep(){
   super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;

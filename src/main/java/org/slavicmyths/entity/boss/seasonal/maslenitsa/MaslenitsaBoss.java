@@ -46,7 +46,7 @@ public final class MaslenitsaBoss extends Monster {
  private static final double MAX_TARGET_RANGE=52;
  private int cooldown=24,transition=0,moveDelay=0,lastSkill=0;
  public MaslenitsaBoss(EntityType<? extends MaslenitsaBoss> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MaslenitsaRules.MAX_HP).add(Attributes.MOVEMENT_SPEED,.32).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.ARMOR,8).add(Attributes.FOLLOW_RANGE,42).add(Attributes.KNOCKBACK_RESISTANCE,.85);}
+ public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.seasonal.rules.SeasonalAttributes.maslenitsa();}
  @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MaslenitsaRules.MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ATTACK,0);b.define(START,0L);b.define(ACTIVE,false);}
  public int form(){return entityData.get(PHASE);}
@@ -78,21 +78,7 @@ public final class MaslenitsaBoss extends Monster {
  }
  private void faceAim(){float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private Skill choose(Player target){
-  double distance=horizontal(position(),target.position()),vertical=target.getY()-getY(),range=position().add(0,3.8,0).distanceTo(target.getBoundingBox().getCenter());
-  boolean air=MaslenitsaRules.airTarget(vertical,target.isFallFlying()||target.getAbilities().flying);
-  if(form()==3&&range<=48){
-   // Deterministic exclusive cycle: phase III cannot silently repeat phase II.
-   for(int k=0;k<4;k++){Skill s=MaslenitsaRules.thirdSkill(thirdIndex++);if(range<=s.reach)return s;}
-  }
-  if(air){Skill s=form()==1?Skill.SKY_RIBBON:Skill.SKY_NOTE;return range<=s.reach?s:Skill.NONE;}
-  List<Skill> choices=new ArrayList<>();
-  for(Skill s:Skill.values())if(s.allowed(form())&&!s.aerial()&&distance<=s.reach&&s.id!=lastSkill){
-   if(s==Skill.CHORD&&distance>10||s==Skill.RING&&distance>16)continue;
-   choices.add(s);
-  }
-  if(choices.isEmpty())for(Skill s:Skill.values())if(s.allowed(form())&&!s.aerial()&&distance<=s.reach)choices.add(s);
-  if(choices.isEmpty()&&range<=48&&form()>1)return Skill.SKY_NOTE;
-  return choices.isEmpty()?Skill.NONE:choices.get(random.nextInt(choices.size()));
+  return org.slavicmyths.entity.boss.seasonal.maslenitsa.ai.MaslenitsaAttackSelection.choose(this,target,this::form,lastSkill,()->thirdIndex++,random::nextInt);
  }
  private void retreat(Player target){
   Vec3 away=flat(position().subtract(target.position())).normalize();if(away.lengthSqr()<.01)away=new Vec3(1,0,0);

@@ -1,0 +1,14 @@
+# Seasonal bosses — architecture continuation on main
+
+Baseline 3df4663ef2018a4017a8c8b7af03117cb4ce8920. Owner deferred new tests, manual builds and game launch.
+Three native primary bosses (Maslenitsa, Kupala, Dozhinnik), one root hazard and one preview.
+Existing rule classes contain shared renderer timings and terrain/element contracts; keep public type identities and mixed consumers unchanged.
+
+- [x] Inventory primary facades and existing rule ownership.
+- [x] Canonical native attribute builders in seasonal/rules/SeasonalAttributes.
+- [x] Separate ordered attack selection for all three bosses in their own ai packages; original phase reads, post-increment cursors, repeated ranged checks and lazy native RNG retained.
+- [ ] Native combat execution, movement/targeting, encounter and persistence boundaries.
+- [ ] Native sync and registration review.
+- [ ] Deferred build, source-contract reconciliation and runtime acceptance.
+
+No equipment, resource, balance, registry ID or tracked-data allocation changes intended. No new tests. The shared legacy rule classes, skill enums and native facade methods retain their original identities.

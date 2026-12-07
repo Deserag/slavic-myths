@@ -41,7 +41,7 @@ public final class DozhinnikBoss extends Monster {
  private UUID locked;
  private int cooldown=25,moveDelay,phaseCursor,lastSkill,noTargetTicks;
  public DozhinnikBoss(EntityType<? extends DozhinnikBoss> t,Level w){super(t,w);setPersistenceRequired();setHealth(getMaxHealth());}
- public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,8).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.ATTACK_DAMAGE,14).add(Attributes.FOLLOW_RANGE,TARGET_RANGE).add(Attributes.KNOCKBACK_RESISTANCE,1);}
+ public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.seasonal.rules.SeasonalAttributes.dozhinnik();}
  @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
  @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(ATTACK,0);b.define(START,0L);b.define(GROW,0);b.define(ACTIVE,false);}
@@ -97,16 +97,7 @@ public final class DozhinnikBoss extends Monster {
   w.sendParticles(ParticleTypes.POOF,getX(),getY()+3,getZ(),70,2,2.3,2,.07);
  }
  private Skill choose(Player p){
-  boolean airborne=air(p.getY()-getY(),p.isFallFlying()||p.getAbilities().flying);
-  if(airborne&&form()>1){Skill sky=form()==2?Skill.SKY_GRAB:Skill.SKY_HARVEST;return distanceTo(p)<=sky.reach?sky:Skill.NONE;}
-  if(form()==1&&airborne)return distanceTo(p)<=Skill.ROOT_TRAP.reach?Skill.ROOT_TRAP:Skill.NONE;
-  double d=flat(p.position().subtract(position())).length();
-  var options=new ArrayList<Skill>();
-  for(Skill s:Skill.values())if(s.available(form())&&!s.aerial()&&s.id!=lastSkill&&d<=s.reach)options.add(s);
-  if(options.isEmpty())for(Skill s:Skill.values())if(s.available(form())&&!s.aerial()&&d<=s.reach)options.add(s);
-  if(options.isEmpty())return Skill.NONE;
-  if(form()==3)return options.get(Math.floorMod(phaseCursor++,options.size()));
-  return options.get(random.nextInt(options.size()));
+  return org.slavicmyths.entity.boss.seasonal.dozhinnik.ai.DozhinnikAttackSelection.choose(this,p,this::form,lastSkill,()->phaseCursor++,random::nextInt);
  }
  private void begin(ServerLevel w,Skill a,Player p){
   origin=position();face(p.position().subtract(origin));locked=p.getUUID();lastSkill=a.id;marks.clear();waveHits.clear();
