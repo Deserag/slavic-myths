@@ -8149,5 +8149,14 @@
   "block.slavicmyths.silent_stone_slab": "Silent Stone Slab",
   "block.slavicmyths.silent_stone_stairs": "Silent Stone Stairs",
   "block.slavicmyths.silent_stone_wall": "Silent Stone Wall",
-  "biome.slavicmyths.obsidian_ridges": "Obsidian Ridges"
+  "biome.slavicmyths.obsidian_ridges": "Obsidian Ridges",
+  "block.slavicmyths.ridge_crystal_stone": "Crystal-bearing Stone",
+  "block.slavicmyths.ridge_crystal_growth": "Crystal Growth",
+  "block.slavicmyths.ridge_moss": "Ridge Moss",
+  "block.slavicmyths.shadowgrass": "Shadowgrass",
+  "block.slavicmyths.ridge_flower": "Ridge Flower",
+  "block.slavicmyths.ridge_crystal_stone_slab": "Crystal-bearing Stone Slab",
+  "block.slavicmyths.ridge_crystal_stone_stairs": "Crystal-bearing Stone Stairs",
+  "block.slavicmyths.ridge_crystal_stone_wall": "Crystal-bearing Stone Wall",
+  "block.slavicmyths.ridge_crystal_stone_column": "Crystal-bearing Stone Column"
 }

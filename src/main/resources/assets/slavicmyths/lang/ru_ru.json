@@ -8165,5 +8165,14 @@
   "block.slavicmyths.silent_stone_slab": "Плита из безмолвного камня",
   "block.slavicmyths.silent_stone_stairs": "Ступени из безмолвного камня",
   "block.slavicmyths.silent_stone_wall": "Ограда из безмолвного камня",
-  "biome.slavicmyths.obsidian_ridges": "Обсидиановые кряжи"
+  "biome.slavicmyths.obsidian_ridges": "Обсидиановые кряжи",
+  "block.slavicmyths.ridge_crystal_stone": "Кристаллоносная порода",
+  "block.slavicmyths.ridge_crystal_growth": "Кристаллический нарост",
+  "block.slavicmyths.ridge_moss": "Кряжевый мох",
+  "block.slavicmyths.shadowgrass": "Тенетрава",
+  "block.slavicmyths.ridge_flower": "Кряжевой цветок",
+  "block.slavicmyths.ridge_crystal_stone_slab": "Плита из кристаллоносной породы",
+  "block.slavicmyths.ridge_crystal_stone_stairs": "Ступени из кристаллоносной породы",
+  "block.slavicmyths.ridge_crystal_stone_wall": "Ограда из кристаллоносной породы",
+  "block.slavicmyths.ridge_crystal_stone_column": "Колонна из кристаллоносной породы"
 }

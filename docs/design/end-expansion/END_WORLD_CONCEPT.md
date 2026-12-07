@@ -60,3 +60,6 @@ END-02/03: добавлены native biome JSON и серверное подкл
 
 ## Current biome 2 slice
 Owner approved Obsidian Ridges visual direction and reuse of existing blocks. See [OBSIDIAN_RIDGES_IMPLEMENTATION.md](OBSIDIAN_RIDGES_IMPLEMENTATION.md). Both approved profiles now active in the shared End generator on source level; six other slots remain native. No main merge; native game verification remains open.
+
+## Biome 2 natural blocks
+Obsidian Ridges terrain, five natural blocks, four construction forms, textures and decorations are implemented at source/resource level; native compile and visual acceptance remain open. Next biome after this slice: Forgotten Lands. Creatures and structures remain deferred.

@@ -1914,3 +1914,12 @@ silent_stone_growth	decor	silent_islands
 silent_stone_slab	decor	silent_islands
 silent_stone_stairs	decor	silent_islands
 silent_stone_wall	decor	silent_islands
+ridge_crystal_stone	decor	obsidian_ridges
+ridge_crystal_growth	decor	obsidian_ridges
+ridge_moss	decor	obsidian_ridges
+shadowgrass	decor	obsidian_ridges
+ridge_flower	decor	obsidian_ridges
+ridge_crystal_stone_slab	decor	obsidian_ridges
+ridge_crystal_stone_stairs	decor	obsidian_ridges
+ridge_crystal_stone_wall	decor	obsidian_ridges
+ridge_crystal_stone_column	decor	obsidian_ridges
