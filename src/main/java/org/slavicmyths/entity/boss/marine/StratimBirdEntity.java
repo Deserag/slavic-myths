@@ -110,21 +110,7 @@ public final class StratimBirdEntity extends Monster {
             && target.level()==level();
     }
     private void findTarget(){
-        if (org.slavicmyths.combat.BossRetaliation.select(this, 80)) return;
-        LivingEntity old=getTarget();
-        if(old!=null && (!prey(old)||distanceToSqr(old)>80*80)){
-            setTarget(null);old=null;
-        }
-        if(tickCount%20!=0 || old!=null)return;
-        LivingEntity best=null;double near=64*64;
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(64),this::prey)){
-            // The bird pursues players aboard ships and creatures at the water surface.
-            if(!(e instanceof Player) && !e.isInWaterOrBubble())continue;
-            double d=distanceToSqr(e);
-            if(d<near && hasLineOfSight(e)){near=d;best=e;}
-        }
-        if(best!=null)setTarget(best);
+        org.slavicmyths.entity.boss.marine.ai.MarineTargeting.stratimSelect(this,this::prey);
     }
     static BlockPos wingSample(Vec3 center,Vec3 heading,int side,int radius,int height){
         Vec3 horizontal=new Vec3(heading.x,0,heading.z);

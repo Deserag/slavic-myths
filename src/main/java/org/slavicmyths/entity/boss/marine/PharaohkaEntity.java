@@ -230,42 +230,11 @@ public final class PharaohkaEntity extends Monster {
     }
 
     private void followTarget(LivingEntity target) {
-        getLookControl().setLookAt(target,35,35);
-        boolean underwaterTarget=isTargetInWater(target);
-        if (underwaterTarget && (tickCount%8==0 || getNavigation().isDone())) {
-            getNavigation().moveTo(target,leader()?1.65:1.3);
-        } else if (!underwaterTarget && !getNavigation().isDone()) {
-            // Follow from water at the shoreline, not onto the dry dock.
-            getNavigation().stop();
-        }
-        double targetY=underwaterTarget
-            ? Mth.clamp(target.getY()+target.getBbHeight()*.45,getY()-1.7,getY()+1.7)
-            : Mth.clamp(target.getY()-1.0,getY()-1.2,getY()+1.15);
-        getMoveControl().setWantedPosition(target.getX(),targetY,target.getZ(),
-            leader()?1.65:1.3);
-        // Water pathfinding alone can stall at the surface or next to a dock.
-        // Apply bounded, collision-aware steering when there is a visible route.
-        if (isInWater() && hasLineOfSight(target) && !inMeleeRange(target,0.55)) {
-            Vec3 toward=new Vec3(target.getX()-getX(),targetY-getY(),target.getZ()-getZ());
-            if (toward.lengthSqr()>.04) {
-                Vec3 velocity=getDeltaMovement().scale(.78)
-                    .add(toward.normalize().scale(leader()?.095:.065));
-                double max=leader()?.44:.32;
-                if (velocity.lengthSqr()>max*max) velocity=velocity.normalize().scale(max);
-                BlockPos next=BlockPos.containing(getX()+velocity.x*2.0,
-                    getY()+velocity.y*2.0,getZ()+velocity.z*2.0);
-                if (level().getFluidState(next).is(FluidTags.WATER)
-                        || level().getFluidState(next.below()).is(FluidTags.WATER)) {
-                    setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(this,velocity));
-                    hasImpulse=true;
-                }
-            }
-        }
+        org.slavicmyths.entity.boss.marine.ai.MarineMovement.pharaohkaFollow(this,target,this::leader,this::isTargetInWater,this::inMeleeRange);
     }
 
     private boolean isTargetInWater(LivingEntity target) {
-        BlockPos pos=target.blockPosition();
-        return target.isInWaterOrBubble() || level().getFluidState(pos.below()).is(FluidTags.WATER);
+        return org.slavicmyths.entity.boss.marine.ai.MarineMovement.pharaohkaTargetInWater(this,target);
     }
 
     private void beginDash(LivingEntity target) {

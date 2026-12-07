@@ -132,31 +132,7 @@ public final class OceanZmeyEntity extends Monster {
     }
     private Vec3 headPosition(){return position().add(forward().scale(3.0)).add(0,1.8,0);}
     private void findTarget(){
-        if (org.slavicmyths.combat.BossRetaliation.select(this, 80)) return;
-        if(tickCount%12!=0)return;
-        LivingEntity previous=getTarget();
-        if(previous!=null&&(!attackable(previous)||distanceToSqr(previous)>80*80))
-            setTarget(null);
-        Player nearest=null;double nearestDistance=64*64;
-        // Track survival players in the air, not just targets submerged in water.
-        for(Player player:level().getEntitiesOfClass(Player.class,
-            getBoundingBox().inflate(64,48,64),this::attackable)){
-            double distance=distanceToSqr(player);
-            if(distance<nearestDistance&&(hasLineOfSight(player)||distance<14*14)){
-                nearest=player;nearestDistance=distance;
-            }
-        }
-        if(nearest!=null){setTarget(nearest);return;}
-        if(previous instanceof Player&&attackable(previous))return;
-        LivingEntity closest=null;double distance=48*48;
-        for(LivingEntity mob:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(48,20,48),this::attackable)){
-            if(mob instanceof Player||mob instanceof OceanZmeyEntity)continue;
-            double d=distanceToSqr(mob);
-            if(d<distance&&(mob.isInWaterOrBubble()||d<14*14)
-                &&(hasLineOfSight(mob)||d<10*10)){closest=mob;distance=d;}
-        }
-        if(closest!=null)setTarget(closest);
+        org.slavicmyths.entity.boss.marine.ai.MarineTargeting.oceanSelect(this,this::attackable,mob->mob instanceof OceanZmeyEntity);
     }
     private void faceTarget(LivingEntity target){
         org.slavicmyths.entity.boss.marine.ai.MarineMovement.oceanFaceTarget(this,target);

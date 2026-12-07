@@ -183,34 +183,7 @@ public final class ZhelvaEntity extends Monster {
             && !(entity instanceof ZhelvaEntity);
     }
     private void findTarget() {
-        if (org.slavicmyths.combat.BossRetaliation.select(this, 60)) return;
-        if (tickCount % 12 != 0) return;
-        LivingEntity old = getTarget();
-        if (old != null && (!valid(old) || distanceToSqr(old) > 60 * 60)) setTarget(null);
-        Player player = null;
-        double best = 48 * 48;
-        // Aerial players remain legitimate targets even if no water path exists.
-        for (Player candidate : level().getEntitiesOfClass(Player.class,
-            getBoundingBox().inflate(48, 32, 48), this::valid)) {
-            double distance = distanceToSqr(candidate);
-            if (distance < best && (hasLineOfSight(candidate) || distance < 14 * 14)) {
-                player = candidate;
-                best = distance;
-            }
-        }
-        if (player != null) { setTarget(player); return; }
-        if (getTarget() != null) return;
-        LivingEntity aquatic = null;
-        best = 25 * 25;
-        for (LivingEntity candidate : level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(25, 9, 25), this::valid)) {
-            if (candidate instanceof Player || !candidate.isInWaterOrBubble()) continue;
-            double distance = distanceToSqr(candidate);
-            if (distance < best && hasLineOfSight(candidate)) {
-                best = distance; aquatic = candidate;
-            }
-        }
-        if (aquatic != null) setTarget(aquatic);
+        org.slavicmyths.entity.boss.marine.ai.MarineTargeting.zhelvaSelect(this,this::valid);
     }
     private void turnTo(Vec3 point) {
         Vec3 delta = point.subtract(position());

@@ -98,11 +98,7 @@ public final class TsarPikeEntity extends Monster {
     }
 
     private boolean prey(LivingEntity e){
-        return e!=this && e.isAlive() && !e.isSpectator()
-            && !(e instanceof Player p && p.isCreative())
-            && !e.isInvulnerable()
-            && !e.isRemoved()
-            && e.level()==level();
+        return org.slavicmyths.entity.boss.marine.ai.MarineTargeting.aquaticPrey(this,e);
     }
     private void searchPrey() {
         if (org.slavicmyths.combat.BossRetaliation.select(this, 48)) return;

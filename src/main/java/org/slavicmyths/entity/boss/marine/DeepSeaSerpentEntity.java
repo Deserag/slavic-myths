@@ -155,9 +155,7 @@ public final class DeepSeaSerpentEntity extends Monster {
         } else super.travel(input);
     }
     private boolean prey(LivingEntity e) {
-        return e!=this && e.isAlive() && !e.isSpectator()
-            && !(e instanceof Player p && p.isCreative()) && !e.isInvulnerable()
-            && !e.isRemoved() && e.level()==level();
+        return org.slavicmyths.entity.boss.marine.ai.MarineTargeting.aquaticPrey(this,e);
     }
     private boolean wet(){return isInWaterOrBubble()
         || level().getFluidState(blockPosition()).is(FluidTags.WATER);}
@@ -167,21 +165,7 @@ public final class DeepSeaSerpentEntity extends Monster {
     }
     private Vec3 center(){return position().add(0,getBbHeight()*.47,0);}
     private void findPrey(){
-        if (org.slavicmyths.combat.BossRetaliation.select(this, 64)) return;
-        if(tickCount%15!=0)return;
-        LivingEntity old=getTarget();
-        if(old!=null && (!prey(old)||distanceToSqr(old)>64*64)){old=null;setTarget(null);}
-        LivingEntity best=null;
-        double dist=48*48;
-        for(LivingEntity e:level().getEntitiesOfClass(LivingEntity.class,
-            getBoundingBox().inflate(48),this::prey)){
-            double d=distanceToSqr(e);
-            if(d>=dist || !hasLineOfSight(e))continue;
-            if(!e.isInWaterOrBubble() && (d>144 || Math.abs(e.getY()-getY())>4))continue;
-            best=e;dist=d;
-        }
-        if(best!=null && (old==null || best==old || dist<distanceToSqr(old)*.55))
-            setTarget(best);
+        org.slavicmyths.entity.boss.marine.ai.MarineTargeting.serpentSelect(this,this::prey);
     }
     private void countdown(){
         if(biteCooldown>0)biteCooldown--;

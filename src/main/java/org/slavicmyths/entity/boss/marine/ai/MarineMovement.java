@@ -200,4 +200,47 @@ public final class MarineMovement {
             }
         }
     }
+    @FunctionalInterface
+    public interface MeleeRange {
+        boolean test(LivingEntity target,double reach);
+    }
+
+    public static void pharaohkaFollow(Monster owner,LivingEntity target,BooleanSupplier leader,Predicate<LivingEntity> inWater,MeleeRange meleeRange) {
+        owner.getLookControl().setLookAt(target,35,35);
+        boolean underwaterTarget=inWater.test(target);
+        if (underwaterTarget && (owner.tickCount%8==0 || owner.getNavigation().isDone())) {
+            owner.getNavigation().moveTo(target,leader.getAsBoolean()?1.65:1.3);
+        } else if (!underwaterTarget && !owner.getNavigation().isDone()) {
+            // Follow from water at the shoreline, not onto the dry dock.
+            owner.getNavigation().stop();
+        }
+        double targetY=underwaterTarget
+            ? Mth.clamp(target.getY()+target.getBbHeight()*.45,owner.getY()-1.7,owner.getY()+1.7)
+            : Mth.clamp(target.getY()-1.0,owner.getY()-1.2,owner.getY()+1.15);
+        owner.getMoveControl().setWantedPosition(target.getX(),targetY,target.getZ(),
+            leader.getAsBoolean()?1.65:1.3);
+        // Water pathfinding alone can stall at the surface or next to a dock.
+        // Apply bounded, collision-aware steering when there is a visible route.
+        if (owner.isInWater() && owner.hasLineOfSight(target) && !meleeRange.test(target,0.55)) {
+            Vec3 toward=new Vec3(target.getX()-owner.getX(),targetY-owner.getY(),target.getZ()-owner.getZ());
+            if (toward.lengthSqr()>.04) {
+                Vec3 velocity=owner.getDeltaMovement().scale(.78)
+                    .add(toward.normalize().scale(leader.getAsBoolean()?.095:.065));
+                double max=leader.getAsBoolean()?.44:.32;
+                if (velocity.lengthSqr()>max*max) velocity=velocity.normalize().scale(max);
+                BlockPos next=BlockPos.containing(owner.getX()+velocity.x*2.0,
+                    owner.getY()+velocity.y*2.0,owner.getZ()+velocity.z*2.0);
+                if (owner.level().getFluidState(next).is(FluidTags.WATER)
+                        || owner.level().getFluidState(next.below()).is(FluidTags.WATER)) {
+                    owner.setDeltaMovement(org.slavicmyths.combat.LargeMobClearance.steer(owner,velocity));
+                    owner.hasImpulse =true;
+                }
+            }
+        }
+    }
+
+    public static boolean pharaohkaTargetInWater(Monster owner,LivingEntity target) {
+        BlockPos pos=target.blockPosition();
+        return target.isInWaterOrBubble() || owner.level().getFluidState(pos.below()).is(FluidTags.WATER);
+    }
 }
