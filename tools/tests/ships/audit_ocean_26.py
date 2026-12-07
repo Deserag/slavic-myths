@@ -26,11 +26,14 @@ creative = (root / "src/main/java/org/slavicmyths/registry/ModItemGroup.java").r
 shipyard = source("ShipyardUpgrades.java")
 client = source("client/FirstShipInteractionClient.java")
 for fragment in ("positionRider(driver)", "getDismountLocationForPassenger",
-                 "level().noCollision(passenger", "removePassenger", "tryHelm",
+                 "removePassenger", "tryHelm",
                  "migrateLegacy", "FirstShipGeometryVersion", "FirstShipRigLevel",
                  "FirstShipFabricQuality", 'pack.putInt("Version", 2)',
                  '"RigLevel"', '"FabricQuality"', "FirstShipBlockHull.move"):
     check(fragment in entity, "missing captain/save safety: " + fragment)
+check("ShipDismountPolicy.locate(this, passenger, this::helmFloorIndex)" in entity
+      and "ship.level().noCollision(passenger" in source("ShipDismountPolicy.java"),
+      "native dismount collision safety must remain wired")
 check("p == driver ||" in entity, "rider/walkers must remain distinct")
 check("positionRider(driver)" in entity, "rider must be repositioned after movement")
 check("exactCooldownTicks()" in entity and "exactCooldownTicks()" in source("ShipRigging.java"),

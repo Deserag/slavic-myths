@@ -66,9 +66,8 @@ public final class FirstShipEntity extends Boat {
     private final Map<Integer, SimpleContainer> inventory = new HashMap<>();
     private final Map<Integer, Integer> kind = new HashMap<>();
     private final Map<Integer, SimpleContainerData> furnaces = new HashMap<>();
-    private final Map<Integer, SimpleContainer> movingCargoSlots = new HashMap<>();
-    private final Map<Integer, SimpleContainerData> movingCargoHeat = new HashMap<>();
-    private final Set<Integer> loadingMovingCargo = new HashSet<>();
+    private final ShipMovingCargoCache movingCargoCache = new ShipMovingCargoCache(
+            () -> this.movingBody, this::isRemoved, this::aboardMovingShip, this::registryAccess);
     private record Mining(BlockPos cell, long tick, float progress) {}
     private final Map<java.util.UUID, Mining> movingMining = new HashMap<>();
     private boolean packing;
@@ -395,54 +394,7 @@ public final class FirstShipEntity extends Boat {
      */
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         if (!isNativeHull()) return super.getDismountLocationForPassenger(passenger);
-        if (modularConfiguration() != null) {
-            int floorIndex = helmFloorIndex();
-            // Helm seats may sit on half coordinates for odd-length hulls;
-            // support cells are integer local block positions.
-            double baseZ = Math.round(helmSeatZ());
-            for (double z : new double[]{baseZ + 1D, baseZ + 2D, baseZ - 1D, baseZ}) {
-                for (double x : new double[]{1D, -1D, 2D, -2D, 0D}) {
-                    if (!ShipDeckContact.supports(this, x, z, floorIndex)) continue;
-                    FirstShipHull.Point point = FirstShipHull.toWorld(
-                            x, z, getX(), getZ(), getYRot());
-                    Vec3 target = new Vec3(point.x(), getY() + helmSeatHeight() + .05D,
-                            point.z());
-                    AABB bounds = passenger.getBoundingBox().move(
-                            target.subtract(passenger.position()));
-                    if (level().noCollision(passenger, bounds)) return target;
-                }
-            }
-            FirstShipHull.Point fallback = FirstShipHull.toWorld(0D,
-                    baseZ + 2D, getX(), getZ(), getYRot());
-            org.slf4j.LoggerFactory.getLogger(FirstShipEntity.class).warn(
-                    "Modular ship dismount used elevated fallback: ship={} bridge={} baseZ={} pos={}",
-                    getUUID(), modularConfiguration().bridge(), baseZ, position());
-            return new Vec3(fallback.x(), getY() + helmSeatHeight() + 3D, fallback.z());
-        }
-        double[][] safeCells = {{1D, -2D}, {-1D, -2D}, {0D, -2D},
-                {1D, -3D}, {-1D, -3D}, {0D, -3D},
-                {2D, -2D}, {-2D, -2D}, {0D, 0D}, {1D, 0D}, {-1D, 0D}};
-        for (double[] cell : safeCells) {
-            if (!FirstShipHull.mainDeckSupports(cell[0], cell[1])) continue;
-            FirstShipHull.Point point = FirstShipHull.toWorld(cell[0], cell[1],
-                    getX(), getZ(), getYRot());
-            Vec3 target = new Vec3(point.x(), deckY() + 0.05D, point.z());
-            BlockPos floor = BlockPos.containing(point.x(), deckY() - .15D, point.z());
-            if (!level().hasChunkAt(floor) || (!isMoving() && level().getBlockState(floor).isAir())) continue;
-            AABB area = passenger.getBoundingBox().move(target.subtract(passenger.position()));
-            if (level().noCollision(passenger, area)) return target;
-        }
-        // Never return the entity's waterline centre inside solid hold blocks.
-        // A high, unobstructed point above the deck is safer than suffocation.
-        FirstShipHull.Point stern = FirstShipHull.toWorld(1D, -2D,
-                getX(), getZ(), getYRot());
-        for (int above = 1; above <= 8; above++) {
-            Vec3 fallback = new Vec3(stern.x(), deckY() + above + .05D, stern.z());
-            if (level().noCollision(passenger,
-                    passenger.getBoundingBox().move(fallback.subtract(passenger.position()))))
-                return fallback;
-        }
-        return new Vec3(stern.x(), deckY() + 16D, stern.z());
+        return ShipDismountPolicy.locate(this, passenger, this::helmFloorIndex);
     }
 
     @Override protected void removePassenger(Entity passenger) {
@@ -1450,31 +1402,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     private SimpleContainer movingCargoSlots(int index, int type, CompoundTag initial) {
-        SimpleContainer existing = movingCargoSlots.get(index);
-        if (existing != null) return existing;
-        SimpleContainer slots = new SimpleContainer(type == 4 ? 3 : type == 8 ? 5 : 27) {
-            @Override public boolean stillValid(Player viewer) {
-                return movingBody != null && !FirstShipEntity.this.isRemoved()
-                        && aboardMovingShip(viewer);
-            }
-            @Override public void setChanged() {
-                super.setChanged();
-                if (loadingMovingCargo.contains(index) || movingBody == null) return;
-                CompoundTag entry = movingBody.cargoEntry(index);
-                if (entry == null) return;
-                CompoundTag be = entry.getCompound("BlockEntity").copy();
-                writeMovingItems(be, this);
-                movingBody.updateCargoEntry(index, be);
-            }
-        };
-        loadingMovingCargo.add(index);
-        net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(
-                slots.getContainerSize(), ItemStack.EMPTY);
-        net.minecraft.world.ContainerHelper.loadAllItems(initial, items, registryAccess());
-        for (int i = 0; i < items.size(); i++) slots.setItem(i, items.get(i));
-        loadingMovingCargo.remove(index);
-        movingCargoSlots.put(index, slots);
-        return slots;
+        return movingCargoCache.slots(index, type, initial);
     }
 
     private void writeMovingItems(CompoundTag be, SimpleContainer slots) {
@@ -1482,7 +1410,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     private SimpleContainerData movingCargoHeat(int index, CompoundTag initial) {
-        return ShipCargoPersistence.movingCargoHeat(movingCargoHeat, index, initial);
+        return movingCargoCache.heat(index, initial);
     }
 
 
@@ -1890,9 +1818,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     private void clearMovingCargoCache() {
-        movingCargoSlots.clear();
-        movingCargoHeat.clear();
-        loadingMovingCargo.clear();
+        movingCargoCache.clear();
         movingMining.clear();
     }
 
