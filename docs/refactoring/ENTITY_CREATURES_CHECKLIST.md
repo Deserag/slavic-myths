@@ -25,3 +25,5 @@ WildlifeFamily owns natural herd/bear family spawn plans, family identity, pendi
 WildlifeEncounter owns original reaction, target admission, pack roles, flee/charge/attack timeline and GreyPack/GreyWolf summon controls; native visual state and family membership remain separate. Existing native goal delegates the same tick, and original rage/territory NBT order and reset retained. No build/test execution.
 
 CreatureEntityRegistry centralizes 15 factory expressions for 20 registered ordinary creature variants (six wildlife variants share one factory); CreatureAttributes centralizes 15 builders including fish and Nochnitsa. Registration holders and native attribute entry points remain compatible. Source review corrected two wildlife herd state references to use the native entity. No build/test execution.
+
+WaterSpiritMoveControl names the original shared aquatic navigation acceleration without changing land fallback. PolevikOfferings owns bounded field gift maps, cooldown, reward admission and original FieldFriends/NextGift NBT. No build/test execution.
