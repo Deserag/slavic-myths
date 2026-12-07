@@ -35,8 +35,7 @@ public final class NavyaMob extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> SECOND=SynchedEntityData.defineId(NavyaMob.class,EntityDataSerializers.BOOLEAN);
     public final Kind kind;
     private int recovery, rootsCooldown,shotCooldown,dashCooldown,throwCooldown,summonCooldown;
-    private int actionAge;
-    private Vec3 aim=Vec3.ZERO;
+    private final NavyaAttackExecution combat=new NavyaAttackExecution(this);
     private UUID summoner;
     private BlockPos home;
     private final Set<UUID> helpers=new HashSet<>();
@@ -70,8 +69,7 @@ public final class NavyaMob extends PathfinderMob {
     public int windup(Action action) { return NavyaTiming.windup(kind,action); }
     public int duration(Action action) { return NavyaTiming.duration(kind,action); }
     private void begin(Action action) {
-        entityData.set(ACTION,action.ordinal());entityData.set(START,level().getGameTime());actionAge=0;
-        if(getTarget()!=null)aim=action==Action.THROW?getTarget().getEyePosition():getTarget().position();
+        entityData.set(ACTION,action.ordinal());entityData.set(START,level().getGameTime());combat.begin(action);
         getNavigation().stop();
         playSound(NavyaSounds.get(action==Action.PHASE?"phase":action==Action.THROW?"trunk_lift":action==Action.SUMMON?"summon":NavyaContent.NAMES.get(kind)+".warn"),.6F,1);
     }
@@ -95,55 +93,11 @@ public final class NavyaMob extends PathfinderMob {
             if(!(owner instanceof NavyaMob mob) || !mob.isAlive())discard();
         }
         if(action()!=Action.IDLE) {
-            Action action=action();actionAge++;
-            if(actionAge==windup(action))impact(action);
-            if(actionAge>=duration(action)) {entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=kind==Kind.GUARDIAN?(secondPhase()?14:20):26;}
+            combat.tick();
         }
     }
-    private void impact(Action action) {
-        if(!(level() instanceof ServerLevel server) || !isAlive())return;
-        switch(action) {
-            case MELEE -> {
-                double range=kind==Kind.GUARDIAN?6:kind==Kind.CRAWLER?3.2:2.8;
-                for(LivingEntity target:server.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(range,1,range),e->canAttack(e) && !isAlliedTo(e))) {
-                    Vec3 delta=target.position().subtract(position());
-                    if(distanceTo(target)>range || !hasLineOfSight(target) || delta.horizontalDistanceSqr()>0 && getLookAngle().multiply(1,0,1).normalize().dot(delta.multiply(1,0,1).normalize())<.25)continue;
-                    if(target.hurt(damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)))target.knockback(kind==Kind.GUARDIAN?1:.3,-delta.x,-delta.z);
-                }
-                playSound(NavyaSounds.get(NavyaContent.NAMES.get(kind)+".strike"),.7F,1);
-            }
-            case SHOT,THROW -> {
-                if(getTarget()!=null && getTarget().isAlive() && hasLineOfSight(getTarget())) {
-                    var shot=new NavyaShot(NavyaContent.SHOT.get(),server);shot.setOwner(this);
-                    shot.mode(action==Action.THROW?2:kind==Kind.NAVKA?0:1);
-                    shot.setPos(getX(),getY()+(action==Action.THROW?3:getEyeHeight()*.8),getZ());
-                    Vec3 direction=(action==Action.THROW?aim:getTarget().getEyePosition()).subtract(shot.position());
-                    shot.shoot(direction.x,direction.y,direction.z,action==Action.THROW?.8F:1.1F,1F);
-                    server.addFreshEntity(shot);playSound(NavyaSounds.get(action==Action.THROW?"trunk_throw":NavyaContent.NAMES.get(kind)+".strike"),.7F,1);
-                }
-            }
-            case ROOTS -> {
-                int count=kind==Kind.GUARDIAN?3:1;
-                for(int i=0;i<count;i++) {
-                    var p=BlockPos.containing(aim).offset(count==1?0:(i-1)*2,0,0);
-                    for(int y=0;y<8;y++) {
-                        var q=p.below(y);
-                        if(!server.hasChunkAt(q))break;
-                        if(server.getBlockState(q.below()).isFaceSturdy(server,q.below(),Direction.UP) && server.isEmptyBlock(q) && server.isEmptyBlock(q.above())) {
-                            var roots=new NavyaRoots(NavyaContent.ROOTS.get(),server);roots.setPos(q.getX()+.5,q.getY(),q.getZ()+.5);roots.owner(getUUID());server.addFreshEntity(roots);break;
-                        }
-                    }
-                }
-            }
-            case DASH -> {
-                Vec3 delta=aim.subtract(position()).multiply(1,0,1).normalize().scale(.9);
-                setDeltaMovement(delta.x,.15,delta.z);hurtMarked=true;
-            }
-            case SUMMON -> summon(server);
-            default -> { }
-        }
-    }
-    private void summon(ServerLevel server) {
+    void completeAttack(){entityData.set(ACTION,0);entityData.set(START,level().getGameTime());recovery=kind==Kind.GUARDIAN?(secondPhase()?14:20):26;}
+    void summon(ServerLevel server) {
         // Count only living marked helpers in loaded local space. Unloaded helpers
         // remain in the persisted UUID set and keep their reservation.
         helpers.removeIf(id->{Entity e=server.getEntity(id);return e!=null && !e.isAlive();});
