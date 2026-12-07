@@ -15,9 +15,9 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
 public final class SkimContent {
- public static final DeferredHolder<EntityType<?>,EntityType<AlyoshaEntity>> ALYOSHA=ModEntities.ENTITIES.register("alyosha_popovich",()->EntityType.Builder.of(AlyoshaEntity::new,MobCategory.CREATURE).sized(.72F,2.15F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:alyosha_popovich"));
- public static final DeferredHolder<EntityType<?>,EntityType<SkimBeastEntity>> SKIM=ModEntities.ENTITIES.register("skim_beast",()->EntityType.Builder.of(SkimBeastEntity::new,MobCategory.MONSTER).sized(2.1F,2.95F).clientTrackingRange(14).updateInterval(1).build("slavicmyths:skim_beast"));
- public static final DeferredHolder<EntityType<?>,EntityType<AlyoshaArrow>> ARROW=ModEntities.ENTITIES.register("alyosha_arrow",()->EntityType.Builder.<AlyoshaArrow>of(AlyoshaArrow::new,MobCategory.MISC).sized(.5F,.5F).clientTrackingRange(8).updateInterval(1).build("slavicmyths:alyosha_arrow"));
+ public static final DeferredHolder<EntityType<?>,EntityType<AlyoshaEntity>> ALYOSHA=ModEntities.ENTITIES.register("alyosha_popovich",org.slavicmyths.entity.registry.BogatyrEntityRegistry::alyoshaPopovich);
+ public static final DeferredHolder<EntityType<?>,EntityType<SkimBeastEntity>> SKIM=ModEntities.ENTITIES.register("skim_beast",org.slavicmyths.entity.registry.BogatyrEntityRegistry::skimBeast);
+ public static final DeferredHolder<EntityType<?>,EntityType<AlyoshaArrow>> ARROW=ModEntities.ENTITIES.register("alyosha_arrow",org.slavicmyths.entity.registry.BogatyrEntityRegistry::alyoshaArrow);
  public static final List<String> CUES=List.of("alyosha.summon","alyosha.footstep_soft_1","alyosha.footstep_soft_2","alyosha.taunt_1","alyosha.taunt_2","alyosha.dodge_swish_1","alyosha.dodge_swish_2","alyosha.saber_swing_1","alyosha.saber_swing_2","alyosha.saber_hit_1","alyosha.bow_draw","alyosha.arrow_release","alyosha.feint","alyosha.counter","alyosha.hurt_1","alyosha.hurt_2","alyosha.drink_tonic","alyosha.recover_breath","alyosha.victory","skim.ambient_1","skim.ambient_2","skim.step_1","skim.step_2","skim.run_paws","skim.claw_windup","skim.claw_hit","skim.leap_charge","skim.leap_land","skim.whistle_charge","skim.whistle_release","skim.roar","skim.grab","skim.grip_hold","skim.throw","skim.rage","skim.exhausted","skim.stone_collision","skim.hurt_1","skim.hurt_2","skim.death","arena.wind","arena.stone_impact","arena.den_stone_open","arena.camp_creak","items.alyosha_whistle","items.ilya_token","items.dobrynya_emblem","items.beast_horn");
  private static final Map<String,DeferredHolder<SoundEvent,SoundEvent>> SOUNDS=new HashMap<>();
  static {
@@ -29,8 +29,8 @@ public final class SkimContent {
  }
  public static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}public static SoundEvent sound(String k){return SOUNDS.get(k).get();}public static void init(){}
  @SubscribeEvent public static void attributes(EntityAttributeCreationEvent e){
- e.put(ALYOSHA.get(),Mob.createMobAttributes().add(Attributes.MAX_HEALTH,175).add(Attributes.ARMOR,6).add(Attributes.MOVEMENT_SPEED,.34).add(Attributes.FOLLOW_RANGE,28).add(Attributes.KNOCKBACK_RESISTANCE,.12).build());
- e.put(SKIM.get(),net.minecraft.world.entity.monster.Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,1100).add(Attributes.ARMOR,8).add(Attributes.ARMOR_TOUGHNESS,2).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,.85).build());
+ e.put(ALYOSHA.get(),org.slavicmyths.entity.boss.bogatyr.shared.BogatyrAttributes.skim_alyosha().build());
+ e.put(SKIM.get(),org.slavicmyths.entity.boss.bogatyr.shared.BogatyrAttributes.skim_skim().build());
  }
  private SkimContent(){}
 }

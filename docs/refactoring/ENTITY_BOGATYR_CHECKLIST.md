@@ -31,3 +31,5 @@ MarinkaAttackExecution owns spell impacts, offensive budget, footprint and fligh
 SkimBeastAttackExecution owns native attacks, locked leap and flank motion; public capture and stamina remain native. FinistLeapExecution owns collision-checked leap planning and motion; synced morph and committed target stay native. No build/test execution.
 
 KalinAttackExecution owns mounted/ground action sequencing, cast selection, parry, charge journal and army command dispatch. Existing lance component, horse native clock, soldier list, encounter and surrender ledger retained. No build/test execution.
+
+BogatyrEntityRegistry owns 22 original factory expressions; BogatyrAttributes owns 19 original attribute builders. Original content registration holders/listener order, IDs, dimensions, tracking and values retained. Kalin extracted distance queries qualified in source review. No build/test execution.
