@@ -20,3 +20,5 @@ DivHazards now owns the transient shot/zone/doom lists, including nearest collis
 SkarapeyaHazards owns zones, waves, bolts and shared poison exposure admission. Preserved original caps, time windows, per-wave hit UUIDs, chunk gates, collision/impact order and cleanup semantics (exposed history deliberately not cleared). Native poison, hit and particle callbacks retain their original order. Source inspection only.
 
 SavannaTargeting centralizes ordinary and poison admission separately (different native alive checks), shared 64-block candidate query and UUID resolution. Polkan's hostile threat and species/guard exclusions are retained. No target selection semantics intentionally changed. Build/test deferred.
+
+PolkanHerdEncounter owns the all-or-nothing native eight-guard spawn transaction, dungeon metadata, placement order and rollback. Existing SavedData registration and success callback retained. PolkanThreat owns per-instance transient deadlines, provocation and deterministic distance/UUID candidate ordering. No spawn or hostility behavior changes intended; build/test deferred.

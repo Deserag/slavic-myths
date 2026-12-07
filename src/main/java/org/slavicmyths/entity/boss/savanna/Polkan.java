@@ -25,7 +25,7 @@ public final class Polkan extends PathfinderMob {
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),PHASE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RUN=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN),SPEAR_OUT=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.polkan","Полкан"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
-    private final Map<UUID,Long> threats=new HashMap<>();
+    private final PolkanThreat threat=new PolkanThreat(this,this::valid);
     private final long[] ready=new long[12];
     private final Set<UUID> chargeHits=new HashSet<>();
     private boolean herdCreated;
@@ -43,40 +43,16 @@ public final class Polkan extends PathfinderMob {
     public boolean running(){return entityData.get(RUN);} public boolean spearOut(){return entityData.get(SPEAR_OUT);}
     @Override public int getMaxSpawnClusterSize(){return 1;}
     @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Полкан");}
-    public boolean spawnHerd(ServerLevel w,ServerPlayer summoner){
-        boolean dungeon=org.slavicmyths.dungeon.DungeonGuardians.guardian(this);
-        if(herdCreated||PolkanHerd.get(w).exists(getUUID())||!dungeon&&!w.canSeeSky(blockPosition())||!w.noCollision(this))return false;
-        if(summoner==null&&!dungeon&&!w.getEntitiesOfClass(Polkan.class,getBoundingBox().inflate(128),p->p!=this&&p.isAlive()).isEmpty())return false;
-        List<SavannaAnimal> guards=new ArrayList<>();
-        for(int i=0;i<HERD_SIZE;i++){
-            SavannaAnimal a=ModEntities.POLKAN_TARPAN.get().create(w);if(a==null)return false;boolean found=false;
-            for(int attempt=0;attempt<7&&!found;attempt++){
-                double angle=i*Math.PI/4+attempt*.2,r=4+attempt*1.5;
-                BlockPos col=BlockPos.containing(getX()+Math.cos(angle)*r,getY(),getZ()+Math.sin(angle)*r);
-                if(!w.hasChunkAt(col))continue;BlockPos p=dungeon?col:w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,col);
-                if(Math.abs(p.getY()-getY())>4||!dungeon&&!w.canSeeSky(p)||!w.getFluidState(p).isEmpty()||!w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)||(summoner!=null&&!w.mayInteract(summoner,p)))continue;
-                a.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,getYRot(),0);
-                if(!w.noCollision(a)||a.getBoundingBox().intersects(getBoundingBox())||guards.stream().anyMatch(g->g.getBoundingBox().intersects(a.getBoundingBox())))continue;found=true;
-            }
-            if(!found)return false;if(dungeon){a.getPersistentData().putUUID("SlavicDungeonGroup",getPersistentData().getUUID("SlavicDungeonGroup"));a.getPersistentData().putLong("SlavicDungeonOrigin",getPersistentData().getLong("SlavicDungeonOrigin"));}
-            a.polkanOwner=getUUID();a.polkanSlot=i;a.setHealth(50);guards.add(a);
-        }
-        List<SavannaAnimal> added=new ArrayList<>();for(SavannaAnimal a:guards){if(!w.addFreshEntity(a)){added.forEach(Entity::discard);return false;}added.add(a);}
-        PolkanHerd.get(w).register(getUUID(),guards);herdCreated=true;setHealth(dungeon?getMaxHealth():MAX_HP);return true;
-    }
+    public boolean spawnHerd(ServerLevel w,ServerPlayer summoner){return PolkanHerdEncounter.spawn(this,w,summoner,herdCreated,()->herdCreated=true);}
     private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.ordinary(this,x,v->!(v instanceof Polkan)&&!(v instanceof SavannaAnimal a&&a.polkanGuard()));}
-    public void provoke(LivingEntity x){if(valid(x)){threats.put(x.getUUID(),level().getGameTime()+600);if(getTarget()==null)setTarget(x);}}
-    public boolean hostileTo(LivingEntity x){return valid(x)&&threats.getOrDefault(x.getUUID(),-1L)>=level().getGameTime();}
+    public void provoke(LivingEntity x){threat.provoke(x);}
+    public boolean hostileTo(LivingEntity x){return threat.hostileTo(x);}
     @Override public boolean hurt(DamageSource s,float amount){
         if(s.getDirectEntity() instanceof PolkanMissile m&&m.getOwner()==this)return false;
         if(s.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow)amount*=.85F;
         boolean hit=super.hurt(s,amount);if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity a)provoke(a);return hit;
     }
-    private List<LivingEntity> candidates(ServerLevel w){
-        threats.entrySet().removeIf(e->e.getValue()<w.getGameTime());List<LivingEntity> xs=new ArrayList<>();
-        for(UUID id:threats.keySet())if(w.getEntity(id) instanceof LivingEntity x&&valid(x)&&distanceToSqr(x)<=64*64)xs.add(x);
-        xs.sort(Comparator.comparingDouble((LivingEntity x)->distanceToSqr(x)).thenComparing(Entity::getUUID));return xs;
-    }
+    private List<LivingEntity> candidates(ServerLevel w){return threat.candidates(w);}
     @Override public void tick(){
         super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(!herdCreated){if(PolkanHerd.get(w).exists(getUUID()))herdCreated=true;else if(!spawnHerd(w,null)){discard();return;}}
