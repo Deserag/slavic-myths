@@ -49,12 +49,7 @@ public final class NorthernWolverine extends Monster {
         setHealth(getMaxHealth());
         xpReward=100;
     }
-    public static AttributeSupplier.Builder attributes(){
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,900)
-            .add(Attributes.ATTACK_DAMAGE,12).add(Attributes.ARMOR,10).add(Attributes.ARMOR_TOUGHNESS,4)
-            .add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.FOLLOW_RANGE,48)
-            .add(Attributes.KNOCKBACK_RESISTANCE,.85).add(Attributes.STEP_HEIGHT,1.1);
-    }
+    public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.wolverine(); }
     /** Fixed axis-aligned envelope avoids collision changes when the boss turns. */
     @Override protected net.minecraft.world.phys.AABB makeBoundingBox(){
         double radius=2.25;

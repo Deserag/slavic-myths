@@ -19,3 +19,5 @@ Baseline b3a47c851d4ff408ad49b1f44300054f0ef96910. Preserve balance, native IDs,
 | Karachun | Trial and participant ledger, action clocks, phase, config, status and raven lifecycle. NightRaven and NightBlade also equipment-owned: leave their factories and implementation untouched. |
 
 First registry slice: original builders moved exactly; old Content classes retain registration invocation order, eggs/items, attributes, sound/network initialization. No resource or balance changes. Source contract verifies exact pre-slice baseline; integrated CI pending.
+
+Default attributes now have one owner, WinterBossAttributes, for six primary bosses and QueenMinion (eight kinds); owl spirit branch and Morozko double override retain their original semantics. Existing public attributes() methods and listeners delegate without changing registration order. FrostRules and QueenRules remain authoritative for their original constants, not copied. CI pending.

@@ -25,7 +25,7 @@ public final class Karachun extends PathfinderMob implements Enemy {
  public UUID session,owner;public Vec3 anchor=Vec3.ZERO;private int absent,stageAge,battleTicks,nightTicks;private final long[] ready=new long[10];private final Set<UUID> birds=new HashSet<>(),affected=new HashSet<>();private Vec3 marker;private int markerAge;private int combo;
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,NightContent.text("boss"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),net.minecraft.world.BossEvent.BossBarColor.PURPLE),net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
  public Karachun(EntityType<? extends Karachun> t,net.minecraft.world.level.Level w){super(t,w);setPersistenceRequired();xpReward=0;}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,1024).add(Attributes.MOVEMENT_SPEED,.2).add(Attributes.ARMOR,10).add(Attributes.ATTACK_DAMAGE,12).add(Attributes.FOLLOW_RANGE,40).add(Attributes.KNOCKBACK_RESISTANCE,.9);}
+ public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.karachun(); }
  @Override protected void registerGoals(){goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,0);b.define(ACTION,0);b.define(AGE,0);b.define(MAX,1200f);}
  /** Like the existing Poloz, own health ceiling avoids vanilla's 1024 attribute clamp. */

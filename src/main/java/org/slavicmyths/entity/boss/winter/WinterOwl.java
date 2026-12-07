@@ -40,7 +40,7 @@ public final class WinterOwl extends Monster {
  private int life=600,combatAge,nextAttack=35,cursor,groundDue=260,lowDue=130;
  private Vec3 aim=Vec3.ZERO,landing;
  public WinterOwl(EntityType<? extends WinterOwl> type,Level level){super(type,level);setPersistenceRequired();setNoGravity(true);setHealth(getMaxHealth());xpReward=0;}
- public static AttributeSupplier.Builder attributes(boolean spirit){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,spirit?35:1100).add(Attributes.ARMOR,spirit?0:10).add(Attributes.MOVEMENT_SPEED,.28).add(Attributes.FLYING_SPEED,.55).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ATTACK_DAMAGE,spirit?5:16).add(Attributes.KNOCKBACK_RESISTANCE,spirit?0:.8);}
+ public static AttributeSupplier.Builder attributes(boolean spirit) { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.owl(spirit); }
  @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  public boolean spirit(){return getType()==WinterOwlContent.SPIRIT.get();}
  public boolean secondPhase(){return !spirit()&&(entityData.get(SECOND_PHASE)||getHealth()<=getMaxHealth()*.5F);}

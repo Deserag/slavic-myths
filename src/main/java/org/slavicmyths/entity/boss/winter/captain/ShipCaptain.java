@@ -49,7 +49,7 @@ public final class ShipCaptain extends Monster {
         super(type,level);xpReward=200;setHealth(getMaxHealth());
         bar=new CreatureBossBar(this,Component.translatable("entity.slavicmyths.ship_captain"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     }
-    public static AttributeSupplier.Builder attributes(){return createMonsterAttributes().add(Attributes.MAX_HEALTH,MAX_HP).add(Attributes.ARMOR,14).add(Attributes.ATTACK_DAMAGE,AXE_DAMAGE).add(Attributes.MOVEMENT_SPEED,.27).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.75);}
+    public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.captain(); }
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
     @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> attribute){return attribute.equals(Attributes.MAX_HEALTH)?CreatureHealthBalance.uncappedMaximum(getAttribute(attribute)):super.getAttributeValue(attribute);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(ACTION,0);b.define(FRAME,0);b.define(AXES,3);b.define(AIM,0F);}

@@ -25,7 +25,7 @@ public class Morozko extends PathfinderMob implements Enemy {
  private int stormTicks,enhancedTicks;private Vec3 stormCenter;private final Set<UUID> children=new HashSet<>();
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,FrostContent.text("boss"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.BLUE),BossEvent.BossBarOverlay.PROGRESS);
  public Morozko(EntityType<? extends Morozko> t,net.minecraft.world.level.Level w){super(t,w);setPersistenceRequired();xpReward=0;}
- public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,FrostRules.BOSS_HP).add(Attributes.MOVEMENT_SPEED,.22).add(Attributes.ARMOR,8).add(Attributes.ATTACK_DAMAGE,FrostRules.MELEE).add(Attributes.FOLLOW_RANGE,28).add(Attributes.KNOCKBACK_RESISTANCE,.8);}
+ public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.morozko(); }
  /** Species-local ceiling; IceDouble retains vanilla capped attributes. No new wire fields. */
  @Override public float getMaxHealth(){return this instanceof IceDouble?super.getMaxHealth():(float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> attribute){return !(this instanceof IceDouble)&&attribute.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(attribute)):super.getAttributeValue(attribute);}

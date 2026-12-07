@@ -23,7 +23,7 @@ public final class QueenMinion extends net.minecraft.world.entity.monster.Monste
  public int attackFrame(){return entityData.get(ATTACK);}
  private void attackFrame(int f){entityData.set(ATTACK,f);}
  public QueenMinion(EntityType<? extends QueenMinion> t,Level w,QueenContent.Kind k){super(t,w);kind=k;xpReward=0;setPersistenceRequired();if(k==QueenContent.Kind.OWL)setNoGravity(true);}
- public static AttributeSupplier.Builder attributes(QueenContent.Kind k){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,k.hp).add(Attributes.ATTACK_DAMAGE,k.damage).add(Attributes.ARMOR,k==QueenContent.Kind.MELEE_COPY?8:k==QueenContent.Kind.RANGED_COPY?4:0).add(Attributes.MOVEMENT_SPEED,k==QueenContent.Kind.LARGE_GOLEM?.22:.31).add(Attributes.FOLLOW_RANGE,52);}
+ public static AttributeSupplier.Builder attributes(QueenContent.Kind k) { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.queenMinion(k); }
  public QueenContent.Kind kind(){return kind;}
  public void bind(UUID id){owner=id;setHealth(getMaxHealth());}
  public boolean ownedBy(IceQueen b){return b.getUUID().equals(owner);}
