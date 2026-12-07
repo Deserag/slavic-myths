@@ -5,7 +5,7 @@ Baseline 4f37cee46e1b268b386af8801298718486b9573d. Owner scope: villager behavio
 - [x] Inventory VillageWork, VillageRoles, WorkState, WorkPolicy, events and existing native production/storage APIs.
 - [x] VillageWorkNavigation owns exact bounded scan, reachable path endpoint, LOS and job-site checks; existing 768-position scan and 8-candidate storage admission not changed.
 - [x] VillageWorkSession owns start clock, fishing wait and owned WALK_TARGET; native Behavior lifecycle retains priority, stop and work admission. Identity-based memory cleanup preserved, no replacement Brain or new tick event.
-- [ ] Review remaining villager military/settlement role and encounter boundaries.
+- [x] Review remaining villager military/settlement role and encounter boundaries.
 - [ ] Deferred build, exact-source gates and gameplay/performance acceptance.
 
 No manual build or tests. No changes to economic values, trade offers, production or recipes.
@@ -21,3 +21,7 @@ GuardThreatPolicy owns native hostility admission, damage-alert fanout and the o
 BuyanResidentPlacement owns deterministic UUID generation, bounded loaded-site placement and supported workstation setup. Original spawn admission and post-insertion ordering retained; scheduler owns cadence, readiness and consumed-slot commit only. No worldgen or trade changes. No build/test execution.
 
 VillageWorkPlanner owns native task selection, profession-specific target discovery and target/storage admission, with the original planner state and priority preserved. Existing inventory/production execution stays in VillageWork, and WorkPolicy/InventoryTransactions remain unchanged. No new economics, recipes, cooldowns or work behavior priorities. No build/test execution.
+
+## Principal settlement AI closure
+
+Original 8 guard and 14 raid string lookup/NBT keys, 3 Buyan population NBT keys and 17 work-task/role lookup literals compared across native owners and extracted components: no missing or added keys. The raid comparison also includes the existing druzhinnik role lookup (not an NBT field). VillageRoles.java and Military.java are byte-for-byte identical to baseline 4f37cee, preserving POI, profession, attachment and bootstrap order; original WORK/CORE mixin and conversion hooks unchanged. Native AI scheduling, guard modifiers and attack/raid thresholds remain on original expressions; source-only review is not runtime verification. Buyan population SavedData name, deterministic UUID and 24+1 roster retained. No production, trade/economy, structure/worldgen or RPG ownership changes. Principal settlement/NPC AI scope closed; deferred compile, source-exact gates and gameplay/performance acceptance remain open. Next review shared entity AI and cross-family dependencies, then remaining assigned transport/client/persistence boundaries. Do not reopen previously closed worldgen structural work.
