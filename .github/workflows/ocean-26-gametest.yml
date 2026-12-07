@@ -10,6 +10,8 @@ on:
       - "tools/ocean26-tests/**"
       - "tools/ocean26-test-resources/**"
       - "build.gradle"
+      - "gradle/verification/**"
+      - "gradle/resources/**"
       - ".github/workflows/ocean-26-gametest.yml"
 permissions:
   contents: read

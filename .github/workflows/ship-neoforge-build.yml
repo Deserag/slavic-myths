@@ -16,6 +16,8 @@ on:
       - 'src/main/java/org/slavicmyths/ships/**'
       - 'tools/ocean26-tests/**'
       - 'build.gradle'
+      - 'gradle/verification/**'
+      - 'gradle/resources/**'
       - '.github/workflows/ship-neoforge-build.yml'
   pull_request:
     branches:

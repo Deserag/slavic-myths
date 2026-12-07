@@ -2,7 +2,7 @@ name: Polkan savanna validation
 on:
   push:
     branches: ['feature/savanna-biome-20261126']
-    paths: ['src/**', 'tools/polkan-tests/**', '.github/workflows/polkan-savanna-validation.yml', 'build.gradle', 'gradle.properties']
+    paths: ['src/**', 'tools/polkan-tests/**', '.github/workflows/polkan-savanna-validation.yml', 'build.gradle', 'gradle/verification/**', 'gradle/resources/**', 'gradle.properties']
   workflow_dispatch:
 permissions:
   contents: read
