@@ -2,7 +2,9 @@
 from pathlib import Path
 import hashlib, json, sys
 ROOT=Path(__file__).resolve().parents[1]
-pack=json.loads((ROOT/'packaging/test-pack-lock.json').read_text(encoding='utf-8'))
+historical_lock=ROOT/'docs/releases/history/test-pack-lock-0.9.4.json'
+if not historical_lock.is_file(): historical_lock=ROOT/'packaging/test-pack-lock.json'
+pack=json.loads(historical_lock.read_text(encoding='utf-8'))
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def require(ok,message):
     if not ok: raise SystemExit('FAIL: '+message)

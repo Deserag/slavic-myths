@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 S = ROOT / "src/main/java/org/slavicmyths/ships"
 ASSETS = ROOT / "src/main/resources/assets/slavicmyths"
 checks = 0

@@ -1,0 +1,94 @@
+// Opt-in isolated marine encounter GameTests; never ship test fixtures in the production JAR.
+if (project.hasProperty('pharaohkaCheck')) {
+    sourceSets {
+        pharaohkaCheck {
+            java.srcDir 'tools/pharaohka-tests'
+            resources.srcDir 'tools/pharaohka-test-resources'
+        }
+    }
+    sourceSets.pharaohkaCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.pharaohkaCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compilePharaohkaCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.pharaohkaCheck)
+    neoForge.runs {
+        pharaohkaTests {
+            type = 'gameTestServer'
+            gameDirectory = file('run-pharaohka-check')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_pharaohka'
+        }
+    }
+}
+
+// Isolated Buyan outpost regression fixture; not part of the production JAR.
+// Reuses the existing empty GameTest structure resource, but no old test code.
+if (project.hasProperty('buyanOutpostCheck')) {
+    sourceSets { buyanOutpostCheck {
+        java.srcDir 'tools/buyan-outpost-tests'
+        resources.srcDir 'tools/accessories278-test-resources'
+    } }
+    sourceSets.buyanOutpostCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.buyanOutpostCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileBuyanOutpostCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.buyanOutpostCheck)
+    neoForge.runs { buyanOutpostChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-buyan-outpost-2622')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+
+// Ocean rewards #520: isolated GameTests, not included in the production JAR.
+if (project.hasProperty('marineArmorCheck')) {
+    sourceSets { marineArmorCheck { java.srcDir 'tools/marine-armor-tests'; resources.srcDir 'tools/marine-armor-test-resources' } }
+    sourceSets.marineArmorCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.marineArmorCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileMarineArmorCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.marineArmorCheck)
+    neoForge.runs { marineArmorTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-marine-armor-520')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_marine_armor'
+    } }
+}
+
+// Opt-in observation of unmodified natural spawning in disposable normal worlds.
+if (project.hasProperty('marineSurvey')) {
+    sourceSets { marineSurvey { java.srcDir 'tools/marine-survey' } }
+    sourceSets.marineSurvey.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.marineSurvey.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.marineSurvey)
+    neoForge.runs { marineSurvey {
+        server()
+        programArgument '--nogui'
+        gameDirectory = file(project.findProperty('marineSurveyDirectory') ?: 'run-marine-survey-1')
+    } }
+}
+if (project.hasProperty('marineVisual')) {
+    sourceSets { marineVisual { java.srcDir 'tools/marine-visual' } }
+    sourceSets.marineVisual.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.marineVisual.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.marineVisual)
+    neoForge.runs { marineVisual {
+        client()
+        gameDirectory = file('run-marine-visual')
+        systemProperty 'slavicmyths.shipInventoryVisual', project.hasProperty('shipInventoryVisual') ? 'true' : 'false'
+        systemProperty 'slavicmyths.marineWeaponVisual', project.hasProperty('marineWeaponVisual') ? 'true' : 'false'
+        programArgument '--quickPlaySingleplayer'
+        programArgument 'MarineQA'
+    } }
+}
+
+// Isolated northern wolverine #527 native GameTests; absent from production JAR.
+if (project.hasProperty('wolverineCheck')) {
+    sourceSets { wolverineCheck { java.srcDir 'tools/wolverine-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.wolverineCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.wolverineCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileWolverineCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.wolverineCheck)
+    neoForge.runs { wolverineTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-wolverine-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+

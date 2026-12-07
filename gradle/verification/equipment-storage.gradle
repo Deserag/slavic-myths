@@ -1,0 +1,88 @@
+// Explicit owner-authorized disposable #278 fixture; no tests in the production JAR.
+if (project.hasProperty('accessories278Check')) {
+    sourceSets { accessories278Check { java.srcDir 'tools/accessories278-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.accessories278Check.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.accessories278Check.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileAccessories278CheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.accessories278Check)
+    neoForge.runs { accessories278Checks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-accessories278-20261025')
+        systemProperty 'slavicmyths.trialCaskets', System.getProperty('slavicmyths.trialCaskets', 'true')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+
+// Explicit owner-authorized disposable #287 server fixture; excluded from production.
+if (project.hasProperty('armor287Check')) {
+    sourceSets { armor287Check { java.srcDirs 'tools/armor287-tests','tools/unique-equipment-tests'; resources.srcDir 'tools/armor287-test-resources' } }
+    sourceSets.armor287Check.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.armor287Check.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileArmor287CheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.armor287Check)
+    neoForge.runs { armor287Checks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-armor287-20261026')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_armor287'
+    } }
+}
+
+if (project.hasProperty('artifacts284Check')) {
+    sourceSets { artifacts284Check { java.srcDir 'tools/artifacts284-tests'; resources.srcDir 'tools/artifacts284-test-resources' } }
+    sourceSets.artifacts284Check.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.artifacts284Check.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileArtifacts284CheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.artifacts284Check)
+    neoForge.runs { artifacts284Checks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-artifacts284-20261025')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_artifacts284'
+    } }
+}
+
+if (project.hasProperty('barrelOfflineCheck')) {
+    sourceSets { barrelOffline { java.srcDir 'tools/barrel-offline' } }
+    sourceSets.barrelOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.barrelOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.register('verifyFermentationOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.brewing.FermentationOffline'
+    }
+    tasks.register('verifyStoragePersistenceOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.storage.StoragePersistenceOffline'
+    }
+    tasks.register('verifyIndependentCooldownStateOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.combat.cooldowns.IndependentCooldownStateOffline'
+    }
+    tasks.register('verifyLegendaryAbilityCatalogOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.combat.abilities.LegendaryAbilityCatalogOffline'
+    }
+    tasks.register('verifyWeaponDefinitionCatalogOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.content.weapons.WeaponDefinitionCatalogOffline'
+    }
+    tasks.register('verifyWeaponHudCatalogOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.content.weapons.WeaponHudCatalogOffline'
+    }
+    tasks.register('verifyMarineWeaponMirrorOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.marine.MarineWeaponMirrorOffline'
+    }
+    tasks.register('verifyWinterCooldownMirrorOffline', JavaExec) {
+        dependsOn 'barrelOfflineClasses'
+        classpath = sourceSets.barrelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.winter.WinterCooldownMirrorOffline'
+    }
+}
+

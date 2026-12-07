@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[3]
 assets = root / "src/main/resources/assets/slavicmyths/models/item"
 recipes = root / "src/main/resources/data/slavicmyths/recipe"
 

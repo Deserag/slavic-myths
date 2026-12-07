@@ -1,0 +1,68 @@
+// Chud city fixtures are opt-in, with a separate smoke world and no production test classes.
+if (project.hasProperty('chudCheck')) {
+    sourceSets { chudCheck { java.srcDir 'tools/chud-tests'; resources.srcDir 'tools/chud-test-resources' } }
+    sourceSets.chudCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.chudCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileChudCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.chudCheck)
+    neoForge.runs { chudChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-chud-151')
+        systemProperty 'neoforge.enabledGameTestNamespaces', (project.hasProperty('abandonedCheck') ? 'slavicmyths_abandoned' : 'slavicmyths_chud') + (project.hasProperty('chudTerrainCheck') ? ',slavicmyths_chud_terrain' : '') + (project.hasProperty('chudFullCheck') ? ',slavicmyths_chud_full' : '') + (project.hasProperty('abandonedTerrainCheck') ? ',slavicmyths_abandoned_terrain' : '') + (project.hasProperty('abandonedFullCheck') ? ',slavicmyths_abandoned_full' : '') + (project.hasProperty('chudRegressionCheck') ? ',slavicmyths_chud' : '') + (project.hasProperty('abandonedFinderCheck') ? ',slavicmyths_abandoned_finder' : '')
+        systemProperty 'slavicmyths.chudRoot', project.projectDir.absolutePath
+    } }
+}
+
+// Weapon 2.0 fixtures are opt-in and never enter the production artifact.
+if (project.hasProperty('weaponRuntimeCheck')) {
+    sourceSets { weaponCheck { java.srcDir 'tools/weapon-tests'; resources.srcDir 'tools/weapon-test-resources' } }
+    sourceSets.weaponCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.weaponCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileWeaponCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.weaponCheck)
+    neoForge.runs { weaponChecks {
+        type = 'gameTestServer'
+        gameDirectory = file(project.hasProperty('weaponArchitectureOnly') ? 'work/weapon-architecture-ci' : 'run-weapons-1321')
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('weaponArchitectureOnly') ? 'slavicmyths_weapon_architecture' : 'slavicmyths_weapons,slavicmyths_weapon_architecture'
+        systemProperty 'slavicmyths.weaponRestartPhase', project.findProperty('weaponRestartPhase') ?: 'none'
+    } }
+}
+
+// Class 2.0 fixtures are opt-in and never enter the production artifact.
+if (project.hasProperty('classRuntimeCheck')) {
+    sourceSets { classCheck { java.srcDir 'tools/class-tests'; resources.srcDir 'tools/class-test-resources' } }
+    sourceSets.classCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.classCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileClassCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.classCheck)
+    neoForge.runs { classChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-classes-131')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_classes'
+        systemProperty 'slavicmyths.classRestartPhase', project.findProperty('classRestartPhase') ?: 'none'
+    } }
+}
+
+// Opt-in 1.2.1 dedicated-server checks, isolated from the shipped mod and all player worlds.
+if (project.hasProperty('villageRuntimeCheck')) {
+    sourceSets {
+        villageCheck { java.srcDir 'tools/village-tests'; resources.srcDir 'tools/village-test-resources' }
+    }
+    sourceSets.villageCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.villageCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileVillageCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.villageCheck)
+    neoForge.runs {
+        villageChecks {
+            type = 'gameTestServer'
+            gameDirectory = file(project.findProperty('villageCheckDirectory') ?: (project.hasProperty('gorodishcheCheck') ? 'run-gorodishche-checks' : project.hasProperty('villageBuildingsCheck') ? 'run-village-buildings-checks' : 'run-village-checks'))
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('gorodishcheCheck') ? 'slavicmyths_city' : project.hasProperty('villageBuildingsCheck') ? 'slavicmyths_buildings' : 'slavicmyths_village'
+            systemProperty 'slavicmyths.settlementRestartPhase', project.findProperty('settlementRestartPhase') ?: 'none'
+        }
+    }
+    tasks.register('verifyVillageGeometry', JavaExec) {
+        dependsOn 'villageCheckClasses'
+        classpath = sourceSets.villageCheck.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.VillageGeometryCheck'
+    }
+}

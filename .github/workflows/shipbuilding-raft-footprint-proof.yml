@@ -5,13 +5,13 @@ on:
     paths:
       - "src/main/java/org/slavicmyths/ships/RaftFootprint.java"
       - "src/main/java/org/slavicmyths/ships/RaftSize.java"
-      - "experimental/raft26/RaftFootprintProof.java"
+      - "tools/tests/ships/RaftFootprintProof.java"
       - ".github/workflows/shipbuilding-raft-footprint-proof.yml"
   pull_request:
     paths:
       - "src/main/java/org/slavicmyths/ships/RaftFootprint.java"
       - "src/main/java/org/slavicmyths/ships/RaftSize.java"
-      - "experimental/raft26/RaftFootprintProof.java"
+      - "tools/tests/ships/RaftFootprintProof.java"
       - ".github/workflows/shipbuilding-raft-footprint-proof.yml"
 
 jobs:
@@ -26,6 +26,6 @@ jobs:
       - name: Compile pure JDK21 geometry
         run: |
           mkdir -p build/raft-placement-proof
-          javac -encoding UTF-8 -d build/raft-placement-proof src/main/java/org/slavicmyths/ships/RaftSize.java src/main/java/org/slavicmyths/ships/RaftFootprint.java experimental/raft26/RaftFootprintProof.java
+          javac -encoding UTF-8 -d build/raft-placement-proof src/main/java/org/slavicmyths/ships/RaftSize.java src/main/java/org/slavicmyths/ships/RaftFootprint.java tools/tests/ships/RaftFootprintProof.java
       - name: Verify complete rotated raft footprints
         run: java -ea -cp build/raft-placement-proof org.slavicmyths.ships.RaftFootprintProof

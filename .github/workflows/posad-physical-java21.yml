@@ -14,6 +14,8 @@ on:
       - 'src/main/resources/data/slavicmyths/loot_table/chests/nether_communal_*.json'
       - 'docs/concepts/nether-settlement-2.2/posadnik-terem/**'
       - 'build.gradle'
+      - 'gradle/verification/**'
+      - 'gradle/resources/**'
       - 'tools/verify_posadnik_integration.py'
       - 'tools/verify_posad_r3.py'
       - 'tools/posad-tests/**'

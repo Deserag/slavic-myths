@@ -29,7 +29,7 @@
 
 ```powershell
 mkdir build\shipyard-proof -Force
-javac -encoding UTF-8 -d build\shipyard-proof src\main\java\org\slavicmyths\ships\RaftSize.java src\main\java\org\slavicmyths\ships\ShipyardLayout.java experimental\raft26\ShipyardLayoutProof.java
+javac -encoding UTF-8 -d build\shipyard-proof src\main\java\org\slavicmyths\ships\RaftSize.java src\main\java\org\slavicmyths\ships\ShipyardLayout.java tools\tests\ships\ShipyardLayoutProof.java
 java -ea -cp build\shipyard-proof org.slavicmyths.ships.ShipyardLayoutProof
 ```
 

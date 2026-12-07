@@ -1,0 +1,110 @@
+// Optional Ocean 2.6 native-world GameTests; never packaged into the release JAR.
+// A dedicated isolated test world is required. This is NOT a default client run.
+if (project.hasProperty('ocean26Check')) {
+    sourceSets {
+        ocean26Check {
+            java.srcDir 'tools/tests/ships/gametest/java'
+            resources.srcDir 'tools/tests/ships/gametest/resources'
+        }
+    }
+    sourceSets.ocean26Check.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.ocean26Check.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileOcean26CheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26Check)
+    neoForge.runs {
+        ocean26Checks {
+            type = 'gameTestServer'
+            gameDirectory = file(project.hasProperty('shipFlightCheck') ? 'run-ship-flight-20261202' : 'run-ocean26-20261108')
+            systemProperty 'neoforge.enabledGameTestNamespaces',
+                    project.hasProperty('shipSailCheck') ? 'slavicmyths_ship_sail'
+                            : project.hasProperty('shipWoodCheck') ? 'slavicmyths_ship_wood'
+                            : project.hasProperty('shipFlightCheck') ? 'slavicmyths_ship_flight'
+                            : project.hasProperty('shipPersistenceStage')
+                            ? 'slavicmyths_ship_persist'
+                            : project.hasProperty('shipIVDamageCheck')
+                            ? 'slavicmyths_ship_iv_damage' : 'slavicmyths_ocean26'
+            systemProperty 'shipPersistenceStage',
+                    project.findProperty('shipPersistenceStage') ?: 'off'
+        }
+    }
+}
+
+// Client input/network probe lives outside the production JAR. It auto-opens
+// a copied disposable world and drives only Minecraft's own test key mappings.
+if (project.hasProperty('ocean26ClientProbe')) {
+    sourceSets { ocean26ClientProbe { java.srcDir 'tools/tests/ships/client' } }
+    sourceSets.ocean26ClientProbe.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.ocean26ClientProbe.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileOcean26ClientProbeJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.ocean26ClientProbe)
+    // Separate development-only mod: visible automated clients never grab the OS cursor.
+    sourceSets { shipClientSafety {
+        java.srcDir 'tools/tests/ships/client-safety/java'
+        resources.srcDir 'tools/tests/ships/client-safety/resources'
+    } }
+    sourceSets.shipClientSafety.compileClasspath += sourceSets.main.compileClasspath
+    sourceSets.shipClientSafety.runtimeClasspath += sourceSets.main.runtimeClasspath
+    neoForge.mods.create('ship_client_safety').sourceSet(sourceSets.shipClientSafety)
+    neoForge.runs {
+        shipyardPreview {
+            client()
+            gameDirectory = file('run-shipyard-preview-20261202')
+            systemProperty 'shipyard.preview', 'true'
+            systemProperty 'shipyard.woodPreview', project.hasProperty('shipWoodPreview') ? 'true' : 'false'
+            systemProperty 'shipyard.sailPreview', project.hasProperty('shipSailPreview') ? 'true' : 'false'
+            systemProperty 'shipyard.patternPreview', project.hasProperty('shipPatternPreview') ? 'true' : 'false'
+            programArguments.addAll '--quickPlaySingleplayer', 'SHIPYARD_PREVIEW', '--width', '1440', '--height', '960'
+        }
+        ocean26ClientProbe {
+            client()
+            gameDirectory = file('run-ocean26-client')
+            systemProperty 'ocean26.reverse', project.hasProperty('ocean26ReverseProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.reload', project.hasProperty('ocean26ReloadProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.saveMoving', project.hasProperty('ocean26SaveMovingProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.rail', project.hasProperty('ocean26RailProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.hold', project.hasProperty('ocean26HoldProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.visual', project.hasProperty('ocean26VisualProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.modularVisual', project.hasProperty('ocean26ModularVisualProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.shipClass', project.findProperty('ocean26ShipClass') ?: 'MEDIUM'
+            systemProperty 'ocean26.longForward', project.hasProperty('ocean26LongForwardProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.cameraChecks', project.hasProperty('ocean26CameraProbe') ? 'true' : 'false'
+            systemProperty 'ocean26.cameraMatrix', project.hasProperty('ocean26CameraMatrixProbe') ? 'true' : 'false'
+            programArgument '--quickPlaySingleplayer'
+            programArgument (project.findProperty('ocean26ProbeWorld') ?: 'OCEAN26_WORLD_REQUIRED')
+        }
+    }
+    tasks.named('runShipyardPreview') {
+        def marker = file('run-shipyard-preview-20261202/shipyard-preview-result.txt')
+        doFirst { marker.delete() }
+        doLast {
+            if (!marker.isFile() || !marker.text.startsWith('PASS '))
+                throw new GradleException('Shipyard client probe failed; inspect shipyard-preview-result.txt and log')
+        }
+    }
+    tasks.named('runOcean26ClientProbe') {
+        def marker = file('run-ocean26-client/ocean26-probe-result.txt')
+        doFirst {
+            if (!project.hasProperty('ocean26ProbeWorld'))
+                throw new GradleException('Pass -Pocean26ProbeWorld=<name of a disposable copied save>')
+            marker.delete()
+        }
+        doLast {
+            if (!marker.isFile() || !marker.text.startsWith('PASS '))
+                throw new GradleException('Ocean 2.6 client probe failed; inspect its log and result marker')
+        }
+    }
+}
+
+// Offline IV frigate regression: real production Java geometry and motion,
+// no generated test code enters the release JAR or touches player saves.
+sourceSets {
+    shipIVCheck { java.srcDir 'tools/tests/ships/iv' }
+}
+sourceSets.shipIVCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+sourceSets.shipIVCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+tasks.register('verifyShipIVGeometry', JavaExec) {
+    dependsOn 'shipIVCheckClasses'
+    classpath = sourceSets.shipIVCheck.runtimeClasspath
+    mainClass = 'org.slavicmyths.ships.ShipIVGeometryHeadless'
+}
+

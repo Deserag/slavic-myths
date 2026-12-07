@@ -4,6 +4,10 @@ Only the dedicated 0.9.4 instance receives a local component patch. No launcher
 or Minecraft process is started and no existing worlds/mod JARs are changed.
 """
 from pathlib import Path
+
+# Historical deployment writers must never modify the archived lock or local worlds.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/test-pack-lock-0.9.4.json').is_file():
+    raise SystemExit('Historical deployment disabled on reorganized checkout; use its original pinned revision for replay.')
 import copy, hashlib, json, shutil, urllib.request, zipfile
 
 ROOT=Path(__file__).resolve().parents[1]

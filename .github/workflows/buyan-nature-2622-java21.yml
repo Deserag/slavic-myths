@@ -8,6 +8,8 @@ on:
       - "src/main/java/org/slavicmyths/buyan/**"
       - "tools/buyan-outpost-tests/**"
       - "build.gradle"
+      - "gradle/verification/**"
+      - "gradle/resources/**"
       - "src/main/resources/data/slavicmyths/worldgen/flat_level_generator_preset/**"
       - "src/main/resources/data/minecraft/tags/worldgen/flat_level_generator_preset/**"
       - "src/main/resources/assets/slavicmyths/lang/ru_ru.json"

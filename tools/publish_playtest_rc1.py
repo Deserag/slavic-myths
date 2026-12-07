@@ -1,6 +1,10 @@
 """Publish the authorized RC1 asset using an existing Git credential; never prints credentials."""
 import argparse, subprocess, os, json, urllib.request, urllib.error
 from pathlib import Path
+
+# Preserve archived release evidence; do not generate or publish a historical release from current main.
+if (Path(__file__).resolve().parents[1] / 'docs/releases/history/0.9.10-rc1').is_dir():
+    raise SystemExit('Historical RC1 replay disabled on reorganized checkout; use its original pinned revision.')
 REPO='Deserag/slavic-myths';TAG='v0.9.10-rc1';BASE='https://api.github.com/repos/'+REPO
 p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args()
 os.environ['GIT_TERMINAL_PROMPT']='0';os.environ['GCM_INTERACTIVE']='never'

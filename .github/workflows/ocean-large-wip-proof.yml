@@ -1,7 +1,7 @@
 name: Ocean 2.6 - WIP medium and large hull geometry only
 on:
   push:
-    branches: ["wip/2.6-ocean-medium-large-20261108"]
+    branches: ["wip/2.6-ocean-medium-large-20261108", "refactor/repo-cleanup-infrastructure"]
   pull_request:
     branches: ["fix/2.6-ocean-crew-sails-20261108"]
 permissions:
@@ -18,5 +18,5 @@ jobs:
       - name: Compile and check deterministic future ship layouts (NOT playable)
         run: |
           mkdir -p build/ocean-large-proof
-          javac -encoding UTF-8 -d build/ocean-large-proof src/main/java/org/slavicmyths/ships/experimental/OceanLargerHullBlueprint.java experimental/raft26/OceanLargerHullProof.java
+          javac -encoding UTF-8 -d build/ocean-large-proof src/main/java/org/slavicmyths/ships/experimental/OceanLargerHullBlueprint.java tools/tests/ships/OceanLargerHullProof.java
           java -ea -cp build/ocean-large-proof OceanLargerHullProof

@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import re
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[3]
 java = root / "src/main/java/org/slavicmyths/ships"
 resources = root / "src/main/resources"
 checks = 0

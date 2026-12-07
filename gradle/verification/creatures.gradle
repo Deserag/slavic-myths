@@ -1,0 +1,122 @@
+// Isolated winter Auka #527 GameTests; excluded from the production classpath.
+if (project.hasProperty('aukaCheck')) {
+    sourceSets { aukaCheck { java.srcDir 'tools/auka-tests'; resources.srcDir 'tools/auka-test-resources' } }
+    sourceSets.aukaCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.aukaCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileAukaCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.aukaCheck)
+    neoForge.runs { aukaTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-auka-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_auka'
+    } }
+}
+
+// Isolated Grey Wolf 1.4.1 native fixtures, excluded from production.
+if (project.hasProperty('greyWolfCheck')) {
+ sourceSets { greyWolfCheck { java.srcDir 'tools/grey-wolf-tests'; resources.srcDir 'tools/grey-wolf-test-resources' } }
+ sourceSets.greyWolfCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.greyWolfCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+ tasks.named('compileGreyWolfCheckJava') { dependsOn 'classes' }
+ neoForge.mods.slavicmyths.sourceSet(sourceSets.greyWolfCheck)
+ neoForge.runs { greyWolfChecks {
+  type = 'gameTestServer'
+  gameDirectory = file('run-grey-wolf-checks')
+  systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_wolf'
+ } }
+}
+
+if (project.hasProperty('greyWolfModelOfflineCheck')) {
+ sourceSets { greyWolfModelOffline { java.srcDir 'tools/grey-wolf-model-tests' } }
+ sourceSets.greyWolfModelOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.greyWolfModelOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+ tasks.register('verifyGreyWolfModel', JavaExec) {
+  dependsOn 'greyWolfModelOfflineClasses'
+  classpath = sourceSets.greyWolfModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.GreyWolfModelOffline'
+ }
+}
+
+// Isolated 1.4.2 quest/equipment acceptance fixtures, excluded from production.
+if (project.hasProperty('wolfStoryCheck')) {
+ sourceSets { wolfStoryCheck { java.srcDir 'tools/grey-wolf-story-tests'; resources.srcDir 'tools/grey-wolf-story-test-resources' } }
+ sourceSets.wolfStoryCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.wolfStoryCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+ tasks.named('compileWolfStoryCheckJava') { dependsOn 'classes' }
+ neoForge.mods.slavicmyths.sourceSet(sourceSets.wolfStoryCheck)
+ neoForge.runs { wolfStoryChecks {
+  type = 'gameTestServer'
+  gameDirectory = file('run-grey-wolf-story-checks')
+  systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_wolf_story'
+ } }
+}
+
+if (project.hasProperty('finistModelOfflineCheck')) {
+ sourceSets { finistModelOffline { java.srcDir 'tools/finist-model-tests' } }
+ sourceSets.finistModelOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.finistModelOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+ tasks.register('verifyFinistModel', JavaExec) {
+  dependsOn 'finistModelOfflineClasses'
+  classpath = sourceSets.finistModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.FinistModelOffline'
+ }
+}
+
+if (project.hasProperty('volkolakModelOfflineCheck')) {
+ sourceSets { volkolakModelOffline { java.srcDir 'tools/volkolak-model-tests' } }
+ sourceSets.volkolakModelOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.volkolakModelOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+ tasks.register('verifyVolkolakModel', JavaExec) {
+  dependsOn 'volkolakModelOfflineClasses'
+  classpath = sourceSets.volkolakModelOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.VolkolakModelOffline'
+ }
+}
+
+if (project.hasProperty('volkolakCheck')) {
+ sourceSets { volkolakCheck { java.srcDir 'tools/volkolak-tests'; resources.srcDir 'tools/volkolak-test-resources' } }
+ sourceSets.volkolakCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.volkolakCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+ tasks.named('compileVolkolakCheckJava') { dependsOn 'classes' }
+ neoForge.mods.slavicmyths.sourceSet(sourceSets.volkolakCheck)
+ neoForge.runs { volkolakChecks {
+  type = 'gameTestServer'
+  gameDirectory = file('run-volkolak-checks')
+  systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_volkolak'
+ } }
+}
+
+// This rework's opt-in native combat tests never enter production.
+if (project.hasProperty('bossReworkCheck')) {
+ sourceSets { bossReworkCheck { java.srcDir 'tools/boss-rework-tests'; resources.srcDir 'tools/boss-rework-test-resources' } }
+ sourceSets.bossReworkCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.bossReworkCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+ tasks.named('compileBossReworkCheckJava') { dependsOn 'classes' }
+ neoForge.mods.slavicmyths.sourceSet(sourceSets.bossReworkCheck)
+ neoForge.runs { bossReworkChecks {
+  type = 'gameTestServer'
+  gameDirectory = file('run-boss-rework-checks')
+  systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_boss_rework'
+ } }
+}
+
+if (project.hasProperty('bossReworkClientCheck')) {
+ sourceSets { bossReworkClientCheck { java.srcDir 'tools/boss-rework-client' } }
+ sourceSets.bossReworkClientCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.bossReworkClientCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+ tasks.named('compileBossReworkClientCheckJava') { dependsOn 'classes' }
+ neoForge.mods.slavicmyths.sourceSet(sourceSets.bossReworkClientCheck)
+}
+// #49 pure native geometry/policy fixtures: no NeoForge run configuration or production inclusion.
+if (project.hasProperty('rusalkaOfflineCheck')) {
+ sourceSets { rusalkaOffline { java.srcDir 'tools/rusalka-offline' } }
+ sourceSets.rusalkaOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.rusalkaOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+ tasks.register('verifyRusalkaOffline', JavaExec) {
+  dependsOn 'rusalkaOfflineClasses'
+  classpath = sourceSets.rusalkaOffline.runtimeClasspath
+  mainClass = 'org.slavicmyths.verify.RusalkaOffline'
+ }
+}
+
+

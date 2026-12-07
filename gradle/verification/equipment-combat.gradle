@@ -1,0 +1,116 @@
+// Rare weapon fixtures remain outside all production outputs.
+// Offline JVM checks: no Minecraft main, client, server, world, or mod-loader run.
+if (project.hasProperty('runeReworkOfflineCheck')) {
+    sourceSets { runeReworkOffline { java.srcDir 'tools/rune-rework-tests' } }
+    sourceSets.runeReworkOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.runeReworkOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileRuneReworkOfflineJava') { dependsOn 'classes' }
+    tasks.register('verifyRuneRework', JavaExec) {
+        dependsOn 'runeReworkOfflineClasses'
+        classpath = sourceSets.runeReworkOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.RuneReworkOffline'
+    }
+}
+if (project.hasProperty('runeFoundationOfflineCheck')) {
+    sourceSets { runeFoundationOffline { java.srcDir 'tools/rune-foundation-tests' } }
+    sourceSets.runeFoundationOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.runeFoundationOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileRuneFoundationOfflineJava') { dependsOn 'classes' }
+    tasks.register('verifyRuneFoundation', JavaExec) {
+        dependsOn 'runeFoundationOfflineClasses'
+        classpath = sourceSets.runeFoundationOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.RuneFoundationOffline'
+    }
+}
+if (project.hasProperty('armorOfflineCheck')) {
+    sourceSets { armorOffline { java.srcDir 'tools/armor-offline-tests' } }
+    sourceSets.armorOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.armorOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileArmorOfflineJava') { dependsOn 'classes' }
+    tasks.register('verifyArmorRunes', JavaExec) {
+        dependsOn 'armorOfflineClasses'
+        classpath = sourceSets.armorOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.ArmorRunesOffline'
+        workingDir = project.projectDir
+    }
+}
+
+if (project.hasProperty('rareRuntimeCheck')) {
+    sourceSets { rareCheck { java.srcDir 'tools/rare-tests'; resources.srcDir 'tools/rare-test-resources' } }
+    sourceSets.rareCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.rareCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileRareCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.rareCheck)
+    neoForge.runs { rareChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-rare-1322')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_rare'
+        systemProperty 'slavicmyths.rareRestartPhase', project.findProperty('rareRestartPhase') ?: 'none'
+    } }
+}
+
+// Pure rare-rune fixtures are excluded from production and all NeoForge run configurations.
+if (project.hasProperty('rareRuneOfflineCheck')) {
+    sourceSets { rareRuneOffline { java.srcDir 'tools/rare-rune-tests' } }
+    sourceSets.rareRuneOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.rareRuneOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileRareRuneOfflineJava') { dependsOn 'classes' }
+    tasks.register('verifyRareRunes', JavaExec) {
+        dependsOn 'rareRuneOfflineClasses'
+        classpath = sourceSets.rareRuneOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.RareRuneOffline'
+    }
+}
+
+// Opt-in 1.3.4.4 combat regression server; fixtures never enter the production JAR.
+if (project.hasProperty('combatRuntimeCheck')) {
+    sourceSets { combatCheck { java.srcDir 'tools/combat-fix-tests'; resources.srcDir 'tools/combat-fix-test-resources' } }
+    sourceSets.combatCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.combatCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileCombatCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.combatCheck)
+    neoForge.runs { combatFixes {
+        type = 'gameTestServer'
+        gameDirectory = file('run-combat-1344')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_combat'
+    } }
+}
+// Opt-in Tugarin tests; production JAR excludes fixtures.
+if (project.hasProperty('tugarinRuntimeCheck')) {
+    sourceSets { tugarinCheck { java.srcDir 'tools/tugarin-tests'; resources.srcDir 'tools/tugarin-test-resources' } }
+    sourceSets.tugarinCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.tugarinCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileTugarinCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.tugarinCheck)
+    neoForge.runs { tugarinChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-tugarin-13451')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_tugarin'
+    } }
+}
+if (project.hasProperty('tugarinModelOfflineCheck')) {
+    sourceSets { tugarinModelOffline { java.srcDir 'tools/tugarin-model-tests' } }
+    sourceSets.tugarinModelOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.tugarinModelOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.register('verifyTugarinModels', JavaExec) {
+        dependsOn 'tugarinModelOfflineClasses'
+        classpath = sourceSets.tugarinModelOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.verify.TugarinModelsOffline'
+    }
+}
+
+// Isolated unique-equipment server fixtures; never included in production JARs.
+if (project.hasProperty('uniqueEquipmentCheck')) {
+    sourceSets { uniqueEquipmentCheck { java.srcDir 'tools/unique-equipment-tests'; resources.srcDir 'tools/unique-equipment-test-resources' } }
+    sourceSets.uniqueEquipmentCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.uniqueEquipmentCheck.runtimeClasspath += sourceSets.main.runtimeClasspath
+    tasks.named('compileUniqueEquipmentCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.uniqueEquipmentCheck)
+    neoForge.runs { uniqueEquipmentChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-unique-equipment-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_unique'
+        systemProperty 'slavicmyths.uniqueRestartPhase', project.findProperty('uniqueRestartPhase') ?: 'write'
+    } }
+}
+

@@ -14,8 +14,10 @@ on:
       - 'fix/ships-3-4-finalize-helm'
     paths:
       - 'src/main/java/org/slavicmyths/ships/**'
-      - 'tools/ocean26-tests/**'
+      - 'tools/tests/ships/gametest/java/**'
       - 'build.gradle'
+      - 'gradle/verification/**'
+      - 'gradle/resources/**'
       - '.github/workflows/ship-neoforge-build.yml'
   pull_request:
     branches:

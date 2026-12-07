@@ -9,6 +9,8 @@ on:
       - 'src/**'
       - 'tools/**'
       - 'build.gradle'
+      - 'gradle/verification/**'
+      - 'gradle/resources/**'
   workflow_dispatch:
 
 permissions:

@@ -10,7 +10,7 @@ Run only the pure-Java draft audit:
 
 ```powershell
 New-Item -ItemType Directory -Force build\ocean-large-proof | Out-Null
-javac -encoding UTF-8 -d build\ocean-large-proof src\main\java\org\slavicmyths\ships\experimental\OceanLargerHullBlueprint.java experimental\raft26\OceanLargerHullProof.java
+javac -encoding UTF-8 -d build\ocean-large-proof src\main\java\org\slavicmyths\ships\experimental\OceanLargerHullBlueprint.java tools\tests\ships\OceanLargerHullProof.java
 java -ea -cp build\ocean-large-proof OceanLargerHullProof
 ```
 

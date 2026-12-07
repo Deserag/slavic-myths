@@ -26,6 +26,8 @@ on:
       - 'tools/refactoring/fixtures/regional-armor-extraction.json'
       - 'docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json'
       - 'build.gradle'
+      - 'gradle/verification/**'
+      - 'gradle/resources/**'
       - '.github/workflows/equipment-relocation.yml'
   workflow_dispatch:
 permissions:
