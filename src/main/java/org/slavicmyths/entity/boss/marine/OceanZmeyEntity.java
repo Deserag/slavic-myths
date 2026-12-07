@@ -60,13 +60,7 @@ public final class OceanZmeyEntity extends Monster {
     public static final float BODY_LENGTH=org.slavicmyths.entity.boss.marine.rules.OceanZmeyRules.BODY_LENGTH;
     private final Segment[] parts=new Segment[SEGMENTS+1];
 
-    public static float radius(float fraction) {
-        float t=Mth.clamp(fraction,0F,1F);
-        if(t<.12F)return Mth.lerp(t/.12F,1.5F,2.06F);
-        if(t<.33F)return Mth.lerp((t-.12F)/.21F,2.06F,1.88F);
-        if(t<.61F)return Mth.lerp((t-.33F)/.28F,1.88F,.98F);
-        return Mth.lerp((t-.61F)/.39F,.98F,.09F);
-    }
+    public static float radius(float fraction){return org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.oceanRadius(fraction);}
     public static final class Segment extends net.neoforged.neoforge.entity.PartEntity<OceanZmeyEntity> {
         private final float width,height;
         Segment(OceanZmeyEntity parent,float w,float h){
@@ -285,23 +279,8 @@ public final class OceanZmeyEntity extends Monster {
         }
     }
     private void updateParts(){
-        Vec3 backwards=forward().scale(-1);
-        Vec3 side=new Vec3(-backwards.z,0,backwards.x);
-        double yaw=0,age=tickCount*.085;
-        Vec3 cursor=position().add(0,1.6,0);
-        for(int i=0;i<parts.length;i++){
-            double t=i/(double)SEGMENTS;
-            double boost=action()==FLIGHT?2.1:action()==TAIL?2.7:1;
-            double arc=.075*Math.sin(age*boost-i*.34)*(.3+i/(double)(SEGMENTS-1));
-            if(action()==TAIL)arc+=.22*Math.sin(Math.PI*Mth.clamp(actionTicks()/42F,0,1))*i/(double)SEGMENTS;
-            if(action()==GRAB && i>2)arc+=.11*Mth.clamp(actionTicks()/26F,0,1);
-            if(action()==STORM && i>1)arc+=.14*Mth.clamp(actionTicks()/22F,0,1);
-            yaw+=arc;
-            Vec3 tangent=backwards.scale(Math.cos(yaw)).add(side.scale(Math.sin(yaw)));
-            Vec3 at=cursor.add(tangent.scale(BODY_LENGTH/SEGMENTS*.5));
-            parts[i].setPos(at.x,at.y-parts[i].getBbHeight()*.5,at.z);
-            cursor=cursor.add(tangent.scale(BODY_LENGTH/SEGMENTS));
-        }
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.oceanZmey(forward(),position().add(0,1.6,0),tickCount,parts.length,SEGMENTS,BODY_LENGTH,
+            this::action,this::actionTicks,(at,i)->parts[i].setPos(at.x,at.y-parts[i].getBbHeight()*.5,at.z));
     }
     @Override public void aiStep(){
         super.aiStep();updateParts();

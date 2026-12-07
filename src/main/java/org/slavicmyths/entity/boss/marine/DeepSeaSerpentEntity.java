@@ -94,38 +94,13 @@ public final class DeepSeaSerpentEntity extends Monster {
             for(int i=0;i<segments.length;i++)
                 if(segments[i]!=null)segments[i].setId(id+i+1);
     }
-    private static double sectionRadius(double t){
-        return (2.8+(18.5+6.0*Math.sin(Math.PI*t))*
-            Math.pow(Math.max(0,1-t),.67))/16.0;
-    }
+    private static double sectionRadius(double t){return org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.sectionRadius(t);}
     /** Matches the articulated yaw law in DeepSeaSerpentModel.setupAnim. */
     private void updateSegmentPositions(){
         if(segments[0]==null)return;
         Vec3 direction=forward();
-        Vec3 back=direction.scale(-1);
-        Vec3 right=new Vec3(back.z,0,-back.x);
-        Vec3 cursor=position().add(0,1.5,0);
-        placeSegment(segments[0],center().add(direction.scale(3.2)));
-        double age=tickCount*.085;
-        double yaw=0;
-        for(int i=0;i<MODEL_SEGMENTS;i++){
-            double wave=age*(action()==FAST?1.8:1)-i*.34;
-            double arc=.075*Math.sin(wave)*(.3+i*1.0/(MODEL_SEGMENTS-1));
-            if(action()==GRAB||action()==HOLD){
-                double progress=action()==HOLD?1:Math.min(1,actionTicks()/26.0);
-                if(i>2)arc+=.42*progress;
-            }
-            if(action()==VORTEX && i>1)
-                arc+=.35*Math.min(1,actionTicks()/22.0);
-            if(deathTime>0)
-                arc=.12*Math.sin(i*.43)*Math.min(1,deathTime/20.0);
-            yaw+=arc;
-            Vec3 tangent=back.scale(Math.cos(yaw)).add(right.scale(Math.sin(yaw)));
-            placeSegment(segments[i+1],cursor.add(tangent.scale(MODEL_SECTION*.5)));
-            cursor=cursor.add(tangent.scale(MODEL_SECTION));
-        }
-        Vec3 tangent=back.scale(Math.cos(yaw)).add(right.scale(Math.sin(yaw)));
-        placeSegment(segments[MODEL_SEGMENTS+1],cursor.add(tangent.scale(.8)));
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.deepSea(direction,position().add(0,1.5,0),center(),tickCount,deathTime,
+            MODEL_SEGMENTS,MODEL_SECTION,this::action,this::actionTicks,(at,i)->placeSegment(segments[i],at));
     }
     private static void placeSegment(Segment part,Vec3 center){
         part.setPos(center.x,center.y-part.getBbHeight()*.5,center.z);

@@ -154,16 +154,7 @@ public final class ZhelvaEntity extends Monster {
         part.setPos(center.x, center.y - part.getBbHeight() * .5, center.z);
     }
     private void updateParts() {
-        Vec3 f = forward(), s = side(), center = position();
-        movePart(parts[0], center.add(f.scale(3.0)).add(0, 1.48, 0));
-        for (int i = 0; i < 4; i++) {
-            int sign = i % 2 == 0 ? -1 : 1;
-            double longitudinal = i < 2 ? 1.35 : -1.40;
-            double stroke = Math.sin(tickCount * .11 + i * 1.7) * .16;
-            movePart(parts[i + 1], center.add(f.scale(longitudinal))
-                .add(s.scale(sign * (2.36 + stroke))).add(0, .88, 0));
-        }
-        movePart(parts[5], center.subtract(f.scale(3.15)).add(0, .67, 0));
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.zhelva(forward(),side(),position(),tickCount,(at,i)->movePart(parts[i],at));
     }
     @Override public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);

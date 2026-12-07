@@ -29,3 +29,5 @@ Added independent pure Java 21 differential fixture: 100000 seeded cases, strict
 Native NBT adapters now own original keys for five species; Stratim has no custom persisted encounter fields and stays unchanged. Exact existing signed Ocean Zmey cooldowns vs other clamped cooldowns, optional home semantics, Pharaohka summoner/lifetime, turtle selection and recovery clamp preserved. Legacy health conversion and native reset/cleanup calls stay on entity facades. Actual CompoundTag fixture added to CI. Native persistence code implemented; final compatibility gate pending.
 
 Winter predecessor closure: CI 47787955152 both jobs SUCCESS, no pending winter structural code gate. Marine source and pure rule CI pending for latest NBT slice.
+
+Multipart coordinate calculations and radius curves extracted into MarineMultipartGeometry for the two serpents, Stratim and Zhelva. Original arrays, native PartEntity subclasses, part allocation, dimensions, ordering and per-part position writes remain in entity facades. Geometry code review/source reconstruction pending CI; movement and encounter state still open.

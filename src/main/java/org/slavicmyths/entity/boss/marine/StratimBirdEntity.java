@@ -74,20 +74,7 @@ public final class StratimBirdEntity extends Monster {
     }
     private void updateHitSections(){
         if(sections[0]==null)return;
-        Vec3 facing=Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();
-        if(facing.lengthSqr()<.1)facing=new Vec3(0,0,-1);
-        Vec3 right=new Vec3(-facing.z,0,facing.x);
-        Vec3 origin=position().add(0,2.7,0);
-        place(sections[0],origin.add(facing.scale(4.1)).add(0,1.1,0));
-        for(int sign:new int[]{-1,1})
-            for(int j=0;j<3;j++){
-                double distance=3.4+j*4.8;
-                double flap=(action()==STORM?1.5:.45)*Math.sin(tickCount*.13+sign*.2);
-                Vec3 center=origin.add(right.scale(sign*distance))
-                    .add(facing.scale(j==2?-.5:0)).add(0,flap,0);
-                place(sections[sign<0?1+j:4+j],center);
-            }
-        place(sections[7],origin.subtract(facing.scale(4.8)).add(0,-.4,0));
+        org.slavicmyths.entity.boss.marine.geometry.MarineMultipartGeometry.stratim(getYRot(),position(),tickCount,this::action,(at,i)->place(sections[i],at));
     }
     public StratimBirdEntity(EntityType<? extends StratimBirdEntity> type,Level level){
         super(type,level);xpReward=120;setNoGravity(true);
