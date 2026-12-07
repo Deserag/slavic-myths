@@ -22,6 +22,11 @@
     "slavicmyths:frozen_andesite_slab",
     "slavicmyths:frozen_deepslate_slab",
     "slavicmyths:frozen_cobbled_deepslate_slab",
-    "slavicmyths:frozen_deepslate_bricks_slab"
+    "slavicmyths:frozen_deepslate_bricks_slab",
+    "slavicmyths:deadbog_stone_slab",
+    "slavicmyths:deadbog_stone_brick_slab",
+    "slavicmyths:deadbog_black_slate_slab",
+    "slavicmyths:deadbog_black_slate_brick_slab",
+    "slavicmyths:deadbog_rotten_slab"
   ]
 }

@@ -94,6 +94,10 @@
     "slavicmyths:warped_weapon_rack",
     "slavicmyths:deadbog_rotten_log",
     "slavicmyths:deadbog_rotten_planks",
-    "slavicmyths:deadbog_vined_planks"
+    "slavicmyths:deadbog_vined_planks",
+    "slavicmyths:deadbog_rotten_stairs",
+    "slavicmyths:deadbog_rotten_slab",
+    "slavicmyths:deadbog_rotten_door",
+    "slavicmyths:deadbog_rotten_trapdoor"
   ]
 }

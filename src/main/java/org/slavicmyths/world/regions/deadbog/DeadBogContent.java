@@ -8,6 +8,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.*;
@@ -29,13 +30,45 @@ public final class DeadBogContent {
         add("deadbog_vined_planks", () -> new Block(props(Blocks.DARK_OAK_PLANKS)));
         add("deadbog_vined_carved", () -> new Block(props(Blocks.CHISELED_STONE_BRICKS)));
         add("deadbog_vined_pillar", () -> new RotatedPillarBlock(props(Blocks.STONE)));
+        add("deadbog_stone_stairs", () -> new StairBlock(get("deadbog_stone").defaultBlockState(), props(Blocks.STONE_STAIRS)));
+        add("deadbog_stone_slab", () -> new SlabBlock(props(Blocks.STONE_SLAB)));
+        add("deadbog_stone_wall", () -> new WallBlock(props(Blocks.COBBLESTONE_WALL)));
+        add("deadbog_stone_bricks", () -> new Block(props(Blocks.STONE_BRICKS)));
+        add("deadbog_stone_brick_stairs", () -> new StairBlock(get("deadbog_stone_bricks").defaultBlockState(), props(Blocks.STONE_STAIRS)));
+        add("deadbog_stone_brick_slab", () -> new SlabBlock(props(Blocks.STONE_SLAB)));
+        add("deadbog_stone_brick_wall", () -> new WallBlock(props(Blocks.COBBLESTONE_WALL)));
+        add("deadbog_stone_cracked_bricks", () -> new Block(props(Blocks.STONE_BRICKS)));
+        add("deadbog_stone_mossy_bricks", () -> new Block(props(Blocks.STONE_BRICKS)));
+        add("deadbog_stone_carved", () -> new Block(props(Blocks.STONE_BRICKS)));
+        add("deadbog_black_slate_stairs", () -> new StairBlock(get("deadbog_black_slate").defaultBlockState(), props(Blocks.STONE_STAIRS)));
+        add("deadbog_black_slate_slab", () -> new SlabBlock(props(Blocks.STONE_SLAB)));
+        add("deadbog_black_slate_wall", () -> new WallBlock(props(Blocks.COBBLESTONE_WALL)));
+        add("deadbog_black_slate_bricks", () -> new Block(props(Blocks.DEEPSLATE_BRICKS)));
+        add("deadbog_black_slate_brick_stairs", () -> new StairBlock(get("deadbog_black_slate_bricks").defaultBlockState(), props(Blocks.STONE_STAIRS)));
+        add("deadbog_black_slate_brick_slab", () -> new SlabBlock(props(Blocks.STONE_SLAB)));
+        add("deadbog_black_slate_brick_wall", () -> new WallBlock(props(Blocks.COBBLESTONE_WALL)));
+        add("deadbog_black_slate_cracked_bricks", () -> new Block(props(Blocks.DEEPSLATE_BRICKS)));
+        add("deadbog_black_slate_mossy_bricks", () -> new Block(props(Blocks.DEEPSLATE_BRICKS)));
+        add("deadbog_black_slate_carved", () -> new Block(props(Blocks.DEEPSLATE_BRICKS)));
+        add("deadbog_rotten_stairs", () -> new StairBlock(get("deadbog_rotten_planks").defaultBlockState(), props(Blocks.DARK_OAK_STAIRS)));
+        add("deadbog_rotten_slab", () -> new SlabBlock(props(Blocks.DARK_OAK_SLAB)));
+        add("deadbog_rotten_door", () -> new DoorBlock(BlockSetType.DARK_OAK, props(Blocks.DARK_OAK_DOOR)));
+        add("deadbog_rotten_trapdoor", () -> new TrapDoorBlock(BlockSetType.DARK_OAK, props(Blocks.DARK_OAK_TRAPDOOR)));
+        add("deadbog_bog_vine", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.HANGING));
+        add("deadbog_ghost_vine", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.GHOST));
+        add("deadbog_thorn_vine", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.THORN));
+        add("deadbog_lightflower", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.FLOWER));
+        add("deadbog_black_reed", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.REED));
+        add("deadbog_hanging_moss", () -> new DeadBogFloraBlock(DeadBogFloraBlock.Kind.MOSS));
+        add("deadbog_bracket_fungus", () -> new DeadBogBracketBlock());
+        add("deadbog_bog_lily", () -> new WaterlilyBlock(props(Blocks.LILY_PAD)));
         ModFeatures.FEATURES.register("deadbog_surface", DeadBogSurface::new);
     }
     private static BlockBehaviour.Properties props(Block template) { return BlockBehaviour.Properties.ofFullCopy(template); }
     private static void add(String id, Supplier<Block> factory) {
         var block = ModBlocks.BLOCKS.register(id, factory);
         BLOCKS.put(id, block);
-        ModItems.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+        ModItems.ITEMS.register(id, () -> id.equals("deadbog_bog_lily") ? new PlaceOnWaterBlockItem(block.get(), new Item.Properties()) : new BlockItem(block.get(), new Item.Properties()));
     }
     public static Block get(String id) { return Objects.requireNonNull(BLOCKS.get(id), id).get(); }
     public static void init() {}
