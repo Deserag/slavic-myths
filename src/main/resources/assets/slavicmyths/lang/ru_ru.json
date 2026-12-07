@@ -8154,5 +8154,15 @@
   "block.slavicmyths.banner.sail_ornament.green": "Славянский геометрический орнамент",
   "block.slavicmyths.banner.sail_ornament.red": "Славянский геометрический орнамент",
   "block.slavicmyths.banner.sail_ornament.black": "Славянский геометрический орнамент",
-  "biome.slavicmyths.silent_islands": "Безмолвные острова"
+  "biome.slavicmyths.silent_islands": "Безмолвные острова",
+  "block.slavicmyths.silent_stone": "Безмолвный камень",
+  "block.slavicmyths.silver_scree": "Серебристая осыпь",
+  "block.slavicmyths.silent_moss": "Безмолвный мох",
+  "block.slavicmyths.silvergrass": "Серебротрав",
+  "block.slavicmyths.moon_flower": "Лунный цветок",
+  "block.slavicmyths.silent_stone_rubble": "Каменные обломки",
+  "block.slavicmyths.silent_stone_growth": "Каменные наросты",
+  "block.slavicmyths.silent_stone_slab": "Плита из безмолвного камня",
+  "block.slavicmyths.silent_stone_stairs": "Ступени из безмолвного камня",
+  "block.slavicmyths.silent_stone_wall": "Ограда из безмолвного камня"
 }

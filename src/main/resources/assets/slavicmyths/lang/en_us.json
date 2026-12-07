@@ -8138,5 +8138,15 @@
   "block.slavicmyths.banner.sail_ornament.green": "Slavic geometric ornament",
   "block.slavicmyths.banner.sail_ornament.red": "Slavic geometric ornament",
   "block.slavicmyths.banner.sail_ornament.black": "Slavic geometric ornament",
-  "biome.slavicmyths.silent_islands": "Silent Islands"
+  "biome.slavicmyths.silent_islands": "Silent Islands",
+  "block.slavicmyths.silent_stone": "Silent Stone",
+  "block.slavicmyths.silver_scree": "Silver Scree",
+  "block.slavicmyths.silent_moss": "Silent Moss",
+  "block.slavicmyths.silvergrass": "Silvergrass",
+  "block.slavicmyths.moon_flower": "Moon Flower",
+  "block.slavicmyths.silent_stone_rubble": "Silent Stone Rubble",
+  "block.slavicmyths.silent_stone_growth": "Silent Stone Growth",
+  "block.slavicmyths.silent_stone_slab": "Silent Stone Slab",
+  "block.slavicmyths.silent_stone_stairs": "Silent Stone Stairs",
+  "block.slavicmyths.silent_stone_wall": "Silent Stone Wall"
 }
