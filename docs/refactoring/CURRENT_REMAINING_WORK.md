@@ -1,3 +1,11 @@
+# Актуализация после интеграции — 2026-12-07
+
+Обязательный актуальный план и зоны ответственности: [ARCHITECTURE_WORK_SPLIT.md](../../ARCHITECTURE_WORK_SPLIT.md), включая отдельную задачу CLASS-REWORK-01 (классы слишком слабы на фоне боссов). Исторический отчёт ниже не является актуальным назначением.
+
+Объединённая ветка `refactor/architecture-audit` @ `04cd762` содержит обе рабочие ветки (`2595ddc`, `ed393f7`); локальный compileJava PASS по [отчёту](ARCHITECTURE_INTEGRATION_20261207.md). Общий CI FAIL по desert weapon execution и first ship renderer; владельцы блокеров назначены в общем плане. Шесть региональных пакетов оружия и HUD уже объединены (срез `a7f867b50`), повторно не переносить. 93/79 — последний проверенный до объединения показатель типизации; не путать перенос с полным покрытием определений. Мор закрыт; зимние правила, фабрики и NBT прошли независимую проверку CI 47774678825; зимние native execution/AI остаются открыты. Броня, аксессуары и руны закрыты на уровне кода. Игровая приёмка NOT_RUN.
+
+---
+
 # Current project status and remaining architecture work — 2026-12-06
 
 Latest continuation: [weapon definitions, complete icon audit and ordinary-LMB correction](WEAPON_PRESENTATION_AND_PRIMARY_ATTACK_AUDIT.md). Current coverage is 93 typed / 79 LEGACY; the 72/100 counts below describe the earlier synchronization snapshot.

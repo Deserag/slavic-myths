@@ -48,7 +48,52 @@ contains("client/FirstShipSteeringClient.java", "ClientTickEvent.Post",
          "options.keyLeft.isDown()", "options.keyRight.isDown()")
 contains("client/FirstShipInventoryHud.java", "FirstShipBlockHull.cargoKind",
          "InventoryScreen")
-contains("client/FirstShipRenderer.java", "RaftContent.HELM_MODULE.get()", "items.renderStatic(", "ship.geometryVersion() < 5")
+# The original item-renderer call was removed deliberately by the verified
+# ship flight/sails/cargo port f19fec3537e2e1c7d83cfd7ad9c8c5d3c78cbf7c.
+# The moving palette now renders actual bed halves and chest state via block entities.
+# Keep the stronger moving-only hull and explicit geometric helm invariants.
+contains("client/FirstShipRenderer.java", "RaftContent.HELM_MODULE.get()", "ship.geometryVersion() < 5")
+render_method = render[render.index("@Override public void render("):render.index("private void renderModularSails(")]
+moving_start = render_method.index("if (ship.isMoving()) {")
+helm_start = render_method.index("if (ship.geometryVersion() < 5) return;")
+moving = render_method[moving_start:helm_start]
+helm = render_method[helm_start:]
+verify("if (!ship.isNativeHull())" in render_method[:moving_start]
+       and "super.render(" in render_method[:moving_start]
+       and "return;" in render_method[:moving_start],
+       "Non-native ship must not render the native palette")
+for fragment in (
+    "Map<BlockPos, BlockState> palette = movingPalette(ship);",
+    "for (var entry : palette.entrySet())",
+    "if (state.isAir()) continue;",
+    "pose.mulPose(Axis.YP.rotationDegrees(-yaw))",
+    "state.getBlock() instanceof net.minecraft.world.level.block.BedBlock",
+    "|| state.is(Blocks.CHEST)",
+    "block.newBlockEntity(worldPos, state)",
+    "tile.setLevel(ship.level())",
+    "getBlockEntityRenderDispatcher().getRenderer(tile)",
+    "renderer.render(tile, partialTick, pose, buffers,",
+    "else Minecraft.getInstance().getBlockRenderer().renderSingleBlock(",
+):
+    verify(fragment in moving, "Moving native palette lacks " + fragment)
+verify("items.renderStatic(" not in render_method,
+       "Do not replace native chest/bed state or geometric helm with inventory meshes")
+verify("movingPalette(" not in helm and "renderSingleBlock(" not in helm,
+       "Stationary native hull must not be redrawn as a moving palette")
+for fragment in (
+    "ship.isMoving() ? yaw : ship.shipYaw()",
+    "pose.translate(0D, helmHeight, helmZ)",
+    "piece(Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()",
+    "for (int spoke = 0; spoke < 8; spoke++)",
+    "Axis.ZP.rotationDegrees(spoke * 45F)",
+    "piece(Blocks.DARK_OAK_PLANKS.defaultBlockState()",
+    "piece(Blocks.OAK_PLANKS.defaultBlockState()",
+    "piece(Blocks.IRON_BLOCK.defaultBlockState()",
+):
+    verify(fragment in helm, "Geometric eight-spoke helm lacks " + fragment)
+piece = render[render.index("private void piece("):render.index("@Override public boolean shouldRender(")]
+verify("pose.scale(sx, sy, sz)" in piece and "getBlockRenderer().renderSingleBlock(" in piece,
+       "Helm pieces must render block-textured geometry")
 contains("FirstShipBlockHull.java", "layoutV5(", "migrateGeometryV4(", "blocks.remove(world(anchor, turns, x, y, -4))")
 helm_model = json.loads((ASSETS / "models/item/ship_helm_module.json").read_text(encoding="utf-8"))
 verify(helm_model["parent"] == "minecraft:block/block" and len(helm_model["elements"]) >= 8,
@@ -59,7 +104,7 @@ contains("client/RaftClient.java", "RaftContent.FIRST_SHIP.get()", "FirstShipRen
 verify("player.setPos(" not in deck_events and "PlayerTickEvent" not in deck_events,
        "Old player-teleport physics must not be active")
 verify("blocks.renderSingleBlock(" not in render,
-       "Hull must remain physical vanilla blocks; only existing helm model is rendered")
+       "Do not restore the retired independent fake-hull renderer")
 verify("output.accept(org.slavicmyths.ships.RaftContent.FIRST_SHIP_ITEM.get())" in creative,
        "Missing first ship in Creative")
 verify("new FirstShipItem(new Item.Properties().stacksTo(1))" in reg,
