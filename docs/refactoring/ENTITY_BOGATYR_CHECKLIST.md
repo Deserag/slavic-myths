@@ -15,3 +15,5 @@ Baseline cef152bf60005b362588e2c196092f05d9ae4b56. Five native subfamilies: core
 Main only; no manual build or tests; no intentional gameplay or balance changes.
 
 IlyaAttackExecution owns native action impacts, finish transitions and taunt delivery. IlyaRecovery owns refuge planning, movement, recovery timeline and its three existing NBT fields. Public owner/encounter/recovery-budget fields and hero ledger callbacks remain native; no duplicated state or changes to action/sync protocol. Source inspection only.
+
+IdolishcheAttackExecution owns native skill priority, attack timeline, locked heading, capture/rescue, minion feeding, poison and hit journals, and interrupt accumulation. Existing multipart hands, public state/methods, encounter journal, target policy, contribution/reward and native tracked IDs remain with IdolishcheEntity. Preserved cleanup sequence and original state reset boundaries. Ilya/Idolishche principal combat/recovery extraction complete; remaining family ownership review. Source-only, uncompiled.
