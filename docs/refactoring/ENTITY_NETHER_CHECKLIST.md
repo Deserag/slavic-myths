@@ -4,9 +4,9 @@ Baseline 2a24357c9650c13da70f8eed52921b143dc04c05. Six subfamilies in entity/bos
 
 - [x] Inventory six native primary facades and existing regional rule/encounter owners.
 - [x] Centralize the six default native attribute builder expressions in NetherEntityAttributes, including Posten's original listener. Preserve original Kind types, CinderConfig.health lazy read, builder call order, exact values and holder/listener order.
-- [ ] Extract action selection/timing and native combat by subfamily.
-- [ ] Separate movement, targeting, encounter and transient state.
-- [ ] Review existing native NBT, health migration, registry, sync and helper lifecycles.
+- [x] Extract action selection/timing and native combat by subfamily.
+- [x] Separate movement, targeting, encounter and transient state at the primary facade boundaries.
+- [x] Review existing native NBT, health migration, registry, sync and helper lifecycles (source-level scope).
 - [ ] Deferred compile, contract reconciliation, runtime acceptance.
 
 Owner instruction: main only, no manual build or tests, no new gameplay, no balance changes intended. This is source-level architectural work, not a verified build.
@@ -34,3 +34,7 @@ PostenEncounterExecution owns canonical natural/manual identity and loaded-only 
 PosadAttackExecution owns native selection, windup/impact, navigation cadence, charge, chain/grab, bell interrupt and coin-heal budget. Component writes/reads original persisted combat fields; native entity owns phase, synchronized remaining/action, health, participant/reward state and ledger settlement. NBT ordering grouped by owner, key values unchanged. No build/test execution.
 
 RitualAttackSchedule owns Morova/Trizna persisted action ticks, cooldown, once-only impact guard, pursuit and aim. Existing NetherBossCombat remains authoritative for selection, effects, waves/zones and retainer reservations. Native phase, client telegraphs, sync slots, ledger end and reward callbacks retain ownership. Original save key order and clamps retained. No build/test execution.
+
+## Main structural closure
+
+NetherEntityRegistry now owns 14 deferred factory methods covering 25 registered primary/helper variants: 5 Cinder, 4 Islands, 5 Navya, 11 fixed types. Existing deferred holders, registry IDs, bootstrap and listener ownership remain at original call sites. Dimensions are pure kind-based switches moved into deferred factory bodies; original category, eye heights, immunity, tracking and update intervals retained. Native primary sync allocation counts remain 3/4/4/3/4/6 (24 total). The entity-native removal, damage, death, renderer access and health migrations remain their owners; existing world-level ledgers, reward settlement, projectile/hazard lifecycles, and ordinary regional fauna outside these primary facades are not duplicated or moved arbitrarily. Posad native NBT fields and component NBT fields are now grouped by owner; ordering of independent NBT keys changed, not names/types/values. Main primary Nether structural scope complete. This is not a compile or gameplay pass; deferred source-exact contracts, build, runtime and performance acceptance remain open. Next review the remaining boss families and ordinary mob/NPC owners.
