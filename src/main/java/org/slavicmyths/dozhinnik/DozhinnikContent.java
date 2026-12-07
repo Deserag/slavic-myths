@@ -11,7 +11,7 @@ import org.slavicmyths.registry.ModBlocks;
 import org.slavicmyths.registry.ModEntities;
 import static org.slavicmyths.dozhinnik.DozhinnikRules.Material;
 public final class DozhinnikContent {
- public static final DeferredHolder<EntityType<?>,EntityType<DozhinnikBoss>> BOSS=ModEntities.ENTITIES.register("dozhinnik",()->EntityType.Builder.of(DozhinnikBoss::new,MobCategory.MONSTER).sized(1.05F,1.5F).clientTrackingRange(16).updateInterval(2).build("slavicmyths:dozhinnik"));
+ public static final DeferredHolder<EntityType<?>,EntityType<DozhinnikBoss>> BOSS=ModEntities.ENTITIES.register("dozhinnik",org.slavicmyths.entity.registry.SeasonalEntityRegistry::dozhinnik);
  public static final DeferredHolder<Block,Block> LOG=ModBlocks.BLOCKS.register("dozhinnik_log",()->solid(2));
  public static final DeferredHolder<Block,Block> STONE=ModBlocks.BLOCKS.register("dozhinnik_stone",()->solid(1.8F));
  public static final DeferredHolder<Block,Block> EARTH=ModBlocks.BLOCKS.register("dozhinnik_earth",()->solid(.7F));

@@ -10,8 +10,8 @@ Existing rule classes contain shared renderer timings and terrain/element contra
 - [x] Native combat execution for all three primary bosses.
 - [x] Kupala per-instance threat ledger.
 - [x] Shared player admission and native save schema.
-- [ ] Remaining movement/encounter boundaries.
-- [ ] Native sync and registration review.
+- [x] Remaining movement/encounter boundaries.
+- [x] Native sync and registration review (source only).
 - [ ] Deferred build, source-contract reconciliation and runtime acceptance.
 
 No equipment, resource, balance, registry ID or tracked-data allocation changes intended. No new tests. The shared legacy rule classes, skill enums and native facade methods retain their original identities.
@@ -27,3 +27,5 @@ Source review corrected the Maslenitsa player-query callback to DoubleFunction: 
 SeasonalSaveData centralizes all three native save schemas with unchanged key names, missing-anchor behavior, clamps and health-derived phase recovery. Native superclass calls and reset order preserved. SeasonalTargeting owns common player admission, UUID resolution and player queries, with individual arena/range policies retained. No build/test execution.
 
 SeasonalMovement owns native pursuit, anchor return, Maslenitsa retreat, and Dozhinnik loaded full-size clearance and reachable relocation search. Species-specific distances, path ordering, speed, cadence and lazy phase checks preserved. Native encounter/phase/transition clocks remain on the entity. Source review only.
+
+DozhinnikTransformation retains the original growth sequence, collision gates, cleanup, particle timings and callback order. SeasonalEntityRegistry owns four original deferred factory expressions; native holders, IDs, tracking, dimensions, sound/block bootstrap order unchanged. Three boss entities retain their 13 original synchronized data slots (5 Dozhinnik, 4 Kupala, 4 Maslenitsa), declarations/defaults and native superclass hooks. Preview/root lifecycle and terrain/element owners retained. Structural seasonal slice complete; build, exact source contracts and runtime remain deferred, not PASS.

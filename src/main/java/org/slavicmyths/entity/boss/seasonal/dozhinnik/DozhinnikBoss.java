@@ -41,6 +41,7 @@ public final class DozhinnikBoss extends Monster {
  private UUID locked;
  private final DozhinnikAttackExecution combat=new DozhinnikAttackExecution(this,()->origin,()->aim,value->aim=value,this::face,()->locked,this::players,this::resolve,marks,waveHits);
  private int cooldown=25,moveDelay,phaseCursor,lastSkill,noTargetTicks;
+ private final DozhinnikTransformation transformation=new DozhinnikTransformation(this,this::clear,this::stats,()->{phaseCursor=0;cooldown=28;},value->entityData.set(GROW,value),value->entityData.set(PHASE,value));
  public DozhinnikBoss(EntityType<? extends DozhinnikBoss> t,Level w){super(t,w);setPersistenceRequired();setHealth(getMaxHealth());}
  public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.seasonal.rules.SeasonalAttributes.dozhinnik();}
  @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?MAX_HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
@@ -66,23 +67,7 @@ public final class DozhinnikBoss extends Monster {
  private void face(Vec3 v){Vec3 d=flat(v).normalize();if(d.lengthSqr()<.001)return;aim=d;float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);}
  private void clear(){entityData.set(ATTACK,0);locked=null;marks.clear();waveHits.clear();getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);}
  private void stats(){getAttribute(Attributes.ARMOR).setBaseValue(form()==1?8:form()==2?20:24);getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(form()==1?.34:form()==2?.22:.27);}
- private boolean fullSizeSpace(ServerLevel w,Vec3 p){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.fullSizeSpace(this,w,p);}
- private boolean seekClearance(ServerLevel w){return org.slavicmyths.entity.boss.seasonal.ai.SeasonalMovement.seekClearance(this,w);}
- private void transform(ServerLevel w){
-  int g=growth();
-  if(g==0&&skill()!=Skill.NONE)clear();
-  if(!fullSizeSpace(w,position())){
-   if(g>0){entityData.set(GROW,0);DozhinnikTerrain.get(w).end(w,getUUID());}
-   // Do not stop a previously accepted path each tick. No wall destruction or forced teleport.
-   if(tickCount%10==0)seekClearance(w);
-   return;
-  }
-  getNavigation().stop();setDeltaMovement(0,getDeltaMovement().y,0);
-  if(g==0){clear();DozhinnikTerrain.get(w).end(w,getUUID());entityData.set(GROW,1);return;}
-  if(g<TRANSFORM){entityData.set(GROW,g+1);if(g%5==0){w.sendParticles(ParticleTypes.POOF,getX(),getY()+g*.08,getZ(),24,1.2,1.1,1.2,.055);if(g%15==0)playSound(SoundEvents.WOOD_BREAK,1.4F,.7F);}return;}
-  entityData.set(PHASE,2);entityData.set(GROW,0);stats();phaseCursor=0;cooldown=28;playSound(SoundEvents.STONE_BREAK,2.4F,.5F);
-  w.sendParticles(ParticleTypes.POOF,getX(),getY()+3,getZ(),70,2,2.3,2,.07);
- }
+ private void transform(ServerLevel w){transformation.transform(w);}
  private Skill choose(Player p){
   return org.slavicmyths.entity.boss.seasonal.dozhinnik.ai.DozhinnikAttackSelection.choose(this,p,this::form,lastSkill,()->phaseCursor++,random::nextInt);
  }
