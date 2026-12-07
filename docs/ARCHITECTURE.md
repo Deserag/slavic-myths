@@ -1965,7 +1965,7 @@ UiText задаёт реальные Font wrap/ellipsis/tooltip bounds для Cl
 
 ## Локальные цели / общий Hero HUD / native материалы 1.7.7
 
-`tools/install_feedback.ps1` устанавливает только прошедший gates production JAR в ранее выбранный PolyMC Slavic-Myths-1.21.1-Testing. Проверяет отсутствие запущенного Minecraft, версии платформы и hashes, создаёт backup вне mods, заменяет один JAR со staging/rollback и проверяет сохранность других файлов. Установка 1.7.7 выполнена по отдельному запросу; квитанция `verification/feedback-1.7.7/polymc-installation.json`. Клиент/миры не запускаются, старый профиль1.16.5 не затрагивается.
+`tools/deployment/archive/install_feedback.ps1` устанавливает только прошедший gates production JAR в ранее выбранный PolyMC Slavic-Myths-1.21.1-Testing. Проверяет отсутствие запущенного Minecraft, версии платформы и hashes, создаёт backup вне mods, заменяет один JAR со staging/rollback и проверяет сохранность других файлов. Установка 1.7.7 выполнена по отдельному запросу; квитанция `verification/feedback-1.7.7/polymc-installation.json`. Клиент/миры не запускаются, старый профиль1.16.5 не затрагивается.
 
 `bogatyr/HeroThreats` — common/server helper для прежних entity-local контроллеров. `nearest` использует видимого ближайшего Enemy и явные standalone/debug виды боссов; NeutralMob требует агрессии. Радиусы/cadence прежние, владелец должен быть живым в том же уровне, leash32; нет глобального polling/chunk loading. `availableHero`/`debugOpponent` позволяют тестовым боссам выбирать четырёх героев. Реальные encounter IDs/состав/прогресс не меняются. `activeStory` отделяет standby персонального Идолища от debug-боя, а прежний BogatyrLedger.active по-прежнему блокирует призыв/отзыв в ходе боя.
 
@@ -2242,7 +2242,7 @@ MOB_PROJECTILE, NONE animation. Draw — LivingEquipmentChangeEvent.
 
 ## Общий Boss Rework — 1.3.4.5.2, этап1 (2026-10-08)
 
-Первый атомарный этап нового архива Тугарин+Соловей: кинжал wind range6.5/base impulse4/visible arcs; прежний melee10/SPEAR/CD7с сохранён.39stable boss SoundEvent keys/aliases; оригинальные OGG неизменны. Полный rework **не завершён**: две фазы/новые модели/способностиСоловья и новыеdamage/combo/boss-heldbladesТугарина остаются в [STATUS_HANDOFF](../STATUS_HANDOFF.md). Механики1.3.4.5.1 сохранены.
+Первый атомарный этап нового архива Тугарин+Соловей: кинжал wind range6.5/base impulse4/visible arcs; прежний melee10/SPEAR/CD7с сохранён.39stable boss SoundEvent keys/aliases; оригинальные OGG неизменны. Полный rework **не завершён**: две фазы/новые модели/способностиСоловья и новыеdamage/combo/boss-heldbladesТугарина остаются в [STATUS_HANDOFF](archive/root/STATUS_HANDOFF.md). Механики1.3.4.5.1 сохранены.
 
 Clean build PASS,63/63GameTests,20491pure rune,13503resource gates;1server/0clients.1.3.4.5.2 установлена в существующийtestPolyMCбеззапуска;765прочихфайловсохранены. REQUIRES_MANUAL_CLIENT_CHECK. [Sound notes](SOUND_PRODUCTION_NOTES.md), [manual](MANUAL_CHECK_BOSSES.md), [gates](verification/boss-stage1-1.3.4.5.2.json). Commit/push не выполнены. Ниже история.
 
@@ -2513,7 +2513,7 @@ PASS: clean build; 10/10 loader GameTests с companions; шесть CPU/data/cod
 
 Исправлены все 16 старых door-model parents у darkened/pine/rowan/willow; native blockstates включают все facing/half/hinge/open варианты, старые имена моделей сохранены как aliases. В кухне отображаются food effects или их отсутствие, подробности в tooltip; gameplay блюд не изменён. Воспроизведение door resources: `python tools/migrate_remaining_doors_1211.py` после исторических resource generators.
 
-`clean build` + шесть CPU/data/codec checks PASS. Production resources: 4042 references, 0 missing asset issues; static data 2685/0 errors. JAR SHA256: `faa54bd5decf79dc029b1d722f1995b195aa313dd5cea900c16bd7a70ea5a499`. Установлен в существующий PolyMC Slavic-Myths-1.21.1-Testing; прежний dev JAR сохранён вне mods, 6 прочих модов и configs/saves не изменены. Client 0 по выбору пользователя; эта итерация имела 3 реальных headless server запуска (первый исправлял test fixture, затем 9/9 и 27/27). Реальный multiplayer/перезаход, визуал и GUI scales — MANUAL PENDING. Отчёт/receipt: `docs/verification/playtest-0.9.10-rc2/`. Сборка/docs/checksum: `release/0.9.10-rc2/`.
+`clean build` + шесть CPU/data/codec checks PASS. Production resources: 4042 references, 0 missing asset issues; static data 2685/0 errors. JAR SHA256: `faa54bd5decf79dc029b1d722f1995b195aa313dd5cea900c16bd7a70ea5a499`. Установлен в существующий PolyMC Slavic-Myths-1.21.1-Testing; прежний dev JAR сохранён вне mods, 6 прочих модов и configs/saves не изменены. Client 0 по выбору пользователя; эта итерация имела 3 реальных headless server запуска (первый исправлял test fixture, затем 9/9 и 27/27). Реальный multiplayer/перезаход, визуал и GUI scales — MANUAL PENDING. Отчёт/receipt: `docs/verification/playtest-0.9.10-rc2/`. Сборка/docs/checksum: `docs/releases/history/0.9.10-rc2/`.
 
 Исходники опубликованы в `main`, она установлена основной веткой GitHub; история существующей `master` сохранена. Player branch `release/0.9.10-distribution` обновлена до RC2. Prerelease: https://github.com/Deserag/slavic-myths/releases/tag/v0.9.10-rc2 — JAR/ZIP/MRPACK скачаны обратно и проверены по SHA256. RC1 не перезаписывается, новый tag `v0.9.10-rc2`. Нового overhaul разбойников/Соловья, Equipment & Art или rune system 0.9.11 нет. Полная ordinary-world natural coverage и measured MSPT не заявлены принятыми.
 
@@ -2527,7 +2527,7 @@ PASS: clean build; 10/10 loader GameTests с companions; шесть CPU/data/cod
 
 Ветка `release/0.9.10-playtest`, версия `0.9.10-rc1`. Исправлены UV/round model/blocking щита, зарегистрирован экран существующего RPG-меню Камня пути/рунной наковальни, добавлен shift-click наковальни; книга получила непрозрачную страницу и scroll, кухня — выбор рецепта/условия/результат. Курганный hotfix включён: сохранённые encounter slots, фиксированные квоты/боссы, наружные patches и единый 100-tick Порез. Геометрия кургана и существующие ID сохранены. Разбойники/Соловей не перерабатывались; полный Equipment & Art Overhaul и новая система рун не заявлены реализованными.
 
-`clean build` и шесть CPU/data/codec проверок PASS; production JAR/resources PASS, 2685 статических ссылок, 0 новых ошибок. 16 прежних door-model parent issues отмечены отдельно. До последнего запроса hotfix: 5/5 GameTests; общая регрессия 26/27 обнаружила расчистку кладки, исправленную затем без повторного запуска игры. Клиент 0; после последнего запроса Minecraft не запускался. Игровая/визуальная приёмка — MANUAL PENDING. Отчёт: `docs/verification/playtest-0.9.10-rc1/acceptance.json`; playtest docs/JAR/checksum: `release/0.9.10-rc1/`. Изменения прежнего рабочего дерева включены, runtime worlds/logs/configs не включаются в release commit.
+`clean build` и шесть CPU/data/codec проверок PASS; production JAR/resources PASS, 2685 статических ссылок, 0 новых ошибок. 16 прежних door-model parent issues отмечены отдельно. До последнего запроса hotfix: 5/5 GameTests; общая регрессия 26/27 обнаружила расчистку кладки, исправленную затем без повторного запуска игры. Клиент 0; после последнего запроса Minecraft не запускался. Игровая/визуальная приёмка — MANUAL PENDING. Отчёт: `docs/verification/playtest-0.9.10-rc1/acceptance.json`; playtest docs/JAR/checksum: `docs/releases/history/0.9.10-rc1/`. Изменения прежнего рабочего дерева включены, runtime worlds/logs/configs не включаются в release commit.
 
 ## 0.9.10 — анализ нового пакета (2026-10-06)
 
@@ -2577,7 +2577,7 @@ Minecraft 1.21.1 / NeoForge 21.1.255 / Java 21. Слой навигации ре
 
 Core/server: DONE по headless проверкам. Client screen/HUD/Xaero: COMPILES, ручная QA не выполнена.
 Build и финальные loader/data checks PASS. Minecraft-клиент не запускался.
-Production: `build/libs/slavicmyths-0.9.5.jar`. Точный hash: `packaging/test-pack-lock.json`.
+Production: `build/libs/slavicmyths-0.9.5.jar`. Точный hash: `docs/releases/history/test-pack-lock-0.9.4.json`.
 
 [Навигация, алгоритм и фактические ограничения](NAVIGATION_0.9.5.md),
 [ручные проверки](MANUAL_QA_0.9.5_NAVIGATION.md), [evidence](verification/navigation-0.9.5/acceptance.json).

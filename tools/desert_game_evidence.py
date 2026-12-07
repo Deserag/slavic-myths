@@ -1,7 +1,7 @@
 """Contact sheets of real game frames only; crops enlarge the player for grip inspection."""
 from pathlib import Path
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];S=R/'work/desert-weapons-visual-v2/screenshots';O=R/'art/desert-weapons/revision-2/game'
+R=Path(__file__).resolve().parents[1];S=R/'work/desert-weapons-visual-v2/screenshots';O=R/'art/references/desert-weapons/game';O.mkdir(parents=True,exist_ok=True)
 IDS=['desert_sword','desert_axe','desert_mace','desert_halberd','desert_scythe','scorpion_double_sting','stinger_dagger','sand_sling','desert_glass_blade','dune_mace','buried_hammer','hala_solar_staff','colony_scepter','four_winds_fists','lamya_weapon','quicksand_whip','mirage_bow']
 groups={'basic-weapons':[0,1,2,3,4],'legendary-weapons':[10,12,13,14],'special-weapons':[5,6,7,8,9,11,15,16]}
 for name,indices in groups.items():

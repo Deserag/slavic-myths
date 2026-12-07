@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import json,math,random
-R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';OUT=R/'art/desert-weapons/revision-2';OUT.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';OUT=R/'art/textures/desert-weapons';OUT.mkdir(parents=True,exist_ok=True)
 T=A/'textures/item/desert_weapons';M=A/'models/item/desert_mesh';T.mkdir(parents=True,exist_ok=True);M.mkdir(parents=True,exist_ok=True)
 COL=[(47,30,25),(94,56,36),(149,93,43),(205,143,53),(247,196,94),(255,235,165),(117,104,75),(185,168,118),(232,220,169),(255,246,207),(22,64,67),(29,111,113),(49,171,164),(137,231,208),(74,55,47),(116,83,61),(176,111,40),(255,152,27),(255,213,68),(255,249,183)]
 palette=Image.new('RGB',(len(COL)*4,16));pd=ImageDraw.Draw(palette)

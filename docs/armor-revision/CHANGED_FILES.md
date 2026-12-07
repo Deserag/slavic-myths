@@ -55,7 +55,7 @@
 - [tools/folk_equipment.py](../../tools/folk_equipment.py)
 - [tools/generate_045.py](../../tools/generate_045.py)
 - [tools/gorynych_assets.py](../../tools/gorynych_assets.py)
-- [tools/install_armor_revision.ps1](../../tools/install_armor_revision.ps1)
+- [tools/deployment/archive/install_armor_revision.ps1](../../tools/deployment/archive/install_armor_revision.ps1)
 - [tools/poloz_full_assets.py](../../tools/poloz_full_assets.py)
 - [tools/rewards_models.py](../../tools/rewards_models.py)
 - [tools/unique_armor_resources.py](../../tools/unique_armor_resources.py)

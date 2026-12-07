@@ -56,4 +56,4 @@ for i in range(29):
   if i%2==1:d.arc((0,0,15,15),0,360,fill=L)
   else:line([(1,3),(3,1)],L);line([(12,14),(14,12)],L)
  atlas.alpha_composite(im,(i%8*16,i//8*16));sheet.paste(im.resize((80,80),Image.Resampling.NEAREST),(i%8*112+16,i//8*132+8),im.resize((80,80),Image.Resampling.NEAREST));sd.text((i%8*112+2,i//8*132+96),names[i],fill='white')
-atlas.save(A/'desert_atlas.png');out=Path(__file__).resolve().parents[1]/'art/desert-weapons/revision-2/skills.png';sheet.save(out);print('29 distinct 16px skill icons')
+atlas.save(A/'desert_atlas.png');out=Path(__file__).resolve().parents[1]/'art/textures/desert-weapons/skills.png';out.parent.mkdir(parents=True,exist_ok=True);sheet.save(out);print('29 distinct 16px skill icons')

@@ -28,4 +28,4 @@ See `changed-files.txt`, `static-checks.json`, `acceptance.json`, build/server/r
 
 ## Local delivery
 
-Installed into the existing PolyMC Slavic-Myths-1.21.1-Testing profile after final gates. Previous published RC2 JAR backed up outside mods. Other six mod hashes, config/save metadata and legacy protected hashes unchanged. No client launch, commit, push, tag or public release overwrite. Source remains current main working tree. SHA256: `ca32e6ac1b8a67a24cd5efadb051fbc0079e525bdb5b9642b1b0552f228a571e`. See `polymc-installation.json`. Local playable copy: `release/0.9.10-rc2-ui-fix/slavicmyths-0.9.10-rc2.jar`.
+Installed into the existing PolyMC Slavic-Myths-1.21.1-Testing profile after final gates. Previous published RC2 JAR backed up outside mods. Other six mod hashes, config/save metadata and legacy protected hashes unchanged. No client launch, commit, push, tag or public release overwrite. Source remains current main working tree. SHA256: `ca32e6ac1b8a67a24cd5efadb051fbc0079e525bdb5b9642b1b0552f228a571e`. See `polymc-installation.json`. Local playable copy: `docs/releases/history/0.9.10-rc2-ui-fix/slavicmyths-0.9.10-rc2.jar`.
