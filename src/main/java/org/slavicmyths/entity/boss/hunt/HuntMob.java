@@ -47,8 +47,7 @@ public abstract class HuntMob extends LandSpiritEntity {
  public UUID owner;private final EnumMap<Move,Integer> timers=new EnumMap<>(Move.class);
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.literal(""),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  private int actionTick,basicWait,memory,unreachable,alignWait,alignRecovery;private boolean dashHit;private BlockPos lastSeen;private Vec3 aim=Vec3.ZERO,sidePoint;
- private final Map<UUID,Long> prey=new HashMap<>(),trailHits=new HashMap<>();private final List<Trail> trail=new ArrayList<>();
- private static final class Trail{final Vec3 pos;final long until;Trail(Vec3 p,long until){pos=p;this.until=until;}}
+ private final HuntHazards hazards=new HuntHazards(this);
  protected HuntMob(EntityType<? extends HuntMob> t,Level w){super(t,w);xpReward=50;bar.setName(getDisplayName());}
  public abstract boolean oven();
  protected boolean miniBoss(){return true;}
@@ -83,9 +82,7 @@ public abstract class HuntMob extends LandSpiritEntity {
   if(morState()!=0)return;
   if(miniBoss()&&!(this instanceof ElementHuntMob)&&isAlive()&&!rage()&&getHealth()<=getMaxHealth()*.5){entityData.set(RAGE,true);if(oven())ovenVoice(true);else huntVoice(false);}
   if(oven()&&isInWater()&&tickCount%20==0)hurt(damageSources().drown(),2);
-  if(tickCount%5==0){prey.entrySet().removeIf(e->e.getValue()<=level().getGameTime());trail.removeIf(t->t.until<=level().getGameTime());trailHits.entrySet().removeIf(e->e.getValue()+40<level().getGameTime());
-   for(Trail t:trail){((ServerLevel)level()).sendParticles(ParticleTypes.SMOKE,t.pos.x,t.pos.y+.1,t.pos.z,1,.1,0,.1,.01);for(Player p:level().getEntitiesOfClass(Player.class,new AABB(t.pos.x-.6,t.pos.y-.2,t.pos.z-.6,t.pos.x+.6,t.pos.y+.5,t.pos.z+.6)))if(!p.isCreative()&&!p.isSpectator()&&level().getGameTime()>=trailHits.getOrDefault(p.getUUID(),0L)&&clearLine(t.pos.add(0,.2,0),p.position().add(0,.2,0))){p.hurt(org.slavicmyths.combat.MythDamageSources.caused("ovinnik_trail",this),wetRain()?1.7F:2);trailHits.put(p.getUUID(),level().getGameTime()+20);}}
-  }
+  hazards.tick();
  }
  private boolean ready(Move m){return timers.getOrDefault(m,0)<=0;}
  private void begin(Move move,LivingEntity target){entityData.set(ACTION,move.ordinal());entityData.set(START,(int)level().getGameTime());actionTick=0;alignWait=0;dashHit=false;navigation.stop();aim=target.position().subtract(position()).multiply(1,0,1).normalize();timers.put(move,HuntRules.cooldown(move.cooldown,rage()&&(oven()||move==Move.POUNCE)));if(move==Move.DODGE){Vec3 side=new Vec3(-aim.z,0,aim.x).scale(random.nextBoolean()?2.5:-2.5);sidePoint=position().add(side);}
@@ -107,7 +104,7 @@ public abstract class HuntMob extends LandSpiritEntity {
   case EMBER:EmberClump e=new EmberClump(ModEntities.EMBER_CLUMP.get(),level());e.setOwner(this);e.setPos(getX(),getEyeY()-.2,getZ());Vec3 delta=target.position().add(0,1,0).subtract(e.position());e.shoot(delta.x,delta.y,delta.z,.9F,1);level().addFreshEntity(e);break;
   case POUNCE:setDeltaMovement(aim.scale(.85).add(0,.42,0));hasImpulse=true;break;
   case COMBO:strike(target,4,2.7,-.1,0);break;
-  case HOWL:for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(12)))if(distanceTo(p)<=12&&getSensing().hasLineOfSight(p)&&!p.isCreative()&&!p.isSpectator()){p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));prey.put(p.getUUID(),level().getGameTime()+120);}break;
+  case HOWL:for(Player p:level().getEntitiesOfClass(Player.class,getBoundingBox().inflate(12)))if(distanceTo(p)<=12&&getSensing().hasLineOfSight(p)&&!p.isCreative()&&!p.isSpectator()){p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));hazards.mark(p.getUUID(),level().getGameTime()+120);}break;
   default:break;
  }}
  private final class Fight extends Goal{
@@ -119,10 +116,10 @@ public abstract class HuntMob extends LandSpiritEntity {
    if(home!=null&&((distanceToSqr(home.getX()+.5,home.getY(),home.getZ()+.5)>56*56&&(t==null||distanceTo(t)>16))||(t!=null&&distanceToSqr(home.getX()+.5,home.getY(),home.getZ()+.5)>40*40&&t.distanceToSqr(home.getX()+.5,home.getY(),home.getZ()+.5)>56*56))){entityData.set(ACTION,0);if(tickCount%10==0)navigation.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,1);return;}if(t==null){if(home!=null&&tickCount%10==0)navigation.moveTo(home.getX()+.5,home.getY(),home.getZ()+.5,1);return;}
    if(!oven()||!wetRain()||tickCount%5!=0)for(Move m:new ArrayList<>(timers.keySet()))timers.put(m,Math.max(0,timers.get(m)-1));basicWait=Math.max(0,basicWait-1);
    if(alignRecovery>0){alignRecovery--;navigation.stop();return;}boolean sight=getSensing().hasLineOfSight(t);if(sight){lastSeen=t.blockPosition();memory=oven()?200:240;}else if(--memory<=0){setTarget(null);return;}
-   getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(HuntRules.nightSpeed(oven(),rage(),!level().isDay(),level().getMoonPhase()==0,prey.containsKey(t.getUUID())));
+   getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(HuntRules.nightSpeed(oven(),rage(),!level().isDay(),level().getMoonPhase()==0,hazards.marked(t.getUUID())));
    if(action()!=Move.IDLE){actionTick++;Move m=action();if(actionTick<=m.windup||(m!=Move.TRAIL&&m!=Move.DODGE&&!(m==Move.COMBO&&actionTick>m.windup+13)))navigation.stop();if((m==Move.POUNCE||m==Move.TRAIL)&&actionTick<=m.windup){aim=t.position().subtract(position()).multiply(1,0,1).normalize();boolean facing=DashFacing.turn(HuntMob.this,aim,m==Move.POUNCE?25:18);if(actionTick==m.windup&&!facing){if(++alignWait<=20){actionTick--;return;}entityData.set(ACTION,0);alignRecovery=10;return;}if(actionTick==m.windup)DashFacing.lock(HuntMob.this,aim);}if(actionTick==m.windup)release(t);
     if(m==Move.POUNCE&&actionTick>=m.windup&&actionTick<m.windup+10&&!dashHit&&distanceTo(t)<2.6&&getSensing().hasLineOfSight(t)){strike(t,8,2.6,.2,.5F);dashHit=true;}
-    if(m==Move.TRAIL&&actionTick>m.windup&&!isInWater()){if(actionTick==m.windup+1||actionTick%10==0)navigation.moveTo(getX()+aim.x*10,getY(),getZ()+aim.z*10,1.55);if(actionTick%4==0){trail.add(new Trail(position(),level().getGameTime()+40));particles(ParticleTypes.FLAME,2);}}
+    if(m==Move.TRAIL&&actionTick>m.windup&&!isInWater()){if(actionTick==m.windup+1||actionTick%10==0)navigation.moveTo(getX()+aim.x*10,getY(),getZ()+aim.z*10,1.55);if(actionTick%4==0){hazards.addTrail(position(),level().getGameTime()+40);particles(ParticleTypes.FLAME,2);}}
     if(m==Move.COMBO&&(actionTick==m.windup+6||actionTick==m.windup+12))strike(t,actionTick==m.windup+12?7:4,2.7,-.1,actionTick==m.windup+12?.7F:0);
     if(m==Move.COMBO&&actionTick==m.windup+14)navigation.moveTo(getX()-aim.x*2.5,getY(),getZ()-aim.z*2.5,1.15);
     if(m==Move.DODGE&&sidePoint!=null&&actionTick==2)navigation.moveTo(sidePoint.x,sidePoint.y,sidePoint.z,1.4);

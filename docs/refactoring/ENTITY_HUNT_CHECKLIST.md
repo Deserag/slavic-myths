@@ -1,0 +1,11 @@
+# Hunting entities — main
+
+Baseline a8ed9c853d8b37a6a9871672f37e8256b574a908. Native HuntMob (Ovinnik and old Volkolak), ElementHuntMob (Fire Serpent and Podvey), WorldBoss (Likho and Tugarin), CursedVolkolak; TugarinCombat already owns its dedicated scheduler. Preserve distinct old and cursed Volkolak identities and Mor/spirit integration.
+
+- [x] Inventory existing rules and native owners.
+- [x] Extract native trails, marks, vortex, deflection and projections (HuntHazards, ElementHuntHazards). Shared elemental hit journal and CopiesUntil NBT retained.
+- [ ] Native combat and capture boundaries.
+- [ ] Registry/attributes and source-level ownership review.
+- [ ] Deferred build, exact-source contracts and gameplay verification.
+
+Main only, no manual build or tests, no intentional balance changes.
