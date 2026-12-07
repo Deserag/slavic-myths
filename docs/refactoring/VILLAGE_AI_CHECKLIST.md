@@ -17,3 +17,5 @@ BanditRaidPlacement owns the native raid party size selection, bounded loaded-si
 BuyanPopulationRecord owns the original persisted resident slot bitmask and SavedData name/schema. BuyanResidentRoles owns the 24 citizen slots plus prince, native professions, workstations and display names. Population scheduler retains deterministic UUID, loaded placement and original per-site budget. Trade offers and world construction remain untouched. No build/test execution.
 
 GuardThreatPolicy owns native hostility admission, damage-alert fanout and the original saved aggressor marker; GuardBehavior.hostile stays the public facade for all external callers. Source review corrected package visibility for the two Buyan resident slot constants used by the scheduler. No build/test execution.
+
+BuyanResidentPlacement owns deterministic UUID generation, bounded loaded-site placement and supported workstation setup. Original spawn admission and post-insertion ordering retained; scheduler owns cadence, readiness and consumed-slot commit only. No worldgen or trade changes. No build/test execution.
