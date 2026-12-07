@@ -45,14 +45,7 @@ public final class NavyaMob extends PathfinderMob {
         super(type,world);this.kind=kind;xpReward=kind==Kind.GUARDIAN?50:kind==Kind.WISP?0:12;
         if(flying()) { setNoGravity(true);moveControl=new FlyingMoveControl(this,20,true);navigation=new FlyingPathNavigation(this,world); }
     }
-    public static AttributeSupplier.Builder attributes(Kind kind) {
-        double hp=switch(kind){case NAVKA->80;case ROOTLING->120;case CRAWLER->150;case WISP->20;case GUARDIAN->1000;};
-        double damage=switch(kind){case NAVKA->6;case ROOTLING->9;case CRAWLER->10;case WISP->0;case GUARDIAN->17;};
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,hp).add(Attributes.ATTACK_DAMAGE,damage)
-                .add(Attributes.MOVEMENT_SPEED,kind==Kind.GUARDIAN?.20:kind==Kind.CRAWLER?.29:.25)
-                .add(Attributes.ARMOR,kind==Kind.GUARDIAN?8:0).add(Attributes.FLYING_SPEED,.3).add(Attributes.FOLLOW_RANGE,kind==Kind.GUARDIAN?40:32)
-                .add(Attributes.KNOCKBACK_RESISTANCE,kind==Kind.GUARDIAN?.9:kind==Kind.ROOTLING?.4:0);
-    }
+    public static AttributeSupplier.Builder attributes(Kind kind) {return org.slavicmyths.entity.boss.nether.rules.NetherEntityAttributes.navya(kind);}
     public boolean flying() { return kind==Kind.NAVKA || kind==Kind.WISP; }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0,new FloatGoal(this));

@@ -62,9 +62,7 @@ public final class PosadBoss extends Monster {
         setPersistenceRequired();
         setHealth(getMaxHealth());
     }
-    public static AttributeSupplier.Builder attributes(Kind kind) {
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH, kind == Kind.MYTAR ? 1350D : 1800D).add(Attributes.MOVEMENT_SPEED, kind == Kind.MYTAR ? .27D : .22D).add(Attributes.ATTACK_DAMAGE, kind == Kind.MYTAR ? 10D : 15D).add(Attributes.ARMOR, kind == Kind.MYTAR ? 10D : 8D).add(Attributes.ARMOR_TOUGHNESS, kind == Kind.MYTAR ? 4D : 2D).add(Attributes.KNOCKBACK_RESISTANCE, kind == Kind.MYTAR ? .65D : .85D).add(Attributes.FOLLOW_RANGE, kind == Kind.MYTAR ? 36D : 28D);
-    }
+    public static AttributeSupplier.Builder attributes(Kind kind) {return org.slavicmyths.entity.boss.nether.rules.NetherEntityAttributes.posad(kind);}
     @Override public float getMaxHealth() { return (float) org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)); }
     @Override public void onRemovedFromLevel() { bar.removeAllPlayers(); super.onRemovedFromLevel(); }
     public void markNaturalEncounter() { naturalEncounter = true; }

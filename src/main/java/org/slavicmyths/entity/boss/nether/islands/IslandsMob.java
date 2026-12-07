@@ -41,7 +41,7 @@ public final class IslandsMob extends PathfinderMob {
  public void bindNatural(net.minecraft.core.BlockPos at){home=at.immutable();setPersistenceRequired();}
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,net.minecraft.network.chat.Component.translatable("entity.slavicmyths.magma_lord"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public IslandsMob(EntityType<? extends IslandsMob> type,Level level,Kind kind){super(type,level);this.kind=kind;xpReward=kind==Kind.MAGMA_LORD?60:kind==Kind.VENT_GOLEM?15:5;}
- public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,k==Kind.MAGMA_LORD?1400:k==Kind.VENT_GOLEM?150:55).add(Attributes.ATTACK_DAMAGE,switch(k){case HEAT_SALAMANDER->6;case SLAG_CRAB->7;case VENT_GOLEM->12;case MAGMA_LORD->17.5;}).add(Attributes.MOVEMENT_SPEED,switch(k){case HEAT_SALAMANDER->.24;case SLAG_CRAB->.20;case VENT_GOLEM->.18;case MAGMA_LORD->.23;}).add(Attributes.ARMOR,k==Kind.MAGMA_LORD?14:0).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.MAGMA_LORD?.85:k==Kind.VENT_GOLEM?.65:.15);}
+ public static AttributeSupplier.Builder attributes(Kind k){return org.slavicmyths.entity.boss.nether.rules.NetherEntityAttributes.islands(k);}
  public boolean boss(){return kind==Kind.MAGMA_LORD;}
  @Override protected boolean shouldDespawnInPeaceful(){return boss();}
  /** Category alone does not remove a PathfinderMob. Keep ordinary neutral island fauna. */

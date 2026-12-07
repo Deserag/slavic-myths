@@ -70,14 +70,7 @@ public final class NetherSummonBoss extends Monster {
     public boolean isMorova(){return kind==MOROVA;}
     public int phase(){return entityData.get(PHASE);}
     public int action(){return entityData.get(ACTION);}
-    public static AttributeSupplier.Builder attributes(boolean morova){
-        return createMonsterAttributes().add(Attributes.MAX_HEALTH,morova?1600:2200)
-            .add(Attributes.MOVEMENT_SPEED,morova?0.28:0.235)
-            .add(Attributes.ATTACK_DAMAGE,morova?7:15)
-            .add(Attributes.ARMOR,morova?10:18)
-            .add(Attributes.KNOCKBACK_RESISTANCE,morova?0.45:0.8)
-            .add(Attributes.FOLLOW_RANGE,36);
-    }
+    public static AttributeSupplier.Builder attributes(boolean morova){return org.slavicmyths.entity.boss.nether.rules.NetherEntityAttributes.ritual(morova);}
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){
         super.defineSynchedData(builder);builder.define(PHASE,1);builder.define(TRANSITION,0);builder.define(ACTION,0);builder.define(COPIES,0);builder.define(FRAME,0);builder.define(AIM,0F);
     }

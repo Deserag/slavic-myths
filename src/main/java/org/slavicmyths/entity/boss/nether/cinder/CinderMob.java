@@ -51,7 +51,7 @@ public final class CinderMob extends PathfinderMob {
   getAttribute(Attributes.MAX_HEALTH).setBaseValue(CinderConfig.health(kind));setHealth(getMaxHealth());
   if(flying()){setNoGravity(true);moveControl=new FlyingMoveControl(this,15,true);navigation=new FlyingPathNavigation(this,level);}
  }
- public static AttributeSupplier.Builder attributes(Kind k){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,CinderConfig.health(k)).add(Attributes.ATTACK_DAMAGE,switch(k){case COAL_CRAWLER->9;case ASH_SPIRIT->6;case PEKELNIK->11;case SPARKLING->0;case ZHARENITSA->17.5;}).add(Attributes.ARMOR,k==Kind.ZHARENITSA?6:0).add(Attributes.MOVEMENT_SPEED,.25).add(Attributes.FLYING_SPEED,k==Kind.ZHARENITSA?.38:.3).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,k==Kind.ZHARENITSA?.8:.2);}
+ public static AttributeSupplier.Builder attributes(Kind k){return org.slavicmyths.entity.boss.nether.rules.NetherEntityAttributes.cinder(k);}
  @Override public float getMaxHealth(){return (float)org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
  @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)?org.slavicmyths.combat.CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH)):super.getAttributeValue(a);}
  public boolean flying(){return kind==Kind.ASH_SPIRIT||kind==Kind.SPARKLING||kind==Kind.ZHARENITSA;}

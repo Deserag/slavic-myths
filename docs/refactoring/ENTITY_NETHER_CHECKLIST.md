@@ -1,0 +1,12 @@
+# Nether entity architecture — main
+
+Baseline 2a24357c9650c13da70f8eed52921b143dc04c05. Six subfamilies in entity/boss/nether: cinder (five kinds), halls (Posten and native decoy), islands (four kinds), navya (five kinds), posad (Mytar/Bauk), ritual (Morova/Trizna and retainer). Existing regional Config, Combat, Timing, Encounters, ledger, rewards and worldgen modules remain distinct. Mixed item/weapon and reward registration owners are outside the current slice.
+
+- [x] Inventory six native primary facades and existing regional rule/encounter owners.
+- [x] Centralize the six default native attribute builder expressions in NetherEntityAttributes, including Posten's original listener. Preserve original Kind types, CinderConfig.health lazy read, builder call order, exact values and holder/listener order.
+- [ ] Extract action selection/timing and native combat by subfamily.
+- [ ] Separate movement, targeting, encounter and transient state.
+- [ ] Review existing native NBT, health migration, registry, sync and helper lifecycles.
+- [ ] Deferred compile, contract reconciliation, runtime acceptance.
+
+Owner instruction: main only, no manual build or tests, no new gameplay, no balance changes intended. This is source-level architectural work, not a verified build.
