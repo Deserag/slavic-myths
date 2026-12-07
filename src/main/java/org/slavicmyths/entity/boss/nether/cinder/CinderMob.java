@@ -37,11 +37,11 @@ public final class CinderMob extends PathfinderMob {
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(CinderMob.class,EntityDataSerializers.LONG);
  private static final EntityDataAccessor<Boolean> PHASE=SynchedEntityData.defineId(CinderMob.class,EntityDataSerializers.BOOLEAN);
  public final Kind kind;
- private int cooldown,anger,sequence;
+ private int cooldown,sequence;
+ private final CinderThreat threat=new CinderThreat(this);
  private final CinderAttackExecution combat=new CinderAttackExecution(this);
  private BlockPos home;
  private boolean rewarded;
- private UUID provoker;
  private boolean journalRegistered;
  private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,net.minecraft.network.chat.Component.translatable("entity.slavicmyths.zharenitsa"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public CinderMob(EntityType<? extends CinderMob> type,Level level,Kind kind){
@@ -71,7 +71,7 @@ public final class CinderMob extends PathfinderMob {
  @Override public void setTarget(LivingEntity target){super.setTarget(kind==Kind.SPARKLING?null:target);}
  @Override public boolean canAttack(LivingEntity target){return kind!=Kind.SPARKLING&&!(target instanceof CinderMob)&&!target.getType().is(org.slavicmyths.combat.CombatTargeting.PROTECTED)&&super.canAttack(target);}
  @Override public boolean isAlliedTo(Entity entity){return entity instanceof CinderMob||super.isAlliedTo(entity);}
- @Override public boolean hurt(DamageSource source,float amount){boolean result=super.hurt(source,amount);if(result&&!level().isClientSide&&kind==Kind.ASH_SPIRIT&&source.getEntity() instanceof LivingEntity attacker&&canAttack(attacker)){anger=400;provoker=attacker.getUUID();setTarget(attacker);}return result;}
+ @Override public boolean hurt(DamageSource source,float amount){boolean result=super.hurt(source,amount);if(result&&!level().isClientSide&&kind==Kind.ASH_SPIRIT&&source.getEntity() instanceof LivingEntity attacker&&canAttack(attacker)){threat.provoke(attacker);}return result;}
  public static int windup(Action a){return org.slavicmyths.entity.boss.nether.cinder.rules.CinderActionRules.windup(a);}
  boolean runeSilenceBlocks(Action a){return kind!=Kind.ZHARENITSA&&(a==Action.SMOKE||a==Action.PULSE||a==Action.COAL)&&org.slavicmyths.content.runes.sisters.SisterRunes.silenced(this);}
  private void begin(Action a){if(runeSilenceBlocks(a))return;entityData.set(ACTION,a.ordinal());entityData.set(START,level().getGameTime());combat.begin(a);navigation.stop();playSound(CinderSounds.get(switch(a){case RING->"ring";case SPIKES->"spikes";case VORTEX->"vortex";case SHIFT,SMOKE->"shift";case PHASE->"phase";default->kind==Kind.COAL_CRAWLER?"crawler_warn":kind==Kind.ASH_SPIRIT?"spirit_warn":"pekelnik_warn";}),.65F,1);}
@@ -79,15 +79,8 @@ public final class CinderMob extends PathfinderMob {
   super.tick();if(level().isClientSide){if(kind==Kind.SPARKLING&&tickCount%6==0)level().addParticle(ParticleTypes.SMALL_FLAME,getX()+(random.nextDouble()-.5)*.5,getY()+.3,getZ()+(random.nextDouble()-.5)*.5,0,.015,0);return;}
   if(kind==Kind.ZHARENITSA&&home!=null&&!journalRegistered&&level() instanceof ServerLevel server){journalRegistered=true;if(!CinderEncounters.get(server).register(home.asLong(),getUUID())){discard();return;}}
   if(kind==Kind.SPARKLING){setTarget(null);if(tickCount%80==0&&random.nextInt(4)==0)playSound(CinderSounds.get("spark_idle"),.12F,1);}
-  if(kind==Kind.ASH_SPIRIT&&anger>0&&--anger==0)setTarget(null);
-  if(kind==Kind.ASH_SPIRIT&&anger==0)setTarget(null);
-  if(kind==Kind.ASH_SPIRIT&&anger>0&&getTarget()==null&&provoker!=null&&level() instanceof ServerLevel server&&server.getEntity(provoker) instanceof LivingEntity attacker&&attacker.isAlive()&&distanceToSqr(attacker)<32*32&&canAttack(attacker))setTarget(attacker);
-  if(flying()){
-   setNoGravity(true);
-   if(action()==Action.IDLE && getTarget()==null&&tickCount%60==0){var p=position().add(random.nextDouble()*6-3,random.nextDouble()*2-1,random.nextDouble()*6-3);if(safe(p,false))moveControl.setWantedPosition(p.x,p.y,p.z,.5);}
-   // A boss remains close to the arena floor rather than drifting out of reach.
-   if(kind==Kind.ZHARENITSA&&home!=null&&getY()>home.getY()+3)setDeltaMovement(getDeltaMovement().add(0,-.08,0));
-  }
+  threat.tick();
+  CinderMovement.idleFlight(this,home);
   if(kind==Kind.ZHARENITSA){bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));if(!second()&&getHealth()<=getMaxHealth()*.5F&&isAlive()){entityData.set(PHASE,true);begin(Action.PHASE);}if(home!=null&&distanceToSqr(Vec3.atCenterOf(home))>48*48){setTarget(null);navigation.moveTo(home.getX()+.5,home.getY()+1,home.getZ()+.5,1);}}
   if(cooldown>0)cooldown--;
   if(action()!=Action.IDLE){
@@ -124,6 +117,6 @@ public final class CinderMob extends PathfinderMob {
    var soul=new ItemStack(org.slavicmyths.content.runes.RuneFoundation.item("soul"));var tag=new CompoundTag();tag.putBoolean("slavicmyths_infected_medium",true);soul.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));soul.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.translatable("item.slavicmyths.infected_medium_soul"));spawnAtLocation(soul);
   }
  }
- @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);t.putBoolean("CinderSecond",second());t.putBoolean("CinderRewarded",rewarded);t.putInt("CinderSequence",sequence);t.putInt("CinderAnger",anger);if(provoker!=null)t.putUUID("CinderProvoker",provoker);if(home!=null)t.putLong("CinderHome",home.asLong());}
- @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);if(kind==Kind.ZHARENITSA){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==750D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17.5D);}entityData.set(PHASE,t.getBoolean("CinderSecond")||kind==Kind.ZHARENITSA&&getHealth()<=getMaxHealth()*.5F);rewarded=t.getBoolean("CinderRewarded");sequence=Math.max(0,t.getInt("CinderSequence"));anger=Math.clamp(t.getInt("CinderAnger"),0,400);provoker=t.hasUUID("CinderProvoker")?t.getUUID("CinderProvoker"):null;if(t.contains("CinderHome"))home=BlockPos.of(t.getLong("CinderHome"));entityData.set(ACTION,0);setDeltaMovement(Vec3.ZERO);combat.clearSmoke();cooldown=40;}
+ @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);CinderSaveData.write(t,second(),rewarded,sequence,threat.anger(),threat.provoker(),home);}
+ @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);if(kind==Kind.ZHARENITSA){var hp=getAttribute(Attributes.MAX_HEALTH);if(hp!=null&&hp.getBaseValue()==750D){float old=getHealth(),max=getMaxHealth();hp.setBaseValue(1200D);setHealth(org.slavicmyths.combat.CreatureHealthBalance.proportional(old,max,getMaxHealth()));}var armor=getAttribute(Attributes.ARMOR);if(armor!=null&&armor.getBaseValue()==0D)armor.setBaseValue(6D);var damage=getAttribute(Attributes.ATTACK_DAMAGE);if(damage!=null&&damage.getBaseValue()==14D)damage.setBaseValue(17.5D);}entityData.set(PHASE,CinderSaveData.second(t,()->kind==Kind.ZHARENITSA&&getHealth()<=getMaxHealth()*.5F));rewarded=CinderSaveData.rewarded(t);sequence=CinderSaveData.sequence(t);threat.restore(CinderSaveData.anger(t),CinderSaveData.provoker(t));home=CinderSaveData.home(t,home);entityData.set(ACTION,0);setDeltaMovement(Vec3.ZERO);combat.clearSmoke();cooldown=40;}
 }
