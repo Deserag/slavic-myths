@@ -33,7 +33,7 @@ public final class CursedVolkolak extends Monster {
  private final EnumMap<Move,Integer> cooldowns=new EnumMap<>(Move.class);
  private final ServerBossEvent bossbar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatable("entity.slavicmyths.cursed_volkolak"),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.RED),BossEvent.BossBarOverlay.PROGRESS);
  public UUID encounter;public BlockPos home;
- private UUID lockedTarget,alertedTarget;private Vec3 aim=Vec3.ZERO,flank=Vec3.ZERO,launchOrigin=Vec3.ZERO;private double launchRange;private int hitMask;private final CursedVolkolakCapture captureState=new CursedVolkolakCapture(this);private int cycles,outside,unseen,recovery,stanceLockedUntil;private boolean connected,escapeCommitted;private long nextAmbient,nextHurt,nextIdle;
+ private UUID lockedTarget,alertedTarget;private final CursedVolkolakCombat combat=new CursedVolkolakCombat(this);private final CursedVolkolakCapture captureState=new CursedVolkolakCapture(this);private int cycles,outside,unseen,recovery,stanceLockedUntil;private boolean escapeCommitted;private long nextAmbient,nextHurt,nextIdle;
  public CursedVolkolak(EntityType<? extends CursedVolkolak> type,Level level){super(type,level);xpReward=0;setPersistenceRequired();}
  public static AttributeSupplier.Builder attributes(){return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,700).add(Attributes.ATTACK_DAMAGE,15).add(Attributes.MOVEMENT_SPEED,.42).add(Attributes.ARMOR,7).add(Attributes.FOLLOW_RANGE,32).add(Attributes.KNOCKBACK_RESISTANCE,.6).add(Attributes.STEP_HEIGHT,1);}
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(MOVE,0);b.define(START,0);b.define(PHASE,1);b.define(HELD,-1);b.define(UPRIGHT,false);}
@@ -57,14 +57,11 @@ public final class CursedVolkolak extends Monster {
  @Override public void onRemovedFromLevel(){release();bossbar.removeAllPlayers();super.onRemovedFromLevel();}
  @Override public void die(DamageSource source){release();super.die(source);}
  boolean valid(LivingEntity target){return target!=null&&target.isAlive()&&target.level()==level()&&(!(target instanceof Player p)||!p.isCreative()&&!p.isSpectator())&&!isAlliedTo(target);}
- private LivingEntity locked(){return lockedTarget!=null&&level() instanceof ServerLevel w&&w.getEntity(lockedTarget) instanceof LivingEntity e?e:null;}
- void begin(Move m,LivingEntity target){release();navigation.stop();entityData.set(MOVE,m.ordinal());entityData.set(START,(int)level().getGameTime());lockedTarget=target==null?null:target.getUUID();connected=false;hitMask=0;captureState.resetClock();getPersistentData().remove("VolkolakLandCue");if(target!=null)aim=target.position().subtract(position()).multiply(1,0,1).normalize();cooldowns.put(m,m.cooldown);if(m==Move.CLAW_L||m==Move.CLAW_R){cooldowns.put(Move.CLAW_L,18);cooldowns.put(Move.CLAW_R,18);}if(m==Move.FLANK)flank=position().add(new Vec3(-aim.z,0,aim.x).scale(random.nextBoolean()?3.5:-3.5));if(m==Move.GRAB)cue("grab_prepare",.85F);if(m==Move.ALERT)cue("alert",.7F);if(m==Move.ESCAPE)cue("fake_fall",.8F);if(m!=Move.RISE&&m!=Move.DROP&&m!=Move.ALERT&&m!=Move.ROAR&&m!=Move.STAGGER)cycles++;}
- private void finish(){release();entityData.set(MOVE,0);entityData.set(START,(int)level().getGameTime());lockedTarget=null;navigation.stop();}
- private void turn(LivingEntity target){Vec3 d=target.position().subtract(position());float desired=(float)(Math.atan2(d.z,d.x)*180/Math.PI)-90;float yaw=Mth.approachDegrees(getYRot(),desired,22);setYRot(yaw);setYHeadRot(yaw);yBodyRot=yaw;}
+ LivingEntity locked(){return lockedTarget!=null&&level() instanceof ServerLevel w&&w.getEntity(lockedTarget) instanceof LivingEntity e?e:null;}
+ void begin(Move m,LivingEntity target){release();navigation.stop();entityData.set(MOVE,m.ordinal());entityData.set(START,(int)level().getGameTime());lockedTarget=target==null?null:target.getUUID();combat.resetHit();captureState.resetClock();getPersistentData().remove("VolkolakLandCue");combat.aimAt(target);cooldowns.put(m,m.cooldown);if(m==Move.CLAW_L||m==Move.CLAW_R){cooldowns.put(Move.CLAW_L,18);cooldowns.put(Move.CLAW_R,18);}if(m==Move.FLANK)combat.planFlank();if(m==Move.GRAB)cue("grab_prepare",.85F);if(m==Move.ALERT)cue("alert",.7F);if(m==Move.ESCAPE)cue("fake_fall",.8F);if(m!=Move.RISE&&m!=Move.DROP&&m!=Move.ALERT&&m!=Move.ROAR&&m!=Move.STAGGER)cycles++;}
+ void finish(){release();entityData.set(MOVE,0);entityData.set(START,(int)level().getGameTime());lockedTarget=null;navigation.stop();}
+ void turn(LivingEntity target){Vec3 d=target.position().subtract(position());float desired=(float)(Math.atan2(d.z,d.x)*180/Math.PI)-90;float yaw=Mth.approachDegrees(getYRot(),desired,22);setYRot(yaw);setYHeadRot(yaw);yBodyRot=yaw;}
  boolean shield(LivingEntity target){return target.isDamageSourceBlocked(damageSources().mobAttack(this));}
- private boolean strike(LivingEntity target,float damage,double reach,double degrees,boolean bleed){if(!valid(target)||distanceTo(target)>reach||!hasLineOfSight(target))return false;Vec3 d=target.position().subtract(position()).multiply(1,0,1).normalize();if(aim.dot(d)<Math.cos(Math.toRadians(degrees*.5)))return false;float before=target.getHealth()+target.getAbsorptionAmount();boolean result=target.hurt(damageSources().mobAttack(this),Math.max(0,damage+(float)getAttributeValue(Attributes.ATTACK_DAMAGE)-15+(phase()==3?2:0)));boolean actual=result&&target.getHealth()+target.getAbsorptionAmount()<before;if(actual&&bleed&&target instanceof ServerPlayer p)org.slavicmyths.wolf.WolfBleeding.apply(this,p);return actual;}
- private boolean dashRoom(){return !horizontalCollision&&level().noCollision(this,getBoundingBox().move(aim.scale(.45)));}
- private void launch(double horizontal,double vertical){if(dashRoom()){setDeltaMovement(aim.scale(horizontal).add(0,vertical,0));hasImpulse=true;}}
  private Move choose(LivingEntity t){
   double d=distanceTo(t);
   if(d<=3.1){
@@ -89,17 +86,17 @@ public final class CursedVolkolak extends Monster {
   }
  }
  private boolean ready(Move m){return cooldowns.getOrDefault(m,0)==0;}
- Vec3 heldFeet(){return position().add(aim.scale(.7)).add(0,.18,0);}
+ Vec3 heldFeet(){return position().add(combat.aim().scale(.7)).add(0,.18,0);}
  @Override protected void positionRider(Entity passenger,Entity.MoveFunction move){if(passenger.getId()==heldEntity()){Vec3 anchor=heldFeet();move.accept(passenger,anchor.x,anchor.y,anchor.z);}else super.positionRider(passenger,move);}
  @Override protected boolean canAddPassenger(Entity p){return move()==Move.GRAB&&getPassengers().isEmpty()&&p instanceof ServerPlayer&&lockedTarget!=null&&lockedTarget.equals(p.getUUID());}
  @Override public Vec3 getDismountLocationForPassenger(LivingEntity passenger){return passenger.position();}
  @Override protected void removePassenger(Entity passenger){super.removePassenger(passenger);var data=passenger.getPersistentData();if(data.hasUUID("VolkolakHolder")&&data.getUUID("VolkolakHolder").equals(getUUID())){data.remove("VolkolakHolder");data.remove("VolkolakHeldUntil");}if(passenger.getId()==heldEntity())entityData.set(HELD,-1);}
- private void capture(LivingEntity t){captureState.capture(t);}
+ void capture(LivingEntity t){captureState.capture(t);}
  private void release(){release(false);}
- private void release(boolean push){captureState.release(push,hitMask,aim);}
+ void release(boolean push){captureState.release(push,combat.hitMask(),combat.aim());}
  void setHeldAndPosition(ServerPlayer p){entityData.set(HELD,p.getId());positionRider(p);}
  void clearHeld(){entityData.set(HELD,-1);}
- void markConnected(){connected=true;}
+ void markConnected(){combat.markConnected();}
  public void escape(){if(escapeCommitted)return;escapeCommitted=true;setHealth(Math.max(1,getHealth()));setTarget(null);begin(Move.ESCAPE,null);stance(false);}
  @Override public void tick(){super.tick();if(level().isClientSide)return;if(home==null)home=blockPosition();cooldowns.replaceAll((m,t)->Math.max(0,t-1));recovery=Math.max(0,recovery-1);if(move()!=Move.GRAB&&!getPassengers().isEmpty())release();
   if(heldEntity()>=0){var t=locked();if(!valid(t)||t.getVehicle()!=this||!canStand())release();else if(captureState.expired())release(true);}
@@ -107,7 +104,7 @@ public final class CursedVolkolak extends Monster {
   bossbar.setVisible(getTarget()!=null&&move()!=Move.ESCAPE);bossbar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
   if(getTarget()==null&&move()==Move.IDLE&&level().getGameTime()>=nextIdle&&!bossbar.getPlayers().isEmpty()){int choice=random.nextInt(10);begin(choice<5?Move.SNIFF:choice<8?Move.LISTEN:choice==8?Move.SNARL:Move.HOWL_SHORT,null);nextIdle=level().getGameTime()+180+random.nextInt(181);}
   if(getTarget()==null&&move()==Move.IDLE&&level().getGameTime()>=nextAmbient&&!bossbar.getPlayers().isEmpty()){cue("ambient",.45F);nextAmbient=level().getGameTime()+100+random.nextInt(141);}
-  if(move()==Move.ESCAPE){int t=(int)animationTicks(0);setTarget(null);if(t<87)navigation.stop();if(t==49)cue("curse_revive",.7F);if(t>=49&&t<87&&t%4==0)((ServerLevel)level()).sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL,getX(),getY()+.9,getZ(),2,.3,.5,.3,.01);if(t==87){cue("escape_howl",.8F);aim=getLookAngle().multiply(1,0,1).normalize();}if(t>=87&&t%10==7)navigation.moveTo(getX()+aim.x*10,getY(),getZ()+aim.z*10,1.5);if(t>=130){VolkolakStory.escaped(this);discard();}}
+  if(move()==Move.ESCAPE){int t=(int)animationTicks(0);setTarget(null);if(t<87)navigation.stop();if(t==49)cue("curse_revive",.7F);if(t>=49&&t<87&&t%4==0)((ServerLevel)level()).sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL,getX(),getY()+.9,getZ(),2,.3,.5,.3,.01);if(t==87){cue("escape_howl",.8F);combat.setAim(getLookAngle().multiply(1,0,1).normalize());}if(t>=87&&t%10==7)navigation.moveTo(getX()+combat.aim().x*10,getY(),getZ()+combat.aim().z*10,1.5);if(t>=130){VolkolakStory.escaped(this);discard();}}
  }
  @Override public boolean hurt(DamageSource source,float amount){if(move()==Move.ESCAPE)return false;boolean result=super.hurt(source,amount);if(result&&source.getEntity() instanceof LivingEntity attacker&&valid(attacker))setTarget(attacker);if(result&&level() instanceof ServerLevel w&&w.getGameTime()>=nextHurt){cue("hurt",.65F);nextHurt=w.getGameTime()+12;}return result;}
  private final class Fight extends Goal {
@@ -125,21 +122,8 @@ public final class CursedVolkolak extends Monster {
    Move chosen=choose(t);if(chosen!=Move.IDLE){begin(chosen,t);return;}pursue(t);
   }
  }
- private void act(){int tick=(int)animationTicks(0);Move m=move();LivingEntity t=locked();if(m!=Move.RISE&&m!=Move.DROP&&m!=Move.ROAR&&m!=Move.STAGGER&&m!=Move.SNIFF&&m!=Move.LISTEN&&m!=Move.SNARL&&m!=Move.HOWL_SHORT&&!valid(t)){finish();recovery=15;return;}
-  if(m!=Move.FLANK||tick<7)navigation.stop();if(t!=null&&tick<8){turn(t);aim=t.position().subtract(position()).multiply(1,0,1).normalize();}
-  if(m==Move.SNARL&&tick==3)cue("snarl",.5F);else if(m==Move.HOWL_SHORT&&tick==12)cue("howl_short",.55F);else if(m==Move.RISE){if(tick==8){stance(true);cue("stance_shift",.6F);}}else if(m==Move.DROP){if(tick==6){stance(false);cue("land",.35F);}}else if(m==Move.ROAR){if(tick==12)cue("phase_roar",.8F);}
-  else if(m==Move.CLAW_L||m==Move.CLAW_R){if(tick==3)cue("snarl",.55F);int hit=m==Move.CLAW_L?10:12;if(tick==hit-3)cue("claw_windup",.65F);if(tick>=hit&&(hitMask&1)==0){hitMask|=1;cue("claw_swing",.7F);strike(t,15,3.1,90,true);}}
-  else if(m==Move.DOUBLE||m==Move.TRIPLE){if(tick==7||tick==17||m==Move.TRIPLE&&tick==27)cue("claw_windup",.65F);for(int hit=0;hit<(m==Move.TRIPLE?3:2);hit++)if(tick>=10+hit*10&&(hitMask&(1<<hit))==0){hitMask|=1<<hit;cue("claw_swing",.7F);strike(t,hit==2?18:13,3.1,hit==2?100:90,true);}}
-  else if(m==Move.BITE&&tick>=13&&(hitMask&1)==0){hitMask|=1;cue("bite",.7F);strike(t,17,3.05,80,true);}
-  else if(m==Move.POUNCE){
-   if(tick==14){launchOrigin=position();launchRange=Math.max(.5,position().subtract(t.position()).multiply(1,0,1).length()-1);cue("pounce_grunt",.7F);launch(.72,.39);}
-   if(tick>14&&tick<=32){if(position().subtract(launchOrigin).multiply(1,0,1).lengthSqr()>=launchRange*launchRange||horizontalCollision)setDeltaMovement(0,getDeltaMovement().y,0);if(tick>=16&&!connected)connected=strike(t,20,2.8,90,true);}
-   if(tick>=28&&tick<=32&&onGround()&&!getPersistentData().getBoolean("VolkolakLandCue")){cue("land",.65F);getPersistentData().putBoolean("VolkolakLandCue",true);}
-  }
-  else if(m==Move.FLANK){if(tick==7)navigation.moveTo(flank.x,flank.y,flank.z,1.3);if(tick>7&&tick<23){turn(t);if(tick%5==0)navigation.moveTo(flank.x,flank.y,flank.z,1.3);}if(tick==24){aim=t.position().subtract(position()).multiply(1,0,1).normalize();cue("bite",.7F);strike(t,16,2.4,55,true);}}
-  else if(m==Move.GRAB){if(tick==14)launch(.6,.12);if(tick>=22&&tick<=25&&!connected)capture(t);if(tick==28&&(hitMask&1)==0&&heldEntity()==t.getId()&&t.getVehicle()==this){hitMask|=1;cue("grab_bite",.85F);if(strike(t,24,2.4,100,true)){BadBlood.apply(t,this);cue("bad_blood_apply",.45F);}}if(tick==45)release(true);if(tick==49)cue("grab_release",.6F);if(tick==26&&!connected){finish();recovery=18;return;}}
-  if(tick>=m.length){finish();getPersistentData().remove("VolkolakLandCue");if(m==Move.POUNCE&&!connected)recovery=20;}
- }
+ private void act(){combat.act();}
+ void setRecovery(int ticks){recovery=ticks;}
  @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);org.slavicmyths.combat.CreatureHealthBalance.mark(tag);if(home!=null)tag.putLong("VolkolakHome",home.asLong());if(encounter!=null)tag.putUUID("VolkolakEncounter",encounter);tag.putBoolean("VolkolakEscaped",escapeCommitted);tag.putInt("VolkolakPhase",phase());var cd=new CompoundTag();cooldowns.forEach((m,t)->cd.putInt(m.name(),t));tag.put("VolkolakCooldowns",cd);}
  @Override public void readAdditionalSaveData(CompoundTag tag){tag=org.slavicmyths.combat.CreatureHealthBalance.prepare(tag,700,400,false);super.readAdditionalSaveData(tag);home=tag.contains("VolkolakHome")?BlockPos.of(tag.getLong("VolkolakHome")):null;encounter=tag.hasUUID("VolkolakEncounter")?tag.getUUID("VolkolakEncounter"):null;escapeCommitted=tag.getBoolean("VolkolakEscaped");entityData.set(PHASE,Math.clamp(tag.getInt("VolkolakPhase"),1,3));for(Move m:Move.values())cooldowns.put(m,Math.clamp(tag.getCompound("VolkolakCooldowns").getInt(m.name()),0,m.cooldown));finish();stance(false);if(escapeCommitted)discard();}
 }
