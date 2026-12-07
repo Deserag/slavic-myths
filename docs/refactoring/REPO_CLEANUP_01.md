@@ -18,9 +18,15 @@ This is a repository-only task, separate from ongoing worldgen/entity and weapon
 
 ## Checklist
 - [x] Establish ownership and independent branches from common main snapshot.
-- [ ] ChatGPT: relocate ship design reports and active experimental tests with references; preserve prototype history.
+- [x] ChatGPT: relocate ship design reports and active experimental tests with references; preserve prototype history (relocation implemented; remaining CI gates below).
 - [ ] ChatGPT: inventory remaining tool/test dependencies, classify, consolidate CI/Gradle without reducing coverage.
 - [ ] Codex: classify art files (583), keep source/license/provenance, archive redundant intermediate materials; move generation references.
 - [ ] Codex: sanitize/modernize packaging lock, separate local deployment state, verify dependencies and hashes.
 - [ ] Codex: relocate historical release documents and redundant root materials; record path map and unresolved shared references.
 - [ ] Combined: review manifests, reconcile base drift and ongoing refactors, integrate only with owner approval, full checks.
+
+## ChatGPT checkpoint — ship relocation
+- Commits 3eff2f3, 7b4a175, 4d6b68a, 764a409: all 23 original files tracked as renames, including 9 Java files (all exact original Git blobs), 3 Python audits (only repository-root depth adjusted), 11 reports/metadata (3 command paths updated). Both former root directories removed from this branch. Production unchanged.
+- Eight workflow path references updated without changing original checks. Six confirmed SUCCESS runs: [47798056382](https://github.com/Deserag/slavic-myths/actions/runs/47798056382), [47798056475](https://github.com/Deserag/slavic-myths/actions/runs/47798056475), [47798056870](https://github.com/Deserag/slavic-myths/actions/runs/47798056870), [47798056442](https://github.com/Deserag/slavic-myths/actions/runs/47798056442), [47798123126](https://github.com/Deserag/slavic-myths/actions/runs/47798123126), [47798123251](https://github.com/Deserag/slavic-myths/actions/runs/47798123251).
+- Two remaining historical branch-only workflows did not run on the relocation branch; explicitly add this branch to push filter, retain existing trigger branches and checks. Add the preserved raft and shipyard offline proofs to the existing ocean safety workflow. New CI pending. Full Java 21 build and combined acceptance still pending; game NOT_RUN.
+- Next: 2105 original tools files, 104 workflow files, build.gradle 1091 lines with 72 distinct literal tools paths; dependency inventory before any further moves. No classification of unreferenced files as dead without checking dynamic paths and human invocation.
