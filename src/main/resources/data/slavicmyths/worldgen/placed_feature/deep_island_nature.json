@@ -1,8 +1,4 @@
 {
   "feature": "slavicmyths:deep_island_nature",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

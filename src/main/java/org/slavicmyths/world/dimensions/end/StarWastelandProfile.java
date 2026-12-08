@@ -31,6 +31,7 @@ public final class StarWastelandProfile {
         int x=region.centerX(), z=region.centerZ(), count=random.nextInt(4,8);
         var islands=new ArrayList<Island>(count+1);
         islands.add(new Island(x,z,random.nextInt(125,181),random.nextInt(91,106),random.nextInt(40,58),random.nextLong(),true));
+        if(region.entry()) return new Plan(region,islands);
         double phase=random.nextDouble(2*Math.PI);
         for(int i=0;i<count;i++) {
             double a=phase+2*Math.PI*i/count;

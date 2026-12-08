@@ -1,6 +1,5 @@
 package org.slavicmyths.world.dimensions.end;
 
-import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -10,77 +9,63 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Shared column material and height semantics for noise fill and structure queries. */
+/** Overlay on native End noise; all three consumers share the identical voxel merge rule. */
 public final class EndIslandTerrain {
-    public static final int MIN_Y = 0;
-    public static final int MAX_Y_EXCLUSIVE = 128;
+    public static final int MIN_Y=0,MAX_Y_EXCLUSIVE=128;
 
-    public static int baseHeight(EndTerrainProfile plan, int x, int z, LevelHeightAccessor height, Heightmap.Types type) {
-        int bottom = Math.max(MIN_Y, height.getMinBuildHeight());
-        int top = Math.min(MAX_Y_EXCLUSIVE, height.getMaxBuildHeight());
-        var column = plan.columnAt(x, z).orElse(null);
-        if (column == null || top <= bottom) {
-            return height.getMinBuildHeight();
-        }
-        for (int y = Math.min(top - 1, highest(column)); y >= Math.max(bottom, column.bottomY()); y--) {
-            if (type.isOpaque().test(stateAt(plan,column,x,y,z))) return y + 1;
-        }
+    public static NoiseColumn mergeColumn(EndTerrainProfile plan,int x,int z,LevelHeightAccessor height,NoiseColumn nativeColumn) {
+        var column=plan.columnAt(x,z).orElse(null);
+        if(column==null) return nativeColumn;
+        int bottom=Math.max(MIN_Y,height.getMinBuildHeight());
+        int top=Math.min(MAX_Y_EXCLUSIVE,height.getMaxBuildHeight());
+        if(top<=bottom) return nativeColumn;
+        var states=new BlockState[top-bottom];
+        for(int y=bottom;y<top;y++) states[y-bottom]=mergeState(plan,column,x,y,z,nativeColumn.getBlock(y));
+        return new NoiseColumn(bottom,states);
+    }
+
+    /** Height queries see the same merged column as native noise fill (including carved shafts). */
+    public static int mergedHeight(NoiseColumn column,LevelHeightAccessor height,Heightmap.Types type) {
+        int bottom=Math.max(MIN_Y,height.getMinBuildHeight()),top=Math.min(MAX_Y_EXCLUSIVE,height.getMaxBuildHeight());
+        for(int y=top-1;y>=bottom;y--) if(type.isOpaque().test(column.getBlock(y))) return y+1;
         return height.getMinBuildHeight();
     }
 
-    public static NoiseColumn baseColumn(EndTerrainProfile plan, int x, int z, LevelHeightAccessor height) {
-        int bottom = Math.max(MIN_Y, height.getMinBuildHeight());
-        int top = Math.min(MAX_Y_EXCLUSIVE, height.getMaxBuildHeight());
-        var states = new BlockState[Math.max(0, top - bottom)];
-        Arrays.fill(states, Blocks.AIR.defaultBlockState());
-        var column = plan.columnAt(x, z).orElse(null);
-        if (column != null) {
-            for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, highest(column) + 1); y++) {
-                states[y - bottom] = stateAt(plan,column,x,y,z);
-            }
-        }
-        return new NoiseColumn(bottom, states);
-    }
-
-    /** Called inside vanilla doFill, with its section locks already acquired. */
-    public static void fill(EndTerrainProfile plan, ChunkAccess chunk) {
-        var surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
-        var floor = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        int startX = chunk.getPos().getMinBlockX();
-        int startZ = chunk.getPos().getMinBlockZ();
-        int bottom = Math.max(MIN_Y, chunk.getMinBuildHeight());
-        int top = Math.min(MAX_Y_EXCLUSIVE, chunk.getMaxBuildHeight());
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                var column = plan.columnAt(startX + x, startZ + z).orElse(null);
-                if (column == null) {
-                    continue;
+    /** Called at RETURN of vanilla doFill, inside the existing chunk section locks. */
+    public static void overlay(EndTerrainProfile plan,ChunkAccess chunk) {
+        var surface=chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
+        var floor=chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
+        int startX=chunk.getPos().getMinBlockX(),startZ=chunk.getPos().getMinBlockZ();
+        int bottom=Math.max(MIN_Y,chunk.getMinBuildHeight()),top=Math.min(MAX_Y_EXCLUSIVE,chunk.getMaxBuildHeight());
+        var pos=new BlockPos.MutableBlockPos();
+        for(int x=0;x<16;x++) for(int z=0;z<16;z++) {
+            var c=plan.columnAt(startX+x,startZ+z).orElse(null);
+            if(c==null) continue; // Absolutely no writes in unowned columns.
+            for(int y=Math.max(bottom,c.bottomY());y<Math.min(top,EndTerrainMerge.highest(c)+1);y++) {
+                pos.set(startX+x,y,startZ+z);
+                var nativeState=chunk.getBlockState(pos);
+                var merged=mergeState(plan,c,startX+x,y,startZ+z,nativeState);
+                if(merged!=nativeState) {
+                    chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x,y&15,z,merged,false);
+                    surface.update(x,y,z,merged);
+                    floor.update(x,y,z,merged);
                 }
-                for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, highest(column) + 1); y++) {
-                    var state = stateAt(plan,column,startX+x,y,startZ+z);
-                    if (state.isAir()) continue;
-                    chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x, y & 15, z, state, false);
-                    surface.update(x, y, z, state);
-                    floor.update(x, y, z, state);
-                    if (column instanceof CelestialLakesProfile.Column lake && y==lake.lakeLevel() && (lake.spillLip() || lake.cascade())) {
-                        chunk.markPosForPostprocessing(new BlockPos(startX+x,y,startZ+z));
-                    }
-                }
+                if(c instanceof CelestialLakesProfile.Column lake&&y==lake.lakeLevel()&&(lake.spillLip()||lake.cascade())&&!merged.getFluidState().isEmpty())
+                    chunk.markPosForPostprocessing(pos.immutable());
             }
         }
     }
 
-    private static int highest(EndTerrainProfile.Column column) {
-        return column instanceof CelestialLakesProfile.Column lake ? Math.max(lake.topY(),lake.lakeLevel()) : column.topY();
-    }
-
-    private static BlockState stateAt(EndTerrainProfile plan, EndTerrainProfile.Column column,int x,int y,int z) {
-        if(column.solid(y)) return material(plan,column,x,y,z);
-        if(column instanceof CelestialLakesProfile.Column lake && lake.waterAt(y)) {
-            if(!lake.cascade()) return Blocks.WATER.defaultBlockState();
-            return Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL,y==lake.lakeLevel()?1:8);
-        }
-        return Blocks.AIR.defaultBlockState();
+    private static BlockState mergeState(EndTerrainProfile plan,EndTerrainProfile.Column c,int x,int y,int z,BlockState nativeState) {
+        return switch(EndTerrainMerge.action(c,y)) {
+            case KEEP_NATIVE -> nativeState;
+            case CUSTOM_SOLID -> material(plan,c,x,y,z);
+            case CARVE_INTERIOR -> Blocks.AIR.defaultBlockState();
+            case LAKE_WATER -> Blocks.WATER.defaultBlockState();
+            case CASCADE_IF_AIR -> nativeState.isAir()
+                ? Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL,y==((CelestialLakesProfile.Column)c).lakeLevel()?1:8)
+                : nativeState;
+        };
     }
 
     private static BlockState material(EndTerrainProfile plan, EndTerrainProfile.Column column, int x, int y, int z) {

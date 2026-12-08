@@ -52,6 +52,7 @@ public final class ObsidianRidgeProfile {
         var islands = new ArrayList<Island>(satellites + 1);
         islands.add(new Island(x, z, random.nextInt(120, 171), random.nextInt(78, 91),
             random.nextInt(43, 61), random.nextLong(), true));
+        if(region.entry()) return new Plan(region,islands);
         double phase = random.nextDouble(2 * Math.PI);
         for (int i = 0; i < satellites; i++) {
             double angle = phase + 2 * Math.PI * i / satellites;

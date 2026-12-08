@@ -22,7 +22,7 @@ public final class EndNaturePlacement {
         if (end == null) return null;
         int x = context.origin().getX() & ~15;
         int z = context.origin().getZ() & ~15;
-        var plan = end.planAt(x, z).orElse(null);
+        var plan = end.planForChunk(x, z).orElse(null);
         if (plan == null || plan.region().kind() != kind
             || WorldgenStructureGuard.hasReferences(world.getChunk(new BlockPos(x, 64, z)))) return null;
         return new Area(world, plan, x, z);

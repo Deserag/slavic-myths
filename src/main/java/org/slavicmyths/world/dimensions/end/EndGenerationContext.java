@@ -12,7 +12,7 @@ public final class EndGenerationContext {
     private static final int MAX_PLANS = 128;
     private final long seed;
     private final Map<EndRegionLayout.Kind, Holder<Biome>> biomes;
-    private final Map<Long, EndTerrainProfile> plans = new LinkedHashMap<>(16, 0.75F, true);
+    private final Map<EndRegionLayout.Region, EndTerrainProfile> plans = new LinkedHashMap<>(16, 0.75F, true);
 
     public EndGenerationContext(long seed, Map<EndRegionLayout.Kind, Holder<Biome>> biomes) {
         this.seed = seed;
@@ -24,7 +24,7 @@ public final class EndGenerationContext {
     }
 
     public Optional<Holder<Biome>> biomeAt(int x, int z) {
-        return EndRegionLayout.customRegionAt(seed, x, z).map(region -> biomes.get(region.kind()));
+        return planAt(x,z).filter(plan -> EndTerrainPlans.hasBiome(plan,x,z)).map(plan -> biomes.get(plan.region().kind()));
     }
 
     public Optional<EndTerrainProfile> planAt(int x, int z) {
@@ -32,22 +32,15 @@ public final class EndGenerationContext {
             .filter(region -> biomes.containsKey(region.kind())).map(this::plan);
     }
 
+    public Optional<EndTerrainProfile> planForChunk(int x,int z) {
+        return EndRegionLayout.chunkRegion(seed,x,z).filter(region -> biomes.containsKey(region.kind())).map(this::plan);
+    }
+
     private synchronized EndTerrainProfile plan(EndRegionLayout.Region region) {
-        long key = ((long) region.cellX() << 32) | (region.cellZ() & 0xffffffffL);
-        EndTerrainProfile result = plans.get(key);
+        EndTerrainProfile result = plans.get(region);
         if (result == null) {
-            result = switch (region.kind()) {
-                case SILENT_ISLANDS -> SilentIslandProfile.create(region);
-                case OBSIDIAN_RIDGES -> ObsidianRidgeProfile.create(region);
-                case FORGOTTEN_LANDS -> ForgottenLandProfile.create(region);
-                case STAR_WASTELAND -> StarWastelandProfile.create(region);
-                case CELESTIAL_GROVE -> CelestialGroveProfile.create(region);
-                case CELESTIAL_LAKES -> CelestialLakesProfile.create(region);
-                case CRIMSON_ARCHIPELAGO -> CrimsonArchipelagoProfile.create(region);
-                case DEEP_ISLANDS -> DeepIslandProfile.create(region);
-                default -> throw new IllegalArgumentException("No terrain profile: " + region.kind());
-            };
-            plans.put(key, result);
+            result = EndTerrainPlans.create(region);
+            plans.put(region,result);
             if (plans.size() > MAX_PLANS) {
                 plans.remove(plans.keySet().iterator().next());
             }

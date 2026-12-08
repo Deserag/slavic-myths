@@ -27,6 +27,7 @@ public final class CelestialGroveProfile {
         var islands=new ArrayList<Island>();
         int x=r.centerX(),z=r.centerZ(),count=random.nextInt(3,6);
         islands.add(new Island(x,z,random.nextInt(135,191),random.nextInt(88,108),random.nextInt(44,61),random.nextLong()));
+        if(r.entry()) return new Plan(r,islands,List.of());
         double phase=random.nextDouble(2*Math.PI);
         for(int i=0;i<count;i++) {
             double a=phase+2*Math.PI*i/count;
