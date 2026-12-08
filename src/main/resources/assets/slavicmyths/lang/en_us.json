@@ -7463,149 +7463,100 @@
   "item.slavicmyths.steppe_prince_cloak": "Cloak of the Land Prince",
   "item.slavicmyths.steppe_prince_cloak.effect.0": "+10% damage and speed; +5% critical chance",
   "item.slavicmyths.steppe_prince_cloak.effect.1": "−15% detection; +15% summoned creature damage",
-  "item.slavicmyths.nine_mor_amulet.effect": "Curios: necklace. Prevents a lethal hit once every 5 minutes."
-,
+  "item.slavicmyths.nine_mor_amulet.effect": "Curios: necklace. Prevents a lethal hit once every 5 minutes.",
   "item.slavicmyths.bone_spike_necklace": "Bone Spike Necklace",
-  "item.slavicmyths.bone_spike_necklace.effect": "Returns 15% of actual direct damage received."
-,
+  "item.slavicmyths.bone_spike_necklace.effect": "Returns 15% of actual direct damage received.",
   "item.slavicmyths.ash_headband": "Ash Headband",
-  "item.slavicmyths.ash_headband.effect": "−30% harmful effect duration."
-,
+  "item.slavicmyths.ash_headband.effect": "−30% harmful effect duration.",
   "item.slavicmyths.pekelnik_headband": "Pekelnik Headband",
-  "item.slavicmyths.pekelnik_headband.effect": "+20% damage against burning enemies."
-,
+  "item.slavicmyths.pekelnik_headband.effect": "+20% damage against burning enemies.",
   "item.slavicmyths.salamander_belt": "Salamander Belt",
-  "item.slavicmyths.salamander_belt.effect": "Immune to lava and hot-floor damage."
-,
+  "item.slavicmyths.salamander_belt.effect": "Immune to lava and hot-floor damage.",
   "item.slavicmyths.whisper_necklace": "Whisper Necklace",
-  "item.slavicmyths.whisper_necklace.effect": "−35% hostile detection range."
-,
+  "item.slavicmyths.whisper_necklace.effect": "−35% hostile detection range.",
   "item.slavicmyths.spore_charm": "Spore Charm",
-  "item.slavicmyths.spore_charm.effect": "+30% duration of beneficial potion effects."
-,
+  "item.slavicmyths.spore_charm.effect": "+30% duration of beneficial potion effects.",
   "item.slavicmyths.living_roots_belt": "Living Roots Belt",
-  "item.slavicmyths.living_roots_belt.effect": "20% chance on damage to root the attacker for 3 s and heal 2 HP. 15 s cooldown."
-,
+  "item.slavicmyths.living_roots_belt.effect": "20% chance on damage to root the attacker for 3 s and heal 2 HP. 15 s cooldown.",
   "item.slavicmyths.absorbed_flame_necklace": "Absorbed Flame Necklace",
-  "item.slavicmyths.absorbed_flame_necklace.effect": "Absorbs 30% fire damage as healing, up to 4 HP. 5 s cooldown."
-,
+  "item.slavicmyths.absorbed_flame_necklace.effect": "Absorbs 30% fire damage as healing, up to 4 HP. 5 s cooldown.",
   "item.slavicmyths.volcanic_heart_ring": "Volcanic Heart Ring",
-  "item.slavicmyths.volcanic_heart_ring.effect": "Every fifth direct hit: 8 HP blast in a 3-block radius."
-,
+  "item.slavicmyths.volcanic_heart_ring.effect": "Every fifth direct hit: 8 HP blast in a 3-block radius.",
   "item.slavicmyths.four_faces_accessory_crown": "Crown of Four Faces",
-  "item.slavicmyths.four_faces_accessory_crown.effect": "15% chance to negate a hostile hit and summon 3 decoys for 10 s. 60 s cooldown."
-,
+  "item.slavicmyths.four_faces_accessory_crown.effect": "15% chance to negate a hostile hit and summon 3 decoys for 10 s. 60 s cooldown.",
   "item.slavicmyths.soul_eater_ring": "Soul Eater Ring",
-  "item.slavicmyths.soul_eater_ring.effect": "Hostile kill: +4% damage for 20 s, up to 5 stacks."
-,
+  "item.slavicmyths.soul_eater_ring.effect": "Hostile kill: +4% damage for 20 s, up to 5 stacks.",
   "item.slavicmyths.devastation_charm": "Devastation Charm",
-  "item.slavicmyths.devastation_charm.effect": "+40% damage to enemies below 20% health."
-,
+  "item.slavicmyths.devastation_charm.effect": "+40% damage to enemies below 20% health.",
   "item.slavicmyths.unyielding_crown": "Unyielding Crown",
-  "item.slavicmyths.unyielding_crown.effect": "Below 25% HP: −40% incoming damage and slow immunity for 8 s. 90 s cooldown."
-,
+  "item.slavicmyths.unyielding_crown.effect": "Below 25% HP: −40% incoming damage and slow immunity for 8 s. 90 s cooldown.",
   "item.slavicmyths.northern_traveler_headband": "Northern Traveler Headband",
-  "item.slavicmyths.northern_traveler_headband.effect": "Freeze immunity and walking on powder snow."
-,
+  "item.slavicmyths.northern_traveler_headband.effect": "Freeze immunity and walking on powder snow.",
   "item.slavicmyths.snow_tracker_belt": "Snow Tracker Belt",
-  "item.slavicmyths.snow_tracker_belt.effect": "+25% speed on snow and ice; reduces sliding."
-,
+  "item.slavicmyths.snow_tracker_belt.effect": "+25% speed on snow and ice; reduces sliding.",
   "item.slavicmyths.winter_hunter_charm": "Winter Hunter Charm",
-  "item.slavicmyths.winter_hunter_charm.effect": "+25% damage against winter creatures."
-,
+  "item.slavicmyths.winter_hunter_charm.effect": "+25% damage against winter creatures.",
   "item.slavicmyths.ice_crystal_necklace": "Ice Crystal Necklace",
-  "item.slavicmyths.ice_crystal_necklace.effect": "−30% incoming cold damage."
-,
+  "item.slavicmyths.ice_crystal_necklace.effect": "−30% incoming cold damage.",
   "item.slavicmyths.auka_crown": "Auka Crown",
-  "item.slavicmyths.auka_crown.effect": "+35% frostbite periodic damage and +50% duration."
-,
+  "item.slavicmyths.auka_crown.effect": "+35% frostbite periodic damage and +50% duration.",
   "item.slavicmyths.gluheya_charm": "Gluheya Charm",
-  "item.slavicmyths.gluheya_charm.effect": "20% chance to silence for 4s on attack. 20s cooldown."
-,
+  "item.slavicmyths.gluheya_charm.effect": "20% chance to silence for 4s on attack. 20s cooldown.",
   "item.slavicmyths.northern_beast_ring": "Northern Beast Ring",
-  "item.slavicmyths.northern_beast_ring.effect": "+30% claw and paired weapon damage; +20% sprint speed."
-,
+  "item.slavicmyths.northern_beast_ring.effect": "+30% claw and paired weapon damage; +20% sprint speed.",
   "item.slavicmyths.polar_vision_headband": "Polar Vision Headband",
-  "item.slavicmyths.polar_vision_headband.effect": "Night vision; blindness and darkness immunity except protected effects."
-,
+  "item.slavicmyths.polar_vision_headband.effect": "Night vision; blindness and darkness immunity except protected effects.",
   "item.slavicmyths.ice_captain_charm": "Ice Captain Charm",
-  "item.slavicmyths.ice_captain_charm.effect": "+30% axe damage; +25% shield disable duration."
-,
+  "item.slavicmyths.ice_captain_charm.effect": "+30% axe damage; +25% shield disable duration.",
   "item.slavicmyths.absolute_zero_belt": "Absolute Zero Belt",
-  "item.slavicmyths.absolute_zero_belt.effect": "20% chance on hostile damage: 10 HP frost wave, 3 frostbite stacks, radius 5. 30s cooldown."
-,
+  "item.slavicmyths.absolute_zero_belt.effect": "20% chance on hostile damage: 10 HP frost wave, 3 frostbite stacks, radius 5. 30s cooldown.",
   "item.slavicmyths.ice_shatter_ring": "Ice Shatter Ring",
-  "item.slavicmyths.ice_shatter_ring.effect": "Hit a target with frostbite V: 20 HP burst, radius 3, consumes frostbite. 15s cooldown."
-,
+  "item.slavicmyths.ice_shatter_ring.effect": "Hit a target with frostbite V: 20 HP burst, radius 3, consumes frostbite. 15s cooldown.",
   "item.slavicmyths.eternal_winter_necklace": "Eternal Winter Necklace",
-  "item.slavicmyths.eternal_winter_necklace.effect": "+35% ice skill damage, +25% radius and ice projectile range."
-,
+  "item.slavicmyths.eternal_winter_necklace.effect": "+35% ice skill damage, +25% radius and ice projectile range.",
   "item.slavicmyths.trial_key": "Trial Key",
-  "item.slavicmyths.trial_key.desc": "Tier I trial casket"
-,
+  "item.slavicmyths.trial_key.desc": "Tier I trial casket",
   "item.slavicmyths.uncommon_trial_key": "Uncommon Trial Key",
-  "item.slavicmyths.uncommon_trial_key.desc": "Tier II trial casket"
-,
+  "item.slavicmyths.uncommon_trial_key.desc": "Tier II trial casket",
   "item.slavicmyths.legendary_trial_key": "Legendary Trial Key",
-  "item.slavicmyths.legendary_trial_key.desc": "Tier III trial casket"
-,
-  "block.slavicmyths.trial_casket_1": "Tier I Trial Casket"
-,
-  "block.slavicmyths.trial_casket_2": "Tier II Trial Casket"
-,
-  "block.slavicmyths.trial_casket_3": "Tier III Trial Casket"
-,
+  "item.slavicmyths.legendary_trial_key.desc": "Tier III trial casket",
+  "block.slavicmyths.trial_casket_1": "Tier I Trial Casket",
+  "block.slavicmyths.trial_casket_2": "Tier II Trial Casket",
+  "block.slavicmyths.trial_casket_3": "Tier III Trial Casket",
   "trial.casket.key": "A matching trial key is required.",
-  "trial.casket.unavailable": "This casket is not ready or has already been opened."
-,
+  "trial.casket.unavailable": "This casket is not ready or has already been opened.",
   "item.slavicmyths.desert_traveler_headband": "Desert Traveler Headband",
-  "item.slavicmyths.desert_traveler_headband.effect": "Immune to ordinary slowness."
-,
+  "item.slavicmyths.desert_traveler_headband.effect": "Immune to ordinary slowness.",
   "item.slavicmyths.dune_belt": "Dune Belt",
-  "item.slavicmyths.dune_belt.effect": "+30% speed on sand, sandstone, soul sand and soul soil; stacks with Soul Speed."
-,
+  "item.slavicmyths.dune_belt.effect": "+30% speed on sand, sandstone, soul sand and soul soil; stacks with Soul Speed.",
   "item.slavicmyths.chitin_necklace": "Chitin Necklace",
-  "item.slavicmyths.chitin_necklace.effect": "−30% poison damage and duration."
-,
+  "item.slavicmyths.chitin_necklace.effect": "−30% poison damage and duration.",
   "item.slavicmyths.scorching_sand_charm": "Scorching Sand Charm",
-  "item.slavicmyths.scorching_sand_charm.effect": "+25% damage from owner-applied burning."
-,
+  "item.slavicmyths.scorching_sand_charm.effect": "+25% damage from owner-applied burning.",
   "item.slavicmyths.venom_blood_ring": "Venom Blood Ring",
-  "item.slavicmyths.venom_blood_ring.effect": "+30% poison damage over time."
-,
+  "item.slavicmyths.venom_blood_ring.effect": "+30% poison damage over time.",
   "item.slavicmyths.scorpion_sting_ring": "Scorpion Sting Ring",
-  "item.slavicmyths.scorpion_sting_ring.effect": "+25% poison and bleed damage; another +30% when combined."
-,
+  "item.slavicmyths.scorpion_sting_ring.effect": "+25% poison and bleed damage; another +30% when combined.",
   "item.slavicmyths.serpent_venom_necklace": "Serpent Venom Necklace",
-  "item.slavicmyths.serpent_venom_necklace.effect": "+50% poison duration and +35% damage. Weak poison cannot replace stronger poison."
-,
+  "item.slavicmyths.serpent_venom_necklace.effect": "+50% poison duration and +35% damage. Weak poison cannot replace stronger poison.",
   "item.slavicmyths.solar_eye_headband": "Solar Eye Headband",
-  "item.slavicmyths.solar_eye_headband.effect": "+25% magic damage in daylight under open sky."
-,
+  "item.slavicmyths.solar_eye_headband.effect": "+25% magic damage in daylight under open sky.",
   "item.slavicmyths.ant_queen_charm": "Ant Queen Charm",
-  "item.slavicmyths.ant_queen_charm.effect": "30% on hostile kill: 2 poisonous ants (30 HP, 8 damage, 25s). 45s cooldown."
-,
+  "item.slavicmyths.ant_queen_charm.effect": "30% on hostile kill: 2 poisonous ants (30 HP, 8 damage, 25s). 45s cooldown.",
   "item.slavicmyths.sandstorm_belt": "Sandstorm Belt",
-  "item.slavicmyths.sandstorm_belt.effect": "20% when hit: blind and slow enemies within 4 blocks for 5s. 25s cooldown."
-,
+  "item.slavicmyths.sandstorm_belt.effect": "20% when hit: blind and slow enemies within 4 blocks for 5s. 25s cooldown.",
   "item.slavicmyths.solar_burn_necklace": "Solar Burn Necklace",
-  "item.slavicmyths.solar_burn_necklace.effect": "+40% burn damage and +50% duration; +15% direct damage against burning targets."
-,
+  "item.slavicmyths.solar_burn_necklace.effect": "+40% burn damage and +50% duration; +15% direct damage against burning targets.",
   "item.slavicmyths.venom_lord_crown": "Venom Lord Crown",
-  "item.slavicmyths.venom_lord_crown.effect": "Each successful poison application: +15% poison damage per toxicity stack (max 5, 10s)."
-,
+  "item.slavicmyths.venom_lord_crown.effect": "Each successful poison application: +15% poison damage per toxicity stack (max 5, 10s).",
   "item.slavicmyths.infected_wound_ring": "Infected Wound Ring",
-  "item.slavicmyths.infected_wound_ring.effect": "Hit a poisoned bleeding target: 8 HP/s for 5s, −50% healing. 20s cooldown."
-,
+  "item.slavicmyths.infected_wound_ring.effect": "Hit a poisoned bleeding target: 8 HP/s for 5s, −50% healing. 20s cooldown.",
   "item.slavicmyths.scorching_sun_necklace": "Scorching Sun Necklace",
-  "item.slavicmyths.scorching_sun_necklace.effect": "+35% fire/solar skill damage, +30% radius, +50% burn duration. Reignite: 5 HP/s for 5s; 15s cooldown."
-,
+  "item.slavicmyths.scorching_sun_necklace.effect": "+35% fire/solar skill damage, +30% radius, +50% burn duration. Reignite: 5 HP/s for 5s; 15s cooldown.",
   "item.slavicmyths.sand_king_diadem": "Sand King Diadem",
-  "item.slavicmyths.sand_king_diadem.effect": "Every fifth hit: 5-block vortex, 6 HP/s for 4s and pull. 25s cooldown."
-,
+  "item.slavicmyths.sand_king_diadem.effect": "Every fifth hit: 5-block vortex, 6 HP/s for 4s and pull. 25s cooldown.",
   "item.slavicmyths.royal_swarm_charm": "Royal Swarm Charm",
-  "item.slavicmyths.royal_swarm_charm.effect": "Summon key: 4 workers, 2 flying ants, 1 defender. Poison attacks, 40s; 180s cooldown."
-,
+  "item.slavicmyths.royal_swarm_charm.effect": "Summon key: 4 workers, 2 flying ants, 1 defender. Poison attacks, 40s; 180s cooldown.",
   "key.slavicmyths.royal_swarm": "Summon royal swarm",
   "item.slavicmyths.steppe_wind_headband": "Steppe Wind Headband",
   "item.slavicmyths.steppe_wind_headband.effect": "+15% movement speed",
@@ -7702,8 +7653,7 @@
   "effect.slavicmyths.rune_pressure": "Crushing Pressure",
   "effect.slavicmyths.rune_fracture": "Runic Fracture",
   "effect.slavicmyths.rune_silence": "Silence",
-  "effect.slavicmyths.rune_harvest": "Harvest Mark"
-,
+  "effect.slavicmyths.rune_harvest": "Harvest Mark",
   "item.slavicmyths.rune_eternal_flame": "Rune of Eternal Flame",
   "item.slavicmyths.rune_eternal_flame.desc": "Ignites for 4 s; +30% damage to burning targets.",
   "item.slavicmyths.rune_eternal_flame.compatible": "Melee weapons",
@@ -7712,8 +7662,7 @@
   "item.slavicmyths.rune_elemental_union.compatible": "Melee weapons",
   "item.slavicmyths.rune_unyielding": "Rune of Unyielding",
   "item.slavicmyths.rune_unyielding.desc": "+40% maximum health, +8 armor, −15% movement speed.",
-  "item.slavicmyths.rune_unyielding.compatible": "Chestplate"
-,
+  "item.slavicmyths.rune_unyielding.compatible": "Chestplate",
   "item.slavicmyths.rune_trial_health": "Rune of Health",
   "item.slavicmyths.rune_trial_health.desc": " +4 HP",
   "item.slavicmyths.rune_trial_health.compatible": "Armor",
@@ -8212,5 +8161,15 @@
   "block.slavicmyths.grove_pressure_plate": "Grove Pressure Plate",
   "block.slavicmyths.celestial_giant_sapling": "Celestial Giant Sapling",
   "block.slavicmyths.azure_willow_sapling": "Azure Willow Sapling",
-  "block.slavicmyths.star_conifer_sapling": "Star Conifer Sapling"
+  "block.slavicmyths.star_conifer_sapling": "Star Conifer Sapling",
+  "block.slavicmyths.lake_stone": "Celestial Limestone",
+  "block.slavicmyths.lake_sediment": "Azure Silt",
+  "block.slavicmyths.lake_moss": "Shore Moss",
+  "block.slavicmyths.lake_reed": "Silver Reed",
+  "block.slavicmyths.lake_flower": "Azure Bloom",
+  "block.slavicmyths.lake_watergrass": "Luminous Watergrass",
+  "block.slavicmyths.lake_stone_slab": "Celestial Limestone Slab",
+  "block.slavicmyths.lake_stone_stairs": "Celestial Limestone Stairs",
+  "block.slavicmyths.lake_stone_wall": "Celestial Limestone Wall",
+  "biome.slavicmyths.celestial_lakes": "Celestial Lakes"
 }

@@ -12,7 +12,7 @@ public final class CelestialLakesCheck {
                 var plan=CelestialLakesProfile.create(region);
                 if(!plan.equals(CelestialLakesProfile.create(region))) throw new AssertionError("nondeterministic plan");
                 if(plan.islands().size()<4 || plan.islands().size()>6 || plan.islands().getFirst().outlet()==null) throw new AssertionError("island count or main outlet");
-                if(EndRegionLayout.region(seed,cx,cz).kind()!=EndRegionLayout.Kind.VANILLA) throw new AssertionError("pilot activated prematurely");
+                if(EndRegionLayout.region(seed,cx,cz).kind()!=EndRegionLayout.Kind.CELESTIAL_LAKES) throw new AssertionError("lake region not active");
                 selected++; regions++;
                 for(var island:plan.islands()) {
                     var center=plan.columnAt(island.x(),island.z()).orElseThrow();

@@ -233,6 +233,10 @@
     "slavicmyths:star_stone_wall",
     "slavicmyths:grove_stone",
     "slavicmyths:porous_grove_stone",
-    "slavicmyths:overgrown_grove_stone"
+    "slavicmyths:overgrown_grove_stone",
+    "slavicmyths:lake_stone",
+    "slavicmyths:lake_stone_slab",
+    "slavicmyths:lake_stone_stairs",
+    "slavicmyths:lake_stone_wall"
   ]
 }

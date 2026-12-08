@@ -98,8 +98,10 @@ public final class EndIslandTerrain {
         }
         if (plan.region().kind() == EndRegionLayout.Kind.CELESTIAL_LAKES) {
             var lake=(CelestialLakesProfile.Column)column;
-            if(y==lake.topY() && lake.hasLake()) return SilentIslandBlocks.SCREE.get().defaultBlockState();
-            return SilentIslandBlocks.STONE.get().defaultBlockState();
+            int depth=lake.topY()-y;
+            if(lake.hasLake() && depth<=1) return CelestialLakeBlocks.SEDIMENT.get().defaultBlockState();
+            if(depth==0 && !lake.hasLake() && org.slavicmyths.world.terrain.DeterministicNoise.sample(plan.region().seed()^0x1C89D7L,x,z,13)>0.04D) return CelestialLakeBlocks.MOSS.get().defaultBlockState();
+            return CelestialLakeBlocks.STONE.get().defaultBlockState();
         }
         if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
         return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {

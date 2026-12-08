@@ -60,6 +60,7 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.ForgottenLandBlocks.init();
         org.slavicmyths.world.dimensions.end.StarWastelandBlocks.init();
         org.slavicmyths.world.dimensions.end.CelestialGroveBlocks.init();
+        org.slavicmyths.world.dimensions.end.CelestialLakeBlocks.init();
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);

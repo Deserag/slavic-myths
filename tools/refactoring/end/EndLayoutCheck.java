@@ -26,7 +26,7 @@ public final class EndLayoutCheck {
                     var slot = EndRegionLayout.reservedKind(seed, cx, cz);
                     seen.add(slot);
                     require(r.equals(EndRegionLayout.region(seed, cx, cz)), "seed stability");
-                    require(r.kind() == (slot == EndRegionLayout.Kind.SILENT_ISLANDS || slot == EndRegionLayout.Kind.OBSIDIAN_RIDGES || slot == EndRegionLayout.Kind.FORGOTTEN_LANDS || slot == EndRegionLayout.Kind.STAR_WASTELAND || slot == EndRegionLayout.Kind.CELESTIAL_GROVE
+                    require(r.kind() == (slot == EndRegionLayout.Kind.SILENT_ISLANDS || slot == EndRegionLayout.Kind.OBSIDIAN_RIDGES || slot == EndRegionLayout.Kind.FORGOTTEN_LANDS || slot == EndRegionLayout.Kind.STAR_WASTELAND || slot == EndRegionLayout.Kind.CELESTIAL_GROVE || slot == EndRegionLayout.Kind.CELESTIAL_LAKES
                         ? slot : EndRegionLayout.Kind.VANILLA), "only approved slots active");
                     if (cx >= -2 && cx <= 2 && cz >= -2 && cz <= 2) {
                         require(r.kind() == EndRegionLayout.Kind.VANILLA, "central protection");

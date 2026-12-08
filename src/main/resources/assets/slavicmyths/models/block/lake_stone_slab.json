@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "slavicmyths:block/lake_stone",
+    "top": "slavicmyths:block/lake_stone",
+    "side": "slavicmyths:block/lake_stone"
+  }
+}
