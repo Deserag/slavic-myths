@@ -5860,10 +5860,10 @@
   "advancements.slavicmyths.grey_wolf_kurgan.description": "Завершите и сдайте поручение grey_wolf_kurgan против главного стража.",
   "advancements.slavicmyths.grey_wolf_likho.title": "По следу Лиха",
   "advancements.slavicmyths.grey_wolf_likho.description": "Завершите и сдайте grey_wolf_likho против связанного Лиха.",
-  "tales.group.peaceful": "Мирная жизнь",
-  "tales.group.exploration": "Исследование мира",
-  "tales.group.combat": "Сражения",
-  "tales.group.stories": "Сказочные истории",
+  "tales.group.peaceful": "Хозяйство и быт",
+  "tales.group.exploration": "Путешествия и открытия",
+  "tales.group.combat": "Сражения и боссы",
+  "tales.group.stories": "Сказания и союзники",
   "advancements.slavicmyths.yaga_thread_earned.title": "Путеводный клубок",
   "advancements.slavicmyths.yaga_thread_earned.description": "Завершите второе основное поручение Яги и получите клубок.",
   "guide.brewing.title": "Пивоварение: полный цикл",
@@ -8306,5 +8306,10 @@
   "block.slavicmyths.deep_island_stone_slab": "Плита из глубинного камня",
   "block.slavicmyths.deep_island_stone_stairs": "Ступени из глубинного камня",
   "block.slavicmyths.deep_island_stone_wall": "Ограда из глубинного камня",
-  "biome.slavicmyths.deep_islands": "Глубинные острова"
+  "biome.slavicmyths.deep_islands": "Глубинные острова",
+  "advancement.slavicmyths.craft_earth_world.title": "Хранитель земного царства",
+  "advancement.slavicmyths.craft_earth_world.description": "Самостоятельно изготовьте все четыре части брони земного мира.",
+  "advancement.slavicmyths.craft_sisters_armor.title": "Склонивший бедствия на колени",
+  "advancement.slavicmyths.craft_sisters_armor.description": "Самостоятельно изготовьте шлем Ледеи, нагрудник Гнетеи, поножи Агнеи и сапоги Трясеи.",
+  "tales.group.crafting": "Ремёсла и магия"
 }

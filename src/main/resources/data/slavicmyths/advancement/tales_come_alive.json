@@ -10,7 +10,7 @@
     ]
   ],
   "rewards": {},
-  "parent": "slavicmyths:root",
+  "parent": "slavicmyths:tab_stories",
   "display": {
     "icon": {
       "id": "slavicmyths:lore_book"

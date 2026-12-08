@@ -5866,10 +5866,10 @@
   "advancements.slavicmyths.grey_wolf_kurgan.description": "Complete and claim grey_wolf_kurgan against the main guardian.",
   "advancements.slavicmyths.grey_wolf_likho.title": "On Likho's trail",
   "advancements.slavicmyths.grey_wolf_likho.description": "Complete and claim grey_wolf_likho against the bound Likho.",
-  "tales.group.peaceful": "Peaceful life",
-  "tales.group.exploration": "World exploration",
-  "tales.group.combat": "Combat",
-  "tales.group.stories": "Fairy-tale stories",
+  "tales.group.peaceful": "Household and daily life",
+  "tales.group.exploration": "Travel and discoveries",
+  "tales.group.combat": "Combat and bosses",
+  "tales.group.stories": "Tales and allies",
   "advancements.slavicmyths.yaga_thread_earned.title": "The guiding thread",
   "advancements.slavicmyths.yaga_thread_earned.description": "Complete Yaga's second main task and receive the guiding thread.",
   "guide.brewing.title": "Brewing: the full process",
@@ -8290,5 +8290,10 @@
   "block.slavicmyths.deep_island_stone_slab": "Deep Island Stone Slab",
   "block.slavicmyths.deep_island_stone_stairs": "Deep Island Stone Stairs",
   "block.slavicmyths.deep_island_stone_wall": "Deep Island Stone Wall",
-  "biome.slavicmyths.deep_islands": "Deep Islands"
+  "biome.slavicmyths.deep_islands": "Deep Islands",
+  "advancement.slavicmyths.craft_earth_world.title": "Guardian of the Earthly Realm",
+  "advancement.slavicmyths.craft_earth_world.description": "Craft each of the four Earth World armor pieces yourself.",
+  "advancement.slavicmyths.craft_sisters_armor.title": "Calamities brought to their knees",
+  "advancement.slavicmyths.craft_sisters_armor.description": "Forge Ledeya's helmet, Gneteya's chestplate, Agneya's leggings and Tryaseya's boots yourself.",
+  "tales.group.crafting": "Crafts and magic"
 }
