@@ -51,7 +51,7 @@ public final class HunterCombat {
     }
     private static void secondary(ServerPlayer p,LivingEntity t,float amount){
         if(amount<=0||!valid(p,t)||!SECONDARY.add(p.getUUID()))return;
-        try{t.hurt(MythDamageSources.periodic("reward_sweep",p),amount);}finally{SECONDARY.remove(p.getUUID());}
+        try{double boost=passives(p).stream().filter(k->k.mechanic().equals("elemental_bonus")).mapToDouble(HunterClasses.Skill::power).sum();t.hurt(MythDamageSources.periodic("reward_sweep",p),amount*(float)(1+boost));}finally{SECONDARY.remove(p.getUUID());}
     }
     private static boolean weaponHit(ServerPlayer p,DamageSource source){
         if(SECONDARY.contains(p.getUUID())||ClassUltimateRuntime.secondary(p)||DruzhinnikCombat.secondary(p))return false;
@@ -125,7 +125,7 @@ public final class HunterCombat {
         if(armed(p,"orbit")&&p.tickCount%20==0){var targets=enemies(p,12);if(!targets.isEmpty())copies(p,targets.getFirst(),(float)p.getAttributeValue(Attributes.ATTACK_DAMAGE),2,"orbit");}
         if(armed(p,"root_zone")&&p.tickCount%40==0)for(var t:enemies(p,6))HunterEffects.trap(p,t,40);
         for(var skill:passives(p))if(skill.mechanic().equals("out_regen")&&p.tickCount%40==0&&now(p)-state(p).getLong("LastCombat")>200)p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,60,0,false,false));
-        modifier(p,Attributes.ATTACK_SPEED,"active_speed",armed(p,"mobility")?power(p,"mobility"):0,true);
+        if(p.tickCount%5==0)modifier(p,Attributes.ATTACK_SPEED,"active_speed",armed(p,"mobility")?power(p,"mobility"):0,true);
     }
     @SubscribeEvent public static void attack(AttackEntityEvent e){
         if(e.getEntity() instanceof ServerPlayer p&&node(p)!=null&&armed(p,"stealth")){arm(p,"ambush_hit",2,1);clearStealth(p);}
@@ -228,10 +228,10 @@ public final class HunterCombat {
     }
     public static double dodgeChance(ServerPlayer p,DamageSource source){
         if(!DruzhinnikCombat.direct(p,source))return 0;
-        return passives(p).stream().filter(s->s.mechanic().equals("dodge")||s.mechanic().equals("dodge_regen")||s.mechanic().equals("dodge_stealth")).mapToDouble(s->s.mechanic().equals("dodge")?s.chance():.08).sum();
+        return passives(p).stream().filter(s->s.mechanic().equals("dodge")||s.mechanic().equals("dodge_regen")||s.mechanic().equals("dodge_stealth")||s.mechanic().equals("dodge_copy")).mapToDouble(s->s.mechanic().equals("dodge")?s.chance():.08).sum();
     }
     public static void dodged(ServerPlayer p,DamageSource source){
-        for(var s:passives(p))if(s.mechanic().equals("dodge_regen")&&trigger(p,s))p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,s.duration(),0));else if(s.mechanic().equals("dodge_stealth")&&trigger(p,s))stealth(p,s.duration(),false);
+        for(var s:passives(p))if(s.mechanic().equals("dodge_regen")&&trigger(p,s))p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,s.duration(),0));else if(s.mechanic().equals("dodge_stealth")&&trigger(p,s))stealth(p,s.duration(),false);else if(s.mechanic().equals("dodge_copy")&&source.getEntity() instanceof LivingEntity t&&valid(p,t)&&trigger(p,s)&&!p.getMainHandItem().isEmpty())DruzhinnikSummons.blade(p,t,(float)(p.getAttributeValue(Attributes.ATTACK_DAMAGE)*s.power()),0,false);
     }
     public static float penetration(DamageSource source,LivingEntity t){
         if(!(source.getEntity() instanceof ServerPlayer p)||node(p)==null||!weaponHit(p,source))return 0;
