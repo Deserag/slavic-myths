@@ -10,8 +10,8 @@ public final class CelestialGroveProfile {
     private static final long SALT = 0x32579BA8CD61EF04L;
     public record Island(int x,int z,int radius,int surface,int depth,long seed) {}
     public record Column(int bottomY,int topY) implements EndTerrainProfile.Column {}
-    public record Plan(EndRegionLayout.Region region,List<Island> islands) implements EndTerrainProfile {
-        public Plan { islands=List.copyOf(islands); }
+    public record Plan(EndRegionLayout.Region region,List<Island> islands,List<CelestialRootLayout.Bridge> bridges) implements EndTerrainProfile {
+        public Plan { islands=List.copyOf(islands); bridges=List.copyOf(bridges); }
         @Override public Optional<CelestialGroveProfile.Column> columnAt(int x,int z) {
             if(!region.contains(x,z)) return Optional.empty();
             for(var island:islands) {
@@ -34,7 +34,8 @@ public final class CelestialGroveProfile {
             islands.add(new Island(x+(int)Math.round(Math.cos(a)*d),z+(int)Math.round(Math.sin(a)*d),
                 random.nextInt(32,61),random.nextInt(55,109),random.nextInt(21,38),random.nextLong()));
         }
-        return new Plan(r,islands);
+        var draft=new Plan(r,islands,List.of());
+        return new Plan(r,islands,CelestialRootLayout.bridges(draft));
     }
     private static Column sample(Island island,int x,int z) {
         double dx=(double)x-island.x(),dz=(double)z-island.z();

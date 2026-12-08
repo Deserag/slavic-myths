@@ -16,7 +16,7 @@ public final class CelestialGroveBlocks {
     public static final DeferredHolder<Block,Block> OVERGROWN=add("overgrown_grove_stone",()->new Block(stone()));
     public static final DeferredHolder<Block,Block> MOSS=add("luminous_grove_moss",()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).lightLevel(s->2)));
     public static final DeferredHolder<Block,Block> ROOT=add("grove_roots",()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
-    public static final DeferredHolder<Block,Block> LOG=add("grove_log",()->new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
+    public static final DeferredHolder<Block,Block> LOG=add("grove_log",()->new GroveLogBlock(false,false));
     public static final DeferredHolder<Block,Block> PLANKS=add("grove_planks",()->new Block(wood()));
     public static final DeferredHolder<Block,Block> SLAB=add("grove_slab",()->new SlabBlock(wood()));
     public static final DeferredHolder<Block,Block> STAIRS=add("grove_stairs",()->new StairBlock(PLANKS.get().defaultBlockState(),wood()));
@@ -27,6 +27,18 @@ public final class CelestialGroveBlocks {
     public static final DeferredHolder<Block,Block> FERN=add("grove_fern",()->new SilentFloraBlock(plant()));
     public static final DeferredHolder<Block,Block> GRASS=add("celestial_grass",()->new SilentFloraBlock(plant().lightLevel(s->2)));
     public static final DeferredHolder<Block,Block> FLOWER=add("grove_flower",()->new SilentFloraBlock(plant().lightLevel(s->5)));
+
+    public static final DeferredHolder<Block,Block> WOOD=add("grove_wood",()->new GroveLogBlock(true,false));
+    public static final DeferredHolder<Block,Block> STRIPPED_LOG=add("grove_stripped_log",()->new GroveLogBlock(false,true));
+    public static final DeferredHolder<Block,Block> STRIPPED_WOOD=add("grove_stripped_wood",()->new GroveLogBlock(true,true));
+    public static final DeferredHolder<Block,Block> GATE=add("grove_fence_gate",()->new FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.OAK,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)));
+    public static final DeferredHolder<Block,Block> DOOR=add("grove_door",()->new DoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.OAK,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)));
+    public static final DeferredHolder<Block,Block> TRAPDOOR=add("grove_trapdoor",()->new TrapDoorBlock(net.minecraft.world.level.block.state.properties.BlockSetType.OAK,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
+    public static final DeferredHolder<Block,Block> BUTTON=add("grove_button",()->new ButtonBlock(net.minecraft.world.level.block.state.properties.BlockSetType.OAK,30,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_BUTTON)));
+    public static final DeferredHolder<Block,Block> PLATE=add("grove_pressure_plate",()->new PressurePlateBlock(net.minecraft.world.level.block.state.properties.BlockSetType.OAK,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)));
+    public static final DeferredHolder<Block,Block> GIANT_SAPLING=add("celestial_giant_sapling",()->new GroveSaplingBlock("celestial_giant"));
+    public static final DeferredHolder<Block,Block> WILLOW_SAPLING=add("azure_willow_sapling",()->new GroveSaplingBlock("azure_willow"));
+    public static final DeferredHolder<Block,Block> SPIRE_SAPLING=add("star_conifer_sapling",()->new GroveSaplingBlock("star_conifer"));
 
     public static boolean substrate(BlockState state) {
         return state.is(STONE.get())||state.is(POROUS.get())||state.is(OVERGROWN.get())||state.is(MOSS.get());

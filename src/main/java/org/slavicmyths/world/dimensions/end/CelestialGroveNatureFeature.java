@@ -29,9 +29,21 @@ public final class CelestialGroveNatureFeature extends Feature<NoneFeatureConfig
                         if(col!=null&&col.solid(y)) continue;
                         var part=tree.partAt(x,y,z);
                         if(part==CelestialTreeLayout.Part.ROOT && (col==null || y!=col.topY()+1)) continue;
-                        var state=treeState(tree,part);
+                        var state=GroveTreeStates.state(tree,part);
                         if(state!=null) placed|=EndNaturePlacement.placeIfAir(world,new BlockPos(x,y,z),state);
                     }
+                }
+            }
+        }
+        for(var bridge:plan.bridges()) {
+            for(var step:bridge.steps()) {
+                for(int offset=-1;offset<=1;offset++) {
+                    int x=step.x()+(bridge.alongX()?0:offset);
+                    int z=step.z()+(bridge.alongX()?offset:0);
+                    if(x<area.x()||x>area.x()+15||z<area.z()||z>area.z()+15||!plan.region().contains(x,z)) continue;
+                    var col=plan.columnAt(x,z).orElse(null);
+                    if(col!=null&&col.topY()>=step.y()) continue;
+                    placed|=EndNaturePlacement.placeIfAir(world,new BlockPos(x,step.y(),z),CelestialGroveBlocks.ROOT.get().defaultBlockState());
                 }
             }
         }
@@ -50,6 +62,12 @@ public final class CelestialGroveNatureFeature extends Feature<NoneFeatureConfig
             }
             var bottom=new BlockPos(x,c.bottomY(),z);
             if(CelestialGroveBlocks.substrate(world.getBlockState(bottom))) {
+                int rootLength=CelestialRootLayout.rootLength(seed,x,z);
+                for(int i=1;i<=rootLength;i++) {
+                    if(!EndNaturePlacement.placeIfAir(world,bottom.below(i),CelestialGroveBlocks.ROOT.get().defaultBlockState())) break;
+                    placed=true;
+                }
+                if(rootLength>0) continue;
                 double n=DeterministicNoise.sample(seed^0x96B7E2L,x,z,1);
                 int length=n>0.93D?3+Math.floorMod(x+z,6):0;
                 for(int i=1;i<=length;i++) {
@@ -59,20 +77,5 @@ public final class CelestialGroveNatureFeature extends Feature<NoneFeatureConfig
             }
         }
         return placed;
-    }
-    private static BlockState treeState(CelestialTreeLayout.Tree tree,CelestialTreeLayout.Part part) {
-        return switch(part) {
-            case NONE -> null;
-            case LOG -> CelestialGroveBlocks.LOG.get().defaultBlockState();
-            case BRANCH_X -> CelestialGroveBlocks.LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.X);
-            case BRANCH_Z -> CelestialGroveBlocks.LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z);
-            case ROOT -> CelestialGroveBlocks.ROOT.get().defaultBlockState();
-            case TENDRIL -> ForgottenLandBlocks.VINE.get().defaultBlockState();
-            case LEAF -> (switch(tree.species()) {
-                case GIANT -> CelestialGroveBlocks.GIANT_LEAVES;
-                case WILLOW -> CelestialGroveBlocks.WILLOW_LEAVES;
-                case SPIRE -> CelestialGroveBlocks.SPIRE_LEAVES;
-            }).get().defaultBlockState().setValue(LeavesBlock.PERSISTENT,true);
-        };
     }
 }

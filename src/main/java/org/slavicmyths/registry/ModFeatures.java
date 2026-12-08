@@ -27,6 +27,9 @@ public final class ModFeatures {
             FEATURES.register("star_wasteland_nature", org.slavicmyths.world.dimensions.end.StarWastelandNatureFeature::new);
     public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature> CELESTIAL_GROVE_NATURE =
             FEATURES.register("celestial_grove_nature", org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature::new);
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> CELESTIAL_GIANT_SAPLING=FEATURES.register("celestial_giant_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.GIANT));
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> AZURE_WILLOW_SAPLING=FEATURES.register("azure_willow_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.WILLOW));
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> STAR_CONIFER_SAPLING=FEATURES.register("star_conifer_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.SPIRE));
     private ModFeatures() { }
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BATHHOUSE = FEATURES.register("bathhouse", () -> new org.slavicmyths.world.HomesteadFeature(false));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OLD_BARN = FEATURES.register("old_barn", () -> new org.slavicmyths.world.HomesteadFeature(true));

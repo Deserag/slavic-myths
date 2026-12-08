@@ -60,14 +60,20 @@ public final class CelestialTreeLayout {
         if(col==null) return null;
         int choice=r.nextInt(10);
         Species species=choice<3?Species.GIANT:choice<7?Species.WILLOW:Species.SPIRE;
-        int height=switch(species) {case GIANT->r.nextInt(18,31);case WILLOW->r.nextInt(12,21);case SPIRE->r.nextInt(10,19);};
-        int radius=switch(species) {case GIANT->r.nextInt(9,12);case WILLOW->r.nextInt(7,10);case SPIRE->r.nextInt(4,7);};
+        var result=createTree(x,col.topY()+1,z,species,r);
+        int radius=result.radius();
         if(!p.region().contains(x-radius,z-radius)||!p.region().contains(x+radius,z+radius)) return null;
         for(int[] d:new int[][]{{2,0},{-2,0},{0,2},{0,-2}}) {
             var c=p.columnAt(x+d[0],z+d[1]).orElse(null);
             if(c==null||Math.abs(c.topY()-col.topY())>2) return null;
         }
-        return new Tree(x,col.topY()+1,z,height,radius,species,seed);
+        return result;
+    }
+
+    public static Tree createTree(int x,int y,int z,Species species,SplittableRandom r) {
+        int height=switch(species) {case GIANT->r.nextInt(18,31);case WILLOW->r.nextInt(12,21);case SPIRE->r.nextInt(10,19);};
+        int radius=switch(species) {case GIANT->r.nextInt(9,12);case WILLOW->r.nextInt(7,10);case SPIRE->r.nextInt(4,7);};
+        return new Tree(x,y,z,height,radius,species,r.nextLong());
     }
     private CelestialTreeLayout() {}
 }
