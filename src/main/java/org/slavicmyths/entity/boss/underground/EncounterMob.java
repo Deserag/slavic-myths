@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.boss.underground;
 
 import org.slavicmyths.underground.EncounterPopulation;
+import org.slavicmyths.combat.NativeIdleNeutralIntent;
 
 import java.util.*;
 import net.minecraft.core.*;
@@ -18,7 +19,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import org.slavicmyths.industry.ChudPerson;
 /** Local, server authoritative attack phases. No terrain edits, world scans or client hits. */
-public abstract class EncounterMob extends Monster {
+public abstract class EncounterMob extends Monster implements NativeIdleNeutralIntent {
  public enum Action {IDLE,ALERT,MELEE,MINER_HEAVY,LUNGE,BURROW,THROW,SPIKES,COIN_WAVE,TREMOR,HEAVY,CHARGE,RAGE,RECOVER}
  private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(EncounterMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(EncounterMob.class,EntityDataSerializers.LONG);
@@ -32,6 +33,7 @@ public abstract class EncounterMob extends Monster {
  protected int leash(){return 22;}
  protected boolean neutral(){return false;}
  public boolean combatNeutral(){return neutral();}
+ @Override public boolean hasIdleNeutralIntent(){return combatNeutral()&&getTarget()==null;}
  public boolean isAlliedTo(Entity e){return e instanceof EncounterMob||super.isAlliedTo(e);}
  protected void registerGoals(){org.slavicmyths.entity.boss.underground.ai.UndergroundGoals.install(this,goalSelector,targetSelector,this::neutral,this::validTarget);}
  protected boolean validTarget(LivingEntity t){return org.slavicmyths.entity.boss.underground.ai.UndergroundTargeting.valid(this,t,()->home,this::leash);}

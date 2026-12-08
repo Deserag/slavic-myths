@@ -33,14 +33,14 @@ public final class CombatTargeting {
         if(e instanceof NativeBiomeCombatIntent nativeRole)return nativeRole.biomeCombatIntent();
         Intent settlementRole=SettlementCombatPolicy.intent(e);
         if(settlementRole!=null)return settlementRole;
-        if(e instanceof org.slavicmyths.entity.boss.underground.EncounterMob m&&m.combatNeutral()&&m.getTarget()==null)return Intent.NEUTRAL;
+        if(e instanceof NativeIdleNeutralIntent m&&m.hasIdleNeutralIntent())return Intent.NEUTRAL;
         if(e instanceof net.minecraft.world.entity.animal.IronGolem)return Intent.DEFENDER;
         if(e instanceof NeutralMob n)return n.getRemainingPersistentAngerTime()>0?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof LandSpiritEntity s){if(s.morState()==1)return Intent.NEUTRAL;if(s.morState()==2)return Intent.HOSTILE;}
         if(bossMode(e)&&e.getType().is(BOSS))return Intent.HOSTILE;
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
-        if(e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied())return Intent.DEFENDER;
+        if(e instanceof NativeAlliedDefenderIntent r&&r.hasAlliedDefenderIntent())return Intent.DEFENDER;
         if(e instanceof LandSpiritEntity spirit && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && spirit.usesOrdinarySpiritIntent())return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
         if(e.getType().is(HOSTILE)||e instanceof Enemy)return Intent.HOSTILE;
         return Intent.NEUTRAL;
