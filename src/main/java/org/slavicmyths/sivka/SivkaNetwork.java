@@ -13,8 +13,7 @@ public final class SivkaNetwork {
         public Type<Input> type(){return TYPE;}
     }
     public static void register(RegisterPayloadHandlersEvent e){e.registrar("1.6").playToServer(Input.TYPE,Input.CODEC,(i,c)->{
-        if(!(c.player() instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator()||!(p.getVehicle() instanceof SivkaEntity h)||h.getId()!=i.entity||!h.owns(p)||!Float.isFinite(i.forward)||!Float.isFinite(i.strafe)||!Float.isFinite(i.yaw)||Math.abs(i.forward)>1||Math.abs(i.strafe)>1)return;
-        h.input(i);
+        SivkaInputHandler.handle(c.player(),i);
     });}
     private SivkaNetwork(){}
 }

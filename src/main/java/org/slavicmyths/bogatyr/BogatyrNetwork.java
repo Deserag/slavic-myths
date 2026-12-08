@@ -13,6 +13,6 @@ public final class BogatyrNetwork {
         public static final StreamCodec<FriendlyByteBuf,Call> CODEC=StreamCodec.of((b,p)->b.writeVarInt(p.action),b->new Call(b.readVarInt()));
         public Type<Call> type(){return TYPE;}
     }
-    public static void register(RegisterPayloadHandlersEvent e){e.registrar("1.7.1").playToServer(Call.TYPE,Call.CODEC,(payload,c)->{if(!(c.player() instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator())return;if(payload.action==0){long now=p.level().getGameTime();var n=p.getPersistentData();if(n.getLong("BogatyrCallLast")+20>now)return;n.putLong("BogatyrCallLast",now);BogatyrLedger.call(p);}else if(payload.action==2){long now=p.level().getGameTime();var n=p.getPersistentData();if(n.getLong("BogatyrCallLast")+20>now)return;n.putLong("BogatyrCallLast",now);org.slavicmyths.marinka.WitchYard.call(p);}else if(payload.action==1){for(var b:p.level().getEntitiesOfClass(IdolishcheEntity.class,p.getBoundingBox().inflate(12),b->b.grabbed(p)))b.struggle(p);}});}
+    public static void register(RegisterPayloadHandlersEvent e){e.registrar("1.7.1").playToServer(Call.TYPE,Call.CODEC,(payload,c)->{BogatyrCallHandler.handle(c.player(),payload);});}
     private BogatyrNetwork(){}
 }
