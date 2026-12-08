@@ -92,9 +92,13 @@ public final class DeadBogWispEntity extends PathfinderMob {
             if(!world.hasChunkAt(column))continue;
             int y=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
             BlockPos p=new BlockPos(x,y,z);
-            if(Math.abs(y-getY())>4||!world.getBiome(p).is(OverworldBiomeCatalog.DEAD_BOG)
+            var mire=DeadBogContent.get("deadbog_mire");
+            // MOTION_BLOCKING_NO_LEAVES can stop below non-colliding mire.
+            // Move the flight target above up to two natural mire layers.
+            for(int layer=0;layer<2&&world.getBlockState(p).is(mire);layer++)p=p.above();
+            if(Math.abs(p.getY()-getY())>4||!world.getBiome(p).is(OverworldBiomeCatalog.DEAD_BOG)
                     ||!world.getBlockState(p).isAir()||!world.getBlockState(p.above()).isAir())continue;
-            boolean hazard=world.getBlockState(p.below()).is(DeadBogContent.get("deadbog_mire"))
+            boolean hazard=world.getBlockState(p.below()).is(mire)
                     ||world.getFluidState(p.below()).is(FluidTags.WATER);
             double value=(hazard?8:0)+random.nextDouble()*2;
             if(player!=null)value+=Math.min(14,Math.sqrt(player.distanceToSqr(Vec3.atCenterOf(p))))*.35;
