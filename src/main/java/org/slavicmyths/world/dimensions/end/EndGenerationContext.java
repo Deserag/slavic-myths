@@ -41,6 +41,7 @@ public final class EndGenerationContext {
                 case OBSIDIAN_RIDGES -> ObsidianRidgeProfile.create(region);
                 case FORGOTTEN_LANDS -> ForgottenLandProfile.create(region);
                 case STAR_WASTELAND -> StarWastelandProfile.create(region);
+                case CELESTIAL_GROVE -> CelestialGroveProfile.create(region);
                 default -> throw new IllegalArgumentException("No terrain profile: " + region.kind());
             };
             plans.put(key, result);

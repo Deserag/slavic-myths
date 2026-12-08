@@ -25,6 +25,8 @@ public final class ModFeatures {
             FEATURES.register("forgotten_land_nature", org.slavicmyths.world.dimensions.end.ForgottenLandNatureFeature::new);
     public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.StarWastelandNatureFeature> STAR_WASTELAND_NATURE =
             FEATURES.register("star_wasteland_nature", org.slavicmyths.world.dimensions.end.StarWastelandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature> CELESTIAL_GROVE_NATURE =
+            FEATURES.register("celestial_grove_nature", org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature::new);
     private ModFeatures() { }
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BATHHOUSE = FEATURES.register("bathhouse", () -> new org.slavicmyths.world.HomesteadFeature(false));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OLD_BARN = FEATURES.register("old_barn", () -> new org.slavicmyths.world.HomesteadFeature(true));
