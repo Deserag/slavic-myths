@@ -1,0 +1,15 @@
+# Entity and transport presentation — main
+
+Baseline 7a795d39d6c3b6a70c9b034862631e1b06437a9b. Scope: entity/transport presentation only. Equipment, item models, RPG, production UI and other Codex-owned registrations are not moved. Preserve native registration order and IDs, textures, animation timing, geometry, sounds and common/client distribution boundaries. No new event subscriptions. Manual builds, tests, game and visual/audio acceptance remain deferred.
+
+## Checklist
+
+- [x] Inventory shared ClientSetup (581 lines): mixed explicit listener registration, direct entity renderers, layer definitions, item properties, menus and extensions. Shared dispatcher stays in place; only narrow entity-owned slices.
+- [x] SistersClientBindings owns 17 sister/Viy renderer bindings and 4 layer definitions; preserve the intervening Posad projectile registration at its original position. Three identical renderer/layer locations are single-source constants, with unchanged resource namespace/path/layer. Ledeya native constant retained.
+- [x] MorovoyRavenClientBindings owns the four raven family renderer bindings.
+- [ ] Continue entity renderer groups and explicit listener ownership; account for existing source gates before moving assertions.
+- [ ] Review model/animation common helpers and transport render boundaries; preserve approved ship visuals.
+- [ ] Review entity sound playback and lifecycle boundaries.
+- [ ] Final source dependency/registration/resource review, deferred build and visual/audio acceptance.
+
+Source preparation reversed delegate replacements to the exact baseline ClientSetup. Existing listener method references, resource files, all renderer implementations and equipment/production registration remain unchanged. No manual build or tests executed.
