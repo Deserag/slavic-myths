@@ -18,3 +18,9 @@ Scope: feature/end-expansion only; all eight source-level biome slices. No chang
 ## Open acceptance
 
 Full checkout still blocked locally by DNS (git ls-remote github.com fails). Do not claim CI or native runtime PASS without recorded status. Check actual water ticks and flow at chunk boundaries, old-chunk borders, vanilla End compatibility including cities and gateways, light propagation, giant plants and grove growth, model render, creative tabs, cave access and performance. Grove boats/signs and complete leaf decay are deferred feature follow-ups; no new gameplay content during this audit. Actual game acceptance remains NOT_RUN.
+
+## CI run 1 and biome tag correction
+
+[Run 47997248194](https://github.com/Deserag/slavic-myths/actions/runs/47997248194), commit 878b2f3: contracts job completed SUCCESS. Resource graph PASS biomes=8 blocks=101 models=269 textures=80. All nine Java 21 checks PASS, including expanded lake sample (41,179,080 checks, 240 regions, 745 waterfalls) and all 168 Crimson shape combinations within CrimsonArchipelagoCheck. Native-build was still in progress at the time of this entry.
+
+Additional inspection found minecraft:is_end listed only five custom biomes. Added the three missing memberships without replacing vanilla tag values, and extended the resource gate to detect future omissions. This does not intentionally enable End cities in all custom biomes; native structure placement on vanilla regions is unchanged. Game verification remains open.
