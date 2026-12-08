@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.nether.navya;
 
+import org.slavicmyths.combat.NativeBiomeCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import org.slavicmyths.navya.NavyaContent;
 import org.slavicmyths.navya.NavyaSounds;
 import org.slavicmyths.navya.NavyaTiming;
@@ -28,7 +30,11 @@ import net.minecraft.world.phys.Vec3;
 import org.slavicmyths.navya.NavyaContent.Kind;
 
 /** Shared protocol, distinct attack selection and movement for each inhabitant. */
-public final class NavyaMob extends PathfinderMob {
+public final class NavyaMob extends PathfinderMob implements NativeBiomeCombatIntent {
+    @Override public Intent biomeCombatIntent() {
+        return kind==Kind.WISP?Intent.PEACEFUL:Intent.HOSTILE;
+    }
+
     public enum Action { IDLE,MELEE,SHOT,ROOTS,DASH,THROW,SUMMON,PHASE }
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(NavyaMob.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(NavyaMob.class,EntityDataSerializers.LONG);

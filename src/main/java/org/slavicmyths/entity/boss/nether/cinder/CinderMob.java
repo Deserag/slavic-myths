@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.nether.cinder;
 
+import org.slavicmyths.combat.NativeBiomeCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import org.slavicmyths.blackcinder.CinderBlocks;
 import org.slavicmyths.blackcinder.CinderConfig;
 import org.slavicmyths.blackcinder.CinderContent;
@@ -31,7 +33,11 @@ import net.minecraft.world.phys.*;
 import org.slavicmyths.blackcinder.CinderContent.Kind;
 
 /** Authoritative finite attacks; entity-local work, never world/chunk searches. */
-public final class CinderMob extends PathfinderMob {
+public final class CinderMob extends PathfinderMob implements NativeBiomeCombatIntent {
+    @Override public Intent biomeCombatIntent() {
+        return switch(kind){case SPARKLING->Intent.PEACEFUL;case ASH_SPIRIT->getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;default->Intent.HOSTILE;};
+    }
+
  public enum Action { IDLE,BITE,CLAW,COAL,SMOKE,PULSE,RING,SPIKES,SHIFT,VORTEX,PHASE }
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(CinderMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(CinderMob.class,EntityDataSerializers.LONG);

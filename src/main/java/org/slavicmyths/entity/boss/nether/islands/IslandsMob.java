@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.nether.islands;
 
+import org.slavicmyths.combat.NativeBiomeCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import org.slavicmyths.burningislands.IslandsSounds;
 import org.slavicmyths.burningislands.MagmaCombat;
 import org.slavicmyths.burningislands.MagmaEncounters;
@@ -25,7 +27,11 @@ import org.slavicmyths.burningislands.IslandsContent.Kind;
 import org.slavicmyths.burningislands.MagmaCombat.Action;
 
 /** Neutral until actually hurt. Entity-local, server-owned casts; no terrain editing or summons. */
-public final class IslandsMob extends PathfinderMob {
+public final class IslandsMob extends PathfinderMob implements NativeBiomeCombatIntent {
+    @Override public Intent biomeCombatIntent() {
+        return getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;
+    }
+
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(IslandsMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(IslandsMob.class,EntityDataSerializers.LONG);
  private static final EntityDataAccessor<Boolean> SECOND=SynchedEntityData.defineId(IslandsMob.class,EntityDataSerializers.BOOLEAN);

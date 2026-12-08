@@ -1,5 +1,7 @@
 package org.slavicmyths.losthalls;
 
+import org.slavicmyths.combat.NativeBiomeCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
@@ -20,7 +22,11 @@ import net.minecraft.world.level.*;
 import org.slavicmyths.losthalls.HallsContent.Kind;
 
 /** Five distinct roles; all decisions/inventory changes are server owned. */
-public final class HallsMob extends TamableAnimal {
+public final class HallsMob extends TamableAnimal implements NativeBiomeCombatIntent {
+    @Override public Intent biomeCombatIntent() {
+        return switch(kind){case GRIBOSHMYG->Intent.PEACEFUL;case GULOKRYL->isTame()?Intent.DEFENDER:Intent.NEUTRAL;case EKHOVIK->getTarget()==null?Intent.NEUTRAL:Intent.HOSTILE;default->Intent.HOSTILE;};
+    }
+
  private static final EntityDataAccessor<Integer> VARIANT=SynchedEntityData.defineId(HallsMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Integer> CAST=SynchedEntityData.defineId(HallsMob.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(HallsMob.class,EntityDataSerializers.LONG);
