@@ -8,7 +8,9 @@ public final class ClassTreeLayout {
     public record Node(String id,int x,int y,String parent) { }
     public record Tree(List<Node> nodes,int width,int height) { }
     public static final int SIZE=44,STEP_X=58,STEP_Y=74;
-    public static Tree create(String base) {
+    public static Tree create(String base){return create(base,base);}
+    public static Tree create(String base,String current) {
+        if(base.equals("druzhinnik")){var n=org.slavicmyths.rpg.classes.DruzhinnikClasses.ALL.getOrDefault(current,org.slavicmyths.rpg.classes.DruzhinnikClasses.ALL.get(base));var nodes=new ArrayList<Node>();nodes.add(new Node(n.id(),STEP_X*3/2,0,""));for(int i=0;i<4;i++)nodes.add(new Node(n.skills().get(i),i*STEP_X,STEP_Y,n.id()));return new Tree(List.copyOf(nodes),STEP_X*4,STEP_Y+SIZE);}
         var children=new LinkedHashMap<String,List<String>>();children.put(base,new ArrayList<>());
         for(var s:ClassDefinitions.SKILLS.values())if(s.base().equals(base)){children.computeIfAbsent(s.prerequisite().isEmpty()?base:s.prerequisite(),k->new ArrayList<>()).add(s.id());children.computeIfAbsent(s.id(),k->new ArrayList<>());}
         var nodes=new ArrayList<Node>();int[] leaf={0};place(base,"",0,children,nodes,leaf);

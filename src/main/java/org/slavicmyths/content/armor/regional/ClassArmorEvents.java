@@ -65,9 +65,9 @@ public final class ClassArmorEvents {
         var source=e.getSource();
         double rogue=worn(p,ROGUE,EquipmentSlot.CHEST)&&source.getEntity() instanceof LivingEntity attacker&&attacker!=p&&!magic(source)&&source.getDirectEntity()!=null?.15:0;
         double steppe=org.slavicmyths.content.armor.savanna.SteppeArmorEvents.dodgeChance(p,source);
-        double classChance=org.slavicmyths.rpg.classes.DruzhinnikFirstSkills.dodgeChance(p,source);
+        double classChance=org.slavicmyths.rpg.classes.DruzhinnikCombat.dodgeChance(p,source);
         if(rogue+steppe+classChance>0&&p.getRandom().nextDouble()<Math.min(1,rogue+steppe+classChance)){
-            e.setCanceled(true);p.serverLevel().sendParticles(ParticleTypes.SMOKE,p.getX(),p.getY()+.8,p.getZ(),8,.25,.35,.25,.01);
+            e.setCanceled(true);org.slavicmyths.rpg.classes.DruzhinnikCombat.dodged(p,source);p.serverLevel().sendParticles(ParticleTypes.SMOKE,p.getX(),p.getY()+.8,p.getZ(),8,.25,.35,.25,.01);
             if(steppe>0||classChance>0)p.displayClientMessage(Component.translatable("classes.slavicmyths.dodge_success"),true);
         }
     }

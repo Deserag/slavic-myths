@@ -36,7 +36,7 @@ public final class MilitiaAccessories {
     }
     private static boolean eligible(ServerPlayer p){return p!=null&&p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer);}
     private static boolean threat(ServerPlayer p,LivingEntity target){
-        return eligible(p)&&target!=null&&target!=p&&target.isAlive()&&target.level()==p.level()&&!summoned(target)
+        return p!=null&&p.isAlive()&&!p.isSpectator()&&target!=null&&target!=p&&target.isAlive()&&target.level()==p.level()&&!summoned(target)
             &&!(target instanceof Player)&&!(target instanceof AbstractVillager)&&!(target instanceof IronGolem)
             &&!(target instanceof TamableAnimal pet&&pet.isTame())
             &&CombatTargeting.canAttack(p,target)&&!CombatTargeting.sceneProtected(target)
@@ -52,7 +52,14 @@ public final class MilitiaAccessories {
         if(spawn(p,attacker,rare)){state.putLong(READY,now(p)+2400);p.getCooldowns().addCooldown(PeacefulAccessories.item("loyal_companion_belt"),2400);p.getCooldowns().addCooldown(PeacefulAccessories.item("voivode_belt"),2400);}
     }
     private static boolean spawn(ServerPlayer p,LivingEntity attacker,boolean rare){
-        ServerLevel l=p.serverLevel();int guards=rare?3:2,total=guards+(rare?1:0);
+        return spawnGroup(p,attacker,rare?3:2,rare?4:2,rare?900:600,false);
+    }
+    public static boolean spawnClass(ServerPlayer p,int count,int duration){
+        if(p==null||!p.isAlive()||p.isSpectator()||count<1||count>5)return false;
+        return spawnGroup(p,null,count,count,duration,true);
+    }
+    private static boolean spawnGroup(ServerPlayer p,LivingEntity attacker,int guards,int total,int duration,boolean classSource){
+        ServerLevel l=p.serverLevel();
         List<Mob> made=new ArrayList<>();Set<BlockPos> used=new HashSet<>();
         for(int i=0;i<total;i++){
             Mob m=i<guards?EntityType.VILLAGER.create(l):EntityType.IRON_GOLEM.create(l);
@@ -69,14 +76,15 @@ public final class MilitiaAccessories {
             }
             if(spot==null)return false;
             used.add(spot);
-            var n=m.getPersistentData();n.putUUID(OWNER,p.getUUID());n.putUUID(ATTACKER,attacker.getUUID());n.putLong(UNTIL,now(p)+(rare?900:600));
+            var n=m.getPersistentData();n.putUUID(OWNER,p.getUUID());if(attacker!=null)n.putUUID(ATTACKER,attacker.getUUID());n.putLong(UNTIL,now(p)+duration);
+            if(classSource){n.putString("WarriorSummonClass",org.slavicmyths.rpg.classes.DruzhinnikCombat.id(p));n.putFloat("WarriorSummonDamage",(float)Math.max(1,p.getAttributeValue(Attributes.ATTACK_DAMAGE)*.5));n.putBoolean("ClassXpArtificial",true);}
             m.setPersistenceRequired();m.setCanPickUpLoot(false);
             if(m instanceof Villager v){
                 v.setVillagerData(v.getVillagerData().setProfession(VillageRoles.ROLES.get("druzhinnik").get()));
                 v.setData(Military.ARCHETYPE,1);v.setData(Military.ACTION,1);
                 var hp=v.getAttribute(Attributes.MAX_HEALTH);if(hp!=null)hp.setBaseValue(30);v.setHealth(v.getMaxHealth());
                 v.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_SWORD));v.setDropChance(EquipmentSlot.MAINHAND,0);
-                v.getPersistentData().putUUID("GuardAggressor",attacker.getUUID());v.getPersistentData().putLong("GuardAggressorUntil",l.getGameTime()+1000);
+                if(attacker!=null){v.getPersistentData().putUUID("GuardAggressor",attacker.getUUID());v.getPersistentData().putLong("GuardAggressorUntil",l.getGameTime()+1000);}
             }else if(m instanceof IronGolem g)g.setPlayerCreated(true);
             made.add(m);
         }
@@ -92,7 +100,7 @@ public final class MilitiaAccessories {
     @SubscribeEvent public static void tick(EntityTickEvent.Post e){
         if(!(e.getEntity() instanceof Mob m)||!summoned(m)||!(m.level() instanceof ServerLevel l))return;
         ServerPlayer p=owner(m);var n=m.getPersistentData();
-        if(!eligible(p)||p.level()!=l||now(p)>=n.getLong(UNTIL)||m.distanceToSqr(p)>48*48){m.discard();return;}
+        if(p==null||!p.isAlive()||p.isSpectator()||(!n.contains("WarriorSummonClass")&&!eligible(p))||n.contains("WarriorSummonClass")&&!n.getString("WarriorSummonClass").equals(org.slavicmyths.rpg.classes.DruzhinnikCombat.id(p))||p.level()!=l||now(p)>=n.getLong(UNTIL)||m.distanceToSqr(p)>48*48){m.discard();return;}
         if(m.tickCount%5!=0)return;
         LivingEntity enemy=target(m,p,l);
         if(m instanceof Villager v){
@@ -101,7 +109,7 @@ public final class MilitiaAccessories {
             n.putUUID("GuardAggressor",enemy.getUUID());n.putLong("GuardAggressorUntil",l.getGameTime()+40);v.setLastHurtByMob(enemy);
             v.getLookControl().setLookAt(enemy,30,30);
             if(v.distanceToSqr(enemy)<=6.25&&v.hasLineOfSight(enemy)){
-                v.getNavigation().stop();if(l.getGameTime()>=n.getLong("MilitiaAttackAt")){n.putLong("MilitiaAttackAt",l.getGameTime()+24);v.swing(InteractionHand.MAIN_HAND);enemy.hurt(l.damageSources().mobAttack(v),5);}
+                v.getNavigation().stop();if(l.getGameTime()>=n.getLong("MilitiaAttackAt")){n.putLong("MilitiaAttackAt",l.getGameTime()+24);v.swing(InteractionHand.MAIN_HAND);enemy.hurt(l.damageSources().mobAttack(v),n.contains("WarriorSummonClass")?n.getFloat("WarriorSummonDamage"):5);}
             }else v.getNavigation().moveTo(enemy,1);
         }else if(m instanceof IronGolem g){g.setTarget(enemy);if(enemy==null&&g.distanceToSqr(p)>16)g.getNavigation().moveTo(p,1);}
     }

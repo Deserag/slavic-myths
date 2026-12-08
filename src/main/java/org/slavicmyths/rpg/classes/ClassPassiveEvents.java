@@ -33,6 +33,6 @@ public final class ClassPassiveEvents {
         if(!(e.getEntity() instanceof ServerPlayer p)||e.getNewDamage()<6||!p.isAlive())return;int rank=ClassState.passive(p,"survival_instinct");if(rank<=0||ClassState.remaining(p,"survival_instinct")>0)return;
         var skill=ClassDefinitions.SKILLS.get("survival_instinct");var speed=p.getAttribute(Attributes.MOVEMENT_SPEED);speed.removeModifier(INSTINCT);speed.addTransientModifier(new AttributeModifier(INSTINCT,skill.power(rank),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));p.getPersistentData().putLong("ClassInstinctUntil",ClassState.now(p)+skill.duration(rank));ClassState.cooldown(p,"survival_instinct",skill.cooldown(rank));ClassState.sync(p);
     }
-    public static void tick(ServerPlayer p){DruzhinnikFirstSkills.tick(p);if(p.getPersistentData().getLong("ClassInstinctUntil")<=ClassState.now(p)||ClassState.passive(p,"survival_instinct")==0)p.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(INSTINCT);}
+    public static void tick(ServerPlayer p){DruzhinnikCombat.tick(p);if(p.getPersistentData().getLong("ClassInstinctUntil")<=ClassState.now(p)||ClassState.passive(p,"survival_instinct")==0)p.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(INSTINCT);}
     private ClassPassiveEvents(){}
 }

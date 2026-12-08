@@ -21,7 +21,9 @@ public final class SteppeArmorEvents {
   var p=event.getEntity();if(p.level().isClientSide||!(event.getTarget() instanceof LivingEntity)||p.getAttackStrengthScale(.5F)<.9F)return;
   int pieces=SteppeArmor.count(p);boolean cloak=SteppeCloak.worn(p);
   boolean weapon=SteppeWeapons.isStandard(p.getMainHandItem())||SteppeWeapons.kind(p.getMainHandItem())==SteppeWeapons.Kind.JACKAL_DAGGERS;
-  if(!event.isCriticalHit()&&(pieces>0||cloak||weapon)&&p.getRandom().nextFloat()<.05F*(pieces+(cloak?1:0)+(weapon?1:0))){event.setCriticalHit(true);event.setDamageMultiplier(1.5F);event.setDisableSweep(true);}
+  double classChance=p instanceof ServerPlayer server&&event.getTarget() instanceof LivingEntity target?org.slavicmyths.rpg.classes.DruzhinnikCombat.criticalChance(server,target):0;
+  double chance=.05*(pieces+(cloak?1:0)+(weapon?1:0))+classChance;
+  if(!event.isCriticalHit()&&chance>0&&p.getRandom().nextDouble()<Math.min(1,chance)){event.setCriticalHit(true);event.setDamageMultiplier(1.5F);event.setDisableSweep(true);}
   if(pieces==4&&event.isCriticalHit())event.setDamageMultiplier(event.getDamageMultiplier()*1.25F);
  }
  @SubscribeEvent public static void visibility(LivingEvent.LivingVisibilityEvent event){
