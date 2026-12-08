@@ -62,6 +62,7 @@ public final class CelestialTreeLayout {
         Species species=choice<3?Species.GIANT:choice<7?Species.WILLOW:Species.SPIRE;
         var result=createTree(x,col.topY()+1,z,species,r);
         int radius=result.radius();
+        if(CelestialRootLayout.intersectsBridge(p,x,z,radius)) return null;
         if(!p.region().contains(x-radius,z-radius)||!p.region().contains(x+radius,z+radius)) return null;
         for(int[] d:new int[][]{{2,0},{-2,0},{0,2},{0,-2}}) {
             var c=p.columnAt(x+d[0],z+d[1]).orElse(null);

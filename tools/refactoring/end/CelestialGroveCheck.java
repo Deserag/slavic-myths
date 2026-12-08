@@ -41,6 +41,7 @@ public final class CelestialGroveCheck {
                     require(t.partAt(t.x(),t.y()+t.height(),t.z())==CelestialTreeLayout.Part.LOG,"trunk top");
                     require(r.contains(t.x()-t.radius(),t.z()-t.radius())&&r.contains(t.x()+t.radius(),t.z()+t.radius()),"tree bounds");
                     require(t.y()+t.height()+5<256,"build height");
+                    require(!CelestialRootLayout.intersectsBridge(p,t.x(),t.z(),t.radius()),"clear bridge corridor");
                     int bx=t.x()&~15,bz=t.z()&~15;
                     require(CelestialTreeLayout.forChunk(p,bx,bz).contains(t),"anchor chunk");
                     if(t.x()+t.radius()>=bx+16) {

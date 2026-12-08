@@ -28,7 +28,9 @@ public final class CelestialRootCheck {
                         steps++;
                         require(r.contains(s.x()-1,s.z()-1)&&r.contains(s.x()+1,s.z()+1),"region bound");
                         require(s.y()>0&&s.y()<256,"height");
-                        if(p.columnAt(s.x(),s.z()).isEmpty()) air++;
+                        var land=p.columnAt(s.x(),s.z()).orElse(null);
+                        if(land==null) air++;
+                        else require(s.y()>land.topY(),"clear deck above terrain");
                         if(prev!=null) {
                             require(Math.abs(s.x()-prev.x())+Math.abs(s.z()-prev.z())==1,"horizontal continuity");
                             require(Math.abs(s.y()-prev.y())<=1,"walkable slope");

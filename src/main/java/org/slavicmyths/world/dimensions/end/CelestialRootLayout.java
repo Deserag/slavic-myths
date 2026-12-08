@@ -42,12 +42,24 @@ public final class CelestialRootLayout {
                 double t=(j-a)/(double)(b-a);
                 int y=(int)Math.round(y0+(y1-y0)*t-5D*4D*t*(1D-t));
                 var p=line.get(j);
+                var land=column(plan,p);
+                if(land!=null) y=Math.max(y,land.topY()+1);
                 if(Math.abs(y-prev)>1||!plan.region().contains(p.x()-1,p.z()-1)||!plan.region().contains(p.x()+1,p.z()+1)) {clear=false;break;}
                 steps.add(new Step(p.x(),y,p.z()));prev=y;
             }
             if(clear) result.add(new Bridge(dx>=dz,steps));
         }
         return List.copyOf(result);
+    }
+
+    /** Keep full crown footprints away from bridge decks and their approaches. */
+    public static boolean intersectsBridge(CelestialGroveProfile.Plan plan,int x,int z,int radius) {
+        for(var bridge:plan.bridges()) {
+            for(var step:bridge.steps()) {
+                if(Math.abs((long)x-step.x())<=radius+2L&&Math.abs((long)z-step.z())<=radius+2L) return true;
+            }
+        }
+        return false;
     }
 
     private static CelestialGroveProfile.Column column(CelestialGroveProfile.Plan plan,Step p) {
