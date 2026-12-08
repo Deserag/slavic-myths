@@ -1,13 +1,13 @@
 package org.slavicmyths.ships;
 
 import java.util.function.Supplier;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 
 /** FirstShip packed-item metadata validation; native cargo commit remains separate. */
 record ShipPackedMetadata(int geometry, ShipBuildConfiguration modular, int rig, int fabric, ShipDesign design) {
-    static ShipPackedMetadata decode(CompoundTag pack, Supplier<HolderLookup.Provider> registries) {
+    static ShipPackedMetadata decode(CompoundTag pack, Supplier<RegistryAccess> registries) {
         int packVersion = pack.getInt("Version");
         if ((packVersion != 1 && packVersion != 2)
                 || !pack.contains("Modules", Tag.TAG_LIST)) return null;
