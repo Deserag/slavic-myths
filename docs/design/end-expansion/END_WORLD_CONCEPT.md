@@ -72,3 +72,6 @@ Owner approved concept and material reuse. Terrain, eight natural blocks, three 
 
 ## Biome 5 — Celestial Grove
 Approved turquoise forest and multiple tree species. Initial terrain and three tree silhouettes with common wood, distinct leaves, new surface blocks and plant assets implemented. Saplings, remaining wood forms, root bridges and native validation remain open. See [CELESTIAL_GROVE_IMPLEMENTATION.md](CELESTIAL_GROVE_IMPLEMENTATION.md).
+
+## Biome 5 follow-up
+Three native saplings, eight additional wood forms, hanging roots and region-local root bridges implemented in source/resources. Signs and boats deferred; native game verification remains open. See CELESTIAL_GROVE_IMPLEMENTATION.md. No new mobs or registered structures.

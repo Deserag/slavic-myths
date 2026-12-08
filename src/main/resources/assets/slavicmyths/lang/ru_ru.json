@@ -8217,5 +8217,16 @@
   "block.slavicmyths.star_conifer_leaves": "Хвоя звездохвоя",
   "block.slavicmyths.grove_fern": "Рощевый папоротник",
   "block.slavicmyths.celestial_grass": "Небесная трава",
-  "block.slavicmyths.grove_flower": "Рощевой цветок"
+  "block.slavicmyths.grove_flower": "Рощевой цветок",
+  "block.slavicmyths.grove_wood": "Рощевая древесина",
+  "block.slavicmyths.grove_stripped_log": "Обтёсанное рощевое бревно",
+  "block.slavicmyths.grove_stripped_wood": "Обтёсанная рощевая древесина",
+  "block.slavicmyths.grove_fence_gate": "Рощевая калитка",
+  "block.slavicmyths.grove_door": "Рощевая дверь",
+  "block.slavicmyths.grove_trapdoor": "Рощевой люк",
+  "block.slavicmyths.grove_button": "Рощевая кнопка",
+  "block.slavicmyths.grove_pressure_plate": "Рощевая нажимная плита",
+  "block.slavicmyths.celestial_giant_sapling": "Саженец небесного исполина",
+  "block.slavicmyths.azure_willow_sapling": "Саженец лазурной ивы",
+  "block.slavicmyths.star_conifer_sapling": "Саженец звездохвоя"
 }

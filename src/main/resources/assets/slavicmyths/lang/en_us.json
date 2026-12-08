@@ -8201,5 +8201,16 @@
   "block.slavicmyths.star_conifer_leaves": "Star Conifer Leaves",
   "block.slavicmyths.grove_fern": "Grove Fern",
   "block.slavicmyths.celestial_grass": "Celestial Grass",
-  "block.slavicmyths.grove_flower": "Grove Flower"
+  "block.slavicmyths.grove_flower": "Grove Flower",
+  "block.slavicmyths.grove_wood": "Grove Wood",
+  "block.slavicmyths.grove_stripped_log": "Stripped Grove Log",
+  "block.slavicmyths.grove_stripped_wood": "Stripped Grove Wood",
+  "block.slavicmyths.grove_fence_gate": "Grove Fence Gate",
+  "block.slavicmyths.grove_door": "Grove Door",
+  "block.slavicmyths.grove_trapdoor": "Grove Trapdoor",
+  "block.slavicmyths.grove_button": "Grove Button",
+  "block.slavicmyths.grove_pressure_plate": "Grove Pressure Plate",
+  "block.slavicmyths.celestial_giant_sapling": "Celestial Giant Sapling",
+  "block.slavicmyths.azure_willow_sapling": "Azure Willow Sapling",
+  "block.slavicmyths.star_conifer_sapling": "Star Conifer Sapling"
 }
