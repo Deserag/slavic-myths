@@ -44,6 +44,9 @@ public final class SlavicMyths {
         org.slavicmyths.wood.Woodlands.init();
         org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
         org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
+        org.slavicmyths.entity.creatures.end.EndFaunaContent.init();
+        bus.addListener(org.slavicmyths.entity.creatures.end.EndFaunaContent::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.EndFaunaSpawner::tick);
         org.slavicmyths.buyan.BuyanFlora.init();
         org.slavicmyths.netherores.NetherOres.init();
         org.slavicmyths.nethersmithing.NetherSmithing.init();

@@ -1,0 +1,25 @@
+package org.slavicmyths.entity.creatures.end;
+
+/** Single gameplay specification for the approved first flight family. */
+public enum EndFaunaSpecies {
+    SILVERWING("silverwing","Сереброкрыл",.8F,.9F,.45F,8,.35,0,6,6,70,0xbcc5d5,0x81d8d6),
+    VOID_RAY("void_ray","Пустотный скат",4.4F,4.4F,1.1F,32,.24,5,3,4,22,0x32224f,0x59d5ce),
+    VOID_TURTLE("void_turtle","Черепаха пустоты",13.5F,13.5F,5.8F,100,.10,0,1,1,5,0x49365f,0x74d9e3),
+    AIR_SERPENT("air_serpent","Воздушный змей",8F,3.8F,2.4F,48,.38,8,1,1,10,0x28213c,0xa05bd1);
+
+    public final String id,ru;
+    public final float length,width,height;
+    public final double health,speed,damage;
+    public final int group,maxLocal,weight,eggBase,eggSpots;
+    EndFaunaSpecies(String id,String ru,float length,float width,float height,double health,double speed,double damage,
+                    int group,int maxLocal,int weight,int eggBase,int eggSpots) {
+        this.id=id;this.ru=ru;this.length=length;this.width=width;this.height=height;this.health=health;
+        this.speed=speed;this.damage=damage;this.group=group;this.maxLocal=maxLocal;this.weight=weight;
+        this.eggBase=eggBase;this.eggSpots=eggSpots;
+    }
+    public boolean predator(){return this==AIR_SERPENT;}
+    public boolean flock(){return this==SILVERWING||this==VOID_RAY;}
+    public double roamRadius(){return this==VOID_TURTLE?90:this==VOID_RAY?64:this==AIR_SERPENT?56:36;}
+    public int ambientInterval(){return this==VOID_TURTLE?360:this==SILVERWING?120:200;}
+    public double flightMin(){return this==VOID_TURTLE?85:55;}
+}

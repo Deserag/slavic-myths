@@ -1,0 +1,40 @@
+def endFaunaRoot = layout.buildDirectory.dir('generated/end-fauna-resources')
+def endFaunaPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def generateEndFauna = tasks.register('generateEndFaunaAssets', Exec) {
+    inputs.files(fileTree('tools/end_fauna') { include '*.py', '*.json' })
+    inputs.property('pythonExecutable', endFaunaPython)
+    outputs.dir(endFaunaRoot)
+    workingDir rootProject.projectDir
+    commandLine endFaunaPython.get(), 'tools/end_fauna/generate_assets.py', endFaunaRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn generateEndFauna
+    from(endFaunaRoot)
+}
+tasks.register('verifyEndFaunaAssets') {
+    dependsOn tasks.named('processResources')
+    doLast {
+        def root = layout.buildDirectory.dir('resources/main/assets/slavicmyths').get().asFile
+        def json = new groovy.json.JsonSlurper()
+        def sounds = json.parse(new File(root, 'sounds.json'))
+        def catalog = new File(root, 'creative_catalog.tsv').readLines('UTF-8')
+        ['silverwing','void_ray','void_turtle','air_serpent'].each { id ->
+            if (!new File(root,"end_fauna/${id}.json").isFile()) throw new GradleException("Missing geometry: ${id}")
+            ['','_emissive'].each { suffix ->
+                def img = javax.imageio.ImageIO.read(new File(root,"textures/entity/end_fauna/${id}${suffix}.png"))
+                if (img == null || img.width != 256 || img.height != 256) throw new GradleException("Invalid atlas: ${id}${suffix}")
+            }
+            if (catalog.count{it.startsWith(id+'_spawn_egg\t')} != 1) throw new GradleException("Missing or duplicate egg ${id}")
+            def cues = ['ambient','hurt','death']
+            if(id in ['void_ray','air_serpent']) cues.add('attack')
+            cues.each{ cue ->
+                def event = sounds["end_fauna.${id}.${cue}"]
+                def voice = new File(root,"sounds/end_fauna/${id}/${cue}.ogg")
+                if(event == null || !voice.isFile() || voice.length() < 1000 || new String(voice.bytes.take(4) as byte[],'US-ASCII') != 'OggS')
+                    throw new GradleException("Invalid sound: ${id}/${cue}")
+            }
+        }
+        logger.lifecycle('End fauna assets: PASS (4 geometry files, 8 atlases, 14 distinct sound files, 4 spawn eggs)')
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyEndFaunaAssets') }

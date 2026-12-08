@@ -2067,3 +2067,7 @@ deep_island_tendril	decor	deep_islands
 deep_island_stone_slab	decor	deep_islands
 deep_island_stone_stairs	decor	deep_islands
 deep_island_stone_wall	decor	deep_islands
+silverwing_spawn_egg	mobs	end_fauna
+void_ray_spawn_egg	mobs	end_fauna
+void_turtle_spawn_egg	mobs	end_fauna
+air_serpent_spawn_egg	mobs	end_fauna

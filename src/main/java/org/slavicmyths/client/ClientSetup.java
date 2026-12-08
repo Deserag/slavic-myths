@@ -170,6 +170,7 @@ public final class ClientSetup {
         bus.addListener(ThrowingMotionClient::register);
 
         bus.addListener(FirebirdClient::renderers);
+        bus.addListener(EndFaunaClient::renderers);
 
         bus.addListener(KuzyaClient::renderers);
 
