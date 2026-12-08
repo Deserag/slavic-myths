@@ -196,6 +196,9 @@ with zipfile.ZipFile(jar) as archive:
 print(f'PASS: {len(items)} item registrations, {len(blocks)} block registrations, {len(pngs)} PNGs, {len(recipes)} recipes, {visible} advancements, JSON references, JAR contents, Java 8 and reobfuscation.')
 print('Structural checks do not replace Minecraft gameplay tests.')
 
+for binding in ('HuntClientBindings', 'BanditClientBindings', 'KurganClientBindings'):
+    assert binding + '.renderers(event)' in (JAVA/'client/ClientSetup.java').read_text()
+
 entities = registered('registry/ModEntities.java')
 wildlife=set(re.findall(r'wildlife\("([a-z_]+)"',(JAVA/'registry/ModEntities.java').read_text()))
 entities.update(wildlife)
@@ -208,16 +211,16 @@ for entity in entities - {'hot_stone'}:
         assert 'ModEntities.BABA_YAGA.get()' in (JAVA/'client/ClientSetup.java').read_text()
         continue
     if entity=='serpent_projection':
-        assert 'ModEntities.SERPENT_PROJECTION.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.SERPENT_PROJECTION.get()' in (JAVA/'client/HuntClientBindings.java').read_text()
         continue
     if entity in hunt2['entities']:
         assert (RES/f'assets/slavicmyths/textures/entity/{entity}.png').is_file()
         assert (RES/f'data/slavicmyths/loot_tables/entities/{entity}.json').is_file()
         assert (JAVA/'client/ElementModel.java').is_file() and (JAVA/'client/ElementRenderer.java').is_file()
-        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/HuntClientBindings.java').read_text()
         continue
     if entity=='ember_clump':
-        assert 'ModEntities.EMBER_CLUMP.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.EMBER_CLUMP.get()' in (JAVA/'client/HuntClientBindings.java').read_text()
         continue
     if entity in hunt['entities']:
         assert (RES/f'assets/slavicmyths/textures/entity/{entity}.png').is_file()
@@ -225,7 +228,7 @@ for entity in entities - {'hot_stone'}:
         assert (JAVA/'client/HuntModel.java').is_file() and (JAVA/'client/HuntRenderer.java').is_file()
         continue
     if entity == 'kurgan_bolt':
-        assert 'ModEntities.KURGAN_BOLT.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.KURGAN_BOLT.get()' in (JAVA/'client/KurganClientBindings.java').read_text()
         assert (JAVA/'kurgan/KurganBolt.java').is_file()
         continue
     if entity in creatures['creatures']:
@@ -240,17 +243,17 @@ for entity in entities - {'hot_stone'}:
         assert all((RES/f'assets/slavicmyths/textures/entity/bandit_{role}_{face}.png').is_file() for face in range(4))
         assert (RES/f'data/slavicmyths/loot_tables/entities/{entity}.json').is_file()
         assert (JAVA/'client/BanditModel.java').is_file() and (JAVA/'client/BanditRenderer.java').is_file()
-        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/BanditClientBindings.java').read_text()
         continue
     if entity == 'tugarin_stone':
-        assert 'ModEntities.TUGARIN_STONE.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.TUGARIN_STONE.get()' in (JAVA/'client/HuntClientBindings.java').read_text()
         assert (JAVA/'hunt/BossStone.java').is_file()
         continue
     if entity in {'likho_one_eyed','tugarin_zmey'}:
         assert (RES/f'assets/slavicmyths/textures/entity/{entity}.png').is_file()
         assert (RES/f'data/slavicmyths/loot_tables/entities/{entity}.json').is_file()
         assert (JAVA/'client/WorldBossModel.java').is_file() and (JAVA/'client/WorldBossRenderer.java').is_file()
-        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/ClientSetup.java').read_text()
+        assert 'ModEntities.'+entity.upper()+'.get()' in (JAVA/'client/HuntClientBindings.java').read_text()
         continue
     if entity == 'thrown_net':
         assert 'ModEntities.THROWN_NET.get()' in (JAVA/'client/ClientSetup.java').read_text()

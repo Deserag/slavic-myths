@@ -28,7 +28,7 @@ def main():
  check(ast.literal_eval(who.iter)==('vodyanoy',),'Legacy generator cannot synthesize/rewrite Rusalka vocals')
  unchanged=['src/main/java/org/slavicmyths/client/WaterSpiritModel.java','src/main/java/org/slavicmyths/client/WaterSpiritRenderer.java','src/main/java/org/slavicmyths/water/WaterSpirit.java','src/main/java/org/slavicmyths/water/VodyanoyEntity.java','src/main/java/org/slavicmyths/registry/ModEntities.java','src/main/java/org/slavicmyths/registry/ModSounds.java','src/main/resources/assets/slavicmyths/sounds.json','gradle.properties']
  for path in unchanged:check((R/path).read_bytes().replace(b'\r\n',b'\n')==old(path).replace(b'\r\n',b'\n'),'Unchanged '+path)
- setup=read('src/main/java/org/slavicmyths/client/ClientSetup.java');check('ModEntities.RUSALKA.get(),RusalkaRenderer::new' in setup,'Dedicated Rusalka renderer wired')
+ setup=read('src/main/java/org/slavicmyths/client/ClientSetup.java');bindings=read('src/main/java/org/slavicmyths/client/WaterCreatureClientBindings.java');check('WaterCreatureClientBindings.renderers(event)' in setup and 'ModEntities.RUSALKA.get(),RusalkaRenderer::new' in bindings,'Dedicated Rusalka renderer wired')
  common=read('src/main/java/org/slavicmyths/water/RusalkaEntity.java');song=read('src/main/java/org/slavicmyths/water/RusalkaSong.java');sound=read('src/main/java/org/slavicmyths/client/RusalkaSound.java');model=read('src/main/java/org/slavicmyths/client/RusalkaModel.java')
  check('net.minecraft.client' not in common+song,'No client imports in common Rusalka code')
  check('SynchedEntityData.defineId' in common and 'visualAction()' in model and 'getTarget()' not in model,'Server synchronized action drives pose, no client target inference')

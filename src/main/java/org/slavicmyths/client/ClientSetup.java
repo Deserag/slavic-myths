@@ -357,108 +357,38 @@ public final class ClientSetup {
 
         event.registerBlockEntityRenderer(org.slavicmyths.textile.Textiles.STATION.get(),SpinningWheelRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.UPYR.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.UPYR));
-
-        event.registerEntityRenderer(ModEntities.NAV.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.NAV));
-
-        event.registerEntityRenderer(ModEntities.DRUZHINNIK.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.DRUZHINNIK));
-
-        event.registerEntityRenderer(ModEntities.VOEVODA.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.VOEVODA));
-
-        event.registerEntityRenderer(ModEntities.VOLKHV.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.VOLKHV));
-
-        event.registerEntityRenderer(ModEntities.PRINCE.get(),m->new KurganCreatureRenderer(m,org.slavicmyths.kurgan.KurganFighter.Kind.PRINCE));
-
-        event.registerEntityRenderer(ModEntities.KURGAN_BOLT.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
+        KurganClientBindings.renderers(event);
 
         event.registerEntityRenderer(ModEntities.NIGHTINGALE.get(),NightingaleRenderer::new);
 
         event.registerEntityRenderer(ModEntities.ELDER_VODYANOY.get(),ElderVodyanoyRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.BANDIT_FIGHTER.get(),m->new BanditRenderer(m,0));
-
-        event.registerEntityRenderer(ModEntities.BANDIT_ARCHER.get(),m->new BanditRenderer(m,1));
-
-        event.registerEntityRenderer(ModEntities.BANDIT_HEAVY.get(),m->new BanditRenderer(m,2));
-
-        event.registerEntityRenderer(ModEntities.BANDIT_SENIOR.get(),m->new BanditRenderer(m,3));
-
-        event.registerEntityRenderer(ModEntities.ATAMAN.get(),m->new BanditRenderer(m,4));
+        BanditClientBindings.renderers(event);
 
         event.registerEntityRenderer(ModEntities.THROWN_NET.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
 
         event.registerEntityRenderer(ModEntities.WEAPON_PROJECTILE.get(),WeaponProjectileRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.BOLOTNIK.get(),BolotnikRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.VODYANOY.get(),m->new WaterSpiritRenderer(m,false));
-
-        event.registerEntityRenderer(ModEntities.RUSALKA.get(),RusalkaRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.PIKE.get(),m->new RiverFishRenderer(m,0));
-
-        event.registerEntityRenderer(ModEntities.CARP.get(),m->new RiverFishRenderer(m,1));
-
-        event.registerEntityRenderer(ModEntities.CRAYFISH.get(),m->new RiverFishRenderer(m,2));
+        WaterCreatureClientBindings.renderers(event);
 
         event.registerEntityRenderer(ModEntities.FLYING_BROOM.get(),FlightRenderer::new);
 
         event.registerEntityRenderer(ModEntities.FLYING_MORTAR.get(),FlightRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.DOMOVOY.get(), DomovoyRenderer::new);
+        SpiritClientBindings.renderers(event);
 
-        event.registerEntityRenderer(ModEntities.LESHY.get(), LeshyRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.KIKIMORA.get(), KikimoraRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.POLUDNITSA.get(), PoludnitsaRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.POLEVIK.get(), PolevikRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.BANNIK.get(), BannikRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.IGOSHA.get(), IgoshaRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.OVINNIK.get(), OvinnikRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.FIRE_SERPENT.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.ElementHuntMob>(m,true));
-
-        event.registerEntityRenderer(ModEntities.LIKHO_ONE_EYED.get(),m->new WorldBossRenderer(m,true));
-
-        event.registerEntityRenderer(ModEntities.TUGARIN_ZMEY.get(),m->new WorldBossRenderer(m,false));
-
-        event.registerEntityRenderer(ModEntities.TUGARIN_STONE.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
-
-        event.registerEntityRenderer(ModEntities.PODVEY.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.ElementHuntMob>(m,false));
-
-        event.registerEntityRenderer(ModEntities.SERPENT_PROJECTION.get(),m->new ElementRenderer<org.slavicmyths.entity.boss.hunt.SerpentProjection>(m,true));
-
-        event.registerEntityRenderer(ModEntities.VOLKOLAK.get(), m->new HuntRenderer<org.slavicmyths.entity.boss.hunt.VolkolakEntity>(m,false));
-
-        event.registerEntityRenderer(ModEntities.CURSED_VOLKOLAK.get(),CursedVolkolakRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.EMBER_CLUMP.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
-
-        event.registerEntityRenderer(ModEntities.HOT_STONE.get(), manager -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(manager));
+        HuntClientBindings.renderers(event);
 
         event.registerEntityRenderer(ModEntities.GREY_WOLF.get(),GreyWolfRenderer::new);
 
         event.registerEntityRenderer(ModEntities.FINIST_ARROW.get(),FinistArrowRenderer::new);
 
-        event.registerEntityRenderer(ModEntities.BROWN_BEAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BEAR,"brown_bear",.8F));
-
-        event.registerEntityRenderer(ModEntities.BEAR_CUB.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.CUB,"bear_cub",.4F));
+        WildlifeClientBindings.renderers(event);
 
         SavannaClientBindings.renderers(event);
         BadlandsClientBindings.renderers(event);
         SavannaClientBindings.eagle(event);
-        event.registerEntityRenderer(ModEntities.FOREST_WOLF.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.WOLF,"forest_wolf",.5F));
-
-        event.registerEntityRenderer(ModEntities.BOAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BOAR,"boar",.6F));
-
-        event.registerEntityRenderer(ModEntities.STAG.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.STAG,"stag",.6F));
-
-        event.registerEntityRenderer(ModEntities.DOE.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.DOE,"doe",.5F));
+        WildlifeClientBindings.remaining(event);
 
         event.registerEntityRenderer(ModEntities.BABA_YAGA.get(),BabaYagaRenderer::new);
 
