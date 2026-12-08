@@ -21,3 +21,5 @@ The first two challenges are additive and deliberately do not overwrite v3 crite
 
 ## Five-tab slice
 Existing `root` retains its ID and first-join criterion; four additive roots have no toast or chat broadcast. Only visual parents/display were edited on existing achievements. The book recognizes all five roots. Linen, brewing, ritual and both armor collections are initially routed to crafting/magic; final placement remains subject to full catalog reconciliation. No recipe, reward, criterion or boss behavior change. Static assertions were added; Java/CI and Minecraft gameplay have not been run for this slice.
+
+A branch-scoped Java 21 CI workflow is configured to run the v4 graph and recipe checks, compare legacy saved criteria against `67881e4`, then compile Java and process resources without launching Minecraft. CI results must be checked on the actual commit; gameplay and approved sprite acceptance remain separate.

@@ -49,3 +49,25 @@ for k in visible:
         assert parent.startswith('slavicmyths:'), (k, parent)
         k = parent.split(':', 1)[1]
 print('v4 five-tab graph contract: PASS; runtime NOT RUN')
+
+# Verify persisted data against the last pre-tab v4 snapshot, not against regenerated fixtures.
+import subprocess
+baseline = '67881e4d4ed8812b8d77bbc59c7b2236516b0488'
+relative = folder.relative_to(R).as_posix() + '/'
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=R)
+old_paths = git('ls-tree', '-r', '--name-only', baseline, '--', relative).decode('utf-8').splitlines()
+assert old_paths, 'pre-tab baseline is missing'
+changed = set(git('diff', '--name-only', baseline, '--', relative).decode('utf-8').splitlines())
+for path in old_paths:
+    assert (R/path).is_file(), ('removed legacy advancement', path)
+    if path not in changed or not path.endswith('.json'):
+        continue
+    old = git('show', baseline + ':' + path)
+    if '/recipes/' in path:
+        assert old == (R/path).read_bytes(), ('changed recipe unlock', path)
+        continue
+    a, b = json.loads(old), read(R/path)
+    for field in ('criteria', 'requirements', 'rewards'):
+        assert a.get(field) == b.get(field), ('changed saved semantics', path, field)
+print('v4 legacy save and recipe contracts: PASS; runtime NOT RUN')
