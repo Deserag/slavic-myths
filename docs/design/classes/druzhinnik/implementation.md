@@ -1,5 +1,8 @@
-# Druzhinnik implementation — slice 1
+# Druzhinnik replacement (#566)
 
-Issue #566. Existing Class2 persistence, ClassNetwork, ClassRuntime, class slot UI and cooldown path are reused. First-step skills are registered, granted at fresh Druzhinnik selection, and their slots are cleared on leaving stage I. Approved +4 HP/+1 melee damage are independent modifiers and removed on leaving stage I. Rogue, steppe and initial-class dodge contributions share a single roll.
-
-This is an intermediate development snapshot: old branch tree and old skills still exist during the transition; the old third active slot remains available until the full class UI/progression cutover. Stage II–V properties, skills, new progression thresholds, intermediate skills and weapon mastery are not implemented here. Existing saved test characters need not be migrated; new native saves and cooldowns must be preserved. Active stance expiration and cooldown are stored in the existing Class2 compound and restored on login. Four individual 32x32 transparent icons are included. Added a first-stage login/transition regression fixture; legacy tests adjusted for independent initial-class attributes. Balance values are the earlier proposed prototype numbers, not final game-tested balance. Full NeoForge compile and GameTests must run before merge.
+- 31 classes (1/2/4/8/16) and 124 skills, two active and two passive per current class.
+- Class2 remains the persistent store. Old test-era warrior skill trees are reset once; future login does not reset the new schema.
+- Current stage modifiers replace earlier stage modifiers; equipment/accessory skill sources remain independent.
+- Character-level gates currently 10/25/40/50; experience and intermediate skills/weapon mastery are separate design work. Other two base paths unchanged.
+- Skill parameters are first-pass balancing. Class Mor uses existing MOROVA_PLAGUE combat effect. Icons are transparent pixel sprites based on accepted concept motifs; root four use standalone textures.
+- Verification: catalog count, parent links, unique skill IDs and atlas cells checked during implementation. Updated native and UI fixtures cover stage paths, rank/slot authority, persistence, and retaliation. Full NeoForge compilation and in-game GameTests are not yet run; independent summon stacking, damage, effect ownership, UI and balance still need runtime verification.

@@ -19,13 +19,13 @@ public final class ClassUiChecks {
    }
    check(ClassLearningRules.blocker(skill.base(),skill,skill.maxRank(),50,3,true,100,true).equals("max_rank"),"Cap "+skill.id());
   }
-  for(String id:ClassDefinitions.SKILLS.keySet())check(java.nio.file.Files.isRegularFile(java.nio.file.Path.of("src/main/resources/assets/slavicmyths/textures/gui/classes/"+id+".png")),"Actual skill icon "+id);
-  for(var branch:ClassDefinitions.BRANCHES.values())check(java.nio.file.Files.isRegularFile(java.nio.file.Path.of("src/main/resources/assets/slavicmyths/textures/gui/classes/"+branch.enhancedSkill()+".png")),"Actual branch enhanced skill icon "+branch.id());
+  for(String id:ClassDefinitions.SKILLS.keySet())check(java.nio.file.Files.isRegularFile(java.nio.file.Path.of("src/main/resources/assets/slavicmyths/textures/gui/classes/"+(DruzhinnikClasses.iconIndex(id)>=4?"druzhinnik_skills_atlas":id)+".png")),"Actual skill icon "+id);
+  for(var branch:ClassDefinitions.BRANCHES.values())check(java.nio.file.Files.isRegularFile(java.nio.file.Path.of("src/main/resources/assets/slavicmyths/textures/gui/classes/"+(DruzhinnikClasses.iconIndex(branch.enhancedSkill())>=4?"druzhinnik_skills_atlas":branch.enhancedSkill())+".png")),"Actual branch enhanced skill icon "+branch.id());
   check(ClassLearningRules.blocker("",null,0,1,0,false,0,true).equals("wrong_class"),"Unknown skill");
   for(int points:new int[]{0,1,100}){check(ClassLearningRules.pointsAfterLearning(points,true)==points,"Creative cost");if(points>0)check(ClassLearningRules.pointsAfterLearning(points,false)==points-1,"Survival cost");}
   for(String base:ClassDefinitions.BASES){
    var tree=ClassTreeLayout.create(base);var nodes=new HashMap<String,ClassTreeLayout.Node>();for(var node:tree.nodes())check(nodes.put(node.id(),node)==null,"Duplicate node");
-   check(tree.nodes().size()==1+ClassDefinitions.SKILLS.values().stream().filter(s->s.base().equals(base)).count(),"Complete tree");
+   check(tree.nodes().size()==(base.equals("druzhinnik")?5:1+ClassDefinitions.SKILLS.values().stream().filter(s->s.base().equals(base)).count()),"Complete tree");
    check(tree.nodes().stream().filter(n->n.parent().equals(base)).count()>=2,"Two root lines");
    for(var node:tree.nodes()){
     check(node.x()>=0&&node.x()+44<=tree.width()&&node.y()+44<=tree.height(),"Tree bounds");
@@ -33,6 +33,9 @@ public final class ClassUiChecks {
     for(var other:tree.nodes())if(other!=node)check(Math.abs(node.x()-other.x())>=44||Math.abs(node.y()-other.y())>=54,"Node/rank overlap");
    }
   }
+  check(DruzhinnikClasses.ALL.size()==31,"Five-stage class catalog");
+  for(int stage=1;stage<=5;stage++){final int st=stage;check(DruzhinnikClasses.ALL.values().stream().filter(n->n.stage()==st).count()==(1L<<(stage-1)),"Stage width "+stage);}
+  for(var c:DruzhinnikClasses.ALL.values()){var tree=ClassTreeLayout.create("druzhinnik",c.id());check(tree.nodes().size()==5,"Four skills for "+c.id());for(String skill:c.skills())check(tree.nodes().stream().anyMatch(n->n.id().equals(skill))&&DruzhinnikClasses.iconIndex(skill)>=0,"Current class skill "+skill);}
   for(int[] resolution:new int[][]{{1280,720},{1649,928}})for(int guiScale:new int[]{2,3,4}){
    int width=(int)Math.ceil(resolution[0]/(double)guiScale),height=(int)Math.ceil(resolution[1]/(double)guiScale);
    var canvas=ClassTreeViewport.canvas(width,height);check(canvas.width()==width-16,"Full available width, no sidebar");check(canvas.bottom()==height-46,"Only compact quickbar below canvas");

@@ -12,13 +12,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class ClassEvents {
     private record PendingBlock(net.neoforged.neoforge.common.damagesource.DamageContainer damage,long tick,net.minecraft.resources.ResourceLocation dimension){}
-    // At most one native damage reference per player, consumed on the next player event.
+    // Bounded native damage references, consumed on the next player tick.
     // NeoForge 21.1.255 clamps event.getBlockedDamage() to the already reduced newDamage;
     // vanilla's later statistic therefore reports zero on a complete block.
-    private static final java.util.Map<java.util.UUID,PendingBlock> BLOCKS=new java.util.HashMap<>();
+    private static final java.util.Map<java.util.UUID,java.util.List<PendingBlock>> BLOCKS=new java.util.HashMap<>();
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void shield(LivingShieldBlockEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||!e.getBlocked()||!e.getOriginalBlock()||e.getBlockedDamage()<=0||!p.isBlocking()||!p.isAlive()||p.invulnerableTime>10||p.isInvulnerableTo(e.getDamageSource()))return;
-        BLOCKS.putIfAbsent(p.getUUID(),new PendingBlock(e.getDamageContainer(),ClassState.now(p),p.level().dimension().location()));
+        var pending=BLOCKS.computeIfAbsent(p.getUUID(),id->new java.util.ArrayList<>());if(pending.size()<32&&pending.stream().noneMatch(b->b.damage()==e.getDamageContainer()))pending.add(new PendingBlock(e.getDamageContainer(),ClassState.now(p),p.level().dimension().location()));
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){BLOCKS.remove(e.getEntity().getUUID());}
     @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e){BLOCKS.clear();}
@@ -26,7 +26,7 @@ public final class ClassEvents {
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){if(e.getEntity() instanceof ServerPlayer p)restore(p);}
     private static void restore(ServerPlayer p){ClassUltimateRuntime.clear(p);p.getAttribute(Attributes.MOVEMENT_SPEED).removeModifier(ClassPassiveEvents.INSTINCT);p.getAttribute(Attributes.ATTACK_SPEED).removeModifier(ClassState.FLURRY);for(String key:java.util.Set.copyOf(p.getPersistentData().getAllKeys()))if(key.startsWith("Class"))p.getPersistentData().remove(key);ClassState.restore(p);ClassState.sync(p);}
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){if(!(e.getEntity() instanceof ServerPlayer p))return;var d=p.getPersistentData();long now=ClassState.now(p);ClassPassiveEvents.tick(p);ClassUltimateRuntime.tick(p);
-        var block=BLOCKS.remove(p.getUUID());if(block!=null&&p.isAlive()&&now-block.tick()<=2&&block.dimension().equals(p.level().dimension().location())&&block.damage().getBlockedDamage()>0){var source=block.damage().getSource().getEntity();if(source instanceof net.minecraft.world.entity.LivingEntity enemy&&ClassXpService.hostile(p,enemy)){confirmedBlock(p);ClassPassiveEvents.block(p);DruzhinnikCombat.block(p,enemy,block.damage().getBlockedDamage());if(ClassState.data(p).getString("Base").equals("druzhinnik"))ClassXpService.role(p,"block",enemy);ClassTrialService.block(p,enemy,block.damage().getBlockedDamage());}}
+        var blocks=BLOCKS.remove(p.getUUID());if(blocks!=null)for(var block:blocks)if(p.isAlive()&&now-block.tick()<=2&&block.dimension().equals(p.level().dimension().location())&&block.damage().getBlockedDamage()>0){var source=block.damage().getSource().getEntity();if(source instanceof net.minecraft.world.entity.LivingEntity enemy){DruzhinnikCombat.block(p,enemy,block.damage().getBlockedDamage());if(!ClassXpService.hostile(p,enemy))continue;confirmedBlock(p);ClassPassiveEvents.block(p);if(ClassState.data(p).getString("Base").equals("druzhinnik"))ClassXpService.role(p,"block",enemy);ClassTrialService.block(p,enemy,block.damage().getBlockedDamage());}}
         if(d.contains(ClassRuntimeStateKeys.FLURRY_UNTIL)&&d.getLong(ClassRuntimeStateKeys.FLURRY_UNTIL)<=now){p.getAttribute(Attributes.ATTACK_SPEED).removeModifier(ClassState.FLURRY);d.remove(ClassRuntimeStateKeys.FLURRY_UNTIL);}
         if(p.getHealth()>=p.getMaxHealth()*.4)d.remove("ClassLowHealthLatched");
         if(d.contains(ClassRuntimeStateKeys.AIR_UNTIL)){if(!p.onGround())d.putBoolean(ClassRuntimeStateKeys.AIRBORNE,true);if(p.onGround()&&d.getBoolean(ClassRuntimeStateKeys.AIRBORNE)&&d.getLong(ClassRuntimeStateKeys.AIR_UNTIL)>now)land(p);if(d.getLong(ClassRuntimeStateKeys.AIR_UNTIL)<=now||p.isPassenger()||p.getAbilities().flying){d.remove(ClassRuntimeStateKeys.AIR_UNTIL);d.remove(ClassRuntimeStateKeys.AIRBORNE);d.remove(ClassRuntimeStateKeys.AIR_HIT);}}

@@ -115,9 +115,10 @@ public final class DruzhinnikCombat {
         Vec3 dir=p.getLookAngle().multiply(1,0,1).normalize();Vec3 before=p.position();
         double step=Math.min(distance,Math.max(0,p.distanceTo(t)-1.5));
         if(step>0)p.move(MoverType.SELF,dir.scale(step));
-        if(before.distanceToSqr(p.position())>.001)p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
-        if(p.distanceToSqr(t)>16||!legal(p,t))return false;
-        return hit(p,t,base(p)*factor,false,false)>0;
+        boolean moved=before.distanceToSqr(p.position())>.001;
+        if(moved)p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+        if(p.distanceToSqr(t)>16||!legal(p,t))return moved;
+        return hit(p,t,base(p)*factor,false,false)>0||moved;
     }
     static void queue(ServerPlayer p,LivingEntity t,int count,int spacing,double factor,String type){
         var s=state(p);s.putUUID("SequenceTarget",t.getUUID());s.putString("SequenceType",type);s.putString("SequenceDimension",p.level().dimension().location().toString());s.putInt("SequenceLeft",count);s.putInt("SequenceCount",count);s.putInt("SequenceSpacing",spacing);s.putDouble("SequencePower",factor);s.putFloat("SequenceDamage",base(p));s.put("SequenceItem",p.getMainHandItem().copyWithCount(1).saveOptional(p.registryAccess()));s.putLong("SequenceNext",now(p));
@@ -245,14 +246,14 @@ public final class DruzhinnikCombat {
         var owned=OWNED.computeIfAbsent(p,k->new HashMap<>());
         for(var key:List.copyOf(owned.keySet())){
             var applied=owned.get(key);var live=p.getEffect(key);
-            if(live!=applied||live.getDuration()>60||live.isInfiniteDuration()){owned.remove(key);continue;}
+            if(live!=applied||live.getDuration()>(key.equals(MobEffects.NIGHT_VISION)?300:60)||live.isInfiniteDuration()){owned.remove(key);continue;}
             if(!desired.containsKey(key)||desired.get(key)!=live.getAmplifier()){p.removeEffect(key);owned.remove(key);}
         }
         for(var e:desired.entrySet()){
-            var old=p.getEffect(e.getKey());int amp=e.getValue();
-            if(old==null){p.addEffect(new MobEffectInstance(e.getKey(),60,amp,false,false,true));var live=p.getEffect(e.getKey());if(live!=null)owned.put(e.getKey(),live);}
-            else if(old.getAmplifier()<amp||old.getAmplifier()==amp&&!old.isInfiniteDuration()&&old.getDuration()<30){
-                p.addEffect(new MobEffectInstance(e.getKey(),60,amp,false,false,true));
+            var old=p.getEffect(e.getKey());int amp=e.getValue();int ttl=e.getKey().equals(MobEffects.NIGHT_VISION)?300:60;
+            if(old==null){p.addEffect(new MobEffectInstance(e.getKey(),ttl,amp,false,false,true));var live=p.getEffect(e.getKey());if(live!=null)owned.put(e.getKey(),live);}
+            else if(old.getAmplifier()<amp||old.getAmplifier()==amp&&!old.isInfiniteDuration()&&old.getDuration()<(ttl==300?220:30)){
+                p.addEffect(new MobEffectInstance(e.getKey(),ttl,amp,false,false,true));
                 if(owned.containsKey(e.getKey()))owned.put(e.getKey(),p.getEffect(e.getKey()));
             }
         }
