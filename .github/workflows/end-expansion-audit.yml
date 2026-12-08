@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: End resource graph
+        run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
         run: bash tools/refactoring/end/verify.sh
   native-build:

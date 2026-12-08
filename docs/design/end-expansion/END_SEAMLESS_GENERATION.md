@@ -10,3 +10,9 @@ Base: main 7d4d698ba. User reported too few custom islands, first encounters aro
 - Existing generated chunks are not rewritten. Test with a new End or new chunks; do not delete an existing dimension without backup. Actual in-game borders, heightmaps, terrain/structure overlap, waterfall fluid flow, and portal exit locations still require runtime acceptance.
 
 EndSeamlessCheck covers all eight types on the entry ring, seed stability, every nominal gateway bearing, native-preserving merge actions, chunk ownership, central protection, and outer custom frequency. The branch CI also runs prior geometry contracts and full NeoForge compilation. Results must be recorded only after CI confirms them.
+
+## First CI evidence
+
+Run [48012151967](https://github.com/Deserag/slavic-myths/actions/runs/48012151967) at b069203: all ten Java contracts passed. EndSeamlessCheck: checks=22,800,770, entryIslands=112, sampledColumns=401,000, keepNativeSamples=17,127,636, customSamples=3,141,740, worst nominal gateway distance=145.8 blocks, outer custom cell fraction=0.803. Native build was in progress.
+
+The merged main was missing the prior branch audit scripts, spillway protection, expanded lake and shape regressions, and biome/mining tag corrections. Reapply only these End-specific changes, retaining unrelated current main tag entries. Rerun asset/geometry gates and native build. No main merge.

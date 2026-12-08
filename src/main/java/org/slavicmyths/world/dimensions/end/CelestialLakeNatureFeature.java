@@ -18,7 +18,7 @@ public final class CelestialLakeNatureFeature extends Feature<NoneFeatureConfigu
         boolean placed=false;
         for(int x=area.x();x<area.x()+16;x++) for(int z=area.z();z<area.z()+16;z++) {
             var c=plan.columnAt(x,z).orElse(null);
-            if(c==null||c.cascade()||c.spillLip()) continue;
+            if(c==null||c.cascade()||plan.spillwayAt(x,z)) continue;
             var floor=new BlockPos(x,c.topY(),z);
             var pos=floor.above();
             if(!CelestialLakeBlocks.substrate(world.getBlockState(floor))) continue;

@@ -1,0 +1,179 @@
+"""Audit the eight End biomes using actual registry sources and resource graph."""
+import collections
+import json
+from pathlib import Path
+import re
+import struct
+import zlib
+
+ROOT = Path(__file__).resolve().parents[3]
+SRC = ROOT / "src/main/java/org/slavicmyths"
+RES = ROOT / "src/main/resources"
+ASSETS = RES / "assets/slavicmyths"
+DATA = RES / "data/slavicmyths"
+END = SRC / "world/dimensions/end"
+
+BIOMES = {
+    "silent_islands": "SilentIslandBlocks",
+    "obsidian_ridges": "ObsidianRidgeBlocks",
+    "forgotten_lands": "ForgottenLandBlocks",
+    "star_wasteland": "StarWastelandBlocks",
+    "celestial_grove": "CelestialGroveBlocks",
+    "celestial_lakes": "CelestialLakeBlocks",
+    "crimson_archipelago": "CrimsonIslandBlocks",
+    "deep_islands": "DeepIslandBlocks",
+}
+errors = []
+models = set()
+textures = set()
+
+def require(condition, message):
+    if not condition:
+        errors.append(message)
+
+def load(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        errors.append(f"{path.relative_to(ROOT)}: {exc}")
+        return {}
+
+def values(node, key):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == key and isinstance(v, str):
+                yield v
+            yield from values(v, key)
+    elif isinstance(node, list):
+        for v in node:
+            yield from values(v, key)
+
+def texture(ref):
+    if not ref.startswith("slavicmyths:") or ref in textures:
+        return
+    textures.add(ref)
+    path = ASSETS / "textures" / (ref.split(":", 1)[1] + ".png")
+    try:
+        data = path.read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n", "PNG signature"
+        pos = 8
+        chunks = []
+        compressed = bytearray()
+        while pos < len(data):
+            size = struct.unpack_from(">I", data, pos)[0]
+            name = data[pos+4:pos+8]
+            body = data[pos+8:pos+8+size]
+            crc = struct.unpack_from(">I", data, pos+8+size)[0]
+            assert zlib.crc32(name + body) & 0xffffffff == crc, "PNG CRC"
+            chunks.append(name)
+            if name == b"IHDR":
+                width, height = struct.unpack_from(">II", body)
+                assert width > 0 and height > 0, "PNG dimensions"
+            if name == b"IDAT":
+                compressed.extend(body)
+            pos += 12 + size
+            if name == b"IEND":
+                break
+        assert chunks and chunks[0] == b"IHDR" and chunks[-1] == b"IEND", "PNG chunks"
+        assert zlib.decompress(compressed), "PNG image data"
+    except (OSError, AssertionError, struct.error, zlib.error) as exc:
+        errors.append(f"{path.relative_to(ROOT)}: {exc}")
+
+def model(ref):
+    if not ref.startswith("slavicmyths:") or ref in models:
+        return
+    models.add(ref)
+    path = ASSETS / "models" / (ref.split(":", 1)[1] + ".json")
+    content = load(path)
+    parent = content.get("parent")
+    if parent:
+        model(parent)
+    for tex in content.get("textures", {}).values():
+        if isinstance(tex, str):
+            texture(tex)
+
+rows = collections.defaultdict(list)
+for row in (ASSETS / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines():
+    if row.strip() and not row.startswith("#"):
+        fields = row.split("\t")
+        require(len(fields) == 3, f"invalid catalog row: {row}")
+        if len(fields) == 3:
+            rows[fields[0]].append(fields[1:])
+langs = {lang: load(ASSETS / f"lang/{lang}.json") for lang in ("ru_ru", "en_us")}
+registry = (SRC / "registry/ModFeatures.java").read_text(encoding="utf-8")
+catalog = (END / "EndBiomeCatalog.java").read_text(encoding="utf-8")
+layout = (END / "EndRegionLayout.java").read_text(encoding="utf-8")
+bootstrap = (SRC / "SlavicMyths.java").read_text(encoding="utf-8")
+end_tag = load(RES / "data/minecraft/tags/worldgen/biome/is_end.json")
+require(end_tag.get("replace") is False, "End biome tag must preserve vanilla membership")
+require({f"slavicmyths:{biome}" for biome in BIOMES}.issubset(set(end_tag.get("values", []))), "End biome tag missing custom biome")
+mining_tags = {
+    "shovel": [
+        "lake_sediment",
+        "crimson_island_soil"
+    ],
+    "hoe": [
+        "silent_moss",
+        "ridge_moss",
+        "forgotten_moss",
+        "luminous_grove_moss",
+        "lake_moss",
+        "crimson_island_moss",
+        "deep_island_moss",
+        "crimson_bloom_stem",
+        "crimson_bloom_petal",
+        "crimson_bloom_heart",
+        "crimson_coral_branch",
+        "celestial_giant_leaves",
+        "azure_willow_leaves",
+        "star_conifer_leaves"
+    ]
+}
+for tool, ids in mining_tags.items():
+    tag = load(RES / f"data/minecraft/tags/block/mineable/{tool}.json")
+    require(tag.get("replace") is False, f"{tool} tag must preserve vanilla membership")
+    require({f"slavicmyths:{block}" for block in ids}.issubset(set(tag.get("values", []))), f"missing {tool} mining tag")
+all_ids = set()
+for biome, cls in BIOMES.items():
+    source = (END / f"{cls}.java").read_text(encoding="utf-8")
+    ids = re.findall(r'\badd\("([a-z0-9_]+)"', source)
+    require(bool(ids), f"no registrations: {cls}")
+    require(f"{cls}.init();" in bootstrap, f"not initialized: {cls}")
+    require(f'key("{biome}")' in catalog, f"biome missing from catalog: {biome}")
+    require(biome.upper() in layout, f"region missing: {biome}")
+    definition = load(DATA / f"worldgen/biome/{biome}.json")
+    for lang, translations in langs.items():
+        require(bool(translations.get(f"biome.slavicmyths.{biome}")), f"{lang}: biome {biome}")
+    features = [f for step in definition.get("features", []) for f in step]
+    require(bool(features), f"no biome features: {biome}")
+    for f in features:
+        if not isinstance(f, str) or not f.startswith("slavicmyths:"):
+            continue
+        placed = load(DATA / f"worldgen/placed_feature/{f.split(':', 1)[1]}.json")
+        configured_id = placed.get("feature", "")
+        require(isinstance(configured_id, str) and configured_id.startswith("slavicmyths:"), f"invalid configured feature: {f}")
+        if isinstance(configured_id, str) and configured_id.startswith("slavicmyths:"):
+            configured = load(DATA / f"worldgen/configured_feature/{configured_id.split(':', 1)[1]}.json")
+            feature = configured.get("type", "").split(":")[-1]
+            require(bool(feature) and f'"{feature}"' in registry, f"unregistered feature: {configured_id}")
+    for block in ids:
+        require(block not in all_ids, f"duplicate End registration: {block}")
+        all_ids.add(block)
+        require(len(rows[block]) == 1 and rows[block][0][0] == "decor", f"creative tab: {block}")
+        for lang, translations in langs.items():
+            require(bool(translations.get(f"block.slavicmyths.{block}")), f"{lang}: {block}")
+        state = load(ASSETS / f"blockstates/{block}.json")
+        refs = list(values(state, "model"))
+        require(bool(refs), f"no blockstate model: {block}")
+        for ref in refs:
+            model(ref)
+        model(f"slavicmyths:item/{block}")
+        loot = load(DATA / f"loot_table/blocks/{block}.json")
+        require(loot.get("type") == "minecraft:block" and bool(loot.get("pools")), f"invalid loot: {block}")
+        if block.endswith(("_slab", "_stairs", "_wall")):
+            recipe = load(DATA / f"recipe/{block}.json")
+            require(recipe.get("result", {}).get("id") == f"slavicmyths:{block}", f"recipe output: {block}")
+    print(f"{biome}: {len(ids)} blocks")
+if errors:
+    raise SystemExit("\n".join(errors))
+print(f"PASS biomes={len(BIOMES)} blocks={len(all_ids)} models={len(models)} textures={len(textures)}")
