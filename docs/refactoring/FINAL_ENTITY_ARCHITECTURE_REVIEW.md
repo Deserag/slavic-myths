@@ -8,8 +8,9 @@ Existing push workflow Production Java 21, run 47990604788 at 693e85b, job 14722
 
 ## Review queue
 - [x] Inspect existing automatic CI and fix observed compile error.
-- [ ] Inspect extracted owner boundaries and remaining dependency hotspots.
-- [ ] Record explicit integration/acceptance gaps and current checkpoints.
+- [x] Inspect selected extracted owner boundaries, remove stale imports and invert the four native biome role dependencies.
+- [ ] Full current Java dependency graph and joint SCC review (not completed).
+- [x] Record explicit integration/acceptance gaps and current checkpoints.
 
 ## Source hygiene and dependency review
 
@@ -18,3 +19,22 @@ Removed 19 explicit unused imports from six edited transport/network/presentatio
 ## Native biome role dependency inversion
 
 Read-only lexical review of 15 selected common/server sources found zero explicit Minecraft-client or feature-client references. It found CombatTargeting's direct references to content, dungeon, entity, hunt, industry, kalin, losthalls, military, navya and rpg. Four existing biome branches (NavyaMob, CinderMob, IslandsMob, HallsMob) now implement NativeBiomeCombatIntent and return their exact original role expression from the native owner. The dispatcher queries the narrow contract at the exact original precedence point after PROXY and before Chud/villager and generic role fallbacks. All four final concrete owners already depended on combat; no new module dependency direction introduced. The exact branch expression was compared after receiver and enum qualification normalization. CombatTargeting no longer directly references NavyaContent, HallsMob or the three Nether implementation classes; direct combat->navya and combat->losthalls edges in that file removed. Remaining concrete ownership, settlement and RPG/rune gates are not falsely described as cycle-free. No NBT, sync, event, registration, AI or resource changes, no manual build/tests.
+
+## Current repository inventory and automatic CI evidence
+
+Code checkpoint 3799ed4de012d1610d247c431379cee2d40af7d9. Complete non-truncated Git tree enumeration (paths and blob SHA only) under src/main/java/org/slavicmyths: 2596 Java sources in 104 top-level groups including root. Entity 522, client 410, ships 83, combat 43, village 30, world 24, worldgen 23, registry 13, flight 7, network 3. Relative to the final-stage starting checkpoint f2fc6c7, exactly one Java source added, 12 modified, none deleted. The complete src/main/resources tree SHA is unchanged: b954972284a0638e88e03f0767d0f42d5020d0e5. No item or asset changes. Tree counts are not a computed Java dependency graph. Connector-level targeted source reads do not constitute a full checkout; current global SCC counts remain NOT_RUN. The existing architecture_inventory.py can produce the heuristic graph from a full checkout; retain its known limitations (reflection, mixins, generated code and client class loading).
+
+Automatic push CI evidence (no manual runs):
+- [47990604788](https://github.com/Deserag/slavic-myths/actions/runs/47990604788), 693e85b: compileJava FAIL, sole compiler error was ShipPackedMetadata supplier type. Fixed in 55a3e97.
+- [47991081441](https://github.com/Deserag/slavic-myths/actions/runs/47991081441), 55a3e97: clean production Java 21 build PASS, resource/JAR step FAIL. [47991081440](https://github.com/Deserag/slavic-myths/actions/runs/47991081440) first ship static/Creative audit PASS.
+- [47991516334](https://github.com/Deserag/slavic-myths/actions/runs/47991516334), 882a8be: clean production build PASS (BUILD SUCCESSFUL in 2m 19s), resource/JAR FAIL. [47991516381](https://github.com/Deserag/slavic-myths/actions/runs/47991516381) first ship static/Creative audit PASS. Book regression skipped due to earlier resource failure.
+- [47991782101](https://github.com/Deserag/slavic-myths/actions/runs/47991782101), 3799ed4: Production Java 21 in progress at review. Do not extrapolate earlier clean builds to this exact code checkpoint.
+
+Resource blocker in tools/verify_current_resources.py:93/98/106, missing slavicmyths:item/winter_steel_ingot. Actual referencing model is assets/slavicmyths/models/item/winter_armor_ingot.json, layer0. Blob d27e8f20d8ae52b9e967db6882b23b2e0fdb64c2 identical at bc738434 and current checkpoint; textures/item/winter_steel_ingot.png absent at both. winter_steel_ingot.json is a separate native 3D model using vanilla textures. Do not change the accepted 3D model or invent a PNG to satisfy the gate; item/armor asset owner Codex must resolve the actual reference using approved resources. This is a pre-existing shared integration blocker, not a new entity-side asset regression.
+
+## Remaining final-stage obligations
+
+- Full joint dependency graph on one exact common HEAD; review strongly connected components and common/client candidate imports against real Dist/mixin/registry wiring. No claim that all cycles are removed. Prior 2026-12-05 SCC figures are historical only.
+- Joint owner coordination for remaining shared CombatTargeting links (settlement/chud, dungeon, Kalin, class/rune control). Preserve public signatures and precedence; no unapproved RPG or item rewrite.
+- Codex resource blocker above; preserve CI and rerun only through normal authorized workflow.
+- Exact-head production build/resource integrity and existing historical source/offline gates, save round-trips, dedicated-server and multiplayer checks, visual/audio and performance acceptance remain pending or blocked. No manual Gradle/test/game invocation by this work.
