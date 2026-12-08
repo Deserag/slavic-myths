@@ -10,3 +10,7 @@ Existing push workflow Production Java 21, run 47990604788 at 693e85b, job 14722
 - [x] Inspect existing automatic CI and fix observed compile error.
 - [ ] Inspect extracted owner boundaries and remaining dependency hotspots.
 - [ ] Record explicit integration/acceptance gaps and current checkpoints.
+
+## Source hygiene and dependency review
+
+Removed 19 explicit unused imports from six edited transport/network/presentation owners; each simple name absent outside imports, non-import source exactly identical. Removes a stale concrete Idolishche reference from BogatyrNetwork (actual action handler retains it) and two stale hull implementation imports from FirstShipRenderer (visual palette owner retains them). No claim that these remove whole-module SCCs. ShipDismountPolicy's original native accessors, collision and fallback were compared with the pre-transport source; the existing shared vessel smelting step preserves ordinary raft fuel/heat/recipe/output semantics. Common-safe ShipClientPose has no Minecraft client import; renderer-only ShipVisualPalette stays under ships.client; FirstShipNetwork uses only common/server classes. MaslenitsaMusicTarget is called by the existing Dist.CLIENT soundtrack owner. Remaining shared CombatTargeting still depends on concrete entity intent and RPG/rune control contracts; this is a known cross-owner coupling, not proof of an acyclic graph. A global rewrite of shared APIs is not authorized by the owner split and needs a coordinated pass.
