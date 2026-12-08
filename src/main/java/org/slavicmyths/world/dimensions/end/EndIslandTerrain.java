@@ -1,6 +1,8 @@
 package org.slavicmyths.world.dimensions.end;
 
 import java.util.Arrays;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Blocks;
@@ -13,15 +15,15 @@ public final class EndIslandTerrain {
     public static final int MIN_Y = 0;
     public static final int MAX_Y_EXCLUSIVE = 128;
 
-    public static int baseHeight(EndTerrainProfile plan, int x, int z, LevelHeightAccessor height) {
+    public static int baseHeight(EndTerrainProfile plan, int x, int z, LevelHeightAccessor height, Heightmap.Types type) {
         int bottom = Math.max(MIN_Y, height.getMinBuildHeight());
         int top = Math.min(MAX_Y_EXCLUSIVE, height.getMaxBuildHeight());
         var column = plan.columnAt(x, z).orElse(null);
-        if (column == null || column.topY() < bottom || column.bottomY() >= top || top <= bottom) {
+        if (column == null || top <= bottom) {
             return height.getMinBuildHeight();
         }
-        for (int y = Math.min(top - 1, column.topY()); y >= Math.max(bottom, column.bottomY()); y--) {
-            if (column.solid(y)) return y + 1;
+        for (int y = Math.min(top - 1, highest(column)); y >= Math.max(bottom, column.bottomY()); y--) {
+            if (type.isOpaque().test(stateAt(plan,column,x,y,z))) return y + 1;
         }
         return height.getMinBuildHeight();
     }
@@ -33,8 +35,8 @@ public final class EndIslandTerrain {
         Arrays.fill(states, Blocks.AIR.defaultBlockState());
         var column = plan.columnAt(x, z).orElse(null);
         if (column != null) {
-            for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, column.topY() + 1); y++) {
-                if (column.solid(y)) states[y - bottom] = material(plan, column, x, y, z);
+            for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, highest(column) + 1); y++) {
+                states[y - bottom] = stateAt(plan,column,x,y,z);
             }
         }
         return new NoiseColumn(bottom, states);
@@ -54,15 +56,31 @@ public final class EndIslandTerrain {
                 if (column == null) {
                     continue;
                 }
-                for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, column.topY() + 1); y++) {
-                    if (!column.solid(y)) continue;
-                    var state = material(plan, column, startX + x, y, startZ + z);
+                for (int y = Math.max(bottom, column.bottomY()); y < Math.min(top, highest(column) + 1); y++) {
+                    var state = stateAt(plan,column,startX+x,y,startZ+z);
+                    if (state.isAir()) continue;
                     chunk.getSection(chunk.getSectionIndex(y)).setBlockState(x, y & 15, z, state, false);
                     surface.update(x, y, z, state);
                     floor.update(x, y, z, state);
+                    if (column instanceof CelestialLakesProfile.Column lake && y==lake.lakeLevel() && (lake.spillLip() || lake.cascade())) {
+                        chunk.markPosForPostprocessing(new BlockPos(startX+x,y,startZ+z));
+                    }
                 }
             }
         }
+    }
+
+    private static int highest(EndTerrainProfile.Column column) {
+        return column instanceof CelestialLakesProfile.Column lake ? Math.max(lake.topY(),lake.lakeLevel()) : column.topY();
+    }
+
+    private static BlockState stateAt(EndTerrainProfile plan, EndTerrainProfile.Column column,int x,int y,int z) {
+        if(column.solid(y)) return material(plan,column,x,y,z);
+        if(column instanceof CelestialLakesProfile.Column lake && lake.waterAt(y)) {
+            if(!lake.cascade()) return Blocks.WATER.defaultBlockState();
+            return Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL,y==lake.lakeLevel()?1:8);
+        }
+        return Blocks.AIR.defaultBlockState();
     }
 
     private static BlockState material(EndTerrainProfile plan, EndTerrainProfile.Column column, int x, int y, int z) {
@@ -77,6 +95,11 @@ public final class EndIslandTerrain {
         }
         if (plan.region().kind() == EndRegionLayout.Kind.CELESTIAL_GROVE) {
             return CelestialGroveMaterials.state(plan.region().seed(), column.topY()-y, x,y,z);
+        }
+        if (plan.region().kind() == EndRegionLayout.Kind.CELESTIAL_LAKES) {
+            var lake=(CelestialLakesProfile.Column)column;
+            if(y==lake.topY() && lake.hasLake()) return SilentIslandBlocks.SCREE.get().defaultBlockState();
+            return SilentIslandBlocks.STONE.get().defaultBlockState();
         }
         if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
         return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {
