@@ -130,7 +130,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
             super.tick();return;
         }
         if(summonedTarget!=null&&level() instanceof ServerLevel w){
-            if(++flightTicks>30||!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||getPersistentData().contains("WarriorBladeClass")&&!getPersistentData().getString("WarriorBladeClass").equals(org.slavicmyths.rpg.classes.DruzhinnikCombat.id(p))||!(w.getEntity(summonedTarget) instanceof LivingEntity t)||!t.isAlive()||!p.hasLineOfSight(t)||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)){discard();return;}
+            if(++flightTicks>30||!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!p.isAlive()||getPersistentData().contains("WarriorBladeClass")&&!getPersistentData().getString("WarriorBladeClass").equals(org.slavicmyths.rpg.classes.ClassState.currentCombatClass(p))||!(w.getEntity(summonedTarget) instanceof LivingEntity t)||!t.isAlive()||!p.hasLineOfSight(t)||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.DIRECT)){discard();return;}
             setDeltaMovement(t.position().add(0,t.getBbHeight()*.5,0).subtract(position()).normalize().scale(.85));
             super.tick();return;
         }

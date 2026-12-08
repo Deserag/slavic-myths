@@ -106,7 +106,11 @@ public final class HunterCombat {
             case "mobility","pursuit"->{arm(p,m,d,v);p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,d,0));p.addEffect(new MobEffectInstance(MobEffects.JUMP,d,0));}
             case "flight"->{if(!p.onGround()||p.isPassenger())return false;p.setDeltaMovement(p.getDeltaMovement().add(0,.8,0));p.hurtMarked=true;p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,d,0));}
             case "ally_regen"->{for(var ally:p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(8),t->DruzhinnikCombat.friendly(p,t)))ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION,d,1));p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,d,1));}
-            case "wolf","mor_hound","pack","mor_pack","decoy","clones","orbit","soul_collect","soul_trap","pack_buff","pack_focus"->{return false;} // dedicated entity/source lifecycle adapter required
+            case "decoy","clones"->{if(!DruzhinnikSummons.doubles(p,m.equals("clones")?2:1,d,m.equals("decoy")?0:(float)v,false))return false;}
+            case "copies","mor_copies","thunder_copies","orbit"->{if(p.getMainHandItem().isEmpty())return false;arm(p,m,d,v);state(p).put("CopyItem",p.getMainHandItem().copyWithCount(1).saveOptional(p.registryAccess()));}
+            case "soul_collect"->arm(p,m,d,v);
+            case "soul_trap"->{int souls=state(p).getInt("Souls");if(souls<1)return false;var targets=enemies(p,8);if(targets.isEmpty())return false;state(p).putInt("Souls",souls-1);for(var t:targets){HunterEffects.trap(p,t,d);HunterEffects.mor(p,t,160,40);}}
+            case "wolf","mor_hound","pack","mor_pack","pack_buff","pack_focus"->{return false;} // animal lifecycle adapter still required
             default -> arm(p,m,Math.max(d,100),v);
         }
         return true;
@@ -117,6 +121,7 @@ public final class HunterCombat {
         if(p.tickCount%20==0)refreshEffects(p);
         if(armed(p,"stealth")&&p.isAlive()){p.setInvisible(true);if(p.tickCount%5==0)for(var mob:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(24),m->m.getTarget()==p))mob.setTarget(null);}
         else clearStealth(p);
+        if(armed(p,"orbit")&&p.tickCount%20==0){var targets=enemies(p,12);if(!targets.isEmpty())copies(p,targets.getFirst(),(float)p.getAttributeValue(Attributes.ATTACK_DAMAGE),2,"orbit");}
         if(armed(p,"root_zone")&&p.tickCount%40==0)for(var t:enemies(p,6))HunterEffects.trap(p,t,40);
         for(var skill:passives(p))if(skill.mechanic().equals("out_regen")&&p.tickCount%40==0&&now(p)-state(p).getLong("LastCombat")>200)p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,60,0,false,false));
         modifier(p,Attributes.ATTACK_SPEED,"active_speed",armed(p,"mobility")?power(p,"mobility"):0,true);
@@ -142,6 +147,7 @@ public final class HunterCombat {
             case "mor_bonus"->mor(t)?s.power():0;
             case "low_hp_bonus"->t.getHealth()<t.getMaxHealth()*.35?s.power():0;
             case "air_bonus"->!p.onGround()?s.power():0;
+            case "soul_power"->state(p).getInt("Souls")*s.power();
             case "root_bonus"->root(t)&&mor(t)?s.power():0;
             case "ambush"->ambush?s.power():0;
             case "crit"->chance(p,s.chance())?s.power():0;
@@ -167,6 +173,8 @@ public final class HunterCombat {
         if(armed(p,"dot_buff")){HunterEffects.bleed(p,t,100,40);HunterEffects.poison(p,t,100,40);}
         if(armed(p,"blood_buff")&&bleeding(t))heal(p,damage*(float)power(p,"blood_buff"));
         if(armed(p,"lightning_hit")){secondary(p,t,damage*(float)power(p,"lightning_hit"));consume(p,"lightning_hit");}
+        for(String key:List.of("copies","mor_copies","thunder_copies"))if(armed(p,key)){copies(p,t,damage,node(p).stage()>=4?4:node(p).stage()==3?2:1,key);consume(p,key);}
+        var clones=DruzhinnikSummons.copies(p);if(!clones.isEmpty()){int seq=state(p).getInt("CloneSequence")+1;state(p).putInt("CloneSequence",seq);for(var c:clones)c.mirrorHit(t,seq,false);}
         for(String key:List.of("aim","guaranteed_crit","execute"))consume(p,key);
         for(var skill:passives(p)){
             if(!trigger(p,skill))continue;
@@ -184,9 +192,29 @@ public final class HunterCombat {
                 case "mor_control"->{if(mor(t)&&root(t))t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0),p);}
                 case "chain_mor"->{if(mor(t))for(var other:enemies(p,8))if(other!=t&&other.distanceToSqr(t)<=16)HunterEffects.mor(p,other,d,20);}
                 case "lightning","crit_lightning"->secondary(p,t,damage*(float)skill.power());
+                case "extra_copy"->{if(!p.getMainHandItem().isEmpty())DruzhinnikSummons.blade(p,t,damage*(float)skill.power(),0,false);}
                 case "leech_extend"->{if(bleeding(t)&&armed(p,"blood_buff"))HunterEffects.bleed(p,t,100,d);}
                 default->{}
             }
+        }
+    }
+    private static void copies(ServerPlayer p,LivingEntity t,float damage,int count,String key){
+        ItemStack item=ItemStack.parseOptional(p.registryAccess(),state(p).getCompound("CopyItem"));
+        if(item.isEmpty())return;
+        for(int i=0;i<count;i++)DruzhinnikSummons.blade(p,t,item,damage*(float)power(p,key),i,key.equals("mor_copies"));
+    }
+    public static void cloneHit(ServerPlayer p,LivingEntity t){
+        if(node(p)!=null&&passives(p).stream().anyMatch(s->s.mechanic().equals("clone_mor")))HunterEffects.mor(p,t,160,40);
+    }
+    @SubscribeEvent public static void death(LivingDeathEvent e){
+        if(!(e.getSource().getEntity() instanceof ServerPlayer p)||node(p)==null||!DruzhinnikCombat.hostile(p,e.getEntity()))return;
+        var t=e.getEntity();
+        if(armed(p,"soul_collect")&&mor(t))state(p).putInt("Souls",Math.min(5,state(p).getInt("Souls")+1));
+        for(var skill:passives(p))switch(skill.mechanic()){
+            case "death_mor"->{if(mor(t))for(var other:enemies(p,8))if(other!=t&&other.distanceToSqr(t)<=16)HunterEffects.mor(p,other,160,40);}
+            case "kill_cd"->{if(marked(p,t))for(var active:node(p).skills())if(active.active()){var cd=ClassState.data(p).getCompound("Cooldowns");long left=ClassState.remaining(p,active.id());cd.putLong(active.id(),now(p)+Math.max(0,left-(long)(active.cooldown()*skill.power())));}ClassState.sync(p);}
+            case "summon_extend"->{if(mor(t)||!node(p).mor())DruzhinnikSummons.extendDoubles(p,skill.duration());}
+            default->{}
         }
     }
     private static void penalty(LivingEntity t,double v,int ticks){var d=t.getPersistentData();d.putLong("HunterHealUntil",t.level().getGameTime()+ticks);d.putDouble("HunterHealPenalty",v);}

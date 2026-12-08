@@ -72,5 +72,6 @@ public final class ClassState {
     private static void modifier(ServerPlayer p,net.minecraft.core.Holder<Attribute> attr,ResourceLocation id,double amount,AttributeModifier.Operation op){var instance=p.getAttribute(attr);if(instance==null)return;instance.removeModifier(id);if(amount>0)instance.addPermanentModifier(new AttributeModifier(id,amount,op));}
     public static void sync(ServerPlayer p){RpgNetwork.sync(p);}
     public static boolean fixedSlots(CompoundTag d){return DruzhinnikClasses.owns(d)||HunterClasses.owns(d);}
+    public static String currentCombatClass(ServerPlayer p){return HunterClasses.owns(data(p))?HunterCombat.id(p):DruzhinnikCombat.id(p);}
     private ClassState(){}
 }

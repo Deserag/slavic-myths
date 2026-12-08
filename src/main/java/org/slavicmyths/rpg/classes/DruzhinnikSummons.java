@@ -21,7 +21,7 @@ public final class DruzhinnikSummons {
         Vec3 side=new Vec3(-forward.z,0,forward.x).scale(index%2==0?1.35:-1.35);
         Vec3 start=p.position().add(0,1.35+(index%3)*.25,0).subtract(forward.scale(.65)).add(side);
         var projectile=new WeaponProjectile(p.serverLevel(),p,item.copyWithCount(1),false,true);
-        projectile.configureClassBlade(t.getUUID(),damage,DruzhinnikCombat.id(p),mor);
+        projectile.configureClassBlade(t.getUUID(),damage,ClassState.currentCombatClass(p),mor);
         projectile.setPos(start.x,start.y,start.z);
         if(!p.serverLevel().noCollision(projectile)){start=p.getEyePosition();projectile.setPos(start.x,start.y,start.z);if(!p.serverLevel().noCollision(projectile))return false;}
         Vec3 velocity=t.getBoundingBox().getCenter().subtract(start).normalize();
@@ -65,8 +65,8 @@ public final class DruzhinnikSummons {
         return p.serverLevel().getEntitiesOfClass(PlayerDouble.class,p.getBoundingBox().inflate(40),c->c.classOwned()&&p.getUUID().equals(c.owner())&&c.isAlive());
     }
     static boolean doubles(ServerPlayer p,int count,int duration,float scale,boolean guard){
-        List<PlayerDouble> prepared=new ArrayList<>();String id=DruzhinnikCombat.id(p);
-        int style=guard?3:id.equals("vladyka_tenei")?2:1;
+        List<PlayerDouble> prepared=new ArrayList<>();String id=ClassState.currentCombatClass(p);
+        int style=guard?3:(id.equals("vladyka_tenei")||id.equals("vladyka_mgly"))?2:1;
         Vec3 forward=p.getLookAngle().multiply(1,0,1).normalize(),side=new Vec3(-forward.z,0,forward.x);
         for(int i=0;i<count;i++){
             int sign=i%2==0?1:-1;Vec3 at=FrostWorld.safe(p.serverLevel(),p.position().add(side.scale(sign*2)),.6F,1.8F,2);
@@ -101,6 +101,7 @@ public final class DruzhinnikSummons {
     }
     public static float cloneMultiplier(ServerPlayer p){return DruzhinnikCombat.id(p).equals("vladyka_tenei")&&DruzhinnikCombat.buff(p,"B")?1.30F:1;}
     public static void cloneHit(ServerPlayer p,LivingEntity t){
+        HunterCombat.cloneHit(p,t);
         if(DruzhinnikCombat.id(p).equals("velikii_voevoda")&&DruzhinnikCombat.passive(p,2))DruzhinnikCombat.state(p).putLong("CloneHitUntil",ClassState.now(p)+60);
         if(DruzhinnikCombat.id(p).equals("vladyka_tenei")&&DruzhinnikCombat.passive(p,2))DruzhinnikCombat.infect(p,t,160);
     }
