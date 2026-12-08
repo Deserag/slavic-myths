@@ -237,6 +237,10 @@
     "slavicmyths:lake_stone",
     "slavicmyths:lake_stone_slab",
     "slavicmyths:lake_stone_stairs",
-    "slavicmyths:lake_stone_wall"
+    "slavicmyths:lake_stone_wall",
+    "slavicmyths:crimson_island_stone",
+    "slavicmyths:crimson_island_stone_slab",
+    "slavicmyths:crimson_island_stone_stairs",
+    "slavicmyths:crimson_island_stone_wall"
   ]
 }

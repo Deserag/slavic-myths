@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:crimson_island_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:crimson_island_stone_wall",
+    "count": 6
+  }
+}

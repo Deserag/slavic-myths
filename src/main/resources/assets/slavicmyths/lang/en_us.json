@@ -8171,5 +8171,18 @@
   "block.slavicmyths.lake_stone_slab": "Celestial Limestone Slab",
   "block.slavicmyths.lake_stone_stairs": "Celestial Limestone Stairs",
   "block.slavicmyths.lake_stone_wall": "Celestial Limestone Wall",
-  "biome.slavicmyths.celestial_lakes": "Celestial Lakes"
+  "biome.slavicmyths.celestial_lakes": "Celestial Lakes",
+  "block.slavicmyths.crimson_island_stone": "Crimson Island Stone",
+  "block.slavicmyths.crimson_island_soil": "Crimson Island Soil",
+  "block.slavicmyths.crimson_island_moss": "Purple Moss",
+  "block.slavicmyths.crimson_bloom_stem": "Giant Bloom Stem",
+  "block.slavicmyths.crimson_bloom_petal": "Giant Bloom Petal",
+  "block.slavicmyths.crimson_bloom_heart": "Giant Bloom Heart",
+  "block.slavicmyths.crimson_coral_branch": "Crimson Coral Branch",
+  "block.slavicmyths.crimson_island_flower": "Crimson Island Flower",
+  "block.slavicmyths.crimson_island_grass": "Purple Grass",
+  "block.slavicmyths.crimson_island_stone_slab": "Crimson Island Stone Slab",
+  "block.slavicmyths.crimson_island_stone_stairs": "Crimson Island Stone Stairs",
+  "block.slavicmyths.crimson_island_stone_wall": "Crimson Island Stone Wall",
+  "biome.slavicmyths.crimson_archipelago": "Crimson Archipelago"
 }

@@ -103,6 +103,12 @@ public final class EndIslandTerrain {
             if(depth==0 && !lake.hasLake() && org.slavicmyths.world.terrain.DeterministicNoise.sample(plan.region().seed()^0x1C89D7L,x,z,13)>0.04D) return CelestialLakeBlocks.MOSS.get().defaultBlockState();
             return CelestialLakeBlocks.STONE.get().defaultBlockState();
         }
+        if (plan.region().kind() == EndRegionLayout.Kind.CRIMSON_ARCHIPELAGO) {
+            int depth=column.topY()-y;
+            if(depth==0 && org.slavicmyths.world.terrain.DeterministicNoise.sample(plan.region().seed()^0x93BA4DL,x,z,17)>0.18D) return CrimsonIslandBlocks.MOSS.get().defaultBlockState();
+            if(depth<=2) return CrimsonIslandBlocks.SOIL.get().defaultBlockState();
+            return CrimsonIslandBlocks.STONE.get().defaultBlockState();
+        }
         if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
         return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {
             case STONE -> SilentIslandBlocks.STONE.get().defaultBlockState();

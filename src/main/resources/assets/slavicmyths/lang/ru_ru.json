@@ -8187,5 +8187,18 @@
   "block.slavicmyths.lake_stone_slab": "Плита из небесного известняка",
   "block.slavicmyths.lake_stone_stairs": "Ступени из небесного известняка",
   "block.slavicmyths.lake_stone_wall": "Ограда из небесного известняка",
-  "biome.slavicmyths.celestial_lakes": "Небесные озёра"
+  "biome.slavicmyths.celestial_lakes": "Небесные озёра",
+  "block.slavicmyths.crimson_island_stone": "Багряный камень",
+  "block.slavicmyths.crimson_island_soil": "Багряный грунт",
+  "block.slavicmyths.crimson_island_moss": "Пурпурный мох",
+  "block.slavicmyths.crimson_bloom_stem": "Стебель исполинского цветка",
+  "block.slavicmyths.crimson_bloom_petal": "Лепесток исполинского цветка",
+  "block.slavicmyths.crimson_bloom_heart": "Сердцевина исполинского цветка",
+  "block.slavicmyths.crimson_coral_branch": "Багряная коралловая ветвь",
+  "block.slavicmyths.crimson_island_flower": "Багряный цветок",
+  "block.slavicmyths.crimson_island_grass": "Пурпурная трава",
+  "block.slavicmyths.crimson_island_stone_slab": "Плита из багряного камня",
+  "block.slavicmyths.crimson_island_stone_stairs": "Ступени из багряного камня",
+  "block.slavicmyths.crimson_island_stone_wall": "Ограда из багряного камня",
+  "biome.slavicmyths.crimson_archipelago": "Багряный архипелаг"
 }

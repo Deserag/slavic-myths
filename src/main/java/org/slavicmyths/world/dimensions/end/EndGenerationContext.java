@@ -43,6 +43,7 @@ public final class EndGenerationContext {
                 case STAR_WASTELAND -> StarWastelandProfile.create(region);
                 case CELESTIAL_GROVE -> CelestialGroveProfile.create(region);
                 case CELESTIAL_LAKES -> CelestialLakesProfile.create(region);
+                case CRIMSON_ARCHIPELAGO -> CrimsonArchipelagoProfile.create(region);
                 default -> throw new IllegalArgumentException("No terrain profile: " + region.kind());
             };
             plans.put(key, result);
