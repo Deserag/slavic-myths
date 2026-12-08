@@ -32,6 +32,19 @@ public final class EndFaunaRulesCheck {
         require(java.util.Arrays.stream(EndFaunaSpecies.values()).filter(k->k.biome()!=null).count()==6,"six biome specialists");
         require(EndFaunaSpecies.AZURE_FISH.aquatic(),"aquatic fish");
         require(EndFaunaSpecies.ROCKTOOTH.ground()&&EndFaunaSpecies.ROCKTOOTH.predator(),"ground predator");
+        for(var kind:EndFaunaSpecies.values()){
+            String biome=kind.biome()==null?"minecraft:end_highlands":"slavicmyths:"+kind.biome();
+            boolean specialist=kind.biome()!=null;
+            require(EndFlightRules.eligible(kind,biome,specialist,false,0,0),"eligible native habitat");
+            require(!EndFlightRules.eligible(kind,biome,!specialist,false,0,0),"separate pools");
+            require(!EndFlightRules.eligible(kind,biome,specialist,false,0,kind.maxLocal),"saturated species");
+            require(!EndFlightRules.eligible(kind,biome,specialist,false,EndFlightRules.LOCAL_CAP,0),"saturated area");
+            require(EndFlightRules.eligible(kind,biome,specialist,true,0,0)==!kind.predator(),"peaceful spawn");
+            if(specialist){
+                require(!EndFlightRules.eligible(kind,"minecraft:end_highlands",true,false,0,0),"specialist not in vanilla biome");
+                require(kind.specialistChance()>0&&kind.specialistChance()<=100,"specialist roll");
+            }
+        }
         int strikes=0;for(int remaining=EndFlightRules.ATTACK_WINDUP;remaining>0;remaining--)if(EndFlightRules.strike(remaining))strikes++;
         require(strikes==1,"one strike per windup");
         System.out.printf("PASS checks=%d species=13 strikeEvents=%d%n",checks,strikes);

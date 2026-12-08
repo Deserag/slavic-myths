@@ -9,38 +9,63 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import java.util.EnumMap;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-/** Bounded air spawn trials near players, including vanilla outer islands and actual void.
- * Native land spawn lists are deliberately not used for giant airborne bodies. */
+/** Independent common and biome-specialist spawn cycles; never requests unloaded chunks. */
 public final class EndFaunaSpawner {
     public static void tick(LevelTickEvent.Post event){
-        if(!(event.getLevel() instanceof ServerLevel world)||!world.dimension().equals(Level.END)||world.getGameTime()%100!=0||!world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING))return;
+        if(!(event.getLevel() instanceof ServerLevel world)||!world.dimension().equals(Level.END)||!world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING))return;
+        long time=world.getGameTime();
+        boolean common=time%EndFlightRules.SPAWN_INTERVAL==0,specialist=time%EndFlightRules.SPECIALIST_INTERVAL==0;
+        if(!common&&!specialist)return;
         for(var player:world.players()){
             if(player.isSpectator()||!player.isAlive()||!EndFlightRules.outer(player.getX(),player.getZ()))continue;
-            attempt(world,player);
+            if(common)attempt(world,player,false);
+            if(specialist)attempt(world,player,true);
         }
     }
-    private static void attempt(ServerLevel world,ServerPlayer player){
+    private static void attempt(ServerLevel world,ServerPlayer player,boolean specialist){
         var rng=world.getRandom();
-        var nearby=world.getEntitiesOfClass(EndFlyingCreature.class,player.getBoundingBox().inflate(112),EndFlyingCreature::isAlive);
+        AABB area=new AABB(player.getX()-112,world.getMinBuildHeight(),player.getZ()-112,
+                player.getX()+112,world.getMaxBuildHeight(),player.getZ()+112);
+        var nearby=world.getEntitiesOfClass(EndFlyingCreature.class,area,EndFlyingCreature::isAlive);
         if(nearby.size()>=EndFlightRules.LOCAL_CAP)return;
-        double angle=rng.nextDouble()*Math.PI*2;
-        double distance=EndFlightRules.SPAWN_MIN_RADIUS+rng.nextDouble()*(EndFlightRules.SPAWN_MAX_RADIUS-EndFlightRules.SPAWN_MIN_RADIUS);
-        int x=Mth.floor(player.getX()+Math.cos(angle)*distance),z=Mth.floor(player.getZ()+Math.sin(angle)*distance);
-        if(!EndFlightRules.outer(x,z)||!world.hasChunkAt(new BlockPos(x,64,z)))return;
-        int floor=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
-        var biome=world.getBiome(new BlockPos(x,Math.max(floor,55),z)).unwrapKey().map(k->k.location().toString()).orElse("");
-        var eligible=java.util.Arrays.stream(EndFaunaSpecies.values()).filter(k->k.biome()==null||biome.equals("slavicmyths:"+k.biome())).filter(k->!k.predator()||world.getDifficulty()!=Difficulty.PEACEFUL).toList();
-        int roll=rng.nextInt(eligible.stream().mapToInt(k->k.weight).sum());
-        EndFaunaSpecies kind=eligible.getFirst();
-        for(var k:eligible){roll-=k.weight;if(roll<0){kind=k;break;}}
-        int same=0;for(var e:nearby)if(e.kind()==kind)same++;
-        int count=EndFlightRules.available(nearby.size(),same,kind);
-        if(count==0)return;
+        var counts=new EnumMap<EndFaunaSpecies,Integer>(EndFaunaSpecies.class);
+        for(var mob:nearby)counts.merge(mob.kind(),1,Integer::sum);
+        boolean peaceful=world.getDifficulty()==Difficulty.PEACEFUL;
+        // Retry unsuitable terrain, but roll the chance only once per cycle.
+        EndFaunaSpecies chosen=null;
+        for(int trial=0;trial<EndFlightRules.SEARCH_TRIALS;trial++){
+            double angle=rng.nextDouble()*Math.PI*2;
+            double distance=EndFlightRules.SPAWN_MIN_RADIUS+rng.nextDouble()*(EndFlightRules.SPAWN_MAX_RADIUS-EndFlightRules.SPAWN_MIN_RADIUS);
+            int x=Mth.floor(player.getX()+Math.cos(angle)*distance),z=Mth.floor(player.getZ()+Math.sin(angle)*distance);
+            if(!EndFlightRules.outer(x,z)||!world.hasChunkAt(new BlockPos(x,64,z)))continue;
+            int floor=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+            String biome=biomeAt(world,new BlockPos(x,Math.max(floor,55),z));
+            if(chosen==null){
+                var eligible=java.util.Arrays.stream(EndFaunaSpecies.values())
+                    .filter(k->EndFlightRules.eligible(k,biome,specialist,peaceful,nearby.size(),counts.getOrDefault(k,0))).toList();
+                if(eligible.isEmpty())continue;
+                int roll=rng.nextInt(eligible.stream().mapToInt(k->k.weight).sum());
+                for(var k:eligible){roll-=k.weight;if(roll<0){chosen=k;break;}}
+                if(chosen==null)return;
+                if(specialist&&rng.nextInt(100)>=chosen.specialistChance())return;
+            }
+            if(!EndFlightRules.eligible(chosen,biome,specialist,peaceful,nearby.size(),counts.getOrDefault(chosen,0)))continue;
+            int count=EndFlightRules.available(nearby.size(),counts.getOrDefault(chosen,0),chosen);
+            if(spawnGroup(world,player,chosen,count,x,z,floor)>0)return;
+        }
+    }
+    private static String biomeAt(ServerLevel world,BlockPos pos){
+        return world.getBiome(pos).unwrapKey().map(k->k.location().toString()).orElse("");
+    }
+    private static int spawnGroup(ServerLevel world,ServerPlayer player,EndFaunaSpecies kind,int count,int x,int z,int floor){
+        var rng=world.getRandom();
+        int spawned=0;
         double y=EndFlightRules.altitude(Math.max(kind.flightMin(),Math.max(floor+9,player.getY()+rng.nextInt(21)-10)),world.getMaxBuildHeight(),kind.height);
         for(int i=0;i<count;i++){
-            double spacing=Math.max(4,kind.width+1.5);
+            double spacing=kind.aquatic()?1.5:Math.max(4,kind.width+1.5);
             double sx=x+.5+(i==0?0:Math.cos(i*2.4)*spacing),sz=z+.5+(i==0?0:Math.sin(i*2.4)*spacing);
             double sy=y+i*.7;
             if(kind.ground()){
@@ -62,6 +87,12 @@ public final class EndFaunaSpawner {
                 if(!found)continue;
             }
             if(kind.biome()!=null&&!world.getBiome(BlockPos.containing(sx,kind.ground()||kind.aquatic()?sy:Math.max(floor,55),sz)).unwrapKey().map(k->k.location().toString()).orElse("").equals("slavicmyths:"+kind.biome()))continue;
+            boolean nearPlayer=false;
+            for(var p:world.players())if(!p.isSpectator()&&p.isAlive()){
+                double dx=p.getX()-sx,dz=p.getZ()-sz;
+                if(dx*dx+dz*dz<EndFlightRules.SPAWN_MIN_RADIUS*EndFlightRules.SPAWN_MIN_RADIUS){nearPlayer=true;break;}
+            }
+            if(nearPlayer)continue;
             var mob=EndFaunaContent.type(kind).create(world);
             if(mob==null)continue;
             mob.moveTo(sx,sy,sz,rng.nextFloat()*360F,0);
@@ -72,8 +103,9 @@ public final class EndFaunaSpawner {
                     if(!world.hasChunkAt(new BlockPos(cx<<4,Mth.floor(sy),cz<<4)))loaded=false;
             if(!loaded||sy+kind.height>=world.getMaxBuildHeight()||!EndFlightRules.outer(sx,sz)||!world.noCollision(mob,box)||!world.getWorldBorder().isWithinBounds(box))continue;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(mob.blockPosition()),MobSpawnType.NATURAL,null);
-            world.addFreshEntity(mob);
+            if(world.addFreshEntity(mob))spawned++;
         }
+        return spawned;
     }
     private EndFaunaSpawner(){}
 }

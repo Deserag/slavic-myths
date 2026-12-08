@@ -26,6 +26,16 @@ public enum EndFaunaSpecies {
         this.speed=speed;this.damage=damage;this.group=group;this.maxLocal=maxLocal;this.weight=weight;
         this.eggBase=eggBase;this.eggSpots=eggSpots;
     }
+    /** Chance per eligible specialist cycle, not per tick. */
+    public int specialistChance(){return switch(this){
+        case ROCKTOOTH -> 45;
+        case FORGOTTEN_WANDERER -> 35;
+        case CELESTIAL_DEER -> 70;
+        case AZURE_FISH -> 80;
+        case CRIMSON_POLLINATOR -> 75;
+        case VOID_ANGLER -> 30;
+        default -> 0;
+    };}
     public boolean aquatic(){return this==AZURE_FISH;}
     public String biome(){return switch(this){
         case ROCKTOOTH -> "obsidian_ridges";
