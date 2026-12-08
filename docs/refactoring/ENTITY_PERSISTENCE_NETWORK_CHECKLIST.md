@@ -16,3 +16,5 @@ Baseline da8e5aa911fb0d6631a849c33a33f1f5d23558d8. Preserve native registry IDs,
 - [ ] Deferred build/CI, actual round-trip, dedicated server and multiplayer acceptance.
 
 Bayun dialogue session: original five player-persistent keys, UUID token, sequence/replay bounds, 1200-tick expiry and 10-tick choice cooldown extracted to BayunDialogueSession. UUID generation, lazy entity/clock reads, rejection ordering and advancement/quest/guide/offer callbacks stay native. All three BayunNetwork payloads and registration unchanged, including existing dispatch scheduling. Session close still removes only token. No reward or item-side changes; no manual build/tests.
+
+Hunt record persistence: separated four original map/list read/write operations into HuntRecordPersistence. Native public Hunt/Boss/Status identities, world storage ID, save/load order, owner index rebuilding, legacy HuntTarget.read, status bounds, absent target handling and active/ready clocks preserved. HuntRecords retains all lifecycle and setDirty ownership. Source delegates reversed exactly during preparation; no build/test execution.
