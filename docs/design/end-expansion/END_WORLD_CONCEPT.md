@@ -66,3 +66,6 @@ Obsidian Ridges terrain, five natural blocks, four construction forms, textures 
 
 ## Biome 3 — Forgotten Lands
 Owner approved revised palette, no columns. Terrain, ten natural blocks, three building forms, original textures and decorations implemented at source/resource level; standalone geometry and material checks PASS, native build/game acceptance NOT_RUN. See [FORGOTTEN_LANDS_IMPLEMENTATION.md](FORGOTTEN_LANDS_IMPLEMENTATION.md). Next biome: Star Wasteland. No mobs or structures yet.
+
+## Biome 4 — Star Wasteland
+Owner approved concept and material reuse. Terrain, eight natural blocks, three building forms and decorations implemented at source/resource level; native build/game acceptance remains open. See [STAR_WASTELAND_IMPLEMENTATION.md](STAR_WASTELAND_IMPLEMENTATION.md). Next: Celestial Grove visual concept. No new creatures or structures.

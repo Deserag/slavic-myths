@@ -8172,5 +8172,17 @@
   "block.slavicmyths.forgotten_growth": "End Growth",
   "block.slavicmyths.forgotten_stone_slab": "Ancient Stone Slab",
   "block.slavicmyths.forgotten_stone_stairs": "Ancient Stone Stairs",
-  "block.slavicmyths.forgotten_stone_wall": "Ancient Stone Wall"
+  "block.slavicmyths.forgotten_stone_wall": "Ancient Stone Wall",
+  "biome.slavicmyths.star_wasteland": "Star Wasteland",
+  "block.slavicmyths.star_sand": "Star Sand",
+  "block.slavicmyths.compacted_star_sand": "Compacted Star Sand",
+  "block.slavicmyths.star_stone": "Star Stone",
+  "block.slavicmyths.crystal_slate": "Crystal Slate",
+  "block.slavicmyths.star_ore": "Star Ore",
+  "block.slavicmyths.star_grass": "Star Grass",
+  "block.slavicmyths.shining_flower": "Shining Flower",
+  "block.slavicmyths.star_crystal_growth": "Star Crystal Growth",
+  "block.slavicmyths.star_stone_slab": "Star Stone Slab",
+  "block.slavicmyths.star_stone_stairs": "Star Stone Stairs",
+  "block.slavicmyths.star_stone_wall": "Star Stone Wall"
 }

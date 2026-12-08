@@ -8188,5 +8188,17 @@
   "block.slavicmyths.forgotten_growth": "Эндовый нарост",
   "block.slavicmyths.forgotten_stone_slab": "Плита из древнего камня",
   "block.slavicmyths.forgotten_stone_stairs": "Ступени из древнего камня",
-  "block.slavicmyths.forgotten_stone_wall": "Ограда из древнего камня"
+  "block.slavicmyths.forgotten_stone_wall": "Ограда из древнего камня",
+  "biome.slavicmyths.star_wasteland": "Звёздная пустошь",
+  "block.slavicmyths.star_sand": "Звёздный песок",
+  "block.slavicmyths.compacted_star_sand": "Уплотнённый звёздный песок",
+  "block.slavicmyths.star_stone": "Звёздный камень",
+  "block.slavicmyths.crystal_slate": "Кристаллический сланец",
+  "block.slavicmyths.star_ore": "Звёздная руда",
+  "block.slavicmyths.star_grass": "Звёздная трава",
+  "block.slavicmyths.shining_flower": "Сияющий цветок",
+  "block.slavicmyths.star_crystal_growth": "Звёздный кристаллический нарост",
+  "block.slavicmyths.star_stone_slab": "Плита из звёздного камня",
+  "block.slavicmyths.star_stone_stairs": "Ступени из звёздного камня",
+  "block.slavicmyths.star_stone_wall": "Ограда из звёздного камня"
 }

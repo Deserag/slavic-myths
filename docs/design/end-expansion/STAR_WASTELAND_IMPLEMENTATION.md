@@ -1,0 +1,7 @@
+# Star Wasteland — END-04 / biome 4
+Owner approved concept and reuse of existing blocks, 2026-12-08.
+- Fourth reserved kind activated in shared generator. Previous three profiles/slots unchanged, four future slots remain native. No main merge.
+- Nominal 5–8 islands, main diameter 250–360, satellites 24–90, dune waves, broad crater with raised rim and internal gallery. Terrain capped at Y122, native noise range 0–127 retained; higher concept heights not implemented.
+- Eight new natural blocks: star sand (non-falling), compacted star sand, star stone, crystal slate, star ore, star grass, shining flower, blue crystal growth. Three building forms of star stone, no columns. Eight original 16x16 RGBA textures. Sand uses low light level 1; star ore light 5, plants 2/5, crystal growth 8. Star ore drops itself, no resource economy yet. Visual sparkling is texture/particles/light, not custom shader or emissive rendering.
+- Reuse vanilla amethyst and calcite, existing Forgotten Lands mushroom and glowing tendril (purple accents rather than new blue variants), common flora and mineral growth shapes. Chunk-local crystal formations (2–5 blocks nominal), rare plants, cave growth and hanging tendrils, structure guard. No new mobs, structures or progression mechanics.
+- Added models, loot, crafting/stonecutting, tags, RU/EN and creative catalog. Added standalone StarWastelandCheck and updated active-kind assertion. Native compilation, game startup and visual acceptance NOT_RUN. Standalone test execution not yet verified.
