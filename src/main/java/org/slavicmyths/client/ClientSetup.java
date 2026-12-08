@@ -427,6 +427,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.WEAPON_PROJECTILE.get(),WeaponProjectileRenderer::new);
 
         event.registerEntityRenderer(ModEntities.BOLOTNIK.get(),BolotnikRenderer::new);
+        event.registerEntityRenderer(ModEntities.DEADBOG_WISP.get(),DeadBogWispRenderer::new);
 
         event.registerEntityRenderer(ModEntities.VODYANOY.get(),m->new WaterSpiritRenderer(m,false));
 

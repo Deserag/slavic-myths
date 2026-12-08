@@ -78,6 +78,7 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<org.slavicmyths.entity.boss.bandits.NightingaleEntity>> NIGHTINGALE = ENTITIES.register("nightingale", () -> EntityType.Builder.of(org.slavicmyths.entity.boss.bandits.NightingaleEntity::new, MobCategory.MONSTER).sized(.95F,1.85F).eyeHeight(1.25F).clientTrackingRange(12).build("slavicmyths:nightingale"));
 
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.creatures.water.BolotnikEntity>> BOLOTNIK=ENTITIES.register("bolotnik",()->EntityType.Builder.of(org.slavicmyths.entity.creatures.water.BolotnikEntity::new,MobCategory.MONSTER).sized(1.15F,2.0F).clientTrackingRange(10).build("slavicmyths:bolotnik"));
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.creatures.water.DeadBogWispEntity>> DEADBOG_WISP=ENTITIES.register("deadbog_wisp",()->EntityType.Builder.of(org.slavicmyths.entity.creatures.water.DeadBogWispEntity::new,MobCategory.MONSTER).sized(.45F,.65F).clientTrackingRange(8).build("slavicmyths:deadbog_wisp"));
 
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.story.wolf.GreyWolf>> GREY_WOLF=ENTITIES.register("grey_wolf",()->EntityType.Builder.of(org.slavicmyths.entity.boss.story.wolf.GreyWolf::new,MobCategory.CREATURE).sized(2.2F,3.5F).clientTrackingRange(16).build("slavicmyths:grey_wolf"));
 
@@ -115,6 +116,7 @@ public final class ModEntities {
         event.put(DOMOVOY.get(), DomovoyEntity.attributes().build());
         event.put(LESHY.get(), LeshyEntity.attributes().build());
         event.put(BOLOTNIK.get(),org.slavicmyths.entity.creatures.water.BolotnikEntity.attributes().build());
+        event.put(DEADBOG_WISP.get(),org.slavicmyths.entity.creatures.water.DeadBogWispEntity.attributes().build());
         event.put(KIKIMORA.get(), org.slavicmyths.entity.creatures.spirits.KikimoraEntity.attributes().build());
         event.put(POLUDNITSA.get(), org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity.attributes().build());
         event.put(POLEVIK.get(), org.slavicmyths.entity.creatures.spirits.PolevikEntity.attributes().build());
