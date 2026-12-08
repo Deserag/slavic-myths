@@ -34,7 +34,7 @@ def main():
         return target.read_bytes()
     rows = json.loads((ROOT / "build/reports/refactoring/weapon-presentation.json").read_text(encoding="utf-8"))
     hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
-    individual = set(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("\1"\)', hud))
+    individual = dict(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("([^"\n]+)"\)', hud))
     atlas = {}
     for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas")]:
         match = re.search(name + r"\s*=\s*java.util.List.of\((.*?)\);", hud, re.S)
@@ -73,7 +73,7 @@ def main():
                 x,y = index % 8 * 16, index // 8 * 16
                 tile = im.crop((x,y,x+16,y+16))
             elif icon in individual or icon.startswith("badlands_"):
-                tile = png(PREFIX + "textures/gui/weapon_skills/" + icon + ".png")
+                tile = png(PREFIX + "textures/gui/weapon_skills/" + individual.get(icon, icon) + ".png")
                 if tile.size != (32,32): raise AssertionError("Skill dimensions: " + icon)
             else: raise AssertionError("Generic/unbound HUD icon: " + row["id"] + ":" + icon)
             if not tile.getchannel("A").getbbox(): raise AssertionError("Empty icon: " + icon)

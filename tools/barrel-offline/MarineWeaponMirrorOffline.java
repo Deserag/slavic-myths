@@ -1,4 +1,5 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.weapons.marine.MarineWeaponState;
 import java.util.Random;
 import net.minecraft.nbt.CompoundTag;
 public final class MarineWeaponMirrorOffline {
