@@ -19,10 +19,13 @@ import java.util.UUID;
 /** Server-owned flight and strike state. Never requests a chunk or teleports a player. */
 public final class EndFlyingCreature extends PathfinderMob {
     private static final EntityDataAccessor<Integer> STRIKE=SynchedEntityData.defineId(EndFlyingCreature.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> PERCHED=SynchedEntityData.defineId(EndFlyingCreature.class,EntityDataSerializers.BOOLEAN);
     private final EndFaunaSpecies kind;
     private Vec3 destination;
     private UUID provoker;
     private int anger,windup,cooldown,retarget;
+    private int restTicks,landingTicks;
+    private Vec3 landing;
     public EndFlyingCreature(EntityType<? extends EndFlyingCreature> type,Level world,EndFaunaSpecies kind){
         super(type,world);this.kind=kind;setNoGravity(true);xpReward=0;
     }
@@ -33,7 +36,8 @@ public final class EndFlyingCreature extends PathfinderMob {
             .add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,k==EndFaunaSpecies.VOID_TURTLE?.85:.15);
     }
     @Override protected void registerGoals(){}
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STRIKE,0);}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STRIKE,0);b.define(PERCHED,false);}
+    public boolean perched(){return entityData.get(PERCHED);}
     public int strikeRemaining(){return entityData.get(STRIKE);}
     @Override protected SoundEvent getAmbientSound(){return EndFaunaContent.sound(kind,EndFaunaContent.Cue.AMBIENT);}
     @Override protected SoundEvent getHurtSound(DamageSource source){return EndFaunaContent.sound(kind,EndFaunaContent.Cue.HURT);}
@@ -48,7 +52,7 @@ public final class EndFlyingCreature extends PathfinderMob {
         if(ok&&!level().isClientSide&&kind==EndFaunaSpecies.VOID_RAY&&source.getEntity() instanceof LivingEntity living) {
             provoker=living.getUUID();anger=400;
         }
-        if(ok&&kind.damage==0)destination=null;
+        if(ok&&!level().isClientSide&&kind.damage==0){destination=null;landing=null;restTicks=0;entityData.set(PERCHED,false);setNoGravity(true);}
         return ok;
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(provoker!=null&&anger>0){tag.putUUID("EndFaunaProvoker",provoker);tag.putInt("EndFaunaAnger",anger);}}
@@ -56,6 +60,7 @@ public final class EndFlyingCreature extends PathfinderMob {
     @Override public void aiStep() {
         super.aiStep();
         if(!(level() instanceof ServerLevel world)||!isAlive()||isNoAi())return;
+        if(kind==EndFaunaSpecies.SILVERWING&&perchTick(world))return;
         setNoGravity(true);
         if(cooldown>0)cooldown--;
         if(anger>0&&--anger==0)provoker=null;
@@ -85,6 +90,42 @@ public final class EndFlyingCreature extends PathfinderMob {
         if(destination!=null)steer(world,destination,kind.speed);
         else setDeltaMovement(getDeltaMovement().scale(.6));
     }
+    private boolean perchTick(ServerLevel world) {
+        if(restTicks>0){
+            if(!onGround()||--restTicks==0){
+                restTicks=0;entityData.set(PERCHED,false);setNoGravity(true);
+                setDeltaMovement(0,.24,0);destination=null;
+                return false;
+            }
+            setNoGravity(false);setDeltaMovement(0,getDeltaMovement().y,0);return true;
+        }
+        if(landing!=null){
+            if(--landingTicks<=0){landing=null;setNoGravity(true);return false;}
+            Vec3 delta=landing.subtract(position());
+            if(delta.horizontalDistanceSqr()<.8&&Math.abs(delta.y)<1.25){
+                if(onGround()&&delta.lengthSqr()<1.6){
+                    restTicks=80+random.nextInt(121);landing=null;
+                    entityData.set(PERCHED,true);setNoGravity(false);return true;
+                }
+                setNoGravity(false);setDeltaMovement(delta.x*.18,-.08,delta.z*.18);return true;
+            }
+            setNoGravity(true);steer(world,landing,.19);return true;
+        }
+        if(tickCount%240!=getId()%240||random.nextInt(3)==0)return false;
+        for(int i=0;i<8;i++){
+            int x=blockPosition().getX()+random.nextInt(33)-16,z=blockPosition().getZ()+random.nextInt(33)-16;
+            if(world.dimension().equals(Level.END)&&!EndFlightRules.outer(x,z))continue;
+            if(!world.hasChunkAt(new BlockPos(x,64,z)))continue;
+            int y=world.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+            if(y<EndFlightRules.MIN_Y||Math.abs(y-getY())>24)continue;
+            BlockPos p=new BlockPos(x,y,z),support=p.below();
+            if(!world.getFluidState(p).isEmpty()||!world.getBlockState(support).isFaceSturdy(world,support,net.minecraft.core.Direction.UP))continue;
+            Vec3 at=Vec3.atBottomCenterOf(p);
+            if(clear(world,at.subtract(position()))){landing=at;landingTicks=180;destination=null;return true;}
+        }
+        return false;
+    }
+
     private boolean validTarget(LivingEntity target) {
         return target!=null&&target.isAlive()&&target.level()==level()&&distanceToSqr(target)<44*44
             &&(!(target instanceof Player p)||!p.isCreative()&&!p.isSpectator())
@@ -114,7 +155,8 @@ public final class EndFlyingCreature extends PathfinderMob {
             var peers=world.getEntitiesOfClass(EndFlyingCreature.class,getBoundingBox().inflate(18),e->e!=this&&e.kind==kind&&e.getId()<getId()&&e.isAlive());
             if(!peers.isEmpty()){
                 var leader=peers.getFirst();
-                Vec3 aim=leader.position().add(3*Math.sin(getId()),1.2*Math.cos(getId()),3*Math.cos(getId()));
+                double spacing=Math.max(3,kind.width+1.5);
+                Vec3 aim=leader.position().add(spacing*Math.sin(getId()),1.2*Math.cos(getId()),spacing*Math.cos(getId()));
                 if(clear(world,aim.subtract(position()))){destination=aim;return;}
             }
         }

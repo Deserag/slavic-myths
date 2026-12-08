@@ -2,9 +2,9 @@ package org.slavicmyths.entity.creatures.end;
 
 /** Single gameplay specification for the approved first flight family. */
 public enum EndFaunaSpecies {
-    SILVERWING("silverwing","Сереброкрыл",.8F,.9F,.45F,8,.35,0,6,6,70,0xbcc5d5,0x81d8d6),
+    SILVERWING("silverwing","Сереброкрыл",.8F,1.05F,.5F,8,.35,0,6,6,70,0xbcc5d5,0x81d8d6),
     VOID_RAY("void_ray","Пустотный скат",4.4F,4.4F,1.1F,32,.24,5,3,4,22,0x32224f,0x59d5ce),
-    VOID_TURTLE("void_turtle","Черепаха пустоты",13.5F,13.5F,5.8F,100,.10,0,1,1,5,0x49365f,0x74d9e3),
+    VOID_TURTLE("void_turtle","Черепаха пустоты",13.5F,13.5F,7.5F,100,.10,0,1,1,5,0x49365f,0x74d9e3),
     AIR_SERPENT("air_serpent","Воздушный змей",8F,3.8F,2.4F,48,.38,8,1,1,10,0x28213c,0xa05bd1);
 
     public final String id,ru;

@@ -78,6 +78,13 @@ public final class EndFaunaClient {
         private void pitch(String name,float angle){var p=parts.get(name);if(p!=null)p.xRot+=angle;}
         @Override public void setupAnim(EndFlyingCreature e,float walk,float amount,float age,float yaw,float pitch){
             rest.forEach((name,r)->FolkModelGeometry.pose(parts.get(name),r[0],r[1],r[2],r[3],r[4],r[5]));
+            if(kind==EndFaunaSpecies.SILVERWING&&e.perched()){
+                yaw("left",1.24F);yaw("right",-1.24F);
+                roll("left",-.1F);roll("right",.1F);
+                pitch("head",(float)Math.sin(age*.07)*.04F);
+                yaw("head",Math.clamp(yaw,-30,30)*.017F);
+                return;
+            }
             float t=age,flap=(float)Math.sin(t*(kind==EndFaunaSpecies.SILVERWING?.55:kind==EndFaunaSpecies.VOID_TURTLE?.07:.18));
             parts.get("body").y+=(float)Math.sin(t*.09)*.3F;
             float amplitude=kind==EndFaunaSpecies.SILVERWING?.85F:kind==EndFaunaSpecies.VOID_TURTLE?.20F:.40F;
@@ -88,6 +95,7 @@ public final class EndFaunaClient {
                 roll("left_rear",-flap*.12F);roll("right_rear",flap*.12F);
                 roll("left_rear_tip",-tip*.08F);roll("right_rear_tip",tip*.08F);
                 pitch("left_leg",-.6F);pitch("right_leg",-.6F);
+                if(kind==EndFaunaSpecies.VOID_RAY&&e.strikeRemaining()>0) pitch("head",.25F*(float)Math.sin((10-e.strikeRemaining())*Math.PI/10));
             }else{
                 float strike=e.strikeRemaining()>0?(float)Math.sin((10-e.strikeRemaining())*Math.PI/10):0;
                 pitch("jaw",.75F*strike);pitch("head",-.18F*strike);

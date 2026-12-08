@@ -26,16 +26,28 @@ def texture(spec, ident):
     palette = spec["palette"]
     rng = random.Random(ident)
     seen = set()
+    occupied = set()
+    positions = {}
+    lows = [float("inf")]*3
+    highs = [-float("inf")]*3
     for part in spec["parts"]:
         parent = part["parent"]
         assert part["name"] not in seen and (parent is None or parent in seen)
         seen.add(part["name"])
+        position = [a+b for a,b in zip(part["pos"],positions.get(parent,[0,0,0]))]
+        positions[part["name"]]=position
         for cube in part["boxes"]:
             u, v = cube["uv"]
-            _, _, _, wf, hf, df = cube["box"]
+            cx,cy,cz,wf,hf,df = cube["box"]
+            for i,(start,size) in enumerate(zip((cx,cy,cz),(wf,hf,df))):
+                lows[i]=min(lows[i],position[i]+start)
+                highs[i]=max(highs[i],position[i]+start+size)
             assert min(wf, hf, df) > 0
             w, h, d = (max(1, math.ceil(i)) for i in (wf, hf, df))
             assert u + 2 * (w+d) <= width and v + h + d <= height
+            footprint={(xx,yy) for xx in range(u,u+2*(w+d)) for yy in range(v,v+h+d)}
+            assert not (footprint & occupied), f"overlapping UV: {ident}"
+            occupied.update(footprint)
             rgb = ImageColor.getrgb(palette[cube["material"]])
             pattern = cube["pattern"]
             # Vanilla box UV faces: top/bottom plus the four sides.
@@ -72,6 +84,11 @@ def texture(spec, ident):
                         pixels[pos]=(*color,255)
                         if luminous: lights[pos]=(*color,255)
     assert base.getbbox() and glow.getbbox()
+    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10)}
+    dims=[(hi-lo)*spec["scale"]/16 for lo,hi in zip(lows,highs)]
+    measure=dims[0] if ident=="void_ray" else dims[2]
+    assert limits[ident][0]<=measure<=limits[ident][1], f"wrong model scale: {ident}: {dims}"
+    print(f"{ident} rest width/height/length: "+"/".join(f"{d:.2f}" for d in dims))
     target=OUTPUT/"textures/entity/end_fauna"
     target.mkdir(parents=True,exist_ok=True)
     base.save(target/(ident+".png"))

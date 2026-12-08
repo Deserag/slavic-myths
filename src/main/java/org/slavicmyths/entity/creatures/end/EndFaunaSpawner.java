@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * Native land spawn lists are deliberately not used for giant airborne bodies. */
 public final class EndFaunaSpawner {
     public static void tick(LevelTickEvent.Post event){
-        if(!(event.getLevel() instanceof ServerLevel world)||!world.dimension().equals(Level.END)||world.getGameTime()%100!=0)return;
+        if(!(event.getLevel() instanceof ServerLevel world)||!world.dimension().equals(Level.END)||world.getGameTime()%100!=0||!world.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING))return;
         for(var player:world.players()){
             if(player.isSpectator()||!player.isAlive()||!EndFlightRules.outer(player.getX(),player.getZ()))continue;
             attempt(world,player);
@@ -39,7 +39,8 @@ public final class EndFaunaSpawner {
         int floor=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
         double y=EndFlightRules.altitude(Math.max(kind.flightMin(),Math.max(floor+9,player.getY()+rng.nextInt(21)-10)),world.getMaxBuildHeight(),kind.height);
         for(int i=0;i<count;i++){
-            double sx=x+.5+(i==0?0:Math.cos(i*2.4)*4),sz=z+.5+(i==0?0:Math.sin(i*2.4)*4);
+            double spacing=Math.max(4,kind.width+1.5);
+            double sx=x+.5+(i==0?0:Math.cos(i*2.4)*spacing),sz=z+.5+(i==0?0:Math.sin(i*2.4)*spacing);
             var mob=EndFaunaContent.type(kind).create(world);
             if(mob==null)continue;
             mob.moveTo(sx,y+i*.7,sz,rng.nextFloat()*360F,0);
@@ -48,7 +49,7 @@ public final class EndFaunaSpawner {
             for(int cx=Mth.floor(box.minX)>>4;cx<=Mth.floor(box.maxX)>>4;cx++)
                 for(int cz=Mth.floor(box.minZ)>>4;cz<=Mth.floor(box.maxZ)>>4;cz++)
                     if(!world.hasChunkAt(new BlockPos(cx<<4,Mth.floor(y),cz<<4)))loaded=false;
-            if(!loaded||!EndFlightRules.outer(sx,sz)||!world.noCollision(mob,box)||!world.getWorldBorder().isWithinBounds(box))continue;
+            if(!loaded||y+i*.7+kind.height>=world.getMaxBuildHeight()||!EndFlightRules.outer(sx,sz)||!world.noCollision(mob,box)||!world.getWorldBorder().isWithinBounds(box))continue;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(mob.blockPosition()),MobSpawnType.NATURAL,null);
             world.addFreshEntity(mob);
         }
