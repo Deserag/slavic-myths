@@ -42,6 +42,8 @@ public final class SlavicMyths {
         org.slavicmyths.village.VillageFoundation.init(bus);
         org.slavicmyths.kitchen.KitchenRecipe.SERIALIZER.getId();
         org.slavicmyths.wood.Woodlands.init();
+        org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
+        org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
         org.slavicmyths.buyan.BuyanFlora.init();
         org.slavicmyths.netherores.NetherOres.init();
         org.slavicmyths.nethersmithing.NetherSmithing.init();
@@ -55,6 +57,13 @@ public final class SlavicMyths {
         org.slavicmyths.content.weapons.nether.NetherWeapons.init();
         org.slavicmyths.infernalfurnace.InfernalFurnace.init();
         org.slavicmyths.navya.NavyaBlocks.init();
+        org.slavicmyths.world.dimensions.end.SilentIslandBlocks.init();
+        org.slavicmyths.world.dimensions.end.ObsidianRidgeBlocks.init();
+        org.slavicmyths.world.dimensions.end.ForgottenLandBlocks.init();
+        org.slavicmyths.world.dimensions.end.StarWastelandBlocks.init();
+        org.slavicmyths.world.dimensions.end.CelestialGroveBlocks.init();
+        org.slavicmyths.world.dimensions.end.CelestialLakeBlocks.init();
+        org.slavicmyths.world.dimensions.end.CrimsonIslandBlocks.init();
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);

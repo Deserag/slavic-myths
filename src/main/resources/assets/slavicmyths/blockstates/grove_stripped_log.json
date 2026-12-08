@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/grove_stripped_log"
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/grove_stripped_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/grove_stripped_log_horizontal",
+      "x": 90
+    }
+  }
+}

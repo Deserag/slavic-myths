@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "slavicmyths:deadbog_stone_bricks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_stone_brick_stairs",
+    "count": 4
+  }
+}

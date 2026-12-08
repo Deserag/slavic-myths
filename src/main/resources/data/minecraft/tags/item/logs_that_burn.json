@@ -6,6 +6,11 @@
     "#slavicmyths:willow_logs",
     "#slavicmyths:pine_logs",
     "#slavicmyths:darkened_logs",
-    "#slavicmyths:apple_logs"
+    "#slavicmyths:apple_logs",
+    "slavicmyths:deadbog_rotten_log",
+    "slavicmyths:grove_log",
+    "slavicmyths:grove_wood",
+    "slavicmyths:grove_stripped_log",
+    "slavicmyths:grove_stripped_wood"
   ]
 }

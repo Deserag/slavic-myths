@@ -10,6 +10,10 @@
     "slavicmyths:cracked_bog_green_kurgan_cobblestone_wall",
     "slavicmyths:mossy_bog_green_kurgan_cobblestone_wall",
     "slavicmyths:charred_stone_wall",
-    "slavicmyths:cracked_charred_stone_wall"
+    "slavicmyths:cracked_charred_stone_wall",
+    "slavicmyths:deadbog_stone_wall",
+    "slavicmyths:deadbog_stone_brick_wall",
+    "slavicmyths:deadbog_black_slate_wall",
+    "slavicmyths:deadbog_black_slate_brick_wall"
   ]
 }

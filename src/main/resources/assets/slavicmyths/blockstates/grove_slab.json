@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "slavicmyths:block/grove_slab"
+    },
+    "type=top": {
+      "model": "slavicmyths:block/grove_slab_top"
+    },
+    "type=double": {
+      "model": "slavicmyths:block/grove_planks"
+    }
+  }
+}

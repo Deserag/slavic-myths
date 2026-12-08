@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:ridge_crystal_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:ridge_crystal_stone_column",
+    "count": 2
+  }
+}

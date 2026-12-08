@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "slavicmyths:grove_planks"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:grove_button",
+    "count": 1
+  }
+}

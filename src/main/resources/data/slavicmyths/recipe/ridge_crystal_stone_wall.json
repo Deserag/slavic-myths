@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:ridge_crystal_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:ridge_crystal_stone_wall",
+    "count": 6
+  }
+}

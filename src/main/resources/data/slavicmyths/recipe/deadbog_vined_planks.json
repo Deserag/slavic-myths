@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:deadbog_rotten_planks"
+    },
+    {
+      "item": "slavicmyths:deadbog_bog_vine"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:deadbog_vined_planks",
+    "count": 1
+  }
+}

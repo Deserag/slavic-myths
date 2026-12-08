@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:deadbog_ruined_gate",
+  "biomes": "#slavicmyths:structures/deadbog_sites",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

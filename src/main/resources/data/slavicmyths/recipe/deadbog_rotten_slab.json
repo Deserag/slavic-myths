@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "slavicmyths:deadbog_rotten_planks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_rotten_slab",
+    "count": 6
+  }
+}

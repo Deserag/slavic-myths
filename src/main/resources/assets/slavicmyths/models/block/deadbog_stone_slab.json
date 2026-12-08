@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "slavicmyths:block/deadbog_stone",
+    "side": "slavicmyths:block/deadbog_stone",
+    "top": "slavicmyths:block/deadbog_stone"
+  }
+}

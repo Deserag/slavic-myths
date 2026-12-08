@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/deadbog_black_slate_bricks",
+    "side": "slavicmyths:block/deadbog_black_slate_bricks",
+    "top": "slavicmyths:block/deadbog_black_slate_bricks"
+  }
+}

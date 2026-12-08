@@ -3,6 +3,11 @@
   "values": [
     "slavicmyths:charred_stone_stairs",
     "slavicmyths:cracked_charred_stone_stairs",
-    "slavicmyths:blackwood_stairs"
+    "slavicmyths:blackwood_stairs",
+    "slavicmyths:deadbog_stone_stairs",
+    "slavicmyths:deadbog_stone_brick_stairs",
+    "slavicmyths:deadbog_black_slate_stairs",
+    "slavicmyths:deadbog_black_slate_brick_stairs",
+    "slavicmyths:deadbog_rotten_stairs"
   ]
 }

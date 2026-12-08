@@ -9,6 +9,10 @@ final class WaterCreatureClientBindings {
 
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.BOLOTNIK.get(),BolotnikRenderer::new);
+        event.registerEntityRenderer(ModEntities.DEADBOG_WISP.get(),DeadBogWispRenderer::new);
+        event.registerEntityRenderer(ModEntities.CURSED_TREE.get(),ctx->new DeadBogLivingTreeRenderer(ctx,false));
+        event.registerEntityRenderer(ModEntities.AWAKENED_WILLOW.get(),ctx->new DeadBogLivingTreeRenderer(ctx,true));
+        event.registerEntityRenderer(ModEntities.DEADBOG_MASTER.get(),DeadBogMasterRenderer::new);
 
         event.registerEntityRenderer(ModEntities.VODYANOY.get(),m->new WaterSpiritRenderer(m,false));
 

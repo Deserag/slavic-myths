@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:silent_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:silent_stone_wall",
+    "count": 6
+  }
+}

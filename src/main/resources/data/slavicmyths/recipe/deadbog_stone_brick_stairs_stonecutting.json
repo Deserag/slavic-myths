@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "slavicmyths:deadbog_stone_bricks"
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_stone_brick_stairs",
+    "count": 1
+  }
+}

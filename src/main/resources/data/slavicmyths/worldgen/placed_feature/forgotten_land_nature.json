@@ -1,0 +1,8 @@
+{
+  "feature": "slavicmyths:forgotten_land_nature",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

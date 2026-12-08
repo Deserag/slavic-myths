@@ -1,0 +1,8 @@
+{
+  "feature": "slavicmyths:star_wasteland_nature",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

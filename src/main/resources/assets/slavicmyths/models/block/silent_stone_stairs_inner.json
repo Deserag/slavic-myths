@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/silent_stone",
+    "top": "slavicmyths:block/silent_stone",
+    "side": "slavicmyths:block/silent_stone"
+  }
+}

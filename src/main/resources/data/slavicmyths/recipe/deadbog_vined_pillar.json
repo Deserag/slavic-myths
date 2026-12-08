@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "slavicmyths:deadbog_vined_carved"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_vined_pillar",
+    "count": 2
+  }
+}

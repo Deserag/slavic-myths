@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "fungus": "slavicmyths:block/deadbog_bracket_fungus",
+    "particle": "slavicmyths:block/deadbog_bracket_fungus"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4,
+        8
+      ],
+      "to": [
+        13,
+        7,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        9,
+        10
+      ],
+      "to": [
+        15,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        11
+      ],
+      "to": [
+        8,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      }
+    }
+  ]
+}
