@@ -13,8 +13,9 @@ import org.slavicmyths.registry.ModEntities;
 /** Small persistent combat events; only loaded camp leaders and active parties are scheduled. */
 public final class BanditRaids extends SavedData {
  private final Map<Long,CompoundTag> settlements=new HashMap<>();private final Set<Long> activeKeys=new HashSet<>();
- public static BanditRaids get(ServerLevel l){return l.getDataStorage().computeIfAbsent(new Factory<>(BanditRaids::new,(n,r)->{var s=new BanditRaids();for(Tag t:n.getList("Settlements",10)){var q=(CompoundTag)t;s.settlements.put(q.getLong("Anchor"),q);if(q.getBoolean("Active"))s.activeKeys.add(q.getLong("Anchor"));}return s;}),"slavicmyths_bandit_raids");}
- public CompoundTag save(CompoundTag n,HolderLookup.Provider r){ListTag a=new ListTag();settlements.values().forEach(q->a.add(q.copy()));n.put("Settlements",a);return n;}
+ public static BanditRaids get(ServerLevel l){return l.getDataStorage().computeIfAbsent(new Factory<>(BanditRaids::new,BanditRaids::load),"slavicmyths_bandit_raids");}
+ private static BanditRaids load(CompoundTag n,HolderLookup.Provider r){var s=new BanditRaids();BanditRaidPersistence.load(n,s.settlements,s.activeKeys);return s;}
+ public CompoundTag save(CompoundTag n,HolderLookup.Provider r){return BanditRaidPersistence.save(n,settlements);}
  public boolean active(long anchor,UUID id){var q=settlements.get(anchor);return q!=null&&q.getBoolean("Active")&&q.getList("Attackers",10).stream().anyMatch(t->((CompoundTag)t).getUUID("Id").equals(id));}
  public CompoundTag inspect(BlockPos pos){return settlements.getOrDefault(pos.asLong(),new CompoundTag()).copy();}
  public CompoundTag inspectNearest(BlockPos pos){return settlements.values().stream().filter(q->BlockPos.of(q.getLong("Anchor")).distSqr(pos)<=96*96).min(Comparator.comparingDouble(q->BlockPos.of(q.getLong("Anchor")).distSqr(pos))).map(CompoundTag::copy).orElseGet(CompoundTag::new);}
