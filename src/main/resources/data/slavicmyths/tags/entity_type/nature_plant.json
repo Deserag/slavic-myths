@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "slavicmyths:rootling",
-    "slavicmyths:griboshmyg"
+    "slavicmyths:griboshmyg",
+    "slavicmyths:cursed_tree",
+    "slavicmyths:awakened_willow"
   ]
 }

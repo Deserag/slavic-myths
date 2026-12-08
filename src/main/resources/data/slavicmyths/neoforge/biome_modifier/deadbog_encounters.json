@@ -15,6 +15,18 @@
       "weight": 12,
       "minCount": 1,
       "maxCount": 2
+    },
+    {
+      "type": "slavicmyths:cursed_tree",
+      "weight": 5,
+      "minCount": 1,
+      "maxCount": 1
+    },
+    {
+      "type": "slavicmyths:awakened_willow",
+      "weight": 3,
+      "minCount": 1,
+      "maxCount": 1
     }
   ]
 }
