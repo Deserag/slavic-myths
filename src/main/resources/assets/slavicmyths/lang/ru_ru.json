@@ -8329,4 +8329,15 @@
   "subtitles.slavicmyths.end_fauna.air_serpent.hurt": "Воздушный змей: ранение",
   "subtitles.slavicmyths.end_fauna.air_serpent.death": "Воздушный змей: гибель",
   "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Воздушный змей: атака"
+,
+  "entity.slavicmyths.void_spirit": "Дух пустоты",
+  "item.slavicmyths.void_spirit_spawn_egg": "Яйцо призыва: Дух пустоты",
+  "subtitles.slavicmyths.end_fauna.void_spirit.ambient": "Дух пустоты: голос",
+  "subtitles.slavicmyths.end_fauna.void_spirit.hurt": "Дух пустоты: ранение",
+  "subtitles.slavicmyths.end_fauna.void_spirit.death": "Дух пустоты: гибель",
+  "entity.slavicmyths.sky_whale": "Небесный кит",
+  "item.slavicmyths.sky_whale_spawn_egg": "Яйцо призыва: Небесный кит",
+  "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Небесный кит: голос",
+  "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Небесный кит: ранение",
+  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Небесный кит: гибель"
 }

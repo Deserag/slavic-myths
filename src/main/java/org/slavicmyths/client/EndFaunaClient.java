@@ -28,7 +28,7 @@ public final class EndFaunaClient {
     private static final class Renderer extends MobRenderer<EndFlyingCreature,Model>{
         private final EndFaunaSpecies kind;
         Renderer(EntityRendererProvider.Context ctx,EndFaunaSpecies kind){
-            super(ctx,new Model(kind),kind==EndFaunaSpecies.VOID_TURTLE?3F:.35F);
+            super(ctx,new Model(kind),kind==EndFaunaSpecies.SKY_WHALE?5F:kind==EndFaunaSpecies.VOID_TURTLE?3F:.35F);
             this.kind=kind;addLayer(new Glow(this,kind));
         }
         @Override public ResourceLocation getTextureLocation(EndFlyingCreature e){return id("textures/entity/end_fauna/"+kind.id+".png");}
@@ -50,6 +50,7 @@ public final class EndFaunaClient {
         private final EndFaunaSpecies kind;
         private final float scale;
         Model(EndFaunaSpecies kind){
+            super(kind==EndFaunaSpecies.VOID_SPIRIT?RenderType::entityTranslucent:RenderType::entityCutoutNoCull);
             this.kind=kind;
             JsonObject spec;
             try(var in=Minecraft.getInstance().getResourceManager().open(id("end_fauna/"+kind.id+".json"));
@@ -83,6 +84,18 @@ public final class EndFaunaClient {
                 roll("left",-.1F);roll("right",.1F);
                 pitch("head",(float)Math.sin(age*.07)*.04F);
                 yaw("head",Math.clamp(yaw,-30,30)*.017F);
+                return;
+            }
+            if(kind==EndFaunaSpecies.VOID_SPIRIT){
+                parts.get("body").y+=(float)Math.sin(age*.12)*.8F;
+                for(int i=0;i<4;i++){pitch("tendril"+i,(float)Math.sin(age*.19+i)*.3F);roll("tendril"+i,(float)Math.cos(age*.14+i)*.18F);}
+                return;
+            }
+            if(kind==EndFaunaSpecies.SKY_WHALE){
+                float wave=(float)Math.sin(age*.045);
+                roll("left",wave*.22F);roll("right",-wave*.22F);
+                pitch("tail0",wave*.16F);pitch("tail1",(float)Math.sin(age*.045-.65)*.24F);
+                pitch("body",(float)Math.clamp(-e.getDeltaMovement().y*.5,-.1,.1));
                 return;
             }
             float t=age,flap=(float)Math.sin(t*(kind==EndFaunaSpecies.SILVERWING?.55:kind==EndFaunaSpecies.VOID_TURTLE?.07:.18));

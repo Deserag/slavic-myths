@@ -24,7 +24,7 @@ public final class EndFaunaContent {
         for(var kind:EndFaunaSpecies.values()) {
             var type=ModEntities.ENTITIES.register(kind.id,()->EntityType.Builder.<EndFlyingCreature>of((t,w)->new EndFlyingCreature(t,w,kind),
                 kind.predator()?MobCategory.MONSTER:MobCategory.CREATURE)
-                .sized(kind.width,kind.height).clientTrackingRange(kind==EndFaunaSpecies.VOID_TURTLE?16:10)
+                .sized(kind.width,kind.height).clientTrackingRange(kind==EndFaunaSpecies.SKY_WHALE?24:kind==EndFaunaSpecies.VOID_TURTLE?16:10)
                 .updateInterval(3).build("slavicmyths:"+kind.id));
             TYPES.put(kind,type);
             EGGS.put(kind,ModItems.ITEMS.register(kind.id+"_spawn_egg",()->new DeferredSpawnEggItem(type,kind.eggBase,kind.eggSpots,new Item.Properties())));

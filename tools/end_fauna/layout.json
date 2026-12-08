@@ -3434,5 +3434,574 @@
         ]
       }
     ]
+  },
+  "void_spirit": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#6588a9",
+      "light": "#acd9ef",
+      "glow": "#b6f9ff",
+      "dark": "#334b70"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -6,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -3,
+              -4,
+              -3,
+              6,
+              6,
+              6
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              25,
+              0
+            ],
+            "box": [
+              -2,
+              -5,
+              -2,
+              4,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              42,
+              0
+            ],
+            "box": [
+              -2,
+              -2,
+              -4,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              47,
+              0
+            ],
+            "box": [
+              1,
+              -2,
+              -4,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tendril0",
+        "parent": "body",
+        "pos": [
+          -2,
+          2,
+          -2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              52,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril1",
+        "parent": "body",
+        "pos": [
+          2,
+          2,
+          -2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              57,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril2",
+        "parent": "body",
+        "pos": [
+          -2,
+          2,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              62,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril3",
+        "parent": "body",
+        "pos": [
+          2,
+          2,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              67,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      }
+    ]
+  },
+  "sky_whale": {
+    "width": 256,
+    "height": 256,
+    "scale": 8,
+    "palette": {
+      "body": "#344767",
+      "belly": "#8296b4",
+      "dark": "#25344e",
+      "glow": "#75cee9",
+      "light": "#587da1"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -10,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -10,
+              -9,
+              -18,
+              20,
+              16,
+              30
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              101,
+              0
+            ],
+            "box": [
+              -8,
+              6,
+              -17,
+              16,
+              2,
+              27
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              188,
+              0
+            ],
+            "box": [
+              -9,
+              -5,
+              -22,
+              18,
+              10,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              0,
+              47
+            ],
+            "box": [
+              -7,
+              4,
+              -22,
+              14,
+              2,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              39,
+              47
+            ],
+            "box": [
+              -10,
+              -2,
+              -17,
+              1,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              46,
+              47
+            ],
+            "box": [
+              9,
+              -2,
+              -17,
+              1,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -9,
+          2,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              53,
+              47
+            ],
+            "box": [
+              -13,
+              0,
+              0,
+              13,
+              2,
+              8
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              96,
+              47
+            ],
+            "box": [
+              -17,
+              0,
+              4,
+              4,
+              1,
+              4
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          9,
+          2,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              113,
+              47
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              13,
+              2,
+              8
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              156,
+              47
+            ],
+            "box": [
+              13,
+              0,
+              4,
+              4,
+              1,
+              4
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          12
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              173,
+              47
+            ],
+            "box": [
+              -6,
+              -5,
+              0,
+              12,
+              10,
+              11
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          11
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              220,
+              47
+            ],
+            "box": [
+              -3,
+              -3,
+              0,
+              6,
+              6,
+              6
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              0,
+              69
+            ],
+            "box": [
+              -13,
+              -1,
+              5,
+              13,
+              2,
+              7
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              41,
+              69
+            ],
+            "box": [
+              0,
+              -1,
+              5,
+              13,
+              2,
+              7
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          }
+        ]
+      }
+    ]
   }
 }

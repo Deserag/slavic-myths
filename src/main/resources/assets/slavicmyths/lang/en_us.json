@@ -8313,4 +8313,15 @@
   "subtitles.slavicmyths.end_fauna.air_serpent.hurt": "Air Serpent hurt",
   "subtitles.slavicmyths.end_fauna.air_serpent.death": "Air Serpent dies",
   "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Air Serpent attacks"
+,
+  "entity.slavicmyths.void_spirit": "Void Spirit",
+  "item.slavicmyths.void_spirit_spawn_egg": "Void Spirit Spawn Egg",
+  "subtitles.slavicmyths.end_fauna.void_spirit.ambient": "Void Spirit calls",
+  "subtitles.slavicmyths.end_fauna.void_spirit.hurt": "Void Spirit hurt",
+  "subtitles.slavicmyths.end_fauna.void_spirit.death": "Void Spirit dies",
+  "entity.slavicmyths.sky_whale": "Sky Whale",
+  "item.slavicmyths.sky_whale_spawn_egg": "Sky Whale Spawn Egg",
+  "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Sky Whale calls",
+  "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Sky Whale hurt",
+  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Sky Whale dies"
 }

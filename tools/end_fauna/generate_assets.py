@@ -81,10 +81,10 @@ def texture(spec, ident):
                             luminous = fw>=5 and (xx==fw//2 or yy==fh//2) and (xx+yy)%3!=0
                             if luminous: color=(65,193,201)
                         pos=(fx+xx,fy+yy)
-                        pixels[pos]=(*color,255)
+                        pixels[pos]=(*color,155 if ident=="void_spirit" and not luminous else 255)
                         if luminous: lights[pos]=(*color,255)
     assert base.getbbox() and glow.getbbox()
-    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10)}
+    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10),"void_spirit":(.4,.65),"sky_whale":(20,35)}
     dims=[(hi-lo)*spec["scale"]/16 for lo,hi in zip(lows,highs)]
     measure=dims[0] if ident=="void_ray" else dims[2]
     assert limits[ident][0]<=measure<=limits[ident][1], f"wrong model scale: {ident}: {dims}"
@@ -100,6 +100,8 @@ VOICES = {
     "void_ray": (235, 1.24, "ray"),
     "void_turtle": (69, 2.45, "turtle"),
     "air_serpent": (176, 1.42, "serpent"),
+    "void_spirit": (630, 1.8, "spirit"),
+    "sky_whale": (42, 4.2, "whale"),
 }
 
 def voice(ident, cue):
@@ -126,6 +128,16 @@ def voice(ident, cue):
         envelope=.7+.3*np.sin(np.pi*u)
         harmonics=(1,.65,.31,.16,.08)
         noise_mix=.07
+    elif timbre == "spirit":
+        frequency=root*(1+.05*np.sin(2*np.pi*2*u)+.18*u)
+        envelope=np.sin(np.pi*u)**2
+        harmonics=(1,.1,.35)
+        noise_mix=.025
+    elif timbre == "whale":
+        frequency=root*(1+.5*np.sin(np.pi*u)-.12*u)
+        envelope=np.sin(np.pi*u)**.6
+        harmonics=(1,.7,.42,.18,.09)
+        noise_mix=.035
     else:
         frequency=root*(1+.20*np.sin(2*np.pi*4*u)-.25*u)
         envelope=.6+.4*np.sin(np.pi*u)
@@ -157,5 +169,5 @@ for ident,spec in layout.items():
     texture(spec,ident)
     for cue in ("ambient","hurt","death",*(("attack",) if ident in ("void_ray","air_serpent") else ())):
         files.append(voice(ident,cue))
-assert len(files)==14 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==14
-print("PASS End fauna generated: 4 models, 8 PNG atlases, 14 original OGG calls")
+assert len(files)==20 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==20
+print("PASS End fauna generated: 6 models, 12 PNG atlases, 20 original OGG calls")

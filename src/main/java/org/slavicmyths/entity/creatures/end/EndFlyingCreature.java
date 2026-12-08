@@ -33,7 +33,7 @@ public final class EndFlyingCreature extends PathfinderMob {
     public static AttributeSupplier.Builder attributes(EndFaunaSpecies k){
         return createMobAttributes().add(Attributes.MAX_HEALTH,k.health).add(Attributes.MOVEMENT_SPEED,k.speed)
             .add(Attributes.FLYING_SPEED,k.speed).add(Attributes.ATTACK_DAMAGE,k.damage)
-            .add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,k==EndFaunaSpecies.VOID_TURTLE?.85:.15);
+            .add(Attributes.FOLLOW_RANGE,36).add(Attributes.KNOCKBACK_RESISTANCE,k==EndFaunaSpecies.SKY_WHALE?.95:k==EndFaunaSpecies.VOID_TURTLE?.85:.15);
     }
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STRIKE,0);b.define(PERCHED,false);}
@@ -43,7 +43,7 @@ public final class EndFlyingCreature extends PathfinderMob {
     @Override protected SoundEvent getHurtSound(DamageSource source){return EndFaunaContent.sound(kind,EndFaunaContent.Cue.HURT);}
     @Override protected SoundEvent getDeathSound(){return EndFaunaContent.sound(kind,EndFaunaContent.Cue.DEATH);}
     @Override public int getAmbientSoundInterval(){return kind.ambientInterval();}
-    @Override protected float getSoundVolume(){return kind==EndFaunaSpecies.VOID_TURTLE?1.5F:kind==EndFaunaSpecies.SILVERWING?.5F:.85F;}
+    @Override protected float getSoundVolume(){return kind==EndFaunaSpecies.SKY_WHALE?2F:kind==EndFaunaSpecies.VOID_TURTLE?1.5F:kind==EndFaunaSpecies.SILVERWING?.5F:.85F;}
     @Override protected boolean shouldDespawnInPeaceful(){return kind.predator();}
     @Override public int getMaxSpawnClusterSize(){return kind.group;}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
@@ -195,7 +195,7 @@ public final class EndFlyingCreature extends PathfinderMob {
         setDeltaMovement(next);
         if(next.horizontalDistanceSqr()>.0001){
             float yaw=(float)Math.toDegrees(Math.atan2(-next.x,next.z));
-            setYRot(Mth.approachDegrees(getYRot(),yaw,kind==EndFaunaSpecies.VOID_TURTLE?2:8));
+            setYRot(Mth.approachDegrees(getYRot(),yaw,kind==EndFaunaSpecies.SKY_WHALE?1:kind==EndFaunaSpecies.VOID_TURTLE?2:8));
             yBodyRot=getYRot();yHeadRot=getYRot();
         }
     }

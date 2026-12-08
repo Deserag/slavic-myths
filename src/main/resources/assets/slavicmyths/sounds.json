@@ -10698,4 +10698,59 @@
       }
     ]
   }
+,
+  "end_fauna.void_spirit.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_spirit.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_spirit/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_spirit.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_spirit.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_spirit/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_spirit.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_spirit.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_spirit/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.sky_whale.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.sky_whale.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/sky_whale/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.sky_whale.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.sky_whale.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/sky_whale/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.sky_whale.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.sky_whale.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/sky_whale/death",
+        "volume": 0.85
+      }
+    ]
+  }
 }

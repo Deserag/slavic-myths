@@ -18,7 +18,7 @@ tasks.register('verifyEndFaunaAssets') {
         def json = new groovy.json.JsonSlurper()
         def sounds = json.parse(new File(root, 'sounds.json'))
         def catalog = new File(root, 'creative_catalog.tsv').readLines('UTF-8')
-        ['silverwing','void_ray','void_turtle','air_serpent'].each { id ->
+        ['silverwing','void_ray','void_turtle','air_serpent','void_spirit','sky_whale'].each { id ->
             if (!new File(root,"end_fauna/${id}.json").isFile()) throw new GradleException("Missing geometry: ${id}")
             ['','_emissive'].each { suffix ->
                 def img = javax.imageio.ImageIO.read(new File(root,"textures/entity/end_fauna/${id}${suffix}.png"))
@@ -34,7 +34,7 @@ tasks.register('verifyEndFaunaAssets') {
                     throw new GradleException("Invalid sound: ${id}/${cue}")
             }
         }
-        logger.lifecycle('End fauna assets: PASS (4 geometry files, 8 atlases, 14 distinct sound files, 4 spawn eggs)')
+        logger.lifecycle('End fauna assets: PASS (6 geometry files, 12 atlases, 20 sound files, 6 spawn eggs)')
     }
 }
 tasks.named('check') { dependsOn tasks.named('verifyEndFaunaAssets') }
