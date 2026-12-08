@@ -18,7 +18,7 @@ tasks.register('verifyEndFaunaAssets') {
         def json = new groovy.json.JsonSlurper()
         def sounds = json.parse(new File(root, 'sounds.json'))
         def catalog = new File(root, 'creative_catalog.tsv').readLines('UTF-8')
-        ['silverwing','void_ray','void_turtle','air_serpent','void_spirit','sky_whale','stonewalker'].each { id ->
+        ['silverwing','void_ray','void_turtle','air_serpent','void_spirit','sky_whale','stonewalker','rocktooth','forgotten_wanderer','celestial_deer','azure_fish','crimson_pollinator','void_angler'].each { id ->
             if (!new File(root,"end_fauna/${id}.json").isFile()) throw new GradleException("Missing geometry: ${id}")
             ['','_emissive'].each { suffix ->
                 def img = javax.imageio.ImageIO.read(new File(root,"textures/entity/end_fauna/${id}${suffix}.png"))
@@ -26,7 +26,7 @@ tasks.register('verifyEndFaunaAssets') {
             }
             if (catalog.count{it.startsWith(id+'_spawn_egg\t')} != 1) throw new GradleException("Missing or duplicate egg ${id}")
             def cues = ['ambient','hurt','death']
-            if(id in ['void_ray','air_serpent']) cues.add('attack')
+            if(id in ['void_ray','air_serpent','rocktooth','forgotten_wanderer','void_angler']) cues.add('attack')
             cues.each{ cue ->
                 def event = sounds["end_fauna.${id}.${cue}"]
                 def voice = new File(root,"sounds/end_fauna/${id}/${cue}.ogg")
@@ -34,7 +34,7 @@ tasks.register('verifyEndFaunaAssets') {
                     throw new GradleException("Invalid sound: ${id}/${cue}")
             }
         }
-        logger.lifecycle('End fauna assets: PASS (7 geometry files, 14 atlases, 23 sound files, 7 spawn eggs)')
+        logger.lifecycle('End fauna assets: PASS (13 geometry files, 26 atlases, 44 sound files, 13 spawn eggs)')
     }
 }
 tasks.named('check') { dependsOn tasks.named('verifyEndFaunaAssets') }

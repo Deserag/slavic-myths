@@ -25,18 +25,19 @@ public final class EndFaunaSpawner {
         var rng=world.getRandom();
         var nearby=world.getEntitiesOfClass(EndFlyingCreature.class,player.getBoundingBox().inflate(112),EndFlyingCreature::isAlive);
         if(nearby.size()>=EndFlightRules.LOCAL_CAP)return;
-        int roll=rng.nextInt(java.util.Arrays.stream(EndFaunaSpecies.values()).mapToInt(k->k.weight).sum());
-        EndFaunaSpecies kind=EndFaunaSpecies.SILVERWING;
-        for(var k:EndFaunaSpecies.values()){roll-=k.weight;if(roll<0){kind=k;break;}}
-        if(kind.predator()&&world.getDifficulty()==Difficulty.PEACEFUL)return;
-        int same=0;for(var e:nearby)if(e.kind()==kind)same++;
-        int count=EndFlightRules.available(nearby.size(),same,kind);
-        if(count==0)return;
         double angle=rng.nextDouble()*Math.PI*2;
         double distance=EndFlightRules.SPAWN_MIN_RADIUS+rng.nextDouble()*(EndFlightRules.SPAWN_MAX_RADIUS-EndFlightRules.SPAWN_MIN_RADIUS);
         int x=Mth.floor(player.getX()+Math.cos(angle)*distance),z=Mth.floor(player.getZ()+Math.sin(angle)*distance);
         if(!EndFlightRules.outer(x,z)||!world.hasChunkAt(new BlockPos(x,64,z)))return;
         int floor=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+        var biome=world.getBiome(new BlockPos(x,Math.max(floor,55),z)).unwrapKey().map(k->k.location().toString()).orElse("");
+        var eligible=java.util.Arrays.stream(EndFaunaSpecies.values()).filter(k->k.biome()==null||biome.equals("slavicmyths:"+k.biome())).filter(k->!k.predator()||world.getDifficulty()!=Difficulty.PEACEFUL).toList();
+        int roll=rng.nextInt(eligible.stream().mapToInt(k->k.weight).sum());
+        EndFaunaSpecies kind=eligible.getFirst();
+        for(var k:eligible){roll-=k.weight;if(roll<0){kind=k;break;}}
+        int same=0;for(var e:nearby)if(e.kind()==kind)same++;
+        int count=EndFlightRules.available(nearby.size(),same,kind);
+        if(count==0)return;
         double y=EndFlightRules.altitude(Math.max(kind.flightMin(),Math.max(floor+9,player.getY()+rng.nextInt(21)-10)),world.getMaxBuildHeight(),kind.height);
         for(int i=0;i<count;i++){
             double spacing=Math.max(4,kind.width+1.5);
@@ -49,6 +50,18 @@ public final class EndFaunaSpawner {
                 BlockPos feet=BlockPos.containing(sx,sy,sz),support=feet.below();
                 if(sy<EndFlightRules.MIN_Y||!world.getFluidState(feet).isEmpty()||!world.getBlockState(support).isFaceSturdy(world,support,net.minecraft.core.Direction.UP))continue;
             }
+            if(kind.aquatic()){
+                BlockPos col=BlockPos.containing(sx,64,sz);
+                if(!world.hasChunkAt(col))continue;
+                int top=world.getHeight(Heightmap.Types.MOTION_BLOCKING,col.getX(),col.getZ());
+                boolean found=false;
+                for(int depth=1;depth<=12;depth++){
+                    BlockPos wet=new BlockPos(col.getX(),top-depth,col.getZ());
+                    if(world.getFluidState(wet).is(net.minecraft.tags.FluidTags.WATER)){sy=wet.getY()+.1;found=true;break;}
+                }
+                if(!found)continue;
+            }
+            if(kind.biome()!=null&&!world.getBiome(BlockPos.containing(sx,kind.ground()||kind.aquatic()?sy:Math.max(floor,55),sz)).unwrapKey().map(k->k.location().toString()).orElse("").equals("slavicmyths:"+kind.biome()))continue;
             var mob=EndFaunaContent.type(kind).create(world);
             if(mob==null)continue;
             mob.moveTo(sx,sy,sz,rng.nextFloat()*360F,0);

@@ -84,7 +84,7 @@ def texture(spec, ident):
                         pixels[pos]=(*color,155 if ident=="void_spirit" and not luminous else 255)
                         if luminous: lights[pos]=(*color,255)
     assert base.getbbox() and glow.getbbox()
-    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10),"void_spirit":(.4,.65),"sky_whale":(20,35),"stonewalker":(1.5,2)}
+    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10),"void_spirit":(.4,.65),"sky_whale":(20,35),"stonewalker":(1.5,2),"rocktooth":(1.625,4),"forgotten_wanderer":(0.65,1.6),"celestial_deer":(1.4300000000000002,3.5200000000000005),"azure_fish":(0.52,1.2800000000000002),"crimson_pollinator":(0.78,1.92),"void_angler":(2.08,5.120000000000001)}
     dims=[(hi-lo)*spec["scale"]/16 for lo,hi in zip(lows,highs)]
     measure=dims[0] if ident=="void_ray" else dims[2]
     assert limits[ident][0]<=measure<=limits[ident][1], f"wrong model scale: {ident}: {dims}"
@@ -103,6 +103,12 @@ VOICES = {
     "void_spirit": (630, 1.8, "spirit"),
     "sky_whale": (42, 4.2, "whale"),
     "stonewalker": (105, 1.1, "stone"),
+    "rocktooth": (96, 1.3, "stone"),
+    "forgotten_wanderer": (142, 1.9, "wanderer"),
+    "celestial_deer": (420, 1.1, "deer"),
+    "azure_fish": (540, 0.5, "ray"),
+    "crimson_pollinator": (310, 0.8, "buzz"),
+    "void_angler": (82, 1.8, "angler"),
 }
 
 def voice(ident, cue):
@@ -144,6 +150,16 @@ def voice(ident, cue):
         envelope=np.exp(-3*u)*(.65+.35*np.sin(2*np.pi*3*u)**2)
         harmonics=(1,.24,.1)
         noise_mix=.45
+    elif timbre == "buzz":
+        frequency=root*(1+.08*np.sin(2*np.pi*12*u))
+        envelope=.6+.4*np.sin(np.pi*u)
+        harmonics=(1,.7,.5,.3,.2)
+        noise_mix=.12
+    elif timbre in ("wanderer","deer","angler"):
+        frequency=root*(1+.19*np.sin(2*np.pi*2*u)-.18*u)
+        envelope=np.sin(np.pi*u)**.8
+        harmonics=(1,.35,.2,.08)
+        noise_mix=.06 if timbre=="deer" else .18
     else:
         frequency=root*(1+.20*np.sin(2*np.pi*4*u)-.25*u)
         envelope=.6+.4*np.sin(np.pi*u)
@@ -173,7 +189,7 @@ files=[]
 for ident,spec in layout.items():
     write(OUTPUT/"end_fauna"/(ident+".json"),spec)
     texture(spec,ident)
-    for cue in ("ambient","hurt","death",*(("attack",) if ident in ("void_ray","air_serpent") else ())):
+    for cue in ("ambient","hurt","death",*(("attack",) if ident in ("void_ray","air_serpent","rocktooth","forgotten_wanderer","void_angler") else ())):
         files.append(voice(ident,cue))
-assert len(files)==23 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==23
-print("PASS End fauna generated: 7 models, 14 PNG atlases, 23 original OGG calls")
+assert len(files)==44 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==44
+print("PASS End fauna generated: 13 models, 26 PNG atlases, 44 original OGG calls")

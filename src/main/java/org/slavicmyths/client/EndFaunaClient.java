@@ -90,7 +90,19 @@ public final class EndFaunaClient {
                 float stride=(float)Math.cos(walk*.6662)*Math.min(amount,1)*.65F;
                 pitch("leg0",stride);pitch("leg1",-stride);pitch("leg2",-stride);pitch("leg3",stride);
                 yaw("head",Math.clamp(yaw,-30,30)*.017F);
+                if(kind==EndFaunaSpecies.FORGOTTEN_WANDERER){pitch("left_arm",-stride*.8F);pitch("right_arm",stride*.8F);}
                 return;
+            }
+            if(kind==EndFaunaSpecies.AZURE_FISH||kind==EndFaunaSpecies.VOID_ANGLER){
+                yaw("tail0",(float)Math.sin(age*.35)*.45F);yaw("tail1",(float)Math.sin(age*.35-.5)*.4F);
+                roll("left",(float)Math.sin(age*.23)*.2F);roll("right",-(float)Math.sin(age*.23)*.2F);
+                if(kind==EndFaunaSpecies.VOID_ANGLER){pitch("lure",(float)Math.sin(age*.12)*.15F);pitch("jaw",e.strikeRemaining()>0?.45F:0);}
+                return;
+            }
+            if(kind==EndFaunaSpecies.CRIMSON_POLLINATOR){
+                float buzz=(float)Math.sin(age*1.6)*1.1F;
+                roll("left",buzz);roll("right",-buzz);roll("left_rear",buzz*.8F);roll("right_rear",-buzz*.8F);
+                parts.get("body").y+=(float)Math.sin(age*.18)*.4F;return;
             }
             if(kind==EndFaunaSpecies.VOID_SPIRIT){
                 parts.get("body").y+=(float)Math.sin(age*.12)*.8F;

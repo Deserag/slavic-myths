@@ -30,7 +30,11 @@ public final class EndFlyingCreature extends PathfinderMob {
         super(type,world);this.kind=kind;setNoGravity(!kind.ground());xpReward=0;
         if(kind.ground()){
             goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));
-            goalSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.PanicGoal(this,1.25));
+            if(kind.predator()){
+                goalSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.MeleeAttackGoal(this,1.15,true));
+                targetSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal(this));
+                targetSelector.addGoal(2,new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this,Player.class,true));
+            }else goalSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.PanicGoal(this,1.25));
             goalSelector.addGoal(2,new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this,.8));
             goalSelector.addGoal(3,new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this,Player.class,8));
             goalSelector.addGoal(4,new net.minecraft.world.entity.ai.goal.RandomLookAroundGoal(this));
@@ -67,7 +71,12 @@ public final class EndFlyingCreature extends PathfinderMob {
     @Override public void aiStep() {
         super.aiStep();
         if(!(level() instanceof ServerLevel world)||!isAlive()||isNoAi())return;
-        if(kind.ground()){setNoGravity(false);return;}
+        if(kind.ground()){
+            setNoGravity(false);
+            if(world.getDifficulty()==Difficulty.PEACEFUL)setTarget(null);
+            return;
+        }
+        if(kind.aquatic()){swimTick(world);return;}
         if(kind==EndFaunaSpecies.SILVERWING&&perchTick(world))return;
         setNoGravity(true);
         if(cooldown>0)cooldown--;
@@ -98,6 +107,26 @@ public final class EndFlyingCreature extends PathfinderMob {
         if(destination!=null)steer(world,destination,kind.speed);
         else setDeltaMovement(getDeltaMovement().scale(.6));
     }
+    private void swimTick(ServerLevel world){
+        setNoGravity(true);
+        if(!isInWater()){setNoGravity(false);setDeltaMovement(getDeltaMovement().scale(.8));return;}
+        if(destination==null||--retarget<=0||position().distanceToSqr(destination)<.5){
+            destination=null;retarget=30+random.nextInt(50);
+            for(int i=0;i<8;i++){
+                Vec3 aim=position().add(random.nextInt(9)-4,random.nextInt(5)-2,random.nextInt(9)-4);
+                BlockPos p=BlockPos.containing(aim);
+                if(world.hasChunkAt(p)&&world.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)&&clear(world,aim.subtract(position()))){destination=aim;break;}
+            }
+        }
+        if(destination!=null){
+            Vec3 delta=destination.subtract(position());
+            Vec3 next=getDeltaMovement().scale(.65).add(delta.normalize().scale(kind.speed*.35));
+            BlockPos p=BlockPos.containing(position().add(next));
+            if(world.hasChunkAt(p)&&world.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)&&clear(world,next))steer(world,destination,kind.speed);
+            else{destination=null;setDeltaMovement(Vec3.ZERO);}
+        }else setDeltaMovement(getDeltaMovement().scale(.6));
+    }
+    @Override public boolean canBreatheUnderwater(){return kind.aquatic()||super.canBreatheUnderwater();}
     private boolean perchTick(ServerLevel world) {
         if(restTicks>0){
             if(!onGround()||--restTicks==0){
@@ -151,7 +180,7 @@ public final class EndFlyingCreature extends PathfinderMob {
                 e->e.kind()==EndFaunaSpecies.SILVERWING&&validTarget(e))){
             double d=distanceToSqr(prey);if(d<distance){distance=d;best=prey;}
         }
-        for(var p:world.players())if(validTarget(p)&&(p.isFallFlying()||!p.onGround())){
+        for(var p:world.players())if(validTarget(p)&&(kind==EndFaunaSpecies.VOID_ANGLER||p.isFallFlying()||!p.onGround())){
             double d=distanceToSqr(p);if(d<distance){distance=d;best=p;}
         }
         setTarget(best);

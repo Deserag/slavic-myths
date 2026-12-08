@@ -10781,4 +10781,194 @@
       }
     ]
   }
+,
+  "end_fauna.rocktooth.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.rocktooth.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/rocktooth/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.rocktooth.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.rocktooth.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/rocktooth/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.rocktooth.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.rocktooth.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/rocktooth/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.rocktooth.attack": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.rocktooth.attack",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/rocktooth/attack",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.forgotten_wanderer.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.forgotten_wanderer.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/forgotten_wanderer/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.forgotten_wanderer.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.forgotten_wanderer.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/forgotten_wanderer/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.forgotten_wanderer.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.forgotten_wanderer.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/forgotten_wanderer/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.forgotten_wanderer.attack": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.forgotten_wanderer.attack",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/forgotten_wanderer/attack",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.celestial_deer.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.celestial_deer.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/celestial_deer/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.celestial_deer.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.celestial_deer.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/celestial_deer/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.celestial_deer.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.celestial_deer.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/celestial_deer/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.azure_fish.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.azure_fish.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/azure_fish/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.azure_fish.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.azure_fish.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/azure_fish/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.azure_fish.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.azure_fish.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/azure_fish/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.crimson_pollinator.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.crimson_pollinator.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/crimson_pollinator/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.crimson_pollinator.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.crimson_pollinator.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/crimson_pollinator/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.crimson_pollinator.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.crimson_pollinator.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/crimson_pollinator/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_angler.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_angler.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_angler/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_angler.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_angler.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_angler/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_angler.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_angler.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_angler/death",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.void_angler.attack": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.void_angler.attack",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/void_angler/attack",
+        "volume": 0.85
+      }
+    ]
+  }
 }

@@ -4,7 +4,7 @@ public final class EndFaunaRulesCheck {
     private static long checks;
     private static void require(boolean ok,String message){checks++;if(!ok)throw new AssertionError(message);}
     public static void main(String[] args) {
-        require(EndFaunaSpecies.values().length==7,"approved wave");
+        require(EndFaunaSpecies.values().length==13,"approved wave");
         require(EndFaunaSpecies.VOID_TURTLE.length>=12&&EndFaunaSpecies.VOID_TURTLE.length<=15,"turtle length");
         require(EndFaunaSpecies.SILVERWING.length>=.5&&EndFaunaSpecies.SILVERWING.length<=1,"bird length");
         require(EndFaunaSpecies.VOID_RAY.length>=3&&EndFaunaSpecies.VOID_RAY.length<=5,"ray size");
@@ -29,8 +29,11 @@ public final class EndFaunaRulesCheck {
             require(EndFlightRules.canAttack(kind,false,false)==kind.predator(),"no unprovoked passive attack");
             require(EndFlightRules.canAttack(kind,true,false)==(kind.predator()||kind==EndFaunaSpecies.VOID_RAY),"neutral retaliation");
         }
+        require(java.util.Arrays.stream(EndFaunaSpecies.values()).filter(k->k.biome()!=null).count()==6,"six biome specialists");
+        require(EndFaunaSpecies.AZURE_FISH.aquatic(),"aquatic fish");
+        require(EndFaunaSpecies.ROCKTOOTH.ground()&&EndFaunaSpecies.ROCKTOOTH.predator(),"ground predator");
         int strikes=0;for(int remaining=EndFlightRules.ATTACK_WINDUP;remaining>0;remaining--)if(EndFlightRules.strike(remaining))strikes++;
         require(strikes==1,"one strike per windup");
-        System.out.printf("PASS checks=%d species=7 strikeEvents=%d%n",checks,strikes);
+        System.out.printf("PASS checks=%d species=13 strikeEvents=%d%n",checks,strikes);
     }
 }
