@@ -40,23 +40,11 @@ public final class ClientSetup {
 
         bus.addListener(PosadBossRenderer::register);
         bus.addListener(org.slavicmyths.auka.client.AukaRenderers::register);
-        bus.addListener(PharaohkaRenderer::register);
-        bus.addListener(TsarPikeRenderer::register);
-        bus.addListener(TsarPikeHeadRenderer::register);
-        bus.addListener(DeepSeaSerpentRenderer::register);
-        bus.addListener(DeepSeaSerpentTrophyRenderer::register);
-        bus.addListener(StratimBirdRenderer::register);
-        bus.addListener(OceanZmeyRenderer::register);
-        bus.addListener(OceanZmeyHeadRenderer::register);
-        bus.addListener(ZhelvaRenderer::register);
-        bus.addListener(SandKingRenderer::register);
-        bus.addListener(AntRenderer::register);
-        bus.addListener(HalaRenderer::register);
-        bus.addListener(IndrikRenderer::register);
-        bus.addListener(StormIdolRenderer::register);
-        bus.addListener(LamyaRenderer::register);
-        bus.addListener(ZhelvaTrophyRenderer::register);
-        bus.addListener(StratimBirdHeadRenderer::register);
+        RegionalEntityClientListeners.marine(bus);
+
+        RegionalEntityClientListeners.desert(bus);
+
+        RegionalEntityClientListeners.marineTrophies(bus);
 
         bus.addListener(org.slavicmyths.losthalls.client.HallsClient::register);
 
@@ -84,11 +72,7 @@ public final class ClientSetup {
 
         bus.addListener(TrophyHeadsClient::items);
 
-        bus.addListener(NochnitsaClient::renderers);
-
-        bus.addListener(DogheadClient::renderers);
-
-        bus.addListener(EarthClient::renderers);
+        RegionalEntityClientListeners.undergroundCreatures(bus);
 
         bus.addListener(WeaponMotionClient::register);
 
@@ -121,9 +105,7 @@ public final class ClientSetup {
         bus.addListener(BogatyrClient.Registration::renderers);
 
         bus.addListener(WintersClient.Setup::ready);
-        bus.addListener(org.slavicmyths.owl.client.WinterOwlRenderer::register);
-        bus.addListener(org.slavicmyths.icequeen.client.QueenRenderer::register);
-        bus.addListener(org.slavicmyths.wolverine.client.WolverineRenderer::register);
+        RegionalEntityClientListeners.winterCreatures(bus);
 
         bus.addListener(FrostClient.Registration::keys);
 
