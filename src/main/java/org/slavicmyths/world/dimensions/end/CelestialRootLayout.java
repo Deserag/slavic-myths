@@ -63,7 +63,7 @@ public final class CelestialRootLayout {
         if(Math.floorMod(hash,4)!=0) return 0;
         int dx=Math.abs(Math.floorMod(x,13)-6),dz=Math.abs(Math.floorMod(z,13)-6);
         if(dx>1||dz>1) return 0;
-        return 9+Math.floorMod(hash>>>8,13)-5*(dx+dz);
+        return Math.max(0,9+Math.floorMod(hash>>>8,13)-5*(dx+dz));
     }
     private CelestialRootLayout() {}
 }

@@ -10,6 +10,9 @@
     "#slavicmyths:navya_logs",
     "#slavicmyths:blackwood_logs",
     "slavicmyths:gold_birch_log",
-    "slavicmyths:grove_log"
+    "slavicmyths:grove_log",
+    "slavicmyths:grove_wood",
+    "slavicmyths:grove_stripped_log",
+    "slavicmyths:grove_stripped_wood"
   ]
 }

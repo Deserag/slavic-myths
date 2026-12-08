@@ -63,7 +63,7 @@ public final class CelestialGroveNatureFeature extends Feature<NoneFeatureConfig
             var bottom=new BlockPos(x,c.bottomY(),z);
             if(CelestialGroveBlocks.substrate(world.getBlockState(bottom))) {
                 int rootLength=CelestialRootLayout.rootLength(seed,x,z);
-                for(int i=1;i<=rootLength;i++) {
+                for(int i=1;i<=rootLength&&c.bottomY()-i>=1;i++) {
                     if(!EndNaturePlacement.placeIfAir(world,bottom.below(i),CelestialGroveBlocks.ROOT.get().defaultBlockState())) break;
                     placed=true;
                 }

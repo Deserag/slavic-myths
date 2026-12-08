@@ -20,7 +20,7 @@ public final class GroveSaplingFeature extends Feature<NoneFeatureConfiguration>
         var world=context.level();
         var origin=context.origin();
         var soil=world.getBlockState(origin.below());
-        if(!CelestialGroveBlocks.substrate(soil)&&!soil.is(BlockTags.DIRT)) return false;
+        if(!CelestialGroveBlocks.substrate(soil)&&!soil.is(BlockTags.DIRT)&&!soil.is(net.minecraft.world.level.block.Blocks.FARMLAND)) return false;
         var tree=CelestialTreeLayout.createTree(origin.getX(),origin.getY(),origin.getZ(),species,new SplittableRandom(context.random().nextLong()));
         var cells=new ArrayList<Cell>();
         for(int x=-tree.radius();x<=tree.radius();x++) for(int z=-tree.radius();z<=tree.radius();z++) {

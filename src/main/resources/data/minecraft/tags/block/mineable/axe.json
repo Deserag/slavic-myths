@@ -97,6 +97,14 @@
     "slavicmyths:grove_planks",
     "slavicmyths:grove_slab",
     "slavicmyths:grove_stairs",
-    "slavicmyths:grove_fence"
+    "slavicmyths:grove_fence",
+    "slavicmyths:grove_wood",
+    "slavicmyths:grove_stripped_log",
+    "slavicmyths:grove_stripped_wood",
+    "slavicmyths:grove_fence_gate",
+    "slavicmyths:grove_door",
+    "slavicmyths:grove_trapdoor",
+    "slavicmyths:grove_button",
+    "slavicmyths:grove_pressure_plate"
   ]
 }
