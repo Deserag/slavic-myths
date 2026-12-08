@@ -27,8 +27,8 @@ public final class SivkaBonds extends SavedData {
         public float health=80;
         public Bond(UUID owner){this.owner=owner;}
         public boolean valid(){return stage==7||stage>0&&!expired&&play<expiry;}
-        public CompoundTag save(){var n=new CompoundTag();n.putUUID("Owner",owner);n.putUUID("Bond",id);if(entity!=null)n.putUUID("Entity",entity);n.putInt("Stage",stage);n.putLong("Play",play);n.putLong("Expiry",expiry);n.putLong("Token",token);n.putLong("Generation",generation);n.putLong("Feed",lastFeed);n.putLong("Call",lastCall);n.putLong("Recovery",recovery);n.putBoolean("Expired",expired);n.putString("Dimension",dimension);n.putLong("Last",last.asLong());n.putFloat("Health",health);return n;}
-        public static Bond load(CompoundTag n){var b=new Bond(n.getUUID("Owner"));b.id=n.getUUID("Bond");b.entity=n.hasUUID("Entity")?n.getUUID("Entity"):null;b.stage=Math.clamp(n.getInt("Stage"),0,7);b.play=Math.max(0,n.getLong("Play"));b.expiry=n.getLong("Expiry");b.token=n.getLong("Token");b.generation=n.getLong("Generation");b.lastFeed=n.getLong("Feed");b.lastCall=n.getLong("Call");b.recovery=n.getLong("Recovery");b.expired=n.getBoolean("Expired");b.dimension=n.getString("Dimension");b.last=BlockPos.of(n.getLong("Last"));b.health=Math.clamp(n.getFloat("Health"),1,80);return b;}
+        public CompoundTag save(){return SivkaBondPersistence.save(this);}
+        public static Bond load(CompoundTag n){return SivkaBondPersistence.load(n);}
     }
     public final Map<UUID,Bond> bonds=new HashMap<>();
     public static SivkaBonds get(ServerLevel w){return w.getServer().overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(SivkaBonds::new,SivkaBonds::load),"slavicmyths_sivka_bonds");}
