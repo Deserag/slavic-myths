@@ -126,7 +126,6 @@ public final class EndFlyingCreature extends PathfinderMob {
             else{destination=null;setDeltaMovement(Vec3.ZERO);}
         }else setDeltaMovement(getDeltaMovement().scale(.6));
     }
-    @Override public boolean canBreatheUnderwater(){return kind.aquatic()||super.canBreatheUnderwater();}
     private boolean perchTick(ServerLevel world) {
         if(restTicks>0){
             if(!onGround()||--restTicks==0){
