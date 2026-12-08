@@ -13,7 +13,7 @@ import org.slavicmyths.village.SettlementCombatPolicy;
 /** Local combat/control policy. No faction manager or global entity scans. */
 public final class CombatTargeting {
     private static TagKey<EntityType<?>> tag(String id){return TagKey.create(Registries.ENTITY_TYPE,ResourceLocation.fromNamespaceAndPath("slavicmyths",id));}
-    public static final TagKey<EntityType<?>> HOSTILE=tag("village_hostiles"),PROTECTED=tag("combat_protected"),CONTROL_IMMUNE=tag("control_immune"),BOSS=tag("trait_boss"),PROXY=tag("combat_proxy"),STORY=tag("trait_story_protected");
+    public static final TagKey<EntityType<?>> HOSTILE=tag("village_hostiles"),PROTECTED=tag("combat_protected"),CONTROL_IMMUNE=CombatEntityTags.CONTROL_IMMUNE,BOSS=tag("trait_boss"),PROXY=tag("combat_proxy"),STORY=tag("trait_story_protected");
     public static final TagKey<EntityType<?>> RUNE_DEATH_IMMUNE=tag("rune_death_immune");
     private static boolean physical(LivingEntity owner,LivingEntity target,Context context){return CombatAdmissionPolicy.physical(owner,target,context);}
     public enum Context { DIRECT, ACQUIRE, RETALIATION, SETTLEMENT, PROJECTILE, AREA, CONTROL, NATIVE_HUNT, NATIVE_DAMAGE }

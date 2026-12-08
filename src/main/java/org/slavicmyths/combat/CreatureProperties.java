@@ -7,6 +7,8 @@ import net.minecraft.tags.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import org.slavicmyths.entity.ai.EntityCombatOwnership;
+import org.slavicmyths.entity.boss.shared.EntityEncounterPolicy;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -32,16 +34,16 @@ public final class CreatureProperties {
  public static EnumSet<Trait> traits(LivingEntity e){var out=EnumSet.noneOf(Trait.class);for(var entry:TRAITS.entrySet())if(e.getType().is(entry.getValue()))out.add(entry.getKey());
   if(e.getType().is(OLD_BLOODLESS))out.add(Trait.BLOODLESS);
   if(e.getType().is(SILVER))out.add(Trait.SILVER_VULNERABLE);
-  if(e.getType().is(CONTROL)||e.getType().is(CombatTargeting.CONTROL_IMMUNE))out.add(Trait.CONTROL_RESISTANT);
-  if(CombatTargeting.affiliation(e)!=null)out.add(Trait.SUMMONED);
+  if(e.getType().is(CONTROL)||e.getType().is(CombatEntityTags.CONTROL_IMMUNE))out.add(Trait.CONTROL_RESISTANT);
+  if(EntityCombatOwnership.affiliation(e)!=null)out.add(Trait.SUMMONED);
   if(e instanceof org.slavicmyths.entity.boss.bogatyr.marinka.MarinkaEntity witch&&witch.falseBody()){out.add(Trait.PROJECTION);out.add(Trait.BLOODLESS);}
   if(org.slavicmyths.entity.boss.mor.higher.HigherMor.higher(e))out.add(Trait.BOSS);
-  if(out.contains(Trait.BOSS)&&!CombatTargeting.bossMode(e))out.remove(Trait.BOSS);
+  if(out.contains(Trait.BOSS)&&!EntityEncounterPolicy.bossMode(e))out.remove(Trait.BOSS);
   return out;
  }
  public static boolean biological(Nature n){return n==Nature.HUMANOID||n==Nature.ANIMAL||n==Nature.MYTHICAL_BEAST||n==Nature.UNCLASSIFIED;}
  public static boolean canBleed(Nature n,Set<Trait> traits,boolean legacyBleedImmune,boolean vanillaUndead){return biological(n)&&!traits.contains(Trait.BLOODLESS)&&!legacyBleedImmune&&!vanillaUndead;}
- public static boolean canBleed(LivingEntity e){return canBleed(nature(e),traits(e),e.getType().is(CutEffect.IMMUNE),e.getType().is(EntityTypeTags.UNDEAD));}
+ public static boolean canBleed(LivingEntity e){return canBleed(nature(e),traits(e),e.getType().is(CombatEntityTags.BLEED_IMMUNE),e.getType().is(EntityTypeTags.UNDEAD));}
  public static boolean isPhysiologicalPoisonTarget(Nature n,Set<Trait> traits,boolean vanillaUndead){return biological(n)&&!traits.contains(Trait.BLOODLESS)&&!vanillaUndead;}
  public static boolean isPhysiologicalPoisonTarget(LivingEntity e){return isPhysiologicalPoisonTarget(nature(e),traits(e),e.getType().is(EntityTypeTags.UNDEAD));}
  public static float fireMultiplier(Nature n,Set<Trait> traits){if(traits.contains(Trait.FIRE_AFFINITY)&&traits.contains(Trait.ICE_AFFINITY))return 1; // Inventory rejects this ambiguity; runtime stays safe.
