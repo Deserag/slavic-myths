@@ -34,6 +34,7 @@ public final class ArmorerMenu extends AbstractContainerMenu {
     }
     private void craft(ItemStack crafted) {
         if(owner.level().isClientSide)return;RecipeHolder<ArmorerRecipe> holder=recipeHolder();ArmorerRecipe r=holder==null?null:holder.value();if(r==null||!stillValid(owner)){slotsChanged(input);return;}
+        var consumed=input.getItems().stream().filter(stack->!stack.isEmpty()).map(ItemStack::copy).toList();
         NonNullList<ItemStack> remainder=r.getRemainingItems(recipeInput());consuming=true;
         for(int i=0;i<16;i++) {
             if(!input.getItem(i).isEmpty())input.removeItem(i,1);
@@ -41,6 +42,7 @@ public final class ArmorerMenu extends AbstractContainerMenu {
             if(!left.isEmpty()) {if(input.getItem(i).isEmpty())input.setItem(i,left);else if(!owner.getInventory().add(left))owner.drop(left,false);}
         }
         consuming=false;crafted.onCraftedBy(owner.level(),owner,crafted.getCount());owner.awardRecipes(java.util.Collections.singleton(holder));
+        if(owner instanceof net.minecraft.server.level.ServerPlayer server && org.slavicmyths.progression.AdvancementMilestones.eligible(server)) server.triggerRecipeCrafted(holder,consumed);
         org.slavicmyths.progression.Knowledge.award(owner,"armorer_craft");slotsChanged(input);
     }
     @Override public boolean stillValid(Player p){return p.isAlive()&&p.distanceToSqr(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5)<=64&&p.level().getBlockState(pos).is(ModBlocks.ARMORER_TABLE.get());}
