@@ -8279,5 +8279,16 @@
   "block.slavicmyths.crimson_island_stone_slab": "Crimson Island Stone Slab",
   "block.slavicmyths.crimson_island_stone_stairs": "Crimson Island Stone Stairs",
   "block.slavicmyths.crimson_island_stone_wall": "Crimson Island Stone Wall",
-  "biome.slavicmyths.crimson_archipelago": "Crimson Archipelago"
+  "biome.slavicmyths.crimson_archipelago": "Crimson Archipelago",
+  "block.slavicmyths.deep_island_stone": "Deep Island Stone",
+  "block.slavicmyths.deep_island_slate": "Void Slate",
+  "block.slavicmyths.deep_island_moss": "Deep Moss",
+  "block.slavicmyths.deep_island_mineral": "Luminous Deep Mineral",
+  "block.slavicmyths.deep_island_crystal": "Deep Crystal",
+  "block.slavicmyths.deep_island_bloom": "Twilight Bloom",
+  "block.slavicmyths.deep_island_tendril": "Deep Tendril",
+  "block.slavicmyths.deep_island_stone_slab": "Deep Island Stone Slab",
+  "block.slavicmyths.deep_island_stone_stairs": "Deep Island Stone Stairs",
+  "block.slavicmyths.deep_island_stone_wall": "Deep Island Stone Wall",
+  "biome.slavicmyths.deep_islands": "Deep Islands"
 }

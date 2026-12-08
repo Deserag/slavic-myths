@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "tip_direction=up": {
+      "model": "slavicmyths:block/deep_island_crystal"
+    },
+    "tip_direction=down": {
+      "model": "slavicmyths:block/deep_island_crystal",
+      "x": 180
+    }
+  }
+}

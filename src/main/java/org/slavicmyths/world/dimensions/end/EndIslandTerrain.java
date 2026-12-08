@@ -109,6 +109,9 @@ public final class EndIslandTerrain {
             if(depth<=2) return CrimsonIslandBlocks.SOIL.get().defaultBlockState();
             return CrimsonIslandBlocks.STONE.get().defaultBlockState();
         }
+        if (plan.region().kind() == EndRegionLayout.Kind.DEEP_ISLANDS) {
+            return DeepIslandMaterials.state(plan.region().seed(),(DeepIslandProfile.Column)column,x,y,z);
+        }
         if (y != column.topY()) return SilentIslandBlocks.STONE.get().defaultBlockState();
         return switch (SilentIslandMaterials.surface(plan.region().seed(), x, z)) {
             case STONE -> SilentIslandBlocks.STONE.get().defaultBlockState();

@@ -8295,5 +8295,16 @@
   "block.slavicmyths.crimson_island_stone_slab": "Плита из багряного камня",
   "block.slavicmyths.crimson_island_stone_stairs": "Ступени из багряного камня",
   "block.slavicmyths.crimson_island_stone_wall": "Ограда из багряного камня",
-  "biome.slavicmyths.crimson_archipelago": "Багряный архипелаг"
+  "biome.slavicmyths.crimson_archipelago": "Багряный архипелаг",
+  "block.slavicmyths.deep_island_stone": "Глубинный камень",
+  "block.slavicmyths.deep_island_slate": "Сланец пустоты",
+  "block.slavicmyths.deep_island_moss": "Глубинный мох",
+  "block.slavicmyths.deep_island_mineral": "Светоносная глубинная порода",
+  "block.slavicmyths.deep_island_crystal": "Глубинный кристалл",
+  "block.slavicmyths.deep_island_bloom": "Сумеречный цветок",
+  "block.slavicmyths.deep_island_tendril": "Глубинная лиана",
+  "block.slavicmyths.deep_island_stone_slab": "Плита из глубинного камня",
+  "block.slavicmyths.deep_island_stone_stairs": "Ступени из глубинного камня",
+  "block.slavicmyths.deep_island_stone_wall": "Ограда из глубинного камня",
+  "biome.slavicmyths.deep_islands": "Глубинные острова"
 }

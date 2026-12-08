@@ -31,6 +31,8 @@ public final class ModFeatures {
             FEATURES.register("celestial_lake_nature", org.slavicmyths.world.dimensions.end.CelestialLakeNatureFeature::new);
     public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.CrimsonIslandNatureFeature> CRIMSON_ISLAND_NATURE =
             FEATURES.register("crimson_island_nature", org.slavicmyths.world.dimensions.end.CrimsonIslandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.DeepIslandNatureFeature> DEEP_ISLAND_NATURE =
+            FEATURES.register("deep_island_nature", org.slavicmyths.world.dimensions.end.DeepIslandNatureFeature::new);
     public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> CELESTIAL_GIANT_SAPLING=FEATURES.register("celestial_giant_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.GIANT));
     public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> AZURE_WILLOW_SAPLING=FEATURES.register("azure_willow_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.WILLOW));
     public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> STAR_CONIFER_SAPLING=FEATURES.register("star_conifer_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.SPIRE));
