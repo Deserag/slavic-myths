@@ -7479,100 +7479,149 @@
   "item.slavicmyths.steppe_prince_cloak": "Плащ князя земель",
   "item.slavicmyths.steppe_prince_cloak.effect.0": "+10% урона и скорости; +5% шанс крита",
   "item.slavicmyths.steppe_prince_cloak.effect.1": "−15% обнаружения; +15% урона призванных существ",
-  "item.slavicmyths.nine_mor_amulet.effect": "Curios: ожерелье. Спасение от смертельного удара раз в 5 минут.",
+  "item.slavicmyths.nine_mor_amulet.effect": "Curios: ожерелье. Спасение от смертельного удара раз в 5 минут."
+,
   "item.slavicmyths.bone_spike_necklace": "Ожерелье костяного шипа",
-  "item.slavicmyths.bone_spike_necklace.effect": "Возвращает 15% фактически полученного прямого урона.",
+  "item.slavicmyths.bone_spike_necklace.effect": "Возвращает 15% фактически полученного прямого урона."
+,
   "item.slavicmyths.ash_headband": "Пепельное очелье",
-  "item.slavicmyths.ash_headband.effect": "−30% длительности негативных эффектов.",
+  "item.slavicmyths.ash_headband.effect": "−30% длительности негативных эффектов."
+,
   "item.slavicmyths.pekelnik_headband": "Очелье Пекельника",
-  "item.slavicmyths.pekelnik_headband.effect": "+20% урона по горящим противникам.",
+  "item.slavicmyths.pekelnik_headband.effect": "+20% урона по горящим противникам."
+,
   "item.slavicmyths.salamander_belt": "Пояс саламандры",
-  "item.slavicmyths.salamander_belt.effect": "Иммунитет к урону лавы, магмовых блоков и раскалённых поверхностей.",
+  "item.slavicmyths.salamander_belt.effect": "Иммунитет к урону лавы, магмовых блоков и раскалённых поверхностей."
+,
   "item.slavicmyths.whisper_necklace": "Ожерелье шёпота",
-  "item.slavicmyths.whisper_necklace.effect": "−35% радиуса обнаружения враждебными существами.",
+  "item.slavicmyths.whisper_necklace.effect": "−35% радиуса обнаружения враждебными существами."
+,
   "item.slavicmyths.spore_charm": "Споровый оберег",
-  "item.slavicmyths.spore_charm.effect": "+30% длительности положительных эффектов зелий.",
+  "item.slavicmyths.spore_charm.effect": "+30% длительности положительных эффектов зелий."
+,
   "item.slavicmyths.living_roots_belt": "Пояс живых корней",
-  "item.slavicmyths.living_roots_belt.effect": "20% шанс при получении урона обездвижить врага на 3 с и восстановить 2 HP. Откат 15 с.",
+  "item.slavicmyths.living_roots_belt.effect": "20% шанс при получении урона обездвижить врага на 3 с и восстановить 2 HP. Откат 15 с."
+,
   "item.slavicmyths.absorbed_flame_necklace": "Ожерелье поглощённого пламени",
-  "item.slavicmyths.absorbed_flame_necklace.effect": "Поглощает 30% огненного урона, восстанавливая до 4 HP. Откат 5 с.",
+  "item.slavicmyths.absorbed_flame_necklace.effect": "Поглощает 30% огненного урона, восстанавливая до 4 HP. Откат 5 с."
+,
   "item.slavicmyths.volcanic_heart_ring": "Перстень вулканического сердца",
-  "item.slavicmyths.volcanic_heart_ring.effect": "Каждая пятая прямая атака: взрыв 8 HP в радиусе 3 блоков.",
+  "item.slavicmyths.volcanic_heart_ring.effect": "Каждая пятая прямая атака: взрыв 8 HP в радиусе 3 блоков."
+,
   "item.slavicmyths.four_faces_accessory_crown": "Венец четырёх ликов",
-  "item.slavicmyths.four_faces_accessory_crown.effect": "15% шанс отменить враждебный удар и создать 3 двойников на 10 с. Откат 60 с.",
+  "item.slavicmyths.four_faces_accessory_crown.effect": "15% шанс отменить враждебный удар и создать 3 двойников на 10 с. Откат 60 с."
+,
   "item.slavicmyths.soul_eater_ring": "Перстень пожирателя душ",
-  "item.slavicmyths.soul_eater_ring.effect": "Убийство врага: +4% общего урона на 20 с, до 5 накоплений.",
+  "item.slavicmyths.soul_eater_ring.effect": "Убийство врага: +4% общего урона на 20 с, до 5 накоплений."
+,
   "item.slavicmyths.devastation_charm": "Оберег опустошения",
-  "item.slavicmyths.devastation_charm.effect": "+40% урона врагам с менее чем 20% здоровья.",
+  "item.slavicmyths.devastation_charm.effect": "+40% урона врагам с менее чем 20% здоровья."
+,
   "item.slavicmyths.unyielding_crown": "Венец неукротимости",
-  "item.slavicmyths.unyielding_crown.effect": "При HP ниже 25%: −40% входящего урона и иммунитет к замедлению на 8 с. Откат 90 с.",
+  "item.slavicmyths.unyielding_crown.effect": "При HP ниже 25%: −40% входящего урона и иммунитет к замедлению на 8 с. Откат 90 с."
+,
   "item.slavicmyths.northern_traveler_headband": "Очелье северного путника",
-  "item.slavicmyths.northern_traveler_headband.effect": "Иммунитет к замерзанию; позволяет ходить по рыхлому снегу.",
+  "item.slavicmyths.northern_traveler_headband.effect": "Иммунитет к замерзанию; позволяет ходить по рыхлому снегу."
+,
   "item.slavicmyths.snow_tracker_belt": "Пояс снежного следопыта",
-  "item.slavicmyths.snow_tracker_belt.effect": "+25% скорости на снегу и льду; уменьшает скольжение.",
+  "item.slavicmyths.snow_tracker_belt.effect": "+25% скорости на снегу и льду; уменьшает скольжение."
+,
   "item.slavicmyths.winter_hunter_charm": "Оберег зимнего охотника",
-  "item.slavicmyths.winter_hunter_charm.effect": "+25% урона по зимним существам.",
+  "item.slavicmyths.winter_hunter_charm.effect": "+25% урона по зимним существам."
+,
   "item.slavicmyths.ice_crystal_necklace": "Ожерелье ледяных кристаллов",
-  "item.slavicmyths.ice_crystal_necklace.effect": "−30% входящего урона от холода.",
+  "item.slavicmyths.ice_crystal_necklace.effect": "−30% входящего урона от холода."
+,
   "item.slavicmyths.auka_crown": "Венец Ауки",
-  "item.slavicmyths.auka_crown.effect": "+35% периодического урона и +50% длительности обморожения.",
+  "item.slavicmyths.auka_crown.effect": "+35% периодического урона и +50% длительности обморожения."
+,
   "item.slavicmyths.gluheya_charm": "Оберег Глухеи",
-  "item.slavicmyths.gluheya_charm.effect": "20% шанс безмолвия на 4 с при атаке. Откат 20 с.",
+  "item.slavicmyths.gluheya_charm.effect": "20% шанс безмолвия на 4 с при атаке. Откат 20 с."
+,
   "item.slavicmyths.northern_beast_ring": "Перстень северного зверя",
-  "item.slavicmyths.northern_beast_ring.effect": "+30% урона когтями и парным оружием; +20% скорости при спринте.",
+  "item.slavicmyths.northern_beast_ring.effect": "+30% урона когтями и парным оружием; +20% скорости при спринте."
+,
   "item.slavicmyths.polar_vision_headband": "Очелье полярного зрения",
-  "item.slavicmyths.polar_vision_headband.effect": "Ночное зрение; защита от слепоты и темноты, кроме защищённых эффектов.",
+  "item.slavicmyths.polar_vision_headband.effect": "Ночное зрение; защита от слепоты и темноты, кроме защищённых эффектов."
+,
   "item.slavicmyths.ice_captain_charm": "Оберег ледяного капитана",
-  "item.slavicmyths.ice_captain_charm.effect": "+30% урона топорами; +25% длительности отключения щита.",
+  "item.slavicmyths.ice_captain_charm.effect": "+30% урона топорами; +25% длительности отключения щита."
+,
   "item.slavicmyths.absolute_zero_belt": "Пояс абсолютного нуля",
-  "item.slavicmyths.absolute_zero_belt.effect": "20% шанс ледяной волны при получении урона: 10 HP, обморожение III, радиус 5. Откат 30 с.",
+  "item.slavicmyths.absolute_zero_belt.effect": "20% шанс ледяной волны при получении урона: 10 HP, обморожение III, радиус 5. Откат 30 с."
+,
   "item.slavicmyths.ice_shatter_ring": "Перстень ледяного раскола",
-  "item.slavicmyths.ice_shatter_ring.effect": "Удар по цели с обморожением V: взрыв 20 HP, радиус 3, сброс обморожения. Откат 15 с.",
+  "item.slavicmyths.ice_shatter_ring.effect": "Удар по цели с обморожением V: взрыв 20 HP, радиус 3, сброс обморожения. Откат 15 с."
+,
   "item.slavicmyths.eternal_winter_necklace": "Ожерелье вечной зимы",
-  "item.slavicmyths.eternal_winter_necklace.effect": "+35% урона ледяных навыков, +25% радиуса и дальности ледяных снарядов.",
+  "item.slavicmyths.eternal_winter_necklace.effect": "+35% урона ледяных навыков, +25% радиуса и дальности ледяных снарядов."
+,
   "item.slavicmyths.trial_key": "Обычный ключ испытаний",
-  "item.slavicmyths.trial_key.desc": "Ларец I ранга",
+  "item.slavicmyths.trial_key.desc": "Ларец I ранга"
+,
   "item.slavicmyths.uncommon_trial_key": "Необычный ключ испытаний",
-  "item.slavicmyths.uncommon_trial_key.desc": "Ларец II ранга",
+  "item.slavicmyths.uncommon_trial_key.desc": "Ларец II ранга"
+,
   "item.slavicmyths.legendary_trial_key": "Легендарный ключ испытаний",
-  "item.slavicmyths.legendary_trial_key.desc": "Ларец III ранга",
-  "block.slavicmyths.trial_casket_1": "Ларец испытаний I ранга",
-  "block.slavicmyths.trial_casket_2": "Ларец испытаний II ранга",
-  "block.slavicmyths.trial_casket_3": "Ларец испытаний III ранга",
+  "item.slavicmyths.legendary_trial_key.desc": "Ларец III ранга"
+,
+  "block.slavicmyths.trial_casket_1": "Ларец испытаний I ранга"
+,
+  "block.slavicmyths.trial_casket_2": "Ларец испытаний II ранга"
+,
+  "block.slavicmyths.trial_casket_3": "Ларец испытаний III ранга"
+,
   "trial.casket.key": "Нужен ключ соответствующего ранга.",
-  "trial.casket.unavailable": "Ларец не готов или уже открыт.",
+  "trial.casket.unavailable": "Ларец не готов или уже открыт."
+,
   "item.slavicmyths.desert_traveler_headband": "Очелье пустынного странника",
-  "item.slavicmyths.desert_traveler_headband.effect": "Иммунитет к обычному замедлению.",
+  "item.slavicmyths.desert_traveler_headband.effect": "Иммунитет к обычному замедлению."
+,
   "item.slavicmyths.dune_belt": "Пояс барханов",
-  "item.slavicmyths.dune_belt.effect": "+30% скорости на песке, песчанике, песке и почве душ. Сочетается со Скоростью души.",
+  "item.slavicmyths.dune_belt.effect": "+30% скорости на песке, песчанике, песке и почве душ. Сочетается со Скоростью души."
+,
   "item.slavicmyths.chitin_necklace": "Хитиновое ожерелье",
-  "item.slavicmyths.chitin_necklace.effect": "−30% урона и длительности отравления.",
+  "item.slavicmyths.chitin_necklace.effect": "−30% урона и длительности отравления."
+,
   "item.slavicmyths.scorching_sand_charm": "Оберег раскалённого песка",
-  "item.slavicmyths.scorching_sand_charm.effect": "+25% урона от наложенного владельцем горения.",
+  "item.slavicmyths.scorching_sand_charm.effect": "+25% урона от наложенного владельцем горения."
+,
   "item.slavicmyths.venom_blood_ring": "Перстень ядовитой крови",
-  "item.slavicmyths.venom_blood_ring.effect": "+30% периодического урона от яда.",
+  "item.slavicmyths.venom_blood_ring.effect": "+30% периодического урона от яда."
+,
   "item.slavicmyths.scorpion_sting_ring": "Перстень скорпионьего жала",
-  "item.slavicmyths.scorpion_sting_ring.effect": "+25% урона яда и кровотечения; ещё +30% при сочетании.",
+  "item.slavicmyths.scorpion_sting_ring.effect": "+25% урона яда и кровотечения; ещё +30% при сочетании."
+,
   "item.slavicmyths.serpent_venom_necklace": "Ожерелье змеиного яда",
-  "item.slavicmyths.serpent_venom_necklace.effect": "+50% длительности и +35% урона яда. Сильный яд не заменяется слабым.",
+  "item.slavicmyths.serpent_venom_necklace.effect": "+50% длительности и +35% урона яда. Сильный яд не заменяется слабым."
+,
   "item.slavicmyths.solar_eye_headband": "Очелье солнечного ока",
-  "item.slavicmyths.solar_eye_headband.effect": "Днём под открытым небом +25% магического урона.",
+  "item.slavicmyths.solar_eye_headband.effect": "Днём под открытым небом +25% магического урона."
+,
   "item.slavicmyths.ant_queen_charm": "Оберег муравьиной королевы",
-  "item.slavicmyths.ant_queen_charm.effect": "30% шанс при убийстве врага призвать 2 ядовитых муравьёв (30 HP, 8 урона, 25 с). Откат 45 с.",
+  "item.slavicmyths.ant_queen_charm.effect": "30% шанс при убийстве врага призвать 2 ядовитых муравьёв (30 HP, 8 урона, 25 с). Откат 45 с."
+,
   "item.slavicmyths.sandstorm_belt": "Пояс песчаной бури",
-  "item.slavicmyths.sandstorm_belt.effect": "20% шанс при получении удара ослепить и замедлить врагов в радиусе 4 на 5 с. Откат 25 с.",
+  "item.slavicmyths.sandstorm_belt.effect": "20% шанс при получении удара ослепить и замедлить врагов в радиусе 4 на 5 с. Откат 25 с."
+,
   "item.slavicmyths.solar_burn_necklace": "Ожерелье солнечного ожога",
-  "item.slavicmyths.solar_burn_necklace.effect": "+40% урона и +50% длительности горения; +15% прямого урона по горящим.",
+  "item.slavicmyths.solar_burn_necklace.effect": "+40% урона и +50% длительности горения; +15% прямого урона по горящим."
+,
   "item.slavicmyths.venom_lord_crown": "Венец ядовитого владыки",
-  "item.slavicmyths.venom_lord_crown.effect": "Каждое успешное отравление: +15% урона яда за уровень токсичности (до 5, 10 с).",
+  "item.slavicmyths.venom_lord_crown.effect": "Каждое успешное отравление: +15% урона яда за уровень токсичности (до 5, 10 с)."
+,
   "item.slavicmyths.infected_wound_ring": "Перстень заражённой раны",
-  "item.slavicmyths.infected_wound_ring.effect": "Удар по отравленной кровоточащей цели: 8 HP/с на 5 с, −50% лечения. Откат 20 с.",
+  "item.slavicmyths.infected_wound_ring.effect": "Удар по отравленной кровоточащей цели: 8 HP/с на 5 с, −50% лечения. Откат 20 с."
+,
   "item.slavicmyths.scorching_sun_necklace": "Ожерелье испепеляющего солнца",
-  "item.slavicmyths.scorching_sun_necklace.effect": "+35% огненных/солнечных навыков, +30% радиуса, +50% горения. Повторный поджог: 5 HP/с на 5 с; откат 15 с.",
+  "item.slavicmyths.scorching_sun_necklace.effect": "+35% огненных/солнечных навыков, +30% радиуса, +50% горения. Повторный поджог: 5 HP/с на 5 с; откат 15 с."
+,
   "item.slavicmyths.sand_king_diadem": "Диадема Царя песков",
-  "item.slavicmyths.sand_king_diadem.effect": "Каждый 5-й удар: воронка 5 блоков, 6 HP/с, 4 с; притяжение. Откат 25 с.",
+  "item.slavicmyths.sand_king_diadem.effect": "Каждый 5-й удар: воронка 5 блоков, 6 HP/с, 4 с; притяжение. Откат 25 с."
+,
   "item.slavicmyths.royal_swarm_charm": "Оберег королевского роя",
-  "item.slavicmyths.royal_swarm_charm.effect": "Клавиша призыва: 4 наземных, 2 летающих и защитник. Ядовитые атаки, 40 с; откат 180 с.",
+  "item.slavicmyths.royal_swarm_charm.effect": "Клавиша призыва: 4 наземных, 2 летающих и защитник. Ядовитые атаки, 40 с; откат 180 с."
+,
   "key.slavicmyths.royal_swarm": "Призвать королевский рой",
   "item.slavicmyths.steppe_wind_headband": "Очелье степного ветра",
   "item.slavicmyths.steppe_wind_headband.effect": "+15% скорости передвижения",
@@ -7669,7 +7718,8 @@
   "effect.slavicmyths.rune_pressure": "Сокрушительное давление",
   "effect.slavicmyths.rune_fracture": "Рунический перелом",
   "effect.slavicmyths.rune_silence": "Безмолвие",
-  "effect.slavicmyths.rune_harvest": "Метка жатвы",
+  "effect.slavicmyths.rune_harvest": "Метка жатвы"
+,
   "item.slavicmyths.rune_eternal_flame": "Руна вечного пламени",
   "item.slavicmyths.rune_eternal_flame.desc": "Поджог на 4 с; +30% урона по горящей цели.",
   "item.slavicmyths.rune_eternal_flame.compatible": "Оружие ближнего боя",
@@ -7678,7 +7728,8 @@
   "item.slavicmyths.rune_elemental_union.compatible": "Оружие ближнего боя",
   "item.slavicmyths.rune_unyielding": "Руна несокрушимости",
   "item.slavicmyths.rune_unyielding.desc": "+40% максимального здоровья, +8 брони, −15% скорости передвижения.",
-  "item.slavicmyths.rune_unyielding.compatible": "Нагрудник",
+  "item.slavicmyths.rune_unyielding.compatible": "Нагрудник"
+,
   "item.slavicmyths.rune_trial_health": "Руна Здоровья",
   "item.slavicmyths.rune_trial_health.desc": "+4 HP",
   "item.slavicmyths.rune_trial_health.compatible": "Броня",
