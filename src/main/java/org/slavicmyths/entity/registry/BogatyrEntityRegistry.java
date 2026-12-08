@@ -45,4 +45,8 @@ public final class BogatyrEntityRegistry {
     public static EntityType<AlyoshaEntity> alyoshaPopovich(){return EntityType.Builder.<AlyoshaEntity>of(AlyoshaEntity::new,MobCategory.CREATURE).sized(.72F,2.15F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:alyosha_popovich");}
     public static EntityType<SkimBeastEntity> skimBeast(){return EntityType.Builder.<SkimBeastEntity>of(SkimBeastEntity::new,MobCategory.MONSTER).sized(2.1F,2.95F).clientTrackingRange(14).updateInterval(1).build("slavicmyths:skim_beast");}
     public static EntityType<AlyoshaArrow> alyoshaArrow(){return EntityType.Builder.<AlyoshaArrow>of(AlyoshaArrow::new,MobCategory.MISC).sized(.5F,.5F).clientTrackingRange(8).updateInterval(1).build("slavicmyths:alyosha_arrow");}
+
+    public static EntityType<org.slavicmyths.finist.FinistArrow> finistMagicArrow() {
+        return net.minecraft.world.entity.EntityType.Builder.<org.slavicmyths.finist.FinistArrow>of(org.slavicmyths.finist.FinistArrow::new,net.minecraft.world.entity.MobCategory.MISC).sized(.5F,.5F).clientTrackingRange(4).updateInterval(1).build("finist_magic_arrow");
+    }
 }
