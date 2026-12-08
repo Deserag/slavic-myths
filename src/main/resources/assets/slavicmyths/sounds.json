@@ -10253,5 +10253,22 @@
         "name": "slavicmyths:maslenitsa/string"
       }
     ]
-  }
+  },
+  "deadbog.cursed_tree.awaken": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.awaken","sounds":[{"name":"minecraft:block.wooden_door.open","type":"event","pitch":0.65,"volume":0.85}]},
+  "deadbog.cursed_tree.ambient": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.ambient","sounds":[{"name":"minecraft:block.wooden_door.close","type":"event","pitch":0.55,"volume":0.55}]},
+  "deadbog.cursed_tree.step": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.step","sounds":[{"name":"minecraft:block.wood.step","type":"event","pitch":0.62,"volume":0.8}]},
+  "deadbog.cursed_tree.windup": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.windup","sounds":[{"name":"minecraft:block.wooden_trapdoor.open","type":"event","pitch":0.7,"volume":0.8}]},
+  "deadbog.cursed_tree.attack": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.attack","sounds":[{"name":"minecraft:block.wood.break","type":"event","pitch":0.63,"volume":1}]},
+  "deadbog.cursed_tree.hurt": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.hurt","sounds":[{"name":"minecraft:block.wood.hit","type":"event","pitch":0.72,"volume":0.8}]},
+  "deadbog.cursed_tree.death": {"subtitle":"subtitles.slavicmyths.deadbog.cursed_tree.death","sounds":[{"name":"minecraft:block.wood.break","type":"event","pitch":0.5,"volume":1}]},
+  "deadbog.awakened_willow.awaken": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.awaken","sounds":[{"name":"minecraft:block.roots.break","type":"event","pitch":0.85,"volume":0.85}]},
+  "deadbog.awakened_willow.ambient": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.ambient","sounds":[{"name":"minecraft:block.azalea_leaves.step","type":"event","pitch":0.7,"volume":0.5}]},
+  "deadbog.awakened_willow.step": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.step","sounds":[{"name":"minecraft:block.roots.step","type":"event","pitch":0.85,"volume":0.7}]},
+  "deadbog.awakened_willow.windup": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.windup","sounds":[{"name":"minecraft:block.azalea_leaves.hit","type":"event","pitch":0.9,"volume":0.75}]},
+  "deadbog.awakened_willow.attack": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.attack","sounds":[{"name":"minecraft:block.wood.break","type":"event","pitch":1.14,"volume":0.85}]},
+  "deadbog.awakened_willow.hurt": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.hurt","sounds":[{"name":"minecraft:block.roots.hit","type":"event","pitch":1,"volume":0.8}]},
+  "deadbog.awakened_willow.death": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.death","sounds":[{"name":"minecraft:block.roots.break","type":"event","pitch":0.63,"volume":1}]},
+  "deadbog.deadbog_wisp.ambient": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.ambient","sounds":[{"name":"minecraft:block.amethyst_block.chime","type":"event","pitch":0.78,"volume":0.3}]},
+  "deadbog.deadbog_wisp.hurt": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.hurt","sounds":[{"name":"minecraft:block.amethyst_cluster.hit","type":"event","pitch":1.25,"volume":0.5}]},
+  "deadbog.deadbog_wisp.death": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.death","sounds":[{"name":"minecraft:block.amethyst_cluster.break","type":"event","pitch":1.35,"volume":0.55}]}
 }

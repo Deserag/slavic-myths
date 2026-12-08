@@ -36,11 +36,24 @@ public final class DeadBogWispEntity extends PathfinderMob {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("WispColor",color());}
     @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);entityData.set(COLOR,Math.clamp(tag.getInt("WispColor"),0,2));setNoGravity(true);}
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound(){return org.slavicmyths.world.regions.deadbog.DeadBogSounds.sound(org.slavicmyths.world.regions.deadbog.DeadBogSounds.Voice.WISP,org.slavicmyths.world.regions.deadbog.DeadBogSounds.Cue.AMBIENT);}
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source){return org.slavicmyths.world.regions.deadbog.DeadBogSounds.sound(org.slavicmyths.world.regions.deadbog.DeadBogSounds.Voice.WISP,org.slavicmyths.world.regions.deadbog.DeadBogSounds.Cue.HURT);}
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound(){return org.slavicmyths.world.regions.deadbog.DeadBogSounds.sound(org.slavicmyths.world.regions.deadbog.DeadBogSounds.Voice.WISP,org.slavicmyths.world.regions.deadbog.DeadBogSounds.Cue.DEATH);}
+    @Override public int getAmbientSoundInterval(){return 200;}
     @Override protected boolean shouldDespawnInPeaceful(){return true;}
     @Override public int getMaxSpawnClusterSize(){return 2;}
     @Override public boolean isPushable(){return false;}
     @Override public void aiStep(){
         super.aiStep();
+        if(level().isClientSide){
+            if(tickCount%5==0&&!isInvisible()) {
+                int rgb=switch(color()){case 1->0xffe69b;case 2->0x85c9ff;default->0x77efbf;};
+                var tint=new org.joml.Vector3f(((rgb>>16)&255)/255F,((rgb>>8)&255)/255F,(rgb&255)/255F);
+                level().addParticle(new net.minecraft.core.particles.DustParticleOptions(tint,.55F),
+                    getX()-getDeltaMovement().x*1.5,getY()+.25,getZ()-getDeltaMovement().z*1.5,0,0,0);
+            }
+            return;
+        }
         if(!(level() instanceof ServerLevel world))return;
         if(world.getDifficulty()==Difficulty.PEACEFUL){discard();return;}
         if(tickCount%20==0){

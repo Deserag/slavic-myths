@@ -43,6 +43,7 @@ public final class SlavicMyths {
         org.slavicmyths.kitchen.KitchenRecipe.SERIALIZER.getId();
         org.slavicmyths.wood.Woodlands.init();
         org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
+        org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
         org.slavicmyths.buyan.BuyanFlora.init();
         org.slavicmyths.netherores.NetherOres.init();
         org.slavicmyths.nethersmithing.NetherSmithing.init();
