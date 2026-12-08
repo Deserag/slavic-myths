@@ -107,6 +107,32 @@ bootstrap = (SRC / "SlavicMyths.java").read_text(encoding="utf-8")
 end_tag = load(RES / "data/minecraft/tags/worldgen/biome/is_end.json")
 require(end_tag.get("replace") is False, "End biome tag must preserve vanilla membership")
 require({f"slavicmyths:{biome}" for biome in BIOMES}.issubset(set(end_tag.get("values", []))), "End biome tag missing custom biome")
+mining_tags = {
+    "shovel": [
+        "lake_sediment",
+        "crimson_island_soil"
+    ],
+    "hoe": [
+        "silent_moss",
+        "ridge_moss",
+        "forgotten_moss",
+        "luminous_grove_moss",
+        "lake_moss",
+        "crimson_island_moss",
+        "deep_island_moss",
+        "crimson_bloom_stem",
+        "crimson_bloom_petal",
+        "crimson_bloom_heart",
+        "crimson_coral_branch",
+        "celestial_giant_leaves",
+        "azure_willow_leaves",
+        "star_conifer_leaves"
+    ]
+}
+for tool, ids in mining_tags.items():
+    tag = load(RES / f"data/minecraft/tags/block/mineable/{tool}.json")
+    require(tag.get("replace") is False, f"{tool} tag must preserve vanilla membership")
+    require({f"slavicmyths:{block}" for block in ids}.issubset(set(tag.get("values", []))), f"missing {tool} mining tag")
 all_ids = set()
 for biome, cls in BIOMES.items():
     source = (END / f"{cls}.java").read_text(encoding="utf-8")
