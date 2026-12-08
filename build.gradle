@@ -122,3 +122,63 @@ apply from: 'gradle/kalin-assets.gradle'
 
 apply from: 'gradle/verification/boss-rewards.gradle'
 
+
+
+// Dead Bog: keep the approved inventory resources and their acquisition paths intact.
+tasks.register('verifyDeadBogResources') {
+    doLast {
+        def resources = file('src/main/resources')
+        def assets = new File(resources, 'assets/slavicmyths')
+        def data = new File(resources, 'data/slavicmyths')
+        def json = { File f -> new groovy.json.JsonSlurper().parse(f) }
+        def require = { boolean ok, String message ->
+            if (!ok) throw new GradleException("Dead Bog: " + message)
+        }
+        def ids = ['heart', 'captured_wisp', 'living_root', 'bolotnik_bark', 'glowing_spore',
+                   'willow_bundle', 'heartwood_resin', 'shrine_shard', 'cursed_seed'].collect { 'deadbog_' + it }
+        def catalog = new File(assets, 'creative_catalog.tsv').readLines('UTF-8').collect { it.split('\t', -1).toList() }
+        def locales = ['en_us', 'ru_ru'].collect { json(new File(assets, "lang/${it}.json")) }
+        ids.each { id ->
+            def model = json(new File(assets, "models/item/${id}.json"))
+            require(model.parent == 'minecraft:item/generated' && model.textures.layer0 == "slavicmyths:item/${id}", "item model " + id)
+            def image = javax.imageio.ImageIO.read(new File(assets, "textures/item/${id}.png"))
+            require(image != null && image.width == 32 && image.height == 32 && image.colorModel.hasAlpha(), "32x32 transparent texture " + id)
+            require(catalog.count { row -> row && row[0] == id } == 1 &&
+                    catalog.any { row -> row == [id, 'resources', 'deadbog'] }, "creative catalog " + id)
+            locales.each { locale ->
+                def name = locale["item.slavicmyths.${id}"]
+                require(name instanceof String && !name.trim().isEmpty(), "missing item translation " + id)
+            }
+        }
+        def expectedLoot = [
+            awakened_willow: ['willow_bundle', 'living_root', 'heartwood_resin'],
+            bolotnik: ['bolotnik_bark'],
+            cursed_tree: ['living_root', 'heartwood_resin', 'cursed_seed'],
+            deadbog_master: ['heart', 'heartwood_resin', 'cursed_seed'],
+            deadbog_wisp: ['glowing_spore']
+        ]
+        expectedLoot.each { entity, names ->
+            def table = json(new File(data, "loot_table/entities/${entity}.json"))
+            def found = []
+            table.pools.each { pool ->
+                pool.entries.each { entry ->
+                    if (entry.name instanceof String && entry.name.startsWith('slavicmyths:deadbog_') &&
+                        ids.contains(entry.name.substring('slavicmyths:'.length()))) {
+                        require(pool.conditions?.any { it.condition == 'minecraft:killed_by_player' } == true,
+                                "missing player-kill condition for " + entity + ": " + entry.name)
+                        found.add(entry.name)
+                    }
+                }
+            }
+            require(found.sort() == names.collect { "slavicmyths:deadbog_${it}".toString() }.sort(),
+                    "unexpected regional item loot for " + entity)
+        }
+        def recipe = json(new File(data, 'recipe/deadbog_glowing_spore.json'))
+        require(recipe.type == 'minecraft:crafting_shapeless' &&
+                recipe.ingredients == [[item: 'slavicmyths:deadbog_glowing_cave_mushroom']] &&
+                recipe.result.id == 'slavicmyths:deadbog_glowing_spore' && recipe.result.count == 2,
+                'glowing spore recipe')
+        logger.lifecycle('Dead Bog resources: PASS (9 items, 2 locales, 5 loot tables, 1 recipe)')
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyDeadBogResources') }

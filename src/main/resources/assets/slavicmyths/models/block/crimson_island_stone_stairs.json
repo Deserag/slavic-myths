@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/crimson_island_stone",
+    "top": "slavicmyths:block/crimson_island_stone",
+    "side": "slavicmyths:block/crimson_island_stone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "slavicmyths:block/silent_moss_top",
+    "side": "slavicmyths:block/silent_moss_side",
+    "bottom": "slavicmyths:block/silent_stone"
+  }
+}

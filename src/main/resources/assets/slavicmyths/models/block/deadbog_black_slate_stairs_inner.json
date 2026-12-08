@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/deadbog_black_slate",
+    "side": "slavicmyths:block/deadbog_black_slate",
+    "top": "slavicmyths:block/deadbog_black_slate"
+  }
+}

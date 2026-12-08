@@ -32,6 +32,17 @@
     "slavicmyths:polished_terracotta_wall",
     "slavicmyths:copper_bricks_wall",
     "slavicmyths:oxidized_copper_bricks_wall",
-    "slavicmyths:polished_malachite_wall"
+    "slavicmyths:polished_malachite_wall",
+    "slavicmyths:deadbog_stone_wall",
+    "slavicmyths:deadbog_stone_brick_wall",
+    "slavicmyths:deadbog_black_slate_wall",
+    "slavicmyths:deadbog_black_slate_brick_wall",
+    "slavicmyths:silent_stone_wall",
+    "slavicmyths:ridge_crystal_stone_wall",
+    "slavicmyths:forgotten_stone_wall",
+    "slavicmyths:star_stone_wall",
+    "slavicmyths:lake_stone_wall",
+    "slavicmyths:crimson_island_stone_wall",
+    "slavicmyths:deep_island_stone_wall"
   ]
 }

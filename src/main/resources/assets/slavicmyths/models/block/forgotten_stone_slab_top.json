@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "slavicmyths:block/forgotten_stone",
+    "top": "slavicmyths:block/forgotten_stone",
+    "side": "slavicmyths:block/forgotten_stone"
+  }
+}

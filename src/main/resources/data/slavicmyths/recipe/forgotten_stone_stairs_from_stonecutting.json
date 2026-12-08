@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "slavicmyths:forgotten_stone"
+  },
+  "result": {
+    "id": "slavicmyths:forgotten_stone_stairs",
+    "count": 1
+  }
+}

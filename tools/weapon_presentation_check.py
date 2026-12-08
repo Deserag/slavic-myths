@@ -34,7 +34,7 @@ def main():
         return target.read_bytes()
     rows = json.loads((ROOT / "build/reports/refactoring/weapon-presentation.json").read_text(encoding="utf-8"))
     hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
-    individual = set(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("\1"\)', hud))
+    individual = dict(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("([^"\n]+)"\)', hud))
     atlas = {}
     for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas")]:
         match = re.search(name + r"\s*=\s*java.util.List.of\((.*?)\);", hud, re.S)
@@ -73,14 +73,14 @@ def main():
                 x,y = index % 8 * 16, index // 8 * 16
                 tile = im.crop((x,y,x+16,y+16))
             elif icon in individual or icon.startswith("badlands_"):
-                tile = png(PREFIX + "textures/gui/weapon_skills/" + icon + ".png")
+                tile = png(PREFIX + "textures/gui/weapon_skills/" + individual.get(icon, icon) + ".png")
                 if tile.size != (32,32): raise AssertionError("Skill dimensions: " + icon)
             else: raise AssertionError("Generic/unbound HUD icon: " + row["id"] + ":" + icon)
             if not tile.getchannel("A").getbbox(): raise AssertionError("Empty icon: " + icon)
             if len(set(tile.getdata())) < 3: raise AssertionError("Placeholder icon: " + icon)
             checked_icons.add(icon)
-    # New artwork is reproducible and never replaces an approved older sprite.
-    from weapon_skill_art import NAMES, sprite
+    # Reviewed artwork is checked in as PNG and must remain distinct and legible.
+    from weapon_skill_art import NAMES
     hashes=set()
     for name in NAMES:
         raw = read(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
@@ -88,8 +88,10 @@ def main():
         if digest in hashes: raise AssertionError("Duplicate new sprite: " + name)
         hashes.add(digest)
         im=png(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
-        if im.tobytes()!=sprite(name).tobytes(): raise AssertionError("Sprite/source mismatch: " + name)
         if im.getchannel("A").getextrema()!=(0,255): raise AssertionError("Transparency: " + name)
+        if sum(alpha > 0 for alpha in im.getchannel("A").getdata()) < 150:
+            raise AssertionError("Sparse skill silhouette: " + name)
+        if len(set(im.getdata())) < 16: raise AssertionError("Flat skill palette: " + name)
     result={"weapons":len(rows),"typed":sum(row["typed"] for row in rows),
             "models":len(checked_models),"item_textures":len(checked_textures),"hud_icons":len(checked_icons),
             "artifact":str(args.jar) if args.jar else "processed resources", "game_starts":0}

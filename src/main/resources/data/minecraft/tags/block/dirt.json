@@ -3,6 +3,8 @@
   "values": [
     "slavicmyths:mor_dirt",
     "slavicmyths:mor_grass_block",
-    "slavicmyths:mor_moss_block"
+    "slavicmyths:mor_moss_block",
+    "slavicmyths:deadbog_peat_soil",
+    "slavicmyths:deadbog_peat"
   ]
 }

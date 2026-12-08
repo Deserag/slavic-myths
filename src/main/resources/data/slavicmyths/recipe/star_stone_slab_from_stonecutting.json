@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "slavicmyths:star_stone"
+  },
+  "result": {
+    "id": "slavicmyths:star_stone_slab",
+    "count": 2
+  }
+}

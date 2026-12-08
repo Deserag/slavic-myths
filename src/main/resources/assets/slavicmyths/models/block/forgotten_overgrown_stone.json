@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "slavicmyths:block/forgotten_overgrown_stone_top",
+    "side": "slavicmyths:block/forgotten_overgrown_stone_side",
+    "bottom": "slavicmyths:block/forgotten_stone"
+  }
+}

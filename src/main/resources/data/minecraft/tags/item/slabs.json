@@ -12,6 +12,11 @@
     "slavicmyths:carved_burial_stone_slab",
     "slavicmyths:charred_stone_slab",
     "slavicmyths:cracked_charred_stone_slab",
-    "slavicmyths:blackwood_slab"
+    "slavicmyths:blackwood_slab",
+    "slavicmyths:deadbog_stone_slab",
+    "slavicmyths:deadbog_stone_brick_slab",
+    "slavicmyths:deadbog_black_slate_slab",
+    "slavicmyths:deadbog_black_slate_brick_slab",
+    "slavicmyths:deadbog_rotten_slab"
   ]
 }

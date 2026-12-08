@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "slavicmyths:block/grove_log",
+    "end": "slavicmyths:block/grove_log_top"
+  }
+}

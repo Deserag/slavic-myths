@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "tip_direction=up": {
+      "model": "slavicmyths:block/forgotten_growth"
+    },
+    "tip_direction=down": {
+      "model": "slavicmyths:block/forgotten_growth",
+      "x": 180
+    }
+  }
+}

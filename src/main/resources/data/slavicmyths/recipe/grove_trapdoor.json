@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "slavicmyths:grove_planks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:grove_trapdoor",
+    "count": 2
+  }
+}

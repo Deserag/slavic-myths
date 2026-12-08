@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "slavicmyths:block/deadbog_rotten_log",
+    "end": "slavicmyths:block/deadbog_rotten_log_top"
+  }
+}

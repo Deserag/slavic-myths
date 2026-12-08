@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "slavicmyths:silent_stone"
+  },
+  "result": {
+    "id": "slavicmyths:silent_stone_stairs",
+    "count": 1
+  }
+}

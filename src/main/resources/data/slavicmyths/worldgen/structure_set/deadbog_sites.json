@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "slavicmyths:deadbog_root_shrine",
+      "weight": 2
+    },
+    {
+      "structure": "slavicmyths:deadbog_ruined_gate",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 19308751,
+    "spread_type": "linear"
+  }
+}

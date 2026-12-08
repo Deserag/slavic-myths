@@ -1,7 +1,14 @@
 name: Advancements v4 Java 21
 on:
   push:
-    branches: [feature/advancements-rework]
+    branches: [feature/advancements-rework, main]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/main/resources/data/slavicmyths/advancement/**'
+      - 'src/main/java/org/slavicmyths/client/TaleScreen.java'
+      - 'tools/verify_advancements4.py'
+      - '.github/workflows/advancements-v4-java21.yml'
   workflow_dispatch:
 permissions:
   contents: read

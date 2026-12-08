@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "slavicmyths:block/deadbog_black_slate_slab"
+    },
+    "type=double": {
+      "model": "slavicmyths:block/deadbog_black_slate"
+    },
+    "type=top": {
+      "model": "slavicmyths:block/deadbog_black_slate_slab_top"
+    }
+  }
+}

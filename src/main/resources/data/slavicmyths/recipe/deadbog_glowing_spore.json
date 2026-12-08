@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:deadbog_glowing_cave_mushroom"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:deadbog_glowing_spore",
+    "count": 2
+  }
+}

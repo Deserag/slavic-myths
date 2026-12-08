@@ -17,6 +17,25 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> WATER_PATCH=FEATURES.register("water_patch",org.slavicmyths.water.WaterFeature::new);
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DEEP_POOL=FEATURES.register("deep_pool",org.slavicmyths.depth.DeepPoolFeature::new);
     public static final DeferredHolder<Feature<?>,org.slavicmyths.swamp.SwampNatureFeature> SWAMP_NATURE=FEATURES.register("swamp_nature",org.slavicmyths.swamp.SwampNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.SilentIslandNatureFeature> SILENT_ISLAND_NATURE =
+            FEATURES.register("silent_island_nature", org.slavicmyths.world.dimensions.end.SilentIslandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.ObsidianRidgeNatureFeature> OBSIDIAN_RIDGE_NATURE =
+            FEATURES.register("obsidian_ridge_nature", org.slavicmyths.world.dimensions.end.ObsidianRidgeNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.ForgottenLandNatureFeature> FORGOTTEN_LAND_NATURE =
+            FEATURES.register("forgotten_land_nature", org.slavicmyths.world.dimensions.end.ForgottenLandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.StarWastelandNatureFeature> STAR_WASTELAND_NATURE =
+            FEATURES.register("star_wasteland_nature", org.slavicmyths.world.dimensions.end.StarWastelandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature> CELESTIAL_GROVE_NATURE =
+            FEATURES.register("celestial_grove_nature", org.slavicmyths.world.dimensions.end.CelestialGroveNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.CelestialLakeNatureFeature> CELESTIAL_LAKE_NATURE =
+            FEATURES.register("celestial_lake_nature", org.slavicmyths.world.dimensions.end.CelestialLakeNatureFeature::new);
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.CrimsonIslandNatureFeature> CRIMSON_ISLAND_NATURE =
+            FEATURES.register("crimson_island_nature", org.slavicmyths.world.dimensions.end.CrimsonIslandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>, org.slavicmyths.world.dimensions.end.DeepIslandNatureFeature> DEEP_ISLAND_NATURE =
+            FEATURES.register("deep_island_nature", org.slavicmyths.world.dimensions.end.DeepIslandNatureFeature::new);
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> CELESTIAL_GIANT_SAPLING=FEATURES.register("celestial_giant_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.GIANT));
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> AZURE_WILLOW_SAPLING=FEATURES.register("azure_willow_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.WILLOW));
+    public static final DeferredHolder<Feature<?>,org.slavicmyths.world.dimensions.end.GroveSaplingFeature> STAR_CONIFER_SAPLING=FEATURES.register("star_conifer_sapling",()->new org.slavicmyths.world.dimensions.end.GroveSaplingFeature(org.slavicmyths.world.dimensions.end.CelestialTreeLayout.Species.SPIRE));
     private ModFeatures() { }
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> BATHHOUSE = FEATURES.register("bathhouse", () -> new org.slavicmyths.world.HomesteadFeature(false));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> OLD_BARN = FEATURES.register("old_barn", () -> new org.slavicmyths.world.HomesteadFeature(true));
