@@ -75,3 +75,18 @@ Static model count 4048 cuboids, not a measured runtime frame budget. Preserves 
 ## Slice 12 — approved regional items
 
 Nine approved inventory materials/trophies with transparent 32x32 sprites adapted directly from the reference sheet; item models, bilingual names, rarity/stack properties, creative catalog, loot integration, bottle capture and one-time shrine reward. No weapons, armor or combat effects. See ITEMS.md for exact preliminary sources. Texture blobs match verified locally generated PNG hashes; JSON syntax checked. Java compilation and in-game appearance/obtaining checks pending.
+
+
+## Slice 13 — technical audit, first pass
+
+- Fixed wisp destination selection when MOTION_BLOCKING_NO_LEAVES returns the position below non-colliding mire: advance over up to two natural mire layers before checking flight clearance and hazard preference. Loaded-column and regional-biome restrictions retained.
+- Inspected all nine item registrations, creative catalog rows, item models and PNG headers (32x32 indexed palette with transparency), both locales, five entity loot tables and the glowing-spore recipe at 5373fa1. All agreed with ITEMS.md. The new Gradle `verifyDeadBogResources` task is wired into `check`; it checks actual image decoding, models, names, catalog membership, loot acquisition and the recipe. No change to approved art or balance. The Gradle task itself has not yet been executed.
+- Added standalone `tools/deadbog-tests/DeadBogBossRulesCheck.java`. Compiled the exact pure rules source and test with local Java 21: PASS for 1301 integral HP values (phase and monotonic branch loss), 30 rotation cases, skill IDs/timing and damage constraints. Does not exercise entity AI, persistence or rendering.
+- Standalone test, from repository root (PowerShell or shell):
+
+```
+javac -d build/deadbog-rules-check src/main/java/org/slavicmyths/entity/boss/deadbog/DeadBogBossRules.java tools/deadbog-tests/DeadBogBossRulesCheck.java
+java -cp build/deadbog-rules-check DeadBogBossRulesCheck
+```
+
+- Full validation remains blocked in this session: repository checkout and dependency downloads unavailable, no push workflow runs for 5373fa1. Still required: Java 21 Gradle `build`, dedicated server registry bootstrap, client resource loading, multi-seed generation, native site placement/reload, mire escape, wisp capture, tree and boss combat and rendering. Do not mark the biome release-ready until those checks pass. No changes to main, End, weapons or armor.
