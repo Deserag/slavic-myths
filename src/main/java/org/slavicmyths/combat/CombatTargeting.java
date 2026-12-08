@@ -6,7 +6,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.entity.ai.EntityCombatOwnership;
 import org.slavicmyths.entity.boss.shared.EntityEncounterPolicy;
 import org.slavicmyths.village.SettlementCombatPolicy;
@@ -36,12 +35,12 @@ public final class CombatTargeting {
         if(e instanceof NativeIdleNeutralIntent m&&m.hasIdleNeutralIntent())return Intent.NEUTRAL;
         if(e instanceof net.minecraft.world.entity.animal.IronGolem)return Intent.DEFENDER;
         if(e instanceof NeutralMob n)return n.getRemainingPersistentAngerTime()>0?Intent.HOSTILE:Intent.NEUTRAL;
-        if(e instanceof LandSpiritEntity s){if(s.morState()==1)return Intent.NEUTRAL;if(s.morState()==2)return Intent.HOSTILE;}
+        if(e instanceof NativeSpiritCombatState s){if(s.morState()==1)return Intent.NEUTRAL;if(s.morState()==2)return Intent.HOSTILE;}
         if(bossMode(e)&&e.getType().is(BOSS))return Intent.HOSTILE;
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
         if(e instanceof NativeAlliedDefenderIntent r&&r.hasAlliedDefenderIntent())return Intent.DEFENDER;
-        if(e instanceof LandSpiritEntity spirit && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && spirit.usesOrdinarySpiritIntent())return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof NativeSpiritCombatState spirit && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && spirit.usesOrdinarySpiritIntent())return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
         if(e.getType().is(HOSTILE)||e instanceof Enemy)return Intent.HOSTILE;
         return Intent.NEUTRAL;
     }
@@ -65,7 +64,7 @@ public final class CombatTargeting {
         var targetIntent=intent(target);
         // An angry neutral spirit is not a settlement-wide enemy merely for fighting somebody else.
         if((context==Context.SETTLEMENT||context==Context.ACQUIRE)&&target instanceof NeutralMob)targetIntent=Intent.NEUTRAL;
-        if(context==Context.SETTLEMENT&&target instanceof LandSpiritEntity s&&s.morState()==0&&CreatureProperties.nature(target)==CreatureProperties.Nature.SPIRIT)targetIntent=Intent.NEUTRAL;
+        if(context==Context.SETTLEMENT&&target instanceof NativeSpiritCombatState s&&s.morState()==0&&CreatureProperties.nature(target)==CreatureProperties.Nature.SPIRIT)targetIntent=Intent.NEUTRAL;
         return decide(context,intent(actor),targetIntent,actor instanceof Player,target instanceof Player,threatening(actor,target));
     }
     /** Legal-entity adapters above feed this single directed intent rule; useful without a game world. */
