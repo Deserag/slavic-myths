@@ -3,7 +3,7 @@ package org.slavicmyths.rpg.classes;
 import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 
-/** Hunter design catalog. No runtime registration until the combat and UI adapters are ready. */
+/** Five-stage hunter catalog, fixed skill slots and persisted transitions. */
 public final class HunterClasses {
     public record Skill(String id,String name,boolean active,String mechanic,int cooldown,int duration,double chance,double power) {}
     public record Node(String id,String parent,String name,String english,int stage,int level,int hp,int damage,int armor,int toughness,int attackSpeed,int movement,int jump,List<String> effects,boolean mor,double healingMultiplier,List<Skill> skills) {
@@ -59,7 +59,7 @@ public final class HunterClasses {
     public static boolean available(CompoundTag d,String id){var n=current(d);return id.startsWith("hunter_")?n!=null&&n.skills().stream().anyMatch(s->s.id().equals(id)):n==null;}
     public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var next=ALL.get(id);return n!=null&&next!=null&&next.parent().equals(n.id())&&(creative||d.getInt("Level")>=next.level());}
     public static void initialize(CompoundTag d){
-        // Legacy migration is enabled with the complete runtime.
+        if("razboinik".equals(d.getString("Base")))d.putString("Base",BASE);
         if(!owns(d)||d.getInt("HunterSchema")==1&&ALL.containsKey(d.getString("HunterClass")))return;
         d.putInt("HunterSchema",1);
         for(String key:List.of("First","Second","Third","Fourth","Ultimate","Active0","Active1","Active2","Passive","Passive2"))d.remove(key);
@@ -81,5 +81,7 @@ public final class HunterClasses {
     static void registerBranches(Map<String,ClassDefinitions.Branch> m){
         for(var n:ALL.values())if(n.stage()>1)m.put(n.id(),new ClassDefinitions.Branch(n.id(),n.parent(),BASE,n.level(),n.skills().getFirst().id(),1));
     }
+    public static int classIconIndex(String id){int i=0;for(var n:ALL.values()){if(n.id().equals(id))return i;i++;}return -1;}
+    public static int skillIconIndex(String id){int i=0;for(var n:ALL.values())for(var s:n.skills()){if(s.id().equals(id))return i;i++;}return -1;}
     private HunterClasses(){}
 }

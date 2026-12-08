@@ -63,8 +63,9 @@ public final class HunterCombat {
         var a=p.getAttribute(attribute);if(a==null)return;var id=ClassState.id("hunter_"+key);a.removeModifier(id);
         if(amount!=0)a.addPermanentModifier(new AttributeModifier(id,amount,ratio?AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL:AttributeModifier.Operation.ADD_VALUE));
     }
+    public static void clear(ServerPlayer p){clearStealth(p);modifier(p,Attributes.ATTACK_SPEED,"active_speed",0,true);}
     public static void restore(ServerPlayer p){
-        var n=node(p);double[] v=n==null?new double[7]:new double[]{n.hp(),n.damage(),n.armor(),n.toughness(),n.attackSpeed()/100.0,n.movement()/100.0,n.jump()/100.0};
+        var n=node(p);if(n==null)clear(p);double[] v=n==null?new double[7]:new double[]{n.hp(),n.damage(),n.armor(),n.toughness(),n.attackSpeed()/100.0,n.movement()/100.0,n.jump()/100.0};
         for(int i=0;i<v.length;i++)modifier(p,ATTRS.get(i),"stage_"+i,v[i],i>=4);
         refreshEffects(p);
     }
@@ -119,6 +120,7 @@ public final class HunterCombat {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;
         if(node(p)==null)return;
+        if(!p.isAlive()){clear(p);return;}
         if(p.tickCount%20==0)refreshEffects(p);
         if(armed(p,"stealth")&&p.isAlive()){p.setInvisible(true);if(p.tickCount%5==0)for(var mob:p.level().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(24),m->m.getTarget()==p))mob.setTarget(null);}
         else clearStealth(p);
