@@ -3,6 +3,8 @@ package org.slavicmyths.world.regions.deadbog;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -48,6 +50,9 @@ public final class DeadBogSitePiece extends StructurePiece {
     private void cell(Map<BlockPos,BlockState> map, int x, int y, int z, String id) {
         map.put(origin.offset(x,y,z), block(id));
     }
+    private void beam(Map<BlockPos,BlockState> map, int x, int z, Direction.Axis axis) {
+        map.put(origin.offset(x,5,z), block("rotten_log").setValue(RotatedPillarBlock.AXIS,axis));
+    }
     private void floor(Map<BlockPos,BlockState> map, int x, int z, RandomSource random) {
         cell(map,x,0,z,random.nextInt(5)==0?"black_slate_cracked_bricks":"black_slate_bricks");
     }
@@ -67,12 +72,12 @@ public final class DeadBogSitePiece extends StructurePiece {
                 cell(map,x,5,z,"stone_carved");
             }
             for (int x=-4;x<=4;x++) {
-                cell(map,x,5,-4,"rotten_log");
-                if (Math.abs(x)==4 || random.nextBoolean()) cell(map,x,5,4,"rotten_log");
+                beam(map,x,-4,Direction.Axis.X);
+                if (Math.abs(x)==4 || random.nextBoolean()) beam(map,x,4,Direction.Axis.X);
             }
             for (int z=-3;z<=3;z++) {
-                cell(map,-4,5,z,"rotten_log");
-                if(z<=0) cell(map,4,5,z,"rotten_log");
+                beam(map,-4,z,Direction.Axis.Z);
+                if(z<=0) beam(map,4,z,Direction.Axis.Z);
             }
             for (int x : new int[]{-3,-1,1,3}) cell(map,x,4,-4,"tangled_roots");
             for (int z : new int[]{-2,0,2}) cell(map,-4,4,z,"tangled_roots");
@@ -94,13 +99,14 @@ public final class DeadBogSitePiece extends StructurePiece {
                 cell(map,x,1,-1,"stone_carved");
                 cell(map,x,1,1,"stone_carved");
                 cell(map,side*3,5,0,"vined_bricks");
+                cell(map,side*3,6,0,"black_slate_bricks");
                 cell(map,side*2,6,0,"vined_bricks");
                 cell(map,side*3,4,0,"tangled_roots");
             }
             cell(map,-1,7,0,"black_slate_cracked_bricks");
             cell(map,-2,7,0,"black_slate_bricks");
             cell(map,2,7,0,"black_slate_bricks");
-            cell(map,2,4,0,"tangled_roots");
+            cell(map,2,5,0,"tangled_roots");
             cell(map,-4,1,-3,"glowing_cave_mushroom");
             floor(map,-4,-3,random);
             cell(map,4,1,3,"glowing_cave_mushroom");
