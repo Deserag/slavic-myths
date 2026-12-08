@@ -18,7 +18,7 @@ public final class SilentFloraBlock extends BushBlock {
     @Override protected boolean mayPlaceOn(BlockState state, BlockGetter world, BlockPos pos) {
         return SilentIslandBlocks.substrate(state) || state.is(ObsidianRidgeBlocks.MOSS.get())
             || state.is(ForgottenLandBlocks.MOSS.get()) || state.is(ForgottenLandBlocks.OVERGROWN.get())
-            || StarWastelandBlocks.substrate(state) || CelestialGroveBlocks.substrate(state) || CelestialLakeBlocks.substrate(state) || CrimsonIslandBlocks.substrate(state) || super.mayPlaceOn(state, world, pos);
+            || StarWastelandBlocks.substrate(state) || CelestialGroveBlocks.substrate(state) || CelestialLakeBlocks.substrate(state) || CrimsonIslandBlocks.substrate(state) || DeepIslandBlocks.substrate(state) || super.mayPlaceOn(state, world, pos);
     }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return SHAPE;
