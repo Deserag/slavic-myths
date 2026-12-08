@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "slavicmyths:grove_stripped_log"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:grove_planks",
+    "count": 4
+  }
+}
