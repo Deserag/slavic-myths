@@ -75,3 +75,6 @@ Approved turquoise forest and multiple tree species. Initial terrain and three t
 
 ## Biome 5 follow-up
 Three native saplings, eight additional wood forms, hanging roots and region-local root bridges implemented in source/resources. Signs and boats deferred; native game verification remains open. See CELESTIAL_GROVE_IMPLEMENTATION.md. No new mobs or registered structures.
+
+## Biomes 6–8 — source implementation
+Celestial Lakes (waterfalls into the void explicitly approved), Crimson Archipelago and Deep Islands are now registered and routed through the shared End generator. See CELESTIAL_LAKES_IMPLEMENTATION.md, CRIMSON_ARCHIPELAGO_IMPLEMENTATION.md and DEEP_ISLANDS_IMPLEMENTATION.md. All eight biome slots active in source; native regions and central protection retained. END-04 source slice implemented, but do not mark full acceptance complete before integrated build and game testing, including resource/creative tabs, liquid behavior, structure compatibility, light, chunk boundaries and outstanding vegetation/wood-form follow-ups. No new mobs, bosses, structures or transport before owner approval of the next phase. No main merge.
