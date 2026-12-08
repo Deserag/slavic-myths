@@ -79,6 +79,7 @@ public final class WeaponSkillHud {
         Map.entry("empowered_infernal_bow_chainfire", skillTexture("empowered_infernal_bow_chainfire")),
         Map.entry("storm_staff_thunder_pulse", skillTexture("storm_staff_thunder_pulse")),
         Map.entry("veles_staff_forest_guardian", skillTexture("veles_staff_forest_guardian")),
+        Map.entry("veles_staff_steppe_guardians", skillTexture("veles_staff_forest_guardian")),
         Map.entry("likho_staff_morok_eye", skillTexture("likho_staff_morok_eye")),
         Map.entry("poloz_whip_spikes", skillTexture("poloz_whip_spikes")),
         Map.entry("poloz_whip_earth_rift", skillTexture("poloz_whip_earth_rift")),

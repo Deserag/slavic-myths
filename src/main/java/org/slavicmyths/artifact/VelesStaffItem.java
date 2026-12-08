@@ -30,7 +30,14 @@ public final class VelesStaffItem extends org.slavicmyths.combat.CombatStaffItem
   if(!p.isAlive()||p.isSpectator()||p.getMainHandItem().getItem()!=this||savanna&&!steppe)return false;
   ServerLevel w=p.serverLevel();ItemStack s=p.getMainHandItem();long time=ArtifactEvents.now(w);
   var data=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-  if(time<data.getLong("SlavicGuardianReady")||p.getCooldowns().isOnCooldown(this)){p.displayClientMessage(Component.translatable("artifact.slavicmyths.resting"),true);return false;}
+  // Old saves had one shared deadline. Honor it once, then track the two implemented summons separately.
+  if(!data.getBoolean("SlavicGuardianCooldownSplit")&&time<data.getLong("SlavicGuardianReady")){
+   p.displayClientMessage(Component.translatable("artifact.slavicmyths.resting"),true);return false;
+  }
+  String readyKey=savanna?"SlavicSteppeGuardianReady":"SlavicGuardianReady";
+  if(time<data.getLong(readyKey)||!steppe&&p.getCooldowns().isOnCooldown(this)){
+   p.displayClientMessage(Component.translatable("artifact.slavicmyths.resting"),true);return false;
+  }
   EntityType<? extends Mob> type;int count;
   if(savanna){boolean jackal=w.random.nextBoolean();type=jackal?ModEntities.JACKAL.get():ModEntities.STRIPED_HYENA.get();count=jackal?5:3;}
   else{type=w.random.nextInt(5)==0?ModEntities.BROWN_BEAR.get():ModEntities.FOREST_WOLF.get();count=1;}
@@ -46,8 +53,9 @@ public final class VelesStaffItem extends org.slavicmyths.combat.CombatStaffItem
   }
   List<Mob> spawned=new ArrayList<>();for(Mob mob:pending){if(!w.addFreshEntity(mob)){spawned.forEach(Entity::discard);return false;}spawned.add(mob);}
   int cooldown=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(p,"veles_staff_"+(savanna?"steppe":"forest"),true,2400);
-  data.putLong("SlavicGuardianReady",time+cooldown);data.putUUID("SlavicGuardian",spawned.getFirst().getUUID());p.getPersistentData().put(Player.PERSISTED_NBT_TAG,data);
-  p.getCooldowns().addCooldown(this,cooldown);s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
+  data.putBoolean("SlavicGuardianCooldownSplit",true);data.putLong(readyKey,time+cooldown);data.putUUID("SlavicGuardian",spawned.getFirst().getUUID());p.getPersistentData().put(Player.PERSISTED_NBT_TAG,data);
+  if(!steppe)p.getCooldowns().addCooldown(this,cooldown);
+  s.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
   for(Mob mob:spawned)w.sendParticles(enhanced?ParticleTypes.ENCHANT:ParticleTypes.HAPPY_VILLAGER,mob.getX(),mob.getY()+1,mob.getZ(),enhanced?25:10,.4,.5,.4,.02);
   if(enhanced)p.displayClientMessage(Component.literal("Усиленный призыв!"),true);
   w.playSound(null,p.blockPosition(),SoundEvents.WOLF_AMBIENT,SoundSource.NEUTRAL,.5F,.65F);if(!savanna)org.slavicmyths.progression.Knowledge.award(p,"forest_guardian");p.swing(InteractionHand.MAIN_HAND,true);return true;

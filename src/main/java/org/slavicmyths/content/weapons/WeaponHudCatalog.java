@@ -75,7 +75,9 @@ public final class WeaponHudCatalog {
         for (var definition : WinterWeaponSpec.values()) {
             add(result, definition.id, definition == WinterWeaponSpec.QUEEN ? Mode.STAFF : Mode.NONE, WinterWeaponHud.slots(definition, false), WinterWeaponHud.slots(definition, true));
         }
-        add(result, NativeWeaponSpec.STEPPE_VELES_STAFF.id(), List.of(slot("veles_staff_forest_guardian", "R", NATIVE)));
+        add(result, NativeWeaponSpec.STEPPE_VELES_STAFF.id(), List.of(
+                slot("veles_staff_forest_guardian", "R", NATIVE),
+                slot("veles_staff_steppe_guardians", "S+L", NATIVE)));
         for (var definition : DesertWeaponSpec.values()) {
             add(result, definition.id, DesertWeaponHud.slots(definition));
         }
