@@ -1,0 +1,11 @@
+{
+  "classskill.slavicmyths.druzhinnik_secha": "Sweep",
+  "classskill.slavicmyths.druzhinnik_secha.description": "Sweeping melee attack against targets in front: 125% attack damage.",
+  "classskill.slavicmyths.druzhinnik_stance": "Battle Stance",
+  "classskill.slavicmyths.druzhinnik_stance.description": "For 5 seconds, take 15% less damage and gain 30% knockback resistance.",
+  "classskill.slavicmyths.druzhinnik_hardening": "Warrior Hardening",
+  "classskill.slavicmyths.druzhinnik_hardening.description": "Every fourth received direct hit deals 15% less damage.",
+  "classskill.slavicmyths.druzhinnik_awareness": "Danger Sense",
+  "classskill.slavicmyths.druzhinnik_awareness.description": "Adds 3 percentage points to the chance of dodging a direct hit.",
+  "classes.slavicmyths.dodge_success": "Dodged!"
+}

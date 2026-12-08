@@ -26,10 +26,12 @@ public final class ClassRuntime {
         String id=ClassState.data(p).getString("Active"+slot);var s=ClassDefinitions.SKILLS.get(id);int rank=ClassState.rank(p,id);
         if(s==null||s.kind()!=ClassDefinitions.Kind.ACTIVE||rank==0||ClassState.remaining(p,id)>0)return false;
         String weapon=Runes.category(p.getMainHandItem());
-        if(s.base().equals("druzhinnik")&&!id.equals("shield_ram")&&!java.util.Set.of("sword","dagger","spear","heavy").contains(weapon))return false;
+        if(s.base().equals("druzhinnik")&&!id.equals("shield_ram")&&!id.equals("druzhinnik_stance")&&!java.util.Set.of("sword","dagger","spear","heavy").contains(weapon))return false;
         if(id.equals("shield_ram")&&!(p.getMainHandItem().getItem() instanceof ShieldItem)&&!(p.getOffhandItem().getItem() instanceof ShieldItem))return false;
         var state=ClassState.data(p);double power=ClassBalance.power(state,id,rank),range=ClassBalance.range(state,id,rank);int duration=ClassEquipmentPolicy.controlDuration(p,id,ClassBalance.duration(state,id,rank));power=ClassEquipmentPolicy.wardPower(p,id,power);LivingEntity t;
         switch(id){
+            case "druzhinnik_secha" -> {if(!DruzhinnikFirstSkills.sweep(p,range,power))return false;}
+            case "druzhinnik_stance" -> DruzhinnikFirstSkills.stance(p,duration);
             case "lunge","dash" -> {
                 if(!p.onGround()||p.isPassenger()||p.isSleeping())return false;
                 t=id.equals("lunge")?target(p,range+1):null;

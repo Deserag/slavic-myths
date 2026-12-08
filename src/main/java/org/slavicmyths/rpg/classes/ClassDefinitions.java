@@ -16,7 +16,7 @@ public final class ClassDefinitions {
         @Override public int[] duration(){return duration.clone();}
         @Override public double[] range(){return range.clone();}
         @Override public double[] power(){return power.clone();}
-        public int maxRank(){return kind==Kind.EVOLUTION?1:3;}
+        public int maxRank(){return kind==Kind.EVOLUTION||id.startsWith("druzhinnik_")?1:3;}
         public int cooldown(int rank){return cooldown[Math.max(0,Math.min(2,rank-1))];}
         public int duration(int rank){return duration[Math.max(0,Math.min(2,rank-1))];}
         public double range(int rank){return range[Math.max(0,Math.min(2,rank-1))];}
@@ -30,6 +30,10 @@ public final class ClassDefinitions {
     public static final Map<String,Branch> BRANCHES;
     static {
         var s=new LinkedHashMap<String,Skill>();
+        add(s,"druzhinnik_secha","druzhinnik",Kind.ACTIVE,1,"",0,"",ints(240,240,240),ints(0,0,0),nums(3,3,3),nums(1.25,1.25,1.25));
+        add(s,"druzhinnik_stance","druzhinnik",Kind.ACTIVE,1,"",0,"",ints(600,600,600),ints(100,100,100),nums(0,0,0),nums(.15,.15,.15));
+        add(s,"druzhinnik_hardening","druzhinnik",Kind.PASSIVE,1,"",0,"",ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(.15,.15,.15));
+        add(s,"druzhinnik_awareness","druzhinnik",Kind.PASSIVE,1,"",0,"",ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(.03,.03,.03));
         add(s,"lunge","druzhinnik",Kind.ACTIVE,1,"",0,"",ints(160,140,120),ints(0,0,0),nums(2,2.5,3),nums(.35,.55,.75));
         add(s,"flurry","druzhinnik",Kind.ACTIVE,2,"lunge",1,"",ints(360,320,280),ints(50,60,75),nums(0,0,0),nums(.25,.35,.45));
         add(s,"trip","druzhinnik",Kind.ACTIVE,3,"lunge",1,"",ints(240,220,200),ints(16,26,36),nums(3,3,3.5),nums(1,1.5,2));

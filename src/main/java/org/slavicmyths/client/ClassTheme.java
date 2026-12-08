@@ -9,7 +9,8 @@ import org.slavicmyths.rpg.classes.ClassState;
 public final class ClassTheme {
  public static final int TEXT=0xFFF1E7D0,MUTED=0xFFD4C8B1,GOLD=0xFFD6B46D,ERROR=0xFFFFABA0;
  public static void image(GuiGraphics g,String file,int x,int y,int w,int h,int sw,int sh){g.blit(ClassState.id("textures/gui/classes/"+file+".png"),x,y,w,h,0,0,sw,sh,sw,sh);}
- public static void icon(GuiGraphics g,String id,int x,int y,int size){int source=org.slavicmyths.rpg.classes.ClassDefinitions.BASES.contains(id)?64:32;image(g,id,x,y,size,size,source,source);}
+ private static final java.util.List<String> DRUZHINNIK_ICONS=java.util.List.of("bogatyr","chernyi_vityaz","druzhinnik","dushegub","groza_rati","ispolin","khranitel","khranitel_rubezhei","klinok_navi","kostolom","nebesnyi_vityaz","nesokrushimyi","oskvernennyi_strazh","pozhiratel_zhizni","predvestnik_pogibeli","proklyatyi_ispolin","ratnyi_master","ratoborets","strazh","strazh_mora","tenevoi_voin","titan_zemli","velikii_voevoda","vestnik_smerti","vityaz","vladyka_rati","vladyka_tenei","voevoda","voploshchenie_mora","zastupnik","zhnec_dush");
+ public static void icon(GuiGraphics g,String id,int x,int y,int size){int tile=DRUZHINNIK_ICONS.indexOf(id);if(tile>=0){g.blit(ClassState.id("textures/gui/classes/druzhinnik_atlas.png"),x,y,size,size,(tile%8)*32,(tile/8)*32,32,32,256,128);return;}int source=org.slavicmyths.rpg.classes.ClassDefinitions.BASES.contains(id)?64:32;image(g,id,x,y,size,size,source,source);}
  public static void plate(GuiGraphics g,int x,int y,int w,int h,String state){
   var texture=ClassState.id("textures/gui/classes/ui/button_"+state+".png");
   int[] sx={0,4,92},sy={0,4,20},sw={4,88,4},sh={4,16,4},dx={x,x+4,x+w-4},dy={y,y+4,y+h-4},dw={4,w-8,4},dh={4,h-8,4};

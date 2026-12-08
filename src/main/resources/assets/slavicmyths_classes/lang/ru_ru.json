@@ -1,0 +1,11 @@
+{
+  "classskill.slavicmyths.druzhinnik_secha": "Сеча",
+  "classskill.slavicmyths.druzhinnik_secha.description": "Размашистый удар по противникам перед игроком: 125% урона ближнего боя.",
+  "classskill.slavicmyths.druzhinnik_stance": "Боевая стойка",
+  "classskill.slavicmyths.druzhinnik_stance.description": "На 5 секунд входящий урон снижен на 15%, сопротивление отбрасыванию +30%.",
+  "classskill.slavicmyths.druzhinnik_hardening": "Воинская закалка",
+  "classskill.slavicmyths.druzhinnik_hardening.description": "Каждый четвертый полученный прямой удар наносит на 15% меньше урона.",
+  "classskill.slavicmyths.druzhinnik_awareness": "Чувство опасности",
+  "classskill.slavicmyths.druzhinnik_awareness.description": "Дополнительные 3 п. п. шанса уклонения от прямого удара.",
+  "classes.slavicmyths.dodge_success": "Уклонение!"
+}

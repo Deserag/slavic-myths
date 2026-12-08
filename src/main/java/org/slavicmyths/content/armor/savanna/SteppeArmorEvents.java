@@ -29,11 +29,9 @@ public final class SteppeArmorEvents {
   if(SteppeArmor.full(p))event.modifyVisibility(.65);
   if(SteppeCloak.worn(p))event.modifyVisibility(.85);
  }
- @SubscribeEvent public static void dodge(LivingIncomingDamageEvent event){
-  if(!(event.getEntity() instanceof ServerPlayer p)||!SteppeArmor.full(p)||event.getAmount()<=0)return;
-  var source=event.getSource();if(source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-  var direct=source.getDirectEntity();if(direct==null||(!(direct instanceof LivingEntity)&&!(direct instanceof Projectile)))return;
-  if(p.getRandom().nextFloat()<.12F){event.setCanceled(true);p.displayClientMessage(net.minecraft.network.chat.Component.literal("Уклонение!"),true);}
+ public static double dodgeChance(ServerPlayer p,net.minecraft.world.damagesource.DamageSource source){
+  if(!SteppeArmor.full(p)||source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))return 0;
+  var direct=source.getDirectEntity();return direct instanceof LivingEntity||direct instanceof Projectile?.12:0;
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Pre event){
   if(event.getEntity().level().isClientSide||event.getNewDamage()<=0)return;

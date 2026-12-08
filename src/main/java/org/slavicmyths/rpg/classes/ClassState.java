@@ -29,10 +29,10 @@ public final class ClassState {
         int spent=0;for(var skill:ClassDefinitions.SKILLS.values())if(skill.base().equals(base))spent+=ranks.getInt(skill.id());d.putInt("Points",Math.max(0,d.getInt("Level")-spent));
         return d;
     }
-    public static int rank(Player p,String id){var def=ClassDefinitions.SKILLS.get(id);var d=data(p);return def!=null&&def.base().equals(d.getString("Base"))?Math.max(0,Math.min(def.maxRank(),d.getCompound("Ranks").getInt(id))):0;}
+    public static int rank(Player p,String id){var def=ClassDefinitions.SKILLS.get(id);var d=data(p);return def!=null&&def.base().equals(d.getString("Base"))&&DruzhinnikFirstSkills.available(d,id)?Math.max(0,Math.min(def.maxRank(),d.getCompound("Ranks").getInt(id))):0;}
     public static boolean trained(Player p,String id){return rank(p,id)>0;}
-    public static boolean secondPassive(CompoundTag d){var b=ClassDefinitions.BRANCHES.get(d.getString("Second"));return d.getInt("Level")>=25&&b!=null&&b.level()==25&&b.base().equals(d.getString("Base"))&&b.parent().equals(d.getString("First"));}
-    public static int passiveRank(CompoundTag d,String id){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.kind()==ClassDefinitions.Kind.PASSIVE&&s.base().equals(d.getString("Base"))&&(d.getString("Passive").equals(id)||secondPassive(d)&&d.getString("Passive2").equals(id))?Math.clamp(d.getCompound("Ranks").getInt(id),0,s.maxRank()):0;}
+    public static boolean secondPassive(CompoundTag d){var b=ClassDefinitions.BRANCHES.get(d.getString("Second"));return DruzhinnikFirstSkills.current(d)||d.getInt("Level")>=25&&b!=null&&b.level()==25&&b.base().equals(d.getString("Base"))&&b.parent().equals(d.getString("First"));}
+    public static int passiveRank(CompoundTag d,String id){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.kind()==ClassDefinitions.Kind.PASSIVE&&s.base().equals(d.getString("Base"))&&DruzhinnikFirstSkills.available(d,id)&&(d.getString("Passive").equals(id)||secondPassive(d)&&d.getString("Passive2").equals(id))?Math.clamp(d.getCompound("Ranks").getInt(id),0,s.maxRank()):0;}
     public static int passive(Player p,String id){return passiveRank(data(p),id);}
     public static long remaining(Player p,String id){return Math.max(0,data(p).getCompound("Cooldowns").getLong(id)-now(p));}
     public static void cooldown(Player p,String id,int ticks){int duration=ClassEquipmentPolicy.cooldownDuration(p,id,ticks);data(p).getCompound("Cooldowns").putLong(id,now(p)+duration);}
@@ -42,9 +42,9 @@ public final class ClassState {
         return blocker(d,id,false);
     }
     public static String blocker(CompoundTag d,String id,boolean creative){
-        var s=ClassDefinitions.SKILLS.get(id);return ClassLearningRules.blocker(d.getString("Base"),s,d.getCompound("Ranks").getInt(id),d.getInt("Level"),s==null?0:d.getCompound("Ranks").getInt(s.prerequisite()),s!=null&&(s.branch().isEmpty()||s.branch().equals(d.getString("First"))||s.branch().equals(d.getString("Second"))),d.getInt("Points"),creative);
+        var s=ClassDefinitions.SKILLS.get(id);if(!DruzhinnikFirstSkills.available(d,id))return "wrong_class";return ClassLearningRules.blocker(d.getString("Base"),s,d.getCompound("Ranks").getInt(id),d.getInt("Level"),s==null?0:d.getCompound("Ranks").getInt(s.prerequisite()),s!=null&&(s.branch().isEmpty()||s.branch().equals(d.getString("First"))||s.branch().equals(d.getString("Second"))),d.getInt("Points"),creative);
     }
-    public static boolean choose(ServerPlayer p,String base){var d=data(p);if(!ClassDefinitions.BASES.contains(base)||!d.getString("Base").isEmpty())return false;d.putString("Base",base);org.slavicmyths.progression.Knowledge.award(p,"own_path");sync(p);return true;}
+    public static boolean choose(ServerPlayer p,String base){var d=data(p);if(!ClassDefinitions.BASES.contains(base)||!d.getString("Base").isEmpty())return false;d.putString("Base",base);if(base.equals("druzhinnik"))DruzhinnikFirstSkills.grant(d);restore(p);org.slavicmyths.progression.Knowledge.award(p,"own_path");sync(p);return true;}
     public static boolean learn(ServerPlayer p,String id){var d=data(p);if(!blocker(d,id,p.isCreative()).isEmpty())return false;d.getCompound("Ranks").putInt(id,d.getCompound("Ranks").getInt(id)+1);d.putInt("Points",ClassLearningRules.pointsAfterLearning(d.getInt("Points"),p.isCreative()));restore(p);sync(p);return true;}
     public static boolean equip(ServerPlayer p,String id,int slot){
         var d=data(p);if(slot<0||slot>4||slot==4&&!secondPassive(d))return false;
@@ -59,12 +59,13 @@ public final class ClassState {
     public static boolean advance(ServerPlayer p,String id){
         var ultimate=ClassUltimates.ALL.get(id);if(ultimate!=null){var d=data(p);if(!p.isAlive()||p.isSpectator()||!d.getString("Third").isEmpty()||d.getInt("Level")<ClassDefinitions.ULTIMATE_LEVEL||ClassUltimates.next(d)!=ultimate||!ClassTrialService.completed(d,ultimate.parent()))return false;d.putString("Third",id);d.putString("Ultimate",ultimate.skill());org.slavicmyths.progression.AdvancementMilestones.award(p,"class_iv");sync(p);return true;}
         var b=ClassDefinitions.BRANCHES.get(id);var d=data(p);if(b==null||!b.base().equals(d.getString("Base"))||!p.isCreative()&&d.getInt("Level")<b.level())return false;
-        String key=b.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second",parent=b.level()==ClassDefinitions.FIRST_LEVEL?d.getString("Base"):d.getString("First");if(!d.getString(key).isEmpty()||!b.parent().equals(parent))return false;d.putString(key,id);restore(p);sync(p);return true;}
+        String key=b.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second",parent=b.level()==ClassDefinitions.FIRST_LEVEL?d.getString("Base"):d.getString("First");if(!d.getString(key).isEmpty()||!b.parent().equals(parent))return false;d.putString(key,id);DruzhinnikFirstSkills.removeOldSlots(d);restore(p);sync(p);return true;}
     public static void awardXp(ServerPlayer p,int amount){if(amount<=0||amount>ClassDefinitions.MAX_XP_GRANT||data(p).getString("Base").isEmpty())return;var d=data(p);long xp=d.getLong("Xp")+amount;int level=d.getInt("Level");while(level<ClassDefinitions.MAX_LEVEL&&xp>=ClassDefinitions.xpForLevel(level)){xp-=ClassDefinitions.xpForLevel(level++);d.putInt("Points",Math.min(10_000,d.getInt("Points")+1));}d.putInt("Level",level);d.putLong("Xp",Math.min(xp,ClassDefinitions.xpForLevel(level)));sync(p);}
     public static void restore(ServerPlayer p){
         modifier(p,Attributes.MAX_HEALTH,HEALTH,passive(p,"temper")==0?0:ClassDefinitions.SKILLS.get("temper").power(passive(p,"temper")),AttributeModifier.Operation.ADD_VALUE);
         modifier(p,Attributes.KNOCKBACK_RESISTANCE,RESIST,passive(p,"steadfast")==0?0:ClassDefinitions.SKILLS.get("steadfast").power(passive(p,"steadfast")),AttributeModifier.Operation.ADD_VALUE);
         modifier(p,Attributes.MOVEMENT_SPEED,SPEED,passive(p,"light_step")==0?0:ClassDefinitions.SKILLS.get("light_step").power(passive(p,"light_step")),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        DruzhinnikFirstSkills.restore(p);
         ClassPassiveEvents.tick(p);p.setHealth(Math.min(p.getHealth(),p.getMaxHealth()));
     }
     private static void modifier(ServerPlayer p,net.minecraft.core.Holder<Attribute> attr,ResourceLocation id,double amount,AttributeModifier.Operation op){var instance=p.getAttribute(attr);if(instance==null)return;instance.removeModifier(id);if(amount>0)instance.addPermanentModifier(new AttributeModifier(id,amount,op));}
