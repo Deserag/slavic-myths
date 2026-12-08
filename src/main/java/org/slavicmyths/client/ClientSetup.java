@@ -339,17 +339,7 @@ public final class ClientSetup {
 
         MorovoyRavenClientBindings.renderers(event);
 
-        event.registerEntityRenderer(ModEntities.NETHER_RETAINER.get(),NetherRetainerRenderer::new);
-
-        event.registerEntityRenderer(ModEntities.MOROVA_DEVA.get(),ctx->new NetherSummonBossRenderer(ctx,true));
-
-        event.registerEntityRenderer(ModEntities.TRIZNA_PRINCE.get(),ctx->new NetherSummonBossRenderer(ctx,false));
-
-        event.registerEntityRenderer(org.slavicmyths.mor.MorContent.ZONE.get(),MorZoneRenderer::new);
-
-        event.registerEntityRenderer(org.slavicmyths.mor.MorContent.FLASK.get(),m->new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(m));
-
-        event.registerEntityRenderer(org.slavicmyths.mor.MorContent.BOLT.get(),MorBoltRenderer::new);
+        NetherEncounterClientBindings.renderers(event);
 
         event.registerEntityRenderer(org.slavicmyths.content.runes.RuneVisual.TYPE.get(),RuneVisualRenderer::new);
 
@@ -459,35 +449,9 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.BEAR_CUB.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.CUB,"bear_cub",.4F));
 
-        event.registerEntityRenderer(ModEntities.AUROCHS.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.AUROCHS,0.72F));
-        event.registerEntityRenderer(ModEntities.SAIGA.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.SAIGA,0.39F));
-        event.registerEntityRenderer(ModEntities.DIV.get(),DivRenderer::new);
-        event.registerEntityRenderer(ModEntities.SKARAPEYA.get(),SkarapeyaRenderer::new);
-        event.registerEntityRenderer(ModEntities.POLKAN.get(),PolkanRenderer::new);
-        event.registerEntityRenderer(ModEntities.POLKAN_MISSILE.get(),PolkanMissileRenderer::new);
-        event.registerEntityRenderer(ModEntities.POLKAN_TARPAN.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.TARPAN,0.55F));
-        event.registerEntityRenderer(ModEntities.TARPAN.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.TARPAN,0.55F));
-        event.registerEntityRenderer(ModEntities.JAYRAN.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.JAYRAN,0.36F));
-        event.registerEntityRenderer(ModEntities.STEPPE_PACK_JACKAL.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.JACKAL,0.54F));
-        event.registerEntityRenderer(ModEntities.JACKAL.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.JACKAL,0.36F));
-        event.registerEntityRenderer(ModEntities.BLACK_HYENA.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.STRIPED_HYENA,1.175F));
-        event.registerEntityRenderer(ModEntities.HYENA_BODYGUARD.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.STRIPED_HYENA,0.94F));
-        event.registerEntityRenderer(ModEntities.HYENA_RETINUE.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.STRIPED_HYENA,0.47F));
-        event.registerEntityRenderer(ModEntities.STRIPED_HYENA.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.STRIPED_HYENA,0.47F));
-        event.registerEntityRenderer(ModEntities.PERSIAN_LEOPARD.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.PERSIAN_LEOPARD,0.47F));
-        event.registerEntityRenderer(ModEntities.PHEASANT.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.PHEASANT,0.25F));
-        event.registerEntityRenderer(ModEntities.ASPID.get(),AspidRenderer::new);
-        event.registerEntityRenderer(ModEntities.COPPER_MISTRESS.get(),CopperMistressRenderer::new);
-        event.registerEntityRenderer(ModEntities.COPPER_TRIAL_GOLEM.get(),CopperMistressRenderer.Golem::new);
-        event.registerEntityRenderer(ModEntities.COPPER_TRIAL_VISUAL.get(),CopperTrialVisualRenderer::new);
-        event.registerEntityRenderer(ModEntities.BASILISK.get(),BasiliskRenderer::new);
-        event.registerEntityRenderer(ModEntities.BASILISK_GUARD.get(),BasiliskRenderer.Guard::new);
-        event.registerEntityRenderer(ModEntities.GREAT_GRIFFON_VULTURE.get(),GriffonBossRenderer::new);
-        event.registerEntityRenderer(ModEntities.GOLD_LIZARD.get(),GoldLizardRenderer::new);
-        event.registerEntityRenderer(ModEntities.CLAY_GOLEM.get(),ClayGolemRenderer::new);
-        event.registerEntityRenderer(ModEntities.CLAY_GOLEM_MINION.get(),ClayGolemRenderer.Minion::new);
-        event.registerEntityRenderer(ModEntities.GRIFFON_VULTURE.get(),GriffonVultureRenderer::new);
-        event.registerEntityRenderer(ModEntities.STEPPE_EAGLE.get(),ctx->new SavannaAnimalRenderer(ctx,org.slavicmyths.entity.boss.savanna.SavannaAnimal.Kind.STEPPE_EAGLE,0.41F));
+        SavannaClientBindings.renderers(event);
+        BadlandsClientBindings.renderers(event);
+        SavannaClientBindings.eagle(event);
         event.registerEntityRenderer(ModEntities.FOREST_WOLF.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.WOLF,"forest_wolf",.5F));
 
         event.registerEntityRenderer(ModEntities.BOAR.get(), m -> new WildlifeRenderer(m, org.slavicmyths.entity.creatures.wildlife.WildlifeEntity.Kind.BOAR,"boar",.6F));

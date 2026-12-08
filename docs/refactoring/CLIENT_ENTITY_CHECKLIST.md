@@ -13,3 +13,5 @@ Baseline 7a795d39d6c3b6a70c9b034862631e1b06437a9b. Scope: entity/transport prese
 - [ ] Final source dependency/registration/resource review, deferred build and visual/audio acceptance.
 
 Source preparation reversed delegate replacements to the exact baseline ClientSetup. Existing listener method references, resource files, all renderer implementations and equipment/production registration remain unchanged. No manual build or tests executed.
+
+Regional binding continuation: SavannaClientBindings (18 registrations, including separately ordered eagle), BadlandsClientBindings (11), NetherEncounterClientBindings (6, including existing Mor visual entities). Native factory expressions, shadow sizes, type references and original interleaving are unchanged; RuneVisual and all production/item registrations remain in ClientSetup. Exact dispatcher source reconstructed during preparation. Existing renderers/resources untouched. No manual build/tests.
