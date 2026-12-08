@@ -35,6 +35,9 @@ public abstract class LandSpiritEntity extends PathfinderMob {
     public final org.slavicmyths.mor.MorController mor=new org.slavicmyths.mor.MorController(this);
     public boolean clearLineForMor(net.minecraft.world.phys.Vec3 a,net.minecraft.world.phys.Vec3 b){return mor.clearForZone(a,b);}
     public int morState(){return entityData.get(MOR_STATE);}
+    /** Whether the ordinary spirit intent fallback applies to this native species. */
+    public boolean usesOrdinarySpiritIntent() { return true; }
+
     public int morRemaining(){return entityData.get(MOR_REMAINING);}
     public int morSkill(){return entityData.get(MOR_SKILL);}
     public float morElapsed(float partial){return Math.max(0,(int)level().getGameTime()-entityData.get(MOR_CLOCK)+partial);}

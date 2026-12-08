@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.nether.ritual;
+import org.slavicmyths.combat.NativeEncounterCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 
 import org.slavicmyths.content.accessories.netherboss.NetherTrophies;
 
@@ -14,7 +16,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /** Bounded, persisted owner-bound summons. Never loads an owner chunk or grants rewards. */
-public final class NetherRetainer extends Zombie {
+public final class NetherRetainer extends Zombie implements NativeEncounterCombatIntent {
+    @Override public Intent encounterCombatIntent() {
+        return playerOwned()?Intent.DEFENDER:Intent.HOSTILE;
+    }
+
  private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> SHADOW=net.minecraft.network.syncher.SynchedEntityData.defineId(NetherRetainer.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
  private UUID owner;
  private int remaining=1200;

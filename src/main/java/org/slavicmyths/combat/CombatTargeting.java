@@ -62,11 +62,7 @@ public final class CombatTargeting {
     public static boolean bossMode(LivingEntity e){return EntityEncounterPolicy.bossMode(e);}
     public static Intent intent(LivingEntity e){
         if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
-        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress b)return b.fighting()?Intent.HOSTILE:Intent.NEUTRAL;
-        if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperTrialGolem)return Intent.HOSTILE;
-        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return q.active()?Intent.HOSTILE:Intent.NEUTRAL;
-        if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m)return m.playerBound()?Intent.DEFENDER:m.trialActive()?Intent.HOSTILE:Intent.NEUTRAL;
-        if(e instanceof org.slavicmyths.entity.boss.nether.ritual.NetherRetainer retainer)return retainer.playerOwned()?Intent.DEFENDER:Intent.HOSTILE;
+        if(e instanceof NativeEncounterCombatIntent encounter)return encounter.encounterCombatIntent();
         if(e.getType().is(PROXY))return Intent.NEUTRAL;
         // Explicit biome roles precede Enemy/tag fallbacks. Traits must not provoke neutrals.
         if(e instanceof NativeBiomeCombatIntent nativeRole)return nativeRole.biomeCombatIntent();
@@ -81,7 +77,7 @@ public final class CombatTargeting {
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
         if(e instanceof org.slavicmyths.entity.boss.winter.karachun.NightRaven r&&r.allied())return Intent.DEFENDER;
-        if(e instanceof LandSpiritEntity && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && !(e instanceof org.slavicmyths.entity.boss.hunt.WorldBoss b&&b.kind()==org.slavicmyths.hunt.BossKind.TUGARIN))return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
+        if(e instanceof LandSpiritEntity spirit && CreatureProperties.nature(e)==CreatureProperties.Nature.SPIRIT && spirit.usesOrdinarySpiritIntent())return e instanceof Mob m&&m.getTarget()!=null?Intent.HOSTILE:Intent.NEUTRAL;
         if(e.getType().is(HOSTILE)||e instanceof Enemy)return Intent.HOSTILE;
         return Intent.NEUTRAL;
     }

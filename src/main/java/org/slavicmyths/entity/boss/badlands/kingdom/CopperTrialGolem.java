@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.combat.NativeEncounterCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import org.slavicmyths.entity.boss.badlands.ai.BadlandsMinionAI;
 import org.slavicmyths.entity.boss.badlands.persistence.BadlandsMinionPersistence;
 import org.slavicmyths.entity.boss.badlands.rules.BadlandsEntityAttributes;
@@ -12,7 +14,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.damagesource.DamageSource;
 
 /** Temporary combat-only construct; never mines or drops settlement resources. */
-public final class CopperTrialGolem extends IronGolem {
+public final class CopperTrialGolem extends IronGolem implements NativeEncounterCombatIntent {
+    @Override public Intent encounterCombatIntent() {
+        return Intent.HOSTILE;
+    }
+
     private UUID owner;private long expires;private int attack;
     public CopperTrialGolem(EntityType<? extends IronGolem> type,Level w){super(type,w);setPlayerCreated(true);xpReward=0;}
     public static AttributeSupplier.Builder attributes(){return BadlandsEntityAttributes.copperTrialGolem();}

@@ -67,6 +67,8 @@ public final class WorldBoss extends HuntMob {
  @Override public void knockback(double power,double x,double z){if(kind()==BossKind.LIKHO)LikhoCombatTrace.event(this,"knockback power="+power+" before="+getDeltaMovement());if(move()!=Move.SPIN)super.knockback(power,x,z);}
  @Override protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose){return kind()==BossKind.LIKHO?(morState()!=0?EntityDimensions.scalable(1.4F,4.4F).withEyeHeight(4.05F):super.getDefaultDimensions(pose).withEyeHeight(3.02F)):EntityDimensions.scalable(3.5F,4.85F).withEyeHeight(4.15F);}
  public BossKind kind(){return getType()==ModEntities.LIKHO_ONE_EYED.get()?BossKind.LIKHO:BossKind.TUGARIN;}
+ @Override public boolean usesOrdinarySpiritIntent() { return kind() != BossKind.TUGARIN; }
+
  @Override public boolean oven(){return false;}@Override protected boolean miniBoss(){return false;}@Override protected boolean showsHuntBar(){return false;}@Override public HuntTarget huntTarget(){return null;}
  public static AttributeSupplier.Builder attributes(BossKind k){return HuntEntityAttributes.worldBoss(k);}
  @Override protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(MOVE,0);builder.define(START,0);builder.define(PHASE,1);builder.define(TUGARIN_STATE,0);builder.define(TUGARIN_PREVIOUS,0);}

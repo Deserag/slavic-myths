@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.winter.icequeen;
+import org.slavicmyths.combat.NativeEncounterCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
@@ -29,7 +31,11 @@ import org.slavicmyths.combat.*;
 import org.slavicmyths.morozko.*;
 import org.slavicmyths.icequeen.QueenSounds.Cue;
 
-public final class IceQueen extends net.minecraft.world.entity.monster.Monster {
+public final class IceQueen extends net.minecraft.world.entity.monster.Monster implements NativeEncounterCombatIntent {
+    @Override public Intent encounterCombatIntent() {
+        return active()?Intent.HOSTILE:Intent.NEUTRAL;
+    }
+
  public static final int IDLE=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.IDLE,SHOT=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SHOT,VOLLEY=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.VOLLEY,SUMMON=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SUMMON,STORM=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.STORM,THRUST=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.THRUST,SWEEP=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SWEEP,SPIN=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.SPIN,COMBO=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.COMBO,GUARD=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.GUARD,TRANSFORM=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.TRANSFORM,YIELD=org.slavicmyths.entity.boss.winter.icequeen.rules.QueenCombatRules.YIELD;
  private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), ACTION=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), FRAME=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), SHIELD=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT), REACTIVE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.BOOLEAN);

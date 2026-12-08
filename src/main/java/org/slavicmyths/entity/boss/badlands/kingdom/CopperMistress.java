@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.badlands.kingdom;
+import org.slavicmyths.combat.NativeEncounterCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 import org.slavicmyths.entity.boss.badlands.combat.BadlandsAreaCombat;
 import org.slavicmyths.entity.boss.badlands.effect.CopperTrialHazards;
 import org.slavicmyths.entity.boss.badlands.ai.CopperMistressAttackAI;
@@ -28,7 +30,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
 import org.slavicmyths.combat.*;
 
-public final class CopperMistress extends Monster {
+public final class CopperMistress extends Monster implements NativeEncounterCombatIntent {
+    @Override public Intent encounterCombatIntent() {
+        return fighting()?Intent.HOSTILE:Intent.NEUTRAL;
+    }
+
     public static final float HP=1600, FLOOR=159;
     public enum Skill {
         IDLE(0,0,1), HAMMERS(200,480,1), PICK(48,320,1), WATER(90,400,2),

@@ -1,4 +1,6 @@
 package org.slavicmyths.entity.boss.winter.icequeen;
+import org.slavicmyths.combat.NativeEncounterCombatIntent;
+import org.slavicmyths.combat.CombatTargeting.Intent;
 
 import org.slavicmyths.entity.boss.winter.morozko.FrostShard;
 import org.slavicmyths.icequeen.QueenContent;
@@ -14,7 +16,11 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.slavicmyths.morozko.*;
-public final class QueenMinion extends net.minecraft.world.entity.monster.Monster {
+public final class QueenMinion extends net.minecraft.world.entity.monster.Monster implements NativeEncounterCombatIntent {
+    @Override public Intent encounterCombatIntent() {
+        return playerBound()?Intent.DEFENDER:trialActive()?Intent.HOSTILE:Intent.NEUTRAL;
+    }
+
  private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> ATTACK=net.minecraft.network.syncher.SynchedEntityData.defineId(QueenMinion.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
  private final QueenContent.Kind kind; private UUID owner; private int orphans,attack;private boolean playerBound;private long playerUntil;
  public boolean playerBound(){return playerBound;}
