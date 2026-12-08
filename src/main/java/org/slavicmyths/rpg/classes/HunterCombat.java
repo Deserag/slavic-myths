@@ -110,7 +110,8 @@ public final class HunterCombat {
             case "copies","mor_copies","thunder_copies","orbit"->{if(p.getMainHandItem().isEmpty())return false;arm(p,m,d,v);state(p).put("CopyItem",p.getMainHandItem().copyWithCount(1).saveOptional(p.registryAccess()));}
             case "soul_collect"->arm(p,m,d,v);
             case "soul_trap"->{int souls=state(p).getInt("Souls");if(souls<1)return false;var targets=enemies(p,8);if(targets.isEmpty())return false;state(p).putInt("Souls",souls-1);for(var t:targets){HunterEffects.trap(p,t,d);HunterEffects.mor(p,t,160,40);}}
-            case "wolf","mor_hound","pack","mor_pack","pack_buff","pack_focus"->{return false;} // animal lifecycle adapter still required
+            case "wolf","mor_hound","pack","mor_pack"->{if(!HunterPack.spawn(p,m.endsWith("pack")?3:1,d,m.startsWith("mor")))return false;}
+            case "pack_buff","pack_focus"->{if(HunterPack.members(p).isEmpty())return false;arm(p,m,d,v);if(m.equals("pack_focus")){var t=ClassRuntime.target(p,24);if(t!=null)HunterPack.focus(p,t);}}
             default -> arm(p,m,Math.max(d,100),v);
         }
         return true;
@@ -147,6 +148,7 @@ public final class HunterCombat {
             case "mor_bonus"->mor(t)?s.power():0;
             case "low_hp_bonus"->t.getHealth()<t.getMaxHealth()*.35?s.power():0;
             case "air_bonus"->!p.onGround()?s.power():0;
+            case "pack_bonus"->HunterPack.members(p).stream().anyMatch(w->w.getTarget()==t)?s.power():0;
             case "soul_power"->state(p).getInt("Souls")*s.power();
             case "root_bonus"->root(t)&&mor(t)?s.power():0;
             case "ambush"->ambush?s.power():0;
@@ -154,19 +156,19 @@ public final class HunterCombat {
             case "mark_crit"->marked(p,t)&&chance(p,s.chance())?s.power():0;
             default->0;
         };
-        for(String key:List.of("aim","aim_series","guaranteed_crit","mor_hit","execute","marked_buff","mor_buff","pursuit")){
+        for(String key:List.of("aim","aim_series","guaranteed_crit","mor_hit","execute","marked_buff","mor_buff","pursuit","pack_buff","pack_focus")){
             if(!armed(p,key))continue;
-            bonus+=switch(key){case "guaranteed_crit"->.5;case "execute"->t.getHealth()<t.getMaxHealth()*.35?power(p,key):0;case "marked_buff","pursuit"->marked(p,t)?power(p,key):0;case "mor_buff"->mor(t)?power(p,key):0;default->power(p,key);};
+            bonus+=switch(key){case "guaranteed_crit"->.5;case "execute"->t.getHealth()<t.getMaxHealth()*.35?power(p,key):0;case "marked_buff","pursuit","pack_focus"->marked(p,t)?power(p,key):0;case "mor_buff"->mor(t)?power(p,key):0;default->power(p,key);};
         }
         e.setAmount((float)(e.getAmount()*(1+Math.min(1.5,bonus))));
     }
-    private static void heal(ServerPlayer p,float amount){if(amount<=0||!LEECH.add(p.getUUID()))return;try{p.heal(Math.min(4,amount));}finally{LEECH.remove(p.getUUID());}}
+    private static void heal(ServerPlayer p,float amount){if(amount<=0||!LEECH.add(p.getUUID()))return;try{float capped=Math.min(4,amount),excess=Math.max(0,capped-(p.getMaxHealth()-p.getHealth()));p.heal(capped);if(excess>0&&passives(p).stream().anyMatch(s->s.mechanic().equals("overheal")))p.setAbsorptionAmount(Math.max(p.getAbsorptionAmount(),Math.min(4,p.getAbsorptionAmount()+excess*.5F)));}finally{LEECH.remove(p.getUUID());}}
     @SubscribeEvent public static void landed(LivingDamageEvent.Post e){
         if(e.getNewDamage()<=0)return;
         if(e.getEntity() instanceof ServerPlayer victim&&node(victim)!=null)state(victim).putLong("LastCombat",now(victim));
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||node(p)==null||!weaponHit(p,e.getSource())||!valid(p,e.getEntity()))return;
-        var t=e.getEntity();float damage=e.getNewDamage();state(p).putLong("LastCombat",now(p));clearStealth(p);consume(p,"ambush_hit");
-        for(String key:List.of("trap","bleed_trap","mor_trap"))if(armed(p,key)){HunterEffects.trap(p,t,key.equals("trap")?60:80);if(key.equals("bleed_trap"))HunterEffects.bleed(p,t,100,40);if(key.equals("mor_trap"))HunterEffects.mor(p,t,160,40);consume(p,key);}
+        var t=e.getEntity();float damage=e.getNewDamage();state(p).putLong("LastCombat",now(p));HunterPack.focus(p,t);clearStealth(p);consume(p,"ambush_hit");
+        for(String key:List.of("trap","bleed_trap","mor_trap"))if(armed(p,key)){HunterEffects.trap(p,t,(int)((key.equals("trap")?60:80)*(1+passives(p).stream().filter(s->s.mechanic().equals("control")).mapToDouble(HunterClasses.Skill::power).sum())));if(key.equals("bleed_trap"))HunterEffects.bleed(p,t,100,40);if(key.equals("mor_trap"))HunterEffects.mor(p,t,160,40);consume(p,key);}
         for(String key:List.of("mark","boss_mark","mor_mark"))if(armed(p,key)&&(!key.equals("boss_mark")||boss(t))){HunterEffects.mark(p,t,200,power(p,key));if(key.equals("mor_mark"))HunterEffects.mor(p,t,160,40);consume(p,key);}
         if(armed(p,"poison_buff"))HunterEffects.poison(p,t,100,20);
         if(armed(p,"mor_hit")){HunterEffects.mor(p,t,160,40);consume(p,"mor_hit");}
@@ -181,6 +183,7 @@ public final class HunterCombat {
             int d=Math.max(20,skill.duration());
             switch(skill.mechanic()){
                 case "bleed"->HunterEffects.bleed(p,t,d,40);
+                case "mor_dot"->{if(mor(t))HunterEffects.mor(p,t,160,40);}
                 case "mor","mor_extend"->HunterEffects.mor(p,t,160,d);
                 case "root"->HunterEffects.trap(p,t,d);
                 case "crit_mark"->{if(chance(p,.2))HunterEffects.mark(p,t,d,skill.power());}
@@ -213,7 +216,7 @@ public final class HunterCombat {
         for(var skill:passives(p))switch(skill.mechanic()){
             case "death_mor"->{if(mor(t))for(var other:enemies(p,8))if(other!=t&&other.distanceToSqr(t)<=16)HunterEffects.mor(p,other,160,40);}
             case "kill_cd"->{if(marked(p,t))for(var active:node(p).skills())if(active.active()){var cd=ClassState.data(p).getCompound("Cooldowns");long left=ClassState.remaining(p,active.id());cd.putLong(active.id(),now(p)+Math.max(0,left-(long)(active.cooldown()*skill.power())));}ClassState.sync(p);}
-            case "summon_extend"->{if(mor(t)||!node(p).mor())DruzhinnikSummons.extendDoubles(p,skill.duration());}
+            case "summon_extend"->{if(mor(t)||!node(p).mor()){DruzhinnikSummons.extendDoubles(p,skill.duration());HunterPack.extend(p,skill.duration());}}
             default->{}
         }
     }
@@ -233,6 +236,13 @@ public final class HunterCombat {
     public static float penetration(DamageSource source,LivingEntity t){
         if(!(source.getEntity() instanceof ServerPlayer p)||node(p)==null||!weaponHit(p,source))return 0;
         return (float)passives(p).stream().filter(s->s.mechanic().equals("pierce")||s.mechanic().equals("mark_pierce")&&marked(p,t)||s.mechanic().equals("mor_pierce")&&mor(t)||s.mechanic().equals("ambush_pierce")&&ambush(p,source)).mapToDouble(HunterClasses.Skill::power).sum();
+    }
+    static double packBoost(ServerPlayer p,LivingEntity target){return (armed(p,"pack_buff")?power(p,"pack_buff"):0)+(armed(p,"pack_focus")&&marked(p,target)?power(p,"pack_focus"):0);}
+    static void packHit(ServerPlayer p,LivingEntity wolf,LivingEntity target,float damage){for(var s:passives(p))if(s.mechanic().equals("pack_leech")&&mor(target))wolf.heal(Math.min(2,damage*(float)s.power()));}
+    @SubscribeEvent public static void defense(LivingDamageEvent.Pre e){
+        if(e.getEntity() instanceof ServerPlayer p&&node(p)!=null&&e.getSource().getEntity() instanceof LivingEntity attacker&&root(attacker)){
+            double reduction=passives(p).stream().filter(s->s.mechanic().equals("root_defense")).mapToDouble(HunterClasses.Skill::power).sum();e.setNewDamage(e.getNewDamage()*(float)(1-Math.min(.3,reduction)));
+        }
     }
     private HunterCombat(){}
 }
