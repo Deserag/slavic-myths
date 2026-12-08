@@ -66,7 +66,7 @@ public final class ClassState {
         modifier(p,Attributes.MAX_HEALTH,HEALTH,passive(p,"temper")==0?0:ClassDefinitions.SKILLS.get("temper").power(passive(p,"temper")),AttributeModifier.Operation.ADD_VALUE);
         modifier(p,Attributes.KNOCKBACK_RESISTANCE,RESIST,passive(p,"steadfast")==0?0:ClassDefinitions.SKILLS.get("steadfast").power(passive(p,"steadfast")),AttributeModifier.Operation.ADD_VALUE);
         modifier(p,Attributes.MOVEMENT_SPEED,SPEED,passive(p,"light_step")==0?0:ClassDefinitions.SKILLS.get("light_step").power(passive(p,"light_step")),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        DruzhinnikCombat.restore(p);
+        DruzhinnikCombat.restore(p);HunterCombat.restore(p);
         ClassPassiveEvents.tick(p);p.setHealth(Math.min(p.getHealth(),p.getMaxHealth()));
     }
     private static void modifier(ServerPlayer p,net.minecraft.core.Holder<Attribute> attr,ResourceLocation id,double amount,AttributeModifier.Operation op){var instance=p.getAttribute(attr);if(instance==null)return;instance.removeModifier(id);if(amount>0)instance.addPermanentModifier(new AttributeModifier(id,amount,op));}

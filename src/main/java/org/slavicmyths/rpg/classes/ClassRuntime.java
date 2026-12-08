@@ -25,6 +25,7 @@ public final class ClassRuntime {
         if(slot<0||slot>2||!p.isAlive()||p.isSpectator()||p.isSleeping())return false;
         String id=ClassState.data(p).getString("Active"+slot);var s=ClassDefinitions.SKILLS.get(id);int rank=ClassState.rank(p,id);
         if(s==null||s.kind()!=ClassDefinitions.Kind.ACTIVE||rank==0||ClassState.remaining(p,id)>0)return false;
+        if(HunterClasses.owns(ClassState.data(p))){if(slot>1||!HunterCombat.activate(p,s))return false;ClassState.cooldown(p,id,ClassBalance.cooldown(ClassState.data(p),id,rank));ClassState.sync(p);return true;}
         if(DruzhinnikClasses.owns(ClassState.data(p))){if(slot>1||!DruzhinnikCombat.activate(p,s))return false;ClassState.cooldown(p,id,ClassBalance.cooldown(ClassState.data(p),id,rank));p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);ClassState.sync(p);return true;}
         String weapon=Runes.category(p.getMainHandItem());
         if(s.base().equals("druzhinnik")&&!id.equals("shield_ram")&&!id.equals("druzhinnik_stance")&&!java.util.Set.of("sword","dagger","spear","heavy").contains(weapon))return false;

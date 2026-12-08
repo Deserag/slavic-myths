@@ -311,7 +311,7 @@ public final class DruzhinnikCombat {
     }
     static boolean direct(ServerPlayer p,DamageSource source){return source.getEntity() instanceof LivingEntity enemy&&enemy!=p&&source.getDirectEntity()==enemy&&CombatTargeting.canAttack(enemy,p)&&!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&!source.is(DamageTypeTags.BYPASSES_EFFECTS);}
     public static double dodgeChance(ServerPlayer p,DamageSource source){
-        if(!direct(p,source))return 0;String id=id(p);return switch(id){
+        if(!direct(p,source))return 0;if(HunterClasses.owns(ClassState.data(p)))return HunterCombat.dodgeChance(p,source);String id=id(p);return switch(id){
             case "druzhinnik" -> passive(p,3)?.03:0;
             case "vityaz" -> passive(p,2)?.05:0;
             case "ratnyi_master" -> passive(p,2)?.05:0;
@@ -322,7 +322,7 @@ public final class DruzhinnikCombat {
         };
     }
     public static void dodged(ServerPlayer p,DamageSource source){
-        String id=id(p);if(id.isEmpty()||!direct(p,source))return;var s=state(p);s.putLong("DodgeReady",now(p)+100);
+        if(HunterClasses.owns(ClassState.data(p))){HunterCombat.dodged(p,source);return;}String id=id(p);if(id.isEmpty()||!direct(p,source))return;var s=state(p);s.putLong("DodgeReady",now(p)+100);
         boolean counter=id.equals("ratnyi_master")&&passive(p,2)||id.equals("nebesnyi_vityaz")&&passive(p,3);
         if(counter&&s.getLong("CounterReady")<=now(p)&&source.getEntity() instanceof LivingEntity enemy&&legal(p,enemy)){s.putUUID("CounterTarget",enemy.getUUID());s.putLong("CounterReady",now(p)+240);}
     }
@@ -352,7 +352,7 @@ public final class DruzhinnikCombat {
     static boolean ordinary(ServerPlayer p,DamageSource source){return source.getDirectEntity()==p&&source.is(DamageTypes.PLAYER_ATTACK)&&!secondary(p)&&!ClassUltimateRuntime.secondary(p);}
     static boolean criticalHit(ServerPlayer p,LivingEntity target){var s=state(p);return s.getBoolean("Critical")&&s.hasUUID("CriticalTarget")&&s.getUUID("CriticalTarget").equals(target.getUUID())&&now(p)-s.getLong("CriticalAt")<=1;}
     public static float penetration(DamageSource source,LivingEntity t){
-        float add=t.getPersistentData().getLong("WarriorCrushedUntil")>t.level().getGameTime()?.15F:0;
+        float add=HunterCombat.penetration(source,t)+(t.getPersistentData().getLong("WarriorCrushedUntil")>t.level().getGameTime()?.15F:0);
         if(source.getEntity() instanceof ServerPlayer p&&!id(p).isEmpty()&&mor(t)){
             if(id(p).equals("kostolom"))add+=.15F+(passive(p,2)?.10F:0);
             if(id(p).equals("klinok_navi")&&criticalHit(p,t))add+=.20F;
