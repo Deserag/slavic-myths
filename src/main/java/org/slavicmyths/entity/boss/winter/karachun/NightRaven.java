@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.winter.karachun;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.combat.NativeAlliedDefenderIntent;
 import org.slavicmyths.karachun.NightConfig;
 import org.slavicmyths.karachun.NightContent;
@@ -14,7 +16,9 @@ import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.phys.*;
 import org.slavicmyths.morozko.FrostWorld;
 /** Bounded circling, staggered warning/dives and navigation around loaded obstacles. */
-public final class NightRaven extends PathfinderMob implements NativeAlliedDefenderIntent {
+public final class NightRaven extends PathfinderMob implements NativeAlliedDefenderIntent, NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return owner; }
+    @Override public boolean nativePlayerResponsible() { return allied(); }
  private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(NightRaven.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> ALLY=SynchedEntityData.defineId(NightRaven.class,EntityDataSerializers.BOOLEAN);
  public UUID owner,session;private int slot,life,age;private long nextDive;private Vec3 divePoint;private boolean hit;

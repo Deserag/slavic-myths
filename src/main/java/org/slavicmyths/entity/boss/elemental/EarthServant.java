@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.elemental;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.earth.EarthArena;
 import org.slavicmyths.earth.EarthContent;
 import org.slavicmyths.earth.EarthRules;
@@ -15,7 +17,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-public final class EarthServant extends Monster {
+public final class EarthServant extends Monster implements NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return combatOwner(); }
     private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(EarthServant.class,EntityDataSerializers.INT),VARIANT=SynchedEntityData.defineId(EarthServant.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(EarthServant.class,EntityDataSerializers.LONG);
     public UUID combatOwner(){return owner;}

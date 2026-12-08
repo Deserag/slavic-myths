@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.guardians;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.guardians.GuardianContent;
 import org.slavicmyths.entity.boss.guardians.rules.GuardianCombatRules;
 
@@ -13,7 +15,8 @@ import net.minecraft.world.*;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.damagesource.DamageSource;
 /** Attackable temporary shell, no water blocks, collision or suffocation. */
-public final class WaterPrison extends PathfinderMob implements net.minecraft.world.entity.monster.Enemy {
+public final class WaterPrison extends PathfinderMob implements net.minecraft.world.entity.monster.Enemy, NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return keeper; }
  private static final EntityDataAccessor<Integer> HITS=SynchedEntityData.defineId(WaterPrison.class,EntityDataSerializers.INT);
  public UUID keeper,target;private long nextHit;private int life;
  public WaterPrison(EntityType<? extends WaterPrison> t,Level w){super(t,w);setNoGravity(true);setNoAi(true);noPhysics=true;xpReward=0;}
