@@ -45,7 +45,7 @@ public abstract class EndNoiseGeneratorMixin {
                                     RandomState state, CallbackInfoReturnable<Integer> result) {
         var context = slavicmyths$endContext();
         if (context != null) {
-            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(EndIslandTerrain.baseHeight(plan, x, z, height)));
+            context.planAt(x, z).ifPresent(plan -> result.setReturnValue(EndIslandTerrain.baseHeight(plan, x, z, height, type)));
         }
     }
 
