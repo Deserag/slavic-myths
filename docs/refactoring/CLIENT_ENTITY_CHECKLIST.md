@@ -7,10 +7,11 @@ Baseline 7a795d39d6c3b6a70c9b034862631e1b06437a9b. Scope: entity/transport prese
 - [x] Inventory shared ClientSetup (581 lines): mixed explicit listener registration, direct entity renderers, layer definitions, item properties, menus and extensions. Shared dispatcher stays in place; only narrow entity-owned slices.
 - [x] SistersClientBindings owns 17 sister/Viy renderer bindings and 4 layer definitions; preserve the intervening Posad projectile registration at its original position. Three identical renderer/layer locations are single-source constants, with unchanged resource namespace/path/layer. Ledeya native constant retained.
 - [x] MorovoyRavenClientBindings owns the four raven family renderer bindings.
-- [ ] Continue entity renderer groups and explicit listener ownership; account for existing source gates before moving assertions.
-- [ ] Review model/animation common helpers and transport render boundaries; preserve approved ship visuals.
-- [ ] Review entity sound playback and lifecycle boundaries.
-- [ ] Final source dependency/registration/resource review, deferred build and visual/audio acceptance.
+- [x] Separate coherent direct renderer families and regional explicit listener groups; retain native singleton/mixed owner registrations and original order; existing source assertions follow exact owners.
+- [x] Consolidate repeated authored pose initialization and separate renderer-local ship palette cache; preserve approved visuals and native pose/phase logic.
+- [x] Review entity audio ownership; separate Bayun source map and Maslenitsa target selection, retain distinct Rusalka quarantine and native audio lifecycles.
+- [x] Scoped source registration and resource-diff review; confirm extracted helpers are client-only callers.
+- [ ] Deferred build, existing source gates, dedicated-server checks, global dependency graph, visual/audio and performance acceptance (NOT_RUN).
 
 Source preparation reversed delegate replacements to the exact baseline ClientSetup. Existing listener method references, resource files, all renderer implementations and equipment/production registration remain unchanged. No manual build or tests executed.
 
@@ -25,3 +26,15 @@ Transport presentation: ShipVisualPalette owns the existing renderer-local 8-ent
 Entity audio slice: BayunAudioController owns original UUID song map, 10-tick loaded-cat scan, 32-source admission and logout clear; TaleClientEvents retains original event subscriptions, charm and dialogue and call order. BayunSong retains native fade, audibility and position. MaslenitsaMusicTarget owns original nearest-active-boss selection; phase tracks, score, music channel, duck, clock, reset and tone lifecycle remain native. RusalkaSound gate APPROVED_VOCALS_AVAILABLE=false and audio quarantine explicitly unchanged; FrostStreamSound and Gusli item channel remain native (item ownership Codex). No sounds.json, OGG, ModSounds registration or approved resource change. No audio acceptance claimed.
 
 Explicit listener review: regional entity-only marine/desert/winter/underground listeners extracted to RegionalEntityClientListeners, each still registered individually on the original bus in the original order; marine trophy block renderers are kept in their exact original positions. Mixed client families, equipment input/extensions and shared registrars retain original ownership to avoid changing ordering or crossing Codex scope. No new listeners or resources; no manual build/tests.
+
+## Principal entity/transport presentation structural closure
+
+Published code checkpoint: 6c09969fe301f7abace8f83862601abdd3e54edf. The principal entity/transport client organization slice is complete; broader shared client work (HUD, equipment, production UI, RPG), global dependency review and runtime acceptance are separate. Do not mark the global Client checkbox in CHECKLIST.md complete from this scoped result alone.
+
+Baseline ClientSetup 581 -> 426 lines. 11 coherent binding classes own 98 direct entity-renderer registrations; SistersClientBindings owns 4 layer definitions. RegionalEntityClientListeners groups 23 of the original explicit listener registrations. Read-only expansion of delegates and original layer IDs at the published checkpoint gives all 123 original direct entity/block/layer registration statements and all 113 original listener statements, identical ordered sequences after whitespace normalization. Mixed registrations and singleton owners intentionally remain in the shared dispatcher rather than introducing trivial per-entity wrappers.
+
+The 170 authored pose-helper substitutions were reversed against the baseline for all four full model files, exact matches (62/43/31/34). FirstShipRenderer's complete render/sail tail remains byte-identical; its palette cache field and all extracted cache/culling code match the original after visibility normalization. The audio helper owners are referenced only from the existing client subscribers in the edited sources; no server/entity gameplay callers or new event annotations were introduced. The new classes are package-private (except existing public FolkModelGeometry API), in the native client namespaces or the existing client-only seasonal soundtrack module. This is a scoped code-boundary review, not proof of dedicated-server class loading or the global dependency graph.
+
+The baseline-to-code-checkpoint diff contains Java presentation files, this checklist, and two historical source-check adjustments; zero resource/registry/asset changes. Resource paths, animation formulae, textures, audio IDs, Rusalka vocal quarantine, server behavior, packet IDs and equipment balance remain unchanged. No performance gain asserted. Historical check adjustments were not executed; Java 21 build, automated CI result at this exact checkpoint, in-game audio/visual, dedicated server and performance acceptance remain NOT_RUN/unverified by this work. Existing tests are preserved for later agreed validation.
+
+Next assigned entity-side stage: persistence/network inventory and structural separation; preserve native per-entity schemas, data-component/registry IDs, SynchedEntityData allocation order, packet IDs/codecs/direction, server authority and existing migration/rollback rules. After that, global cross-module dependency review and separately authorized acceptance.
