@@ -8200,5 +8200,22 @@
   "block.slavicmyths.star_crystal_growth": "Звёздный кристаллический нарост",
   "block.slavicmyths.star_stone_slab": "Плита из звёздного камня",
   "block.slavicmyths.star_stone_stairs": "Ступени из звёздного камня",
-  "block.slavicmyths.star_stone_wall": "Ограда из звёздного камня"
+  "block.slavicmyths.star_stone_wall": "Ограда из звёздного камня",
+  "biome.slavicmyths.celestial_grove": "Небесная роща",
+  "block.slavicmyths.grove_stone": "Рощевый камень",
+  "block.slavicmyths.porous_grove_stone": "Пористый рощевый камень",
+  "block.slavicmyths.overgrown_grove_stone": "Заросший рощевый камень",
+  "block.slavicmyths.luminous_grove_moss": "Светящийся мох рощи",
+  "block.slavicmyths.grove_roots": "Рощевые корни",
+  "block.slavicmyths.grove_log": "Бревно рощевого дерева",
+  "block.slavicmyths.grove_planks": "Рощевые доски",
+  "block.slavicmyths.grove_slab": "Рощевая плита",
+  "block.slavicmyths.grove_stairs": "Рощевые ступени",
+  "block.slavicmyths.grove_fence": "Рощевая ограда",
+  "block.slavicmyths.celestial_giant_leaves": "Листва небесного исполина",
+  "block.slavicmyths.azure_willow_leaves": "Листва лазурной ивы",
+  "block.slavicmyths.star_conifer_leaves": "Хвоя звездохвоя",
+  "block.slavicmyths.grove_fern": "Рощевый папоротник",
+  "block.slavicmyths.celestial_grass": "Небесная трава",
+  "block.slavicmyths.grove_flower": "Рощевой цветок"
 }

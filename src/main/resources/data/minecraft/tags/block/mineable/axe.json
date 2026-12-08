@@ -91,6 +91,12 @@
     "slavicmyths:warped_bedside_cabinet",
     "slavicmyths:warped_shelf",
     "slavicmyths:warped_wardrobe",
-    "slavicmyths:warped_weapon_rack"
+    "slavicmyths:warped_weapon_rack",
+    "slavicmyths:grove_roots",
+    "slavicmyths:grove_log",
+    "slavicmyths:grove_planks",
+    "slavicmyths:grove_slab",
+    "slavicmyths:grove_stairs",
+    "slavicmyths:grove_fence"
   ]
 }

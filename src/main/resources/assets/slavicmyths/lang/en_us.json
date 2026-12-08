@@ -8184,5 +8184,22 @@
   "block.slavicmyths.star_crystal_growth": "Star Crystal Growth",
   "block.slavicmyths.star_stone_slab": "Star Stone Slab",
   "block.slavicmyths.star_stone_stairs": "Star Stone Stairs",
-  "block.slavicmyths.star_stone_wall": "Star Stone Wall"
+  "block.slavicmyths.star_stone_wall": "Star Stone Wall",
+  "biome.slavicmyths.celestial_grove": "Celestial Grove",
+  "block.slavicmyths.grove_stone": "Grove Stone",
+  "block.slavicmyths.porous_grove_stone": "Porous Grove Stone",
+  "block.slavicmyths.overgrown_grove_stone": "Overgrown Grove Stone",
+  "block.slavicmyths.luminous_grove_moss": "Luminous Grove Moss",
+  "block.slavicmyths.grove_roots": "Grove Roots",
+  "block.slavicmyths.grove_log": "Grove Log",
+  "block.slavicmyths.grove_planks": "Grove Planks",
+  "block.slavicmyths.grove_slab": "Grove Slab",
+  "block.slavicmyths.grove_stairs": "Grove Stairs",
+  "block.slavicmyths.grove_fence": "Grove Fence",
+  "block.slavicmyths.celestial_giant_leaves": "Celestial Giant Leaves",
+  "block.slavicmyths.azure_willow_leaves": "Azure Willow Leaves",
+  "block.slavicmyths.star_conifer_leaves": "Star Conifer Leaves",
+  "block.slavicmyths.grove_fern": "Grove Fern",
+  "block.slavicmyths.celestial_grass": "Celestial Grass",
+  "block.slavicmyths.grove_flower": "Grove Flower"
 }

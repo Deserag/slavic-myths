@@ -230,6 +230,9 @@
     "slavicmyths:star_crystal_growth",
     "slavicmyths:star_stone_slab",
     "slavicmyths:star_stone_stairs",
-    "slavicmyths:star_stone_wall"
+    "slavicmyths:star_stone_wall",
+    "slavicmyths:grove_stone",
+    "slavicmyths:porous_grove_stone",
+    "slavicmyths:overgrown_grove_stone"
   ]
 }

@@ -69,3 +69,6 @@ Owner approved revised palette, no columns. Terrain, ten natural blocks, three b
 
 ## Biome 4 — Star Wasteland
 Owner approved concept and material reuse. Terrain, eight natural blocks, three building forms and decorations implemented at source/resource level; native build/game acceptance remains open. See [STAR_WASTELAND_IMPLEMENTATION.md](STAR_WASTELAND_IMPLEMENTATION.md). Next: Celestial Grove visual concept. No new creatures or structures.
+
+## Biome 5 — Celestial Grove
+Approved turquoise forest and multiple tree species. Initial terrain and three tree silhouettes with common wood, distinct leaves, new surface blocks and plant assets implemented. Saplings, remaining wood forms, root bridges and native validation remain open. See [CELESTIAL_GROVE_IMPLEMENTATION.md](CELESTIAL_GROVE_IMPLEMENTATION.md).
