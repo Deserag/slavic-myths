@@ -15,49 +15,12 @@ import org.slavicmyths.village.SettlementCombatPolicy;
 public final class CombatTargeting {
     private static TagKey<EntityType<?>> tag(String id){return TagKey.create(Registries.ENTITY_TYPE,ResourceLocation.fromNamespaceAndPath("slavicmyths",id));}
     public static final TagKey<EntityType<?>> HOSTILE=tag("village_hostiles"),PROTECTED=tag("combat_protected"),CONTROL_IMMUNE=tag("control_immune"),BOSS=tag("trait_boss"),PROXY=tag("combat_proxy"),STORY=tag("trait_story_protected");
-    private static boolean physical(LivingEntity owner,LivingEntity target,Context context){
-        if(owner==null||target==null||owner==target||owner.level()!=target.level()
-                ||owner.isSpectator()||!owner.isAlive()||!target.isAlive()||target.isRemoved()
-                ||target.isSpectator()||CreatureSafety.protectedPlayer(target)||target.isInvulnerable()
-                ||target instanceof net.minecraft.world.entity.decoration.ArmorStand)return false;
-        // Keep protected-target semantics for selection/skills, while native hit delegates retain their own hurt contract.
-        boolean nativePopulationHunt=context==Context.NATIVE_HUNT
-                &&owner instanceof net.minecraft.world.entity.monster.Monster
-                &&target instanceof net.minecraft.world.entity.npc.AbstractVillager;
-        if(target.getType().is(PROTECTED)&&context!=Context.NATIVE_DAMAGE&&!nativePopulationHunt)return false;
-        if(target instanceof Player other){
-            var responsible=playerOwner(owner);
-            if(responsible!=null&&owner.level() instanceof net.minecraft.server.level.ServerLevel w){
-                var player=w.getServer().getPlayerList().getPlayer(responsible);
-                if(!w.getServer().isPvpAllowed()||player==null||!player.isAlive()||player.isSpectator()||!player.canHarmPlayer(other))return false;
-            }
-        }
-        if(owner instanceof Player player){
-            if(target instanceof Player other&&(!player.canHarmPlayer(other)
-                    ||player.getServer()!=null&&!player.getServer().isPvpAllowed()))return false;
-            if(target instanceof LandSpiritEntity spirit&&spirit.permits(player))return false;
-        }
-        return true;
-    }
+    private static boolean physical(LivingEntity owner,LivingEntity target,Context context){return CombatAdmissionPolicy.physical(owner,target,context);}
     public enum Context { DIRECT, ACQUIRE, RETALIATION, SETTLEMENT, PROJECTILE, AREA, CONTROL, NATIVE_HUNT, NATIVE_DAMAGE }
     public enum Relation { FORBIDDEN, ALLY, NEUTRAL, ENEMY }
     public enum Intent { PEACEFUL, NEUTRAL, HOSTILE, DEFENDER }
     public static java.util.UUID affiliation(LivingEntity e){return EntityCombatOwnership.affiliation(e);}
-    private static java.util.UUID playerOwner(LivingEntity e){return EntityCombatOwnership.playerOwner(e);}
-    private static net.minecraft.world.scores.Team effectiveTeam(LivingEntity e){
-        var own=e.getTeam();if(own!=null)return own;var owner=playerOwner(e);
-        if(owner==null||!(e.level() instanceof net.minecraft.server.level.ServerLevel w))return null;
-        var player=w.getServer().getPlayerList().getPlayer(owner);if(player!=null)return player.getTeam();
-        // UUID cache lookup is local; never request profiles over the network or invent another faction ledger.
-        var cache=w.getServer().getProfileCache();if(cache==null)return null;
-        return cache.get(owner).map(p->w.getScoreboard().getPlayersTeam(p.getName())).orElse(null);
-    }
-    private static boolean allied(LivingEntity a,LivingEntity b){
-        if(org.slavicmyths.dungeon.DungeonGuardians.allied(a,b))return true;
-        var x=affiliation(a);var y=affiliation(b);var at=effectiveTeam(a);var bt=effectiveTeam(b);
-        return a.isAlliedTo(b)||b.isAlliedTo(a)||at!=null&&at.isAlliedTo(bt)
-                ||x!=null&&(x.equals(b.getUUID())||x.equals(y))||y!=null&&y.equals(a.getUUID());
-    }
+    private static boolean allied(LivingEntity a,LivingEntity b){return CombatAlliancePolicy.allied(a,b);}
     /** Explicit dynamic gates precede static hostile tags. No target selectors are added here. */
     public static boolean sceneProtected(LivingEntity e){return EntityEncounterPolicy.sceneProtected(e,STORY);}
     public static boolean bossMode(LivingEntity e){return EntityEncounterPolicy.bossMode(e);}
