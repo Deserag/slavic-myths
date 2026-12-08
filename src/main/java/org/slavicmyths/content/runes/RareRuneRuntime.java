@@ -27,7 +27,7 @@ import org.slavicmyths.combat.MythDamageSources;
 @EventBusSubscriber(modid="slavicmyths")
 public final class RareRuneRuntime {
     public static final String KEY=RareRuneView.STATE_KEY;
-    public static final TagKey<EntityType<?>> IMMUNE=TagKey.create(Registries.ENTITY_TYPE,id("rune_death_immune"));
+    public static final TagKey<EntityType<?>> IMMUNE=org.slavicmyths.combat.CombatTargeting.RUNE_DEATH_IMMUNE;
     private static final ResourceLocation DAMAGE=id("rare_damage"),SPEED=id("rare_speed");
     private static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
     public static long now(Player p){return org.slavicmyths.rpg.classes.ClassState.now(p);}
