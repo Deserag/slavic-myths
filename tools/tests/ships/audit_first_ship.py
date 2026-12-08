@@ -42,7 +42,8 @@ contains("FirstShipEntity.java", "baseTick()", "FirstShipBlockHull.move",
          "FirstShipBlockHull.pack", "FirstShipBlockHull.remove",
          "entityData.set(NATIVE", "getFirstPassenger() != driver", "helmStep")
 contains("FirstShipNetwork.java", "FORWARD", "BACKWARD", "LEFT", "RIGHT", "PACK",
-         "playToServer", "helmStep")
+         "playToServer", "ShipCommandHandler.handle(context.player(), packet)")
+contains("ShipCommandHandler.java", "helmStep")
 contains("client/FirstShipSteeringClient.java", "ClientTickEvent.Post",
          "options.keyUp.isDown()", "options.keyDown.isDown()",
          "options.keyLeft.isDown()", "options.keyRight.isDown()")

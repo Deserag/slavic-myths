@@ -70,7 +70,7 @@ for fragment in ("RIG_CONFIGURE", "RIG_REMOVE"):
 check("configureRigging" in entity, "legacy ship migration/test API was removed")
 check("outfitFirstShip" in shipyard and "SAIL_RIGGING_KIT" in shipyard,
       "workshop no longer handles ship rig transactions")
-check("configureRigging(player" not in network,
+check("configureRigging(player" not in network + source("ShipCommandHandler.java"),
       "forbidden direct in-world rigging remains reachable through network")
 check("FirstShipNetwork.RIG_CONFIGURE" not in client,
       "client still sends old mast install packets")

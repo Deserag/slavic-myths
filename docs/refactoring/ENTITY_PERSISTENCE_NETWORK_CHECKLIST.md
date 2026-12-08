@@ -1,0 +1,16 @@
+# Entity and transport persistence/network — main
+
+Baseline da8e5aa911fb0d6631a849c33a33f1f5d23558d8. Preserve native registry IDs, NBT keys/defaults/version semantics, SynchedEntityData allocation and serialization order, payload IDs/codecs/direction, server authority and game-thread scheduling. No new tests or manual build/game launches. Item/equipment/RPG/production owners stay with Codex.
+
+## Ownership and prior work
+- Regional boss checklists already cover native persistence and synchronization (desert, badlands, Poloz, Gorynych, sisters/Viy, underground, guardians, Mor, winter, marine); do not duplicate native codec migrations or relocate defineId/defineSynchedData.
+- Ship structural checklist covers the separate cargo, raft and detached-body codecs, native 11+7 sync definitions and original lifecycle/rollback. Wire handlers remain a distinct slice.
+- SavedData ownership differs: BayunHomes is dimension-local and synchronized; WolfRecords and TaleData are overworld records; TaleData preserves unknown future versions; BuyanState is a resumable worldgen record. Preserve each storage ID, lifetime, mutation and dirty-marking semantics.
+- Network dispatch review starts with FirstShipNetwork and BayunNetwork; payload records stay on public facade, no protocol changes.
+
+## Checklist
+- [x] Inventory existing native entity/transport contracts and select remaining mixed dispatch/persistence slices.
+- [x] ShipCommandHandler owns original command admission and dispatch; FirstShipNetwork retains all six packet records, codecs, registrar and original enqueueWork callback. Exact command body preserved except context.player() passed at its original evaluation point. Existing audits follow handler and forbidden rigging route; not executed.
+- [ ] Review remaining ship payload handlers, story session persistence and SavedData codecs.
+- [ ] Review other native entity network/persistence boundaries and scoped source compatibility.
+- [ ] Deferred build/CI, actual round-trip, dedicated server and multiplayer acceptance.
