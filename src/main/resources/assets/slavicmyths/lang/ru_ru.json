@@ -8340,4 +8340,10 @@
   "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Небесный кит: голос",
   "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Небесный кит: ранение",
   "subtitles.slavicmyths.end_fauna.sky_whale.death": "Небесный кит: гибель"
+,
+  "entity.slavicmyths.stonewalker": "Камнеход",
+  "item.slavicmyths.stonewalker_spawn_egg": "Яйцо призыва: Камнеход",
+  "subtitles.slavicmyths.end_fauna.stonewalker.ambient": "Камнеход: голос",
+  "subtitles.slavicmyths.end_fauna.stonewalker.hurt": "Камнеход: ранение",
+  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Камнеход: гибель"
 }

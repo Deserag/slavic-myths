@@ -4003,5 +4003,288 @@
         ]
       }
     ]
+  },
+  "stonewalker": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "stone": "#716c78",
+      "ridge": "#514f5b",
+      "eye": "#c9b29a"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -10,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -7,
+              -6,
+              -10,
+              14,
+              9,
+              20
+            ],
+            "material": "stone",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              69,
+              0
+            ],
+            "box": [
+              -5,
+              -10,
+              -6,
+              10,
+              5,
+              12
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              114,
+              0
+            ],
+            "box": [
+              -7,
+              -7,
+              3,
+              14,
+              3,
+              5
+            ],
+            "material": "ridge",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -10
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              153,
+              0
+            ],
+            "box": [
+              -5,
+              -4,
+              -7,
+              10,
+              7,
+              8
+            ],
+            "material": "stone",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              190,
+              0
+            ],
+            "box": [
+              -3,
+              -2,
+              -8,
+              2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              197,
+              0
+            ],
+            "box": [
+              1,
+              -2,
+              -8,
+              2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "leg0",
+        "parent": "body",
+        "pos": [
+          -5,
+          2,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              204,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg1",
+        "parent": "body",
+        "pos": [
+          5,
+          2,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              229,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg2",
+        "parent": "body",
+        "pos": [
+          -5,
+          2,
+          6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              30
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg3",
+        "parent": "body",
+        "pos": [
+          5,
+          2,
+          6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              25,
+              30
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      }
+    ]
   }
 }

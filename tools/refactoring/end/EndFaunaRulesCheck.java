@@ -4,13 +4,14 @@ public final class EndFaunaRulesCheck {
     private static long checks;
     private static void require(boolean ok,String message){checks++;if(!ok)throw new AssertionError(message);}
     public static void main(String[] args) {
-        require(EndFaunaSpecies.values().length==6,"approved wave");
+        require(EndFaunaSpecies.values().length==7,"approved wave");
         require(EndFaunaSpecies.VOID_TURTLE.length>=12&&EndFaunaSpecies.VOID_TURTLE.length<=15,"turtle length");
         require(EndFaunaSpecies.SILVERWING.length>=.5&&EndFaunaSpecies.SILVERWING.length<=1,"bird length");
         require(EndFaunaSpecies.VOID_RAY.length>=3&&EndFaunaSpecies.VOID_RAY.length<=5,"ray size");
         require(EndFaunaSpecies.AIR_SERPENT.length>=6&&EndFaunaSpecies.AIR_SERPENT.length<=10,"serpent length");
         require(EndFaunaSpecies.SKY_WHALE.length>=20&&EndFaunaSpecies.SKY_WHALE.length<=35,"whale length");
         require(EndFaunaSpecies.VOID_SPIRIT.length==.5F,"spirit length");
+        require(EndFaunaSpecies.STONEWALKER.ground()&&EndFaunaSpecies.STONEWALKER.length>=1.5&&EndFaunaSpecies.STONEWALKER.length<=2,"stonewalker terrestrial size");
         require(!EndFlightRules.outer(0,0)&&!EndFlightRules.outer(768,0)&&EndFlightRules.outer(1024,0),"outer only");
         for(var kind:EndFaunaSpecies.values()){
             require(kind.speed>0&&kind.weight>0&&kind.eggBase!=kind.eggSpots,"species settings");
@@ -30,6 +31,6 @@ public final class EndFaunaRulesCheck {
         }
         int strikes=0;for(int remaining=EndFlightRules.ATTACK_WINDUP;remaining>0;remaining--)if(EndFlightRules.strike(remaining))strikes++;
         require(strikes==1,"one strike per windup");
-        System.out.printf("PASS checks=%d species=6 strikeEvents=%d%n",checks,strikes);
+        System.out.printf("PASS checks=%d species=7 strikeEvents=%d%n",checks,strikes);
     }
 }

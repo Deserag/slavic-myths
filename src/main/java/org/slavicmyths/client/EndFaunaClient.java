@@ -86,6 +86,12 @@ public final class EndFaunaClient {
                 yaw("head",Math.clamp(yaw,-30,30)*.017F);
                 return;
             }
+            if(kind.ground()){
+                float stride=(float)Math.cos(walk*.6662)*Math.min(amount,1)*.65F;
+                pitch("leg0",stride);pitch("leg1",-stride);pitch("leg2",-stride);pitch("leg3",stride);
+                yaw("head",Math.clamp(yaw,-30,30)*.017F);
+                return;
+            }
             if(kind==EndFaunaSpecies.VOID_SPIRIT){
                 parts.get("body").y+=(float)Math.sin(age*.12)*.8F;
                 for(int i=0;i<4;i++){pitch("tendril"+i,(float)Math.sin(age*.19+i)*.3F);roll("tendril"+i,(float)Math.cos(age*.14+i)*.18F);}

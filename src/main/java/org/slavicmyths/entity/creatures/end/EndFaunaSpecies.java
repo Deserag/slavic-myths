@@ -7,7 +7,8 @@ public enum EndFaunaSpecies {
     VOID_TURTLE("void_turtle","Черепаха пустоты",13.5F,13.5F,7.5F,100,.10,0,1,1,5,0x49365f,0x74d9e3),
     AIR_SERPENT("air_serpent","Воздушный змей",8F,3.8F,2.4F,48,.38,8,1,1,10,0x28213c,0xa05bd1),
     VOID_SPIRIT("void_spirit","Дух пустоты",.5F,.5F,.65F,6,.16,0,2,4,30,0x35485c,0xa6f4fa),
-    SKY_WHALE("sky_whale","Небесный кит",28F,18F,12F,180,.085,0,1,1,2,0x283654,0x83c9e6);
+    SKY_WHALE("sky_whale","Небесный кит",28F,26F,12F,180,.085,0,1,1,2,0x283654,0x83c9e6),
+    STONEWALKER("stonewalker","Камнеход",1.8F,1.3F,1.5F,28,.23,0,2,4,36,0x514e59,0x9a8b7b);
 
     public final String id,ru;
     public final float length,width,height;
@@ -19,6 +20,7 @@ public enum EndFaunaSpecies {
         this.speed=speed;this.damage=damage;this.group=group;this.maxLocal=maxLocal;this.weight=weight;
         this.eggBase=eggBase;this.eggSpots=eggSpots;
     }
+    public boolean ground(){return this==STONEWALKER;}
     public boolean predator(){return this==AIR_SERPENT;}
     public boolean flock(){return this==SILVERWING||this==VOID_RAY;}
     public double roamRadius(){return this==SKY_WHALE?110:this==VOID_TURTLE?90:this==VOID_RAY?64:this==AIR_SERPENT?56:36;}

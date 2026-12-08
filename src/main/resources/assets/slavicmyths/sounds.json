@@ -10753,4 +10753,32 @@
       }
     ]
   }
+,
+  "end_fauna.stonewalker.ambient": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.stonewalker.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/stonewalker/ambient",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.stonewalker.hurt": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.stonewalker.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/stonewalker/hurt",
+        "volume": 0.85
+      }
+    ]
+  },
+  "end_fauna.stonewalker.death": {
+    "subtitle": "subtitles.slavicmyths.end_fauna.stonewalker.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:end_fauna/stonewalker/death",
+        "volume": 0.85
+      }
+    ]
+  }
 }

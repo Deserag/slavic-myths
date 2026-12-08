@@ -41,15 +41,23 @@ public final class EndFaunaSpawner {
         for(int i=0;i<count;i++){
             double spacing=Math.max(4,kind.width+1.5);
             double sx=x+.5+(i==0?0:Math.cos(i*2.4)*spacing),sz=z+.5+(i==0?0:Math.sin(i*2.4)*spacing);
+            double sy=y+i*.7;
+            if(kind.ground()){
+                BlockPos column=BlockPos.containing(sx,64,sz);
+                if(!world.hasChunkAt(column))continue;
+                sy=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column.getX(),column.getZ());
+                BlockPos feet=BlockPos.containing(sx,sy,sz),support=feet.below();
+                if(sy<EndFlightRules.MIN_Y||!world.getFluidState(feet).isEmpty()||!world.getBlockState(support).isFaceSturdy(world,support,net.minecraft.core.Direction.UP))continue;
+            }
             var mob=EndFaunaContent.type(kind).create(world);
             if(mob==null)continue;
-            mob.moveTo(sx,y+i*.7,sz,rng.nextFloat()*360F,0);
+            mob.moveTo(sx,sy,sz,rng.nextFloat()*360F,0);
             AABB box=mob.getBoundingBox();
             boolean loaded=true;
             for(int cx=Mth.floor(box.minX)>>4;cx<=Mth.floor(box.maxX)>>4;cx++)
                 for(int cz=Mth.floor(box.minZ)>>4;cz<=Mth.floor(box.maxZ)>>4;cz++)
-                    if(!world.hasChunkAt(new BlockPos(cx<<4,Mth.floor(y),cz<<4)))loaded=false;
-            if(!loaded||y+i*.7+kind.height>=world.getMaxBuildHeight()||!EndFlightRules.outer(sx,sz)||!world.noCollision(mob,box)||!world.getWorldBorder().isWithinBounds(box))continue;
+                    if(!world.hasChunkAt(new BlockPos(cx<<4,Mth.floor(sy),cz<<4)))loaded=false;
+            if(!loaded||sy+kind.height>=world.getMaxBuildHeight()||!EndFlightRules.outer(sx,sz)||!world.noCollision(mob,box)||!world.getWorldBorder().isWithinBounds(box))continue;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(mob.blockPosition()),MobSpawnType.NATURAL,null);
             world.addFreshEntity(mob);
         }

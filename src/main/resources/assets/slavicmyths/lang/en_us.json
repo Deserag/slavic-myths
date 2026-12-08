@@ -8324,4 +8324,10 @@
   "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Sky Whale calls",
   "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Sky Whale hurt",
   "subtitles.slavicmyths.end_fauna.sky_whale.death": "Sky Whale dies"
+,
+  "entity.slavicmyths.stonewalker": "Stonewalker",
+  "item.slavicmyths.stonewalker_spawn_egg": "Stonewalker Spawn Egg",
+  "subtitles.slavicmyths.end_fauna.stonewalker.ambient": "Stonewalker calls",
+  "subtitles.slavicmyths.end_fauna.stonewalker.hurt": "Stonewalker hurt",
+  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Stonewalker dies"
 }

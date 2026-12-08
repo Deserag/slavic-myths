@@ -27,7 +27,14 @@ public final class EndFlyingCreature extends PathfinderMob {
     private int restTicks,landingTicks;
     private Vec3 landing;
     public EndFlyingCreature(EntityType<? extends EndFlyingCreature> type,Level world,EndFaunaSpecies kind){
-        super(type,world);this.kind=kind;setNoGravity(true);xpReward=0;
+        super(type,world);this.kind=kind;setNoGravity(!kind.ground());xpReward=0;
+        if(kind.ground()){
+            goalSelector.addGoal(0,new net.minecraft.world.entity.ai.goal.FloatGoal(this));
+            goalSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.PanicGoal(this,1.25));
+            goalSelector.addGoal(2,new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this,.8));
+            goalSelector.addGoal(3,new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this,Player.class,8));
+            goalSelector.addGoal(4,new net.minecraft.world.entity.ai.goal.RandomLookAroundGoal(this));
+        }
     }
     public EndFaunaSpecies kind(){return kind;}
     public static AttributeSupplier.Builder attributes(EndFaunaSpecies k){
@@ -46,20 +53,21 @@ public final class EndFlyingCreature extends PathfinderMob {
     @Override protected float getSoundVolume(){return kind==EndFaunaSpecies.SKY_WHALE?2F:kind==EndFaunaSpecies.VOID_TURTLE?1.5F:kind==EndFaunaSpecies.SILVERWING?.5F:.85F;}
     @Override protected boolean shouldDespawnInPeaceful(){return kind.predator();}
     @Override public int getMaxSpawnClusterSize(){return kind.group;}
-    @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
+    @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return kind.ground()&&super.causeFallDamage(distance,multiplier,source);}
     @Override public boolean hurt(DamageSource source,float amount) {
         boolean ok=super.hurt(source,amount);
         if(ok&&!level().isClientSide&&kind==EndFaunaSpecies.VOID_RAY&&source.getEntity() instanceof LivingEntity living) {
             provoker=living.getUUID();anger=400;
         }
-        if(ok&&!level().isClientSide&&kind.damage==0){destination=null;landing=null;restTicks=0;entityData.set(PERCHED,false);setNoGravity(true);}
+        if(ok&&!level().isClientSide&&kind.damage==0&&!kind.ground()){destination=null;landing=null;restTicks=0;entityData.set(PERCHED,false);setNoGravity(true);}
         return ok;
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(provoker!=null&&anger>0){tag.putUUID("EndFaunaProvoker",provoker);tag.putInt("EndFaunaAnger",anger);}}
-    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);provoker=tag.hasUUID("EndFaunaProvoker")?tag.getUUID("EndFaunaProvoker"):null;anger=Math.clamp(tag.getInt("EndFaunaAnger"),0,400);setNoGravity(true);}
+    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);provoker=tag.hasUUID("EndFaunaProvoker")?tag.getUUID("EndFaunaProvoker"):null;anger=Math.clamp(tag.getInt("EndFaunaAnger"),0,400);setNoGravity(!kind.ground());}
     @Override public void aiStep() {
         super.aiStep();
         if(!(level() instanceof ServerLevel world)||!isAlive()||isNoAi())return;
+        if(kind.ground()){setNoGravity(false);return;}
         if(kind==EndFaunaSpecies.SILVERWING&&perchTick(world))return;
         setNoGravity(true);
         if(cooldown>0)cooldown--;
