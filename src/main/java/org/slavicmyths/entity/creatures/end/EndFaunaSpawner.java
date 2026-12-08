@@ -25,7 +25,7 @@ public final class EndFaunaSpawner {
         var rng=world.getRandom();
         var nearby=world.getEntitiesOfClass(EndFlyingCreature.class,player.getBoundingBox().inflate(112),EndFlyingCreature::isAlive);
         if(nearby.size()>=EndFlightRules.LOCAL_CAP)return;
-        int roll=rng.nextInt(100);
+        int roll=rng.nextInt(java.util.Arrays.stream(EndFaunaSpecies.values()).mapToInt(k->k.weight).sum());
         EndFaunaSpecies kind=EndFaunaSpecies.SILVERWING;
         for(var k:EndFaunaSpecies.values()){roll-=k.weight;if(roll<0){kind=k;break;}}
         if(kind.predator()&&world.getDifficulty()==Difficulty.PEACEFUL)return;
