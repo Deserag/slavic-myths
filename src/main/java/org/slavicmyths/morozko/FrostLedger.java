@@ -1,5 +1,6 @@
 package org.slavicmyths.morozko;
 import java.util.*;
+import org.slavicmyths.entity.boss.winter.persistence.WinterTrialRecovery;
 import net.minecraft.nbt.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.*;
@@ -21,6 +22,6 @@ public final class FrostLedger extends SavedData {
  private void prepare(ServerLevel w,UUID session,UUID player){var claims=compound(session(session),"Rewarded");if(claims.getBoolean(player.toString()))return;var n=player(player);var r=FrostRules.roll(!n.getBoolean("MirrorClaimed"),w.random.nextBoolean(),w.random.nextDouble());if(r.mirror())enqueue(player,new ItemStack(FrostContent.MIRROR.get()),w.registryAccess());enqueue(player,new ItemStack(r.resistance()?FrostContent.RESISTANCE.get():FrostContent.RUNE.get()),w.registryAccess());if(r.staff())enqueue(player,new ItemStack(FrostContent.STAFF.get()),w.registryAccess());enqueue(player,new ItemStack(FrostContent.HEART.get()),w.registryAccess());n.putBoolean("MirrorClaimed",true);n.putBoolean("Completed",true);n.putInt("Wins",n.getInt("Wins")+1);n.putLong("TrialReady",now(w)+FrostRules.WIN_CD);claims.putBoolean(player.toString(),true);setDirty();}
  public void progress(ServerPlayer p){if(player(p.getUUID()).getBoolean("Completed")){org.slavicmyths.content.accessories.FolkAccessoryItem.award(p,"endured_frost");org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:morozko_trial",4,true);}if(player(p.getUUID()).getBoolean("CancelledNotice")){p.sendSystemMessage(FrostContent.text("cancel"));player(p.getUUID()).remove("CancelledNotice");setDirty();}}
 
- public static FrostLedger load(CompoundTag tag,HolderLookup.Provider registry){var d=new FrostLedger();d.root=tag.copy();var sessions=d.root.getCompound("Sessions");for(String key:sessions.getAllKeys()){var n=sessions.getCompound(key);if(!n.getBoolean("Complete")&&!n.getBoolean("Cancelled")){n.putBoolean("Cancelled",true);if(n.hasUUID("Owner"))d.player(n.getUUID("Owner")).putBoolean("CancelledNotice",true);for(String player:n.getCompound("Participants").getAllKeys())d.player(UUID.fromString(player)).putBoolean("CancelledNotice",true);}}d.setDirty();return d;}
+ public static FrostLedger load(CompoundTag tag,HolderLookup.Provider registry){var d=new FrostLedger();d.root=tag.copy();WinterTrialRecovery.cancelUnfinished(d.root,d::player);d.setDirty();return d;}
  @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider registry){return root.copy();}
 }

@@ -1,5 +1,6 @@
 package org.slavicmyths.karachun;
 import java.util.*;
+import org.slavicmyths.entity.boss.winter.persistence.WinterTrialRecovery;
 import net.minecraft.nbt.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.*;
@@ -23,6 +24,6 @@ public final class NightLedger extends SavedData {
  private void prepare(ServerLevel w,UUID session,UUID player){var claims=compound(session(session),"Rewarded");if(claims.getBoolean(player.toString()))return;var n=player(player);var r=NightRules.roll(!n.getBoolean("BlackWingClaimed"),w.random.nextDouble(),NightConfig.value("scytheChance"));if(r.wing())enqueue(player,new ItemStack(NightContent.WING.get()),w.registryAccess());enqueue(player,new ItemStack(NightContent.RUNE.get()),w.registryAccess());if(r.scythe())enqueue(player,new ItemStack(NightContent.SCYTHE.get()),w.registryAccess());enqueue(player,new ItemStack(NightContent.SHARD.get()),w.registryAccess());n.putBoolean("BlackWingClaimed",true);n.putBoolean("Completed",true);n.putInt("Wins",n.getInt("Wins")+1);n.putLong("TrialReady",now(w)+0);claims.putBoolean(player.toString(),true);setDirty();}
  public void progress(ServerPlayer p){if(player(p.getUUID()).getBoolean("Completed")){org.slavicmyths.content.accessories.FolkAccessoryItem.award(p,"endured_last_night");org.slavicmyths.tales.TaleService.promote(p,"slavicmyths:karachun_trial",4,true);}if(player(p.getUUID()).getBoolean("CancelledNotice")){p.sendSystemMessage(NightContent.text("cancel"));player(p.getUUID()).remove("CancelledNotice");setDirty();}}
 
- public static NightLedger load(CompoundTag tag,HolderLookup.Provider registry){var d=new NightLedger();d.root=tag.copy();var sessions=d.root.getCompound("Sessions");for(String key:sessions.getAllKeys()){var n=sessions.getCompound(key);if(!n.getBoolean("Complete")&&!n.getBoolean("Cancelled")){n.putBoolean("Cancelled",true);if(n.hasUUID("Owner"))d.player(n.getUUID("Owner")).putBoolean("CancelledNotice",true);for(String player:n.getCompound("Participants").getAllKeys())d.player(UUID.fromString(player)).putBoolean("CancelledNotice",true);}}d.setDirty();return d;}
+ public static NightLedger load(CompoundTag tag,HolderLookup.Provider registry){var d=new NightLedger();d.root=tag.copy();WinterTrialRecovery.cancelUnfinished(d.root,d::player);d.setDirty();return d;}
  @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider registry){return root.copy();}
 }
