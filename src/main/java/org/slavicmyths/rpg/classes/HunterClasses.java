@@ -1,6 +1,7 @@
 package org.slavicmyths.rpg.classes;
 
 import java.util.*;
+import net.minecraft.nbt.CompoundTag;
 
 /** Hunter design catalog. No runtime registration until the combat and UI adapters are ready. */
 public final class HunterClasses {
@@ -53,5 +54,32 @@ public final class HunterClasses {
         }
     }
     public static List<Node> next(String id){return ALL.values().stream().filter(n->n.parent().equals(id)).toList();}
+    public static boolean owns(CompoundTag d){return BASE.equals(d.getString("Base"));}
+    public static Node current(CompoundTag d){return owns(d)?ALL.getOrDefault(d.getString("HunterClass"),ALL.get(BASE)):null;}
+    public static boolean available(CompoundTag d,String id){var n=current(d);return id.startsWith("hunter_")?n!=null&&n.skills().stream().anyMatch(s->s.id().equals(id)):n==null;}
+    public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var next=ALL.get(id);return n!=null&&next!=null&&next.parent().equals(n.id())&&(creative||d.getInt("Level")>=next.level());}
+    public static void initialize(CompoundTag d){
+        // Legacy migration is enabled with the complete runtime.
+        if(!owns(d)||d.getInt("HunterSchema")==1&&ALL.containsKey(d.getString("HunterClass")))return;
+        d.putInt("HunterSchema",1);
+        for(String key:List.of("First","Second","Third","Fourth","Ultimate","Active0","Active1","Active2","Passive","Passive2"))d.remove(key);
+        d.put("Ranks",new CompoundTag());d.put("Cooldowns",new CompoundTag());select(d,ALL.get(BASE));
+    }
+    public static void select(CompoundTag d,Node n){
+        for(var node:ALL.values())for(var skill:node.skills())d.getCompound("Ranks").remove(skill.id());
+        d.putString("HunterClass",n.id());d.remove("HunterCombat");d.remove("Active2");d.remove("Ultimate");
+        if(n.stage()>1)d.putString(List.of("","Base","First","Second","Third","Fourth").get(n.stage()),n.id());
+        String[] slots={"Active0","Active1","Passive","Passive2"};
+        for(int i=0;i<4;i++){var skill=n.skills().get(i);d.getCompound("Ranks").putInt(skill.id(),1);d.putString(slots[i],skill.id());}
+    }
+    static void registerSkills(Map<String,ClassDefinitions.Skill> m){
+        for(var n:ALL.values())for(var s:n.skills()){
+            int c=s.cooldown(),d=s.duration();double p=s.power();
+            m.put(s.id(),new ClassDefinitions.Skill(s.id(),BASE,s.active()?ClassDefinitions.Kind.ACTIVE:ClassDefinitions.Kind.PASSIVE,n.level(),"",0,n.id(),new int[]{c,c,c},new int[]{d,d,d},new double[]{16,16,16},new double[]{p,p,p}));
+        }
+    }
+    static void registerBranches(Map<String,ClassDefinitions.Branch> m){
+        for(var n:ALL.values())if(n.stage()>1)m.put(n.id(),new ClassDefinitions.Branch(n.id(),n.parent(),BASE,n.level(),n.skills().getFirst().id(),1));
+    }
     private HunterClasses(){}
 }

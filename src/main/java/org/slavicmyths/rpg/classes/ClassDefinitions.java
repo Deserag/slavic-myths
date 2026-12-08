@@ -16,7 +16,7 @@ public final class ClassDefinitions {
         @Override public int[] duration(){return duration.clone();}
         @Override public double[] range(){return range.clone();}
         @Override public double[] power(){return power.clone();}
-        public int maxRank(){return kind==Kind.EVOLUTION||id.startsWith("druzhinnik_")?1:3;}
+        public int maxRank(){return kind==Kind.EVOLUTION||(id.startsWith("druzhinnik_")||id.startsWith("hunter_"))?1:3;}
         public int cooldown(int rank){return cooldown[Math.max(0,Math.min(2,rank-1))];}
         public int duration(int rank){return duration[Math.max(0,Math.min(2,rank-1))];}
         public double range(int rank){return range[Math.max(0,Math.min(2,rank-1))];}
@@ -58,6 +58,7 @@ public final class ClassDefinitions {
         add(s,"ambush_master","razboinik",Kind.PASSIVE,10,"steady_aim",1,"",ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(.08,.12,.16));
         add(s,"survival_instinct","razboinik",Kind.PASSIVE,15,"light_step",1,"",ints(1200,1200,1200),ints(60,60,60),nums(0,0,0),nums(.10,.15,.20));
         DruzhinnikClasses.registerSkills(s);
+        HunterClasses.registerSkills(s);
         SKILLS=Collections.unmodifiableMap(s);
         var b=new LinkedHashMap<String,Branch>();
         branch(b,"volhv","vedun","vedun",10,"ward",1.1);branch(b,"koldun","vedun","vedun",10,"hex",1.1);
@@ -67,6 +68,7 @@ public final class ClassDefinitions {
         branch(b,"naletchik","ushkuinik","razboinik",25,"dash",1.15);branch(b,"strelok","ushkuinik","razboinik",25,"keen_eye",1.2);
         branch(b,"ataman","glavar","razboinik",25,"smoke",1.2);branch(b,"reznik","glavar","razboinik",25,"cold_blood",1.2);
         DruzhinnikClasses.registerBranches(b);
+        HunterClasses.registerBranches(b);
         BRANCHES=Collections.unmodifiableMap(b);
     }
     private static void add(Map<String,Skill>s,String id,String base,Kind kind,int level,String pre,int preRank,String branch,int[]cd,int[]duration,double[]range,double[]power){s.put(id,new Skill(id,base,kind,level,pre,preRank,branch,cd,duration,range,power));}
