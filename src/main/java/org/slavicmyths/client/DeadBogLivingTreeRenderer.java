@@ -32,7 +32,7 @@ public final class DeadBogLivingTreeRenderer extends MobRenderer<DeadBogLivingTr
         private final Random r;
         private final boolean willow;
         private final float scale;
-        private final ModelPart root,trunk,upper,crown,face,eyes;
+        private final ModelPart root,trunk,upper,crown,face,mask,eyes;
         private final ModelPart[] roots,knees,arms=new ModelPart[2],elbows=new ModelPart[2],shutters=new ModelPart[2];
         private final ModelPart[][] claws=new ModelPart[2][3];
         private int count;
@@ -86,8 +86,9 @@ public final class DeadBogLivingTreeRenderer extends MobRenderer<DeadBogLivingTr
                 else moss(fork,-2,-2.8F,0,4,10,13);
             }
             face=joint(upper,0,-6,-7);
-            box(face,64,64,-5,-8,-.4F,10,9,.7F);
-            box(face,64,64,-2.6F,-.5F,-.8F,5.2F,1.2F,.5F);
+            mask=joint(face,0,0,0);
+            box(mask,64,64,-5,-8,-.4F,10,9,.7F);
+            box(mask,64,64,-2.6F,-.5F,-.8F,5.2F,1.2F,.5F);
             eyes=joint(face,0,0,0);
             for(int i=0;i<2;i++){
                 int side=i==0?-1:1;
@@ -104,11 +105,11 @@ public final class DeadBogLivingTreeRenderer extends MobRenderer<DeadBogLivingTr
             }
         }
         private ModelPart joint(ModelPart parent,float x,float y,float z){
-            var part=g.part(128,128);part.setPos(x*scale,y*scale,z*scale);
+            var part=g.part(128,128);part.setPos(x,y,z);
             if(parent!=null)g.attach(parent,part);return part;
         }
         private void box(ModelPart p,int u,int v,float x,float y,float z,float w,float h,float d){
-            g.box(p,u,v,x*scale,y*scale,z*scale,w*scale,h*scale,d*scale);count++;
+            g.box(p,u,v,x,y,z,w,h,d);count++;
         }
         private void bark(ModelPart p,float x,float y,float z,float w,float h,float d,int cols,int rows){
             // Large cores use the low-UV bark region. Outer plates use small material patches.
@@ -144,15 +145,14 @@ public final class DeadBogLivingTreeRenderer extends MobRenderer<DeadBogLivingTr
         @Override public void setupAnim(DeadBogLivingTree e,float walk,float amount,float age,float yaw,float pitch){
             float partial=Mth.clamp(age-e.tickCount,0,1),awake=e.awakening(partial);
             // Root anchor is vanilla's 24 model units, independent of species scale.
-            root.y=24F;trunk.y=(-5-4*awake)*scale;
+            root.y=24F;root.xScale=root.yScale=root.zScale=scale;trunk.y=-5-4*awake;
             trunk.zRot=(willow?-.11F:.035F)*(1-awake*.4F);
             upper.zRot=(willow?.15F:-.04F)*(1-awake*.5F);
             crown.xRot=Mth.sin(age*.055F)*.025F*awake;
-            face.visible=awake>.58F;eyes.visible=face.visible;
-            // Hide only the inner face in dormancy, not the bark shutters.
-            face.visible=true;eyes.visible=awake>.58F;
+            // Hide the inner face and light in dormancy, not the bark shutters.
+            mask.visible=eyes.visible=awake>.58F;
             for(int i=0;i<2;i++){
-                int side=i==0?-1:1;shutters[i].x=side*(2.5F+3.1F*awake)*scale;
+                int side=i==0?-1:1;shutters[i].x=side*(2.5F+3.1F*awake);
                 shutters[i].yRot=side*awake*.55F;
             }
             float swing=0;
@@ -165,12 +165,16 @@ public final class DeadBogLivingTreeRenderer extends MobRenderer<DeadBogLivingTr
             }
             for(int i=0;i<2;i++){
                 int side=i==0?-1:1;
-                arms[i].zRot=side*(-1.0F+awake*1.22F);
+                int kind=e.attackKind();
+                float lift=willow&&kind==2?swing*.85F:0;
+                float grasp=kind==1?swing*.38F:0;
+                float sweep=kind==0?swing*(i==0?.85F:.42F):swing*.52F;
+                arms[i].zRot=side*(-1.0F+awake*(1.22F-lift));
                 arms[i].xRot=awake*(-.06F+swing*.32F);
-                arms[i].yRot=side*swing*.56F;
-                elbows[i].zRot=side*(-.40F+awake*.68F);
-                elbows[i].yRot=side*swing*.48F;
-                for(int k=0;k<3;k++)claws[i][k].zRot=side*awake*(.22F+swing*.28F+k*.08F);
+                arms[i].yRot=side*sweep;
+                elbows[i].zRot=side*(-.40F+awake*(.68F-lift*.45F));
+                elbows[i].yRot=side*(swing*.38F+grasp);
+                for(int k=0;k<3;k++)claws[i][k].zRot=side*awake*(.22F+grasp+swing*.28F+k*.08F);
             }
         }
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){root.render(pose,out,light,overlay,color);}
