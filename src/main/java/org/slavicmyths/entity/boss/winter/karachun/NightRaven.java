@@ -1,5 +1,8 @@
 package org.slavicmyths.entity.boss.winter.karachun;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
+import org.slavicmyths.combat.NativeAlliedDefenderIntent;
 import org.slavicmyths.karachun.NightConfig;
 import org.slavicmyths.karachun.NightContent;
 import org.slavicmyths.karachun.NightStatus;
@@ -13,7 +16,9 @@ import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.phys.*;
 import org.slavicmyths.morozko.FrostWorld;
 /** Bounded circling, staggered warning/dives and navigation around loaded obstacles. */
-public final class NightRaven extends PathfinderMob {
+public final class NightRaven extends PathfinderMob implements NativeAlliedDefenderIntent, NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return owner; }
+    @Override public boolean nativePlayerResponsible() { return allied(); }
  private static final EntityDataAccessor<Integer> STATE=SynchedEntityData.defineId(NightRaven.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Boolean> ALLY=SynchedEntityData.defineId(NightRaven.class,EntityDataSerializers.BOOLEAN);
  public UUID owner,session;private int slot,life,age;private long nextDive;private Vec3 divePoint;private boolean hit;
@@ -23,6 +28,7 @@ public final class NightRaven extends PathfinderMob {
  @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STATE,0);b.define(ALLY,false);}
  @Override protected void registerGoals(){}
  public int state(){return entityData.get(STATE);}public boolean allied(){return entityData.get(ALLY);}
+ @Override public boolean hasAlliedDefenderIntent(){return allied();}
  public void configure(Karachun boss,int index){owner=boss.getUUID();session=boss.session;slot=index;getAttribute(Attributes.MAX_HEALTH).setBaseValue(NightConfig.value("ravenHealth"));setHealth((float)NightConfig.value("ravenHealth"));nextDive=level().getGameTime()+60+index*25;}
  public void configure(ServerPlayer p,int index){owner=p.getUUID();slot=index;life=NightConfig.ticks("wingDuration");entityData.set(ALLY,true);nextDive=level().getGameTime()+20+index*30;}
  public LivingEntity master(){if(!(level() instanceof ServerLevel w)||owner==null)return null;var e=w.getEntity(owner);return e instanceof LivingEntity l?l:null;}

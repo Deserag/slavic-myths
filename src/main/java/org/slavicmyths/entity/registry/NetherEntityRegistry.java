@@ -63,4 +63,8 @@ public final class NetherEntityRegistry {
     public static EntityType<NetherSummonBoss> morova(){return EntityType.Builder.<NetherSummonBoss>of((t,w)->new NetherSummonBoss(t,w,NetherSummonBoss.MOROVA),MobCategory.MONSTER).sized(.88F,2.65F).clientTrackingRange(12).updateInterval(2).build("slavicmyths:morova_deva");}
 
     public static EntityType<NetherSummonBoss> trizna(){return EntityType.Builder.<NetherSummonBoss>of((t,w)->new NetherSummonBoss(t,w,NetherSummonBoss.TRIZNA),MobCategory.MONSTER).sized(1.18F,2.95F).fireImmune().clientTrackingRange(12).updateInterval(2).build("slavicmyths:trizna_prince");}
+
+    public static EntityType<org.slavicmyths.posad.PosadResidentEntity> posadResident() {
+        return EntityType.Builder.of(org.slavicmyths.posad.PosadResidentEntity::new, MobCategory.CREATURE).sized(.6F, 1.95F).fireImmune().clientTrackingRange(10).build("slavicmyths:posad_resident");
+    }
 }

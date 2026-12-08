@@ -36,4 +36,8 @@ public final class CreatureEntityRegistry {
     public static EntityType<RiverFish> carp(){return EntityType.Builder.<RiverFish>of((t,w)->new RiverFish(t,w,1),MobCategory.WATER_AMBIENT).sized(.65F,.5F).clientTrackingRange(8).build("slavicmyths:carp");}
     public static EntityType<RiverFish> crayfish(){return EntityType.Builder.<RiverFish>of((t,w)->new RiverFish(t,w,2),MobCategory.WATER_AMBIENT).sized(.45F,.2F).clientTrackingRange(8).build("slavicmyths:crayfish");}
     public static EntityType<NochnitsaEntity> nochnitsa(){return EntityType.Builder.<NochnitsaEntity>of(NochnitsaEntity::new,MobCategory.MONSTER).sized(.72F,2.15F).clientTrackingRange(12).updateInterval(1).build("slavicmyths:nochnitsa");}
+
+    public static EntityType<org.slavicmyths.entity.boss.water.ElderVodyanoy> elderVodyanoy() {
+        return EntityType.Builder.of(org.slavicmyths.entity.boss.water.ElderVodyanoy::new,MobCategory.MONSTER).sized(1.4F,2.35F).clientTrackingRange(10).build("slavicmyths:elder_vodyanoy");
+    }
 }

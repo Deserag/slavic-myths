@@ -1,12 +1,15 @@
 package org.slavicmyths.entity.boss.winter.morozko;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.morozko.FrostContent;
 import org.slavicmyths.morozko.FrostRules;
 import org.slavicmyths.morozko.FrostVisuals;
 
 import net.minecraft.world.entity.*;
 import net.minecraft.server.level.ServerLevel;
-public final class IceDouble extends Morozko {
+public final class IceDouble extends Morozko implements NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return owner; }
  public IceDouble(EntityType<? extends IceDouble> t,net.minecraft.world.level.Level w){super(t,w);setHealth(FrostRules.DOUBLE_HP);}
  public void dissolve(){if(phase()!=6){entityData.set(PHASE,6);entityData.set(AGE,0);getNavigation().stop();FrostContent.sound(this,"clone_break");}}
  public Morozko boss(){return level() instanceof ServerLevel w&&owner!=null&&w.getEntity(owner) instanceof Morozko b&&!(b instanceof IceDouble)?b:null;}

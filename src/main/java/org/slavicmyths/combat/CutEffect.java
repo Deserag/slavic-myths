@@ -1,8 +1,6 @@
 package org.slavicmyths.combat;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,7 +18,7 @@ import org.slavicmyths.registry.ModItems;
 /** One native effect instance per victim; its remaining duration is the only expiration clock. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class CutEffect extends MobEffect {
-    public static final TagKey<EntityType<?>> IMMUNE=TagKey.create(Registries.ENTITY_TYPE,ResourceLocation.fromNamespaceAndPath("slavicmyths","bleed_immune"));
+    public static final TagKey<EntityType<?>> IMMUNE=CombatEntityTags.BLEED_IMMUNE;
     private static final String OWNER="SlavicCutOwner",OWNER_NAME="SlavicCutOwnerName",PULSE="SlavicCutPulse";
     public CutEffect(){super(MobEffectCategory.HARMFUL,0x691C24);}
     public static boolean permitted(Player attacker,LivingEntity target){

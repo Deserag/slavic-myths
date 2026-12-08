@@ -14,6 +14,7 @@ MASK = re.compile(r'"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n
 PACKAGE = re.compile(r'\bpackage\s+([\w.]+)\s*;')
 IMPORT = re.compile(r'\bimport\s+(?:static\s+)?([\w.]+(?:\.\*)?)\s*;')
 QUALIFIED = re.compile(r'\borg\.slavicmyths(?:\.[A-Za-z_$][\w$]*)+')
+CLIENT_QUALIFIED = re.compile(r'\b(?:net\.minecraft\.client|net\.neoforged\.neoforge\.client)(?:\.[A-Za-z_$][\w$]*)*')
 EVENT = re.compile(r'@(?:[\w.]+\.)?(?:SubscribeEvent|EventBusSubscriber)\b|\.addListener\s*\(')
 PUBLIC_MUTABLE = re.compile(r'\bpublic\s+(?:(?:static|volatile|transient)\s+)*(?!final\b)[\w.<>\[\],?]+\s+\w+\s*(?:=|;)')
 
@@ -84,7 +85,8 @@ def analyze(root):
     for path, raw, clean, package in records:
         own = module(package)
         imports = IMPORT.findall(clean)
-        references = set(imports) | set(QUALIFIED.findall(IMPORT.sub('', PACKAGE.sub('', clean))))
+        body = IMPORT.sub('', PACKAGE.sub('', clean))
+        references = set(imports) | set(QUALIFIED.findall(body)) | set(CLIENT_QUALIFIED.findall(body))
         for name in sorted(references):
             if not name.startswith(PREFIX + '.'):
                 continue
@@ -101,7 +103,8 @@ def analyze(root):
         # A reference to any client package, including feature-local .client, is a candidate.
         if 'client' not in package.split('.'):
             targets = sorted(name for name in references if 'client' in name.split('.') and
-                             (name.startswith(PREFIX + '.') or name.startswith('net.minecraft.')))
+                             (name.startswith(PREFIX + '.') or name.startswith('net.minecraft.') or
+                              name.startswith('net.neoforged.neoforge.client')))
             if targets:
                 client.append({'file': path, 'references': targets})
         wild = [name for name in imports if name.endswith('.*')]

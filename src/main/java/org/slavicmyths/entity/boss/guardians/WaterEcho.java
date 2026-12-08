@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.guardians;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.entity.boss.guardians.rules.GuardianCombatRules;
 
 import java.util.UUID;
@@ -9,7 +11,8 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-public final class WaterEcho extends PathfinderMob implements Enemy {
+public final class WaterEcho extends PathfinderMob implements Enemy, NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return keeper; }
  public UUID keeper;private int life=GuardianCombatRules.ECHO_LIFE;
  public WaterEcho(EntityType<? extends WaterEcho> t,Level w){super(t,w);xpReward=0;}
  public static AttributeSupplier.Builder attributes(){return org.slavicmyths.entity.boss.guardians.rules.GuardianAttributes.echo();}

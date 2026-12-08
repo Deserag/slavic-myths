@@ -4,7 +4,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.slavicmyths.combat.CombatTargeting.Context;
 import org.slavicmyths.entity.ai.EntityCombatOwnership;
-import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import static org.slavicmyths.combat.CombatTargeting.PROTECTED;
 
 /** Physical, protected-target and native PvP admission; intent is evaluated separately. */
@@ -31,7 +30,7 @@ final class CombatAdmissionPolicy {
         if(owner instanceof Player player){
             if(target instanceof Player other&&(!player.canHarmPlayer(other)
                     ||player.getServer()!=null&&!player.getServer().isPvpAllowed()))return false;
-            if(target instanceof LandSpiritEntity spirit&&spirit.permits(player))return false;
+            if(target instanceof NativeSpiritCombatState spirit&&spirit.permits(player))return false;
         }
         return true;
     }

@@ -1,6 +1,7 @@
 package org.slavicmyths.entity.creatures.spirits;
 
 import org.slavicmyths.entity.ai.AttackTimeline;
+import org.slavicmyths.combat.NativeSpiritCombatState;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -24,7 +25,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Shared persistence and bounded encounter plumbing, not shared spirit AI. */
-public abstract class LandSpiritEntity extends PathfinderMob {
+public abstract class LandSpiritEntity extends PathfinderMob implements NativeSpiritCombatState {
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(LandSpiritEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(LandSpiritEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ATTACK_PHASE = SynchedEntityData.defineId(LandSpiritEntity.class, EntityDataSerializers.INT);

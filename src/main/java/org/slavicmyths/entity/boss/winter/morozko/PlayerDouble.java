@@ -1,5 +1,7 @@
 package org.slavicmyths.entity.boss.winter.morozko;
 
+import org.slavicmyths.entity.ai.NativeCompanionOwnership;
+
 import org.slavicmyths.morozko.FrostContent;
 import org.slavicmyths.morozko.FrostEvents;
 import org.slavicmyths.morozko.FrostMirrorProjectiles;
@@ -16,7 +18,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
-public final class PlayerDouble extends PathfinderMob {
+public final class PlayerDouble extends PathfinderMob implements NativeCompanionOwnership {
+    @Override public java.util.UUID nativeAffiliationOwner() { return owner(); }
+    @Override public boolean nativePlayerResponsible() { return true; }
  private static final EntityDataAccessor<String> OWNER_NAME=SynchedEntityData.defineId(PlayerDouble.class,EntityDataSerializers.STRING);
  private static final EntityDataAccessor<Boolean> LEFT=SynchedEntityData.defineId(PlayerDouble.class,EntityDataSerializers.BOOLEAN);
  private static final EntityDataAccessor<Optional<UUID>> OWNER=SynchedEntityData.defineId(PlayerDouble.class,EntityDataSerializers.OPTIONAL_UUID);
