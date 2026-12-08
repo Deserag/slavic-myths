@@ -125,10 +125,10 @@ public final class DeadBogMaster extends Monster {
         if(next!=old){
             entityData.set(FORM,next);
             getAttribute(Attributes.ARMOR).setBaseValue(next==2?15:9);
-            clear();enter(ACTIVE);cooldown=40;
+            if(state()!=DORMANT&&state()!=WAKING){clear();enter(ACTIVE);cooldown=40;}
             voice(DeadBogSounds.Cue.AWAKEN,1.6F);debris(world,35);
         }
-        int broken=DeadBogBossRules.brokenBranches(getHealth());
+        int broken=Math.max(broken(),DeadBogBossRules.brokenBranches(getHealth()));
         if(broken>broken()){entityData.set(BROKEN,broken);debris(world,24);voice(DeadBogSounds.Cue.HURT,1.2F);}
         bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
         bar.setName(getTypeName().copy().append(" • ").append(Component.translatable("deadbog.master.phase."+form())));
@@ -154,15 +154,20 @@ public final class DeadBogMaster extends Monster {
             stop();if(age(0)>=RECOVERY){clear();enter(ACTIVE);cooldown=DeadBogBossRules.cooldown(form());}return;
         }
         if(target==null){
-            stop();idle++;
-            if(tickCount%20==0&&position().distanceToSqr(home())>9)getNavigation().moveTo(home().x,home().y,home().z,.65);
+            if(idle++==0)clear();
+            if(position().distanceToSqr(home())>9){
+                if(tickCount%20==0)getNavigation().moveTo(home().x,home().y,home().z,.65);
+            }else stop();
             // Never heal or reset a completed phase when combat ends.
             if(idle>240&&position().distanceToSqr(home())<16){clear();enter(DORMANT);}
             return;
         }
         idle=0;if(cooldown>0)cooldown--;
-        if(tickCount%10==0&&horizontal(target.position())>12&&position().distanceToSqr(home())<LEASH*LEASH)
-            getNavigation().moveTo(target,form()==3?1.15:.85);
+        if(horizontal(target.position())<=12)stop();
+        else if(tickCount%10==0){
+            if(position().distanceToSqr(home())<LEASH*LEASH)getNavigation().moveTo(target,form()==3?1.15:.85);
+            else getNavigation().moveTo(home().x,home().y,home().z,.65);
+        }
         if(tickCount%24==0&&getDeltaMovement().horizontalDistanceSqr()>.003)voice(DeadBogSounds.Cue.STEP,1.3F);
         if(cooldown>0)return;
         if(air(target)&&skyCooldown==0&&horizontal(target.position())<=Skill.SKY_LASH.reach&&target.getY()-getY()<=36){
@@ -242,13 +247,13 @@ public final class DeadBogMaster extends Monster {
     public float deathAge(float partial){return deathTime+partial;}
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);tag.putInt("BogForm",form());tag.putBoolean("BogAwake",state()!=DORMANT);
-        tag.putInt("BogGroveUses",groveUses);tag.putInt("BogCursor",cursor);
+        tag.putInt("BogGroveUses",groveUses);tag.putInt("BogCursor",cursor);tag.putInt("BogBroken",broken());
         if(anchor!=null){tag.putDouble("BogX",anchor.x);tag.putDouble("BogY",anchor.y);tag.putDouble("BogZ",anchor.z);}
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
         int phase=Math.max(DeadBogBossRules.phase(getHealth()),Math.clamp(tag.getInt("BogForm"),1,3));
-        entityData.set(FORM,phase);entityData.set(BROKEN,DeadBogBossRules.brokenBranches(getHealth()));
+        entityData.set(FORM,phase);entityData.set(BROKEN,Math.max(Math.clamp(tag.getInt("BogBroken"),0,5),DeadBogBossRules.brokenBranches(getHealth())));
         getAttribute(Attributes.ARMOR).setBaseValue(phase==1?18:phase==2?15:9);
         groveUses=Math.clamp(tag.getInt("BogGroveUses"),0,2);cursor=Math.max(0,tag.getInt("BogCursor"));
         if(tag.contains("BogX"))anchor=new Vec3(tag.getDouble("BogX"),tag.getDouble("BogY"),tag.getDouble("BogZ"));

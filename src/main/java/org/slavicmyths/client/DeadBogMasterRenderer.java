@@ -33,7 +33,7 @@ public final class DeadBogMasterRenderer extends MobRenderer<DeadBogMaster,DeadB
         private final Random r;
         private final boolean willow=true;
         private final float scale;
-        private final ModelPart root,trunk,upper,crown,face,mask,eyes,heart;
+        private final ModelPart root,trunk,upper,crown,face,mask,eyes,heart,heartGlow;
         private final ModelPart[] crownTips=new ModelPart[12],heartCover=new ModelPart[2];
         private final ModelPart[] roots,knees,arms=new ModelPart[2],elbows=new ModelPart[2],shutters=new ModelPart[2];
         private final ModelPart[][] claws=new ModelPart[2][3];
@@ -100,7 +100,8 @@ public final class DeadBogMasterRenderer extends MobRenderer<DeadBogMaster,DeadB
             }
             heart=joint(trunk,0,-12,-9.6F);
             box(heart,64,64,-5,-5,-.4F,10,10,.5F);
-            for(int i=0;i<5;i++)box(heart,96,80,-3+(i%2)*2,-3+i*.8F,-1,4,3,.9F);
+            heartGlow=joint(heart,0,0,0);
+            for(int i=0;i<5;i++)box(heartGlow,96,80,-3+(i%2)*2,-3+i*.8F,-1,4,3,.9F);
             for(int i=0;i<2;i++){
                 int side=i==0?-1:1;
                 heartCover[i]=joint(trunk,side*3,-12,-10.2F);
@@ -197,7 +198,12 @@ public final class DeadBogMasterRenderer extends MobRenderer<DeadBogMaster,DeadB
         }
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){root.render(pose,out,light,overlay,color);}
         void renderEyes(PoseStack pose,VertexConsumer out){
-            pose.pushPose();root.translateAndRotate(pose);trunk.translateAndRotate(pose);upper.translateAndRotate(pose);
+            pose.pushPose();root.translateAndRotate(pose);trunk.translateAndRotate(pose);
+            if(heart.visible){
+                pose.pushPose();heart.translateAndRotate(pose);
+                heartGlow.render(pose,out,15728880,OverlayTexture.NO_OVERLAY,0xFFFFFFFF);pose.popPose();
+            }
+            upper.translateAndRotate(pose);
             face.translateAndRotate(pose);eyes.render(pose,out,15728880,OverlayTexture.NO_OVERLAY,0xFFFFFFFF);pose.popPose();
         }
     }
