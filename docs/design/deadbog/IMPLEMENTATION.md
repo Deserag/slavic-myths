@@ -71,3 +71,7 @@ Native giant entity (8x20 body collision, 1300 HP via shared uncapped health hel
 ### Slice 11a — boss state/visual audit
 
 Static model count 4048 cuboids, not a measured runtime frame budget. Preserves branch loss across saves, avoids resetting navigation every idle tick, keeps awakening intact across threshold damage, renders the phase-three heart's red core at full brightness separately from bark. Checked 1301 integral HP values for phase and branch count ranges in an offline calculation; Java compilation and actual rendering still pending. Initial natural spawn placement is intentionally strict and may be too rare in existing terrain. The boss's silhouette and particle telegraphs require game review.
+
+## Slice 12 — approved regional items
+
+Nine approved inventory materials/trophies with transparent 32x32 sprites adapted directly from the reference sheet; item models, bilingual names, rarity/stack properties, creative catalog, loot integration, bottle capture and one-time shrine reward. No weapons, armor or combat effects. See ITEMS.md for exact preliminary sources. Texture blobs match verified locally generated PNG hashes; JSON syntax checked. Java compilation and in-game appearance/obtaining checks pending.

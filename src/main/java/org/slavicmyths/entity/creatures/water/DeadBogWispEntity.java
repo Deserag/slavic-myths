@@ -43,6 +43,17 @@ public final class DeadBogWispEntity extends PathfinderMob {
     @Override protected boolean shouldDespawnInPeaceful(){return true;}
     @Override public int getMaxSpawnClusterSize(){return 2;}
     @Override public boolean isPushable(){return false;}
+    @Override protected net.minecraft.world.InteractionResult mobInteract(Player player,net.minecraft.world.InteractionHand hand){
+        var held=player.getItemInHand(hand);
+        if(!isAlive()||player.isSpectator()||!held.is(net.minecraft.world.item.Items.GLASS_BOTTLE))
+            return super.mobInteract(player,hand);
+        if(level().isClientSide)return net.minecraft.world.InteractionResult.SUCCESS;
+        var captured=new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.DEADBOG_CAPTURED_WISP.get());
+        player.setItemInHand(hand,net.minecraft.world.item.ItemUtils.createFilledResult(held,player,captured));
+        playSound(net.minecraft.sounds.SoundEvents.BOTTLE_FILL,0.8F,1.1F);
+        discard(); // capture is not death; no death loot or duplicate reward
+        return net.minecraft.world.InteractionResult.CONSUME;
+    }
     @Override public void aiStep(){
         super.aiStep();
         if(level().isClientSide){

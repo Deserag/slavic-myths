@@ -33,7 +33,11 @@ public final class DeadBogShrineCleansing {
             if (!world.setBlock(pos,DeadBogContent.get("deadbog_stone_carved").defaultBlockState(),3)) return Result.FAIL;
             piece.markCleansed();
             chunk.setUnsaved(true);
-            if (!player.isCreative()) powder.shrink(1);
+            if (!player.isCreative()) {
+                powder.shrink(1);
+                var reward=new ItemStack(org.slavicmyths.registry.ModItems.DEADBOG_SHRINE_SHARD.get());
+                if (!player.getInventory().add(reward) && !reward.isEmpty()) player.drop(reward,false);
+            }
             world.playSound(null,pos,Quest185Content.SOUNDS.get("purify").get(),SoundSource.PLAYERS,0.65F,1.0F);
             world.sendParticles(Quest185Content.GREEN.get(),pos.getX()+0.5,pos.getY()+1.0,pos.getZ()+0.5,22,0.6,0.45,0.6,0.02);
             player.displayClientMessage(Component.translatable("message.slavicmyths.deadbog.shrine_cleansed"),true);

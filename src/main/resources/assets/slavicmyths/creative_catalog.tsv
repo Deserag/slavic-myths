@@ -55,6 +55,15 @@ netherite_flail_ball	resources	components_netherite
 old_button	resources	ordinary_trophies
 old_hook	resources	ordinary_trophies
 pearl_fragment	resources	ordinary_trophies
+deadbog_heart	resources	deadbog
+deadbog_captured_wisp	resources	deadbog
+deadbog_living_root	resources	deadbog
+deadbog_bolotnik_bark	resources	deadbog
+deadbog_glowing_spore	resources	deadbog
+deadbog_willow_bundle	resources	deadbog
+deadbog_heartwood_resin	resources	deadbog
+deadbog_shrine_shard	resources	deadbog
+deadbog_cursed_seed	resources	deadbog
 kikimora_lock	resources	ordinary_trophies
 noon_ear	resources	ordinary_trophies
 upyr_fang	resources	ordinary_trophies
