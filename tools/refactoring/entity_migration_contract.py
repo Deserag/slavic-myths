@@ -194,6 +194,24 @@ def restore_boss_threat_slice(source):
     return source
 
 
+def restore_savanna_animal_factories(path, source):
+    if path != "src/main/java/org/slavicmyths/registry/ModEntities.java":
+        return source
+    owner = "org.slavicmyths.entity.registry.SavannaAnimalEntityRegistry"
+    factory = (ROOT / source_path(owner)).read_text(encoding="utf-8")
+    def expression(method):
+        match = re.search(r"\b" + method + r"\([^\n]*\) \{\n\s*return ([^\n]+);\n\s*\}", factory)
+        assert match, f"Missing savanna factory: {method}"
+        return match.group(1)
+    for entity_id, method in (("steppe_pack_jackal", "packJackal"), ("black_hyena", "blackHyena"), ("hyena_bodyguard", "hyenaBodyguard"), ("hyena_retinue", "hyenaRetinue")):
+        current = f'ENTITIES.register("{entity_id}",{owner}::{method})'
+        assert source.count(current) == 1, current
+        source = source.replace(current, f'ENTITIES.register("{entity_id}",()->{expression(method)})')
+    current = f"ENTITIES.register(kind.id,()->{owner}.animal(kind,width,height))"
+    assert source.count(current) == 1, current
+    return source.replace(current, f"ENTITIES.register(kind.id,()->{expression('animal')})")
+
+
 def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     rows = manifest["migrations"]
@@ -279,6 +297,7 @@ def main():
         path = row["path"]
         before = original(row["baseline"], path)
         after = restore_content(path, (ROOT / path).read_text(encoding="utf-8"))
+        after = restore_savanna_animal_factories(path, after)
         after = restore_badlands_registry(path, after)
         after = restore_poloz_registry(path, after)
         after = restore_gorynych(path, after)
