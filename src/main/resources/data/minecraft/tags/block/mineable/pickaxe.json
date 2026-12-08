@@ -222,6 +222,14 @@
     "slavicmyths:forgotten_growth",
     "slavicmyths:forgotten_stone_slab",
     "slavicmyths:forgotten_stone_stairs",
-    "slavicmyths:forgotten_stone_wall"
+    "slavicmyths:forgotten_stone_wall",
+    "slavicmyths:compacted_star_sand",
+    "slavicmyths:star_stone",
+    "slavicmyths:crystal_slate",
+    "slavicmyths:star_ore",
+    "slavicmyths:star_crystal_growth",
+    "slavicmyths:star_stone_slab",
+    "slavicmyths:star_stone_stairs",
+    "slavicmyths:star_stone_wall"
   ]
 }

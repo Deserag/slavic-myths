@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/star_stone",
+    "top": "slavicmyths:block/star_stone",
+    "side": "slavicmyths:block/star_stone"
+  }
+}
