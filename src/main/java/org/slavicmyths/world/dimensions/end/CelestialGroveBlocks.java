@@ -15,7 +15,7 @@ public final class CelestialGroveBlocks {
     public static final DeferredHolder<Block,Block> POROUS=add("porous_grove_stone",()->new Block(stone()));
     public static final DeferredHolder<Block,Block> OVERGROWN=add("overgrown_grove_stone",()->new Block(stone()));
     public static final DeferredHolder<Block,Block> MOSS=add("luminous_grove_moss",()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).lightLevel(s->2)));
-    public static final DeferredHolder<Block,Block> ROOT=add("grove_roots",()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
+    public static final DeferredHolder<Block,Block> ROOT=add("grove_roots",()->new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
     public static final DeferredHolder<Block,Block> LOG=add("grove_log",()->new GroveLogBlock(false,false));
     public static final DeferredHolder<Block,Block> PLANKS=add("grove_planks",()->new Block(wood()));
     public static final DeferredHolder<Block,Block> SLAB=add("grove_slab",()->new SlabBlock(wood()));
