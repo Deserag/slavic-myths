@@ -141,35 +141,15 @@ public final class FirstShipNetwork {
         });
         registrar.playToServer(PlaceCargo.TYPE, PlaceCargo.CODEC, (packet, context) ->
                 context.enqueueWork(() -> {
-                    if (!(context.player() instanceof ServerPlayer player)
-                            || !player.isAlive() || player.isSpectator()
-                            || packet.hand() < 0 || packet.hand() > 1) return;
-                    if (!(player.level().getEntity(packet.shipId())
-                            instanceof FirstShipEntity ship)
-                            || ship.isRemoved() || !ship.isMoving()
-                            || ship.level() != player.level()) return;
-                    ship.placeMovingCargo(player,
-                            new BlockPos(packet.x(), packet.y(), packet.z()),
-                            packet.hand() == 0 ? InteractionHand.MAIN_HAND
-                                    : InteractionHand.OFF_HAND);
+                    ShipCargoPacketHandler.place(context.player(), packet);
                 }));
         registrar.playToServer(UseMovingDoor.TYPE, UseMovingDoor.CODEC, (packet, context) ->
                 context.enqueueWork(() -> {
-                    if (!(context.player() instanceof ServerPlayer player)
-                            || !player.isAlive() || player.isSpectator()) return;
-                    if (player.level().getEntity(packet.shipId()) instanceof FirstShipEntity ship
-                            && ship.level() == player.level())
-                        ship.useMovingDoor(player,
-                                new BlockPos(packet.x(), packet.y(), packet.z()));
+                    ShipCargoPacketHandler.door(context.player(), packet);
                 }));
         registrar.playToServer(BreakMovingBlock.TYPE, BreakMovingBlock.CODEC,
                 (packet, context) -> context.enqueueWork(() -> {
-                    if (!(context.player() instanceof ServerPlayer player)
-                            || !player.isAlive()) return;
-                    if (player.level().getEntity(packet.shipId()) instanceof FirstShipEntity ship
-                            && ship.level() == player.level())
-                        ship.breakMovingBlock(player,
-                                new BlockPos(packet.x(), packet.y(), packet.z()));
+                    ShipCargoPacketHandler.breakBlock(context.player(), packet);
                 }));
         registrar.playToServer(Command.TYPE, Command.CODEC, (packet, context) ->
                 context.enqueueWork(() -> {
