@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 import org.slavicmyths.entity.ai.EntityCombatOwnership;
 import org.slavicmyths.entity.boss.shared.EntityEncounterPolicy;
+import org.slavicmyths.village.SettlementCombatPolicy;
 
 /** Local combat/control policy. No faction manager or global entity scans. */
 public final class CombatTargeting {
@@ -66,9 +67,8 @@ public final class CombatTargeting {
         if(e.getType().is(PROXY))return Intent.NEUTRAL;
         // Explicit biome roles precede Enemy/tag fallbacks. Traits must not provoke neutrals.
         if(e instanceof NativeBiomeCombatIntent nativeRole)return nativeRole.biomeCombatIntent();
-        if(e instanceof org.slavicmyths.industry.ChudPerson p)return p.role()==3?Intent.DEFENDER:Intent.PEACEFUL;
-        if(e instanceof net.minecraft.world.entity.npc.Villager v)return org.slavicmyths.military.Military.guard(v)?Intent.DEFENDER:Intent.PEACEFUL;
-        if(e instanceof net.minecraft.world.entity.npc.WanderingTrader)return Intent.PEACEFUL;
+        Intent settlementRole=SettlementCombatPolicy.intent(e);
+        if(settlementRole!=null)return settlementRole;
         if(e instanceof org.slavicmyths.entity.boss.underground.EncounterMob m&&m.combatNeutral()&&m.getTarget()==null)return Intent.NEUTRAL;
         if(e instanceof net.minecraft.world.entity.animal.IronGolem)return Intent.DEFENDER;
         if(e instanceof NeutralMob n)return n.getRemainingPersistentAngerTime()>0?Intent.HOSTILE:Intent.NEUTRAL;
@@ -82,10 +82,10 @@ public final class CombatTargeting {
         return Intent.NEUTRAL;
     }
     private static boolean threatening(LivingEntity observer,LivingEntity target){
-        if(observer instanceof org.slavicmyths.industry.ChudPerson chud&&chud.recordedAggressor(target))return true;
+        if(SettlementCombatPolicy.recordedAggressor(observer,target))return true;
         if(target instanceof Mob m&&m.getTarget()!=null){var victim=m.getTarget();if(victim==observer||allied(observer,victim))return true;
-            if(observer instanceof org.slavicmyths.industry.ChudPerson a&&victim instanceof org.slavicmyths.industry.ChudPerson b)return a.sameSettlement(b);
-            if(observer instanceof net.minecraft.world.entity.npc.Villager||observer instanceof net.minecraft.world.entity.animal.IronGolem)return victim instanceof net.minecraft.world.entity.npc.AbstractVillager;
+            Boolean settlementThreat=SettlementCombatPolicy.threatToResident(observer,victim);
+            if(settlementThreat!=null)return settlementThreat;
         }
         return observer.getLastHurtByMob()==target&&observer.tickCount-observer.getLastHurtByMobTimestamp()<=1200;
     }
