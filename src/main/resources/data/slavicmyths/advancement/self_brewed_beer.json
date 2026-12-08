@@ -10,7 +10,7 @@
     ]
   ],
   "rewards": {},
-  "parent": "slavicmyths:kitchen_meal",
+  "parent": "slavicmyths:tab_crafting",
   "display": {
     "icon": {
       "id": "slavicmyths:wooden_mug"

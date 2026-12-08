@@ -10,10 +10,14 @@ Art direction: Minecraft-style 32x32 transparent pixel sprites, readable at 16x1
 - [ ] Verify vanilla smithing dispatch and normal/shift-click armorer crafting, persistence, no creative credit
 - [ ] Complete unique pixel sprites and icon registration/rendering
 - [ ] Audit all existing IDs and exact boss victory hooks, including swamp and End
-- [ ] Five visual branches and catalog of all agreed achievements
+- [x] Five independent vanilla tab roots and matching book category routing (initial existing graph)
+- [ ] Complete catalog of all agreed achievements and final individual placement
 - [ ] Composite and terminal achievements, event-driven progress
 - [ ] Update generation and verification contracts, preserve old save data
 - [ ] Book UI and bilingual localization
 - [ ] Java 21 build and multiplayer game tests
 
-The first two challenges are additive and deliberately do not overwrite v3 criteria. Their visual parent is provisional (root) until the fifth branch is arranged. Legacy v3 verification has fixed 75-card assumptions; it is historical, not a valid v4 acceptance test.
+The first two challenges are additive and deliberately do not overwrite v3 criteria. Their visual parent is now the crafting/magic tab. The tab-root icons are temporary existing items; the approved custom sprite catalog and visual acceptance remain outstanding. Legacy v3 verification has fixed 75-card assumptions; it is historical, not a valid v4 acceptance test.
+
+## Five-tab slice
+Existing `root` retains its ID and first-join criterion; four additive roots have no toast or chat broadcast. Only visual parents/display were edited on existing achievements. The book recognizes all five roots. Linen, brewing, ritual and both armor collections are initially routed to crafting/magic; final placement remains subject to full catalog reconciliation. No recipe, reward, criterion or boss behavior change. Static assertions were added; Java/CI and Minecraft gameplay have not been run for this slice.
