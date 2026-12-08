@@ -81,6 +81,7 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.creatures.water.DeadBogWispEntity>> DEADBOG_WISP=ENTITIES.register("deadbog_wisp",()->EntityType.Builder.of(org.slavicmyths.entity.creatures.water.DeadBogWispEntity::new,MobCategory.MONSTER).sized(.45F,.65F).clientTrackingRange(8).build("slavicmyths:deadbog_wisp"));
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.world.regions.deadbog.DeadBogLivingTree>> CURSED_TREE=ENTITIES.register("cursed_tree",()->EntityType.Builder.of(org.slavicmyths.world.regions.deadbog.DeadBogLivingTree::new,MobCategory.MONSTER).sized(2.2F,5.0F).clientTrackingRange(12).build("slavicmyths:cursed_tree"));
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.world.regions.deadbog.DeadBogLivingTree>> AWAKENED_WILLOW=ENTITIES.register("awakened_willow",()->EntityType.Builder.of(org.slavicmyths.world.regions.deadbog.DeadBogLivingTree::new,MobCategory.MONSTER).sized(3.0F,9.0F).clientTrackingRange(14).build("slavicmyths:awakened_willow"));
+    public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.deadbog.DeadBogMaster>> DEADBOG_MASTER=ENTITIES.register("deadbog_master",()->EntityType.Builder.of(org.slavicmyths.entity.boss.deadbog.DeadBogMaster::new,MobCategory.MONSTER).sized(8F,20F).clientTrackingRange(16).build("slavicmyths:deadbog_master"));
 
     public static final DeferredHolder<EntityType<?>,EntityType<org.slavicmyths.entity.boss.story.wolf.GreyWolf>> GREY_WOLF=ENTITIES.register("grey_wolf",()->EntityType.Builder.of(org.slavicmyths.entity.boss.story.wolf.GreyWolf::new,MobCategory.CREATURE).sized(2.2F,3.5F).clientTrackingRange(16).build("slavicmyths:grey_wolf"));
 
@@ -121,6 +122,7 @@ public final class ModEntities {
         event.put(DEADBOG_WISP.get(),org.slavicmyths.entity.creatures.water.DeadBogWispEntity.attributes().build());
         event.put(CURSED_TREE.get(),org.slavicmyths.world.regions.deadbog.DeadBogLivingTree.attributes(false).build());
         event.put(AWAKENED_WILLOW.get(),org.slavicmyths.world.regions.deadbog.DeadBogLivingTree.attributes(true).build());
+        event.put(DEADBOG_MASTER.get(),org.slavicmyths.entity.boss.deadbog.DeadBogMaster.attributes().build());
         event.put(KIKIMORA.get(), org.slavicmyths.entity.creatures.spirits.KikimoraEntity.attributes().build());
         event.put(POLUDNITSA.get(), org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity.attributes().build());
         event.put(POLEVIK.get(), org.slavicmyths.entity.creatures.spirits.PolevikEntity.attributes().build());

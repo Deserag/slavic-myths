@@ -27,6 +27,12 @@
       "weight": 3,
       "minCount": 1,
       "maxCount": 1
+    },
+    {
+      "type": "slavicmyths:deadbog_master",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
     }
   ]
 }

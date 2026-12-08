@@ -366,6 +366,7 @@ public final class ModItems {
     public static final DeferredHolder<Item,Item> BOLOTNIK_SPAWN_EGG=egg("bolotnik_spawn_egg",ModEntities.BOLOTNIK,0x343529,0x657144);
     public static final DeferredHolder<Item,Item> CURSED_TREE_SPAWN_EGG=egg("cursed_tree_spawn_egg",ModEntities.CURSED_TREE,0x4c3328,0x697e39);
     public static final DeferredHolder<Item,Item> AWAKENED_WILLOW_SPAWN_EGG=egg("awakened_willow_spawn_egg",ModEntities.AWAKENED_WILLOW,0x575032,0x8c9a3e);
+    public static final DeferredHolder<Item,Item> DEADBOG_MASTER_SPAWN_EGG=egg("deadbog_master_spawn_egg",ModEntities.DEADBOG_MASTER,0x382c23,0xa43c46);
     public static final DeferredHolder<Item,Item> DEADBOG_WISP_SPAWN_EGG=egg("deadbog_wisp_spawn_egg",ModEntities.DEADBOG_WISP,0x28594d,0x9de8d1);
     public static final DeferredHolder<Item, Item> VODYANOY_SPAWN_EGG=egg("vodyanoy_spawn_egg",ModEntities.VODYANOY,0x59695d,0x8f9364),RUSALKA_SPAWN_EGG=egg("rusalka_spawn_egg",ModEntities.RUSALKA,0xc3d1c7,0x3e5749);
     public static final DeferredHolder<Item, Item> POOL_PEARL=ITEMS.register("pool_pearl",()->new Item(properties().rarity(Rarity.RARE)));

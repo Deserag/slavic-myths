@@ -587,6 +587,7 @@ earth_servant_spawn_egg	mobs	elite
 bolotnik_spawn_egg	mobs	elite
 cursed_tree_spawn_egg	mobs	deadbog
 awakened_willow_spawn_egg	mobs	deadbog
+deadbog_master_spawn_egg	mobs	deadbog
 deadbog_wisp_spawn_egg	mobs	deadbog
 desert_ant_spawn_egg	mobs	hostile
 flying_desert_ant_spawn_egg	mobs	hostile

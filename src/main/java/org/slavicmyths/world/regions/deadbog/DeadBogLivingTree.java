@@ -81,6 +81,10 @@ public final class DeadBogLivingTree extends PathfinderMob {
         return e instanceof Player p&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()
             &&distanceToSqr(p)<(willow()?26*26:20*20);
     }
+    public boolean awakenFromMaster(Player target){
+        if(level().isClientSide||phase()!=DORMANT||!valid(target)||!hasLineOfSight(target))return false;
+        setTarget(target);wake();return true;
+    }
     private void wake(){idle=0;enter(WAKING);sound(DeadBogSounds.Cue.AWAKEN,1.0F);}
     private void stop(){getNavigation().stop();Vec3 v=getDeltaMovement();setDeltaMovement(0,v.y,0);}
     private double reach(){return willow()?9.0:4.7;}

@@ -10270,5 +10270,12 @@
   "deadbog.awakened_willow.death": {"subtitle":"subtitles.slavicmyths.deadbog.awakened_willow.death","sounds":[{"name":"minecraft:block.roots.break","type":"event","pitch":0.63,"volume":1}]},
   "deadbog.deadbog_wisp.ambient": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.ambient","sounds":[{"name":"minecraft:block.amethyst_block.chime","type":"event","pitch":0.78,"volume":0.3}]},
   "deadbog.deadbog_wisp.hurt": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.hurt","sounds":[{"name":"minecraft:block.amethyst_cluster.hit","type":"event","pitch":1.25,"volume":0.5}]},
-  "deadbog.deadbog_wisp.death": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.death","sounds":[{"name":"minecraft:block.amethyst_cluster.break","type":"event","pitch":1.35,"volume":0.55}]}
+  "deadbog.deadbog_wisp.death": {"subtitle":"subtitles.slavicmyths.deadbog.deadbog_wisp.death","sounds":[{"name":"minecraft:block.amethyst_cluster.break","type":"event","pitch":1.35,"volume":0.55}]},
+  "deadbog.master.awaken": {"subtitle":"subtitles.slavicmyths.deadbog.master.awaken","sounds":[{"name":"minecraft:block.wooden_door.open","type":"event","pitch":0.45,"volume":1}]},
+  "deadbog.master.ambient": {"subtitle":"subtitles.slavicmyths.deadbog.master.ambient","sounds":[{"name":"minecraft:block.wooden_door.close","type":"event","pitch":0.5,"volume":0.7}]},
+  "deadbog.master.step": {"subtitle":"subtitles.slavicmyths.deadbog.master.step","sounds":[{"name":"minecraft:block.wood.step","type":"event","pitch":0.48,"volume":1}]},
+  "deadbog.master.windup": {"subtitle":"subtitles.slavicmyths.deadbog.master.windup","sounds":[{"name":"minecraft:block.wooden_trapdoor.open","type":"event","pitch":0.52,"volume":0.9}]},
+  "deadbog.master.attack": {"subtitle":"subtitles.slavicmyths.deadbog.master.attack","sounds":[{"name":"minecraft:block.wood.break","type":"event","pitch":0.48,"volume":1}]},
+  "deadbog.master.hurt": {"subtitle":"subtitles.slavicmyths.deadbog.master.hurt","sounds":[{"name":"minecraft:block.wood.hit","type":"event","pitch":0.55,"volume":0.9}]},
+  "deadbog.master.death": {"subtitle":"subtitles.slavicmyths.deadbog.master.death","sounds":[{"name":"minecraft:block.roots.break","type":"event","pitch":0.5,"volume":1}]}
 }
