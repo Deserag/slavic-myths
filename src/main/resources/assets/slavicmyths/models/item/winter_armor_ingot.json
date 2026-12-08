@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "slavicmyths:item/winter_steel_ingot"
-  }
+  "parent": "slavicmyths:item/winter_steel_ingot"
 }
