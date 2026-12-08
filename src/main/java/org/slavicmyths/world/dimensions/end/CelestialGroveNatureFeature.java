@@ -28,6 +28,7 @@ public final class CelestialGroveNatureFeature extends Feature<NoneFeatureConfig
                     for(int y=tree.y()+tree.height()+5;y>=tree.y();y--) {
                         if(col!=null&&col.solid(y)) continue;
                         var part=tree.partAt(x,y,z);
+                        if(part==CelestialTreeLayout.Part.ROOT && (col==null || y!=col.topY()+1)) continue;
                         var state=treeState(tree,part);
                         if(state!=null) placed|=EndNaturePlacement.placeIfAir(world,new BlockPos(x,y,z),state);
                     }

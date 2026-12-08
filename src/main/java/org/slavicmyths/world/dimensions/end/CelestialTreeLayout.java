@@ -20,8 +20,8 @@ public final class CelestialTreeLayout {
             if(dy<=3 && ((az<=1&&ax<=5)||(ax<=1&&az<=5)) && dy<=Math.max(0,3-Math.max(ax,az)/2))
                 return Part.ROOT;
             if(species!=Species.SPIRE && dy>=height-7 && dy<=height) {
-                if(az==0&&ax<=radius-2&&dy==height-7+ax/2) return Part.BRANCH_X;
-                if(ax==0&&az<=radius-2&&dy==height-7+az/2) return Part.BRANCH_Z;
+                if(az==0&&ax<=radius-2&&(dy==height-7+ax/2 || ax>0&&ax%2==0&&dy==height-8+ax/2)) return Part.BRANCH_X;
+                if(ax==0&&az<=radius-2&&(dy==height-7+az/2 || az>0&&az%2==0&&dy==height-8+az/2)) return Part.BRANCH_Z;
             }
             double d2=dx*dx+dz*dz;
             if(species==Species.SPIRE) {
