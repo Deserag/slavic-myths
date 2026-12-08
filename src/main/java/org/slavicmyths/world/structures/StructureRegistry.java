@@ -9,6 +9,8 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slavicmyths.world.regions.deadbog.DeadBogSiteStructure;
+import org.slavicmyths.world.regions.deadbog.DeadBogSitePiece;
 import org.slavicmyths.swamp.SwampPiece;
 import org.slavicmyths.swamp.SwampStructure;
 import org.slavicmyths.worldgen.LandFoundationPiece;
@@ -41,6 +43,13 @@ public final class StructureRegistry {
             SWAMP_TYPES.put(id, STRUCTURES.register(id, () -> () -> SwampStructure.codec(id)));
         }
     }
+
+    public static final DeferredHolder<StructureType<?>, StructureType<DeadBogSiteStructure>> DEADBOG_SHRINE =
+        STRUCTURES.register(DeadBogSiteStructure.SHRINE, () -> () -> DeadBogSiteStructure.codec(true));
+    public static final DeferredHolder<StructureType<?>, StructureType<DeadBogSiteStructure>> DEADBOG_GATE =
+        STRUCTURES.register(DeadBogSiteStructure.GATE, () -> () -> DeadBogSiteStructure.codec(false));
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> DEADBOG_PIECE =
+        PIECES.register("deadbog_site_piece", () -> (context, tag) -> new DeadBogSitePiece(tag));
 
     public static boolean isSwampStructure(String id) {
         return SWAMP_TYPES.containsKey(id);
