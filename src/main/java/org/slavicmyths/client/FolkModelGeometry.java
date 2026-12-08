@@ -52,6 +52,15 @@ public final class FolkModelGeometry {
         if (state == null) throw new IllegalArgumentException("Part belongs to another geometry builder");
         return state;
     }
+    /** Restore one authored part transform in the original position/X/Y/Z write order. */
+    public static void pose(ModelPart part, float x, float y, float z,
+            float pitch, float yaw, float roll) {
+        part.setPos(x, y, z);
+        part.xRot = pitch;
+        part.yRot = yaw;
+        part.zRot = roll;
+    }
+
     public static int withOpacity(int color, float opacity) {
         return FastColor.ARGB32.color((int)(FastColor.ARGB32.alpha(color) * opacity),
                 FastColor.ARGB32.red(color), FastColor.ARGB32.green(color), FastColor.ARGB32.blue(color));
