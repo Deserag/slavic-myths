@@ -44,6 +44,8 @@ public final class SlavicMyths {
         org.slavicmyths.wood.Woodlands.init();
         org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
         org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
+        org.slavicmyths.entity.boss.end.sirin.SirinContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.sirin.SirinContent::attributes);
         org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.init();
         bus.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardPopulation::tick);
