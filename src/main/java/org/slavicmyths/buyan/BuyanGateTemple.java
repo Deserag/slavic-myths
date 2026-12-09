@@ -113,7 +113,7 @@ public final class BuyanGateTemple {
         return result;
     }
 
-    private static BlockState plaza(int x,int z) {
+    static BlockState plaza(int x,int z) {
         int ax=Math.abs(x),az=Math.abs(z),ring=Math.max(ax,az);
         if(ring<=6)return x==0&&z==0?Blocks.YELLOW_TERRACOTTA.defaultBlockState():Blocks.POLISHED_DIORITE.defaultBlockState();
         if(ring==17||(ax==az&&ring>=11&&ring<=19))return Blocks.RED_TERRACOTTA.defaultBlockState();
@@ -135,6 +135,11 @@ public final class BuyanGateTemple {
         BuyanCityPlan.Layout layout=BuyanCityPlan.savedLayout(world,site);
         if(layout==null)return "Сначала необходимо завершить строительство Белого города.";
         BlockPos origin=new BlockPos(layout.centerX(),layout.centerY(),layout.centerZ());
+        String error=placeAt(world,origin);
+        if(error==null){state.built.add(key(site));state.setDirty();}
+        return error;
+    }
+    static String placeAt(ServerLevel world,BlockPos origin) {
         if(origin.getY()<world.getMinBuildHeight()||origin.getY()+TOP>=world.getMaxBuildHeight())
             return "Для храма недостаточно высоты мира.";
         Map<BlockPos,BlockState> plan=blueprint();
@@ -151,8 +156,10 @@ public final class BuyanGateTemple {
             }
         }
         AABB volume=new AABB(origin.offset(-R,0,-R),origin.offset(R+1,TOP+1,R+1));
-        if(!world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,volume).isEmpty())
-            return "Освободите центральную площадку от игроков и существ, затем повторите.";
+        for(var entity:world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,volume)) {
+            for(var p:plan.keySet())if(entity.getBoundingBox().intersects(new AABB(origin.offset(p))))
+                return "Освободите место строительства от игроков и существ, затем повторите.";
+        }
         Map<BlockPos,BlockState> original=new LinkedHashMap<>();
         try {
             for(var entry:plan.entrySet()){
@@ -172,7 +179,6 @@ public final class BuyanGateTemple {
             LogUtils.getLogger().error("Buyan gate temple placement failed",failure);
             return "Строительство храма не завершено. Изменения отменены.";
         }
-        state.built.add(key(site));state.setDirty();
         return null;
     }
     private static int execute(CommandSourceStack source, boolean orders) {
