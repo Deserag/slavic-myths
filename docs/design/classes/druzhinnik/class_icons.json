@@ -1,0 +1,197 @@
+{
+  "status": "approved",
+  "issue": 566,
+  "atlas": "class_icons.png",
+  "width": 256,
+  "height": 128,
+  "tile_width": 32,
+  "tile_height": 32,
+  "icons": {
+    "bogatyr": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "chernyi_vityaz": {
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "druzhinnik": {
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "dushegub": {
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "groza_rati": {
+      "x": 128,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "ispolin": {
+      "x": 160,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "khranitel": {
+      "x": 192,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "khranitel_rubezhei": {
+      "x": 224,
+      "y": 0,
+      "width": 32,
+      "height": 32
+    },
+    "klinok_navi": {
+      "x": 0,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "kostolom": {
+      "x": 32,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "nebesnyi_vityaz": {
+      "x": 64,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "nesokrushimyi": {
+      "x": 96,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "oskvernennyi_strazh": {
+      "x": 128,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "pozhiratel_zhizni": {
+      "x": 160,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "predvestnik_pogibeli": {
+      "x": 192,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "proklyatyi_ispolin": {
+      "x": 224,
+      "y": 32,
+      "width": 32,
+      "height": 32
+    },
+    "ratnyi_master": {
+      "x": 0,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "ratoborets": {
+      "x": 32,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "strazh": {
+      "x": 64,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "strazh_mora": {
+      "x": 96,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "tenevoi_voin": {
+      "x": 128,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "titan_zemli": {
+      "x": 160,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "velikii_voevoda": {
+      "x": 192,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "vestnik_smerti": {
+      "x": 224,
+      "y": 64,
+      "width": 32,
+      "height": 32
+    },
+    "vityaz": {
+      "x": 0,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "vladyka_rati": {
+      "x": 32,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "vladyka_tenei": {
+      "x": 64,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "voevoda": {
+      "x": 96,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "voploshchenie_mora": {
+      "x": 128,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "zastupnik": {
+      "x": 160,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    },
+    "zhnec_dush": {
+      "x": 192,
+      "y": 96,
+      "width": 32,
+      "height": 32
+    }
+  }
+}
