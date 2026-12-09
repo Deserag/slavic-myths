@@ -47,6 +47,7 @@ public final class EndFamilyDragon extends Monster {
         super.defineSynchedData(b);b.define(PROFILE,0);b.define(ACTION,0);b.define(CAST,0);b.define(FLY,false);
     }
     public EndDragonProfile profile(){return EndDragonProfile.byId(entityData.get(PROFILE));}
+    @Override protected net.minecraft.network.chat.Component getTypeName(){return net.minecraft.network.chat.Component.translatable("entity.slavicmyths.end_family_dragon."+profile().name().toLowerCase(java.util.Locale.ROOT));}
     public int action(){return entityData.get(ACTION);}
     public int attackTick(){return entityData.get(CAST);}
     public boolean flying(){return profile().winged()&&entityData.get(FLY);}
@@ -126,15 +127,15 @@ public final class EndFamilyDragon extends Monster {
         AABB body=getBoundingBox().move(motion);
         if(!loaded(w,body)||!w.noCollision(this,body))return false;
         var center=position().add(motion);var f=forward();var r=right();
-        for(double distance:new double[]{1.65,-1.35,-2.2}){
+        for(double distance:new double[]{1.1,1.9,-1.25,-2.1,-2.65}){
             Vec3 p=center.add(f.scale(distance*s)).add(0,.42*s,0);
             AABB b=new AABB(p.x-.4*s,p.y,p.z-.4*s,p.x+.4*s,p.y+.75*s,p.z+.4*s);
             if(!loaded(w,b)||!w.noCollision(this,b))return false;
         }
         if(air&&profile().winged()){
-            for(int sign:new int[]{-1,1})for(double reach:new double[]{1.35,2.4}){
+            for(int sign:new int[]{-1,1})for(double reach:new double[]{.9,1.7,2.5,profile().wingSpan/(2.0*s)-.3}){
                 Vec3 p=center.add(r.scale(sign*reach*s)).add(0,.7*s,0);
-                AABB b=new AABB(p.x-.5*s,p.y-.25*s,p.z-.5*s,p.x+.5*s,p.y+.65*s,p.z+.5*s);
+                AABB b=new AABB(p.x-.5*s,p.y-.45*s,p.z-.5*s,p.x+.5*s,p.y+.8*s,p.z+.5*s);
                 if(!loaded(w,b)||!w.noCollision(this,b))return false;
             }
         }
@@ -151,7 +152,9 @@ public final class EndFamilyDragon extends Monster {
     }
     private void turn(Vec3 aim){
         Vec3 d=aim.subtract(position());if(d.horizontalDistanceSqr()<.001)return;
-        setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-d.x,d.z)),9));
+        float before=getYRot();
+        setYRot(Mth.approachDegrees(before,(float)Math.toDegrees(Math.atan2(-d.x,d.z)),9));
+        if(level() instanceof ServerLevel w&&!clear(w,Vec3.ZERO,flying()))setYRot(before);
         yBodyRot=getYRot();yHeadRot=getYRot();
     }
     private void steer(ServerLevel w,Vec3 aim,double speed){
@@ -165,6 +168,18 @@ public final class EndFamilyDragon extends Monster {
             destination=null;retry=0;
         }
         setDeltaMovement(next);
+    }
+    @Override public void move(MoverType type,Vec3 motion){
+        // Vanilla handles the main body/vertical physics. Guard the longer head and tail during
+        // horizontal movement as well, including movements requested by ground pathfinding.
+        if(type==MoverType.SELF&&level() instanceof ServerLevel w&&!isNoAi()&&motion.horizontalDistanceSqr()>.00001){
+            Vec3 horizontal=new Vec3(motion.x,0,motion.z);
+            if(!clear(w,horizontal,flying())&&!clear(w,horizontal.add(0,Math.max(0,motion.y)+.65,0),flying())){
+                if(flying()){destination=null;retry=0;}
+                motion=new Vec3(0,motion.y,0);
+            }
+        }
+        super.move(type,motion);
     }
     private void stopAttack(){if(cast>0){cast=0;entityData.set(CAST,0);entityData.set(ACTION,IDLE);cooldown=Math.max(cooldown,12);}}
     private void startAttack(int action){cast=1;entityData.set(CAST,cast);entityData.set(ACTION,action);cue(SoundEvents.ENDER_DRAGON_GROWL,.85F);}

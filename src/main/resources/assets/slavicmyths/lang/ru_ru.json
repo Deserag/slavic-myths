@@ -8696,5 +8696,8 @@
   "item.slavicmyths.stargazer_spawn_egg": "Яйцо призыва Звездочёта",
   "death.attack.stargazer_rapid": "%1$s пал от стремительного клинка %2$s",
   "entity.slavicmyths.end_family_dragon": "Дракон Энда",
-  "item.slavicmyths.end_family_dragon_spawn_egg": "Яйцо призыва дракона Энда"
+  "item.slavicmyths.end_family_dragon_spawn_egg": "Яйцо призыва дракона Энда",
+  "entity.slavicmyths.end_family_dragon.young": "Молодой дракон Энда",
+  "entity.slavicmyths.end_family_dragon.juvenile": "Подрастающий дракон Энда",
+  "entity.slavicmyths.end_family_dragon.adult": "Взрослый дракон Энда"
 }

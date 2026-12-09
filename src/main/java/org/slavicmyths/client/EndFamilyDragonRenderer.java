@@ -108,6 +108,7 @@ public final class EndFamilyDragonRenderer extends MobRenderer<EndFamilyDragon,E
             for(int i=0;i<2;i++){
                 float sign=i==0?-1:1;
                 wings[i].visible=e.profile().winged();
+                wings[i].xScale=e.profile()==EndDragonProfile.ADULT?44.6667F/42F:1F;
                 wings[i].zRot=sign*(air?-.18F+.55F*Mth.cos(age*.29F):.68F);
                 wings[i].yRot=sign*(air?.1F:.92F);
                 tips[i].zRot=sign*(air?.18F+.4F*Mth.cos(age*.29F-.7F):.45F);
