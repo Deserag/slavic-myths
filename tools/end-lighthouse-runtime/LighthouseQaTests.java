@@ -54,6 +54,35 @@ public final class LighthouseQaTests {
     }
 
     @GameTest(template="empty",timeoutTicks=200)
+    public static void manualResidentWithoutSurvivalPlayer(GameTestHelper t){
+        var w=t.getLevel();
+        var arena=t.absolutePos(new BlockPos(2,2,2));
+        var heart=arena.above(111);
+        var floor=arena.below();
+        var oldFloor=w.getBlockState(floor);var oldHeart=w.getBlockState(heart);var oldAux=w.getBlockState(heart.east(2));
+        var box=new net.minecraft.world.phys.AABB(arena).inflate(5);
+        var before=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().map(e->e.getUUID()).collect(java.util.stream.Collectors.toSet());
+        try{
+            w.setBlock(floor,Blocks.END_STONE_BRICKS.defaultBlockState(),3);
+            w.setBlock(heart,LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.MONUMENT,true),3);
+            w.setBlock(heart.east(2),LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.SATELLITE,true),3);
+            var auxiliary=(LighthouseCoreBlock.Tile)w.getBlockEntity(heart.east(2));
+            check(!auxiliary.spawnGuardianForCommand(w),"satellite cannot spawn guardian");
+            var tile=(LighthouseCoreBlock.Tile)w.getBlockEntity(heart);
+            check(tile.spawnGuardianForCommand(w),"manual owner creates guardian without survival player");
+            check(tile.spawnGuardianForCommand(w),"repeat command spawn idempotent");
+            var residents=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().filter(e->!before.contains(e.getUUID())).toList();
+            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2000,"one bound manual guardian");
+            check(residents.getFirst().home().equals(arena),"manual guardian home");
+            System.out.println("LIGHTHOUSE_MANUAL_RESIDENT_PASS Overworld central heart creates exactly one neutral guardian independently of survival players");
+        }finally{
+            for(var e:w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box))if(!before.contains(e.getUUID()))e.discard();
+            w.setBlock(heart,oldHeart,3);w.setBlock(heart.east(2),oldAux,3);w.setBlock(floor,oldFloor,3);
+        }
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
     public static void realCrystalLootAndHeart(GameTestHelper t){
         var world=t.getLevel();
         var pos=t.absolutePos(new BlockPos(2,2,2));
