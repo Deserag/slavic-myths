@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "slavicmyths:block/observatory_limestone_column",
+    "end": "slavicmyths:block/observatory_limestone_column_top"
+  }
+}

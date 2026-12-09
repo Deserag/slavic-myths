@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BPB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "slavicmyths:observatory_brass"
+    },
+    "P": {
+      "item": "slavicmyths:observatory_astral_bricks"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:observatory_star_tile",
+    "count": 4
+  }
+}

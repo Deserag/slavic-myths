@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:lake_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:observatory_limestone_column",
+    "count": 2
+  }
+}

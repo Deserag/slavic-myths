@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:star_stone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:observatory_astral_bricks",
+    "count": 4
+  }
+}

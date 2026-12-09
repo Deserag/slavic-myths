@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "slavicmyths:block/observatory_projector_active",
+    "bottom": "slavicmyths:block/observatory_brass",
+    "top": "slavicmyths:block/observatory_projector_active"
+  }
+}

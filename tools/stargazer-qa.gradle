@@ -1,0 +1,23 @@
+allprojects { afterEvaluate {
+ sourceSets { stargazerQa {
+  java.srcDirs 'tools/hell-qa-runtime','tools/stargazer-runtime'
+  java.include 'HellQaMod.java','StargazerQaTests.java','StarNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  resources.srcDir 'tools/hell-qa-runtime-resources'
+ } }
+ sourceSets.stargazerQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.stargazerQa.runtimeClasspath += sourceSets.main.runtimeClasspath - sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_hellqa'){sourceSet sourceSets.stargazerQa}
+ neoForge.runs { stargazerQa {
+  type='gameTestServer';sourceSet=sourceSets.stargazerQa;loadedMods.set([qa])
+  jvmArgument '-Xmx2G';jvmArgument '-XX:ActiveProcessorCount=2';jvmArgument '-Djava.awt.headless=true'
+  gameDirectory=file(project.findProperty('stargazerQaDir') ?: 'work/stargazer-qa')
+  systemProperty 'hellqa.seed',project.findProperty('stargazerQaSeed') ?: '20261024'
+  systemProperty 'neoforge.enabledGameTestNamespaces','slavicmyths_hellqa'
+ } }
+ tasks.named('runStargazerQa'){dependsOn tasks.named('jar');doFirst {
+  def dir=neoForge.runs.stargazerQa.gameDirectory.get().asFile
+  def mods=new File(dir,'mods');mods.mkdirs()
+  copy {from tasks.named('jar').get().archiveFile.get().asFile;into mods}
+  new File(dir,'server.properties').text='server-ip=127.0.0.1\nserver-port=25591\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\n'
+ }}
+} }

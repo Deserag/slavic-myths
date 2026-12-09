@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "slavicmyths:block/observatory_astral_bricks_slab"
+    },
+    "type=top": {
+      "model": "slavicmyths:block/observatory_astral_bricks_slab_top"
+    },
+    "type=double": {
+      "model": "slavicmyths:block/observatory_astral_bricks"
+    }
+  }
+}

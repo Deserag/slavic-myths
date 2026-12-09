@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "BAB",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "slavicmyths:observatory_cyan_glass"
+    },
+    "B": {
+      "item": "slavicmyths:observatory_brass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "slavicmyths:observatory_star_tile"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:observatory_projector",
+    "count": 1
+  }
+}
