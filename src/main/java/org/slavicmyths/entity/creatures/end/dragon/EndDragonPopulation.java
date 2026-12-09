@@ -40,6 +40,25 @@ public final class EndDragonPopulation extends SavedData {
         var list=new ListTag();for(var e:spawned.entrySet()){var row=new CompoundTag();row.putLong("Origin",e.getKey());row.putLong("Posts",e.getValue());list.add(row);}
         tag.put("Sites",list);return tag;
     }
+    /** Same bounded physical placement used by the resident spawner and the native test.
+     * Returns an unadded, configured mob, or null. No generation/forced chunk loads. */
+    public static EndFamilyDragon createResident(ServerLevel w,BlockPos origin,Post post){
+        var at=origin.offset(post.x(),post.y(),post.z());if(!w.hasChunkAt(at))return null;
+        var mob=EndDragonContent.TYPE.get().create(w);if(mob==null)return null;
+        // Seeded decoration may occupy the exact post; search nearby supported cells and four yaws.
+        for(int i=0;i<=25;i++){
+            int dx=i==0?0:((i-1)%5-2)*2,dz=i==0?0:((i-1)/5-2)*2;
+            for(int dy:new int[]{0,1,-1,2,-2}){
+                var spot=at.offset(dx,dy,dz);if(!w.hasChunkAt(spot))continue;
+                mob.configure(post.profile(),spot);
+                for(float yaw:new float[]{0,90,180,270}){
+                    mob.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,yaw,0);
+                    if(mob.spawnSpaceClear(w))return mob;
+                }
+            }
+        }
+        mob.discard();return null;
+    }
     public static void tick(LevelTickEvent.Post event){
         if(!(event.getLevel() instanceof ServerLevel w)||w.getGameTime()%40!=0||
            (!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD))||
@@ -82,18 +101,8 @@ public final class EndDragonPopulation extends SavedData {
                 var existing=w.getEntitiesOfClass(EndFamilyDragon.class,new net.minecraft.world.phys.AABB(at).inflate(post.profile().radius()+24),
                     g->identity.equals(g.getPersistentData().getString("DragonPost")));
                 if(!existing.isEmpty()){mask|=bit;data.spawned.put(key,mask);data.setDirty();continue;}
-                var mob=EndDragonContent.TYPE.get().create(w);if(mob==null)continue;
-                boolean clear=false;
-                // Some seeded surface decoration can occupy the authored center. Search only nearby, supported cells.
-                for(int i=0;i<25&&!clear;i++){
-                    int dx=i==0?0:((i-1)%5-2)*2,dz=i==0?0:((i-1)/5-2)*2;
-                    for(int dy:new int[]{0,1,-1,2,-2}){
-                        var spot=at.offset(dx,dy,dz);if(!w.hasChunkAt(spot))continue;
-                        mob.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,0,0);mob.configure(post.profile(),spot);
-                        if(mob.spawnSpaceClear(w)){clear=true;break;}
-                    }
-                }
-                if(!clear){mob.discard();continue;}
+                var mob=createResident(w,origin,post);
+                if(mob==null)continue;
                 mob.getPersistentData().putString("DragonPost",identity);
                 if(w.addFreshEntity(mob)){mask|=bit;data.spawned.put(key,mask);data.setDirty();if(--budget==0)return;}
             }

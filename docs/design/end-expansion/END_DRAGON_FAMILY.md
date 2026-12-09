@@ -4,3 +4,5 @@ Original Minecraft End dragon texture, eye mask, growl/hurt/death/flap/shoot sou
 Multipart hitboxes share health, server-only AI, conservative loaded-chunk collision checks; saved profile, home and flight state. Natural island population: up to 16 stable posts (8/5/3), bounded player proximity and loaded-chunk checks, no duplicate repopulation after death; supports completed manual islands. Spawn eggs choose profiles independently; explicit NBT summon can choose DragonProfile and DragonConfigured for test.
 ## Acceptance
 Compilation, native entity test, actual egg distribution, natural posts, client rig/UV and animation, real flight/landing in caves and reload are to be verified. Mother herself remains out of scope.
+
+Native tests exercise 120 spawn-egg initialization calls, exact weighted mapping, three HP and dimensions, multipart wing availability, saved home/health, family immunity, and supported natural resident positions on the physical island. This is server-side fixture coverage, not an actual client visual test or long-running population/flight acceptance.

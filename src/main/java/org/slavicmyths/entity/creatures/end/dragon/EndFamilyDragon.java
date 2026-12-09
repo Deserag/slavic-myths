@@ -145,7 +145,7 @@ public final class EndFamilyDragon extends Monster {
         entityData.set(FLY,value);setNoGravity(value);
         if(value)getNavigation().stop();else airTicks=0;
     }
-    private boolean takeOff(ServerLevel w){
+    public boolean tryTakeOff(ServerLevel w){
         if(!profile().winged()||!clear(w,new Vec3(0,.9,0),true))return false;
         setFlight(true);setDeltaMovement(0,.32,0);cue(SoundEvents.ENDER_DRAGON_FLAP,1.1F);return true;
     }
@@ -213,7 +213,14 @@ public final class EndFamilyDragon extends Monster {
         }
         var target=getTarget();if(!valid(target)){setTarget(null);target=null;stopAttack();}
         Vec3 anchor=Vec3.atBottomCenterOf(home());double leash=profile().radius()+18;
-        if(position().distanceToSqr(anchor)>leash*leash){setTarget(null);stopAttack();target=null;destination=anchor.add(0,3,0);}
+        if(position().distanceToSqr(anchor)>leash*leash){
+            setTarget(null);stopAttack();target=null;destination=anchor.add(0,3,0);
+            if(!flying()){
+                if(profile().winged()&&tryTakeOff(w))return;
+                if(tickCount%10==0&&w.hasChunkAt(home()))getNavigation().moveTo(anchor.x,anchor.y,anchor.z,1.1);
+                return;
+            }
+        }
         if(target!=null){
             double distance=distanceTo(target),reach=2.2*profile().scale()+1.5;
             if(cast>0){attack(w,target);return;}
@@ -227,7 +234,7 @@ public final class EndFamilyDragon extends Monster {
                     turn(target.position());startAttack(flying()&&random.nextBoolean()?DIVE:BREATH);return;
                 }
             }
-            if(profile().winged()&&!flying()&&(distance>reach+5||target.getY()>getY()+4)&&takeOff(w))return;
+            if(profile().winged()&&!flying()&&(distance>reach+5||target.getY()>getY()+4)&&tryTakeOff(w))return;
             if(flying()){
                 Vec3 aim=target.position().add(0,distance>reach+4?3.5:1.0,0);
                 steer(w,aim,profile().speed);
@@ -238,10 +245,12 @@ public final class EndFamilyDragon extends Monster {
         }
         if(flying()){
             // Return to a real floor instead of dropping into the void. If approach is obstructed, patrol.
-            if(airTicks>180&&anchor.distanceToSqr(position())<25&&clear(w,anchor.subtract(position()),false)){
+            if(airTicks>180&&anchor.distanceToSqr(position())<4&&w.hasChunkAt(home())
+                &&w.getBlockState(home().below()).isFaceSturdy(w,home().below(),Direction.UP)
+                &&clear(w,anchor.subtract(position()),false)){
                 setFlight(false);setDeltaMovement(Vec3.ZERO);return;
             }
-            if(airTicks>180)destination=anchor.add(0,1,0);
+            if(airTicks>180)destination=anchor.add(0,.35,0);
             else if(destination==null||--retry<=0||position().distanceToSqr(destination)<5){
                 retry=50+random.nextInt(50);destination=null;
                 for(int i=0;i<8;i++){
@@ -252,7 +261,7 @@ public final class EndFamilyDragon extends Monster {
             }
             Vec3 aim=destination;if(aim!=null)steer(w,aim,profile().speed*.78);else setDeltaMovement(getDeltaMovement().scale(.65));
         }else{
-            if(profile().winged()&&tickCount%100==Math.floorMod(getId(),100)&&random.nextBoolean()&&takeOff(w))return;
+            if(profile().winged()&&tickCount%100==Math.floorMod(getId(),100)&&random.nextBoolean()&&tryTakeOff(w))return;
             if(tickCount%45==Math.floorMod(getId(),45)){
                 int radius=profile().winged()?12:18;
                 var at=home().offset(random.nextInt(radius*2+1)-radius,0,random.nextInt(radius*2+1)-radius);

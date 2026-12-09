@@ -228,6 +228,44 @@ public final class LighthouseQaTests {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void endDragonFamilyProfiles(GameTestHelper t){
+        var w=t.getLevel();var root=t.absolutePos(new BlockPos(2,2,2));
+        var type=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get();
+        var counts=new int[3];
+        for(int roll=0;roll<100;roll++)counts[org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.weighted(roll).id]++;
+        check(java.util.Arrays.equals(counts,new int[]{50,35,15}),"spawn egg probability contract");
+        var seen=new java.util.HashSet<Integer>();
+        for(int i=0;i<120;i++){
+            var mob=type.create(w);check(mob!=null,"dragon entity registry");
+            mob.moveTo(root.getX()+.5,root.getY(),root.getZ()+.5,0,0);
+            mob.getRandom().setSeed(i*341873128712L+568);
+            mob.finalizeSpawn(w,w.getCurrentDifficultyAt(root),net.minecraft.world.entity.MobSpawnType.SPAWN_EGG,null);
+            seen.add(mob.profile().id);
+            check(mob.getHealth()==mob.profile().health&&mob.getMaxHealth()==mob.profile().health,"profile spawn HP");
+            mob.discard();
+        }
+        check(seen.size()==3,"all three profiles from egg spawn initialization");
+        for(var profile:org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.values()){
+            var mob=type.create(w);check(mob!=null,"dragon create");
+            mob.moveTo(root.getX()+.5,root.getY(),root.getZ()+.5,0,0);mob.configure(profile,root);
+            check(mob.getParts().length==6&&mob.isMultipartEntity(),"multipart parts");
+            check(Math.abs(mob.getBbWidth()-1.7F*profile.scale())<.01,"scaled collision");
+            check(mob.getParts()[4].isPickable()==profile.winged(),"wing hitbox on winged only");
+            check(!mob.flying()&&!mob.isNoGravity(),"initial ground state");
+            if(!profile.winged())check(!mob.tryTakeOff(w),"wingless cannot take off");
+            mob.setHealth(profile.health-13);
+            var saved=mob.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            var loaded=type.create(w);loaded.load(saved);
+            check(loaded.profile()==profile&&loaded.home().equals(root),"profile/home saved");
+            check(loaded.getHealth()==profile.health-13&&loaded.getMaxHealth()==profile.health,"health persisted");
+            check(!loaded.hurt(w.damageSources().mobAttack(mob),10),"family immunity");
+            mob.discard();loaded.discard();
+        }
+        System.out.println("END_DRAGON_FAMILY_PASS three egg profiles, 50/35/15, HP/size, multipart, no young flight, saved home/health, family immunity");
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeDragonMotherIsland(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
@@ -289,6 +327,25 @@ public final class LighthouseQaTests {
             var roof=origin.offset(16,41,34);
             world.getChunk(roof.getX()>>4,roof.getZ()>>4);
             check(!world.isEmptyBlock(roof),"continuous natural roof");
+            int[] residents=new int[3];int total=0;
+            for(var post:org.slavicmyths.entity.creatures.end.dragon.EndDragonPopulation.POSTS){
+                var at=origin.offset(post.x(),post.y(),post.z());
+                for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                    world.getChunk((at.getX()>>4)+dx,(at.getZ()>>4)+dz);
+                var resident=org.slavicmyths.entity.creatures.end.dragon.EndDragonPopulation.createResident(world,origin,post);
+                if(resident!=null){
+                    check(resident.profile()==post.profile()&&resident.spawnSpaceClear(world),"resident profile/clearance "+post.id());
+                    residents[resident.profile().id]++;total++;
+                    if(resident.profile().winged()&&post.id()==13){
+                        check(resident.tryTakeOff(world),"adult takeoff in actual chamber");
+                        check(resident.flying()&&resident.isNoGravity(),"flight state");
+                    }
+                    resident.discard();
+                }
+            }
+            check(total>=12&&residents[0]>=6&&residents[1]>=3&&residents[2]>=2,
+                "resident post clearance "+java.util.Arrays.toString(residents));
+            System.out.println("END_DRAGON_POSTS_PASS actual island clear resident positions "+java.util.Arrays.toString(residents));
             check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
             System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
             t.succeed();return;
