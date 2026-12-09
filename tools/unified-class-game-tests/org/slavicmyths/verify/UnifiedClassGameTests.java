@@ -22,6 +22,42 @@ public final class UnifiedClassGameTests {
     private static ServerPlayer player(GameTestHelper h,String base){
         var p=new ServerPlayer(h.getLevel().getServer(),h.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),"ClassFixture"),ClientInformation.createDefault());p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(3,2,3)));h.assertTrue(ClassState.choose(p,base),"choose "+base);return p;
     }
+    @GameTest(template="empty",timeoutTicks=200) public static void expandedTaleBook(GameTestHelper h){
+        var p=player(h,"mage");
+        var data=org.slavicmyths.tales.TaleData.get(h.getLevel());
+        var before=data.player(p.getUUID()).getCompound("Entries").copy();
+        var snapshot=org.slavicmyths.tales.TaleService.snapshot(p);
+        var catalog=snapshot.getList("Catalog",10);
+        var recipes=snapshot.getCompound("Recipes");
+        var ids=new HashSet<String>();var items=new HashSet<String>();var entities=new HashSet<String>();
+        int pages=0,recipeLinks=0;
+        for(var raw:catalog){
+            var n=(net.minecraft.nbt.CompoundTag)raw;String id=n.getString("Id");
+            h.assertTrue(ids.add(id),"duplicate tale "+id);
+            if(!n.getString("Entity").isEmpty())entities.add(n.getString("Entity"));
+            if(n.getBoolean("Reference")){
+                h.assertTrue(n.getInt("Initial")==1,"reference stage "+id);
+                h.assertTrue(!data.promote(p.getUUID(),id,4,0,true),"reference granted personal discovery "+id);
+                var list=n.getList("Items",8);h.assertTrue(list.size()<=16,"oversize catalog group");
+                if(!list.isEmpty())pages++;
+                for(var item:list){String key=item.getAsString();h.assertTrue(items.add(key),"duplicate reference item "+key);h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.ResourceLocation.parse(key)),"unregistered reference "+key);}
+                for(var recipe:n.getList("Recipes",8)){recipeLinks++;h.assertTrue(recipes.contains(recipe.getAsString()),"missing recipe link "+recipe);}
+            }
+        }
+        for(String id:List.of("maslenitsa","kupala","dozhinnik","ice_queen","viy","tryaseya","ant_queen","storm_idol","skarapeya","manual_class_paths","manual_znakharstvo","manual_shipyard","place_malachite_kingdom","place_sun_temple"))h.assertTrue(ids.contains("slavicmyths:"+id),"missing expanded entry "+id);
+        for(String id:List.of("znakhar_table","lore_book","shipyard_workbench","perunite_sword"))h.assertTrue(items.contains("slavicmyths:"+id),"missing reference item "+id);
+        for(String id:List.of("tsar_pike","zhelva","auka","gneteya","basilisk","morovoy_raven"))h.assertTrue(entities.contains("slavicmyths:"+id),"missing bestiary entry "+id);
+        h.assertTrue(pages>30&&recipeLinks>100,"reference index too small");
+        h.assertTrue(recipes.contains("slavicmyths:tale_znakhar/coating_poison"),"custom alchemy recipe missing");
+        h.assertTrue(data.player(p.getUUID()).getCompound("Entries").equals(before),"reading the catalog changed discoveries");
+        var wire=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),p.registryAccess());
+        org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.encode(wire,new org.slavicmyths.tales.TaleNetwork.Snapshot(snapshot,true,true));
+        int bytes=wire.readableBytes();
+        h.assertTrue(bytes<900000,"Book payload too large "+bytes);
+        h.assertTrue(org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(wire).data().equals(snapshot),"book codec roundtrip");wire.release();
+        System.out.println("TALE_EXPANSION_PASS entries="+ids.size()+" creatures="+entities.size()+" items="+items.size()+" pages="+pages+" recipeLinks="+recipeLinks+" wireBytes="+bytes);
+        h.succeed();
+    }
     @GameTest(template="empty") public static void allClassPaths(GameTestHelper h){
         for(String base:ClassDefinitions.SELECTABLE_BASES){
             var p=player(h,base);var d=ClassState.data(p);var root=ClassCatalog.current(d);var next=ClassCatalog.next(d).getFirst();
