@@ -2,7 +2,7 @@
   "parent": "slavicmyths:ship_built",
   "display": {
     "icon": {
-      "id": "minecraft:white_banner"
+      "id": "slavicmyths:achievement_icon_ship_launched"
     },
     "title": {
       "translate": "advancements.slavicmyths.ship_launched.title"

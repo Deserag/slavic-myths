@@ -2,7 +2,7 @@
   "parent": "slavicmyths:raft_cargo",
   "display": {
     "icon": {
-      "id": "minecraft:spruce_boat"
+      "id": "slavicmyths:achievement_icon_ship_built"
     },
     "title": {
       "translate": "advancements.slavicmyths.ship_built.title"

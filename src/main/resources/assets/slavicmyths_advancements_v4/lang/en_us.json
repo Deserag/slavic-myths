@@ -466,5 +466,11 @@
   "item.slavicmyths.achievement_icon_znakhar_supreme_vitality": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_brew_classic_beers": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_brew_special_beers": "Internal advancement icon",
-  "item.slavicmyths.achievement_icon_master_brewer": "Internal advancement icon"
+  "item.slavicmyths.achievement_icon_master_brewer": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_raft_built": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_raft_launched": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_raft_cargo": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_ship_built": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_ship_launched": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_master_shipwright": "Internal advancement icon"
 }

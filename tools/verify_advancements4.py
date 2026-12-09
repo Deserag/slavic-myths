@@ -194,3 +194,10 @@ assert len(brewing_art)==3 and {row['approvedSheetIndex'] for row in brewing_art
 assert {row['id'] for row in brewing_art}=={'brew_classic_beers','brew_special_beers','master_brewer'}
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in brewing_art)
 print('Approved brewing icon sheet mapping: PASS (3/3)')
+
+shipbuilding_art=[row for row in art if row.get('group')=='shipbuilding']
+assert len(shipbuilding_art)==6 and {row['approvedSheetIndex'] for row in shipbuilding_art}==set(range(1,7))
+assert {row['id'] for row in shipbuilding_art}=={'raft_built','raft_launched','raft_cargo','ship_built','ship_launched','master_shipwright'}
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in shipbuilding_art)
+assert {row['id']:row['approvedSheetIndex'] for row in shipbuilding_art}=={'raft_built':1,'raft_launched':3,'raft_cargo':4,'ship_built':2,'ship_launched':5,'master_shipwright':6}
+print('Approved shipbuilding icon sheet mapping: PASS (6/6)')

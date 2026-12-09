@@ -60,3 +60,6 @@ All 11 znakhars' milestones now use unique 32x32 RGBA gold-bordered sprites extr
 
 ## Approved brewing icon sheet — group 6
 All three new brewing milestones use unique 32x32 RGBA gold-bordered sprites extracted from the approved sheet: traditional brewing vat, assorted special beverages, and master brewer's golden trophy composition. Existing criteria, rewards and parent links are unchanged. Display-only items remain hidden from creative and have no survival recipe. The legacy first-batch achievement is unchanged. Client visual/runtime acceptance remains outstanding.
+
+## Approved shipbuilding icon sheet — group 7
+All six shipbuilding milestones use distinct 32x32 RGBA gold-bordered sprites extracted from the approved sheet. Meaning-based source order: blueprint (1), first sail (3), larger vessel (4), shipyard hull (2), ship under sail (5), shipwright emblem (6). Raft launch and cargo motifs are symbolic sailing vessels, not literal renders of in-game rafts. Existing criteria, rewards and parent links are unchanged. Display-only items remain hidden from creative and have no survival recipe. Client visual/runtime acceptance remains outstanding.

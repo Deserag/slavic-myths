@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_crafting",
   "display": {
     "icon": {
-      "id": "minecraft:oak_boat"
+      "id": "slavicmyths:achievement_icon_raft_built"
     },
     "title": {
       "translate": "advancements.slavicmyths.raft_built.title"

@@ -466,5 +466,11 @@
   "item.slavicmyths.achievement_icon_znakhar_supreme_vitality": "Служебная иконка достижения",
   "item.slavicmyths.achievement_icon_brew_classic_beers": "Служебная иконка достижения",
   "item.slavicmyths.achievement_icon_brew_special_beers": "Служебная иконка достижения",
-  "item.slavicmyths.achievement_icon_master_brewer": "Служебная иконка достижения"
+  "item.slavicmyths.achievement_icon_master_brewer": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_raft_built": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_raft_launched": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_raft_cargo": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_ship_built": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_ship_launched": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_master_shipwright": "Служебная иконка достижения"
 }

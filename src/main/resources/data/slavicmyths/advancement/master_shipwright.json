@@ -2,7 +2,7 @@
   "parent": "slavicmyths:ship_launched",
   "display": {
     "icon": {
-      "id": "minecraft:oak_chest_boat"
+      "id": "slavicmyths:achievement_icon_master_shipwright"
     },
     "title": {
       "translate": "advancements.slavicmyths.master_shipwright.title"

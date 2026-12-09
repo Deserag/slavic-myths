@@ -2,7 +2,7 @@
   "parent": "slavicmyths:raft_built",
   "display": {
     "icon": {
-      "id": "minecraft:oak_planks"
+      "id": "slavicmyths:achievement_icon_raft_launched"
     },
     "title": {
       "translate": "advancements.slavicmyths.raft_launched.title"

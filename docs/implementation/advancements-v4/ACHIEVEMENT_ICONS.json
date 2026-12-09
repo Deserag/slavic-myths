@@ -996,5 +996,47 @@
     "group": "brewing",
     "approvedSheetIndex": 3,
     "gitBlobSha": "cfc75aa87b29dcba043a13f8535230bcf53f0039"
+  },
+  {
+    "id": "raft_built",
+    "concept": "Палуба над водой",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "a7b05514f334a3ac199c66b5a47338f4d7f3fc7a"
+  },
+  {
+    "id": "raft_launched",
+    "concept": "Первый спуск на воду",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "0b3096d4fd981102621647f8497f70d567b9e33d"
+  },
+  {
+    "id": "raft_cargo",
+    "concept": "Плавучий дом",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "b6813f3171ff059cc1d1f54f8a171ef1fa1feb66"
+  },
+  {
+    "id": "ship_built",
+    "concept": "Киль и паруса",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "92699162344e925472eabe15707a3d4ea4fa6748"
+  },
+  {
+    "id": "ship_launched",
+    "concept": "Под полными парусами",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "7d0e0e9ea4cff32a2fe99d42412a101cdb87d5d6"
+  },
+  {
+    "id": "master_shipwright",
+    "concept": "Настоящий корабел",
+    "group": "shipbuilding",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "5044a5959780b0af1bfce87f2a48f78dc3b209a9"
   }
 ]

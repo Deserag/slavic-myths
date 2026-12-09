@@ -1774,7 +1774,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:oak_boat"
+      "icon": "slavicmyths:achievement_icon_raft_built"
     },
     {
       "id": "raft_launched",
@@ -1783,7 +1783,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:oak_planks"
+      "icon": "slavicmyths:achievement_icon_raft_launched"
     },
     {
       "id": "raft_cargo",
@@ -1792,7 +1792,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:chest"
+      "icon": "slavicmyths:achievement_icon_raft_cargo"
     },
     {
       "id": "ship_built",
@@ -1801,7 +1801,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:spruce_boat"
+      "icon": "slavicmyths:achievement_icon_ship_built"
     },
     {
       "id": "ship_launched",
@@ -1810,7 +1810,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:white_banner"
+      "icon": "slavicmyths:achievement_icon_ship_launched"
     },
     {
       "id": "master_shipwright",
@@ -1823,7 +1823,7 @@
         "ship_built",
         "ship_launched"
       ],
-      "icon": "minecraft:oak_chest_boat"
+      "icon": "slavicmyths:achievement_icon_master_shipwright"
     },
     {
       "id": "brew_classic_beers",
