@@ -1,0 +1,119 @@
+{
+  "parent": "slavicmyths:conquer_nether",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:infernal_crown_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_infernal_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_infernal_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "infernal_crown_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:infernal_crown_helmet",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "infernal_king_cuirass": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:infernal_king_cuirass",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "infernal_king_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:infernal_king_leggings",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "infernal_king_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:infernal_king_boots",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "infernal_crown_helmet"
+    ],
+    [
+      "infernal_king_cuirass"
+    ],
+    [
+      "infernal_king_leggings"
+    ],
+    [
+      "infernal_king_boots"
+    ]
+  ],
+  "rewards": {}
+}

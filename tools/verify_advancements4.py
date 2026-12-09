@@ -123,6 +123,11 @@ for id,conditions in catalog.get('manualCriteria',{}).items():
     if id=='farm_all_crops':
         for crop in conditions:
             assert (res/f'assets/slavicmyths/blockstates/{crop}.json').is_file(),crop
+    elif id in ('craft_dragon_armor','craft_poloz_armor'):
+        prefix='dragon' if id=='craft_dragon_armor' else 'poloz'
+        assert conditions==[prefix+'_'+part for part in ('helmet','chestplate','leggings','boots')],id
+        for item in conditions:
+            assert (res/f'assets/slavicmyths/models/item/{item}.json').is_file(),item
     elif id in ('brew_classic_beers','brew_special_beers'):
         import re
         brewing=(R/'src/main/java/org/slavicmyths/brewing/Brewing.java').read_text(encoding='utf-8')
@@ -170,14 +175,14 @@ print('Approved combat icon sheet mapping: PASS (68/68)')
 
 armor_art=[row for row in art if row.get('group')=='armor']
 assert len(armor_art)==8 and {row['approvedSheetIndex'] for row in armor_art}==set(range(1,9))
-assert {row['id'] for row in armor_art}=={s['id'] for s in sets}
-assert all(s['icon']=='achievement_icon_'+s['id'] for s in sets)
+assert {row['id'] for row in armor_art}=={s['id'] for s in sets if s['id']!='craft_infernal_armor'}
+assert all(s['icon']=='achievement_icon_'+s['id'] for s in sets if s['id']!='craft_infernal_armor')
 print('Approved armor icon sheet mapping: PASS (8/8)')
 
 exploration_art=[row for row in art if row.get('group')=='exploration']
 assert len(exploration_art)==48 and {row['approvedSheetIndex'] for row in exploration_art}==set(range(1,49))
 exploration_ids={id for id in entries if id.startswith(('discover_','explore_','visit_dimension_')) or id in ('visit_three_dimensions','great_explorer')}
-assert {row['id'] for row in exploration_art}==exploration_ids
+assert {row['id'] for row in exploration_art}==exploration_ids-{'discover_star_observatory'}
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in exploration_art)
 print('Approved exploration icon sheet mapping: PASS (48/48)')
 
@@ -213,3 +218,37 @@ assert len(peaceful_art)==2
 assert {row['id']:row['approvedSheetIndex'] for row in peaceful_art}=={'farm_all_crops':1,'master_peaceful_life':2}
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in peaceful_art)
 print('Approved peaceful life icon sheet mapping: PASS (2/2)')
+
+# Audit additions do not mutate old criteria, existing approved art or legacy reward IDs.
+audit=read(R/'docs/implementation/advancements-v4/AUDIT_20261209.json')
+assert len(audit['additions'])==9
+assert set(audit['additions'])=={'victory_stargazer','discover_star_observatory','conquer_end','victory_buried_volkhv','victory_unresting_prince','conquer_kurgans','craft_dragon_armor','craft_poloz_armor','craft_infernal_armor'}
+assert all(id in nodes for id in audit['additions'])
+assert catalog['direct']['stargazer']=='victory_stargazer'
+assert catalog['discoveries']['structure/slavicmyths:star_observatory']=='discover_star_observatory'
+assert catalog['composites']['conquer_end']==['victory_lighthouse_guardian','victory_stargazer']
+assert catalog['composites']['conquer_kurgans']==['victory_kurgan_voevoda','victory_buried_volkhv','victory_unresting_prince']
+assert nodes['craft_dragon_armor']['parent']=='slavicmyths:defeat_gorynych'
+assert nodes['craft_poloz_armor']['parent']=='slavicmyths:great_poloz_fall'
+assert nodes['craft_infernal_armor']['parent']=='slavicmyths:conquer_nether'
+j=R/'src/main/java/org/slavicmyths'
+regional_java=(j/'progression/RegionalAdvancements.java').read_text(encoding='utf-8')
+for entity,id in catalog['direct'].items():
+    assert 'Map.entry("'+entity+'","'+id+'")' in regional_java,entity
+for subject,id in catalog['discoveries'].items():
+    assert 'Map.entry("'+subject+'","'+id+'")' in regional_java,subject
+for id,requirements in catalog['composites'].items():
+    assert 'Map.entry("'+id+'",List.of('+','.join('"'+x+'"' for x in requirements)+'))' in regional_java,id
+kurgan=(j/'kurgan/KurganEncounters.java').read_text(encoding='utf-8')
+assert 'if(accepted&&natural)' in kurgan and 'case VOLKHV -> "victory_buried_volkhv"' in kurgan and 'case PRINCE -> "victory_unresting_prince"' in kurgan
+assert 'craftedDragonArmor(p,e.getCrafting())' in (j/'tales/TaleEvents.java').read_text(encoding='utf-8')
+assert 'if(left==0&&!result.isEmpty())org.slavicmyths.progression.RegionalAdvancements.upgradedPolozArmor(server,result)' in (j/'content/armor/rewards/PolozArmorEffects.java').read_text(encoding='utf-8')
+assert 'reconcileSavedComposites(p)' in (j/'tales/TaleEvents.java').read_text(encoding='utf-8')
+# Compare all v4 data existing at the audit base, not only the pre-v4 legacy baseline.
+audit_base=audit['baseline']
+for path in git('ls-tree','-r','--name-only',audit_base,'--',relative).decode('utf-8').splitlines():
+    if not path.endswith('.json'):continue
+    a,b=json.loads(git('show',audit_base+':'+path)),read(R/path)
+    for field in ('criteria','requirements','rewards'):
+        assert a.get(field)==b.get(field),('audit altered an existing saved criterion/reward contract',path,field)
+print('Advancement audit additions and prior definitions: PASS; runtime NOT RUN')

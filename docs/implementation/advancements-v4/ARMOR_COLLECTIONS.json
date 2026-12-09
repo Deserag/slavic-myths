@@ -150,5 +150,24 @@
       "waterwalk_boots"
     ],
     "parent": "conquer_seas"
+  },
+  {
+    "id": "craft_infernal_armor",
+    "title": [
+      "Венец преисподней",
+      "Crown of the Underworld"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части брони Пекельного царя.",
+      "Personally craft all four pieces of Infernal King armor."
+    ],
+    "icon": "infernal_crown_helmet",
+    "recipes": [
+      "infernal_crown_helmet",
+      "infernal_king_cuirass",
+      "infernal_king_leggings",
+      "infernal_king_boots"
+    ],
+    "parent": "conquer_nether"
   }
 ]

@@ -1,0 +1,34 @@
+{
+  "parent": "slavicmyths:victory_stargazer",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_end.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_end.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_lighthouse_guardian": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_stargazer": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_lighthouse_guardian"
+    ],
+    [
+      "victory_stargazer"
+    ]
+  ]
+}

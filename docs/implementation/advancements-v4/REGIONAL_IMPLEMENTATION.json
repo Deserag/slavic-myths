@@ -40,7 +40,8 @@
     "maslenitsa": "victory_maslenitsa",
     "kupala": "victory_kupala",
     "dozhinnik": "victory_dozhinnik",
-    "lighthouse_guardian": "victory_lighthouse_guardian"
+    "lighthouse_guardian": "victory_lighthouse_guardian",
+    "stargazer": "victory_stargazer"
   },
   "composites": {
     "conquer_winter": [
@@ -305,6 +306,15 @@
       "great_poloz_fall",
       "victory_aspid",
       "victory_deep_sea_serpent"
+    ],
+    "conquer_end": [
+      "victory_lighthouse_guardian",
+      "victory_stargazer"
+    ],
+    "conquer_kurgans": [
+      "victory_kurgan_voevoda",
+      "victory_buried_volkhv",
+      "victory_unresting_prince"
     ]
   },
   "entries": [
@@ -1930,6 +1940,95 @@
       ],
       "title": "Сила четырёх владык",
       "source": "RegionalAdvancements.COMPOSITES"
+    },
+    {
+      "id": "victory_stargazer",
+      "parent": "victory_lighthouse_guardian",
+      "title": "Звёзды больше не властны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:stargazer_spawn_egg",
+      "source": "RegionalAdvancements.directDeath"
+    },
+    {
+      "id": "discover_star_observatory",
+      "parent": "first_structure",
+      "title": "Там, где читают звёзды",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:observatory_projector",
+      "source": "TaleEvents.loadedStructure"
+    },
+    {
+      "id": "conquer_end",
+      "parent": "victory_stargazer",
+      "title": "Повелитель звёздной бездны",
+      "criteria": [
+        "victory_lighthouse_guardian",
+        "victory_stargazer"
+      ],
+      "icon": "minecraft:dragon_head",
+      "source": "RegionalAdvancements.COMPOSITES"
+    },
+    {
+      "id": "victory_buried_volkhv",
+      "parent": "victory_kurgan_voevoda",
+      "title": "Умолкшие заклинания",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:buried_volkhv_spawn_egg",
+      "source": "KurganEncounters.died"
+    },
+    {
+      "id": "victory_unresting_prince",
+      "parent": "victory_buried_volkhv",
+      "title": "Князь обрёл покой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:unresting_prince_spawn_egg",
+      "source": "KurganEncounters.died"
+    },
+    {
+      "id": "conquer_kurgans",
+      "parent": "victory_unresting_prince",
+      "title": "Покой древних курганов",
+      "criteria": [
+        "victory_kurgan_voevoda",
+        "victory_buried_volkhv",
+        "victory_unresting_prince"
+      ],
+      "icon": "minecraft:golden_helmet",
+      "source": "RegionalAdvancements.COMPOSITES"
+    },
+    {
+      "id": "craft_dragon_armor",
+      "parent": "defeat_gorynych",
+      "title": "В чешуе трёхглавого змея",
+      "criteria": [
+        "dragon_helmet",
+        "dragon_chestplate",
+        "dragon_leggings",
+        "dragon_boots"
+      ],
+      "icon": "slavicmyths:dragon_helmet",
+      "source": "TaleEvents.crafted -> RegionalAdvancements.craftedDragonArmor"
+    },
+    {
+      "id": "craft_poloz_armor",
+      "parent": "great_poloz_fall",
+      "title": "Доспехи Великого Полоза",
+      "criteria": [
+        "poloz_helmet",
+        "poloz_chestplate",
+        "poloz_leggings",
+        "poloz_boots"
+      ],
+      "icon": "slavicmyths:poloz_helmet",
+      "source": "PolozArmorEffects.smith -> RegionalAdvancements.upgradedPolozArmor"
     }
   ],
   "discoveries": {
@@ -1973,7 +2072,8 @@
     "structure/slavicmyths:great_lighthouse": "discover_great_lighthouse",
     "dimension/minecraft:overworld": "visit_dimension_overworld",
     "dimension/minecraft:the_nether": "visit_dimension_the_nether",
-    "dimension/minecraft:the_end": "visit_dimension_the_end"
+    "dimension/minecraft:the_end": "visit_dimension_the_end",
+    "structure/slavicmyths:star_observatory": "discover_star_observatory"
   },
   "manualCriteria": {
     "farm_all_crops": [
@@ -2062,6 +2162,18 @@
     ],
     "znakhar_supreme_vitality": [
       "vitality_4_4"
+    ],
+    "craft_dragon_armor": [
+      "dragon_helmet",
+      "dragon_chestplate",
+      "dragon_leggings",
+      "dragon_boots"
+    ],
+    "craft_poloz_armor": [
+      "poloz_helmet",
+      "poloz_chestplate",
+      "poloz_leggings",
+      "poloz_boots"
     ]
   }
 }

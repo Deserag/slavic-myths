@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_lighthouse_guardian",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:stargazer_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_stargazer.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_stargazer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

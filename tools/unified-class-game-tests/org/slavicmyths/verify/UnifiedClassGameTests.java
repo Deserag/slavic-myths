@@ -107,6 +107,21 @@ public final class UnifiedClassGameTests {
         h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"victory_tsar_pike"),"Summoned boss granted achievement");
         var administrative=(net.minecraft.world.entity.LivingEntity)type.create(h.getLevel());administrative.setHealth(0);administrative.die(administrative.damageSources().genericKill());
         h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"victory_tsar_pike"),"Administrative death granted achievement");
+        // Newly registered End boss: the actual death transition, not inventory or a direct award.
+        var starType=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","stargazer"));
+        var star=(net.minecraft.world.entity.LivingEntity)starType.create(h.getLevel());
+        h.assertTrue(star!=null,"Missing Stargazer fixture");
+        star.setHealth(0);star.die(p.damageSources().playerAttack(p));
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"victory_stargazer"),"Stargazer death was not credited");
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(p,"conquer_end"),"End composite completed early");
+        org.slavicmyths.progression.AdvancementMilestones.award(p,"victory_lighthouse_guardian");
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"conquer_end"),"End composite failed");
+        var starSummon=(net.minecraft.world.entity.LivingEntity)starType.create(h.getLevel());
+        starSummon.getPersistentData().putBoolean("RuneSummoned",true);
+        starSummon.setHealth(0);starSummon.die(other.damageSources().playerAttack(other));
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"victory_stargazer"),"Summoned Stargazer credited");
+        org.slavicmyths.progression.RegionalAdvancements.discover(p,"structure/slavicmyths:star_observatory");
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"discover_star_observatory"),"Observatory discovery routing failed");
         System.out.println("REGIONAL_NATIVE_PASS direct="+direct.size()+" composites="+region.size());
         h.succeed();
     }
@@ -131,6 +146,30 @@ public final class UnifiedClassGameTests {
         q.setGameMode(GameType.CREATIVE);
         h.assertTrue(ClassState.advance(q,ClassCatalog.nodes("druzhinnik").stream().filter(n->n.stage()==5).findFirst().orElseThrow().id()),"Creative test promotion failed");
         h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(q,"class_v"),"Creative class achievement");
+        // Exercise result-specific callbacks without awarding from item possession.
+        var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var dragon=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","craft_dragon_armor"));
+        var dragonProgress=p.getAdvancements().getOrStartProgress(dragon);
+        org.slavicmyths.progression.RegionalAdvancements.craftedDragonArmor(p,new net.minecraft.world.item.ItemStack(registry.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","three_breath_crossbow"))));
+        h.assertTrue(dragonProgress.getPercent()==0F,"Shared crossbow recipe credited dragon armor");
+        for(String suffix:List.of("helmet","chestplate","leggings","boots")){
+            var piece=new net.minecraft.world.item.ItemStack(registry.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","dragon_"+suffix)));
+            org.slavicmyths.progression.RegionalAdvancements.craftedDragonArmor(q,piece);
+            org.slavicmyths.progression.RegionalAdvancements.craftedDragonArmor(p,piece);
+            org.slavicmyths.progression.RegionalAdvancements.craftedDragonArmor(p,piece);
+            h.assertTrue(dragonProgress.isDone()==suffix.equals("boots"),"Dragon collection completed at wrong criterion");
+        }
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(q,"craft_dragon_armor"),"Creative dragon armor credited");
+        var poloz=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","craft_poloz_armor"));
+        var polozProgress=p.getAdvancements().getOrStartProgress(poloz);
+        for(String suffix:List.of("helmet","chestplate","leggings","boots")){
+            var piece=new net.minecraft.world.item.ItemStack(registry.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","poloz_"+suffix)));
+            org.slavicmyths.progression.RegionalAdvancements.upgradedPolozArmor(q,piece);
+            org.slavicmyths.progression.RegionalAdvancements.upgradedPolozArmor(p,piece);
+            org.slavicmyths.progression.RegionalAdvancements.upgradedPolozArmor(p,piece);
+            h.assertTrue(polozProgress.isDone()==suffix.equals("boots"),"Poloz collection completed at wrong criterion");
+        }
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(q,"craft_poloz_armor"),"Creative Poloz armor credited");
         System.out.println("CRAFT_CLASS_ADVANCEMENT_PASS");
         h.succeed();
     }

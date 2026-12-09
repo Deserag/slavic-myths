@@ -1,0 +1,40 @@
+{
+  "parent": "slavicmyths:victory_unresting_prince",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_kurgans.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_kurgans.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_kurgan_voevoda": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_buried_volkhv": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_unresting_prince": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_kurgan_voevoda"
+    ],
+    [
+      "victory_buried_volkhv"
+    ],
+    [
+      "victory_unresting_prince"
+    ]
+  ]
+}

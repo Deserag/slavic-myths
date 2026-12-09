@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:great_poloz_fall",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:poloz_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_poloz_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_poloz_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "poloz_helmet": {
+      "trigger": "minecraft:impossible"
+    },
+    "poloz_chestplate": {
+      "trigger": "minecraft:impossible"
+    },
+    "poloz_leggings": {
+      "trigger": "minecraft:impossible"
+    },
+    "poloz_boots": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "poloz_helmet"
+    ],
+    [
+      "poloz_chestplate"
+    ],
+    [
+      "poloz_leggings"
+    ],
+    [
+      "poloz_boots"
+    ]
+  ]
+}

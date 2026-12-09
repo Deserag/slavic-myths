@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:defeat_gorynych",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:dragon_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_dragon_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_dragon_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dragon_helmet": {
+      "trigger": "minecraft:impossible"
+    },
+    "dragon_chestplate": {
+      "trigger": "minecraft:impossible"
+    },
+    "dragon_leggings": {
+      "trigger": "minecraft:impossible"
+    },
+    "dragon_boots": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "dragon_helmet"
+    ],
+    [
+      "dragon_chestplate"
+    ],
+    [
+      "dragon_leggings"
+    ],
+    [
+      "dragon_boots"
+    ]
+  ]
+}

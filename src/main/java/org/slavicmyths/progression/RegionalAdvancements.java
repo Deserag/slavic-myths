@@ -54,7 +54,8 @@ public final class RegionalAdvancements {
         Map.entry("maslenitsa","victory_maslenitsa"),
         Map.entry("kupala","victory_kupala"),
         Map.entry("dozhinnik","victory_dozhinnik"),
-        Map.entry("lighthouse_guardian","victory_lighthouse_guardian")
+        Map.entry("lighthouse_guardian","victory_lighthouse_guardian"),
+        Map.entry("stargazer","victory_stargazer")
     );
     public static final Map<String,List<String>> COMPOSITES=Map.ofEntries(
         Map.entry("conquer_winter",List.of("victory_auka","victory_winter_owl","victory_northern_wolverine","victory_ship_captain","victory_ice_queen","endured_frost","endured_last_night")),
@@ -87,7 +88,9 @@ public final class RegionalAdvancements {
         Map.entry("earth_world_bosses",List.of("defeat_gorynych","great_poloz_fall","victory_aspid","victory_deep_sea_serpent")),
         Map.entry("master_brewer",List.of("brew_classic_beers","brew_special_beers")),
         Map.entry("znakhar_master",List.of("znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","znakhar_reflection")),
-        Map.entry("master_shipwright",List.of("raft_built","raft_launched","raft_cargo","ship_built","ship_launched"))
+        Map.entry("master_shipwright",List.of("raft_built","raft_launched","raft_cargo","ship_built","ship_launched")),
+        Map.entry("conquer_end",List.of("victory_lighthouse_guardian","victory_stargazer")),
+        Map.entry("conquer_kurgans",List.of("victory_kurgan_voevoda","victory_buried_volkhv","victory_unresting_prince"))
     );
     public static final Map<String,String> DISCOVERIES=Map.ofEntries(
         Map.entry("biome/slavicmyths:dead_bog","discover_dead_bog"),
@@ -128,6 +131,7 @@ public final class RegionalAdvancements {
         Map.entry("structure/slavicmyths:morovoy_raven_arena","discover_morovoy_raven_arena"),
         Map.entry("structure/slavicmyths:morovoy_fire_zmey_arena","discover_morovoy_fire_zmey_arena"),
         Map.entry("structure/slavicmyths:great_lighthouse","discover_great_lighthouse"),
+        Map.entry("structure/slavicmyths:star_observatory","discover_star_observatory"),
         Map.entry("dimension/minecraft:overworld","visit_dimension_overworld"),
         Map.entry("dimension/minecraft:the_nether","visit_dimension_the_nether"),
         Map.entry("dimension/minecraft:the_end","visit_dimension_the_end")
@@ -194,6 +198,21 @@ public final class RegionalAdvancements {
             AdvancementMilestones.award(p,"znakhar_poison");
             if(recipe.endsWith("_3")){AdvancementMilestones.award(p,"znakhar_poison_iii");criterion(p,"znakhar_all_poisons",recipe);}
         }
+    }
+    /** Result-specific craft credit; a shared recipe ID also produces crossbows, not just armor. */
+    public static void craftedDragonArmor(ServerPlayer p,net.minecraft.world.item.ItemStack result){
+        var key=BuiltInRegistries.ITEM.getKey(result.getItem());
+        if(key.getNamespace().equals("slavicmyths")&&key.getPath().startsWith("dragon_"))criterion(p,"craft_dragon_armor",key.getPath());
+    }
+    /** Called only after the actual smithing-table interaction has consumed scales and replaced the base. */
+    public static void upgradedPolozArmor(ServerPlayer p,net.minecraft.world.item.ItemStack result){
+        var key=BuiltInRegistries.ITEM.getKey(result.getItem());
+        if(key.getNamespace().equals("slavicmyths")&&key.getPath().startsWith("poloz_"))criterion(p,"craft_poloz_armor",key.getPath());
+    }
+    /** Reconcile only exact persisted advancement completions; no inventory, statistics or inferred historic wins. */
+    public static void reconcileSavedComposites(ServerPlayer p){
+        if(!AdvancementMilestones.eligible(p))return;
+        for(String target:COMPOSITES.keySet())apply(p,target);
     }
     private RegionalAdvancements(){}
 }

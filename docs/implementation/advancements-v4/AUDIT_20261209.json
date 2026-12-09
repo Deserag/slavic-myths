@@ -1,0 +1,43 @@
+{
+  "baseline": "efa04507168f1c8747892a7065e96bb1d6e6b590",
+  "additions": [
+    "victory_stargazer",
+    "discover_star_observatory",
+    "conquer_end",
+    "victory_buried_volkhv",
+    "victory_unresting_prince",
+    "conquer_kurgans",
+    "craft_dragon_armor",
+    "craft_poloz_armor",
+    "craft_infernal_armor"
+  ],
+  "counts": {
+    "previousNew": 162,
+    "added": 9,
+    "currentNew": 171,
+    "approvedIconsUnchanged": 158,
+    "armorSets": 11
+  },
+  "decisions": [
+    "Stargazer uses accepted vanilla dead-state + existing contributor ledger; observatory uses loaded structure bounds.",
+    "Kurgan Volkhv and Prince use accepted native encounter slots, not spawn eggs or minions.",
+    "Dragon armor counts actual crafting result, not the shared gorynych_upgrade recipe or ownership; Poloz counts only actual successful scale-consuming smith interaction.",
+    "Infernal King is an armor name, not a registered separate boss. Its four real smithing recipes visually follow conquer_nether.",
+    "Existing composites and requirements stay unchanged. New End and Kurgan composites cover missing wins. Login reconciliation only reads saved advancement completions; no inventory or historical boss state inference.",
+    "New icons use temporary existing assets; approved 158 icons unchanged. No new weapon/accessory collections.",
+    "Exact original nine prerequisites of the terminal achievement are not available; defer final definition until reconciled rather than inventing the approved contract.",
+    "Long-distance shipping remains deferred until persistent owner distance is verified. Full native/gameplay audit not complete."
+  ],
+  "ciAtBaseline": {
+    "advancements": "success",
+    "unifiedClasses": "success",
+    "production": "failure: missing RU translation for infernal_shchi",
+    "end": "failure: runLighthouseQa native smoke test"
+  },
+  "pending": [
+    "runtime tests for all new hooks, no creative credit, normal/shift-click and reload/save persistence",
+    "audit remaining legacy/miniboss classification and structure coverage, including swamp remnants/watchtower and guardian sanctuaries",
+    "terminal original nine exact prerequisites",
+    "new icon art approval and full client visual pass"
+  ]
+}

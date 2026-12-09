@@ -44,7 +44,7 @@ public static void smith(PlayerInteractEvent.RightClickBlock e){var p=e.getEntit
   if(!p.mayBuild()||!p.mayInteract(p.level(),e.getPos())||s.getCount()!=1)return;
   if(Runes.inventoryCount(p,PolozContent.SCALE.get())<2){p.displayClientMessage(Component.translatable("poloz.upgrade_need"),true);return;}
   var result=PolozRewards.upgradeCopy(s);int left=2;for(int i=0;i<p.getInventory().getContainerSize()&&left>0;i++){var material=p.getInventory().getItem(i);if(material.is(PolozContent.SCALE.get())){int n=Math.min(left,material.getCount());material.shrink(n);left-=n;}}
-  p.setItemInHand(e.getHand(),result);p.getInventory().setChanged();p.level().playSound(null,e.getPos(),SoundEvents.SMITHING_TABLE_USE,SoundSource.BLOCKS,1,1);server.containerMenu.broadcastChanges();
+  p.setItemInHand(e.getHand(),result);p.getInventory().setChanged();if(left==0&&!result.isEmpty())org.slavicmyths.progression.RegionalAdvancements.upgradedPolozArmor(server,result);p.level().playSound(null,e.getPos(),SoundEvents.SMITHING_TABLE_USE,SoundSource.BLOCKS,1,1);server.containerMenu.broadcastChanges();
  }
  private PolozArmorEffects() {}
 }
