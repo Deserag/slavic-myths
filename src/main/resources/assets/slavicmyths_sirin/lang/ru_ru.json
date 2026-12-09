@@ -3,5 +3,10 @@
   "item.slavicmyths.sirin_guard_spawn_egg": "Яйцо призыва стражницы Сирина",
   "item.slavicmyths.sirin_guard_sword": "Небесный меч",
   "item.slavicmyths.sirin_guard_spear": "Небесное копьё",
-  "item.slavicmyths.sirin_guard_trident": "Небесный трезубец"
+  "item.slavicmyths.sirin_guard_trident": "Небесный трезубец",
+  "entity.slavicmyths.sirin": "Сирин",
+  "item.slavicmyths.sirin_spawn_egg": "Яйцо призыва Сирина",
+  "entity.slavicmyths.sirin.phase.1": "Небесная владычица",
+  "entity.slavicmyths.sirin.phase.2": "Ярость небес",
+  "entity.slavicmyths.sirin.phase.3": "Голос бездны"
 }
