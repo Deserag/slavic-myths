@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.star_wasteland",
+  "icon": "minecraft:end_stone",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:star_wasteland"
+  ],
+  "advancements": [],
+  "links": []
+}

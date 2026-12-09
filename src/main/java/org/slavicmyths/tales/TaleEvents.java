@@ -31,6 +31,7 @@ public final class TaleEvents {
         if(!(event.getEntity() instanceof ServerPlayer p)||p.isSpectator()||!p.isAlive()||Math.floorMod(p.tickCount+p.getId(),20)!=0)return;
         org.slavicmyths.guides.GuideQuests.reconcile(p);
         loadedStructure(p);
+        p.serverLevel().getBiome(p.blockPosition()).unwrapKey().ifPresent(key->{if(key.location().getNamespace().equals("slavicmyths"))TaleService.subject(p,"biome/"+key.location(),2,false);});
         int[] count={0};p.serverLevel().getEntities().get(EntityTypeTest.forClass(LivingEntity.class),p.getBoundingBox().inflate(12),entity->{
             if(entity.isAlive()&&!org.slavicmyths.rpg.classes.MageSummons.owned(entity)&&!(entity instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity m&&m.morClone())){var id=BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());if(entity.getType().is(org.slavicmyths.military.Military.BANDITS)&&p.hasLineOfSight(entity))org.slavicmyths.progression.AdvancementJourney.award(p,"meet_bandits");if(id.getNamespace().equals("slavicmyths")&&TaleCatalog.subject("entity/"+id).stream().anyMatch(entry->TaleData.get(p.serverLevel()).stage(p.getUUID(),entry.id())<2)&&p.hasLineOfSight(entity))TaleService.subject(p,"entity/"+id,2,false);}
             return ++count[0]>=64?AbortableIterationConsumer.Continuation.ABORT:AbortableIterationConsumer.Continuation.CONTINUE;

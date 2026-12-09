@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.black_cinder",
+  "icon": "minecraft:blackstone",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:black_cinder"
+  ],
+  "advancements": [],
+  "links": []
+}

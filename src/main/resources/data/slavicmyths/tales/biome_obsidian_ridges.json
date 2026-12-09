@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.obsidian_ridges",
+  "icon": "minecraft:end_stone",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:obsidian_ridges"
+  ],
+  "advancements": [],
+  "links": []
+}
