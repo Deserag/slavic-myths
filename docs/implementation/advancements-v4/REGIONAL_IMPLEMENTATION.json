@@ -1828,7 +1828,7 @@
     {
       "id": "brew_classic_beers",
       "parent": "self_brewed_beer",
-      "icon": "slavicmyths:light_beer_mug",
+      "icon": "slavicmyths:achievement_icon_brew_classic_beers",
       "criteria": [
         "light_beer",
         "dark_beer",
@@ -1845,7 +1845,7 @@
     {
       "id": "brew_special_beers",
       "parent": "self_brewed_beer",
-      "icon": "slavicmyths:mor_beer_mug",
+      "icon": "slavicmyths:achievement_icon_brew_special_beers",
       "criteria": [
         "rye_beer",
         "wheat_beer",
@@ -1864,7 +1864,7 @@
     {
       "id": "master_brewer",
       "parent": "brew_special_beers",
-      "icon": "slavicmyths:fermentation_vat",
+      "icon": "slavicmyths:achievement_icon_master_brewer",
       "criteria": [
         "brew_classic_beers",
         "brew_special_beers"

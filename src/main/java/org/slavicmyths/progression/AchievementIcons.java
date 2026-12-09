@@ -149,7 +149,10 @@ public final class AchievementIcons {
         "znakhar_master",
         "znakhar_all_remedies",
         "znakhar_ritual_mixtures",
-        "znakhar_supreme_vitality"
+        "znakhar_supreme_vitality",
+        "brew_classic_beers",
+        "brew_special_beers",
+        "master_brewer"
     );
     public static void register(DeferredRegister<Item> items) {
         for (String id : IDS) items.register("achievement_icon_" + id, () -> new Item(new Item.Properties().stacksTo(1)));

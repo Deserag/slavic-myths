@@ -188,3 +188,9 @@ assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id']
 assert {row['id']:row['approvedSheetIndex'] for row in znakhar_art}['znakhar_all_remedies']==6
 assert {row['id']:row['approvedSheetIndex'] for row in znakhar_art}['znakhar_three_staffs']==9
 print('Approved folk medicine icon sheet mapping: PASS (11/11)')
+
+brewing_art=[row for row in art if row.get('group')=='brewing']
+assert len(brewing_art)==3 and {row['approvedSheetIndex'] for row in brewing_art}==set(range(1,4))
+assert {row['id'] for row in brewing_art}=={'brew_classic_beers','brew_special_beers','master_brewer'}
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in brewing_art)
+print('Approved brewing icon sheet mapping: PASS (3/3)')

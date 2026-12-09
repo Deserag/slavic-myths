@@ -463,5 +463,8 @@
   "item.slavicmyths.achievement_icon_znakhar_master": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_znakhar_all_remedies": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_znakhar_ritual_mixtures": "Internal advancement icon",
-  "item.slavicmyths.achievement_icon_znakhar_supreme_vitality": "Internal advancement icon"
+  "item.slavicmyths.achievement_icon_znakhar_supreme_vitality": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_brew_classic_beers": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_brew_special_beers": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_master_brewer": "Internal advancement icon"
 }

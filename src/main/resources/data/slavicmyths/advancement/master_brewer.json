@@ -2,7 +2,7 @@
   "parent": "slavicmyths:brew_special_beers",
   "display": {
     "icon": {
-      "id": "slavicmyths:fermentation_vat"
+      "id": "slavicmyths:achievement_icon_master_brewer"
     },
     "title": {
       "translate": "advancements.slavicmyths.master_brewer.title"

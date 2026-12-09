@@ -2,7 +2,7 @@
   "parent": "slavicmyths:self_brewed_beer",
   "display": {
     "icon": {
-      "id": "slavicmyths:mor_beer_mug"
+      "id": "slavicmyths:achievement_icon_brew_special_beers"
     },
     "title": {
       "translate": "advancements.slavicmyths.brew_special_beers.title"

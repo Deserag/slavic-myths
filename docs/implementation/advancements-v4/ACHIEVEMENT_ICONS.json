@@ -975,5 +975,26 @@
     "group": "znakhar",
     "approvedSheetIndex": 11,
     "gitBlobSha": "d03f18c26c7bdafaaa73ea93e07345362bcc1f7f"
+  },
+  {
+    "id": "brew_classic_beers",
+    "concept": "Секреты старой пивоварни",
+    "group": "brewing",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "515e8ec7862cc695057a0ac1498eae0fb1aeb823"
+  },
+  {
+    "id": "brew_special_beers",
+    "concept": "От ржи до Мора",
+    "group": "brewing",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "1f9acdd67b660d89932e9e6fe99a36137d27e9da"
+  },
+  {
+    "id": "master_brewer",
+    "concept": "Великий пивовар",
+    "group": "brewing",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "cfc75aa87b29dcba043a13f8535230bcf53f0039"
   }
 ]

@@ -57,3 +57,6 @@ All 48 exploration milestones use 32x32 RGBA gold-bordered location illustration
 
 ## Approved folk medicine icon sheet — group 5
 All 11 znakhars' milestones now use unique 32x32 RGBA gold-bordered sprites extracted from the approved coarse-pixel concept. Match by subject: the healing kit (cell 6) belongs to the complete remedies milestone, the antlered healer emblem (cell 9) to the three-staff milestone. Other cells follow catalog order. Existing criteria, rewards and parent links are unchanged. Display-only items remain hidden from creative and have no survival recipe. Class/skill group deliberately deferred at owner's request. Client visual/runtime acceptance remains outstanding.
+
+## Approved brewing icon sheet — group 6
+All three new brewing milestones use unique 32x32 RGBA gold-bordered sprites extracted from the approved sheet: traditional brewing vat, assorted special beverages, and master brewer's golden trophy composition. Existing criteria, rewards and parent links are unchanged. Display-only items remain hidden from creative and have no survival recipe. The legacy first-batch achievement is unchanged. Client visual/runtime acceptance remains outstanding.
