@@ -1038,5 +1038,33 @@
     "group": "shipbuilding",
     "approvedSheetIndex": 6,
     "gitBlobSha": "5044a5959780b0af1bfce87f2a48f78dc3b209a9"
+  },
+  {
+    "id": "hero_brotherhood",
+    "concept": "Богатырское братство",
+    "group": "story_allies",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "bcd50ac9f44234ce13ab1788a8b24b6e6529940d"
+  },
+  {
+    "id": "friends_of_tales",
+    "concept": "Друзья из сказаний",
+    "group": "story_allies",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "830e8caaae9b714558e3b938da45fece00e76bdd"
+  },
+  {
+    "id": "wolf_companion",
+    "concept": "Верный спутник",
+    "group": "story_allies",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "f0773187c5e67186b82650eef567b960c870f11f"
+  },
+  {
+    "id": "embodiment_of_tales",
+    "concept": "Воплощение преданий",
+    "group": "story_allies",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "3b61be469bc927ac232b310594fecb92fc179a25"
   }
 ]

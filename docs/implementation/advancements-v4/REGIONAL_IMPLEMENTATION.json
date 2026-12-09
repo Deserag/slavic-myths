@@ -933,7 +933,7 @@
         "alyosha_popovich_friendship",
         "finist_friendship"
       ],
-      "icon": "minecraft:diamond_sword"
+      "icon": "slavicmyths:achievement_icon_hero_brotherhood"
     },
     {
       "id": "friends_of_tales",
@@ -944,7 +944,7 @@
         "friend_of_bayun",
         "trusted_by_yaga"
       ],
-      "icon": "minecraft:bread"
+      "icon": "slavicmyths:achievement_icon_friends_of_tales"
     },
     {
       "id": "wolf_companion",
@@ -956,7 +956,7 @@
         "grey_wolf_kurgan",
         "grey_wolf_likho"
       ],
-      "icon": "minecraft:wolf_armor"
+      "icon": "slavicmyths:achievement_icon_wolf_companion"
     },
     {
       "id": "victory_zharenitsa",
@@ -1564,7 +1564,7 @@
         "defeat_kartaus",
         "defeat_kalin"
       ],
-      "icon": "minecraft:writable_book"
+      "icon": "slavicmyths:achievement_icon_embodiment_of_tales"
     },
     {
       "id": "class_ii",

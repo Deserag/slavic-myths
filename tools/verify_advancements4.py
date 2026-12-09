@@ -201,3 +201,9 @@ assert {row['id'] for row in shipbuilding_art}=={'raft_built','raft_launched','r
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in shipbuilding_art)
 assert {row['id']:row['approvedSheetIndex'] for row in shipbuilding_art}=={'raft_built':1,'raft_launched':3,'raft_cargo':4,'ship_built':2,'ship_launched':5,'master_shipwright':6}
 print('Approved shipbuilding icon sheet mapping: PASS (6/6)')
+
+story_allies_art=[row for row in art if row.get('group')=='story_allies']
+assert len(story_allies_art)==4 and {row['approvedSheetIndex'] for row in story_allies_art}==set(range(1,5))
+assert {row['id']:row['approvedSheetIndex'] for row in story_allies_art}=={'hero_brotherhood':2,'friends_of_tales':4,'wolf_companion':3,'embodiment_of_tales':1}
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in story_allies_art)
+print('Approved story and allies icon sheet mapping: PASS (4/4)')

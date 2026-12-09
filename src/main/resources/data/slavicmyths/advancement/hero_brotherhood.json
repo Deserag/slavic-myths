@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_stories",
   "display": {
     "icon": {
-      "id": "minecraft:diamond_sword"
+      "id": "slavicmyths:achievement_icon_hero_brotherhood"
     },
     "title": {
       "translate": "advancements.slavicmyths.hero_brotherhood.title"

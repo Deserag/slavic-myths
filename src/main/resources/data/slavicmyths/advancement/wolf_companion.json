@@ -2,7 +2,7 @@
   "parent": "slavicmyths:wolf_trial_passed",
   "display": {
     "icon": {
-      "id": "minecraft:wolf_armor"
+      "id": "slavicmyths:achievement_icon_wolf_companion"
     },
     "title": {
       "translate": "advancements.slavicmyths.wolf_companion.title"

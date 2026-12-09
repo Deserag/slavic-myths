@@ -158,7 +158,11 @@ public final class AchievementIcons {
         "raft_cargo",
         "ship_built",
         "ship_launched",
-        "master_shipwright"
+        "master_shipwright",
+        "hero_brotherhood",
+        "friends_of_tales",
+        "wolf_companion",
+        "embodiment_of_tales"
     );
     public static void register(DeferredRegister<Item> items) {
         for (String id : IDS) items.register("achievement_icon_" + id, () -> new Item(new Item.Properties().stacksTo(1)));

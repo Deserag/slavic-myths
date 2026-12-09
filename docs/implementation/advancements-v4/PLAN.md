@@ -63,3 +63,6 @@ All three new brewing milestones use unique 32x32 RGBA gold-bordered sprites ext
 
 ## Approved shipbuilding icon sheet — group 7
 All six shipbuilding milestones use distinct 32x32 RGBA gold-bordered sprites extracted from the approved sheet. Meaning-based source order: blueprint (1), first sail (3), larger vessel (4), shipyard hull (2), ship under sail (5), shipwright emblem (6). Raft launch and cargo motifs are symbolic sailing vessels, not literal renders of in-game rafts. Existing criteria, rewards and parent links are unchanged. Display-only items remain hidden from creative and have no survival recipe. Client visual/runtime acceptance remains outstanding.
+
+## Approved story and allies icon sheet — group 8
+All four new narrative milestones use distinct 32x32 RGBA gold-bordered sprites extracted from the approved sheet. Meaning-based source order: allied heroes (2), friendship handshake (4), ritual trial stones (3), sealed tale scroll (1). The artwork is symbolic: the hero group is not an exact four-character portrait and the wolf trial motif does not literally depict the wolf. The eight earlier legacy story icons, all existing criteria, rewards and parent links remain unchanged. Display-only items are hidden from creative and have no survival recipe. Client visual/runtime acceptance remains outstanding.

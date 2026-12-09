@@ -2,7 +2,7 @@
   "parent": "slavicmyths:hero_brotherhood",
   "display": {
     "icon": {
-      "id": "minecraft:writable_book"
+      "id": "slavicmyths:achievement_icon_embodiment_of_tales"
     },
     "title": {
       "translate": "advancements.slavicmyths.embodiment_of_tales.title"
