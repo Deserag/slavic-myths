@@ -67,7 +67,7 @@ public final class EndFamilyDragon extends Monster {
         if(!configured)configure(EndDragonProfile.weighted(random.nextInt(100)),blockPosition());
         return result;
     }
-    @Override public EntityDimensions getDimensions(Pose pose){return getType().getDimensions().scale(profile().scale());}
+    @Override protected EntityDimensions getDefaultDimensions(Pose pose){return super.getDefaultDimensions(pose).scale(profile().scale());}
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){
         super.onSyncedDataUpdated(key);if(key==PROFILE)refreshBody();
     }
