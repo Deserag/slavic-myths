@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "slavicmyths:block/observatory_astral_bricks"
+  }
+}

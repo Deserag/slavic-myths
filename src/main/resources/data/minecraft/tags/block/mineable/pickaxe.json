@@ -281,6 +281,16 @@
     "slavicmyths:lighthouse_luminous_glass",
     "slavicmyths:lighthouse_lantern",
     "slavicmyths:great_lighthouse_core",
-    "slavicmyths:end_crystal_block"
+    "slavicmyths:end_crystal_block",
+    "slavicmyths:observatory_brass",
+    "slavicmyths:observatory_brass_fence",
+    "slavicmyths:observatory_limestone_column",
+    "slavicmyths:observatory_star_tile",
+    "slavicmyths:observatory_astral_bricks",
+    "slavicmyths:observatory_projector",
+    "slavicmyths:observatory_brass_slab",
+    "slavicmyths:observatory_astral_bricks_slab",
+    "slavicmyths:observatory_astral_bricks_stairs",
+    "slavicmyths:observatory_astral_bricks_wall"
   ]
 }

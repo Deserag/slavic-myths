@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "slavicmyths:block/observatory_brass",
+    "top": "slavicmyths:block/observatory_brass",
+    "side": "slavicmyths:block/observatory_brass"
+  }
+}

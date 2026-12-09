@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "slavicmyths:block/observatory_astral_bricks",
+    "top": "slavicmyths:block/observatory_astral_bricks",
+    "side": "slavicmyths:block/observatory_astral_bricks"
+  }
+}
