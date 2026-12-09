@@ -41,6 +41,27 @@ public final class DragonMotherIslandPiece extends StructurePiece {
     }
     public BlockPos origin(){return origin;}
     public int formationCount(){return (int)crystalCells.values().stream().filter(c->c.part==0).count();}
+    public record CrystalPlacement(BlockPos root,int stage,Direction tip){}
+    public java.util.List<CrystalPlacement> crystalPlacements(){
+        return crystalCells.entrySet().stream().filter(e->e.getValue().part==0)
+            .map(e->new CrystalPlacement(origin.offset(BlockPos.of(e.getKey())),e.getValue().stage,e.getValue().tip))
+            .sorted(java.util.Comparator.comparingLong(c->c.root().asLong())).toList();
+    }
+    /** All support blocks must already be present. Manual generation writes a whole formation per call. */
+
+    public static boolean placeCrystal(net.minecraft.server.level.ServerLevel world,CrystalPlacement placement){
+        var block=(GrowingEndCrystalBlock)LighthouseBlocks.CRYSTALS.get();
+        BlockPos at=placement.root();
+        var state=block.defaultBlockState().setValue(GrowingEndCrystalBlock.TIP,placement.tip());
+        if(!state.canSurvive(world,at))return false;
+        for(int i=0;i<EndCrystalGeometry.count(placement.stage());i++){
+            var cell=at.offset(EndCrystalGeometry.offset(i,placement.tip()));
+            if(!world.hasChunkAt(cell)||!world.getBlockState(cell).isAir())return false;
+        }
+        if(!world.setBlock(at,state,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))return false;
+        if(placement.stage()==1||block.growTo(world,at,placement.stage(),null))return true;
+        world.removeBlock(at,false);return false;
+    }
     private Map<Long,Crystal> crystalPlan(){
         Map<Long,Crystal> result=new HashMap<>();
         for(var site:plan.crystals()){

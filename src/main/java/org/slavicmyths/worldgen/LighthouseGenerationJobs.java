@@ -80,6 +80,7 @@ public final class LighthouseGenerationJobs {
         final boolean palace,dragon;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
         final boolean force;final Structure structure;final BoundingBox box;final List<ChunkPos> footprint=new ArrayList<>();
         final List<BoundingBox> clips=new ArrayList<>();
+        List<DragonMotherIslandPiece.CrystalPlacement> dragonCrystals=List.of();int crystalIndex;
         int phase,chunk,scanColumn,scanY,clip;java.util.function.IntFunction<BlockState> scanStates;long changed;boolean reserved;long nextNotice;
         Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
             this.palace=palace;this.dragon=dragon;this.title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
@@ -87,7 +88,7 @@ public final class LighthouseGenerationJobs {
             this.source=source;this.w=source.getLevel();this.origin=origin.immutable();
             arrival=dragon?origin.offset(-70,1,-24):origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
             if(dragon){
-                var p=new DragonMotherIslandPiece(origin,w.getSeed()^origin.asLong());piece=p;
+                var p=new DragonMotherIslandPiece(origin,w.getSeed()^origin.asLong());piece=p;dragonCrystals=p.crystalPlacements();
                 columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualState(col,y);};
             }else if(palace){
                 var p=new SirinPalacePiece(origin,w.getSeed()^origin.asLong());piece=p;
@@ -110,7 +111,7 @@ public final class LighthouseGenerationJobs {
                 clips.add(SiteFootprint.clip(cp,y,Math.min(y+7,box.maxY())));
             scanY=box.minY();
         }
-        String progress(){return title+": "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
+        String progress(){if(phase==3)return title+": кристаллы "+crystalIndex+"/"+dragonCrystals.size()+", изменено блоков: "+changed;return title+": "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
         void check(BlockPos pos,BlockState old,BlockState desired){
             if(old.equals(desired))return;
             if(w.getBlockEntity(pos)!=null||!replaceable(old,force))
@@ -156,7 +157,7 @@ public final class LighthouseGenerationJobs {
                     }
                     return;
                 }
-                while(clip<clips.size()&&System.nanoTime()<deadline){
+                if(phase==2)while(clip<clips.size()&&System.nanoTime()<deadline){
                     BoundingBox c=clips.get(clip++);
                     ChunkPos cp=new ChunkPos(new BlockPos(c.minX(),origin.getY(),c.minZ()));
                     for(int x=Math.max(c.minX(),box.minX());x<=Math.min(c.maxX(),box.maxX());x++)
@@ -164,6 +165,8 @@ public final class LighthouseGenerationJobs {
                             var column=columnStates.apply(x,z);
                             for(int y=c.minY();y<=c.maxY();y++){
                                 var desired=column.apply(y);if(desired==null)continue;
+                                // Clear planned formation cells now, place the complete crystals only after all supports exist.
+                                if(dragon&&desired.is(LighthouseBlocks.CRYSTALS.get()))desired=Blocks.AIR.defaultBlockState();
                                 var pos=new BlockPos(x,y,z);var old=w.getBlockState(pos);
                                 if(old.equals(desired))continue;
                                 check(pos,old,desired);
@@ -173,6 +176,15 @@ public final class LighthouseGenerationJobs {
                         }
                 }
                 if(clip<clips.size())return;
+                if(dragon){
+                    phase=3;
+                    while(crystalIndex<dragonCrystals.size()&&System.nanoTime()<deadline){
+                        var formation=dragonCrystals.get(crystalIndex);
+                        if(!DragonMotherIslandPiece.placeCrystal(w,formation))throw new IllegalStateException("Не удалось установить кристалл в "+formation.root().toShortString());
+                        changed+=EndCrystalGeometry.count(formation.stage());crystalIndex++;
+                    }
+                    if(crystalIndex<dragonCrystals.size())return;
+                }
                 ChunkPos owner=new ChunkPos(origin);
                 var center=w.getChunkSource().getChunkNow(owner.x,owner.z);
                 if(center==null)throw new IllegalStateException("Центральный чанк недоступен.");
