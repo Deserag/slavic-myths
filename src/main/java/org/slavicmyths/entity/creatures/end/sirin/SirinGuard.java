@@ -129,7 +129,7 @@ public final class SirinGuard extends PathfinderMob {
         var shot=new WeaponProjectile(w,this,new ItemStack(SirinGuardContent.TRIDENT.get()),false,false);
         shot.configurePairThrow(profile().damage);shot.setNoGravity(true);
         Vec3 aim=target.getEyePosition().subtract(shot.position());shot.shoot(aim.x,aim.y,aim.z,1.35F,.4F);
-        if(w.addFreshEntity(shot)){projectile=shot.getUUID();projectileAge=0;equip();playSound(SoundEvents.TRIDENT_THROW,.7F,1.1F);}
+        if(w.addFreshEntity(shot)){projectile=shot.getUUID();projectileAge=0;equip();playSound(SoundEvents.TRIDENT_THROW.value(),.7F,1.1F);}
     }
     private boolean clear(ServerLevel w,Vec3 offset){
         AABB box=getBoundingBox().move(offset);
