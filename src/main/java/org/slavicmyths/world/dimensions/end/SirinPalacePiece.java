@@ -36,13 +36,13 @@ public final class SirinPalacePiece extends StructurePiece {
     private static BlockState state(SirinPalacePlan.Material m){
         BlockState s=switch(m){
             case LAND -> Blocks.END_STONE.defaultBlockState();
-            case DARK_ROCK -> Blocks.OBSIDIAN.defaultBlockState();
+            case DARK_ROCK -> ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState();
             case BRICK -> Blocks.QUARTZ_BRICKS.defaultBlockState();
             case QUARTZ -> Blocks.SMOOTH_QUARTZ.defaultBlockState();
             case COLUMN -> Blocks.QUARTZ_PILLAR.defaultBlockState();
             case PURPUR -> Blocks.PURPUR_BLOCK.defaultBlockState();
             case DARK_BRICK -> Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-            case GOLD -> Blocks.GOLD_BLOCK.defaultBlockState();
+            case GOLD -> Blocks.CUT_SANDSTONE.defaultBlockState(); // golden trim without bulk farmable gold
             case GLOW -> LighthouseBlocks.LUMINOUS_STONE.get().defaultBlockState();
             case GLASS -> Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
             case PINK_GLASS -> Blocks.PINK_STAINED_GLASS.defaultBlockState();
