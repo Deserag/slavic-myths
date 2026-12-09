@@ -30,6 +30,8 @@ public final class Classes3GameTests {
     private static Zombie enemy(GameTestHelper h,ServerPlayer p){var z=EntityType.ZOMBIE.create(h.getLevel());z.setNoAi(true);z.setNoGravity(true);z.setPersistenceRequired();z.moveTo(p.getX(),p.getY(),p.getZ()+2);z.setTarget(p);h.getLevel().addFreshEntity(z);return z;}
     @GameTest(template="empty") public static void mageCatalogAndPromotion(GameTestHelper h){
         h.assertTrue(MageClasses.ALL.size()==31&&MageClasses.SKILLS.size()==124,"mage catalog size");
+        h.assertTrue(MageClasses.SKILLS.get("mage_skill_hexer_b").count()>=5&&MageClasses.SKILLS.get("mage_skill_hexer_b").count()<=9,"rune field count");
+        h.assertTrue(MageClasses.SKILLS.get("mage_skill_magic_guard_a").cooldown()==160&&MageClasses.SKILLS.get("mage_skill_mirage_a").cooldown()==900&&MageClasses.SKILLS.get("mage_skill_illusionist_a").cooldown()==2400,"recovered blade and clone cooldowns");
         int[] min={15,25,40,65,100},max={25,40,65,100,150};for(int stage=1;stage<=5;stage++){double hp=MageClasses.summonHealth(stage,false,.35);h.assertTrue(hp>=min[stage-1]&&hp<=max[stage-1],"summon HP band "+stage);double mor=MageClasses.summonHealth(stage,true,.35);h.assertTrue(mor>=100&&mor<=150,"Mor summon HP");}
         var storm=MageClasses.SKILLS.get("mage_skill_thunderer_b");h.assertTrue(storm.cooldown()==3600&&storm.duration()==300&&storm.range()==24&&storm.count()>=20&&storm.count()<=30,"recovered thunderstorm design");
         int[] counts=new int[5];

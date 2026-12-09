@@ -144,14 +144,14 @@ public final class MageCombat {
     }
     private static boolean runes(ServerPlayer p,State s,MageClasses.Skill skill,double power,int duration){
         if(s.fields.size()+skill.count()>16)return false;
-        Vec3 center=aim(p,skill.range());var placed=new ArrayList<Field>();long now=ClassState.now(p);
+        Vec3 center=aim(p,skill.range());var placed=new ArrayList<Field>();long now=ClassState.now(p);double spread=skill.count()>5?3.5:2.6;
         for(int i=0;i<skill.count();i++){
-            double angle=2*Math.PI*i/skill.count();Vec3 requested=skill.count()==1?center:center.add(2.6*Math.cos(angle),0,2.6*Math.sin(angle));
+            double angle=2*Math.PI*i/skill.count();Vec3 requested=skill.count()==1?center:center.add(spread*Math.cos(angle),0,spread*Math.sin(angle));
             Vec3 at=FrostWorld.safe(p.serverLevel(),requested,.4F,.3F,2);if(at==null||p.distanceToSqr(at.x,at.y,at.z)>(skill.range()+4)*(skill.range()+4)||placed.stream().anyMatch(f->f.at().distanceToSqr(at)<2.25))continue;
             String type=skill.mechanic().equals("rune_field")?List.of("rune_slow","rune_stone","rune_mor","rune_weak").get(i%4):skill.mechanic();
             placed.add(new Field(type,at,now+duration,now+8,1.5,power,Math.max(35,Math.min(120,duration/2))));
         }
-        if(placed.isEmpty())return false;s.fields.addAll(placed);for(var f:placed)ring(p,f.type(),f.at(),f.radius());return true;
+        if(placed.isEmpty()||skill.mechanic().equals("rune_field")&&skill.count()>=5&&placed.size()<5)return false;s.fields.addAll(placed);for(var f:placed)ring(p,f.type(),f.at(),f.radius());return true;
     }
     private static boolean chain(ServerPlayer p,LivingEntity first,double power,int count){
         if(first==null)return false;var seen=new HashSet<UUID>();LivingEntity t=first;

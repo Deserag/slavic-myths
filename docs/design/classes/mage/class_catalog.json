@@ -11,7 +11,8 @@
     "Tier V class names are preserved from the approved reference mapping, including the later rename Хранитель молний.",
     "The full earlier approved class/skill matrix was not retrievable; other names, assignment and numerical balance are provisional and must not be presented as confirmed.",
     "The additive mage base leaves the legacy vedun path intact.",
-    "Recovered from original Dec 8 design: summon HP bands 15–25/25–40/40–65/65–100/100–150; Mor summons 100–150; Thunderstorm 24 block radius, 15 seconds, 20–30 strikes, 180 second base cooldown; Conductor 15–25% chance. Implementation chooses 25 strikes and 20% within those ranges. The full class/skill matrix remains unrecovered; all other provisional assignments are explicitly NOT confirmed."
+    "Recovered from original Dec 8 design: summon HP bands 15–25/25–40/40–65/65–100/100–150; Mor summons 100–150; Thunderstorm 24 block radius, 15 seconds, 20–30 strikes, 180 second base cooldown; Conductor 15–25% chance. Implementation chooses 25 strikes and 20% within those ranges. The full class/skill matrix remains unrecovered; all other provisional assignments are explicitly NOT confirmed.",
+    "Recovered named mechanics: Rune field 5–9 runes (selected 7; great field 9), Spectral blade 8 s, Magic arsenal 30 s, Spectral double 45 s, Mirror army 120 s. Large-scale meteors and great rune field have at least a minute of base cooldown. No new class names introduced in this correction."
   ],
   "nodes": [
     {
@@ -236,7 +237,7 @@
           "range": 16,
           "power": 4,
           "chance": 0,
-          "count": 3
+          "count": 7
         },
         {
           "id": "mage_skill_hexer_p",
@@ -407,7 +408,7 @@
           "en": "Spectral blade",
           "mechanic": "blade",
           "active": true,
-          "cd": 280,
+          "cd": 160,
           "duration": 0,
           "range": 18,
           "power": 9,
@@ -533,7 +534,7 @@
           "en": "Spectral double",
           "mechanic": "clone",
           "active": true,
-          "cd": 720,
+          "cd": 900,
           "duration": 320,
           "range": 16,
           "power": 7,
@@ -659,7 +660,7 @@
           "en": "Meteor",
           "mechanic": "meteor",
           "active": true,
-          "cd": 800,
+          "cd": 1200,
           "duration": 40,
           "range": 24,
           "power": 24,
@@ -1100,7 +1101,7 @@
           "en": "Mirror army",
           "mechanic": "clone",
           "active": true,
-          "cd": 1000,
+          "cd": 2400,
           "duration": 480,
           "range": 18,
           "power": 9,
@@ -1352,7 +1353,7 @@
           "en": "Meteor fall",
           "mechanic": "meteor",
           "active": true,
-          "cd": 960,
+          "cd": 1200,
           "duration": 60,
           "range": 28,
           "power": 36,
@@ -1730,12 +1731,12 @@
           "en": "Great rune field",
           "mechanic": "rune_field",
           "active": true,
-          "cd": 920,
+          "cd": 1200,
           "duration": 280,
           "range": 24,
           "power": 10,
           "chance": 0,
-          "count": 6
+          "count": 9
         },
         {
           "id": "mage_skill_rune_master_b",
