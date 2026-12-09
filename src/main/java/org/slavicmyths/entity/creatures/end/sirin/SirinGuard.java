@@ -58,7 +58,7 @@ public final class SirinGuard extends PathfinderMob {
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean removeWhenFarAway(double distance){return false;}
     @Override public boolean causeFallDamage(float d,float m,DamageSource source){return false;}
-    @Override public boolean isAlliedTo(Entity e){return e instanceof SirinGuard||super.isAlliedTo(e);}
+    @Override public boolean isAlliedTo(Entity e){return e instanceof SirinGuard||e instanceof org.slavicmyths.entity.boss.end.sirin.Sirin||super.isAlliedTo(e);}
     @Override public boolean hurt(DamageSource source,float amount){return !(source.getEntity() instanceof SirinGuard)&&super.hurt(source,amount);}
     private boolean valid(LivingEntity e){
         return e instanceof Player p&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&p.level()==level()
