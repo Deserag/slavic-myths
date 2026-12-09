@@ -1,0 +1,40 @@
+{
+  "parent": "slavicmyths:victory_polkan",
+  "display": {
+    "icon": {
+      "id": "minecraft:acacia_sapling"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_savanna.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_savanna.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_skarapeya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_div": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_polkan": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_skarapeya"
+    ],
+    [
+      "victory_div"
+    ],
+    [
+      "victory_polkan"
+    ]
+  ]
+}

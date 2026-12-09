@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:victory_ice_queen",
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_winter.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_winter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_auka": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_winter_owl": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_northern_wolverine": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_ship_captain": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_ice_queen": {
+      "trigger": "minecraft:impossible"
+    },
+    "endured_frost": {
+      "trigger": "minecraft:impossible"
+    },
+    "endured_last_night": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_auka"
+    ],
+    [
+      "victory_winter_owl"
+    ],
+    [
+      "victory_northern_wolverine"
+    ],
+    [
+      "victory_ship_captain"
+    ],
+    [
+      "victory_ice_queen"
+    ],
+    [
+      "endured_frost"
+    ],
+    [
+      "endured_last_night"
+    ]
+  ]
+}

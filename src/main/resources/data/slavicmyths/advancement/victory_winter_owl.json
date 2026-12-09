@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_auka",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:winter_owl_feather"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_winter_owl.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_winter_owl.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

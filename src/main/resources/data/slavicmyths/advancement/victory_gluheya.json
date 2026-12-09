@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_lomeya",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:gluheya_charm"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_gluheya.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_gluheya.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

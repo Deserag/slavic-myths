@@ -103,7 +103,7 @@ public final class KurganEncounters {
     }
     public static void died(KurganCreature mob){died(mob,null);}
     public static void died(KurganCreature mob,net.minecraft.world.damagesource.DamageSource source){if(mob.kurgan==null)return;ServerLevel world=(ServerLevel)mob.level();BurialRecords data=BurialRecords.get(world);KurganInstance i=data.instances.get(mob.kurgan);if(i==null)return;KurganEncounterState state=i.encounters.get(mob.room);boolean natural=state!=null&&state.slots.stream().anyMatch(slot->mob.getUUID().equals(slot.uuid)&&!slot.defeated);
-        boolean accepted=state!=null&&state.death(mob.getUUID());if(accepted)data.setDirty();
+        boolean accepted=state!=null&&state.death(mob.getUUID());if(accepted)data.setDirty();if(accepted&&natural&&mob.kind==Kind.VOEVODA)org.slavicmyths.progression.EncounterMilestoneCredit.victory(mob,source,"victory_kurgan_voevoda");
         if(accepted&&natural&&i.plan.tier==2&&source!=null&&source.getEntity() instanceof ServerPlayer p){
             float chance=mob.kind==Kind.PRINCE||mob.kind==Kind.VOEVODA?.5F:.1F;
             if(mob.getRandom().nextFloat()<chance){var specs=org.slavicmyths.content.accessories.EarlyAccessories.SPECS;boolean uncommon=mob.getRandom().nextFloat()<(mob.kind.boss()?.35F:.1F);var candidates=specs.stream().filter(s->s.uncommon()==uncommon).toList();mob.spawnAtLocation(new net.minecraft.world.item.ItemStack(org.slavicmyths.content.accessories.EarlyAccessories.item(candidates.get(mob.getRandom().nextInt(candidates.size())).id())));}

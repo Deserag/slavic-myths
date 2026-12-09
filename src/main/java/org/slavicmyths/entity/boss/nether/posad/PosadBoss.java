@@ -101,6 +101,7 @@ public final class PosadBoss extends Monster {
     void setMove(Move move){entityData.set(ACTION,move.ordinal());}
     void remaining(int ticks){entityData.set(ACTION_REMAINING,ticks);}
     @Override public void die(DamageSource source) {
+        boolean advancementAccepted=!dead&&!rewardDropped&&naturalEncounter;
         if (!level().isClientSide && !rewardDropped && level() instanceof net.minecraft.server.level.ServerLevel server) {
             rewardDropped = true;
             PosadBossLedger ledger = PosadBossLedger.get(server);
@@ -126,6 +127,7 @@ public final class PosadBoss extends Monster {
             }
         }
         super.die(source);
+        if(advancementAccepted&&dead&&level() instanceof net.minecraft.server.level.ServerLevel world&&org.slavicmyths.progression.AdvancementMilestones.combatDeath(source)&&source.getEntity() instanceof ServerPlayer killer&&org.slavicmyths.progression.AdvancementMilestones.eligible(killer))for(var id:participants){var winner=world.getServer().getPlayerList().getPlayer(id);if(winner!=null&&winner.serverLevel()==world&&winner.distanceToSqr(this)<=128D*128D)org.slavicmyths.progression.RegionalAdvancements.complete(winner,kind==Kind.MYTAR?"cursed_mytar":"bauk");}
     }
     @Override public boolean hurt(DamageSource source, float damage) { boolean accepted = super.hurt(source, damage); if (accepted && naturalEncounter && source.getEntity() instanceof ServerPlayer player && !player.isCreative() && !player.isSpectator()) participants.add(player.getUUID()); return accepted; }
     @Override public boolean fireImmune() { return true; }

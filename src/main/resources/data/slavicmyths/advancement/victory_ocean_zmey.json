@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_stratim_bird",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:ocean_zmey_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_ocean_zmey.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_ocean_zmey.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

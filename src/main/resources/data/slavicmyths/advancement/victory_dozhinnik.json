@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_kupala",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_dozhinnik.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_dozhinnik.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

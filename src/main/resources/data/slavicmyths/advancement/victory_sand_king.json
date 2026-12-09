@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:tab_combat",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:buried_hammer"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_sand_king.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_sand_king.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

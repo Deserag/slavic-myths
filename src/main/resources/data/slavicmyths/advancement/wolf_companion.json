@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:wolf_trial_passed",
+  "display": {
+    "icon": {
+      "id": "minecraft:wolf_armor"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.wolf_companion.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.wolf_companion.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wolf_trial_passed": {
+      "trigger": "minecraft:impossible"
+    },
+    "grey_wolf_bandits": {
+      "trigger": "minecraft:impossible"
+    },
+    "grey_wolf_kurgan": {
+      "trigger": "minecraft:impossible"
+    },
+    "grey_wolf_likho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "wolf_trial_passed"
+    ],
+    [
+      "grey_wolf_bandits"
+    ],
+    [
+      "grey_wolf_kurgan"
+    ],
+    [
+      "grey_wolf_likho"
+    ]
+  ]
+}

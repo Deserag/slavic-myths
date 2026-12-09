@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_indrik_zmey",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:lamya_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_lamya.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_lamya.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

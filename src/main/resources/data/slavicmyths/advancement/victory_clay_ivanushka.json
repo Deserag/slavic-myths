@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_great_griffon_vulture",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:clay_ivanushka_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_clay_ivanushka.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_clay_ivanushka.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

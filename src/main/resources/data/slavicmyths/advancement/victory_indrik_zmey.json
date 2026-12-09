@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_hala",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:indrik_venom_gland"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_indrik_zmey.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_indrik_zmey.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
