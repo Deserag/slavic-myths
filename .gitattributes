@@ -61,3 +61,6 @@
 /docs/implementation/armor287-20261026/*.log -text -whitespace
 
 /docs/implementation/prince277-20261026/*.log -text -whitespace
+
+# The approved Stargazer source is hashed using canonical LF bytes.
+/tools/stargazer/approved_v2.py text eol=lf

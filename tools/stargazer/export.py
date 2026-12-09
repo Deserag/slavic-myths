@@ -3,8 +3,13 @@ import hashlib, json, pathlib, shutil, subprocess, sys, tempfile
 from individual import build
 from verify_individual import verify
 here=pathlib.Path(__file__).resolve().parent
-source=(here/'approved_v2.py').read_bytes()
-assert hashlib.sha256(source).hexdigest()=='01f01ae589f7e6803e45c7bd01088273a50610047d732155538f4082265bfb6a'
+# Git on Windows may check out the archived authoring script with CRLF.
+# Normalize only line endings, preserving the exact approved source checksum.
+source=(here/'approved_v2.py').read_bytes().replace(b'\r\n', b'\n')
+expected='01f01ae589f7e6803e45c7bd01088273a50610047d732155538f4082265bfb6a'
+actual=hashlib.sha256(source).hexdigest()
+if actual != expected:
+ raise SystemExit(f'Approved Stargazer V2 source checksum mismatch: expected {expected}, got {actual}')
 root=pathlib.Path(sys.argv[1]).resolve()/'assets/slavicmyths'
 with tempfile.TemporaryDirectory() as d:
  p=pathlib.Path(d);(p/'build.py').write_bytes(source)
