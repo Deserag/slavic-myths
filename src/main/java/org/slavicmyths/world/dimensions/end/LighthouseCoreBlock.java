@@ -41,6 +41,10 @@ public final class LighthouseCoreBlock extends Block implements EntityBlock {
         }
         private void serverTick(ServerLevel w){
             if(w.getGameTime()%40!=0||!w.dimension().equals(Level.END))return;
+            trySpawnGuardian(w);
+        }
+        private void trySpawnGuardian(ServerLevel w){
+            if(!w.dimension().equals(Level.END))return;
             BlockPos arena=worldPosition.below(111);
             if(spawned){
                 if(opticalMode()!=0&&(guardian==null||!(w.getEntity(guardian) instanceof LighthouseGuardian g)||!g.isAlive()||!g.fighting()))opticalMode(0);

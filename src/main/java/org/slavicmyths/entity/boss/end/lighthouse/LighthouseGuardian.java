@@ -29,6 +29,7 @@ public final class LighthouseGuardian extends PathfinderMob {
     private static final EntityDataAccessor<Integer> MAIN_TICK=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> HALO=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> HALO_TICK=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<CompoundTag> HALO_POSITIONS=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLY=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.BOOLEAN);
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
@@ -52,7 +53,7 @@ public final class LighthouseGuardian extends PathfinderMob {
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
         super.defineSynchedData(b);b.define(PHASE,1);b.define(MAIN,0);b.define(MAIN_TICK,0);
-        b.define(HALO,0);b.define(HALO_TICK,0);b.define(ACTIVE,false);b.define(FLY,false);
+        b.define(HALO,0);b.define(HALO_TICK,0);b.define(HALO_POSITIONS,new CompoundTag());b.define(ACTIVE,false);b.define(FLY,false);
     }
     public void bind(BlockPos arena,BlockPos heart){home=arena.immutable();core=heart.immutable();}
     public BlockPos home(){return home==null?blockPosition():home;}
@@ -64,6 +65,12 @@ public final class LighthouseGuardian extends PathfinderMob {
     public int skillTick(boolean halo){return entityData.get(halo?HALO_TICK:MAIN_TICK);}
     void publish(boolean halo,GuardianSkill skill,int tick){
         entityData.set(halo?HALO:MAIN,skill.ordinal());entityData.set(halo?HALO_TICK:MAIN_TICK,tick);
+        if(halo&&skill==GuardianSkill.NONE)haloPositions(new int[0]);
+    }
+    public int[] haloPositions(){return entityData.get(HALO_POSITIONS).getIntArray("Positions");}
+    void haloPositions(int[] positions){
+        if(java.util.Arrays.equals(haloPositions(),positions))return;
+        var tag=new CompoundTag();tag.putIntArray("Positions",positions);entityData.set(HALO_POSITIONS,tag);
     }
     public void opticalMode(int mode){
         if(core==null||!(level() instanceof ServerLevel w)||!w.hasChunkAt(core))return;

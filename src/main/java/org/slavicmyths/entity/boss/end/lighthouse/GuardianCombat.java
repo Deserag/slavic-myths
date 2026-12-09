@@ -22,7 +22,7 @@ final class GuardianCombat {
     private final Map<UUID,Long> sightRecovery=new HashMap<>();
     private int mainDelay=25,haloDelay=70,mainIndex,haloIndex;
     GuardianCombat(LighthouseGuardian boss){this.boss=boss;}
-    private static final class Cast {
+    static final class Cast {
         final GuardianSkill skill;final Vec3 aim,origin;final List<Vec3> marks=new ArrayList<>();
         final Map<UUID,Integer> hits=new HashMap<>();
         int tick;Vec3 ball,velocity,beamDirection;boolean exploded;
@@ -30,9 +30,9 @@ final class GuardianCombat {
         Cast(GuardianSkill skill,Vec3 aim,Vec3 origin){this.skill=skill;this.aim=aim;this.origin=origin;}
     }
     private static final class Blade {
-        Vec3 position,velocity;int age;boolean returning;
+        final int id;Vec3 position,velocity;int age;boolean returning;
         final Set<UUID> hit=new HashSet<>();
-        Blade(Vec3 p,Vec3 v){position=p;velocity=v;}
+        Blade(int id,Vec3 p,Vec3 v){this.id=id;position=p;velocity=v;}
     }
     boolean casting(){return main!=null||halo!=null;}
     boolean guarding(){return halo!=null&&halo.skill==GuardianSkill.HALO_GUARD&&halo.tick>=halo.skill.windup;}
@@ -53,7 +53,7 @@ final class GuardianCombat {
         int n=isHalo?haloIndex++:mainIndex++;
         return pool.get(Math.floorMod(n,pool.size()));
     }
-    private Cast begin(GuardianSkill s,Player target){
+    Cast begin(GuardianSkill s,Player target){
         Vec3 a=target.position().add(0,1,0),origin=boss.position().add(0,2.7,0);
         Cast c=new Cast(s,a,origin);
         if(s==GuardianSkill.LIGHT_PILLARS){
@@ -74,7 +74,7 @@ final class GuardianCombat {
         if(main!=null){advance(w,main,target,false);if(main.tick>=main.skill.duration){if(main.skill.beacon())boss.opticalMode(0);main=null;boss.publish(false,GuardianSkill.NONE,0);mainDelay=boss.phase()==3?20:35;}}
         if(halo!=null){advance(w,halo,target,true);if(halo.tick>=halo.skill.duration){halo=null;boss.publish(true,GuardianSkill.NONE,0);haloDelay=boss.phase()==3?38:65;}}
     }
-    private void advance(ServerLevel w,Cast c,Player target,boolean channel){
+    void advance(ServerLevel w,Cast c,Player target,boolean channel){
         GuardianSkill s=c.skill;int t=++c.tick;boss.publish(channel,s,t);
         Vec3 source=boss.position().add(0,2.7,0);
         if(t<=s.windup){
@@ -119,7 +119,7 @@ final class GuardianCombat {
                 if(a%9==0&&a<54){
                     int i=a/9;double theta=i*Math.PI/3;
                     Vec3 start=source.add(Math.cos(theta)*1.8,Math.sin(theta)*1.8,0);
-                    c.blades.add(new Blade(start,target.position().add(0,1,0).subtract(start).normalize().scale(1.05)));
+                    c.blades.add(new Blade(i,start,target.position().add(0,1,0).subtract(start).normalize().scale(1.05)));
                 }
                 Iterator<Blade> iterator=c.blades.iterator();
                 while(iterator.hasNext()){
@@ -148,13 +148,30 @@ final class GuardianCombat {
                         w.sendParticles(WARN,end.x-Math.cos(q)*.65,end.y-Math.sin(q)*.65,end.z,1,0,0,0,0);
                     }
                 }
+                // The client renders the exact six authored segments at their actual server positions,
+                // rather than leaving a decorative copy attached to the guardian.
+                if(a%2==0){
+                    int[] tracked=new int[c.blades.size()*4];
+                    for(int i=0;i<c.blades.size();i++){Blade b=c.blades.get(i);writePosition(tracked,i,b.id,b.position);}
+                    boss.haloPositions(tracked);
+                }
             }
             case HALO_GUARD->{if(a%10==0){ring(w,source,3.8,LIGHT,24);area(w,c,boss.position().add(0,1,0),3.7,12,20,false,false,.25);}}
             case HALO_ECLIPSE->{
+                if(a%2==0){
+                    int[] positions=new int[24];
+                    for(int i=0;i<6;i++)writePosition(positions,i,i,c.aim.add(Math.cos(i*Math.PI/3)*9,0,Math.sin(i*Math.PI/3)*9));
+                    boss.haloPositions(positions);
+                }
                 if(a%11==0&&a<66){int i=a/11;double angle=i*Math.PI/3;Vec3 start=c.aim.add(Math.cos(angle)*9,0,Math.sin(angle)*9);
                     Vec3 end=c.aim.add(-Math.cos(angle)*9,0,-Math.sin(angle)*9);ray(w,c,start,end,20,.85,i%2==1,i%2==0,9);}
             }
             case HALO_GRID->{
+                if(a%2==0){
+                    int[] positions=new int[24];
+                    for(int i=0;i<6;i++)writePosition(positions,i,i,c.aim.add(-10+4*i,10.1,-10+a*.2));
+                    boss.haloPositions(positions);
+                }
                 if(a%5==0&&a<=100){for(int i=0;i<6;i++){Vec3 p=c.aim.add(-10+4*i,-.9,-10+a*.2);line(w,p,p.add(0,11,0),i%2==0?LIGHT:DARK,12);
                     for(Player player:players(w))if(player.position().subtract(p).horizontalDistanceSqr()<1.25*1.25&&Math.abs(player.getY()-p.y)<10&&visible(w,p.add(0,1,0),player))hit(c,player,18,15,i%2==1,i%2==0,.05);}}
             }
@@ -181,6 +198,10 @@ final class GuardianCombat {
             }
             default->{}
         }
+    }
+    private void writePosition(int[] result,int index,int segment,Vec3 world){
+        Vec3 d=world.subtract(boss.position());int i=index*4;
+        result[i]=segment;result[i+1]=(int)Math.round(d.x*256);result[i+2]=(int)Math.round(d.y*256);result[i+3]=(int)Math.round(d.z*256);
     }
     private void orb(ServerLevel w,Cast c,Vec3 source,int a,boolean dark){
         if(c.exploded)return;

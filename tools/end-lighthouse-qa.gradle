@@ -1,7 +1,7 @@
 allprojects { afterEvaluate {
  sourceSets { lighthouseQa {
   java.srcDirs 'tools/hell-qa-runtime','tools/end-lighthouse-runtime'
-  java.include 'HellQaMod.java','LighthouseQaTests.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  java.include 'HellQaMod.java','LighthouseQaTests.java','GuardianNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
   resources.srcDir 'tools/hell-qa-runtime-resources'
  } }
  sourceSets.lighthouseQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath

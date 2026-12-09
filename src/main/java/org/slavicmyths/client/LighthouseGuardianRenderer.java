@@ -220,6 +220,21 @@ public final class LighthouseGuardianRenderer extends EntityRenderer<LighthouseG
             var fallen=new Matrix4f().translation(-16,3,3).rotateZ(rad(-12)).rotateX(rad(78)).translate(0,-42,0);
             staff.lerp(fallen,release);
         }
+        // Server-synchronized independent ring segments. Position units are 1/256 block;
+        // convert the world offset back to the guardian's model orientation.
+        if(death==0){
+            int[] tracks=e.haloPositions();
+            float yaw=rad(Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot));
+            float cos=Mth.cos(yaw),sin=Mth.sin(yaw);
+            for(int i=0;i+3<tracks.length;i+=4){
+                int segment=tracks[i];if(segment<0||segment>=6)continue;
+                float x=tracks[i+1]/16F,y=tracks[i+2]/16F,z=tracks[i+3]/16F;
+                var m=matrix[ids.get("ring"+segment)];
+                m.identity().translate(x*cos+z*sin,y,-x*sin+z*cos);
+                if(halo==GuardianSkill.HALO_BLADES)m.rotateZ(age*.8F).rotateY(age*.24F);
+                else m.rotateY(yaw+segment*Mth.PI/3).rotateX(halo==GuardianSkill.HALO_GRID?Mth.HALF_PI:0);
+            }
+        }
     }
     @Override public void render(LighthouseGuardian e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!e.isInvisible()){
@@ -243,7 +258,7 @@ public final class LighthouseGuardianRenderer extends EntityRenderer<LighthouseG
         super.render(e,yaw,partial,pose,buffers,light);
     }
     @Override public boolean shouldRender(LighthouseGuardian e,Frustum f,double x,double y,double z){
-        return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(4,3,4));
+        return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.haloPositions().length>0?42:4,e.haloPositions().length>0?15:3,e.haloPositions().length>0?42:4));
     }
     @Override public ResourceLocation getTextureLocation(LighthouseGuardian e){return ATLAS;}
     private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}

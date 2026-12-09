@@ -106,6 +106,7 @@ public final class LighthouseQaTests {
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"crown exceeds world height");
             check(world.isEmptyBlock(origin.offset(25,125,25)),"animated ring must not have physical collision");
             System.out.println("LIGHTHOUSE_QA_PASS physical native End structure seed="+world.getSeed()+" chunk="+cp+" origin="+origin+" sampled="+sampled+" core="+core+" bbox="+piece.getBoundingBox());
+            org.slavicmyths.entity.boss.end.lighthouse.GuardianNativeQA.run(world,origin, (LighthouseCoreBlock.Tile)world.getBlockEntity(core));
             t.succeed();return;
         }
         throw new GameTestAssertException("No accepted lighthouse in bounded 17x17 placement grid seed="+world.getSeed()+" sampled="+sampled);
