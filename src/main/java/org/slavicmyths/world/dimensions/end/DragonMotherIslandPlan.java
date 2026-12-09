@@ -54,6 +54,7 @@ public final class DragonMotherIslandPlan {
         }
         double hall=ellipse(x,z,51,39);
         // Keep a continuous natural roof over the central hall (not a roof made of one-block shelves).
+        if(hall<=1)top=Math.max(top,42-(int)(7*Math.pow(hall,5))+3+texture%3);
         if(hall<.91)top=Math.max(top,46+texture%3);
         int path=-100,gal=-100,low=-100;
         // Main route: broad sloped passage from the west mouth to the open nest plateau.
