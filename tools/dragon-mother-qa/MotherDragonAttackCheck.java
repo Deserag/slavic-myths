@@ -15,6 +15,10 @@ public final class MotherDragonAttackCheck {
         check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,false,false,false,Skill.IDLE))==0,"wall");
         check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,true,false,false,Skill.LIGHT))==0,"avoid immediate repeat");
         check(MotherDragonRules.recovery(1)<=10&&MotherDragonRules.recovery(4)<MotherDragonRules.recovery(1),"active recovery");
+        check(MotherDragonAttackAI.weight(Skill.STOMP,s(3,1,-7,0,true,true,false,Skill.IDLE))>MotherDragonAttackAI.weight(Skill.BITE,s(3,1,-7,0,true,true,false,Skill.IDLE)),"below body response");
+        check(MotherDragonAttackAI.weight(Skill.STOMP,s(3,1,10,0,true,true,true,Skill.IDLE))==0,"no ground stomp against high flyer");
+        check(MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.LIGHT,3)>MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.PACK,3),"void combo priority");
+        check(MotherDragonAttackAI.chainBonus(Skill.AXE,Skill.HAMMER,1)>0,"weapon combo priority");
         System.out.println("MOTHER_DRAGON_ATTACK_AI_PASS contextual melee, rear, ranged, flight, LOS, repeat and recovery");
     }
 }

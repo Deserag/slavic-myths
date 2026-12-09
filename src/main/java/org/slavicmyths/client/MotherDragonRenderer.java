@@ -323,8 +323,9 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             boolean air=e.flying();body.xRot=air?Mth.clamp((float)-e.getDeltaMovement().y*.5F,-.3F,.3F):.03F*Mth.sin(age*.15F);
             neck.xRot=-.05F+.06F*Mth.sin(age*.13F);head.yRot=Mth.clamp(yaw,-35,35)*Mth.DEG_TO_RAD;head.xRot=Mth.clamp(pitch,-30,30)*Mth.DEG_TO_RAD;
             jaw.xRot=.05F+.04F*Mth.sin(age*.18F);
+            if(e.skill()==Skill.STOMP){float impact=strike(t,22,18);body.xRot=.18F*impact;neck.xRot=.18F*impact;}
             if(e.skill()==Skill.BITE||e.skill()==Skill.JAWS||e.skill()==Skill.BREATH){jaw.xRot=.8F*pulse;neck.xRot=.25F*pulse;}
-            for(int i=0;i<4;i++){legs[i].xRot=air?.36F:gait*(i==0||i==3?1:-1)*.45F;shins[i].xRot=air?-.6F:0;}
+            for(int i=0;i<4;i++){legs[i].xRot=air?.36F:gait*(i==0||i==3?1:-1)*.45F;shins[i].xRot=air?-.6F:0;if(e.skill()==Skill.STOMP&&i<2){legs[i].xRot=-.65F*strike(t,15,12);shins[i].xRot=.45F*strike(t,15,12);}}
             for(int i=0;i<6;i++){
                 int pair=i/2,sign=i%2==0?-1:1;float beat=Mth.cos(age*.24F-pair*.8F);
                 // Three distinct elevations and fore/aft fans, with independent phase-shifted beats.
