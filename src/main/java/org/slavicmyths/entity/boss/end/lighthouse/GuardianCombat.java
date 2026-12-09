@@ -19,13 +19,20 @@ final class GuardianCombat {
     private static final DustParticleOptions WARN=new DustParticleOptions(new Vector3f(.85F,.38F,1F),1.1F);
     private final LighthouseGuardian boss;
     private Cast main,halo;
+    private final Map<UUID,Long> sightRecovery=new HashMap<>();
     private int mainDelay=25,haloDelay=70,mainIndex,haloIndex;
     GuardianCombat(LighthouseGuardian boss){this.boss=boss;}
     private static final class Cast {
         final GuardianSkill skill;final Vec3 aim,origin;final List<Vec3> marks=new ArrayList<>();
         final Map<UUID,Integer> hits=new HashMap<>();
-        int tick;Vec3 ball,velocity;boolean exploded;
+        int tick;Vec3 ball,velocity,beamDirection;boolean exploded;
+        final List<Blade> blades=new ArrayList<>();
         Cast(GuardianSkill skill,Vec3 aim,Vec3 origin){this.skill=skill;this.aim=aim;this.origin=origin;}
+    }
+    private static final class Blade {
+        Vec3 position,velocity;int age;boolean returning;
+        final Set<UUID> hit=new HashSet<>();
+        Blade(Vec3 p,Vec3 v){position=p;velocity=v;}
     }
     boolean casting(){return main!=null||halo!=null;}
     boolean guarding(){return halo!=null&&halo.skill==GuardianSkill.HALO_GUARD&&halo.tick>=halo.skill.windup;}
@@ -37,6 +44,11 @@ final class GuardianCombat {
         var pool=new ArrayList<GuardianSkill>();
         for(var s:GuardianSkill.values())if(s.allowed(boss.phase())&&s.halo==isHalo&&(!s.beacon()||boss.bound()))pool.add(s);
         if(pool.isEmpty())return GuardianSkill.NONE;
+        Cast other=isHalo?main:halo;
+        if(other!=null&&other.skill.controlHeavy()){
+            pool.removeIf(GuardianSkill::controlHeavy);
+            if(pool.isEmpty())return GuardianSkill.NONE;
+        }
         if(!isHalo&&boss.distanceToSqr(target)>49)pool.removeIf(s->s==GuardianSkill.STAFF_STRIKE||s==GuardianSkill.STAFF_SWEEP);
         int n=isHalo?haloIndex++:mainIndex++;
         return pool.get(Math.floorMod(n,pool.size()));
@@ -52,9 +64,13 @@ final class GuardianCombat {
         return c;
     }
     void tick(ServerLevel w,Player target){
-        if(main==null&&--mainDelay<=0&&(boss.phase()==3||halo==null))main=begin(choose(false,target),target);
-        if(halo==null&&--haloDelay<=0&&(boss.phase()==3||main==null)&& (main==null||!main.skill.beacon()))
-            halo=begin(choose(true,target),target);
+        if(w.getGameTime()%100==0)sightRecovery.entrySet().removeIf(e->e.getValue()<w.getGameTime());
+        if(main==null&&--mainDelay<=0&&(boss.phase()==3||halo==null)){
+            GuardianSkill s=choose(false,target);if(s!=GuardianSkill.NONE)main=begin(s,target);else mainDelay=15;
+        }
+        if(halo==null&&--haloDelay<=0&&(boss.phase()==3||main==null)&&(main==null||!main.skill.beacon())){
+            GuardianSkill s=choose(true,target);if(s!=GuardianSkill.NONE)halo=begin(s,target);else haloDelay=15;
+        }
         if(main!=null){advance(w,main,target,false);if(main.tick>=main.skill.duration){if(main.skill.beacon())boss.opticalMode(0);main=null;boss.publish(false,GuardianSkill.NONE,0);mainDelay=boss.phase()==3?20:35;}}
         if(halo!=null){advance(w,halo,target,true);if(halo.tick>=halo.skill.duration){halo=null;boss.publish(true,GuardianSkill.NONE,0);haloDelay=boss.phase()==3?38:65;}}
     }
@@ -86,16 +102,52 @@ final class GuardianCombat {
                     for(Player p:players(w))if(Math.abs(p.position().subtract(center).horizontalDistance()-r)<1.25&&Math.abs(p.getY()-center.y)<.9&&visible(w,center.add(0,.7,0),p))hit(c,p,18,1,false,true,.35);}
             }
             case LIGHT_PILLARS->{if(a%6==0&&a<=36){int i=a/6;if(i<c.marks.size()){Vec3 p=c.marks.get(i);line(w,p,p.add(0,14,0),LIGHT,24);area(w,c,p.add(0,1,0),2.4,30,15,false,true,.1);}}}
-            case DARK_RAY->{if(a<=60&&a%5==0){Vec3 end=source.add(target.position().add(0,1,0).subtract(source).normalize().scale(36));ray(w,c,source,end,8,1,true,false,10);}}
+            case DARK_RAY->{
+                if(a==0)c.beamDirection=c.aim.subtract(source).normalize();
+                if(a<=60&&c.beamDirection!=null){
+                    Vec3 desired=target.position().add(0,1,0).subtract(source).normalize();
+                    c.beamDirection=c.beamDirection.lerp(desired,.045).normalize();
+                    if(a%5==0)ray(w,c,source,source.add(c.beamDirection.scale(36)),8,1,true,false,10);
+                }
+            }
             case DARK_VEIL->{
                 if(a%10==0){ring(w,boss.position().add(0,.15,0),Math.min(28,9+a*.3),DARK,42);
                     for(Player p:players(w))if(boss.distanceToSqr(p)<=28*28)effect(p,true,45);}
             }
             case DARK_CHAINS->{if(a==0){ring(w,c.aim,2,DARK,22);for(Player p:players(w))if(p.position().distanceToSqr(c.aim)<9&&visible(w,c.aim,p)){hit(c,p,16,1,true,false,0);p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,6));}}}
             case HALO_BLADES->{
-                // Each launched segment travels on a finite ray with a visible return arc.
-                if(a%9==0&&a<54){int i=a/9;double theta=i*Math.PI/3;Vec3 start=source.add(Math.cos(theta)*2,Math.sin(theta)*2,0);
-                    ray(w,c,start,start.add(target.position().add(0,1,0).subtract(start).normalize().scale(36)),14,.7,false,false,8);}
+                if(a%9==0&&a<54){
+                    int i=a/9;double theta=i*Math.PI/3;
+                    Vec3 start=source.add(Math.cos(theta)*1.8,Math.sin(theta)*1.8,0);
+                    c.blades.add(new Blade(start,target.position().add(0,1,0).subtract(start).normalize().scale(1.05)));
+                }
+                Iterator<Blade> iterator=c.blades.iterator();
+                while(iterator.hasNext()){
+                    Blade b=iterator.next();b.age++;
+                    if(b.age>20)b.returning=true;
+                    if(b.returning){
+                        Vec3 delta=source.subtract(b.position);
+                        if(delta.lengthSqr()<1.6*1.6||b.age>40){iterator.remove();continue;}
+                        b.velocity=delta.normalize().scale(1.55);
+                    }
+                    Vec3 next=b.position.add(b.velocity),end=clip(w,b.position,next);
+                    if(!b.returning){
+                        Vec3 d=end.subtract(b.position);double l=d.lengthSqr();
+                        for(Player p:players(w)){
+                            Vec3 center=p.position().add(0,p.getBbHeight()*.5,0);
+                            double f=l<.001?0:Math.clamp(center.subtract(b.position).dot(d)/l,0,1);
+                            if(center.distanceToSqr(b.position.add(d.scale(f)))<1.1&&b.hit.add(p.getUUID()))hit(c,p,14,5,false,false,.1);
+                        }
+                        if(end.distanceToSqr(next)>.02)b.returning=true;
+                    }
+                    b.position=end;
+                    if(b.age%2==0){
+                        w.sendParticles(LIGHT,end.x,end.y,end.z,4,.22,.22,.22,.015);
+                        double q=b.age*.75;
+                        w.sendParticles(WARN,end.x+Math.cos(q)*.65,end.y+Math.sin(q)*.65,end.z,1,0,0,0,0);
+                        w.sendParticles(WARN,end.x-Math.cos(q)*.65,end.y-Math.sin(q)*.65,end.z,1,0,0,0,0);
+                    }
+                }
             }
             case HALO_GUARD->{if(a%10==0){ring(w,source,3.8,LIGHT,24);area(w,c,boss.position().add(0,1,0),3.7,12,20,false,false,.25);}}
             case HALO_ECLIPSE->{
@@ -110,7 +162,13 @@ final class GuardianCombat {
                 if(a<40&&a%4==0){ring(w,c.aim,Math.max(3,18-a*.32),DARK,42);pull(w,c.aim,18,.095);}
                 if(a==40){ring(w,c.aim,18,LIGHT,60);area(w,c,c.aim,18,40,1,false,true,.35);}
             }
-            case BEACON_DARK->{if(a==0)boss.opticalMode(1);if(a%15==0){for(Player p:players(w))effect(p,true,45);if(a%30==0){Vec3 p=target.position();ring(w,p,4,DARK,25);area(w,c,p,4,14,20,true,false,0);}}}
+            case BEACON_DARK->{
+                if(a==0)boss.opticalMode(1);
+                if(a%15==0)for(Player p:players(w))effect(p,true,45);
+                if(a%30==0){c.ball=target.position();ring(w,c.ball.add(0,.1,0),4,WARN,25);}
+                if(a%30==12&&c.ball!=null){ring(w,c.ball,4,DARK,25);area(w,c,c.ball,4,14,20,true,false,0);}
+                else if(a%30<12&&a%4==0&&c.ball!=null)ring(w,c.ball.add(0,.1,0),4,WARN,16);
+            }
             case BEACON_LIGHT,BEACON_POLARITY->{
                 boolean dark=s==GuardianSkill.BEACON_POLARITY&&(a/30)%2==1;
                 if(a==0||a%30==0)boss.opticalMode(dark?1:2);
@@ -163,10 +221,13 @@ final class GuardianCombat {
             if(knock>0){Vec3 d=p.position().subtract(boss.position());p.knockback(knock,-d.x,-d.z);}
         }
     }
-    private static void effect(Player p,boolean dark,int ticks){
+    private void effect(Player p,boolean dark,int ticks){
         var type=dark?MobEffects.DARKNESS:MobEffects.BLINDNESS;
         var opposite=dark?MobEffects.BLINDNESS:MobEffects.DARKNESS;
-        if(!p.hasEffect(opposite)&&!p.hasEffect(type))p.addEffect(new MobEffectInstance(type,ticks,0,false,false,true));
+        long now=p.level().getGameTime();
+        if(now<sightRecovery.getOrDefault(p.getUUID(),0L)||p.hasEffect(opposite)||p.hasEffect(type))return;
+        int duration=Math.clamp(ticks,1,80);
+        if(p.addEffect(new MobEffectInstance(type,duration,0,false,false,true)))sightRecovery.put(p.getUUID(),now+duration+40);
     }
     private void pull(ServerLevel w,Vec3 center,double radius,double force){
         for(Player p:players(w)){Vec3 d=center.subtract(p.position().add(0,.8,0));if(d.lengthSqr()<radius*radius&&visible(w,center,p)){Vec3 v=d.normalize().scale(force);p.push(v.x,Math.clamp(v.y,-.025,.045),v.z);p.hurtMarked=true;}}

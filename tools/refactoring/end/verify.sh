@@ -18,3 +18,7 @@ done
 fauna=src/main/java/org/slavicmyths/entity/creatures/end
 javac --release 21 -d "$out" "$fauna"/{EndFaunaSpecies,EndFlightRules}.java tools/refactoring/end/EndFaunaRulesCheck.java
 java -cp "$out" org.slavicmyths.entity.creatures.end.EndFaunaRulesCheck
+
+guardian=src/main/java/org/slavicmyths/entity/boss/end/lighthouse
+javac --release 21 -d "$out" "$guardian/GuardianSkill.java" tools/refactoring/guardian/GuardianSkillCheck.java
+java -cp "$out" org.slavicmyths.entity.boss.end.lighthouse.GuardianSkillCheck

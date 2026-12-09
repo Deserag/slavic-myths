@@ -238,6 +238,50 @@ placement = structure_set.get("placement", {})
 require(placement.get("type") == "minecraft:random_spread" and placement.get("spacing", 0) > placement.get("separation", 0) >= 64, "rare structure spacing")
 require(set(load(ASSETS / "blockstates/great_lighthouse_core.json").get("variants", {})) == {f"monument={m},optical={n}" for m in ("false","true") for n in range(3)}, "core visual state")
 print(f"great_lighthouse: {len(lighthouse_ids)} blocks + 1 shard; recipes, loot, textures, all-End feature and structure graph")
+# Exact approved guardian V2 rig; validate the real committed geometry and material graph.
+import math
+import itertools
+guardian = load(ASSETS / "lighthouse_guardian/geometry.json")
+nodes = guardian.get("nodes", {})
+cuboids = guardian.get("cuboids", [])
+clothes = guardian.get("cloth_nodes", [])
+materials = guardian.get("materials", {})
+require(guardian.get("units_per_block") == 16, "guardian model unit scale")
+require(len(nodes) == 86 and len(cuboids) == 1906 and len(clothes) == 64, "approved V2 geometry count")
+seen = set()
+for name, (parent, pos) in nodes.items():
+    require(parent is None or parent in seen, f"guardian parent order: {name}")
+    require(len(pos) == 3 and all(math.isfinite(v) for v in pos), f"guardian pivot: {name}")
+    seen.add(name)
+require({f"ring{i}" for i in range(6)}.issubset(seen), "six independent halo segments")
+require(len({row[0] for row in clothes}) == 64 and all(row[0] in seen for row in clothes), "64 distinct cloth nodes")
+by_node = collections.defaultdict(list)
+for box in cuboids:
+    require(box["node"] in nodes and box["material"] in materials, "guardian model reference")
+    require(all(math.isfinite(v) for key in ("center", "size", "rotation") for v in box[key]), "guardian finite vertices")
+    require(all(v > 0 for v in box["size"]), "guardian positive cuboid dimensions")
+    if not any(box["rotation"]):
+        by_node[box["node"]].append(box)
+conflicts = 0
+for group in by_node.values():
+    for a,b in itertools.combinations(group, 2):
+        if a["material"] == b["material"]:
+            continue
+        lo = [[box["center"][i]-box["size"][i]/2 for i in range(3)] for box in (a,b)]
+        hi = [[box["center"][i]+box["size"][i]/2 for i in range(3)] for box in (a,b)]
+        for axis in range(3):
+            if all(min(hi[0][i],hi[1][i])-max(lo[0][i],lo[1][i])>1e-5 for i in range(3) if i!=axis):
+                if min(abs(lo[0][axis]-lo[1][axis]),abs(hi[0][axis]-hi[1][axis]))<1e-5:
+                    conflicts += 1
+require(conflicts == 0, f"guardian same-node axis-aligned coplanar material faces: {conflicts}")
+texture("slavicmyths:entity/lighthouse_guardian")
+model("slavicmyths:item/lighthouse_guardian_spawn_egg")
+require(rows["lighthouse_guardian_spawn_egg"] == [["mobs", "great_lighthouse"]], "guardian creative category")
+require("GuardianContent.init();" in bootstrap, "guardian registration")
+for lang, translations in langs.items():
+    for key in ["entity.slavicmyths.lighthouse_guardian", "item.slavicmyths.lighthouse_guardian_spawn_egg"]+[f"entity.slavicmyths.lighthouse_guardian.phase.{i}" for i in range(1,4)]:
+        require(bool(translations.get(key)), f"{lang}: {key}")
+print(f"guardian V2: {len(cuboids)} cuboids, {len(nodes)} nodes, {len(clothes)} cloth links, {conflicts} checked coplanar conflicts")
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"PASS biomes={len(BIOMES)} blocks={len(all_ids)} models={len(models)} textures={len(textures)}")

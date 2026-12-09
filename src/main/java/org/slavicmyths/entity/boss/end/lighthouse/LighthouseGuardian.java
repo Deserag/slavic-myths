@@ -78,7 +78,10 @@ public final class LighthouseGuardian extends PathfinderMob {
         if(level() instanceof ServerLevel w&&w.getDifficulty()==Difficulty.PEACEFUL&&source.getEntity() instanceof Player)return false;
         if(source.getEntity() instanceof LighthouseGuardian)return false;
         if(source.getEntity() instanceof Player p&&!p.isCreative()&&!eligible(p)&&bound())return false;
-        if(combat.guarding()&&source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))amount*=.55F;
+        if(source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)){
+            if(combat.guarding())amount*=.55F;
+            else if(fighting()&&source.getEntity() instanceof Player p&&distanceToSqr(p)>18*18)amount*=.75F;
+        }
         boolean hit=super.hurt(source,amount);
         if(hit&&level() instanceof ServerLevel&&source.getEntity() instanceof Player p&&eligible(p)&&isAlive()){
             provoker=p.getUUID();setTarget(p);entityData.set(ACTIVE,true);
