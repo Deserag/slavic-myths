@@ -1,0 +1,70 @@
+{
+  "parent": "slavicmyths:discover_zharenitsa_arena",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_brick"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.explore_nether.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.explore_nether.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "discover_black_cinder": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_burning_islands": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_lost_halls": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_nether_posad": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_nether_watchpost": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_broken_nether_bridge": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_trizna_pyre": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_zharenitsa_arena": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "discover_black_cinder"
+    ],
+    [
+      "discover_burning_islands"
+    ],
+    [
+      "discover_lost_halls"
+    ],
+    [
+      "discover_nether_posad"
+    ],
+    [
+      "discover_nether_watchpost"
+    ],
+    [
+      "discover_broken_nether_bridge"
+    ],
+    [
+      "discover_trizna_pyre"
+    ],
+    [
+      "discover_zharenitsa_arena"
+    ]
+  ]
+}

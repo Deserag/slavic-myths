@@ -1,0 +1,70 @@
+{
+  "parent": "slavicmyths:discover_deep_islands",
+  "display": {
+    "icon": {
+      "id": "minecraft:shulker_shell"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.explore_end_biomes.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.explore_end_biomes.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "discover_silent_islands": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_obsidian_ridges": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_forgotten_lands": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_star_wasteland": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_celestial_grove": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_celestial_lakes": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_crimson_archipelago": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_deep_islands": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "discover_silent_islands"
+    ],
+    [
+      "discover_obsidian_ridges"
+    ],
+    [
+      "discover_forgotten_lands"
+    ],
+    [
+      "discover_star_wasteland"
+    ],
+    [
+      "discover_celestial_grove"
+    ],
+    [
+      "discover_celestial_lakes"
+    ],
+    [
+      "discover_crimson_archipelago"
+    ],
+    [
+      "discover_deep_islands"
+    ]
+  ]
+}

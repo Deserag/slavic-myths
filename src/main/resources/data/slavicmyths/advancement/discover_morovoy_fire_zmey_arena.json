@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:first_structure",
+  "display": {
+    "icon": {
+      "id": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.discover_morovoy_fire_zmey_arena.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.discover_morovoy_fire_zmey_arena.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

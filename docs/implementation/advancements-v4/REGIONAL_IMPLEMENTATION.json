@@ -152,6 +152,98 @@
       "grey_wolf_bandits",
       "grey_wolf_kurgan",
       "grey_wolf_likho"
+    ],
+    "conquer_nether": [
+      "victory_zharenitsa",
+      "victory_magma_lord",
+      "victory_posten",
+      "victory_morova_deva",
+      "victory_trizna_prince",
+      "victory_cursed_mytar",
+      "victory_bauk"
+    ],
+    "explore_end_biomes": [
+      "discover_silent_islands",
+      "discover_obsidian_ridges",
+      "discover_forgotten_lands",
+      "discover_star_wasteland",
+      "discover_celestial_grove",
+      "discover_celestial_lakes",
+      "discover_crimson_archipelago",
+      "discover_deep_islands"
+    ],
+    "explore_desert": [
+      "discover_desert_trial_dungeon",
+      "discover_lost_oasis",
+      "discover_sun_temple",
+      "discover_four_winds_palace"
+    ],
+    "explore_badlands": [
+      "discover_badlands_trial_dungeon",
+      "discover_badlands_mountain_mine",
+      "discover_basilisk_temple",
+      "discover_indrik_lair",
+      "discover_malachite_kingdom"
+    ],
+    "explore_bog_nav": [
+      "discover_dead_bog",
+      "discover_navya_grove",
+      "discover_deadbog_root_shrine",
+      "discover_deadbog_ruined_gate",
+      "discover_navya_heart"
+    ],
+    "explore_nether": [
+      "discover_black_cinder",
+      "discover_burning_islands",
+      "discover_lost_halls",
+      "discover_nether_posad",
+      "discover_nether_watchpost",
+      "discover_broken_nether_bridge",
+      "discover_trizna_pyre",
+      "discover_zharenitsa_arena"
+    ],
+    "visit_three_dimensions": [
+      "visit_dimension_overworld",
+      "visit_dimension_the_nether",
+      "visit_dimension_the_end"
+    ],
+    "great_explorer": [
+      "discover_winter_trial_dungeon",
+      "discover_desert_trial_dungeon",
+      "discover_lost_oasis",
+      "discover_sun_temple",
+      "discover_four_winds_palace",
+      "discover_savanna_trial_dungeon",
+      "discover_badlands_trial_dungeon",
+      "discover_badlands_mountain_mine",
+      "discover_basilisk_temple",
+      "discover_indrik_lair",
+      "discover_malachite_kingdom",
+      "discover_ancestor_shrine",
+      "discover_forgotten_shrine",
+      "discover_wayfarer_camp",
+      "discover_deadbog_root_shrine",
+      "discover_deadbog_ruined_gate",
+      "discover_navya_heart",
+      "discover_nether_posad",
+      "discover_nether_watchpost",
+      "discover_broken_nether_bridge",
+      "discover_trizna_pyre",
+      "discover_zharenitsa_arena",
+      "discover_morovoy_raven_arena",
+      "discover_morovoy_fire_zmey_arena",
+      "discover_great_lighthouse",
+      "bog_explorer",
+      "explore_chud_city",
+      "explore_chud_abandoned",
+      "chud_halls",
+      "chud_labyrinth",
+      "found_two_sanctuaries",
+      "find_small_camp",
+      "find_medium_camp",
+      "find_large_camp",
+      "explore_kurgan",
+      "explore_gorodishche"
     ]
   },
   "entries": [
@@ -804,6 +896,585 @@
         "grey_wolf_likho"
       ],
       "icon": "minecraft:wolf_armor"
+    },
+    {
+      "id": "victory_zharenitsa",
+      "parent": "tab_combat",
+      "title": "Погасшая гарь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:zharenitsa_spawn_egg"
+    },
+    {
+      "id": "victory_magma_lord",
+      "parent": "victory_zharenitsa",
+      "title": "Магма застыла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:magma_lord_heart"
+    },
+    {
+      "id": "victory_posten",
+      "parent": "victory_magma_lord",
+      "title": "Хозяин больше не вернётся в Чертоги",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:posten_spawn_egg"
+    },
+    {
+      "id": "conquer_nether",
+      "parent": "victory_trizna_prince",
+      "title": "Владыка преисподней",
+      "criteria": [
+        "victory_zharenitsa",
+        "victory_magma_lord",
+        "victory_posten",
+        "victory_morova_deva",
+        "victory_trizna_prince",
+        "victory_cursed_mytar",
+        "victory_bauk"
+      ],
+      "icon": "minecraft:netherite_ingot"
+    },
+    {
+      "id": "discover_dead_bog",
+      "parent": "tab_exploration",
+      "title": "Земля, которая не отпускает",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mud_bricks"
+    },
+    {
+      "id": "discover_navya_grove",
+      "parent": "tab_exploration",
+      "title": "Роща за гранью",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:soul_sand"
+    },
+    {
+      "id": "discover_black_cinder",
+      "parent": "tab_exploration",
+      "title": "Чёрный пепел",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blackstone"
+    },
+    {
+      "id": "discover_burning_islands",
+      "parent": "tab_exploration",
+      "title": "Пылающие берега",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:netherrack"
+    },
+    {
+      "id": "discover_lost_halls",
+      "parent": "tab_exploration",
+      "title": "Заблудший странник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:polished_basalt"
+    },
+    {
+      "id": "discover_silent_islands",
+      "parent": "tab_exploration",
+      "title": "Тишина бесконечности",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:end_stone"
+    },
+    {
+      "id": "discover_obsidian_ridges",
+      "parent": "tab_exploration",
+      "title": "Чёрные вершины",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:obsidian"
+    },
+    {
+      "id": "discover_forgotten_lands",
+      "parent": "tab_exploration",
+      "title": "Забытый мир",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "id": "discover_star_wasteland",
+      "parent": "tab_exploration",
+      "title": "Пыль далёких звёзд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:glowstone_dust"
+    },
+    {
+      "id": "discover_celestial_grove",
+      "parent": "tab_exploration",
+      "title": "Сад над бездной",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chorus_flower"
+    },
+    {
+      "id": "discover_celestial_lakes",
+      "parent": "tab_exploration",
+      "title": "Отражение небес",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blue_stained_glass"
+    },
+    {
+      "id": "discover_crimson_archipelago",
+      "parent": "tab_exploration",
+      "title": "Багряный горизонт",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crimson_fungus"
+    },
+    {
+      "id": "discover_deep_islands",
+      "parent": "tab_exploration",
+      "title": "На краю бездны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:amethyst_shard"
+    },
+    {
+      "id": "explore_end_biomes",
+      "parent": "discover_deep_islands",
+      "title": "За пределами известного",
+      "criteria": [
+        "discover_silent_islands",
+        "discover_obsidian_ridges",
+        "discover_forgotten_lands",
+        "discover_star_wasteland",
+        "discover_celestial_grove",
+        "discover_celestial_lakes",
+        "discover_crimson_archipelago",
+        "discover_deep_islands"
+      ],
+      "icon": "minecraft:shulker_shell"
+    },
+    {
+      "id": "discover_winter_trial_dungeon",
+      "parent": "first_structure",
+      "title": "За снежной завесой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:snow"
+    },
+    {
+      "id": "discover_desert_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Пески хранят тайны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chiseled_sandstone"
+    },
+    {
+      "id": "discover_lost_oasis",
+      "parent": "first_structure",
+      "title": "Прибежище среди песков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:dead_bush"
+    },
+    {
+      "id": "discover_sun_temple",
+      "parent": "first_structure",
+      "title": "Под взором солнца",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:gold_nugget"
+    },
+    {
+      "id": "discover_four_winds_palace",
+      "parent": "first_structure",
+      "title": "На перекрёстке ветров",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:quartz_block"
+    },
+    {
+      "id": "discover_savanna_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Тропами диких зверей",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:acacia_log"
+    },
+    {
+      "id": "discover_badlands_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Там, где молчат камни",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:terracotta"
+    },
+    {
+      "id": "discover_badlands_mountain_mine",
+      "parent": "first_structure",
+      "title": "В недрах горы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:raw_iron"
+    },
+    {
+      "id": "discover_basilisk_temple",
+      "parent": "first_structure",
+      "title": "Храм каменного взгляда",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mossy_cobblestone"
+    },
+    {
+      "id": "discover_indrik_lair",
+      "parent": "first_structure",
+      "title": "Логово древнего змея",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chiseled_red_sandstone"
+    },
+    {
+      "id": "discover_malachite_kingdom",
+      "parent": "first_structure",
+      "title": "Под малахитовыми сводами",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:green_glazed_terracotta"
+    },
+    {
+      "id": "discover_ancestor_shrine",
+      "parent": "first_structure",
+      "title": "По следам предков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:carved_pumpkin"
+    },
+    {
+      "id": "discover_forgotten_shrine",
+      "parent": "first_structure",
+      "title": "Забытые молитвы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:candle"
+    },
+    {
+      "id": "discover_wayfarer_camp",
+      "parent": "first_structure",
+      "title": "Вдали от дома",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:campfire"
+    },
+    {
+      "id": "discover_deadbog_root_shrine",
+      "parent": "first_structure",
+      "title": "Среди мёртвых корней",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mangrove_roots"
+    },
+    {
+      "id": "discover_deadbog_ruined_gate",
+      "parent": "first_structure",
+      "title": "Врата в неизвестность",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mossy_stone_bricks"
+    },
+    {
+      "id": "discover_navya_heart",
+      "parent": "first_structure",
+      "title": "Сердце потустороннего мира",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:respawn_anchor"
+    },
+    {
+      "id": "discover_nether_posad",
+      "parent": "first_structure",
+      "title": "Город среди пламени",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:nether_bricks"
+    },
+    {
+      "id": "discover_nether_watchpost",
+      "parent": "first_structure",
+      "title": "На страже преисподней",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:cracked_nether_bricks"
+    },
+    {
+      "id": "discover_broken_nether_bridge",
+      "parent": "first_structure",
+      "title": "Разорванная дорога",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:red_nether_bricks"
+    },
+    {
+      "id": "discover_trizna_pyre",
+      "parent": "first_structure",
+      "title": "Последнее кострище",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:soul_campfire"
+    },
+    {
+      "id": "discover_zharenitsa_arena",
+      "parent": "first_structure",
+      "title": "Обитель пламени",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:fire_coral"
+    },
+    {
+      "id": "discover_morovoy_raven_arena",
+      "parent": "first_structure",
+      "title": "Гнездо чёрных крыльев",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blackstone_slab"
+    },
+    {
+      "id": "discover_morovoy_fire_zmey_arena",
+      "parent": "first_structure",
+      "title": "Тлеющее предание",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crying_obsidian"
+    },
+    {
+      "id": "discover_great_lighthouse",
+      "parent": "first_structure",
+      "title": "Свет на краю мира",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:sea_lantern"
+    },
+    {
+      "id": "explore_desert",
+      "parent": "discover_four_winds_palace",
+      "title": "Тайны песков",
+      "criteria": [
+        "discover_desert_trial_dungeon",
+        "discover_lost_oasis",
+        "discover_sun_temple",
+        "discover_four_winds_palace"
+      ],
+      "icon": "minecraft:orange_banner"
+    },
+    {
+      "id": "explore_badlands",
+      "parent": "discover_malachite_kingdom",
+      "title": "Секреты каменных земель",
+      "criteria": [
+        "discover_badlands_trial_dungeon",
+        "discover_badlands_mountain_mine",
+        "discover_basilisk_temple",
+        "discover_indrik_lair",
+        "discover_malachite_kingdom"
+      ],
+      "icon": "minecraft:raw_gold_block"
+    },
+    {
+      "id": "explore_bog_nav",
+      "parent": "discover_navya_heart",
+      "title": "Между жизнью и смертью",
+      "criteria": [
+        "discover_dead_bog",
+        "discover_navya_grove",
+        "discover_deadbog_root_shrine",
+        "discover_deadbog_ruined_gate",
+        "discover_navya_heart"
+      ],
+      "icon": "minecraft:sculk"
+    },
+    {
+      "id": "explore_nether",
+      "parent": "discover_zharenitsa_arena",
+      "title": "Путеводитель по преисподней",
+      "criteria": [
+        "discover_black_cinder",
+        "discover_burning_islands",
+        "discover_lost_halls",
+        "discover_nether_posad",
+        "discover_nether_watchpost",
+        "discover_broken_nether_bridge",
+        "discover_trizna_pyre",
+        "discover_zharenitsa_arena"
+      ],
+      "icon": "minecraft:nether_brick"
+    },
+    {
+      "id": "visit_dimension_overworld",
+      "parent": "tab_exploration",
+      "title": "В родных землях",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:grass_block"
+    },
+    {
+      "id": "visit_dimension_the_nether",
+      "parent": "tab_exploration",
+      "title": "За огненной гранью",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crimson_nylium"
+    },
+    {
+      "id": "visit_dimension_the_end",
+      "parent": "tab_exploration",
+      "title": "Там, где кончается мир",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:purpur_block"
+    },
+    {
+      "id": "visit_three_dimensions",
+      "parent": "visit_dimension_the_end",
+      "title": "За гранью Яви",
+      "criteria": [
+        "visit_dimension_overworld",
+        "visit_dimension_the_nether",
+        "visit_dimension_the_end"
+      ],
+      "icon": "minecraft:ender_pearl"
+    },
+    {
+      "id": "great_explorer",
+      "parent": "discover_great_lighthouse",
+      "title": "Великий первооткрыватель",
+      "criteria": [
+        "discover_winter_trial_dungeon",
+        "discover_desert_trial_dungeon",
+        "discover_lost_oasis",
+        "discover_sun_temple",
+        "discover_four_winds_palace",
+        "discover_savanna_trial_dungeon",
+        "discover_badlands_trial_dungeon",
+        "discover_badlands_mountain_mine",
+        "discover_basilisk_temple",
+        "discover_indrik_lair",
+        "discover_malachite_kingdom",
+        "discover_ancestor_shrine",
+        "discover_forgotten_shrine",
+        "discover_wayfarer_camp",
+        "discover_deadbog_root_shrine",
+        "discover_deadbog_ruined_gate",
+        "discover_navya_heart",
+        "discover_nether_posad",
+        "discover_nether_watchpost",
+        "discover_broken_nether_bridge",
+        "discover_trizna_pyre",
+        "discover_zharenitsa_arena",
+        "discover_morovoy_raven_arena",
+        "discover_morovoy_fire_zmey_arena",
+        "discover_great_lighthouse",
+        "bog_explorer",
+        "explore_chud_city",
+        "explore_chud_abandoned",
+        "chud_halls",
+        "chud_labyrinth",
+        "found_two_sanctuaries",
+        "find_small_camp",
+        "find_medium_camp",
+        "find_large_camp",
+        "explore_kurgan",
+        "explore_gorodishche"
+      ],
+      "icon": "minecraft:compass"
     }
-  ]
+  ],
+  "discoveries": {
+    "biome/slavicmyths:dead_bog": "discover_dead_bog",
+    "biome/slavicmyths:navya_grove": "discover_navya_grove",
+    "biome/slavicmyths:black_cinder": "discover_black_cinder",
+    "biome/slavicmyths:burning_islands": "discover_burning_islands",
+    "biome/slavicmyths:lost_halls": "discover_lost_halls",
+    "biome/slavicmyths:silent_islands": "discover_silent_islands",
+    "biome/slavicmyths:obsidian_ridges": "discover_obsidian_ridges",
+    "biome/slavicmyths:forgotten_lands": "discover_forgotten_lands",
+    "biome/slavicmyths:star_wasteland": "discover_star_wasteland",
+    "biome/slavicmyths:celestial_grove": "discover_celestial_grove",
+    "biome/slavicmyths:celestial_lakes": "discover_celestial_lakes",
+    "biome/slavicmyths:crimson_archipelago": "discover_crimson_archipelago",
+    "biome/slavicmyths:deep_islands": "discover_deep_islands",
+    "structure/slavicmyths:winter_trial_dungeon": "discover_winter_trial_dungeon",
+    "structure/slavicmyths:desert_trial_dungeon": "discover_desert_trial_dungeon",
+    "structure/slavicmyths:lost_oasis": "discover_lost_oasis",
+    "structure/slavicmyths:sun_temple": "discover_sun_temple",
+    "structure/slavicmyths:four_winds_palace": "discover_four_winds_palace",
+    "structure/slavicmyths:savanna_trial_dungeon": "discover_savanna_trial_dungeon",
+    "structure/slavicmyths:badlands_trial_dungeon": "discover_badlands_trial_dungeon",
+    "structure/slavicmyths:badlands_mountain_mine": "discover_badlands_mountain_mine",
+    "structure/slavicmyths:basilisk_temple": "discover_basilisk_temple",
+    "structure/slavicmyths:indrik_lair": "discover_indrik_lair",
+    "structure/slavicmyths:malachite_kingdom": "discover_malachite_kingdom",
+    "structure/slavicmyths:ancestor_shrine": "discover_ancestor_shrine",
+    "structure/slavicmyths:forgotten_shrine": "discover_forgotten_shrine",
+    "structure/slavicmyths:wayfarer_camp": "discover_wayfarer_camp",
+    "structure/slavicmyths:deadbog_root_shrine": "discover_deadbog_root_shrine",
+    "structure/slavicmyths:deadbog_ruined_gate": "discover_deadbog_ruined_gate",
+    "structure/slavicmyths:navya_heart": "discover_navya_heart",
+    "structure/slavicmyths:nether_posad": "discover_nether_posad",
+    "structure/slavicmyths:nether_watchpost": "discover_nether_watchpost",
+    "structure/slavicmyths:broken_nether_bridge": "discover_broken_nether_bridge",
+    "structure/slavicmyths:trizna_pyre": "discover_trizna_pyre",
+    "structure/slavicmyths:zharenitsa_arena": "discover_zharenitsa_arena",
+    "structure/slavicmyths:morovoy_raven_arena": "discover_morovoy_raven_arena",
+    "structure/slavicmyths:morovoy_fire_zmey_arena": "discover_morovoy_fire_zmey_arena",
+    "structure/slavicmyths:great_lighthouse": "discover_great_lighthouse",
+    "dimension/minecraft:overworld": "visit_dimension_overworld",
+    "dimension/minecraft:the_nether": "visit_dimension_the_nether",
+    "dimension/minecraft:the_end": "visit_dimension_the_end"
+  }
 }

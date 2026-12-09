@@ -1,0 +1,52 @@
+{
+  "parent": "slavicmyths:discover_malachite_kingdom",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_gold_block"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.explore_badlands.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.explore_badlands.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "discover_badlands_trial_dungeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_badlands_mountain_mine": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_basilisk_temple": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_indrik_lair": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_malachite_kingdom": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "discover_badlands_trial_dungeon"
+    ],
+    [
+      "discover_badlands_mountain_mine"
+    ],
+    [
+      "discover_basilisk_temple"
+    ],
+    [
+      "discover_indrik_lair"
+    ],
+    [
+      "discover_malachite_kingdom"
+    ]
+  ]
+}

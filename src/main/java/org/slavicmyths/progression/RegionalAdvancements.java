@@ -71,8 +71,62 @@ public final class RegionalAdvancements {
         Map.entry("defend_native_land",List.of("defeat_leshy","without_ataman","defeat_depth_master","defeat_nightingale","extinguish_the_barn","silver_remedy","fire_in_the_sky","catch_the_wind","name_your_misfortune","steppe_champion","curse_resolved","defeat_gorynych","defeat_idolishche","defeat_marinka","defeat_skim","defeat_kartaus","defeat_kalin")),
         Map.entry("hero_brotherhood",List.of("ilya_friendship","dobrynya_nikitich_friendship","alyosha_popovich_friendship","finist_friendship")),
         Map.entry("friends_of_tales",List.of("friend_domovoy","friend_of_bayun","trusted_by_yaga")),
-        Map.entry("wolf_companion",List.of("wolf_trial_passed","grey_wolf_bandits","grey_wolf_kurgan","grey_wolf_likho"))
+        Map.entry("wolf_companion",List.of("wolf_trial_passed","grey_wolf_bandits","grey_wolf_kurgan","grey_wolf_likho")),
+        Map.entry("conquer_nether",List.of("victory_zharenitsa","victory_magma_lord","victory_posten","victory_morova_deva","victory_trizna_prince","victory_cursed_mytar","victory_bauk")),
+        Map.entry("explore_end_biomes",List.of("discover_silent_islands","discover_obsidian_ridges","discover_forgotten_lands","discover_star_wasteland","discover_celestial_grove","discover_celestial_lakes","discover_crimson_archipelago","discover_deep_islands")),
+        Map.entry("explore_desert",List.of("discover_desert_trial_dungeon","discover_lost_oasis","discover_sun_temple","discover_four_winds_palace")),
+        Map.entry("explore_badlands",List.of("discover_badlands_trial_dungeon","discover_badlands_mountain_mine","discover_basilisk_temple","discover_indrik_lair","discover_malachite_kingdom")),
+        Map.entry("explore_bog_nav",List.of("discover_dead_bog","discover_navya_grove","discover_deadbog_root_shrine","discover_deadbog_ruined_gate","discover_navya_heart")),
+        Map.entry("explore_nether",List.of("discover_black_cinder","discover_burning_islands","discover_lost_halls","discover_nether_posad","discover_nether_watchpost","discover_broken_nether_bridge","discover_trizna_pyre","discover_zharenitsa_arena")),
+        Map.entry("visit_three_dimensions",List.of("visit_dimension_overworld","visit_dimension_the_nether","visit_dimension_the_end")),
+        Map.entry("great_explorer",List.of("discover_winter_trial_dungeon","discover_desert_trial_dungeon","discover_lost_oasis","discover_sun_temple","discover_four_winds_palace","discover_savanna_trial_dungeon","discover_badlands_trial_dungeon","discover_badlands_mountain_mine","discover_basilisk_temple","discover_indrik_lair","discover_malachite_kingdom","discover_ancestor_shrine","discover_forgotten_shrine","discover_wayfarer_camp","discover_deadbog_root_shrine","discover_deadbog_ruined_gate","discover_navya_heart","discover_nether_posad","discover_nether_watchpost","discover_broken_nether_bridge","discover_trizna_pyre","discover_zharenitsa_arena","discover_morovoy_raven_arena","discover_morovoy_fire_zmey_arena","discover_great_lighthouse","bog_explorer","explore_chud_city","explore_chud_abandoned","chud_halls","chud_labyrinth","found_two_sanctuaries","find_small_camp","find_medium_camp","find_large_camp","explore_kurgan","explore_gorodishche"))
     );
+    public static final Map<String,String> DISCOVERIES=Map.ofEntries(
+        Map.entry("biome/slavicmyths:dead_bog","discover_dead_bog"),
+        Map.entry("biome/slavicmyths:navya_grove","discover_navya_grove"),
+        Map.entry("biome/slavicmyths:black_cinder","discover_black_cinder"),
+        Map.entry("biome/slavicmyths:burning_islands","discover_burning_islands"),
+        Map.entry("biome/slavicmyths:lost_halls","discover_lost_halls"),
+        Map.entry("biome/slavicmyths:silent_islands","discover_silent_islands"),
+        Map.entry("biome/slavicmyths:obsidian_ridges","discover_obsidian_ridges"),
+        Map.entry("biome/slavicmyths:forgotten_lands","discover_forgotten_lands"),
+        Map.entry("biome/slavicmyths:star_wasteland","discover_star_wasteland"),
+        Map.entry("biome/slavicmyths:celestial_grove","discover_celestial_grove"),
+        Map.entry("biome/slavicmyths:celestial_lakes","discover_celestial_lakes"),
+        Map.entry("biome/slavicmyths:crimson_archipelago","discover_crimson_archipelago"),
+        Map.entry("biome/slavicmyths:deep_islands","discover_deep_islands"),
+        Map.entry("structure/slavicmyths:winter_trial_dungeon","discover_winter_trial_dungeon"),
+        Map.entry("structure/slavicmyths:desert_trial_dungeon","discover_desert_trial_dungeon"),
+        Map.entry("structure/slavicmyths:lost_oasis","discover_lost_oasis"),
+        Map.entry("structure/slavicmyths:sun_temple","discover_sun_temple"),
+        Map.entry("structure/slavicmyths:four_winds_palace","discover_four_winds_palace"),
+        Map.entry("structure/slavicmyths:savanna_trial_dungeon","discover_savanna_trial_dungeon"),
+        Map.entry("structure/slavicmyths:badlands_trial_dungeon","discover_badlands_trial_dungeon"),
+        Map.entry("structure/slavicmyths:badlands_mountain_mine","discover_badlands_mountain_mine"),
+        Map.entry("structure/slavicmyths:basilisk_temple","discover_basilisk_temple"),
+        Map.entry("structure/slavicmyths:indrik_lair","discover_indrik_lair"),
+        Map.entry("structure/slavicmyths:malachite_kingdom","discover_malachite_kingdom"),
+        Map.entry("structure/slavicmyths:ancestor_shrine","discover_ancestor_shrine"),
+        Map.entry("structure/slavicmyths:forgotten_shrine","discover_forgotten_shrine"),
+        Map.entry("structure/slavicmyths:wayfarer_camp","discover_wayfarer_camp"),
+        Map.entry("structure/slavicmyths:deadbog_root_shrine","discover_deadbog_root_shrine"),
+        Map.entry("structure/slavicmyths:deadbog_ruined_gate","discover_deadbog_ruined_gate"),
+        Map.entry("structure/slavicmyths:navya_heart","discover_navya_heart"),
+        Map.entry("structure/slavicmyths:nether_posad","discover_nether_posad"),
+        Map.entry("structure/slavicmyths:nether_watchpost","discover_nether_watchpost"),
+        Map.entry("structure/slavicmyths:broken_nether_bridge","discover_broken_nether_bridge"),
+        Map.entry("structure/slavicmyths:trizna_pyre","discover_trizna_pyre"),
+        Map.entry("structure/slavicmyths:zharenitsa_arena","discover_zharenitsa_arena"),
+        Map.entry("structure/slavicmyths:morovoy_raven_arena","discover_morovoy_raven_arena"),
+        Map.entry("structure/slavicmyths:morovoy_fire_zmey_arena","discover_morovoy_fire_zmey_arena"),
+        Map.entry("structure/slavicmyths:great_lighthouse","discover_great_lighthouse"),
+        Map.entry("dimension/minecraft:overworld","visit_dimension_overworld"),
+        Map.entry("dimension/minecraft:the_nether","visit_dimension_the_nether"),
+        Map.entry("dimension/minecraft:the_end","visit_dimension_the_end")
+    );
+    public static void discover(ServerPlayer p,String subject){
+        String id=DISCOVERIES.get(subject);if(id!=null)AdvancementMilestones.award(p,id);
+    }
     private static final Map<String,List<String>> DEPENDENTS=reverse();
     private static Map<String,List<String>> reverse(){
         var out=new HashMap<String,List<String>>();

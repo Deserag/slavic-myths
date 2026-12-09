@@ -1,0 +1,40 @@
+{
+  "parent": "slavicmyths:visit_dimension_the_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.visit_three_dimensions.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.visit_three_dimensions.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit_dimension_overworld": {
+      "trigger": "minecraft:impossible"
+    },
+    "visit_dimension_the_nether": {
+      "trigger": "minecraft:impossible"
+    },
+    "visit_dimension_the_end": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "visit_dimension_overworld"
+    ],
+    [
+      "visit_dimension_the_nether"
+    ],
+    [
+      "visit_dimension_the_end"
+    ]
+  ]
+}

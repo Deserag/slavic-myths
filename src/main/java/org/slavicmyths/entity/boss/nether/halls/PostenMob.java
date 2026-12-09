@@ -60,6 +60,7 @@ public final class PostenMob extends PathfinderMob {
   var journal=journal(s);var before=journal.snapshot(arena).orElse(null);if(before==null)return;
   float hp=getHealth();super.actuallyHurt(source,amount);float damage=Math.max(0,hp-getHealth());
   var applied=controller()?journal.damageBody(arena,getUUID(),damage):journal.damageCopy(arena,getUUID(),damage);
+  if(applied.defeatedNow()&&!manual&&canonicalNatural(s)&&org.slavicmyths.progression.AdvancementMilestones.combatDeath(source)&&source.getEntity() instanceof ServerPlayer player)org.slavicmyths.progression.RegionalAdvancements.complete(player,"posten");
   if(source.getEntity() instanceof ServerPlayer player){lastPlayer=player.getUUID();if(body!=null&&s.getEntity(body) instanceof PostenMob owner)owner.lastPlayer=lastPlayer;}
   var state=journal.snapshot(arena).orElseThrow();
   if(controller()){setHealth(state.health());if(applied.splitNow()){entityData.set(STAGE,1);setInvisible(true);setTarget(null);entityData.set(CAST,0);}}
