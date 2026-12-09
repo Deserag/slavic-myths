@@ -8387,5 +8387,11 @@
   "block.slavicmyths.observatory_brass_slab": "Astral Brass Slab",
   "block.slavicmyths.observatory_astral_bricks_slab": "Astral Brick Slab",
   "block.slavicmyths.observatory_astral_bricks_stairs": "Astral Brick Stairs",
-  "block.slavicmyths.observatory_astral_bricks_wall": "Astral Brick Wall"
+  "block.slavicmyths.observatory_astral_bricks_wall": "Astral Brick Wall",
+  "entity.slavicmyths.stargazer": "Stargazer",
+  "entity.slavicmyths.stargazer.phase.1": "Master of the Celestial Blade",
+  "entity.slavicmyths.stargazer.phase.2": "Lord of Constellations",
+  "entity.slavicmyths.stargazer.phase.3": "Collapse of the Heavens",
+  "item.slavicmyths.stargazer_spawn_egg": "Stargazer Spawn Egg",
+  "death.attack.stargazer_rapid": "%1$s fell to %2$s's swift blade"
 }

@@ -1,0 +1,163 @@
+package org.slavicmyths.client;
+
+import com.google.gson.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.slavicmyths.entity.boss.end.stargazer.*;
+
+/** Original accepted V2 rig. Bake static geometry once, interpolate the original exported keys. */
+public final class StargazerRenderer extends EntityRenderer<Stargazer> {
+    private static final ResourceLocation RIG=id("stargazer/rig.json"),ATLAS=id("textures/entity/stargazer.png");
+    private static final int[][] CORNERS={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}};
+    private static final int[][] FACES={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}};
+    private static final int[][] NORMALS={{0,0,-1},{0,0,1},{-1,0,0},{1,0,0},{0,-1,0},{0,1,0}};
+    private record Vertex(float x,float y,float z,float u,float v,float nx,float ny,float nz,boolean glow){}
+    private record Node(String name,int parent,Vector3f pivot,Vector3f rest,List<Vertex> vertices){}
+    private record Track(float[] time,Vector3f[] value){
+        static Track read(JsonObject o){
+            if(o==null)return null;
+            var sorted=new TreeMap<Float,Vector3f>();
+            for(var k:o.entrySet())sorted.put(Float.parseFloat(k.getKey()),vec(k.getValue().getAsJsonArray()));
+            float[] times=new float[sorted.size()];Vector3f[] values=new Vector3f[times.length];int i=0;
+            for(var k:sorted.entrySet()){times[i]=k.getKey();values[i++]=k.getValue();}
+            return new Track(times,values);
+        }
+        void sample(float t,Vector3f dst){
+            if(time.length==0){dst.zero();return;}
+            int i=Arrays.binarySearch(time,t);
+            if(i>=0){dst.set(value[i]);return;}
+            i=-i-1;
+            if(i<=0){dst.set(value[0]);return;}
+            if(i>=time.length){dst.set(value[value.length-1]);return;}
+            float f=(t-time[i-1])/(time[i]-time[i-1]);dst.set(value[i-1]).lerp(value[i],f);
+        }
+    }
+    private record Clip(float length,Track[] rotations,Track[] translations){}
+    private final Map<String,Integer> ids=new LinkedHashMap<>();
+    private final List<Node> nodes=new ArrayList<>();
+    private final Map<String,Clip> clips=new HashMap<>();
+    private final Matrix4f[] matrices;
+    private final Vector3f point=new Vector3f(),normal=new Vector3f(),angle=new Vector3f(),offset=new Vector3f();
+
+    public StargazerRenderer(EntityRendererProvider.Context context){
+        super(context);shadowRadius=1.0F;
+        JsonObject model;
+        try(var stream=Minecraft.getInstance().getResourceManager().open(RIG);var reader=new InputStreamReader(stream,StandardCharsets.UTF_8)){
+            model=JsonParser.parseReader(reader).getAsJsonObject();
+        }catch(Exception e){throw new IllegalStateException("Cannot read accepted Stargazer V2 model",e);}
+        for(var e:model.getAsJsonObject("bones").entrySet()){
+            var b=e.getValue().getAsJsonObject();var parent=b.get("parent");
+            int p=parent.isJsonNull()?-1:ids.get(parent.getAsString());
+            ids.put(e.getKey(),nodes.size());nodes.add(new Node(e.getKey(),p,vec(b.getAsJsonArray("pivot")),vec(b.getAsJsonArray("rotation")),new ArrayList<>()));
+        }
+        var palette=new ArrayList<>(model.getAsJsonObject("colors").keySet());
+        int count=0;
+        for(var entry:model.getAsJsonArray("cubes")){
+            var b=entry.getAsJsonObject();String color=b.get("color").getAsString();int tile=palette.indexOf(color);
+            if(tile<0)throw new IllegalStateException("Unknown V2 material "+color);
+            var center=vec(b.getAsJsonArray("center"));var size=vec(b.getAsJsonArray("size"));var pivot=vec(b.getAsJsonArray("pivot"));var rotation=vec(b.getAsJsonArray("rotation"));
+            var local=new Matrix4f().translation(pivot).rotateZ(rad(rotation.z)).rotateY(rad(rotation.y)).rotateX(rad(rotation.x)).translate(-pivot.x,-pivot.y,-pivot.z);
+            boolean glow=color.equals("eye")||color.equals("gemlight");
+            var out=nodes.get(ids.get(b.get("bone").getAsString())).vertices();
+            float ux=tile%8*16+.5F,vy=tile/8*16+.5F;
+            for(int f=0;f<6;f++){
+                int[] face=FACES[f];var n=local.transformDirection(new Vector3f(NORMALS[f][0],NORMALS[f][1],NORMALS[f][2]));
+                for(int k=0;k<4;k++){
+                    var corner=CORNERS[face[k]];
+                    var v=local.transformPosition(new Vector3f(center.x+corner[0]*size.x/2,center.y+corner[1]*size.y/2,center.z+corner[2]*size.z/2));
+                    out.add(new Vertex(v.x,v.y,v.z,(ux+(k==1||k==2?15:0))/128F,(vy+(k>=2?15:0))/128F,n.x,n.y,n.z,glow));
+                }
+            }
+            count++;
+        }
+        if(nodes.size()!=71||count!=2427)throw new IllegalStateException("Accepted Stargazer V2 geometry count changed");
+        for(var e:model.getAsJsonObject("animations").entrySet()){
+            var clip=e.getValue().getAsJsonObject();Track[] r=new Track[nodes.size()],t=new Track[nodes.size()];
+            for(var b:clip.getAsJsonObject("tracks").entrySet()){
+                int i=ids.get(b.getKey());var v=b.getValue().getAsJsonObject();r[i]=Track.read(v.getAsJsonObject("rotation"));t[i]=Track.read(v.getAsJsonObject("position"));
+            }
+            clips.put(e.getKey(),new Clip(clip.get("length").getAsFloat(),r,t));
+        }
+        matrices=new Matrix4f[nodes.size()];for(int i=0;i<matrices.length;i++)matrices[i]=new Matrix4f();
+    }
+    private static Vector3f vec(JsonArray a){return new Vector3f(a.get(0).getAsFloat(),a.get(1).getAsFloat(),a.get(2).getAsFloat());}
+    private static float rad(float d){return d*Mth.DEG_TO_RAD;}
+    private static float smooth(float v){v=Mth.clamp(v,0,1);return v*v*(3-2*v);}
+    private void animate(Stargazer e,float partial){
+        StarSkill skill=e.skill();float age=e.tickCount+partial;Clip clip;float t;
+        if(skill==StarSkill.NONE){clip=clips.get("idle");t=(age/20F)%clip.length;}
+        else if(skill==StarSkill.COMBO){clip=clips.get("sword_combo");t=Math.min(clip.length,(e.skillTick()+partial)/20F);}
+        else if(skill.sword){
+            clip=clips.get("sword_combo");float elapsed=e.skillTick()+partial;
+            if(elapsed<=skill.windup)t=.39F*elapsed/Math.max(1,skill.windup);
+            else t=.39F*(1-smooth((elapsed-skill.windup)/Math.max(1,skill.duration-skill.windup)));
+        }else{
+            clip=clips.get("meteor_cast");float elapsed=e.skillTick()+partial;
+            t=elapsed<=skill.windup?1.9F*elapsed/Math.max(1,skill.windup):1.9F+1.1F*smooth((elapsed-skill.windup)/Math.max(1,skill.duration-skill.windup));
+        }
+        // All pivots are in the same authored coordinates; the parent matrix is inherited exactly.
+        for(int i=0;i<nodes.size();i++){
+            Node n=nodes.get(i);angle.zero();offset.zero();
+            if(clip.rotations[i]!=null)clip.rotations[i].sample(t,angle);
+            if(clip.translations[i]!=null)clip.translations[i].sample(t,offset);
+            angle.add(n.rest);
+            if(skill==StarSkill.NONE&&n.name.startsWith("leg_")){
+                float stride=Mth.clamp(e.walkAnimation.speed(partial)*3,0,1);
+                angle.x+=Mth.sin(e.walkAnimation.position(partial)*.8F)*(n.name.endsWith("-1")?1:-1)*stride*17;
+            }
+            var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
+            m.translate(n.pivot.x+offset.x,n.pivot.y+offset.y,n.pivot.z+offset.z)
+                .rotateZ(rad(angle.z)).rotateY(rad(angle.y)).rotateX(rad(angle.x))
+                .translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
+        }
+        // One independently dispatched planet, synchronized to its real server-space effect.
+        float yaw=rad(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot));float cos=Mth.cos(yaw),sin=Mth.sin(yaw);
+        int[] tracks=e.satellites();
+        for(int i=0;i+3<tracks.length;i+=4){
+            int slot=tracks[i];if(slot<0||slot>=5)continue;int n=ids.get("satellite_"+(slot+1));var pivot=nodes.get(n).pivot;
+            float x=tracks[i+1]/16F,y=tracks[i+2]/16F,z=tracks[i+3]/16F;
+            matrices[n].identity().translate(x*cos-z*sin,y,x*sin+z*cos).rotateY(age*.09F).translate(-pivot.x,-pivot.y,-pivot.z);
+        }
+    }
+    @Override public void render(Stargazer e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        if(!e.isInvisible()){
+            animate(e,partial);pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
+            if(e.deathTime>0)pose.mulPose(Axis.XP.rotationDegrees(80*smooth((e.deathTime+partial)/20F)));
+            pose.scale(1/16F,1/16F,1/16F);
+            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS));
+            for(int i=0;i<nodes.size();i++){
+                Matrix4f m=matrices[i];
+                for(var v:nodes.get(i).vertices){
+                    m.transformPosition(v.x,v.y,v.z,point);m.transformDirection(v.nx,v.ny,v.nz,normal);
+                    out.addVertex(pose.last().pose(),point.x,point.y,point.z).setColor(1F,1F,1F,1F)
+                        .setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light)
+                        .setNormal(pose.last(),normal.x,normal.y,normal.z);
+                }
+            }
+            pose.popPose();
+        }
+        super.render(e,yaw,partial,pose,buffers,light);
+    }
+    @Override public boolean shouldRender(Stargazer e,Frustum f,double x,double y,double z){
+        return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.satellites().length>0?32:6,8,e.satellites().length>0?32:6));
+    }
+    @Override public ResourceLocation getTextureLocation(Stargazer e){return ATLAS;}
+    private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
+    public static void register(EntityRenderersEvent.RegisterRenderers event){event.registerEntityRenderer(StargazerContent.TYPE.get(),StargazerRenderer::new);}
+}

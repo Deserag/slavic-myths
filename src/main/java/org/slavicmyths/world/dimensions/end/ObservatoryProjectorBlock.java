@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -23,6 +25,10 @@ public final class ObservatoryProjectorBlock extends Block implements EntityBloc
     public ObservatoryProjectorBlock(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(ACTIVE,false));}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(ACTIVE);}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new Tile(pos,state);}
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world,BlockState state,BlockEntityType<T> type){
+        if(world.isClientSide)return null;
+        return (w,p,s,t)->{if(t instanceof Tile tile&&w instanceof ServerLevel server)tile.tickResident(server);};
+    }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level world,BlockPos pos,Player player,BlockHitResult hit){
         if(player.isSpectator())return InteractionResult.PASS;
         if(world instanceof ServerLevel server&&server.getBlockEntity(pos) instanceof Tile tile)tile.activate(server,player);
@@ -33,6 +39,14 @@ public final class ObservatoryProjectorBlock extends Block implements EntityBloc
         private int index=-1;
         public Tile(BlockPos pos,BlockState state){super(StarObservatoryBlocks.PROJECTOR_TILE.get(),pos,state);}
         public void bind(BlockPos center,int slot){origin=center.immutable();index=slot;setChanged();}
+        private void tickResident(ServerLevel level){
+            if(index!=2||origin==null||level.getGameTime()%40!=0)return;
+            var expected=StarObservatoryPlan.DEVICES.get(2);
+            if(!worldPosition.equals(origin.offset(expected.x(),expected.y(),expected.z())))return;
+            var ledger=Progress.get(level);
+            if(ledger.spawned(origin))return;
+            if(org.slavicmyths.entity.boss.end.stargazer.StarEncounter.trySpawn(level,origin))ledger.recordSpawn(origin);
+        }
         private void activate(ServerLevel level,Player player){
             if(origin==null||index<0||index>3||!level.dimension().equals(Level.END))return;
             var expected=index==3?StarObservatoryPlan.LOCK:StarObservatoryPlan.DEVICES.get(index);
@@ -58,11 +72,13 @@ public final class ObservatoryProjectorBlock extends Block implements EntityBloc
         @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider provider){super.loadAdditional(tag,provider);origin=tag.contains("Origin")?BlockPos.of(tag.getLong("Origin")):null;index=tag.contains("Index")?tag.getInt("Index"):-1;}
     }
     private static final class Progress extends SavedData {
-        private final CompoundTag masks=new CompoundTag();
+        private final CompoundTag masks=new CompoundTag(),residents=new CompoundTag();
         static Progress get(ServerLevel level){return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Progress::new,(tag,lookup)->load(tag),null),"slavicmyths_star_observatory");}
-        static Progress load(CompoundTag tag){var p=new Progress();p.masks.merge(tag.getCompound("Masks"));return p;}
+        static Progress load(CompoundTag tag){var p=new Progress();p.masks.merge(tag.getCompound("Masks"));p.residents.merge(tag.getCompound("Residents"));return p;}
+        boolean spawned(BlockPos origin){return residents.getBoolean(Long.toString(origin.asLong()));}
+        void recordSpawn(BlockPos origin){residents.putBoolean(Long.toString(origin.asLong()),true);setDirty();}
         int mask(BlockPos origin){return masks.getInt(Long.toString(origin.asLong()))&7;}
         int activate(BlockPos origin,int slot){int old=mask(origin),next=old|1<<slot;if(old!=next){masks.putInt(Long.toString(origin.asLong()),next);setDirty();}return next;}
-        @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){tag.put("Masks",masks.copy());return tag;}
+        @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider provider){tag.put("Masks",masks.copy());tag.put("Residents",residents.copy());return tag;}
     }
 }

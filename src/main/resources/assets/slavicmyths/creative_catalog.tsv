@@ -2100,3 +2100,4 @@ observatory_astral_bricks_wall	decor	star_observatory
 observatory_cyan_glass	decor	star_observatory
 observatory_projector	decor	star_observatory
 observatory_vault_gate	decor	star_observatory
+stargazer_spawn_egg	mobs	star_observatory

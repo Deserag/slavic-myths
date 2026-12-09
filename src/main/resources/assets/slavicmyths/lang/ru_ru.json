@@ -8403,5 +8403,11 @@
   "block.slavicmyths.observatory_brass_slab": "Плита из астролатуни",
   "block.slavicmyths.observatory_astral_bricks_slab": "Плита из астральных кирпичей",
   "block.slavicmyths.observatory_astral_bricks_stairs": "Ступени из астральных кирпичей",
-  "block.slavicmyths.observatory_astral_bricks_wall": "Ограда из астральных кирпичей"
+  "block.slavicmyths.observatory_astral_bricks_wall": "Ограда из астральных кирпичей",
+  "entity.slavicmyths.stargazer": "Звездочёт",
+  "entity.slavicmyths.stargazer.phase.1": "Мастер небесного клинка",
+  "entity.slavicmyths.stargazer.phase.2": "Властелин созвездий",
+  "entity.slavicmyths.stargazer.phase.3": "Крушение небосвода",
+  "item.slavicmyths.stargazer_spawn_egg": "Яйцо призыва Звездочёта",
+  "death.attack.stargazer_rapid": "%1$s пал от стремительного клинка %2$s"
 }
