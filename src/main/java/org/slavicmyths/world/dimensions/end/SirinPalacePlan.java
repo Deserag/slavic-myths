@@ -95,7 +95,8 @@ public final class SirinPalacePlan {
                 if(landing(y)&&!stairHole(c,y))return y==30?Material.PURPUR:Material.BRICK;
                 boolean wall=r<=RING_INNER+2||r>=RING_OUTER-2;
                 if(wall){
-                    boolean entrance=v<=5&&Math.floorMod(y,10)<=6;
+                    boolean balconyDoor=r>=RING_OUTER-2&&(y>=11&&y<=15||y>=21&&y<=25)&&Math.abs(Math.sin(a*12))>.96;
+                    boolean entrance=(v<=5&&Math.floorMod(y,10)<=6)||balconyDoor;
                     if(entrance&&y%10!=0)return null;
                     int h=Math.floorMod(y,10);
                     double motif=Math.abs(Math.sin(a*24));
@@ -139,7 +140,7 @@ public final class SirinPalacePlan {
             double crown=(c.sector()==1||c.sector()==2&&c.treeKind()==1)?Math.max(1,5-(y-(h-5))*.65):5-Math.abs(y-h)*.75;
             if(y>=h-3&&y<=h+3&&d<=crown)return switch(c.sector()){case 0->Math.floorMod(hash(x,z),13)==0?Material.SHROOMLIGHT:c.treeKind()==0?Material.CRIMSON_TOP:Material.WARPED_TOP;case 1->c.treeKind()==0?Material.FROST_LEAVES:Material.AZURE_LEAVES;case 2->c.treeKind()==0?Material.OAK_LEAVES:Material.SPRUCE_LEAVES;default->c.treeKind()==0?Material.CHERRY_LEAVES:Material.OAK_LEAVES;};
         }
-        if(y==1&&!pool&&Math.floorMod(hash(x,z),19)==0)return switch(c.sector()){case 0->Material.SHROOMLIGHT;case 1->Material.BLUE_FLOWER;case 2->Material.RED_FLOWER;default->Material.FLOWER;};
+        if(y==1&&!pool&&Math.floorMod(hash(x,z),19)==0)return switch(c.sector()){case 0->Material.SHROOMLIGHT;case 1->Material.ICE;case 2->Material.SHROOMLIGHT;default->Material.FLOWER;};
         return null;
     }
     private long hash(int x,int z){long h=seed^(x*341873128712L)^(z*132897987541L);h=(h^(h>>>30))*0xbf58476d1ce4e5b9L;h=(h^(h>>>27))*0x94d049bb133111ebL;return h^(h>>>31);}
