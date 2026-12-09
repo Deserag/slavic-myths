@@ -75,6 +75,10 @@ public final class SirinPalacePiece extends StructurePiece {
             case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
             case PLANKS -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case CARPET -> Blocks.PURPLE_CARPET.defaultBlockState();
+            case TABLE -> mod("linden_table");
+            case CHAIR -> mod("linden_chair");
+            case SHELF -> mod("linden_shelf");
+            case BENCH -> mod("linden_bench");
         };
         return s.hasProperty(BlockStateProperties.PERSISTENT)?s.setValue(BlockStateProperties.PERSISTENT,true):s;
     }
