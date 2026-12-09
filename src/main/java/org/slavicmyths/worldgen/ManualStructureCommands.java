@@ -13,6 +13,11 @@ public final class ManualStructureCommands {
   for(String id:ids)tree.add(Commands.literal("locate").requires(s->s.hasPermission(2)).then(Commands.literal("structure").then(Commands.literal("slavicmyths:"+id).executes(c->OnDemandStructures.locate(c.getSource(),id)))));
 
   for(String id:StructureFamilies.LARGE_SITE_IDS)tree.add(Commands.literal("locate").requires(s->s.hasPermission(2)).then(Commands.literal("structure").then(Commands.literal("slavicmyths:"+id).executes(c->LargeSiteJobs.locate(c.getSource(),id)))));
+  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2))
+    .then(Commands.literal("generate").then(Commands.literal("great_lighthouse")
+      .executes(c->LighthouseGenerationJobs.start(c.getSource(),net.minecraft.core.BlockPos.containing(c.getSource().getPosition()).atY(org.slavicmyths.world.dimensions.end.LighthousePlan.FLOOR_Y)))
+      .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+        .executes(c->LighthouseGenerationJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center")))))))); 
   var generate=Commands.literal("generate").requires(s->s.hasPermission(2));
   var kurgan=Commands.literal("kurgan");var camps=Commands.literal("bandit_camp");
   String[] k={"small","warrior","great"},b={"small","fortified","large"};
