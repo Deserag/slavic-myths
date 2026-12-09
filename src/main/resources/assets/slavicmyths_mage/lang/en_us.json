@@ -315,5 +315,18 @@
   "classes.slavicmyths.effect_night1": "Night vision",
   "classes.slavicmyths.effect_jump1": "Jump Boost I",
   "classes.slavicmyths.fixed_active_hint": "Left click: details; right click: bind key.",
-  "classes.slavicmyths.fixed_passive_hint": "Left click: passive skill details."
+  "classes.slavicmyths.fixed_passive_hint": "Left click: passive skill details.",
+  "classes.slavicmyths.paths_tab": "Path",
+  "classes.slavicmyths.skills_tab": "Skills",
+  "classes.slavicmyths.skills_browsing": "Current path: %s · Browsing: %s",
+  "classes.slavicmyths.skills_view_only": "View only",
+  "classes.slavicmyths.skills_all_classes": "All classes in path",
+  "classes.slavicmyths.skills_lineage": "My lineage",
+  "classes.slavicmyths.skills_required_class": "Class: %s",
+  "classes.slavicmyths.skills_required_level": "Level: %s",
+  "classes.slavicmyths.skills_learned": "Learned",
+  "classes.slavicmyths.skills_cost": "Cost: 1 point",
+  "classes.slavicmyths.skills_pick_hint": "Select a skill to view details.",
+  "classes.slavicmyths.skills_equipped": "Equipped",
+  "classes.slavicmyths.assign_slot": "Equip %s"
 }

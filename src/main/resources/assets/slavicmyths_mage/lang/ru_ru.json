@@ -315,5 +315,18 @@
   "classes.slavicmyths.effect_night1": "Ночное зрение",
   "classes.slavicmyths.effect_jump1": "Прыгучесть I",
   "classes.slavicmyths.fixed_active_hint": "ЛКМ — описание, ПКМ — назначить клавишу.",
-  "classes.slavicmyths.fixed_passive_hint": "ЛКМ — описание пассивного навыка."
+  "classes.slavicmyths.fixed_passive_hint": "ЛКМ — описание пассивного навыка.",
+  "classes.slavicmyths.paths_tab": "Путь",
+  "classes.slavicmyths.skills_tab": "Навыки",
+  "classes.slavicmyths.skills_browsing": "Текущий путь: %s · Просмотр: %s",
+  "classes.slavicmyths.skills_view_only": "Только просмотр",
+  "classes.slavicmyths.skills_all_classes": "Все классы направления",
+  "classes.slavicmyths.skills_lineage": "Моя ветка",
+  "classes.slavicmyths.skills_required_class": "Класс: %s",
+  "classes.slavicmyths.skills_required_level": "Уровень: %s",
+  "classes.slavicmyths.skills_learned": "Изучено",
+  "classes.slavicmyths.skills_cost": "Стоимость: 1 очко",
+  "classes.slavicmyths.skills_pick_hint": "Выберите навык для просмотра характеристик.",
+  "classes.slavicmyths.skills_equipped": "Назначено",
+  "classes.slavicmyths.assign_slot": "В слот %s"
 }
