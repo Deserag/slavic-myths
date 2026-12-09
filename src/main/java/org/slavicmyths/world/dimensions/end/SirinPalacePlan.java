@@ -4,7 +4,7 @@ package org.slavicmyths.world.dimensions.end;
 public final class SirinPalacePlan {
     public static final int VERSION=1,RADIUS=125,BOTTOM=-30,TOP=121,FLOOR_Y=108;
     public static final int RING_INNER=87,RING_OUTER=111,TOWER_RADIUS=12,ARENA_RADIUS=34,ARENA_Y=76;
-    public enum Material { LAND, DARK_ROCK, BRICK, QUARTZ, COLUMN, PURPUR, DARK_BRICK, GOLD, GLOW, GLASS, PINK_GLASS, ASCENDING_STEP,
+    public enum Material { LAND, DARK_ROCK, BRICK, QUARTZ, COLUMN, PURPUR, DARK_BRICK, GOLD, GLOW, GLASS, PINK_GLASS, ASCENDING_STEP, INTERIOR_STEP_OUT,
         GRASS, MOSS, SNOW, ICE, CRIMSON_SOIL, WARPED_SOIL, CRIMSON_STEM, WARPED_STEM, CRIMSON_TOP, WARPED_TOP,
         OAK_LOG, OAK_LEAVES, CHERRY_LOG, CHERRY_LEAVES, SPRUCE_LOG, SPRUCE_LEAVES, GROVE_LOG, AZURE_LEAVES,
         FROST_LOG, FROST_LEAVES, FLOWER, RED_FLOWER, BLUE_FLOWER, SHROOMLIGHT, WATER, BOOKS, PLANKS, CARPET, TABLE, CHAIR, SHELF, BENCH }
@@ -33,7 +33,8 @@ public final class SirinPalacePlan {
     public static int roadY(int u){return Math.max(0,Math.min(8,(88-u)/9));}
     private static boolean landing(int y){return y==0||y==10||y==20||y==30;}
     private static int stairY(Column c,int level){
-        if(c.v()<25||c.v()>29||c.u()<91||c.u()>101)return -100;
+        int lane=level%2==0?25:32;
+        if(c.v()<lane||c.v()>lane+2||c.u()<91||c.u()>101)return -100;
         return level*10+(level%2==0?c.u()-91:101-c.u());
     }
     private static boolean stairHole(Column c,int floor){
@@ -91,7 +92,8 @@ public final class SirinPalacePlan {
         if(r>=RING_INNER-2&&r<=RING_OUTER+3){
             boolean ring=r>=RING_INNER&&r<=RING_OUTER;
             if(ring&&y>=0&&y<=30){
-                for(int level=0;level<3;level++)if(y==stairY(c,level))return Material.QUARTZ;
+                for(int level=0;level<3;level++)if(y==stairY(c,level))return y%10==0?Material.QUARTZ:level%2==0?Material.INTERIOR_STEP_OUT:Material.ASCENDING_STEP;
+                for(int level=0;level<3;level++){int stair=stairY(c,level);if(stair>=0&&y>stair&&y<=stair+3)return null;}
                 if(landing(y)&&!stairHole(c,y))return y==30?Material.PURPUR:Material.BRICK;
                 boolean wall=r<=RING_INNER+2||r>=RING_OUTER-2;
                 if(wall){
