@@ -46,7 +46,28 @@ public final class ClassState {
         if(fixedSlots(d))return MageClasses.available(d,id)?"max_rank":"wrong_class";
         var s=ClassDefinitions.SKILLS.get(id);return ClassLearningRules.blocker(d.getString("Base"),s,d.getCompound("Ranks").getInt(id),d.getInt("Level"),s==null?0:d.getCompound("Ranks").getInt(s.prerequisite()),s!=null&&(s.branch().isEmpty()||s.branch().equals(d.getString("First"))||s.branch().equals(d.getString("Second"))),d.getInt("Points"),creative);
     }
-    public static boolean choose(ServerPlayer p,String base){var d=data(p);if(!ClassDefinitions.BASES.contains(base)||!d.getString("Base").isEmpty())return false;d.putString("Base",base);MageClasses.initialize(d);restore(p);org.slavicmyths.progression.Knowledge.award(p,"own_path");sync(p);return true;}
+    public static boolean choose(ServerPlayer p,String base){
+        var d=data(p);String previous=d.getString("Base");
+        if(!ClassDefinitions.BASES.contains(base)||!p.isAlive()||p.isSpectator()||previous.equals(base))return false;
+        if(!previous.isEmpty()){
+            if(!p.isCreative()||!ClassDefinitions.SELECTABLE_BASES.contains(base))return false;
+            switchCreativePath(p,d,previous,base);
+        }else {d.putString("Base",base);MageClasses.initialize(d);org.slavicmyths.progression.Knowledge.award(p,"own_path");}
+        restore(p);sync(p);return true;
+    }
+    private static final List<String> PATH_FIELDS=List.of("Level","Xp","Points","First","Second","Third","Fourth","Ultimate",MageClasses.KEY,"Ranks","Cooldowns","Active0","Active1","Active2","Passive","Passive2","Trials");
+    private static void switchCreativePath(ServerPlayer p,CompoundTag d,String previous,String next){
+        MageCombat.clear(p);ClassUltimateRuntime.clear(p);
+        p.getAttribute(Attributes.ATTACK_SPEED).removeModifier(FLURRY);
+        for(String key:Set.copyOf(p.getPersistentData().getAllKeys()))if(key.startsWith("Class")&&!key.equals("ClassRequestUntil"))p.getPersistentData().remove(key);
+        if(!d.contains("CreativePaths",10))d.put("CreativePaths",new CompoundTag());
+        var paths=d.getCompound("CreativePaths");var snapshot=new CompoundTag();
+        for(String key:PATH_FIELDS){if(d.contains(key))snapshot.put(key,d.get(key).copy());d.remove(key);}
+        paths.put(previous,snapshot);
+        if(paths.contains(next,10)){var saved=paths.getCompound(next);for(String key:PATH_FIELDS)if(saved.contains(key))d.put(key,saved.get(key).copy());paths.remove(next);}
+        else {d.putInt("Level",1);d.putLong("Xp",0);d.putInt("Points",1);d.put("Ranks",new CompoundTag());d.put("Cooldowns",new CompoundTag());}
+        d.putString("Base",next);MageClasses.initialize(d);
+    }
     public static boolean learn(ServerPlayer p,String id){var d=data(p);if(!blocker(d,id,p.isCreative()).isEmpty())return false;d.getCompound("Ranks").putInt(id,d.getCompound("Ranks").getInt(id)+1);d.putInt("Points",ClassLearningRules.pointsAfterLearning(d.getInt("Points"),p.isCreative()));restore(p);sync(p);return true;}
     public static boolean equip(ServerPlayer p,String id,int slot){
         var d=data(p);if(fixedSlots(d)||slot<0||slot>4||slot==4&&!secondPassive(d))return false;

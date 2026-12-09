@@ -284,5 +284,14 @@
   "classes.slavicmyths.mage_fixed_skills": "Навыки текущего класса выдаются автоматически.",
   "classes.slavicmyths.mage_stage": "Ступень %s · бонус здоровья +%s",
   "classes.slavicmyths.mage_final": "Последняя ступень класса",
-  "classes.slavicmyths.mage_rank_fixed": "Навык текущего класса"
+  "classes.slavicmyths.mage_rank_fixed": "Навык текущего класса",
+  "classes.slavicmyths.mage_class_tree": "Дерево классов",
+  "classes.slavicmyths.mage_promote": "Повышение класса",
+  "classes.slavicmyths.mage_select_class": "Выбрать класс",
+  "classes.slavicmyths.mage_current": "Текущий класс",
+  "classes.slavicmyths.mage_locked": "Сначала пройдите предыдущие ступени и достигните нужного уровня.",
+  "classes.slavicmyths.mage_tree_hint": "Нажмите на класс: навыки и повышение. Колесо — масштаб, фон — сдвиг.",
+  "classes.slavicmyths.creative_change_path": "Сменить путь",
+  "classes.slavicmyths.creative_change_hint": "Только Creative. Прогресс каждого пути сохраняется отдельно.",
+  "classes.slavicmyths.creative_confirm_path": "Выбрать «%s»? В творческом режиме выбор можно изменить снова."
 }

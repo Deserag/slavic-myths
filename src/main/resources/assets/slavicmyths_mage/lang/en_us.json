@@ -284,5 +284,14 @@
   "classes.slavicmyths.mage_fixed_skills": "Current class skills are granted automatically.",
   "classes.slavicmyths.mage_stage": "Stage %s · bonus health +%s",
   "classes.slavicmyths.mage_final": "Final class stage",
-  "classes.slavicmyths.mage_rank_fixed": "Current class skill"
+  "classes.slavicmyths.mage_rank_fixed": "Current class skill",
+  "classes.slavicmyths.mage_class_tree": "Class tree",
+  "classes.slavicmyths.mage_promote": "Class promotion",
+  "classes.slavicmyths.mage_select_class": "Select class",
+  "classes.slavicmyths.mage_current": "Current class",
+  "classes.slavicmyths.mage_locked": "Complete the preceding stages and reach the required level first.",
+  "classes.slavicmyths.mage_tree_hint": "Click a class for skills and promotion. Scroll to zoom; drag the background.",
+  "classes.slavicmyths.creative_change_path": "Change path",
+  "classes.slavicmyths.creative_change_hint": "Creative only. Progress is saved separately for each path.",
+  "classes.slavicmyths.creative_confirm_path": "Choose %s? In Creative you can change your choice again."
 }

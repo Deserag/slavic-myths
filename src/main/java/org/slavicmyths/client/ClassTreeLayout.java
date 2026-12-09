@@ -10,7 +10,12 @@ public final class ClassTreeLayout {
     public static final int SIZE=44,STEP_X=58,STEP_Y=74;
     public static Tree create(String base){return create(base,base);}
     public static Tree create(String base,String current) {
-        if(org.slavicmyths.rpg.classes.MageClasses.BASE.equals(base)){var m=org.slavicmyths.rpg.classes.MageClasses.ALL;var n=m.getOrDefault(current,m.get(base));var nodes=new ArrayList<Node>();nodes.add(new Node(n.id(),STEP_X*3/2,0,""));for(int i=0;i<4;i++)nodes.add(new Node(n.skills().get(i).id(),i*STEP_X,STEP_Y,n.id()));return new Tree(List.copyOf(nodes),STEP_X*4,STEP_Y+SIZE);}
+        if(org.slavicmyths.rpg.classes.MageClasses.BASE.equals(base)){
+            var children=new LinkedHashMap<String,List<String>>();
+            for(var n:org.slavicmyths.rpg.classes.MageClasses.ALL.values()){children.computeIfAbsent(n.id(),k->new ArrayList<>());if(!n.parent().isEmpty())children.computeIfAbsent(n.parent(),k->new ArrayList<>()).add(n.id());}
+            var nodes=new ArrayList<Node>();int[] leaf={0};place(base,"",0,children,nodes,leaf);
+            return new Tree(List.copyOf(nodes),Math.max(SIZE,leaf[0]*STEP_X),4*STEP_Y+SIZE+18);
+        }
         var children=new LinkedHashMap<String,List<String>>();children.put(base,new ArrayList<>());
         for(var s:ClassDefinitions.SKILLS.values())if(s.base().equals(base)){children.computeIfAbsent(s.prerequisite().isEmpty()?base:s.prerequisite(),k->new ArrayList<>()).add(s.id());children.computeIfAbsent(s.id(),k->new ArrayList<>());}
         var nodes=new ArrayList<Node>();int[] leaf={0};place(base,"",0,children,nodes,leaf);

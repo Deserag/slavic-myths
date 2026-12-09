@@ -28,6 +28,25 @@ public final class Classes3GameTests {
     private static ServerPlayer player(GameTestHelper h,String base){var p=new ServerPlayer(h.getLevel().getServer(),h.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),"C3Fixture"),ClientInformation.createDefault());p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(3,2,3)));ClassState.choose(p,base);return p;}
     private static void branch(ServerPlayer p,String second){var d=ClassState.data(p);var b=ClassDefinitions.BRANCHES.get(second);d.putInt("Level",40);d.putString("First",b.parent());d.putString("Second",second);}
     private static Zombie enemy(GameTestHelper h,ServerPlayer p){var z=EntityType.ZOMBIE.create(h.getLevel());z.setNoAi(true);z.setNoGravity(true);z.setPersistenceRequired();z.moveTo(p.getX(),p.getY(),p.getZ()+2);z.setTarget(p);h.getLevel().addFreshEntity(z);return z;}
+    @GameTest(template="empty") public static void creativePathReselection(GameTestHelper h){
+        h.assertTrue(ClassDefinitions.SELECTABLE_BASES.size()==3&&!ClassDefinitions.SELECTABLE_BASES.contains("vedun")&&ClassDefinitions.SELECTABLE_BASES.contains("mage"),"duplicate magic choice");
+        var p=player(h,"mage");var d=ClassState.data(p);
+        d.putInt("Level",10);d.putLong("Xp",17);d.putInt("Points",3);
+        h.assertTrue(!ClassState.choose(p,"druzhinnik"),"survival changed base");
+        h.assertTrue(ClassState.advance(p,"mage_spellcaster"),"survival legitimate promotion");
+        h.assertTrue(!ClassState.advance(p,"mage_enchanter"),"survival changed specialization");
+        p.setGameMode(GameType.CREATIVE);
+        h.assertTrue(ClassState.advance(p,"mage_enchanter"),"creative specialization change");
+        h.assertTrue(ClassState.choose(p,"druzhinnik"),"creative base change");
+        h.assertTrue(d.getString("Base").equals("druzhinnik")&&d.getInt("Level")==1&&!d.contains(MageClasses.KEY),"fresh alternate path");
+        h.assertTrue(!ClassState.choose(p,"vedun"),"legacy base selection");
+        h.assertTrue(ClassState.choose(p,"mage"),"creative return to mage");
+        h.assertTrue(d.getInt("Level")==10&&d.getLong("Xp")==17&&d.getInt("Points")==3&&MageClasses.current(d).id().equals("mage_enchanter"),"saved path lost");
+        h.assertTrue(ClassState.advance(p,"mage"),"creative return to root");
+        p.setGameMode(GameType.SURVIVAL);
+        h.assertTrue(!ClassState.choose(p,"razboinik"),"survival switch after creative");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void mageCatalogAndPromotion(GameTestHelper h){
         h.assertTrue(MageClasses.ALL.size()==31&&MageClasses.SKILLS.size()==124,"mage catalog size");
         h.assertTrue(MageClasses.SKILLS.get("mage_skill_hexer_b").count()>=5&&MageClasses.SKILLS.get("mage_skill_hexer_b").count()<=9,"rune field count");

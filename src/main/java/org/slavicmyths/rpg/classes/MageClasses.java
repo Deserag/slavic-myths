@@ -65,7 +65,7 @@ public final class MageClasses {
     public static Node current(CompoundTag d){return owns(d)?ALL.getOrDefault(d.getString(KEY),ALL.get(BASE)):null;}
     public static List<Node> next(CompoundTag d){var n=current(d);return n==null?List.of():ALL.values().stream().filter(v->v.parent().equals(n.id())).toList();}
     public static boolean available(CompoundTag d,String id){var n=current(d);return SKILLS.containsKey(id)?n!=null&&n.skills().stream().anyMatch(s->s.id().equals(id)):n==null;}
-    public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var target=ALL.get(id);return n!=null&&target!=null&&target.parent().equals(n.id())&&(creative||d.getInt("Level")>=target.level());}
+    public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var target=ALL.get(id);return n!=null&&target!=null&&!n.id().equals(target.id())&&(creative||target.parent().equals(n.id())&&d.getInt("Level")>=target.level());}
     public static void initialize(CompoundTag d){if(owns(d)&&!ALL.containsKey(d.getString(KEY)))select(d,ALL.get(BASE));}
     public static void select(CompoundTag d,Node n){
         if(!owns(d)||ALL.get(n.id())!=n)throw new IllegalArgumentException("Invalid mage selection");
