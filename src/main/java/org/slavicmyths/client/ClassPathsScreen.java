@@ -23,6 +23,8 @@ public final class ClassPathsScreen extends Screen {
     private boolean allClasses,dragging;
     private ClassTreeLayout.Tree tree;
     private ClassTreeViewport.Rect list,details;
+    private ClassPathsLayout layout;
+    private boolean expandedDetail;
     private static Component tr(String id,Object...args){return Component.translatable("classes.slavicmyths."+id,args);}
     private static Component name(String id){return ClassClient.label(id);}
     private CompoundTag data(){return ClassClient.data();}
@@ -40,16 +42,16 @@ public final class ClassPathsScreen extends Screen {
     public void refresh(){if(minecraft!=null)init();}
     private CompoundTag preview(){if(own())return data();var d=new CompoundTag();d.putString("Base",viewed);return d;}
     private void browse(String base){
-        viewed=base;selectedClass=base;selectedSkill="";chosenSlot=-1;offset=detailOffset=0;allClasses=!own();camera.reset();refresh();
+        expandedDetail=false;viewed=base;selectedClass=base;selectedSkill="";chosenSlot=-1;offset=detailOffset=0;allClasses=!own();camera.reset();refresh();
     }
-    private void tab(int p){page=p;offset=detailOffset=0;chosenSlot=-1;refresh();}
+    private void tab(int p){expandedDetail=false;page=p;offset=detailOffset=0;chosenSlot=-1;refresh();}
     private List<ClassCatalog.Node> rows(){
         var nodes=ClassCatalog.nodes(viewed);
         if(own()&&!allClasses)return nodes.stream().filter(n->ClassCatalog.onPath(data(),n.id())).toList();
         return nodes;
     }
     private boolean canEquip(ClassDefinitions.Skill s){return own()&&ClassState.available(data(),s.id())&&data().getCompound("Ranks").getInt(s.id())>0;}
-    private void chooseSkill(String id){selectedSkill=id;detailOffset=0;var s=ClassDefinitions.SKILLS.get(id);if(chosenSlot>=0&&s!=null&&active(s)!=(chosenSlot<2))chosenSlot=-1;refresh();}
+    private void chooseSkill(String id){expandedDetail=height<240;selectedSkill=id;detailOffset=0;var s=ClassDefinitions.SKILLS.get(id);if(chosenSlot>=0&&s!=null&&active(s)!=(chosenSlot<2))chosenSlot=-1;refresh();}
     private void assign(int slot){var s=ClassDefinitions.SKILLS.get(selectedSkill);if(s!=null&&canEquip(s)&&active(s)==(slot<2)){ClassNetwork.send(ClassNetwork.EQUIP,s.id(),slot);chosenSlot=slot;refresh();}}
     @Override protected void init(){
         clearWidgets();skillHits.clear();
@@ -57,18 +59,33 @@ public final class ClassPathsScreen extends Screen {
         if(viewed.isEmpty()||!base.equals(actual)){
             actual=base;viewed=ClassDefinitions.SELECTABLE_BASES.contains(base)?base:"druzhinnik";selectedClass=ClassCatalog.current(data())==null?viewed:ClassCatalog.current(data()).id();selectedSkill="";allClasses=!own();offset=detailOffset=0;camera.reset();
         }
+        layout=ClassPathsLayout.create(width,height,page==1);list=layout.list();details=layout.details();
+        if(height>=240||page==2)expandedDetail=false;
+        if(expandedDetail){details=new ClassTreeViewport.Rect(8,5,width-16,height-10);initDetailButtons(base);button(details.right()-24,details.y()+3,20,Component.literal("×"),v->{expandedDetail=false;refresh();});return;}
         int gap=4,w=Math.min(110,(width-24-2*gap)/3),x=(width-3*w-2*gap)/2;
-        for(String path:ClassDefinitions.SELECTABLE_BASES){var b=button(x,20,w,name(path),v->browse(path));b.selected=viewed.equals(path);x+=w+gap;}
+        for(String path:ClassDefinitions.SELECTABLE_BASES){var b=button(x,layout.pathY(),w,name(path),v->browse(path));b.selected=viewed.equals(path);x+=w+gap;}
         button(width-24,2,20,Component.literal("×"),v->onClose());
         String[] tabs={"paths_tab","skills_tab","key_settings"};int[] ws=Arrays.stream(tabs).mapToInt(t->font.width(tr(t))+14).toArray();int total=Arrays.stream(ws).sum()+8;x=Math.max(4,(width-total)/2);
-        for(int i=0;i<3;i++){int p=i;var b=button(x,44,ws[i],tr(tabs[i]),v->tab(p));b.selected=i==page;b.active=i!=2||!base.isEmpty();x+=ws[i]+4;}
-        int top=79,bottom=height-(page==1?47:8),dock=Math.min(225,Math.max(122,width*39/100));
-        list=new ClassTreeViewport.Rect(8,top,Math.max(70,width-dock-22),Math.max(24,bottom-top));
-        details=new ClassTreeViewport.Rect(list.right()+6,top,width-list.right()-14,list.height());
+        for(int i=0;i<3;i++){int p=i;var b=button(x,layout.tabsY(),ws[i],tr(tabs[i]),v->tab(p));b.selected=i==page;b.active=i!=2||!base.isEmpty();x+=ws[i]+4;}
+        int top=layout.top();
         if(page==0){
             tree=ClassTreeLayout.create(viewed);treeIndex.clear();for(var n:tree.nodes())treeIndex.put(n.id(),n);
             camera.resize(new ClassTreeViewport.Rect(list.x()+4,list.y()+4,list.width()-8,list.height()-24));camera.overview(tree);
             button(list.x()+4,list.bottom()-20,Math.min(64,list.width()-8),tr("fit_short"),v->camera.fit(tree));
+            initDetailButtons(base);
+        }else if(page==1){
+            var filter=button(list.x()+3,list.y()+2,list.width()-6,tr(allClasses?"skills_all_classes":"skills_lineage"),v->{allClasses=!allClasses;offset=0;refresh();});filter.active=own();
+            offset=Math.clamp(offset,0,Math.max(0,rows().size()-visibleRows()));
+            initDetailButtons(base);
+            if(chosenSlot>=0&&!slotId(chosenSlot).isEmpty())button(width-78,height-27,70,tr("quick_clear"),v->ClassNetwork.send(ClassNetwork.EQUIP,"",chosenSlot));
+            else if(!own()&&!base.isEmpty())button(width-78,height-27,70,tr("skills_configure"),v->browse(base));
+        }else{
+            int y=top+8;
+            for(int i=0;i<3;i++){int k=i;var map=mapping(i);button(width/2,y,Math.max(70,width/2-16),capture==i?tr("press_key"):map.getTranslatedKeyMessage(),v->{capture=k;refresh();});y+=27;}
+        }
+    }
+    private void initDetailButtons(String base){
+        if(page==0){
             var n=ClassCatalog.node(preview(),selectedClass);if(n==null){selectedClass=viewed;n=ClassCatalog.node(preview(),viewed);}
             if(n!=null){String id=n.id();
                 if(!own()){
@@ -76,8 +93,6 @@ public final class ClassPathsScreen extends Screen {
                 }else{var b=button(details.x()+4,details.bottom()-23,details.width()-8,tr("mage_promote"),v->ClassNetwork.send(ClassNetwork.ADVANCE,id,0));b.active=ClassCatalog.canAdvance(data(),id,creative());}
             }
         }else if(page==1){
-            var filter=button(list.x()+3,list.y()+2,list.width()-6,tr(allClasses?"skills_all_classes":"skills_lineage"),v->{allClasses=!allClasses;offset=0;refresh();});filter.active=own();
-            offset=Math.clamp(offset,0,Math.max(0,rows().size()-visibleRows()));
             var s=ClassDefinitions.SKILLS.get(selectedSkill);
             if(s!=null&&s.base().equals(viewed)){
                 int dx=details.x()+4,dw=details.width()-8,dy=details.bottom()-23;
@@ -93,23 +108,20 @@ public final class ClassPathsScreen extends Screen {
                     b.active=own()&&blocker.isEmpty();
                 }
             }
-            if(chosenSlot>=0&&!slotId(chosenSlot).isEmpty())button(width-78,height-27,70,tr("quick_clear"),v->ClassNetwork.send(ClassNetwork.EQUIP,"",chosenSlot));
-        }else{
-            int y=top+8;
-            for(int i=0;i<3;i++){int k=i;var map=mapping(i);button(width/2,y,Math.max(70,width/2-16),capture==i?tr("press_key"):map.getTranslatedKeyMessage(),v->{capture=k;refresh();});y+=27;}
         }
     }
     private KeyMapping mapping(int i){return i==2?ClassClient.OPEN:ClassClient.ACTIVE[i];}
-    private int visibleRows(){return Math.max(1,(list.height()-28)/32);}
-    private int cell(){return Math.max(15,Math.min(26,(list.width()-54)/5));}
-    private ClassTreeViewport.Rect slotRect(int i){int cell=28,gap=5;int start=(width-4*cell-3*gap)/2;return new ClassTreeViewport.Rect(start+i*(cell+gap),height-33,cell,cell);}
+    private int visibleRows(){return layout.rowCount();}
+    private int cell(){return layout.cell();}
+    private ClassTreeViewport.Rect slotRect(int i){return ClassPathsLayout.slot(width,height,i);}
     private int color(ClassDefinitions.Skill s){return active(s)?ACTIVE:PASSIVE;}
     @Override public void render(GuiGraphics g,int mx,int my,float delta){
         renderBackground(g,mx,my,delta);
+        if(expandedDetail){if(page==0)renderClass(g);else renderSkill(g);for(var b:renderables)b.render(g,mx,my,delta);return;}
         var d=data();var n=ClassCatalog.current(d);String current=d.getString("Base");
         g.drawString(font,UiText.fit(font,(n==null?tr("choose_path"):name(n.id())).getString()+" · "+tr("progress_compact",d.getInt("Level"),d.getLong("Xp"),ClassDefinitions.xpForLevel(Math.max(1,d.getInt("Level"))),d.getInt("Points")).getString(),width-34),8,5,GOLD);
         Component status=tr("skills_browsing",current.isEmpty()?tr("empty"):name(current),name(viewed)).copy().append(own()?"":" · ").append(own()?Component.empty():tr("skills_view_only"));
-        g.drawCenteredString(font,UiText.fit(font,status.getString(),width-16),width/2,67,MUTED);
+        g.drawCenteredString(font,UiText.fit(font,status.getString(),width-16),width/2,layout.statusY(),MUTED);
         if(page==0){renderTree(g,mx,my);renderClass(g);}else if(page==1){renderSkills(g,mx,my);renderSkill(g);renderSlots(g,mx,my);}else renderKeys(g);
         for(var b:renderables)b.render(g,mx,my,delta);
         if(page==0){String id=camera.hit(tree,mx,my);if(!id.isEmpty()){var cn=ClassCatalog.node(preview(),id);if(cn!=null)tooltip(g,List.of(name(id),tr("mage_stage",cn.stage(),cn.hp()),tr("skills_required_level",cn.level()),tr("class_combat_stats",cn.damage(),cn.armor(),cn.toughness())),mx,my);}}
@@ -123,7 +135,7 @@ public final class ClassPathsScreen extends Screen {
     }
     private void panel(GuiGraphics g,ClassTreeViewport.Rect r){ClassTheme.panel(g,r.x(),r.y(),r.width(),r.height());}
     private void details(GuiGraphics g,String id,List<Component> lines){
-        panel(g,details);int x=details.x()+5,y=details.y()+5,w=details.width()-10;
+        panel(g,details);int x=details.x()+5,y=details.y()+5,w=details.width()-10-(expandedDetail?22:0);
         ClassTheme.icon(g,id,x,y,20);g.drawString(font,UiText.fit(font,name(id).getString(),w-25),x+25,y+5,GOLD);
         g.fill(x,y+24,x+w,y+25,0xFF80623D);drawLines(g,lines,x,y+29,w,details.bottom()-26);
     }
@@ -133,20 +145,22 @@ public final class ClassPathsScreen extends Screen {
         if(!n.parent().isEmpty())lines.add(tr("skills_required_class",name(n.parent())));lines.add(tr("skills_required_level",n.level()));details(g,n.id(),lines);
     }
     private void renderSkills(GuiGraphics g,int mx,int my){
-        panel(g,list);skillHits.clear();var rows=rows();int c=cell(),start=list.right()-4-4*(c+3),top=list.y()+25;
+        panel(g,list);skillHits.clear();var rows=rows();int c=cell(),start=layout.iconStart(),top=layout.rowTop();
+        g.drawCenteredString(font,UiText.fit(font,tr("skills_active_short").getString(),2*(c+3)-2),start+c+1,list.y()+25,ACTIVE);
+        g.drawCenteredString(font,UiText.fit(font,tr("skills_passive_short").getString(),2*(c+3)-2),start+3*c+7,list.y()+25,PASSIVE);
         g.enableScissor(list.x()+1,top,list.right()-1,list.bottom()-1);
-        for(int i=0;i<visibleRows()&&offset+i<rows.size();i++){var n=rows.get(offset+i);int y=top+i*32;boolean reached=own()&&ClassCatalog.onPath(data(),n.id());
-            g.fill(list.x()+3,y,list.right()-3,y+30,reached?0xFF343326:0xFF22272A);
+        for(int i=0;i<visibleRows()&&offset+i<rows.size();i++){var n=rows.get(offset+i);int y=top+i*layout.rowHeight();boolean reached=own()&&ClassCatalog.onPath(data(),n.id());
+            g.fill(list.x()+3,y,list.right()-3,y+layout.rowHeight()-2,reached?0xFF343326:0xFF22272A);
             g.drawString(font,UiText.fit(font,Component.literal(n.stage()+" · ").append(name(n.id())).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+4,reached?GOLD:TEXT);
-            g.drawString(font,UiText.fit(font,tr("skills_required_level",n.level()).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+16,MUTED);
-            for(int j=0;j<4;j++){String id=n.skills().get(j);var s=ClassDefinitions.SKILLS.get(id);int x=start+j*(c+3);var r=new ClassTreeViewport.Rect(x,y+2,c,c);ClassTheme.plate(g,x,y+2,c,c,"normal");ClassTheme.icon(g,id,x+2,y+4,c-4);g.renderOutline(x,y+2,c,c,selectedSkill.equals(id)?GOLD:color(s));
+            g.drawString(font,UiText.fit(font,tr("skills_required_level",n.level()).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+Math.min(16,layout.rowHeight()-10),MUTED);
+            for(int j=0;j<4;j++){String id=n.skills().get(j);var s=ClassDefinitions.SKILLS.get(id);var r=layout.icon(i,j);int x=r.x(),ry=r.y();ClassTheme.plate(g,x,ry,c,c,"normal");ClassTheme.icon(g,id,x+2,ry+2,c-4);g.renderOutline(x,ry,c,c,selectedSkill.equals(id)?GOLD:color(s));
                 boolean learned=own()&&data().getCompound("Ranks").getInt(id)>0,assigned=Arrays.stream(SLOTS).anyMatch(k->slotId(k).equals(id));
-                if(learned)g.drawString(font,Component.literal("✓"),x+1,y+2,GREEN);if(assigned)g.renderOutline(x+1,y+3,c-2,c-2,GOLD);
-                if(!reached&&own())g.fill(x+1,y+3,x+c-1,y+c+1,0x68100D0B);
-                skillHits.add(new SkillHit(id,r));
+                if(learned)g.drawString(font,Component.literal("✓"),x+1,ry,GREEN);if(assigned)g.renderOutline(x+1,ry+1,c-2,c-2,GOLD);
+                if(!reached&&own())g.fill(x+1,ry+1,x+c-1,ry+c-1,0x68100D0B);
+                if(r.bottom()<=list.bottom())skillHits.add(new SkillHit(id,r));
             }
         }g.disableScissor();
-        if(rows.size()>visibleRows()){int x=list.right()-3,y=top,h=list.bottom()-top-2;g.fill(x,y,x+2,y+h,0xFF59452E);int size=Math.max(4,h*visibleRows()/rows.size()),at=y+(h-size)*offset/Math.max(1,rows.size()-visibleRows());g.fill(x,at,x+2,at+size,GOLD);}
+        if(rows.size()>visibleRows()){int x=list.right()-3,y=top,h=Math.max(1,list.bottom()-top-2);g.fill(x,y,x+2,y+h,0xFF59452E);int size=Math.max(4,h*visibleRows()/rows.size()),at=y+(h-size)*offset/Math.max(1,rows.size()-visibleRows());g.fill(x,at,x+2,at+size,GOLD);}
     }
     private void renderSkill(GuiGraphics g){
         var s=ClassDefinitions.SKILLS.get(selectedSkill);if(s==null||!s.base().equals(viewed)){panel(g,details);g.drawWordWrap(font,tr("skills_pick_hint"),details.x()+5,details.y()+8,details.width()-10,MUTED);return;}
@@ -173,21 +187,24 @@ public final class ClassPathsScreen extends Screen {
     @Override public boolean mouseClicked(double x,double y,int button){
         if(capture>=0){setKey(InputConstants.Type.MOUSE.getOrCreate(button),hasControlDown()?KeyModifier.CONTROL:hasShiftDown()?KeyModifier.SHIFT:hasAltDown()?KeyModifier.ALT:KeyModifier.NONE);return true;}
         if(super.mouseClicked(x,y,button))return true;
-        if(page==0&&camera.area().contains(x,y)){String id=camera.hit(tree,x,y);if(id.isEmpty()){dragging=true;}else{selectedClass=id;detailOffset=0;refresh();}return true;}
+        if(expandedDetail)return true;
+        if(page==0&&camera.area().contains(x,y)){String id=camera.hit(tree,x,y);if(id.isEmpty()){dragging=true;}else{selectedClass=id;expandedDetail=height<240;detailOffset=0;refresh();}return true;}
         if(page==1){for(var hit:skillHits)if(hit.rect().contains(x,y)){chooseSkill(hit.id());return true;}
-            for(int i=0;i<SLOTS.length;i++)if(slotRect(i).contains(x,y)){chosenSlot=SLOTS[i];String id=slotId(chosenSlot);if(!id.isEmpty()&&!data().getString("Base").isEmpty()){viewed=data().getString("Base");allClasses=false;selectedSkill=id;offset=detailOffset=0;}refresh();return true;}}
+            for(int i=0;i<SLOTS.length;i++)if(slotRect(i).contains(x,y)){chosenSlot=SLOTS[i];String id=slotId(chosenSlot);if(!data().getString("Base").isEmpty()){viewed=data().getString("Base");allClasses=false;selectedSkill=id;offset=detailOffset=0;}refresh();return true;}}
         return false;
     }
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){if(dragging){camera.pan(dx,dy);return true;}return super.mouseDragged(x,y,button,dx,dy);}
     @Override public boolean mouseReleased(double x,double y,int button){dragging=false;return super.mouseReleased(x,y,button);}
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
         if(details.contains(x,y)){detailOffset-=(int)Math.signum(vertical)*2;return true;}
+        if(expandedDetail)return true;
         if(page==1&&list.contains(x,y)){offset=Math.clamp(offset-(int)Math.signum(vertical),0,Math.max(0,rows().size()-visibleRows()));return true;}
         if(page==0&&camera.area().contains(x,y)){camera.zoom(x,y,vertical);return true;}return false;
     }
     private void setKey(InputConstants.Key key,KeyModifier modifier){mapping(capture).setKeyModifierAndCode(modifier,key);KeyMapping.resetMapping();minecraft.options.save();capture=-1;refresh();}
     @Override public boolean keyPressed(int key,int scan,int mods){
         if(capture>=0){if(key==256){capture=-1;refresh();return true;}var code=InputConstants.getKey(key,scan);if(KeyModifier.isKeyCodeModifier(code))return true;setKey(code,hasControlDown()?KeyModifier.CONTROL:hasShiftDown()?KeyModifier.SHIFT:hasAltDown()?KeyModifier.ALT:KeyModifier.NONE);return true;}
+        if(key==256&&expandedDetail){expandedDetail=false;refresh();return true;}
         return super.keyPressed(key,scan,mods);
     }
 }

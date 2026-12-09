@@ -329,5 +329,8 @@
   "classes.slavicmyths.skills_pick_hint": "Select a skill to view details.",
   "classes.slavicmyths.skills_equipped": "Equipped",
   "classes.slavicmyths.assign_slot": "Equip %s",
-  "classes.slavicmyths.skills_choose_path": "Choose: %s"
+  "classes.slavicmyths.skills_choose_path": "Choose: %s",
+  "classes.slavicmyths.skills_active_short": "Active",
+  "classes.slavicmyths.skills_passive_short": "Passive",
+  "classes.slavicmyths.skills_configure": "Configure"
 }

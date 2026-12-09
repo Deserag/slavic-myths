@@ -329,5 +329,8 @@
   "classes.slavicmyths.skills_pick_hint": "Выберите навык для просмотра характеристик.",
   "classes.slavicmyths.skills_equipped": "Назначено",
   "classes.slavicmyths.assign_slot": "В слот %s",
-  "classes.slavicmyths.skills_choose_path": "Выбрать: %s"
+  "classes.slavicmyths.skills_choose_path": "Выбрать: %s",
+  "classes.slavicmyths.skills_active_short": "Активные",
+  "classes.slavicmyths.skills_passive_short": "Пассивные",
+  "classes.slavicmyths.skills_configure": "Настроить"
 }
