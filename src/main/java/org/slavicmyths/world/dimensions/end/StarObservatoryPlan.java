@@ -136,9 +136,9 @@ public final class StarObservatoryPlan {
                 return Material.PURPLE;
             }
             if(y>=49&&y<=106&&r>=10&&r<=18){
-                double t=a<0?a+2*Math.PI:a;
+                double stairAngle=a<0?a+2*Math.PI:a;
                 for(int turn=0;turn<3;turn++){
-                    int h=49+(int)Math.floor((t+turn*2*Math.PI)*20/(2*Math.PI));
+                    int h=49+(int)Math.floor((stairAngle+turn*2*Math.PI)*20/(2*Math.PI));
                     if(y==h)return Material.BRICK;
                 }
             }
