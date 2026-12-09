@@ -1,11 +1,2446 @@
 {
-  "variants": {
-    "tip_direction=up": {
-      "model": "slavicmyths:block/end_crystal_block"
+  "multipart": [
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block"
+      }
     },
-    "tip_direction=down": {
-      "model": "slavicmyths:block/end_crystal_block",
-      "x": 180
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "1",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_block",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "2",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_2_part_0",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "3",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_0",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "3",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_1",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "3",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_2",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "3",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_3_part_3",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_0",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_1",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_2",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_3",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_4",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_5",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_6",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_7",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "4",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_4_part_8",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "0"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_0",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "1"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_1",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "2"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_2",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "3"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_3",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "4"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_4",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "5"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_5",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "6"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_6",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "7"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_7",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "8"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_8",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "9"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_9",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "10"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_10",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "11"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_11",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "12"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_12",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "13"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_13",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "14"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_14",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "15"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_15",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "16"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_16",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "up",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17"
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "down",
+        "mount": "up",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "north",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "south",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "east",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tip_direction": "up",
+        "mount": "west",
+        "stage": "5",
+        "part": "17"
+      },
+      "apply": {
+        "model": "slavicmyths:block/end_crystal_stage_5_part_17",
+        "x": 90,
+        "y": 270
+      }
     }
-  }
+  ]
 }
