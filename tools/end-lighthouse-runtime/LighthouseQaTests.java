@@ -41,6 +41,7 @@ public final class LighthouseQaTests {
         check(piece.manualAffects(piece.manualColumn(0,0),220)&&piece.manualState(piece.manualColumn(0,0),220).isAir(),"hollow shaft clearance");
         check(!piece.manualAffects(piece.manualColumn(99,99),220),"outside actual footprint ignored");
         check(piece.manualState(piece.manualColumn(0,0),292).is(LighthouseBlocks.CORE.get()),"manual heart");
+        check(piece.manualState(piece.manualColumn(2,0),292).getValue(LighthouseCoreBlock.SATELLITE),"manual auxiliary heart");
         check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.END_STONE.defaultBlockState(),false),"natural End terrain");
         check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState(),false),"mod End terrain");
         check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIRT.defaultBlockState(),false),"Overworld terrain");
@@ -131,6 +132,10 @@ public final class LighthouseQaTests {
             var core=origin.above(112);
             check(world.getBlockState(core).is(LighthouseBlocks.CORE.get()),"generated heart absent "+core);
             check(world.getBlockEntity(core) instanceof LighthouseCoreBlock.Tile tile&&tile.monument(),"generated optical crown missing");
+            for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)if(LighthousePlan.satellite(x,z)){
+                var sat=core.offset(x,0,z);world.getChunk(sat.getX()>>4,sat.getZ()>>4);
+                check(world.getBlockEntity(sat) instanceof LighthouseCoreBlock.Tile auxiliary&&auxiliary.satellite()&&!auxiliary.monument(),"auxiliary heart");
+            }
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"crown exceeds world height");
             check(world.isEmptyBlock(origin.offset(25,125,25)),"animated ring must not have physical collision");
             System.out.println("LIGHTHOUSE_QA_PASS physical native End structure seed="+world.getSeed()+" chunk="+cp+" origin="+origin+" sampled="+sampled+" core="+core+" bbox="+piece.getBoundingBox());

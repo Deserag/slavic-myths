@@ -2,15 +2,16 @@ package org.slavicmyths.world.dimensions.end;
 
 /** Pure, versioned voxel plan. Coordinates are relative to the main island's walkable floor. */
 public final class LighthousePlan {
-    public static final int VERSION = 2, RADIUS = 100, BOTTOM = -37, TOP = 136;
+    public static final int VERSION = 3, RADIUS = 100, BOTTOM = -37, TOP = 136;
     public static final int TOWER_RADIUS = 20, FLOOR_Y = 112;
     private static final double TAU = Math.PI * 2;
-    public enum Material { LAND, DARK_ROCK, BRICK, DARK_BRICK, RUNIC, GLOW, GLASS, LANTERN, CORE, CRYSTAL_UP, CRYSTAL_DOWN, PURPUR }
+    public enum Material { LAND, DARK_ROCK, BRICK, DARK_BRICK, RUNIC, GLOW, GLASS, LANTERN, CORE, AUX_CORE, CRYSTAL_UP, CRYSTAL_DOWN, PURPUR }
     private final long seed;
     private final int version;
     public LighthousePlan(long seed) { this(seed,VERSION); }
-    public LighthousePlan(long seed,int version) { this.seed=seed; this.version=version<=1?1:VERSION; }
+    public LighthousePlan(long seed,int version) { this.seed=seed; this.version=Math.max(1,Math.min(version,VERSION)); }
     public int version(){return version;}
+    public static boolean satellite(int x,int z){return (Math.abs(x)==2&&z==0)||(Math.abs(z)==2&&x==0);}
 
     public record Column(int x, int z, double r, double theta, int landDepth, int spiralY,
                          double spiralOffset, double spiralT, int spiralDepth, boolean bridge) {}
@@ -43,7 +44,7 @@ public final class LighthousePlan {
             // Overlapping bridge/spiral/tower surfaces may mask a decorative footing.
             // Suppress that decorative voxel instead of creating a floating attachment.
             if(support==null||support==Material.CRYSTAL_UP||support==Material.CRYSTAL_DOWN
-                ||support==Material.LANTERN||support==Material.CORE)return null;
+                ||support==Material.LANTERN||support==Material.CORE||support==Material.AUX_CORE)return null;
         }
         return m;
     }
@@ -92,6 +93,7 @@ public final class LighthousePlan {
         // Solid entrance floor, hollow shaft, a walkable internal helical staircase.
         if(y==0&&r<=27)return Material.BRICK;
         if(y>=1&&y<=99){
+            if(version>=3&&y==81&&r>=14.5&&r<16)return Material.BRICK;
             double radius=y<=12?26-y*.5:TOWER_RADIUS;
             boolean eastDoor=x>0&&Math.abs(z)<=4&&y<=11;
             boolean westDoor=x<0&&Math.abs(z)<=4&&y>=82&&y<=92;
@@ -118,6 +120,15 @@ public final class LighthousePlan {
         }
         // Crown and observation platform: an opening above the last internal stair.
         if(y>=100&&y<=104&&r<=25){
+            if(version>=3){
+                // The last helical steps rise through a slot, then meet the Y100 floor.
+                // Keep the entire walkable room at a single floor height.
+                if(y==100){
+                    if(r>=8.5&&r<=15.5&&a>=5.05&&a<6.12)return null;
+                    return Material.BRICK;
+                }
+                return r>=23?(y==101?Material.RUNIC:Material.BRICK):null;
+            }
             if(y<=101&&r>=9&&r<=15&&(a<.55||a>5.5))return null;
             if(version>=2&&y==101&&r<22)return null;
             if(y==104&&r<23)return null;
@@ -132,6 +143,7 @@ public final class LighthousePlan {
         if(y>=102&&y<=106&&r<=5)return Material.DARK_BRICK;
         if(y==107&&r<=3)return Material.RUNIC;
         if(y==112&&x==0&&z==0)return Material.CORE;
+        if(version>=3&&y==112&&satellite(x,z))return Material.AUX_CORE;
         // The large optical crystal surrounds the one craftable heart, with open space around it.
         if(y>=108&&y<=119){
             double cr=4.5-Math.abs(y-113.5)*.65;

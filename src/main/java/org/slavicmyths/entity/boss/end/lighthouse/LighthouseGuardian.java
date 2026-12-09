@@ -32,14 +32,14 @@ public final class LighthouseGuardian extends PathfinderMob {
     private static final EntityDataAccessor<CompoundTag> HALO_POSITIONS=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLY=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.BOOLEAN);
-    private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
+    private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
     private final GuardianCombat combat=new GuardianCombat(this);
     private BlockPos home,core;
     private UUID provoker;
     private int rest=35;
 
     public LighthouseGuardian(EntityType<? extends LighthouseGuardian> type,Level world){
-        super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());bar.setVisible(false);
+        super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());bar.setVisible(true);refreshBar();
     }
     public static AttributeSupplier.Builder attributes(){
         return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.26)
@@ -47,6 +47,7 @@ public final class LighthouseGuardian extends PathfinderMob {
             .add(Attributes.ARMOR,8).add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.KNOCKBACK_RESISTANCE,.9);
     }
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
+    @Override public double getAttributeValue(net.minecraft.core.Holder<Attribute> attribute){return attribute.equals(Attributes.MAX_HEALTH)&&getAttribute(attribute)!=null?CreatureHealthBalance.uncappedMaximum(getAttribute(attribute)):super.getAttributeValue(attribute);}
     @Override protected void registerGoals(){
         goalSelector.addGoal(2,new LookAtPlayerGoal(this,Player.class,14));
         goalSelector.addGoal(3,new RandomLookAroundGoal(this));
@@ -97,7 +98,9 @@ public final class LighthouseGuardian extends PathfinderMob {
     }
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean causeFallDamage(float d,float m,DamageSource source){return false;}
-    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
+    private void refreshBar(){bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.lighthouse_guardian.phase."+phase())));bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));bar.setVisible(isAlive());}
+    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);refreshBar();bar.addPlayer(p);}
+    @Override public void tick(){super.tick();if(!level().isClientSide&&isAlive())refreshBar();}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
     @Override public void aiStep(){
         super.aiStep();
@@ -115,8 +118,7 @@ public final class LighthouseGuardian extends PathfinderMob {
             for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){target=p;best=distanceToSqr(p);}
         }
         boolean active=target!=null;entityData.set(ACTIVE,active);setTarget(target);
-        bar.setVisible(active);bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
-        if(tickCount%20==0)bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.lighthouse_guardian.phase."+next)));
+        refreshBar();
         if(!active){
             combat.cancel();entityData.set(FLY,false);setNoGravity(false);
             if(tickCount%20==0&&distanceToSqr(Vec3.atBottomCenterOf(home()))>16)getNavigation().moveTo(home().getX()+.5,home().getY(),home().getZ()+.5,.9);
@@ -149,13 +151,13 @@ public final class LighthouseGuardian extends PathfinderMob {
             if(w.hasChunkAt(home())&&w.noCollision(this,getBoundingBox().move(h.subtract(position())))){teleportTo(h.x,h.y,h.z);setDeltaMovement(Vec3.ZERO);}
         }
     }
-    @Override public void die(DamageSource source){combat.cancel();opticalMode(0);bar.setVisible(false);super.die(source);}
+    @Override public void die(DamageSource source){combat.cancel();opticalMode(0);bar.setVisible(false);bar.removeAllPlayers();super.die(source);}
     @Override protected void tickDeath(){
         ++deathTime;
         if(deathTime==65&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){
-        super.addAdditionalSaveData(tag);if(home!=null)tag.putLong("Arena",home.asLong());if(core!=null)tag.putLong("Heart",core.asLong());
+        super.addAdditionalSaveData(tag);CreatureHealthBalance.mark(tag);if(home!=null)tag.putLong("Arena",home.asLong());if(core!=null)tag.putLong("Heart",core.asLong());
         if(provoker!=null)tag.putUUID("Provoker",provoker);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){

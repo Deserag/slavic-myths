@@ -50,7 +50,12 @@ public final class GuardianNativeQA {
             check(w.getEntitiesOfClass(LighthouseGuardian.class,new AABB(home,home).inflate(20)).size()==1,"duplicate natural guardian");
             var saved=tile.saveWithoutMetadata(w.registryAccess());
             check(saved.getBoolean("GuardianSpawned")&&saved.getUUID("Guardian").equals(boss.getUUID()),"resident UUID not persisted");
-            check(boss.getHealth()==2000&&boss.getMaxHealth()==2000,"uncapped 2000 HP");
+            check(boss.getHealth()==2000&&boss.getMaxHealth()==2000&&boss.getAttributeValue(Attributes.MAX_HEALTH)==2000,"uncapped 2000 HP");
+            var barField=LighthouseGuardian.class.getDeclaredField("bar");barField.setAccessible(true);
+            var bar=(net.minecraft.server.level.ServerBossEvent)barField.get(boss);
+            boss.startSeenByPlayer(p);check(bar.isVisible()&&bar.getPlayers().contains(p)&&bar.getProgress()==1F,"neutral bossbar visibility");
+            check(org.slavicmyths.entity.boss.shared.BossBarPalette.levelForId("lighthouse_guardian")==8,"shared boss palette");
+            check(tile.spawnGuardianForCommand(w),"manual spawn idempotent on existing resident");
             boss.aiStep();check(!boss.fighting()&&boss.getTarget()==null&&boss.phase()==1,"not neutral before provocation");
             check(boss.hurt(p.damageSources().playerAttack(p),10),"survival provocation rejected");
             boss.aiStep();check(boss.fighting()&&boss.getTarget()==p,"provocation did not engage");

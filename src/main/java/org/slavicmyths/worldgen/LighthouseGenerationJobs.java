@@ -157,7 +157,10 @@ public final class LighthouseGenerationJobs {
                 center.setUnsaved(true);
                 for(ChunkPos cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
                 ManualStructureRecords.get(w).replace(token,"site/great_lighthouse",0,arrival,box);
-                finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; центр: "+origin.toShortString());
+                var heart=origin.above(112);
+                boolean resident=w.getBlockEntity(heart) instanceof LighthouseCoreBlock.Tile tile&&tile.spawnGuardianForCommand(w);
+                finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; центр: "+origin.toShortString()+
+                    (resident?". Хранитель создан.":". Хранитель не появился: проверьте свободное место в нижнем зале."));
             }catch(RuntimeException ex){finish(false,ex.getMessage());}
         }
         void finish(boolean success,String message){

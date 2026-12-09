@@ -236,7 +236,7 @@ require(structure.get("type") == "slavicmyths:great_lighthouse" and structure.ge
 require(structure_set.get("structures") == [{"structure": "slavicmyths:great_lighthouse", "weight": 1}], "lighthouse structure set")
 placement = structure_set.get("placement", {})
 require(placement.get("type") == "minecraft:random_spread" and placement.get("spacing", 0) > placement.get("separation", 0) >= 64, "rare structure spacing")
-require(set(load(ASSETS / "blockstates/great_lighthouse_core.json").get("variants", {})) == {f"monument={m},optical={n}" for m in ("false","true") for n in range(3)}, "core visual state")
+require(set(load(ASSETS / "blockstates/great_lighthouse_core.json").get("variants", {})) == {f"monument={m},optical={n},satellite={a}" for m in ("false","true") for n in range(3) for a in ("false","true")}, "core visual state")
 print(f"great_lighthouse: {len(lighthouse_ids)} blocks + 1 shard; recipes, loot, textures, all-End feature and structure graph")
 # Exact approved guardian V2 rig; validate the real committed geometry and material graph.
 import math

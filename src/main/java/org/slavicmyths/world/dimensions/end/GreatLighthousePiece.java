@@ -41,6 +41,7 @@ public final class GreatLighthousePiece extends StructurePiece {
             case GLASS -> LighthouseBlocks.LUMINOUS_GLASS.get().defaultBlockState();
             case LANTERN -> LighthouseBlocks.LANTERN.get().defaultBlockState();
             case CORE -> LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.MONUMENT,plan.version()>=2);
+            case AUX_CORE -> LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.SATELLITE,true);
             case CRYSTAL_UP -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.UP);
             case CRYSTAL_DOWN -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.DOWN);
         };
