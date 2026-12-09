@@ -10,6 +10,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slavicmyths.world.dimensions.end.*;
+import org.slavicmyths.entity.boss.end.stargazer.StarEncounter;
 import org.slavicmyths.worldgen.StructureCandidates;
 import org.slavicmyths.worldgen.StructureCoverageService;
 
@@ -43,15 +44,25 @@ public final class StargazerQaTests {
             check(start!=null&&start.isValid(),"accepted candidate missing actual native start "+cp);
             var piece=start.getPieces().stream().filter(StarObservatoryPiece.class::isInstance).findFirst().orElseThrow();
             var origin=new BlockPos(cp.getMiddleBlockX(),StarObservatoryPlan.FLOOR_Y,cp.getMiddleBlockZ());
-            var center=origin.offset(63,25,0);
-            for(int x=(center.getX()-24)>>4;x<=(center.getX()+24)>>4;x++)
-                for(int z=(center.getZ()-24)>>4;z<=(center.getZ()+24)>>4;z++)world.getChunk(x,z);
-            check(world.getBlockState(center).is(StarObservatoryBlocks.PROJECTOR.get()),"generated projector absent");
-            check(world.getBlockEntity(center) instanceof ObservatoryProjectorBlock.Tile,"projector tile absent");
+            var center=StarEncounter.arenaCenter(origin);
+            var projector=StarEncounter.residentProjector(origin);
+            for(int x=(center.getX()-48)>>4;x<=(center.getX()+48)>>4;x++)
+                for(int z=(center.getZ()-48)>>4;z<=(center.getZ()+48)>>4;z++)world.getChunk(x,z);
+            check(world.getBlockState(projector).is(StarObservatoryBlocks.PROJECTOR.get()),"generated projector absent");
+            check(world.getBlockEntity(projector) instanceof ObservatoryProjectorBlock.Tile,"projector tile absent");
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"observatory exceeds build height");
-            check(!world.isEmptyBlock(center.offset(7,-1,0))&&world.isEmptyBlock(center.offset(7,1,0)),"boss arena obstructed");
+            check(!world.isEmptyBlock(center.offset(7,-1,0))&&world.isEmptyBlock(center.offset(7,1,0)), "boss arena obstructed");
+            for(int x=-16;x<=16;x++)for(int z=-16;z<=16;z++)if(x*x+z*z<=16*16){
+                check(!world.isEmptyBlock(center.offset(x,-1,z)),"missing arena floor");
+                for(int y=0;y<16;y++)check(world.isEmptyBlock(center.offset(x,y,z)),"blocked arena "+x+","+y+","+z);
+            }
+            for(int z=30;z<=43;z++){
+                int y=48-Math.min(38,Math.max(0,z-33));
+                for(int x=-5;x<=5;x++)for(int h=1;h<=8;h++)check(world.isEmptyBlock(origin.offset(x,y+h,z)),"blocked entrance");
+            }
             System.out.println("OBSERVATORY_QA_PASS physical native structure seed="+world.getSeed()+" chunk="+cp+" sampled="+sampled+" bbox="+piece.getBoundingBox());
-            // Encounter has a separate fixture below, so generation cannot mask combat failures.
+            // Exercise the actual indoor arena as well as the independent fixture.
+            StarNativeQA.run(world,origin,(ObservatoryProjectorBlock.Tile)world.getBlockEntity(projector));
             t.succeed();return;
         }
         throw new GameTestAssertException("No accepted observatory in bounded 21x21 placement grid seed="+world.getSeed()+" sampled="+sampled+" rejected="+rejected);
@@ -77,16 +88,17 @@ public final class StargazerQaTests {
     public static void stargazerEncounterOnFixture(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
         check(world!=null,"missing End dimension");
-        var origin=new BlockPos(-63,180,0);
-        var center=origin.offset(63,25,0);
-        for(int x=(center.getX()-24)>>4;x<=(center.getX()+24)>>4;x++)
-            for(int z=(center.getZ()-24)>>4;z<=(center.getZ()+24)>>4;z++)world.getChunk(x,z);
+        var origin=new BlockPos(0,180,0);
+        var center=StarEncounter.arenaCenter(origin);
+            var projector=StarEncounter.residentProjector(origin);
+        for(int x=(center.getX()-48)>>4;x<=(center.getX()+48)>>4;x++)
+            for(int z=(center.getZ()-48)>>4;z<=(center.getZ()+48)>>4;z++)world.getChunk(x,z);
         var floor=net.minecraft.world.level.block.Blocks.END_STONE_BRICKS.defaultBlockState();
         for(int x=-23;x<=23;x++)for(int z=-23;z<=23;z++)if(x*x+z*z<=23*23)
             world.setBlock(center.offset(x,-1,z),floor,2);
-        world.setBlock(center,StarObservatoryBlocks.PROJECTOR.get().defaultBlockState(),3);
-        check(world.getBlockEntity(center) instanceof ObservatoryProjectorBlock.Tile,"fixture projector missing");
-        var tile=(ObservatoryProjectorBlock.Tile)world.getBlockEntity(center);tile.bind(origin,2);
+        world.setBlock(projector,StarObservatoryBlocks.PROJECTOR.get().defaultBlockState(),3);
+        check(world.getBlockEntity(projector) instanceof ObservatoryProjectorBlock.Tile,"fixture projector missing");
+        var tile=(ObservatoryProjectorBlock.Tile)world.getBlockEntity(projector);tile.bind(origin,StarObservatoryPlan.RESIDENT_DEVICE);
         StarNativeQA.run(world,origin,tile);
         t.succeed();
     }

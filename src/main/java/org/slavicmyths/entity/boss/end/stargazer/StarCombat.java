@@ -112,8 +112,9 @@ final class StarCombat {
     }
     private void meteor(ServerLevel w,Cast c,Vec3 at,int elapsed,int flight,double radius,float damage){
         if(elapsed<0||elapsed>flight)return;
-        Vec3 top=at.add(5,Math.min(25,w.getMaxBuildHeight()-at.y-2),-4);
         double visualRadius=radius>=10?3.5:.65;
+        // The rotunda ceiling is 19 blocks above its walking floor. Keep the whole meteor below it.
+        Vec3 top=floor(at.add(5,0,-4)).add(0,Math.max(1,Math.min(14,w.getMaxBuildHeight()-at.y-visualRadius-2)),0);
         Vec3 body=top.lerp(at.add(0,visualRadius*.65,0),elapsed/(double)flight);
         if(elapsed<flight){writePoint(c.meteorVisuals,body);c.meteorVisuals.add((int)Math.round(visualRadius*256));}
         if(elapsed%2==0){w.sendParticles(STAR,body.x,body.y,body.z,Math.min(28,(int)(radius*3)),radius*.18,radius*.18,radius*.18,.015);line(w,body,body.add(1,2,-1),STAR,5);}

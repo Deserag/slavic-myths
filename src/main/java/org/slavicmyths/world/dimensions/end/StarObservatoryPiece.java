@@ -69,7 +69,7 @@ public final class StarObservatoryPiece extends StructurePiece {
         if(Math.hypot(x-63,z)<=20&&dy>=25&&dy<=34)return true;
         if(r<=35&&dy>=49&&dy<=141)return true;
         if(x>=-83&&x<=-50&&z>=19&&z<=43&&dy>=11&&dy<=44)return true;
-        if(z>=33&&z<=104&&Math.abs(x)<=7){int h=48-Math.min(38,Math.max(0,z-33));if(dy>h&&dy<=h+5)return true;}
+        if(z>=30&&z<=104&&Math.abs(x)<=7){int h=48-Math.min(38,Math.max(0,z-33));if(dy>h&&dy<=Math.max(h+(z<=43?8:5),z<=41?50:Integer.MIN_VALUE))return true;}
         if(x>=34&&x<=58&&Math.abs(z)<=4&&dy>82-x&&dy<=87-x)return true;
         if(x>=-8&&x<=8&&z>=5&&z<=16&&dy>=-11&&dy<=-5)return true;
         if(x>=-23&&x<=-19&&z>=-11&&z<=-8&&dy>=-11&&dy<=48)return true;
@@ -87,7 +87,7 @@ public final class StarObservatoryPiece extends StructurePiece {
         }
         if((m==StarObservatoryPlan.Material.DEVICE||m==StarObservatoryPlan.Material.LOCK)&&world.getBlockEntity(pos) instanceof ObservatoryProjectorBlock.Tile tile){
             int slot=3;for(int i=0;i<StarObservatoryPlan.DEVICES.size();i++){var a=StarObservatoryPlan.DEVICES.get(i);if(a.x()==c.x()&&a.z()==c.z()&&a.y()==y){slot=i;break;}}
-            if(slot!=2)tile.bind(origin,slot);
+            if(slot!=StarObservatoryPlan.RESIDENT_DEVICE)tile.bind(origin,slot);
         }
     }
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,

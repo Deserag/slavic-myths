@@ -64,7 +64,7 @@ public final class Stargazer extends PathfinderMob {
     boolean eligible(Player p){
         if(!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;
         Vec3 d=p.position().subtract(Vec3.atBottomCenterOf(arena()));
-        return d.horizontalDistanceSqr()<=25*25&&d.y>=-4&&d.y<=30;
+        return d.horizontalDistanceSqr()<=25*25&&d.y>=-1&&d.y<18;
     }
     @Override public boolean hurt(DamageSource source,float amount){
         if(source.getEntity() instanceof Stargazer)return false;

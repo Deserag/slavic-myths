@@ -33,7 +33,7 @@ public final class StarNativeQA {
         @Override public void send(Packet<?> packet,PacketSendListener listener){}
     }
     public static void run(ServerLevel w,BlockPos origin,ObservatoryProjectorBlock.Tile tile){
-        BlockPos center=origin.offset(63,25,0);Vec3 home=Vec3.atBottomCenterOf(center);
+        BlockPos center=StarEncounter.arenaCenter(origin);Vec3 home=Vec3.atBottomCenterOf(center);
         ServerPlayer p=new ServerPlayer(w.getServer(),w,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"StargazerQA"),ClientInformation.createDefault());
         p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);
         p.moveTo(home.add(-3,0,0));p.setNoGravity(true);p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);p.setHealth(1000);

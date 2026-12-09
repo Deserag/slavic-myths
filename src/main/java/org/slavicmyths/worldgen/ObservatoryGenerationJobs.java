@@ -70,7 +70,7 @@ public final class ObservatoryGenerationJobs {
             if(!(structure instanceof StarObservatoryStructure))throw new IllegalStateException("Не найдена регистрация Обители звёзд.");
             SiteFootprint.appendChunks(box,footprint);
             // Put the heart/arena chunk last, preventing the resident from spawning during most of construction.
-            ChunkPos owner=new ChunkPos(origin.offset(63,25,0));footprint.remove(owner);footprint.add(owner);
+            ChunkPos owner=new ChunkPos(org.slavicmyths.entity.boss.end.stargazer.StarEncounter.residentProjector(origin));footprint.remove(owner);footprint.add(owner);
             for(ChunkPos cp:footprint)for(int y=box.minY();y<=box.maxY();y+=8)
                 clips.add(SiteFootprint.clip(cp,y,Math.min(y+7,box.maxY())));
             scanY=box.minY();
@@ -143,11 +143,11 @@ public final class ObservatoryGenerationJobs {
                 center.setUnsaved(true);
                 for(ChunkPos cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
                 ManualStructureRecords.get(w).replace(token,"site/star_observatory",0,arrival,box);
-                var heart=origin.offset(63,25,0);
+                var heart=org.slavicmyths.entity.boss.end.stargazer.StarEncounter.residentProjector(origin);
                 boolean resident=false;
-                if(w.getBlockEntity(heart) instanceof ObservatoryProjectorBlock.Tile tile){tile.bind(origin,2);resident=tile.spawnStargazerForCommand(w);}
+                if(w.getBlockEntity(heart) instanceof ObservatoryProjectorBlock.Tile tile){tile.bind(origin,StarObservatoryPlan.RESIDENT_DEVICE);resident=tile.spawnStargazerForCommand(w);}
                 finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; центр: "+origin.toShortString()+
-                    (resident?". Звездочёт создан.":". Звездочёт не появился: проверьте свободное место на наблюдательной площадке."));
+                    (resident?". Звездочёт создан.":". Звездочёт не появился: проверьте свободное место в главном зале обсерватории."));
             }catch(RuntimeException ex){finish(false,ex.getMessage());}
         }
         void finish(boolean success,String message){
