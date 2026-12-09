@@ -23,6 +23,8 @@ jobs:
           java -cp build/sirin-plan-qa org.slavicmyths.world.dimensions.end.SirinPalaceCheck
           javac -cp build/sirin-plan-qa -d build/sirin-plan-qa src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardProfile.java src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardPosts.java tools/sirin-palace-qa/SirinGuardCheck.java
           java -cp build/sirin-plan-qa org.slavicmyths.entity.creatures.end.sirin.SirinGuardCheck
+          javac -cp build/sirin-plan-qa -d build/sirin-plan-qa src/main/java/org/slavicmyths/entity/boss/end/sirin/SirinSkill.java tools/sirin-palace-qa/SirinBossCheck.java
+          java -cp build/sirin-plan-qa org.slavicmyths.entity.boss.end.sirin.SirinBossCheck
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
