@@ -52,8 +52,18 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
     private final Map<String,Integer> ids=new LinkedHashMap<>();
     private final List<Node> nodes=new ArrayList<>();
     private final Map<String,Clip> clips=new HashMap<>();
+    private static final class Motion {
+        Clip current,previous;
+        float time,previousTime,changedAt,phaseAt=-1000;
+        int phase=-1;
+        void select(Clip next,float t,float age){
+            if(current!=next){previous=current;previousTime=time;current=next;changedAt=age;}
+            time=t;
+        }
+    }
+    private final Map<Stargazer,Motion> motion=new WeakHashMap<>();
     private final Matrix4f[] matrices;
-    private final Vector3f point=new Vector3f(),normal=new Vector3f(),angle=new Vector3f(),offset=new Vector3f();
+    private final Vector3f point=new Vector3f(),normal=new Vector3f(),angle=new Vector3f(),offset=new Vector3f(),previousAngle=new Vector3f(),previousOffset=new Vector3f();
 
     public StargazerRenderer(EntityRendererProvider.Context context){
         super(context);shadowRadius=1.0F;
@@ -94,6 +104,11 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
             }
             clips.put(e.getKey(),new Clip(clip.get("length").getAsFloat(),r,t));
         }
+        for(var skill:StarSkill.values())if(skill!=StarSkill.NONE){
+            Clip clip=clips.get(skill.animationName());
+            if(clip==null||Math.abs(clip.length-skill.duration/20F)>.0001F)throw new IllegalStateException("Missing/misaligned Stargazer clip "+skill);
+        }
+        for(String clip:List.of("idle","walk","hover","phase_change","death"))if(!clips.containsKey(clip))throw new IllegalStateException("Missing Stargazer clip "+clip);
         matrices=new Matrix4f[nodes.size()];for(int i=0;i<matrices.length;i++)matrices[i]=new Matrix4f();
     }
     private static Vector3f vec(JsonArray a){return new Vector3f(a.get(0).getAsFloat(),a.get(1).getAsFloat(),a.get(2).getAsFloat());}
@@ -101,26 +116,34 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
     private static float smooth(float v){v=Mth.clamp(v,0,1);return v*v*(3-2*v);}
     private void animate(Stargazer e,float partial){
         StarSkill skill=e.skill();float age=e.tickCount+partial;Clip clip;float t;
-        if(skill==StarSkill.NONE){clip=clips.get("idle");t=(age/20F)%clip.length;}
-        else if(skill==StarSkill.COMBO){clip=clips.get("sword_combo");t=Math.min(clip.length,(e.skillTick()+partial)/20F);}
-        else if(skill.sword){
-            clip=clips.get("sword_combo");float elapsed=e.skillTick()+partial;
-            if(elapsed<=skill.windup)t=.39F*elapsed/Math.max(1,skill.windup);
-            else t=.39F*(1-smooth((elapsed-skill.windup)/Math.max(1,skill.duration-skill.windup)));
-        }else{
-            clip=clips.get("meteor_cast");float elapsed=e.skillTick()+partial;
-            t=elapsed<=skill.windup?1.9F*elapsed/Math.max(1,skill.windup):1.9F+1.1F*smooth((elapsed-skill.windup)/Math.max(1,skill.duration-skill.windup));
-        }
+        Motion state=motion.computeIfAbsent(e,k->new Motion());
+        if(state.phase<0)state.phase=e.phase();
+        else if(state.phase!=e.phase()){state.phase=e.phase();state.phaseAt=age;}
+        if(!e.isAlive()||e.deathTime>0){clip=clips.get("death");t=Math.min(clip.length,(e.deathTime+partial)/20F);}
+        else if(skill!=StarSkill.NONE){clip=clips.get(skill.animationName());t=Math.min(clip.length,(e.skillTick()+partial)/20F);}
+        else if(age-state.phaseAt<30){clip=clips.get("phase_change");t=Math.min(clip.length,(age-state.phaseAt)/20F);}
+        else if(e.isNoGravity()){clip=clips.get("hover");t=(age/20F)%clip.length;}
+        else if(e.walkAnimation.speed(partial)>(state.current==clips.get("walk")?.04F:.08F)){
+            clip=clips.get("walk");t=(e.walkAnimation.position(partial)*.8F/(2*Mth.PI)*clip.length)%clip.length;
+        }else{clip=clips.get("idle");t=(age/20F)%clip.length;}
+        state.select(clip,t,age);
+        float blend=state.previous==null?1:smooth((age-state.changedAt)/4F);
+        if(blend>=1)state.previous=null;
         // All pivots are in the same authored coordinates; the parent matrix is inherited exactly.
         for(int i=0;i<nodes.size();i++){
             Node n=nodes.get(i);angle.zero();offset.zero();
             if(clip.rotations[i]!=null)clip.rotations[i].sample(t,angle);
             if(clip.translations[i]!=null)clip.translations[i].sample(t,offset);
-            angle.add(n.rest);
-            if(skill==StarSkill.NONE&&n.name.startsWith("leg_")){
-                float stride=Mth.clamp(e.walkAnimation.speed(partial)*3,0,1);
-                angle.x+=Mth.sin(e.walkAnimation.position(partial)*.8F)*(n.name.endsWith("-1")?1:-1)*stride*17;
+            if(state.previous!=null){
+                previousAngle.zero();previousOffset.zero();
+                if(state.previous.rotations[i]!=null)state.previous.rotations[i].sample(state.previousTime,previousAngle);
+                if(state.previous.translations[i]!=null)state.previous.translations[i].sample(state.previousTime,previousOffset);
+                angle.set(previousAngle.x+Mth.wrapDegrees(angle.x-previousAngle.x)*blend,
+                    previousAngle.y+Mth.wrapDegrees(angle.y-previousAngle.y)*blend,
+                    previousAngle.z+Mth.wrapDegrees(angle.z-previousAngle.z)*blend);
+                offset.set(previousOffset.lerp(offset,blend));
             }
+            angle.add(n.rest);
             var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
             m.translate(n.pivot.x+offset.x,n.pivot.y+offset.y,n.pivot.z+offset.z)
                 .rotateZ(rad(angle.z)).rotateY(rad(angle.y)).rotateX(rad(angle.x))
@@ -173,10 +196,10 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
         if(!e.isInvisible()){
             animate(e,partial);pose.pushPose();
             pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
-            if(e.deathTime>0)pose.mulPose(Axis.XP.rotationDegrees(80*smooth((e.deathTime+partial)/20F)));
+            float alpha=1-smooth((e.deathTime+partial-15)/5F);
             pose.scale(1/16F,1/16F,1/16F);
-            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS));
-            mesh(pose,out,light,1,1,false);
+            var out=buffers.getBuffer(alpha<.999F?RenderType.entityTranslucent(ATLAS):RenderType.entityCutoutNoCull(ATLAS));
+            mesh(pose,out,light,1,alpha,false);
             pose.popPose();
             // Echoes reuse the approved silhouette but never carry glowing satellites.
             int[] echoes=e.echoes();

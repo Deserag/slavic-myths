@@ -11,8 +11,8 @@ public enum StarSkill {
     METEORS(1,20,60,120,12,false),
     GREAT_METEOR(2,64,100,700,65,false),
     GRAVITY(2,24,84,360,0,false),
-    SHIFT(2,24,62,440,0,false),
-    BLACK_HOLE(2,24,104,500,40,false),
+    SHIFT(2,24,72,440,0,false),
+    BLACK_HOLE(2,24,120,500,40,false),
     CONSTELLATION(2,36,64,400,22,false),
     ECLIPSE(3,24,120,800,24,false),
     EXECUTION(3,26,90,420,32,true),
@@ -24,6 +24,7 @@ public enum StarSkill {
     StarSkill(int phase,int windup,int duration,int cooldown,int damage,boolean sword){
         this.phase=phase;this.windup=windup;this.duration=duration;this.cooldown=cooldown;this.damage=damage;this.sword=sword;
     }
+    public String animationName(){return this==NONE?"idle":name().toLowerCase(java.util.Locale.ROOT);}
     public static StarSkill byId(int id){return id>=0&&id<values().length?values()[id]:NONE;}
     public static int phase(float hp,float max){return hp>max*.65F?1:hp>max*.30F?2:3;}
     public boolean allowed(int p,double distance){
