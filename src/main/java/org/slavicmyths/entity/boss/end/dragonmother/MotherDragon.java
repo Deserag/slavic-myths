@@ -315,7 +315,11 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             if(!summons.isEmpty())clearSummons(w);
             if(skill()==Skill.YIELD){
                 if(age()%5==0)fx(w,ParticleTypes.PORTAL,position().add(0,2,0),40,2);
-                if(age()>=30&&age()%10==0){Vec3 at=safeGround(w,false);if(at!=null){setPos(at.x,at.y,at.z);form(false);flight(false);action(Skill.IDLE);}else if(dragon()){flight(true);setDeltaMovement(Vec3.ZERO);}}
+                if(dragon()&&age()>=30&&age()%10==0){
+                    Vec3 at=safeGround(w,false);
+                    if(at!=null){setPos(at.x,at.y,at.z);form(false);flight(false);entityData.set(AGE,30);}
+                    else{flight(true);setDeltaMovement(Vec3.ZERO);}
+                }else if(!dragon()&&age()>=60){action(Skill.IDLE);}
             }return;
         }
         if(skill()==Skill.TRANSFORM){
@@ -323,7 +327,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             if(age()==30){flight(true);Vec3 at=safeHome(w,true);if(at!=null){setPos(at.x,at.y,at.z);form(true);}else flight(false);}
             if(age()>=65){if(dragon()){action(Skill.IDLE);rest=24;}else entityData.set(AGE,0);}return;
         }
-        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);clearConstructs(w);setDeltaMovement(Vec3.ZERO);return;}
+        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);clearConstructs(w);setDeltaMovement(Vec3.ZERO);if(w.getDifficulty()==Difficulty.PEACEFUL){setTarget(null);clearSummons(w);action(Skill.IDLE);}return;}
         ServerPlayer p=target(w);setTarget(p);
         if(p==null){release(w);clearConstructs(w);action(Skill.IDLE);setDeltaMovement(Vec3.ZERO);return;}
         if(skill()!=Skill.IDLE){cast(w);return;}

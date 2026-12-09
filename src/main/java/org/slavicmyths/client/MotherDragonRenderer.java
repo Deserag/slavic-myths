@@ -5,6 +5,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -17,13 +19,24 @@ import java.util.List;
 /** Two authored rigs; phase armor is attached to the same animated bones, not floating overlays. */
 public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherDragonRenderer.Model> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/end/mother_of_dragons.png");
-    public MotherDragonRenderer(EntityRendererProvider.Context c){super(c,new Model(),.85F);}
+    private static final ResourceLocation GLOW=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/end/mother_of_dragons_glow.png");
+    public MotherDragonRenderer(EntityRendererProvider.Context c){
+        super(c,new Model(),.85F);
+        addLayer(new EyesLayer<MotherDragon,Model>(this){@Override public RenderType renderType(){return RenderType.eyes(GLOW);}});
+    }
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MotherDragonContent.TYPE.get(),MotherDragonRenderer::new);}
     @Override public ResourceLocation getTextureLocation(MotherDragon e){return TEXTURE;}
     @Override public boolean shouldRender(MotherDragon e,Frustum f,double x,double y,double z){
         return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.dragon()?17:1));
     }
-    @Override protected void scale(MotherDragon e,PoseStack pose,float partial){shadowRadius=e.dragon()?4.5F:.85F;}
+    @Override protected void scale(MotherDragon e,PoseStack pose,float partial){
+        shadowRadius=e.dragon()?4.5F:.85F;
+        float age=e.age()+partial,factor=1;
+        if(e.skill()==Skill.TRANSFORM)factor=e.dragon()?Mth.lerp(Mth.clamp((age-30)/25,0,1),.13F,1):Mth.lerp(Mth.clamp(age/30,0,1),1,.13F);
+        else if(e.skill()==Skill.YIELD)factor=e.dragon()?Mth.lerp(Mth.clamp(age/30,0,1),1,.13F):Mth.lerp(Mth.clamp((age-30)/25,0,1),.13F,1);
+        // MobRenderer scales around the entity origin, keeping both silhouettes on the ground.
+        pose.scale(factor,factor,factor);
+    }
     public static final class Model extends EntityModel<MotherDragon>{
         private static final int DARK=0,SCALE=1,PURPLE=2,MEMBRANE=3,BONE=4,IVORY=5,SHADOW=6,CRYSTAL=7,SKIN=8,HAIR=9,HAIR_LIGHT=10,DRESS=11,FOLD=12,EYE=13,GOLD=14,BLACK=15;
         private final FolkModelGeometry g=new FolkModelGeometry();
@@ -173,8 +186,14 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             if(dragonCubes*12>3000)throw new IllegalStateException("Mother dragon triangle budget: "+dragonCubes*12);
         }
         private boolean dragonForm;
+        private static float strike(float age,float frame,float radius){return Mth.clamp(1-Math.abs(age-frame)/radius,0,1);}
         @Override public void setupAnim(MotherDragon e,float walk,float amount,float age,float yaw,float pitch){
-            dragonForm=e.dragon();float t=e.age(),pulse=Mth.sin(Mth.clamp(t/35F,0,1)*Mth.PI),gait=Mth.cos(walk*.65F)*Math.min(amount,1);
+            dragonForm=e.dragon();float t=e.age(),gait=Mth.cos(walk*.65F)*Math.min(amount,1);
+            float pulse=switch(e.skill()){
+                case AXE->strike(t,18,16);case HAMMER->strike(t,25,20);case COMBO->Math.max(strike(t,18,15),strike(t,40,15));
+                case BITE,JAWS->strike(t,20,17);case BREATH->Math.max(strike(t,25,18),strike(t,42,12));
+                default->Mth.sin(Mth.clamp(t/35F,0,1)*Mth.PI);
+            };
             if(!dragonForm){
                 hHead.yRot=Mth.clamp(yaw,-30,30)*Mth.DEG_TO_RAD;hHead.xRot=pitch*Mth.DEG_TO_RAD*.5F;
                 hHair.xRot=.04F*Mth.sin(age*.12F);hSkirt.xRot=.04F*gait;
