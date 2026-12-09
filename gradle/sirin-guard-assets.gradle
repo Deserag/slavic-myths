@@ -1,0 +1,30 @@
+def sirinGuardRoot = layout.buildDirectory.dir('generated/sirin-guard-resources')
+def sirinGuardPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def sirinGuardAssets = tasks.register('generateSirinGuardAssets', Exec) {
+    inputs.file('tools/sirin_guard/generate_assets.py')
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths/models/item') { include 'silver_sword.json', 'silver_spear.json', 'pharaohka_trident.json' })
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths/textures/item') { include 'silver_sword.png', 'silver_spear.png' })
+    inputs.property('pythonExecutable', sirinGuardPython)
+    outputs.dir(sirinGuardRoot)
+    workingDir rootProject.projectDir
+    commandLine sirinGuardPython.get(), 'tools/sirin_guard/generate_assets.py', sirinGuardRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn sirinGuardAssets
+    from(sirinGuardRoot) { exclude 'sirin_sound_fragment.json' }
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths_sirin/lang') { include '*.json' })
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def base = new File(destinationDir, 'assets/slavicmyths')
+        def soundFile = new File(base, 'sounds.json')
+        def sounds = parser.parse(soundFile)
+        sounds.putAll(parser.parse(new File(sirinGuardRoot.get().asFile, 'sirin_sound_fragment.json')))
+        soundFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(sounds)), 'UTF-8')
+        ['ru_ru','en_us'].each { locale ->
+            def lang = new File(base, 'lang/'+locale+'.json')
+            def entries = parser.parse(lang)
+            entries.putAll(parser.parse(file('src/main/resources/assets/slavicmyths_sirin/lang/'+locale+'.json')))
+            lang.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(entries)), 'UTF-8')
+        }
+    }
+}

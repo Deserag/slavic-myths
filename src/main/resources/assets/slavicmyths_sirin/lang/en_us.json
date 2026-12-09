@@ -1,0 +1,12 @@
+{
+  "entity.slavicmyths.sirin_guard": "Sirin's Guard",
+  "item.slavicmyths.sirin_guard_spawn_egg": "Sirin Guard Spawn Egg",
+  "item.slavicmyths.sirin_guard_sword": "Celestial Sword",
+  "item.slavicmyths.sirin_guard_spear": "Celestial Spear",
+  "item.slavicmyths.sirin_guard_trident": "Celestial Trident",
+  "entity.slavicmyths.sirin": "Sirin",
+  "item.slavicmyths.sirin_spawn_egg": "Sirin Spawn Egg",
+  "entity.slavicmyths.sirin.phase.1": "Heavenly Sovereign",
+  "entity.slavicmyths.sirin.phase.2": "Fury of the Heavens",
+  "entity.slavicmyths.sirin.phase.3": "Voice of the Void"
+}

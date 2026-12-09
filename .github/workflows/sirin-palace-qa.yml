@@ -1,0 +1,42 @@
+name: Sirin palace plan and build
+on:
+  push:
+    branches: [feature/end-sirin-palace]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sirin-palace-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          mkdir -p build/sirin-plan-qa
+          javac -d build/sirin-plan-qa src/main/java/org/slavicmyths/world/dimensions/end/SirinPalacePlan.java tools/sirin-palace-qa/SirinPalaceCheck.java
+          java -cp build/sirin-plan-qa org.slavicmyths.world.dimensions.end.SirinPalaceCheck
+          javac -cp build/sirin-plan-qa -d build/sirin-plan-qa src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardProfile.java src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardPosts.java tools/sirin-palace-qa/SirinGuardCheck.java
+          java -cp build/sirin-plan-qa org.slavicmyths.entity.creatures.end.sirin.SirinGuardCheck
+          javac -cp build/sirin-plan-qa -d build/sirin-plan-qa src/main/java/org/slavicmyths/entity/boss/end/sirin/SirinSkill.java tools/sirin-palace-qa/SirinBossCheck.java
+          java -cp build/sirin-plan-qa org.slavicmyths.entity.boss.end.sirin.SirinBossCheck
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy pillow soundfile scipy
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew --no-daemon build --console=plain

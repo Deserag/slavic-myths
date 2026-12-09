@@ -44,6 +44,11 @@ public final class SlavicMyths {
         org.slavicmyths.wood.Woodlands.init();
         org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
         org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
+        org.slavicmyths.entity.boss.end.sirin.SirinContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.sirin.SirinContent::attributes);
+        org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.init();
+        bus.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardPopulation::tick);
         org.slavicmyths.entity.creatures.end.EndFaunaContent.init();
         bus.addListener(org.slavicmyths.entity.creatures.end.EndFaunaContent::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.EndFaunaSpawner::tick);
@@ -72,6 +77,7 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryStructure.init();
+        org.slavicmyths.world.dimensions.end.SirinPalaceStructure.init();
         org.slavicmyths.entity.boss.end.lighthouse.GuardianContent.init();
         org.slavicmyths.entity.boss.end.stargazer.StargazerContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.stargazer.StargazerContent::attributes);

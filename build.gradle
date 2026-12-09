@@ -214,6 +214,7 @@ if (project.hasProperty('unifiedClassGameCheck')) {
 
 // Original End fauna voxel geometry, textures and voice assets.
 apply from: 'gradle/end-fauna-assets.gradle'
+apply from: 'gradle/sirin-guard-assets.gradle'
 
 // Accepted Stargazer V2 authoring asset.
 apply from: 'gradle/stargazer-assets.gradle'
