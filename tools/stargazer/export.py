@@ -1,7 +1,7 @@
 """Reproduce the exact accepted V2 rig from the archived authoring source."""
-import base64, hashlib, json, pathlib, shutil, subprocess, sys, tempfile, zlib
+import hashlib, json, pathlib, shutil, subprocess, sys, tempfile
 here=pathlib.Path(__file__).resolve().parent
-source=zlib.decompress(base64.b64decode((here/'approved_v2.py.zlib.b64').read_text()))
+source=(here/'approved_v2.py').read_bytes()
 assert hashlib.sha256(source).hexdigest()=='01f01ae589f7e6803e45c7bd01088273a50610047d732155538f4082265bfb6a'
 root=pathlib.Path(sys.argv[1]).resolve()/'assets/slavicmyths'
 with tempfile.TemporaryDirectory() as d:
