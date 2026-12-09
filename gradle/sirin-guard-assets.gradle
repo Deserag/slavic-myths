@@ -11,5 +11,20 @@ def sirinGuardAssets = tasks.register('generateSirinGuardAssets', Exec) {
 }
 tasks.named('processResources') {
     dependsOn sirinGuardAssets
-    from(sirinGuardRoot)
+    from(sirinGuardRoot) { exclude 'sirin_sound_fragment.json' }
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths_sirin/lang') { include '*.json' })
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def base = new File(destinationDir, 'assets/slavicmyths')
+        def soundFile = new File(base, 'sounds.json')
+        def sounds = parser.parse(soundFile)
+        sounds.putAll(parser.parse(new File(sirinGuardRoot.get().asFile, 'sirin_sound_fragment.json')))
+        soundFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(sounds)), 'UTF-8')
+        ['ru_ru','en_us'].each { locale ->
+            def lang = new File(base, 'lang/'+locale+'.json')
+            def entries = parser.parse(lang)
+            entries.putAll(parser.parse(file('src/main/resources/assets/slavicmyths_sirin/lang/'+locale+'.json')))
+            lang.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(entries)), 'UTF-8')
+        }
+    }
 }
