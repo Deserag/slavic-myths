@@ -25,7 +25,7 @@ public enum SirinSkill {
     public final Kind kind;
     SirinSkill(int min,int duration,int impact,int damage,Kind kind){this.minimum=min;this.duration=duration;this.impact=impact;this.damage=damage;this.kind=kind;}
     public static SirinSkill byId(int id){return id>=0&&id<values().length?values()[id]:NONE;}
-    public static int phase(float hp,float max){return hp<=max*.30F?3:hp<=max*.65F?2:1;}
+    public static int phase(float hp,float max){return (double)hp*100<=max*30.0?3:(double)hp*100<=max*65.0?2:1;}
     public static List<SirinSkill> pool(int phase){return Arrays.stream(values()).filter(s->s!=NONE&&phase>=s.minimum&&(s.kind!=Kind.TRIDENT||phase==1)).toList();}
     public boolean hits(int tick){
         if(tick==impact)return true;
