@@ -34,5 +34,95 @@
       "agneya_leggings",
       "tryaseya_boots"
     ]
+  },
+  {
+    "id": "craft_snow_armor",
+    "title": [
+      "Закалённый снегом",
+      "Tempered by Snow"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части снежного комплекта.",
+      "Craft all four pieces of the Snow armor set yourself."
+    ],
+    "icon": "snow_helmet",
+    "recipes": [
+      "snow_helmet",
+      "snow_chestplate",
+      "snow_leggings",
+      "snow_boots"
+    ]
+  },
+  {
+    "id": "craft_desert_armor",
+    "title": [
+      "Облачение солнечного владыки",
+      "Raiment of the Sun Lord"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части комплекта солнечного владыки.",
+      "Craft all four pieces of the Sun Lord armor set yourself."
+    ],
+    "icon": "desert_helmet",
+    "recipes": [
+      "desert_helmet",
+      "desert_chestplate",
+      "desert_leggings",
+      "desert_boots"
+    ]
+  },
+  {
+    "id": "craft_steppe_armor",
+    "title": [
+      "Доспехи вольной степи",
+      "Armor of the Free Steppe"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части степного комплекта.",
+      "Craft all four pieces of the Steppe armor set yourself."
+    ],
+    "icon": "steppe_helmet",
+    "recipes": [
+      "steppe_helmet",
+      "steppe_chestplate",
+      "steppe_leggings",
+      "steppe_boots"
+    ]
+  },
+  {
+    "id": "craft_malachite_armor",
+    "title": [
+      "Малахитовый венец",
+      "Malachite Crown"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части малахитового комплекта.",
+      "Craft all four pieces of the Malachite armor set yourself."
+    ],
+    "icon": "malachite_helmet",
+    "recipes": [
+      "malachite_helmet",
+      "malachite_chestplate",
+      "malachite_leggings",
+      "malachite_boots"
+    ]
+  },
+  {
+    "id": "craft_zhara_armor",
+    "title": [
+      "Закалённый жаром",
+      "Tempered by Fire"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части жарового алатырного комплекта.",
+      "Craft all four pieces of the Heat Alatyr armor set yourself."
+    ],
+    "icon": "zhara_helmet",
+    "recipes": [
+      "zhara_helmet",
+      "zhara_chestplate",
+      "zhara_leggings",
+      "zhara_boots"
+    ]
   }
 ]

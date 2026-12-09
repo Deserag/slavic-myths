@@ -1,0 +1,119 @@
+{
+  "parent": "slavicmyths:tab_crafting",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:steppe_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_steppe_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_steppe_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "steppe_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:steppe_helmet",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "steppe_chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:steppe_chestplate",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "steppe_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:steppe_leggings",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "steppe_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:steppe_boots",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "steppe_helmet"
+    ],
+    [
+      "steppe_chestplate"
+    ],
+    [
+      "steppe_leggings"
+    ],
+    [
+      "steppe_boots"
+    ]
+  ],
+  "rewards": {}
+}

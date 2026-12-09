@@ -294,5 +294,15 @@
   "advancements.slavicmyths.master_shipwright.title": "Настоящий корабел",
   "advancements.slavicmyths.master_shipwright.description": "Постройте и спустите плот, освойте грузовой плот, постройте и спустите корабль.",
   "tales.criteria_progress": "Выполнено условий: %s/%s",
-  "tales.preceding_node": "Предыдущий узел дерева"
+  "tales.preceding_node": "Предыдущий узел дерева",
+  "advancements.slavicmyths.craft_snow_armor.title": "Закалённый снегом",
+  "advancements.slavicmyths.craft_snow_armor.description": "Самостоятельно изготовьте все четыре части снежного комплекта.",
+  "advancements.slavicmyths.craft_desert_armor.title": "Облачение солнечного владыки",
+  "advancements.slavicmyths.craft_desert_armor.description": "Самостоятельно изготовьте все четыре части комплекта солнечного владыки.",
+  "advancements.slavicmyths.craft_steppe_armor.title": "Доспехи вольной степи",
+  "advancements.slavicmyths.craft_steppe_armor.description": "Самостоятельно изготовьте все четыре части степного комплекта.",
+  "advancements.slavicmyths.craft_malachite_armor.title": "Малахитовый венец",
+  "advancements.slavicmyths.craft_malachite_armor.description": "Самостоятельно изготовьте все четыре части малахитового комплекта.",
+  "advancements.slavicmyths.craft_zhara_armor.title": "Закалённый жаром",
+  "advancements.slavicmyths.craft_zhara_armor.description": "Самостоятельно изготовьте все четыре части жарового алатырного комплекта."
 }

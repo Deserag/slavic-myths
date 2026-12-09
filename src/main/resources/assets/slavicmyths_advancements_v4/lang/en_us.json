@@ -294,5 +294,15 @@
   "advancements.slavicmyths.master_shipwright.title": "True Shipwright",
   "advancements.slavicmyths.master_shipwright.description": "Build and launch a raft, master the cargo raft, and build and launch a ship.",
   "tales.criteria_progress": "Conditions completed: %s/%s",
-  "tales.preceding_node": "Previous tree node"
+  "tales.preceding_node": "Previous tree node",
+  "advancements.slavicmyths.craft_snow_armor.title": "Tempered by Snow",
+  "advancements.slavicmyths.craft_snow_armor.description": "Craft all four pieces of the Snow armor set yourself.",
+  "advancements.slavicmyths.craft_desert_armor.title": "Raiment of the Sun Lord",
+  "advancements.slavicmyths.craft_desert_armor.description": "Craft all four pieces of the Sun Lord armor set yourself.",
+  "advancements.slavicmyths.craft_steppe_armor.title": "Armor of the Free Steppe",
+  "advancements.slavicmyths.craft_steppe_armor.description": "Craft all four pieces of the Steppe armor set yourself.",
+  "advancements.slavicmyths.craft_malachite_armor.title": "Malachite Crown",
+  "advancements.slavicmyths.craft_malachite_armor.description": "Craft all four pieces of the Malachite armor set yourself.",
+  "advancements.slavicmyths.craft_zhara_armor.title": "Tempered by Fire",
+  "advancements.slavicmyths.craft_zhara_armor.description": "Craft all four pieces of the Heat Alatyr armor set yourself."
 }

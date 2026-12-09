@@ -17,10 +17,11 @@ for s in sets:
     for r in s['recipes']:
         assert a['criteria'][r]['trigger']=='minecraft:recipe_crafted'
         assert a['criteria'][r]['conditions']['recipe_id']=='slavicmyths:'+r
+        assert a['criteria'][r]['conditions']['player']==[{'condition':'minecraft:inverted','term':{'condition':'minecraft:entity_properties','entity':'this','predicate':{'type_specific':{'type':'minecraft:player','gamemode':'creative'}}}}]
         recipe=read(res/f'data/slavicmyths/recipe/{r}.json')
         assert recipe['result']['id']=='slavicmyths:'+r
     for i,lang in enumerate(('ru_ru','en_us')):
-        l=read(res/f'assets/slavicmyths/lang/{lang}.json')
+        l=read(res/f'assets/slavicmyths/lang/{lang}.json') | read(res/f'assets/slavicmyths_advancements_v4/lang/{lang}.json')
         for field in ('title','description'):
             assert l[a['display'][field]['translate']]==s['title' if field=='title' else 'desc'][i]
 print('v4 armor collection resource contract: PASS; runtime NOT RUN')
