@@ -468,6 +468,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> POYAS_TUGARINA=org.slavicmyths.content.accessories.bootstrap.CoreAccessoryItems.registerPoyasTugarina(ITEMS, ModItems::properties);
     public static final DeferredHolder<Item, Item> LIKHO_ONE_EYED_SPAWN_EGG=egg("likho_one_eyed_spawn_egg",ModEntities.LIKHO_ONE_EYED,0x1E1B1D,0xC7A77A);
     public static final DeferredHolder<Item, Item> TUGARIN_ZMEY_SPAWN_EGG=egg("tugarin_zmey_spawn_egg",ModEntities.TUGARIN_ZMEY,0x8F3D2F,0xC99B45);
+    static { org.slavicmyths.progression.AchievementIcons.register(ITEMS); }
     private ModItems() { }
  public static final DeferredHolder<Item, Item> PUTEVODNY_KLUBOK=ITEMS.register("putevodny_klubok",()->new org.slavicmyths.yaga.YagaUtilityItem(properties().stacksTo(1).rarity(Rarity.RARE),org.slavicmyths.yaga.YagaUtilityItem.Kind.THREAD));
  public static final DeferredHolder<Item, Item> SVYAZKA_TRAV_YAGI=ITEMS.register("svyazka_trav_yagi",()->new org.slavicmyths.yaga.YagaUtilityItem(properties().stacksTo(32),org.slavicmyths.yaga.YagaUtilityItem.Kind.HERBS));

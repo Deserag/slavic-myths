@@ -134,3 +134,27 @@ for id,conditions in catalog.get('manualCriteria',{}).items():
         for recipe in conditions:
             assert 'recipe("'+recipe+'",' in recipes, recipe
 print('manual criterion contracts: PASS')
+
+# Custom story icons are display-only and must be real unique transparent PNGs.
+from PIL import Image
+import hashlib
+art=read(R/'docs/implementation/advancements-v4/ACHIEVEMENT_ICONS.json')
+creative=(res/'assets/slavicmyths/creative_catalog.tsv').read_text(encoding='utf-8').splitlines()
+registration=(R/'src/main/java/org/slavicmyths/progression/AchievementIcons.java').read_text(encoding='utf-8')
+seen=set()
+for row in art:
+    id=row['id']; item='achievement_icon_'+id
+    assert nodes[id]['display']['icon']['id']=='slavicmyths:'+item,id
+    assert '"'+id+'"' in registration,id
+    assert item+'\thidden\tadvancement_icons' in creative,id
+    model=read(res/f'assets/slavicmyths/models/item/{item}.json')
+    assert model['textures']['layer0']=='slavicmyths:item/achievement_icons/'+id,id
+    png=res/f'assets/slavicmyths/textures/item/achievement_icons/{id}.png'
+    with Image.open(png) as im:
+        assert im.size==(32,32) and im.mode=='RGBA',id
+        alpha=im.getchannel('A');assert alpha.getextrema()==(0,255),id
+        digest=hashlib.sha256(im.tobytes()).hexdigest()
+        assert digest not in seen,id
+        seen.add(digest)
+    assert not (res/f'data/slavicmyths/recipe/{item}.json').exists(),id
+print(f'Custom advancement icon contract: PASS ({len(art)} icons)')

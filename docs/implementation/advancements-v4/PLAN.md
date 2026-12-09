@@ -42,3 +42,6 @@ Further weapon, armor, jewelry and accessory collections are out of scope. Prese
 
 ## Boss-to-armor progression (owner clarification)
 Regional armor nodes are combat-tree rewards visually descending from the corresponding regional boss completion; the existing craft criteria remain unchanged and do not impose a new retroactive gate. The marine set is added using its four actual recipes. Earth World armor follows an additive composite requiring the four actual trophy sources (Gorynych, Great Poloz, Aspid, Deep Sea Serpent). Sisters armor follows the sisters composite. The other boss-specific armor sets using custom upgrade recipes still require a result-specific craft audit. No weapon, jewelry or accessory achievements are added. Runtime and remaining boss coverage audit are not complete.
+
+## Custom icon pass: story milestones
+First eight bespoke 32x32 transparent pixel-art sprites replace book placeholders for Yaga, Bayun and the Mor story. Display-only items are registered and explicitly hidden in the creative catalogue. Criteria, rewards, parent IDs, and existing item textures are untouched. Remaining story, regional boss, armor, exploration and crafting art is pending. Visual acceptance in game remains outstanding.

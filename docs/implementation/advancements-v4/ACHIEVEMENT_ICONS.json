@@ -1,0 +1,34 @@
+[
+  {
+    "id": "guest_of_yaga",
+    "concept": "Избушка на курьих ножках и Яга"
+  },
+  {
+    "id": "trusted_by_yaga",
+    "concept": "Яга и знак доверия"
+  },
+  {
+    "id": "yaga_thread_earned",
+    "concept": "Яга и путеводная нить"
+  },
+  {
+    "id": "talk_to_bayun",
+    "concept": "Кот Баюн и реплика"
+  },
+  {
+    "id": "bayun_new_tale",
+    "concept": "Баюн рассказывает сказание"
+  },
+  {
+    "id": "friend_of_bayun",
+    "concept": "Баюн и сердце"
+  },
+  {
+    "id": "mor_invitation",
+    "concept": "Моровая печать"
+  },
+  {
+    "id": "mor_story_complete",
+    "concept": "Рассечённая печать Мора"
+  }
+]

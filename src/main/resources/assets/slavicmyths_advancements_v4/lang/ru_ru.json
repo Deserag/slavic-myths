@@ -320,5 +320,13 @@
   "advancements.slavicmyths.earth_world_bosses.title": "Сила четырёх владык",
   "advancements.slavicmyths.earth_world_bosses.description": "Победите Змея Горыныча, Великого Полоза, Аспида и Глубинного морского змея.",
   "advancements.slavicmyths.craft_marine_armor.title": "Доспехи морских владык",
-  "advancements.slavicmyths.craft_marine_armor.description": "Самостоятельно изготовьте шлем прилива, нагрудник глубин, штормовые поножи и водоходные сапоги."
+  "advancements.slavicmyths.craft_marine_armor.description": "Самостоятельно изготовьте шлем прилива, нагрудник глубин, штормовые поножи и водоходные сапоги.",
+  "item.slavicmyths.achievement_icon_guest_of_yaga": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_trusted_by_yaga": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_yaga_thread_earned": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_talk_to_bayun": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_bayun_new_tale": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_friend_of_bayun": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_mor_invitation": "Служебная иконка достижения",
+  "item.slavicmyths.achievement_icon_mor_story_complete": "Служебная иконка достижения"
 }

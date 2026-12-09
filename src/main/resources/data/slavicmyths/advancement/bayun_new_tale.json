@@ -13,7 +13,7 @@
   "parent": "slavicmyths:talk_to_bayun",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_bayun_new_tale"
     },
     "frame": "goal",
     "show_toast": true,

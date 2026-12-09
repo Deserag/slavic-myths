@@ -7,7 +7,7 @@
   },
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_guest_of_yaga"
     },
     "frame": "goal",
     "show_toast": false,
