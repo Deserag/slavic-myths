@@ -25,6 +25,43 @@ public final class LighthouseQaTests {
     private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
 
     @GameTest(template="empty",timeoutTicks=200)
+    public static void sirinGuardBlockedPatrol(GameTestHelper t){
+        var w=t.getLevel();
+        var cell=t.absolutePos(new BlockPos(2,2,2));
+        var wall=cell.east();
+        var blocks=java.util.List.of(cell,cell.above(),wall,wall.above(),cell.above(2));
+        var previous=blocks.stream().map(w::getBlockState).toList();
+        try{
+            w.setBlock(cell,Blocks.AIR.defaultBlockState(),3);
+            w.setBlock(cell.above(),Blocks.AIR.defaultBlockState(),3);
+            for(var pos:java.util.List.of(wall,wall.above(),cell.above(2)))w.setBlock(pos,Blocks.STONE.defaultBlockState(),3);
+            for(var profile:org.slavicmyths.entity.creatures.end.sirin.SirinGuardProfile.values()){
+                var guard=org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.TYPE.get().create(w);
+                check(guard!=null,"guard creation");
+                try{
+                    guard.moveTo(cell.getX()+.66,cell.getY()+.01,cell.getZ()+.5,0,0);
+                    guard.configure(profile,cell);
+                    check(w.noCollision(guard,guard.getBoundingBox()),"fixture starts in free space");
+                    var destination=guard.getClass().getDeclaredField("destination");destination.setAccessible(true);
+                    var retry=guard.getClass().getDeclaredField("retry");retry.setAccessible(true);
+                    destination.set(guard,guard.position().add(4,0,0));retry.setInt(guard,100);
+                    guard.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    // Reproduce the actual crash: wall blocks forward motion, ceiling blocks ascent.
+                    // aiStep must survive steer() invalidating destination in the same tick.
+                    guard.aiStep();
+                    check(destination.get(guard)==null,"blocked flight did not invalidate patrol for "+profile);
+                    check(guard.getDeltaMovement().lengthSqr()<1e-8,"blocked guard did not stop");
+                    guard.aiStep();
+                    check(guard.isAlive(),"guard survived next patrol tick");
+                }finally{guard.discard();}
+            }
+        }catch(ReflectiveOperationException e){throw new GameTestAssertException("Sirin patrol fixture: "+e);}
+        finally{for(int i=0;i<blocks.size();i++)w.setBlock(blocks.get(i),previous.get(i),3);}
+        System.out.println("SIRIN_GUARD_BLOCKED_PATROL_PASS all three profiles, invalidated destination, next tick");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
     public static void manualGenerationPolicy(GameTestHelper t){
         var w=t.getLevel();
         var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
