@@ -173,6 +173,7 @@ public final class ClientSetup {
         bus.addListener(EndFaunaClient::renderers);
         bus.addListener(SirinGuardRenderer::register);
         bus.addListener(EndFamilyDragonRenderer::register);
+        bus.addListener(MotherDragonRenderer::register);
         bus.addListener(SirinRenderer::register);
         bus.addListener(GreatLighthouseRenderer::register);
         bus.addListener(LighthouseGuardianRenderer::register);
