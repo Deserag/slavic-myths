@@ -40,6 +40,12 @@ public final class BossAuditVisual {
    for(int distance:new int[]{1,3,8,16})SHOTS.add(new Shot(id,"front",distance,"idle"));
    SHOTS.add(new Shot(id,"front",8,"hitboxes"));SHOTS.add(new Shot(id,"front",8,"walk"));SHOTS.add(new Shot(id,"front",8,"hurt"));SHOTS.add(new Shot(id,"front",8,"death"));
    if(Set.of("gneteya","tryaseya","agneya","ledeya","lomeya","neveya","viy").contains(id))SHOTS.add(new Shot(id,"front",8,"controlled_attack_pose"));
+   if(id.equals("lighthouse_guardian")){
+    SHOTS.add(new Shot(id,"front",8,"guardian_levitate"));
+    SHOTS.add(new Shot(id,"back",8,"guardian_levitate"));
+    for(String skill:new String[]{"STAFF_SWEEP","LIGHT_RAY","DARK_ORB","HALO_BLADES","HALO_GUARD","HALO_ECLIPSE","HALO_GRID","HALO_ULTIMATE","BEACON_POLARITY"})
+     for(String view:new String[]{"front","right"})SHOTS.add(new Shot(id,view,skill.equals("HALO_ECLIPSE")||skill.equals("HALO_GRID")?16:8,"guardian_"+skill));
+   }
   }ready=true;
  }
  static JsonObject modelInfo(Mob mob)throws Exception{
@@ -77,6 +83,28 @@ public final class BossAuditVisual {
   if(shot.mode.startsWith("pose_")){var bits=shot.mode.split("_");InterruptionAudit.enter(actor,target,Integer.parseInt(bits[1]),Integer.parseInt(bits[2]));}
   if(shot.mode.equals("controlled_attack_pose"))InterruptionAudit.enter(actor,target,shot.id.equals("tryaseya")?6:shot.id.equals("ledeya")?0:1,14);
   if(shot.mode.equals("walk"))actor.setDeltaMovement(.12,0,0);
+  if(actor instanceof org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian guardian&&shot.mode.startsWith("guardian_")){
+   String mode=shot.mode.substring("guardian_".length());
+   var type=guardian.getClass();
+   if(mode.equals("levitate")){
+    var fly=type.getDeclaredField("FLY");fly.setAccessible(true);
+    @SuppressWarnings("unchecked") var accessor=(net.minecraft.network.syncher.EntityDataAccessor<Boolean>)fly.get(null);
+    guardian.getEntityData().set(accessor,true);guardian.setNoGravity(true);guardian.moveTo(100,72,100,0,0);
+   }else{
+    var skill=org.slavicmyths.entity.boss.end.lighthouse.GuardianSkill.valueOf(mode);
+    var publish=type.getDeclaredMethod("publish",boolean.class,skill.getClass(),int.class);publish.setAccessible(true);
+    publish.invoke(guardian,skill.halo,skill,skill.windup+Math.min(14,(skill.duration-skill.windup)/2));
+    if(skill==org.slavicmyths.entity.boss.end.lighthouse.GuardianSkill.HALO_BLADES){
+     var positions=type.getDeclaredMethod("haloPositions",int[].class);positions.setAccessible(true);
+     positions.invoke(guardian,(Object)new int[]{0,512,768,768,1,-512,896,256});
+    }
+    if(skill==org.slavicmyths.entity.boss.end.lighthouse.GuardianSkill.HALO_ECLIPSE||skill==org.slavicmyths.entity.boss.end.lighthouse.GuardianSkill.HALO_GRID){
+     var positions=type.getDeclaredMethod("haloPositions",int[].class);positions.setAccessible(true);int[] track=new int[24];
+     for(int i=0;i<6;i++){track[i*4]=i;track[i*4+1]=(int)(Math.cos(i*Math.PI/3)*2048);track[i*4+2]=skill.name().equals("HALO_GRID")?2560:512;track[i*4+3]=(int)(Math.sin(i*Math.PI/3)*2048);}
+     positions.invoke(guardian,(Object)track);
+    }
+   }
+  }
   double radius=actor.getBbWidth()/2.,h=actor.getBbHeight(),x=100,z=100,y=70+h*.5,d=radius+shot.distance,tx=x,ty=y,tz=z;
   switch(shot.view){case "back"->z-=d;case "left"->x-=d;case "right"->x+=d;case "top"->y=70+h+shot.distance;case "head"->{z+=radius+3;y=70+h*.88;ty=y;}case "body"->{z+=radius+3;y=70+h*.45;ty=y;}default->z+=d;}
   var p=s.getPlayerList().getPlayers().getFirst();double dx=tx-x,dz=tz-z,dy=ty-y;p.teleportTo(w,x,y-p.getEyeHeight(),z,(float)Math.toDegrees(Math.atan2(-dx,dz)),(float)-Math.toDegrees(Math.atan2(dy,Math.hypot(dx,dz))));prepared=true;
