@@ -2087,3 +2087,4 @@ lighthouse_lantern	decor	great_lighthouse
 great_lighthouse_core	decor	great_lighthouse
 end_crystal_block	decor	great_lighthouse
 end_crystal_shard	resources	great_lighthouse
+lighthouse_guardian_spawn_egg	mobs	great_lighthouse

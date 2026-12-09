@@ -70,6 +70,8 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.DeepIslandBlocks.init();
         org.slavicmyths.world.dimensions.end.LighthouseBlocks.init();
         org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
+        org.slavicmyths.entity.boss.end.lighthouse.GuardianContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);

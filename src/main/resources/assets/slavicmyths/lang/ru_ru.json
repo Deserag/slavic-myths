@@ -8383,5 +8383,10 @@
   "block.slavicmyths.lighthouse_lantern": "Небесный светильник",
   "block.slavicmyths.great_lighthouse_core": "Сердце Великого маяка",
   "block.slavicmyths.end_crystal_block": "Кристаллы Края",
-  "item.slavicmyths.end_crystal_shard": "Осколок кристалла Края"
+  "item.slavicmyths.end_crystal_shard": "Осколок кристалла Края",
+  "entity.slavicmyths.lighthouse_guardian": "Хранитель Великого маяка",
+  "item.slavicmyths.lighthouse_guardian_spawn_egg": "Яйцо призыва Хранителя Великого маяка",
+  "entity.slavicmyths.lighthouse_guardian.phase.1": "Вечный смотритель",
+  "entity.slavicmyths.lighthouse_guardian.phase.2": "Архитектор света",
+  "entity.slavicmyths.lighthouse_guardian.phase.3": "Великое затмение"
 }

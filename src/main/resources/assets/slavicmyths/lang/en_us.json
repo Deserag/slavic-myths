@@ -8367,5 +8367,10 @@
   "block.slavicmyths.lighthouse_lantern": "Celestial Lantern",
   "block.slavicmyths.great_lighthouse_core": "Heart of the Great Lighthouse",
   "block.slavicmyths.end_crystal_block": "End Crystal Cluster",
-  "item.slavicmyths.end_crystal_shard": "End Crystal Shard"
+  "item.slavicmyths.end_crystal_shard": "End Crystal Shard",
+  "entity.slavicmyths.lighthouse_guardian": "Great Lighthouse Guardian",
+  "item.slavicmyths.lighthouse_guardian_spawn_egg": "Great Lighthouse Guardian Spawn Egg",
+  "entity.slavicmyths.lighthouse_guardian.phase.1": "Eternal Watcher",
+  "entity.slavicmyths.lighthouse_guardian.phase.2": "Architect of Light",
+  "entity.slavicmyths.lighthouse_guardian.phase.3": "Great Eclipse"
 }

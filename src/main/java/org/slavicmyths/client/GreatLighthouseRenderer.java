@@ -67,8 +67,8 @@ public final class GreatLighthouseRenderer implements BlockEntityRenderer<Lighth
         pose.mulPose(Axis.YP.rotationDegrees(angle));
         pose.mulPose(Axis.ZP.rotationDegrees(-90F));
         pose.translate(-.5,0,-.5);
-        BeaconRenderer.renderBeaconBeam(pose,buffers,BeaconRenderer.BEAM_LOCATION,partial,1F,time,0,great?192:64,
-            0xffd07bff,great?.65F:.2F,great?1.35F:.35F);
+        if(tile.opticalMode()!=1)BeaconRenderer.renderBeaconBeam(pose,buffers,BeaconRenderer.BEAM_LOCATION,partial,1F,time,0,great?192:64,
+            tile.opticalMode()==2?0xffffe8a0:0xffd07bff,great?.65F:.2F,great?1.35F:.35F);
         pose.popPose();
         if(great){
             drawRing(lower,pose,buffers,13F,((time%2400)+partial)*.15F);
