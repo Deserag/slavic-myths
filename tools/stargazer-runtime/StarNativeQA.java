@@ -47,12 +47,12 @@ public final class StarNativeQA {
             check(residents.size()==1,"natural resident count "+residents.size());
             boss=residents.getFirst();check(boss.arena().equals(center),"incorrect arena binding");
             spawn.invoke(tile,w);check(w.getEntitiesOfClass(Stargazer.class,new AABB(home,home).inflate(20)).size()==1,"duplicate resident");
-            check(boss.getHealth()==2200&&boss.getMaxHealth()==2200,"uncapped 2200 HP");
+            check(boss.getHealth()==3000&&boss.getMaxHealth()==3000,"uncapped 3000 HP");
             boss.aiStep();check(boss.getTarget()==null&&boss.phase()==1,"not neutral before provocation");
             check(boss.hurt(p.damageSources().playerAttack(p),10),"survival provocation rejected");
             boss.aiStep();check(boss.getTarget()==p,"provocation did not engage");
-            boss.setHealth(1400);boss.aiStep();check(boss.phase()==2,"phase II");
-            boss.setHealth(600);boss.aiStep();check(boss.phase()==3,"phase III");
+            boss.setHealth(3000*.65F);boss.aiStep();check(boss.phase()==2,"phase II");
+            boss.setHealth(3000*.30F);boss.aiStep();check(boss.phase()==3,"phase III");
             // The test mod must not share a package with the production module.
             var controllerClass=Class.forName("org.slavicmyths.entity.boss.end.stargazer.StarCombat");
             var castClass=Class.forName(controllerClass.getName()+"$Cast");
@@ -90,10 +90,10 @@ public final class StarNativeQA {
                 casts++;System.out.println("STARGAZER_QA_SKILL "+skill+" actualLoss="+loss+" meteor="+visual+" echo="+echo+" satellite="+satellite);
             }
             check(casts==16,"not all 16 skill paths exercised");
-            p.setGameMode(GameType.SPECTATOR);boss.aiStep();check(boss.getTarget()==null&&boss.getHealth()==600,"retreat changed health or target");
+            p.setGameMode(GameType.SPECTATOR);boss.aiStep();check(boss.getTarget()==null&&boss.getHealth()==3000*.30F,"retreat changed health or target");
             boss.discard();spawn.invoke(tile,w);
             check(w.getEntitiesOfClass(Stargazer.class,new AABB(home,home).inflate(20)).isEmpty(),"resident respawned");
-            System.out.println("STARGAZER_QA_PASS single resident, 2200 HP, neutral/provoked, 3 phases, all "+casts+" skills exercised, actual damage paths="+damaging+", control/visual cleanup and no respawn");
+            System.out.println("STARGAZER_QA_PASS single resident, 3000 HP, neutral/provoked, 3 phases, all "+casts+" skills exercised, actual damage paths="+damaging+", control/visual cleanup and no respawn");
         }catch(ReflectiveOperationException ex){throw new GameTestAssertException("Stargazer fixture reflection: "+ex);}
         finally{if(boss!=null&&!boss.isRemoved())boss.discard();w.removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
     }
