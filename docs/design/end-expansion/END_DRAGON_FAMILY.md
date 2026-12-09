@@ -6,3 +6,5 @@ Multipart hitboxes share health, server-only AI, conservative loaded-chunk colli
 Compilation, native entity test, actual egg distribution, natural posts, client rig/UV and animation, real flight/landing in caves and reload are to be verified. Mother herself remains out of scope.
 
 Native tests exercise 120 spawn-egg initialization calls, exact weighted mapping, three HP and dimensions, multipart wing availability, saved home/health, family immunity, and supported natural resident positions on the physical island. This is server-side fixture coverage, not an actual client visual test or long-running population/flight acceptance.
+
+Flight hardening: validate unfolded wings at takeoff and sweep the entire multipart clearance in every movement direction, including vertical movement and fast dives. Added a native test for a wing-only ceiling obstruction, clear upward movement and restored flight state. Manual variant commands: `/summon slavicmyths:end_family_dragon ~ ~ ~ {DragonProfile:0,DragonConfigured:1b,Health:80f}`, profile 1 with Health:180f, or profile 2 with Health:350f. Spawn in a sufficiently open space.

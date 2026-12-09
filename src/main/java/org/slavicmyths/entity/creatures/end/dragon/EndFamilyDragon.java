@@ -147,7 +147,7 @@ public final class EndFamilyDragon extends Monster {
         if(value)getNavigation().stop();else airTicks=0;
     }
     public boolean tryTakeOff(ServerLevel w){
-        if(!profile().winged()||!clear(w,new Vec3(0,.9,0),true))return false;
+        if(!profile().winged()||flying()||!clear(w,Vec3.ZERO,true)||!clear(w,new Vec3(0,.32,0),true)||!clear(w,new Vec3(0,.9,0),true))return false;
         setFlight(true);setDeltaMovement(0,.32,0);cue(SoundEvents.ENDER_DRAGON_FLAP,1.1F);return true;
     }
     private void turn(Vec3 aim){
@@ -172,11 +172,20 @@ public final class EndFamilyDragon extends Monster {
     @Override public void move(MoverType type,Vec3 motion){
         // Vanilla handles the main body/vertical physics. Guard the longer head and tail during
         // horizontal movement as well, including movements requested by ground pathfinding.
-        if(type==MoverType.SELF&&level() instanceof ServerLevel w&&!isNoAi()&&motion.horizontalDistanceSqr()>.00001){
-            Vec3 horizontal=new Vec3(motion.x,0,motion.z);
-            if(!clear(w,horizontal,flying())&&!clear(w,horizontal.add(0,Math.max(0,motion.y)+.65,0),flying())){
-                if(flying()){destination=null;retry=0;}
-                motion=new Vec3(0,motion.y,0);
+        if(type==MoverType.SELF&&level() instanceof ServerLevel w&&!isNoAi()){
+            if(flying()&&motion.lengthSqr()>.00001){
+                // Wings, head and tail must also clear roofs during pure vertical movement.
+                // Subdivide longer motion so a fast dive cannot skip a thin obstacle.
+                int samples=Math.max(1,(int)Math.ceil(motion.length()/.35));
+                for(int i=1;i<=samples;i++){
+                    if(clear(w,motion.scale(i/(double)samples),true))continue;
+                    destination=null;retry=0;setDeltaMovement(Vec3.ZERO);
+                    motion=Vec3.ZERO;break;
+                }
+            }else if(!flying()&&motion.horizontalDistanceSqr()>.00001){
+                Vec3 horizontal=new Vec3(motion.x,0,motion.z);
+                if(!clear(w,horizontal,false)&&!clear(w,horizontal.add(0,Math.max(0,motion.y)+.65,0),false))
+                    motion=new Vec3(0,motion.y,0);
             }
         }
         super.move(type,motion);

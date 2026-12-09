@@ -343,6 +343,38 @@ public final class LighthouseQaTests {
                     resident.discard();
                 }
             }
+            // Exercise full-sized flight above the actual nest. A block intersecting only
+            // the extended wing must prevent pure vertical movement (the body itself is clear).
+            var air=origin.offset(44,80,0);
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                world.getChunk((air.getX()>>4)+dx,(air.getZ()>>4)+dz);
+            var adult=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get().create(world);
+            check(adult!=null,"adult flight fixture");
+            var obstruction=air.offset(8,5,0);
+            var oldObstruction=world.getBlockState(obstruction);
+            try{
+                check(oldObstruction.isAir(),"flight fixture starts clear");
+                adult.moveTo(air.getX()+.5,air.getY(),air.getZ()+.5,0,0);
+                adult.configure(org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.ADULT,air);
+                check(adult.tryTakeOff(world),"open-air wing clearance");
+                world.setBlock(obstruction,Blocks.END_STONE.defaultBlockState(),3);
+                double before=adult.getY();
+                adult.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(0,1,0));
+                check(Math.abs(adult.getY()-before)<.001,"vertical motion must not cross wing-only obstruction");
+                world.removeBlock(obstruction,false);
+                adult.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(0,1,0));
+                check(adult.getY()>before+.9,"clear vertical flight");
+                var nbt=adult.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+                var restored=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get().create(world);
+                check(restored!=null,"restore flying dragon");
+                try{
+                    restored.load(nbt);
+                    check(restored.flying()&&restored.isNoGravity()&&restored.home().equals(air),"saved flight and anchor");
+                }finally{restored.discard();}
+            }finally{
+                adult.discard();world.setBlock(obstruction,oldObstruction,3);
+            }
+            System.out.println("END_DRAGON_FLIGHT_PASS vertical wing collision, clear flight, saved flight state");
             check(total>=12&&residents[0]>=6&&residents[1]>=3&&residents[2]>=2,
                 "resident post clearance "+java.util.Arrays.toString(residents));
             System.out.println("END_DRAGON_POSTS_PASS actual island clear resident positions "+java.util.Arrays.toString(residents));
