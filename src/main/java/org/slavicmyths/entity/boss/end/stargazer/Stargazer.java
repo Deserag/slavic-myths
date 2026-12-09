@@ -27,6 +27,7 @@ public final class Stargazer extends PathfinderMob {
     private static final EntityDataAccessor<Integer> SKILL=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TICK=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> SATELLITES=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> VISUALS=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.COMPOUND_TAG);
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final StarCombat combat=new StarCombat(this);
     private BlockPos arena;
@@ -41,7 +42,7 @@ public final class Stargazer extends PathfinderMob {
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
     @Override protected void registerGoals(){goalSelector.addGoal(2,new LookAtPlayerGoal(this,Player.class,14));goalSelector.addGoal(3,new RandomLookAroundGoal(this));}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
-        super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(TICK,0);b.define(SATELLITES,new CompoundTag());
+        super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(TICK,0);b.define(SATELLITES,new CompoundTag());b.define(VISUALS,new CompoundTag());
     }
     public void bind(BlockPos center){arena=center.immutable();}
     public BlockPos arena(){return arena==null?blockPosition():arena;}
@@ -49,10 +50,16 @@ public final class Stargazer extends PathfinderMob {
     public StarSkill skill(){return StarSkill.byId(entityData.get(SKILL));}
     public int skillTick(){return entityData.get(TICK);}
     public int[] satellites(){return entityData.get(SATELLITES).getIntArray("Positions");}
-    void publish(StarSkill s,int tick){entityData.set(SKILL,s.ordinal());entityData.set(TICK,tick);if(s==StarSkill.NONE)publishSatellites(new int[0]);}
+    void publish(StarSkill s,int tick){entityData.set(SKILL,s.ordinal());entityData.set(TICK,tick);if(s==StarSkill.NONE){publishSatellites(new int[0]);publishVisuals(new int[0],new int[0]);}}
     void publishSatellites(int[] points){
         if(java.util.Arrays.equals(points,satellites()))return;
         var tag=new CompoundTag();tag.putIntArray("Positions",points);entityData.set(SATELLITES,tag);
+    }
+    public int[] meteors(){return entityData.get(VISUALS).getIntArray("Meteors");}
+    public int[] echoes(){return entityData.get(VISUALS).getIntArray("Echoes");}
+    void publishVisuals(int[] meteors,int[] echoes){
+        if(java.util.Arrays.equals(meteors,meteors())&&java.util.Arrays.equals(echoes,echoes()))return;
+        var tag=new CompoundTag();tag.putIntArray("Meteors",meteors);tag.putIntArray("Echoes",echoes);entityData.set(VISUALS,tag);
     }
     boolean eligible(Player p){
         if(!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;
@@ -94,7 +101,7 @@ public final class Stargazer extends PathfinderMob {
         if(rest>0){rest--;getNavigation().stop();return;}
         combat.tick(w,target);
         if(position().subtract(home).horizontalDistanceSqr()>20*20||getY()<home.y-3||getY()>home.y+12){recover(w,home);return;}
-        if(combat.casting()){getNavigation().stop();setNoGravity(false);return;}
+        if(combat.casting()){getNavigation().stop();setDeltaMovement(new Vec3(0,Math.min(0,getDeltaMovement().y),0));setNoGravity(false);return;}
         if(next>=2){
             getNavigation().stop();setNoGravity(true);
             Vec3 horizontal=new Vec3(delta.x,0,delta.z);double distance=horizontal.length();

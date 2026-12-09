@@ -25,7 +25,7 @@ final class StarCombat {
     private StarSkill last=StarSkill.NONE;
     private static final class Cast {
         final StarSkill skill;final Vec3 origin,aim;final UUID target;final List<Vec3> marks=new ArrayList<>();
-        final Set<UUID> hits=new HashSet<>();int tick;
+        final Set<UUID> hits=new HashSet<>();final List<Integer> meteorVisuals=new ArrayList<>(),echoVisuals=new ArrayList<>();int tick;Vec3 followAim;
         Cast(StarSkill s,Vec3 origin,Vec3 aim,UUID target){skill=s;this.origin=origin;this.aim=aim;this.target=target;}
     }
     StarCombat(Stargazer boss){this.boss=boss;}
@@ -54,7 +54,14 @@ final class StarCombat {
         Vec3 ground=floor(p.position());
         if(s==StarSkill.METEORS){for(int i=0;i<6;i++)c.marks.add(floor(ground.add(Math.cos(i*2.399)*Math.min(i,4),0,Math.sin(i*2.399)*Math.min(i,4))));}
         else if(s==StarSkill.CONSTELLATION||s==StarSkill.PORTAL_CUT||s==StarSkill.ORBITS||s==StarSkill.ECLIPSE){
-            int n=s==StarSkill.CONSTELLATION?6:5;for(int i=0;i<n;i++)c.marks.add(floor(ground.add(Math.cos(i*Math.PI*2/n)*9,0,Math.sin(i*Math.PI*2/n)*9)));
+            int n=s==StarSkill.CONSTELLATION?6:s==StarSkill.ECLIPSE?4:5;for(int i=0;i<n;i++)c.marks.add(floor(ground.add(Math.cos(i*Math.PI*2/n)*9,0,Math.sin(i*Math.PI*2/n)*9)));
+        }else if(s==StarSkill.SHIFT){
+            Vec3 home=Vec3.atBottomCenterOf(boss.arena());
+            for(int i=0;i<3;i++){
+                for(int j=0;j<12;j++){double a=(i*5+j)*Math.PI/6;Vec3 candidate=home.add(Math.cos(a)*12,0,Math.sin(a)*12);
+                    if(StarArena.safe((ServerLevel)boss.level(),p,candidate,boss.arena())){c.marks.add(candidate);break;}}
+            }
+            if(c.marks.isEmpty())c.marks.add(ground.add(0,-.15,0));
         }else c.marks.add(ground);
         boss.playSound(SoundEvents.AMETHYST_BLOCK_CHIME,1.2F,s.sword?1.15F:.75F);
         return c;
@@ -66,7 +73,9 @@ final class StarCombat {
             cast=begin(s,target);cooldown.put(s,w.getGameTime()+s.cooldown);last=s;
         }
         var c=cast;int t=++c.tick;boss.publish(c.skill,t);
+        c.meteorVisuals.clear();c.echoVisuals.clear();
         advance(w,c);
+        boss.publishVisuals(c.meteorVisuals.stream().mapToInt(Integer::intValue).toArray(),c.echoVisuals.stream().mapToInt(Integer::intValue).toArray());
         if(t>=c.skill.duration){cast=null;boss.publish(StarSkill.NONE,0);delay=boss.phase()==3?5:boss.phase()==2?9:13;}
     }
     private List<Player> players(ServerLevel w){return w.players().stream().filter(boss::eligible).map(p->(Player)p).toList();}
@@ -101,21 +110,27 @@ final class StarCombat {
     private void meteor(ServerLevel w,Cast c,Vec3 at,int elapsed,int flight,double radius,float damage){
         if(elapsed<0||elapsed>flight)return;
         Vec3 top=at.add(5,Math.min(25,w.getMaxBuildHeight()-at.y-2),-4);
-        Vec3 body=top.lerp(at.add(0,.6,0),elapsed/(double)flight);
+        double visualRadius=radius>=10?3.5:.65;
+        Vec3 body=top.lerp(at.add(0,visualRadius*.65,0),elapsed/(double)flight);
+        if(elapsed<flight){writePoint(c.meteorVisuals,body);c.meteorVisuals.add((int)Math.round(visualRadius*256));}
         if(elapsed%2==0){w.sendParticles(STAR,body.x,body.y,body.z,Math.min(28,(int)(radius*3)),radius*.18,radius*.18,radius*.18,.015);line(w,body,body.add(1,2,-1),STAR,5);}
         if(elapsed==flight){w.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION,at.x,at.y+1,at.z,3,1,.6,1,0);boss.playSound(SoundEvents.AMETHYST_BLOCK_BREAK,1.1F,.7F);area(w,c,at,radius,damage,radius<4);}
     }
     private void lift(ServerLevel w,Cast c,int elapsed){
-        for(Player p:players(w))if(p.getUUID().equals(c.target)&&p.position().subtract(c.aim).horizontalDistanceSqr()<4*4){
-            if(elapsed==0&&visible(w,source(),p))p.addEffect(new MobEffectInstance(MobEffects.LEVITATION,44,2,false,true));
-            if(elapsed==44)p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,90,0,false,true));
+        if(elapsed!=0)return;
+        for(Player p:players(w))if(p.getUUID().equals(c.target)&&p.position().subtract(c.aim).horizontalDistanceSqr()<4*4&&visible(w,source(),p)){
+            // Slow falling is installed at the start, so cancellation, phase changes and movement cannot strand the player.
+            p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,135,0,false,true));
+            p.addEffect(new MobEffectInstance(MobEffects.LEVITATION,44,2,false,true));
         }
     }
     private void shift(ServerLevel w,Cast c,int slot){
         for(Player p:players(w))if(p.getUUID().equals(c.target)){
-            Vec3 h=Vec3.atBottomCenterOf(boss.arena());
-            for(int j=0;j<12;j++){double a=(slot*5+j)*Math.PI/6;Vec3 at=h.add(Math.cos(a)*12,0,Math.sin(a)*12);
-                if(StarArena.safe(w,p,at,boss.arena())){ring(w,p.position(),1.5,STAR,18);p.teleportTo(at.x,at.y,at.z);p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;ring(w,at,1.5,STAR,18);break;}}
+            if(slot>=c.marks.size())return;
+            Vec3 at=c.marks.get(slot);
+            if(!StarArena.safe(w,p,at,boss.arena()))return;
+            ring(w,p.position(),1.5,STAR,18);p.teleportTo(at.x,at.y,at.z);
+            p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;ring(w,at,1.5,STAR,18);
         }
     }
     private void pull(ServerLevel w,Vec3 at){
@@ -123,6 +138,10 @@ final class StarCombat {
             Vec3 step=new Vec3(d.x,0,d.z).normalize().scale(.095);
             if(StarArena.safe(w,p,p.position().add(step),boss.arena())){p.push(step.x,0,step.z);p.hurtMarked=true;}
         }}
+    }
+    private void writePoint(List<Integer> out,Vec3 world){
+        Vec3 d=world.subtract(boss.position());
+        out.add((int)Math.round(d.x*256));out.add((int)Math.round(d.y*256));out.add((int)Math.round(d.z*256));
     }
     private void sat(int slot,Vec3 world){
         Vec3 d=world.subtract(boss.position());boss.publishSatellites(new int[]{slot,(int)Math.round(d.x*256),(int)Math.round(d.y*256),(int)Math.round(d.z*256)});
@@ -136,15 +155,25 @@ final class StarCombat {
                 case RING_CUT -> ring(w,floor(c.origin),12,WARN,36);
                 case GREAT_METEOR,APOCALYPSE -> ring(w,at,14,WARN,42);
                 case BLACK_HOLE -> ring(w,at,14,WARN,30);
-                case CONSTELLATION,PORTAL_CUT,ORBITS,ECLIPSE -> {for(int i=0;i<c.marks.size();i++)line(w,c.marks.get(i).add(0,1,0),c.marks.get((i+1)%c.marks.size()).add(0,1,0),WARN,12);}
+                case CONSTELLATION -> {for(int i=0;i<c.marks.size();i++){Vec3 start=c.marks.get(i).add(0,1,0);line(w,start,clip(w,start,c.marks.get((i+2)%c.marks.size()).add(0,1,0)),WARN,12);}}
+                case PORTAL_CUT -> {for(int i=0;i<3;i++){Vec3 start=c.marks.get(i).add(0,2,0);line(w,start,clip(w,start,start.add(c.aim.subtract(start).normalize().scale(22))),WARN,12);}}
+                case ORBITS,ECLIPSE -> c.marks.forEach(p->ring(w,p,2.2,WARN,16));
+                case SHIFT -> c.marks.forEach(p->ring(w,p,1.5,WARN,16));
                 default -> c.marks.forEach(p->ring(w,p,s==StarSkill.METEORS?2.8:3,WARN,14));
             }
         }
         if(s==StarSkill.GREAT_METEOR||s==StarSkill.APOCALYPSE)meteor(w,c,at,t-(s.windup-38),38,14,65);
         if(a<0)return;
+        if(s==StarSkill.BLACK_HOLE)sat(3,at.add(0,2,0));
+        if(s==StarSkill.GRAVITY||s==StarSkill.EXECUTION)sat(3,c.aim.add(0,4,0));
+        if(s==StarSkill.CONSTELLATION)sat(4,c.marks.getFirst().add(0,4,0));
+        if(s==StarSkill.METEORS)sat(1,boss.position().add(0,6,0));
         switch(s){
             case SLASH -> {if(a==0)strike(w,c,22,7,70,false);}
-            case COMBO -> {if(t==8||t==15||t==26||t==33)strike(w,c,12,7,78,true);}
+            case COMBO -> {
+                if(t==8||t==15||t==26||t==33){boss.playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.1F,1.25F);strike(w,c,12,7,78,true);}
+                else if(t==12||t==23||t==30)line(w,source(),clip(w,source(),source().add(direction(c).scale(7))),WARN,12);
+            }
             case SKY_CUT -> {if(a==0)ray(w,c,source(),source().add(direction(c).scale(32)),36,1.5,false);}
             case RING_CUT -> {if(a==0)area(w,c,floor(c.origin),12,26,false);}
             case DASH -> {if(a==0){Vec3 h=new Vec3(c.aim.x-boss.getX(),0,c.aim.z-boss.getZ());double distance=Math.min(20,Math.max(0,h.length()-3));Vec3 dir=h.normalize();Vec3 start=boss.position();
@@ -152,17 +181,37 @@ final class StarCombat {
             case METEORS -> {for(int i=0;i<c.marks.size();i++)meteor(w,c,c.marks.get(i),a-i*4,16,2.8,12);}
             case GREAT_METEOR -> {}
             case GRAVITY -> lift(w,c,a);
-            case SHIFT -> {if(a==0||a==18||a==36)shift(w,c,a/18);}
+            case SHIFT -> {
+                if(a==0||a==18||a==36)shift(w,c,a/18);
+                else if(a==8||a==26){int i=a==8?1:2;if(i<c.marks.size())ring(w,c.marks.get(i),1.5,WARN,24);}
+            }
             case BLACK_HOLE -> {if(a<80&&a%4==0){ring(w,at,Math.max(2,14-a*.14),DARK,28);pull(w,at);}if(a==79)area(w,c,at,14,40,false);}
             case CONSTELLATION -> {if(a==0)for(int i=0;i<c.marks.size();i++){Vec3 start=c.marks.get(i).add(0,1,0),end=c.marks.get((i+2)%c.marks.size()).add(0,1,0);ray(w,c,start,end,22,.95,false);}}
-            case ECLIPSE -> {if(a==0){for(Player p:players(w))p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,80,0,false,false));}
+            case ECLIPSE -> {
+                if(a==0){for(Player p:players(w))p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,80,0,false,false));}
+                if(a<72){for(var p:c.marks)if(p.distanceToSqr(boss.position())>4){writePoint(c.echoVisuals,p.add(0,-.15,0));}}
                 if(a%12==0&&a<72){for(var p:c.marks)w.sendParticles(DARK,p.x,p.y+2,p.z,10,.5,1,.5,.015);}
-                if(a==60){Vec3 dest=c.marks.get(2).add(0,-.15,0);if(StarArena.safe(w,boss,dest,boss.arena()))boss.teleportTo(dest.x,dest.y,dest.z);strike(w,c,24,9,70,false);}}
-            case EXECUTION -> {lift(w,c,a);if(a==32)ray(w,c,source(),source().add(direction(c).scale(28)),32,1.4,false);}
+                if(a==30){Vec3 dest=c.marks.get(0).add(0,-.15,0);if(StarArena.safe(w,boss,dest,boss.arena()))boss.teleportTo(dest.x,dest.y,dest.z);}
+                if(a>=48&&a<60&&a%4==0)line(w,source(),clip(w,source(),source().add(direction(c).scale(9))),WARN,18);
+                if(a==60)strike(w,c,24,9,70,false);
+            }
+            case EXECUTION -> {
+                lift(w,c,a);
+                if(a==18){for(Player p:players(w))if(p.getUUID().equals(c.target))c.followAim=p.position().add(0,1,0);}
+                if(c.followAim!=null&&a>=18&&a<32&&a%3==0)line(w,source(),clip(w,source(),source().add(c.followAim.subtract(source()).normalize().scale(28))),WARN,24);
+                if(a==32&&c.followAim!=null)ray(w,c,source(),source().add(c.followAim.subtract(source()).normalize().scale(28)),32,1.4,false);
+            }
             case PORTAL_CUT -> {if(a==0||a==10||a==20){int i=a/10;Vec3 start=c.marks.get(i).add(0,2,0);ring(w,start,1.7,STAR,18);ray(w,c,start,start.add(c.aim.subtract(start).normalize().scale(22)),24,1.1,false);}}
             case ORBITS -> {int i=a/16;if(i<5){Vec3 p=c.marks.get(i).add(0,3,0);sat(i,p);if(a%16==0)ring(w,p,3,WARN,18);
-                if(a%16==10)switch(i){case 0->ray(w,c,p,p.add(c.aim.subtract(p).normalize().scale(22)),20,1.1,false);case 1->area(w,c,c.marks.get(i),5,20,false);case 2->ring(w,source(),4,STAR,24);case 3->pull(w,c.marks.get(i));case 4->ray(w,c,p,p.add(c.aim.subtract(p).normalize().scale(28)),20,.85,false);}}}
-            case APOCALYPSE -> {if(a==16||a==28||a==40){double theta=(a-16)*.08;Vec3 d=direction(c).yRot((float)theta);ray(w,c,source(),source().add(d.scale(32)),28,1.3,false);}}
+                if(i==3&&a%4==0)pull(w,c.marks.get(i));
+                if(a%16==10)switch(i){case 0->ray(w,c,p,p.add(c.aim.subtract(p).normalize().scale(22)),20,1.1,false);case 1->area(w,c,c.marks.get(i),5,20,false);case 2->ring(w,source(),4,STAR,24);case 3->{pull(w,c.marks.get(i));area(w,c,c.marks.get(i),4,16,false);}case 4->ray(w,c,p,p.add(c.aim.subtract(p).normalize().scale(28)),20,.85,false);}}}
+            case APOCALYPSE -> {
+                for(int impact:new int[]{16,28,40}){
+                    Vec3 d=direction(c).yRot((float)((impact-28)*.06));
+                    if(a>=impact-12&&a<impact&&a%4==0)line(w,source(),clip(w,source(),source().add(d.scale(32))),WARN,24);
+                    if(a==impact)ray(w,c,source(),source().add(d.scale(32)),28,1.3,false);
+                }
+            }
             default -> {}
         }
     }

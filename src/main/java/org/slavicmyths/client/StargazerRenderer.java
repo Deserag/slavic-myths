@@ -134,6 +134,40 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
             matrices[n].identity().translate(x*cos-z*sin,y,x*sin+z*cos).rotateY(age*.09F).translate(-pivot.x,-pivot.y,-pivot.z);
         }
     }
+    /** A coarse solid voxel sphere for flying meteor bodies; generated once and emits exposed faces only. */
+    private static final List<Vertex> METEOR_MESH=meteorMesh();
+    private static List<Vertex> meteorMesh(){
+        List<Vertex> out=new ArrayList<>();
+        for(int x=-3;x<=3;x++)for(int y=-3;y<=3;y++)for(int z=-3;z<=3;z++){
+            if(x*x+y*y+z*z>12)continue;
+            boolean vein=Math.floorMod(x*31+y*17+z*13,7)==0;
+            // Original atlas palette: purple=0, deep=2, gem=12; use purple/gem material without extra textures.
+            int tile=vein?12:2;float u=tile%8*16+.5F,v=tile/8*16+.5F;
+            for(int f=0;f<6;f++){
+                int[] n=NORMALS[f];int xx=x+n[0],yy=y+n[1],zz=z+n[2];
+                if(xx*xx+yy*yy+zz*zz<=12)continue;
+                int[] face=FACES[f];
+                for(int k=0;k<4;k++){
+                    var corner=CORNERS[face[k]];
+                    out.add(new Vertex((x+corner[0]*.5F)/3.5F,(y+corner[1]*.5F)/3.5F,(z+corner[2]*.5F)/3.5F,
+                        (u+(k==1||k==2?15:0))/128F,(v+(k>=2?15:0))/128F,n[0],n[1],n[2],vein));
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
+    private void mesh(PoseStack pose,VertexConsumer out,int light,float tint,float alpha,boolean echo){
+        for(int i=0;i<nodes.size();i++){
+            if(echo&&(nodes.get(i).name.startsWith("satellite_")||nodes.get(i).name.equals("halo")))continue;
+            Matrix4f m=matrices[i];
+            for(var v:nodes.get(i).vertices){
+                m.transformPosition(v.x,v.y,v.z,point);m.transformDirection(v.nx,v.ny,v.nz,normal);
+                out.addVertex(pose.last().pose(),point.x,point.y,point.z).setColor(tint,tint,tint,alpha)
+                    .setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(!echo&&v.glow?15728880:light)
+                    .setNormal(pose.last(),normal.x,normal.y,normal.z);
+            }
+        }
+    }
     @Override public void render(Stargazer e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!e.isInvisible()){
             animate(e,partial);pose.pushPose();
@@ -141,21 +175,36 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
             if(e.deathTime>0)pose.mulPose(Axis.XP.rotationDegrees(80*smooth((e.deathTime+partial)/20F)));
             pose.scale(1/16F,1/16F,1/16F);
             var out=buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS));
-            for(int i=0;i<nodes.size();i++){
-                Matrix4f m=matrices[i];
-                for(var v:nodes.get(i).vertices){
-                    m.transformPosition(v.x,v.y,v.z,point);m.transformDirection(v.nx,v.ny,v.nz,normal);
-                    out.addVertex(pose.last().pose(),point.x,point.y,point.z).setColor(1F,1F,1F,1F)
-                        .setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light)
-                        .setNormal(pose.last(),normal.x,normal.y,normal.z);
+            mesh(pose,out,light,1,1,false);
+            pose.popPose();
+            // Echoes reuse the approved silhouette but never carry glowing satellites.
+            int[] echoes=e.echoes();
+            if(echoes.length>0){
+                var ghost=buffers.getBuffer(RenderType.entityTranslucent(ATLAS));
+                for(int i=0;i+2<echoes.length&&i<12;i+=3){
+                    pose.pushPose();pose.translate(echoes[i]/256F,echoes[i+1]/256F,echoes[i+2]/256F);
+                    pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
+                    pose.scale(1/16F,1/16F,1/16F);mesh(pose,ghost,light,.4F,.42F,true);pose.popPose();
                 }
             }
-            pose.popPose();
+            int[] meteors=e.meteors();
+            if(meteors.length>0){
+                var meteor=buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS));
+                for(int i=0;i+3<meteors.length&&i<24;i+=4){
+                    pose.pushPose();pose.translate(meteors[i]/256F,meteors[i+1]/256F,meteors[i+2]/256F);
+                    float radius=meteors[i+3]/256F;pose.scale(radius,radius,radius);
+                    pose.mulPose(Axis.YP.rotationDegrees((e.tickCount+partial)*8));
+                    pose.mulPose(Axis.XP.rotationDegrees((e.tickCount+partial)*5));
+                    for(var v:METEOR_MESH)meteor.addVertex(pose.last().pose(),v.x,v.y,v.z).setColor(1F,1F,1F,1F)
+                        .setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light).setNormal(pose.last(),v.nx,v.ny,v.nz);
+                    pose.popPose();
+                }
+            }
         }
         super.render(e,yaw,partial,pose,buffers,light);
     }
     @Override public boolean shouldRender(Stargazer e,Frustum f,double x,double y,double z){
-        return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.satellites().length>0?32:6,8,e.satellites().length>0?32:6));
+        return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.skill()!=StarSkill.NONE?38:6,e.skill()!=StarSkill.NONE?32:8,e.skill()!=StarSkill.NONE?38:6));
     }
     @Override public ResourceLocation getTextureLocation(Stargazer e){return ATLAS;}
     private static ResourceLocation id(String path){return ResourceLocation.fromNamespaceAndPath("slavicmyths",path);}
