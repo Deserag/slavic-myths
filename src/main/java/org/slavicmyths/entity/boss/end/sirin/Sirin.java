@@ -31,7 +31,8 @@ public final class Sirin extends PathfinderMob {
     private BlockPos arena;
     private boolean bound;
     private int rest=30;
-    private UUID provoker;
+    private UUID provoker,mainShot,offShot;
+    private int mainAge,offAge;
     public Sirin(EntityType<? extends Sirin> type,Level w){super(type,w);setPersistenceRequired();setNoGravity(true);setHealth(getMaxHealth());xpReward=0;}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.FLYING_SPEED,.36).add(Attributes.MOVEMENT_SPEED,.30)
         .add(Attributes.ATTACK_DAMAGE,18).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,8).add(Attributes.ARMOR_TOUGHNESS,4).add(Attributes.KNOCKBACK_RESISTANCE,.95);}
@@ -47,8 +48,35 @@ public final class Sirin extends PathfinderMob {
     public void bind(BlockPos floor){arena=floor.immutable();bound=true;equip();}
     public boolean eligible(Player p){if(p==null||!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;
         Vec3 d=p.position().subtract(Vec3.atBottomCenterOf(arena()));return d.horizontalDistanceSqr()<=29*29&&d.y>=-2&&d.y<=27;}
-    private void equip(){setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(phase()==1?SirinGuardContent.TRIDENT.get():SirinGuardContent.SPEAR.get()));
-        setItemSlot(EquipmentSlot.OFFHAND,phase()==1?ItemStack.EMPTY:new ItemStack(SirinGuardContent.SPEAR.get()));for(var slot:EquipmentSlot.values())setDropChance(slot,0);}
+    private void equip(){setItemSlot(EquipmentSlot.MAINHAND,mainShot==null?new ItemStack(phase()==1?SirinGuardContent.TRIDENT.get():SirinGuardContent.SPEAR.get()):ItemStack.EMPTY);
+        setItemSlot(EquipmentSlot.OFFHAND,phase()==1||offShot!=null?ItemStack.EMPTY:new ItemStack(SirinGuardContent.SPEAR.get()));for(var slot:EquipmentSlot.values())setDropChance(slot,0);}
+    public boolean ownsProjectile(UUID id){return id.equals(mainShot)||id.equals(offShot);}
+    void throwWeapon(ServerLevel w,Vec3 aim,boolean off,int damage){
+        if(off?offShot!=null:mainShot!=null)return;
+        var item=phase()==1?SirinGuardContent.TRIDENT.get():SirinGuardContent.SPEAR.get();
+        var shot=new org.slavicmyths.combat.WeaponProjectile(w,this,new ItemStack(item),false,false);
+        shot.configurePairThrow(damage);shot.setNoGravity(true);
+        var origin=position().add(0,2.4,0);shot.setPos(origin.x,origin.y,origin.z);
+        Vec3 delta=aim.add(0,1,0).subtract(origin);
+        if(delta.lengthSqr()<.01)return;
+        shot.shoot(delta.x,delta.y,delta.z,1.45F,.2F);
+        if(w.addFreshEntity(shot)){if(off){offShot=shot.getUUID();offAge=0;}else{mainShot=shot.getUUID();mainAge=0;}equip();}
+    }
+    private void updateShots(ServerLevel w){
+        boolean changed=false;
+        if(mainShot!=null){var shot=w.getEntity(mainShot);if(++mainAge>180||shot==null||!shot.isAlive()){
+            if(shot instanceof org.slavicmyths.combat.WeaponProjectile)shot.discard();mainShot=null;mainAge=0;changed=true;}}
+        if(offShot!=null){var shot=w.getEntity(offShot);if(++offAge>180||shot==null||!shot.isAlive()){
+            if(shot instanceof org.slavicmyths.combat.WeaponProjectile)shot.discard();offShot=null;offAge=0;changed=true;}}
+        if(changed)equip();
+    }
+    private void clearShots(){
+        if(level() instanceof ServerLevel w){
+            if(mainShot!=null&&w.getEntity(mainShot) instanceof org.slavicmyths.combat.WeaponProjectile shot)shot.discard();
+            if(offShot!=null&&w.getEntity(offShot) instanceof org.slavicmyths.combat.WeaponProjectile shot)shot.discard();
+        }
+        mainShot=null;offShot=null;mainAge=0;offAge=0;
+    }
     @Override public boolean isAlliedTo(Entity e){return e instanceof Sirin||e instanceof SirinGuard||super.isAlliedTo(e);}
     @Override public boolean hurt(DamageSource s,float amount){
         if(s.getEntity() instanceof Sirin||s.getEntity() instanceof SirinGuard)return false;
@@ -70,14 +98,14 @@ public final class Sirin extends PathfinderMob {
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
         if(arena==null){arena=blockPosition().below();equip();}
-        setNoGravity(true);getNavigation().stop();
+        setNoGravity(true);getNavigation().stop();updateShots(w);
         int next=SirinSkill.phase(getHealth(),getMaxHealth());
-        if(next!=phase()){entityData.set(PHASE,next);combat.cancel();equip();rest=34;playSound(SirinContent.sound(SirinContent.Cue.PHASE),1.6F,next==3?.88F:1F);}
+        if(next!=phase()){entityData.set(PHASE,next);combat.cancel();clearShots();equip();rest=34;playSound(SirinContent.sound(SirinContent.Cue.PHASE),1.6F,next==3?.88F:1F);}
         Player target=null;double best=Double.MAX_VALUE;
         if(w.getDifficulty()!=Difficulty.PEACEFUL)for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){best=distanceToSqr(p);target=p;}
         setTarget(target);refreshBar();
         Vec3 home=Vec3.atBottomCenterOf(arena());Vec3 goal=home.add(0,2.5,0);
-        if(target==null){combat.cancel();rest=30;steer(w,goal,.22);return;}
+        if(target==null){combat.cancel();if(mainShot!=null||offShot!=null){clearShots();equip();}rest=30;steer(w,goal,.22);return;}
         Vec3 delta=target.position().subtract(position());Vec3 horizontal=new Vec3(delta.x,0,delta.z);double d=horizontal.length();
         if(d>.1){float yaw=Mth.approachDegrees(yBodyRot,(float)Math.toDegrees(Math.atan2(-delta.x,delta.z)),9F);setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;}
         if(rest>0)rest--;else combat.tick(w,target);
@@ -105,9 +133,13 @@ public final class Sirin extends PathfinderMob {
         if(!loaded||!w.noCollision(this,b))next=Vec3.ZERO;
         setDeltaMovement(next);
     }
-    @Override public void die(DamageSource s){combat.cancel();bar.setVisible(false);bar.removeAllPlayers();super.die(s);}
+    @Override public void die(DamageSource s){combat.cancel();clearShots();bar.setVisible(false);bar.removeAllPlayers();super.die(s);}
     @Override protected void tickDeath(){++deathTime;if(deathTime==65&&!level().isClientSide){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);CreatureHealthBalance.mark(n);if(arena!=null)n.putLong("Arena",arena.asLong());n.putBoolean("Bound",bound);if(provoker!=null)n.putUUID("Provoker",provoker);}
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);CreatureHealthBalance.mark(n);if(arena!=null)n.putLong("Arena",arena.asLong());n.putBoolean("Bound",bound);if(provoker!=null)n.putUUID("Provoker",provoker);
+        if(mainShot!=null){n.putUUID("MainShot",mainShot);n.putInt("MainAge",mainAge);}
+        if(offShot!=null){n.putUUID("OffShot",offShot);n.putInt("OffAge",offAge);}}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);arena=n.contains("Arena")?BlockPos.of(n.getLong("Arena")):null;bound=n.getBoolean("Bound");provoker=n.hasUUID("Provoker")?n.getUUID("Provoker"):null;
+        mainShot=n.hasUUID("MainShot")?n.getUUID("MainShot"):null;offShot=n.hasUUID("OffShot")?n.getUUID("OffShot"):null;
+        mainAge=n.getInt("MainAge");offAge=n.getInt("OffAge");
         entityData.set(PHASE,SirinSkill.phase(getHealth(),getMaxHealth()));setNoGravity(true);equip();rest=30;}
 }
