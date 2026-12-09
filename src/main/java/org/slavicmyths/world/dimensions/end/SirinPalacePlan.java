@@ -4,7 +4,7 @@ package org.slavicmyths.world.dimensions.end;
 public final class SirinPalacePlan {
     public static final int VERSION=1,RADIUS=125,BOTTOM=-30,TOP=121,FLOOR_Y=108;
     public static final int RING_INNER=87,RING_OUTER=111,TOWER_RADIUS=12,ARENA_RADIUS=34,ARENA_Y=76;
-    public enum Material { LAND, DARK_ROCK, BRICK, QUARTZ, COLUMN, PURPUR, DARK_BRICK, GOLD, GLOW, GLASS, PINK_GLASS,
+    public enum Material { LAND, DARK_ROCK, BRICK, QUARTZ, COLUMN, PURPUR, DARK_BRICK, GOLD, GLOW, GLASS, PINK_GLASS, ASCENDING_STEP,
         GRASS, MOSS, SNOW, ICE, CRIMSON_SOIL, WARPED_SOIL, CRIMSON_STEM, WARPED_STEM, CRIMSON_TOP, WARPED_TOP,
         OAK_LOG, OAK_LEAVES, CHERRY_LOG, CHERRY_LEAVES, SPRUCE_LOG, SPRUCE_LEAVES, GROVE_LOG, AZURE_LEAVES,
         FROST_LOG, FROST_LEAVES, FLOWER, RED_FLOWER, BLUE_FLOWER, SHROOMLIGHT, WATER, BOOKS, PLANKS, CARPET }
@@ -63,7 +63,7 @@ public final class SirinPalacePlan {
         // Four elevated stair corridors, all meeting the circular chamber at the same floor.
         if(v<=6&&u>=33&&u<=96){
             int h=bridgeY(u);
-            if(y==h)return v==0?Material.GLOW:Material.QUARTZ;
+            if(y==h)return v<5&&bridgeY(u+1)<h?Material.ASCENDING_STEP:v==0?Material.GLOW:Material.QUARTZ;
             if(y>=h-3&&y<h)return Material.BRICK;
             if(v>=5&&y==h+1)return Material.PURPUR;
             if(v==6&&y==h+2&&u%10==0)return Material.GLOW;
@@ -120,7 +120,7 @@ public final class SirinPalacePlan {
         // Garden paths rise to a small central terrace; the royal room remains above open air.
         if(r<88&&(v<=4||r<=12)){
             int h=r<=12?8:roadY(u);
-            if(y==h)return v==0||r<=12&&Math.abs(r-10)<1?Material.GLOW:Material.BRICK;
+            if(y==h)return r>12&&v<4&&roadY(u+1)<h?Material.ASCENDING_STEP:v==0||r<=12&&Math.abs(r-10)<1?Material.GLOW:Material.BRICK;
             if(y>=0&&y<h)return Material.QUARTZ;
             if(y==h+1&&v==4&&r>12&&u%13==0)return Material.GLOW;
         }
