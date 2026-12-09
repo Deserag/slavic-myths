@@ -22,7 +22,7 @@ import org.slavicmyths.entity.boss.shared.CreatureBossBar;
 
 /** One encounter, authoritative casts, no healing or destructive block effects. */
 public final class Stargazer extends PathfinderMob {
-    public static final float HP=2200;
+    public static final float HP=3000;
     private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SKILL=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TICK=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
@@ -122,5 +122,13 @@ public final class Stargazer extends PathfinderMob {
     }
     @Override public void die(DamageSource source){combat.cancel();bar.setVisible(false);super.die(source);}
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(arena!=null)tag.putLong("Arena",arena.asLong());if(provoker!=null)tag.putUUID("Provoker",provoker);}
-    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);arena=tag.contains("Arena")?BlockPos.of(tag.getLong("Arena")):null;provoker=tag.hasUUID("Provoker")?tag.getUUID("Provoker"):null;entityData.set(PHASE,StarSkill.phase(getHealth(),getMaxHealth()));rest=30;}
+    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);
+        // Upgrade only the former default, preserving custom bases, modifiers and the HP fraction.
+        var healthAttribute=getAttribute(Attributes.MAX_HEALTH);
+        if(healthAttribute!=null&&healthAttribute.getBaseValue()==2200D){
+            float oldHealth=getHealth(),oldMaximum=getMaxHealth();
+            healthAttribute.setBaseValue(HP);
+            setHealth(CreatureHealthBalance.proportional(oldHealth,oldMaximum,getMaxHealth()));
+        }
+        arena=tag.contains("Arena")?BlockPos.of(tag.getLong("Arena")):null;provoker=tag.hasUUID("Provoker")?tag.getUUID("Provoker"):null;entityData.set(PHASE,StarSkill.phase(getHealth(),getMaxHealth()));rest=30;}
 }
