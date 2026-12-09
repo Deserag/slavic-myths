@@ -42,7 +42,7 @@ public final class NetherBossRewards {
   var pin=org.slavicmyths.losthalls.BossRewardInbox.prepare(world.getServer(),key,boss.isMorova()?"morova_21x":"trizna_21x",recipient,mask,world.getServer().overworld().getGameTime());
   if(pin==null)return;
   row.putBoolean("Rewarded",true);row.putString("State","ENDED");ledger.flush(world);
-  var player=world.getServer().getPlayerList().getPlayer(pin.recipient());if(player!=null)org.slavicmyths.losthalls.BossRewardInbox.reconcile(player);
+  var player=world.getServer().getPlayerList().getPlayer(pin.recipient());if(player!=null){org.slavicmyths.losthalls.BossRewardInbox.reconcile(player);if(org.slavicmyths.progression.AdvancementMilestones.combatDeath(source)&&source.getEntity() instanceof net.minecraft.server.level.ServerPlayer creditedKiller&&creditedKiller.getUUID().equals(player.getUUID()))org.slavicmyths.progression.RegionalAdvancements.complete(player,boss.isMorova()?"morova_deva":"trizna_prince");}
  }
  private NetherBossRewards(){}
 }

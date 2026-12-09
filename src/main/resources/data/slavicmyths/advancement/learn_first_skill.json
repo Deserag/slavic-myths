@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:own_path",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.learn_first_skill.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.learn_first_skill.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

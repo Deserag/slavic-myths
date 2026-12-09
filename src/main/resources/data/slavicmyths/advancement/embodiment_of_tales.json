@@ -1,0 +1,76 @@
+{
+  "parent": "slavicmyths:hero_brotherhood",
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.embodiment_of_tales.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.embodiment_of_tales.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hero_brotherhood": {
+      "trigger": "minecraft:impossible"
+    },
+    "friends_of_tales": {
+      "trigger": "minecraft:impossible"
+    },
+    "wolf_companion": {
+      "trigger": "minecraft:impossible"
+    },
+    "mor_story_complete": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_idolishche": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_marinka": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_skim": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_kartaus": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_kalin": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hero_brotherhood"
+    ],
+    [
+      "friends_of_tales"
+    ],
+    [
+      "wolf_companion"
+    ],
+    [
+      "mor_story_complete"
+    ],
+    [
+      "defeat_idolishche"
+    ],
+    [
+      "defeat_marinka"
+    ],
+    [
+      "defeat_skim"
+    ],
+    [
+      "defeat_kartaus"
+    ],
+    [
+      "defeat_kalin"
+    ]
+  ]
+}

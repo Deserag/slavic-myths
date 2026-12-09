@@ -1,4 +1,6 @@
-package org.slavicmyths.entity.boss.end.lighthouse;
+package org.slavicmyths.hellqa;
+
+import org.slavicmyths.entity.boss.end.lighthouse.*;
 
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -48,7 +50,12 @@ public final class GuardianNativeQA {
             check(w.getEntitiesOfClass(LighthouseGuardian.class,new AABB(home,home).inflate(20)).size()==1,"duplicate natural guardian");
             var saved=tile.saveWithoutMetadata(w.registryAccess());
             check(saved.getBoolean("GuardianSpawned")&&saved.getUUID("Guardian").equals(boss.getUUID()),"resident UUID not persisted");
-            check(boss.getHealth()==2700&&boss.getMaxHealth()==2700,"uncapped 2700 HP");
+            check(boss.getHealth()==2700&&boss.getMaxHealth()==2700&&boss.getAttributeValue(Attributes.MAX_HEALTH)==2700,"uncapped 2700 HP");
+            var barField=LighthouseGuardian.class.getDeclaredField("bar");barField.setAccessible(true);
+            var bar=(net.minecraft.server.level.ServerBossEvent)barField.get(boss);
+            boss.startSeenByPlayer(p);check(bar.isVisible()&&bar.getPlayers().contains(p)&&bar.getProgress()==1F,"neutral bossbar visibility");
+            check(org.slavicmyths.entity.boss.shared.BossBarPalette.levelForId("lighthouse_guardian")==8,"shared boss palette");
+            check(tile.spawnGuardianForCommand(w),"manual spawn idempotent on existing resident");
             boss.aiStep();check(!boss.fighting()&&boss.getTarget()==null&&boss.phase()==1,"not neutral before provocation");
             check(boss.hurt(p.damageSources().playerAttack(p),10),"survival provocation rejected");
             boss.aiStep();check(boss.fighting()&&boss.getTarget()==p,"provocation did not engage");
@@ -56,6 +63,13 @@ public final class GuardianNativeQA {
             boss.setHealth(2700*.30F);boss.aiStep();check(boss.phase()==3,"phase III");
             // Drive the real per-skill server controller against a stationary, high-health
             // survival fixture. Native hit/effect logic, not a second implementation.
+            Class<?> type=Class.forName("org.slavicmyths.entity.boss.end.lighthouse.GuardianCombat");
+            Class<?> castType=Class.forName(type.getName()+"$Cast");
+            var constructor=type.getDeclaredConstructor(LighthouseGuardian.class);constructor.setAccessible(true);
+            var begin=type.getDeclaredMethod("begin",GuardianSkill.class,net.minecraft.world.entity.player.Player.class);begin.setAccessible(true);
+            var advance=type.getDeclaredMethod("advance",ServerLevel.class,castType,net.minecraft.world.entity.player.Player.class,boolean.class);advance.setAccessible(true);
+            var publish=LighthouseGuardian.class.getDeclaredMethod("publish",boolean.class,GuardianSkill.class,int.class);publish.setAccessible(true);
+            var death=LighthouseGuardian.class.getDeclaredMethod("tickDeath");death.setAccessible(true);
             int casts=0,damaging=0;
             boss.moveTo(home);boss.setDeltaMovement(Vec3.ZERO);
             for(var skill:GuardianSkill.values())if(skill!=GuardianSkill.NONE){
@@ -66,10 +80,10 @@ public final class GuardianNativeQA {
                     target=home.add(Math.cos(angle)*5,0,Math.sin(angle)*5);
                 }
                 p.moveTo(target);
-                var controller=new GuardianCombat(boss);var cast=controller.begin(skill,p);
+                var controller=constructor.newInstance(boss);var cast=begin.invoke(controller,skill,p);
                 if(skill==GuardianSkill.HALO_GRID)p.moveTo(target.add(-2,0,0));
                 for(int tick=0;tick<skill.duration;tick++){
-                    p.invulnerableTime=0;controller.advance(w,cast,p,skill.halo);
+                    p.invulnerableTime=0;advance.invoke(controller,w,cast,p,skill.halo);
                     if(tick+1<skill.windup)check(p.getHealth()==1000,"damage before telegraph "+skill);
                 }
                 check(boss.skill(skill.halo)==skill&&boss.skillTick(skill.halo)==skill.duration,"attack animation clock "+skill);
@@ -78,7 +92,7 @@ public final class GuardianNativeQA {
                 if(skill==GuardianSkill.LIGHT_RAY)check(loss>0&&p.hasEffect(MobEffects.BLINDNESS),"light ray damage/blindness");
                 if(skill==GuardianSkill.STAFF_STRIKE||skill==GuardianSkill.DARK_RAY||skill==GuardianSkill.HALO_GUARD||skill==GuardianSkill.BEACON_LIGHT)
                     check(loss>0,"native hit missing "+skill);
-                boss.publish(skill.halo,GuardianSkill.NONE,0);boss.opticalMode(0);casts++;
+                publish.invoke(boss,skill.halo,GuardianSkill.NONE,0);boss.opticalMode(0);casts++;
                 System.out.println("GUARDIAN_QA_SKILL "+skill+" actualLoss="+loss+" darkness="+p.hasEffect(MobEffects.DARKNESS)+" blindness="+p.hasEffect(MobEffects.BLINDNESS));
             }
             check(casts==18,"not all 18 native cast paths exercised");
@@ -86,8 +100,8 @@ public final class GuardianNativeQA {
             check(!boss.fighting()&&boss.getHealth()==2700*.30F,"retreat changed boss health or active state");
             tile.opticalMode(2);boss.setHealth(0);boss.die(boss.damageSources().generic());
             check(tile.opticalMode()==0,"death did not restore light");
-            boss.deathTime=0;for(int i=0;i<64;i++)boss.tickDeath();check(!boss.isRemoved(),"death animation removed too early");
-            boss.tickDeath();check(boss.isRemoved(),"death did not finish");
+            boss.deathTime=0;for(int i=0;i<64;i++)death.invoke(boss);check(!boss.isRemoved(),"death animation removed too early");
+            death.invoke(boss);check(boss.isRemoved(),"death did not finish");
             spawn.invoke(tile,w);check(w.getEntitiesOfClass(LighthouseGuardian.class,new AABB(home,home).inflate(20)).isEmpty(),"defeated resident respawned");
             System.out.println("GUARDIAN_QA_PASS natural single resident, 2700 HP, neutral/provoked, 3 phases, all "+casts+" skills exercised, actual damage paths="+damaging+", death/optics/no respawn");
         }catch(ReflectiveOperationException ex){throw new GameTestAssertException("Guardian fixture reflection: "+ex);}

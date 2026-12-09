@@ -187,6 +187,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                     return false;
                 }
                 input.setItem(0, created);
+                if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.AdvancementMilestones.award(p,"ship_built");
                 player.displayClientMessage(Component.literal(
                         "Корабль " + config.width() + "×" + config.length()
                                 + " готов. Заберите предмет и разместите на воде."), true);
@@ -268,6 +269,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 return false;
             }
             input.setItem(0, upgraded);
+            if(player instanceof net.minecraft.server.level.ServerPlayer p){org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_built");if(upgraded.getItem() instanceof RaftItem raft&&raft.size()==RaftSize.CARGO)org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_cargo");}
             player.displayClientMessage(Component.literal("Судно улучшено — оборудование и груз сохранены"), true);
         } else if (action == 2) {
             if (!input.getItem(0).isEmpty()) {
@@ -280,6 +282,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 return false;
             }
             input.setItem(0, created);
+            if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_built");
             player.displayClientMessage(Component.literal("Малый плот 3×3 готов"), true);
         } else if (action >= 30 && action <= 32) {
             if (!input.getItem(0).isEmpty()) {
@@ -297,6 +300,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 return false;
             }
             input.setItem(0, created);
+            if(player instanceof net.minecraft.server.level.ServerPlayer p){org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_built");if(size==RaftSize.CARGO)org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_cargo");}
         } else if (action >= 20 && action <= 25) {
             ItemStack updated = ShipyardUpgrades.outfitFirstShip(player, input.getItem(0), action);
             if (updated.isEmpty()) {
@@ -317,6 +321,7 @@ public final class ShipyardMenu extends AbstractContainerMenu {
                 return false;
             }
             input.setItem(0, created);
+            if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.AdvancementMilestones.award(p,"ship_built");
             player.displayClientMessage(Component.literal("Деревянный двухпалубный корабль построен"), true);
         } else if (action >= 3 && action <= 6) {
             ItemStack current = input.getItem(0);

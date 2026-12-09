@@ -78,6 +78,7 @@ public final class RaftItem extends Item {
             }
             if (!level.addFreshEntity(raft)) return InteractionResultHolder.fail(held);
             if (!player.getAbilities().instabuild) held.shrink(1);
+        if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.AdvancementMilestones.award(p,"raft_launched");
             else if (held.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA))
                 held.remove(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
         }

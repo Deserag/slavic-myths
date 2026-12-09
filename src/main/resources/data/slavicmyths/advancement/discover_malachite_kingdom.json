@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:first_structure",
+  "display": {
+    "icon": {
+      "id": "minecraft:green_glazed_terracotta"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.discover_malachite_kingdom.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.discover_malachite_kingdom.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

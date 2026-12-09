@@ -1,0 +1,2067 @@
+{
+  "baseline": "103840920ad4a7f40408d6611c53575a4cacc1e0",
+  "source": "Recovered original catalog subset, plus candidate names from subsequent owner-approved work; exact missing original names remain unresolved",
+  "direct": {
+    "auka": "victory_auka",
+    "winter_owl": "victory_winter_owl",
+    "northern_wolverine": "victory_northern_wolverine",
+    "ship_captain": "victory_ship_captain",
+    "sand_king": "victory_sand_king",
+    "hala": "victory_hala",
+    "indrik_zmey": "victory_indrik_zmey",
+    "lamya": "victory_lamya",
+    "ant_queen": "victory_ant_queen",
+    "storm_idol": "victory_storm_idol",
+    "skarapeya": "victory_skarapeya",
+    "div": "victory_div",
+    "polkan": "victory_polkan",
+    "great_griffon_vulture": "victory_great_griffon_vulture",
+    "clay_ivanushka": "victory_clay_ivanushka",
+    "basilisk": "victory_basilisk",
+    "aspid": "victory_aspid",
+    "tsar_pike": "victory_tsar_pike",
+    "deep_sea_serpent": "victory_deep_sea_serpent",
+    "zhelva": "victory_zhelva",
+    "pharaohka_leader": "victory_pharaohka_leader",
+    "stratim_bird": "victory_stratim_bird",
+    "ocean_zmey": "victory_ocean_zmey",
+    "gneteya": "victory_gneteya",
+    "tryaseya": "victory_tryaseya",
+    "ledeya": "victory_ledeya",
+    "agneya": "victory_agneya",
+    "neveya": "victory_neveya",
+    "lomeya": "victory_lomeya",
+    "gluheya": "victory_gluheya",
+    "viy": "victory_viy",
+    "morovoy_raven": "victory_morovoy_raven",
+    "nine_mor_serpent": "victory_nine_mor_serpent",
+    "deadbog_master": "victory_deadbog_master",
+    "grove_guardian": "victory_grove_guardian",
+    "maslenitsa": "victory_maslenitsa",
+    "kupala": "victory_kupala",
+    "dozhinnik": "victory_dozhinnik",
+    "lighthouse_guardian": "victory_lighthouse_guardian"
+  },
+  "composites": {
+    "conquer_winter": [
+      "victory_auka",
+      "victory_winter_owl",
+      "victory_northern_wolverine",
+      "victory_ship_captain",
+      "victory_ice_queen",
+      "endured_frost",
+      "endured_last_night"
+    ],
+    "conquer_desert": [
+      "victory_sand_king",
+      "victory_hala",
+      "victory_indrik_zmey",
+      "victory_lamya",
+      "victory_ant_queen",
+      "victory_storm_idol"
+    ],
+    "conquer_savanna": [
+      "victory_skarapeya",
+      "victory_div",
+      "victory_polkan"
+    ],
+    "conquer_badlands": [
+      "victory_great_griffon_vulture",
+      "victory_clay_ivanushka",
+      "victory_basilisk",
+      "victory_aspid",
+      "copper_mistress_trial"
+    ],
+    "conquer_seas": [
+      "victory_tsar_pike",
+      "victory_deep_sea_serpent",
+      "victory_zhelva",
+      "victory_pharaohka_leader",
+      "victory_stratim_bird",
+      "victory_ocean_zmey"
+    ],
+    "conquer_depths": [
+      "victory_kurgan_voevoda",
+      "victory_kladovik",
+      "victory_large_podzemnik",
+      "victory_extinguished_flame_guardian",
+      "victory_defiled_spring_keeper",
+      "earth_heart",
+      "great_poloz_fall"
+    ],
+    "conquer_sisters": [
+      "victory_gneteya",
+      "victory_tryaseya",
+      "victory_ledeya",
+      "victory_agneya",
+      "victory_neveya",
+      "victory_lomeya",
+      "victory_gluheya"
+    ],
+    "conquer_calamities": [
+      "conquer_sisters",
+      "victory_viy"
+    ],
+    "conquer_mor": [
+      "conquer_calamities",
+      "victory_morovoy_raven",
+      "victory_morovoy_fire_zmey",
+      "victory_nine_mor_serpent"
+    ],
+    "conquer_bog_nav": [
+      "victory_deadbog_master",
+      "victory_grove_guardian"
+    ],
+    "conquer_seasons": [
+      "victory_maslenitsa",
+      "victory_kupala",
+      "victory_dozhinnik"
+    ],
+    "defend_native_land": [
+      "defeat_leshy",
+      "without_ataman",
+      "defeat_depth_master",
+      "defeat_nightingale",
+      "extinguish_the_barn",
+      "silver_remedy",
+      "fire_in_the_sky",
+      "catch_the_wind",
+      "name_your_misfortune",
+      "steppe_champion",
+      "curse_resolved",
+      "defeat_gorynych",
+      "defeat_idolishche",
+      "defeat_marinka",
+      "defeat_skim",
+      "defeat_kartaus",
+      "defeat_kalin"
+    ],
+    "hero_brotherhood": [
+      "ilya_friendship",
+      "dobrynya_nikitich_friendship",
+      "alyosha_popovich_friendship",
+      "finist_friendship"
+    ],
+    "friends_of_tales": [
+      "friend_domovoy",
+      "friend_of_bayun",
+      "trusted_by_yaga"
+    ],
+    "wolf_companion": [
+      "wolf_trial_passed",
+      "grey_wolf_bandits",
+      "grey_wolf_kurgan",
+      "grey_wolf_likho"
+    ],
+    "conquer_nether": [
+      "victory_zharenitsa",
+      "victory_magma_lord",
+      "victory_posten",
+      "victory_morova_deva",
+      "victory_trizna_prince",
+      "victory_cursed_mytar",
+      "victory_bauk"
+    ],
+    "explore_end_biomes": [
+      "discover_silent_islands",
+      "discover_obsidian_ridges",
+      "discover_forgotten_lands",
+      "discover_star_wasteland",
+      "discover_celestial_grove",
+      "discover_celestial_lakes",
+      "discover_crimson_archipelago",
+      "discover_deep_islands"
+    ],
+    "explore_desert": [
+      "discover_desert_trial_dungeon",
+      "discover_lost_oasis",
+      "discover_sun_temple",
+      "discover_four_winds_palace"
+    ],
+    "explore_badlands": [
+      "discover_badlands_trial_dungeon",
+      "discover_badlands_mountain_mine",
+      "discover_basilisk_temple",
+      "discover_indrik_lair",
+      "discover_malachite_kingdom"
+    ],
+    "explore_bog_nav": [
+      "discover_dead_bog",
+      "discover_navya_grove",
+      "discover_deadbog_root_shrine",
+      "discover_deadbog_ruined_gate",
+      "discover_navya_heart"
+    ],
+    "explore_nether": [
+      "discover_black_cinder",
+      "discover_burning_islands",
+      "discover_lost_halls",
+      "discover_nether_posad",
+      "discover_nether_watchpost",
+      "discover_broken_nether_bridge",
+      "discover_trizna_pyre",
+      "discover_zharenitsa_arena"
+    ],
+    "visit_three_dimensions": [
+      "visit_dimension_overworld",
+      "visit_dimension_the_nether",
+      "visit_dimension_the_end"
+    ],
+    "great_explorer": [
+      "discover_winter_trial_dungeon",
+      "discover_desert_trial_dungeon",
+      "discover_lost_oasis",
+      "discover_sun_temple",
+      "discover_four_winds_palace",
+      "discover_savanna_trial_dungeon",
+      "discover_badlands_trial_dungeon",
+      "discover_badlands_mountain_mine",
+      "discover_basilisk_temple",
+      "discover_indrik_lair",
+      "discover_malachite_kingdom",
+      "discover_ancestor_shrine",
+      "discover_forgotten_shrine",
+      "discover_wayfarer_camp",
+      "discover_deadbog_root_shrine",
+      "discover_deadbog_ruined_gate",
+      "discover_navya_heart",
+      "discover_nether_posad",
+      "discover_nether_watchpost",
+      "discover_broken_nether_bridge",
+      "discover_trizna_pyre",
+      "discover_zharenitsa_arena",
+      "discover_morovoy_raven_arena",
+      "discover_morovoy_fire_zmey_arena",
+      "discover_great_lighthouse",
+      "bog_explorer",
+      "explore_chud_city",
+      "explore_chud_abandoned",
+      "chud_halls",
+      "chud_labyrinth",
+      "found_two_sanctuaries",
+      "find_small_camp",
+      "find_medium_camp",
+      "find_large_camp",
+      "explore_kurgan",
+      "explore_gorodishche"
+    ],
+    "master_peaceful_life": [
+      "farm_all_crops",
+      "full_yard",
+      "generous_table",
+      "winter_stores",
+      "self_brewed_beer",
+      "bind_hearth",
+      "net_catch"
+    ],
+    "living_legend": [
+      "defend_native_land",
+      "conquer_winter",
+      "conquer_desert",
+      "conquer_savanna",
+      "conquer_badlands",
+      "conquer_seas",
+      "conquer_depths",
+      "conquer_nether",
+      "conquer_bog_nav",
+      "conquer_mor",
+      "conquer_seasons",
+      "victory_lighthouse_guardian"
+    ],
+    "embodiment_of_tales": [
+      "hero_brotherhood",
+      "friends_of_tales",
+      "wolf_companion",
+      "mor_story_complete",
+      "defeat_idolishche",
+      "defeat_marinka",
+      "defeat_skim",
+      "defeat_kartaus",
+      "defeat_kalin"
+    ],
+    "class_mastery": [
+      "class_v",
+      "learn_twenty_skills"
+    ],
+    "znakhar_master": [
+      "znakhar_remedies",
+      "znakhar_all_poisons",
+      "znakhar_three_staffs",
+      "znakhar_reflection"
+    ],
+    "master_shipwright": [
+      "raft_built",
+      "raft_launched",
+      "raft_cargo",
+      "ship_built",
+      "ship_launched"
+    ],
+    "master_brewer": [
+      "brew_classic_beers",
+      "brew_special_beers"
+    ],
+    "earth_world_bosses": [
+      "defeat_gorynych",
+      "great_poloz_fall",
+      "victory_aspid",
+      "victory_deep_sea_serpent"
+    ]
+  },
+  "entries": [
+    {
+      "id": "victory_auka",
+      "parent": "tab_combat",
+      "title": "Хозяин больше не вернётся",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_auka"
+    },
+    {
+      "id": "victory_winter_owl",
+      "parent": "victory_auka",
+      "title": "Крылья зимы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_winter_owl"
+    },
+    {
+      "id": "victory_northern_wolverine",
+      "parent": "victory_winter_owl",
+      "title": "Клыки вечной стужи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_northern_wolverine"
+    },
+    {
+      "id": "victory_ship_captain",
+      "parent": "victory_northern_wolverine",
+      "title": "Последний ледяной рейс",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_ship_captain"
+    },
+    {
+      "id": "victory_ice_queen",
+      "parent": "victory_ship_captain",
+      "title": "Растаявшая корона",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_ice_queen"
+    },
+    {
+      "id": "conquer_winter",
+      "parent": "victory_ice_queen",
+      "title": "Сильнее вечной зимы",
+      "criteria": [
+        "victory_auka",
+        "victory_winter_owl",
+        "victory_northern_wolverine",
+        "victory_ship_captain",
+        "victory_ice_queen",
+        "endured_frost",
+        "endured_last_night"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_winter"
+    },
+    {
+      "id": "victory_sand_king",
+      "parent": "tab_combat",
+      "title": "Песчаный трон опустел",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_sand_king"
+    },
+    {
+      "id": "victory_hala",
+      "parent": "victory_sand_king",
+      "title": "Гнев песков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_hala"
+    },
+    {
+      "id": "victory_indrik_zmey",
+      "parent": "victory_hala",
+      "title": "Древний змей повержен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_indrik_zmey"
+    },
+    {
+      "id": "victory_lamya",
+      "parent": "victory_indrik_zmey",
+      "title": "Кошмар среди барханов",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_lamya"
+    },
+    {
+      "id": "victory_ant_queen",
+      "parent": "victory_lamya",
+      "title": "Павшая колония",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_ant_queen"
+    },
+    {
+      "id": "victory_storm_idol",
+      "parent": "victory_ant_queen",
+      "title": "Разбитый идол",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_storm_idol"
+    },
+    {
+      "id": "conquer_desert",
+      "parent": "victory_storm_idol",
+      "title": "Покоритель песчаного царства",
+      "criteria": [
+        "victory_sand_king",
+        "victory_hala",
+        "victory_indrik_zmey",
+        "victory_lamya",
+        "victory_ant_queen",
+        "victory_storm_idol"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_desert"
+    },
+    {
+      "id": "victory_skarapeya",
+      "parent": "tab_combat",
+      "title": "Последний яд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_skarapeya"
+    },
+    {
+      "id": "victory_div",
+      "parent": "victory_skarapeya",
+      "title": "Дикий крик",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_div"
+    },
+    {
+      "id": "victory_polkan",
+      "parent": "victory_div",
+      "title": "Сломанное копьё",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_polkan"
+    },
+    {
+      "id": "conquer_savanna",
+      "parent": "victory_polkan",
+      "title": "Гроза бескрайней степи",
+      "criteria": [
+        "victory_skarapeya",
+        "victory_div",
+        "victory_polkan"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_savanna"
+    },
+    {
+      "id": "victory_great_griffon_vulture",
+      "parent": "tab_combat",
+      "title": "Падение с небес",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_great_griffon_vulture"
+    },
+    {
+      "id": "victory_clay_ivanushka",
+      "parent": "victory_great_griffon_vulture",
+      "title": "Разбитая глина",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_clay_ivanushka"
+    },
+    {
+      "id": "victory_basilisk",
+      "parent": "victory_clay_ivanushka",
+      "title": "Каменный взгляд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_basilisk"
+    },
+    {
+      "id": "victory_aspid",
+      "parent": "victory_basilisk",
+      "title": "Змеиное пламя",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_aspid"
+    },
+    {
+      "id": "conquer_badlands",
+      "parent": "victory_aspid",
+      "title": "Владыка каменных земель",
+      "criteria": [
+        "victory_great_griffon_vulture",
+        "victory_clay_ivanushka",
+        "victory_basilisk",
+        "victory_aspid",
+        "copper_mistress_trial"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_badlands"
+    },
+    {
+      "id": "victory_tsar_pike",
+      "parent": "tab_combat",
+      "title": "Без короны и чешуи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_tsar_pike"
+    },
+    {
+      "id": "victory_deep_sea_serpent",
+      "parent": "victory_tsar_pike",
+      "title": "Ужас морских глубин",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_deep_sea_serpent"
+    },
+    {
+      "id": "victory_zhelva",
+      "parent": "victory_deep_sea_serpent",
+      "title": "Расколотый панцирь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_zhelva"
+    },
+    {
+      "id": "victory_pharaohka_leader",
+      "parent": "victory_zhelva",
+      "title": "Последняя песнь моря",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_pharaohka_leader"
+    },
+    {
+      "id": "victory_stratim_bird",
+      "parent": "victory_pharaohka_leader",
+      "title": "Морское небо",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_stratim_bird"
+    },
+    {
+      "id": "victory_ocean_zmey",
+      "parent": "victory_stratim_bird",
+      "title": "Буря утихла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_ocean_zmey"
+    },
+    {
+      "id": "conquer_seas",
+      "parent": "victory_ocean_zmey",
+      "title": "Властелин семи морей",
+      "criteria": [
+        "victory_tsar_pike",
+        "victory_deep_sea_serpent",
+        "victory_zhelva",
+        "victory_pharaohka_leader",
+        "victory_stratim_bird",
+        "victory_ocean_zmey"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_seas"
+    },
+    {
+      "id": "victory_kurgan_voevoda",
+      "parent": "kurgan_rest",
+      "title": "Воевода обрёл покой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_kurgan_voevoda"
+    },
+    {
+      "id": "victory_kladovik",
+      "parent": "victory_kurgan_voevoda",
+      "title": "Страж сокровищ",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_kladovik"
+    },
+    {
+      "id": "victory_large_podzemnik",
+      "parent": "victory_kladovik",
+      "title": "Подземный исполин",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_large_podzemnik"
+    },
+    {
+      "id": "victory_extinguished_flame_guardian",
+      "parent": "earth_heart",
+      "title": "Очищенное сердце огня",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_extinguished_flame_guardian"
+    },
+    {
+      "id": "victory_defiled_spring_keeper",
+      "parent": "victory_extinguished_flame_guardian",
+      "title": "Возвращение чистой воды",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_defiled_spring_keeper"
+    },
+    {
+      "id": "conquer_depths",
+      "parent": "victory_defiled_spring_keeper",
+      "title": "Тот, кому покорились глубины",
+      "criteria": [
+        "victory_kurgan_voevoda",
+        "victory_kladovik",
+        "victory_large_podzemnik",
+        "victory_extinguished_flame_guardian",
+        "victory_defiled_spring_keeper",
+        "earth_heart",
+        "great_poloz_fall"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_depths"
+    },
+    {
+      "id": "victory_gneteya",
+      "parent": "tab_combat",
+      "title": "Гнёт рассеян",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_gneteya"
+    },
+    {
+      "id": "victory_tryaseya",
+      "parent": "victory_gneteya",
+      "title": "Дрожь унялась",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_tryaseya"
+    },
+    {
+      "id": "victory_ledeya",
+      "parent": "victory_tryaseya",
+      "title": "Лёд растаял",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_ledeya"
+    },
+    {
+      "id": "victory_agneya",
+      "parent": "victory_ledeya",
+      "title": "Жар отступил",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_agneya"
+    },
+    {
+      "id": "victory_neveya",
+      "parent": "victory_agneya",
+      "title": "Невеяна беда",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_neveya"
+    },
+    {
+      "id": "victory_lomeya",
+      "parent": "victory_neveya",
+      "title": "Кости больше не ломит",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_lomeya"
+    },
+    {
+      "id": "victory_gluheya",
+      "parent": "victory_lomeya",
+      "title": "Вернувшийся голос",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_gluheya"
+    },
+    {
+      "id": "conquer_sisters",
+      "parent": "victory_gluheya",
+      "title": "Конец лихорадкам",
+      "criteria": [
+        "victory_gneteya",
+        "victory_tryaseya",
+        "victory_ledeya",
+        "victory_agneya",
+        "victory_neveya",
+        "victory_lomeya",
+        "victory_gluheya"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_sisters"
+    },
+    {
+      "id": "victory_viy",
+      "parent": "conquer_sisters",
+      "title": "Не поднимая век",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_viy"
+    },
+    {
+      "id": "conquer_calamities",
+      "parent": "victory_viy",
+      "title": "Избавитель от бедствий",
+      "criteria": [
+        "conquer_sisters",
+        "victory_viy"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_calamities"
+    },
+    {
+      "id": "victory_morovoy_raven",
+      "parent": "tab_combat",
+      "title": "Чёрные крылья пали",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_morovoy_raven"
+    },
+    {
+      "id": "victory_morovoy_fire_zmey",
+      "parent": "victory_morovoy_raven",
+      "title": "Погасшее моровое пламя",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_morovoy_fire_zmey"
+    },
+    {
+      "id": "victory_nine_mor_serpent",
+      "parent": "victory_morovoy_fire_zmey",
+      "title": "Последний вестник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_nine_mor_serpent"
+    },
+    {
+      "id": "conquer_mor",
+      "parent": "victory_nine_mor_serpent",
+      "title": "Наперекор Мору",
+      "criteria": [
+        "conquer_calamities",
+        "victory_morovoy_raven",
+        "victory_morovoy_fire_zmey",
+        "victory_nine_mor_serpent"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_mor"
+    },
+    {
+      "id": "victory_deadbog_master",
+      "parent": "tab_combat",
+      "title": "Топь больше не властвует",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_deadbog_master"
+    },
+    {
+      "id": "victory_grove_guardian",
+      "parent": "victory_deadbog_master",
+      "title": "Покой мёртвой рощи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_grove_guardian"
+    },
+    {
+      "id": "conquer_bog_nav",
+      "parent": "victory_grove_guardian",
+      "title": "Страж границы миров",
+      "criteria": [
+        "victory_deadbog_master",
+        "victory_grove_guardian"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_bog_nav"
+    },
+    {
+      "id": "victory_maslenitsa",
+      "parent": "tab_combat",
+      "title": "Пепел праздника",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_maslenitsa"
+    },
+    {
+      "id": "victory_kupala",
+      "parent": "victory_maslenitsa",
+      "title": "Единство стихий",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_kupala"
+    },
+    {
+      "id": "victory_dozhinnik",
+      "parent": "victory_kupala",
+      "title": "Жатва завершена",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_dozhinnik"
+    },
+    {
+      "id": "conquer_seasons",
+      "parent": "victory_dozhinnik",
+      "title": "Хранитель годового круга",
+      "criteria": [
+        "victory_maslenitsa",
+        "victory_kupala",
+        "victory_dozhinnik"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_seasons"
+    },
+    {
+      "id": "victory_lighthouse_guardian",
+      "parent": "tab_combat",
+      "title": "Свет больше не страшит",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_lighthouse_guardian"
+    },
+    {
+      "id": "victory_cursed_mytar",
+      "parent": "tab_combat",
+      "title": "Долг уплачен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_cursed_mytar"
+    },
+    {
+      "id": "victory_bauk",
+      "parent": "victory_cursed_mytar",
+      "title": "Ненасытный повержен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_bauk"
+    },
+    {
+      "id": "victory_morova_deva",
+      "parent": "victory_bauk",
+      "title": "Сорванная пелена",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_morova_deva"
+    },
+    {
+      "id": "victory_trizna_prince",
+      "parent": "victory_morova_deva",
+      "title": "Последняя тризна",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_trizna_prince"
+    },
+    {
+      "id": "defend_native_land",
+      "parent": "defeat_kalin",
+      "title": "Защитник земли родной",
+      "criteria": [
+        "defeat_leshy",
+        "without_ataman",
+        "defeat_depth_master",
+        "defeat_nightingale",
+        "extinguish_the_barn",
+        "silver_remedy",
+        "fire_in_the_sky",
+        "catch_the_wind",
+        "name_your_misfortune",
+        "steppe_champion",
+        "curse_resolved",
+        "defeat_gorynych",
+        "defeat_idolishche",
+        "defeat_marinka",
+        "defeat_skim",
+        "defeat_kartaus",
+        "defeat_kalin"
+      ],
+      "icon": "slavicmyths:achievement_icon_defend_native_land"
+    },
+    {
+      "id": "hero_brotherhood",
+      "parent": "tab_stories",
+      "title": "Богатырское братство",
+      "criteria": [
+        "ilya_friendship",
+        "dobrynya_nikitich_friendship",
+        "alyosha_popovich_friendship",
+        "finist_friendship"
+      ],
+      "icon": "minecraft:diamond_sword"
+    },
+    {
+      "id": "friends_of_tales",
+      "parent": "tab_stories",
+      "title": "Друзья из сказаний",
+      "criteria": [
+        "friend_domovoy",
+        "friend_of_bayun",
+        "trusted_by_yaga"
+      ],
+      "icon": "minecraft:bread"
+    },
+    {
+      "id": "wolf_companion",
+      "parent": "wolf_trial_passed",
+      "title": "Верный спутник",
+      "criteria": [
+        "wolf_trial_passed",
+        "grey_wolf_bandits",
+        "grey_wolf_kurgan",
+        "grey_wolf_likho"
+      ],
+      "icon": "minecraft:wolf_armor"
+    },
+    {
+      "id": "victory_zharenitsa",
+      "parent": "tab_combat",
+      "title": "Погасшая гарь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_zharenitsa"
+    },
+    {
+      "id": "victory_magma_lord",
+      "parent": "victory_zharenitsa",
+      "title": "Магма застыла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_magma_lord"
+    },
+    {
+      "id": "victory_posten",
+      "parent": "victory_magma_lord",
+      "title": "Хозяин больше не вернётся в Чертоги",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:achievement_icon_victory_posten"
+    },
+    {
+      "id": "conquer_nether",
+      "parent": "victory_trizna_prince",
+      "title": "Владыка преисподней",
+      "criteria": [
+        "victory_zharenitsa",
+        "victory_magma_lord",
+        "victory_posten",
+        "victory_morova_deva",
+        "victory_trizna_prince",
+        "victory_cursed_mytar",
+        "victory_bauk"
+      ],
+      "icon": "slavicmyths:achievement_icon_conquer_nether"
+    },
+    {
+      "id": "discover_dead_bog",
+      "parent": "tab_exploration",
+      "title": "Земля, которая не отпускает",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mud_bricks"
+    },
+    {
+      "id": "discover_navya_grove",
+      "parent": "tab_exploration",
+      "title": "Роща за гранью",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:soul_sand"
+    },
+    {
+      "id": "discover_black_cinder",
+      "parent": "tab_exploration",
+      "title": "Чёрный пепел",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blackstone"
+    },
+    {
+      "id": "discover_burning_islands",
+      "parent": "tab_exploration",
+      "title": "Пылающие берега",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:netherrack"
+    },
+    {
+      "id": "discover_lost_halls",
+      "parent": "tab_exploration",
+      "title": "Заблудший странник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:polished_basalt"
+    },
+    {
+      "id": "discover_silent_islands",
+      "parent": "tab_exploration",
+      "title": "Тишина бесконечности",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:end_stone"
+    },
+    {
+      "id": "discover_obsidian_ridges",
+      "parent": "tab_exploration",
+      "title": "Чёрные вершины",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:obsidian"
+    },
+    {
+      "id": "discover_forgotten_lands",
+      "parent": "tab_exploration",
+      "title": "Забытый мир",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:cracked_stone_bricks"
+    },
+    {
+      "id": "discover_star_wasteland",
+      "parent": "tab_exploration",
+      "title": "Пыль далёких звёзд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:glowstone_dust"
+    },
+    {
+      "id": "discover_celestial_grove",
+      "parent": "tab_exploration",
+      "title": "Сад над бездной",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chorus_flower"
+    },
+    {
+      "id": "discover_celestial_lakes",
+      "parent": "tab_exploration",
+      "title": "Отражение небес",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blue_stained_glass"
+    },
+    {
+      "id": "discover_crimson_archipelago",
+      "parent": "tab_exploration",
+      "title": "Багряный горизонт",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crimson_fungus"
+    },
+    {
+      "id": "discover_deep_islands",
+      "parent": "tab_exploration",
+      "title": "На краю бездны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:amethyst_shard"
+    },
+    {
+      "id": "explore_end_biomes",
+      "parent": "discover_deep_islands",
+      "title": "За пределами известного",
+      "criteria": [
+        "discover_silent_islands",
+        "discover_obsidian_ridges",
+        "discover_forgotten_lands",
+        "discover_star_wasteland",
+        "discover_celestial_grove",
+        "discover_celestial_lakes",
+        "discover_crimson_archipelago",
+        "discover_deep_islands"
+      ],
+      "icon": "minecraft:shulker_shell"
+    },
+    {
+      "id": "discover_winter_trial_dungeon",
+      "parent": "first_structure",
+      "title": "За снежной завесой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:snow"
+    },
+    {
+      "id": "discover_desert_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Пески хранят тайны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chiseled_sandstone"
+    },
+    {
+      "id": "discover_lost_oasis",
+      "parent": "first_structure",
+      "title": "Прибежище среди песков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:dead_bush"
+    },
+    {
+      "id": "discover_sun_temple",
+      "parent": "first_structure",
+      "title": "Под взором солнца",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:gold_nugget"
+    },
+    {
+      "id": "discover_four_winds_palace",
+      "parent": "first_structure",
+      "title": "На перекрёстке ветров",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:quartz_block"
+    },
+    {
+      "id": "discover_savanna_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Тропами диких зверей",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:acacia_log"
+    },
+    {
+      "id": "discover_badlands_trial_dungeon",
+      "parent": "first_structure",
+      "title": "Там, где молчат камни",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:terracotta"
+    },
+    {
+      "id": "discover_badlands_mountain_mine",
+      "parent": "first_structure",
+      "title": "В недрах горы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:raw_iron"
+    },
+    {
+      "id": "discover_basilisk_temple",
+      "parent": "first_structure",
+      "title": "Храм каменного взгляда",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mossy_cobblestone"
+    },
+    {
+      "id": "discover_indrik_lair",
+      "parent": "first_structure",
+      "title": "Логово древнего змея",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chiseled_red_sandstone"
+    },
+    {
+      "id": "discover_malachite_kingdom",
+      "parent": "first_structure",
+      "title": "Под малахитовыми сводами",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:green_glazed_terracotta"
+    },
+    {
+      "id": "discover_ancestor_shrine",
+      "parent": "first_structure",
+      "title": "По следам предков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:carved_pumpkin"
+    },
+    {
+      "id": "discover_forgotten_shrine",
+      "parent": "first_structure",
+      "title": "Забытые молитвы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:candle"
+    },
+    {
+      "id": "discover_wayfarer_camp",
+      "parent": "first_structure",
+      "title": "Вдали от дома",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:campfire"
+    },
+    {
+      "id": "discover_deadbog_root_shrine",
+      "parent": "first_structure",
+      "title": "Среди мёртвых корней",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mangrove_roots"
+    },
+    {
+      "id": "discover_deadbog_ruined_gate",
+      "parent": "first_structure",
+      "title": "Врата в неизвестность",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:mossy_stone_bricks"
+    },
+    {
+      "id": "discover_navya_heart",
+      "parent": "first_structure",
+      "title": "Сердце потустороннего мира",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:respawn_anchor"
+    },
+    {
+      "id": "discover_nether_posad",
+      "parent": "first_structure",
+      "title": "Город среди пламени",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:nether_bricks"
+    },
+    {
+      "id": "discover_nether_watchpost",
+      "parent": "first_structure",
+      "title": "На страже преисподней",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:cracked_nether_bricks"
+    },
+    {
+      "id": "discover_broken_nether_bridge",
+      "parent": "first_structure",
+      "title": "Разорванная дорога",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:red_nether_bricks"
+    },
+    {
+      "id": "discover_trizna_pyre",
+      "parent": "first_structure",
+      "title": "Последнее кострище",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:soul_campfire"
+    },
+    {
+      "id": "discover_zharenitsa_arena",
+      "parent": "first_structure",
+      "title": "Обитель пламени",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:fire_coral"
+    },
+    {
+      "id": "discover_morovoy_raven_arena",
+      "parent": "first_structure",
+      "title": "Гнездо чёрных крыльев",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:blackstone_slab"
+    },
+    {
+      "id": "discover_morovoy_fire_zmey_arena",
+      "parent": "first_structure",
+      "title": "Тлеющее предание",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crying_obsidian"
+    },
+    {
+      "id": "discover_great_lighthouse",
+      "parent": "first_structure",
+      "title": "Свет на краю мира",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:sea_lantern"
+    },
+    {
+      "id": "explore_desert",
+      "parent": "discover_four_winds_palace",
+      "title": "Тайны песков",
+      "criteria": [
+        "discover_desert_trial_dungeon",
+        "discover_lost_oasis",
+        "discover_sun_temple",
+        "discover_four_winds_palace"
+      ],
+      "icon": "minecraft:orange_banner"
+    },
+    {
+      "id": "explore_badlands",
+      "parent": "discover_malachite_kingdom",
+      "title": "Секреты каменных земель",
+      "criteria": [
+        "discover_badlands_trial_dungeon",
+        "discover_badlands_mountain_mine",
+        "discover_basilisk_temple",
+        "discover_indrik_lair",
+        "discover_malachite_kingdom"
+      ],
+      "icon": "minecraft:raw_gold_block"
+    },
+    {
+      "id": "explore_bog_nav",
+      "parent": "discover_navya_heart",
+      "title": "Между жизнью и смертью",
+      "criteria": [
+        "discover_dead_bog",
+        "discover_navya_grove",
+        "discover_deadbog_root_shrine",
+        "discover_deadbog_ruined_gate",
+        "discover_navya_heart"
+      ],
+      "icon": "minecraft:sculk"
+    },
+    {
+      "id": "explore_nether",
+      "parent": "discover_zharenitsa_arena",
+      "title": "Путеводитель по преисподней",
+      "criteria": [
+        "discover_black_cinder",
+        "discover_burning_islands",
+        "discover_lost_halls",
+        "discover_nether_posad",
+        "discover_nether_watchpost",
+        "discover_broken_nether_bridge",
+        "discover_trizna_pyre",
+        "discover_zharenitsa_arena"
+      ],
+      "icon": "minecraft:nether_brick"
+    },
+    {
+      "id": "visit_dimension_overworld",
+      "parent": "tab_exploration",
+      "title": "В родных землях",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:grass_block"
+    },
+    {
+      "id": "visit_dimension_the_nether",
+      "parent": "tab_exploration",
+      "title": "За огненной гранью",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:crimson_nylium"
+    },
+    {
+      "id": "visit_dimension_the_end",
+      "parent": "tab_exploration",
+      "title": "Там, где кончается мир",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:purpur_block"
+    },
+    {
+      "id": "visit_three_dimensions",
+      "parent": "visit_dimension_the_end",
+      "title": "За гранью Яви",
+      "criteria": [
+        "visit_dimension_overworld",
+        "visit_dimension_the_nether",
+        "visit_dimension_the_end"
+      ],
+      "icon": "minecraft:ender_pearl"
+    },
+    {
+      "id": "great_explorer",
+      "parent": "discover_great_lighthouse",
+      "title": "Великий первооткрыватель",
+      "criteria": [
+        "discover_winter_trial_dungeon",
+        "discover_desert_trial_dungeon",
+        "discover_lost_oasis",
+        "discover_sun_temple",
+        "discover_four_winds_palace",
+        "discover_savanna_trial_dungeon",
+        "discover_badlands_trial_dungeon",
+        "discover_badlands_mountain_mine",
+        "discover_basilisk_temple",
+        "discover_indrik_lair",
+        "discover_malachite_kingdom",
+        "discover_ancestor_shrine",
+        "discover_forgotten_shrine",
+        "discover_wayfarer_camp",
+        "discover_deadbog_root_shrine",
+        "discover_deadbog_ruined_gate",
+        "discover_navya_heart",
+        "discover_nether_posad",
+        "discover_nether_watchpost",
+        "discover_broken_nether_bridge",
+        "discover_trizna_pyre",
+        "discover_zharenitsa_arena",
+        "discover_morovoy_raven_arena",
+        "discover_morovoy_fire_zmey_arena",
+        "discover_great_lighthouse",
+        "bog_explorer",
+        "explore_chud_city",
+        "explore_chud_abandoned",
+        "chud_halls",
+        "chud_labyrinth",
+        "found_two_sanctuaries",
+        "find_small_camp",
+        "find_medium_camp",
+        "find_large_camp",
+        "explore_kurgan",
+        "explore_gorodishche"
+      ],
+      "icon": "minecraft:compass"
+    },
+    {
+      "id": "farm_all_crops",
+      "parent": "own_harvest",
+      "title": "Земля кормит",
+      "criteria": [
+        "rye_crop",
+        "barley_crop",
+        "oat_crop",
+        "turnip_crop",
+        "cabbage_crop",
+        "pea_crop",
+        "flax_crop",
+        "garlic_crop",
+        "horseradish_crop",
+        "black_radish_crop",
+        "mustard_crop",
+        "onion_crop"
+      ],
+      "icon": "slavicmyths:rye_grain"
+    },
+    {
+      "id": "master_peaceful_life",
+      "parent": "farm_all_crops",
+      "title": "Хозяин земли русской",
+      "criteria": [
+        "farm_all_crops",
+        "full_yard",
+        "generous_table",
+        "winter_stores",
+        "self_brewed_beer",
+        "bind_hearth",
+        "net_catch"
+      ],
+      "icon": "minecraft:golden_hoe"
+    },
+    {
+      "id": "living_legend",
+      "parent": "conquer_nether",
+      "title": "Живая легенда",
+      "criteria": [
+        "defend_native_land",
+        "conquer_winter",
+        "conquer_desert",
+        "conquer_savanna",
+        "conquer_badlands",
+        "conquer_seas",
+        "conquer_depths",
+        "conquer_nether",
+        "conquer_bog_nav",
+        "conquer_mor",
+        "conquer_seasons",
+        "victory_lighthouse_guardian"
+      ],
+      "icon": "slavicmyths:achievement_icon_living_legend"
+    },
+    {
+      "id": "embodiment_of_tales",
+      "parent": "hero_brotherhood",
+      "title": "Воплощение преданий",
+      "criteria": [
+        "hero_brotherhood",
+        "friends_of_tales",
+        "wolf_companion",
+        "mor_story_complete",
+        "defeat_idolishche",
+        "defeat_marinka",
+        "defeat_skim",
+        "defeat_kartaus",
+        "defeat_kalin"
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "class_ii",
+      "parent": "own_path",
+      "title": "Первые шаги мастерства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:wooden_sword"
+    },
+    {
+      "id": "class_iii",
+      "parent": "class_ii",
+      "title": "Избранное направление",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:stone_sword"
+    },
+    {
+      "id": "class_v",
+      "parent": "class_iv",
+      "title": "На вершине мастерства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:diamond"
+    },
+    {
+      "id": "class_v_warrior",
+      "parent": "class_v",
+      "title": "Несокрушимая воля",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:netherite_chestplate"
+    },
+    {
+      "id": "class_v_mage",
+      "parent": "class_v",
+      "title": "Тайны мироздания",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:enchanted_book"
+    },
+    {
+      "id": "class_v_hunter",
+      "parent": "class_v",
+      "title": "Безупречный охотник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:bow"
+    },
+    {
+      "id": "learn_first_skill",
+      "parent": "own_path",
+      "title": "Первое умение",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:book"
+    },
+    {
+      "id": "learn_ten_skills",
+      "parent": "learn_first_skill",
+      "title": "Познание искусства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:bookshelf"
+    },
+    {
+      "id": "learn_twenty_skills",
+      "parent": "learn_ten_skills",
+      "title": "Совершенное мастерство",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:experience_bottle"
+    },
+    {
+      "id": "equip_four_skills",
+      "parent": "learn_first_skill",
+      "title": "Вооружён знаниями",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:iron_chestplate"
+    },
+    {
+      "id": "equip_mixed_skills",
+      "parent": "equip_four_skills",
+      "title": "Собственный стиль",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:iron_sword"
+    },
+    {
+      "id": "class_mastery",
+      "parent": "learn_twenty_skills",
+      "title": "Достойный легенды",
+      "criteria": [
+        "class_v",
+        "learn_twenty_skills"
+      ],
+      "icon": "minecraft:diamond_chestplate"
+    },
+    {
+      "id": "znakhar_first",
+      "parent": "tab_crafting",
+      "title": "Тайны целебных трав",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_table"
+    },
+    {
+      "id": "znakhar_remedies",
+      "parent": "znakhar_first",
+      "title": "Искусство исцеления",
+      "criteria": [
+        "bandage_heal",
+        "bandage_food",
+        "bandage_cleanse",
+        "decoction_cleanse",
+        "decoction_food"
+      ],
+      "icon": "slavicmyths:znakhar_bandage_heal"
+    },
+    {
+      "id": "znakhar_poison",
+      "parent": "znakhar_first",
+      "title": "Тёмная сторона ремесла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_coating_poison"
+    },
+    {
+      "id": "znakhar_poison_iii",
+      "parent": "znakhar_poison",
+      "title": "Коварная смесь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_coating_poison_3"
+    },
+    {
+      "id": "znakhar_all_poisons",
+      "parent": "znakhar_poison_iii",
+      "title": "Знаток ядов",
+      "criteria": [
+        "coating_poison_3",
+        "coating_paralysis_3",
+        "coating_weakness_3",
+        "coating_necrotic_3",
+        "coating_sleep_3",
+        "coating_mor_3",
+        "coating_bleed_3",
+        "coating_exhaustion_3",
+        "coating_frost_3"
+      ],
+      "icon": "slavicmyths:znakhar_coating_mor_3"
+    },
+    {
+      "id": "znakhar_three_staffs",
+      "parent": "znakhar_first",
+      "title": "Три проводника",
+      "criteria": [
+        "staff_heal",
+        "charge_heal",
+        "staff_cleanse",
+        "charge_cleanse",
+        "staff_vital",
+        "charge_vital"
+      ],
+      "icon": "slavicmyths:znakhar_staff_heal"
+    },
+    {
+      "id": "znakhar_reflection",
+      "parent": "znakhar_three_staffs",
+      "title": "Зеркало скверны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_staff_reflection"
+    },
+    {
+      "id": "znakhar_master",
+      "parent": "znakhar_reflection",
+      "title": "Великий знахарь",
+      "criteria": [
+        "znakhar_remedies",
+        "znakhar_all_poisons",
+        "znakhar_three_staffs",
+        "znakhar_reflection"
+      ],
+      "icon": "minecraft:brewing_stand"
+    },
+    {
+      "id": "raft_built",
+      "parent": "tab_crafting",
+      "title": "Палуба над водой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:oak_boat"
+    },
+    {
+      "id": "raft_launched",
+      "parent": "raft_built",
+      "title": "Первый спуск на воду",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:oak_planks"
+    },
+    {
+      "id": "raft_cargo",
+      "parent": "raft_launched",
+      "title": "Плавучий дом",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chest"
+    },
+    {
+      "id": "ship_built",
+      "parent": "raft_cargo",
+      "title": "Киль и паруса",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:spruce_boat"
+    },
+    {
+      "id": "ship_launched",
+      "parent": "ship_built",
+      "title": "Под полными парусами",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:white_banner"
+    },
+    {
+      "id": "master_shipwright",
+      "parent": "ship_launched",
+      "title": "Настоящий корабел",
+      "criteria": [
+        "raft_built",
+        "raft_launched",
+        "raft_cargo",
+        "ship_built",
+        "ship_launched"
+      ],
+      "icon": "minecraft:oak_chest_boat"
+    },
+    {
+      "id": "brew_classic_beers",
+      "parent": "self_brewed_beer",
+      "icon": "slavicmyths:light_beer_mug",
+      "criteria": [
+        "light_beer",
+        "dark_beer",
+        "hopped_beer",
+        "honey_beer",
+        "forest_beer",
+        "thunder_beer",
+        "veles_dark_beer",
+        "witch_berry_beer"
+      ],
+      "source": "Fermentation.completed -> AdvancementJourney.deliverBeer",
+      "title": "Секреты старой пивоварни"
+    },
+    {
+      "id": "brew_special_beers",
+      "parent": "self_brewed_beer",
+      "icon": "slavicmyths:mor_beer_mug",
+      "criteria": [
+        "rye_beer",
+        "wheat_beer",
+        "juniper_beer",
+        "spiced_beer",
+        "nettle_beer",
+        "bogatyr_beer",
+        "miner_beer",
+        "traveller_beer",
+        "honey_spiced_beer",
+        "mor_beer"
+      ],
+      "source": "Fermentation.completed -> AdvancementJourney.deliverBeer",
+      "title": "От ржи до Мора"
+    },
+    {
+      "id": "master_brewer",
+      "parent": "brew_special_beers",
+      "icon": "slavicmyths:fermentation_vat",
+      "criteria": [
+        "brew_classic_beers",
+        "brew_special_beers"
+      ],
+      "source": "RegionalAdvancements.COMPOSITES",
+      "title": "Великий пивовар"
+    },
+    {
+      "id": "znakhar_all_remedies",
+      "parent": "znakhar_remedies",
+      "icon": "slavicmyths:znakhar_bandage_guard",
+      "criteria": [
+        "bandage_heal",
+        "bandage_food",
+        "bandage_cleanse",
+        "bandage_guard",
+        "bandage_swift",
+        "bandage_warm",
+        "decoction_strength",
+        "decoction_guard",
+        "decoction_swift",
+        "decoction_cleanse",
+        "decoction_food"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "На все случаи жизни"
+    },
+    {
+      "id": "znakhar_ritual_mixtures",
+      "parent": "znakhar_first",
+      "icon": "slavicmyths:znakhar_ritual_needle",
+      "criteria": [
+        "ritual_weakness",
+        "ritual_immobility",
+        "ritual_hunger",
+        "ritual_nightmare",
+        "ritual_lift",
+        "ritual_heal",
+        "ritual_death"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "Тайны обрядовых составов"
+    },
+    {
+      "id": "znakhar_supreme_vitality",
+      "parent": "znakhar_remedies",
+      "icon": "slavicmyths:znakhar_vitality_4_4",
+      "criteria": [
+        "vitality_4_4"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "Неугасимая жизненная сила"
+    },
+    {
+      "id": "earth_world_bosses",
+      "parent": "conquer_depths",
+      "icon": "slavicmyths:achievement_icon_earth_world_bosses",
+      "criteria": [
+        "defeat_gorynych",
+        "great_poloz_fall",
+        "victory_aspid",
+        "victory_deep_sea_serpent"
+      ],
+      "title": "Сила четырёх владык",
+      "source": "RegionalAdvancements.COMPOSITES"
+    }
+  ],
+  "discoveries": {
+    "biome/slavicmyths:dead_bog": "discover_dead_bog",
+    "biome/slavicmyths:navya_grove": "discover_navya_grove",
+    "biome/slavicmyths:black_cinder": "discover_black_cinder",
+    "biome/slavicmyths:burning_islands": "discover_burning_islands",
+    "biome/slavicmyths:lost_halls": "discover_lost_halls",
+    "biome/slavicmyths:silent_islands": "discover_silent_islands",
+    "biome/slavicmyths:obsidian_ridges": "discover_obsidian_ridges",
+    "biome/slavicmyths:forgotten_lands": "discover_forgotten_lands",
+    "biome/slavicmyths:star_wasteland": "discover_star_wasteland",
+    "biome/slavicmyths:celestial_grove": "discover_celestial_grove",
+    "biome/slavicmyths:celestial_lakes": "discover_celestial_lakes",
+    "biome/slavicmyths:crimson_archipelago": "discover_crimson_archipelago",
+    "biome/slavicmyths:deep_islands": "discover_deep_islands",
+    "structure/slavicmyths:winter_trial_dungeon": "discover_winter_trial_dungeon",
+    "structure/slavicmyths:desert_trial_dungeon": "discover_desert_trial_dungeon",
+    "structure/slavicmyths:lost_oasis": "discover_lost_oasis",
+    "structure/slavicmyths:sun_temple": "discover_sun_temple",
+    "structure/slavicmyths:four_winds_palace": "discover_four_winds_palace",
+    "structure/slavicmyths:savanna_trial_dungeon": "discover_savanna_trial_dungeon",
+    "structure/slavicmyths:badlands_trial_dungeon": "discover_badlands_trial_dungeon",
+    "structure/slavicmyths:badlands_mountain_mine": "discover_badlands_mountain_mine",
+    "structure/slavicmyths:basilisk_temple": "discover_basilisk_temple",
+    "structure/slavicmyths:indrik_lair": "discover_indrik_lair",
+    "structure/slavicmyths:malachite_kingdom": "discover_malachite_kingdom",
+    "structure/slavicmyths:ancestor_shrine": "discover_ancestor_shrine",
+    "structure/slavicmyths:forgotten_shrine": "discover_forgotten_shrine",
+    "structure/slavicmyths:wayfarer_camp": "discover_wayfarer_camp",
+    "structure/slavicmyths:deadbog_root_shrine": "discover_deadbog_root_shrine",
+    "structure/slavicmyths:deadbog_ruined_gate": "discover_deadbog_ruined_gate",
+    "structure/slavicmyths:navya_heart": "discover_navya_heart",
+    "structure/slavicmyths:nether_posad": "discover_nether_posad",
+    "structure/slavicmyths:nether_watchpost": "discover_nether_watchpost",
+    "structure/slavicmyths:broken_nether_bridge": "discover_broken_nether_bridge",
+    "structure/slavicmyths:trizna_pyre": "discover_trizna_pyre",
+    "structure/slavicmyths:zharenitsa_arena": "discover_zharenitsa_arena",
+    "structure/slavicmyths:morovoy_raven_arena": "discover_morovoy_raven_arena",
+    "structure/slavicmyths:morovoy_fire_zmey_arena": "discover_morovoy_fire_zmey_arena",
+    "structure/slavicmyths:great_lighthouse": "discover_great_lighthouse",
+    "dimension/minecraft:overworld": "visit_dimension_overworld",
+    "dimension/minecraft:the_nether": "visit_dimension_the_nether",
+    "dimension/minecraft:the_end": "visit_dimension_the_end"
+  },
+  "manualCriteria": {
+    "farm_all_crops": [
+      "rye_crop",
+      "barley_crop",
+      "oat_crop",
+      "turnip_crop",
+      "cabbage_crop",
+      "pea_crop",
+      "flax_crop",
+      "garlic_crop",
+      "horseradish_crop",
+      "black_radish_crop",
+      "mustard_crop",
+      "onion_crop"
+    ],
+    "znakhar_remedies": [
+      "bandage_heal",
+      "bandage_food",
+      "bandage_cleanse",
+      "decoction_cleanse",
+      "decoction_food"
+    ],
+    "znakhar_all_poisons": [
+      "coating_poison_3",
+      "coating_paralysis_3",
+      "coating_weakness_3",
+      "coating_necrotic_3",
+      "coating_sleep_3",
+      "coating_mor_3",
+      "coating_bleed_3",
+      "coating_exhaustion_3",
+      "coating_frost_3"
+    ],
+    "znakhar_three_staffs": [
+      "staff_heal",
+      "charge_heal",
+      "staff_cleanse",
+      "charge_cleanse",
+      "staff_vital",
+      "charge_vital"
+    ],
+    "brew_classic_beers": [
+      "light_beer",
+      "dark_beer",
+      "hopped_beer",
+      "honey_beer",
+      "forest_beer",
+      "thunder_beer",
+      "veles_dark_beer",
+      "witch_berry_beer"
+    ],
+    "brew_special_beers": [
+      "rye_beer",
+      "wheat_beer",
+      "juniper_beer",
+      "spiced_beer",
+      "nettle_beer",
+      "bogatyr_beer",
+      "miner_beer",
+      "traveller_beer",
+      "honey_spiced_beer",
+      "mor_beer"
+    ],
+    "znakhar_all_remedies": [
+      "bandage_heal",
+      "bandage_food",
+      "bandage_cleanse",
+      "bandage_guard",
+      "bandage_swift",
+      "bandage_warm",
+      "decoction_strength",
+      "decoction_guard",
+      "decoction_swift",
+      "decoction_cleanse",
+      "decoction_food"
+    ],
+    "znakhar_ritual_mixtures": [
+      "ritual_weakness",
+      "ritual_immobility",
+      "ritual_hunger",
+      "ritual_nightmare",
+      "ritual_lift",
+      "ritual_heal",
+      "ritual_death"
+    ],
+    "znakhar_supreme_vitality": [
+      "vitality_4_4"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "parent": "slavicmyths:victory_storm_idol",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_conquer_desert"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_desert.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_desert.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_sand_king": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_hala": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_indrik_zmey": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_lamya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_ant_queen": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_storm_idol": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_sand_king"
+    ],
+    [
+      "victory_hala"
+    ],
+    [
+      "victory_indrik_zmey"
+    ],
+    [
+      "victory_lamya"
+    ],
+    [
+      "victory_ant_queen"
+    ],
+    [
+      "victory_storm_idol"
+    ]
+  ]
+}

@@ -21,12 +21,14 @@ public final class ClassXpEvents {
     }
     @SubscribeEvent public static void advancement(AdvancementEvent.AdvancementEarnEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;var id=e.getAdvancement().id();
+        // Class progress milestones recognize a purchase or promotion, not an independent XP source.
+        if(id.getNamespace().equals("slavicmyths")&&java.util.Set.of("class_ii","class_iii","class_iv","class_v","class_v_warrior","class_v_mage","class_v_hunter","learn_first_skill","learn_ten_skills","learn_twenty_skills","equip_four_skills","equip_mixed_skills","class_mastery").contains(id.getPath()))return;
         if(id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("own_path")&&!id.getPath().equals("root")&&!id.getPath().startsWith("group_"))ClassXpService.once(p,ClassXpService.AwardSource.STORY,id.toString(),200);
         else if(id.getNamespace().equals("minecraft")&&id.getPath().startsWith("adventure/")&&!id.getPath().equals("adventure/root"))ClassXpService.once(p,ClassXpService.AwardSource.EXPLORATION,id.toString(),150);
     }
     @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
         if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!ClassXpService.hostile(p,e.getEntity()))return;
-        if(ClassState.data(p).getString("Base").equals("razboinik")&&e.getSource().getDirectEntity() instanceof AbstractArrow&&p.distanceToSqr(e.getEntity())>=256)ClassXpService.role(p,"ranged",e.getEntity());
+        if(HunterClasses.owns(ClassState.data(p))&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile&&p.distanceToSqr(e.getEntity())>=256)ClassXpService.role(p,"ranged",e.getEntity());
     }
     private ClassXpEvents(){}
 }

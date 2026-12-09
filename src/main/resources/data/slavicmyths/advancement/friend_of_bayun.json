@@ -2,7 +2,7 @@
   "parent": "slavicmyths:bayun_new_tale",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_friend_of_bayun"
     },
     "title": {
       "translate": "advancements.slavicmyths.friend_of_bayun.title"

@@ -1,0 +1,36 @@
+name: Advancements v4 Java 21
+on:
+  push:
+    branches: [feature/advancements-rework, main]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/main/resources/data/slavicmyths/advancement/**'
+      - 'src/main/java/org/slavicmyths/client/TaleScreen.java'
+      - 'tools/verify_advancements4.py'
+      - '.github/workflows/advancements-v4-java21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch immutable advancement compatibility baseline
+        run: git fetch --no-tags --depth=1 origin 67881e4d4ed8812b8d77bbc59c7b2236516b0488
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install asset generation dependencies
+        run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Advancement graph, armor recipe and save compatibility
+        run: python tools/verify_advancements4.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile Java and process resources (no game launch)
+        run: chmod +x gradlew && ./gradlew --no-daemon compileJava processResources --console=plain

@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:tab_stories",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.hero_brotherhood.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.hero_brotherhood.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ilya_friendship": {
+      "trigger": "minecraft:impossible"
+    },
+    "dobrynya_nikitich_friendship": {
+      "trigger": "minecraft:impossible"
+    },
+    "alyosha_popovich_friendship": {
+      "trigger": "minecraft:impossible"
+    },
+    "finist_friendship": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "ilya_friendship"
+    ],
+    [
+      "dobrynya_nikitich_friendship"
+    ],
+    [
+      "alyosha_popovich_friendship"
+    ],
+    [
+      "finist_friendship"
+    ]
+  ]
+}

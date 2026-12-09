@@ -41,10 +41,27 @@ public final class GreatLighthousePiece extends StructurePiece {
             case GLASS -> LighthouseBlocks.LUMINOUS_GLASS.get().defaultBlockState();
             case LANTERN -> LighthouseBlocks.LANTERN.get().defaultBlockState();
             case CORE -> LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.MONUMENT,plan.version()>=2);
+            case AUX_CORE -> LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.SATELLITE,true);
             case CRYSTAL_UP -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.UP);
             case CRYSTAL_DOWN -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.DOWN);
         };
     }
+    /** Only the manual command can replace terrain or clear the planned walkable interior. */
+    public LighthousePlan.Column manualColumn(int x,int z){return plan.column(x-origin.getX(),z-origin.getZ());}
+    public boolean manualAffects(LighthousePlan.Column c,int y){
+        int dy=y-origin.getY();
+        if(plan.material(c,dy)!=null)return true;
+        if(plan.version()>=4&&LighthousePlan.crownRamp(c.x(),c.z())&&dy>=94&&dy<=104)return true;
+        if(dy>=1&&dy<=123&&c.r()< (dy<=12?22-dy*.5:dy<=99?16:21))return true;
+        if(dy>=1&&dy<=11&&c.x()>0&&c.x()<=27&&Math.abs(c.z())<=4)return true;
+        if(dy>=82&&dy<=92&&c.bridge()&&Math.abs(c.z())<=4)return true;
+        return c.spiralY()>=0&&dy>c.spiralY()&&dy<=c.spiralY()+4&&Math.abs(c.spiralOffset())<5;
+    }
+    public BlockState manualState(LighthousePlan.Column c,int y){
+        var material=plan.material(c,y-origin.getY());
+        return material==null?Blocks.AIR.defaultBlockState():state(material);
+    }
+
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,
                                      RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         if(!world.getLevel().dimension().equals(Level.END))return;

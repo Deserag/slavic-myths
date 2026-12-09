@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:learn_first_skill",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.equip_four_skills.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.equip_four_skills.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "slavicmyths:tab_stories",
+  "display": {
+    "icon": {
+      "id": "minecraft:bread"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.friends_of_tales.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.friends_of_tales.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "friend_domovoy": {
+      "trigger": "minecraft:impossible"
+    },
+    "friend_of_bayun": {
+      "trigger": "minecraft:impossible"
+    },
+    "trusted_by_yaga": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "friend_domovoy"
+    ],
+    [
+      "friend_of_bayun"
+    ],
+    [
+      "trusted_by_yaga"
+    ]
+  ]
+}

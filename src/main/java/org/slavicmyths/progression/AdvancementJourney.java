@@ -18,18 +18,38 @@ public final class AdvancementJourney {
     public static void conversation(ServerPlayer p){award(p,"tales_come_alive");}
 
     /** Exact completed fermentation fact, including when its starter is offline. */
-    public static boolean beerReady(ServerLevel w,UUID owner){
+    public static boolean beerReady(ServerLevel w,UUID owner,String beverage){
         if(owner==null)return false;
         var data=org.slavicmyths.tales.TaleData.get(w);if(!data.compatible())return false;
-        data.player(owner).putBoolean("JourneyBeerPending",true);data.setDirty();
+        var record=data.player(owner);
+        record.putBoolean("JourneyBeerPending",true);
+        var pending=record.getCompound("JourneyBeerVarieties");
+        pending.putBoolean(beverage,true);record.put("JourneyBeerVarieties",pending);data.setDirty();
         var p=w.getServer().getPlayerList().getPlayer(owner);if(p!=null)deliverBeer(p);return true;
     }
     public static void deliverBeer(ServerPlayer p){
         if(!AdvancementMilestones.eligible(p))return;
         var data=org.slavicmyths.tales.TaleData.get(p.serverLevel());if(!data.compatible())return;var n=data.player(p.getUUID());
-        if(!n.getBoolean("JourneyBeerPending"))return;
-        award(p,"self_brewed_beer");
-        if(Knowledge.knows(p,"self_brewed_beer")){n.remove("JourneyBeerPending");data.setDirty();}
+        if(n.getBoolean("JourneyBeerPending")){
+            award(p,"self_brewed_beer");
+            if(Knowledge.knows(p,"self_brewed_beer")){n.remove("JourneyBeerPending");data.setDirty();}
+        }
+        var pending=n.getCompound("JourneyBeerVarieties");
+        for(String beer:java.util.List.copyOf(pending.getAllKeys())){
+            String target;
+            if(java.util.Arrays.asList(org.slavicmyths.brewing.Brewing.BEERS).contains(beer))target="brew_classic_beers";
+            else {
+                var drink=org.slavicmyths.brewing.DrinkCatalog.get(beer);
+                if(drink==null||drink.kind()!=org.slavicmyths.brewing.DrinkCatalog.Kind.BEER){pending.remove(beer);data.setDirty();continue;}
+                target="brew_special_beers";
+            }
+            RegionalAdvancements.criterion(p,target,beer);
+            var holder=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",target));
+            if(holder!=null&&holder.value().criteria().containsKey(beer)&&com.google.common.collect.Iterables.contains(p.getAdvancements().getOrStartProgress(holder).getCompletedCriteria(),beer)){
+                pending.remove(beer);data.setDirty();
+            }
+        }
+        if(pending.isEmpty())n.remove("JourneyBeerVarieties");
     }
     public static BlockPos plantingPosition(UseOnContext c){if(!(c.getPlayer() instanceof ServerPlayer)||!(c.getItemInHand().getItem() instanceof net.minecraft.world.item.BlockItem seed)||!(seed.getBlock() instanceof CropBlock)||!BuiltInRegistries.BLOCK.getKey(seed.getBlock()).getNamespace().equals("slavicmyths"))return null;return new BlockPlaceContext(c).getClickedPos().immutable();}
     private static String cropKey(ServerPlayer p,BlockPos pos){return p.level().dimension().location()+"/"+pos.asLong();}
@@ -44,7 +64,7 @@ public final class AdvancementJourney {
     public static void harvested(ServerPlayer p,BlockPos pos,BlockState before,boolean removed){
         if(!removed||!(before.getBlock() instanceof CropBlock))return;
         var records=crops(p);String key=cropKey(p,pos),planted=records.getString(key);records.remove(key);
-        if(before.getBlock() instanceof CropBlock crop&&crop.isMaxAge(before)&&planted.equals(BuiltInRegistries.BLOCK.getKey(crop).toString()))award(p,"own_harvest");
+        if(before.getBlock() instanceof CropBlock crop&&crop.isMaxAge(before)&&planted.equals(BuiltInRegistries.BLOCK.getKey(crop).toString())){award(p,"own_harvest");RegionalAdvancements.criterion(p,"farm_all_crops",BuiltInRegistries.BLOCK.getKey(crop).getPath());}
     }
     /** Called by the book's existing 1 Hz moved-position loaded-start sampler. */
     public static void structure(ServerPlayer p,StructureStart start){

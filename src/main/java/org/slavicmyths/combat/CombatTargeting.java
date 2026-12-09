@@ -25,7 +25,7 @@ public final class CombatTargeting {
     public static boolean sceneProtected(LivingEntity e){return EntityEncounterPolicy.sceneProtected(e,STORY);}
     public static boolean bossMode(LivingEntity e){return EntityEncounterPolicy.bossMode(e);}
     public static Intent intent(LivingEntity e){
-        if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
+        if(e.getPersistentData().hasUUID("MageSummonOwner")||e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
         if(e instanceof NativeEncounterCombatIntent encounter)return encounter.encounterCombatIntent();
         if(e.getType().is(PROXY))return Intent.NEUTRAL;
         // Explicit biome roles precede Enemy/tag fallbacks. Traits must not provoke neutrals.

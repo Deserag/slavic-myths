@@ -12,7 +12,7 @@ public final class ClassEquipmentPolicy {
             var ultimate = ClassUltimates.selected(ClassState.data(player));
             if (skill != null && skill.kind() == ClassDefinitions.Kind.ACTIVE)
                 duration = org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(
-                        server, "class_" + id, skill.base().equals("vedun"), duration);
+                        server, "class_" + id, (skill.base().equals("vedun")||skill.base().equals(MageClasses.BASE)), duration);
             else if (ultimate != null && ultimate.skill().equals(id))
                 duration = org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(
                         server, "class_" + id, ultimate.base().equals("vedun"), duration);

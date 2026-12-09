@@ -1,0 +1,94 @@
+{
+  "parent": "slavicmyths:own_harvest",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:rye_grain"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.farm_all_crops.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.farm_all_crops.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rye_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "barley_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "oat_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "turnip_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "cabbage_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "pea_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "flax_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "garlic_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "horseradish_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "black_radish_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "mustard_crop": {
+      "trigger": "minecraft:impossible"
+    },
+    "onion_crop": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "rye_crop"
+    ],
+    [
+      "barley_crop"
+    ],
+    [
+      "oat_crop"
+    ],
+    [
+      "turnip_crop"
+    ],
+    [
+      "cabbage_crop"
+    ],
+    [
+      "pea_crop"
+    ],
+    [
+      "flax_crop"
+    ],
+    [
+      "garlic_crop"
+    ],
+    [
+      "horseradish_crop"
+    ],
+    [
+      "black_radish_crop"
+    ],
+    [
+      "mustard_crop"
+    ],
+    [
+      "onion_crop"
+    ]
+  ]
+}

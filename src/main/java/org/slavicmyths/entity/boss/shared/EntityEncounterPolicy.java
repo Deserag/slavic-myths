@@ -11,6 +11,7 @@ public final class EntityEncounterPolicy {
     private EntityEncounterPolicy() {}
     /** Explicit dynamic gates precede static hostile tags. No target selectors are added here. */
     public static boolean sceneProtected(LivingEntity e, TagKey<EntityType<?>> story){
+        if(e instanceof org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian)return true;
         if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress)return true;
         if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return !q.active();
         if(e instanceof LandSpiritEntity s&&(s.morState()==1||s.morConcealed()))return true;
@@ -30,6 +31,7 @@ public final class EntityEncounterPolicy {
         return e.getType().is(story)||e.getPersistentData().getBoolean("HeroRecalling")||e.getPersistentData().getBoolean("HeroSpent")||org.slavicmyths.kalin.KalinParty.recovering(e);
     }
     public static boolean bossMode(LivingEntity e){
+        if(e instanceof org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian g)return g.fighting();
         if(e instanceof org.slavicmyths.entity.boss.badlands.kingdom.CopperMistress b)return b.fighting();
         if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.IceQueen q)return q.active();
         if(org.slavicmyths.entity.boss.mor.higher.HigherMor.higher(e))return true;

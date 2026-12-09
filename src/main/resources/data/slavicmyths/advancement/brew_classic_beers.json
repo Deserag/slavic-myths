@@ -1,0 +1,70 @@
+{
+  "parent": "slavicmyths:self_brewed_beer",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:light_beer_mug"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.brew_classic_beers.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.brew_classic_beers.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "light_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "dark_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "hopped_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "honey_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "forest_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "thunder_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "veles_dark_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "witch_berry_beer": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "light_beer"
+    ],
+    [
+      "dark_beer"
+    ],
+    [
+      "hopped_beer"
+    ],
+    [
+      "honey_beer"
+    ],
+    [
+      "forest_beer"
+    ],
+    [
+      "thunder_beer"
+    ],
+    [
+      "veles_dark_beer"
+    ],
+    [
+      "witch_berry_beer"
+    ]
+  ]
+}

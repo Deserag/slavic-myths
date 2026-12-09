@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_kurgan_voevoda",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_kladovik"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_kladovik.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_kladovik.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

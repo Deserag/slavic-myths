@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.tryaseya.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:tryaseya"
+  ],
+  "advancements": [],
+  "links": []
+}

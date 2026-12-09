@@ -13,7 +13,7 @@
   "parent": "slavicmyths:mor_invitation",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_mor_story_complete"
     },
     "frame": "challenge",
     "show_toast": true,

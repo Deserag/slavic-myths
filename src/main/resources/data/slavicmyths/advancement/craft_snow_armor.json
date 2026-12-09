@@ -1,0 +1,119 @@
+{
+  "parent": "slavicmyths:conquer_winter",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_craft_snow_armor"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_snow_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_snow_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "snow_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:snow_helmet",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "snow_chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:snow_chestplate",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "snow_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:snow_leggings",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "snow_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:snow_boots",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "snow_helmet"
+    ],
+    [
+      "snow_chestplate"
+    ],
+    [
+      "snow_leggings"
+    ],
+    [
+      "snow_boots"
+    ]
+  ],
+  "rewards": {}
+}

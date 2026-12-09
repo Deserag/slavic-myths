@@ -1,0 +1,154 @@
+[
+  {
+    "id": "craft_earth_world",
+    "title": [
+      "Хранитель земного царства",
+      "Guardian of the Earthly Realm"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части брони земного мира.",
+      "Craft each of the four Earth World armor pieces yourself."
+    ],
+    "icon": "achievement_icon_craft_earth_world",
+    "recipes": [
+      "earth_world_helmet",
+      "earth_world_chestplate",
+      "earth_world_leggings",
+      "earth_world_boots"
+    ],
+    "parent": "earth_world_bosses"
+  },
+  {
+    "id": "craft_sisters_armor",
+    "title": [
+      "Склонивший бедствия на колени",
+      "Calamities brought to their knees"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте шлем Ледеи, нагрудник Гнетеи, поножи Агнеи и сапоги Трясеи.",
+      "Forge Ledeya's helmet, Gneteya's chestplate, Agneya's leggings and Tryaseya's boots yourself."
+    ],
+    "icon": "achievement_icon_craft_sisters_armor",
+    "recipes": [
+      "ledeya_helmet",
+      "gneteya_chestplate",
+      "agneya_leggings",
+      "tryaseya_boots"
+    ],
+    "parent": "conquer_sisters"
+  },
+  {
+    "id": "craft_snow_armor",
+    "title": [
+      "Закалённый снегом",
+      "Tempered by Snow"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части снежного комплекта.",
+      "Craft all four pieces of the Snow armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_snow_armor",
+    "recipes": [
+      "snow_helmet",
+      "snow_chestplate",
+      "snow_leggings",
+      "snow_boots"
+    ],
+    "parent": "conquer_winter"
+  },
+  {
+    "id": "craft_desert_armor",
+    "title": [
+      "Облачение солнечного владыки",
+      "Raiment of the Sun Lord"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части комплекта солнечного владыки.",
+      "Craft all four pieces of the Sun Lord armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_desert_armor",
+    "recipes": [
+      "desert_helmet",
+      "desert_chestplate",
+      "desert_leggings",
+      "desert_boots"
+    ],
+    "parent": "conquer_desert"
+  },
+  {
+    "id": "craft_steppe_armor",
+    "title": [
+      "Доспехи вольной степи",
+      "Armor of the Free Steppe"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части степного комплекта.",
+      "Craft all four pieces of the Steppe armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_steppe_armor",
+    "recipes": [
+      "steppe_helmet",
+      "steppe_chestplate",
+      "steppe_leggings",
+      "steppe_boots"
+    ],
+    "parent": "conquer_savanna"
+  },
+  {
+    "id": "craft_malachite_armor",
+    "title": [
+      "Малахитовый венец",
+      "Malachite Crown"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части малахитового комплекта.",
+      "Craft all four pieces of the Malachite armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_malachite_armor",
+    "recipes": [
+      "malachite_helmet",
+      "malachite_chestplate",
+      "malachite_leggings",
+      "malachite_boots"
+    ],
+    "parent": "conquer_badlands"
+  },
+  {
+    "id": "craft_zhara_armor",
+    "title": [
+      "Закалённый жаром",
+      "Tempered by Fire"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части жарового алатырного комплекта.",
+      "Craft all four pieces of the Heat Alatyr armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_zhara_armor",
+    "recipes": [
+      "zhara_helmet",
+      "zhara_chestplate",
+      "zhara_leggings",
+      "zhara_boots"
+    ],
+    "parent": "conquer_nether"
+  },
+  {
+    "id": "craft_marine_armor",
+    "title": [
+      "Доспехи морских владык",
+      "Armor of the Sea Lords"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте шлем прилива, нагрудник глубин, штормовые поножи и водоходные сапоги.",
+      "Craft all four pieces of the marine armor set yourself."
+    ],
+    "icon": "achievement_icon_craft_marine_armor",
+    "recipes": [
+      "tide_helmet",
+      "abyss_chestplate",
+      "storm_leggings",
+      "waterwalk_boots"
+    ],
+    "parent": "conquer_seas"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "navya",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.navya_grove",
+  "icon": "minecraft:soul_soil",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:navya_grove"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:tab_combat",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_maslenitsa"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_maslenitsa.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_maslenitsa.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

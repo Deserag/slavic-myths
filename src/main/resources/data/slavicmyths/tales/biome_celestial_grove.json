@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.celestial_grove",
+  "icon": "minecraft:end_stone",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:celestial_grove"
+  ],
+  "advancements": [],
+  "links": []
+}

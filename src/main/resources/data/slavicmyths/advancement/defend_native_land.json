@@ -1,0 +1,124 @@
+{
+  "parent": "slavicmyths:defeat_kalin",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_defend_native_land"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.defend_native_land.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.defend_native_land.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_leshy": {
+      "trigger": "minecraft:impossible"
+    },
+    "without_ataman": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_depth_master": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_nightingale": {
+      "trigger": "minecraft:impossible"
+    },
+    "extinguish_the_barn": {
+      "trigger": "minecraft:impossible"
+    },
+    "silver_remedy": {
+      "trigger": "minecraft:impossible"
+    },
+    "fire_in_the_sky": {
+      "trigger": "minecraft:impossible"
+    },
+    "catch_the_wind": {
+      "trigger": "minecraft:impossible"
+    },
+    "name_your_misfortune": {
+      "trigger": "minecraft:impossible"
+    },
+    "steppe_champion": {
+      "trigger": "minecraft:impossible"
+    },
+    "curse_resolved": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_gorynych": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_idolishche": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_marinka": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_skim": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_kartaus": {
+      "trigger": "minecraft:impossible"
+    },
+    "defeat_kalin": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_leshy"
+    ],
+    [
+      "without_ataman"
+    ],
+    [
+      "defeat_depth_master"
+    ],
+    [
+      "defeat_nightingale"
+    ],
+    [
+      "extinguish_the_barn"
+    ],
+    [
+      "silver_remedy"
+    ],
+    [
+      "fire_in_the_sky"
+    ],
+    [
+      "catch_the_wind"
+    ],
+    [
+      "name_your_misfortune"
+    ],
+    [
+      "steppe_champion"
+    ],
+    [
+      "curse_resolved"
+    ],
+    [
+      "defeat_gorynych"
+    ],
+    [
+      "defeat_idolishche"
+    ],
+    [
+      "defeat_marinka"
+    ],
+    [
+      "defeat_skim"
+    ],
+    [
+      "defeat_kartaus"
+    ],
+    [
+      "defeat_kalin"
+    ]
+  ]
+}

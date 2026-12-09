@@ -1,0 +1,34 @@
+{
+  "parent": "slavicmyths:brew_special_beers",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:fermentation_vat"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.master_brewer.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.master_brewer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brew_classic_beers": {
+      "trigger": "minecraft:impossible"
+    },
+    "brew_special_beers": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "brew_classic_beers"
+    ],
+    [
+      "brew_special_beers"
+    ]
+  ]
+}

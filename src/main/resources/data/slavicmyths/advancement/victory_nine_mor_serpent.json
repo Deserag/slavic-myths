@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_morovoy_fire_zmey",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_nine_mor_serpent"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_nine_mor_serpent.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_nine_mor_serpent.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

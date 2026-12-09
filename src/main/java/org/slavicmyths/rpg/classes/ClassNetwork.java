@@ -31,7 +31,7 @@ public final class ClassNetwork {
         if(!p.isAlive()||p.isSpectator()||i.id().length()>64||i.action()<CHOOSE_BASE||i.action()>ULTIMATE||i.action()==ACTIVATE&&(i.slot()<0||i.slot()>2))return false;
         long now=ClassState.now(p);var temp=p.getPersistentData();String gate=i.action()==ACTIVATE?"ClassSkillRequest"+i.slot()+"Until":"ClassRequestUntil";if(temp.getLong(gate)>now)return false;temp.putLong(gate,now+2);
         return switch(i.action()){
-            case CHOOSE_BASE -> ClassState.choose(p,i.id());
+            case CHOOSE_BASE -> ClassDefinitions.SELECTABLE_BASES.contains(i.id())&&ClassState.choose(p,i.id());
             case LEARN -> ClassState.learn(p,i.id());
             case EQUIP -> ClassState.equip(p,i.id(),i.slot());
             case ADVANCE -> ClassState.advance(p,i.id());

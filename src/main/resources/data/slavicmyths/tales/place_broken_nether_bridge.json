@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "tales.entry.place_broken_nether_bridge.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:broken_nether_bridge"
+  ],
+  "advancements": [],
+  "links": []
+}

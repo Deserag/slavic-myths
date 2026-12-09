@@ -25,6 +25,64 @@ public final class LighthouseQaTests {
     private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
 
     @GameTest(template="empty",timeoutTicks=200)
+    public static void manualGenerationPolicy(GameTestHelper t){
+        var w=t.getLevel();
+        var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
+        var dispatcher=w.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate great_lighthouse","slavicmyths dev generate great_lighthouse 5000 180 5000","slavicmyths dev generate great_lighthouse force","slavicmyths dev generate great_lighthouse force 5000 180 5000"}){
+            var parsed=dispatcher.parse(command,src);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"manual command not registered: "+command);
+        }
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.defaultOrigin(src).getY()==180,"Overworld default height");
+        var end=w.getServer().getLevel(Level.END);
+        check(end!=null&&org.slavicmyths.worldgen.LighthouseGenerationJobs.defaultOrigin(src.withLevel(end)).getY()==112,"End default height");
+        var piece=new GreatLighthousePiece(new BlockPos(0,180,0),570L);
+        check(piece.manualAffects(piece.manualColumn(0,0),180),"floor planned");
+        check(piece.manualAffects(piece.manualColumn(0,0),220)&&piece.manualState(piece.manualColumn(0,0),220).isAir(),"hollow shaft clearance");
+        check(!piece.manualAffects(piece.manualColumn(99,99),220),"outside actual footprint ignored");
+        check(piece.manualState(piece.manualColumn(0,0),292).is(LighthouseBlocks.CORE.get()),"manual heart");
+        check(piece.manualState(piece.manualColumn(2,0),292).getValue(LighthouseCoreBlock.SATELLITE),"manual auxiliary heart");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.END_STONE.defaultBlockState(),false),"natural End terrain");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState(),false),"mod End terrain");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIRT.defaultBlockState(),false),"Overworld terrain");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIAMOND_BLOCK.defaultBlockState(),false),"ordinary construction protected");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIAMOND_BLOCK.defaultBlockState(),true),"explicit force");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.CHEST.defaultBlockState(),true),"container protection");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.BEDROCK.defaultBlockState(),true),"bedrock protection");
+        System.out.println("LIGHTHOUSE_MANUAL_QA_PASS command registration, dimension defaults, footprint, natural terrain and force protections");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void manualResidentWithoutSurvivalPlayer(GameTestHelper t){
+        var w=t.getLevel();
+        var arena=t.absolutePos(new BlockPos(2,2,2));
+        var heart=arena.above(111);
+        var floor=arena.below();
+        var oldFloor=w.getBlockState(floor);var oldHeart=w.getBlockState(heart);var oldAux=w.getBlockState(heart.east(2));
+        var box=new net.minecraft.world.phys.AABB(arena).inflate(5);
+        var before=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().map(e->e.getUUID()).collect(java.util.stream.Collectors.toSet());
+        try{
+            w.setBlock(floor,Blocks.END_STONE_BRICKS.defaultBlockState(),3);
+            w.setBlock(heart,LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.MONUMENT,true),3);
+            w.setBlock(heart.east(2),LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.SATELLITE,true),3);
+            var auxiliary=(LighthouseCoreBlock.Tile)w.getBlockEntity(heart.east(2));
+            check(!auxiliary.spawnGuardianForCommand(w),"satellite cannot spawn guardian");
+            var tile=(LighthouseCoreBlock.Tile)w.getBlockEntity(heart);
+            check(tile.spawnGuardianForCommand(w),"manual owner creates guardian without survival player");
+            check(tile.spawnGuardianForCommand(w),"repeat command spawn idempotent");
+            var residents=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().filter(e->!before.contains(e.getUUID())).toList();
+            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2000,"one bound manual guardian");
+            check(residents.getFirst().home().equals(arena),"manual guardian home");
+            System.out.println("LIGHTHOUSE_MANUAL_RESIDENT_PASS Overworld central heart creates exactly one neutral guardian independently of survival players");
+        }finally{
+            for(var e:w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box))if(!before.contains(e.getUUID()))e.discard();
+            w.setBlock(heart,oldHeart,3);w.setBlock(heart.east(2),oldAux,3);w.setBlock(floor,oldFloor,3);
+        }
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
     public static void realCrystalLootAndHeart(GameTestHelper t){
         var world=t.getLevel();
         var pos=t.absolutePos(new BlockPos(2,2,2));
@@ -100,13 +158,31 @@ public final class LighthouseQaTests {
             check(world.isEmptyBlock(origin.offset(20,5,0)),"ground entrance blocked");
             check(world.isEmptyBlock(origin.offset(-20,85,0)),"upper entrance blocked");
             check(world.isEmptyBlock(origin.offset(0,40,0)),"tower shaft not hollow");
+            // Exercise the new physical connector and emitted light, not only plan math.
+            BlockPos previous=origin.offset(0,94,-11);
+            for(int x=0;x<=9;x++){
+                var tread=x==0?previous:origin.offset(x,LighthousePlan.crownRampFloor(x),-11);
+                world.getChunk(tread.getX()>>4,tread.getZ()>>4);
+                check(world.getBlockState(tread).isFaceSturdy(world,tread,Direction.UP),"missing crown tread "+tread);
+                check(world.isEmptyBlock(tread.above())&&world.isEmptyBlock(tread.above(2)),"blocked crown tread "+tread);
+                if(tread.getY()>previous.getY())check(world.isEmptyBlock(previous.above(3)),"blocked step headroom "+previous);
+                previous=tread;
+            }
+            for(var lightPos:new BlockPos[]{origin,origin.offset(7,0,7),origin.offset(7,100,7),origin.offset(5,LighthousePlan.crownRampFloor(5),-12)}){
+                world.getChunk(lightPos.getX()>>4,lightPos.getZ()>>4);
+                check(world.getBlockState(lightPos).getLightEmission()>=12,"missing permanent light "+lightPos);
+            }
             var core=origin.above(112);
             check(world.getBlockState(core).is(LighthouseBlocks.CORE.get()),"generated heart absent "+core);
             check(world.getBlockEntity(core) instanceof LighthouseCoreBlock.Tile tile&&tile.monument(),"generated optical crown missing");
+            for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)if(LighthousePlan.satellite(x,z)){
+                var sat=core.offset(x,0,z);world.getChunk(sat.getX()>>4,sat.getZ()>>4);
+                check(world.getBlockEntity(sat) instanceof LighthouseCoreBlock.Tile auxiliary&&auxiliary.satellite()&&!auxiliary.monument(),"auxiliary heart");
+            }
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"crown exceeds world height");
             check(world.isEmptyBlock(origin.offset(25,125,25)),"animated ring must not have physical collision");
             System.out.println("LIGHTHOUSE_QA_PASS physical native End structure seed="+world.getSeed()+" chunk="+cp+" origin="+origin+" sampled="+sampled+" core="+core+" bbox="+piece.getBoundingBox());
-            org.slavicmyths.entity.boss.end.lighthouse.GuardianNativeQA.run(world,origin, (LighthouseCoreBlock.Tile)world.getBlockEntity(core));
+            GuardianNativeQA.run(world,origin, (LighthouseCoreBlock.Tile)world.getBlockEntity(core));
             t.succeed();return;
         }
         throw new GameTestAssertException("No accepted lighthouse in bounded 17x17 placement grid seed="+world.getSeed()+" sampled="+sampled);

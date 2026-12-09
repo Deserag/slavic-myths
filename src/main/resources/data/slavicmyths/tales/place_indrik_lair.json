@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "badlands",
+  "section": "landmarks",
+  "title": "tales.entry.place_indrik_lair.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:indrik_lair"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -119,7 +119,7 @@ public final class CinderMob extends PathfinderMob implements NativeBiomeCombatI
    }
    ServerPlayer winner=source.getEntity() instanceof ServerPlayer p?p:getKillCredit() instanceof ServerPlayer p?p:null;
    if(winner!=null){var pin=org.slavicmyths.losthalls.BossRewardInbox.prepare(level.getServer(),"zharenitsa:"+level.dimension().location()+":"+home.asLong(),"zharenitsa_head",winner.getUUID(),0,level.getServer().overworld().getGameTime());if(pin==null)return;}
-   if(!CinderEncounters.get(level).claim(home.asLong(),getUUID()))return;if(winner==null)spawnAtLocation(CinderBlocks.get("zharenitsa_head").asItem());spawnAtLocation(new ItemStack(ZharenitsaSeals.SEAL.get(),4+random.nextInt(3)));spawnAtLocation(CinderContent.RUNE.get());
+   if(!CinderEncounters.get(level).claim(home.asLong(),getUUID()))return;if(winner!=null&&source.getEntity()==winner&&org.slavicmyths.progression.AdvancementMilestones.combatDeath(source))org.slavicmyths.progression.RegionalAdvancements.complete(winner,"zharenitsa");if(winner==null)spawnAtLocation(CinderBlocks.get("zharenitsa_head").asItem());spawnAtLocation(new ItemStack(ZharenitsaSeals.SEAL.get(),4+random.nextInt(3)));spawnAtLocation(CinderContent.RUNE.get());
    var soul=new ItemStack(org.slavicmyths.content.runes.RuneFoundation.item("soul"));var tag=new CompoundTag();tag.putBoolean("slavicmyths_infected_medium",true);soul.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));soul.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.translatable("item.slavicmyths.infected_medium_soul"));spawnAtLocation(soul);
   }
  }

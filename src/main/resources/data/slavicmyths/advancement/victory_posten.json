@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_magma_lord",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_posten"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_posten.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_posten.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

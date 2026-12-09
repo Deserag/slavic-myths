@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:conquer_depths",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_earth_world_bosses"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.earth_world_bosses.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.earth_world_bosses.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat_gorynych": {
+      "trigger": "minecraft:impossible"
+    },
+    "great_poloz_fall": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_aspid": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_deep_sea_serpent": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defeat_gorynych"
+    ],
+    [
+      "great_poloz_fall"
+    ],
+    [
+      "victory_aspid"
+    ],
+    [
+      "victory_deep_sea_serpent"
+    ]
+  ]
+}

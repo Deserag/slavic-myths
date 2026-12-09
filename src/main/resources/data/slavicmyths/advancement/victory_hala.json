@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_sand_king",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_hala"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_hala.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_hala.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

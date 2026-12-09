@@ -1,0 +1,566 @@
+[
+  {
+    "id": "guest_of_yaga",
+    "concept": "Избушка на курьих ножках и Яга"
+  },
+  {
+    "id": "trusted_by_yaga",
+    "concept": "Яга и знак доверия"
+  },
+  {
+    "id": "yaga_thread_earned",
+    "concept": "Яга и путеводная нить"
+  },
+  {
+    "id": "talk_to_bayun",
+    "concept": "Кот Баюн и реплика"
+  },
+  {
+    "id": "bayun_new_tale",
+    "concept": "Баюн рассказывает сказание"
+  },
+  {
+    "id": "friend_of_bayun",
+    "concept": "Баюн и сердце"
+  },
+  {
+    "id": "mor_invitation",
+    "concept": "Моровая печать"
+  },
+  {
+    "id": "mor_story_complete",
+    "concept": "Рассечённая печать Мора"
+  },
+  {
+    "id": "victory_auka",
+    "concept": "Хозяин больше не вернётся",
+    "group": "combat",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "6dc65639327fd111af1fb377fffe195283d779e8"
+  },
+  {
+    "id": "victory_winter_owl",
+    "concept": "Крылья зимы",
+    "group": "combat",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "f2a3a13f0fd6c1415c889da3239e753f94c6886e"
+  },
+  {
+    "id": "victory_northern_wolverine",
+    "concept": "Клыки вечной стужи",
+    "group": "combat",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "b738ff3e2b5d69e14218b67882eee4fa920e09bf"
+  },
+  {
+    "id": "victory_ship_captain",
+    "concept": "Последний ледяной рейс",
+    "group": "combat",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "6b1985ee25579fe5495aa494f541fa3fffb07da6"
+  },
+  {
+    "id": "victory_ice_queen",
+    "concept": "Растаявшая корона",
+    "group": "combat",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "c4f721a573953bf0b3930b52c838d343035fd5fb"
+  },
+  {
+    "id": "conquer_winter",
+    "concept": "Сильнее вечной зимы",
+    "group": "combat",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "0aaac732c30c9da0c1416ca457df1b6811553a43"
+  },
+  {
+    "id": "victory_sand_king",
+    "concept": "Песчаный трон опустел",
+    "group": "combat",
+    "approvedSheetIndex": 7,
+    "gitBlobSha": "d36c903e3bf81bc3190758faaec307f6db7986ec"
+  },
+  {
+    "id": "victory_hala",
+    "concept": "Гнев песков",
+    "group": "combat",
+    "approvedSheetIndex": 8,
+    "gitBlobSha": "a624efab496e4013d1f2379ea2cdcfa93f163d43"
+  },
+  {
+    "id": "victory_indrik_zmey",
+    "concept": "Древний змей повержен",
+    "group": "combat",
+    "approvedSheetIndex": 9,
+    "gitBlobSha": "d110cd698837495c6390a1758df178bfc3d9f765"
+  },
+  {
+    "id": "victory_lamya",
+    "concept": "Кошмар среди барханов",
+    "group": "combat",
+    "approvedSheetIndex": 10,
+    "gitBlobSha": "93b1820405227619f064f729c81e0ff67e883b41"
+  },
+  {
+    "id": "victory_ant_queen",
+    "concept": "Павшая колония",
+    "group": "combat",
+    "approvedSheetIndex": 11,
+    "gitBlobSha": "73eac925a60de5a7f69953af27dfb87ee6e7783a"
+  },
+  {
+    "id": "victory_storm_idol",
+    "concept": "Разбитый идол",
+    "group": "combat",
+    "approvedSheetIndex": 12,
+    "gitBlobSha": "ff8ac6a7fb0c7b8093b22c4b55d1fdabf0b276eb"
+  },
+  {
+    "id": "conquer_desert",
+    "concept": "Покоритель песчаного царства",
+    "group": "combat",
+    "approvedSheetIndex": 13,
+    "gitBlobSha": "abc83b084df255c2b6a9042ead41db71e799f4b4"
+  },
+  {
+    "id": "victory_skarapeya",
+    "concept": "Последний яд",
+    "group": "combat",
+    "approvedSheetIndex": 14,
+    "gitBlobSha": "f91b4657aa791f98c3fca245140a37f42ab9f6fe"
+  },
+  {
+    "id": "victory_div",
+    "concept": "Дикий крик",
+    "group": "combat",
+    "approvedSheetIndex": 15,
+    "gitBlobSha": "be7f2684bea157b70b5c6530ce73cc3b0cc1a809"
+  },
+  {
+    "id": "victory_polkan",
+    "concept": "Сломанное копьё",
+    "group": "combat",
+    "approvedSheetIndex": 16,
+    "gitBlobSha": "8be800c354347585e942f866b3fc113d71eb49c2"
+  },
+  {
+    "id": "conquer_savanna",
+    "concept": "Гроза бескрайней степи",
+    "group": "combat",
+    "approvedSheetIndex": 17,
+    "gitBlobSha": "43b8646241a830dc39da37d8d33253350ca9f609"
+  },
+  {
+    "id": "victory_great_griffon_vulture",
+    "concept": "Падение с небес",
+    "group": "combat",
+    "approvedSheetIndex": 18,
+    "gitBlobSha": "96aeea00e864ca6502d5e8d518ce674570f13d8a"
+  },
+  {
+    "id": "victory_clay_ivanushka",
+    "concept": "Разбитая глина",
+    "group": "combat",
+    "approvedSheetIndex": 19,
+    "gitBlobSha": "3d4b7957f09b1e62177adcf822176d9aa1ac54c3"
+  },
+  {
+    "id": "victory_basilisk",
+    "concept": "Каменный взгляд",
+    "group": "combat",
+    "approvedSheetIndex": 20,
+    "gitBlobSha": "401cbdd9f07b3894d43bc68c3f660b3a565d1fa6"
+  },
+  {
+    "id": "victory_aspid",
+    "concept": "Змеиное пламя",
+    "group": "combat",
+    "approvedSheetIndex": 21,
+    "gitBlobSha": "af6b42b79773739c0fb8304e67d245bc4b2f5447"
+  },
+  {
+    "id": "conquer_badlands",
+    "concept": "Владыка каменных земель",
+    "group": "combat",
+    "approvedSheetIndex": 22,
+    "gitBlobSha": "cf95c2658295ae2845732738a7f5a140e8789d5f"
+  },
+  {
+    "id": "victory_tsar_pike",
+    "concept": "Без короны и чешуи",
+    "group": "combat",
+    "approvedSheetIndex": 23,
+    "gitBlobSha": "4c4f61cf4f7ec2546d79e0731863ebd98134eb8a"
+  },
+  {
+    "id": "victory_deep_sea_serpent",
+    "concept": "Ужас морских глубин",
+    "group": "combat",
+    "approvedSheetIndex": 24,
+    "gitBlobSha": "c53dcf396cd616fe5bd66acd0c0c6f94ff66a198"
+  },
+  {
+    "id": "victory_zhelva",
+    "concept": "Расколотый панцирь",
+    "group": "combat",
+    "approvedSheetIndex": 25,
+    "gitBlobSha": "f353813168d2a341fe4484577eb5d49d6a7eda1e"
+  },
+  {
+    "id": "victory_pharaohka_leader",
+    "concept": "Последняя песнь моря",
+    "group": "combat",
+    "approvedSheetIndex": 26,
+    "gitBlobSha": "111e182aa3325f58c25f9f1b6c0a1e75e0273545"
+  },
+  {
+    "id": "victory_stratim_bird",
+    "concept": "Морское небо",
+    "group": "combat",
+    "approvedSheetIndex": 27,
+    "gitBlobSha": "e7da0a618415dfab2d8ca6743ceee6ab62fb3d39"
+  },
+  {
+    "id": "victory_ocean_zmey",
+    "concept": "Буря утихла",
+    "group": "combat",
+    "approvedSheetIndex": 28,
+    "gitBlobSha": "45fc2da99d1e2f016f9bfbf99c0d45167f5137c7"
+  },
+  {
+    "id": "conquer_seas",
+    "concept": "Властелин семи морей",
+    "group": "combat",
+    "approvedSheetIndex": 29,
+    "gitBlobSha": "e6230742cf265033e367860e0b7c8913ce17bc3b"
+  },
+  {
+    "id": "victory_kurgan_voevoda",
+    "concept": "Воевода обрёл покой",
+    "group": "combat",
+    "approvedSheetIndex": 30,
+    "gitBlobSha": "816c9d84a1ff1981337285b85433e8902b165a7c"
+  },
+  {
+    "id": "victory_kladovik",
+    "concept": "Страж сокровищ",
+    "group": "combat",
+    "approvedSheetIndex": 31,
+    "gitBlobSha": "279a0e2ec0fb5e7dfe4dfb6f3f2f79cbb8b47ddb"
+  },
+  {
+    "id": "victory_large_podzemnik",
+    "concept": "Подземный исполин",
+    "group": "combat",
+    "approvedSheetIndex": 32,
+    "gitBlobSha": "7a42dcde80bf4a21742131910280eae27ec50fea"
+  },
+  {
+    "id": "victory_extinguished_flame_guardian",
+    "concept": "Очищенное сердце огня",
+    "group": "combat",
+    "approvedSheetIndex": 33,
+    "gitBlobSha": "56ac714537089df4440154808d612bf6cce7a0d6"
+  },
+  {
+    "id": "victory_defiled_spring_keeper",
+    "concept": "Возвращение чистой воды",
+    "group": "combat",
+    "approvedSheetIndex": 34,
+    "gitBlobSha": "6193c0ffb4cc00fe067be3e64ecf59c9c8a2035b"
+  },
+  {
+    "id": "conquer_depths",
+    "concept": "Тот, кому покорились глубины",
+    "group": "combat",
+    "approvedSheetIndex": 35,
+    "gitBlobSha": "771f0bd2ad62833ac9f422775c3ced4fb271b19e"
+  },
+  {
+    "id": "victory_gneteya",
+    "concept": "Гнёт рассеян",
+    "group": "combat",
+    "approvedSheetIndex": 36,
+    "gitBlobSha": "d01f25d85754cd912391d62606bfd603a4088aff"
+  },
+  {
+    "id": "victory_tryaseya",
+    "concept": "Дрожь унялась",
+    "group": "combat",
+    "approvedSheetIndex": 37,
+    "gitBlobSha": "4334cd7b39ec1972bde43a94b91fd73202ad47c1"
+  },
+  {
+    "id": "victory_ledeya",
+    "concept": "Лёд растаял",
+    "group": "combat",
+    "approvedSheetIndex": 38,
+    "gitBlobSha": "3b12d88ef8cceef2302626782ee277bf1fb8fc86"
+  },
+  {
+    "id": "victory_agneya",
+    "concept": "Жар отступил",
+    "group": "combat",
+    "approvedSheetIndex": 39,
+    "gitBlobSha": "c73bc6d48c768bf5eb7f10c05cfe4fd1f9fa1a8a"
+  },
+  {
+    "id": "victory_neveya",
+    "concept": "Невеяна беда",
+    "group": "combat",
+    "approvedSheetIndex": 40,
+    "gitBlobSha": "73a1c921decc39b55b5e677789525996a47c0a20"
+  },
+  {
+    "id": "victory_lomeya",
+    "concept": "Кости больше не ломит",
+    "group": "combat",
+    "approvedSheetIndex": 41,
+    "gitBlobSha": "6a970bd072a3ecbbaa8ddf045c3f24cd4f1abd1c"
+  },
+  {
+    "id": "victory_gluheya",
+    "concept": "Вернувшийся голос",
+    "group": "combat",
+    "approvedSheetIndex": 42,
+    "gitBlobSha": "703c42f7060325788ac37c4cf70219475c105d00"
+  },
+  {
+    "id": "conquer_sisters",
+    "concept": "Конец лихорадкам",
+    "group": "combat",
+    "approvedSheetIndex": 43,
+    "gitBlobSha": "bbc68805199abb99cdad52db3b6b406ded5bd520"
+  },
+  {
+    "id": "victory_viy",
+    "concept": "Не поднимая век",
+    "group": "combat",
+    "approvedSheetIndex": 44,
+    "gitBlobSha": "163aa9de5ba9c0fb27bb32f4b64d2f540409ddad"
+  },
+  {
+    "id": "conquer_calamities",
+    "concept": "Избавитель от бедствий",
+    "group": "combat",
+    "approvedSheetIndex": 45,
+    "gitBlobSha": "bec4bd64b3168e66babe81a89358b70447111e99"
+  },
+  {
+    "id": "victory_morovoy_raven",
+    "concept": "Чёрные крылья пали",
+    "group": "combat",
+    "approvedSheetIndex": 46,
+    "gitBlobSha": "ac9601f998ac0b056db4810c48812ce284da440c"
+  },
+  {
+    "id": "victory_morovoy_fire_zmey",
+    "concept": "Погасшее моровое пламя",
+    "group": "combat",
+    "approvedSheetIndex": 47,
+    "gitBlobSha": "9df1d8696c7b9ce2a7a6fc48d0e9d66060a9fac1"
+  },
+  {
+    "id": "victory_nine_mor_serpent",
+    "concept": "Последний вестник",
+    "group": "combat",
+    "approvedSheetIndex": 48,
+    "gitBlobSha": "cb411d1dd1e5282ba4c3c3f7a76c366bd8c7fdbf"
+  },
+  {
+    "id": "conquer_mor",
+    "concept": "Наперекор Мору",
+    "group": "combat",
+    "approvedSheetIndex": 49,
+    "gitBlobSha": "ead583372ff1f4a3ef8103611045f947dd01f211"
+  },
+  {
+    "id": "victory_deadbog_master",
+    "concept": "Топь больше не властвует",
+    "group": "combat",
+    "approvedSheetIndex": 50,
+    "gitBlobSha": "a883aae112a5e1cd47404ab82796d98536a27967"
+  },
+  {
+    "id": "victory_grove_guardian",
+    "concept": "Покой мёртвой рощи",
+    "group": "combat",
+    "approvedSheetIndex": 51,
+    "gitBlobSha": "282bf00d115b84eb9353ad99806c0e1426eb96ff"
+  },
+  {
+    "id": "conquer_bog_nav",
+    "concept": "Страж границы миров",
+    "group": "combat",
+    "approvedSheetIndex": 52,
+    "gitBlobSha": "72d9bff11bf4ccbe912e3c650dbedf79773e2011"
+  },
+  {
+    "id": "victory_maslenitsa",
+    "concept": "Пепел праздника",
+    "group": "combat",
+    "approvedSheetIndex": 53,
+    "gitBlobSha": "627128d5e740e48dff84d8804c8e6befabcc1f29"
+  },
+  {
+    "id": "victory_kupala",
+    "concept": "Единство стихий",
+    "group": "combat",
+    "approvedSheetIndex": 54,
+    "gitBlobSha": "e927a7e021ebf002d8544fd18b78ca8bcf32ef09"
+  },
+  {
+    "id": "victory_dozhinnik",
+    "concept": "Жатва завершена",
+    "group": "combat",
+    "approvedSheetIndex": 55,
+    "gitBlobSha": "769e52663cc742623bcc8ad1c10200c10d203be4"
+  },
+  {
+    "id": "conquer_seasons",
+    "concept": "Хранитель годового круга",
+    "group": "combat",
+    "approvedSheetIndex": 56,
+    "gitBlobSha": "8903ff7e3f751216ce1c0456b7eb01fa6c9db8ab"
+  },
+  {
+    "id": "victory_cursed_mytar",
+    "concept": "Долг уплачен",
+    "group": "combat",
+    "approvedSheetIndex": 57,
+    "gitBlobSha": "f760814b024b280642911e6a488c17e3a0aec293"
+  },
+  {
+    "id": "victory_bauk",
+    "concept": "Ненасытный повержен",
+    "group": "combat",
+    "approvedSheetIndex": 58,
+    "gitBlobSha": "b7c5489aafd97fc34d3ac2371859689b44757dc3"
+  },
+  {
+    "id": "victory_morova_deva",
+    "concept": "Сорванная пелена",
+    "group": "combat",
+    "approvedSheetIndex": 59,
+    "gitBlobSha": "64485495c9858553b1f7f33615b818521da1c09b"
+  },
+  {
+    "id": "victory_trizna_prince",
+    "concept": "Последняя тризна",
+    "group": "combat",
+    "approvedSheetIndex": 60,
+    "gitBlobSha": "434f30cb9f783a9d0d5a66900dbba6b251e9d592"
+  },
+  {
+    "id": "victory_zharenitsa",
+    "concept": "Погасшая гарь",
+    "group": "combat",
+    "approvedSheetIndex": 61,
+    "gitBlobSha": "f017974a7285e6a252e3307b9f0a5d5e5d8a8923"
+  },
+  {
+    "id": "victory_magma_lord",
+    "concept": "Магма застыла",
+    "group": "combat",
+    "approvedSheetIndex": 62,
+    "gitBlobSha": "a500a858342b1a7e8b3139077711188a8565f0b5"
+  },
+  {
+    "id": "victory_posten",
+    "concept": "Хозяин больше не вернётся в Чертоги",
+    "group": "combat",
+    "approvedSheetIndex": 63,
+    "gitBlobSha": "1509b9bafc54a306d3c3d09df35e505870f2d5b6"
+  },
+  {
+    "id": "conquer_nether",
+    "concept": "Владыка преисподней",
+    "group": "combat",
+    "approvedSheetIndex": 64,
+    "gitBlobSha": "510ec4fc2587679288f4538bf3c632a42836398f"
+  },
+  {
+    "id": "victory_lighthouse_guardian",
+    "concept": "Свет больше не страшит",
+    "group": "combat",
+    "approvedSheetIndex": 65,
+    "gitBlobSha": "b31f704e8c2d681b2bcab76db038a9110761770d"
+  },
+  {
+    "id": "defend_native_land",
+    "concept": "Защитник земли родной",
+    "group": "combat",
+    "approvedSheetIndex": 66,
+    "gitBlobSha": "cf223336c8f134807f16d14efde3eb519f707038"
+  },
+  {
+    "id": "living_legend",
+    "concept": "Живая легенда",
+    "group": "combat",
+    "approvedSheetIndex": 67,
+    "gitBlobSha": "71496739778d4a5b214df63aea70ae8fb3a24349"
+  },
+  {
+    "id": "earth_world_bosses",
+    "concept": "Сила четырёх владык",
+    "group": "combat",
+    "approvedSheetIndex": 68,
+    "gitBlobSha": "0f281b5d043b295c348b5678b50cba004c3e8579"
+  },
+  {
+    "id": "craft_snow_armor",
+    "concept": "Закалённый снегом",
+    "group": "armor",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "cb539cea675d25e6680e7ee89d2c20fe1a7fc8ee"
+  },
+  {
+    "id": "craft_desert_armor",
+    "concept": "Облачение солнечного владыки",
+    "group": "armor",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "355f015178e05248ddaefc25835b8a1947cf9ddd"
+  },
+  {
+    "id": "craft_steppe_armor",
+    "concept": "Доспехи вольной степи",
+    "group": "armor",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "b0ec07db2255a809c5761ac315a0480df2854177"
+  },
+  {
+    "id": "craft_malachite_armor",
+    "concept": "Малахитовый венец",
+    "group": "armor",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "6e16e13494a7be9ec8126575b3a3316292a4a4ff"
+  },
+  {
+    "id": "craft_marine_armor",
+    "concept": "Доспехи морских владык",
+    "group": "armor",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "172bac8f6f1a703f5275387f086431d9951bebce"
+  },
+  {
+    "id": "craft_zhara_armor",
+    "concept": "Закалённый жаром",
+    "group": "armor",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "8bcd9805476fd2358244b87214363452b62b3d3b"
+  },
+  {
+    "id": "craft_sisters_armor",
+    "concept": "Склонивший бедствия на колени",
+    "group": "armor",
+    "approvedSheetIndex": 7,
+    "gitBlobSha": "86ba658396a1cd474831dfcc86bc422adb156dd9"
+  },
+  {
+    "id": "craft_earth_world",
+    "concept": "Хранитель земного царства",
+    "group": "armor",
+    "approvedSheetIndex": 8,
+    "gitBlobSha": "225b080c753430a673b0ae19ac57c56d53409e2d"
+  }
+]

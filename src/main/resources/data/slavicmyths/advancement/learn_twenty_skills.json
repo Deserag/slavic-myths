@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:learn_ten_skills",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.learn_twenty_skills.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.learn_twenty_skills.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

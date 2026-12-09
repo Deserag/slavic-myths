@@ -1,0 +1,94 @@
+{
+  "parent": "slavicmyths:conquer_nether",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_living_legend"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.living_legend.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.living_legend.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defend_native_land": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_winter": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_desert": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_savanna": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_badlands": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_seas": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_depths": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_nether": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_bog_nav": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_mor": {
+      "trigger": "minecraft:impossible"
+    },
+    "conquer_seasons": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_lighthouse_guardian": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "defend_native_land"
+    ],
+    [
+      "conquer_winter"
+    ],
+    [
+      "conquer_desert"
+    ],
+    [
+      "conquer_savanna"
+    ],
+    [
+      "conquer_badlands"
+    ],
+    [
+      "conquer_seas"
+    ],
+    [
+      "conquer_depths"
+    ],
+    [
+      "conquer_nether"
+    ],
+    [
+      "conquer_bog_nav"
+    ],
+    [
+      "conquer_mor"
+    ],
+    [
+      "conquer_seasons"
+    ],
+    [
+      "victory_lighthouse_guardian"
+    ]
+  ]
+}

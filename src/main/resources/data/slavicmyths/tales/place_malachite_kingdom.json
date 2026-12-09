@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "badlands",
+  "section": "landmarks",
+  "title": "tales.entry.place_malachite_kingdom.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:malachite_kingdom"
+  ],
+  "advancements": [],
+  "links": []
+}

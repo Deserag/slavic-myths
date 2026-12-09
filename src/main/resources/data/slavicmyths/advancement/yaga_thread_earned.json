@@ -13,7 +13,7 @@
   "parent": "slavicmyths:guest_of_yaga",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_yaga_thread_earned"
     },
     "frame": "goal",
     "show_toast": false,

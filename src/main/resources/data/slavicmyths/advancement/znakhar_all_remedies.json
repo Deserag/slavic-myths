@@ -1,0 +1,88 @@
+{
+  "parent": "slavicmyths:znakhar_remedies",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_bandage_guard"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_all_remedies.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_all_remedies.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "bandage_heal": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_food": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_guard": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_swift": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_warm": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_strength": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_guard": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_swift": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_food": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "bandage_heal"
+    ],
+    [
+      "bandage_food"
+    ],
+    [
+      "bandage_cleanse"
+    ],
+    [
+      "bandage_guard"
+    ],
+    [
+      "bandage_swift"
+    ],
+    [
+      "bandage_warm"
+    ],
+    [
+      "decoction_strength"
+    ],
+    [
+      "decoction_guard"
+    ],
+    [
+      "decoction_swift"
+    ],
+    [
+      "decoction_cleanse"
+    ],
+    [
+      "decoction_food"
+    ]
+  ]
+}

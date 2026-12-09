@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:ship_built",
+  "display": {
+    "icon": {
+      "id": "minecraft:white_banner"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.ship_launched.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.ship_launched.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

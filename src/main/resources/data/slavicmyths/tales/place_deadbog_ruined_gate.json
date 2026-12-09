@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "deadbog",
+  "section": "landmarks",
+  "title": "tales.entry.place_deadbog_ruined_gate.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:deadbog_ruined_gate"
+  ],
+  "advancements": [],
+  "links": []
+}

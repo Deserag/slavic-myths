@@ -13,6 +13,7 @@ public abstract class BossAccessoryArmorMixin {
         DamageSource source=args.get(2);LivingEntity target=(LivingEntity)(Object)this;
         float penetration=org.slavicmyths.content.accessories.badlands.RegionalBadlandsAccessories.penetration(source,target);
         if(BossAccessories.pierces(source,target))penetration+=.25F;
+        penetration+=org.slavicmyths.rpg.classes.DruzhinnikCombat.penetration(source,target);
         if(penetration>0)args.set(3,((Float)args.get(3))*(1-Math.min(1F,penetration)));
     }
 }

@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:znakhar_first",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_ritual_needle"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_ritual_mixtures.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_ritual_mixtures.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "ritual_weakness": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_immobility": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_hunger": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_nightmare": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_lift": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_heal": {
+      "trigger": "minecraft:impossible"
+    },
+    "ritual_death": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "ritual_weakness"
+    ],
+    [
+      "ritual_immobility"
+    ],
+    [
+      "ritual_hunger"
+    ],
+    [
+      "ritual_nightmare"
+    ],
+    [
+      "ritual_lift"
+    ],
+    [
+      "ritual_heal"
+    ],
+    [
+      "ritual_death"
+    ]
+  ]
+}

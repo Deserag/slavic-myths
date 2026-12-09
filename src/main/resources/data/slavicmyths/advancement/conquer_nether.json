@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:victory_trizna_prince",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_conquer_nether"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_nether.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_nether.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_zharenitsa": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_magma_lord": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_posten": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_morova_deva": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_trizna_prince": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_cursed_mytar": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_bauk": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_zharenitsa"
+    ],
+    [
+      "victory_magma_lord"
+    ],
+    [
+      "victory_posten"
+    ],
+    [
+      "victory_morova_deva"
+    ],
+    [
+      "victory_trizna_prince"
+    ],
+    [
+      "victory_cursed_mytar"
+    ],
+    [
+      "victory_bauk"
+    ]
+  ]
+}

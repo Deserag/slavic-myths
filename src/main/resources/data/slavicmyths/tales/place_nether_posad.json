@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "tales.entry.place_nether_posad.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:nether_posad"
+  ],
+  "advancements": [],
+  "links": []
+}

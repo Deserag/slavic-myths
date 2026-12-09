@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "navya",
+  "section": "landmarks",
+  "title": "tales.entry.place_navya_heart.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:navya_heart"
+  ],
+  "advancements": [],
+  "links": []
+}

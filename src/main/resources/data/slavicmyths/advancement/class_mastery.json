@@ -1,0 +1,34 @@
+{
+  "parent": "slavicmyths:learn_twenty_skills",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_chestplate"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.class_mastery.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.class_mastery.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "class_v": {
+      "trigger": "minecraft:impossible"
+    },
+    "learn_twenty_skills": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "class_v"
+    ],
+    [
+      "learn_twenty_skills"
+    ]
+  ]
+}

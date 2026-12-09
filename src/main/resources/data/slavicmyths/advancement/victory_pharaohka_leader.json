@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_zhelva",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_pharaohka_leader"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_pharaohka_leader.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_pharaohka_leader.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

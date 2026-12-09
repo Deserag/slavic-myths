@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "deadbog",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.dead_bog",
+  "icon": "minecraft:mud",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:dead_bog"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -1,0 +1,52 @@
+{
+  "parent": "slavicmyths:ship_launched",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_chest_boat"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.master_shipwright.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.master_shipwright.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "raft_built": {
+      "trigger": "minecraft:impossible"
+    },
+    "raft_launched": {
+      "trigger": "minecraft:impossible"
+    },
+    "raft_cargo": {
+      "trigger": "minecraft:impossible"
+    },
+    "ship_built": {
+      "trigger": "minecraft:impossible"
+    },
+    "ship_launched": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "raft_built"
+    ],
+    [
+      "raft_launched"
+    ],
+    [
+      "raft_cargo"
+    ],
+    [
+      "ship_built"
+    ],
+    [
+      "ship_launched"
+    ]
+  ]
+}

@@ -13,7 +13,7 @@
   "parent": "slavicmyths:tales_come_alive",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_mor_invitation"
     },
     "frame": "task",
     "show_toast": true,

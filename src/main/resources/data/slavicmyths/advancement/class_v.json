@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:class_iv",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.class_v.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.class_v.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

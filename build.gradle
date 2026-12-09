@@ -183,6 +183,35 @@ tasks.register('verifyDeadBogResources') {
 }
 tasks.named('check') { dependsOn tasks.named('verifyDeadBogResources') }
 
+// The offline class-tree audit runs as part of normal builds, without launching a game or writing player worlds.
+sourceSets {
+    unifiedClassCheck { java.srcDir 'tools/unified-class-checks' }
+}
+sourceSets.unifiedClassCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+sourceSets.unifiedClassCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+tasks.named('compileUnifiedClassCheckJava') { dependsOn 'classes' }
+tasks.register('verifyUnifiedClassTree', JavaExec) {
+    dependsOn 'unifiedClassCheckClasses'
+    classpath = sourceSets.unifiedClassCheck.runtimeClasspath
+    mainClass = 'UnifiedClassChecks'
+    workingDir = projectDir
+    systemProperty 'java.awt.headless', 'true'
+}
+tasks.named('check') { dependsOn 'verifyUnifiedClassTree' }
+
+if (project.hasProperty('unifiedClassGameCheck')) {
+    sourceSets { unifiedClassGameCheck { java.srcDir 'tools/unified-class-game-tests'; resources.srcDir 'tools/class-test-resources' } }
+    sourceSets.unifiedClassGameCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.unifiedClassGameCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileUnifiedClassGameCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.unifiedClassGameCheck)
+    neoForge.runs { unifiedClassGameChecks {
+        type = 'gameTestServer'
+        gameDirectory = file('run-unified-class-qa')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_classes'
+    } }
+}
+
 // Original End fauna voxel geometry, textures and voice assets.
 apply from: 'gradle/end-fauna-assets.gradle'
 

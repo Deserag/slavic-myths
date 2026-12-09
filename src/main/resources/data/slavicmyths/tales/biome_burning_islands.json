@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.burning_islands",
+  "icon": "minecraft:magma_block",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:burning_islands"
+  ],
+  "advancements": [],
+  "links": []
+}

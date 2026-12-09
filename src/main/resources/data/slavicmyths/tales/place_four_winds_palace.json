@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "desert",
+  "section": "landmarks",
+  "title": "tales.entry.place_four_winds_palace.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:four_winds_palace"
+  ],
+  "advancements": [],
+  "links": []
+}

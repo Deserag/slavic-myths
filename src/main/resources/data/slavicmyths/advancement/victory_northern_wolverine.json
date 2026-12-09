@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_winter_owl",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_northern_wolverine"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_northern_wolverine.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_northern_wolverine.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

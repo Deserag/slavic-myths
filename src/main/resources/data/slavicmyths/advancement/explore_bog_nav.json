@@ -1,0 +1,52 @@
+{
+  "parent": "slavicmyths:discover_navya_heart",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.explore_bog_nav.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.explore_bog_nav.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "discover_dead_bog": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_navya_grove": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_deadbog_root_shrine": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_deadbog_ruined_gate": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_navya_heart": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "discover_dead_bog"
+    ],
+    [
+      "discover_navya_grove"
+    ],
+    [
+      "discover_deadbog_root_shrine"
+    ],
+    [
+      "discover_deadbog_ruined_gate"
+    ],
+    [
+      "discover_navya_heart"
+    ]
+  ]
+}

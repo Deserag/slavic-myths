@@ -1,0 +1,58 @@
+{
+  "parent": "slavicmyths:victory_ocean_zmey",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_conquer_seas"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_seas.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_seas.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_tsar_pike": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_deep_sea_serpent": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_zhelva": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_pharaohka_leader": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_stratim_bird": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_ocean_zmey": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_tsar_pike"
+    ],
+    [
+      "victory_deep_sea_serpent"
+    ],
+    [
+      "victory_zhelva"
+    ],
+    [
+      "victory_pharaohka_leader"
+    ],
+    [
+      "victory_stratim_bird"
+    ],
+    [
+      "victory_ocean_zmey"
+    ]
+  ]
+}

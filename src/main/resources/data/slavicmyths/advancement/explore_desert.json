@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:discover_four_winds_palace",
+  "display": {
+    "icon": {
+      "id": "minecraft:orange_banner"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.explore_desert.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.explore_desert.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "discover_desert_trial_dungeon": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_lost_oasis": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_sun_temple": {
+      "trigger": "minecraft:impossible"
+    },
+    "discover_four_winds_palace": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "discover_desert_trial_dungeon"
+    ],
+    [
+      "discover_lost_oasis"
+    ],
+    [
+      "discover_sun_temple"
+    ],
+    [
+      "discover_four_winds_palace"
+    ]
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:znakhar_reflection",
+  "display": {
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_master.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_master.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "znakhar_remedies": {
+      "trigger": "minecraft:impossible"
+    },
+    "znakhar_all_poisons": {
+      "trigger": "minecraft:impossible"
+    },
+    "znakhar_three_staffs": {
+      "trigger": "minecraft:impossible"
+    },
+    "znakhar_reflection": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "znakhar_remedies"
+    ],
+    [
+      "znakhar_all_poisons"
+    ],
+    [
+      "znakhar_three_staffs"
+    ],
+    [
+      "znakhar_reflection"
+    ]
+  ]
+}

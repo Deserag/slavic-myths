@@ -74,7 +74,8 @@ public final class BossBarPalette {
         Map.entry("hala",7),
         Map.entry("storm_idol",8),
         Map.entry("lamya",9),
-        Map.entry("nine_mor_serpent",9)
+        Map.entry("nine_mor_serpent",9),
+        Map.entry("lighthouse_guardian",8)
     );
 
     /** Existing danger rank, without changing the color or assigning an unknown level. */

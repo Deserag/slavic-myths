@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:victory_defiled_spring_keeper",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_conquer_depths"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_depths.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_depths.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_kurgan_voevoda": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_kladovik": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_large_podzemnik": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_extinguished_flame_guardian": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_defiled_spring_keeper": {
+      "trigger": "minecraft:impossible"
+    },
+    "earth_heart": {
+      "trigger": "minecraft:impossible"
+    },
+    "great_poloz_fall": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_kurgan_voevoda"
+    ],
+    [
+      "victory_kladovik"
+    ],
+    [
+      "victory_large_podzemnik"
+    ],
+    [
+      "victory_extinguished_flame_guardian"
+    ],
+    [
+      "victory_defiled_spring_keeper"
+    ],
+    [
+      "earth_heart"
+    ],
+    [
+      "great_poloz_fall"
+    ]
+  ]
+}

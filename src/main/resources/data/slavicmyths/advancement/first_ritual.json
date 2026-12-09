@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:first_book_entry",
+  "parent": "slavicmyths:tab_crafting",
   "display": {
     "icon": {
       "id": "slavicmyths:idol_fragment"

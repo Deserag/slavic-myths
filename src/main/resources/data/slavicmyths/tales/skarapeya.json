@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "savanna",
+  "section": "bosses",
+  "title": "tales.entry.skarapeya.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:skarapeya"
+  ],
+  "advancements": [],
+  "links": []
+}

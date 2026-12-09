@@ -2,7 +2,7 @@
   "parent": "slavicmyths:yaga_thread_earned",
   "display": {
     "icon": {
-      "id": "slavicmyths:lore_book"
+      "id": "slavicmyths:achievement_icon_trusted_by_yaga"
     },
     "title": {
       "translate": "advancements.slavicmyths.trusted_by_yaga.title"

@@ -1,21 +1,39 @@
 {
   "variants": {
-    "monument=false,optical=0": {
+    "monument=false,optical=0,satellite=false": {
       "model": "slavicmyths:block/great_lighthouse_core"
     },
-    "monument=false,optical=1": {
+    "monument=false,optical=0,satellite=true": {
       "model": "slavicmyths:block/great_lighthouse_core"
     },
-    "monument=false,optical=2": {
+    "monument=false,optical=1,satellite=false": {
       "model": "slavicmyths:block/great_lighthouse_core"
     },
-    "monument=true,optical=0": {
+    "monument=false,optical=1,satellite=true": {
       "model": "slavicmyths:block/great_lighthouse_core"
     },
-    "monument=true,optical=1": {
+    "monument=false,optical=2,satellite=false": {
       "model": "slavicmyths:block/great_lighthouse_core"
     },
-    "monument=true,optical=2": {
+    "monument=false,optical=2,satellite=true": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=0,satellite=false": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=0,satellite=true": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=1,satellite=false": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=1,satellite=true": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=2,satellite=false": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true,optical=2,satellite=true": {
       "model": "slavicmyths:block/great_lighthouse_core"
     }
   }

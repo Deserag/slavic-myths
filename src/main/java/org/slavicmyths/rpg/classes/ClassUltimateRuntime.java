@@ -35,7 +35,7 @@ public final class ClassUltimateRuntime {
     private static LivingEntity target(ServerPlayer p,double range){var t=ClassRuntime.target(p,range);return t!=null&&hostile(p,t)?t:null;}
     public static boolean activate(ServerPlayer p){
         var d=ClassState.data(p);var u=ClassUltimates.selected(d);
-        if(u==null||d.getInt("Level")<ClassDefinitions.ULTIMATE_LEVEL||!ClassTrialService.completed(d,u.parent())){feedback(p,"locked");return false;}
+        if(u==null||(!p.isCreative()&&(d.getInt("Level")<ClassDefinitions.ULTIMATE_LEVEL||!ClassTrialService.completed(d,u.parent())))){feedback(p,"locked");return false;}
         if(!p.isAlive()||p.isSpectator()||p.isSleeping()||p.isPassenger()||p.isFallFlying()||p.getAbilities().flying){feedback(p,"state");return false;}
         var current=ACTIVE.get(p.getUUID());
         if(current!=null&&current.skill.equals("piercing_breakthrough")&&current.until>ClassState.now(p)&&current.hits<2){if(dash(p,current)){current.hits++;return true;}feedback(p,"position");return false;}

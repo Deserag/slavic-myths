@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:victory_northern_wolverine",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:achievement_icon_victory_ship_captain"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_ship_captain.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_ship_captain.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
