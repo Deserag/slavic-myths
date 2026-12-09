@@ -8694,5 +8694,7 @@
   "entity.slavicmyths.stargazer.phase.2": "Властелин созвездий",
   "entity.slavicmyths.stargazer.phase.3": "Крушение небосвода",
   "item.slavicmyths.stargazer_spawn_egg": "Яйцо призыва Звездочёта",
-  "death.attack.stargazer_rapid": "%1$s пал от стремительного клинка %2$s"
+  "death.attack.stargazer_rapid": "%1$s пал от стремительного клинка %2$s",
+  "entity.slavicmyths.end_family_dragon": "Дракон Энда",
+  "item.slavicmyths.end_family_dragon_spawn_egg": "Яйцо призыва дракона Энда"
 }
