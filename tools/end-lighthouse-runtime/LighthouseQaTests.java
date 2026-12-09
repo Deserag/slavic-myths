@@ -161,6 +161,64 @@ public final class LighthouseQaTests {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void growingCrystalFormation(GameTestHelper t){
+        var world=t.getLevel();
+        var root=t.absolutePos(new BlockPos(2,2,2));
+        var block=(GrowingEndCrystalBlock)LighthouseBlocks.CRYSTALS.get();
+        var pick=new ItemStack(Items.DIAMOND_PICKAXE);
+        for(var direction:Direction.values()){
+            var old=new java.util.LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            var support=root.relative(direction.getOpposite());
+            old.put(support,world.getBlockState(support));
+            for(int i=0;i<18;i++){
+                var p=root.offset(EndCrystalGeometry.offset(i,direction));
+                old.putIfAbsent(p,world.getBlockState(p));
+            }
+            try{
+                for(var p:old.keySet())world.setBlock(p,Blocks.AIR.defaultBlockState(),3);
+                world.setBlock(support,Blocks.END_STONE.defaultBlockState(),3);
+                var state=block.defaultBlockState().setValue(GrowingEndCrystalBlock.TIP,direction==Direction.DOWN?Direction.DOWN:Direction.UP)
+                    .setValue(GrowingEndCrystalBlock.MOUNT,direction.getAxis().isHorizontal()?direction:Direction.UP);
+                check(state.canSurvive(world,root),"support "+direction);
+                world.setBlock(root,state,3);
+                check(block.growTo(world,root,2,null),"stage 2 "+direction);
+                var obstacle=root.offset(EndCrystalGeometry.offset(1,direction));
+                world.setBlock(obstacle,Blocks.DIAMOND_BLOCK.defaultBlockState(),3);
+                check(!block.growTo(world,root,3,null),"obstruction must reject growth");
+                check(world.getBlockState(root).getValue(GrowingEndCrystalBlock.STAGE)==2&&world.getBlockState(obstacle).is(Blocks.DIAMOND_BLOCK),"failed growth is atomic");
+                world.removeBlock(obstacle,false);
+                for(int stage=3;stage<=5;stage++){
+                    check(block.growTo(world,root,stage,null),"growth "+direction+" "+stage);
+                    var core=world.getBlockState(root);
+                    var drops=Block.getDrops(core,world,root,null,null,pick);
+                    check(drops.size()==1&&drops.getFirst().is(block.asItem())&&drops.getFirst().getCount()==stage,"single anchor loot "+stage);
+                    var unique=new java.util.HashSet<BlockPos>();
+                    for(int i=0;i<EndCrystalGeometry.count(stage);i++){
+                        var at=root.offset(EndCrystalGeometry.offset(i,direction));
+                        check(unique.add(at),"duplicate cell");
+                        var cell=world.getBlockState(at);
+                        check(cell.is(block)&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getValue(GrowingEndCrystalBlock.STAGE)==stage,"cell state "+direction+" "+i);
+                        check(cell.getLightEmission()==EndCrystalGeometry.light(stage)&&!cell.getShape(world,at).isEmpty(),"cell light/shape "+i);
+                        if(i!=0)check(Block.getDrops(cell,world,at,null,null,pick).isEmpty(),"satellite must not drop");
+                    }
+                }
+                check(!block.growTo(world,root,6,null),"growth cap");
+                world.removeBlock(root,false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"anchor removal orphan "+i);
+                world.setBlock(root,state,3);
+                check(block.growTo(world,root,5,null),"server generator growth");
+                world.removeBlock(support,false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"support removal orphan "+i);
+            }finally{
+                if(world.getBlockState(root).is(block))world.removeBlock(root,false);
+                for(var e:old.entrySet())world.setBlock(e.getKey(),e.getValue(),3);
+            }
+        }
+        System.out.println("END_CRYSTAL_GROWTH_PASS all six mounts, stage/size/light, obstruction, single loot, anchor/support cleanup");
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeEndLighthouse(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
