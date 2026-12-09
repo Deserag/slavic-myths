@@ -28,12 +28,12 @@ public final class Stargazer extends PathfinderMob {
     private static final EntityDataAccessor<Integer> TICK=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> SATELLITES=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<CompoundTag> VISUALS=SynchedEntityData.defineId(Stargazer.class,EntityDataSerializers.COMPOUND_TAG);
-    private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
+    private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),org.slavicmyths.entity.boss.shared.BossBarPalette.colorFor(getType(),BossEvent.BossBarColor.PURPLE),BossEvent.BossBarOverlay.PROGRESS);
     private final StarCombat combat=new StarCombat(this);
     private BlockPos arena;
     private UUID provoker;
     private int rest=30;
-    public Stargazer(EntityType<? extends Stargazer> type,Level world){super(type,world);setPersistenceRequired();xpReward=180;setHealth(getMaxHealth());bar.setVisible(false);}
+    public Stargazer(EntityType<? extends Stargazer> type,Level world){super(type,world);setPersistenceRequired();xpReward=180;setHealth(getMaxHealth());refreshBar();}
     public static AttributeSupplier.Builder attributes(){
         return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.32)
             .add(Attributes.ATTACK_DAMAGE,22).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,8)
@@ -78,7 +78,9 @@ public final class Stargazer extends PathfinderMob {
     }
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean causeFallDamage(float d,float m,DamageSource source){return false;}
-    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
+    private void refreshBar(){bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.stargazer.phase."+phase())));bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));bar.setVisible(isAlive());}
+    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);refreshBar();bar.addPlayer(p);}
+    @Override public void tick(){super.tick();if(!level().isClientSide&&isAlive())refreshBar();}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
     @Override public void aiStep(){
         super.aiStep();
@@ -91,8 +93,7 @@ public final class Stargazer extends PathfinderMob {
             if(w.getEntity(provoker) instanceof Player p&&eligible(p))target=p;
             if(target==null){double best=Double.MAX_VALUE;for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){target=p;best=distanceToSqr(p);}}
         }
-        setTarget(target);bar.setVisible(target!=null);bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
-        if(tickCount%20==0)bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.stargazer.phase."+next)));
+        setTarget(target);refreshBar();
         Vec3 home=Vec3.atBottomCenterOf(arena());
         if(target==null){combat.cancel();setNoGravity(false);getNavigation().stop();if(tickCount%20==0)recover(w,home);return;}
         getLookControl().setLookAt(target,30,30);
@@ -120,7 +121,7 @@ public final class Stargazer extends PathfinderMob {
         for(int i=0;i<8;i++){double a=i*Math.PI/4;Vec3 p=home.add(Math.cos(a)*7,0,Math.sin(a)*7);
             if(StarArena.safe(w,this,p,arena())){teleportTo(p.x,p.y,p.z);setDeltaMovement(Vec3.ZERO);combat.cancel();break;}}
     }
-    @Override public void die(DamageSource source){combat.cancel();bar.setVisible(false);super.die(source);}
+    @Override public void die(DamageSource source){combat.cancel();bar.setVisible(false);bar.removeAllPlayers();super.die(source);}
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(arena!=null)tag.putLong("Arena",arena.asLong());if(provoker!=null)tag.putUUID("Provoker",provoker);}
     @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);
         // Upgrade only the former default, preserving custom bases, modifiers and the HP fraction.

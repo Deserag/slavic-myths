@@ -1,6 +1,7 @@
 """Reproduce the exact accepted V2 rig from the archived authoring source."""
 import hashlib, json, pathlib, shutil, subprocess, sys, tempfile
 from individual import build
+from grip import correct_grip
 from verify_individual import verify
 here=pathlib.Path(__file__).resolve().parent
 # Git on Windows may check out the archived authoring script with CRLF.
@@ -19,6 +20,7 @@ with tempfile.TemporaryDirectory() as d:
  assert 'book' in rig['bones'] and 'staff' not in rig['bones']
  assert set(rig['animations'])=={'idle','sword_combo','meteor_cast'}
  out=root/'stargazer';out.mkdir(parents=True,exist_ok=True)
+ correct_grip(rig)
  build(rig)
  verify(rig,(here.parents[1]/'src/main/java/org/slavicmyths/entity/boss/end/stargazer/StarSkill.java').read_text())
  (out/'rig.json').write_text(json.dumps(rig,separators=(',',':')))
