@@ -93,7 +93,7 @@ public final class EndFamilyDragonRenderer extends MobRenderer<EndFamilyDragon,E
         @Override public void setupAnim(EndFamilyDragon e,float swing,float amount,float age,float yaw,float pitch){
             root.getAllParts().forEach(ModelPart::resetPose);
             // Proportional adult head rather than the oversized vanilla head pasted onto the body.
-            float headScale=switch(e.profile()){case YOUNG->.79F;case JUVENILE->.72F;case ADULT->.66F;};
+            float headScale=switch(e.profile()){case YOUNG->.68F;case JUVENILE->.60F;case ADULT->.54F;};
             head.xScale=headScale;head.yScale=headScale;head.zScale=headScale;
             boolean air=e.flying();int action=e.action(),t=e.attackTick();
             float s=Mth.sin(age*.24F),gait=Mth.cos(swing*.72F)*Math.min(amount,1);

@@ -149,7 +149,7 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             for(int s:new int[]{-1,1}){
                 for(int i=0;i<4;i++){var rib=part(body,s*(8.7F-i*.55F),-.4F,-12+i*6);rib.zRot=s*.44F;box(rib,BONE,-.95F,-3,-1.2F,1.9F,8.7F,2.4F);var end=part(rib,0,5.3F,0);end.zRot=s*.67F;box(end,IVORY,-.8F,0,-1.05F,1.6F,4,2.1F);}
                 var extra=armor(body,armorIII,s*10,-3,-7);box(extra,IVORY,-2,-3,-4,4,7,8);box(extra,BONE,-2.8F,-4,-2,5.6F,3,4);
-                var heavy=armor(body,armorIV,s*10,1,8);box(heavy,BONE,-2,-4,-5,4,8,10);box(heavy,IVORY,-2.5F,-3,-3,5,6,5);
+                var heavy=armor(body,armorIV,s*10,1,8);box(heavy,BONE,-2,-4,-5,4,8,10);box(heavy,IVORY,-2.65F,-3.15F,-3,5.3F,6.3F,5);
             }
             neck=part(body,0,-3,-13);
             // The neck rises from a broad chest and tapers toward the skull.
@@ -160,28 +160,28 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             for(int i=0;i<4;i++){float w=3.0F+i*.35F;box(neck,i%2==0?BONE:IVORY,-w,-17+i*4,-9.6F+i*.22F,2*w,3.4F,1.7F);}
             for(int i=0;i<3;i++)box(neck,BONE,-.65F,-17+i*5,-.4F,1.3F,2.1F,2.4F);
             var collar=armor(neck,armorIII,0,-9,0);box(collar,IVORY,-5.5F,-3,-9.5F,11,3,11);box(collar,BONE,-5.5F,3,-9.5F,11,2,11);
-            head=part(neck,0,-18,-6);head.xScale=.59F;head.yScale=.70F;head.zScale=.67F;
+            head=part(neck,0,-18,-6);head.xScale=.51F;head.yScale=.62F;head.zScale=.61F;
             loft(head,SCALE,new float[]{-8,-.4F,4.7F,4.3F,.32F},new float[]{-4,-.8F,6,5.3F,.34F},new float[]{2,-.4F,5.6F,4.7F,.37F},new float[]{6,0,3.6F,3.4F,.40F});
             loft(head,DARK,new float[]{-15,.4F,3.4F,1.9F,.35F},new float[]{-11,.2F,4.2F,2.5F,.36F},new float[]{-6,.1F,4.8F,2.9F,.32F});
             box(head,BONE,-3.4F,-2.1F,-15.35F,6.8F,1.15F,4.9F);box(head,BONE,-4.6F,-6.3F,-6.2F,9.2F,1.6F,7.8F);
             for(int s:new int[]{-1,1}){
                 box(head,IVORY,s<0?-6.15F:5.05F,-4.3F,-6.5F,1.1F,1.8F,3.9F);
                 box(head,EYE,s<0?-6.35F:5.95F,-2.8F,-5.4F,.40F,1.25F,2.25F);
-                box(head,SHADOW,s<0?-5.1F:3.7F,-3.1F,-15.45F,1.4F,.85F,.26F);
+                box(head,SHADOW,s<0?-2.8F:1.6F,-.85F,-15.48F,1.2F,.65F,.24F);
                 crest(head,s*3.5F,-5.8F,0,s*.46F,3.2F);
                 crest(head,s*5.7F,-3.7F,3,s*1.04F,2.5F);
                 box(head,BONE,s<0?-7:5,-1,2,2,3,5);
             }
             box(head,CRYSTAL,-1.4F,-7.5F,-7.2F,2.8F,3,2);
             jaw=part(head,0,3,-4);box(jaw,DARK,-4.8F,0,-11,9.6F,3.5F,12);
-            box(jaw,BONE,-4.9F,2,-11,9.8F,1.5F,12);
+            box(jaw,BONE,-4.45F,3.55F,-10.7F,8.9F,.9F,11.4F);
             for(int s:new int[]{-1,1})for(int i=0;i<3;i++)box(jaw,IVORY,s<0?-4.6F:3.3F,-1.6F,-9+i*3,1.3F,2,1.4F);
             for(int i=0;i<4;i++){
                 int s=i%2==0?-1:1;float z=i<2?-10:11;
                 legs[i]=part(body,s*8,3,z);box(legs[i],DARK,-3.7F,-1,-3.8F,7.4F,8,7.6F);
                 box(legs[i],SCALE,-4.05F,.15F,-3.15F,8.1F,4.7F,6.3F);box(legs[i],BONE,-3.6F,2.2F,-4.35F,7.2F,2.7F,1.8F);
                 shins[i]=part(legs[i],0,7,0);box(shins[i],SCALE,-2.7F,0,-2.7F,5.4F,6,5.4F);
-                box(shins[i],DARK,-3.7F,4.2F,-4.9F,7.4F,1.9F,7.8F);
+                box(shins[i],DARK,-3.7F,5.15F,-4.9F,7.4F,1.9F,7.8F);
                 for(int k=0;k<3;k++)box(shins[i],IVORY,-3.4F+k*2.4F,4.5F,-6,1.8F,1.5F,2.5F);
                 var guard=armor(shins[i],armorIV,0,1,0);box(guard,BONE,-3.4F,-1,-3.6F,6.8F,5,2);box(guard,IVORY,-2.4F,0,-4,4.8F,2,1);
             }
@@ -199,9 +199,9 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             }
             for(int i=0;i<6;i++){
                 int pair=i/2,sign=i%2==0?-1:1;
-                float length=pair==0?33:pair==1?29:23,tipLength=pair==0?27:pair==1?24:19;
-                float depth=pair==0?1.04F:pair==1?.90F:.77F;
-                var wing=part(body,sign*(8-pair*.6F),-8+pair*3.2F,-13+pair*12);wings[i]=wing;
+                float length=pair==0?33:pair==1?31:26,tipLength=pair==0?27:pair==1?25:22;
+                float depth=pair==0?1.28F:pair==1?1.13F:.99F;
+                var wing=part(body,sign*(8-pair*.6F),-8+pair*4.2F,-15+pair*14);wings[i]=wing;
                 // Piecewise boundary: scalloped trailing edge, tapered pointed leading edge.
                 // Each strip occupies its own x interval; the joints match exactly at the wrist.
                 innerX[i]=new float[]{0,length*.18F,length*.40F,length*.61F,length*.80F,length};
@@ -329,11 +329,11 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             for(int i=0;i<6;i++){
                 int pair=i/2,sign=i%2==0?-1:1;float beat=Mth.cos(age*.24F-pair*.8F);
                 // Three distinct elevations and fore/aft fans, with independent phase-shifted beats.
-                float elevation=pair==0?-.56F:pair==1?-.03F:.46F,fan=pair==0?.50F:pair==1?-.05F:-.76F;
+                float elevation=pair==0?-.75F:pair==1?-.10F:.57F,fan=pair==0?.52F:pair==1?-.10F:-.88F;
                 wings[i].zRot=sign*(air?elevation+.19F*beat:elevation+.18F);
                 wings[i].yRot=sign*(air?fan:fan+.50F);
                 wingTips[i].zRot=sign*(air?.18F*Mth.cos(age*.24F-pair*.8F-.6F):.35F);
-                wingTips[i].yRot=sign*(air?-.10F:.72F);
+                wingTips[i].yRot=0;
                 if(e.skill()==Skill.WINGS)wings[i].zRot=sign*(elevation-.48F*Mth.sin(Mth.clamp((t-pair*4)/30,0,1)*Mth.PI));
             }
             for(int i=0;i<2;i++)for(int j=0;j<6;j++){
