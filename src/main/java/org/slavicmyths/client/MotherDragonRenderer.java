@@ -186,16 +186,16 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 innerX[i]=new float[]{0,length*.18F,length*.40F,length*.61F,length*.80F,length};
                 innerFront[i]=new float[]{0,-2,-3.2F,-4,-4.5F,-5};
                 innerBack[i]=new float[]{7*depth,18*depth,12*depth,25*depth,16*depth,13*depth-5};
-                for(int k=0;k<innerX[i].length-1;k++)
-                    spar(wing,k%2==0?BONE:IVORY,sign*innerX[i][k],innerFront[i][k],sign*innerX[i][k+1],innerFront[i][k+1],2.35F-k*.20F,-.30F-k*.025F);
+                spar(wing,BONE,0,0,sign*innerX[i][2],innerFront[i][2],2.35F,-.31F);
+                spar(wing,IVORY,sign*innerX[i][2],innerFront[i][2],sign*length,-5,1.65F,-.38F);
                 spar(wing,BONE,sign*length,-5,sign*length*.18F,18*depth,1.1F,-.08F);
                 spar(wing,IVORY,sign*length,-5,sign*length*.61F,25*depth,1.0F,-.13F);
                 var tip=part(wing,sign*length,0,-5);wingTips[i]=tip;
                 outerX[i]=new float[]{0,tipLength*.27F,tipLength*.48F,tipLength*.74F,tipLength};
                 outerFront[i]=new float[]{0,-1.3F,-1.1F,.2F,3};
                 outerBack[i]=new float[]{13*depth,18*depth,10*depth,13*depth,3};
-                for(int k=0;k<outerX[i].length-1;k++)
-                    spar(tip,IVORY,sign*outerX[i][k],outerFront[i][k],sign*outerX[i][k+1],outerFront[i][k+1],1.45F-k*.22F,-.36F-k*.02F);
+                spar(tip,IVORY,0,0,sign*outerX[i][2],outerFront[i][2],1.45F,-.36F);
+                spar(tip,IVORY,sign*outerX[i][2],outerFront[i][2],sign*tipLength,3,.82F,-.42F);
                 spar(tip,BONE,0,0,sign*tipLength*.27F,18*depth,.9F,-.06F);
                 spar(tip,IVORY,0,0,sign*tipLength*.74F,13*depth,.75F,-.10F);
                 var shoulder=armor(wing,armorIII,0,0,0);box(shoulder,BONE,sign<0?-5:0,-2.4F,-2.1F,5,3.7F,4.2F);
@@ -204,6 +204,7 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             }
             dragonCubes=cubes-start;
             if(dragonCubes*12+membraneTriangles>3000)throw new IllegalStateException("Mother dragon triangle budget: "+(dragonCubes*12+membraneTriangles));
+            System.out.println("MOTHER_DRAGON_MODEL cuboids="+dragonCubes+" membraneTriangles="+membraneTriangles+" total="+(dragonCubes*12+membraneTriangles));
         }
         private void membraneVertex(PoseStack pose,VertexConsumer out,int light,int overlay,int color,float x,float z,float u,float v){
             out.addVertex(pose.last().pose(),x/16,0,z/16).setColor(color)

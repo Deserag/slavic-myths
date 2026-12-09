@@ -33,6 +33,12 @@ jobs:
           mkdir -p build/dragon-mother-plan-qa
           javac -d build/dragon-mother-plan-qa src/main/java/org/slavicmyths/world/dimensions/end/DragonMotherIslandPlan.java tools/dragon-mother-qa/DragonMotherIslandCheck.java
           java -cp build/dragon-mother-plan-qa org.slavicmyths.world.dimensions.end.DragonMotherIslandCheck
+      - name: Mother Dragon contextual attack contracts
+        if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
+        run: |
+          mkdir -p build/dragon-attack-qa
+          javac -d build/dragon-attack-qa src/main/java/org/slavicmyths/entity/boss/end/dragonmother/MotherDragonRules.java src/main/java/org/slavicmyths/entity/boss/end/dragonmother/MotherDragonAttackAI.java tools/dragon-mother-qa/MotherDragonAttackCheck.java
+          java -cp build/dragon-attack-qa org.slavicmyths.entity.boss.end.dragonmother.MotherDragonAttackCheck
   native-build:
     runs-on: ubuntu-latest
     timeout-minutes: 45

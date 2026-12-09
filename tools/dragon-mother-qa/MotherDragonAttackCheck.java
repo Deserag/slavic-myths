@@ -1,0 +1,20 @@
+package org.slavicmyths.entity.boss.end.dragonmother;
+import static org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill;
+public final class MotherDragonAttackCheck {
+    private static void check(boolean b,String msg){if(!b)throw new AssertionError(msg);}
+    private static MotherDragonAttackAI.Situation s(int p,double d,double y,double facing,boolean visible,boolean flight,boolean targetFlight,Skill prev){
+        return new MotherDragonAttackAI.Situation(p,d,y,facing,visible,flight,targetFlight,0,prev);
+    }
+    public static void main(String[] args){
+        check(MotherDragonAttackAI.weight(Skill.COMBO,s(1,4,0,1,true,false,false,Skill.IDLE))>
+            MotherDragonAttackAI.weight(Skill.PACK,s(1,4,0,1,true,false,false,Skill.IDLE)),"weapon priority");
+        check(MotherDragonAttackAI.weight(Skill.AXE,s(1,20,0,1,true,false,false,Skill.IDLE))==0,"no distant melee");
+        check(MotherDragonAttackAI.weight(Skill.TAILS,s(3,8,0,-1,true,true,false,Skill.IDLE))>
+            MotherDragonAttackAI.weight(Skill.BITE,s(3,8,0,-1,true,true,false,Skill.IDLE)),"rear attack");
+        check(MotherDragonAttackAI.weight(Skill.BREATH,s(3,25,12,1,true,true,true,Skill.IDLE))>0,"anti-air");
+        check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,false,false,false,Skill.IDLE))==0,"wall");
+        check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,true,false,false,Skill.LIGHT))==0,"avoid immediate repeat");
+        check(MotherDragonRules.recovery(1)<=10&&MotherDragonRules.recovery(4)<MotherDragonRules.recovery(1),"active recovery");
+        System.out.println("MOTHER_DRAGON_ATTACK_AI_PASS contextual melee, rear, ranged, flight, LOS, repeat and recovery");
+    }
+}

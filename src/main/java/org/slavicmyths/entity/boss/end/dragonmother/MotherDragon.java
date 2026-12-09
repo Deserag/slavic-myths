@@ -193,7 +193,8 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private void hit(ServerPlayer p,float damage,boolean bone,boolean crush){
         if(!valid(p))return;
         float scaled=damage*MotherDragonRules.pressure(phase());
-        if(p.hurt(bone?damageSources().mobAttack(this):damageSources().indirectMagic(this,this),bone?MotherDragonEffects.boneDamage(p,scaled,crush):scaled)){
+        boolean magic=skill()==Skill.LIGHT||skill()==Skill.DARK||skill()==Skill.CROSS_VOID||skill()==Skill.HEART;
+        if(p.hurt(magic?damageSources().indirectMagic(this,this):damageSources().mobAttack(this),bone?MotherDragonEffects.boneDamage(p,scaled,crush):scaled)){
             if(bone)MotherDragonEffects.onBoneHit(p,crush);
             if(crush){FractureHooks.apply(p);MotherDragonEffects.ossify(p);}
         }
@@ -202,8 +203,8 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         for(var p:targets(w))if(p.position().distanceToSqr(at)<=r*r&&sight(w,at.add(0,1,0),p.getEyePosition()))hit(p,damage,bone,crush);
     }
     private void arc(ServerLevel w,double r,float dot,float damage,boolean bone,boolean crush){
-        for(var p:targets(w)){var d=p.position().subtract(castOrigin);
-            if(d.lengthSqr()<=r*r&&d.multiply(1,0,1).normalize().dot(castForward)>=dot&&hasLineOfSight(p))hit(p,damage,bone,crush);
+        for(var p:targets(w)){var d=p.position().subtract(position());
+            if(d.lengthSqr()<=r*r&&d.multiply(1,0,1).normalize().dot(forward())>=dot&&hasLineOfSight(p))hit(p,damage,bone,crush);
         }
     }
     private void pull(ServerLevel w,Vec3 at,double radius){
@@ -294,6 +295,22 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         }
         fx(w,bones(),position().subtract(f.scale(9)).add(r.scale(side*3)),40,2);
     }
+    private void lightBeam(ServerLevel w,boolean damage){
+        Vec3 start=dragon()?partPosition(position(),0):position().add(0,2.4,0);
+        Vec3 dir=aim.add(0,1,0).subtract(start).normalize();
+        if(dir.lengthSqr()<.001)return;
+        Vec3 end=start.add(dir.scale(38));
+        var trace=w.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
+        if(trace.getType()!=HitResult.Type.MISS)end=trace.getLocation();
+        double length=start.distanceTo(end);
+        for(double step=0;step<length;step+=damage?.7:2.5)fx(w,ParticleTypes.END_ROD,start.add(dir.scale(step)),damage?3:1,damage?.16:.04);
+        if(damage)for(var player:targets(w)){
+            Vec3 mid=player.position().add(0,.9,0),offset=mid.subtract(start);
+            double distance=offset.dot(dir);
+            if(distance>=0&&distance<=length&&offset.subtract(dir.scale(distance)).lengthSqr()<2.4*2.4)
+                hit(player,38,false,false);
+        }
+    }
     private void cast(ServerLevel w){
         int t=age();Skill s=skill();trackWindup(w,s,t);
         if(t<18&&t%4==0){ring(w,aim,s==Skill.BONE_HANDS||s==Skill.CAGE?3:5,s==Skill.LIGHT?ParticleTypes.END_ROD:s==Skill.DARK?ParticleTypes.PORTAL:bones());}
@@ -308,10 +325,8 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             case BONE_HANDS,CAGE->{if(t==20){var bone=construct(w,aim,s==Skill.CAGE?MotherBoneConstruct.CAGE:MotherBoneConstruct.HANDS,45);
                 if(bone!=null){if(s==Skill.BONE_HANDS)area(w,aim,3,18,true,false);grab(w,false);if(grabbed!=null)grabConstruct=bone.getUUID();}}
                 if(t>=20&&t%5==0)ring(w,aim,3,bones());}
-            case LIGHT->{if(t==24){for(int i=0;i<4;i++){var dir=castForward.yRot(i*(float)Math.PI/2);for(int k=1;k<=24;k++)fx(w,ParticleTypes.END_ROD,castOrigin.add(dir.scale(k)).add(0,1.2,0),2,.15);}
-                for(var p:targets(w)){var d=p.position().subtract(castOrigin);if(d.lengthSqr()<25*25&&Math.abs(d.y)<4&&hasLineOfSight(p)){
-                    double dot=Math.abs(d.multiply(1,0,1).normalize().dot(castForward));if(dot<.14||dot>.98)hit(p,26,false,false);}}}}
-            case DARK->{if(t>=20&&t<=48){pull(w,aim,14);if(t%4==0)fx(w,ParticleTypes.PORTAL,aim,30,2);}if(t==48)area(w,aim,6,20,false,false);}
+            case LIGHT->{if(t>=12&&t<=20&&t%4==0)lightBeam(w,false);if(t==24)lightBeam(w,true);}
+            case DARK->{if(t>=20&&t<=48){pull(w,aim,14);if(t%4==0)fx(w,ParticleTypes.PORTAL,aim,30,2);}if(t==48)area(w,aim,7,36,false,false);}
             case PACK->{if(t==25)spawnPack(w);}
             case BITE->{if(t==19)mouthStrike(w,54,false);}
             case JAWS->{if(t==20){mouthStrike(w,48,false);grab(w,true);}if(t==43&&grabbed!=null){var p=w.getServer().getPlayerList().getPlayer(grabbed);if(valid(p))hit(p,34,true,true);}if(t==56)release(w);}
@@ -319,8 +334,8 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             case BREATH->{if(t==25||phase()>=3&&t==42){Vec3 mouth=partPosition(position(),0);var p=castPlayer(w);Vec3 destination=p==null?aim:p.getEyePosition().add(p.getDeltaMovement().scale(6));var shot=new DragonFireball(w,this,destination.subtract(mouth).normalize());shot.setPos(mouth.x,mouth.y,mouth.z);w.addFreshEntity(shot);playSound(SoundEvents.ENDER_DRAGON_SHOOT,1.5F,.7F);}}
             case WINGS->{if(t==24||phase()>=3&&t==36||phase()==4&&t==44){for(var p:targets(w))if(p.distanceToSqr(this)<15*15&&hasLineOfSight(p)){hit(p,phase()==4?30:23,false,false);p.knockback(1.4,getX()-p.getX(),getZ()-p.getZ());}ring(w,position(),14,ParticleTypes.CLOUD);}}
             case DIVE->{if(t>=12&&t<=40){var p=castPlayer(w);if(t<=22&&p!=null)aim=p.position().add(p.getDeltaMovement().scale(5));steer(w,aim.add(0,1.2,0),1.05);if(t%8==0)ring(w,aim,7,bones());}if(t==41){area(w,position(),10,64,true,true);area(w,partPosition(position(),0),5,44,true,false);}}
-            case CROSS_VOID->{if(t>=20&&t<52)pull(w,aim,18);if(t==52){ring(w,aim,8,ParticleTypes.END_ROD);area(w,aim,8,40,false,false);}}
-            case HEART->{if(t>=24&&t<=84&&t%20==4){double r=6+(t-24)/10.0;ring(w,castOrigin,r,ParticleTypes.END_ROD);for(var p:targets(w))if(Math.abs(p.distanceTo(this)-r)<2.5&&hasLineOfSight(p))hit(p,28,false,false);}}
+            case CROSS_VOID->{if(t>=20&&t<52)pull(w,aim,18);if(t==52){ring(w,aim,8,ParticleTypes.END_ROD);area(w,aim,8,46,false,false);}}
+            case HEART->{if(t>=24&&t<=84&&t%20==4){double r=6+(t-24)/10.0;ring(w,castOrigin,r,ParticleTypes.END_ROD);for(var p:targets(w))if(Math.abs(p.distanceTo(this)-r)<2.5&&hasLineOfSight(p))hit(p,34,false,false);}}
             default->{}
         }
         if(t>=s.duration){release(w);action(Skill.IDLE);rest=MotherDragonRules.recovery(phase());}

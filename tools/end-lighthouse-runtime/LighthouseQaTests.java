@@ -392,6 +392,10 @@ public final class LighthouseQaTests {
                 attacker.moveTo(bossHome.getX()+.5,bossHome.getY(),bossHome.getZ()+4.5,0,0);
                 attacker.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 check(world.addFreshEntity(mother),"boss fixture add");
+                attacker.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10)&&mother.getHealth()<3600&&!mother.fighting(),"creative damage accepted, no combat target");
+                mother.invulnerableTime=0;
+                attacker.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 check(mother.hurt(world.damageSources().playerAttack(attacker),10)&&mother.fighting(),"player attack activates neutral mother");
                 var bone=org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.spawn(mother,world,attacker.position(),
                     org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.HANDS,45);
