@@ -48,12 +48,12 @@ public final class GuardianNativeQA {
             check(w.getEntitiesOfClass(LighthouseGuardian.class,new AABB(home,home).inflate(20)).size()==1,"duplicate natural guardian");
             var saved=tile.saveWithoutMetadata(w.registryAccess());
             check(saved.getBoolean("GuardianSpawned")&&saved.getUUID("Guardian").equals(boss.getUUID()),"resident UUID not persisted");
-            check(boss.getHealth()==2000&&boss.getMaxHealth()==2000,"uncapped 2000 HP");
+            check(boss.getHealth()==2700&&boss.getMaxHealth()==2700,"uncapped 2700 HP");
             boss.aiStep();check(!boss.fighting()&&boss.getTarget()==null&&boss.phase()==1,"not neutral before provocation");
             check(boss.hurt(p.damageSources().playerAttack(p),10),"survival provocation rejected");
             boss.aiStep();check(boss.fighting()&&boss.getTarget()==p,"provocation did not engage");
-            boss.setHealth(1300);boss.aiStep();check(boss.phase()==2&&boss.flying(),"phase II and levitation");
-            boss.setHealth(600);boss.aiStep();check(boss.phase()==3,"phase III");
+            boss.setHealth(2700*.65F);boss.aiStep();check(boss.phase()==2&&boss.flying(),"phase II and levitation");
+            boss.setHealth(2700*.30F);boss.aiStep();check(boss.phase()==3,"phase III");
             // Drive the real per-skill server controller against a stationary, high-health
             // survival fixture. Native hit/effect logic, not a second implementation.
             int casts=0,damaging=0;
@@ -83,13 +83,13 @@ public final class GuardianNativeQA {
             }
             check(casts==18,"not all 18 native cast paths exercised");
             p.setGameMode(GameType.SPECTATOR);boss.aiStep();
-            check(!boss.fighting()&&boss.getHealth()==600,"retreat changed boss health or active state");
+            check(!boss.fighting()&&boss.getHealth()==2700*.30F,"retreat changed boss health or active state");
             tile.opticalMode(2);boss.setHealth(0);boss.die(boss.damageSources().generic());
             check(tile.opticalMode()==0,"death did not restore light");
             boss.deathTime=0;for(int i=0;i<64;i++)boss.tickDeath();check(!boss.isRemoved(),"death animation removed too early");
             boss.tickDeath();check(boss.isRemoved(),"death did not finish");
             spawn.invoke(tile,w);check(w.getEntitiesOfClass(LighthouseGuardian.class,new AABB(home,home).inflate(20)).isEmpty(),"defeated resident respawned");
-            System.out.println("GUARDIAN_QA_PASS natural single resident, 2000 HP, neutral/provoked, 3 phases, all "+casts+" skills exercised, actual damage paths="+damaging+", death/optics/no respawn");
+            System.out.println("GUARDIAN_QA_PASS natural single resident, 2700 HP, neutral/provoked, 3 phases, all "+casts+" skills exercised, actual damage paths="+damaging+", death/optics/no respawn");
         }catch(ReflectiveOperationException ex){throw new GameTestAssertException("Guardian fixture reflection: "+ex);}
         finally{if(boss!=null&&!boss.isRemoved())boss.discard();w.removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);}
     }
