@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_trizna_prince",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_ingot"
+      "id": "slavicmyths:achievement_icon_conquer_nether"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_nether.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_zhelva",
   "display": {
     "icon": {
-      "id": "slavicmyths:pharaohka_leader_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_pharaohka_leader"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_pharaohka_leader.title"

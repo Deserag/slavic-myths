@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_morovoy_fire_zmey",
   "display": {
     "icon": {
-      "id": "minecraft:dragon_head"
+      "id": "slavicmyths:achievement_icon_victory_nine_mor_serpent"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_nine_mor_serpent.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:great_griffon_vulture_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_great_griffon_vulture"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_great_griffon_vulture.title"

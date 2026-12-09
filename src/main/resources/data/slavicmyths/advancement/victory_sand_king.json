@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:buried_hammer"
+      "id": "slavicmyths:achievement_icon_victory_sand_king"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_sand_king.title"

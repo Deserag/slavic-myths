@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_clay_ivanushka",
   "display": {
     "icon": {
-      "id": "slavicmyths:basilisk_eye"
+      "id": "slavicmyths:achievement_icon_victory_basilisk"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_basilisk.title"

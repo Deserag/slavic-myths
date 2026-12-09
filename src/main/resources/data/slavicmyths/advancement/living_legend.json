@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_nether",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_sword"
+      "id": "slavicmyths:achievement_icon_living_legend"
     },
     "title": {
       "translate": "advancements.slavicmyths.living_legend.title"

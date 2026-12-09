@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:tsar_pike_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_tsar_pike"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_tsar_pike.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:mytar_chain"
+      "id": "slavicmyths:achievement_icon_victory_cursed_mytar"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_cursed_mytar.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_defiled_spring_keeper",
   "display": {
     "icon": {
-      "id": "minecraft:echo_shard"
+      "id": "slavicmyths:achievement_icon_conquer_depths"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_depths.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_deadbog_master",
   "display": {
     "icon": {
-      "id": "slavicmyths:grove_guardian_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_grove_guardian"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_grove_guardian.title"

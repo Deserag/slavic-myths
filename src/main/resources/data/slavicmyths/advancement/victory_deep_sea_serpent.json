@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_tsar_pike",
   "display": {
     "icon": {
-      "id": "slavicmyths:deep_sea_serpent_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_deep_sea_serpent"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_deep_sea_serpent.title"

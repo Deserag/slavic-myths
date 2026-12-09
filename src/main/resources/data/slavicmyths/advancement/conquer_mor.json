@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_nine_mor_serpent",
   "display": {
     "icon": {
-      "id": "minecraft:nether_star"
+      "id": "slavicmyths:achievement_icon_conquer_mor"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_mor.title"

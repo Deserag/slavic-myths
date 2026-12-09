@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_morova_deva",
   "display": {
     "icon": {
-      "id": "slavicmyths:fallen_druzhina_horn"
+      "id": "slavicmyths:achievement_icon_victory_trizna_prince"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_trizna_prince.title"

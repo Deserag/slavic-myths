@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_maslenitsa",
   "display": {
     "icon": {
-      "id": "minecraft:lily_pad"
+      "id": "slavicmyths:achievement_icon_victory_kupala"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_kupala.title"

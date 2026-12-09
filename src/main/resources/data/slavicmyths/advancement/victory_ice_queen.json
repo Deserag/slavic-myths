@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_ship_captain",
   "display": {
     "icon": {
-      "id": "slavicmyths:snow_queen_heart"
+      "id": "slavicmyths:achievement_icon_victory_ice_queen"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_ice_queen.title"

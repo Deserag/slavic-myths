@@ -150,6 +150,9 @@ for row in art:
     model=read(res/f'assets/slavicmyths/models/item/{item}.json')
     assert model['textures']['layer0']=='slavicmyths:item/achievement_icons/'+id,id
     png=res/f'assets/slavicmyths/textures/item/achievement_icons/{id}.png'
+    if row.get('gitBlobSha'):
+        raw=png.read_bytes()
+        assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==row['gitBlobSha'],id
     with Image.open(png) as im:
         assert im.size==(32,32) and im.mode=='RGBA',id
         alpha=im.getchannel('A');assert alpha.getextrema()==(0,255),id
@@ -158,3 +161,8 @@ for row in art:
         seen.add(digest)
     assert not (res/f'data/slavicmyths/recipe/{item}.json').exists(),id
 print(f'Custom advancement icon contract: PASS ({len(art)} icons)')
+
+combat_art=[row for row in art if row.get('group')=='combat']
+assert len(combat_art)==68 and {row['approvedSheetIndex'] for row in combat_art}==set(range(1,69))
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in combat_art)
+print('Approved combat icon sheet mapping: PASS (68/68)')

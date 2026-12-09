@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_stratim_bird",
   "display": {
     "icon": {
-      "id": "slavicmyths:ocean_zmey_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_ocean_zmey"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_ocean_zmey.title"

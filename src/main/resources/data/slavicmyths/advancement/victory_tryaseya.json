@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_gneteya",
   "display": {
     "icon": {
-      "id": "slavicmyths:tryaseya_boots"
+      "id": "slavicmyths:achievement_icon_victory_tryaseya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_tryaseya.title"

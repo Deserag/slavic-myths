@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_sand_king",
   "display": {
     "icon": {
-      "id": "slavicmyths:hala_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_hala"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_hala.title"

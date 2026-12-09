@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_ocean_zmey",
   "display": {
     "icon": {
-      "id": "minecraft:conduit"
+      "id": "slavicmyths:achievement_icon_conquer_seas"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_seas.title"

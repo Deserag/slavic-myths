@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_ice_queen",
   "display": {
     "icon": {
-      "id": "minecraft:snowball"
+      "id": "slavicmyths:achievement_icon_conquer_winter"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_winter.title"

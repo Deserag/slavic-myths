@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_northern_wolverine",
   "display": {
     "icon": {
-      "id": "slavicmyths:ice_captain_belt"
+      "id": "slavicmyths:achievement_icon_victory_ship_captain"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_ship_captain.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_kurgan_voevoda",
   "display": {
     "icon": {
-      "id": "slavicmyths:kladovik_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_kladovik"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_kladovik.title"

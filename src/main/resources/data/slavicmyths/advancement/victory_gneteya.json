@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:gneteya_great_hammer"
+      "id": "slavicmyths:achievement_icon_victory_gneteya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_gneteya.title"

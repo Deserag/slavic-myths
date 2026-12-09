@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_bauk",
   "display": {
     "icon": {
-      "id": "slavicmyths:morova_silence_pendant"
+      "id": "slavicmyths:achievement_icon_victory_morova_deva"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_morova_deva.title"

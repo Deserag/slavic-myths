@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_auka",
   "display": {
     "icon": {
-      "id": "slavicmyths:winter_owl_feather"
+      "id": "slavicmyths:achievement_icon_victory_winter_owl"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_winter_owl.title"

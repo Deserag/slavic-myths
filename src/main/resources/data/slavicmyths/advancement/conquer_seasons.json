@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_dozhinnik",
   "display": {
     "icon": {
-      "id": "minecraft:sunflower"
+      "id": "slavicmyths:achievement_icon_conquer_seasons"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_seasons.title"

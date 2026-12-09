@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_div",
   "display": {
     "icon": {
-      "id": "slavicmyths:polkan_seal"
+      "id": "slavicmyths:achievement_icon_victory_polkan"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_polkan.title"

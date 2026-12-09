@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_tryaseya",
   "display": {
     "icon": {
-      "id": "slavicmyths:ledeya_helmet"
+      "id": "slavicmyths:achievement_icon_victory_ledeya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_ledeya.title"

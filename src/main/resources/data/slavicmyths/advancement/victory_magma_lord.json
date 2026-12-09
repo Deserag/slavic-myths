@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_zharenitsa",
   "display": {
     "icon": {
-      "id": "slavicmyths:magma_lord_heart"
+      "id": "slavicmyths:achievement_icon_victory_magma_lord"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_magma_lord.title"

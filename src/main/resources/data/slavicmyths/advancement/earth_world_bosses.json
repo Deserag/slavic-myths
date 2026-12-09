@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_depths",
   "display": {
     "icon": {
-      "id": "minecraft:diamond_block"
+      "id": "slavicmyths:achievement_icon_earth_world_bosses"
     },
     "title": {
       "translate": "advancements.slavicmyths.earth_world_bosses.title"

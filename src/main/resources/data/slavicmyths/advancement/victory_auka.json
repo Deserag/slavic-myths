@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:auka_crown"
+      "id": "slavicmyths:achievement_icon_victory_auka"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_auka.title"

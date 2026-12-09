@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_sisters",
   "display": {
     "icon": {
-      "id": "slavicmyths:viy_eye"
+      "id": "slavicmyths:achievement_icon_victory_viy"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_viy.title"

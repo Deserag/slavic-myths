@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_lomeya",
   "display": {
     "icon": {
-      "id": "slavicmyths:gluheya_charm"
+      "id": "slavicmyths:achievement_icon_victory_gluheya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_gluheya.title"

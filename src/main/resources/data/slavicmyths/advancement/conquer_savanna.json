@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_polkan",
   "display": {
     "icon": {
-      "id": "minecraft:acacia_sapling"
+      "id": "slavicmyths:achievement_icon_conquer_savanna"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_savanna.title"

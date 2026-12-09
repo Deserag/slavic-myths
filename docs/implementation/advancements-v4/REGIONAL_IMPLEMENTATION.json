@@ -315,7 +315,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:auka_crown"
+      "icon": "slavicmyths:achievement_icon_victory_auka"
     },
     {
       "id": "victory_winter_owl",
@@ -324,7 +324,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:winter_owl_feather"
+      "icon": "slavicmyths:achievement_icon_victory_winter_owl"
     },
     {
       "id": "victory_northern_wolverine",
@@ -333,7 +333,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:northern_wolverine_fang"
+      "icon": "slavicmyths:achievement_icon_victory_northern_wolverine"
     },
     {
       "id": "victory_ship_captain",
@@ -342,7 +342,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:ice_captain_belt"
+      "icon": "slavicmyths:achievement_icon_victory_ship_captain"
     },
     {
       "id": "victory_ice_queen",
@@ -351,7 +351,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:snow_queen_heart"
+      "icon": "slavicmyths:achievement_icon_victory_ice_queen"
     },
     {
       "id": "conquer_winter",
@@ -366,7 +366,7 @@
         "endured_frost",
         "endured_last_night"
       ],
-      "icon": "minecraft:snowball"
+      "icon": "slavicmyths:achievement_icon_conquer_winter"
     },
     {
       "id": "victory_sand_king",
@@ -375,7 +375,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:buried_hammer"
+      "icon": "slavicmyths:achievement_icon_victory_sand_king"
     },
     {
       "id": "victory_hala",
@@ -384,7 +384,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:hala_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_hala"
     },
     {
       "id": "victory_indrik_zmey",
@@ -393,7 +393,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:indrik_venom_gland"
+      "icon": "slavicmyths:achievement_icon_victory_indrik_zmey"
     },
     {
       "id": "victory_lamya",
@@ -402,7 +402,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:lamya_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_lamya"
     },
     {
       "id": "victory_ant_queen",
@@ -411,7 +411,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:colony_scepter"
+      "icon": "slavicmyths:achievement_icon_victory_ant_queen"
     },
     {
       "id": "victory_storm_idol",
@@ -420,7 +420,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:four_winds_fists"
+      "icon": "slavicmyths:achievement_icon_victory_storm_idol"
     },
     {
       "id": "conquer_desert",
@@ -434,7 +434,7 @@
         "victory_ant_queen",
         "victory_storm_idol"
       ],
-      "icon": "minecraft:golden_helmet"
+      "icon": "slavicmyths:achievement_icon_conquer_desert"
     },
     {
       "id": "victory_skarapeya",
@@ -443,7 +443,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:skarapeya_fang"
+      "icon": "slavicmyths:achievement_icon_victory_skarapeya"
     },
     {
       "id": "victory_div",
@@ -452,7 +452,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:div_eye"
+      "icon": "slavicmyths:achievement_icon_victory_div"
     },
     {
       "id": "victory_polkan",
@@ -461,7 +461,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:polkan_seal"
+      "icon": "slavicmyths:achievement_icon_victory_polkan"
     },
     {
       "id": "conquer_savanna",
@@ -472,7 +472,7 @@
         "victory_div",
         "victory_polkan"
       ],
-      "icon": "minecraft:acacia_sapling"
+      "icon": "slavicmyths:achievement_icon_conquer_savanna"
     },
     {
       "id": "victory_great_griffon_vulture",
@@ -481,7 +481,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:great_griffon_vulture_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_great_griffon_vulture"
     },
     {
       "id": "victory_clay_ivanushka",
@@ -490,7 +490,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:clay_ivanushka_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_clay_ivanushka"
     },
     {
       "id": "victory_basilisk",
@@ -499,7 +499,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:basilisk_eye"
+      "icon": "slavicmyths:achievement_icon_victory_basilisk"
     },
     {
       "id": "victory_aspid",
@@ -508,7 +508,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:aspid_heart"
+      "icon": "slavicmyths:achievement_icon_victory_aspid"
     },
     {
       "id": "conquer_badlands",
@@ -521,7 +521,7 @@
         "victory_aspid",
         "copper_mistress_trial"
       ],
-      "icon": "minecraft:raw_copper_block"
+      "icon": "slavicmyths:achievement_icon_conquer_badlands"
     },
     {
       "id": "victory_tsar_pike",
@@ -530,7 +530,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:tsar_pike_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_tsar_pike"
     },
     {
       "id": "victory_deep_sea_serpent",
@@ -539,7 +539,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:deep_sea_serpent_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_deep_sea_serpent"
     },
     {
       "id": "victory_zhelva",
@@ -548,7 +548,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:zhelva_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_zhelva"
     },
     {
       "id": "victory_pharaohka_leader",
@@ -557,7 +557,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:pharaohka_leader_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_pharaohka_leader"
     },
     {
       "id": "victory_stratim_bird",
@@ -566,7 +566,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:stratim_bird_head"
+      "icon": "slavicmyths:achievement_icon_victory_stratim_bird"
     },
     {
       "id": "victory_ocean_zmey",
@@ -575,7 +575,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:ocean_zmey_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_ocean_zmey"
     },
     {
       "id": "conquer_seas",
@@ -589,7 +589,7 @@
         "victory_stratim_bird",
         "victory_ocean_zmey"
       ],
-      "icon": "minecraft:conduit"
+      "icon": "slavicmyths:achievement_icon_conquer_seas"
     },
     {
       "id": "victory_kurgan_voevoda",
@@ -598,7 +598,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:kurgan_voevoda_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_kurgan_voevoda"
     },
     {
       "id": "victory_kladovik",
@@ -607,7 +607,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:kladovik_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_kladovik"
     },
     {
       "id": "victory_large_podzemnik",
@@ -616,7 +616,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:large_podzemnik_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_large_podzemnik"
     },
     {
       "id": "victory_extinguished_flame_guardian",
@@ -625,7 +625,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:mor_fire_amulet_fragment"
+      "icon": "slavicmyths:achievement_icon_victory_extinguished_flame_guardian"
     },
     {
       "id": "victory_defiled_spring_keeper",
@@ -634,7 +634,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:mor_water_amulet_fragment"
+      "icon": "slavicmyths:achievement_icon_victory_defiled_spring_keeper"
     },
     {
       "id": "conquer_depths",
@@ -649,7 +649,7 @@
         "earth_heart",
         "great_poloz_fall"
       ],
-      "icon": "minecraft:echo_shard"
+      "icon": "slavicmyths:achievement_icon_conquer_depths"
     },
     {
       "id": "victory_gneteya",
@@ -658,7 +658,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:gneteya_great_hammer"
+      "icon": "slavicmyths:achievement_icon_victory_gneteya"
     },
     {
       "id": "victory_tryaseya",
@@ -667,7 +667,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:tryaseya_boots"
+      "icon": "slavicmyths:achievement_icon_victory_tryaseya"
     },
     {
       "id": "victory_ledeya",
@@ -676,7 +676,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:ledeya_helmet"
+      "icon": "slavicmyths:achievement_icon_victory_ledeya"
     },
     {
       "id": "victory_agneya",
@@ -685,7 +685,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:agneya_leggings"
+      "icon": "slavicmyths:achievement_icon_victory_agneya"
     },
     {
       "id": "victory_neveya",
@@ -694,7 +694,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:neveya_scythe"
+      "icon": "slavicmyths:achievement_icon_victory_neveya"
     },
     {
       "id": "victory_lomeya",
@@ -703,7 +703,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:lomeya_hammer"
+      "icon": "slavicmyths:achievement_icon_victory_lomeya"
     },
     {
       "id": "victory_gluheya",
@@ -712,7 +712,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:gluheya_charm"
+      "icon": "slavicmyths:achievement_icon_victory_gluheya"
     },
     {
       "id": "conquer_sisters",
@@ -727,7 +727,7 @@
         "victory_lomeya",
         "victory_gluheya"
       ],
-      "icon": "minecraft:golden_apple"
+      "icon": "slavicmyths:achievement_icon_conquer_sisters"
     },
     {
       "id": "victory_viy",
@@ -736,7 +736,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:viy_eye"
+      "icon": "slavicmyths:achievement_icon_victory_viy"
     },
     {
       "id": "conquer_calamities",
@@ -746,7 +746,7 @@
         "conquer_sisters",
         "victory_viy"
       ],
-      "icon": "minecraft:totem_of_undying"
+      "icon": "slavicmyths:achievement_icon_conquer_calamities"
     },
     {
       "id": "victory_morovoy_raven",
@@ -755,7 +755,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:morovoy_raven_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_morovoy_raven"
     },
     {
       "id": "victory_morovoy_fire_zmey",
@@ -764,7 +764,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:morovoy_fire_zmey_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_morovoy_fire_zmey"
     },
     {
       "id": "victory_nine_mor_serpent",
@@ -773,7 +773,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:dragon_head"
+      "icon": "slavicmyths:achievement_icon_victory_nine_mor_serpent"
     },
     {
       "id": "conquer_mor",
@@ -785,7 +785,7 @@
         "victory_morovoy_fire_zmey",
         "victory_nine_mor_serpent"
       ],
-      "icon": "minecraft:nether_star"
+      "icon": "slavicmyths:achievement_icon_conquer_mor"
     },
     {
       "id": "victory_deadbog_master",
@@ -794,7 +794,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:deadbog_master_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_deadbog_master"
     },
     {
       "id": "victory_grove_guardian",
@@ -803,7 +803,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:grove_guardian_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_grove_guardian"
     },
     {
       "id": "conquer_bog_nav",
@@ -813,7 +813,7 @@
         "victory_deadbog_master",
         "victory_grove_guardian"
       ],
-      "icon": "minecraft:sculk_catalyst"
+      "icon": "slavicmyths:achievement_icon_conquer_bog_nav"
     },
     {
       "id": "victory_maslenitsa",
@@ -822,7 +822,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:hay_block"
+      "icon": "slavicmyths:achievement_icon_victory_maslenitsa"
     },
     {
       "id": "victory_kupala",
@@ -831,7 +831,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:lily_pad"
+      "icon": "slavicmyths:achievement_icon_victory_kupala"
     },
     {
       "id": "victory_dozhinnik",
@@ -840,7 +840,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:wheat"
+      "icon": "slavicmyths:achievement_icon_victory_dozhinnik"
     },
     {
       "id": "conquer_seasons",
@@ -851,7 +851,7 @@
         "victory_kupala",
         "victory_dozhinnik"
       ],
-      "icon": "minecraft:sunflower"
+      "icon": "slavicmyths:achievement_icon_conquer_seasons"
     },
     {
       "id": "victory_lighthouse_guardian",
@@ -860,7 +860,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:lighthouse_guardian_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_lighthouse_guardian"
     },
     {
       "id": "victory_cursed_mytar",
@@ -869,7 +869,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:mytar_chain"
+      "icon": "slavicmyths:achievement_icon_victory_cursed_mytar"
     },
     {
       "id": "victory_bauk",
@@ -878,7 +878,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:bauk_fang"
+      "icon": "slavicmyths:achievement_icon_victory_bauk"
     },
     {
       "id": "victory_morova_deva",
@@ -887,7 +887,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:morova_silence_pendant"
+      "icon": "slavicmyths:achievement_icon_victory_morova_deva"
     },
     {
       "id": "victory_trizna_prince",
@@ -896,7 +896,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:fallen_druzhina_horn"
+      "icon": "slavicmyths:achievement_icon_victory_trizna_prince"
     },
     {
       "id": "defend_native_land",
@@ -921,7 +921,7 @@
         "defeat_kartaus",
         "defeat_kalin"
       ],
-      "icon": "minecraft:shield"
+      "icon": "slavicmyths:achievement_icon_defend_native_land"
     },
     {
       "id": "hero_brotherhood",
@@ -965,7 +965,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:zharenitsa_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_zharenitsa"
     },
     {
       "id": "victory_magma_lord",
@@ -974,7 +974,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:magma_lord_heart"
+      "icon": "slavicmyths:achievement_icon_victory_magma_lord"
     },
     {
       "id": "victory_posten",
@@ -983,7 +983,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:posten_spawn_egg"
+      "icon": "slavicmyths:achievement_icon_victory_posten"
     },
     {
       "id": "conquer_nether",
@@ -998,7 +998,7 @@
         "victory_cursed_mytar",
         "victory_bauk"
       ],
-      "icon": "minecraft:netherite_ingot"
+      "icon": "slavicmyths:achievement_icon_conquer_nether"
     },
     {
       "id": "discover_dead_bog",
@@ -1547,7 +1547,7 @@
         "conquer_seasons",
         "victory_lighthouse_guardian"
       ],
-      "icon": "minecraft:netherite_sword"
+      "icon": "slavicmyths:achievement_icon_living_legend"
     },
     {
       "id": "embodiment_of_tales",
@@ -1921,7 +1921,7 @@
     {
       "id": "earth_world_bosses",
       "parent": "conquer_depths",
-      "icon": "minecraft:diamond_block",
+      "icon": "slavicmyths:achievement_icon_earth_world_bosses",
       "criteria": [
         "defeat_gorynych",
         "great_poloz_fall",

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_storm_idol",
   "display": {
     "icon": {
-      "id": "minecraft:golden_helmet"
+      "id": "slavicmyths:achievement_icon_conquer_desert"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_desert.title"

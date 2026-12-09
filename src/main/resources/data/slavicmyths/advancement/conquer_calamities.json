@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_viy",
   "display": {
     "icon": {
-      "id": "minecraft:totem_of_undying"
+      "id": "slavicmyths:achievement_icon_conquer_calamities"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_calamities.title"

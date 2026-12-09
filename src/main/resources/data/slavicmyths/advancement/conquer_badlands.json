@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_aspid",
   "display": {
     "icon": {
-      "id": "minecraft:raw_copper_block"
+      "id": "slavicmyths:achievement_icon_conquer_badlands"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_badlands.title"

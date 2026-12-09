@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_skarapeya",
   "display": {
     "icon": {
-      "id": "slavicmyths:div_eye"
+      "id": "slavicmyths:achievement_icon_victory_div"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_div.title"

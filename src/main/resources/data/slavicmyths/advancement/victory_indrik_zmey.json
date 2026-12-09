@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_hala",
   "display": {
     "icon": {
-      "id": "slavicmyths:indrik_venom_gland"
+      "id": "slavicmyths:achievement_icon_victory_indrik_zmey"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_indrik_zmey.title"

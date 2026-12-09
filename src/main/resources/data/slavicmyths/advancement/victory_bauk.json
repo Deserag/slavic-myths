@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_cursed_mytar",
   "display": {
     "icon": {
-      "id": "slavicmyths:bauk_fang"
+      "id": "slavicmyths:achievement_icon_victory_bauk"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_bauk.title"

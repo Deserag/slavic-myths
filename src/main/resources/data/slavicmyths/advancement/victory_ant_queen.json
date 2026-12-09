@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_lamya",
   "display": {
     "icon": {
-      "id": "slavicmyths:colony_scepter"
+      "id": "slavicmyths:achievement_icon_victory_ant_queen"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_ant_queen.title"

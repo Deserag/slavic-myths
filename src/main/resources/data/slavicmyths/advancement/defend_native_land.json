@@ -2,7 +2,7 @@
   "parent": "slavicmyths:defeat_kalin",
   "display": {
     "icon": {
-      "id": "minecraft:shield"
+      "id": "slavicmyths:achievement_icon_defend_native_land"
     },
     "title": {
       "translate": "advancements.slavicmyths.defend_native_land.title"

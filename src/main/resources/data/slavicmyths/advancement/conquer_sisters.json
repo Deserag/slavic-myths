@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_gluheya",
   "display": {
     "icon": {
-      "id": "minecraft:golden_apple"
+      "id": "slavicmyths:achievement_icon_conquer_sisters"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_sisters.title"

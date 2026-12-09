@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_pharaohka_leader",
   "display": {
     "icon": {
-      "id": "slavicmyths:stratim_bird_head"
+      "id": "slavicmyths:achievement_icon_victory_stratim_bird"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_stratim_bird.title"

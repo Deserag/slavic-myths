@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_deep_sea_serpent",
   "display": {
     "icon": {
-      "id": "slavicmyths:zhelva_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_zhelva"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_zhelva.title"

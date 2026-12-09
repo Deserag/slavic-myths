@@ -2,7 +2,7 @@
   "parent": "slavicmyths:earth_heart",
   "display": {
     "icon": {
-      "id": "slavicmyths:mor_fire_amulet_fragment"
+      "id": "slavicmyths:achievement_icon_victory_extinguished_flame_guardian"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_extinguished_flame_guardian.title"

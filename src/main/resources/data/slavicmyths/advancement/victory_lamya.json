@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_indrik_zmey",
   "display": {
     "icon": {
-      "id": "slavicmyths:lamya_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_lamya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_lamya.title"

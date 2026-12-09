@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_neveya",
   "display": {
     "icon": {
-      "id": "slavicmyths:lomeya_hammer"
+      "id": "slavicmyths:achievement_icon_victory_lomeya"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_lomeya.title"

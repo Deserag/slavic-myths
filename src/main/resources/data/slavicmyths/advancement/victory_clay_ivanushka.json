@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_great_griffon_vulture",
   "display": {
     "icon": {
-      "id": "slavicmyths:clay_ivanushka_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_clay_ivanushka"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_clay_ivanushka.title"

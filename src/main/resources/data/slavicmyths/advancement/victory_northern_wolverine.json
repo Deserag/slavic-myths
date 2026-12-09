@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_winter_owl",
   "display": {
     "icon": {
-      "id": "slavicmyths:northern_wolverine_fang"
+      "id": "slavicmyths:achievement_icon_victory_northern_wolverine"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_northern_wolverine.title"

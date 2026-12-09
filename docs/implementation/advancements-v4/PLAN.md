@@ -45,3 +45,6 @@ Regional armor nodes are combat-tree rewards visually descending from the corres
 
 ## Custom icon pass: story milestones
 First eight bespoke 32x32 transparent pixel-art sprites replace book placeholders for Yaga, Bayun and the Mor story. Display-only items are registered and explicitly hidden in the creative catalogue. Criteria, rewards, parent IDs, and existing item textures are untouched. Remaining story, regional boss, armor, exploration and crafting art is pending. Visual acceptance in game remains outstanding.
+
+## Approved combat icon sheet — group 1
+All 68 listed combat milestones use individual 32x32 RGBA sprites extracted from the approved pixel-art sheet, retaining the golden badge borders and transparent outer margins. Hala and Indrik use the corrected distinct silhouettes (pale closed-mouth serpent with turquoise ornament vs open-mouthed red-winged dragon). Source-order mapping is recorded in ACHIEVEMENT_ICONS.json. All existing criterion, requirements, reward and parent data are preserved. The eight story icons remain unchanged. Other groups still require art approval and implementation. Client visual/runtime acceptance remains outstanding.

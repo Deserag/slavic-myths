@@ -2,7 +2,7 @@
   "parent": "slavicmyths:kurgan_rest",
   "display": {
     "icon": {
-      "id": "slavicmyths:kurgan_voevoda_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_kurgan_voevoda"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_kurgan_voevoda.title"

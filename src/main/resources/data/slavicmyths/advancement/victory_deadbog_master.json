@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:deadbog_master_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_deadbog_master"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_deadbog_master.title"

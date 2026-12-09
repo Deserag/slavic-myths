@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_ant_queen",
   "display": {
     "icon": {
-      "id": "slavicmyths:four_winds_fists"
+      "id": "slavicmyths:achievement_icon_victory_storm_idol"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_storm_idol.title"

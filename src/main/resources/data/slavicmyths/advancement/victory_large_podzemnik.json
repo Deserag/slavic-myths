@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_kladovik",
   "display": {
     "icon": {
-      "id": "slavicmyths:large_podzemnik_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_large_podzemnik"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_large_podzemnik.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_grove_guardian",
   "display": {
     "icon": {
-      "id": "minecraft:sculk_catalyst"
+      "id": "slavicmyths:achievement_icon_conquer_bog_nav"
     },
     "title": {
       "translate": "advancements.slavicmyths.conquer_bog_nav.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "minecraft:hay_block"
+      "id": "slavicmyths:achievement_icon_victory_maslenitsa"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_maslenitsa.title"

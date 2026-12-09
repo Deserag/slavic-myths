@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_extinguished_flame_guardian",
   "display": {
     "icon": {
-      "id": "slavicmyths:mor_water_amulet_fragment"
+      "id": "slavicmyths:achievement_icon_victory_defiled_spring_keeper"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_defiled_spring_keeper.title"

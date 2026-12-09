@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_magma_lord",
   "display": {
     "icon": {
-      "id": "slavicmyths:posten_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_posten"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_posten.title"

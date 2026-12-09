@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
-      "id": "slavicmyths:lighthouse_guardian_spawn_egg"
+      "id": "slavicmyths:achievement_icon_victory_lighthouse_guardian"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_lighthouse_guardian.title"

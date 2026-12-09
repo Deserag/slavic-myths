@@ -2,7 +2,7 @@
   "parent": "slavicmyths:victory_kupala",
   "display": {
     "icon": {
-      "id": "minecraft:wheat"
+      "id": "slavicmyths:achievement_icon_victory_dozhinnik"
     },
     "title": {
       "translate": "advancements.slavicmyths.victory_dozhinnik.title"
