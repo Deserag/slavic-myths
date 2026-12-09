@@ -21,7 +21,15 @@ public final class ManualStructureCommands {
         .executes(c->LighthouseGenerationJobs.start(c.getSource(),LighthouseGenerationJobs.defaultOrigin(c.getSource()),true))
         .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
             .executes(c->LighthouseGenerationJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
-  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse))));
+  var observatory=Commands.literal("star_observatory")
+    .executes(c->ObservatoryGenerationJobs.start(c.getSource(),ObservatoryGenerationJobs.defaultOrigin(c.getSource())))
+    .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+        .executes(c->ObservatoryGenerationJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"))))
+    .then(Commands.literal("force")
+        .executes(c->ObservatoryGenerationJobs.start(c.getSource(),ObservatoryGenerationJobs.defaultOrigin(c.getSource()),true))
+        .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+            .executes(c->ObservatoryGenerationJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
+  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory))));
   var generate=Commands.literal("generate").requires(s->s.hasPermission(2));
   var kurgan=Commands.literal("kurgan");var camps=Commands.literal("bandit_camp");
   String[] k={"small","warrior","great"},b={"small","fortified","large"};

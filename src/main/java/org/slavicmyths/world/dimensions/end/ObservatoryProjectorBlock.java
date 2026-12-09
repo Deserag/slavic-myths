@@ -50,8 +50,16 @@ public final class ObservatoryProjectorBlock extends Block implements EntityBloc
             if(ledger.spawned(origin))return;
             if(org.slavicmyths.entity.boss.end.stargazer.StarEncounter.trySpawn(level,origin))ledger.recordSpawn(origin);
         }
+        public boolean spawnStargazerForCommand(ServerLevel level){
+            if(index!=2||origin==null)return false;
+            var expected=StarObservatoryPlan.DEVICES.get(2);
+            if(!worldPosition.equals(origin.offset(expected.x(),expected.y(),expected.z())))return false;
+            var ledger=Progress.get(level);if(ledger.spawned(origin))return false;
+            if(!org.slavicmyths.entity.boss.end.stargazer.StarEncounter.spawnForCommand(level,origin))return false;
+            ledger.recordSpawn(origin);return true;
+        }
         private void activate(ServerLevel level,Player player){
-            if(origin==null||index<0||index>3||!level.dimension().equals(Level.END))return;
+            if(origin==null||index<0||index>3||(!level.dimension().equals(Level.END)&&!level.dimension().equals(Level.OVERWORLD)))return;
             var expected=index==3?StarObservatoryPlan.LOCK:StarObservatoryPlan.DEVICES.get(index);
             if(!worldPosition.equals(origin.offset(expected.x(),expected.y(),expected.z())))return;
             var ledger=Progress.get(level);

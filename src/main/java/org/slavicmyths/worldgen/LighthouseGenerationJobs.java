@@ -51,7 +51,7 @@ public final class LighthouseGenerationJobs {
     public static int start(CommandSourceStack source,BlockPos origin,boolean force){
         ServerLevel w=source.getLevel();
         if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){source.sendFailure(Component.literal("Великий маяк: генерация доступна в Крае и обычном мире."));return 0;}
-        if(ACTIVE.containsKey(w)){source.sendFailure(Component.literal("Генерация Великого маяка уже выполняется. Используйте generation status или cancel."));return 0;}
+        if(ACTIVE.containsKey(w)||ObservatoryGenerationJobs.busy(w)){source.sendFailure(Component.literal("Генерация Великого маяка уже выполняется. Используйте generation status или cancel."));return 0;}
         try{
             var job=new Job(source,origin,force);
             ACTIVE.put(w,job);
@@ -172,5 +172,6 @@ public final class LighthouseGenerationJobs {
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){for(Job j:List.copyOf(ACTIVE.values()))if(j.w.getServer()==e.getServer())j.step();}
     @SubscribeEvent public static void unload(LevelEvent.Unload e){if(e.getLevel() instanceof ServerLevel w){Job j=ACTIVE.get(w);if(j!=null)j.finish(false,"Мир выгружен.");}}
     @SubscribeEvent public static void stop(ServerStoppingEvent e){for(Job j:List.copyOf(ACTIVE.values()))if(j.w.getServer()==e.getServer())j.finish(false,"Сервер остановлен.");}
+    public static boolean busy(ServerLevel world){return ACTIVE.containsKey(world);}
     private LighthouseGenerationJobs(){}
 }

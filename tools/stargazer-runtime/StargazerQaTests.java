@@ -49,7 +49,7 @@ public final class StargazerQaTests {
             check(world.getBlockState(center).is(StarObservatoryBlocks.PROJECTOR.get()),"generated projector absent");
             check(world.getBlockEntity(center) instanceof ObservatoryProjectorBlock.Tile,"projector tile absent");
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"observatory exceeds build height");
-            check(!world.isEmptyBlock(center.offset(-7,-1,0))&&world.isEmptyBlock(center.offset(-7,1,0)),"boss arena obstructed");
+            check(!world.isEmptyBlock(center.offset(7,-1,0))&&world.isEmptyBlock(center.offset(7,1,0)),"boss arena obstructed");
             System.out.println("OBSERVATORY_QA_PASS physical native structure seed="+world.getSeed()+" chunk="+cp+" sampled="+sampled+" bbox="+piece.getBoundingBox());
             // Encounter has a separate fixture below, so generation cannot mask combat failures.
             t.succeed();return;
