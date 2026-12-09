@@ -25,22 +25,39 @@ public final class UnifiedClassGameTests {
     @GameTest(template="empty") public static void allClassPaths(GameTestHelper h){
         for(String base:ClassDefinitions.SELECTABLE_BASES){
             var p=player(h,base);var d=ClassState.data(p);var root=ClassCatalog.current(d);var next=ClassCatalog.next(d).getFirst();
-            h.assertTrue(!ClassState.advance(p,next.id()),"Survival early upgrade");
+            String active=root.skills().get(1),passive=root.skills().get(3);
+            String other=base.equals("mage")?"druzhinnik":"mage";
+            String foreign=ClassCatalog.nodes(other).getFirst().skills().getFirst();
+            h.assertTrue(d.getString("Active0").isEmpty()&&ClassState.rank(p,active)==0,"Fresh character got free skill");
+            h.assertTrue(!ClassState.advance(p,next.id())&&!ClassState.learn(p,next.skills().getFirst()),"Survival early upgrade");
+            h.assertTrue(!ClassState.equip(p,active,0)&&!ClassState.learn(p,foreign),"Unlearned/foreign skill accepted");
+            d.putInt("Points",1);h.assertTrue(ClassState.learn(p,active)&&d.getInt("Points")==0,"Survival skill cost");
+            h.assertTrue(!ClassState.learn(p,passive)&&!ClassState.learn(p,active),"No points or duplicate learning");
+            h.assertTrue(ClassState.equip(p,active,0)&&!ClassState.equip(p,active,3),"Active slot typing");
             p.setGameMode(GameType.CREATIVE);
+            h.assertTrue(ClassState.learn(p,passive)&&ClassState.equip(p,passive,3)&&d.getInt("Points")==0,"Creative learning and passive slot");
+            h.assertTrue(!ClassState.learn(p,foreign)&&!ClassState.equip(p,foreign,1)&&!ClassState.learn(p,next.skills().getFirst()),"Preview grants foreign/unreached ability");
             for(var n:ClassCatalog.nodes(base)){
                 var before=ClassCatalog.current(d);if(!before.id().equals(n.id()))h.assertTrue(ClassState.advance(p,n.id()),"Creative choose "+n.id());
                 h.assertTrue(ClassCatalog.current(d).id().equals(n.id())&&d.getInt("Level")>=n.level(),"Current level/class "+n.id());
-                for(String id:n.skills())h.assertTrue(ClassState.rank(p,id)==1,"Skill assigned "+id);
-                h.assertTrue(!ClassRuntime.activate(p,2)&&!ClassState.equip(p,n.skills().getFirst(),0),"Extra slot accepted");
+                h.assertTrue(d.getString("Active0").equals(active)&&d.getString("Passive").equals(passive)&&ClassState.rank(p,active)==1&&ClassState.passive(p,passive)==1,"Promotion replaced equipped ancestor");
+                if(n.stage()>1)h.assertTrue(ClassState.rank(p,n.skills().getFirst())==0,"Promotion auto-learned");
+                h.assertTrue(!ClassRuntime.activate(p,2)&&!ClassState.equip(p,active,2),"Extra slot accepted");
             }
             h.assertTrue(ClassState.advance(p,root.id()),"Creative return root");
-            String old=ClassCatalog.current(d).id();d.putLong("Xp",23);d.putInt("Points",7);String other=base.equals("mage")?"druzhinnik":"mage";
+            h.assertTrue(ClassState.advance(p,next.id()),"Choose next class");
+            String nextSkill=next.skills().getFirst();h.assertTrue(ClassState.learn(p,nextSkill)&&ClassState.equip(p,nextSkill,1),"Learn and equip next ability");
+            h.assertTrue(ClassState.advance(p,root.id())&&d.getString("Active1").isEmpty()&&d.getCompound("Ranks").getInt(nextSkill)==1,"Out-of-lineage slot must clear but retain learning");
+            h.assertTrue(ClassState.advance(p,next.id())&&ClassState.rank(p,nextSkill)==1,"Return restores skill access");
+            h.assertTrue(ClassState.equip(p,nextSkill,1),"Reequip known ability");
+            String old=ClassCatalog.current(d).id();d.putLong("Xp",23);d.putInt("Points",7);
             h.assertTrue(ClassState.choose(p,other),"Creative switch path");h.assertTrue(ClassState.choose(p,base),"Creative return path");
-            h.assertTrue(ClassCatalog.current(d).id().equals(old)&&d.getLong("Xp")==23&&d.getInt("Points")==7,"Path progress lost");
+            h.assertTrue(ClassCatalog.current(d).id().equals(old)&&d.getLong("Xp")==23&&d.getInt("Points")==7&&d.getString("Active0").equals(active)&&d.getString("Active1").equals(nextSkill),"Path progress and skill slots lost");
+            h.assertTrue(ClassState.equip(p,"",1)&&d.getString("Active1").isEmpty(),"Clear slot");
             p.setGameMode(GameType.SURVIVAL);
             h.assertTrue(!ClassState.choose(p,other),"Survival path change accepted");
             var leaf=ClassCatalog.nodes(base).stream().filter(n->n.stage()==5).findFirst().orElseThrow();h.assertTrue(!ClassState.advance(p,leaf.id()),"Survival skipped stages");
-            d.putInt("Level",next.level());h.assertTrue(ClassState.advance(p,next.id()),"Survival legitimate promotion");
+            if(base.equals("druzhinnik")||base.equals("okhotnik")){h.assertTrue(ClassRuntime.activate(p,0),"Learned root active cannot cast after promotion");h.assertTrue(ClassState.remaining(p,active)>0,"Cooldown not recorded");}
         }
         h.succeed();
     }

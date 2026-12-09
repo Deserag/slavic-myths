@@ -328,5 +328,6 @@
   "classes.slavicmyths.skills_cost": "Cost: 1 point",
   "classes.slavicmyths.skills_pick_hint": "Select a skill to view details.",
   "classes.slavicmyths.skills_equipped": "Equipped",
-  "classes.slavicmyths.assign_slot": "Equip %s"
+  "classes.slavicmyths.assign_slot": "Equip %s",
+  "classes.slavicmyths.skills_choose_path": "Choose: %s"
 }

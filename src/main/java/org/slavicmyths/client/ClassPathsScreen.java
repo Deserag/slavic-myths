@@ -72,7 +72,7 @@ public final class ClassPathsScreen extends Screen {
             var n=ClassCatalog.node(preview(),selectedClass);if(n==null){selectedClass=viewed;n=ClassCatalog.node(preview(),viewed);}
             if(n!=null){String id=n.id();
                 if(!own()){
-                    var b=button(details.x()+4,details.bottom()-23,details.width()-8,tr(base.isEmpty()?"choose_path":"creative_change_path"),v->ClassNetwork.send(ClassNetwork.CHOOSE_BASE,viewed,0));b.active=base.isEmpty()||creative();
+                    var b=button(details.x()+4,details.bottom()-23,details.width()-8,tr(base.isEmpty()?"skills_choose_path":"creative_change_path",name(viewed)),v->ClassNetwork.send(ClassNetwork.CHOOSE_BASE,viewed,0));b.active=base.isEmpty()||creative();
                 }else{var b=button(details.x()+4,details.bottom()-23,details.width()-8,tr("mage_promote"),v->ClassNetwork.send(ClassNetwork.ADVANCE,id,0));b.active=ClassCatalog.canAdvance(data(),id,creative());}
             }
         }else if(page==1){
@@ -151,7 +151,7 @@ public final class ClassPathsScreen extends Screen {
     private void renderSkill(GuiGraphics g){
         var s=ClassDefinitions.SKILLS.get(selectedSkill);if(s==null||!s.base().equals(viewed)){panel(g,details);g.drawWordWrap(font,tr("skills_pick_hint"),details.x()+5,details.y()+8,details.width()-10,MUTED);return;}
         var lines=new ArrayList<Component>();lines.add(tr(active(s)?"kind_active":"kind_passive"));lines.add(Component.translatable(s.key()+".description"));
-        if(s.cooldown(1)>0)lines.add(tr("value_cooldown",String.format(Locale.ROOT,"%.1f",s.cooldown(1)/20.0)));
+        if(s.cooldown(1)>0)lines.add(tr("value_cooldown",String.format(Locale.ROOT,"%.1f",(own()?ClassBalance.cooldown(data(),s.id(),1):s.cooldown(1))/20.0)));
         if(s.duration(1)>0)lines.add(tr("value_duration",String.format(Locale.ROOT,"%.1f",s.duration(1)/20.0)));
         if(s.range(1)>0)lines.add(tr("value_range",String.format(Locale.ROOT,"%.1f",s.range(1))));
         lines.add(tr("skills_required_class",name(s.branch())));lines.add(tr("skills_required_level",s.level()));
@@ -181,7 +181,7 @@ public final class ClassPathsScreen extends Screen {
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){if(dragging){camera.pan(dx,dy);return true;}return super.mouseDragged(x,y,button,dx,dy);}
     @Override public boolean mouseReleased(double x,double y,int button){dragging=false;return super.mouseReleased(x,y,button);}
     @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
-        if(details.contains(x,y)){detailOffset-=Integer.signum((int)vertical)*2;return true;}
+        if(details.contains(x,y)){detailOffset-=(int)Math.signum(vertical)*2;return true;}
         if(page==1&&list.contains(x,y)){offset=Math.clamp(offset-(int)Math.signum(vertical),0,Math.max(0,rows().size()-visibleRows()));return true;}
         if(page==0&&camera.area().contains(x,y)){camera.zoom(x,y,vertical);return true;}return false;
     }

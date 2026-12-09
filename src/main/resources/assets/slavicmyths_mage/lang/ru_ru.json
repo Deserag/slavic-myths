@@ -328,5 +328,6 @@
   "classes.slavicmyths.skills_cost": "Стоимость: 1 очко",
   "classes.slavicmyths.skills_pick_hint": "Выберите навык для просмотра характеристик.",
   "classes.slavicmyths.skills_equipped": "Назначено",
-  "classes.slavicmyths.assign_slot": "В слот %s"
+  "classes.slavicmyths.assign_slot": "В слот %s",
+  "classes.slavicmyths.skills_choose_path": "Выбрать: %s"
 }
