@@ -34,6 +34,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         DRAGON=SynchedEntityData.defineId(MotherDragon.class,EntityDataSerializers.BOOLEAN), AIR=SynchedEntityData.defineId(MotherDragon.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatable("entity.slavicmyths.mother_of_dragons"),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final long[] ready=new long[Skill.values().length];
+    private final MotherDragonPart[] parts=new MotherDragonPart[12];
     private final Map<UUID,Long> summons=new HashMap<>();
     private final Map<UUID,Long> escape=new HashMap<>();
     private BlockPos home;
@@ -41,7 +42,10 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private UUID grabbed;
     private Vec3 holdAt;
     private int rest=30,grabUntil;
-    public MotherDragon(EntityType<? extends MotherDragon> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());}
+    public MotherDragon(EntityType<? extends MotherDragon> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
+        for(int i=0;i<parts.length;i++)parts[i]=new MotherDragonPart(this,i);
+        setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);
+    }
     public static AttributeSupplier.Builder attributes(){return createMonsterAttributes().add(Attributes.MAX_HEALTH,3600).add(Attributes.ATTACK_DAMAGE,24)
         .add(Attributes.MOVEMENT_SPEED,.30).add(Attributes.FLYING_SPEED,.48).add(Attributes.FOLLOW_RANGE,80).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){return (float)CreatureHealthBalance.uncappedMaximum(getAttribute(Attributes.MAX_HEALTH));}
@@ -60,6 +64,25 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     @Override public CombatTargeting.Intent encounterCombatIntent(){return fighting()?CombatTargeting.Intent.HOSTILE:CombatTargeting.Intent.NEUTRAL;}
     @Override protected EntityDimensions getDefaultDimensions(Pose p){return dragon()?EntityDimensions.scalable(5.2F,5.7F):super.getDefaultDimensions(p);}
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key==DRAGON)refreshDimensions();}
+    @Override public boolean isMultipartEntity(){return true;}
+    @Override public MotherDragonPart[] getParts(){return parts;}
+    @Override public void setId(int id){super.setId(id);if(parts!=null)for(int i=0;i<parts.length;i++)if(parts[i]!=null)parts[i].setId(id+i+1);}
+    @Override public void tick(){super.tick();updateParts();}
+    private void updateParts(){
+        if(parts==null)return;
+        for(int i=0;i<parts.length;i++)if(parts[i]!=null){Vec3 p=dragon()?partPosition(position(),i):position();parts[i].setPos(p.x,p.y,p.z);}
+    }
+    private Vec3 partPosition(Vec3 base,int i){
+        Vec3 f=forward(),r=new Vec3(f.z,0,-f.x);
+        if(i==0)return base.add(f.scale(7)).add(0,5.3,0);
+        if(i==1)return base.add(f.scale(4)).add(0,3.8,0);
+        if(i<6){int sign=i<4?-1:1;boolean tip=i%2==1;return base.add(f.scale(tip?-14:-8)).add(r.scale(sign*(tip?3.5:2))).add(0,2,0);}
+        int pair=(i-6)/2,sign=i%2==0?-1:1;double reach=flying()?11-pair*1.6:5+pair*.5;
+        return base.add(r.scale(sign*reach)).add(f.scale(2-pair*2)).add(0,flying()?4.2-pair*.35:3.2+pair*.5,0);
+    }
+    public boolean hurtPart(int index,DamageSource source,float amount){
+        boolean hit=hurt(source,amount);if(hit&&index==0&&grabbed!=null&&skill()==Skill.JAWS&&level() instanceof ServerLevel w)release(w);return hit;
+    }
     @Override public boolean removeWhenFarAway(double d){return false;}
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean isPushable(){return false;}
@@ -76,7 +99,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     @Override public boolean hurt(DamageSource s,float amount){
         if(passed()||skill()==Skill.TRANSFORM||!(level() instanceof ServerLevel w)||!(s.getEntity() instanceof ServerPlayer p)||!valid(p)||!Float.isFinite(amount)||amount<=0)return false;
         boolean hit=super.hurt(s,amount*(1-MotherDragonRules.mitigation(phase())));
-        if(hit){entityData.set(ACTIVE,true);setTarget(p);updatePhase(w);if(grabbed!=null&&skill()==Skill.JAWS&&amount>=18)release(w);}
+        if(hit){entityData.set(ACTIVE,true);setTarget(p);updatePhase(w);}
         return hit;
     }
     @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)finish(w);}
@@ -87,7 +110,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private ServerPlayer target(ServerLevel w){return targets(w).stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);}
     private Vec3 forward(){return Vec3.directionFromRotation(0,getYRot()).multiply(1,0,1).normalize();}
     private void face(Vec3 at){var d=at.subtract(position());if(d.horizontalDistanceSqr()>.01){setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=yHeadRot=getYRot();}}
-    private void form(boolean dragon){entityData.set(DRAGON,dragon);refreshDimensions();}
+    private void form(boolean dragon){entityData.set(DRAGON,dragon);refreshDimensions();updateParts();}
     private void flight(boolean air){entityData.set(AIR,air);setNoGravity(air);if(air)getNavigation().stop();}
     private void action(Skill s){entityData.set(ACTION,s.ordinal());entityData.set(AGE,0);}
     private void updatePhase(ServerLevel w){
@@ -122,15 +145,35 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private boolean clear(ServerLevel w,Vec3 at,boolean large){
         double r=large?3:0.65,h=large?6:3.6;
         AABB box=new AABB(at.x-r,at.y,at.z-r,at.x+r,at.y+h,at.z+r);
-        return loaded(w,box)&&w.getWorldBorder().isWithinBounds(BlockPos.containing(at))&&w.noCollision(this,box);
+        if(!loaded(w,box)||!w.getWorldBorder().isWithinBounds(BlockPos.containing(at))||!w.noCollision(this,box))return false;
+        if(!large)return true;
+        // Sample real extents, including both tails and all wing pairs. No synchronous chunk loads.
+        for(int i=0;i<12;i++){
+            Vec3 p=partPosition(at,i);double radius=i>=6?2.3:i==0?1.6:1.2;
+            AABB b=new AABB(p.x-radius,p.y,p.z-radius,p.x+radius,p.y+(i==1?3:2),p.z+radius);
+            if(!loaded(w,b)||w.getBlockCollisions(this,b).iterator().hasNext())return false;
+        }
+        if(flying())for(int sign:new int[]{-1,1}){
+            Vec3 f=forward(),p=at.add(new Vec3(f.z,0,-f.x).scale(sign*15)).add(0,4,0);
+            AABB b=new AABB(p.x-1.6,p.y-1,p.z-1.6,p.x+1.6,p.y+2,p.z+1.6);
+            if(!loaded(w,b)||w.getBlockCollisions(this,b).iterator().hasNext())return false;
+        }
+        return true;
     }
     private boolean sight(ServerLevel w,Vec3 a,Vec3 b){return w.clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
     private Vec3 safeHome(ServerLevel w,boolean large){
         var center=Vec3.atBottomCenterOf(home());
-        for(int y=0;y<=30;y+=3)for(int dx:new int[]{0,6,-6,12,-12})for(int dz:new int[]{0,6,-6,12,-12}){
+        for(int y=large?6:0;y<=30;y+=3)for(int dx:new int[]{0,6,-6,12,-12})for(int dz:new int[]{0,6,-6,12,-12}){
             Vec3 at=center.add(dx,y,dz);if(clear(w,at,large)&&(large||w.getBlockState(BlockPos.containing(at).below()).isFaceSturdy(w,BlockPos.containing(at).below(),Direction.UP)))return at;
         }
         return null;
+    }
+    private Vec3 safeGround(ServerLevel w,boolean large){
+        var center=Vec3.atBottomCenterOf(home());
+        for(int dx:new int[]{0,6,-6,12,-12,18,-18})for(int dz:new int[]{0,6,-6,12,-12})for(int y:new int[]{0,1,-1,2,-2}){
+            Vec3 at=center.add(dx,y,dz);BlockPos floor=BlockPos.containing(at).below();
+            if(clear(w,at,large)&&w.hasChunkAt(floor)&&w.getBlockState(floor).isFaceSturdy(w,floor,Direction.UP))return at;
+        }return null;
     }
     private void fx(ServerLevel w,ParticleOptions type,Vec3 at,int count,double spread){w.sendParticles(type,at.x,at.y,at.z,count,spread,spread,spread,.025);}
     private void ring(ServerLevel w,Vec3 at,double r,ParticleOptions type){
@@ -239,7 +282,15 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     }
     private void steer(ServerLevel w,Vec3 at,double speed){
         Vec3 d=at.subtract(position());if(d.lengthSqr()<1){setDeltaMovement(Vec3.ZERO);return;}
-        Vec3 step=d.normalize().scale(speed);if(clear(w,position().add(step),true)){face(at);setDeltaMovement(step);}else setDeltaMovement(Vec3.ZERO);
+        Vec3 step=d.normalize().scale(speed);float previous=getYRot();face(at);
+        if(clear(w,position().add(step),true))setDeltaMovement(step);else{setYRot(previous);yBodyRot=yHeadRot=previous;setDeltaMovement(Vec3.ZERO);}
+    }
+    @Override public void move(MoverType type,Vec3 motion){
+        if(dragon()&&flying()&&type==MoverType.SELF&&level() instanceof ServerLevel w&&motion.lengthSqr()>.00001){
+            int steps=Math.max(1,(int)Math.ceil(motion.length()/.4));
+            for(int i=1;i<=steps;i++)if(!clear(w,position().add(motion.scale(i/(double)steps)),true)){motion=Vec3.ZERO;setDeltaMovement(Vec3.ZERO);break;}
+        }
+        super.move(type,motion);
     }
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||isNoAi())return;
@@ -247,22 +298,29 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         updatePhase(w);bar.setProgress(getHealth()/getMaxHealth());bar.setVisible(fighting());
         if(skill()!=Skill.IDLE)entityData.set(AGE,age()+1);
         if(passed()){
+            if(getHealth()!=MotherDragonRules.FLOOR)super.setHealth(MotherDragonRules.FLOOR);
+            if(!summons.isEmpty())clearSummons(w);
             if(skill()==Skill.YIELD){
                 if(age()%5==0)fx(w,ParticleTypes.PORTAL,position().add(0,2,0),40,2);
-                if(age()>=30){Vec3 at=safeHome(w,false);if(at!=null){setPos(at.x,at.y,at.z);form(false);flight(false);action(Skill.IDLE);}else if(dragon()){form(false);flight(false);action(Skill.IDLE);}}
+                if(age()>=30&&age()%10==0){Vec3 at=safeGround(w,false);if(at!=null){setPos(at.x,at.y,at.z);form(false);flight(false);action(Skill.IDLE);}else if(dragon()){flight(true);setDeltaMovement(Vec3.ZERO);}}
             }return;
         }
         if(skill()==Skill.TRANSFORM){
             fx(w,ParticleTypes.PORTAL,position().add(0,2,0),25,2);
-            if(age()==30){Vec3 at=safeHome(w,true);if(at!=null){setPos(at.x,at.y,at.z);form(true);flight(true);}}
+            if(age()==30){flight(true);Vec3 at=safeHome(w,true);if(at!=null){setPos(at.x,at.y,at.z);form(true);}else flight(false);}
             if(age()>=65){if(dragon()){action(Skill.IDLE);rest=24;}else entityData.set(AGE,0);}return;
         }
-        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);return;}
+        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);setDeltaMovement(Vec3.ZERO);return;}
         ServerPlayer p=target(w);setTarget(p);
         if(p==null){release(w);action(Skill.IDLE);setDeltaMovement(Vec3.ZERO);return;}
         if(skill()!=Skill.IDLE){cast(w);return;}
         if(rest>0)rest--;else{choose(w,p);if(skill()!=Skill.IDLE)return;}
         if(dragon()){
+            // Phase II alternates grounded windows and flight; later phases orbit continuously.
+            if(phase()==2&&w.getGameTime()%200<85){
+                Vec3 land=safeGround(w,true);
+                if(land!=null){if(position().distanceToSqr(land)<1){flight(false);setDeltaMovement(Vec3.ZERO);face(p.position());return;}flight(true);steer(w,land,.35);return;}
+            }
             flight(true);Vec3 h=Vec3.atBottomCenterOf(home());
             double a=w.getGameTime()*.018;
             Vec3 at=phase()>=3?h.add(19*Math.cos(a),12+4*Math.sin(a*.5),19*Math.sin(a)):p.position().add(0,4,0);
@@ -279,9 +337,9 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         super.readAdditionalSaveData(n);int phase=n.contains("MotherPhase")?Math.clamp(n.getInt("MotherPhase"),1,5):MotherDragonRules.phase(getHealth());
         if(getHealth()<=MotherDragonRules.FLOOR)phase=5;
         entityData.set(PHASE,phase);entityData.set(ACTIVE,n.getBoolean("MotherActive")&&phase<5);
-        form(phase>1&&phase<5&&n.getBoolean("MotherDragonForm"));flight(dragon()&&n.getBoolean("MotherAir"));
-        home=n.contains("MotherHome")?BlockPos.of(n.getLong("MotherHome")):blockPosition();action(phase>1&&phase<5&&!dragon()?Skill.TRANSFORM:Skill.IDLE);
-        if(phase==5){super.setHealth(MotherDragonRules.FLOOR);if(level() instanceof ServerLevel w){Vec3 at=safeHome(w,false);if(at!=null)setPos(at.x,at.y,at.z);}}
+        form(phase>1&&n.getBoolean("MotherDragonForm"));flight(dragon()&&(phase==5||n.getBoolean("MotherAir")));
+        home=n.contains("MotherHome")?BlockPos.of(n.getLong("MotherHome")):blockPosition();action(phase==5&&dragon()?Skill.YIELD:phase>1&&phase<5&&!dragon()?Skill.TRANSFORM:Skill.IDLE);
+        if(phase==5)super.setHealth(MotherDragonRules.FLOOR);
         summons.clear();for(var raw:n.getList("MotherSummons",Tag.TAG_COMPOUND)){var row=(CompoundTag)raw;if(row.hasUUID("Id"))summons.put(row.getUUID("Id"),row.getLong("End"));}
     }
 }

@@ -208,7 +208,7 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
         }
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
             if(!dragonForm){human.render(pose,out,light,overlay,color);return;}
-            pose.pushPose();pose.translate(0,1.5,0);pose.scale(4,4,4);pose.translate(0,-1.5,0);
+            pose.pushPose();pose.translate(0,1.5,0);pose.scale(4,2.8F,4);pose.translate(0,-1.5,0);
             dragon.render(pose,out,light,overlay,color);pose.popPose();
         }
     }

@@ -378,6 +378,30 @@ public final class LighthouseQaTests {
             check(total>=12&&residents[0]>=6&&residents[1]>=3&&residents[2]>=2,
                 "resident post clearance "+java.util.Arrays.toString(residents));
             System.out.println("END_DRAGON_POSTS_PASS actual island clear resident positions "+java.util.Arrays.toString(residents));
+            // Exercise the nonlethal boss on the real island, including the actual phase-II rig state.
+            var motherType=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonContent.TYPE.get();
+            var mother=motherType.create(world);check(mother!=null,"mother entity registered");
+            var bossHome=origin.offset(68,58,0);
+            for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)world.getChunk((bossHome.getX()>>4)+dx,(bossHome.getZ()>>4)+dz);
+            mother.moveTo(bossHome.getX()+.5,bossHome.getY(),bossHome.getZ()+.5,0,0);mother.setHome(bossHome);
+            try{
+                check(mother.getHealth()==3600&&mother.getMaxHealth()==3600,"uncapped 3600 HP");
+                check(mother.phase()==1&&!mother.dragon()&&Math.abs(mother.getBbHeight()-3.5F)<.01,"human rig");
+                check(mother.getParts().length==12&&!mother.getParts()[0].isPickable(),"human does not expose dragon parts");
+                mother.setHealth(2700);
+                for(int i=0;i<70;i++)mother.aiStep();
+                check(mother.phase()==2&&mother.dragon()&&mother.getParts()[0].isPickable(),"phase two transition");
+                mother.setHealth(1800);mother.aiStep();check(mother.phase()==3,"phase three");
+                mother.setHealth(900);mother.aiStep();check(mother.phase()==4,"phase four");
+                mother.setHealth(-500);for(int i=0;i<70;i++)mother.aiStep();
+                check(mother.getHealth()==150&&mother.passed()&&!mother.dragon()&&!mother.flying()&&!mother.fighting(),"nonlethal return");
+                check(!mother.hurt(world.damageSources().generic(),1000),"post-victory invulnerability");
+                var nbt=mother.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+                var restored=motherType.create(world);check(restored!=null,"mother reload fixture");
+                try{restored.load(nbt);check(restored.passed()&&restored.getHealth()==150&&!restored.dragon()&&restored.home().equals(bossHome),"victory persisted");}
+                finally{restored.discard();}
+            }finally{mother.discard();}
+            System.out.println("MOTHER_DRAGON_PASS HP 3600/150, 4 phases, forms, multipart, nonlethal yield and saved victory");
             check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
             System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
             t.succeed();return;

@@ -10,6 +10,7 @@ public final class MotherDragonEffects {
     public static final class Resonance extends MobEffect {public Resonance(){super(MobEffectCategory.HARMFUL,0xc3a3ec);}}
     public static final class Ossification extends MobEffect {public Ossification(){super(MobEffectCategory.HARMFUL,0xd9c8a9);}}
     @SubscribeEvent public static void heal(LivingHealEvent event){
+        if(event.getEntity() instanceof MotherDragon mother&&mother.passed()){event.setCanceled(true);return;}
         var effect=event.getEntity().getEffect(ModEffects.OSSIFICATION);
         if(effect!=null)event.setAmount(event.getAmount()*(1-.15F*Math.min(3,effect.getAmplifier()+1)));
     }
