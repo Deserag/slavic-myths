@@ -2,7 +2,7 @@
   "parent": "slavicmyths:visit_dimension_the_end",
   "display": {
     "icon": {
-      "id": "minecraft:ender_pearl"
+      "id": "slavicmyths:achievement_icon_visit_three_dimensions"
     },
     "title": {
       "translate": "advancements.slavicmyths.visit_three_dimensions.title"

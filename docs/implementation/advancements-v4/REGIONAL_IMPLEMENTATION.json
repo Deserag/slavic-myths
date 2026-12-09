@@ -1007,7 +1007,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:mud_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_dead_bog"
     },
     {
       "id": "discover_navya_grove",
@@ -1016,7 +1016,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:soul_sand"
+      "icon": "slavicmyths:achievement_icon_discover_navya_grove"
     },
     {
       "id": "discover_black_cinder",
@@ -1025,7 +1025,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:blackstone"
+      "icon": "slavicmyths:achievement_icon_discover_black_cinder"
     },
     {
       "id": "discover_burning_islands",
@@ -1034,7 +1034,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:netherrack"
+      "icon": "slavicmyths:achievement_icon_discover_burning_islands"
     },
     {
       "id": "discover_lost_halls",
@@ -1043,7 +1043,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:polished_basalt"
+      "icon": "slavicmyths:achievement_icon_discover_lost_halls"
     },
     {
       "id": "discover_silent_islands",
@@ -1052,7 +1052,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:end_stone"
+      "icon": "slavicmyths:achievement_icon_discover_silent_islands"
     },
     {
       "id": "discover_obsidian_ridges",
@@ -1061,7 +1061,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:obsidian"
+      "icon": "slavicmyths:achievement_icon_discover_obsidian_ridges"
     },
     {
       "id": "discover_forgotten_lands",
@@ -1070,7 +1070,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:cracked_stone_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_forgotten_lands"
     },
     {
       "id": "discover_star_wasteland",
@@ -1079,7 +1079,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:glowstone_dust"
+      "icon": "slavicmyths:achievement_icon_discover_star_wasteland"
     },
     {
       "id": "discover_celestial_grove",
@@ -1088,7 +1088,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:chorus_flower"
+      "icon": "slavicmyths:achievement_icon_discover_celestial_grove"
     },
     {
       "id": "discover_celestial_lakes",
@@ -1097,7 +1097,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:blue_stained_glass"
+      "icon": "slavicmyths:achievement_icon_discover_celestial_lakes"
     },
     {
       "id": "discover_crimson_archipelago",
@@ -1106,7 +1106,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:crimson_fungus"
+      "icon": "slavicmyths:achievement_icon_discover_crimson_archipelago"
     },
     {
       "id": "discover_deep_islands",
@@ -1115,7 +1115,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:amethyst_shard"
+      "icon": "slavicmyths:achievement_icon_discover_deep_islands"
     },
     {
       "id": "explore_end_biomes",
@@ -1131,7 +1131,7 @@
         "discover_crimson_archipelago",
         "discover_deep_islands"
       ],
-      "icon": "minecraft:shulker_shell"
+      "icon": "slavicmyths:achievement_icon_explore_end_biomes"
     },
     {
       "id": "discover_winter_trial_dungeon",
@@ -1140,7 +1140,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:snow"
+      "icon": "slavicmyths:achievement_icon_discover_winter_trial_dungeon"
     },
     {
       "id": "discover_desert_trial_dungeon",
@@ -1149,7 +1149,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:chiseled_sandstone"
+      "icon": "slavicmyths:achievement_icon_discover_desert_trial_dungeon"
     },
     {
       "id": "discover_lost_oasis",
@@ -1158,7 +1158,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:dead_bush"
+      "icon": "slavicmyths:achievement_icon_discover_lost_oasis"
     },
     {
       "id": "discover_sun_temple",
@@ -1167,7 +1167,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:gold_nugget"
+      "icon": "slavicmyths:achievement_icon_discover_sun_temple"
     },
     {
       "id": "discover_four_winds_palace",
@@ -1176,7 +1176,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:quartz_block"
+      "icon": "slavicmyths:achievement_icon_discover_four_winds_palace"
     },
     {
       "id": "discover_savanna_trial_dungeon",
@@ -1185,7 +1185,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:acacia_log"
+      "icon": "slavicmyths:achievement_icon_discover_savanna_trial_dungeon"
     },
     {
       "id": "discover_badlands_trial_dungeon",
@@ -1194,7 +1194,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:terracotta"
+      "icon": "slavicmyths:achievement_icon_discover_badlands_trial_dungeon"
     },
     {
       "id": "discover_badlands_mountain_mine",
@@ -1203,7 +1203,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:raw_iron"
+      "icon": "slavicmyths:achievement_icon_discover_badlands_mountain_mine"
     },
     {
       "id": "discover_basilisk_temple",
@@ -1212,7 +1212,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:mossy_cobblestone"
+      "icon": "slavicmyths:achievement_icon_discover_basilisk_temple"
     },
     {
       "id": "discover_indrik_lair",
@@ -1221,7 +1221,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:chiseled_red_sandstone"
+      "icon": "slavicmyths:achievement_icon_discover_indrik_lair"
     },
     {
       "id": "discover_malachite_kingdom",
@@ -1230,7 +1230,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:green_glazed_terracotta"
+      "icon": "slavicmyths:achievement_icon_discover_malachite_kingdom"
     },
     {
       "id": "discover_ancestor_shrine",
@@ -1239,7 +1239,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:carved_pumpkin"
+      "icon": "slavicmyths:achievement_icon_discover_ancestor_shrine"
     },
     {
       "id": "discover_forgotten_shrine",
@@ -1248,7 +1248,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:candle"
+      "icon": "slavicmyths:achievement_icon_discover_forgotten_shrine"
     },
     {
       "id": "discover_wayfarer_camp",
@@ -1257,7 +1257,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:campfire"
+      "icon": "slavicmyths:achievement_icon_discover_wayfarer_camp"
     },
     {
       "id": "discover_deadbog_root_shrine",
@@ -1266,7 +1266,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:mangrove_roots"
+      "icon": "slavicmyths:achievement_icon_discover_deadbog_root_shrine"
     },
     {
       "id": "discover_deadbog_ruined_gate",
@@ -1275,7 +1275,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:mossy_stone_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_deadbog_ruined_gate"
     },
     {
       "id": "discover_navya_heart",
@@ -1284,7 +1284,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:respawn_anchor"
+      "icon": "slavicmyths:achievement_icon_discover_navya_heart"
     },
     {
       "id": "discover_nether_posad",
@@ -1293,7 +1293,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:nether_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_nether_posad"
     },
     {
       "id": "discover_nether_watchpost",
@@ -1302,7 +1302,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:cracked_nether_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_nether_watchpost"
     },
     {
       "id": "discover_broken_nether_bridge",
@@ -1311,7 +1311,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:red_nether_bricks"
+      "icon": "slavicmyths:achievement_icon_discover_broken_nether_bridge"
     },
     {
       "id": "discover_trizna_pyre",
@@ -1320,7 +1320,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:soul_campfire"
+      "icon": "slavicmyths:achievement_icon_discover_trizna_pyre"
     },
     {
       "id": "discover_zharenitsa_arena",
@@ -1329,7 +1329,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:fire_coral"
+      "icon": "slavicmyths:achievement_icon_discover_zharenitsa_arena"
     },
     {
       "id": "discover_morovoy_raven_arena",
@@ -1338,7 +1338,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:blackstone_slab"
+      "icon": "slavicmyths:achievement_icon_discover_morovoy_raven_arena"
     },
     {
       "id": "discover_morovoy_fire_zmey_arena",
@@ -1347,7 +1347,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:crying_obsidian"
+      "icon": "slavicmyths:achievement_icon_discover_morovoy_fire_zmey_arena"
     },
     {
       "id": "discover_great_lighthouse",
@@ -1356,7 +1356,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:sea_lantern"
+      "icon": "slavicmyths:achievement_icon_discover_great_lighthouse"
     },
     {
       "id": "explore_desert",
@@ -1368,7 +1368,7 @@
         "discover_sun_temple",
         "discover_four_winds_palace"
       ],
-      "icon": "minecraft:orange_banner"
+      "icon": "slavicmyths:achievement_icon_explore_desert"
     },
     {
       "id": "explore_badlands",
@@ -1381,7 +1381,7 @@
         "discover_indrik_lair",
         "discover_malachite_kingdom"
       ],
-      "icon": "minecraft:raw_gold_block"
+      "icon": "slavicmyths:achievement_icon_explore_badlands"
     },
     {
       "id": "explore_bog_nav",
@@ -1394,7 +1394,7 @@
         "discover_deadbog_ruined_gate",
         "discover_navya_heart"
       ],
-      "icon": "minecraft:sculk"
+      "icon": "slavicmyths:achievement_icon_explore_bog_nav"
     },
     {
       "id": "explore_nether",
@@ -1410,7 +1410,7 @@
         "discover_trizna_pyre",
         "discover_zharenitsa_arena"
       ],
-      "icon": "minecraft:nether_brick"
+      "icon": "slavicmyths:achievement_icon_explore_nether"
     },
     {
       "id": "visit_dimension_overworld",
@@ -1419,7 +1419,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:grass_block"
+      "icon": "slavicmyths:achievement_icon_visit_dimension_overworld"
     },
     {
       "id": "visit_dimension_the_nether",
@@ -1428,7 +1428,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:crimson_nylium"
+      "icon": "slavicmyths:achievement_icon_visit_dimension_the_nether"
     },
     {
       "id": "visit_dimension_the_end",
@@ -1437,7 +1437,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "minecraft:purpur_block"
+      "icon": "slavicmyths:achievement_icon_visit_dimension_the_end"
     },
     {
       "id": "visit_three_dimensions",
@@ -1448,7 +1448,7 @@
         "visit_dimension_the_nether",
         "visit_dimension_the_end"
       ],
-      "icon": "minecraft:ender_pearl"
+      "icon": "slavicmyths:achievement_icon_visit_three_dimensions"
     },
     {
       "id": "great_explorer",
@@ -1492,7 +1492,7 @@
         "explore_kurgan",
         "explore_gorodishche"
       ],
-      "icon": "minecraft:compass"
+      "icon": "slavicmyths:achievement_icon_great_explorer"
     },
     {
       "id": "farm_all_crops",

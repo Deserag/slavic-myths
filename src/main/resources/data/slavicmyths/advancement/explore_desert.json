@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_four_winds_palace",
   "display": {
     "icon": {
-      "id": "minecraft:orange_banner"
+      "id": "slavicmyths:achievement_icon_explore_desert"
     },
     "title": {
       "translate": "advancements.slavicmyths.explore_desert.title"

@@ -173,3 +173,10 @@ assert len(armor_art)==8 and {row['approvedSheetIndex'] for row in armor_art}==s
 assert {row['id'] for row in armor_art}=={s['id'] for s in sets}
 assert all(s['icon']=='achievement_icon_'+s['id'] for s in sets)
 print('Approved armor icon sheet mapping: PASS (8/8)')
+
+exploration_art=[row for row in art if row.get('group')=='exploration']
+assert len(exploration_art)==48 and {row['approvedSheetIndex'] for row in exploration_art}==set(range(1,49))
+exploration_ids={id for id in entries if id.startswith(('discover_','explore_','visit_dimension_')) or id in ('visit_three_dimensions','great_explorer')}
+assert {row['id'] for row in exploration_art}==exploration_ids
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in exploration_art)
+print('Approved exploration icon sheet mapping: PASS (48/48)')

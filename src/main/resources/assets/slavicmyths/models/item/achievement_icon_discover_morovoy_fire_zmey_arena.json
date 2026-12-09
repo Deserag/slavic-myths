@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slavicmyths:item/achievement_icons/discover_morovoy_fire_zmey_arena"
+  }
+}

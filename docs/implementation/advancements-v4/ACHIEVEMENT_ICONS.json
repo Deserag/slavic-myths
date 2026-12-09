@@ -562,5 +562,341 @@
     "group": "armor",
     "approvedSheetIndex": 8,
     "gitBlobSha": "225b080c753430a673b0ae19ac57c56d53409e2d"
+  },
+  {
+    "id": "discover_dead_bog",
+    "concept": "Земля, которая не отпускает",
+    "group": "exploration",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "ed5ed84aea866f68d40696aa9da46f0ca6af7bc7"
+  },
+  {
+    "id": "discover_navya_grove",
+    "concept": "Роща за гранью",
+    "group": "exploration",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "77180b12cf5cea83fe1c5c12593ff8a4444b15c1"
+  },
+  {
+    "id": "discover_black_cinder",
+    "concept": "Чёрный пепел",
+    "group": "exploration",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "08ebbd593ee7fdb642be792bd21f648729f604b5"
+  },
+  {
+    "id": "discover_burning_islands",
+    "concept": "Пылающие берега",
+    "group": "exploration",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "22cd70dbaa4a3fac306493bba1067aa17318e66f"
+  },
+  {
+    "id": "discover_lost_halls",
+    "concept": "Заблудший странник",
+    "group": "exploration",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "2868b520e59f388f4f716efe71c9d6e071aab9a6"
+  },
+  {
+    "id": "discover_silent_islands",
+    "concept": "Тишина бесконечности",
+    "group": "exploration",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "b8ef7cf189c9e1ebd2c95ca6ab96094d5955c695"
+  },
+  {
+    "id": "discover_obsidian_ridges",
+    "concept": "Чёрные вершины",
+    "group": "exploration",
+    "approvedSheetIndex": 7,
+    "gitBlobSha": "4ce05b95733d5c8b8cb3d868ccb7199f9cf1c9ac"
+  },
+  {
+    "id": "discover_forgotten_lands",
+    "concept": "Забытый мир",
+    "group": "exploration",
+    "approvedSheetIndex": 8,
+    "gitBlobSha": "902617d0c71b3c0a0888e04e8bac5debbc1e6a5a"
+  },
+  {
+    "id": "discover_star_wasteland",
+    "concept": "Пыль далёких звёзд",
+    "group": "exploration",
+    "approvedSheetIndex": 9,
+    "gitBlobSha": "773e38911ff008da29fcc57a5f6c5c2c456eeb26"
+  },
+  {
+    "id": "discover_celestial_grove",
+    "concept": "Сад над бездной",
+    "group": "exploration",
+    "approvedSheetIndex": 10,
+    "gitBlobSha": "add5e8a250cf75dd5380c88ed8f8fd49aa4e307c"
+  },
+  {
+    "id": "discover_celestial_lakes",
+    "concept": "Отражение небес",
+    "group": "exploration",
+    "approvedSheetIndex": 11,
+    "gitBlobSha": "59357ce73d3554fa64c82c46b8029d5d85df4200"
+  },
+  {
+    "id": "discover_crimson_archipelago",
+    "concept": "Багряный горизонт",
+    "group": "exploration",
+    "approvedSheetIndex": 12,
+    "gitBlobSha": "8a172f2a48063433fd43139a11d16a081ac5772b"
+  },
+  {
+    "id": "discover_deep_islands",
+    "concept": "На краю бездны",
+    "group": "exploration",
+    "approvedSheetIndex": 13,
+    "gitBlobSha": "ea3e97173f0d6dc7a60a22583621842b6faa1fd5"
+  },
+  {
+    "id": "explore_end_biomes",
+    "concept": "За пределами известного",
+    "group": "exploration",
+    "approvedSheetIndex": 14,
+    "gitBlobSha": "a83ccb4d23f53f9681f763cf903555655445f271"
+  },
+  {
+    "id": "discover_winter_trial_dungeon",
+    "concept": "За снежной завесой",
+    "group": "exploration",
+    "approvedSheetIndex": 15,
+    "gitBlobSha": "9f67f1b8bce3e04788f6218de7a0d6b1f265d1b9"
+  },
+  {
+    "id": "discover_desert_trial_dungeon",
+    "concept": "Пески хранят тайны",
+    "group": "exploration",
+    "approvedSheetIndex": 16,
+    "gitBlobSha": "077eba917a5a2e2231894f2c6c50f82e5eef9aaa"
+  },
+  {
+    "id": "discover_lost_oasis",
+    "concept": "Прибежище среди песков",
+    "group": "exploration",
+    "approvedSheetIndex": 17,
+    "gitBlobSha": "ca13653160a541976f6473afe84a8f25808c9117"
+  },
+  {
+    "id": "discover_sun_temple",
+    "concept": "Под взором солнца",
+    "group": "exploration",
+    "approvedSheetIndex": 18,
+    "gitBlobSha": "f0c75a5231d4da31140f36b6443709caba14fd2e"
+  },
+  {
+    "id": "discover_four_winds_palace",
+    "concept": "На перекрёстке ветров",
+    "group": "exploration",
+    "approvedSheetIndex": 19,
+    "gitBlobSha": "8aa3677244121e3732a100e627b59fa0193a53b7"
+  },
+  {
+    "id": "discover_savanna_trial_dungeon",
+    "concept": "Тропами диких зверей",
+    "group": "exploration",
+    "approvedSheetIndex": 20,
+    "gitBlobSha": "abf36c4313761136417c4b347f5777a1b4f21300"
+  },
+  {
+    "id": "discover_badlands_trial_dungeon",
+    "concept": "Там, где молчат камни",
+    "group": "exploration",
+    "approvedSheetIndex": 21,
+    "gitBlobSha": "14e0896631057668117d63a4b3161ffcb636866f"
+  },
+  {
+    "id": "discover_badlands_mountain_mine",
+    "concept": "В недрах горы",
+    "group": "exploration",
+    "approvedSheetIndex": 22,
+    "gitBlobSha": "3de8dea611b9e5525ca3d206fa8df119b1a1cc5f"
+  },
+  {
+    "id": "discover_basilisk_temple",
+    "concept": "Храм каменного взгляда",
+    "group": "exploration",
+    "approvedSheetIndex": 23,
+    "gitBlobSha": "ed2d8b5f1b12ce49e464c9927f355551ec55b089"
+  },
+  {
+    "id": "discover_indrik_lair",
+    "concept": "Логово древнего змея",
+    "group": "exploration",
+    "approvedSheetIndex": 24,
+    "gitBlobSha": "d67500a5e83ec7823d159231f0597b49e3645add"
+  },
+  {
+    "id": "discover_malachite_kingdom",
+    "concept": "Под малахитовыми сводами",
+    "group": "exploration",
+    "approvedSheetIndex": 25,
+    "gitBlobSha": "af3e4de9b5208311a0d61e826b7563e0c7e6077b"
+  },
+  {
+    "id": "discover_ancestor_shrine",
+    "concept": "По следам предков",
+    "group": "exploration",
+    "approvedSheetIndex": 26,
+    "gitBlobSha": "1a75a3bfbcc4efcd28f5b1d07a3d4a061e4e5119"
+  },
+  {
+    "id": "discover_forgotten_shrine",
+    "concept": "Забытые молитвы",
+    "group": "exploration",
+    "approvedSheetIndex": 27,
+    "gitBlobSha": "1836584242917e69804cba6f571ee139d2d1c3da"
+  },
+  {
+    "id": "discover_wayfarer_camp",
+    "concept": "Вдали от дома",
+    "group": "exploration",
+    "approvedSheetIndex": 28,
+    "gitBlobSha": "b16fd7ac4847ee349a8997bcba84f2ffe727ceed"
+  },
+  {
+    "id": "discover_deadbog_root_shrine",
+    "concept": "Среди мёртвых корней",
+    "group": "exploration",
+    "approvedSheetIndex": 29,
+    "gitBlobSha": "5fa64c532671d8a4487ba725c403a8b57175546f"
+  },
+  {
+    "id": "discover_deadbog_ruined_gate",
+    "concept": "Врата в неизвестность",
+    "group": "exploration",
+    "approvedSheetIndex": 30,
+    "gitBlobSha": "016464caeafcfa345bb9c1cb23d5132d5a7da371"
+  },
+  {
+    "id": "discover_navya_heart",
+    "concept": "Сердце потустороннего мира",
+    "group": "exploration",
+    "approvedSheetIndex": 31,
+    "gitBlobSha": "fe92db136f051715653027c2b444ee4102e0899a"
+  },
+  {
+    "id": "discover_nether_posad",
+    "concept": "Город среди пламени",
+    "group": "exploration",
+    "approvedSheetIndex": 32,
+    "gitBlobSha": "cc85e17afaf41e495c9fd5c6cbfa4e431f865b0b"
+  },
+  {
+    "id": "discover_nether_watchpost",
+    "concept": "На страже преисподней",
+    "group": "exploration",
+    "approvedSheetIndex": 33,
+    "gitBlobSha": "861a332f5cecd8d4946bbc4eacaf50c4d627f1aa"
+  },
+  {
+    "id": "discover_broken_nether_bridge",
+    "concept": "Разорванная дорога",
+    "group": "exploration",
+    "approvedSheetIndex": 34,
+    "gitBlobSha": "161ed436ab2be1f5a1083285531edebc98dd57a9"
+  },
+  {
+    "id": "discover_trizna_pyre",
+    "concept": "Последнее кострище",
+    "group": "exploration",
+    "approvedSheetIndex": 35,
+    "gitBlobSha": "16635e7227b831c56a90ec43512ac481a3ab3f7a"
+  },
+  {
+    "id": "discover_zharenitsa_arena",
+    "concept": "Обитель пламени",
+    "group": "exploration",
+    "approvedSheetIndex": 36,
+    "gitBlobSha": "4dd298df6ec66ff4bf9ad9a6c460916b3ecc69fb"
+  },
+  {
+    "id": "discover_morovoy_raven_arena",
+    "concept": "Гнездо чёрных крыльев",
+    "group": "exploration",
+    "approvedSheetIndex": 37,
+    "gitBlobSha": "3470e8e85b8482150a33e32a6690252a366bb986"
+  },
+  {
+    "id": "discover_morovoy_fire_zmey_arena",
+    "concept": "Тлеющее предание",
+    "group": "exploration",
+    "approvedSheetIndex": 38,
+    "gitBlobSha": "183f5f6b0ba461c3496a6d5be06d470b155d9848"
+  },
+  {
+    "id": "discover_great_lighthouse",
+    "concept": "Свет на краю мира",
+    "group": "exploration",
+    "approvedSheetIndex": 39,
+    "gitBlobSha": "19350aeec4ee84348c87c65341fd108b91ed8be2"
+  },
+  {
+    "id": "explore_desert",
+    "concept": "Тайны песков",
+    "group": "exploration",
+    "approvedSheetIndex": 40,
+    "gitBlobSha": "202ec6a59d87cf8feaffb1fe11e0c5b32be3d1b5"
+  },
+  {
+    "id": "explore_badlands",
+    "concept": "Секреты каменных земель",
+    "group": "exploration",
+    "approvedSheetIndex": 41,
+    "gitBlobSha": "c14048590ac060484382555988b9feea5214a4cf"
+  },
+  {
+    "id": "explore_bog_nav",
+    "concept": "Между жизнью и смертью",
+    "group": "exploration",
+    "approvedSheetIndex": 42,
+    "gitBlobSha": "b04aa538b60cdec271fd345f1e0faf8fbd470b26"
+  },
+  {
+    "id": "explore_nether",
+    "concept": "Путеводитель по преисподней",
+    "group": "exploration",
+    "approvedSheetIndex": 43,
+    "gitBlobSha": "9a6b16e3a57b68e31313902b7fa5c78ae5744bce"
+  },
+  {
+    "id": "visit_dimension_overworld",
+    "concept": "В родных землях",
+    "group": "exploration",
+    "approvedSheetIndex": 44,
+    "gitBlobSha": "9ae475e741102995946f3c71778a143a52a3e276"
+  },
+  {
+    "id": "visit_dimension_the_nether",
+    "concept": "За огненной гранью",
+    "group": "exploration",
+    "approvedSheetIndex": 45,
+    "gitBlobSha": "60a440f7da9513a0d444c0764eb69ecdced368b2"
+  },
+  {
+    "id": "visit_dimension_the_end",
+    "concept": "Там, где кончается мир",
+    "group": "exploration",
+    "approvedSheetIndex": 46,
+    "gitBlobSha": "0eaaacd10d161535b7185657d508062770a9c944"
+  },
+  {
+    "id": "visit_three_dimensions",
+    "concept": "За гранью Яви",
+    "group": "exploration",
+    "approvedSheetIndex": 47,
+    "gitBlobSha": "a53d1a2c2ee23b783db312c8acb1733c64178b00"
+  },
+  {
+    "id": "great_explorer",
+    "concept": "Великий первооткрыватель",
+    "group": "exploration",
+    "approvedSheetIndex": 48,
+    "gitBlobSha": "3928d6dbea3cbec1b71f524ea4dddcbe4e29b415"
   }
 ]

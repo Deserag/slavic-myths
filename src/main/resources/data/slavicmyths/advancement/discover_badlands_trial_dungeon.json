@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:terracotta"
+      "id": "slavicmyths:achievement_icon_discover_badlands_trial_dungeon"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_badlands_trial_dungeon.title"

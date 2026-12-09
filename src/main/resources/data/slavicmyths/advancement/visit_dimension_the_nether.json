@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_exploration",
   "display": {
     "icon": {
-      "id": "minecraft:crimson_nylium"
+      "id": "slavicmyths:achievement_icon_visit_dimension_the_nether"
     },
     "title": {
       "translate": "advancements.slavicmyths.visit_dimension_the_nether.title"

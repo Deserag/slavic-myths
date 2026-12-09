@@ -51,3 +51,6 @@ All 68 listed combat milestones use individual 32x32 RGBA sprites extracted from
 
 ## Approved armor icon sheet — group 2
 All eight armor milestones use the owner-approved complete-set mannequin compositions, extracted into individual 32x32 RGBA sprites with the established gold badge border and transparent outer margin. Source order: snow, desert, steppe, malachite, marine, heat Alatyr, sisters, Earth World. Existing recipes, criteria, rewards and combat parent links are unchanged. Display-only items are hidden from creative and have no survival recipe. The 68 combat and eight story icons are unchanged. Client visual/runtime acceptance remains outstanding.
+
+## Approved exploration icon sheets — group 3
+All 48 exploration milestones use 32x32 RGBA gold-bordered location illustrations selected by meaning from the two owner-approved sheets. Mapping order follows REGIONAL_IMPLEMENTATION.json, not raw sheet order. No criteria, rewards or parent links changed. Display-only items remain hidden from creative and have no survival recipe. The 68 combat, eight armor and eight story icons are unchanged. Client visual/runtime acceptance remains outstanding.

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:mangrove_roots"
+      "id": "slavicmyths:achievement_icon_discover_deadbog_root_shrine"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_deadbog_root_shrine.title"

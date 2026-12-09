@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:respawn_anchor"
+      "id": "slavicmyths:achievement_icon_discover_navya_heart"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_navya_heart.title"

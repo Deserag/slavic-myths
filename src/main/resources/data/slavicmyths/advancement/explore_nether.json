@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_zharenitsa_arena",
   "display": {
     "icon": {
-      "id": "minecraft:nether_brick"
+      "id": "slavicmyths:achievement_icon_explore_nether"
     },
     "title": {
       "translate": "advancements.slavicmyths.explore_nether.title"

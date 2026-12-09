@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:sea_lantern"
+      "id": "slavicmyths:achievement_icon_discover_great_lighthouse"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_great_lighthouse.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_great_lighthouse",
   "display": {
     "icon": {
-      "id": "minecraft:compass"
+      "id": "slavicmyths:achievement_icon_great_explorer"
     },
     "title": {
       "translate": "advancements.slavicmyths.great_explorer.title"

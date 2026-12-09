@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:green_glazed_terracotta"
+      "id": "slavicmyths:achievement_icon_discover_malachite_kingdom"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_malachite_kingdom.title"

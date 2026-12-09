@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:nether_bricks"
+      "id": "slavicmyths:achievement_icon_discover_nether_posad"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_nether_posad.title"

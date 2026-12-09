@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:crying_obsidian"
+      "id": "slavicmyths:achievement_icon_discover_morovoy_fire_zmey_arena"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_morovoy_fire_zmey_arena.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:mossy_stone_bricks"
+      "id": "slavicmyths:achievement_icon_discover_deadbog_ruined_gate"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_deadbog_ruined_gate.title"

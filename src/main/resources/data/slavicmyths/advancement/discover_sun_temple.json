@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:gold_nugget"
+      "id": "slavicmyths:achievement_icon_discover_sun_temple"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_sun_temple.title"

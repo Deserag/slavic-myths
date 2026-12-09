@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_exploration",
   "display": {
     "icon": {
-      "id": "minecraft:amethyst_shard"
+      "id": "slavicmyths:achievement_icon_discover_deep_islands"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_deep_islands.title"

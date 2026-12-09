@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_exploration",
   "display": {
     "icon": {
-      "id": "minecraft:grass_block"
+      "id": "slavicmyths:achievement_icon_visit_dimension_overworld"
     },
     "title": {
       "translate": "advancements.slavicmyths.visit_dimension_overworld.title"

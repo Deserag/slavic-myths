@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:soul_campfire"
+      "id": "slavicmyths:achievement_icon_discover_trizna_pyre"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_trizna_pyre.title"

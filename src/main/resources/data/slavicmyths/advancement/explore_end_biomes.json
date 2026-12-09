@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_deep_islands",
   "display": {
     "icon": {
-      "id": "minecraft:shulker_shell"
+      "id": "slavicmyths:achievement_icon_explore_end_biomes"
     },
     "title": {
       "translate": "advancements.slavicmyths.explore_end_biomes.title"

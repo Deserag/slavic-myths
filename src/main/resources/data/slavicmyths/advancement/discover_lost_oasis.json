@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:dead_bush"
+      "id": "slavicmyths:achievement_icon_discover_lost_oasis"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_lost_oasis.title"

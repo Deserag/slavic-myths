@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_malachite_kingdom",
   "display": {
     "icon": {
-      "id": "minecraft:raw_gold_block"
+      "id": "slavicmyths:achievement_icon_explore_badlands"
     },
     "title": {
       "translate": "advancements.slavicmyths.explore_badlands.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:discover_navya_heart",
   "display": {
     "icon": {
-      "id": "minecraft:sculk"
+      "id": "slavicmyths:achievement_icon_explore_bog_nav"
     },
     "title": {
       "translate": "advancements.slavicmyths.explore_bog_nav.title"

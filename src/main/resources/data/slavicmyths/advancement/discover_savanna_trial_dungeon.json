@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:acacia_log"
+      "id": "slavicmyths:achievement_icon_discover_savanna_trial_dungeon"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_savanna_trial_dungeon.title"

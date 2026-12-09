@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:carved_pumpkin"
+      "id": "slavicmyths:achievement_icon_discover_ancestor_shrine"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_ancestor_shrine.title"

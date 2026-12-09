@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_exploration",
   "display": {
     "icon": {
-      "id": "minecraft:end_stone"
+      "id": "slavicmyths:achievement_icon_discover_silent_islands"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_silent_islands.title"

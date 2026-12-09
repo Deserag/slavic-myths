@@ -2,7 +2,7 @@
   "parent": "slavicmyths:first_structure",
   "display": {
     "icon": {
-      "id": "minecraft:chiseled_sandstone"
+      "id": "slavicmyths:achievement_icon_discover_desert_trial_dungeon"
     },
     "title": {
       "translate": "advancements.slavicmyths.discover_desert_trial_dungeon.title"
