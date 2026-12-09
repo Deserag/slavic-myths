@@ -23,7 +23,7 @@ public final class ClassState {
         int needed=1;var ranks=d.getCompound("Ranks");for(var e:LEGACY.entrySet())if(old.getCompound("Skills").getInt(e.getKey())>0){ranks.putInt(e.getValue(),1);var def=ClassDefinitions.SKILLS.get(e.getValue());if(def!=null&&def.base().equals(base))needed=Math.max(needed,def.level());}
         if(needed>d.getInt("Level")){d.putInt("Points",d.getInt("Points")+needed-d.getInt("Level"));d.putInt("Level",needed);}
         var active=new ArrayList<String>();for(String key:ClassDefinitions.SKILLS.keySet()){var def=ClassDefinitions.SKILLS.get(key);if(def.base().equals(base)&&ranks.getInt(key)>0){if(def.kind()==ClassDefinitions.Kind.ACTIVE&&active.size()<3)active.add(key);else if(def.kind()==ClassDefinitions.Kind.PASSIVE&&d.getString("Passive").isEmpty())d.putString("Passive",key);}}
-        int selected=old.getInt("Active")-1;if(selected>=0&&selected<PathData.SKILLS.length){String mapped=LEGACY.get(PathData.SKILLS[selected]);if(mapped!=null&&ClassDefinitions.SKILLS.get(mapped).kind()==ClassDefinitions.Kind.ACTIVE&&ClassDefinitions.SKILLS.get(mapped).base().equals(base)){active.remove(mapped);active.add(0,mapped);}}
+        int selected=old.getInt("Active")-1;if(selected>=0&&selected<PathData.SKILLS.length){String mapped=LEGACY.get(PathData.SKILLS[selected]);if(mapped!=null&&ClassDefinitions.SKILLS.containsKey(mapped)&&ClassDefinitions.SKILLS.get(mapped).kind()==ClassDefinitions.Kind.ACTIVE&&ClassDefinitions.SKILLS.get(mapped).base().equals(base)){active.remove(mapped);active.add(0,mapped);}}
         for(int i=0;i<Math.min(3,active.size());i++)d.putString("Active"+i,active.get(i));
         for(var e:LEGACY.entrySet()){long until=old.getLong("CD_ability_"+e.getKey());if(until>now)d.getCompound("Cooldowns").putLong(e.getValue(),Math.max(until,d.getCompound("Cooldowns").getLong(e.getValue())));}
         int spent=0;for(var skill:ClassDefinitions.SKILLS.values())if(skill.base().equals(base))spent+=ranks.getInt(skill.id());d.putInt("Points",Math.max(0,d.getInt("Level")-spent));
@@ -38,7 +38,7 @@ public final class ClassState {
     public static long remaining(Player p,String id){return Math.max(0,data(p).getCompound("Cooldowns").getLong(id)-now(p));}
     public static void cooldown(Player p,String id,int ticks){int duration=ClassEquipmentPolicy.cooldownDuration(p,id,ticks);data(p).getCompound("Cooldowns").putLong(id,now(p)+duration);}
     public static double branchMultiplier(Player p,String skill){return ClassBalance.branch(data(p),skill);}
-    public static boolean branch(Player p,String id){var d=data(p);return d.getString("First").equals(id)||d.getString("Second").equals(id);}
+    public static boolean branch(Player p,String id){var d=data(p);return fixedSlots(d)?ClassCatalog.onPath(d,id):d.getString("First").equals(id)||d.getString("Second").equals(id);}
     public static String blocker(CompoundTag d,String id){
         return blocker(d,id,false);
     }
@@ -95,7 +95,12 @@ public final class ClassState {
     }
     private static void modifier(ServerPlayer p,net.minecraft.core.Holder<Attribute> attr,ResourceLocation id,double amount,AttributeModifier.Operation op){var instance=p.getAttribute(attr);if(instance==null)return;instance.removeModifier(id);if(amount>0)instance.addPermanentModifier(new AttributeModifier(id,amount,op));}
     public static void sync(ServerPlayer p){RpgNetwork.sync(p);}
-    private static void initialize(CompoundTag d){DruzhinnikClasses.initialize(d);HunterClasses.initialize(d);MageClasses.initialize(d);}
+    private static void initialize(CompoundTag d){
+        boolean warrior=DruzhinnikClasses.owns(d)&&d.getInt(DruzhinnikClasses.SCHEMA)!=DruzhinnikClasses.VERSION;
+        boolean hunter=(HunterClasses.owns(d)||d.getString("Base").equals("razboinik"))&&d.getInt("HunterSchema")!=1;
+        if((warrior||hunter)&&!d.contains("LegacyClassBackup",10)){var snapshot=new CompoundTag();snapshot.putString("Base",d.getString("Base"));for(String key:PATH_FIELDS)if(d.contains(key))snapshot.put(key,d.get(key).copy());d.put("LegacyClassBackup",snapshot);}
+        DruzhinnikClasses.initialize(d);HunterClasses.initialize(d);MageClasses.initialize(d);
+    }
     private static boolean available(CompoundTag d,String id){if(fixedSlots(d)){var n=ClassCatalog.current(d);return n!=null&&n.skills().contains(id);}return !id.startsWith("druzhinnik_")&&!id.startsWith("hunter_")&&!id.startsWith("mage_skill_");}
     public static String currentCombatClass(ServerPlayer p){var n=ClassCatalog.current(data(p));return n==null?"":n.id();}
     private ClassState(){}

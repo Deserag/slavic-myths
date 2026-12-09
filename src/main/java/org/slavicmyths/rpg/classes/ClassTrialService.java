@@ -14,7 +14,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 public final class ClassTrialService {
     public static int required(String branch){return switch(branch){case "bogatyr","voevoda","chernoknizhnik"->3;case "ratoborets","ataman"->5;case "naletchik"->10;case "morovik","strelok","reznik"->15;case "schitonosets","znakhar"->35;case "oberezhnik"->30;default->0;};}
     private static CompoundTag state(ServerPlayer p){var d=ClassState.data(p);if(!d.contains("Trials",10))d.put("Trials",new CompoundTag());return d.getCompound("Trials");}
-    public static boolean enabled(ServerPlayer p,String branch){return !DruzhinnikClasses.owns(ClassState.data(p))&&ClassXpService.eligible(p)&&ClassState.data(p).getInt("Level")>=ClassDefinitions.ULTIMATE_LEVEL&&ClassState.data(p).getString("Second").equals(branch);}
+    public static boolean enabled(ServerPlayer p,String branch){return !ClassState.fixedSlots(ClassState.data(p))&&ClassXpService.eligible(p)&&ClassState.data(p).getInt("Level")>=ClassDefinitions.ULTIMATE_LEVEL&&ClassState.data(p).getString("Second").equals(branch);}
     public static boolean completed(CompoundTag d,String branch){return d.getCompound("Trials").getBoolean(branch+"Done");}
     public static long encounter(ServerPlayer p){var d=state(p);long now=ClassState.now(p);if(now-d.getLong("LastCombat")>200||!d.contains("Encounter"))d.putLong("Encounter",d.getLong("Encounter")+1);d.putLong("LastCombat",now);return d.getLong("Encounter");}
     public static void progress(ServerPlayer p,String branch,double amount,LivingEntity target,boolean onceEncounter){

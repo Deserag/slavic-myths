@@ -21,6 +21,6 @@ public final class ClassUltimates {
     }
     private static void add(Map<String,Definition> m,String p,String id,String skill,String base,int cd,int duration,double range,double power){m.put(id,new Definition(p,id,skill,base,cd*20,duration*20,range,power));}
     public static Definition selected(CompoundTag d){var u=ALL.get(d.getString("Third"));return u!=null&&next(d)==u?u:null;}
-    public static Definition next(CompoundTag d){if(DruzhinnikClasses.owns(d)||!ClassState.secondPassive(d))return null;var first=ClassDefinitions.BRANCHES.get(d.getString("First"));if(first==null||!first.parent().equals(d.getString("Base")))return null;return ALL.values().stream().filter(u->u.parent().equals(d.getString("Second"))&&u.base().equals(d.getString("Base"))).findFirst().orElse(null);}
+    public static Definition next(CompoundTag d){if(ClassState.fixedSlots(d)||!ClassState.secondPassive(d))return null;var first=ClassDefinitions.BRANCHES.get(d.getString("First"));if(first==null||!first.parent().equals(d.getString("Base")))return null;return ALL.values().stream().filter(u->u.parent().equals(d.getString("Second"))&&u.base().equals(d.getString("Base"))).findFirst().orElse(null);}
     private ClassUltimates(){}
 }
