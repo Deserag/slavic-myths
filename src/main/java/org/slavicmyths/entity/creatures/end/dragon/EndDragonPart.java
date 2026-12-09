@@ -16,7 +16,7 @@ public final class EndDragonPart extends PartEntity<EndFamilyDragon> {
     void updateSize(){
         float s=getParent().profile().scale();
         dimensions=switch(index){
-            case 0->EntityDimensions.scalable(1.05F*s,.85F*s);
+            case 0->{float factor=switch(getParent().profile()){case YOUNG->.79F;case JUVENILE->.72F;case ADULT->.66F;};yield EntityDimensions.scalable(1.05F*s*factor,.85F*s*factor);}
             case 1->EntityDimensions.scalable(.85F*s,.65F*s);
             case 2,3->EntityDimensions.scalable(.65F*s,.5F*s);
             default->EntityDimensions.scalable(1.4F*s,.65F*s);

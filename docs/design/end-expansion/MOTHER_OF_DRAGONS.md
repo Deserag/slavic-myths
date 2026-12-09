@@ -11,3 +11,6 @@ Damage handling: Bone Resonance now only changes stacks after a successful damag
 
 ## Owner rejection / combat correction
 Creative attacks are accepted independently of survival target selection. Phase recovery 9/8/6/4 ticks, contextual attack weighting, target pursuit, limited windup tracking, actual head and tail attack areas, stronger physical hits and armor-respecting magical damage (vanilla indirect magic; resistance/enchantments still apply), periodic landing retained. Provisional damage values require in-game balance. The former random stationary rotation frequently missed or dealt negligible damage through armor.
+
+## Owner rejection / model correction
+Replaced overlapping cuboid membrane panels with a non-overlapping quad mesh with scalloped edge, bone spars and articulated wrists. Three pairs use different root positions, elevations and yaw; head shrunk, neck elongated and torso/legs/tails rebuilt with separated surfaces. The model enforces a combined triangle cap (cuboids × 12 + actual membrane quads × 2); previous raw polygon count was not a visual quality measure. Family dragon heads also scaled by profile. Phase-I axe remains visible in idle/magic and hammer is selected for hammer actions. Actual screenshots still required.

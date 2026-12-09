@@ -11,7 +11,7 @@ public final class MotherDragonPart extends PartEntity<MotherDragon>{
     final int index;
     MotherDragonPart(MotherDragon owner,int index){super(owner);this.index=index;refreshDimensions();}
     @Override public EntityDimensions getDimensions(Pose p){return switch(index){
-        case 0->EntityDimensions.scalable(3.2F,2.4F);
+        case 0->EntityDimensions.scalable(2.4F,1.9F);
         case 1->EntityDimensions.scalable(2.6F,3F);
         case 2,4->EntityDimensions.scalable(2.4F,2F);
         case 3,5->EntityDimensions.scalable(1.7F,1.5F);

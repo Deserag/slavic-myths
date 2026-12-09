@@ -75,11 +75,11 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     }
     private Vec3 partPosition(Vec3 base,int i){
         Vec3 f=forward(),r=new Vec3(f.z,0,-f.x);
-        if(i==0)return base.add(f.scale(7)).add(0,5.3,0);
+        if(i==0)return base.add(f.scale(7.0)).add(0,5.6,0);
         if(i==1)return base.add(f.scale(4)).add(0,3.8,0);
         if(i<6){int sign=i<4?-1:1;boolean tip=i%2==1;return base.add(f.scale(tip?-14:-8)).add(r.scale(sign*(tip?3.5:2))).add(0,2,0);}
         int pair=(i-6)/2,sign=i%2==0?-1:1;double reach=flying()?11-pair*1.6:5+pair*.5;
-        return base.add(r.scale(sign*reach)).add(f.scale(2-pair*2)).add(0,flying()?4.2-pair*.35:3.2+pair*.5,0);
+        return base.add(r.scale(sign*reach)).add(f.scale(3.5-pair*3.5)).add(0,flying()?5.5-pair*1.2:3.5+pair*.5,0);
     }
     public boolean hurtPart(int index,DamageSource source,float amount){
         boolean hit=hurt(source,amount);if(hit&&index==0&&grabbed!=null&&skill()==Skill.JAWS&&level() instanceof ServerLevel w)release(w);return hit;
