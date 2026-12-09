@@ -22,7 +22,7 @@ public final class MageSummons {
     private static final String OWNER="MageSummonOwner", CLASS="MageSummonClass", UNTIL="MageSummonUntil", TARGET="MageSummonTarget", DAMAGE="MageSummonDamage", MOR="MageSummonMor";
     private MageSummons(){}
     public static boolean owned(Entity e){return e!=null&&e.getPersistentData().hasUUID(OWNER);}
-    private static boolean belongs(Entity e,ServerPlayer p){return owned(e)&&e.getPersistentData().getUUID(OWNER).equals(p.getUUID());}
+    static boolean belongs(Entity e,ServerPlayer p){return owned(e)&&e.getPersistentData().getUUID(OWNER).equals(p.getUUID());}
     private static java.util.List<Mob> nearby(ServerPlayer p){return p.serverLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(96),e->belongs(e,p));}
     public static void clear(ServerPlayer p){for(Mob e:nearby(p))e.discard();}
     public static void focus(ServerPlayer p,LivingEntity t){for(Mob e:nearby(p))e.getPersistentData().putUUID(TARGET,t.getUUID());}
@@ -33,12 +33,12 @@ public final class MageSummons {
         boolean mor=s.mechanic().contains("mor");int made=0;
         for(int i=0;i<count;i++){
             EntityType<?> type=switch(s.mechanic()){
-                case "animal"->EntityType.WOLF;
-                case "monster"->EntityType.SPIDER;
-                case "dead"->EntityType.ZOMBIE;
+                case "animal"->switch(i%3){case 0->ModEntities.FOREST_WOLF.get();case 1->ModEntities.BOAR.get();default->ModEntities.BROWN_BEAR.get();};
+                case "monster"->switch(i%3){case 0->EntityType.SPIDER;case 1->ModEntities.UPYR.get();default->ModEntities.NAV.get();};
+                case "dead"->i%2==0?EntityType.ZOMBIE:EntityType.SKELETON;
                 case "spirit"->EntityType.VEX;
                 case "nav"->ModEntities.NAV.get();
-                case "mor_summon"->ModEntities.UPYR.get();
+                case "mor_summon"->i%2==0?ModEntities.UPYR.get():ModEntities.NAV.get();
                 case "clone"->org.slavicmyths.morozko.FrostContent.MIRROR_ENTITY.get();
                 default->EntityType.WOLF;
             };
@@ -71,6 +71,7 @@ public final class MageSummons {
         if(t!=null&&t.distanceToSqr(p)>48*48)t=null;
         Vec3 dest=t==null?p.position():t.position();
         double distance=mob.position().distanceTo(dest);
+        if(mob.distanceToSqr(p)>24*24&&mob.tickCount%20==0){Vec3 safe=FrostWorld.safe(level,p.position().add(2,0,2),mob.getBbWidth(),mob.getBbHeight(),4);if(safe!=null)mob.setPos(safe);}
         if(distance>(t==null?3:2)){
             Vec3 delta=dest.subtract(mob.position());Vec3 step=new Vec3(delta.x,0,delta.z).normalize().scale(.24);
             mob.move(MoverType.SELF,step);

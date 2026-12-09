@@ -44,7 +44,7 @@ public final class ClassScreen extends Screen {
   if(page==0){if(!selected.isEmpty())initCard(d);}else if(page==1)initBranches(d);else initBindings();
  }
  private void navigation(){
-  int x=8;for(int i=0;i<4;i++){int target=i;Component label=tr(switch(i){case 0->"tree";case 1->"show_directions";case 2->"mastery";default->"controls";});int w=font.width(label)+12;
+  int x=8;for(int i=0;i<4;i++){if(i==2&&ClassState.fixedSlots(ClassClient.data()))continue;int target=i;Component label=tr(switch(i){case 0->"tree";case 1->"show_directions";case 2->"mastery";default->"controls";});int w=font.width(label)+12;
    var b=button(x,25,w,label,v->{if(target==2&&ClassState.fixedSlots(ClassClient.data())){page=1;selected="";refresh();return;}if(target==2){minecraft.setScreen(new ClassMasteryScreen(this));return;}page=target==3?2:target;selected="";infoOffset=0;refresh();});b.selected=i==(page==2?3:page);x+=w+3;
   }
   button(width-28,3,20,Component.literal("×"),b->onClose());
@@ -71,6 +71,7 @@ public final class ClassScreen extends Screen {
  private void initCard(CompoundTag d){
   card=camera.card(tree,selected,Math.min(280,width-80),Math.min(220,height-24));var s=ClassDefinitions.SKILLS.get(selected);int x=card.x()+6,y=card.bottom()-26,w=card.width()-12;
   button(card.right()-23,card.y()+2,20,Component.literal("×"),b->{selected="";refresh();});
+  if(ClassState.fixedSlots(d))return;
   var learn=button(x,y,w/2-2,tr(d.getCompound("Ranks").getInt(selected)==0?"study":"upgrade"),b->ClassNetwork.send(ClassNetwork.LEARN,selected,0));learn.active=ClassState.blocker(d,selected,creative()).isEmpty();String blocker=ClassState.blocker(d,selected,creative());if(!blocker.isEmpty())tip(learn,reason(d,s,blocker));
   var assign=button(x+w/2+2,y,w/2-2,tr("quick_assign"),b->{int target=s.kind()==ClassDefinitions.Kind.ACTIVE?0:3;for(int i=0;i<5;i++)if(slotId(d,i).equals(selected))target=i;openSlot(target,selected);});assign.active=!ClassState.fixedSlots(d)&&d.getCompound("Ranks").getInt(selected)>0&&(s.kind()==ClassDefinitions.Kind.ACTIVE||s.kind()==ClassDefinitions.Kind.PASSIVE);
  }
@@ -99,7 +100,7 @@ public final class ClassScreen extends Screen {
  private net.minecraft.client.KeyMapping mapping(int index){return index<3?ClassClient.ACTIVE[index]:index==3?ClassClient.ULTIMATE:ClassClient.OPEN;}
  private Component mappingName(int index){return index<3?slotName(index):tr(index==3?"key_ultimate":"key_menu");}
  private void initBindings(){
-  for(int i=0;i<5;i++){int target=i;int y=61+i*Math.max(21,(height-72)/5);var b=button(width-134,y,126,mapping(i).getTranslatedKeyMessage(),v->{keyOnly=target;draftKey=null;capturing=false;infoOffset=0;refresh();});tip(b,Component.translatable(mapping(i).getName()).copy().append("\n").append(tr("quick_slot_hint")));}
+  for(int i=0;i<5;i++){if(ClassState.fixedSlots(ClassClient.data())&&(i==2||i==3))continue;int target=i;int y=61+i*Math.max(21,(height-72)/5);var b=button(width-134,y,126,mapping(i).getTranslatedKeyMessage(),v->{keyOnly=target;draftKey=null;capturing=false;infoOffset=0;refresh();});tip(b,Component.translatable(mapping(i).getName()).copy().append("\n").append(tr("quick_slot_hint")));}
  }
  private void initKeyOnly(){int w=Math.min(286,width-24),h=Math.min(164,height-16);popup=new ClassTreeViewport.Rect((width-w)/2,(height-h)/2,w,h);int x=popup.x()+8;
   if(capturing){button(x,popup.bottom()-28,w-16,tr("cancel"),b->{capturing=false;refresh();});return;}
@@ -164,7 +165,7 @@ public final class ClassScreen extends Screen {
  }
  private void renderChoice(GuiGraphics g){g.drawString(font,tr("choose_path"),8,9,ClassTheme.GOLD);int y=35+Math.min(100,height-99)+5;drawText(g,List.of(Component.translatable("class.slavicmyths."+choice+".description"),tr("class_features_"+choice)),10,y,width-20,height-33);}
  private void renderChoiceLabels(GuiGraphics g){int w=(width-16-(ClassDefinitions.BASES.size()-1)*8)/ClassDefinitions.BASES.size(),h=Math.min(100,height-99);for(int i=0;i<ClassDefinitions.BASES.size();i++){String id=ClassDefinitions.BASES.get(i);int x=8+i*(w+8);ClassTheme.icon(g,id,x+w/2-16,40,32);g.drawWordWrap(font,Component.translatable("class.slavicmyths."+id),x+5,76,w-10,ClassTheme.TEXT);if(h>70)g.drawWordWrap(font,tr("role_"+id),x+5,94,w-10,ClassTheme.MUTED);}}
- private void renderBindings(GuiGraphics g,CompoundTag d){for(int i=0;i<5;i++){int y=61+i*Math.max(21,(height-72)/5);g.drawString(font,UiText.fit(font,mappingName(i).getString(),width-152),8,y+5,ClassTheme.TEXT);var conflicts=keyConflicts(mapping(i),mapping(i).getKey());if(!conflicts.isEmpty())g.drawString(font,Component.literal("!"),width-145,y+5,ClassTheme.ERROR);}g.drawString(font,tr("keys_hint"),8,49,ClassTheme.MUTED);}
+ private void renderBindings(GuiGraphics g,CompoundTag d){for(int i=0;i<5;i++){if(ClassState.fixedSlots(d)&&(i==2||i==3))continue;int y=61+i*Math.max(21,(height-72)/5);g.drawString(font,UiText.fit(font,mappingName(i).getString(),width-152),8,y+5,ClassTheme.TEXT);var conflicts=keyConflicts(mapping(i),mapping(i).getKey());if(!conflicts.isEmpty())g.drawString(font,Component.literal("!"),width-145,y+5,ClassTheme.ERROR);}g.drawString(font,tr("keys_hint"),8,49,ClassTheme.MUTED);}
  private void renderKeyOnly(GuiGraphics g){g.fill(0,0,width,height,0x88100D0B);ClassTheme.panel(g,popup.x(),popup.y(),popup.width(),popup.height());g.drawString(font,mappingName(keyOnly),popup.x()+8,popup.y()+10,ClassTheme.GOLD);if(capturing){g.drawWordWrap(font,tr("press_key"),popup.x()+8,popup.y()+38,popup.width()-16,ClassTheme.TEXT);g.drawWordWrap(font,tr("capture_hint"),popup.x()+8,popup.y()+60,popup.width()-16,ClassTheme.MUTED);}else {var conflicts=keyConflicts(mapping(keyOnly),draftKey==null?mapping(keyOnly).getKey():draftKey);if(!conflicts.isEmpty())g.drawString(font,UiText.fit(font,tr("conflict_named",joined(conflicts)).getString(),popup.width()-16),popup.x()+8,popup.y()+85,ClassTheme.ERROR);}}
  private List<Component> branchText(CompoundTag d,ClassDefinitions.Branch branch){
   if(MageClasses.owns(d)){var n=MageClasses.ALL.get(branch.id());var list=new ArrayList<Component>();list.add(tr("mage_stage",n.stage(),n.health()));for(var s:n.skills()){list.add(ClassClient.label(s.id()));list.add(Component.translatable("classskill.slavicmyths."+s.id()+".description"));}if(creative())list.add(tr("creative_free"));return list;}

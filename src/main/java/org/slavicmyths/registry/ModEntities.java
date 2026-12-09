@@ -2,6 +2,7 @@ package org.slavicmyths.registry;
 import org.slavicmyths.entity.registry.BadlandsEntityRegistry;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;

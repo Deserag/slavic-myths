@@ -91,7 +91,7 @@ public final class MageCombat {
     private static List<LivingEntity> allies(ServerPlayer p,double range){
         if(range<=0)return List.of(p);
         var list=new ArrayList<LivingEntity>();list.add(p);
-        list.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(range),t->t!=p&&t.isAlive()&&p.distanceToSqr(t)<=range*range&&ClassUltimateRuntime.friendly(p,t)).stream().limit(12).toList());return list;
+        list.addAll(p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(range),t->t!=p&&t.isAlive()&&p.distanceToSqr(t)<=range*range&&(ClassUltimateRuntime.friendly(p,t)||MageSummons.belongs(t,p))).stream().limit(12).toList());return list;
     }
     private static LivingEntity ray(ServerPlayer p,Vec3 from,Vec3 end){
         var block=p.serverLevel().clip(new ClipContext(from,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
@@ -120,6 +120,7 @@ public final class MageCombat {
     private static void impact(ServerPlayer p,String type,LivingEntity t,double damage,int duration,Vec3 at){
         if(!legal(p,t))return;float dealt=hit(p,t,damage);focus(p,t);
         if(dealt>0)switch(type){
+            case "chain"->{var bolt=EntityType.LIGHTNING_BOLT.create(p.serverLevel());if(bolt!=null){bolt.moveTo(t.position());bolt.setVisualOnly(true);p.serverLevel().addFreshEntity(bolt);}}
             case "fire"->{if(!CombatTargeting.controlResistant(t))t.igniteForSeconds(Math.max(1,duration/20));}
             case "ice","rune_slow"->effect(p,t,MobEffects.MOVEMENT_SLOWDOWN,ClassControl.resistant(t)?Math.max(10,duration/2):duration,ClassControl.resistant(t)?0:1);
             case "rune_stone"->{if(CombatTargeting.canControl(p,t))ClassControl.apply(t,duration,false);}
@@ -190,7 +191,7 @@ public final class MageCombat {
             default->{return false;}
         }
         if(!success)return false;
-        int cooldown=(int)Math.round(skill.cooldown()*(1-Math.clamp(passive(p,"cooldown"),0,.5)));ClassState.cooldown(p,skill.id(),Math.max(20,cooldown));p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);burst(p,skill.mechanic(),p.getEyePosition(),8);p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,net.minecraft.sounds.SoundSource.PLAYERS,.6F,1F);ClassState.sync(p);return true;
+        int cooldown=ClassBalance.cooldown(d,skill.id(),1);ClassState.cooldown(p,skill.id(),Math.max(20,cooldown));p.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);burst(p,skill.mechanic(),p.getEyePosition(),8);p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,net.minecraft.sounds.SoundSource.PLAYERS,.6F,1F);ClassState.sync(p);return true;
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;
@@ -212,7 +213,7 @@ public final class MageCombat {
         for(var p:level.getEntitiesOfClass(ServerPlayer.class,attacker.getBoundingBox().inflate(12))){var s=ACTIVE.get(p.getUUID());if(s==null||!owns(p))continue;var b=s.buffs.get("aura");if(b!=null&&b.until()>ClassState.now(p)&&p.distanceToSqr(attacker)<=b.range()*b.range()&&ClassUltimateRuntime.friendly(p,attacker))bonus=Math.max(bonus,b.power());}return bonus;
     }
     @SubscribeEvent public static void incoming(LivingIncomingDamageEvent e){
-        if(e.getEntity().level().isClientSide||e.getAmount()<=0)return;
+        if(e.getEntity().level().isClientSide||e.getAmount()<=0||e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))return;
         var source=e.getSource().getEntity();var direct=e.getSource().getDirectEntity();
         if(source instanceof Mob mob&&controlled(mob.getUUID())){for(var entry:ACTIVE.entrySet())for(var c:entry.getValue().puppets)if(c.mob().equals(mob.getUUID())&&!c.target().equals(e.getEntity().getUUID())){e.setCanceled(true);return;}}
         if(e.getEntity() instanceof ServerPlayer p&&owns(p)&&source instanceof LivingEntity&&source!=p){
