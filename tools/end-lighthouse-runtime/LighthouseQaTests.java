@@ -210,8 +210,13 @@ public final class LighthouseQaTests {
                 check(block.growTo(world,root,5,null),"server generator growth");
                 world.removeBlock(root.offset(EndCrystalGeometry.offset(17,direction)),false);
                 for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"satellite removal orphan "+i);
-                world.setBlock(root,state,3);
-                check(block.growTo(world,root,5,null),"support removal fixture");
+                if(direction==Direction.UP||direction==Direction.DOWN){
+                    check(DragonMotherIslandPiece.placeCrystal(world,new DragonMotherIslandPiece.CrystalPlacement(root,5,direction)),
+                        "manual island crystal pass "+direction);
+                }else{
+                    world.setBlock(root,state,3);
+                    check(block.growTo(world,root,5,null),"support removal fixture");
+                }
                 world.removeBlock(support,false);
                 for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"support removal orphan "+i);
             }finally{
@@ -271,6 +276,19 @@ public final class LighthouseQaTests {
                 var at=crystal.offset(EndCrystalGeometry.offset(i,Direction.UP));var cell=world.getBlockState(at);
                 check(cell.is(LighthouseBlocks.CRYSTALS.get())&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getLightEmission()==15,"incomplete native crystal "+i);
             }
+            var ceilingCrystal=origin.offset(-12,42,4);
+            world.getChunk(ceilingCrystal.getX()>>4,ceilingCrystal.getZ()>>4);
+            var ceilingState=world.getBlockState(ceilingCrystal);
+            check(ceilingState.is(LighthouseBlocks.CRYSTALS.get())&&ceilingState.getValue(GrowingEndCrystalBlock.STAGE)==5
+                &&ceilingState.getValue(GrowingEndCrystalBlock.TIP)==Direction.DOWN,"native hanging giant crystal");
+            check(ceilingState.canSurvive(world,ceilingCrystal),"native hanging crystal support");
+            for(int i=0;i<18;i++){
+                var at=ceilingCrystal.offset(EndCrystalGeometry.offset(i,Direction.DOWN));var cell=world.getBlockState(at);
+                check(cell.is(LighthouseBlocks.CRYSTALS.get())&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getLightEmission()==15,"incomplete hanging crystal "+i);
+            }
+            var roof=origin.offset(16,41,34);
+            world.getChunk(roof.getX()>>4,roof.getZ()>>4);
+            check(!world.isEmptyBlock(roof),"continuous natural roof");
             check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
             System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
             t.succeed();return;
