@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:polished_blackstone_bricks"
+    },
+    "C": {
+      "item": "slavicmyths:end_crystal_shard"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:lighthouse_luminous_stone",
+    "count": 8
+  }
+}

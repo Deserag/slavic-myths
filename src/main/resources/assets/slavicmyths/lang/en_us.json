@@ -8312,8 +8312,7 @@
   "subtitles.slavicmyths.end_fauna.air_serpent.ambient": "Air Serpent calls",
   "subtitles.slavicmyths.end_fauna.air_serpent.hurt": "Air Serpent hurt",
   "subtitles.slavicmyths.end_fauna.air_serpent.death": "Air Serpent dies",
-  "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Air Serpent attacks"
-,
+  "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Air Serpent attacks",
   "entity.slavicmyths.void_spirit": "Void Spirit",
   "item.slavicmyths.void_spirit_spawn_egg": "Void Spirit Spawn Egg",
   "subtitles.slavicmyths.end_fauna.void_spirit.ambient": "Void Spirit calls",
@@ -8323,14 +8322,12 @@
   "item.slavicmyths.sky_whale_spawn_egg": "Sky Whale Spawn Egg",
   "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Sky Whale calls",
   "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Sky Whale hurt",
-  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Sky Whale dies"
-,
+  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Sky Whale dies",
   "entity.slavicmyths.stonewalker": "Stonewalker",
   "item.slavicmyths.stonewalker_spawn_egg": "Stonewalker Spawn Egg",
   "subtitles.slavicmyths.end_fauna.stonewalker.ambient": "Stonewalker calls",
   "subtitles.slavicmyths.end_fauna.stonewalker.hurt": "Stonewalker hurt",
-  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Stonewalker dies"
-,
+  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Stonewalker dies",
   "entity.slavicmyths.rocktooth": "Rocktooth",
   "item.slavicmyths.rocktooth_spawn_egg": "Rocktooth Spawn Egg",
   "subtitles.slavicmyths.end_fauna.rocktooth.ambient": "Rocktooth calls",
@@ -8363,5 +8360,12 @@
   "subtitles.slavicmyths.end_fauna.void_angler.ambient": "Void Angler calls",
   "subtitles.slavicmyths.end_fauna.void_angler.hurt": "Void Angler hurt",
   "subtitles.slavicmyths.end_fauna.void_angler.death": "Void Angler dies",
-  "subtitles.slavicmyths.end_fauna.void_angler.attack": "Void Angler attacks"
+  "subtitles.slavicmyths.end_fauna.void_angler.attack": "Void Angler attacks",
+  "block.slavicmyths.lighthouse_luminous_stone": "Lighthouse Luminous Stone",
+  "block.slavicmyths.lighthouse_runic_block": "Lighthouse Runic Block",
+  "block.slavicmyths.lighthouse_luminous_glass": "Luminous Glass",
+  "block.slavicmyths.lighthouse_lantern": "Celestial Lantern",
+  "block.slavicmyths.great_lighthouse_core": "Heart of the Great Lighthouse",
+  "block.slavicmyths.end_crystal_block": "End Crystal Cluster",
+  "item.slavicmyths.end_crystal_shard": "End Crystal Shard"
 }

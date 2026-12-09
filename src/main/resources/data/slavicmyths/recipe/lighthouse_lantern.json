@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "GCG",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:purpur_block"
+    },
+    "G": {
+      "item": "slavicmyths:lighthouse_luminous_glass"
+    },
+    "C": {
+      "item": "slavicmyths:end_crystal_shard"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:lighthouse_lantern",
+    "count": 1
+  }
+}

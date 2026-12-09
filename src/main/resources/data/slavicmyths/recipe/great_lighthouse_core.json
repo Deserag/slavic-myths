@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CGC",
+    "GEG",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "slavicmyths:end_crystal_block"
+    },
+    "G": {
+      "item": "slavicmyths:lighthouse_luminous_glass"
+    },
+    "E": {
+      "item": "minecraft:end_crystal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:great_lighthouse_core",
+    "count": 1
+  }
+}

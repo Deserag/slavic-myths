@@ -8328,8 +8328,7 @@
   "subtitles.slavicmyths.end_fauna.air_serpent.ambient": "Воздушный змей: голос",
   "subtitles.slavicmyths.end_fauna.air_serpent.hurt": "Воздушный змей: ранение",
   "subtitles.slavicmyths.end_fauna.air_serpent.death": "Воздушный змей: гибель",
-  "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Воздушный змей: атака"
-,
+  "subtitles.slavicmyths.end_fauna.air_serpent.attack": "Воздушный змей: атака",
   "entity.slavicmyths.void_spirit": "Дух пустоты",
   "item.slavicmyths.void_spirit_spawn_egg": "Яйцо призыва: Дух пустоты",
   "subtitles.slavicmyths.end_fauna.void_spirit.ambient": "Дух пустоты: голос",
@@ -8339,14 +8338,12 @@
   "item.slavicmyths.sky_whale_spawn_egg": "Яйцо призыва: Небесный кит",
   "subtitles.slavicmyths.end_fauna.sky_whale.ambient": "Небесный кит: голос",
   "subtitles.slavicmyths.end_fauna.sky_whale.hurt": "Небесный кит: ранение",
-  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Небесный кит: гибель"
-,
+  "subtitles.slavicmyths.end_fauna.sky_whale.death": "Небесный кит: гибель",
   "entity.slavicmyths.stonewalker": "Камнеход",
   "item.slavicmyths.stonewalker_spawn_egg": "Яйцо призыва: Камнеход",
   "subtitles.slavicmyths.end_fauna.stonewalker.ambient": "Камнеход: голос",
   "subtitles.slavicmyths.end_fauna.stonewalker.hurt": "Камнеход: ранение",
-  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Камнеход: гибель"
-,
+  "subtitles.slavicmyths.end_fauna.stonewalker.death": "Камнеход: гибель",
   "entity.slavicmyths.rocktooth": "Камнезуб",
   "item.slavicmyths.rocktooth_spawn_egg": "Яйцо призыва: Камнезуб",
   "subtitles.slavicmyths.end_fauna.rocktooth.ambient": "Камнезуб: голос",
@@ -8379,5 +8376,12 @@
   "subtitles.slavicmyths.end_fauna.void_angler.ambient": "Пустотный удильщик: голос",
   "subtitles.slavicmyths.end_fauna.void_angler.hurt": "Пустотный удильщик: ранение",
   "subtitles.slavicmyths.end_fauna.void_angler.death": "Пустотный удильщик: гибель",
-  "subtitles.slavicmyths.end_fauna.void_angler.attack": "Пустотный удильщик: атака"
+  "subtitles.slavicmyths.end_fauna.void_angler.attack": "Пустотный удильщик: атака",
+  "block.slavicmyths.lighthouse_luminous_stone": "Светоносный камень маяка",
+  "block.slavicmyths.lighthouse_runic_block": "Рунический блок маяка",
+  "block.slavicmyths.lighthouse_luminous_glass": "Световое стекло",
+  "block.slavicmyths.lighthouse_lantern": "Небесный светильник",
+  "block.slavicmyths.great_lighthouse_core": "Сердце Великого маяка",
+  "block.slavicmyths.end_crystal_block": "Кристаллы Края",
+  "item.slavicmyths.end_crystal_shard": "Осколок кристалла Края"
 }

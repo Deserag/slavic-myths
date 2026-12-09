@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "slavicmyths:block/lighthouse_lantern"
+    },
+    "hanging=true": {
+      "model": "slavicmyths:block/lighthouse_lantern_hanging"
+    }
+  }
+}

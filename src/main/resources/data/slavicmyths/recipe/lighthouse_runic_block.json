@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "C": {
+      "item": "slavicmyths:end_crystal_shard"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:lighthouse_runic_block",
+    "count": 4
+  }
+}
