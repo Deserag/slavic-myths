@@ -1,0 +1,8 @@
+# Great Lighthouse — #570 (geometry v1)
+
+- Dedicated native End structure: `slavicmyths:great_lighthouse`, random-spread, spacing 96 chunks, separation 64.
+- Radius 20 tower, flared entrance, 136-block crown, base at Y112; 201×201 bounding area. One connected island and rising 1.5-turn causeway, upper bridge, internal staircase, hollow shaft, observation room, suspended rings.
+- Placement: outside entry ring, sampled clearance from other End terrain, End City candidate guard. Per-chunk clipped rendering, never clears native terrain. Existing chunks are not retroactively modified.
+- Six new blocks, shard, creative groups, pixel-art textures, models, recipes and loot tables. Crystal clusters are attached natural shapes, sampled in all End biomes; Silk Touch gives the cluster, Fortune uses vanilla ore_drops. Nine shards craft a cluster; the heart uses four clusters, four luminous glass and a vanilla End Crystal.
+- Static crown and rings for the first geometry implementation. Rotating horizontal beam, animated rings, boss and runtime visual validation are separate unfinished work; no boss combat is introduced.
+- Validation: pure Java geometry check in End CI; native build and visual/locate smoke test required.
