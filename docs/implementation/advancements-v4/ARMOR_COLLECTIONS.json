@@ -1,0 +1,38 @@
+[
+  {
+    "id": "craft_earth_world",
+    "title": [
+      "Хранитель земного царства",
+      "Guardian of the Earthly Realm"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте все четыре части брони земного мира.",
+      "Craft each of the four Earth World armor pieces yourself."
+    ],
+    "icon": "earth_world_helmet",
+    "recipes": [
+      "earth_world_helmet",
+      "earth_world_chestplate",
+      "earth_world_leggings",
+      "earth_world_boots"
+    ]
+  },
+  {
+    "id": "craft_sisters_armor",
+    "title": [
+      "Склонивший бедствия на колени",
+      "Calamities brought to their knees"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте шлем Ледеи, нагрудник Гнетеи, поножи Агнеи и сапоги Трясеи.",
+      "Forge Ledeya's helmet, Gneteya's chestplate, Agneya's leggings and Tryaseya's boots yourself."
+    ],
+    "icon": "gneteya_chestplate",
+    "recipes": [
+      "ledeya_helmet",
+      "gneteya_chestplate",
+      "agneya_leggings",
+      "tryaseya_boots"
+    ]
+  }
+]

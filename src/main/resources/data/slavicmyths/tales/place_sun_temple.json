@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "desert",
+  "section": "landmarks",
+  "title": "tales.entry.place_sun_temple.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:sun_temple"
+  ],
+  "advancements": [],
+  "links": []
+}

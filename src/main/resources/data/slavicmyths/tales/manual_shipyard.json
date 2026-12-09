@@ -1,0 +1,11 @@
+{
+  "part": "crafts",
+  "chapter": "ships",
+  "section": "knowledge",
+  "title": "tales.entry.manual_shipyard.title",
+  "icon": "slavicmyths:shipyard_workbench",
+  "initial": 1,
+  "subjects": [],
+  "advancements": [],
+  "links": []
+}

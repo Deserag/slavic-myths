@@ -21,7 +21,9 @@ public final class SteppeArmorEvents {
   var p=event.getEntity();if(p.level().isClientSide||!(event.getTarget() instanceof LivingEntity)||p.getAttackStrengthScale(.5F)<.9F)return;
   int pieces=SteppeArmor.count(p);boolean cloak=SteppeCloak.worn(p);
   boolean weapon=SteppeWeapons.isStandard(p.getMainHandItem())||SteppeWeapons.kind(p.getMainHandItem())==SteppeWeapons.Kind.JACKAL_DAGGERS;
-  if(!event.isCriticalHit()&&(pieces>0||cloak||weapon)&&p.getRandom().nextFloat()<.05F*(pieces+(cloak?1:0)+(weapon?1:0))){event.setCriticalHit(true);event.setDamageMultiplier(1.5F);event.setDisableSweep(true);}
+  double classChance=p instanceof ServerPlayer server&&event.getTarget() instanceof LivingEntity target?org.slavicmyths.rpg.classes.DruzhinnikCombat.criticalChance(server,target):0;
+  double chance=.05*(pieces+(cloak?1:0)+(weapon?1:0))+classChance;
+  if(!event.isCriticalHit()&&chance>0&&p.getRandom().nextDouble()<Math.min(1,chance)){event.setCriticalHit(true);event.setDamageMultiplier(1.5F);event.setDisableSweep(true);}
   if(pieces==4&&event.isCriticalHit())event.setDamageMultiplier(event.getDamageMultiplier()*1.25F);
  }
  @SubscribeEvent public static void visibility(LivingEvent.LivingVisibilityEvent event){
@@ -29,11 +31,9 @@ public final class SteppeArmorEvents {
   if(SteppeArmor.full(p))event.modifyVisibility(.65);
   if(SteppeCloak.worn(p))event.modifyVisibility(.85);
  }
- @SubscribeEvent public static void dodge(LivingIncomingDamageEvent event){
-  if(!(event.getEntity() instanceof ServerPlayer p)||!SteppeArmor.full(p)||event.getAmount()<=0)return;
-  var source=event.getSource();if(source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-  var direct=source.getDirectEntity();if(direct==null||(!(direct instanceof LivingEntity)&&!(direct instanceof Projectile)))return;
-  if(p.getRandom().nextFloat()<.12F){event.setCanceled(true);p.displayClientMessage(net.minecraft.network.chat.Component.literal("Уклонение!"),true);}
+ public static double dodgeChance(ServerPlayer p,net.minecraft.world.damagesource.DamageSource source){
+  if(!SteppeArmor.full(p)||source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))return 0;
+  var direct=source.getDirectEntity();return direct instanceof LivingEntity||direct instanceof Projectile?.12:0;
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Pre event){
   if(event.getEntity().level().isClientSide||event.getNewDamage()<=0)return;

@@ -1,0 +1,1605 @@
+[
+  {
+    "id": "druzhinnik",
+    "parent": "",
+    "stage": 1,
+    "name": "Дружинник",
+    "english": "Druzhinnik",
+    "attributes": [
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "",
+    "skills": [
+      {
+        "id": "druzhinnik_secha",
+        "description": "Сеча|Sweep|Размашистый удар перед игроком.|Sweeping melee attack.",
+        "parameters": [
+          240,
+          0,
+          3,
+          1.25
+        ]
+      },
+      {
+        "id": "druzhinnik_stance",
+        "description": "Боевая стойка|Battle stance|Временно снижает входящий урон и отбрасывание.|Temporarily reduces damage and knockback.",
+        "parameters": [
+          600,
+          100,
+          0,
+          0.15
+        ]
+      },
+      {
+        "id": "druzhinnik_hardening",
+        "description": "Воинская закалка|Warrior hardening|Каждый четвёртый прямой удар слабее.|Every fourth direct hit is weaker.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_awareness",
+        "description": "Чувство опасности|Danger sense|Повышает шанс уклонения.|Increases dodge chance.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "vityaz",
+    "parent": "druzhinnik",
+    "stage": 2,
+    "name": "Витязь",
+    "english": "Vityaz",
+    "attributes": [
+      6,
+      2,
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "+5 п.п. критического шанса; Скорость I после убийства на 8 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_vityaz_a",
+        "description": "Стремительный выпад|Swift lunge|Рывок с атакой.|Dash into a target.",
+        "parameters": [
+          240,
+          0,
+          4,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_vityaz_b",
+        "description": "Боевая ярость|Battle fury|Урон и скорость атаки ценой брони.|Attack and speed at the cost of armor.",
+        "parameters": [
+          700,
+          160,
+          0,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_vityaz_p",
+        "description": "Воинское чутьё|Warrior instinct|Повышает шанс уклонения.|Increases dodge chance.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_vityaz_q",
+        "description": "Ответная сеча|Retaliating sweep|Усиленная атака после уклонения.|Empowered attack after dodging.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "strazh",
+    "parent": "druzhinnik",
+    "stage": 2,
+    "name": "Страж",
+    "english": "Sentinel",
+    "attributes": [
+      8,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "Износ щита −15%; Сопротивление I на 10 с при HP ниже 30%, КД 60 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_strazh_a",
+        "description": "Защитный натиск|Defensive rush|Удар с отбрасыванием.|Knockback strike.",
+        "parameters": [
+          280,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "id": "druzhinnik_strazh_b",
+        "description": "Железный заслон|Iron bulwark|Временное усиление защиты.|Temporary defense boost.",
+        "parameters": [
+          700,
+          160,
+          0,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_strazh_p",
+        "description": "Щитовой ответ|Shield riposte|Усиленный удар после блока.|Empowered attack after a block.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_strazh_q",
+        "description": "Стальная плоть|Steel flesh|Периодически снижает входящий урон.|Periodically reduces incoming damage.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "ratoborets",
+    "parent": "vityaz",
+    "stage": 3,
+    "name": "Ратоборец",
+    "english": "Battle champion",
+    "attributes": [
+      8,
+      3,
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "Последовательные заряженные атаки: +3% урона за удар, максимум +15%; сброс через 5 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_ratoborets_a",
+        "description": "Тройная сеча|Triple sweep|Серия быстрых ударов.|Series of rapid strikes.",
+        "parameters": [
+          320,
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "druzhinnik_ratoborets_b",
+        "description": "Огненный натиск|Fiery assault|Временное усиление атак огнём.|Temporarily imbues attacks with fire.",
+        "parameters": [
+          800,
+          200,
+          0,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_ratoborets_p",
+        "description": "Огненная сталь|Fire steel|Шанс поджечь или продлить горение.|Chance to ignite or extend burning.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_ratoborets_q",
+        "description": "Ратный ритм|Battle rhythm|Критический шанс при серии ударов.|Critical chance during hit chains.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "khranitel",
+    "parent": "strazh",
+    "stage": 3,
+    "name": "Хранитель",
+    "english": "Keeper",
+    "attributes": [
+      12,
+      1,
+      3,
+      0,
+      0,
+      0,
+      20
+    ],
+    "effects": [],
+    "properties": "Пять блоков: 50% предотвращённого урона следующей атакой; Сопротивление I при удержании позиции 3 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_khranitel_a",
+        "description": "Сокрушительный ответ|Crushing riposte|Атака с Воздаянием.|Attack using stored retaliation.",
+        "parameters": [
+          320,
+          0,
+          3,
+          1.4
+        ]
+      },
+      {
+        "id": "druzhinnik_khranitel_b",
+        "description": "Неприступный рубеж|Unassailable line|Защитная область.|Protective area.",
+        "parameters": [
+          900,
+          160,
+          4,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_khranitel_p",
+        "description": "Каменная воля|Stone will|Броня за блокирования.|Armor from blocking.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_khranitel_q",
+        "description": "Стихийный заслон|Elemental bulwark|Временная защита от полученной стихии.|Temporary resistance to received elemental damage.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "chernyi_vityaz",
+    "parent": "vityaz",
+    "stage": 3,
+    "name": "Чёрный витязь",
+    "english": "Black vityaz",
+    "attributes": [
+      6,
+      3,
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "Мор при ударе 25% на 8 с; +15% урона по заражённым; обычное лечение −15%.",
+    "skills": [
+      {
+        "id": "druzhinnik_chernyi_vityaz_a",
+        "description": "Проклятая сеча|Cursed sweep|Заражает противников Мором.|Infects enemies with Mor.",
+        "parameters": [
+          300,
+          0,
+          3,
+          1.4
+        ]
+      },
+      {
+        "id": "druzhinnik_chernyi_vityaz_b",
+        "description": "Кровавая жатва|Blood harvest|Урон заражённым и восстановление HP.|Damages infected enemies and heals.",
+        "parameters": [
+          600,
+          0,
+          4,
+          0.8
+        ]
+      },
+      {
+        "id": "druzhinnik_chernyi_vityaz_p",
+        "description": "Морное чутьё|Plague sense|Повышенный критический шанс по заражённым.|Critical chance against infected enemies.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_chernyi_vityaz_q",
+        "description": "Неизлечимая рана|Incurable wound|Ослабляет лечение заражённых.|Reduces infected targets' healing.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "oskvernennyi_strazh",
+    "parent": "strazh",
+    "stage": 3,
+    "name": "Осквернённый страж",
+    "english": "Defiled sentinel",
+    "attributes": [
+      10,
+      2,
+      2,
+      0,
+      0,
+      0,
+      15
+    ],
+    "effects": [],
+    "properties": "30% Мор при блокировании; урон от заражённых −15%; естественная регенерация −25%.",
+    "skills": [
+      {
+        "id": "druzhinnik_oskvernennyi_strazh_a",
+        "description": "Морное возмездие|Plague retaliation|Волна Мора из полученного урона.|Plague wave powered by received damage.",
+        "parameters": [
+          500,
+          0,
+          5,
+          1.2
+        ]
+      },
+      {
+        "id": "druzhinnik_oskvernennyi_strazh_b",
+        "description": "Проклятый заслон|Cursed bulwark|Защита с заражением атакующих.|Protection that infects attackers.",
+        "parameters": [
+          800,
+          160,
+          0,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_oskvernennyi_strazh_p",
+        "description": "Проклятая плоть|Cursed flesh|Поглощение после блоков заражённых.|Absorption after blocking infected attacks.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_oskvernennyi_strazh_q",
+        "description": "Разложение|Decay|Шанс Слабости у заражённых.|Chance to weaken infected enemies.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "voevoda",
+    "parent": "ratoborets",
+    "stage": 4,
+    "name": "Воевода",
+    "english": "Warlord",
+    "attributes": [
+      12,
+      3,
+      2,
+      0,
+      5,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "Союзники в 8 блоках +10% урона; Сила I на 10 с после убийства.",
+    "skills": [
+      {
+        "id": "druzhinnik_voevoda_a",
+        "description": "Дух воина|Warrior spirit|Призрачное оружие повторяет атаки.|Spectral weapon repeats attacks.",
+        "parameters": [
+          800,
+          240,
+          0,
+          0.3
+        ]
+      },
+      {
+        "id": "druzhinnik_voevoda_b",
+        "description": "Боевой клич|Battle cry|Усиление игрока и союзников.|Empowers player and allies.",
+        "parameters": [
+          800,
+          200,
+          8,
+          0.15
+        ]
+      },
+      {
+        "id": "druzhinnik_voevoda_p",
+        "description": "Ратное братство|War brotherhood|Усиление рядом с союзниками.|Bonus near allies.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_voevoda_q",
+        "description": "Верный соратник|Faithful comrade|Дух сильнее после блока.|Spirit attacks stronger after a block.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "ratnyi_master",
+    "parent": "ratoborets",
+    "stage": 4,
+    "name": "Ратный мастер",
+    "english": "Weapon master",
+    "attributes": [
+      8,
+      4,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    "effects": [
+      "speed1"
+    ],
+    "properties": "Последовательные попадания: +3 п.п. критического шанса за удар, максимум +15.",
+    "skills": [
+      {
+        "id": "druzhinnik_ratnyi_master_a",
+        "description": "Призрачная сеча|Spectral sweep|Четыре летящие копии оружия.|Four flying weapon copies.",
+        "parameters": [
+          400,
+          0,
+          12,
+          0.45
+        ]
+      },
+      {
+        "id": "druzhinnik_ratnyi_master_b",
+        "description": "Берсерк|Berserk|Усиление атак ценой защиты.|Stronger attacks at cost of armor.",
+        "parameters": [
+          900,
+          200,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "druzhinnik_ratnyi_master_p",
+        "description": "Мастер контратаки|Counterattack master|Перемещение за спину после уклонения.|Moves behind the attacker after a dodge.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_ratnyi_master_q",
+        "description": "Пылающее остриё|Blazing edge|Усиление огненного урона.|Enhances fire damage.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "ispolin",
+    "parent": "khranitel",
+    "stage": 4,
+    "name": "Исполин",
+    "english": "Giant",
+    "attributes": [
+      16,
+      3,
+      3,
+      2,
+      0,
+      0,
+      30
+    ],
+    "effects": [
+      "regen1"
+    ],
+    "properties": "+15% урона по крупным существам и боссам.",
+    "skills": [
+      {
+        "id": "druzhinnik_ispolin_a",
+        "description": "Разлом земли|Earth fissure|Ударная волна.|Ground shockwave.",
+        "parameters": [
+          400,
+          0,
+          5,
+          1.4
+        ]
+      },
+      {
+        "id": "druzhinnik_ispolin_b",
+        "description": "Каменная плоть|Stone flesh|Временно усиливает броню и стойкость.|Temporary armor and toughness.",
+        "parameters": [
+          800,
+          200,
+          0,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_ispolin_p",
+        "description": "Тяжёлая поступь|Heavy stride|Сопротивление замедлению.|Resistance to slows.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_ispolin_q",
+        "description": "Сокрушительная мощь|Crushing force|Пробитие брони тяжёлыми ударами.|Armor penetration on heavy attacks.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "zastupnik",
+    "parent": "khranitel",
+    "stage": 4,
+    "name": "Заступник",
+    "english": "Protector",
+    "attributes": [
+      14,
+      1,
+      4,
+      2,
+      0,
+      0,
+      30
+    ],
+    "effects": [
+      "resist1"
+    ],
+    "properties": "Пять блоков: 65% Воздаяния; щит изнашивается на 25% медленнее.",
+    "skills": [
+      {
+        "id": "druzhinnik_zastupnik_a",
+        "description": "Стена щитов|Shield wall|Защитный барьер.|Protective barrier.",
+        "parameters": [
+          900,
+          200,
+          5,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_zastupnik_b",
+        "description": "Карающий заслон|Punishing bulwark|Массовое Воздаяние.|Area retaliation.",
+        "parameters": [
+          400,
+          0,
+          4,
+          1.3
+        ]
+      },
+      {
+        "id": "druzhinnik_zastupnik_p",
+        "description": "Защитник ближнего|Defender of others|Принимает часть урона союзников.|Intercepts part of ally damage.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_zastupnik_q",
+        "description": "Железная воля|Iron will|Блокирования сокращают КД защиты.|Blocks shorten defense cooldown.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "dushegub",
+    "parent": "chernyi_vityaz",
+    "stage": 4,
+    "name": "Душегуб",
+    "english": "Soul slayer",
+    "attributes": [
+      8,
+      4,
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    "effects": [],
+    "properties": "Мор при ударе 40%; вампиризм по заражённым 8%; обычное лечение −30%.",
+    "skills": [
+      {
+        "id": "druzhinnik_dushegub_a",
+        "description": "Пир Мора|Plague feast|Поглощение жизни заражённых.|Drains infected enemies.",
+        "parameters": [
+          700,
+          0,
+          5,
+          1
+        ]
+      },
+      {
+        "id": "druzhinnik_dushegub_b",
+        "description": "Кровавый клинок|Blood blade|Временно усиливает вампиризм.|Temporarily strengthens lifesteal.",
+        "parameters": [
+          900,
+          200,
+          0,
+          0.15
+        ]
+      },
+      {
+        "id": "druzhinnik_dushegub_p",
+        "description": "Голод души|Soul hunger|Убийства заражённых сокращают КД.|Infected kills reduce cooldowns.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_dushegub_q",
+        "description": "Кровавая рана|Blood wound|Продление Мора при похищении жизни.|Lifesteal extends Mor.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "tenevoi_voin",
+    "parent": "chernyi_vityaz",
+    "stage": 4,
+    "name": "Теневой воин",
+    "english": "Shadow warrior",
+    "attributes": [
+      6,
+      4,
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    "effects": [
+      "night1"
+    ],
+    "properties": "Мор при ударе 35%; +20 п.п. крита по заражённым; прямой входящий урон +10%.",
+    "skills": [
+      {
+        "id": "druzhinnik_tenevoi_voin_a",
+        "description": "Шаг Нави|Nav step|Перемещение за спину врага.|Moves behind the enemy.",
+        "parameters": [
+          340,
+          0,
+          8,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_tenevoi_voin_b",
+        "description": "Морные клинки|Plague blades|Летящие проклятые копии оружия.|Flying cursed weapon copies.",
+        "parameters": [
+          400,
+          0,
+          12,
+          0.5
+        ]
+      },
+      {
+        "id": "druzhinnik_tenevoi_voin_p",
+        "description": "Теневое чутьё|Shadow sense|Повышенный шанс уклонения.|Increased dodge chance.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_tenevoi_voin_q",
+        "description": "Удар из тени|Shadow strike|Критический урон после уклонения.|Critical damage after dodging.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "kostolom",
+    "parent": "oskvernennyi_strazh",
+    "stage": 4,
+    "name": "Костолом",
+    "english": "Bonebreaker",
+    "attributes": [
+      14,
+      2,
+      2,
+      0,
+      0,
+      0,
+      25
+    ],
+    "effects": [
+      "strength1"
+    ],
+    "properties": "Мор при ударе 35%; игнорирует 15% брони заражённых; естественная регенерация −35%.",
+    "skills": [
+      {
+        "id": "druzhinnik_kostolom_a",
+        "description": "Дробление костей|Bone crush|Разрушение защиты цели.|Breaks target defenses.",
+        "parameters": [
+          320,
+          120,
+          4,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_kostolom_b",
+        "description": "Кровавая ярость|Blood rage|Усиление урона ценой HP.|Damage at the cost of health.",
+        "parameters": [
+          800,
+          160,
+          0,
+          0.35
+        ]
+      },
+      {
+        "id": "druzhinnik_kostolom_p",
+        "description": "Хрупкая плоть|Brittle flesh|Заражённые теряют броню.|Infected lose armor.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_kostolom_q",
+        "description": "Боль и ярость|Pain and fury|Полученный урон усиливает следующий удар.|Received damage empowers next attack.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "strazh_mora",
+    "parent": "oskvernennyi_strazh",
+    "stage": 4,
+    "name": "Страж Мора",
+    "english": "Plague sentinel",
+    "attributes": [
+      14,
+      2,
+      3,
+      0,
+      0,
+      0,
+      30
+    ],
+    "effects": [
+      "resist1"
+    ],
+    "properties": "50% Мор при блоке; урон от заражённых −20%; естественная регенерация −40%.",
+    "skills": [
+      {
+        "id": "druzhinnik_strazh_mora_a",
+        "description": "Круг скверны|Circle of corruption|Заражающая область.|Infecting area.",
+        "parameters": [
+          800,
+          200,
+          5,
+          0.4
+        ]
+      },
+      {
+        "id": "druzhinnik_strazh_mora_b",
+        "description": "Морный щит|Plague shield|Отражает часть входящего урона.|Reflects part of incoming damage.",
+        "parameters": [
+          900,
+          200,
+          0,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_strazh_mora_p",
+        "description": "Обратная скверна|Returning corruption|Отражение может заразить.|Reflection may infect.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_strazh_mora_q",
+        "description": "Тёмный заслон|Dark bulwark|Защита усиливается блоками заражённых.|Defense improves from infected blocks.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "velikii_voevoda",
+    "parent": "voevoda",
+    "stage": 5,
+    "name": "Великий воевода",
+    "english": "Great warlord",
+    "attributes": [
+      16,
+      4,
+      3,
+      2,
+      10,
+      0,
+      20
+    ],
+    "effects": [
+      "regen1"
+    ],
+    "properties": "Три блока: следующая атака +40%; критические удары восстанавливают 1 HP.",
+    "skills": [
+      {
+        "id": "druzhinnik_velikii_voevoda_a",
+        "description": "Дух ратника|Warrior's spirit|Боевой двойник.|Combat double.",
+        "parameters": [
+          1100,
+          300,
+          0,
+          0.45
+        ]
+      },
+      {
+        "id": "druzhinnik_velikii_voevoda_b",
+        "description": "Единство стали|Unity of steel|Усиливает атаки и контратаки.|Empowers attacks and counters.",
+        "parameters": [
+          800,
+          200,
+          0,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_velikii_voevoda_p",
+        "description": "Согласованный удар|Coordinated strike|Совместные попадания усиливают урон.|Coordinated hits amplify damage.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_velikii_voevoda_q",
+        "description": "Безупречный заслон|Flawless bulwark|Усиление после блока.|Bonus after blocking.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "vladyka_rati",
+    "parent": "voevoda",
+    "stage": 5,
+    "name": "Владыка рати",
+    "english": "Lord of the host",
+    "attributes": [
+      14,
+      3,
+      3,
+      2,
+      0,
+      0,
+      25
+    ],
+    "effects": [
+      "resist1"
+    ],
+    "properties": "Игрок и союзники в 12 блоках +15% урона; союзники −10% входящего.",
+    "skills": [
+      {
+        "id": "druzhinnik_vladyka_rati_a",
+        "description": "Призыв дружины|Call of the host|Призывает двух духов воинов.|Summons two warrior spirits.",
+        "parameters": [
+          1200,
+          600,
+          0,
+          0.5
+        ]
+      },
+      {
+        "id": "druzhinnik_vladyka_rati_b",
+        "description": "Клич победы|Victory cry|Массовое усиление союзников.|Empowers nearby allies.",
+        "parameters": [
+          900,
+          240,
+          12,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_vladyka_rati_p",
+        "description": "Единство рати|Unity of the host|Союзники усиливают друг друга.|Allies strengthen one another.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_vladyka_rati_q",
+        "description": "Воля полководца|Commander's will|Победы сокращают КД призыва.|Victories shorten summon cooldown.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "groza_rati",
+    "parent": "ratnyi_master",
+    "stage": 5,
+    "name": "Гроза рати",
+    "english": "Storm of the host",
+    "attributes": [
+      10,
+      4,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    "effects": [
+      "strength1"
+    ],
+    "properties": "Каждый пятый заряженный удар критический; критический урон +25%.",
+    "skills": [
+      {
+        "id": "druzhinnik_groza_rati_a",
+        "description": "Буря оружия|Weapon storm|Шквал призрачных копий оружия.|Barrage of spectral weapon copies.",
+        "parameters": [
+          500,
+          0,
+          14,
+          0.45
+        ]
+      },
+      {
+        "id": "druzhinnik_groza_rati_b",
+        "description": "Неистовый берсерк|Furious berserk|Максимальное усиление атаки ценой брони.|Extreme attack at cost of armor.",
+        "parameters": [
+          1100,
+          240,
+          0,
+          0.5
+        ]
+      },
+      {
+        "id": "druzhinnik_groza_rati_p",
+        "description": "Громовая сеча|Thunder sweep|Шанс молнии при крите.|Chance of lightning on critical hit.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_groza_rati_q",
+        "description": "Неугасимый натиск|Unending assault|Убийства продлевают боевое усиление.|Kills extend combat buff.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "nebesnyi_vityaz",
+    "parent": "ratnyi_master",
+    "stage": 5,
+    "name": "Небесный витязь",
+    "english": "Sky vityaz",
+    "attributes": [
+      10,
+      4,
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    "effects": [
+      "speed2"
+    ],
+    "properties": "10% уклонение; после него следующая атака +30%.",
+    "skills": [
+      {
+        "id": "druzhinnik_nebesnyi_vityaz_a",
+        "description": "Танец клинков|Blade dance|Серия рывков между врагами.|Dashes between enemies.",
+        "parameters": [
+          500,
+          0,
+          8,
+          1.2
+        ]
+      },
+      {
+        "id": "druzhinnik_nebesnyi_vityaz_b",
+        "description": "Зеркальный воин|Mirror warrior|Подвижный двойник.|Mobile double.",
+        "parameters": [
+          1100,
+          300,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "druzhinnik_nebesnyi_vityaz_p",
+        "description": "Небесная поступь|Sky stride|Повышает шанс уклонения.|Increases dodge chance.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_nebesnyi_vityaz_q",
+        "description": "Мгновенное возмездие|Instant retribution|Телепортация за спину и контратака.|Teleport behind enemy and counter.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "bogatyr",
+    "parent": "ispolin",
+    "stage": 5,
+    "name": "Богатырь",
+    "english": "Bogatyr",
+    "attributes": [
+      20,
+      4,
+      4,
+      3,
+      0,
+      0,
+      50
+    ],
+    "effects": [
+      "strength1",
+      "regen1"
+    ],
+    "properties": "+20% урона по крупным и боссам; Сопротивление II при HP ниже 30% на 10 с, КД 90 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_bogatyr_a",
+        "description": "Богатырская сеча|Heroic sweep|Мощная атака с ударной волной.|Powerful shockwave attack.",
+        "parameters": [
+          500,
+          0,
+          6,
+          1.8
+        ]
+      },
+      {
+        "id": "druzhinnik_bogatyr_b",
+        "description": "Дух предков|Ancestor spirit|Усиление и дух оружия.|Empowerment and weapon spirit.",
+        "parameters": [
+          1000,
+          300,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "druzhinnik_bogatyr_p",
+        "description": "Сила былин|Epic strength|Усиление против боссов после тяжёлого удара.|Boss damage after a heavy hit.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_bogatyr_q",
+        "description": "Несгибаемый дух|Unbending spirit|Защита от оглушения.|Protection against stun.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "titan_zemli",
+    "parent": "ispolin",
+    "stage": 5,
+    "name": "Титан земли",
+    "english": "Earth titan",
+    "attributes": [
+      24,
+      3,
+      5,
+      4,
+      0,
+      -10,
+      60
+    ],
+    "effects": [
+      "strength1",
+      "resist1"
+    ],
+    "properties": "Каждый четвёртый заряженный удар: волна на 30% урона.",
+    "skills": [
+      {
+        "id": "druzhinnik_titan_zemli_a",
+        "description": "Великий разлом|Great fissure|Серия земляных волн.|Series of earth shockwaves.",
+        "parameters": [
+          600,
+          0,
+          6,
+          1.3
+        ]
+      },
+      {
+        "id": "druzhinnik_titan_zemli_b",
+        "description": "Пробуждение земли|Earth awakening|Каменные выступы поражают врагов.|Stone spikes strike enemies.",
+        "parameters": [
+          900,
+          0,
+          7,
+          1.6
+        ]
+      },
+      {
+        "id": "druzhinnik_titan_zemli_p",
+        "description": "Сотрясение|Tremor|Усиление ударных волн.|Enhances shockwaves.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_titan_zemli_q",
+        "description": "Сила недр|Strength of the depths|Накопление мощи на месте.|Builds power while standing.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "nesokrushimyi",
+    "parent": "zastupnik",
+    "stage": 5,
+    "name": "Несокрушимый",
+    "english": "Unbreakable",
+    "attributes": [
+      16,
+      2,
+      8,
+      5,
+      0,
+      -5,
+      70
+    ],
+    "effects": [
+      "resist1",
+      "regen1"
+    ],
+    "properties": "Пять блоков: 80% Воздаяния; Сопротивление II при HP ниже 25% на 8 с, КД 90 с.",
+    "skills": [
+      {
+        "id": "druzhinnik_nesokrushimyi_a",
+        "description": "Неприступная крепость|Impenetrable fortress|Предельное усиление защиты.|Extreme defense boost.",
+        "parameters": [
+          1100,
+          200,
+          0,
+          0.45
+        ]
+      },
+      {
+        "id": "druzhinnik_nesokrushimyi_b",
+        "description": "Великое воздаяние|Great retaliation|Контратака накопленным уроном.|Counters with stored damage.",
+        "parameters": [
+          400,
+          0,
+          4,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_nesokrushimyi_p",
+        "description": "Последний оплот|Last bastion|Поглощение при тяжёлом ударе.|Absorption on heavy hit.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_nesokrushimyi_q",
+        "description": "Стальная выдержка|Steel endurance|Блоки сокращают КД крепости.|Blocks shorten fortress cooldown.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "khranitel_rubezhei",
+    "parent": "zastupnik",
+    "stage": 5,
+    "name": "Хранитель рубежей",
+    "english": "Warden of borders",
+    "attributes": [
+      20,
+      2,
+      5,
+      3,
+      0,
+      0,
+      50
+    ],
+    "effects": [
+      "resist1"
+    ],
+    "properties": "Удержание позиции 3 с: область 6 блоков, замедление врагов, союзникам −20% урона.",
+    "skills": [
+      {
+        "id": "druzhinnik_khranitel_rubezhei_a",
+        "description": "Великий заслон|Great bulwark|Крупная защитная область.|Large protective area.",
+        "parameters": [
+          1000,
+          240,
+          7,
+          0.3
+        ]
+      },
+      {
+        "id": "druzhinnik_khranitel_rubezhei_b",
+        "description": "Дух-защитник|Guardian spirit|Дух перехватывает атаки.|Spirit intercepts attacks.",
+        "parameters": [
+          1100,
+          300,
+          0,
+          0.3
+        ]
+      },
+      {
+        "id": "druzhinnik_khranitel_rubezhei_p",
+        "description": "Копейный рубеж|Spear line|Усиление против наступающих врагов.|Bonus against advancing enemies.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_khranitel_rubezhei_q",
+        "description": "Единая оборона|United defense|Защита союзников внутри области.|Allies protected in the zone.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "zhnec_dush",
+    "parent": "dushegub",
+    "stage": 5,
+    "name": "Жнец душ",
+    "english": "Soul reaper",
+    "attributes": [
+      12,
+      4,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    "effects": [
+      "strength1",
+      "night1"
+    ],
+    "properties": "Мор 50%; вампиризм по заражённым 12%; Регенерация II после убийства на 6 с; обычное лечение −50%.",
+    "skills": [
+      {
+        "id": "druzhinnik_zhnec_dush_a",
+        "description": "Жатва душ|Soul harvest|Собирает души заражённых.|Harvests infected souls.",
+        "parameters": [
+          600,
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "id": "druzhinnik_zhnec_dush_b",
+        "description": "Высвобождение душ|Soul release|Направляет души во врагов.|Launches stored souls at enemies.",
+        "parameters": [
+          600,
+          0,
+          10,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_zhnec_dush_p",
+        "description": "Хранилище душ|Soul reservoir|Сила за накопленные души.|Power from stored souls.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_zhnec_dush_q",
+        "description": "Посмертная жатва|Posthumous harvest|Лечение за убийства заражённых.|Heals on infected kills.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "vestnik_smerti",
+    "parent": "dushegub",
+    "stage": 5,
+    "name": "Вестник смерти",
+    "english": "Herald of death",
+    "attributes": [
+      10,
+      5,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    "effects": [
+      "strength1"
+    ],
+    "properties": "Мор 60%; урон по заражённым +25%, ещё +20% при HP цели ниже 25%; обычное лечение −40%.",
+    "skills": [
+      {
+        "id": "druzhinnik_vestnik_smerti_a",
+        "description": "Приговор|Sentence|Мощный удар по ослабленной цели.|Powerful strike against weakened target.",
+        "parameters": [
+          400,
+          0,
+          5,
+          1.8
+        ]
+      },
+      {
+        "id": "druzhinnik_vestnik_smerti_b",
+        "description": "Метка погибели|Doom mark|Усиливает последующий урон по заражённому.|Amplifies follow-up damage to infected target.",
+        "parameters": [
+          700,
+          200,
+          10,
+          0.25
+        ]
+      },
+      {
+        "id": "druzhinnik_vestnik_smerti_p",
+        "description": "Близость смерти|Near death|Усиливает критические удары по ослабленным.|Stronger critical hits against weakened targets.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_vestnik_smerti_q",
+        "description": "Неотвратимость|Inevitability|Криты продлевают Мор.|Critical hits extend Mor.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "klinok_navi",
+    "parent": "tenevoi_voin",
+    "stage": 5,
+    "name": "Клинок Нави",
+    "english": "Blade of Nav",
+    "attributes": [
+      8,
+      5,
+      0,
+      0,
+      15,
+      0,
+      0
+    ],
+    "effects": [
+      "speed2",
+      "night1"
+    ],
+    "properties": "Мор 50%; +30 п.п. крита по заражённым, крит игнорирует 20% их брони; прямой входящий +20%.",
+    "skills": [
+      {
+        "id": "druzhinnik_klinok_navi_a",
+        "description": "Разрез Нави|Nav slash|Серия духовных рассечений.|Series of spiritual cuts.",
+        "parameters": [
+          440,
+          0,
+          5,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_klinok_navi_b",
+        "description": "Теневой переход|Shadow passage|Телепортация между заражёнными.|Teleport between infected enemies.",
+        "parameters": [
+          500,
+          0,
+          10,
+          1.2
+        ]
+      },
+      {
+        "id": "druzhinnik_klinok_navi_p",
+        "description": "Призрачная поступь|Spectral step|Повышает шанс уклонения.|Increases dodge chance.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_klinok_navi_q",
+        "description": "Остриё Нави|Nav edge|Духовный урон после уклонения.|Spiritual damage after dodge.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "vladyka_tenei",
+    "parent": "tenevoi_voin",
+    "stage": 5,
+    "name": "Владыка теней",
+    "english": "Lord of shadows",
+    "attributes": [
+      10,
+      4,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    "effects": [
+      "speed1",
+      "night1"
+    ],
+    "properties": "Мор 50%; каждая четвёртая атака заражённого — теневой повтор 40% урона; прямой входящий +15%.",
+    "skills": [
+      {
+        "id": "druzhinnik_vladyka_tenei_a",
+        "description": "Тёмные двойники|Dark doubles|Две копии игрока.|Two player doubles.",
+        "parameters": [
+          1200,
+          300,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "druzhinnik_vladyka_tenei_b",
+        "description": "Власть теней|Power of shadows|Усиливает атаки двойников.|Empowers double attacks.",
+        "parameters": [
+          900,
+          200,
+          0,
+          0.3
+        ]
+      },
+      {
+        "id": "druzhinnik_vladyka_tenei_p",
+        "description": "Единство теней|Unity of shadows|Совместные удары накладывают Мор.|Combined strikes infect.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_vladyka_tenei_q",
+        "description": "Бессмертная тень|Immortal shadow|Убийства заражённых продлевают жизнь копий.|Infected kills extend clone life.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "pozhiratel_zhizni",
+    "parent": "kostolom",
+    "stage": 5,
+    "name": "Пожиратель жизни",
+    "english": "Life devourer",
+    "attributes": [
+      20,
+      3,
+      3,
+      2,
+      0,
+      0,
+      40
+    ],
+    "effects": [
+      "strength1"
+    ],
+    "properties": "Мор 60%; вампиризм 15%; убийство заражённого +3 HP; нет естественной регенерации, обычное лечение −50%.",
+    "skills": [
+      {
+        "id": "druzhinnik_pozhiratel_zhizni_a",
+        "description": "Поглощение жизни|Life drain|Вытягивает HP из заражённых.|Drains HP from infected.",
+        "parameters": [
+          600,
+          0,
+          6,
+          1.2
+        ]
+      },
+      {
+        "id": "druzhinnik_pozhiratel_zhizni_b",
+        "description": "Кровавый пир|Blood feast|Временно усиливает вампиризм.|Temporarily boosts lifesteal.",
+        "parameters": [
+          900,
+          240,
+          0,
+          0.2
+        ]
+      },
+      {
+        "id": "druzhinnik_pozhiratel_zhizni_p",
+        "description": "Жажда жизни|Thirst for life|Избыточное лечение превращает в поглощение.|Excess healing becomes absorption.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_pozhiratel_zhizni_q",
+        "description": "Кровавая связь|Blood bond|Вампиризм продлевает Мор.|Lifesteal extends Mor.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "proklyatyi_ispolin",
+    "parent": "kostolom",
+    "stage": 5,
+    "name": "Проклятый исполин",
+    "english": "Cursed giant",
+    "attributes": [
+      24,
+      4,
+      4,
+      3,
+      0,
+      0,
+      50
+    ],
+    "effects": [
+      "strength1",
+      "resist1"
+    ],
+    "properties": "Мор 50%; до +50% урона по заражённым при низком HP; Сила II ниже 25%; нет естественной регенерации, обычное лечение −35%.",
+    "skills": [
+      {
+        "id": "druzhinnik_proklyatyi_ispolin_a",
+        "description": "Удар отчаяния|Desperate strike|Усиливается при низком HP.|Stronger at low HP.",
+        "parameters": [
+          400,
+          0,
+          5,
+          1.6
+        ]
+      },
+      {
+        "id": "druzhinnik_proklyatyi_ispolin_b",
+        "description": "Берсерк Мора|Plague berserk|Мощь ценой брони и HP.|Power at cost of armor and health.",
+        "parameters": [
+          1100,
+          200,
+          0,
+          0.55
+        ]
+      },
+      {
+        "id": "druzhinnik_proklyatyi_ispolin_p",
+        "description": "Предсмертная ярость|Deathbed fury|Критические атаки при низком HP.|Critical hits at low HP.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_proklyatyi_ispolin_q",
+        "description": "Ненасытная боль|Insatiable pain|Полученный урон накапливает силу.|Received damage accumulates power.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "voploshchenie_mora",
+    "parent": "strazh_mora",
+    "stage": 5,
+    "name": "Воплощение Мора",
+    "english": "Embodiment of Mor",
+    "attributes": [
+      20,
+      4,
+      4,
+      3,
+      0,
+      0,
+      50
+    ],
+    "effects": [
+      "resist1",
+      "night1"
+    ],
+    "properties": "Мор 70%; до 5 заражённых в 10 блоках: +5% урона и −3% входящего за каждого; без заражённых лечение −60%.",
+    "skills": [
+      {
+        "id": "druzhinnik_voploshchenie_mora_a",
+        "description": "Облик Мора|Form of Mor|Временное проклятое превращение.|Temporary cursed transformation.",
+        "parameters": [
+          1200,
+          240,
+          0,
+          0.35
+        ]
+      },
+      {
+        "id": "druzhinnik_voploshchenie_mora_b",
+        "description": "Сокрушение скверны|Corruption crush|Массовая атака заражённых.|Area attack against infected.",
+        "parameters": [
+          500,
+          0,
+          6,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_voploshchenie_mora_p",
+        "description": "Воля Мора|Will of Mor|Заражение сокращает КД превращения.|Infection shortens transformation cooldown.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_voploshchenie_mora_q",
+        "description": "Морная мощь|Plague might|Победы продлевают превращение.|Victories extend transformation.",
+        "parameters": null
+      }
+    ]
+  },
+  {
+    "id": "predvestnik_pogibeli",
+    "parent": "strazh_mora",
+    "stage": 5,
+    "name": "Предвестник погибели",
+    "english": "Harbinger of doom",
+    "attributes": [
+      18,
+      3,
+      5,
+      4,
+      0,
+      0,
+      50
+    ],
+    "effects": [
+      "resist1",
+      "night1"
+    ],
+    "properties": "Мор 60% при ударе, гарантирован при блоке; урон от заражённых −30%; смерть распространяет Мор; нет естественной регенерации, лечение −30%.",
+    "skills": [
+      {
+        "id": "druzhinnik_predvestnik_pogibeli_a",
+        "description": "Территория погибели|Territory of doom|Большая заражающая область.|Large infecting area.",
+        "parameters": [
+          1000,
+          240,
+          8,
+          0.3
+        ]
+      },
+      {
+        "id": "druzhinnik_predvestnik_pogibeli_b",
+        "description": "Взрыв скверны|Corruption burst|Выброс Мора у заражённых.|Bursts of Mor from infected enemies.",
+        "parameters": [
+          600,
+          0,
+          8,
+          1.5
+        ]
+      },
+      {
+        "id": "druzhinnik_predvestnik_pogibeli_p",
+        "description": "Цепное заражение|Chain infection|Усиленное распространение Мора.|Improved Mor spread.",
+        "parameters": null
+      },
+      {
+        "id": "druzhinnik_predvestnik_pogibeli_q",
+        "description": "Неизбежное разложение|Inevitable decay|Продление и усиление ослаблений.|Extends and strengthens debuffs.",
+        "parameters": null
+      }
+    ]
+  }
+]

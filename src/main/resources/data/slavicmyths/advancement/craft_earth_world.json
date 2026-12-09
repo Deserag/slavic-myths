@@ -1,0 +1,119 @@
+{
+  "parent": "slavicmyths:tab_crafting",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:earth_world_helmet"
+    },
+    "title": {
+      "translate": "advancement.slavicmyths.craft_earth_world.title"
+    },
+    "description": {
+      "translate": "advancement.slavicmyths.craft_earth_world.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "earth_world_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:earth_world_helmet",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "earth_world_chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:earth_world_chestplate",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "earth_world_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:earth_world_leggings",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "earth_world_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:earth_world_boots",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "earth_world_helmet"
+    ],
+    [
+      "earth_world_chestplate"
+    ],
+    [
+      "earth_world_leggings"
+    ],
+    [
+      "earth_world_boots"
+    ]
+  ],
+  "rewards": {}
+}

@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.ant_queen.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ant_queen"
+  ],
+  "advancements": [],
+  "links": []
+}

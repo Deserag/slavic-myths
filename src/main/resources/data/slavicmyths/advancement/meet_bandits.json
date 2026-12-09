@@ -10,7 +10,7 @@
     ]
   ],
   "rewards": {},
-  "parent": "slavicmyths:root",
+  "parent": "slavicmyths:tab_combat",
   "display": {
     "icon": {
       "id": "slavicmyths:iron_spear"

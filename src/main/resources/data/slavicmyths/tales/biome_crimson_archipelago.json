@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.crimson_archipelago",
+  "icon": "minecraft:end_stone",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:crimson_archipelago"
+  ],
+  "advancements": [],
+  "links": []
+}

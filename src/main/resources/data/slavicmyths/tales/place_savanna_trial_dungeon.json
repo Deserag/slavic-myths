@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "savanna",
+  "section": "landmarks",
+  "title": "tales.entry.place_savanna_trial_dungeon.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:savanna_trial_dungeon"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -8,7 +8,15 @@ public final class ClassTreeLayout {
     public record Node(String id,int x,int y,String parent) { }
     public record Tree(List<Node> nodes,int width,int height) { }
     public static final int SIZE=44,STEP_X=58,STEP_Y=74;
-    public static Tree create(String base) {
+    public static Tree create(String base){return create(base,base);}
+    public static Tree create(String base,String current) {
+        var catalog=org.slavicmyths.rpg.classes.ClassCatalog.nodes(base);
+        if(!catalog.isEmpty()){
+            var children=new LinkedHashMap<String,List<String>>();
+            for(var n:catalog){children.computeIfAbsent(n.id(),k->new ArrayList<>());if(!n.parent().isEmpty())children.computeIfAbsent(n.parent(),k->new ArrayList<>()).add(n.id());}
+            var nodes=new ArrayList<Node>();int[] leaf={0};place(base.equals("razboinik")?"okhotnik":base,"",0,children,nodes,leaf);
+            return new Tree(List.copyOf(nodes),Math.max(SIZE,leaf[0]*STEP_X),4*STEP_Y+SIZE+18);
+        }
         var children=new LinkedHashMap<String,List<String>>();children.put(base,new ArrayList<>());
         for(var s:ClassDefinitions.SKILLS.values())if(s.base().equals(base)){children.computeIfAbsent(s.prerequisite().isEmpty()?base:s.prerequisite(),k->new ArrayList<>()).add(s.id());children.computeIfAbsent(s.id(),k->new ArrayList<>());}
         var nodes=new ArrayList<Node>();int[] leaf={0};place(base,"",0,children,nodes,leaf);

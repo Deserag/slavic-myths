@@ -61,9 +61,14 @@ public final class ClassArmorEvents {
             ||s.getEntity() instanceof ServerPlayer p&&org.slavicmyths.content.runes.Runes.category(p.getMainHandItem()).equals("staff");
     }
     @SubscribeEvent public static void dodge(LivingIncomingDamageEvent e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||e.getAmount()<=0||!p.isAlive()||p.isSpectator()||!worn(p,ROGUE,EquipmentSlot.CHEST)||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
-        if(e.getSource().getEntity() instanceof LivingEntity attacker&&attacker!=p&&!magic(e.getSource())&&e.getSource().getDirectEntity()!=null&&p.getRandom().nextFloat()<.15F){
-            e.setCanceled(true);p.serverLevel().sendParticles(ParticleTypes.SMOKE,p.getX(),p.getY()+.8,p.getZ(),8,.25,.35,.25,.01);
+        if(!(e.getEntity() instanceof ServerPlayer p)||e.getAmount()<=0||!p.isAlive()||p.isSpectator()||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
+        var source=e.getSource();
+        double rogue=worn(p,ROGUE,EquipmentSlot.CHEST)&&source.getEntity() instanceof LivingEntity attacker&&attacker!=p&&!magic(source)&&source.getDirectEntity()!=null?.15:0;
+        double steppe=org.slavicmyths.content.armor.savanna.SteppeArmorEvents.dodgeChance(p,source);
+        double classChance=org.slavicmyths.rpg.classes.DruzhinnikCombat.dodgeChance(p,source);
+        if(rogue+steppe+classChance>0&&p.getRandom().nextDouble()<Math.min(1,rogue+steppe+classChance)){
+            e.setCanceled(true);org.slavicmyths.rpg.classes.DruzhinnikCombat.dodged(p,source);p.serverLevel().sendParticles(ParticleTypes.SMOKE,p.getX(),p.getY()+.8,p.getZ(),8,.25,.35,.25,.01);
+            if(steppe>0||classChance>0)p.displayClientMessage(Component.translatable("classes.slavicmyths.dodge_success"),true);
         }
     }
     @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){

@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "tales.entry.place_trizna_pyre.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:trizna_pyre"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -10,7 +10,7 @@
     ]
   ],
   "rewards": {},
-  "parent": "slavicmyths:own_harvest",
+  "parent": "slavicmyths:tab_crafting",
   "display": {
     "icon": {
       "id": "slavicmyths:linen_cloth"

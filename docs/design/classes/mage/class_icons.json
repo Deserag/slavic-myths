@@ -1,0 +1,160 @@
+{
+  "status": "approved_design_reference",
+  "source": "class_icons.png",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "icon_size": [
+    64,
+    64
+  ],
+  "tier": 5,
+  "notes": "Asset filenames are provisional design identifiers, not registered gameplay class IDs. Individual icons are derived from the approved sheet, with labels excluded and slot frames retained. No game integration yet.",
+  "icons": [
+    {
+      "id": "warlock",
+      "name": "Чернокнижник",
+      "direction": "control",
+      "tier": 5,
+      "path": "icons/warlock.png",
+      "atlas_row": 0,
+      "atlas_column": 0
+    },
+    {
+      "id": "punisher",
+      "name": "Каратель",
+      "direction": "control",
+      "tier": 5,
+      "path": "icons/punisher.png",
+      "atlas_row": 0,
+      "atlas_column": 1
+    },
+    {
+      "id": "illusionist",
+      "name": "Иллюзионист",
+      "direction": "control",
+      "tier": 5,
+      "path": "icons/illusionist.png",
+      "atlas_row": 0,
+      "atlas_column": 2
+    },
+    {
+      "id": "puppeteer",
+      "name": "Кукловод",
+      "direction": "control",
+      "tier": 5,
+      "path": "icons/puppeteer.png",
+      "atlas_row": 0,
+      "atlas_column": 3
+    },
+    {
+      "id": "thunderer",
+      "name": "Громовержец",
+      "direction": "attack",
+      "tier": 5,
+      "path": "icons/thunderer.png",
+      "atlas_row": 1,
+      "atlas_column": 0
+    },
+    {
+      "id": "elemental_master",
+      "name": "Властелин стихий",
+      "direction": "attack",
+      "tier": 5,
+      "path": "icons/elemental_master.png",
+      "atlas_row": 1,
+      "atlas_column": 1
+    },
+    {
+      "id": "destroyer",
+      "name": "Разрушитель",
+      "direction": "attack",
+      "tier": 5,
+      "path": "icons/destroyer.png",
+      "atlas_row": 1,
+      "atlas_column": 2
+    },
+    {
+      "id": "soul_reaper",
+      "name": "Жнец душ",
+      "direction": "attack",
+      "tier": 5,
+      "path": "icons/soul_reaper.png",
+      "atlas_row": 1,
+      "atlas_column": 3
+    },
+    {
+      "id": "nav_lord",
+      "name": "Владыка Нави",
+      "direction": "summon",
+      "tier": 5,
+      "path": "icons/nav_lord.png",
+      "atlas_row": 2,
+      "atlas_column": 0
+    },
+    {
+      "id": "lord_of_dead",
+      "name": "Повелитель мёртвых",
+      "direction": "summon",
+      "tier": 5,
+      "path": "icons/lord_of_dead.png",
+      "atlas_row": 2,
+      "atlas_column": 1
+    },
+    {
+      "id": "spirit_master",
+      "name": "Хозяин духов",
+      "direction": "summon",
+      "tier": 5,
+      "path": "icons/spirit_master.png",
+      "atlas_row": 2,
+      "atlas_column": 2
+    },
+    {
+      "id": "monster_lord",
+      "name": "Повелитель чудовищ",
+      "direction": "summon",
+      "tier": 5,
+      "path": "icons/monster_lord.png",
+      "atlas_row": 2,
+      "atlas_column": 3
+    },
+    {
+      "id": "rune_master",
+      "name": "Мастер рун",
+      "direction": "buff",
+      "tier": 5,
+      "path": "icons/rune_master.png",
+      "atlas_row": 3,
+      "atlas_column": 0
+    },
+    {
+      "id": "battle_mage",
+      "name": "Боевой маг",
+      "direction": "buff",
+      "tier": 5,
+      "path": "icons/battle_mage.png",
+      "atlas_row": 3,
+      "atlas_column": 1
+    },
+    {
+      "id": "yav_guardian",
+      "name": "Хранитель Яви",
+      "direction": "buff",
+      "tier": 5,
+      "path": "icons/yav_guardian.png",
+      "atlas_row": 3,
+      "atlas_column": 2
+    },
+    {
+      "id": "high_priest",
+      "name": "Верховный жрец",
+      "direction": "buff",
+      "tier": 5,
+      "path": "icons/high_priest.png",
+      "atlas_row": 3,
+      "atlas_column": 3
+    }
+  ]
+}

@@ -56,6 +56,7 @@ public final class MorController {
     private void attributes(boolean natural){float old=mob.getMaxHealth(),hp=mob.getHealth();int k=kind();modifier(Attributes.MAX_HEALTH,HEALTH,k==2?2.5:k==3?3:k>=5?1:k==1||k==4?1.5:1);modifier(Attributes.ATTACK_DAMAGE,DAMAGE,k==2?.75:k==3?1.0:k==1||k==4?.2:.05);modifier(Attributes.MOVEMENT_SPEED,SPEED,k==1?-.05:k==2?.15:k==3?.2:.12);if(k==4)modifier(Attributes.FLYING_SPEED,FLIGHT,.12);mob.setHealth(natural?mob.getMaxHealth():MorRules.health(hp,old,mob.getMaxHealth()));}
     private void freeze(boolean on){var a=mob.getAttribute(Attributes.MOVEMENT_SPEED);if(on){if(!a.hasModifier(FREEZE))a.addTransientModifier(new AttributeModifier(FREEZE,-1,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}else a.removeModifier(FREEZE);}
     public boolean tick(){
+        if(org.slavicmyths.rpg.classes.MageSummons.owned(mob))return true;
         finalizedSpawn();
         if(mob.morState()==0)return false;
         if(!mob.isAlive()){cleanup();return true;}
@@ -124,6 +125,6 @@ public final class MorController {
         int[] saved=s.cooldowns();for(int i=1;i<10;i++)cooldown[i]=Math.max(MorRules.cooldown(i),i<saved.length?Math.clamp(saved[i],0,400):0);
         castTick=s.castTick();mob.morSetSkillElapsed(castTick);focus=s.focus();aim=s.aim();mark=s.mark();origin=s.origin();retry=s.retry();retried=s.retried();createdCount=s.createdCount();diveHit=s.diveHit();hitSoundPlayed=s.hitSoundPlayed();
         if(kind()>=5){higher.load(tag);}
-        mob.refreshDimensions();mob.morConcealed(s.isClone()||!children.isEmpty());freeze(s.state()==1);if(s.state()==2&&!mob.morClone())attributes(false);
+        mob.refreshDimensions();mob.morConcealed(s.isClone()||!children.isEmpty());freeze(s.state()==1);if(s.state()==2&&!mob.morClone()&&!org.slavicmyths.rpg.classes.MageSummons.owned(mob))attributes(false);
     }
 }

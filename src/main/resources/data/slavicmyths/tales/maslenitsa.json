@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "seasonal",
+  "section": "rites",
+  "title": "tales.entry.maslenitsa.title",
+  "icon": "minecraft:hay_block",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:maslenitsa"
+  ],
+  "advancements": [],
+  "links": []
+}

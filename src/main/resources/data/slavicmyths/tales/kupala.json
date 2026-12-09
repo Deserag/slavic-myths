@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "seasonal",
+  "section": "rites",
+  "title": "tales.entry.kupala.title",
+  "icon": "minecraft:water_bucket",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:kupala"
+  ],
+  "advancements": [],
+  "links": []
+}

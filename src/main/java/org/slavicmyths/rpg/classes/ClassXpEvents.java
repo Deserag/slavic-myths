@@ -26,7 +26,7 @@ public final class ClassXpEvents {
     }
     @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
         if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!ClassXpService.hostile(p,e.getEntity()))return;
-        if(ClassState.data(p).getString("Base").equals("razboinik")&&e.getSource().getDirectEntity() instanceof AbstractArrow&&p.distanceToSqr(e.getEntity())>=256)ClassXpService.role(p,"ranged",e.getEntity());
+        if(HunterClasses.owns(ClassState.data(p))&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile&&p.distanceToSqr(e.getEntity())>=256)ClassXpService.role(p,"ranged",e.getEntity());
     }
     private ClassXpEvents(){}
 }

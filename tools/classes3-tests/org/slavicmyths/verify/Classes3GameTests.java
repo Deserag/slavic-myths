@@ -28,10 +28,85 @@ public final class Classes3GameTests {
     private static ServerPlayer player(GameTestHelper h,String base){var p=new ServerPlayer(h.getLevel().getServer(),h.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),"C3Fixture"),ClientInformation.createDefault());p.connection=new Listener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(3,2,3)));ClassState.choose(p,base);return p;}
     private static void branch(ServerPlayer p,String second){var d=ClassState.data(p);var b=ClassDefinitions.BRANCHES.get(second);d.putInt("Level",40);d.putString("First",b.parent());d.putString("Second",second);}
     private static Zombie enemy(GameTestHelper h,ServerPlayer p){var z=EntityType.ZOMBIE.create(h.getLevel());z.setNoAi(true);z.setNoGravity(true);z.setPersistenceRequired();z.moveTo(p.getX(),p.getY(),p.getZ()+2);z.setTarget(p);h.getLevel().addFreshEntity(z);return z;}
-    @GameTest(template="empty") public static void c3MigrationAndSlots(GameTestHelper h){for(String base:ClassDefinitions.BASES){var p=player(h,base);var d=ClassState.data(p);d.putInt("Version",2);d.putLong("Xp",77);d.putInt("Points",9);String passive=base.equals("druzhinnik")?"temper":base.equals("vedun")?"ward_power":"light_step";d.getCompound("Ranks").putInt(passive,3);d.putString("Passive",passive);d.getCompound("Cooldowns").putLong("lunge",123456);var old=d.copy();ClassState.data(p);h.assertTrue(d.getInt("Version")==3&&d.getLong("Xp")==77&&d.getInt("Points")==9&&d.getString("Passive").equals(passive)&&d.getCompound("Cooldowns").equals(old.getCompound("Cooldowns")),"v2 data lost");h.assertTrue(!ClassState.equip(p,passive,4),"locked slot allowed");String second=ClassDefinitions.BRANCHES.values().stream().filter(b->b.base().equals(base)&&b.level()==25).findFirst().get().id();branch(p,second);h.assertTrue(!ClassState.equip(p,passive,4),"duplicate passive allowed");var copy=ClassState.data(p).copy();PathData.data(p).put("Class2",copy);h.assertTrue(ClassState.data(p).equals(copy),"idempotent load changed data");}h.succeed();}
+    @GameTest(template="empty") public static void creativePathReselection(GameTestHelper h){
+        h.assertTrue(ClassDefinitions.SELECTABLE_BASES.size()==3&&!ClassDefinitions.SELECTABLE_BASES.contains("vedun")&&ClassDefinitions.SELECTABLE_BASES.contains("mage"),"duplicate magic choice");
+        var p=player(h,"mage");var d=ClassState.data(p);
+        d.putInt("Level",10);d.putLong("Xp",17);d.putInt("Points",3);
+        h.assertTrue(!ClassState.choose(p,"druzhinnik"),"survival changed base");
+        h.assertTrue(ClassState.advance(p,"mage_spellcaster"),"survival legitimate promotion");
+        h.assertTrue(!ClassState.advance(p,"mage_enchanter"),"survival changed specialization");
+        p.setGameMode(GameType.CREATIVE);
+        h.assertTrue(ClassState.advance(p,"mage_enchanter"),"creative specialization change");
+        h.assertTrue(ClassState.choose(p,"druzhinnik"),"creative base change");
+        h.assertTrue(d.getString("Base").equals("druzhinnik")&&d.getInt("Level")==1&&!d.contains(MageClasses.KEY),"fresh alternate path");
+        h.assertTrue(!ClassState.choose(p,"vedun"),"legacy base selection");
+        h.assertTrue(ClassState.choose(p,"mage"),"creative return to mage");
+        h.assertTrue(d.getInt("Level")==10&&d.getLong("Xp")==17&&d.getInt("Points")==3&&MageClasses.current(d).id().equals("mage_enchanter"),"saved path lost");
+        h.assertTrue(ClassState.advance(p,"mage"),"creative return to root");
+        p.setGameMode(GameType.SURVIVAL);
+        h.assertTrue(!ClassState.choose(p,"razboinik"),"survival switch after creative");
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void mageCatalogAndPromotion(GameTestHelper h){
+        h.assertTrue(MageClasses.ALL.size()==31&&MageClasses.SKILLS.size()==124,"mage catalog size");
+        h.assertTrue(MageClasses.SKILLS.get("mage_skill_hexer_b").count()>=5&&MageClasses.SKILLS.get("mage_skill_hexer_b").count()<=9,"rune field count");
+        h.assertTrue(MageClasses.SKILLS.get("mage_skill_magic_guard_a").cooldown()==160&&MageClasses.SKILLS.get("mage_skill_mirage_a").cooldown()==900&&MageClasses.SKILLS.get("mage_skill_illusionist_a").cooldown()==2400,"recovered blade and clone cooldowns");
+        int[] min={15,25,40,65,100},max={25,40,65,100,150};for(int stage=1;stage<=5;stage++){double hp=MageClasses.summonHealth(stage,false,.35);h.assertTrue(hp>=min[stage-1]&&hp<=max[stage-1],"summon HP band "+stage);double mor=MageClasses.summonHealth(stage,true,.35);h.assertTrue(mor>=100&&mor<=150,"Mor summon HP");}
+        var storm=MageClasses.SKILLS.get("mage_skill_thunderer_b");h.assertTrue(storm.cooldown()==3600&&storm.duration()==300&&storm.range()==24&&storm.count()>=20&&storm.count()<=30,"recovered thunderstorm design");
+        int[] counts=new int[5];
+        for(var node:MageClasses.ALL.values()){
+            counts[node.stage()-1]++;
+            h.assertTrue(node.skills().size()==4&&node.skills().stream().filter(MageClasses.Skill::active).count()==2,"mage slot count "+node.id());
+            var d=new CompoundTag();d.putString("Base",MageClasses.BASE);d.putInt("Level",1);MageClasses.initialize(d);MageClasses.select(d,node);
+            h.assertTrue(MageClasses.next(d).size()==(node.stage()==5?0:2),"mage child count "+node.id());
+            for(var skill:node.skills())h.assertTrue(MageClasses.available(d,skill.id())&&d.getCompound("Ranks").getInt(skill.id())==1,"mage fixed skill "+skill.id());
+            for(var child:MageClasses.next(d)){
+                h.assertTrue(!MageClasses.canAdvance(d,child.id(),false)&&MageClasses.canAdvance(d,child.id(),true),"mage creative gate "+child.id());
+                d.putInt("Level",child.level());h.assertTrue(MageClasses.canAdvance(d,child.id(),false),"mage survival gate "+child.id());d.putInt("Level",1);
+            }
+        }
+        h.assertTrue(Arrays.equals(counts,new int[]{1,2,4,8,16}),"mage tier matrix");
+        for(var leaf:MageClasses.ALL.values().stream().filter(n->n.stage()==5).toList()){
+            var p=player(h,MageClasses.BASE);var d=ClassState.data(p);var chain=new ArrayList<MageClasses.Node>();var n=leaf;
+            while(n.stage()>1){chain.add(n);n=MageClasses.ALL.get(n.parent());}Collections.reverse(chain);
+            h.assertTrue(!ClassState.advance(p,chain.getFirst().id()),"survival under-level mage transition");
+            p.setGameMode(GameType.CREATIVE);d.putInt("Points",0);
+            for(var next:chain){
+                var old=MageClasses.current(d);String skill=old.skills().getFirst().id();ClassState.cooldown(p,skill,100);
+                h.assertTrue(ClassState.advance(p,next.id())&&d.getInt("Level")>=next.level(),"mage creative transition "+next.id());
+                h.assertTrue(ClassState.rank(p,skill)==0&&ClassState.remaining(p,skill)>0,"mage old skill/cooldown retained incorrectly");
+                h.assertTrue(!ClassState.advance(p,next.id()),"repeat mage promotion");
+                h.assertTrue(ClassState.secondPassive(d)&&!ClassState.equip(p,skill,0)&&!ClassState.learn(p,skill),"mage fixed slot bypass");
+            }
+            h.assertTrue(MageClasses.current(d)==leaf&&d.getInt("Level")==50&&d.getInt("Points")==0,"mage final state");
+            h.assertTrue(!ClassRuntime.activate(p,2),"mage third active slot accepted");
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty") public static void c3MigrationAndSlots(GameTestHelper h){for(String base:List.of("druzhinnik","vedun","razboinik")){var p=player(h,base);var d=ClassState.data(p);d.putInt("Version",2);d.putLong("Xp",77);d.putInt("Points",9);String passive=base.equals("druzhinnik")?"temper":base.equals("vedun")?"ward_power":"light_step";d.getCompound("Ranks").putInt(passive,3);d.putString("Passive",passive);d.getCompound("Cooldowns").putLong("lunge",123456);var old=d.copy();ClassState.data(p);h.assertTrue(d.getInt("Version")==3&&d.getLong("Xp")==77&&d.getInt("Points")==9&&d.getString("Passive").equals(passive)&&d.getCompound("Cooldowns").equals(old.getCompound("Cooldowns")),"v2 data lost");h.assertTrue(!ClassState.equip(p,passive,4),"locked slot allowed");String second=ClassDefinitions.BRANCHES.values().stream().filter(b->b.base().equals(base)&&b.level()==25).findFirst().get().id();branch(p,second);h.assertTrue(!ClassState.equip(p,passive,4),"duplicate passive allowed");var copy=ClassState.data(p).copy();PathData.data(p).put("Class2",copy);h.assertTrue(ClassState.data(p).equals(copy),"idempotent load changed data");}h.succeed();}
     @GameTest(template="empty") public static void c3PassiveMatrix(GameTestHelper h){for(String id:List.of("battle_discipline","iron_will","spiritual_fortitude","sign_mastery","ambush_master","survival_instinct")){var s=ClassDefinitions.SKILLS.get(id);var p=player(h,s.base());String second=ClassDefinitions.BRANCHES.values().stream().filter(b->b.base().equals(s.base())&&b.level()==25).findFirst().get().id();branch(p,second);var d=ClassState.data(p);for(int rank=1;rank<=3;rank++){d.getCompound("Ranks").putInt(id,rank);h.assertTrue(ClassState.passive(p,id)==0,"unequipped passive active");h.assertTrue(ClassState.equip(p,id,3)&&ClassState.passive(p,id)==rank,"first slot rank");ClassState.equip(p,"",3);h.assertTrue(ClassState.equip(p,id,4)&&ClassState.passive(p,id)==rank,"second slot rank");d.putInt("Level",24);h.assertTrue(ClassState.passive(p,id)==0,"locked bonus applied");d.putInt("Level",40);ClassState.equip(p,"",4);}}h.succeed();}
     @GameTest(template="empty") public static void c3XpLedger(GameTestHelper h){for(String base:ClassDefinitions.BASES){var p=player(h,base);int vanilla=p.experienceLevel;h.assertTrue(ClassXpService.once(p,ClassXpService.AwardSource.STORY,"real",200),"first XP missing");long xp=ClassState.data(p).getLong("Xp");h.assertTrue(!ClassXpService.once(p,ClassXpService.AwardSource.STORY,"real",200)&&ClassState.data(p).getLong("Xp")==xp,"duplicate reward");p.setGameMode(GameType.CREATIVE);h.assertTrue(!ClassXpService.once(p,ClassXpService.AwardSource.STORY,"fake",200),"creative XP");p.setGameMode(GameType.SURVIVAL);var z=enemy(h,p);h.assertTrue(ClassXpService.role(p,"hit",z)&&!ClassXpService.role(p,"hit",z),"role throttle");h.assertTrue(p.experienceLevel==vanilla,"vanilla XP changed");z.discard();}h.succeed();}
     @GameTest(template="empty") public static void c3NativeKillAndArtificial(GameTestHelper h){var p=player(h,"druzhinnik");var z=enemy(h,p);z.hurt(p.damageSources().playerAttack(p),100);h.assertTrue(ClassState.data(p).getInt("XpWindowCOMBATUsed")==12,"native kill XP");var artificial=enemy(h,p);artificial.getPersistentData().putBoolean("ClassXpArtificial",true);artificial.hurt(p.damageSources().playerAttack(p),100);h.assertTrue(ClassState.data(p).getInt("XpWindowCOMBATUsed")==12,"artificial kill XP");h.succeed();}
+    @GameTest(template="empty") public static void c3CreativePromotion(GameTestHelper h){
+        var p=player(h,"druzhinnik");var d=ClassState.data(p);
+        d.putInt("Level",1);d.putInt("Points",0);d.putLong("Xp",0);
+        h.assertTrue(!ClassState.advance(p,"vityaz"),"survival first stage must require level");
+        p.setGameMode(GameType.CREATIVE);
+        h.assertTrue(!ClassState.advance(p,"bogatyr"),"creative must preserve parent path");
+        h.assertTrue(ClassState.advance(p,"vityaz"),"creative first stage");
+        h.assertTrue(d.getInt("Level")==ClassDefinitions.FIRST_LEVEL,"creative first level floor");
+        h.assertTrue(ClassState.advance(p,"bogatyr"),"creative second stage");
+        h.assertTrue(ClassState.secondPassive(d),"creative second passive available");
+        h.assertTrue(!ClassTrialService.completed(d,"bogatyr"),"fixture has no trial");
+        h.assertTrue(ClassState.advance(p,"gromoboy"),"creative fourth stage without trial");
+        h.assertTrue(ClassUltimates.selected(d)!=null,"creative ultimate selected");
+        h.assertTrue(d.getInt("Level")==ClassDefinitions.ULTIMATE_LEVEL,"creative final level floor");
+        h.assertTrue(d.getInt("Points")==0&&d.getLong("Xp")==0&&!ClassTrialService.completed(d,"bogatyr"),"creative must not fabricate rewards");
+        h.assertTrue(!ClassState.advance(p,"gromoboy"),"creative cannot repeat promotion");
+        p.setGameMode(GameType.SURVIVAL);
+        h.assertTrue(!ClassUltimateRuntime.activate(p),"survival ultimate still requires trial");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void c3TrialAuthority(GameTestHelper h){for(var u:ClassUltimates.ALL.values()){var p=player(h,u.base());branch(p,u.parent());var d=ClassState.data(p);d.putInt("Level",39);ClassTrialService.progress(p,u.parent(),100,null,true);h.assertTrue(d.getCompound("Trials").getDouble(u.parent())==0&&!ClassState.advance(p,u.id()),"early trial/IV");d.putInt("Level",40);for(int n=0;n<15;n++){var trials=d.getCompound("Trials");trials.putLong("LastCombat",ClassState.now(p)-201);ClassTrialService.progress(p,u.parent(),100,null,true);}h.assertTrue(ClassTrialService.completed(d,u.parent()),"trial threshold "+u.parent());h.assertTrue(ClassState.advance(p,u.id())&&ClassUltimates.selected(d)==u,"IV mapping "+u.id());h.assertTrue(!ClassState.advance(p,u.id()),"repeat IV");}h.succeed();}
     @GameTest(template="empty") public static void c3DebuffAndCooldown(GameTestHelper h){var p=player(h,"vedun");branch(p,"oberezhnik");var d=ClassState.data(p);d.getCompound("Ranks").putInt("spiritual_fortitude",3);ClassState.equip(p,"spiritual_fortitude",3);p.addEffect(new MobEffectInstance(MobEffects.POISON,100,0));h.assertTrue(p.getEffect(MobEffects.POISON).getDuration()==80,"debuff shortening");d.getCompound("Ranks").putInt("sign_mastery",3);ClassState.equip(p,"sign_mastery",4);h.assertTrue(ClassBalance.duration(d,"binding_sign",1)==35,"sign duration");var warrior=player(h,"druzhinnik");branch(warrior,"bogatyr");var w=ClassState.data(warrior);w.getCompound("Ranks").putInt("battle_discipline",3);ClassState.equip(warrior,"battle_discipline",3);h.assertTrue(ClassBalance.cooldown(w,"trip",1)==223&&ClassBalance.cooldown(w,"lunge",1)==160,"discipline scope");h.succeed();}
     private static void unlock(ServerPlayer p,ClassUltimates.Definition u){branch(p,u.parent());var d=ClassState.data(p);var trials=new CompoundTag();trials.putBoolean(u.parent()+"Done",true);d.put("Trials",trials);ClassState.advance(p,u.id());}

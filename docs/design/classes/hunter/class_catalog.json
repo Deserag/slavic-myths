@@ -1,0 +1,1895 @@
+{
+  "status": "first-pass balance; not wired into runtime",
+  "nodes": [
+    {
+      "id": "okhotnik",
+      "parent": "",
+      "ru": "Охотник",
+      "en": "Hunter",
+      "stage": 1,
+      "level": 1,
+      "hp": 2,
+      "damage": 1,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 0,
+      "movement": 0,
+      "jump": 0,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_okhotnik_a",
+          "name": "Капкан",
+          "kind": "ACTIVE",
+          "mechanic": "trap",
+          "cooldownTicks": 300,
+          "durationTicks": 60,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_okhotnik_b",
+          "name": "Метка охотника",
+          "kind": "ACTIVE",
+          "mechanic": "mark",
+          "cooldownTicks": 400,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.15
+        },
+        {
+          "id": "hunter_okhotnik_p",
+          "name": "Охота",
+          "kind": "PASSIVE",
+          "mechanic": "bleed",
+          "cooldownTicks": 0,
+          "durationTicks": 100,
+          "chance": 0.25,
+          "power": 1
+        },
+        {
+          "id": "hunter_okhotnik_q",
+          "name": "Чутьё охотника",
+          "kind": "PASSIVE",
+          "mechanic": "dodge",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.08,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "strelets",
+      "parent": "okhotnik",
+      "ru": "Стрелец",
+      "en": "Marksman",
+      "stage": 2,
+      "level": 10,
+      "hp": 2,
+      "damage": 3,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 5,
+      "movement": 0,
+      "jump": 0,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_strelets_a",
+          "name": "Двойной бросок",
+          "kind": "ACTIVE",
+          "mechanic": "copies",
+          "cooldownTicks": 360,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_strelets_b",
+          "name": "Прицельный удар",
+          "kind": "ACTIVE",
+          "mechanic": "aim",
+          "cooldownTicks": 400,
+          "durationTicks": 120,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_strelets_p",
+          "name": "Верная рука",
+          "kind": "PASSIVE",
+          "mechanic": "crit",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.12,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_strelets_q",
+          "name": "Пробивное острие",
+          "kind": "PASSIVE",
+          "mechanic": "pierce",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.08
+        }
+      ]
+    },
+    {
+      "id": "lovchii",
+      "parent": "okhotnik",
+      "ru": "Ловчий",
+      "en": "Trapper",
+      "stage": 2,
+      "level": 10,
+      "hp": 4,
+      "damage": 2,
+      "armor": 1,
+      "toughness": 0,
+      "attackSpeed": 0,
+      "movement": 5,
+      "jump": 5,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_lovchii_a",
+          "name": "Стиль охотника",
+          "kind": "ACTIVE",
+          "mechanic": "stealth",
+          "cooldownTicks": 500,
+          "durationTicks": 100,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_lovchii_b",
+          "name": "Медвежий капкан",
+          "kind": "ACTIVE",
+          "mechanic": "bleed_trap",
+          "cooldownTicks": 360,
+          "durationTicks": 60,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_lovchii_p",
+          "name": "Засада",
+          "kind": "PASSIVE",
+          "mechanic": "ambush",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_lovchii_q",
+          "name": "Цепкий захват",
+          "kind": "PASSIVE",
+          "mechanic": "control",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sokolnik",
+      "parent": "strelets",
+      "ru": "Сокольник",
+      "en": "Falconer",
+      "stage": 3,
+      "level": 25,
+      "hp": 4,
+      "damage": 4,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 8,
+      "movement": 5,
+      "jump": 10,
+      "effects": [
+        "night1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_sokolnik_a",
+          "name": "Соколиный взор",
+          "kind": "ACTIVE",
+          "mechanic": "area_mark",
+          "cooldownTicks": 500,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.18
+        },
+        {
+          "id": "hunter_sokolnik_b",
+          "name": "Тройной бросок",
+          "kind": "ACTIVE",
+          "mechanic": "copies",
+          "cooldownTicks": 440,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.4
+        },
+        {
+          "id": "hunter_sokolnik_p",
+          "name": "Зоркость",
+          "kind": "PASSIVE",
+          "mechanic": "distance",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.15
+        },
+        {
+          "id": "hunter_sokolnik_q",
+          "name": "Соколиная метка",
+          "kind": "PASSIVE",
+          "mechanic": "crit_mark",
+          "cooldownTicks": 0,
+          "durationTicks": 160,
+          "chance": 1,
+          "power": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sledopyt",
+      "parent": "lovchii",
+      "ru": "Следопыт",
+      "en": "Tracker",
+      "stage": 3,
+      "level": 25,
+      "hp": 6,
+      "damage": 3,
+      "armor": 1,
+      "toughness": 0,
+      "attackSpeed": 5,
+      "movement": 10,
+      "jump": 5,
+      "effects": [
+        "regen1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_sledopyt_a",
+          "name": "Призрачный шаг",
+          "kind": "ACTIVE",
+          "mechanic": "blink_stealth",
+          "cooldownTicks": 600,
+          "durationTicks": 120,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_sledopyt_b",
+          "name": "Ядовитая охота",
+          "kind": "ACTIVE",
+          "mechanic": "poison_buff",
+          "cooldownTicks": 500,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_sledopyt_p",
+          "name": "Кровавый след",
+          "kind": "PASSIVE",
+          "mechanic": "bleed_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.18
+        },
+        {
+          "id": "hunter_sledopyt_q",
+          "name": "Лесная закалка",
+          "kind": "PASSIVE",
+          "mechanic": "dodge_regen",
+          "cooldownTicks": 200,
+          "durationTicks": 80,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "chernostrel",
+      "parent": "strelets",
+      "ru": "Чернострел",
+      "en": "Black marksman",
+      "stage": 3,
+      "level": 25,
+      "hp": 4,
+      "damage": 4,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 10,
+      "movement": 5,
+      "jump": 0,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.85,
+      "skills": [
+        {
+          "id": "hunter_chernostrel_a",
+          "name": "Моровой снаряд",
+          "kind": "ACTIVE",
+          "mechanic": "mor_hit",
+          "cooldownTicks": 400,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_chernostrel_b",
+          "name": "Чёрный залп",
+          "kind": "ACTIVE",
+          "mechanic": "mor_copies",
+          "cooldownTicks": 600,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.4
+        },
+        {
+          "id": "hunter_chernostrel_p",
+          "name": "Моровое острие",
+          "kind": "PASSIVE",
+          "mechanic": "mor",
+          "cooldownTicks": 0,
+          "durationTicks": 160,
+          "chance": 0.25,
+          "power": 1
+        },
+        {
+          "id": "hunter_chernostrel_q",
+          "name": "Гнилая рана",
+          "kind": "PASSIVE",
+          "mechanic": "heal_penalty",
+          "cooldownTicks": 0,
+          "durationTicks": 120,
+          "chance": 1,
+          "power": 0.2
+        }
+      ]
+    },
+    {
+      "id": "morovoi_lovchii",
+      "parent": "lovchii",
+      "ru": "Моровой ловчий",
+      "en": "Plague trapper",
+      "stage": 3,
+      "level": 25,
+      "hp": 6,
+      "damage": 3,
+      "armor": 1,
+      "toughness": 0,
+      "attackSpeed": 5,
+      "movement": 10,
+      "jump": 5,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.85,
+      "skills": [
+        {
+          "id": "hunter_morovoi_lovchii_a",
+          "name": "Проклятый капкан",
+          "kind": "ACTIVE",
+          "mechanic": "mor_trap",
+          "cooldownTicks": 500,
+          "durationTicks": 80,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_morovoi_lovchii_b",
+          "name": "Тень охотника",
+          "kind": "ACTIVE",
+          "mechanic": "mor_stealth",
+          "cooldownTicks": 600,
+          "durationTicks": 120,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_morovoi_lovchii_p",
+          "name": "Моровая охота",
+          "kind": "PASSIVE",
+          "mechanic": "mor_extend",
+          "cooldownTicks": 0,
+          "durationTicks": 40,
+          "chance": 0.25,
+          "power": 1
+        },
+        {
+          "id": "hunter_morovoi_lovchii_q",
+          "name": "Мёртвая хватка",
+          "kind": "PASSIVE",
+          "mechanic": "mor_control",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.2
+        }
+      ]
+    },
+    {
+      "id": "sokolinyi_glaz",
+      "parent": "sokolnik",
+      "ru": "Соколиный глаз",
+      "en": "Falcon eye",
+      "stage": 4,
+      "level": 40,
+      "hp": 4,
+      "damage": 6,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 15,
+      "movement": 10,
+      "jump": 15,
+      "effects": [
+        "night1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_sokolinyi_glaz_a",
+          "name": "Око сокола",
+          "kind": "ACTIVE",
+          "mechanic": "area_mark",
+          "cooldownTicks": 700,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_sokolinyi_glaz_b",
+          "name": "Безошибочный удар",
+          "kind": "ACTIVE",
+          "mechanic": "guaranteed_crit",
+          "cooldownTicks": 500,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_sokolinyi_glaz_p",
+          "name": "Слабое место",
+          "kind": "PASSIVE",
+          "mechanic": "mark_pierce",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.15
+        },
+        {
+          "id": "hunter_sokolinyi_glaz_q",
+          "name": "Дальнозоркость",
+          "kind": "PASSIVE",
+          "mechanic": "distance",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "vikhrevik",
+      "parent": "sokolnik",
+      "ru": "Вихревик",
+      "en": "Whirlwind",
+      "stage": 4,
+      "level": 40,
+      "hp": 4,
+      "damage": 5,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 15,
+      "jump": 20,
+      "effects": [
+        "speed1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_vikhrevik_a",
+          "name": "Вихрь оружия",
+          "kind": "ACTIVE",
+          "mechanic": "copies",
+          "cooldownTicks": 600,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_vikhrevik_b",
+          "name": "Вольный ветер",
+          "kind": "ACTIVE",
+          "mechanic": "mobility",
+          "cooldownTicks": 800,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.2
+        },
+        {
+          "id": "hunter_vikhrevik_p",
+          "name": "Попутный ветер",
+          "kind": "PASSIVE",
+          "mechanic": "projectile_speed",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.2
+        },
+        {
+          "id": "hunter_vikhrevik_q",
+          "name": "Вихревая атака",
+          "kind": "PASSIVE",
+          "mechanic": "extra_copy",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.2,
+          "power": 0.4
+        }
+      ]
+    },
+    {
+      "id": "zveroboi",
+      "parent": "sledopyt",
+      "ru": "Зверобой",
+      "en": "Beast hunter",
+      "stage": 4,
+      "level": 40,
+      "hp": 8,
+      "damage": 6,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 10,
+      "movement": 5,
+      "jump": 5,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_zveroboi_a",
+          "name": "Великая охота",
+          "kind": "ACTIVE",
+          "mechanic": "dot_buff",
+          "cooldownTicks": 700,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_zveroboi_b",
+          "name": "Звериная метка",
+          "kind": "ACTIVE",
+          "mechanic": "mark",
+          "cooldownTicks": 600,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_zveroboi_p",
+          "name": "Открытая рана",
+          "kind": "PASSIVE",
+          "mechanic": "bleed_strength",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.3,
+          "power": 1
+        },
+        {
+          "id": "hunter_zveroboi_q",
+          "name": "Убийца чудищ",
+          "kind": "PASSIVE",
+          "mechanic": "boss_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.18
+        }
+      ]
+    },
+    {
+      "id": "lesovik",
+      "parent": "sledopyt",
+      "ru": "Лесовик",
+      "en": "Woodlander",
+      "stage": 4,
+      "level": 40,
+      "hp": 8,
+      "damage": 4,
+      "armor": 2,
+      "toughness": 1,
+      "attackSpeed": 5,
+      "movement": 10,
+      "jump": 10,
+      "effects": [
+        "regen1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_lesovik_a",
+          "name": "Лесные путы",
+          "kind": "ACTIVE",
+          "mechanic": "area_root",
+          "cooldownTicks": 700,
+          "durationTicks": 80,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_lesovik_b",
+          "name": "Зов леса",
+          "kind": "ACTIVE",
+          "mechanic": "wolf",
+          "cooldownTicks": 1000,
+          "durationTicks": 400,
+          "chance": 0,
+          "power": 0.4
+        },
+        {
+          "id": "hunter_lesovik_p",
+          "name": "Сила природы",
+          "kind": "PASSIVE",
+          "mechanic": "out_regen",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 1
+        },
+        {
+          "id": "hunter_lesovik_q",
+          "name": "Живые корни",
+          "kind": "PASSIVE",
+          "mechanic": "root",
+          "cooldownTicks": 160,
+          "durationTicks": 40,
+          "chance": 0.2,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "mrakostrel",
+      "parent": "chernostrel",
+      "ru": "Мракострел",
+      "en": "Dark marksman",
+      "stage": 4,
+      "level": 40,
+      "hp": 4,
+      "damage": 6,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 15,
+      "movement": 10,
+      "jump": 0,
+      "effects": [
+        "night1"
+      ],
+      "mor": true,
+      "healingMultiplier": 0.75,
+      "skills": [
+        {
+          "id": "hunter_mrakostrel_a",
+          "name": "Моровой шквал",
+          "kind": "ACTIVE",
+          "mechanic": "mor_copies",
+          "cooldownTicks": 700,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_mrakostrel_b",
+          "name": "Разрыв скверны",
+          "kind": "ACTIVE",
+          "mechanic": "mor_burst",
+          "cooldownTicks": 600,
+          "durationTicks": 0,
+          "chance": 0,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_mrakostrel_p",
+          "name": "Проклятое острие",
+          "kind": "PASSIVE",
+          "mechanic": "mor_pierce",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.18
+        },
+        {
+          "id": "hunter_mrakostrel_q",
+          "name": "Разложение",
+          "kind": "PASSIVE",
+          "mechanic": "mor_dot",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "tenevoi_lovchii",
+      "parent": "chernostrel",
+      "ru": "Теневой ловчий",
+      "en": "Shadow trapper",
+      "stage": 4,
+      "level": 40,
+      "hp": 4,
+      "damage": 5,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 15,
+      "movement": 15,
+      "jump": 15,
+      "effects": [
+        "night1"
+      ],
+      "mor": true,
+      "healingMultiplier": 0.75,
+      "skills": [
+        {
+          "id": "hunter_tenevoi_lovchii_a",
+          "name": "Шаг Нави",
+          "kind": "ACTIVE",
+          "mechanic": "blink_stealth",
+          "cooldownTicks": 700,
+          "durationTicks": 140,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_tenevoi_lovchii_b",
+          "name": "Ложный след",
+          "kind": "ACTIVE",
+          "mechanic": "decoy",
+          "cooldownTicks": 900,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_tenevoi_lovchii_p",
+          "name": "Теневая поступь",
+          "kind": "PASSIVE",
+          "mechanic": "dodge",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.15,
+          "power": 1
+        },
+        {
+          "id": "hunter_tenevoi_lovchii_q",
+          "name": "Удар из тени",
+          "kind": "PASSIVE",
+          "mechanic": "ambush",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.4
+        }
+      ]
+    },
+    {
+      "id": "krovavyi_lovchii",
+      "parent": "morovoi_lovchii",
+      "ru": "Кровавый ловчий",
+      "en": "Blood trapper",
+      "stage": 4,
+      "level": 40,
+      "hp": 6,
+      "damage": 5,
+      "armor": 1,
+      "toughness": 0,
+      "attackSpeed": 12,
+      "movement": 10,
+      "jump": 5,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.75,
+      "skills": [
+        {
+          "id": "hunter_krovavyi_lovchii_a",
+          "name": "Кровавая охота",
+          "kind": "ACTIVE",
+          "mechanic": "blood_buff",
+          "cooldownTicks": 800,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.12
+        },
+        {
+          "id": "hunter_krovavyi_lovchii_b",
+          "name": "Кровавый силок",
+          "kind": "ACTIVE",
+          "mechanic": "bleed_trap",
+          "cooldownTicks": 600,
+          "durationTicks": 80,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_krovavyi_lovchii_p",
+          "name": "Вкус крови",
+          "kind": "PASSIVE",
+          "mechanic": "bleed_leech",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.06
+        },
+        {
+          "id": "hunter_krovavyi_lovchii_q",
+          "name": "Незаживающая рана",
+          "kind": "PASSIVE",
+          "mechanic": "bleed_heal_penalty",
+          "cooldownTicks": 0,
+          "durationTicks": 40,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "mertvolog",
+      "parent": "morovoi_lovchii",
+      "ru": "Мертволог",
+      "en": "Death lore hunter",
+      "stage": 4,
+      "level": 40,
+      "hp": 6,
+      "damage": 5,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 8,
+      "movement": 10,
+      "jump": 5,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.75,
+      "skills": [
+        {
+          "id": "hunter_mertvolog_a",
+          "name": "Капкан Нави",
+          "kind": "ACTIVE",
+          "mechanic": "mor_area_root",
+          "cooldownTicks": 800,
+          "durationTicks": 100,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_mertvolog_b",
+          "name": "Зов мёртвых",
+          "kind": "ACTIVE",
+          "mechanic": "mor_hound",
+          "cooldownTicks": 1000,
+          "durationTicks": 400,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_mertvolog_p",
+          "name": "Мёртвые путы",
+          "kind": "PASSIVE",
+          "mechanic": "mor_control",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_mertvolog_q",
+          "name": "Посмертная скверна",
+          "kind": "PASSIVE",
+          "mechanic": "death_mor",
+          "cooldownTicks": 0,
+          "durationTicks": 160,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "yasnyi_sokol",
+      "parent": "sokolinyi_glaz",
+      "ru": "Ясный сокол",
+      "en": "Bright falcon",
+      "stage": 5,
+      "level": 50,
+      "hp": 4,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 15,
+      "jump": 30,
+      "effects": [
+        "jump1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_yasnyi_sokol_a",
+          "name": "Соколиный полёт",
+          "kind": "ACTIVE",
+          "mechanic": "flight",
+          "cooldownTicks": 700,
+          "durationTicks": 120,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_yasnyi_sokol_b",
+          "name": "Смертельная точность",
+          "kind": "ACTIVE",
+          "mechanic": "aim_series",
+          "cooldownTicks": 800,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.35
+        },
+        {
+          "id": "hunter_yasnyi_sokol_p",
+          "name": "Небесный охотник",
+          "kind": "PASSIVE",
+          "mechanic": "air_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_yasnyi_sokol_q",
+          "name": "Всевидящее око",
+          "kind": "PASSIVE",
+          "mechanic": "mark_crit",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.3,
+          "power": 0.5
+        }
+      ]
+    },
+    {
+      "id": "oko_peruna",
+      "parent": "sokolinyi_glaz",
+      "ru": "Око Перуна",
+      "en": "Eye of Perun",
+      "stage": 5,
+      "level": 50,
+      "hp": 6,
+      "damage": 8,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 15,
+      "movement": 10,
+      "jump": 20,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_oko_peruna_a",
+          "name": "Кара Перуна",
+          "kind": "ACTIVE",
+          "mechanic": "lightning_hit",
+          "cooldownTicks": 700,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.6
+        },
+        {
+          "id": "hunter_oko_peruna_b",
+          "name": "Божья метка",
+          "kind": "ACTIVE",
+          "mechanic": "mark",
+          "cooldownTicks": 900,
+          "durationTicks": 300,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_oko_peruna_p",
+          "name": "Громовое острие",
+          "kind": "PASSIVE",
+          "mechanic": "crit_lightning",
+          "cooldownTicks": 100,
+          "durationTicks": 0,
+          "chance": 0.3,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_oko_peruna_q",
+          "name": "Небесный приговор",
+          "kind": "PASSIVE",
+          "mechanic": "mark_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "gromoverzhets",
+      "parent": "vikhrevik",
+      "ru": "Громовержец",
+      "en": "Thunderer",
+      "stage": 5,
+      "level": 50,
+      "hp": 6,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 25,
+      "movement": 15,
+      "jump": 15,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_gromoverzhets_a",
+          "name": "Громовой шквал",
+          "kind": "ACTIVE",
+          "mechanic": "thunder_copies",
+          "cooldownTicks": 900,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_gromoverzhets_b",
+          "name": "Цепная молния",
+          "kind": "ACTIVE",
+          "mechanic": "chain_lightning",
+          "cooldownTicks": 700,
+          "durationTicks": 0,
+          "chance": 0,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_gromoverzhets_p",
+          "name": "Грозовой снаряд",
+          "kind": "PASSIVE",
+          "mechanic": "lightning",
+          "cooldownTicks": 100,
+          "durationTicks": 0,
+          "chance": 0.25,
+          "power": 0.4
+        },
+        {
+          "id": "hunter_gromoverzhets_q",
+          "name": "Громовая мощь",
+          "kind": "PASSIVE",
+          "mechanic": "elemental_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "burevestnik",
+      "parent": "vikhrevik",
+      "ru": "Буревестник",
+      "en": "Storm herald",
+      "stage": 5,
+      "level": 50,
+      "hp": 4,
+      "damage": 6,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 30,
+      "movement": 25,
+      "jump": 25,
+      "effects": [
+        "speed1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_burevestnik_a",
+          "name": "Буря оружия",
+          "kind": "ACTIVE",
+          "mechanic": "orbit",
+          "cooldownTicks": 1000,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.4
+        },
+        {
+          "id": "hunter_burevestnik_b",
+          "name": "Стремительный ветер",
+          "kind": "ACTIVE",
+          "mechanic": "mobility",
+          "cooldownTicks": 800,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_burevestnik_p",
+          "name": "Вольный полёт",
+          "kind": "PASSIVE",
+          "mechanic": "air_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.2
+        },
+        {
+          "id": "hunter_burevestnik_q",
+          "name": "Неуловимый вихрь",
+          "kind": "PASSIVE",
+          "mechanic": "dodge_copy",
+          "cooldownTicks": 80,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.45
+        }
+      ]
+    },
+    {
+      "id": "chudobor",
+      "parent": "zveroboi",
+      "ru": "Чудобор",
+      "en": "Monster slayer",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 8,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 15,
+      "movement": 10,
+      "jump": 10,
+      "effects": [],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_chudobor_a",
+          "name": "Метка чудища",
+          "kind": "ACTIVE",
+          "mechanic": "boss_mark",
+          "cooldownTicks": 900,
+          "durationTicks": 300,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_chudobor_b",
+          "name": "Смертельная охота",
+          "kind": "ACTIVE",
+          "mechanic": "marked_buff",
+          "cooldownTicks": 1000,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_chudobor_p",
+          "name": "Победитель чудищ",
+          "kind": "PASSIVE",
+          "mechanic": "boss_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_chudobor_q",
+          "name": "Сокрушение защиты",
+          "kind": "PASSIVE",
+          "mechanic": "pierce",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "velikii_zveroboi",
+      "parent": "zveroboi",
+      "ru": "Великий зверобой",
+      "en": "Great beast hunter",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 7,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 15,
+      "movement": 10,
+      "jump": 10,
+      "effects": [
+        "strength1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_velikii_zveroboi_a",
+          "name": "Кровавая жатва",
+          "kind": "ACTIVE",
+          "mechanic": "bleed_burst",
+          "cooldownTicks": 800,
+          "durationTicks": 0,
+          "chance": 0,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_velikii_zveroboi_b",
+          "name": "Ядовитый шквал",
+          "kind": "ACTIVE",
+          "mechanic": "poison_area",
+          "cooldownTicks": 900,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_velikii_zveroboi_p",
+          "name": "Незаживающие раны",
+          "kind": "PASSIVE",
+          "mechanic": "bleed_strength",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.4,
+          "power": 1
+        },
+        {
+          "id": "hunter_velikii_zveroboi_q",
+          "name": "Искусный промысел",
+          "kind": "PASSIVE",
+          "mechanic": "dot_extend",
+          "cooldownTicks": 0,
+          "durationTicks": 60,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "vladyka_chashchi",
+      "parent": "lesovik",
+      "ru": "Владыка чащи",
+      "en": "Lord of the thicket",
+      "stage": 5,
+      "level": 50,
+      "hp": 10,
+      "damage": 5,
+      "armor": 3,
+      "toughness": 2,
+      "attackSpeed": 10,
+      "movement": 10,
+      "jump": 10,
+      "effects": [
+        "regen1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_vladyka_chashchi_a",
+          "name": "Живая чаща",
+          "kind": "ACTIVE",
+          "mechanic": "root_zone",
+          "cooldownTicks": 1100,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_vladyka_chashchi_b",
+          "name": "Лесное благословение",
+          "kind": "ACTIVE",
+          "mechanic": "ally_regen",
+          "cooldownTicks": 1200,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_vladyka_chashchi_p",
+          "name": "Воля леса",
+          "kind": "PASSIVE",
+          "mechanic": "root",
+          "cooldownTicks": 160,
+          "durationTicks": 60,
+          "chance": 0.3,
+          "power": 1
+        },
+        {
+          "id": "hunter_vladyka_chashchi_q",
+          "name": "Природная защита",
+          "kind": "PASSIVE",
+          "mechanic": "root_defense",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.2
+        }
+      ]
+    },
+    {
+      "id": "zverovlast",
+      "parent": "lesovik",
+      "ru": "Зверовласт",
+      "en": "Beast lord",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 6,
+      "armor": 2,
+      "toughness": 1,
+      "attackSpeed": 15,
+      "movement": 15,
+      "jump": 10,
+      "effects": [
+        "regen1"
+      ],
+      "mor": false,
+      "healingMultiplier": 1,
+      "skills": [
+        {
+          "id": "hunter_zverovlast_a",
+          "name": "Зов стаи",
+          "kind": "ACTIVE",
+          "mechanic": "pack",
+          "cooldownTicks": 1500,
+          "durationTicks": 500,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_zverovlast_b",
+          "name": "Звериная ярость",
+          "kind": "ACTIVE",
+          "mechanic": "pack_buff",
+          "cooldownTicks": 1000,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_zverovlast_p",
+          "name": "Единство стаи",
+          "kind": "PASSIVE",
+          "mechanic": "pack_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.15
+        },
+        {
+          "id": "hunter_zverovlast_q",
+          "name": "Дух зверя",
+          "kind": "PASSIVE",
+          "mechanic": "summon_extend",
+          "cooldownTicks": 0,
+          "durationTicks": 60,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "smertonosets",
+      "parent": "mrakostrel",
+      "ru": "Смертоносец",
+      "en": "Deathbringer",
+      "stage": 5,
+      "level": 50,
+      "hp": 4,
+      "damage": 8,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 10,
+      "jump": 5,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_smertonosets_a",
+          "name": "Смертельный бросок",
+          "kind": "ACTIVE",
+          "mechanic": "execute",
+          "cooldownTicks": 600,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_smertonosets_b",
+          "name": "Приговор Мора",
+          "kind": "ACTIVE",
+          "mechanic": "mor_buff",
+          "cooldownTicks": 900,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_smertonosets_p",
+          "name": "Близость смерти",
+          "kind": "PASSIVE",
+          "mechanic": "low_hp_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_smertonosets_q",
+          "name": "Смертельная рана",
+          "kind": "PASSIVE",
+          "mechanic": "heal_penalty",
+          "cooldownTicks": 0,
+          "durationTicks": 160,
+          "chance": 1,
+          "power": 0.35
+        }
+      ]
+    },
+    {
+      "id": "oko_mora",
+      "parent": "mrakostrel",
+      "ru": "Око Мора",
+      "en": "Eye of Mor",
+      "stage": 5,
+      "level": 50,
+      "hp": 6,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 10,
+      "jump": 5,
+      "effects": [
+        "night1"
+      ],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_oko_mora_a",
+          "name": "Всевидящая скверна",
+          "kind": "ACTIVE",
+          "mechanic": "mor_area_mark",
+          "cooldownTicks": 900,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_oko_mora_b",
+          "name": "Взрыв Мора",
+          "kind": "ACTIVE",
+          "mechanic": "mor_burst",
+          "cooldownTicks": 800,
+          "durationTicks": 0,
+          "chance": 0,
+          "power": 0.65
+        },
+        {
+          "id": "hunter_oko_mora_p",
+          "name": "Моровое зрение",
+          "kind": "PASSIVE",
+          "mechanic": "mor_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_oko_mora_q",
+          "name": "Цепное заражение",
+          "kind": "PASSIVE",
+          "mechanic": "chain_mor",
+          "cooldownTicks": 80,
+          "durationTicks": 160,
+          "chance": 0.3,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "prizrak_navi",
+      "parent": "tenevoi_lovchii",
+      "ru": "Призрак Нави",
+      "en": "Ghost of Nav",
+      "stage": 5,
+      "level": 50,
+      "hp": 4,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 25,
+      "movement": 20,
+      "jump": 20,
+      "effects": [
+        "speed1"
+      ],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_prizrak_navi_a",
+          "name": "Призрачный переход",
+          "kind": "ACTIVE",
+          "mechanic": "blink_stealth",
+          "cooldownTicks": 700,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_prizrak_navi_b",
+          "name": "Оружие Нави",
+          "kind": "ACTIVE",
+          "mechanic": "mor_copies",
+          "cooldownTicks": 800,
+          "durationTicks": 200,
+          "chance": 0,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_prizrak_navi_p",
+          "name": "Бесплотность",
+          "kind": "PASSIVE",
+          "mechanic": "dodge",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 0.2,
+          "power": 1
+        },
+        {
+          "id": "hunter_prizrak_navi_q",
+          "name": "Призрачная рана",
+          "kind": "PASSIVE",
+          "mechanic": "ambush_pierce",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "vladyka_mgly",
+      "parent": "tenevoi_lovchii",
+      "ru": "Владыка мглы",
+      "en": "Lord of mist",
+      "stage": 5,
+      "level": 50,
+      "hp": 6,
+      "damage": 6,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 20,
+      "jump": 15,
+      "effects": [
+        "night1"
+      ],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_vladyka_mgly_a",
+          "name": "Тёмные двойники",
+          "kind": "ACTIVE",
+          "mechanic": "clones",
+          "cooldownTicks": 1600,
+          "durationTicks": 400,
+          "chance": 0,
+          "power": 0.35
+        },
+        {
+          "id": "hunter_vladyka_mgly_b",
+          "name": "Покров мглы",
+          "kind": "ACTIVE",
+          "mechanic": "mist",
+          "cooldownTicks": 1000,
+          "durationTicks": 160,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_vladyka_mgly_p",
+          "name": "Единство теней",
+          "kind": "PASSIVE",
+          "mechanic": "clone_mor",
+          "cooldownTicks": 0,
+          "durationTicks": 160,
+          "chance": 1,
+          "power": 1
+        },
+        {
+          "id": "hunter_vladyka_mgly_q",
+          "name": "Неуловимая тень",
+          "kind": "PASSIVE",
+          "mechanic": "dodge_stealth",
+          "cooldownTicks": 400,
+          "durationTicks": 60,
+          "chance": 0.25,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "krovopiitsa",
+      "parent": "krovavyi_lovchii",
+      "ru": "Кровопийца",
+      "en": "Blood drinker",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 18,
+      "movement": 10,
+      "jump": 5,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_krovopiitsa_a",
+          "name": "Кровавый пир",
+          "kind": "ACTIVE",
+          "mechanic": "blood_drain",
+          "cooldownTicks": 900,
+          "durationTicks": 0,
+          "chance": 0,
+          "power": 0.15
+        },
+        {
+          "id": "hunter_krovopiitsa_b",
+          "name": "Жажда крови",
+          "kind": "ACTIVE",
+          "mechanic": "blood_buff",
+          "cooldownTicks": 1000,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.18
+        },
+        {
+          "id": "hunter_krovopiitsa_p",
+          "name": "Ненасытность",
+          "kind": "PASSIVE",
+          "mechanic": "overheal",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.5
+        },
+        {
+          "id": "hunter_krovopiitsa_q",
+          "name": "Кровавая связь",
+          "kind": "PASSIVE",
+          "mechanic": "leech_extend",
+          "cooldownTicks": 0,
+          "durationTicks": 40,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    },
+    {
+      "id": "dushegon",
+      "parent": "krovavyi_lovchii",
+      "ru": "Душегон",
+      "en": "Soul pursuer",
+      "stage": 5,
+      "level": 50,
+      "hp": 6,
+      "damage": 7,
+      "armor": 0,
+      "toughness": 0,
+      "attackSpeed": 20,
+      "movement": 20,
+      "jump": 10,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_dushegon_a",
+          "name": "Метка погибели",
+          "kind": "ACTIVE",
+          "mechanic": "mor_mark",
+          "cooldownTicks": 700,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_dushegon_b",
+          "name": "Неотступное преследование",
+          "kind": "ACTIVE",
+          "mechanic": "pursuit",
+          "cooldownTicks": 900,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.3
+        },
+        {
+          "id": "hunter_dushegon_p",
+          "name": "Чутьё смерти",
+          "kind": "PASSIVE",
+          "mechanic": "low_hp_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_dushegon_q",
+          "name": "Последний след",
+          "kind": "PASSIVE",
+          "mechanic": "kill_cd",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.1
+        }
+      ]
+    },
+    {
+      "id": "dushelov",
+      "parent": "mertvolog",
+      "ru": "Душелов",
+      "en": "Soul trapper",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 6,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 15,
+      "movement": 15,
+      "jump": 10,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_dushelov_a",
+          "name": "Жатва душ",
+          "kind": "ACTIVE",
+          "mechanic": "soul_collect",
+          "cooldownTicks": 800,
+          "durationTicks": 300,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_dushelov_b",
+          "name": "Капкан душ",
+          "kind": "ACTIVE",
+          "mechanic": "soul_trap",
+          "cooldownTicks": 900,
+          "durationTicks": 100,
+          "chance": 0,
+          "power": 1
+        },
+        {
+          "id": "hunter_dushelov_p",
+          "name": "Хранилище душ",
+          "kind": "PASSIVE",
+          "mechanic": "soul_power",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.05
+        },
+        {
+          "id": "hunter_dushelov_q",
+          "name": "Пленение",
+          "kind": "PASSIVE",
+          "mechanic": "root_bonus",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.25
+        }
+      ]
+    },
+    {
+      "id": "gonchii_mora",
+      "parent": "mertvolog",
+      "ru": "Гончий Мора",
+      "en": "Hound of Mor",
+      "stage": 5,
+      "level": 50,
+      "hp": 8,
+      "damage": 6,
+      "armor": 1,
+      "toughness": 1,
+      "attackSpeed": 15,
+      "movement": 15,
+      "jump": 10,
+      "effects": [],
+      "mor": true,
+      "healingMultiplier": 0.65,
+      "skills": [
+        {
+          "id": "hunter_gonchii_mora_a",
+          "name": "Моровая стая",
+          "kind": "ACTIVE",
+          "mechanic": "mor_pack",
+          "cooldownTicks": 1500,
+          "durationTicks": 500,
+          "chance": 0,
+          "power": 0.45
+        },
+        {
+          "id": "hunter_gonchii_mora_b",
+          "name": "Великая травля",
+          "kind": "ACTIVE",
+          "mechanic": "pack_focus",
+          "cooldownTicks": 800,
+          "durationTicks": 240,
+          "chance": 0,
+          "power": 0.25
+        },
+        {
+          "id": "hunter_gonchii_mora_p",
+          "name": "Голодная стая",
+          "kind": "PASSIVE",
+          "mechanic": "pack_leech",
+          "cooldownTicks": 0,
+          "durationTicks": 0,
+          "chance": 1,
+          "power": 0.1
+        },
+        {
+          "id": "hunter_gonchii_mora_q",
+          "name": "Зов погибели",
+          "kind": "PASSIVE",
+          "mechanic": "summon_extend",
+          "cooldownTicks": 0,
+          "durationTicks": 60,
+          "chance": 1,
+          "power": 1
+        }
+      ]
+    }
+  ]
+}

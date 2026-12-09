@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "roads",
+  "section": "landmarks",
+  "title": "tales.entry.place_wayfarer_camp.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:wayfarer_camp"
+  ],
+  "advancements": [],
+  "links": []
+}

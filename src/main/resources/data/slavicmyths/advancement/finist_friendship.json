@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:adventure/root",
+  "parent": "slavicmyths:tab_stories",
   "display": {
     "icon": {
       "id": "slavicmyths:finist_call_feather"

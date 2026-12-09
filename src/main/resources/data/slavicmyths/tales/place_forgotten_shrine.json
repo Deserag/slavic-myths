@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "roads",
+  "section": "landmarks",
+  "title": "tales.entry.place_forgotten_shrine.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:forgotten_shrine"
+  ],
+  "advancements": [],
+  "links": []
+}

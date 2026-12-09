@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:adventure/root",
+  "parent": "slavicmyths:tab_stories",
   "display": {
     "icon": {
       "id": "slavicmyths:alyosha_call_whistle"

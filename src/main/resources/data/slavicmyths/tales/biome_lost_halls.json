@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "nether",
+  "section": "landmarks",
+  "title": "biome.slavicmyths.lost_halls",
+  "icon": "minecraft:basalt",
+  "initial": 1,
+  "subjects": [
+    "biome/slavicmyths:lost_halls"
+  ],
+  "advancements": [],
+  "links": []
+}

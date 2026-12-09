@@ -1,0 +1,33 @@
+name: Unified classes Java 21
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/slavicmyths/rpg/classes/**'
+      - 'src/main/java/org/slavicmyths/client/Class*.java'
+      - 'src/main/resources/assets/slavicmyths*/**'
+      - 'tools/unified-class*/**'
+      - 'build.gradle'
+      - '.github/workflows/unified-classes-java21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  class-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - run: chmod +x gradlew
+      - name: Catalog, PNG and viewport checks
+        run: ./gradlew --no-daemon verifyUnifiedClassTree --console=plain
+      - name: Native server progression checks
+        run: ./gradlew --no-daemon -PunifiedClassGameCheck runUnifiedClassGameChecks --console=plain
