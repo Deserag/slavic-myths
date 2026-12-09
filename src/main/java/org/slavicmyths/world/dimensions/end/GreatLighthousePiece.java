@@ -24,12 +24,12 @@ public final class GreatLighthousePiece extends StructurePiece {
     }
     public GreatLighthousePiece(CompoundTag tag){
         super(GreatLighthouseStructure.PIECE.get(),tag);
-        origin=BlockPos.of(tag.getLong("Origin"));seed=tag.getLong("Seed");plan=new LighthousePlan(seed);
+        origin=BlockPos.of(tag.getLong("Origin"));seed=tag.getLong("Seed");plan=new LighthousePlan(seed,tag.getInt("PlanVersion"));
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext c,CompoundTag tag){
-        tag.putLong("Origin",origin.asLong());tag.putLong("Seed",seed);tag.putInt("PlanVersion",LighthousePlan.VERSION);
+        tag.putLong("Origin",origin.asLong());tag.putLong("Seed",seed);tag.putInt("PlanVersion",plan.version());
     }
-    private static BlockState state(LighthousePlan.Material m){
+    private BlockState state(LighthousePlan.Material m){
         return switch(m){
             case LAND -> Blocks.END_STONE.defaultBlockState();
             case DARK_ROCK -> ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState();
@@ -40,7 +40,7 @@ public final class GreatLighthousePiece extends StructurePiece {
             case GLOW -> LighthouseBlocks.LUMINOUS_STONE.get().defaultBlockState();
             case GLASS -> LighthouseBlocks.LUMINOUS_GLASS.get().defaultBlockState();
             case LANTERN -> LighthouseBlocks.LANTERN.get().defaultBlockState();
-            case CORE -> LighthouseBlocks.CORE.get().defaultBlockState();
+            case CORE -> LighthouseBlocks.CORE.get().defaultBlockState().setValue(LighthouseCoreBlock.MONUMENT,plan.version()>=2);
             case CRYSTAL_UP -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.UP);
             case CRYSTAL_DOWN -> LighthouseBlocks.CRYSTALS.get().defaultBlockState().setValue(SilentStoneGrowthBlock.TIP,Direction.DOWN);
         };

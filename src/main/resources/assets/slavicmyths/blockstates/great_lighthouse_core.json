@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "monument=false": {
+      "model": "slavicmyths:block/great_lighthouse_core"
+    },
+    "monument=true": {
       "model": "slavicmyths:block/great_lighthouse_core"
     }
   }

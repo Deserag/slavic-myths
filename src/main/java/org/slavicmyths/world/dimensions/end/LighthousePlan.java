@@ -2,12 +2,15 @@ package org.slavicmyths.world.dimensions.end;
 
 /** Pure, versioned voxel plan. Coordinates are relative to the main island's walkable floor. */
 public final class LighthousePlan {
-    public static final int VERSION = 1, RADIUS = 100, BOTTOM = -37, TOP = 136;
+    public static final int VERSION = 2, RADIUS = 100, BOTTOM = -37, TOP = 136;
     public static final int TOWER_RADIUS = 20, FLOOR_Y = 112;
     private static final double TAU = Math.PI * 2;
     public enum Material { LAND, DARK_ROCK, BRICK, DARK_BRICK, RUNIC, GLOW, GLASS, LANTERN, CORE, CRYSTAL_UP, CRYSTAL_DOWN, PURPUR }
     private final long seed;
-    public LighthousePlan(long seed) { this.seed = seed; }
+    private final int version;
+    public LighthousePlan(long seed) { this(seed,VERSION); }
+    public LighthousePlan(long seed,int version) { this.seed=seed; this.version=version<=1?1:VERSION; }
+    public int version(){return version;}
 
     public record Column(int x, int z, double r, double theta, int landDepth, int spiralY,
                          double spiralOffset, double spiralT, int spiralDepth, boolean bridge) {}
@@ -104,6 +107,7 @@ public final class LighthousePlan {
         // Crown and observation platform: an opening above the last internal stair.
         if(y>=100&&y<=104&&r<=25){
             if(y<=101&&r>=9&&r<=15&&(a<.55||a>5.5))return null;
+            if(version>=2&&y==101&&r<22)return null;
             if(y==104&&r<23)return null;
             if(y==103&&r<23)return null;
             if(y==102&&r<23)return null;
@@ -128,8 +132,8 @@ public final class LighthousePlan {
         }
         if(y>=132&&y<=136&&r<=2)return Material.GLOW;
         // Independent, suspended crown rings, broken into four segments for a distinct silhouette.
-        if(y>=124&&y<=126&&r>=34&&r<=38&&Math.abs(Math.sin(a*2))>.15)return y==125?Material.GLOW:Material.PURPUR;
-        if(y>=130&&y<=132&&r>=28&&r<=31&&Math.abs(Math.cos(a*2))>.18)return y==131?Material.GLOW:Material.PURPUR;
+        if(version==1&&y>=124&&y<=126&&r>=34&&r<=38&&Math.abs(Math.sin(a*2))>.15)return y==125?Material.GLOW:Material.PURPUR;
+        if(version==1&&y>=130&&y<=132&&r>=28&&r<=31&&Math.abs(Math.cos(a*2))>.18)return y==131?Material.GLOW:Material.PURPUR;
         return null;
     }
     private long hash(int x,int z){

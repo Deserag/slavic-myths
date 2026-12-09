@@ -21,6 +21,9 @@ public final class LighthouseCheck {
         require(cores==1,"one heart");
         require(crystals>50,"natural formations");
         require(p.material(p.column(0,0),40)==null,"hollow shaft");
+        require(p.material(p.column(16,0),100)!=null&&p.material(p.column(16,0),101)==null,"one-step crown access");
+        require(p.material(p.column(25,25),125)==null,"v2 crown is render-only");
+        require(new LighthousePlan(570L,1).material(p.column(25,25),125)!=null,"v1 saved ring remains physical");
         require(p.material(p.column(20,0),45)!=null,"radius 20 wall");
         require(p.material(p.column(20,0),5)==null,"entrance open");
         require(p.material(p.column(-20,0),85)==null,"upper bridge entrance");
