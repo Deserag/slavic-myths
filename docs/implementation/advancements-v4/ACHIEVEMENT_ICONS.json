@@ -1066,5 +1066,19 @@
     "group": "story_allies",
     "approvedSheetIndex": 1,
     "gitBlobSha": "3b61be469bc927ac232b310594fecb92fc179a25"
+  },
+  {
+    "id": "farm_all_crops",
+    "concept": "Земля кормит",
+    "group": "peaceful",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "143259ae7d1c6b4ada5ce45e009299cef4996a99"
+  },
+  {
+    "id": "master_peaceful_life",
+    "concept": "Хозяин земли русской",
+    "group": "peaceful",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "2038537e751524e0d21d4dce7747c28e7f29b14f"
   }
 ]

@@ -1512,7 +1512,7 @@
         "mustard_crop",
         "onion_crop"
       ],
-      "icon": "slavicmyths:rye_grain"
+      "icon": "slavicmyths:achievement_icon_farm_all_crops"
     },
     {
       "id": "master_peaceful_life",
@@ -1527,7 +1527,7 @@
         "bind_hearth",
         "net_catch"
       ],
-      "icon": "minecraft:golden_hoe"
+      "icon": "slavicmyths:achievement_icon_master_peaceful_life"
     },
     {
       "id": "living_legend",

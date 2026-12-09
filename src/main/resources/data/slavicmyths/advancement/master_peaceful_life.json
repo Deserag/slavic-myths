@@ -2,7 +2,7 @@
   "parent": "slavicmyths:farm_all_crops",
   "display": {
     "icon": {
-      "id": "minecraft:golden_hoe"
+      "id": "slavicmyths:achievement_icon_master_peaceful_life"
     },
     "title": {
       "translate": "advancements.slavicmyths.master_peaceful_life.title"

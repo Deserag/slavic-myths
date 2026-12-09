@@ -207,3 +207,9 @@ assert len(story_allies_art)==4 and {row['approvedSheetIndex'] for row in story_
 assert {row['id']:row['approvedSheetIndex'] for row in story_allies_art}=={'hero_brotherhood':2,'friends_of_tales':4,'wolf_companion':3,'embodiment_of_tales':1}
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in story_allies_art)
 print('Approved story and allies icon sheet mapping: PASS (4/4)')
+
+peaceful_art=[row for row in art if row.get('group')=='peaceful']
+assert len(peaceful_art)==2
+assert {row['id']:row['approvedSheetIndex'] for row in peaceful_art}=={'farm_all_crops':1,'master_peaceful_life':2}
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in peaceful_art)
+print('Approved peaceful life icon sheet mapping: PASS (2/2)')
