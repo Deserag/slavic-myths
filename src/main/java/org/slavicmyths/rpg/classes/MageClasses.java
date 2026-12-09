@@ -35,7 +35,7 @@ public final class MageClasses {
         add(m,"mage_punisher","mage_curse_master",5,50,4,new Skill("mage_skill_punisher_a","death_wave",true,720,0,20D,22D,0D,4),new Skill("mage_skill_punisher_b","rune_stone",true,880,200,20D,7D,0D,4),new Skill("mage_skill_punisher_p","vulnerability",false,0,0,0D,0.28D,1D,0),new Skill("mage_skill_punisher_q","spell_power",false,0,0,0D,0.26D,1D,0));
         add(m,"mage_illusionist","mage_mirage",5,50,4,new Skill("mage_skill_illusionist_a","clone",true,1000,480,18D,9D,0D,3),new Skill("mage_skill_illusionist_b","rune_slow",true,760,200,18D,6D,0D,4),new Skill("mage_skill_illusionist_p","dodge",false,0,0,0D,1D,0.18D,0),new Skill("mage_skill_illusionist_q","summon_duration",false,0,0,0D,0.35D,1D,0));
         add(m,"mage_puppeteer","mage_mirage",5,50,4,new Skill("mage_skill_puppeteer_a","puppet",true,800,200,20D,10D,0D,1),new Skill("mage_skill_puppeteer_b","puppet",true,1100,240,20D,8D,0D,4),new Skill("mage_skill_puppeteer_p","rune_duration",false,0,0,0D,0.32D,1D,0),new Skill("mage_skill_puppeteer_q","extra_strike",false,0,0,0D,0.45D,0.3D,0));
-        add(m,"mage_thunderer","mage_storm",5,50,4,new Skill("mage_skill_thunderer_a","chain",true,600,0,28D,19D,0D,5),new Skill("mage_skill_thunderer_b","storm",true,1200,440,22D,14D,0D,5),new Skill("mage_skill_thunderer_p","lightning_hit",false,0,0,0D,8D,0.35D,0),new Skill("mage_skill_thunderer_q","cooldown",false,0,0,0D,0.2D,1D,0));
+        add(m,"mage_thunderer","mage_storm",5,50,4,new Skill("mage_skill_thunderer_a","chain",true,600,0,28D,19D,0D,5),new Skill("mage_skill_thunderer_b","storm",true,3600,300,24D,14D,0D,25),new Skill("mage_skill_thunderer_p","lightning_hit",false,0,0,0D,8D,0.20D,0),new Skill("mage_skill_thunderer_q","cooldown",false,0,0,0D,0.2D,1D,0));
         add(m,"mage_elemental_master","mage_storm",5,50,4,new Skill("mage_skill_elemental_master_a","elements",true,840,140,26D,22D,0D,3),new Skill("mage_skill_elemental_master_b","rune_field",true,920,240,22D,9D,0D,4),new Skill("mage_skill_elemental_master_p","spell_power",false,0,0,0D,0.3D,1D,0),new Skill("mage_skill_elemental_master_q","defense",false,0,0,0D,0.16D,1D,0));
         add(m,"mage_destroyer","mage_death_mage",5,50,4,new Skill("mage_skill_destroyer_a","meteor",true,960,60,28D,36D,0D,1),new Skill("mage_skill_destroyer_b","death_wave",true,720,0,20D,24D,0D,6),new Skill("mage_skill_destroyer_p","spell_power",false,0,0,0D,0.35D,1D,0),new Skill("mage_skill_destroyer_q","cooldown",false,0,0,0D,0.15D,1D,0));
         add(m,"mage_soul_reaper","mage_death_mage",5,50,4,new Skill("mage_skill_soul_reaper_a","drain",true,760,0,22D,24D,0D,4),new Skill("mage_skill_soul_reaper_b","death_wave",true,880,0,24D,28D,0D,5),new Skill("mage_skill_soul_reaper_p","leech",false,0,0,0D,0.15D,1D,0),new Skill("mage_skill_soul_reaper_q","vulnerability",false,0,0,0D,0.28D,1D,0));
@@ -91,5 +91,12 @@ public final class MageClasses {
     }
     public static int classIconIndex(String id){int i=0;for(var n:ALL.values()){if(n.id().equals(id))return i;i++;}return -1;}
     public static int skillIconIndex(String id){int i=0;for(var s:SKILLS.values()){if(s.id().equals(id))return i;i++;}return -1;}
+    /** Ranges recovered from the original design discussion. */
+    public static double summonHealth(int stage,boolean mor,double bonus){
+        int[] min={15,25,40,65,100},max={25,40,65,100,150};
+        int i=Math.clamp(stage,1,5)-1;
+        double low=mor?Math.max(100,min[i]):min[i],high=mor?150:max[i];
+        return Math.clamp((low+high)*.5*(1+Math.max(0,bonus)),low,high);
+    }
     private MageClasses(){}
 }

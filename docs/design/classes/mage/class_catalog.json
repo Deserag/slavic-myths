@@ -10,7 +10,8 @@
   "notes": [
     "Tier V class names are preserved from the approved reference mapping, including the later rename Хранитель молний.",
     "The full earlier approved class/skill matrix was not retrievable; other names, assignment and numerical balance are provisional and must not be presented as confirmed.",
-    "The additive mage base leaves the legacy vedun path intact."
+    "The additive mage base leaves the legacy vedun path intact.",
+    "Recovered from original Dec 8 design: summon HP bands 15–25/25–40/40–65/65–100/100–150; Mor summons 100–150; Thunderstorm 24 block radius, 15 seconds, 20–30 strikes, 180 second base cooldown; Conductor 15–25% chance. Implementation chooses 25 strikes and 20% within those ranges. The full class/skill matrix remains unrecovered; all other provisional assignments are explicitly NOT confirmed."
   ],
   "nodes": [
     {
@@ -1234,28 +1235,28 @@
         },
         {
           "id": "mage_skill_thunderer_b",
-          "ru": "Великая гроза",
-          "en": "Great storm",
+          "ru": "Грозовой шторм",
+          "en": "Thunderstorm",
           "mechanic": "storm",
           "active": true,
-          "cd": 1200,
-          "duration": 440,
-          "range": 22,
+          "cd": 3600,
+          "duration": 300,
+          "range": 24,
           "power": 14,
           "chance": 0,
-          "count": 5
+          "count": 25
         },
         {
           "id": "mage_skill_thunderer_p",
-          "ru": "Удар молнии",
-          "en": "Lightning strike",
+          "ru": "Проводник",
+          "en": "Conductor",
           "mechanic": "lightning_hit",
           "active": false,
           "cd": 0,
           "duration": 0,
           "range": 0,
           "power": 8,
-          "chance": 0.35,
+          "chance": 0.2,
           "count": 0
         },
         {

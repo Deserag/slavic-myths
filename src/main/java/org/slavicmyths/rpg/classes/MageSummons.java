@@ -30,7 +30,7 @@ public final class MageSummons {
         ServerLevel level=p.serverLevel();
         var cls=MageClasses.current(ClassState.data(p));if(cls==null)return false;
         int available=Math.max(0,8-nearby(p).size()),count=Math.min(available,Math.max(1,s.count()));
-        boolean mor=s.mechanic().contains("mor");int made=0;
+        boolean mor=s.mechanic().equals("mor_summon");int made=0;
         for(int i=0;i<count;i++){
             EntityType<?> type=switch(s.mechanic()){
                 case "animal"->switch(i%3){case 0->ModEntities.FOREST_WOLF.get();case 1->ModEntities.BOAR.get();default->ModEntities.BROWN_BEAR.get();};
@@ -38,7 +38,7 @@ public final class MageSummons {
                 case "dead"->i%2==0?EntityType.ZOMBIE:EntityType.SKELETON;
                 case "spirit"->EntityType.VEX;
                 case "nav"->ModEntities.NAV.get();
-                case "mor_summon"->i%2==0?ModEntities.UPYR.get():ModEntities.NAV.get();
+                case "mor_summon"->switch(i%3){case 0->ModEntities.LESHY.get();case 1->ModEntities.POLUDNITSA.get();default->ModEntities.KIKIMORA.get();};
                 case "clone"->org.slavicmyths.morozko.FrostContent.MIRROR_ENTITY.get();
                 default->EntityType.WOLF;
             };
@@ -50,13 +50,13 @@ public final class MageSummons {
             if(pos==null){mob.discard();continue;}
             if(mob instanceof PlayerDouble clone)clone.configure(p);
             mob.setPos(pos);mob.setNoAi(true);mob.setPersistenceRequired();
-            double health=mor?Math.max(100,Math.min(150,100+cls.stage()*10)):20+cls.stage()*8;
-            health*=1+MageCombat.passive(p,"summon_health");if(mor)health=Math.min(150,health);
+            double health=MageClasses.summonHealth(cls.stage(),mor,MageCombat.passive(p,"summon_health"));
+            if(mor&&mob instanceof org.slavicmyths.entity.creatures.spirits.LandSpiritEntity spirit)spirit.morSync(2,0,0);
             var attr=mob.getAttribute(Attributes.MAX_HEALTH);if(attr!=null)attr.setBaseValue(health);
             mob.setHealth((float)health);
             var d=mob.getPersistentData();d.putUUID(OWNER,p.getUUID());d.putString(CLASS,cls.id());
             d.putLong(UNTIL,level.getGameTime()+Math.max(40,(long)(s.duration()*(1+MageCombat.passive(p,"summon_duration")))));d.putDouble(DAMAGE,Math.max(2,s.power()*(1+MageCombat.passive(p,"summon_power"))));d.putBoolean(MOR,mor);
-            d.putBoolean("ClassXpArtificial",true);
+            d.putBoolean("ClassXpArtificial",true);d.putDouble("MageSummonMaxHealth",health);
             LivingEntity target=MageCombat.focused(p);if(target!=null)d.putUUID(TARGET,target.getUUID());
             if(level.addFreshEntity(mob))made++;else mob.discard();
         }
@@ -66,6 +66,7 @@ public final class MageSummons {
         if(!(event.getEntity() instanceof Mob mob)||!owned(mob)||!(mob.level() instanceof ServerLevel level))return;
         var d=mob.getPersistentData();ServerPlayer p=level.getServer().getPlayerList().getPlayer(d.getUUID(OWNER));
         if(p==null||p.level()!=level||!MageCombat.valid(p,d.getString(CLASS))||level.getGameTime()>=d.getLong(UNTIL)||mob.distanceToSqr(p)>96*96){mob.discard();return;}
+        double max=d.getDouble("MageSummonMaxHealth");var hp=mob.getAttribute(Attributes.MAX_HEALTH);if(max>0&&hp!=null&&Math.abs(hp.getValue()-max)>.001){hp.setBaseValue(max);mob.setHealth(Math.min(mob.getHealth(),(float)max));}
         LivingEntity t=MageCombat.focused(p);
         if(t!=null&&!MageCombat.targetLegal(p,t))t=null;
         if(t!=null&&t.distanceToSqr(p)>48*48)t=null;
@@ -79,7 +80,7 @@ public final class MageSummons {
         }
         if(t!=null&&distance<3&&mob.hasLineOfSight(t)&&level.getGameTime()>=d.getLong("MageSummonAttack")){
             d.putLong("MageSummonAttack",level.getGameTime()+22);mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-            MageCombat.summonHit(p,t,d.getDouble(DAMAGE));
+            MageCombat.summonHit(p,mob,t,d.getDouble(DAMAGE));
             if(d.getBoolean(MOR)&&t.isAlive())t.addEffect(new MobEffectInstance(ModEffects.MOROVA_PLAGUE,100,0),p);
         }
     }
