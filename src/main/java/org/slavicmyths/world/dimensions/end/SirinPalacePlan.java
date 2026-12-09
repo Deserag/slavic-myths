@@ -7,7 +7,7 @@ public final class SirinPalacePlan {
     public enum Material { LAND, DARK_ROCK, BRICK, QUARTZ, COLUMN, PURPUR, DARK_BRICK, GOLD, GLOW, GLASS, PINK_GLASS, ASCENDING_STEP,
         GRASS, MOSS, SNOW, ICE, CRIMSON_SOIL, WARPED_SOIL, CRIMSON_STEM, WARPED_STEM, CRIMSON_TOP, WARPED_TOP,
         OAK_LOG, OAK_LEAVES, CHERRY_LOG, CHERRY_LEAVES, SPRUCE_LOG, SPRUCE_LEAVES, GROVE_LOG, AZURE_LEAVES,
-        FROST_LOG, FROST_LEAVES, FLOWER, RED_FLOWER, BLUE_FLOWER, SHROOMLIGHT, WATER, BOOKS, PLANKS, CARPET }
+        FROST_LOG, FROST_LEAVES, FLOWER, RED_FLOWER, BLUE_FLOWER, SHROOMLIGHT, WATER, BOOKS, PLANKS, CARPET, TABLE, CHAIR, SHELF, BENCH }
     private final long seed;
     private static final int[][] TOWERS={{103,0},{73,73},{0,103},{-73,73},{-103,0},{-73,-73},{0,-103},{73,-73}};
     public SirinPalacePlan(long seed){this(seed,VERSION);}
@@ -105,7 +105,17 @@ public final class SirinPalacePlan {
                     if(h>=3&&h<=7&&motif>.45)return Material.GLASS;
                     return Material.QUARTZ;
                 }
+                int roomHeight=Math.floorMod(y,10);
+                // Radial room dividers stop short of the continuous main gallery.
+                if((r<95||r>101)&&roomHeight>=1&&roomHeight<=8&&Math.abs(Math.sin(a*16))<.075
+                    &&stairY(c,y/10)<0&&v>8)return roomHeight==8?Material.COLUMN:Material.QUARTZ;
                 if(y==1||y==11||y==21){
+                    double roomPhase=Math.abs(Math.sin(a*16));
+                    if(v>8&&stairY(c,y/10)<0&&roomPhase>.8){
+                        if(Math.abs(r-104)<.55)return Material.TABLE;
+                        if(Math.abs(r-106)<.55)return Material.CHAIR;
+                        if(Math.abs(r-92)<.55)return y==11?Material.SHELF:Material.BENCH;
+                    }
                     if(r>RING_OUTER-6&&Math.abs(Math.sin(a*12))<.12)return Material.BOOKS;
                     if(Math.abs(r-98)<1&&Math.abs(Math.sin(a*8))>.35)return Material.CARPET;
                 }
