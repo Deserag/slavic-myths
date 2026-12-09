@@ -82,7 +82,15 @@ public final class AchievementIcons {
         "victory_lighthouse_guardian",
         "defend_native_land",
         "living_legend",
-        "earth_world_bosses"
+        "earth_world_bosses",
+        "craft_snow_armor",
+        "craft_desert_armor",
+        "craft_steppe_armor",
+        "craft_malachite_armor",
+        "craft_marine_armor",
+        "craft_zhara_armor",
+        "craft_sisters_armor",
+        "craft_earth_world"
     );
     public static void register(DeferredRegister<Item> items) {
         for (String id : IDS) items.register("achievement_icon_" + id, () -> new Item(new Item.Properties().stacksTo(1)));

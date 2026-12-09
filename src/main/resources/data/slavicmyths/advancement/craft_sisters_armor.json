@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_sisters",
   "display": {
     "icon": {
-      "id": "slavicmyths:gneteya_chestplate"
+      "id": "slavicmyths:achievement_icon_craft_sisters_armor"
     },
     "title": {
       "translate": "advancement.slavicmyths.craft_sisters_armor.title"

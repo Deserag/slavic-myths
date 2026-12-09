@@ -2,7 +2,7 @@
   "parent": "slavicmyths:earth_world_bosses",
   "display": {
     "icon": {
-      "id": "slavicmyths:earth_world_helmet"
+      "id": "slavicmyths:achievement_icon_craft_earth_world"
     },
     "title": {
       "translate": "advancement.slavicmyths.craft_earth_world.title"

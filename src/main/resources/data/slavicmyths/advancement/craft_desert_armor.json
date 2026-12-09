@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_desert",
   "display": {
     "icon": {
-      "id": "slavicmyths:desert_helmet"
+      "id": "slavicmyths:achievement_icon_craft_desert_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_desert_armor.title"

@@ -396,5 +396,13 @@
   "item.slavicmyths.achievement_icon_victory_lighthouse_guardian": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_defend_native_land": "Internal advancement icon",
   "item.slavicmyths.achievement_icon_living_legend": "Internal advancement icon",
-  "item.slavicmyths.achievement_icon_earth_world_bosses": "Internal advancement icon"
+  "item.slavicmyths.achievement_icon_earth_world_bosses": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_snow_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_desert_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_steppe_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_malachite_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_marine_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_zhara_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_sisters_armor": "Internal advancement icon",
+  "item.slavicmyths.achievement_icon_craft_earth_world": "Internal advancement icon"
 }

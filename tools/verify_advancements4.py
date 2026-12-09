@@ -12,6 +12,7 @@ for s in sets:
     assert set(a['criteria'])==set(s['recipes'])
     assert a['display']['frame']=='challenge'
     assert a['parent']=='slavicmyths:'+s['parent']
+    assert a['display']['icon']['id']=='slavicmyths:'+s['icon']
     assert s['icon'] not in icons
     icons.add(s['icon'])
     assert (res/f"assets/slavicmyths/models/item/{s['icon']}.json").is_file()
@@ -166,3 +167,9 @@ combat_art=[row for row in art if row.get('group')=='combat']
 assert len(combat_art)==68 and {row['approvedSheetIndex'] for row in combat_art}==set(range(1,69))
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in combat_art)
 print('Approved combat icon sheet mapping: PASS (68/68)')
+
+armor_art=[row for row in art if row.get('group')=='armor']
+assert len(armor_art)==8 and {row['approvedSheetIndex'] for row in armor_art}==set(range(1,9))
+assert {row['id'] for row in armor_art}=={s['id'] for s in sets}
+assert all(s['icon']=='achievement_icon_'+s['id'] for s in sets)
+print('Approved armor icon sheet mapping: PASS (8/8)')

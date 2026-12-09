@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_badlands",
   "display": {
     "icon": {
-      "id": "slavicmyths:malachite_helmet"
+      "id": "slavicmyths:achievement_icon_craft_malachite_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_malachite_armor.title"

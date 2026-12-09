@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_winter",
   "display": {
     "icon": {
-      "id": "slavicmyths:snow_helmet"
+      "id": "slavicmyths:achievement_icon_craft_snow_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_snow_armor.title"

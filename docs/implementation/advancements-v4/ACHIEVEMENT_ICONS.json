@@ -506,5 +506,61 @@
     "group": "combat",
     "approvedSheetIndex": 68,
     "gitBlobSha": "0f281b5d043b295c348b5678b50cba004c3e8579"
+  },
+  {
+    "id": "craft_snow_armor",
+    "concept": "Закалённый снегом",
+    "group": "armor",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "cb539cea675d25e6680e7ee89d2c20fe1a7fc8ee"
+  },
+  {
+    "id": "craft_desert_armor",
+    "concept": "Облачение солнечного владыки",
+    "group": "armor",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "355f015178e05248ddaefc25835b8a1947cf9ddd"
+  },
+  {
+    "id": "craft_steppe_armor",
+    "concept": "Доспехи вольной степи",
+    "group": "armor",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "b0ec07db2255a809c5761ac315a0480df2854177"
+  },
+  {
+    "id": "craft_malachite_armor",
+    "concept": "Малахитовый венец",
+    "group": "armor",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "6e16e13494a7be9ec8126575b3a3316292a4a4ff"
+  },
+  {
+    "id": "craft_marine_armor",
+    "concept": "Доспехи морских владык",
+    "group": "armor",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "172bac8f6f1a703f5275387f086431d9951bebce"
+  },
+  {
+    "id": "craft_zhara_armor",
+    "concept": "Закалённый жаром",
+    "group": "armor",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "8bcd9805476fd2358244b87214363452b62b3d3b"
+  },
+  {
+    "id": "craft_sisters_armor",
+    "concept": "Склонивший бедствия на колени",
+    "group": "armor",
+    "approvedSheetIndex": 7,
+    "gitBlobSha": "86ba658396a1cd474831dfcc86bc422adb156dd9"
+  },
+  {
+    "id": "craft_earth_world",
+    "concept": "Хранитель земного царства",
+    "group": "armor",
+    "approvedSheetIndex": 8,
+    "gitBlobSha": "225b080c753430a673b0ae19ac57c56d53409e2d"
   }
 ]

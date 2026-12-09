@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_nether",
   "display": {
     "icon": {
-      "id": "slavicmyths:zhara_helmet"
+      "id": "slavicmyths:achievement_icon_craft_zhara_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_zhara_armor.title"

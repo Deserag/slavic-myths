@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_seas",
   "display": {
     "icon": {
-      "id": "slavicmyths:tide_helmet"
+      "id": "slavicmyths:achievement_icon_craft_marine_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_marine_armor.title"

@@ -9,7 +9,7 @@
       "Самостоятельно изготовьте все четыре части брони земного мира.",
       "Craft each of the four Earth World armor pieces yourself."
     ],
-    "icon": "earth_world_helmet",
+    "icon": "achievement_icon_craft_earth_world",
     "recipes": [
       "earth_world_helmet",
       "earth_world_chestplate",
@@ -28,7 +28,7 @@
       "Самостоятельно изготовьте шлем Ледеи, нагрудник Гнетеи, поножи Агнеи и сапоги Трясеи.",
       "Forge Ledeya's helmet, Gneteya's chestplate, Agneya's leggings and Tryaseya's boots yourself."
     ],
-    "icon": "gneteya_chestplate",
+    "icon": "achievement_icon_craft_sisters_armor",
     "recipes": [
       "ledeya_helmet",
       "gneteya_chestplate",
@@ -47,7 +47,7 @@
       "Самостоятельно изготовьте все четыре части снежного комплекта.",
       "Craft all four pieces of the Snow armor set yourself."
     ],
-    "icon": "snow_helmet",
+    "icon": "achievement_icon_craft_snow_armor",
     "recipes": [
       "snow_helmet",
       "snow_chestplate",
@@ -66,7 +66,7 @@
       "Самостоятельно изготовьте все четыре части комплекта солнечного владыки.",
       "Craft all four pieces of the Sun Lord armor set yourself."
     ],
-    "icon": "desert_helmet",
+    "icon": "achievement_icon_craft_desert_armor",
     "recipes": [
       "desert_helmet",
       "desert_chestplate",
@@ -85,7 +85,7 @@
       "Самостоятельно изготовьте все четыре части степного комплекта.",
       "Craft all four pieces of the Steppe armor set yourself."
     ],
-    "icon": "steppe_helmet",
+    "icon": "achievement_icon_craft_steppe_armor",
     "recipes": [
       "steppe_helmet",
       "steppe_chestplate",
@@ -104,7 +104,7 @@
       "Самостоятельно изготовьте все четыре части малахитового комплекта.",
       "Craft all four pieces of the Malachite armor set yourself."
     ],
-    "icon": "malachite_helmet",
+    "icon": "achievement_icon_craft_malachite_armor",
     "recipes": [
       "malachite_helmet",
       "malachite_chestplate",
@@ -123,7 +123,7 @@
       "Самостоятельно изготовьте все четыре части жарового алатырного комплекта.",
       "Craft all four pieces of the Heat Alatyr armor set yourself."
     ],
-    "icon": "zhara_helmet",
+    "icon": "achievement_icon_craft_zhara_armor",
     "recipes": [
       "zhara_helmet",
       "zhara_chestplate",
@@ -142,7 +142,7 @@
       "Самостоятельно изготовьте шлем прилива, нагрудник глубин, штормовые поножи и водоходные сапоги.",
       "Craft all four pieces of the marine armor set yourself."
     ],
-    "icon": "tide_helmet",
+    "icon": "achievement_icon_craft_marine_armor",
     "recipes": [
       "tide_helmet",
       "abyss_chestplate",

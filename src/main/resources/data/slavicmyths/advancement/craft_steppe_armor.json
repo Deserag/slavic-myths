@@ -2,7 +2,7 @@
   "parent": "slavicmyths:conquer_savanna",
   "display": {
     "icon": {
-      "id": "slavicmyths:steppe_helmet"
+      "id": "slavicmyths:achievement_icon_craft_steppe_armor"
     },
     "title": {
       "translate": "advancements.slavicmyths.craft_steppe_armor.title"
