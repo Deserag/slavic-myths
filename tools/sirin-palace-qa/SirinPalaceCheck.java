@@ -28,6 +28,11 @@ public final class SirinPalaceCheck {
                     require(m(p,x,y+1,z)==null&&m(p,x,y+2,z)==null,"garden path clearance "+k+"/"+u);
                 }
             }
+            for(int floor=0;floor<3;floor++)for(int u=91;u<=101;u++){
+                int z=floor%2==0?26:33,y=floor*10+(floor%2==0?u-91:101-u);
+                require(m(p,u,y,z)!=null,"interior stair floor "+floor+"/"+u);
+                require(m(p,u,y+1,z)==null&&m(p,u,y+2,z)==null,"interior stair headroom "+floor+"/"+u);
+            }
             for(int y=10;y<55;y++)require(m(p,0,y,0)==null,"royal chamber must float");
             require(m(p,0,76,0)!=null&&m(p,0,79,0)==null,"arena floor and open interior");
             require(m(p,33,90,0)!=null,"arena exterior wall");
