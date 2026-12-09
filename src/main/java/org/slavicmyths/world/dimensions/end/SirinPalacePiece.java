@@ -46,7 +46,7 @@ public final class SirinPalacePiece extends StructurePiece {
             case GLOW -> LighthouseBlocks.LUMINOUS_STONE.get().defaultBlockState();
             case GLASS -> Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
             case PINK_GLASS -> Blocks.PINK_STAINED_GLASS.defaultBlockState();
-            case ASCENDING_STEP -> Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState();
+            case ASCENDING_STEP, INTERIOR_STEP_OUT -> Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState();
             case GRASS -> Blocks.GRASS_BLOCK.defaultBlockState();
             case MOSS -> Blocks.MOSS_BLOCK.defaultBlockState();
             case SNOW -> Blocks.SNOW_BLOCK.defaultBlockState();
@@ -83,9 +83,9 @@ public final class SirinPalacePiece extends StructurePiece {
         return s.hasProperty(BlockStateProperties.PERSISTENT)?s.setValue(BlockStateProperties.PERSISTENT,true):s;
     }
     private static BlockState orient(BlockState state,SirinPalacePlan.Material m,SirinPalacePlan.Column c){
-        if(m!=SirinPalacePlan.Material.ASCENDING_STEP)return state;
+        if(m!=SirinPalacePlan.Material.ASCENDING_STEP&&m!=SirinPalacePlan.Material.INTERIOR_STEP_OUT)return state;
         Direction towardCenter=Math.abs(c.x())>=Math.abs(c.z())?(c.x()>0?Direction.WEST:Direction.EAST):(c.z()>0?Direction.NORTH:Direction.SOUTH);
-        return state.setValue(BlockStateProperties.HORIZONTAL_FACING,towardCenter);
+        return state.setValue(BlockStateProperties.HORIZONTAL_FACING,m==SirinPalacePlan.Material.INTERIOR_STEP_OUT?towardCenter.getOpposite():towardCenter);
     }
     private final EnumMap<SirinPalacePlan.Material,BlockState> palette=new EnumMap<>(SirinPalacePlan.Material.class);
     private BlockState block(SirinPalacePlan.Material m){return palette.computeIfAbsent(m,SirinPalacePiece::state);}
