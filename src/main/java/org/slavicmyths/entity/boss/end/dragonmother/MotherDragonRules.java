@@ -7,6 +7,8 @@ public final class MotherDragonRules {
     public static int phase(float hp){return hp<=FLOOR?5:hp<=900?4:hp<=1800?3:hp<=2700?2:1;}
     public static int armorTier(int phase){return phase>=2&&phase<=4?phase-1:0;}
     public static float mitigation(int phase){return switch(phase){case 3->.08F;case 4->.16F;default->0F;};}
+    public static int recovery(int phase){return switch(phase){case 1->9;case 2->8;case 3->6;default->4;};}
+    public static float pressure(int phase){return 1F+.12F*Math.max(0,phase-1);}
     public enum Skill {
         IDLE(0,0,0,0), AXE(30,55,1,1), HAMMER(40,85,1,1), COMBO(58,125,1,1),
         BONE_SPIKES(55,110,1,4), BONE_HANDS(65,180,1,4), CAGE(65,210,1,4), LIGHT(48,100,1,4),

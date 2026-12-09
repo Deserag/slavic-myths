@@ -28,7 +28,7 @@ public final class MotherBoneConstruct extends Entity{
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(key==KIND)refreshDimensions();}
     @Override public boolean isPickable(){return isAlive()&&kind()!=SPIKE;}
     @Override public boolean hurt(DamageSource source,float amount){
-        if(!(level() instanceof ServerLevel w)||!(source.getEntity() instanceof Player p)||p.isCreative()||p.isSpectator()||!isPickable()||amount<=0||!Float.isFinite(amount))return false;
+        if(!(level() instanceof ServerLevel w)||!(source.getEntity() instanceof Player p)||p.isSpectator()||!isPickable()||amount<=0||!Float.isFinite(amount))return false;
         hp-=amount;if(hp<=0){if(w.getEntity(owner) instanceof MotherDragon mother)mother.boneBroken(w,getUUID());
             w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.BONE_BLOCK.defaultBlockState()),getX(),getY()+1,getZ(),40,.8,.8,.8,.05);discard();}return true;
     }

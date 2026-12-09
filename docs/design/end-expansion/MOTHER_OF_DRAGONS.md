@@ -8,3 +8,6 @@ Temporary bone constructs now use a dedicated entity and authored spike/hand/cag
 Visual transition scales the existing form down during the first 30 ticks and grows the replacement form over the next 25 ticks, with portal particles. Victory keeps the yielding state until a safe landing is available and then grows the humanoid form. Added transparent emissive atlas for eyes and crystal details; weapon strike poses peak at their impact frames.
 
 Damage handling: Bone Resonance now only changes stacks after a successful damage event. Added native fixture for player-initiated activation, breakable hands and lethal-sized damage rather than only direct HP assignment. Test fixture is a fake survival player, not a full client combat session.
+
+## Owner rejection / combat correction
+Creative attacks are accepted independently of survival target selection. Phase recovery 9/8/6/4 ticks, contextual attack weighting, target pursuit, limited windup tracking, actual head and tail attack areas, stronger physical hits and armor-respecting magical damage (vanilla indirect magic; resistance/enchantments still apply), periodic landing retained. Provisional damage values require in-game balance. The former random stationary rotation frequently missed or dealt negligible damage through armor.
