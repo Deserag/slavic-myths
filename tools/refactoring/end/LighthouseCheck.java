@@ -5,7 +5,7 @@ public final class LighthouseCheck {
     private static void require(boolean value,String what){if(!value)throw new AssertionError(what);}
     public static void main(String[] args){
         var p=new LighthousePlan(570L);var q=new LighthousePlan(570L);
-        int count=0,cores=0,crystals=0;
+        int count=0,cores=0,crystals=0,unsupported=0;
         for(int x=-100;x<=100;x++)for(int z=-100;z<=100;z++){
             var c=p.column(x,z);require(c.equals(q.column(x,z)),"deterministic columns");
             for(int y=LighthousePlan.BOTTOM;y<=LighthousePlan.TOP;y++){
@@ -15,11 +15,16 @@ public final class LighthouseCheck {
                 count++;
                 if(m==LighthousePlan.Material.CORE)cores++;
                 if(m==LighthousePlan.Material.CRYSTAL_UP||m==LighthousePlan.Material.CRYSTAL_DOWN)crystals++;
+                if(m==LighthousePlan.Material.CRYSTAL_UP||m==LighthousePlan.Material.CRYSTAL_DOWN||m==LighthousePlan.Material.LANTERN){
+                    var support=p.material(c,y+(m==LighthousePlan.Material.CRYSTAL_DOWN?1:-1));
+                    if(support==null||support==LighthousePlan.Material.CRYSTAL_UP||support==LighthousePlan.Material.CRYSTAL_DOWN||support==LighthousePlan.Material.LANTERN)unsupported++;
+                }
             }
         }
         require(count>100000&&count<1000000,"bounded monumental geometry "+count);
         require(cores==1,"one heart");
         require(crystals>50,"natural formations");
+        require(unsupported==0,"all crystal formations and lanterns attached: "+unsupported);
         require(p.material(p.column(0,0),40)==null,"hollow shaft");
         require(p.material(p.column(16,0),100)!=null&&p.material(p.column(16,0),101)==null,"one-step crown access");
         require(p.material(p.column(25,25),125)==null,"v2 crown is render-only");
