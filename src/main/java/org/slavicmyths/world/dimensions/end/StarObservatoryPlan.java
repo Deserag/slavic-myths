@@ -77,7 +77,7 @@ public final class StarObservatoryPlan {
         if(x==LOCK.x&&y==LOCK.y&&z==LOCK.z)return Material.LOCK;
         // A 14-block-wide traversable entrance to the main rotunda.
         int ramp=48-Math.min(38,Math.max(0,z-33));
-        if(z>=33&&z<=104&&Math.abs(x)<=7){
+        if(z>=33&&z<=104&&Math.abs(x)<=7&&y<=ramp+5){
             if(y==ramp)return Material.BRICK;
             if(y==ramp+1&&Math.abs(x)==7)return Math.floorMod(z,9)==0?Material.COLUMN:Material.FENCE;
             if(y==ramp+2&&Math.abs(x)==7&&Math.floorMod(z,9)==0)return Material.LANTERN;
@@ -86,7 +86,7 @@ public final class StarObservatoryPlan {
             if(Math.abs(x)>=5&&Math.floorMod(z-33,12)<=2&&y>=c.surface()&&y<ramp-4)return Material.COLUMN;
         }
         // A separate stair path joins the small academy to the arrival ramp.
-        if(x>=-50&&x<=-39&&Math.abs(z-31)<=3 || z>=31&&z<=71&&Math.abs(x+39)<=3 || x>=-39&&x<=-7&&Math.abs(z-71)<=3){
+        if(y<=15&&((x>=-49&&x<=-39&&Math.abs(z-31)<=3) || (z>=31&&z<=71&&Math.abs(x+39)<=3) || (x>=-39&&x<=-7&&Math.abs(z-71)<=3))){
             if(y==10)return Material.BRICK;
             if(y==11&&((Math.abs(x+39)==3&&z>=35&&z<=67)||(Math.abs(z-71)==3&&x>=-35&&x<=-10)))return Material.FENCE;
             if(y>10)return null;
@@ -97,7 +97,8 @@ public final class StarObservatoryPlan {
             int h=y-10;
             if(h<0)return Material.ROCK;
             if(h==0||h==12||h==24){
-                if(h==12&&z>=20&&z<=22&&x>=-70&&x<=-66)return h==x+79?Material.WOOD:null;
+                if(h==12&&z>=20&&z<=22&&x>=-70&&x<=-68)return null;
+                if(h<24&&x>-83&&x<-50&&z>19&&z<43&&Math.floorMod(x+82,7)==0&&Math.floorMod(z-20,7)==0)return Material.GLOW;
                 return Material.BRICK;
             }
             if(h>=24){int roof=35-(int)Math.floor(Math.abs(z-31)*.8);if(h==roof)return Math.floorMod(x+83,8)==0?Material.BRICK:Material.PURPLE;if((x==-83||x==-50)&&h<roof)return Material.BRICK;return null;}
@@ -113,7 +114,7 @@ public final class StarObservatoryPlan {
             if(x==-80&&h%12>=1&&h%12<=4)return Material.BOOKS;
             if(h%12==1&&x>=-74&&x<=-60&&(z==26||z==34)&&Math.floorMod(x,5)<=2)return Material.DESK;
             if(h%12==1&&(x==-81||x==-52)&&(z==21||z==41))return Material.LANTERN;
-            if(z>=20&&z<=22&&x>=-78&&x<=-67&&h==x+79)return Material.WOOD;
+            if(z>=20&&z<=22&&x>=-78&&x<=-67&&h>=1&&h<=x+79)return Material.WOOD;
             return null;
         }
         // Eastern access rises gradually to the central floor.
@@ -126,7 +127,7 @@ public final class StarObservatoryPlan {
         // Projecting observation terrace, with unobstructed center and rim.
         double side=Math.hypot(x-63,z);
         if(side<=23&&y>=17&&y<=29){
-            if(y==24){int px=x-63;return side<=19&&(Math.abs(px)<=1||Math.abs(z)<=1||Math.abs(Math.abs(px)-Math.abs(z))<=1||Math.abs(side-16)<=1)?Material.TILE:Material.BRICK;}
+            if(y==24){int px=x-63;if(side<20&&Math.floorMod(px,8)==0&&Math.floorMod(z,8)==0)return Material.GLOW;return side<=19&&(Math.abs(px)<=1||Math.abs(z)<=1||Math.abs(Math.abs(px)-Math.abs(z))<=1||Math.abs(side-16)<=1)?Material.TILE:Material.BRICK;}
             if(y>=21&&y<24)return Material.BRICK;
             if(y<21&&side>=19)return Material.COLUMN;
             if(side>=21&&y==25)return Math.floorMod(x+z,9)==0?Material.COLUMN:Material.FENCE;
@@ -161,10 +162,11 @@ public final class StarObservatoryPlan {
         }
         // Layered exterior galleries and cream ribs, beneath the dome and around the sphere hall.
         if(r>35&&r<=40&&y>=44&&y<=108){
-            if(y==48||y==68||y==88||y==106)return Material.BRICK;
+            if(y==48||y==68||y==88||y==106)return Math.floorMod(x,7)==0&&Math.floorMod(z,7)==0?Material.GLOW:Material.BRICK;
             if((y==49||y==69||y==89||y==107)&&r>=39)return Math.abs(Math.sin(a*6))<.09?Material.COLUMN:Material.FENCE;
             if((y==50||y==70||y==90||y==108)&&r>=39&&Math.abs(Math.sin(a*6))<.09)return Material.LANTERN;
             if(Math.abs(Math.sin(a*6))<.10&&r<=38&&y>=45&&y<=105)return Material.COLUMN;
+            if(y>=44&&y<=47&&r<=38)return Material.BRICK;
             if(r<=38&&(y==47||y==67||y==87||y==105))return Material.TILE;
         }
         // Three stacked open rotunda floors, buttresses, tall windows and doorways.
@@ -178,10 +180,11 @@ public final class StarObservatoryPlan {
                         if(h>=y-3&&h<y)return null;
                     }
                 }
+                if(r<30&&Math.floorMod(x,8)==0&&Math.floorMod(z,8)==0)return Material.GLOW;
                 return (r<30&&(Math.abs(r-22)<.7||Math.abs(Math.sin(a*6))<.035))?Material.TILE:Material.BRICK;
             }
             if(y>=49&&y<=106&&r>=31){
-                if(z>0&&Math.abs(x)<=5&&y<=56)return null;
+                if(z>0&&Math.abs(x)<=7&&y<=56)return null;
                 if(x>0&&Math.abs(z)<=4&&y<=56)return null;
                 if(y>=69&&y<=85){int arch=Math.min(13,86-y);if((x>0&&Math.abs(z)<=arch)||(z>0&&Math.abs(x)<=arch))return null;}
                 int h=Math.floorMod(y-49,20);
@@ -201,7 +204,7 @@ public final class StarObservatoryPlan {
                 double stairAngle=a<0?a+2*Math.PI:a;
                 for(int turn=0;turn<3;turn++){
                     int h=49+(int)Math.floor((stairAngle+turn*2*Math.PI)*20/(2*Math.PI));
-                    if(y==h)return Material.BRICK;
+                    if(y==h||y==h-1)return Material.BRICK;
                 }
             }
             if(y>=69&&y<=83&&r<=12){
@@ -210,13 +213,13 @@ public final class StarObservatoryPlan {
                 if(Math.abs(sphere-8)<.8&&(Math.abs(z)<=1||Math.abs(x+dy)<=1.4||Math.abs(dy)<=1))return Material.BRASS;
                 if(sphere<=2.4)return Material.GLOW;
                 if(y==69&&r<=4)return Material.BRICK;
+                if(y>=70&&y<=74&&r<=1.5)return Material.BRASS;
             }
             if(y>=49&&y<=56&&x<-18&&Math.abs(z)>=5&&Math.abs(z)<=23&&Math.floorMod(z,4)==0)return Material.BOOKS;
             int floor=y<68?48:y<88?68:88;
             int h=y-floor;
             if((floor==48||floor==88)&&r>19&&r<30&&h>=1&&h<=10){
-                // Radial partitions leave the central ring navigable and split reading/research/private bays.
-                if((Math.abs(x)<=1||Math.abs(z)<=1)&&r>23&&r<29&&h>=5)return Material.BRICK;
+                // Furnishings rest directly on the floor; no suspended partition walls.
                 if(h==1&&Math.abs(x)>19&&Math.abs(z)>6&&Math.floorMod(z,7)==2)return Material.DESK;
                 if(h==1&&r>27&&Math.abs(Math.sin(a*6))<.13)return Material.LANTERN;
             }
@@ -242,6 +245,7 @@ public final class StarObservatoryPlan {
             double dy=y-145;
             if(Math.abs(Math.hypot(r,dy*2)-9)<.8&&Math.abs(dy)<=2)return Material.BRASS;
             if(r<=2&&Math.abs(dy)<=3)return Material.GLOW;
+            if(y==145&&r<=9&&(Math.abs(x)<=1||Math.abs(z)<=1))return Material.BRASS;
             if(r<=1&&y>=141&&y<=145)return Material.BRASS;
         }
         // Secret chamber inside the rock, with a single reserved gate.
@@ -252,7 +256,7 @@ public final class StarObservatoryPlan {
             return null;
         }
         // Contiguous foundations on the steep summit. The vault and shaft are resolved above.
-        if(r<=35&&y>c.surface()&&y>=0&&y<=47)return y>=45?Material.BRICK:Material.ROCK;
+        if(r<=38&&y>c.surface()&&y>=0&&y<=47)return y>=45?Material.BRICK:Material.ROCK;
         // Seeded small gardens on the lower ledges, using existing End vegetation.
         if(c.treeBase()!=-1000){
             int h=y-c.treeBase();
