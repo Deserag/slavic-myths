@@ -39,7 +39,8 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private final Map<UUID,Long> escape=new HashMap<>();
     private BlockPos home;
     private Vec3 aim=Vec3.ZERO,castOrigin=Vec3.ZERO,castForward=Vec3.ZERO;
-    private UUID grabbed;
+    private UUID grabbed,grabConstruct;
+    private final Set<UUID> constructs=new HashSet<>();
     private Vec3 holdAt;
     private int rest=30,grabUntil;
     public MotherDragon(EntityType<? extends MotherDragon> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
@@ -117,7 +118,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         int next=MotherDragonRules.phase(getHealth());
         if(next==5){finish(w);return;}
         if(next<=phase())return;
-        release(w);entityData.set(PHASE,next);
+        release(w);clearConstructs(w);entityData.set(PHASE,next);
         if(!dragon()){action(Skill.TRANSFORM);flight(false);getNavigation().stop();setDeltaMovement(Vec3.ZERO);}
         else{action(Skill.IDLE);rest=36;}
         playSound(SoundEvents.ENDER_DRAGON_GROWL,1.8F,.65F);
@@ -131,9 +132,16 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private void clearSummons(ServerLevel w){
         for(UUID id:summons.keySet()){var e=w.getEntity(id);if(e instanceof EndFamilyDragon)e.discard();}
         summons.clear();
+        clearConstructs(w);
         // Vanilla breath clouds are removed when they belong to this encounter.
         for(var cloud:w.getEntitiesOfClass(AreaEffectCloud.class,getBoundingBox().inflate(96),c->c.getOwner()==this))cloud.discard();
         for(var shot:w.getEntitiesOfClass(DragonFireball.class,getBoundingBox().inflate(96),c->c.getOwner()==this))shot.discard();
+    }
+    private void clearConstructs(ServerLevel w){for(var id:constructs){var e=w.getEntity(id);if(e instanceof MotherBoneConstruct)e.discard();}constructs.clear();}
+    public void boneBroken(ServerLevel w,UUID id){constructs.remove(id);if(id.equals(grabConstruct))release(w);}
+    private MotherBoneConstruct construct(ServerLevel w,Vec3 at,int kind,int life){
+        constructs.removeIf(id->w.getEntity(id)==null);if(constructs.size()>=24)return null;
+        var e=MotherBoneConstruct.spawn(this,w,at,kind,life);if(e!=null)constructs.add(e.getUUID());return e;
     }
     private boolean loaded(ServerLevel w,AABB box){
         if(box.minY<w.getMinBuildHeight()||box.maxY>=w.getMaxBuildHeight())return false;
@@ -209,8 +217,9 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private void hold(ServerLevel w){
         if(grabbed==null)return;
         var p=w.getServer().getPlayerList().getPlayer(grabbed);
-        if(!valid(p)||age()>=grabUntil||p.isShiftKeyDown()){release(w);return;}
+        if(!valid(p)||age()>=grabUntil||p.isShiftKeyDown()&&skill()!=Skill.CAGE||grabConstruct!=null&&w.getEntity(grabConstruct)==null){release(w);return;}
         Vec3 at=skill()==Skill.JAWS?position().add(forward().scale(5)).add(0,2,0):holdAt;
+        if(skill()==Skill.CAGE&&p.position().distanceToSqr(at)<2.1*2.1)return;
         if(!sight(w,p.position(),at)||!loaded(w,p.getBoundingBox().move(at.subtract(p.position())))){release(w);return;}
         Vec3 d=at.subtract(p.position());p.setDeltaMovement(d.lengthSqr()<.09?Vec3.ZERO:d.normalize().scale(Math.min(.55,d.length()*.45)));p.hurtMarked=true;
         fx(w,bones(),p.position().add(0,1,0),4,.5);
@@ -218,7 +227,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private void release(ServerLevel w){
         if(grabbed!=null){escape.put(grabbed,w.getGameTime()+100);var p=w.getServer().getPlayerList().getPlayer(grabbed);
             if(p!=null&&p.level()==w){p.setDeltaMovement(Vec3.ZERO);p.hurtMarked=true;}}
-        grabbed=null;holdAt=null;
+        grabbed=null;holdAt=null;grabConstruct=null;
     }
     private void spawnPack(ServerLevel w){
         summons.entrySet().removeIf(e->e.getValue()<=w.getGameTime()||(w.getEntity(e.getKey())!=null&&!w.getEntity(e.getKey()).isAlive()));
@@ -255,14 +264,18 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     }
     private void cast(ServerLevel w){
         int t=age();Skill s=skill();
-        if(t<18&&t%4==0){ring(w,aim,s==Skill.BONE_HANDS?3:5,s==Skill.LIGHT?ParticleTypes.END_ROD:s==Skill.DARK?ParticleTypes.PORTAL:bones());}
+        if(t<18&&t%4==0){ring(w,aim,s==Skill.BONE_HANDS||s==Skill.CAGE?3:5,s==Skill.LIGHT?ParticleTypes.END_ROD:s==Skill.DARK?ParticleTypes.PORTAL:bones());}
         hold(w);
         switch(s){
             case AXE->{if(t==18){arc(w,6,-.1F,24,true,false);for(var p:targets(w))if(p.distanceToSqr(this)<36&&hasLineOfSight(p))p.addEffect(new MobEffectInstance(ModEffects.CUT,100));}}
             case HAMMER->{if(t==25){area(w,castOrigin,6,30,true,true);fx(w,bones(),castOrigin,45,2);}}
             case COMBO->{if(t==18)arc(w,6,0,18,true,false);if(t==40)area(w,castOrigin,6,32,true,true);}
-            case BONE_SPIKES,BONE_RAIN->{if(t>=22&&t<=48&&t%10==2){ring(w,aim,5,bones());fx(w,bones(),aim.add(0,1,0),55,2);area(w,aim,5,phase()>=3?30:24,true,false);}}
-            case BONE_HANDS->{if(t==20){area(w,aim,3,18,true,false);grab(w,false);}if(t>=20&&t%5==0)ring(w,aim,3,bones());}
+            case BONE_SPIKES,BONE_RAIN->{if(t>=22&&t<=48&&t%10==2){ring(w,aim,5,bones());fx(w,bones(),aim.add(0,1,0),55,2);
+                for(int i=0;i<4;i++){double a=i*Math.PI/2+t*.12;construct(w,aim.add(Math.cos(a)*2.5,0,Math.sin(a)*2.5),MotherBoneConstruct.SPIKE,20);}
+                area(w,aim,5,phase()>=3?30:24,true,false);}}
+            case BONE_HANDS,CAGE->{if(t==20){var bone=construct(w,aim,s==Skill.CAGE?MotherBoneConstruct.CAGE:MotherBoneConstruct.HANDS,45);
+                if(bone!=null){if(s==Skill.BONE_HANDS)area(w,aim,3,18,true,false);grab(w,false);if(grabbed!=null)grabConstruct=bone.getUUID();}}
+                if(t>=20&&t%5==0)ring(w,aim,3,bones());}
             case LIGHT->{if(t==24){for(int i=0;i<4;i++){var dir=castForward.yRot(i*(float)Math.PI/2);for(int k=1;k<=24;k++)fx(w,ParticleTypes.END_ROD,castOrigin.add(dir.scale(k)).add(0,1.2,0),2,.15);}
                 for(var p:targets(w)){var d=p.position().subtract(castOrigin);if(d.lengthSqr()<25*25&&Math.abs(d.y)<4&&hasLineOfSight(p)){
                     double dot=Math.abs(d.multiply(1,0,1).normalize().dot(castForward));if(dot<.14||dot>.98)hit(p,26,false,false);}}}}
@@ -310,9 +323,9 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             if(age()==30){flight(true);Vec3 at=safeHome(w,true);if(at!=null){setPos(at.x,at.y,at.z);form(true);}else flight(false);}
             if(age()>=65){if(dragon()){action(Skill.IDLE);rest=24;}else entityData.set(AGE,0);}return;
         }
-        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);setDeltaMovement(Vec3.ZERO);return;}
+        if(!fighting()||w.getDifficulty()==Difficulty.PEACEFUL){release(w);clearConstructs(w);setDeltaMovement(Vec3.ZERO);return;}
         ServerPlayer p=target(w);setTarget(p);
-        if(p==null){release(w);action(Skill.IDLE);setDeltaMovement(Vec3.ZERO);return;}
+        if(p==null){release(w);clearConstructs(w);action(Skill.IDLE);setDeltaMovement(Vec3.ZERO);return;}
         if(skill()!=Skill.IDLE){cast(w);return;}
         if(rest>0)rest--;else{choose(w,p);if(skill()!=Skill.IDLE)return;}
         if(dragon()){
