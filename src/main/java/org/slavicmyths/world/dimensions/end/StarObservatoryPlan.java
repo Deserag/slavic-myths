@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class StarObservatoryPlan {
     public static final int VERSION = 1, RADIUS = 125, BOTTOM = -65, TOP = 152, FLOOR_Y = 90;
-    public enum Material { LAND, ROCK, VEIN, BRICK, PURPLE, BRASS, GLASS, GLOW, WOOD, BOOKS, CHEST, DEVICE, LOCK, GATE, LADDER, TILE, COLUMN, DESK, LANTERN, FENCE, CYAN_GLASS }
+    public enum Material { LAND, ROCK, VEIN, BRICK, PURPLE, BRASS, GLASS, GLOW, WOOD, BOOKS, CHEST, DEVICE, LOCK, GATE, LADDER, TILE, COLUMN, DESK, LANTERN, FENCE, CYAN_GLASS, TRUNK, LEAVES }
     public enum Loot { ACADEMY, LIBRARY, RESEARCH, TECHNICAL, SPHERE, QUARTERS, SECRET }
     public record Point(int x,int y,int z) {}
     public record Cache(Point position,Loot loot) {}
@@ -32,13 +32,42 @@ public final class StarObservatoryPlan {
     private final long seed;
     public StarObservatoryPlan(long seed){this.seed=seed;}
     public int version(){return VERSION;}
-    public record Column(int x,int z,double r,double angle,int surface,int depth) {}
+    private record Lobe(int x,int z,double rx,double rz,int height,int depth,boolean summit) {}
+    private record Terrain(int surface,int depth) {}
+    private static final List<Lobe> LOBES=List.of(
+        new Lobe(0,0,66,61,47,63,true),
+        new Lobe(-67,31,34,28,10,37,false),
+        new Lobe(-37,55,18,26,10,31,false),
+        new Lobe(0,88,25,32,10,33,false),
+        new Lobe(63,0,32,32,7,39,false),
+        new Lobe(28,48,18,25,15,32,false));
+    private static final int[][] GARDEN={{-92,30},{-66,51},{-15,88},{15,88},{79,22}};
+    private Terrain terrain(int x,int z){
+        int surface=-1000,depth=-1;
+        for(var l:LOBES){
+            double dx=(x-l.x)/l.rx,dz=(z-l.z)/l.rz;
+            double a=Math.atan2(dz,dx),q=Math.hypot(dx,dz)/(1+.055*Math.sin(5*a)+.035*Math.cos(9*a));
+            if(q>1)continue;
+            double shoulder=l.summit?.54:.64;
+            double t=Math.max(0,Math.min(1,(q-shoulder)/(1-shoulder)));
+            int sy=l.height-(int)Math.round((l.summit?40:5)*Math.pow(t,.68));
+            int bottom=3+(int)((l.depth-3)*Math.pow(Math.max(0,1-q),.62))+(int)Math.floorMod(hash(Math.floorDiv(x,3),Math.floorDiv(z,3)),4);
+            surface=Math.max(surface,sy);depth=Math.max(depth,Math.min(65,bottom));
+        }
+        return new Terrain(surface,depth);
+    }
+    public record Column(int x,int z,double r,double angle,int surface,int depth,int treeBase,int treeHeight,double treeDist) {}
     public Column column(int x,int z){
-        double r=Math.hypot(x,z), a=Math.atan2(z,x);
-        double edge=116+4*Math.sin(5*a)+3*Math.cos(9*a);
-        int surface=(int)Math.round(47*Math.pow(Math.max(0,1-r/edge),1.25));
-        int depth=(int)(58*Math.pow(Math.max(0,1-r/edge),.68))+4+(int)Math.floorMod(hash(x/5,z/5),4);
-        return new Column(x,z,r,a,r<=edge?surface:-1000,depth);
+        var land=terrain(x,z);
+        int base=-1000,height=0;double distance=100;
+        for(var g:GARDEN){
+            double d=Math.hypot(x-g[0],z-g[1]);
+            if(d>5.5||d>=distance)continue;
+            var anchor=terrain(g[0],g[1]);
+            if(anchor.surface==-1000)continue;
+            distance=d;base=anchor.surface;height=7+(int)Math.floorMod(hash(g[0],g[1]),3);
+        }
+        return new Column(x,z,Math.hypot(x,z),Math.atan2(z,x),land.surface,land.depth,base,height,distance);
     }
     public Material material(Column c,int y){
         int x=c.x(),z=c.z(); double r=c.r(),a=c.angle();
@@ -50,7 +79,7 @@ public final class StarObservatoryPlan {
         int ramp=48-Math.min(38,Math.max(0,z-33));
         if(z>=33&&z<=104&&Math.abs(x)<=7){
             if(y==ramp)return Material.BRICK;
-            if(y==ramp+1&&Math.abs(x)==7)return Material.FENCE;
+            if(y==ramp+1&&Math.abs(x)==7)return Math.floorMod(z,9)==0?Material.COLUMN:Material.FENCE;
             if(y==ramp+2&&Math.abs(x)==7&&Math.floorMod(z,9)==0)return Material.LANTERN;
             if(y>ramp)return null;
             if(y<ramp&&y>=ramp-4)return Material.ROCK;
@@ -100,7 +129,7 @@ public final class StarObservatoryPlan {
             if(y==24){int px=x-63;return side<=19&&(Math.abs(px)<=1||Math.abs(z)<=1||Math.abs(Math.abs(px)-Math.abs(z))<=1||Math.abs(side-16)<=1)?Material.TILE:Material.BRICK;}
             if(y>=21&&y<24)return Material.BRICK;
             if(y<21&&side>=19)return Material.COLUMN;
-            if(side>=21&&y==25)return Material.FENCE;
+            if(side>=21&&y==25)return Math.floorMod(x+z,9)==0?Material.COLUMN:Material.FENCE;
             if(side>=21&&y==26&&Math.floorMod(x+z,9)==0)return Material.LANTERN;
             return null;
         }
@@ -133,7 +162,7 @@ public final class StarObservatoryPlan {
         // Layered exterior galleries and cream ribs, beneath the dome and around the sphere hall.
         if(r>35&&r<=40&&y>=44&&y<=108){
             if(y==48||y==68||y==88||y==106)return Material.BRICK;
-            if((y==49||y==69||y==89||y==107)&&r>=39)return Material.FENCE;
+            if((y==49||y==69||y==89||y==107)&&r>=39)return Math.abs(Math.sin(a*6))<.09?Material.COLUMN:Material.FENCE;
             if((y==50||y==70||y==90||y==108)&&r>=39&&Math.abs(Math.sin(a*6))<.09)return Material.LANTERN;
             if(Math.abs(Math.sin(a*6))<.10&&r<=38&&y>=45&&y<=105)return Material.COLUMN;
             if(r<=38&&(y==47||y==67||y==87||y==105))return Material.TILE;
@@ -154,13 +183,18 @@ public final class StarObservatoryPlan {
             if(y>=49&&y<=106&&r>=31){
                 if(z>0&&Math.abs(x)<=5&&y<=56)return null;
                 if(x>0&&Math.abs(z)<=4&&y<=56)return null;
-                if(x>0&&y>=69&&y<=85&&Math.abs(z)<=Math.min(11,86-y))return null;
+                if(y>=69&&y<=85){int arch=Math.min(13,86-y);if((x>0&&Math.abs(z)<=arch)||(z>0&&Math.abs(x)<=arch))return null;}
                 int h=Math.floorMod(y-49,20);
                 double bay=Math.abs(Math.sin(a*6));
                 if(h==18||h==19)return Material.BRICK;
                 if(bay<.13)return Material.COLUMN;
-                if(h>=3&&h<=17&&bay>.33+(h>13?(h-13)*.11:0))return bay>.91&&h%5==0?Material.GLOW:Material.GLASS;
-                if(h==2||h==16||bay<.22)return Material.BRICK;
+                double distance=Math.abs(Math.cos(a*6));
+                double width=h<=12?.48:Math.max(.06,.48-(h-12)*.095);
+                if(h>=3&&h<=17&&distance<width+.13){
+                    if(distance>=width||h==3||h==17)return Material.BRICK;
+                    return distance<.10&&h%5==0?Material.GLOW:Material.GLASS;
+                }
+                if(h==2||bay<.22)return Material.BRICK;
                 return Material.PURPLE;
             }
             if(y>=49&&y<=106&&r>=10&&r<=18){
@@ -217,10 +251,21 @@ public final class StarObservatoryPlan {
             if(z==5)return Math.abs(x)<=1&&y>=-11&&y<=-8?Material.GATE:Material.BRICK;
             return null;
         }
-        // Island mass, broken terraces and coherent vertical luminous seams.
+        // Contiguous foundations on the steep summit. The vault and shaft are resolved above.
+        if(r<=35&&y>c.surface()&&y>=0&&y<=47)return y>=45?Material.BRICK:Material.ROCK;
+        // Seeded small gardens on the lower ledges, using existing End vegetation.
+        if(c.treeBase()!=-1000){
+            int h=y-c.treeBase();
+            if(c.treeDist()<1.2&&h>=1&&h<=c.treeHeight())return Material.TRUNK;
+            if(h>=c.treeHeight()-3&&h<=c.treeHeight()+2){
+                double cap=Math.sqrt(c.treeDist()*c.treeDist()+Math.pow((h-c.treeHeight()+.4)*1.5,2));
+                if(cap<=5.4&&Math.floorMod(hash(x,z)^y,13)!=0)return Material.LEAVES;
+            }
+        }
+        // Separate irregular shelves and a dark, tapered summit cliff rather than a flat disk.
         if(c.surface()!=-1000&&y<=c.surface()&&y>=-c.depth()){
-            if(y>=c.surface()-2)return Material.LAND;
-            if(Math.floorMod(hash(x/3,z/3),47)==0&&y<c.surface()-5)return Material.VEIN;
+            if(y>=c.surface()-2&&(c.surface()<=15||c.surface()>=45))return Material.LAND;
+            if(Math.floorMod(hash(Math.floorDiv(x,3),Math.floorDiv(z,3)),37)==0&&y<c.surface()-3)return Material.VEIN;
             return Material.ROCK;
         }
         return null;

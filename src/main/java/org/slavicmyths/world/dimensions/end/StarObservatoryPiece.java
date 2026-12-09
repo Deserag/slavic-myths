@@ -57,6 +57,8 @@ public final class StarObservatoryPiece extends StructurePiece {
             case LANTERN -> LighthouseBlocks.LANTERN.get().defaultBlockState();
             case FENCE -> StarObservatoryBlocks.BRASS_FENCE.get().defaultBlockState();
             case CYAN_GLASS -> StarObservatoryBlocks.CYAN_GLASS.get().defaultBlockState();
+            case TRUNK -> CelestialGroveBlocks.LOG.get().defaultBlockState();
+            case LEAVES -> CelestialGroveBlocks.SPIRE_LEAVES.get().defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true);
             case LADDER -> Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING,Direction.EAST);
         };
     }
