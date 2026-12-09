@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "nether",
+  "section": "bosses",
+  "title": "tales.entry.cursed_mytar.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:cursed_mytar"
+  ],
+  "advancements": [],
+  "links": []
+}

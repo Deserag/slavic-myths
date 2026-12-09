@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "seasonal",
+  "section": "rites",
+  "title": "tales.entry.dozhinnik.title",
+  "icon": "minecraft:wheat",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:dozhinnik"
+  ],
+  "advancements": [],
+  "links": []
+}

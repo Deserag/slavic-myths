@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "desert",
+  "section": "landmarks",
+  "title": "tales.entry.place_lost_oasis.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:lost_oasis"
+  ],
+  "advancements": [],
+  "links": []
+}

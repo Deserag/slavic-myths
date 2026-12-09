@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.storm_idol.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:storm_idol"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "higher_mor",
+  "section": "landmarks",
+  "title": "tales.entry.place_morovoy_fire_zmey_arena.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:morovoy_fire_zmey_arena"
+  ],
+  "advancements": [],
+  "links": []
+}

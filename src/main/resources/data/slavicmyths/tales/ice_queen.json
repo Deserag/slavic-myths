@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "winter",
+  "section": "bosses",
+  "title": "tales.entry.ice_queen.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ice_queen"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -33,8 +33,8 @@ public final class TaleScreen extends Screen {
     private Component deedContent;
     private final UiText.Layout deedLayout=new UiText.Layout();
     public static void clear(){snapshot=new CompoundTag();discoveryReady=0;lastLocation=null;lastExpanded.clear();lastSidebar=true;lastFullscreen=lastTree=false;lastQuery=lastDeed=lastGroup="";lastNavOffset=lastTextOffset=0;}
-    private static final String[] PARTS={"tales","creatures","people","places","crafts","nature","quests","deeds"};
-    private record Entry(String id,String part,String chapter,String section,String title,String icon,String entity,int initial,List<String> links,List<String> recipes){}
+    private static final String[] PARTS={"tales","creatures","people","places","equipment","crafts","development","nature","quests","deeds"};
+    private record Entry(String id,String part,String chapter,String section,String title,String icon,String entity,int initial,List<String> links,List<String> recipes,List<String> items,boolean reference){}
     private record Location(String part,String chapter,String section,String entry,int page){}
     private final Map<String,Location> saved=new HashMap<>();private final Deque<Location> history=new ArrayDeque<>(),forward=new ArrayDeque<>();
     private List<Entry> entries=List.of();
@@ -69,10 +69,10 @@ public final class TaleScreen extends Screen {
             List<Entry> list=new ArrayList<>();entriesById.clear();
             for(Tag raw:snapshot.getList("Catalog",10)){
                 CompoundTag n=(CompoundTag)raw;
-                List<String> links=new ArrayList<>(),recipes=new ArrayList<>();
+                List<String> links=new ArrayList<>(),recipes=new ArrayList<>(),items=new ArrayList<>();
                 for(Tag r:n.getList("Links",8))links.add(r.getAsString());
-                for(Tag r:n.getList("Recipes",8))recipes.add(r.getAsString());
-                Entry entry=new Entry(n.getString("Id"),n.getString("Part"),n.getString("Chapter"),n.getString("Section"),n.getString("Title"),n.getString("Icon"),n.getString("Entity"),n.getInt("Initial"),List.copyOf(links),List.copyOf(recipes));
+                for(Tag r:n.getList("Recipes",8))recipes.add(r.getAsString());for(Tag r:n.getList("Items",8))items.add(r.getAsString());
+                Entry entry=new Entry(n.getString("Id"),n.getString("Part"),n.getString("Chapter"),n.getString("Section"),n.getString("Title"),n.getString("Icon"),n.getString("Entity"),n.getInt("Initial"),List.copyOf(links),List.copyOf(recipes),List.copyOf(items),n.getBoolean("Reference"));
                 list.add(entry);entriesById.put(entry.id,entry);
             }
             entries=List.copyOf(list);
@@ -85,8 +85,8 @@ public final class TaleScreen extends Screen {
         }
         if(catalogChanged||advancementsChanged)icons.clear();
         int unlocked=0;var progress=snapshot.getCompound("Entries");
-        for(Entry entry:entries)if(progress.getCompound(entry.id).getInt("Stage")>=2)unlocked++;
-        countLabel=Component.translatable("tales.count_short",unlocked,entries.size());
+        int total=0;for(Entry entry:entries)if(!entry.reference){total++;if(progress.getCompound(entry.id).getInt("Stage")>=2)unlocked++;}
+        countLabel=Component.translatable("tales.count_short",unlocked,total);
     }
     private Entry current(){return entriesById.get(selected);}
     private int stage(Entry e){return Math.max(e.initial,Math.clamp(snapshot.getCompound("Entries").getCompound(e.id).getInt("Stage"),0,4));}
@@ -94,7 +94,7 @@ public final class TaleScreen extends Screen {
     private void restore(Location l){releaseIllustration();part=l.part;chapter=l.chapter;section=l.section;selected=l.entry;page=l.page;textOffset=navOffset=0;map=snapshot.getCompound("Hints").contains(selected);recipeIndex=-1;init();}
     private void remember(){forward.clear();history.push(location());if(history.size()>64)history.removeLast();}
     private void choosePart(String p){query="";deedGroup="";panX=panY=0;saved.put(part,location());remember();restore(saved.getOrDefault(p,new Location(p,"","","",1)));}
-    private void select(Entry e){releaseIllustration();remember();part=e.part;chapter=e.chapter;section=e.section;selected=e.id;page=1;textOffset=0;map=snapshot.getCompound("Hints").contains(e.id);recipeIndex=-1;PacketDistributor.sendToServer(new TaleNetwork.Read(e.id));sound("book.page");init();}
+    private void select(Entry e){releaseIllustration();remember();part=e.part;chapter=e.chapter;section=e.section;selected=e.id;page=1;textOffset=0;map=snapshot.getCompound("Hints").contains(e.id);recipeIndex=-1;if(!e.reference)PacketDistributor.sendToServer(new TaleNetwork.Read(e.id));sound("book.page");init();}
     private Component heading(String type,String key){return Component.translatable("tales."+type+"."+key);}
     private boolean portrait(){var e=current();return sidebar&&!part.equals("deeds")&&e!=null&&stage(e)>=2&&h>=320&&navWidth>=140;}
     private int rows(){return Math.max(1,(h-87-(portrait()?85:0))/18);}
@@ -133,7 +133,7 @@ public final class TaleScreen extends Screen {
                     if(q.hasUUID("Marker")){var marker=q.getUUID("Marker");button(rx+cell+4,top+h-49,cell,20,Component.translatable("guides.track"),true,()->org.slavicmyths.navigation.NavigationNetwork.request(org.slavicmyths.navigation.NavigationNetwork.Action.TRACK,marker,0,true));button(rx+(cell+4)*2,top+h-49,cell,20,Component.translatable("guides.untrack"),true,()->org.slavicmyths.navigation.NavigationNetwork.request(org.slavicmyths.navigation.NavigationNetwork.Action.STOP,marker,0,false));}
                 }else{button(rx,top+h-49,Math.min(rw,160),20,Component.translatable("navigation.search.open"),true,()->{map=!map;textOffset=0;});}
             }
-            else if(stage(e)>=3&&!e.recipes.isEmpty()){button(rx,top+h-49,Math.min(rw,150),20,Component.translatable("tales.recipe.open"),true,()->{recipeIndex=recipeIndex+1>=e.recipes.size()?-1:recipeIndex+1;textOffset=0;});}
+            else if((e.reference||stage(e)>=3)&&!e.recipes.isEmpty()){int bw=Math.max(24,(rw-8)/3);button(rx,top+h-49,bw,20,Component.literal("‹"),recipeIndex>=0,()->{recipeIndex--;textOffset=0;init();});button(rx+bw+4,top+h-49,bw,20,Component.translatable(recipeIndex<0?"tales.recipe.open":"tales.recipe.back"),true,()->{recipeIndex=recipeIndex<0?0:-1;textOffset=0;init();});button(rx+2*(bw+4),top+h-49,Math.max(20,rw-2*(bw+4)),20,Component.literal("›"),recipeIndex+1<e.recipes.size(),()->{recipeIndex++;textOffset=0;init();});}
             else if(!e.links.isEmpty()){String link=e.links.get(0);Entry target=entriesById.get(link);if(target!=null)button(rx,top+h-49,Math.min(rw,150),20,Component.translatable(target.title),true,()->select(target));}
         }
     }
@@ -145,7 +145,7 @@ public final class TaleScreen extends Screen {
         var rows=new ArrayList<NavRow>();
         for(String category:PARTS){
             if(!query.isBlank()){
-                boolean matches=category.equals("deeds")?nodes.values().stream().anyMatch(n->UiSearch.matches(query,component(n.getString("Title")).getString()+" "+component(n.getString("Description")).getString())):entries.stream().anyMatch(e->e.part.equals(category)&&UiSearch.matches(query,Component.translatable(e.title).getString()+" "+heading("chapter",e.chapter).getString()));
+                boolean matches=category.equals("deeds")?nodes.values().stream().anyMatch(n->UiSearch.matches(query,component(n.getString("Title")).getString()+" "+component(n.getString("Description")).getString())):entries.stream().anyMatch(e->e.part.equals(category)&&matches(e));
                 if(!matches)continue;
             }
             boolean open=category.equals(part)&&expanded.contains(category)||!query.isBlank();
@@ -163,11 +163,14 @@ public final class TaleScreen extends Screen {
                         rows.add(new NavRow(Component.literal(node.getBoolean("Done")?"    ● ":"    ○ ").append(label),selectedDeed.equals(id),()->{part="deeds";selectedDeed=id;deedContent=null;textOffset=0;init();}));
                     }
                 }
-            }else for(Entry entry:entries){
-                if(!entry.part.equals(category)||entry.id.equals("slavicmyths:cleansing_knowledge")&&stage(entry)==0)continue;
-                Component label=Component.translatable(entry.title);
-                if(!query.isBlank()&&!UiSearch.matches(query,label.getString()+" "+heading("chapter",entry.chapter).getString()))continue;
-                rows.add(new NavRow(Component.literal(stage(entry)>=2?"  ● ":"  ○ ").append(label),selected.equals(entry.id),()->select(entry)));
+            }else{
+                var chapters=new TreeMap<String,List<Entry>>();
+                for(Entry entry:entries)if(entry.part.equals(category)&&!(entry.id.equals("slavicmyths:cleansing_knowledge")&&stage(entry)==0)&&matches(entry))chapters.computeIfAbsent(entry.chapter,k->new ArrayList<>()).add(entry);
+                for(var group:chapters.entrySet()){
+                    String key=category+"/"+group.getKey();boolean chapterOpen=!query.isBlank()||expanded.contains(key)||category.equals(part)&&chapter.equals(group.getKey());
+                    rows.add(new NavRow(Component.literal(chapterOpen?"  ▾ ":"  ▸ ").append(heading("chapter",group.getKey())),category.equals(part)&&chapter.equals(group.getKey()),()->{if(chapterOpen){expanded.remove(key);if(category.equals(part)&&chapter.equals(group.getKey()))chapter="";}else expanded.add(key);rebuildNavigation();}));
+                    if(chapterOpen)for(Entry entry:group.getValue())rows.add(new NavRow(Component.literal(entry.reference?"    · ":stage(entry)>=2?"    ● ":"    ○ ").append(entryLabel(entry)),selected.equals(entry.id),()->select(entry)));
+                }
             }
         }
         navOffset=Math.clamp(navOffset,0,Math.max(0,rows.size()-rows()));
@@ -177,6 +180,8 @@ public final class TaleScreen extends Screen {
             widget.setTooltip(Tooltip.create(row.label));navigation.add(widget);addRenderableWidget(widget);
         }
     }
+    private Component entryLabel(Entry e){var label=Component.translatable(e.title);if(!e.items.isEmpty()){String n=e.id.substring(e.id.lastIndexOf('_')+1);label.append(" · ").append(n.replaceFirst("^0+(?!$)",""));}return label;}
+    private boolean matches(Entry e){if(query.isBlank())return true;String name=entryLabel(e).getString()+" "+heading("chapter",e.chapter).getString()+" "+e.id;if(UiSearch.matches(query,name))return true;for(String item:e.items)if(UiSearch.matches(query,icon(item).getHoverName().getString()+" "+item))return true;return false;}
     private int contentX(){return left+(sidebar?navWidth+20:14);}
     private int contentWidth(){return Math.max(30,left+w-14-contentX());}
     private int treeHeight(){return Math.max(24,h-155);}
@@ -194,9 +199,10 @@ public final class TaleScreen extends Screen {
         Entry e=current();
         if(e==null)return Component.translatable(part.equals("quests")?"tales.quest.none":"tales.locked");
         if(stage(e)==0)return Component.translatable("tales.locked");
-        if(recipeIndex>=0&&recipeIndex<e.recipes.size())return TaleRecipeText.display(snapshot.getCompound("Recipes").getString(e.recipes.get(recipeIndex)));
+        if(recipeIndex>=0&&recipeIndex<e.recipes.size())return Component.translatable("tales.recipe.counter",recipeIndex+1,e.recipes.size()).append("\n\n").append(TaleRecipeText.display(snapshot.getCompound("Recipes").getString(e.recipes.get(recipeIndex))));
+        if(!e.items.isEmpty()){var out=Component.translatable("tales.catalog.items");for(String item:e.items)out.append("\n\n• ").append(icon(item).getHoverName());return out;}
         String suffix=switch(page){case 2->"discovered";case 3->"studied";case 4->"verified";default->"rumor";};
-        Component content=Component.translatable("tales.entry."+e.id.split(":",2)[1]+"."+suffix);
+        String contentKey="tales.entry."+e.id.split(":",2)[1]+"."+suffix;Component content=net.minecraft.locale.Language.getInstance().has(contentKey)?Component.translatable(contentKey):!e.entity.isEmpty()?Component.translatable("tales.catalog.entity",entryLabel(e)):Component.translatable("tales.locked");
         if(e.id.equals("slavicmyths:yaga_search")){
             var search=snapshot.getCompound("YagaSearch");String status=search.getString("Status");
             var text=Component.translatable("yaga.search.status."+(status.isEmpty()?"AVAILABLE":status));
@@ -224,8 +230,8 @@ public final class TaleScreen extends Screen {
         g.drawString(font,font.plainSubstrByWidth(title.getString(),Math.max(20,w-140)),left+59,top+9,FolkUi.GOLD,false);
         int rx=contentX(),rw=contentWidth();
         if(part.equals("deeds"))renderDeeds(g,rx,rw,mx,my);else{
-            Entry e=current();Component subtitle=e==null?heading("part",part):Component.translatable(e.title);FolkUi.text(g,font,subtitle,rx,top+54,rw,FolkUi.RED,2,subtitleLayout);
-            if(e!=null){Component state=Component.translatable("tales.stage."+Math.max(1,page));if(snapshot.getCompound("Entries").getCompound(e.id).getBoolean("Defeated"))state=state.copy().append(" · ").append(Component.translatable("tales.defeated"));FolkUi.text(g,font,state,rx,top+78,rw,FolkUi.GREEN,2,stateLayout);if(map)renderMap(g,e,rx,rw);else{List<FormattedCharSequence> lines=textLines();int count=Math.max(1,(textBottom()-textTop())/12);textOffset=Math.clamp(textOffset,0,Math.max(0,lines.size()-count));g.enableScissor(rx,textTop(),rx+rw,textBottom());for(int i=0;i<count&&textOffset+i<lines.size();i++)g.drawString(font,lines.get(textOffset+i),rx,textTop()+i*12,FolkUi.INK,false);g.disableScissor();if(lines.size()>count){int track=Math.max(1,textBottom()-textTop()),thumb=Math.max(8,track*count/lines.size()),at=(track-thumb)*textOffset/Math.max(1,lines.size()-count);g.fill(rx+rw-2,textTop()+at,rx+rw,textTop()+at+thumb,FolkUi.RED);}}
+            Entry e=current();Component subtitle=e==null?heading("part",part):entryLabel(e);FolkUi.text(g,font,subtitle,rx,top+54,rw,FolkUi.RED,2,subtitleLayout);
+            if(e!=null){Component state=Component.translatable(e.reference?"tales.reference":"tales.stage."+Math.max(1,page));if(snapshot.getCompound("Entries").getCompound(e.id).getBoolean("Defeated"))state=state.copy().append(" · ").append(Component.translatable("tales.defeated"));FolkUi.text(g,font,state,rx,top+78,rw,FolkUi.GREEN,2,stateLayout);if(map)renderMap(g,e,rx,rw);else{List<FormattedCharSequence> lines=textLines();int count=Math.max(1,(textBottom()-textTop())/12);textOffset=Math.clamp(textOffset,0,Math.max(0,lines.size()-count));g.enableScissor(rx,textTop(),rx+rw,textBottom());for(int i=0;i<count&&textOffset+i<lines.size();i++)g.drawString(font,lines.get(textOffset+i),rx,textTop()+i*12,FolkUi.INK,false);g.disableScissor();if(lines.size()>count){int track=Math.max(1,textBottom()-textTop()),thumb=Math.max(8,track*count/lines.size()),at=(track-thumb)*textOffset/Math.max(1,lines.size()-count);g.fill(rx+rw-2,textTop()+at,rx+rw,textTop()+at+thumb,FolkUi.RED);}}
                 g.drawCenteredString(font,Component.translatable("tales.page",page,Math.max(1,stage(e))),rx+rw/2,top+h-18,FolkUi.INK);
             }else{FolkUi.text(g,font,heading("part",part),rx,top+99,rw,FolkUi.INK,4);if(part.equals("quests")){var q=snapshot.getCompound("Quests");FolkUi.text(g,font,Component.translatable(q.getString("YagaActive").isEmpty()?"tales.quest.none":q.getString("YagaActive")),rx,top+130,rw,FolkUi.INK,5);FolkUi.text(g,font,Component.translatable("tales.quest.progress",q.getInt("YagaStage")),rx,top+165,rw,FolkUi.GREEN,3);}}
         }

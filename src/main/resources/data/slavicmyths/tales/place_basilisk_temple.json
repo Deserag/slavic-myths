@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "badlands",
+  "section": "landmarks",
+  "title": "tales.entry.place_basilisk_temple.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:basilisk_temple"
+  ],
+  "advancements": [],
+  "links": []
+}

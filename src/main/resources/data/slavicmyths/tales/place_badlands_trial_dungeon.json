@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "badlands",
+  "section": "landmarks",
+  "title": "tales.entry.place_badlands_trial_dungeon.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:badlands_trial_dungeon"
+  ],
+  "advancements": [],
+  "links": []
+}
