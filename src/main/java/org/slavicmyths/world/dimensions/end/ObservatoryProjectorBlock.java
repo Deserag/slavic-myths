@@ -40,7 +40,10 @@ public final class ObservatoryProjectorBlock extends Block implements EntityBloc
         public Tile(BlockPos pos,BlockState state){super(StarObservatoryBlocks.PROJECTOR_TILE.get(),pos,state);}
         public void bind(BlockPos center,int slot){origin=center.immutable();index=slot;setChanged();}
         private void tickResident(ServerLevel level){
-            if(index!=2||origin==null||level.getGameTime()%40!=0)return;
+            if(level.getGameTime()%40==0)trySpawnResident(level);
+        }
+        private void trySpawnResident(ServerLevel level){
+            if(index!=2||origin==null)return;
             var expected=StarObservatoryPlan.DEVICES.get(2);
             if(!worldPosition.equals(origin.offset(expected.x(),expected.y(),expected.z())))return;
             var ledger=Progress.get(level);

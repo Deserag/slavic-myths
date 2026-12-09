@@ -23,7 +23,7 @@ final class StarCombat {
     private Cast cast;
     private int delay=12;
     private StarSkill last=StarSkill.NONE;
-    private static final class Cast {
+    static final class Cast {
         final StarSkill skill;final Vec3 origin,aim;final UUID target;final List<Vec3> marks=new ArrayList<>();
         final Set<UUID> hits=new HashSet<>();final List<Integer> meteorVisuals=new ArrayList<>(),echoVisuals=new ArrayList<>();int tick;Vec3 followAim;
         Cast(StarSkill s,Vec3 origin,Vec3 aim,UUID target){skill=s;this.origin=origin;this.aim=aim;this.target=target;}
@@ -49,7 +49,7 @@ final class StarCombat {
         if(d.length()>16)d=d.normalize().scale(16);
         return h.add(d.x,.15,d.z);
     }
-    private Cast begin(StarSkill s,Player p){
+    Cast begin(StarSkill s,Player p){
         var c=new Cast(s,boss.position(),p.position().add(0,p.getBbHeight()*.5,0),p.getUUID());
         Vec3 ground=floor(p.position());
         if(s==StarSkill.METEORS){for(int i=0;i<6;i++)c.marks.add(floor(ground.add(Math.cos(i*2.399)*Math.min(i,4),0,Math.sin(i*2.399)*Math.min(i,4))));}
@@ -72,11 +72,14 @@ final class StarCombat {
             var s=choose(w,target);if(s==StarSkill.NONE){delay=5;return;}
             cast=begin(s,target);cooldown.put(s,w.getGameTime()+s.cooldown);last=s;
         }
-        var c=cast;int t=++c.tick;boss.publish(c.skill,t);
+        var c=cast;advanceCast(w,c);
+        if(c.tick>=c.skill.duration){cast=null;boss.publish(StarSkill.NONE,0);delay=boss.phase()==3?5:boss.phase()==2?9:13;}
+    }
+    void advanceCast(ServerLevel w,Cast c){
+        ++c.tick;boss.publish(c.skill,c.tick);
         c.meteorVisuals.clear();c.echoVisuals.clear();
         advance(w,c);
         boss.publishVisuals(c.meteorVisuals.stream().mapToInt(Integer::intValue).toArray(),c.echoVisuals.stream().mapToInt(Integer::intValue).toArray());
-        if(t>=c.skill.duration){cast=null;boss.publish(StarSkill.NONE,0);delay=boss.phase()==3?5:boss.phase()==2?9:13;}
     }
     private List<Player> players(ServerLevel w){return w.players().stream().filter(boss::eligible).map(p->(Player)p).toList();}
     private Vec3 source(){return boss.position().add(0,2.4,0);}
