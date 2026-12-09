@@ -45,7 +45,7 @@ public final class StargazerQaTests {
             check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"observatory exceeds build height");
             check(!world.isEmptyBlock(center.offset(-7,-1,0))&&world.isEmptyBlock(center.offset(-7,1,0)),"boss arena obstructed");
             System.out.println("OBSERVATORY_QA_PASS physical native structure seed="+world.getSeed()+" chunk="+cp+" sampled="+sampled+" bbox="+piece.getBoundingBox());
-            org.slavicmyths.entity.boss.end.stargazer.StarNativeQA.run(world,origin,(ObservatoryProjectorBlock.Tile)world.getBlockEntity(center));
+            StarNativeQA.run(world,origin,(ObservatoryProjectorBlock.Tile)world.getBlockEntity(center));
             t.succeed();return;
         }
         throw new GameTestAssertException("No accepted observatory in bounded 21x21 placement grid seed="+world.getSeed()+" sampled="+sampled);

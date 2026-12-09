@@ -1,4 +1,6 @@
-package org.slavicmyths.entity.boss.end.stargazer;
+package org.slavicmyths.hellqa;
+
+import org.slavicmyths.entity.boss.end.stargazer.*;
 
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -51,6 +53,13 @@ public final class StarNativeQA {
             boss.aiStep();check(boss.getTarget()==p,"provocation did not engage");
             boss.setHealth(1400);boss.aiStep();check(boss.phase()==2,"phase II");
             boss.setHealth(600);boss.aiStep();check(boss.phase()==3,"phase III");
+            // The test mod must not share a package with the production module.
+            var controllerClass=Class.forName("org.slavicmyths.entity.boss.end.stargazer.StarCombat");
+            var castClass=Class.forName(controllerClass.getName()+"$Cast");
+            var constructor=controllerClass.getDeclaredConstructor(Stargazer.class);constructor.setAccessible(true);
+            var begin=controllerClass.getDeclaredMethod("begin",StarSkill.class,net.minecraft.world.entity.player.Player.class);begin.setAccessible(true);
+            var advance=controllerClass.getDeclaredMethod("advanceCast",ServerLevel.class,castClass);advance.setAccessible(true);
+            var publish=Stargazer.class.getDeclaredMethod("publish",StarSkill.class,int.class);publish.setAccessible(true);
             int casts=0,damaging=0;
             Vec3 from=home.add(-7,0,0),target=home.add(-3,0,0);
             for(var skill:StarSkill.values())if(skill!=StarSkill.NONE){
@@ -58,12 +67,12 @@ public final class StarNativeQA {
                 p.removeAllEffects();p.setHealth(1000);p.setDeltaMovement(Vec3.ZERO);p.invulnerableTime=0;
                 p.moveTo(skill==StarSkill.DASH?home.add(5,0,4):target);
                 Vec3 before=p.position();
-                var controller=new StarCombat(boss);var cast=controller.begin(skill,p);
+                var controller=constructor.newInstance(boss);var cast=begin.invoke(controller,skill,p);
                 boolean visual=false,echo=false,satellite=false;
                 for(int tick=0;tick<skill.duration;tick++){
                     // The rapid combo must work under real vanilla immunity without resetting the timer.
                     if(skill!=StarSkill.COMBO)p.invulnerableTime=0;
-                    controller.advanceCast(w,cast);
+                    advance.invoke(controller,w,cast);
                     if(tick+1<skill.windup)check(p.getHealth()==1000,"damage before telegraph "+skill);
                     visual|=boss.meteors().length>0;echo|=boss.echoes().length>0;satellite|=boss.satellites().length>0;
                 }
@@ -77,7 +86,7 @@ public final class StarNativeQA {
                 if(skill==StarSkill.ECLIPSE)check(echo&&p.hasEffect(MobEffects.DARKNESS),"eclipse silhouettes or darkness missing");
                 if(skill==StarSkill.METEORS||skill==StarSkill.GREAT_METEOR||skill==StarSkill.APOCALYPSE)check(visual,"meteor visual missing");
                 if(skill==StarSkill.ORBITS)check(satellite,"satellite positions absent");
-                boss.publish(StarSkill.NONE,0);check(boss.meteors().length==0&&boss.echoes().length==0&&boss.satellites().length==0,"cast visual cleanup");
+                publish.invoke(boss,StarSkill.NONE,0);check(boss.meteors().length==0&&boss.echoes().length==0&&boss.satellites().length==0,"cast visual cleanup");
                 casts++;System.out.println("STARGAZER_QA_SKILL "+skill+" actualLoss="+loss+" meteor="+visual+" echo="+echo+" satellite="+satellite);
             }
             check(casts==16,"not all 16 skill paths exercised");
