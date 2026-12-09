@@ -2,6 +2,7 @@ package org.slavicmyths.world.dimensions.end;
 
 import java.util.EnumMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -45,6 +46,7 @@ public final class SirinPalacePiece extends StructurePiece {
             case GLOW -> LighthouseBlocks.LUMINOUS_STONE.get().defaultBlockState();
             case GLASS -> Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
             case PINK_GLASS -> Blocks.PINK_STAINED_GLASS.defaultBlockState();
+            case ASCENDING_STEP -> Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState();
             case GRASS -> Blocks.GRASS_BLOCK.defaultBlockState();
             case MOSS -> Blocks.MOSS_BLOCK.defaultBlockState();
             case SNOW -> Blocks.SNOW_BLOCK.defaultBlockState();
@@ -76,12 +78,17 @@ public final class SirinPalacePiece extends StructurePiece {
         };
         return s.hasProperty(BlockStateProperties.PERSISTENT)?s.setValue(BlockStateProperties.PERSISTENT,true):s;
     }
+    private static BlockState orient(BlockState state,SirinPalacePlan.Material m,SirinPalacePlan.Column c){
+        if(m!=SirinPalacePlan.Material.ASCENDING_STEP)return state;
+        Direction towardCenter=Math.abs(c.x())>=Math.abs(c.z())?(c.x()>0?Direction.WEST:Direction.EAST):(c.z()>0?Direction.NORTH:Direction.SOUTH);
+        return state.setValue(BlockStateProperties.HORIZONTAL_FACING,towardCenter);
+    }
     private final EnumMap<SirinPalacePlan.Material,BlockState> palette=new EnumMap<>(SirinPalacePlan.Material.class);
     private BlockState block(SirinPalacePlan.Material m){return palette.computeIfAbsent(m,SirinPalacePiece::state);}
     public SirinPalacePlan.Column manualColumn(int x,int z){return plan.column(x-origin.getX(),z-origin.getZ());}
     /** null means preserve; AIR means intentional interior clearance for manual generation only. */
     public BlockState manualState(SirinPalacePlan.Column c,int y){
-        int h=y-origin.getY();var m=plan.material(c,h);if(m!=null)return block(m);
+        int h=y-origin.getY();var m=plan.material(c,h);if(m!=null)return orient(block(m),m,c);
         if(h>=1&&h<=30&&c.r()>=SirinPalacePlan.RING_INNER&&c.r()<=SirinPalacePlan.RING_OUTER)return Blocks.AIR.defaultBlockState();
         if(h>=1&&h<=39&&c.towerR()<12)return Blocks.AIR.defaultBlockState();
         if(h>SirinPalacePlan.ARENA_Y&&h<=104&&c.r()<=SirinPalacePlan.ARENA_RADIUS)return Blocks.AIR.defaultBlockState();
@@ -103,7 +110,7 @@ public final class SirinPalacePiece extends StructurePiece {
                 for(int y=lo;y<=hi;y++){
                     var m=plan.material(column,y-origin.getY());if(m==null)continue;p.set(x,y,z);
                     if(!world.ensureCanWrite(p)||!world.getBlockState(p).isAir())continue;
-                    world.setBlock(p,states.get(m),2);
+                    world.setBlock(p,orient(states.get(m),m,column),2);
                     if(m==SirinPalacePlan.Material.WATER||m==SirinPalacePlan.Material.FLOWER||m==SirinPalacePlan.Material.CARPET)
                         world.getChunk(p).markPosForPostprocessing(p.immutable());
                 }
