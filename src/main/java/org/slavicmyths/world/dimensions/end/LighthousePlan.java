@@ -37,6 +37,18 @@ public final class LighthousePlan {
 
     /** Null means untouched air/native terrain; the generator never clears other islands. */
     public Material material(Column c,int y){
+        Material m=rawMaterial(c,y);
+        if(m==Material.CRYSTAL_UP||m==Material.CRYSTAL_DOWN||m==Material.LANTERN){
+            Material support=rawMaterial(c,y+(m==Material.CRYSTAL_DOWN?1:-1));
+            // Overlapping bridge/spiral/tower surfaces may mask a decorative footing.
+            // Suppress that decorative voxel instead of creating a floating attachment.
+            if(support==null||support==Material.CRYSTAL_UP||support==Material.CRYSTAL_DOWN
+                ||support==Material.LANTERN||support==Material.CORE)return null;
+        }
+        return m;
+    }
+
+    private Material rawMaterial(Column c,int y){
         int x=c.x(),z=c.z(); double r=c.r(),a=c.theta();
         if(y< BOTTOM||y>TOP||r>RADIUS)return null;
         Material tower=tower(c,y);
