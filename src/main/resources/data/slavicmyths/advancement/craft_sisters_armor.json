@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_sisters",
   "display": {
     "icon": {
       "id": "slavicmyths:gneteya_chestplate"

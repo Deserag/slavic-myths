@@ -1,0 +1,119 @@
+{
+  "parent": "slavicmyths:conquer_seas",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:tide_helmet"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.craft_marine_armor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.craft_marine_armor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tide_helmet": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:tide_helmet",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "abyss_chestplate": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:abyss_chestplate",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "storm_leggings": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:storm_leggings",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "waterwalk_boots": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "slavicmyths:waterwalk_boots",
+        "player": [
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "type_specific": {
+                  "type": "minecraft:player",
+                  "gamemode": "creative"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tide_helmet"
+    ],
+    [
+      "abyss_chestplate"
+    ],
+    [
+      "storm_leggings"
+    ],
+    [
+      "waterwalk_boots"
+    ]
+  ],
+  "rewards": {}
+}

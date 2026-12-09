@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:earth_world_bosses",
   "display": {
     "icon": {
       "id": "slavicmyths:earth_world_helmet"

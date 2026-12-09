@@ -84,6 +84,7 @@ public final class RegionalAdvancements {
         Map.entry("living_legend",List.of("defend_native_land","conquer_winter","conquer_desert","conquer_savanna","conquer_badlands","conquer_seas","conquer_depths","conquer_nether","conquer_bog_nav","conquer_mor","conquer_seasons","victory_lighthouse_guardian")),
         Map.entry("embodiment_of_tales",List.of("hero_brotherhood","friends_of_tales","wolf_companion","mor_story_complete","defeat_idolishche","defeat_marinka","defeat_skim","defeat_kartaus","defeat_kalin")),
         Map.entry("class_mastery",List.of("class_v","learn_twenty_skills")),
+        Map.entry("earth_world_bosses",List.of("defeat_gorynych","great_poloz_fall","victory_aspid","victory_deep_sea_serpent")),
         Map.entry("master_brewer",List.of("brew_classic_beers","brew_special_beers")),
         Map.entry("znakhar_master",List.of("znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","znakhar_reflection")),
         Map.entry("master_shipwright",List.of("raft_built","raft_launched","raft_cargo","ship_built","ship_launched"))

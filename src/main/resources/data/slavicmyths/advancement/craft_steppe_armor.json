@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_savanna",
   "display": {
     "icon": {
       "id": "slavicmyths:steppe_helmet"

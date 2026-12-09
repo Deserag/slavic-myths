@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_winter",
   "display": {
     "icon": {
       "id": "slavicmyths:snow_helmet"

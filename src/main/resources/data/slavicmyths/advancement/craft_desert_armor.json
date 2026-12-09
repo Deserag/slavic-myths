@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_desert",
   "display": {
     "icon": {
       "id": "slavicmyths:desert_helmet"

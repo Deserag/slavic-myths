@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_nether",
   "display": {
     "icon": {
       "id": "slavicmyths:zhara_helmet"

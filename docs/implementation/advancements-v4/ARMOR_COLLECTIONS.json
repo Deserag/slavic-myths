@@ -15,7 +15,8 @@
       "earth_world_chestplate",
       "earth_world_leggings",
       "earth_world_boots"
-    ]
+    ],
+    "parent": "earth_world_bosses"
   },
   {
     "id": "craft_sisters_armor",
@@ -33,7 +34,8 @@
       "gneteya_chestplate",
       "agneya_leggings",
       "tryaseya_boots"
-    ]
+    ],
+    "parent": "conquer_sisters"
   },
   {
     "id": "craft_snow_armor",
@@ -51,7 +53,8 @@
       "snow_chestplate",
       "snow_leggings",
       "snow_boots"
-    ]
+    ],
+    "parent": "conquer_winter"
   },
   {
     "id": "craft_desert_armor",
@@ -69,7 +72,8 @@
       "desert_chestplate",
       "desert_leggings",
       "desert_boots"
-    ]
+    ],
+    "parent": "conquer_desert"
   },
   {
     "id": "craft_steppe_armor",
@@ -87,7 +91,8 @@
       "steppe_chestplate",
       "steppe_leggings",
       "steppe_boots"
-    ]
+    ],
+    "parent": "conquer_savanna"
   },
   {
     "id": "craft_malachite_armor",
@@ -105,7 +110,8 @@
       "malachite_chestplate",
       "malachite_leggings",
       "malachite_boots"
-    ]
+    ],
+    "parent": "conquer_badlands"
   },
   {
     "id": "craft_zhara_armor",
@@ -123,6 +129,26 @@
       "zhara_chestplate",
       "zhara_leggings",
       "zhara_boots"
-    ]
+    ],
+    "parent": "conquer_nether"
+  },
+  {
+    "id": "craft_marine_armor",
+    "title": [
+      "Доспехи морских владык",
+      "Armor of the Sea Lords"
+    ],
+    "desc": [
+      "Самостоятельно изготовьте шлем прилива, нагрудник глубин, штормовые поножи и водоходные сапоги.",
+      "Craft all four pieces of the marine armor set yourself."
+    ],
+    "icon": "tide_helmet",
+    "recipes": [
+      "tide_helmet",
+      "abyss_chestplate",
+      "storm_leggings",
+      "waterwalk_boots"
+    ],
+    "parent": "conquer_seas"
   }
 ]

@@ -94,7 +94,7 @@ public final class TaleService {
     }
     private static void appendCriteria(ServerPlayer p,net.minecraft.advancements.AdvancementHolder a,net.minecraft.advancements.AdvancementProgress progress,CompoundTag n){
         String id=a.id().getPath();var requirements=org.slavicmyths.progression.RegionalAdvancements.COMPOSITES.get(id);
-        boolean manual=Set.of("farm_all_crops","znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","craft_earth_world","craft_sisters_armor","brew_classic_beers","brew_special_beers","znakhar_all_remedies","znakhar_ritual_mixtures","znakhar_supreme_vitality").contains(id);
+        boolean manual=Set.of("farm_all_crops","znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","craft_earth_world","craft_sisters_armor","craft_snow_armor","craft_desert_armor","craft_steppe_armor","craft_malachite_armor","craft_zhara_armor","craft_marine_armor","brew_classic_beers","brew_special_beers","znakhar_all_remedies","znakhar_ritual_mixtures","znakhar_supreme_vitality").contains(id);
         if(requirements==null&&!manual)return;
         var completed=new HashSet<String>();for(String key:progress.getCompletedCriteria())completed.add(key);
         n.putInt("CriteriaTotal",a.value().criteria().size());n.putInt("CriteriaDone",completed.size());

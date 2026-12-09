@@ -11,6 +11,7 @@ for s in sets:
     assert a['requirements']==[[x] for x in s['recipes']]
     assert set(a['criteria'])==set(s['recipes'])
     assert a['display']['frame']=='challenge'
+    assert a['parent']=='slavicmyths:'+s['parent']
     assert s['icon'] not in icons
     icons.add(s['icon'])
     assert (res/f"assets/slavicmyths/models/item/{s['icon']}.json").is_file()
@@ -28,7 +29,7 @@ print('v4 armor collection resource contract: PASS; runtime NOT RUN')
 
 # Five independent vanilla tabs, with preserved legacy root ID.
 roots = ["root","tab_exploration","tab_combat","tab_stories","tab_crafting"]
-parents = {"first_structure":"tab_exploration","meet_bandits":"tab_combat","tales_come_alive":"tab_stories","linen_woven":"tab_crafting","self_brewed_beer":"tab_crafting","first_ritual":"tab_crafting","craft_earth_world":"tab_crafting","craft_sisters_armor":"tab_crafting"}
+parents = {"first_structure":"tab_exploration","meet_bandits":"tab_combat","tales_come_alive":"tab_stories","linen_woven":"tab_crafting","self_brewed_beer":"tab_crafting","first_ritual":"tab_crafting"}
 folder = res/'data/slavicmyths/advancement'
 nodes = {p.stem: read(p) for p in folder.glob('*.json')}
 visible = {k for k, n in nodes.items() if 'display' in n}

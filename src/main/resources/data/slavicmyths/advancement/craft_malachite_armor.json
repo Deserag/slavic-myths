@@ -1,5 +1,5 @@
 {
-  "parent": "slavicmyths:tab_crafting",
+  "parent": "slavicmyths:conquer_badlands",
   "display": {
     "icon": {
       "id": "slavicmyths:malachite_helmet"

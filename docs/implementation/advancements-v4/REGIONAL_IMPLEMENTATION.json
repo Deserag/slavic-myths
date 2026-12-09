@@ -299,6 +299,12 @@
     "master_brewer": [
       "brew_classic_beers",
       "brew_special_beers"
+    ],
+    "earth_world_bosses": [
+      "defeat_gorynych",
+      "great_poloz_fall",
+      "victory_aspid",
+      "victory_deep_sea_serpent"
     ]
   },
   "entries": [
@@ -1911,6 +1917,19 @@
       ],
       "source": "RegionalAdvancements.craftedZnakhar",
       "title": "Неугасимая жизненная сила"
+    },
+    {
+      "id": "earth_world_bosses",
+      "parent": "conquer_depths",
+      "icon": "minecraft:diamond_block",
+      "criteria": [
+        "defeat_gorynych",
+        "great_poloz_fall",
+        "victory_aspid",
+        "victory_deep_sea_serpent"
+      ],
+      "title": "Сила четырёх владык",
+      "source": "RegionalAdvancements.COMPOSITES"
     }
   ],
   "discoveries": {
