@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_first",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_coating_poison"
+      "id": "slavicmyths:achievement_icon_znakhar_poison"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_poison.title"

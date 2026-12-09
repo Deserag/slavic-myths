@@ -898,5 +898,82 @@
     "group": "exploration",
     "approvedSheetIndex": 48,
     "gitBlobSha": "3928d6dbea3cbec1b71f524ea4dddcbe4e29b415"
+  },
+  {
+    "id": "znakhar_first",
+    "concept": "Тайны целебных трав",
+    "group": "znakhar",
+    "approvedSheetIndex": 1,
+    "gitBlobSha": "75fb0a5a13250ef5fe8a04f4ccf7cc7d40b2adcb"
+  },
+  {
+    "id": "znakhar_remedies",
+    "concept": "Искусство исцеления",
+    "group": "znakhar",
+    "approvedSheetIndex": 2,
+    "gitBlobSha": "adf88003e332070772f8d0cec3347c0a00e2e15a"
+  },
+  {
+    "id": "znakhar_poison",
+    "concept": "Тёмная сторона ремесла",
+    "group": "znakhar",
+    "approvedSheetIndex": 3,
+    "gitBlobSha": "6a097f44a893aab65780cd3e49f65960991ba763"
+  },
+  {
+    "id": "znakhar_poison_iii",
+    "concept": "Коварная смесь",
+    "group": "znakhar",
+    "approvedSheetIndex": 4,
+    "gitBlobSha": "e26663193bc0d7f2cbc2f68e596dac4377d634cf"
+  },
+  {
+    "id": "znakhar_all_poisons",
+    "concept": "Знаток ядов",
+    "group": "znakhar",
+    "approvedSheetIndex": 5,
+    "gitBlobSha": "bd2c57ab4a35cf9591eeefde9885901afddf0c0a"
+  },
+  {
+    "id": "znakhar_three_staffs",
+    "concept": "Три проводника",
+    "group": "znakhar",
+    "approvedSheetIndex": 9,
+    "gitBlobSha": "f5e5f2a70c2d7f3b2b083b796282693f35b1815d"
+  },
+  {
+    "id": "znakhar_reflection",
+    "concept": "Зеркало скверны",
+    "group": "znakhar",
+    "approvedSheetIndex": 7,
+    "gitBlobSha": "643d3a2b38ee46db3063cf11ffa4f74e0ecc1ea2"
+  },
+  {
+    "id": "znakhar_master",
+    "concept": "Великий знахарь",
+    "group": "znakhar",
+    "approvedSheetIndex": 8,
+    "gitBlobSha": "aa27382fca92dec98c6cb91ddb78e2c8c6ea7ae5"
+  },
+  {
+    "id": "znakhar_all_remedies",
+    "concept": "На все случаи жизни",
+    "group": "znakhar",
+    "approvedSheetIndex": 6,
+    "gitBlobSha": "ace76c48620abe6df0e1811cc2441936fcf86cbb"
+  },
+  {
+    "id": "znakhar_ritual_mixtures",
+    "concept": "Тайны обрядовых составов",
+    "group": "znakhar",
+    "approvedSheetIndex": 10,
+    "gitBlobSha": "881f26dcbb57f406c8cc8314375e931a1a84dfce"
+  },
+  {
+    "id": "znakhar_supreme_vitality",
+    "concept": "Неугасимая жизненная сила",
+    "group": "znakhar",
+    "approvedSheetIndex": 11,
+    "gitBlobSha": "d03f18c26c7bdafaaa73ea93e07345362bcc1f7f"
   }
 ]

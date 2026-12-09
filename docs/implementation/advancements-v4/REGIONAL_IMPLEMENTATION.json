@@ -1682,7 +1682,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:znakhar_table"
+      "icon": "slavicmyths:achievement_icon_znakhar_first"
     },
     {
       "id": "znakhar_remedies",
@@ -1695,7 +1695,7 @@
         "decoction_cleanse",
         "decoction_food"
       ],
-      "icon": "slavicmyths:znakhar_bandage_heal"
+      "icon": "slavicmyths:achievement_icon_znakhar_remedies"
     },
     {
       "id": "znakhar_poison",
@@ -1704,7 +1704,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:znakhar_coating_poison"
+      "icon": "slavicmyths:achievement_icon_znakhar_poison"
     },
     {
       "id": "znakhar_poison_iii",
@@ -1713,7 +1713,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:znakhar_coating_poison_3"
+      "icon": "slavicmyths:achievement_icon_znakhar_poison_iii"
     },
     {
       "id": "znakhar_all_poisons",
@@ -1730,7 +1730,7 @@
         "coating_exhaustion_3",
         "coating_frost_3"
       ],
-      "icon": "slavicmyths:znakhar_coating_mor_3"
+      "icon": "slavicmyths:achievement_icon_znakhar_all_poisons"
     },
     {
       "id": "znakhar_three_staffs",
@@ -1744,7 +1744,7 @@
         "staff_vital",
         "charge_vital"
       ],
-      "icon": "slavicmyths:znakhar_staff_heal"
+      "icon": "slavicmyths:achievement_icon_znakhar_three_staffs"
     },
     {
       "id": "znakhar_reflection",
@@ -1753,7 +1753,7 @@
       "criteria": [
         "done"
       ],
-      "icon": "slavicmyths:znakhar_staff_reflection"
+      "icon": "slavicmyths:achievement_icon_znakhar_reflection"
     },
     {
       "id": "znakhar_master",
@@ -1765,7 +1765,7 @@
         "znakhar_three_staffs",
         "znakhar_reflection"
       ],
-      "icon": "minecraft:brewing_stand"
+      "icon": "slavicmyths:achievement_icon_znakhar_master"
     },
     {
       "id": "raft_built",
@@ -1875,7 +1875,7 @@
     {
       "id": "znakhar_all_remedies",
       "parent": "znakhar_remedies",
-      "icon": "slavicmyths:znakhar_bandage_guard",
+      "icon": "slavicmyths:achievement_icon_znakhar_all_remedies",
       "criteria": [
         "bandage_heal",
         "bandage_food",
@@ -1895,7 +1895,7 @@
     {
       "id": "znakhar_ritual_mixtures",
       "parent": "znakhar_first",
-      "icon": "slavicmyths:znakhar_ritual_needle",
+      "icon": "slavicmyths:achievement_icon_znakhar_ritual_mixtures",
       "criteria": [
         "ritual_weakness",
         "ritual_immobility",
@@ -1911,7 +1911,7 @@
     {
       "id": "znakhar_supreme_vitality",
       "parent": "znakhar_remedies",
-      "icon": "slavicmyths:znakhar_vitality_4_4",
+      "icon": "slavicmyths:achievement_icon_znakhar_supreme_vitality",
       "criteria": [
         "vitality_4_4"
       ],

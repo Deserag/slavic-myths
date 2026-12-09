@@ -180,3 +180,11 @@ exploration_ids={id for id in entries if id.startswith(('discover_','explore_','
 assert {row['id'] for row in exploration_art}==exploration_ids
 assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in exploration_art)
 print('Approved exploration icon sheet mapping: PASS (48/48)')
+
+znakhar_art=[row for row in art if row.get('group')=='znakhar']
+assert len(znakhar_art)==11 and {row['approvedSheetIndex'] for row in znakhar_art}==set(range(1,12))
+assert {row['id'] for row in znakhar_art}=={id for id in entries if id.startswith('znakhar_')}
+assert all(entries[row['id']]['icon']=='slavicmyths:achievement_icon_'+row['id'] for row in znakhar_art)
+assert {row['id']:row['approvedSheetIndex'] for row in znakhar_art}['znakhar_all_remedies']==6
+assert {row['id']:row['approvedSheetIndex'] for row in znakhar_art}['znakhar_three_staffs']==9
+print('Approved folk medicine icon sheet mapping: PASS (11/11)')

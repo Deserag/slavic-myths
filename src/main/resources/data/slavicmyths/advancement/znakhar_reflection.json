@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_three_staffs",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_staff_reflection"
+      "id": "slavicmyths:achievement_icon_znakhar_reflection"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_reflection.title"

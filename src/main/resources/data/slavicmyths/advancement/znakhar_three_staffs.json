@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_first",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_staff_heal"
+      "id": "slavicmyths:achievement_icon_znakhar_three_staffs"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_three_staffs.title"

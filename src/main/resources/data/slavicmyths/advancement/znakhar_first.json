@@ -2,7 +2,7 @@
   "parent": "slavicmyths:tab_crafting",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_table"
+      "id": "slavicmyths:achievement_icon_znakhar_first"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_first.title"

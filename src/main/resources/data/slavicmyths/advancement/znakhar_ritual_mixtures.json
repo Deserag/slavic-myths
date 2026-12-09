@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_first",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_ritual_needle"
+      "id": "slavicmyths:achievement_icon_znakhar_ritual_mixtures"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_ritual_mixtures.title"

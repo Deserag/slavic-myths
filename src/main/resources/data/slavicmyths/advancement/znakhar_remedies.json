@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_first",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_bandage_heal"
+      "id": "slavicmyths:achievement_icon_znakhar_remedies"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_remedies.title"

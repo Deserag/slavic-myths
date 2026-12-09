@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_remedies",
   "display": {
     "icon": {
-      "id": "slavicmyths:znakhar_vitality_4_4"
+      "id": "slavicmyths:achievement_icon_znakhar_supreme_vitality"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_supreme_vitality.title"

@@ -2,7 +2,7 @@
   "parent": "slavicmyths:znakhar_reflection",
   "display": {
     "icon": {
-      "id": "minecraft:brewing_stand"
+      "id": "slavicmyths:achievement_icon_znakhar_master"
     },
     "title": {
       "translate": "advancements.slavicmyths.znakhar_master.title"

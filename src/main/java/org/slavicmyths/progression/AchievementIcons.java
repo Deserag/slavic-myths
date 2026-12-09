@@ -138,7 +138,18 @@ public final class AchievementIcons {
         "visit_dimension_the_nether",
         "visit_dimension_the_end",
         "visit_three_dimensions",
-        "great_explorer"
+        "great_explorer",
+        "znakhar_first",
+        "znakhar_remedies",
+        "znakhar_poison",
+        "znakhar_poison_iii",
+        "znakhar_all_poisons",
+        "znakhar_three_staffs",
+        "znakhar_reflection",
+        "znakhar_master",
+        "znakhar_all_remedies",
+        "znakhar_ritual_mixtures",
+        "znakhar_supreme_vitality"
     );
     public static void register(DeferredRegister<Item> items) {
         for (String id : IDS) items.register("achievement_icon_" + id, () -> new Item(new Item.Properties().stacksTo(1)));
