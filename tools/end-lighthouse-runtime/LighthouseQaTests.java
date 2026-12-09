@@ -208,6 +208,10 @@ public final class LighthouseQaTests {
                 for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"anchor removal orphan "+i);
                 world.setBlock(root,state,3);
                 check(block.growTo(world,root,5,null),"server generator growth");
+                world.removeBlock(root.offset(EndCrystalGeometry.offset(17,direction)),false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"satellite removal orphan "+i);
+                world.setBlock(root,state,3);
+                check(block.growTo(world,root,5,null),"support removal fixture");
                 world.removeBlock(support,false);
                 for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"support removal orphan "+i);
             }finally{

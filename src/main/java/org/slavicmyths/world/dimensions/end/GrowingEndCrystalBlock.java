@@ -96,10 +96,12 @@ public final class GrowingEndCrystalBlock extends Block {
         int previous=old.getValue(STAGE);
         Direction d=direction(old);
         BlockState next=old.setValue(STAGE,stage);
+        BlockState[] previousStates=new BlockState[EndCrystalGeometry.count(stage)];
         for(int i=0;i<EndCrystalGeometry.count(stage);i++) {
             BlockPos at=root.offset(EndCrystalGeometry.offset(i,d));
             if(world.isOutsideBuildHeight(at)||!world.hasChunkAt(at)||!world.getWorldBorder().isWithinBounds(at)) return false;
             BlockState found=world.getBlockState(at);
+            previousStates[i]=found;
             if(i<EndCrystalGeometry.count(previous)) {
                 if(!matches(found,old,i)) return false;
             } else if(!found.isAir()) return false;
@@ -109,10 +111,22 @@ public final class GrowingEndCrystalBlock extends Block {
         // Each cell retains its own collision and light; no renderer or ticking block entity.
         for(int i=0;i<EndCrystalGeometry.count(stage);i++) {
             BlockPos at=root.offset(EndCrystalGeometry.offset(i,d));
-            world.setBlock(at,next.setValue(PART,i),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+            if(!world.setBlock(at,next.setValue(PART,i),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)) {
+                // Undo only the cells already changed by this transaction.
+                for(int j=0;j<i;j++) {
+                    BlockPos restore=root.offset(EndCrystalGeometry.offset(j,d));
+                    if(matches(world.getBlockState(restore),next,j))
+                        world.setBlock(restore,previousStates[j],Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                }
+                return false;
+            }
         }
-        for(int i=0;i<EndCrystalGeometry.count(stage);i++)
-            world.updateNeighborsAt(root.offset(EndCrystalGeometry.offset(i,d)),this);
+        boolean crossChunk=spansChunks(root,next);
+        for(int i=0;i<EndCrystalGeometry.count(stage);i++) {
+            BlockPos at=root.offset(EndCrystalGeometry.offset(i,d));
+            world.updateNeighborsAt(at,this);
+            if(crossChunk) world.scheduleTick(at,this,100);
+        }
         return true;
     }
 
@@ -129,6 +143,20 @@ public final class GrowingEndCrystalBlock extends Block {
     }
     @Override public void tick(BlockState s,ServerLevel world,BlockPos p,RandomSource random) {
         validate(s,world,p);
+        // Persist a sparse retry only for formations whose support/cells cross chunk boundaries.
+        // Ticks survive saving and resume when the corresponding chunk becomes active.
+        if(s.getValue(STAGE)>1&&world.getBlockState(p).equals(s)&&spansChunks(anchor(p,s),s))
+            world.scheduleTick(p,this,100);
+    }
+    private static boolean sameChunk(BlockPos a,BlockPos b) {
+        return (a.getX()>>4)==(b.getX()>>4)&&(a.getZ()>>4)==(b.getZ()>>4);
+    }
+    private static boolean spansChunks(BlockPos root,BlockState s) {
+        Direction d=direction(s);
+        if(!sameChunk(root,root.relative(d.getOpposite()))) return true;
+        for(int i=1;i<EndCrystalGeometry.count(s.getValue(STAGE));i++)
+            if(!sameChunk(root,root.offset(EndCrystalGeometry.offset(i,d)))) return true;
+        return false;
     }
     private void validate(BlockState s,ServerLevel world,BlockPos p) {
         if(!world.getBlockState(p).equals(s)) return;
@@ -157,7 +185,8 @@ public final class GrowingEndCrystalBlock extends Block {
                 if(matches(core,s,0)) {
                     if(!player.getAbilities().instabuild&&player.hasCorrectToolForDrops(core))
                         Block.dropResources(core,world,root,null,player,player.getMainHandItem());
-                    world.removeBlock(root,false);
+                    // Leave the clicked cell in place for the normal mining path
+                    // (tool wear and break statistics); onRemove handles the whole formation.
                 }
             }
         }
@@ -168,7 +197,7 @@ public final class GrowingEndCrystalBlock extends Block {
         if(world.isClientSide||next.is(this)) return;
         BlockPos root=anchor(p,s);
         if(s.getValue(PART)!=0) {
-            if(world.hasChunkAt(root)&&matches(world.getBlockState(root),s,0)) world.destroyBlock(root,true);
+            if(world.hasChunkAt(root)&&matches(world.getBlockState(root),s,0)) world.removeBlock(root,false);
             return;
         }
         for(int i=1;i<EndCrystalGeometry.count(s.getValue(STAGE));i++) {
