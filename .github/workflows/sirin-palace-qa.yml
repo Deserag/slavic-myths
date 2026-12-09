@@ -21,6 +21,8 @@ jobs:
           mkdir -p build/sirin-plan-qa
           javac -d build/sirin-plan-qa src/main/java/org/slavicmyths/world/dimensions/end/SirinPalacePlan.java tools/sirin-palace-qa/SirinPalaceCheck.java
           java -cp build/sirin-plan-qa org.slavicmyths.world.dimensions.end.SirinPalaceCheck
+          javac -cp build/sirin-plan-qa -d build/sirin-plan-qa src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardProfile.java src/main/java/org/slavicmyths/entity/creatures/end/sirin/SirinGuardPosts.java tools/sirin-palace-qa/SirinGuardCheck.java
+          java -cp build/sirin-plan-qa org.slavicmyths.entity.creatures.end.sirin.SirinGuardCheck
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
