@@ -59,10 +59,39 @@ public final class TaleService {
         // Read-only bridge: no call to progress(), accept(), complete() or reward methods.
         var yaga=org.slavicmyths.yaga.YagaData.get(p.serverLevel()).players.get(p.getUUID());CompoundTag quests=new CompoundTag();if(yaga!=null){quests.putInt("YagaStage",yaga.stage);if(yaga.active.startsWith("main:")&&yaga.stage<3)quests.putString("YagaActive","yaga.quest."+org.slavicmyths.yaga.YagaServices.MAIN[yaga.stage].id+".title");else if(yaga.active.startsWith("contract:"))quests.putString("YagaActive","yaga.quest."+org.slavicmyths.yaga.YagaServices.CONTRACTS[org.slavicmyths.yaga.YagaServices.POOL[yaga.contract]].id+".title");}n.put("Quests",quests);n.put("Research",research(p));return n;
     }
+    /** Resolve the complete server graph, including non-display legacy grouping nodes. */
+    private static String advancementGroup(ServerPlayer p,String id){
+        var seen=new HashSet<String>();String at=id;
+        while(!at.isEmpty()&&seen.add(at)){
+            switch(at){
+                case "slavicmyths:root":return "peaceful";
+                case "slavicmyths:tab_exploration":return "exploration";
+                case "slavicmyths:tab_combat":return "combat";
+                case "slavicmyths:tab_stories":return "stories";
+                case "slavicmyths:tab_crafting":return "crafting";
+            }
+            var holder=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.parse(at));
+            if(holder==null)break;at=holder.value().parent().map(Object::toString).orElse("");
+        }
+        return "tales";
+    }
+    private static String displayedParent(ServerPlayer p,String id,Set<String> visible){
+        var seen=new HashSet<String>();String at=id;
+        while(!at.isEmpty()&&seen.add(at)){
+            if(visible.contains(at))return at;
+            var holder=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.parse(at));
+            if(holder==null)break;at=holder.value().parent().map(Object::toString).orElse("");
+        }
+        return "";
+    }
     public static ListTag advancements(ServerPlayer p){ListTag list=new ListTag();for(var a:p.server.getAdvancements().getAllAdvancements()){
         if(!a.id().getNamespace().equals("slavicmyths")||a.value().display().isEmpty())continue;var d=a.value().display().get();var progress=p.getAdvancements().getOrStartProgress(a);boolean parentDone=a.value().parent().map(id->{var parent=p.server.getAdvancements().get(id);return parent!=null&&p.getAdvancements().getOrStartProgress(parent).isDone();}).orElse(true);
-        if(d.isHidden()&&!progress.isDone()&&!parentDone)continue;CompoundTag n=new CompoundTag();n.putString("Id",a.id().toString());n.putString("Parent",a.value().parent().map(Object::toString).orElse(""));n.putBoolean("Done",progress.isDone());n.putBoolean("Available",parentDone);n.putFloat("Progress",progress.getPercent());n.putString("Title",Component.Serializer.toJson(d.getTitle(),p.registryAccess()));n.putString("Description",Component.Serializer.toJson(d.getDescription(),p.registryAccess()));n.putString("Icon",BuiltInRegistries.ITEM.getKey(d.getIcon().getItem()).toString());list.add(n);
-    }return list;}
+        if(d.isHidden()&&!progress.isDone()&&!parentDone)continue;CompoundTag n=new CompoundTag();n.putString("Id",a.id().toString());n.putString("Group",advancementGroup(p,a.id().toString()));n.putString("Parent",a.value().parent().map(Object::toString).orElse(""));n.putBoolean("Done",progress.isDone());n.putBoolean("Available",parentDone);n.putFloat("Progress",progress.getPercent());n.putString("Title",Component.Serializer.toJson(d.getTitle(),p.registryAccess()));n.putString("Description",Component.Serializer.toJson(d.getDescription(),p.registryAccess()));n.putString("Icon",BuiltInRegistries.ITEM.getKey(d.getIcon().getItem()).toString());list.add(n);
+    }
+        var visible=new HashSet<String>();for(var raw:list)visible.add(((CompoundTag)raw).getString("Id"));
+        for(var raw:list){var n=(CompoundTag)raw;n.putString("Parent",displayedParent(p,n.getString("Parent"),visible));}
+        return list;
+    }
     /** Serialize actual loaded recipes through their installed serializers. */
     public static CompoundTag recipeSnapshot(ServerPlayer p){var manager=p.serverLevel().getRecipeManager();var cached=recipeCache.get(manager);if(cached!=null)return cached.copy();CompoundTag recipes=new CompoundTag();var ops=p.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);for(var holder:manager.getRecipes()){if(!holder.id().getNamespace().equals("slavicmyths"))continue;var json=net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(ops,holder.value()).getOrThrow();recipes.putString(holder.id().toString(),json.toString());}TaleReferenceRecipes.addZnakhar(recipes);recipeCache.put(manager,recipes);return recipes.copy();}
     public static CompoundTag research(ServerPlayer p){CompoundTag research=new CompoundTag();var researchState=TaleData.get(p.serverLevel()).player(p.getUUID()).getCompound("ChudResearch");for(String giver:List.of("yaga","bayun")){var q=researchState.getCompound(giver);research.putInt(giver,!q.contains("Target")?0:q.getBoolean("Claimed")?3:q.getBoolean("Visited")?2:1);}return research;}

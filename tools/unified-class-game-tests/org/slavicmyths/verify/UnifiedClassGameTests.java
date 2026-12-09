@@ -27,6 +27,14 @@ public final class UnifiedClassGameTests {
         var data=org.slavicmyths.tales.TaleData.get(h.getLevel());
         var before=data.player(p.getUUID()).getCompound("Entries").copy();
         var snapshot=org.slavicmyths.tales.TaleService.snapshot(p);
+        var graph=snapshot.getList("Advancements",10);
+        var graphIds=new HashSet<String>();var roots=new HashSet<String>();var groups=new HashSet<String>();
+        for(var raw:graph){var n=(net.minecraft.nbt.CompoundTag)raw;graphIds.add(n.getString("Id"));groups.add(n.getString("Group"));if(n.getString("Parent").isEmpty())roots.add(n.getString("Id"));}
+        h.assertTrue(groups.equals(Set.of("peaceful","exploration","combat","stories","crafting")),"Unexpected advancement groups "+groups);
+        h.assertTrue(roots.containsAll(Set.of("slavicmyths:root","slavicmyths:tab_exploration","slavicmyths:tab_combat","slavicmyths:tab_stories","slavicmyths:tab_crafting")),"Missing five tab roots");
+        for(var raw:graph){var n=(net.minecraft.nbt.CompoundTag)raw;h.assertTrue(n.getString("Parent").isEmpty()||graphIds.contains(n.getString("Parent")),"Missing displayed parent "+n.getString("Id"));}
+        for(String id:List.of("ilya_friendship","dobrynya_nikitich_friendship","alyosha_popovich_friendship","finist_friendship","craft_earth_world","craft_sisters_armor"))h.assertTrue(graphIds.contains("slavicmyths:"+id),"Missing v4 visible achievement "+id);
+        System.out.println("ADVANCEMENT_BOOK_GROUPS "+groups+" visible="+graphIds.size()+" roots="+roots.size());
         var catalog=snapshot.getList("Catalog",10);
         var recipes=snapshot.getCompound("Recipes");
         var ids=new HashSet<String>();var items=new HashSet<String>();var entities=new HashSet<String>();
