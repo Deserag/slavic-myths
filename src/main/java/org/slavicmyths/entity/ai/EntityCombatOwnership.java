@@ -9,6 +9,7 @@ public final class EntityCombatOwnership {
     private EntityCombatOwnership() {}
     private static final String[] SUMMON_OWNER_KEYS={"IdolOwner","KartausBoss174","greyWolfActor"};
     public static java.util.UUID affiliation(LivingEntity e){
+        if(e.getPersistentData().hasUUID("MageSummonOwner"))return e.getPersistentData().getUUID("MageSummonOwner");
         if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
         if(e instanceof org.slavicmyths.entity.boss.desert.AntMinionEntity a)return a.ownerId();
         if(e instanceof org.slavicmyths.entity.boss.winter.icequeen.QueenMinion m)return m.ownerId();
@@ -25,6 +26,7 @@ public final class EntityCombatOwnership {
         return org.slavicmyths.kalin.KalinParty.owner(e);
     }
     public static java.util.UUID playerOwner(LivingEntity e){
+        if(e.getPersistentData().hasUUID("MageSummonOwner"))return e.getPersistentData().getUUID("MageSummonOwner");
         if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
         if(e instanceof org.slavicmyths.entity.boss.desert.AntMinionEntity a&&a.playerBound())return a.ownerId();
         if(e instanceof org.slavicmyths.entity.boss.nether.ritual.NetherRetainer retainer)return retainer.owner();

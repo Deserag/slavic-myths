@@ -32,8 +32,9 @@ public final class ClassScreen extends Screen {
  @Override public void renderBackground(GuiGraphics g,int x,int y,float delta){g.fill(0,0,width,height,0xF0100D0B);}
  @Override protected void init(){
   clearWidgets();tips.clear();var d=ClassClient.data();String base=d.getString("Base");
-  if(!base.equals(cameraBase)){cameraBase=base;camera.reset();selected="";slot=-1;}
-  tree=ClassTreeLayout.create(base);treeIndex.clear();for(var node:tree.nodes())treeIndex.put(node.id(),node);camera.resize(ClassTreeViewport.canvas(width,height));camera.open(tree);
+  String current=MageClasses.owns(d)?MageClasses.current(d).id():base;
+  if(!current.equals(cameraBase)){cameraBase=current;camera.reset();selected="";slot=-1;}
+  tree=ClassTreeLayout.create(base,current);treeIndex.clear();for(var node:tree.nodes())treeIndex.put(node.id(),node);camera.resize(ClassTreeViewport.canvas(width,height));camera.open(tree);
   if(!selected.isEmpty()&&(!ClassDefinitions.SKILLS.containsKey(selected)||!ClassDefinitions.SKILLS.get(selected).base().equals(base)))selected="";
   if(!confirmation.isEmpty()){initConfirmation();return;}
   if(keyOnly>=0){initKeyOnly();return;}
@@ -44,19 +45,20 @@ public final class ClassScreen extends Screen {
  }
  private void navigation(){
   int x=8;for(int i=0;i<4;i++){int target=i;Component label=tr(switch(i){case 0->"tree";case 1->"show_directions";case 2->"mastery";default->"controls";});int w=font.width(label)+12;
-   var b=button(x,25,w,label,v->{if(target==2){minecraft.setScreen(new ClassMasteryScreen(this));return;}page=target==3?2:target;selected="";infoOffset=0;refresh();});b.selected=i==(page==2?3:page);x+=w+3;
+   var b=button(x,25,w,label,v->{if(target==2&&ClassState.fixedSlots(ClassClient.data())){page=1;selected="";refresh();return;}if(target==2){minecraft.setScreen(new ClassMasteryScreen(this));return;}page=target==3?2:target;selected="";infoOffset=0;refresh();});b.selected=i==(page==2?3:page);x+=w+3;
   }
   button(width-28,3,20,Component.literal("×"),b->onClose());
   if(page==0){var fit=button(width-56,46,48,tr("fit_short"),b->camera.fit(tree));tip(fit,tr("view_hint"));}
  }
  private void initChoice(){
-  int gap=8,w=(width-32)/3,h=Math.min(100,height-99),y=35;
+  int gap=8,w=(width-16-(ClassDefinitions.BASES.size()-1)*8)/ClassDefinitions.BASES.size(),h=Math.min(100,height-99),y=35;
   for(int i=0;i<ClassDefinitions.BASES.size();i++){String id=ClassDefinitions.BASES.get(i);var r=new ClassTreeViewport.Rect(8+i*(w+gap),y,w,h);var b=button(r.x(),r.y(),w,Component.empty(),v->{choice=id;infoOffset=0;refresh();});box(b,r);b.selected=choice.equals(id);tip(b,Component.translatable("class.slavicmyths."+id+".description"));}
   button(8,height-27,width-44,tr("choose",Component.translatable("class.slavicmyths."+choice)),b->{confirmation=choice;refresh();});button(width-28,4,20,Component.literal("×"),b->onClose());
  }
  private List<Component> skillText(CompoundTag d,ClassDefinitions.Skill s){
   int rank=d.getCompound("Ranks").getInt(s.id());var out=new ArrayList<Component>();out.add(ClassClient.label(s.id()));out.add(tr("rank",rank,s.maxRank()).copy().append(" · ").append(tr("kind_"+s.kind().name().toLowerCase(Locale.ROOT))));out.add(Component.translatable(s.key()+".description"));
   stats(out,d,s,Math.max(1,rank),Math.min(s.maxRank(),rank+1),rank>0&&rank<s.maxRank());
+  if(ClassState.fixedSlots(d)){out.add(tr("mage_rank_fixed"));return out;}
   if(creative())out.add(tr("creative_free"));else if(rank<s.maxRank()){
    out.add(tr("required_level",ClassLearningRules.requiredLevel(s,rank),d.getInt("Level")));out.add(tr("point_cost",d.getInt("Points")));
    if(!s.prerequisite().isEmpty())out.add(tr("required_skill",ClassClient.label(s.prerequisite()),s.prerequisiteRank(),d.getCompound("Ranks").getInt(s.prerequisite())));
@@ -70,7 +72,7 @@ public final class ClassScreen extends Screen {
   card=camera.card(tree,selected,Math.min(280,width-80),Math.min(220,height-24));var s=ClassDefinitions.SKILLS.get(selected);int x=card.x()+6,y=card.bottom()-26,w=card.width()-12;
   button(card.right()-23,card.y()+2,20,Component.literal("×"),b->{selected="";refresh();});
   var learn=button(x,y,w/2-2,tr(d.getCompound("Ranks").getInt(selected)==0?"study":"upgrade"),b->ClassNetwork.send(ClassNetwork.LEARN,selected,0));learn.active=ClassState.blocker(d,selected,creative()).isEmpty();String blocker=ClassState.blocker(d,selected,creative());if(!blocker.isEmpty())tip(learn,reason(d,s,blocker));
-  var assign=button(x+w/2+2,y,w/2-2,tr("quick_assign"),b->{int target=s.kind()==ClassDefinitions.Kind.ACTIVE?0:3;for(int i=0;i<5;i++)if(slotId(d,i).equals(selected))target=i;openSlot(target,selected);});assign.active=d.getCompound("Ranks").getInt(selected)>0&&(s.kind()==ClassDefinitions.Kind.ACTIVE||s.kind()==ClassDefinitions.Kind.PASSIVE);
+  var assign=button(x+w/2+2,y,w/2-2,tr("quick_assign"),b->{int target=s.kind()==ClassDefinitions.Kind.ACTIVE?0:3;for(int i=0;i<5;i++)if(slotId(d,i).equals(selected))target=i;openSlot(target,selected);});assign.active=!ClassState.fixedSlots(d)&&d.getCompound("Ranks").getInt(selected)>0&&(s.kind()==ClassDefinitions.Kind.ACTIVE||s.kind()==ClassDefinitions.Kind.PASSIVE);
  }
 
  private String slotId(CompoundTag d,int index){return d.getString(index==4?"Passive2":index==3?"Passive":"Active"+index);}
@@ -109,13 +111,13 @@ public final class ClassScreen extends Screen {
  private Component draftLabel(){return draftModifier.getCombinedName(draftKey,draftKey::getDisplayName);}
  private static KeyModifier modifier(int flags){return (flags&org.lwjgl.glfw.GLFW.GLFW_MOD_CONTROL)!=0?KeyModifier.CONTROL:(flags&org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT)!=0?KeyModifier.SHIFT:(flags&org.lwjgl.glfw.GLFW.GLFW_MOD_ALT)!=0?KeyModifier.ALT:KeyModifier.NONE;}
  private List<Component> keyConflicts(net.minecraft.client.KeyMapping current,InputConstants.Key key){var result=new ArrayList<Component>();for(var other:minecraft.options.keyMappings)if(other!=current&&ClassClient.conflictsWith(current,key,draftKey==null?current.getKeyModifier():draftModifier,other))result.add(Component.translatable(other.getName()));return result;}
- private List<ClassDefinitions.Branch> branches(CompoundTag d){String parent=d.getString("First").isEmpty()?d.getString("Base"):d.getString("First");return ClassDefinitions.BRANCHES.values().stream().filter(b->b.parent().equals(parent)).toList();}
- private void initBranches(CompoundTag d){int n=0;for(var branch:branches(d)){int x=12+n*(width-24)/2,w=(width-32)/2;var b=button(x,height-32,w,tr("choose",Component.translatable("class.slavicmyths."+branch.id())),v->{confirmation=branch.id();refresh();});String field=branch.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second";b.active=d.getString(field).isEmpty()&&(creative()||d.getInt("Level")>=branch.level());n++;}}
+ private List<ClassDefinitions.Branch> branches(CompoundTag d){if(MageClasses.owns(d))return MageClasses.next(d).stream().map(n->ClassDefinitions.BRANCHES.get(n.id())).toList();String parent=d.getString("First").isEmpty()?d.getString("Base"):d.getString("First");return ClassDefinitions.BRANCHES.values().stream().filter(b->b.parent().equals(parent)).toList();}
+ private void initBranches(CompoundTag d){int n=0;for(var branch:branches(d)){int x=12+n*(width-24)/2,w=(width-32)/2;var b=button(x,height-32,w,tr("choose",Component.translatable("class.slavicmyths."+branch.id())),v->{confirmation=branch.id();refresh();});String field=branch.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second";b.active=MageClasses.owns(d)?MageClasses.canAdvance(d,branch.id(),creative()):d.getString(field).isEmpty()&&(creative()||d.getInt("Level")>=branch.level());n++;}}
  private void initConfirmation(){int w=Math.min(330,width-24),x=(width-w)/2,y=(height-116)/2;button(x+8,y+86,(w-20)/2,tr("cancel"),b->{confirmation="";refresh();});button(x+12+(w-20)/2,y+86,(w-20)/2,tr("confirm"),b->{ClassNetwork.send(ClassDefinitions.BASES.contains(confirmation)?ClassNetwork.CHOOSE_BASE:ClassNetwork.ADVANCE,confirmation,0);confirmation="";refresh();});}
  @Override public void render(GuiGraphics g,int mx,int my,float delta){
   renderBackground(g,mx,my,delta);var d=ClassClient.data();String base=d.getString("Base");
   if(base.isEmpty())renderChoice(g);else{
-   g.drawString(font,UiText.fit(font,Component.translatable("class.slavicmyths."+base).getString()+" · "+tr("progress_compact",d.getInt("Level"),d.getLong("Xp"),ClassDefinitions.xpForLevel(d.getInt("Level")),d.getInt("Points")).getString(),width-42),8,5,ClassTheme.GOLD);
+   g.drawString(font,UiText.fit(font,Component.translatable("class.slavicmyths."+(MageClasses.owns(d)?MageClasses.current(d).id():base)).getString()+" · "+tr("progress_compact",d.getInt("Level"),d.getLong("Xp"),ClassDefinitions.xpForLevel(d.getInt("Level")),d.getInt("Points")).getString(),width-42),8,5,ClassTheme.GOLD);
    if(page==0){renderTree(g,d,mx,my);renderQuickbar(g,d,mx,my);if(!selected.isEmpty()&&slot<0&&keyOnly<0&&confirmation.isEmpty())renderCard(g,d);}else if(page==1)renderBranches(g,d);else renderBindings(g,d);
   }
   if(!confirmation.isEmpty())renderConfirmation(g);else if(keyOnly>=0)renderKeyOnly(g);else if(slot>=0)renderSlot(g,d);
@@ -144,7 +146,7 @@ public final class ClassScreen extends Screen {
  }
  private void renderQuickbar(GuiGraphics g,CompoundTag d,int mx,int my){
   g.fill(0,height-44,width,height,0xF731271E);
-  for(int i=0;i<5;i++){var r=ClassTreeViewport.slot(width,height,i);boolean locked=i==4&&!ClassState.secondPassive(d);String id=slotId(d,i);ClassTheme.plate(g,r.x(),r.y(),r.width(),r.height(),locked?"disabled":slot==i?"selected":"normal");
+  for(int i=0;i<5;i++){if(ClassState.fixedSlots(d)&&i==2)continue;var r=ClassTreeViewport.slot(width,height,i);boolean locked=i==4&&!ClassState.secondPassive(d);String id=slotId(d,i);ClassTheme.plate(g,r.x(),r.y(),r.width(),r.height(),locked?"disabled":slot==i?"selected":"normal");
    if(!id.isEmpty())ClassTheme.icon(g,id,r.x()+3,r.y()+2,24);
    Component label=i<3?ClassClient.ACTIVE[i].getTranslatedKeyMessage():Component.literal(i==3?"P":"P2");g.fill(r.x()+1,r.bottom()-10,r.right()-1,r.bottom()-1,0xDD100D0B);g.drawCenteredString(font,Component.literal(UiText.fit(font,label.getString(),28)),r.x()+15,r.bottom()-9,i<3&&ClassClient.conflict(ClassClient.ACTIVE[i])?ClassTheme.ERROR:ClassTheme.TEXT);
    if(r.contains(mx,my)&&slot<0&&confirmation.isEmpty())tooltip(g,locked?tr("passive_locked"):slotName(i).copy().append("\n").append(id.isEmpty()?tr("empty"):ClassClient.label(id)).append("\n").append(tr("quick_slot_hint")),mx,my);
@@ -161,10 +163,11 @@ public final class ClassScreen extends Screen {
 
  }
  private void renderChoice(GuiGraphics g){g.drawString(font,tr("choose_path"),8,9,ClassTheme.GOLD);int y=35+Math.min(100,height-99)+5;drawText(g,List.of(Component.translatable("class.slavicmyths."+choice+".description"),tr("class_features_"+choice)),10,y,width-20,height-33);}
- private void renderChoiceLabels(GuiGraphics g){int w=(width-32)/3,h=Math.min(100,height-99);for(int i=0;i<3;i++){String id=ClassDefinitions.BASES.get(i);int x=8+i*(w+8);ClassTheme.icon(g,id,x+w/2-16,40,32);g.drawWordWrap(font,Component.translatable("class.slavicmyths."+id),x+5,76,w-10,ClassTheme.TEXT);if(h>70)g.drawWordWrap(font,tr("role_"+id),x+5,94,w-10,ClassTheme.MUTED);}}
+ private void renderChoiceLabels(GuiGraphics g){int w=(width-16-(ClassDefinitions.BASES.size()-1)*8)/ClassDefinitions.BASES.size(),h=Math.min(100,height-99);for(int i=0;i<ClassDefinitions.BASES.size();i++){String id=ClassDefinitions.BASES.get(i);int x=8+i*(w+8);ClassTheme.icon(g,id,x+w/2-16,40,32);g.drawWordWrap(font,Component.translatable("class.slavicmyths."+id),x+5,76,w-10,ClassTheme.TEXT);if(h>70)g.drawWordWrap(font,tr("role_"+id),x+5,94,w-10,ClassTheme.MUTED);}}
  private void renderBindings(GuiGraphics g,CompoundTag d){for(int i=0;i<5;i++){int y=61+i*Math.max(21,(height-72)/5);g.drawString(font,UiText.fit(font,mappingName(i).getString(),width-152),8,y+5,ClassTheme.TEXT);var conflicts=keyConflicts(mapping(i),mapping(i).getKey());if(!conflicts.isEmpty())g.drawString(font,Component.literal("!"),width-145,y+5,ClassTheme.ERROR);}g.drawString(font,tr("keys_hint"),8,49,ClassTheme.MUTED);}
  private void renderKeyOnly(GuiGraphics g){g.fill(0,0,width,height,0x88100D0B);ClassTheme.panel(g,popup.x(),popup.y(),popup.width(),popup.height());g.drawString(font,mappingName(keyOnly),popup.x()+8,popup.y()+10,ClassTheme.GOLD);if(capturing){g.drawWordWrap(font,tr("press_key"),popup.x()+8,popup.y()+38,popup.width()-16,ClassTheme.TEXT);g.drawWordWrap(font,tr("capture_hint"),popup.x()+8,popup.y()+60,popup.width()-16,ClassTheme.MUTED);}else {var conflicts=keyConflicts(mapping(keyOnly),draftKey==null?mapping(keyOnly).getKey():draftKey);if(!conflicts.isEmpty())g.drawString(font,UiText.fit(font,tr("conflict_named",joined(conflicts)).getString(),popup.width()-16),popup.x()+8,popup.y()+85,ClassTheme.ERROR);}}
  private List<Component> branchText(CompoundTag d,ClassDefinitions.Branch branch){
+  if(MageClasses.owns(d)){var n=MageClasses.ALL.get(branch.id());var list=new ArrayList<Component>();list.add(tr("mage_stage",n.stage(),n.health()));for(var s:n.skills()){list.add(ClassClient.label(s.id()));list.add(Component.translatable("classskill.slavicmyths."+s.id()+".description"));}if(creative())list.add(tr("creative_free"));return list;}
   var lines=new ArrayList<Component>();String percent=number((branch.multiplier()-1)*100);
   lines.add(Component.translatable("classbranch.slavicmyths."+branch.id()+".effect",percent));
   lines.add(Component.translatable("classbranch.slavicmyths."+branch.id()+".role"));
@@ -179,9 +182,9 @@ public final class ClassScreen extends Screen {
   String chosen=d.getString(branch.level()==ClassDefinitions.FIRST_LEVEL?"First":"Second");if(!chosen.isEmpty())lines.add(tr("branch_current",Component.translatable("class.slavicmyths."+chosen)));
   return lines;
  }
- private void renderBranches(GuiGraphics g,CompoundTag d){int n=0;for(var branch:branches(d)){
+ private void renderBranches(GuiGraphics g,CompoundTag d){if(MageClasses.owns(d)&&branches(d).isEmpty()){g.drawString(font,tr("mage_final"),12,70,ClassTheme.GOLD);return;}int n=0;for(var branch:branches(d)){
   int x=12+n*(width-24)/2,w=(width-32)/2;ClassTheme.panel(g,x,65,w,height-104);
-  ClassTheme.icon(g,branch.enhancedSkill(),x+w-36,69,28);g.drawString(font,UiText.fit(font,Component.translatable("class.slavicmyths."+branch.id()).getString(),w-52),x+8,76,ClassTheme.GOLD);
+  ClassTheme.icon(g,MageClasses.owns(d)?branch.id():branch.enhancedSkill(),x+w-36,69,28);g.drawString(font,UiText.fit(font,Component.translatable("class.slavicmyths."+branch.id()).getString(),w-52),x+8,76,ClassTheme.GOLD);
   g.drawString(font,UiText.fit(font,tr("branch_level_short",branch.level(),d.getInt("Level")).getString(),w-48),x+8,90,!creative()&&d.getInt("Level")<branch.level()?ClassTheme.ERROR:ClassTheme.MUTED);
   int saved=infoOffset;infoOffset=branchOffsets.getOrDefault(branch.id(),0);drawText(g,branchText(d,branch),x+8,104,w-16,height-44);branchOffsets.put(branch.id(),infoOffset);infoOffset=saved;n++;
  }}
@@ -193,7 +196,7 @@ public final class ClassScreen extends Screen {
   if(!confirmation.isEmpty()||slot>=0||keyOnly>=0){if(super.mouseClicked(x,y,mouse))return true;if(slot>=0&&!popup.contains(x,y))closeSlot();else if(keyOnly>=0&&!popup.contains(x,y)){keyOnly=-1;draftKey=null;refresh();}return true;}
   if(super.mouseClicked(x,y,mouse))return true;
   if(page==0&&!ClassClient.data().getString("Base").isEmpty()){
-   for(int i=0;i<5;i++)if(ClassTreeViewport.slot(width,height,i).contains(x,y)){if(i!=4||ClassState.secondPassive(ClassClient.data()))openSlot(i,slotId(ClassClient.data(),i));return true;}
+   for(int i=0;i<5;i++)if(ClassTreeViewport.slot(width,height,i).contains(x,y)){if(!ClassState.fixedSlots(ClassClient.data())&&(i!=4||ClassState.secondPassive(ClassClient.data())))openSlot(i,slotId(ClassClient.data(),i));return true;}
    if(!selected.isEmpty()&&card.contains(x,y))return true;
    if(camera.area().contains(x,y)){String id=camera.hit(tree,x,y);if(mouse==2||mouse==0&&id.isEmpty()){selected="";dragging=true;refresh();dragging=true;}else if(mouse==0){selected=id;infoOffset=0;refresh();}return true;}
   }return false;

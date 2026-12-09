@@ -9,7 +9,7 @@ import org.slavicmyths.rpg.classes.ClassState;
 public final class ClassTheme {
  public static final int TEXT=0xFFF1E7D0,MUTED=0xFFD4C8B1,GOLD=0xFFD6B46D,ERROR=0xFFFFABA0;
  public static void image(GuiGraphics g,String file,int x,int y,int w,int h,int sw,int sh){g.blit(ClassState.id("textures/gui/classes/"+file+".png"),x,y,w,h,0,0,sw,sh,sw,sh);}
- public static void icon(GuiGraphics g,String id,int x,int y,int size){int source=org.slavicmyths.rpg.classes.ClassDefinitions.BASES.contains(id)?64:32;image(g,id,x,y,size,size,source,source);}
+ public static void icon(GuiGraphics g,String id,int x,int y,int size){int ci=org.slavicmyths.rpg.classes.MageClasses.classIconIndex(id),si=org.slavicmyths.rpg.classes.MageClasses.skillIconIndex(id);if(ci>=15){image(g,id,x,y,size,size,64,64);return;}if(ci>=0){g.blit(ClassState.id("textures/gui/classes/mage_class_atlas.png"),x,y,size,size,(ci%4)*32,(ci/4)*32,32,32,128,128);return;}if(si>=0){g.blit(ClassState.id("textures/gui/classes/mage_skill_atlas.png"),x,y,size,size,(si%16)*32,(si/16)*32,32,32,512,256);return;}int source=org.slavicmyths.rpg.classes.ClassDefinitions.BASES.contains(id)?64:32;image(g,id,x,y,size,size,source,source);}
  public static void plate(GuiGraphics g,int x,int y,int w,int h,String state){
   var texture=ClassState.id("textures/gui/classes/ui/button_"+state+".png");
   int[] sx={0,4,92},sy={0,4,20},sw={4,88,4},sh={4,16,4},dx={x,x+4,x+w-4},dy={y,y+4,y+h-4},dw={4,w-8,4},dh={4,h-8,4};

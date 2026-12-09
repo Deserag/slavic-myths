@@ -1,0 +1,3 @@
+# Mage implementation
+
+31 classes, 124 fixed skills, 5 stages (levels 1/10/25/40/50). Separate mage base preserves existing Vedun saves. Creative progression preserves parent edges but bypasses level checks and raises the level floor. Current class supplies two active and two passive abilities; old ranks are removed. Runtime is server authoritative; cooldowns are persisted. Lower class and skill icons are generated sprites; tier V uses the earlier saved reference icons. The revised V2 binary art is not present in the repository. See class_catalog.json for provisional assignments and balance values requiring reconciliation with the original design discussion. Full NeoForge build and gameplay verification are pending.

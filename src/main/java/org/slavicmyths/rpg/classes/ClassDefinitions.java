@@ -16,7 +16,7 @@ public final class ClassDefinitions {
         @Override public int[] duration(){return duration.clone();}
         @Override public double[] range(){return range.clone();}
         @Override public double[] power(){return power.clone();}
-        public int maxRank(){return kind==Kind.EVOLUTION?1:3;}
+        public int maxRank(){return kind==Kind.EVOLUTION||base.equals(MageClasses.BASE)?1:3;}
         public int cooldown(int rank){return cooldown[Math.max(0,Math.min(2,rank-1))];}
         public int duration(int rank){return duration[Math.max(0,Math.min(2,rank-1))];}
         public double range(int rank){return range[Math.max(0,Math.min(2,rank-1))];}
@@ -24,7 +24,7 @@ public final class ClassDefinitions {
         public String key(){return "classskill.slavicmyths."+id;}
     }
     public record Branch(String id,String parent,String base,int level,String enhancedSkill,double multiplier){}
-    public static final List<String> BASES=List.of("druzhinnik","vedun","razboinik");
+    public static final List<String> BASES=List.of("druzhinnik","vedun","razboinik",MageClasses.BASE);
     public static final int FIRST_LEVEL=10,SECOND_LEVEL=25,ULTIMATE_LEVEL=40,MAX_LEVEL=50,MAX_XP_GRANT=1_000_000;
     public static final Map<String,Skill> SKILLS;
     public static final Map<String,Branch> BRANCHES;
@@ -70,7 +70,7 @@ public final class ClassDefinitions {
         add(s,"sign_mastery","vedun",Kind.PASSIVE,15,"ward_power",1,"",ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(.08,.12,.16));
         add(s,"ambush_master","razboinik",Kind.PASSIVE,10,"steady_aim",1,"",ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(.08,.12,.16));
         add(s,"survival_instinct","razboinik",Kind.PASSIVE,15,"light_step",1,"",ints(1200,1200,1200),ints(60,60,60),nums(0,0,0),nums(.10,.15,.20));
-        SKILLS=Collections.unmodifiableMap(s);
+        MageClasses.registerSkills(s);SKILLS=Collections.unmodifiableMap(s);
         var b=new LinkedHashMap<String,Branch>();
         branch(b,"vityaz","druzhinnik","druzhinnik",10,"lunge",1.1);branch(b,"griden","druzhinnik","druzhinnik",10,"shield_ram",1.1);
         branch(b,"bogatyr","vityaz","druzhinnik",25,"aerial_strike",1.15);branch(b,"ratoborets","vityaz","druzhinnik",25,"flurry",1.15);
@@ -81,7 +81,7 @@ public final class ClassDefinitions {
         branch(b,"ushkuinik","razboinik","razboinik",10,"keen_eye",1.1);branch(b,"glavar","razboinik","razboinik",10,"dirty_strike",1.1);
         branch(b,"naletchik","ushkuinik","razboinik",25,"dash",1.15);branch(b,"strelok","ushkuinik","razboinik",25,"keen_eye",1.2);
         branch(b,"ataman","glavar","razboinik",25,"smoke",1.2);branch(b,"reznik","glavar","razboinik",25,"cold_blood",1.2);
-        BRANCHES=Collections.unmodifiableMap(b);
+        MageClasses.registerBranches(b);BRANCHES=Collections.unmodifiableMap(b);
     }
     private static void add(Map<String,Skill>s,String id,String base,Kind kind,int level,String pre,int preRank,String branch,int[]cd,int[]duration,double[]range,double[]power){s.put(id,new Skill(id,base,kind,level,pre,preRank,branch,cd,duration,range,power));}
     private static void evolution(Map<String,Skill>s,String id,String base,String pre,String branch,int level){add(s,id,base,Kind.EVOLUTION,level,pre,3,branch,ints(0,0,0),ints(0,0,0),nums(0,0,0),nums(0,0,0));}

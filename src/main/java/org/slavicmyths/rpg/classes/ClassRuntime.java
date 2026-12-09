@@ -22,6 +22,7 @@ public final class ClassRuntime {
         }return result;
     }
     public static boolean activate(ServerPlayer p,int slot){
+        if(MageClasses.owns(ClassState.data(p)))return MageCombat.cast(p,slot);
         if(slot<0||slot>2||!p.isAlive()||p.isSpectator()||p.isSleeping())return false;
         String id=ClassState.data(p).getString("Active"+slot);var s=ClassDefinitions.SKILLS.get(id);int rank=ClassState.rank(p,id);
         if(s==null||s.kind()!=ClassDefinitions.Kind.ACTIVE||rank==0||ClassState.remaining(p,id)>0)return false;
