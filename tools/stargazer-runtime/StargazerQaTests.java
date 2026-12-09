@@ -56,6 +56,22 @@ public final class StargazerQaTests {
         }
         throw new GameTestAssertException("No accepted observatory in bounded 21x21 placement grid seed="+world.getSeed()+" sampled="+sampled+" rejected="+rejected);
     }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void manualObservatoryCommands(GameTestHelper t){
+        var world=t.getLevel();var source=world.getServer().createCommandSourceStack().withLevel(world).withPermission(4);
+        var dispatcher=world.getServer().getCommands().getDispatcher();
+        for(String command:java.util.List.of("slavicmyths dev generate star_observatory","slavicmyths dev generate star_observatory 0 160 0","slavicmyths dev generate star_observatory force","slavicmyths dev generate star_observatory force 0 160 0","slavicmyths generation status","slavicmyths generation cancel")){
+            var parsed=dispatcher.parse(command,source);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"manual command not registered: "+command);
+        }
+        check(org.slavicmyths.worldgen.ObservatoryGenerationJobs.defaultOrigin(source).getY()==160,"Overworld default height");
+        var end=world.getServer().getLevel(Level.END);
+        check(end!=null&&org.slavicmyths.worldgen.ObservatoryGenerationJobs.defaultOrigin(source.withLevel(end)).getY()==90,"End default height");
+        var origin=new BlockPos(0,160,0);var piece=new StarObservatoryPiece(origin,571L);
+        check(piece.getBoundingBox().maxY()==312,"Overworld build height");
+        check(piece.manualAffects(piece.manualColumn(70,0),185),"manual arena air clearance");
+        t.succeed();
+    }
     /** Independent disposable End arena: exercise the native boss even if placement fails. */
     @GameTest(template="empty",timeoutTicks=3000)
     public static void stargazerEncounterOnFixture(GameTestHelper t){
