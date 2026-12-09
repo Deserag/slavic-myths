@@ -34,6 +34,7 @@ final class GuardianCombat {
         final Set<UUID> hit=new HashSet<>();
         Blade(int id,Vec3 p,Vec3 v){this.id=id;position=p;velocity=v;}
     }
+    Vec3 focus(Player target){return main!=null&&main.skill!=GuardianSkill.DARK_RAY?main.aim:target.position();}
     boolean casting(){return main!=null||halo!=null;}
     boolean guarding(){return halo!=null&&halo.skill==GuardianSkill.HALO_GUARD&&halo.tick>=halo.skill.windup;}
     void cancel(){

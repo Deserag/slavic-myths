@@ -20,8 +20,13 @@ import org.slavicmyths.world.dimensions.end.LighthouseCoreBlock;
 /** Physical boss fixture in the naturally generated lighthouse, never a production test hook. */
 public final class GuardianNativeQA {
     private static void check(boolean yes,String what){if(!yes)throw new GameTestAssertException(what);}
+    private static final class FixtureConnection extends Connection {
+        private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();
+        FixtureConnection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}
+        @Override public io.netty.channel.Channel channel(){return channel;}
+    }
     private static final class Listener extends ServerGamePacketListenerImpl {
-        Listener(ServerPlayer p){super(p.getServer(),new Connection(),p,CommonListenerCookie.createInitial(p.getGameProfile(),false));}
+        Listener(ServerPlayer p){super(p.getServer(),new FixtureConnection(),p,CommonListenerCookie.createInitial(p.getGameProfile(),false));}
         @Override public void send(Packet<?> packet){}
         @Override public void send(Packet<?> packet,PacketSendListener listener){}
     }

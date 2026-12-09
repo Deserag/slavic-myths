@@ -123,6 +123,8 @@ public final class LighthouseGuardian extends PathfinderMob {
             return;
         }
         getLookControl().setLookAt(target,30,30);
+        Vec3 focus=combat.focus(target).subtract(position());
+        if(focus.horizontalDistanceSqr()>.01){float wanted=(float)Math.toDegrees(Math.atan2(-focus.x,focus.z));float yaw=Mth.approachDegrees(yBodyRot,wanted,10F);setYRot(yaw);yBodyRot=yaw;}
         boolean fly=next>=2;entityData.set(FLY,fly);setNoGravity(fly);
         if(rest>0){rest--;return;}
         combat.tick(w,target);
