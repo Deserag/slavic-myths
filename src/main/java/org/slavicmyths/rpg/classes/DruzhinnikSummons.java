@@ -84,7 +84,7 @@ public final class DruzhinnikSummons {
         if(s.getLong("SpiritUntil")>now&&s.getLong("SpiritNext")<=now){
             var stack=ItemStack.parseOptional(p.registryAccess(),s.getCompound("SpiritItem"));
             float scale=s.getFloat("SpiritScale");
-            if(DruzhinnikCombat.id(p).equals("voevoda")&&DruzhinnikCombat.passive(p,3)&&s.getLong("SpiritBlock")>now){scale=Math.max(.60F,scale);s.remove("SpiritBlock");}
+            if(DruzhinnikCombat.passive(p,"voevoda",3)&&s.getLong("SpiritBlock")>now){scale=Math.max(.60F,scale);s.remove("SpiritBlock");}
             if(blade(p,t,stack,damage*scale,1,false))s.putLong("SpiritNext",now+20);
         }
         var clones=copies(p);if(clones.isEmpty())return;
@@ -99,11 +99,11 @@ public final class DruzhinnikSummons {
         float portion=Math.min(damage*.30F,guard.getHealth());
         return portion>0&&guard.hurt(source,portion)?damage-portion:damage;
     }
-    public static float cloneMultiplier(ServerPlayer p){return DruzhinnikCombat.id(p).equals("vladyka_tenei")&&DruzhinnikCombat.buff(p,"B")?1.30F:1;}
+    public static float cloneMultiplier(ServerPlayer p){return DruzhinnikCombat.buff(p,"B","vladyka_tenei")?1.30F:1;}
     public static void cloneHit(ServerPlayer p,LivingEntity t){
         HunterCombat.cloneHit(p,t);
-        if(DruzhinnikCombat.id(p).equals("velikii_voevoda")&&DruzhinnikCombat.passive(p,2))DruzhinnikCombat.state(p).putLong("CloneHitUntil",ClassState.now(p)+60);
-        if(DruzhinnikCombat.id(p).equals("vladyka_tenei")&&DruzhinnikCombat.passive(p,2))DruzhinnikCombat.infect(p,t,160);
+        if(DruzhinnikCombat.passive(p,"velikii_voevoda",2))DruzhinnikCombat.state(p).putLong("CloneHitUntil",ClassState.now(p)+60);
+        if(DruzhinnikCombat.passive(p,"vladyka_tenei",2))DruzhinnikCombat.infect(p,t,160);
     }
     private DruzhinnikSummons(){}
 }

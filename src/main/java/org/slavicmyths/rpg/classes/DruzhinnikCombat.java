@@ -43,8 +43,13 @@ public final class DruzhinnikCombat {
     public static String id(ServerPlayer p){var n=node(p);return n==null?"":n.id();}
     static CompoundTag state(ServerPlayer p){var d=ClassState.data(p);if(!d.contains(COMBAT,10))d.put(COMBAT,new CompoundTag());return d.getCompound(COMBAT);}
     static long now(ServerPlayer p){return ClassState.now(p);}
-    static boolean buff(ServerPlayer p,String slot){return state(p).getLong("Buff"+slot)>now(p);}
-    static void buff(ServerPlayer p,String slot,int duration){state(p).putLong("Buff"+slot,now(p)+duration);}
+    private static final ThreadLocal<String> CAST_ORIGIN=new ThreadLocal<>();
+    private static String origin(ServerPlayer p){String v=CAST_ORIGIN.get();return v==null?id(p):v;}
+    static boolean buff(ServerPlayer p,String slot){return buff(p,slot,id(p));}
+    static boolean buff(ServerPlayer p,String slot,String owner){return state(p).getLong("Buff"+slot+"_"+owner)>now(p);}
+    static void buff(ServerPlayer p,String slot,int duration){state(p).putLong("Buff"+slot+"_"+origin(p),now(p)+duration);}
+    private static void extendBuff(ServerPlayer p,String slot,String owner,int ticks){var s=state(p);String key="Buff"+slot+"_"+owner;s.putLong(key,Math.min(now(p)+240,s.getLong(key)+ticks));}
+    private static boolean learnedFrom(ServerPlayer p,String owner,int slot){var n=DruzhinnikClasses.ALL.get(owner);return n!=null&&ClassState.rank(p,n.skills().get(slot))>0;}
     static boolean passive(ServerPlayer p,int slot){return passive(p,id(p),slot);}
     static boolean passive(ServerPlayer p,String owner,int slot){var n=DruzhinnikClasses.ALL.get(owner);return n!=null&&ClassState.passive(p,n.skills().get(slot))>0;}
     static boolean secondary(ServerPlayer p){return SECONDARY.contains(p.getUUID());}
@@ -58,8 +63,8 @@ public final class DruzhinnikCombat {
         int duration=old==null?ticks:Math.max(old.getDuration(),ticks),amplifier=old==null?0:old.getAmplifier();
         if(old!=null&&old.isInfiniteDuration())return true;
         boolean applied=t.addEffect(new MobEffectInstance(ModEffects.MOROVA_PLAGUE,duration,amplifier),p);
-        if(mor(t)&&id(p).equals("chernyi_vityaz")&&passive(p,3))t.getPersistentData().putLong("WarriorIncurableUntil",t.level().getGameTime()+duration);
-        if(applied&&id(p).equals("voploshchenie_mora")&&passive(p,2))shorten(p,0,10);
+        if(mor(t)&&passive(p,"chernyi_vityaz",3))t.getPersistentData().putLong("WarriorIncurableUntil",t.level().getGameTime()+duration);
+        if(applied&&passive(p,"voploshchenie_mora",2))shorten(p,"voploshchenie_mora",0,10);
         return applied||mor(t);
     }
     static void extendMor(ServerPlayer p,LivingEntity t,int extra){var effect=t.getEffect(ModEffects.MOROVA_PLAGUE);if(effect!=null&&!effect.isInfiniteDuration())infect(p,t,Math.min(600,effect.getDuration()+extra));}
@@ -96,7 +101,7 @@ public final class DruzhinnikCombat {
         for(int i=0;i<20;i++){double a=i*Math.PI/10;p.serverLevel().sendParticles(plague?ParticleTypes.WITCH:ParticleTypes.ENCHANT,at.x+radius*Math.cos(a),at.y+.12,at.z+radius*Math.sin(a),1,.03,.08,.03,.01);}
     }
     static void zone(ServerPlayer p,int duration,double radius){
-        var s=state(p);s.putLong("ZoneUntil",now(p)+duration);s.putDouble("ZoneX",p.getX());s.putDouble("ZoneY",p.getY());s.putDouble("ZoneZ",p.getZ());s.putDouble("ZoneRadius",radius);s.putString("ZoneDimension",p.level().dimension().location().toString());ring(p,p.position(),radius,false);
+        var s=state(p);s.putString("ZoneOwner",origin(p));s.putLong("ZoneUntil",now(p)+duration);s.putDouble("ZoneX",p.getX());s.putDouble("ZoneY",p.getY());s.putDouble("ZoneZ",p.getZ());s.putDouble("ZoneRadius",radius);s.putString("ZoneDimension",p.level().dimension().location().toString());ring(p,p.position(),radius,false);
     }
     static Vec3 zoneCenter(CompoundTag s){return new Vec3(s.getDouble("ZoneX"),s.getDouble("ZoneY"),s.getDouble("ZoneZ"));}
     static boolean insideZone(ServerPlayer owner,LivingEntity t){var s=state(owner);return s.getLong("ZoneUntil")>now(owner)&&s.getString("ZoneDimension").equals(t.level().dimension().location().toString())&&t.position().distanceToSqr(zoneCenter(s))<=s.getDouble("ZoneRadius")*s.getDouble("ZoneRadius");}
@@ -146,7 +151,7 @@ public final class DruzhinnikCombat {
         if(area)for(var other:enemies(p,range,false,false))if(other!=t)hit(p,other,base(p)*.5F+stored*.35F,false,false);
         consumeRetaliation(p);return true;
     }
-    static float retaliationValue(ServerPlayer p){var s=state(p);if(s.getInt("Blocks")<5)return 0;double factor=switch(id(p)){case "khranitel"->.50;case "zastupnik"->.65;case "nesokrushimyi"->.80;default->0;};return (float)(s.getDouble("Blocked")*factor);}
+    static float retaliationValue(ServerPlayer p){var s=state(p);if(s.getInt("Blocks")<5)return 0;double factor=switch(origin(p)){case "khranitel"->.50;case "zastupnik"->.65;case "nesokrushimyi"->.80;default->0;};return (float)(s.getDouble("Blocked")*factor);}
     static void consumeRetaliation(ServerPlayer p){var s=state(p);s.remove("Blocks");s.remove("Blocked");}
     static boolean harvest(ServerPlayer p,double radius,double factor,double heal){
         var targets=enemies(p,radius,false,true);if(targets.isEmpty())return false;
@@ -159,7 +164,7 @@ public final class DruzhinnikCombat {
             var dir=p.getLookAngle().multiply(1,0,1).normalize();
             for(int i=1;i<=5;i++){Vec3 at=p.position().add(dir.scale(i*1.3));for(int y=0;y<3;y++)p.serverLevel().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.STONE.defaultBlockState()),at.x,at.y+y*.55,at.z,10,.23,.22,.23,.04);}
         }else for(int i=0;i<20;i++){double a=i*Math.PI/10;p.serverLevel().sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.STONE.defaultBlockState()),p.getX()+range*Math.cos(a),p.getY()+.15,p.getZ()+range*Math.sin(a),5,.25,.2,.25,.03);}
-        double f=factor*(id(p).equals("titan_zemli")&&passive(p,2)?1.2:1);
+        double f=factor*(passive(p,"titan_zemli",2)?1.2:1);
         sweep(p,range,f,spikes,false,false,true);return has;
     }
     static boolean leapChain(ServerPlayer p,double range,boolean infected){
@@ -178,7 +183,8 @@ public final class DruzhinnikCombat {
             ||!a&&Set.of("tenevoi_voin","bogatyr","titan_zemli","nesokrushimyi","zastupnik","klinok_navi","vestnik_smerti","zhnec_dush","voploshchenie_mora","predvestnik_pogibeli").contains(id);
         if(needsWeapon&&!armed(p)&&!(id.equals("strazh")&&shield(p)))return false;
         LivingEntity t;
-        boolean ok=switch(id){
+        CAST_ORIGIN.set(id);
+        try{boolean ok=switch(id){
             case "druzhinnik" -> a?sweep(p,3,1.25,true,false,false,false):startBuff(p,"B",duration);
             case "vityaz" -> a?lunge(p,4,1.5F):rage(p,duration,false);
             case "strazh" -> a?sweep(p,3,shield(p)?1.3:1,true,false,false,true):startBuff(p,"B",duration);
@@ -212,11 +218,11 @@ public final class DruzhinnikCombat {
             default -> false;
         };
         if(ok)particles(p,n.properties().contains("Мор")&&Set.of("chernyi_vityaz","oskvernennyi_strazh","dushegub","tenevoi_voin","kostolom","strazh_mora","zhnec_dush","vestnik_smerti","klinok_navi","vladyka_tenei","pozhiratel_zhizni","proklyatyi_ispolin","voploshchenie_mora","predvestnik_pogibeli").contains(id));
-        return ok;
+        return ok;}finally{CAST_ORIGIN.remove();}
     }
     static boolean startBuff(ServerPlayer p,String slot,int duration){buff(p,slot,duration);tickModifiers(p);return true;}
     static boolean startZone(ServerPlayer p,int duration,double radius){zone(p,duration,radius);return true;}
-    static boolean infectedSweep(ServerPlayer p,double radius,double factor){var list=enemies(p,radius,false,true);if(list.isEmpty())return false;for(var t:list){hit(p,t,base(p)*(float)factor,true,false);if(id(p).equals("predvestnik_pogibeli"))spread(p,t,4,2);}return true;}
+    static boolean infectedSweep(ServerPlayer p,double radius,double factor){var list=enemies(p,radius,false,true);if(list.isEmpty())return false;for(var t:list){hit(p,t,base(p)*(float)factor,true,false);if(origin(p).equals("predvestnik_pogibeli"))spread(p,t,4,2);}return true;}
     static void modifier(ServerPlayer p,Holder<Attribute> attr,String name,double amount,AttributeModifier.Operation op,boolean permanent){
         var a=p.getAttribute(attr);if(a==null)return;var key=ClassState.id("druzhinnik_"+name);var old=a.getModifier(key);if(old!=null&&Double.compare(old.amount(),amount)==0&&old.operation()==op)return;
         a.removeModifier(key);if(amount==0)return;var value=new AttributeModifier(key,amount,op);if(permanent)a.addPermanentModifier(value);else a.addTransientModifier(value);
@@ -227,12 +233,12 @@ public final class DruzhinnikCombat {
         refreshEffects(p);tickModifiers(p);
     }
     static void tickModifiers(ServerPlayer p){
-        String id=id(p);boolean b=!id.isEmpty()&&buff(p,"B"),a=!id.isEmpty()&&buff(p,"A");
+        String id=id(p);
         double armor=0,speed=0,kb=0,tough=0;
-        if(b)switch(id){case "druzhinnik"->kb=.30;case "vityaz"->{speed=.15;armor=-.25;}case "strazh"->kb=.50;case "ratnyi_master"->{speed=.25;armor=-.40;}case "groza_rati"->{speed=.30;armor=-.50;}case "ispolin"->{kb=.35;tough=3;}case "proklyatyi_ispolin"->{speed=.25;armor=-.45;}default->{}}
-        if(a&&id.equals("nesokrushimyi")){kb=.30;tough=4;}
-        double armorFlat=id.equals("khranitel")&&passive(p,2)&&state(p).getLong("StoneArmorUntil")>now(p)?state(p).getInt("StoneArmor"):0;
-        if(b&&id.equals("ispolin"))armorFlat+=4;
+        for(var owner:DruzhinnikClasses.ALL.keySet())if(buff(p,"B",owner))switch(owner){case "druzhinnik"->kb=.30;case "vityaz"->{speed=.15;armor=-.25;}case "strazh"->kb=.50;case "ratnyi_master"->{speed=.25;armor=-.40;}case "groza_rati"->{speed=.30;armor=-.50;}case "ispolin"->{kb=.35;tough=3;}case "proklyatyi_ispolin"->{speed=.25;armor=-.45;}default->{}}
+        if(buff(p,"A","nesokrushimyi")){kb=.30;tough=4;}
+        double armorFlat=passive(p,"khranitel",2)&&state(p).getLong("StoneArmorUntil")>now(p)?state(p).getInt("StoneArmor"):0;
+        if(buff(p,"B","ispolin"))armorFlat+=4;
         modifier(p,Attributes.ARMOR,"active_armor",armor,MUL,false);modifier(p,Attributes.ARMOR,"active_flat_armor",armorFlat,ADD,false);
         modifier(p,Attributes.ARMOR_TOUGHNESS,"active_toughness",tough,ADD,false);
         modifier(p,Attributes.ATTACK_SPEED,"active_attack_speed",speed,MUL,false);modifier(p,Attributes.KNOCKBACK_RESISTANCE,"active_knockback",kb,ADD,false);
@@ -276,14 +282,14 @@ public final class DruzhinnikCombat {
         if(p.tickCount%20==0){
             if(id.equals("khranitel_rubezhei")&&s.getInt("Standing")>=60&&s.getLong("ZoneUntil")<=now(p))zone(p,25,6);
             if(s.getLong("ZoneUntil")>now(p)&&s.getString("ZoneDimension").equals(p.level().dimension().location().toString())){
-                var center=zoneCenter(s);double radius=s.getDouble("ZoneRadius");boolean plague=id.equals("strazh_mora")||id.equals("predvestnik_pogibeli");
+                var center=zoneCenter(s);double radius=s.getDouble("ZoneRadius");String zoneOwner=s.getString("ZoneOwner");boolean plague=zoneOwner.equals("strazh_mora")||zoneOwner.equals("predvestnik_pogibeli");
                 ring(p,center,radius,plague);
                 for(var t:p.level().getEntitiesOfClass(LivingEntity.class,new net.minecraft.world.phys.AABB(center,center).inflate(radius),v->hostile(p,v)&&v.position().distanceToSqr(center)<=radius*radius).stream().limit(12).toList()){
-                    if(plague){infect(p,t,160);if(id.equals("predvestnik_pogibeli")&&passive(p,3)&&CombatTargeting.canControl(p,t))t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0),p);}
+                    if(plague){infect(p,t,160);if(passive(p,"predvestnik_pogibeli",3)&&CombatTargeting.canControl(p,t))t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,0),p);}
                     else if(CombatTargeting.canControl(p,t)&&!ClassControl.resistant(t))t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,30,0),p);
                 }
             }
-            if(id.equals("voploshchenie_mora")&&buff(p,"A"))particles(p,true);
+            if(buff(p,"A","voploshchenie_mora"))particles(p,true);
         }
     }
     static double infectionChance(String id){return switch(id){case "chernyi_vityaz"->.25;case "dushegub"->.40;case "tenevoi_voin","kostolom"->.35;case "zhnec_dush","klinok_navi","vladyka_tenei","proklyatyi_ispolin"->.50;case "vestnik_smerti","pozhiratel_zhizni","predvestnik_pogibeli"->.60;case "voploshchenie_mora"->.70;default->0;};}
@@ -296,35 +302,40 @@ public final class DruzhinnikCombat {
             case "ratoborets" -> bonus+=Math.min(.15,s.getInt("Chain")*.03);
             case "chernyi_vityaz" -> {if(infected)bonus+=.15;}
             case "ispolin" -> {if(large(target))bonus+=.15;}
-            case "bogatyr" -> {if(large(target))bonus+=.20;if(large(target)&&passive(p,2)&&s.getLong("HeavyUntil")>now(p))bonus+=.15;}
+            case "bogatyr" -> {if(large(target))bonus+=.20;}
             case "vestnik_smerti" -> {if(infected){bonus+=.25;if(target.getHealth()<target.getMaxHealth()*.25)bonus+=.20;}if(s.hasUUID("Mark")&&s.getUUID("Mark").equals(target.getUUID())&&s.getLong("MarkUntil")>now(p))bonus+=.25;}
-            case "proklyatyi_ispolin" -> {if(infected)bonus+=.50*(1-p.getHealth()/p.getMaxHealth());if(passive(p,3))bonus+=Math.min(.25,s.getDouble("Pain")/100);}
+            case "proklyatyi_ispolin" -> {if(infected)bonus+=.50*(1-p.getHealth()/p.getMaxHealth());}
             case "voploshchenie_mora" -> bonus+=infectedCount(p)*.05;
-            case "zhnec_dush" -> {if(passive(p,2))bonus+=Math.min(.20,s.getInt("Souls")*.02);}
-            case "voevoda" -> {if(passive(p,2)&&!p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(6),t->t!=p&&friendly(p,t)).isEmpty())bonus+=.10;}
-            case "titan_zemli" -> {if(passive(p,3))bonus+=s.getInt("Standing")/60.0*.15;}
-            case "khranitel_rubezhei" -> {if(passive(p,2)&&target instanceof Mob mob&&mob.getTarget()==p&&target.getDeltaMovement().dot(p.position().subtract(target.position()))>0)bonus+=.15;}
+            
+            
+            
+            
             default -> {}
         }
-        if(buff(p,"B"))bonus+=switch(id){case "vityaz"->.25;case "ratnyi_master"->.40;case "groza_rati"->.50;case "kostolom"->.35;case "proklyatyi_ispolin"->.55;case "velikii_voevoda"->.25;case "bogatyr"->.20;default->0;};
-        if(id.equals("voploshchenie_mora")&&buff(p,"A"))bonus+=.35;
+        if(passive(p,"bogatyr",2)&&large(target)&&s.getLong("HeavyUntil")>now(p))bonus+=.15;
+        if(passive(p,"proklyatyi_ispolin",3))bonus+=Math.min(.25,s.getDouble("Pain")/100);
+        if(passive(p,"zhnec_dush",2))bonus+=Math.min(.20,s.getInt("Souls")*.02);
+        if(passive(p,"voevoda",2)&&!p.level().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(6),t->t!=p&&friendly(p,t)).isEmpty())bonus+=.10;
+        if(passive(p,"titan_zemli",3))bonus+=s.getInt("Standing")/60.0*.15;
+        if(passive(p,"khranitel_rubezhei",2)&&target instanceof Mob mob&&mob.getTarget()==p&&target.getDeltaMovement().dot(p.position().subtract(target.position()))>0)bonus+=.15;
+        for(var owner:DruzhinnikClasses.ALL.keySet())if(buff(p,"B",owner))bonus+=switch(owner){case "vityaz"->.25;case "ratnyi_master"->.40;case "groza_rati"->.50;case "kostolom"->.35;case "proklyatyi_ispolin"->.55;case "velikii_voevoda"->.25;case "bogatyr"->.20;default->0;};
+        if(buff(p,"A","voploshchenie_mora"))bonus+=.35;
         return 1+bonus;
     }
     static boolean direct(ServerPlayer p,DamageSource source){return source.getEntity() instanceof LivingEntity enemy&&enemy!=p&&source.getDirectEntity()==enemy&&CombatTargeting.canAttack(enemy,p)&&!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&!source.is(DamageTypeTags.BYPASSES_EFFECTS);}
     public static double dodgeChance(ServerPlayer p,DamageSource source){
-        if(!direct(p,source))return 0;if(HunterClasses.owns(ClassState.data(p)))return HunterCombat.dodgeChance(p,source);String id=id(p);return switch(id){
-            case "druzhinnik" -> passive(p,3)?.03:0;
-            case "vityaz" -> passive(p,2)?.05:0;
-            case "ratnyi_master" -> passive(p,2)?.05:0;
-            case "tenevoi_voin" -> passive(p,2)?.10:0;
-            case "nebesnyi_vityaz" -> .10+(passive(p,2)?.10:0);
-            case "klinok_navi" -> passive(p,2)?.12:0;
-            default -> 0;
-        };
+        if(!direct(p,source))return 0;if(HunterClasses.owns(ClassState.data(p)))return HunterCombat.dodgeChance(p,source);double chance=id(p).equals("nebesnyi_vityaz")?.10:0;
+        if(passive(p,"druzhinnik",3))chance+=.03;
+        if(passive(p,"vityaz",2))chance+=.05;
+        if(passive(p,"ratnyi_master",2))chance+=.05;
+        if(passive(p,"tenevoi_voin",2))chance+=.10;
+        if(passive(p,"nebesnyi_vityaz",2))chance+=.10;
+        if(passive(p,"klinok_navi",2))chance+=.12;
+        return Math.min(.50,chance);
     }
     public static void dodged(ServerPlayer p,DamageSource source){
         if(HunterClasses.owns(ClassState.data(p))){HunterCombat.dodged(p,source);return;}String id=id(p);if(id.isEmpty()||!direct(p,source))return;var s=state(p);s.putLong("DodgeReady",now(p)+100);
-        boolean counter=id.equals("ratnyi_master")&&passive(p,2)||id.equals("nebesnyi_vityaz")&&passive(p,3);
+        boolean counter=passive(p,"ratnyi_master",2)||passive(p,"nebesnyi_vityaz",3);
         if(counter&&s.getLong("CounterReady")<=now(p)&&source.getEntity() instanceof LivingEntity enemy&&legal(p,enemy)){s.putUUID("CounterTarget",enemy.getUUID());s.putLong("CounterReady",now(p)+240);}
     }
     public static double criticalChance(ServerPlayer p,LivingEntity target){
@@ -358,19 +369,19 @@ public final class DruzhinnikCombat {
             if(id(p).equals("kostolom"))add+=.15F+(passive(p,2)?.10F:0);
             if(id(p).equals("klinok_navi")&&criticalHit(p,t))add+=.20F;
         }
-        if(source.getEntity() instanceof ServerPlayer p&&id(p).equals("ispolin")&&passive(p,3)&&Runes.heavy(p.getMainHandItem()))add+=.10F;
+        if(source.getEntity() instanceof ServerPlayer p&&passive(p,"ispolin",3)&&Runes.heavy(p.getMainHandItem()))add+=.10F;
         return add;
     }
     @SubscribeEvent public static void outgoing(LivingIncomingDamageEvent e){
         if(e.getEntity().level().isClientSide||e.getAmount()<=0)return;
         if(e.getSource().getEntity() instanceof ServerPlayer p&&ordinary(p,e.getSource())&&!id(p).isEmpty()&&legal(p,e.getEntity())){
             var s=state(p);String id=id(p);double mult=outgoingMultiplier(p,e.getEntity());
-            if(s.getLong("DodgeReady")>now(p)){if(id.equals("vityaz")&&passive(p,3))mult+=.20;if(id.equals("nebesnyi_vityaz"))mult+=.30;}
-            if(id.equals("strazh")&&passive(p,2)&&s.getLong("BlockReady")>now(p))mult+=.15;
+            if(s.getLong("DodgeReady")>now(p)){if(passive(p,"vityaz",3))mult+=.20;if(id.equals("nebesnyi_vityaz"))mult+=.30;}
+            if(passive(p,"strazh",2)&&s.getLong("BlockReady")>now(p))mult+=.15;
             if(id.equals("velikii_voevoda")&&s.getInt("Blocks")>=3)mult+=.40;
-            if(id.equals("velikii_voevoda")&&passive(p,3)&&s.getLong("BlockReady")>now(p))mult+=.15;
-            if(id.equals("kostolom")&&passive(p,3))mult+=Math.min(.30,s.getDouble("Pain")/100);
-            if(id.equals("velikii_voevoda")&&passive(p,2)&&s.getLong("CloneHitUntil")>now(p))mult+=.15;
+            if(passive(p,"velikii_voevoda",3)&&s.getLong("BlockReady")>now(p))mult+=.15;
+            if(passive(p,"kostolom",3))mult+=Math.min(.30,s.getDouble("Pain")/100);
+            if(passive(p,"velikii_voevoda",2)&&s.getLong("CloneHitUntil")>now(p))mult+=.15;
             e.setAmount((float)(e.getAmount()*mult+retaliationValue(p)));
         }
         if(e.getSource().getEntity() instanceof LivingEntity attacker){
@@ -379,7 +390,7 @@ public final class DruzhinnikCombat {
                 if(!friendly(owner,attacker)||!hostile(owner,e.getEntity()))continue;String id=id(owner);
                 if(id.equals("voevoda")&&attacker!=owner&&owner.distanceToSqr(attacker)<=64)boost+=.10;
                 if(id.equals("vladyka_rati")&&owner.distanceToSqr(attacker)<=144)boost+=.15+(passive(owner,2)&&attacker!=owner?.05:0);
-                if((id.equals("voevoda")||id.equals("vladyka_rati"))&&buff(owner,"B")&&owner.distanceToSqr(attacker)<=144)boost+=id.equals("voevoda")?.15:.20;
+                if(owner.distanceToSqr(attacker)<=144){if(buff(owner,"B","voevoda"))boost+=.15;if(buff(owner,"B","vladyka_rati"))boost+=.20;}
             }
             if(boost>0)e.setAmount((float)(e.getAmount()*(1+Math.min(.50,boost))));
         }
@@ -391,20 +402,21 @@ public final class DruzhinnikCombat {
     public static void block(ServerPlayer p,LivingEntity enemy,float prevented){
         String id=id(p);if(id.isEmpty()||!hostile(p,enemy)||prevented<=0)return;var s=state(p);
         s.putLong("BlockReady",now(p)+100);if(id.equals("voevoda"))s.putLong("SpiritBlock",now(p)+100);
-        if(Set.of("khranitel","zastupnik","nesokrushimyi").contains(id)&&s.getInt("Blocks")<5){s.putInt("Blocks",s.getInt("Blocks")+1);s.putDouble("Blocked",Math.min(120,s.getDouble("Blocked")+prevented));}
+        if((Set.of("khranitel","zastupnik","nesokrushimyi").contains(id)||learnedFrom(p,"khranitel",0)||learnedFrom(p,"zastupnik",1)||learnedFrom(p,"nesokrushimyi",1))&&s.getInt("Blocks")<5){s.putInt("Blocks",s.getInt("Blocks")+1);s.putDouble("Blocked",Math.min(120,s.getDouble("Blocked")+prevented));}
         if(id.equals("velikii_voevoda"))s.putInt("Blocks",Math.min(3,s.getInt("Blocks")+1));
-        if(id.equals("khranitel")&&passive(p,2)){s.putInt("StoneArmor",Math.min(3,s.getLong("StoneArmorUntil")>now(p)?s.getInt("StoneArmor")+1:1));s.putLong("StoneArmorUntil",now(p)+120);}
+        if(passive(p,"khranitel",2)){s.putInt("StoneArmor",Math.min(3,s.getLong("StoneArmorUntil")>now(p)?s.getInt("StoneArmor")+1:1));s.putLong("StoneArmorUntil",now(p)+120);}
         double chance=switch(id){case "oskvernennyi_strazh"->.30;case "strazh_mora"->.50;case "predvestnik_pogibeli"->1;default->0;};
         if(chance>0&&p.getRandom().nextDouble()<chance)infect(p,enemy,160);
-        if(id.equals("oskvernennyi_strazh")&&passive(p,2)&&mor(enemy)&&s.getLong("AbsorbReady")<=now(p)){
+        if(passive(p,"oskvernennyi_strazh",2)&&mor(enemy)&&s.getLong("AbsorbReady")<=now(p)){
             int count=(s.getInt("InfectedBlocks")+1)%3;s.putInt("InfectedBlocks",count);
             if(count==0){p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,160,0));s.putLong("AbsorbReady",now(p)+400);}
         }
-        if(id.equals("strazh_mora")&&passive(p,3)&&mor(enemy)){s.putInt("DarkBlocks",Math.min(3,s.getLong("DarkUntil")>now(p)?s.getInt("DarkBlocks")+1:1));s.putLong("DarkUntil",now(p)+120);}
-        if(id.equals("zastupnik")&&passive(p,3)||id.equals("nesokrushimyi")&&passive(p,3))shorten(p,0,20);
+        if(passive(p,"strazh_mora",3)&&mor(enemy)){s.putInt("DarkBlocks",Math.min(3,s.getLong("DarkUntil")>now(p)?s.getInt("DarkBlocks")+1:1));s.putLong("DarkUntil",now(p)+120);}
+        if(passive(p,"zastupnik",3))shorten(p,"zastupnik",0,20);if(passive(p,"nesokrushimyi",3))shorten(p,"nesokrushimyi",0,20);
     }
-    static void shorten(ServerPlayer p,int slot,int ticks){
-        var n=node(p);if(n==null)return;var cd=ClassState.data(p).getCompound("Cooldowns");String key=n.skills().get(slot);long before=cd.getLong(key);
+    static void shorten(ServerPlayer p,int slot,int ticks){shorten(p,id(p),slot,ticks);}
+    static void shorten(ServerPlayer p,String owner,int slot,int ticks){
+        var n=DruzhinnikClasses.ALL.get(owner);if(n==null)return;var cd=ClassState.data(p).getCompound("Cooldowns");String key=n.skills().get(slot);long before=cd.getLong(key);
         if(before>now(p)){cd.putLong(key,Math.max(now(p),before-ticks));ClassState.sync(p);}
     }
     static void recordDamage(ServerPlayer p,float amount){
@@ -420,25 +432,25 @@ public final class DruzhinnikCombat {
         float amount=e.getNewDamage();
         if(e.getEntity() instanceof ServerPlayer p&&!id(p).isEmpty()){
             String id=id(p);var s=state(p);boolean direct=direct(p,e.getSource());boolean infected=e.getSource().getEntity() instanceof LivingEntity t&&mor(t);
-            if(direct&&(id.equals("druzhinnik")&&passive(p,2)||id.equals("strazh")&&passive(p,3))){int hits=(s.getInt("TakenHits")+1)%4;s.putInt("TakenHits",hits);if(hits==0)amount*=id.equals("strazh")?.80F:.85F;}
+            if(direct&&(passive(p,"druzhinnik",2)||passive(p,"strazh",3))){int hits=(s.getInt("TakenHits")+1)%4;s.putInt("TakenHits",hits);if(hits==0)amount*=passive(p,"strazh",3)?.80F:.85F;}
             if(infected)amount*=switch(id){case "oskvernennyi_strazh"->.85F;case "strazh_mora"->.80F;case "predvestnik_pogibeli"->.70F;default->1;};
             if(direct)amount*=switch(id){case "tenevoi_voin"->1.10F;case "klinok_navi"->1.20F;case "vladyka_tenei"->1.15F;default->1;};
             if(id.equals("voploshchenie_mora"))amount*=1-infectedCount(p)*.03F;
-            if(buff(p,"B"))amount*=switch(id){case "druzhinnik"->.85F;case "strazh"->.75F;case "oskvernennyi_strazh"->.80F;case "strazh_mora"->.80F;case "velikii_voevoda"->.90F;default->1;};
-            if(id.equals("nesokrushimyi")&&buff(p,"A"))amount*=.55F;
-            if(id.equals("voploshchenie_mora")&&buff(p,"A"))amount*=.80F;
-            if(id.equals("strazh_mora")&&passive(p,3)&&s.getLong("DarkUntil")>now(p))amount*=1-.05F*s.getInt("DarkBlocks");
-            if(id.equals("khranitel")&&passive(p,3)&&elemental(e.getSource())&&s.getLong("ElementUntil")>now(p)&&s.getString("Element").equals(element(e.getSource())))amount*=.85F;
+            for(var owner:DruzhinnikClasses.ALL.keySet())if(buff(p,"B",owner))amount*=switch(owner){case "druzhinnik"->.85F;case "strazh"->.75F;case "oskvernennyi_strazh"->.80F;case "strazh_mora"->.80F;case "velikii_voevoda"->.90F;default->1;};
+            if(buff(p,"A","nesokrushimyi"))amount*=.55F;
+            if(buff(p,"A","voploshchenie_mora"))amount*=.80F;
+            if(passive(p,"strazh_mora",3)&&s.getLong("DarkUntil")>now(p))amount*=1-.05F*s.getInt("DarkBlocks");
+            if(passive(p,"khranitel",3)&&elemental(e.getSource())&&s.getLong("ElementUntil")>now(p)&&s.getString("Element").equals(element(e.getSource())))amount*=.85F;
             if(id.equals("khranitel_rubezhei"))amount=DruzhinnikSummons.guard(p,e.getSource(),amount);
         }
         for(var owner:e.getEntity().level().getEntitiesOfClass(ServerPlayer.class,e.getEntity().getBoundingBox().inflate(12))){
             if(!friendly(owner,e.getEntity())||id(owner).isEmpty())continue;String id=id(owner);
             if(id.equals("vladyka_rati")&&owner!=e.getEntity()&&owner.distanceToSqr(e.getEntity())<=144)amount*=.90F;
-            if(insideZone(owner,e.getEntity()))amount*=switch(id){case "khranitel"->.80F;case "zastupnik"->.75F;case "khranitel_rubezhei"->passive(owner,3)?.70F:.80F;default->1;};
+            if(insideZone(owner,e.getEntity()))amount*=switch(state(owner).getString("ZoneOwner")){case "khranitel"->.80F;case "zastupnik"->.75F;case "khranitel_rubezhei"->passive(owner,"khranitel_rubezhei",3)?.70F:.80F;default->1;};
         }
         if(!SHARING.get()&&amount>0&&e.getSource().getEntity() instanceof LivingEntity enemy){
             for(var owner:e.getEntity().level().getEntitiesOfClass(ServerPlayer.class,e.getEntity().getBoundingBox().inflate(6))){
-                if(owner==e.getEntity()||!id(owner).equals("zastupnik")||!passive(owner,2)||!friendly(owner,e.getEntity())||!hostile(owner,enemy))continue;
+                if(owner==e.getEntity()||!passive(owner,"zastupnik",2)||!friendly(owner,e.getEntity())||!hostile(owner,enemy))continue;
                 float portion=Math.min(amount*.15F,Math.max(0,owner.getHealth()-1));if(portion<=0)continue;SHARING.set(true);try{if(owner.hurt(e.getSource(),portion))amount-=portion;}finally{SHARING.remove();}break;
             }
         }
@@ -448,31 +460,31 @@ public final class DruzhinnikCombat {
         if(e.getNewDamage()<=0||e.getEntity().level().isClientSide)return;
         if(e.getEntity() instanceof ServerPlayer p&&!id(p).isEmpty()){
             String id=id(p);var s=state(p);float amount=e.getNewDamage();recordDamage(p,amount);
-            if(id.equals("khranitel")&&passive(p,3)&&elemental(e.getSource())){s.putString("Element",element(e.getSource()));s.putLong("ElementUntil",now(p)+160);}
-            if(id.equals("bogatyr")&&amount>=6)s.putLong("HeavyUntil",now(p)+100);
-            if(id.equals("kostolom")||id.equals("proklyatyi_ispolin"))s.putDouble("Pain",Math.min(30,s.getDouble("Pain")+amount));
-            if(id.equals("nesokrushimyi")&&passive(p,2)&&amount>=8&&s.getLong("AbsorbReady")<=now(p)){p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,0));s.putLong("AbsorbReady",now(p)+400);}
+            if(passive(p,"khranitel",3)&&elemental(e.getSource())){s.putString("Element",element(e.getSource()));s.putLong("ElementUntil",now(p)+160);}
+            if(passive(p,"bogatyr",2)&&amount>=6)s.putLong("HeavyUntil",now(p)+100);
+            if(passive(p,"kostolom",3)||passive(p,"proklyatyi_ispolin",3))s.putDouble("Pain",Math.min(30,s.getDouble("Pain")+amount));
+            if(passive(p,"nesokrushimyi",2)&&amount>=8&&s.getLong("AbsorbReady")<=now(p)){p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,120,0));s.putLong("AbsorbReady",now(p)+400);}
             double threshold=id.equals("nesokrushimyi")?.25:.30;int cd=id.equals("strazh")?1200:1800;
             if(Set.of("strazh","bogatyr","nesokrushimyi").contains(id)&&p.isAlive()&&!s.getBoolean("LowLatched")&&p.getHealth()<p.getMaxHealth()*threshold&&p.getHealth()+amount>=p.getMaxHealth()*threshold&&s.getLong("LowReady")<=now(p)){
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,id.equals("nesokrushimyi")?160:200,id.equals("strazh")?0:1));s.putBoolean("LowLatched",true);s.putLong("LowReady",now(p)+cd);
             }
             if(direct(p,e.getSource())&&e.getSource().getEntity() instanceof LivingEntity enemy&&legal(p,enemy)){
-                if(id.equals("oskvernennyi_strazh")&&buff(p,"B"))infect(p,enemy,160);
-                if(id.equals("strazh_mora")&&buff(p,"B")&&s.getLong("ReflectReady")<=now(p)){s.putLong("ReflectReady",now(p)+10);hit(p,enemy,amount*.20F,passive(p,2),false);}
+                if(buff(p,"B","oskvernennyi_strazh"))infect(p,enemy,160);
+                if(buff(p,"B","strazh_mora")&&s.getLong("ReflectReady")<=now(p)){s.putLong("ReflectReady",now(p)+10);hit(p,enemy,amount*.20F,passive(p,"strazh_mora",2),false);}
             }
         }
         if(e.getSource().getEntity() instanceof ServerPlayer p&&!id(p).isEmpty()&&ordinary(p,e.getSource())&&legal(p,e.getEntity())){
             String id=id(p);var s=state(p);var target=e.getEntity();boolean infected=mor(target),crit=criticalHit(p,target),dodged=s.getLong("DodgeReady")>now(p);
             boolean charged=s.getBoolean("Charged")&&now(p)-s.getLong("AttackAt")<=1;
-            if(charged&&(!s.contains("ChargedCountAt")||s.getLong("ChargedCountAt")!=now(p))){s.putLong("ChargedCountAt",now(p));s.putInt("ChargedHits",(s.getInt("ChargedHits")+1)%20);if(id.equals("ratoborets")){s.putInt("Chain",Math.min(5,s.getInt("Chain")+1));s.putLong("ChainAt",now(p));}}
+            if(charged&&(!s.contains("ChargedCountAt")||s.getLong("ChargedCountAt")!=now(p))){s.putLong("ChargedCountAt",now(p));s.putInt("ChargedHits",(s.getInt("ChargedHits")+1)%20);if(id.equals("ratoborets")||passive(p,"ratoborets",3)){s.putInt("Chain",Math.min(5,s.getInt("Chain")+1));s.putLong("ChainAt",now(p));}}
             if(id.equals("ratnyi_master")){s.putInt("Chain",Math.min(5,s.getInt("Chain")+1));s.putLong("ChainAt",now(p));}
             if(retaliationValue(p)>0)consumeRetaliation(p);
             if(id.equals("velikii_voevoda")&&s.getInt("Blocks")>=3)s.remove("Blocks");
             if(id.equals("velikii_voevoda")&&crit)heal(p,1);
             s.remove("BlockReady");s.remove("DodgeReady");s.remove("Pain");
             if(p.getRandom().nextDouble()<infectionChance(id))infect(p,target,160);
-            if(id.equals("ratoborets")&&(buff(p,"B")||passive(p,2)&&p.getRandom().nextDouble()<.15))fire(target);
-            if(id.equals("ratnyi_master")&&buff(p,"B"))fire(target);
+            if(buff(p,"B","ratoborets")||passive(p,"ratoborets",2)&&p.getRandom().nextDouble()<.15)fire(target);
+            if(buff(p,"B","ratnyi_master"))fire(target);
             if(id.equals("oskvernennyi_strazh")&&infected&&passive(p,3)&&p.getRandom().nextDouble()<.20)target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0),p);
             if(id.equals("titan_zemli")&&charged&&s.getInt("ChargedHits")%4==0&&(!s.contains("WaveAt")||s.getLong("WaveAt")!=now(p))){s.putLong("WaveAt",now(p));for(var t:enemies(p,4,false,false))if(t!=target)hit(p,t,e.getNewDamage()*.30F*(passive(p,2)?1.2F:1),false,false);}
             if(id.equals("vladyka_tenei")&&infected){s.putInt("ShadowHits",(s.getInt("ShadowHits")+1)%4);if(s.getInt("ShadowHits")==0){DruzhinnikSummons.blade(p,target,e.getNewDamage()*.40F,1,true);spread(p,target,3,1);}}
@@ -480,9 +492,9 @@ public final class DruzhinnikCombat {
                 p.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK,target.getX(),target.getY()+1,target.getZ(),24,.2,.8,.2,.12);hit(p,target,base(p)*.35F,false,false);
             }
             if(id.equals("vestnik_smerti")&&crit&&infected&&passive(p,3))extendMor(p,target,40);
-            if(id.equals("klinok_navi")&&passive(p,3)&&infected&&dodged)hit(p,target,base(p)*.30F,true,false);
+            if(passive(p,"klinok_navi",3)&&infected&&dodged)hit(p,target,base(p)*.30F,true,false);
             double life=switch(id){case "dushegub"->.08;case "zhnec_dush"->.12;case "pozhiratel_zhizni"->.15;default->0;};
-            if(infected&&life>0){if(buff(p,"B"))life+=.15;float healing=(float)Math.min(8,e.getNewDamage()*life);if(id.equals("pozhiratel_zhizni")&&passive(p,2))p.setAbsorptionAmount(Math.min(8,p.getAbsorptionAmount()+Math.max(0,p.getHealth()+healing-p.getMaxHealth())));heal(p,healing);if((id.equals("dushegub")||id.equals("pozhiratel_zhizni"))&&passive(p,3))extendMor(p,target,40);}
+            if(infected&&(life>0||buff(p,"B","dushegub")||buff(p,"B","pozhiratel_zhizni"))){if(buff(p,"B","dushegub")||buff(p,"B","pozhiratel_zhizni"))life+=.15;float healing=(float)Math.min(8,e.getNewDamage()*life);if(passive(p,"pozhiratel_zhizni",2))p.setAbsorptionAmount(Math.min(8,p.getAbsorptionAmount()+Math.max(0,p.getHealth()+healing-p.getMaxHealth())));heal(p,healing);if((id.equals("dushegub")||id.equals("pozhiratel_zhizni"))&&passive(p,3))extendMor(p,target,40);}
             DruzhinnikSummons.repeat(p,target,e.getNewDamage());
         }
     }
@@ -494,15 +506,15 @@ public final class DruzhinnikCombat {
         String id=id(p);boolean infected=mor(e.getEntity());var s=state(p);
         if(id.equals("vityaz"))p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,160,0));
         if(id.equals("voevoda"))p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,200,0));
-        if(id.equals("groza_rati")&&passive(p,3)&&buff(p,"B"))s.putLong("BuffB",Math.min(now(p)+240,s.getLong("BuffB")+40));
-        if(id.equals("vladyka_rati")&&passive(p,3))shorten(p,0,40);
+        if(passive(p,"groza_rati",3)&&buff(p,"B","groza_rati"))extendBuff(p,"B","groza_rati",40);
+        if(passive(p,"vladyka_rati",3))shorten(p,"vladyka_rati",0,40);
         if(!infected)return;
         switch(id){
             case "dushegub" -> {if(passive(p,2)){shorten(p,0,40);shorten(p,1,40);}}
             case "zhnec_dush" -> {s.putInt("Souls",Math.min(10,s.getInt("Souls")+1));p.addEffect(new MobEffectInstance(MobEffects.REGENERATION,120,1));if(passive(p,3))heal(p,2);}
             case "pozhiratel_zhizni" -> heal(p,3);
             case "vladyka_tenei" -> {if(passive(p,3))DruzhinnikSummons.extendDoubles(p,40);}
-            case "voploshchenie_mora" -> {if(passive(p,3)&&buff(p,"A"))s.putLong("BuffA",Math.min(now(p)+240,s.getLong("BuffA")+40));}
+            case "voploshchenie_mora" -> {if(passive(p,3)&&buff(p,"A","voploshchenie_mora"))extendBuff(p,"A","voploshchenie_mora",40);}
             case "predvestnik_pogibeli" -> spread(p,e.getEntity(),passive(p,2)?5:3,passive(p,2)?4:2);
             default -> {}
         }
@@ -527,7 +539,7 @@ public final class DruzhinnikCombat {
         e.setAmount(e.getAmount()*factor);
     }
     @SubscribeEvent public static void effectAdded(MobEffectEvent.Added e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||!id(p).equals("ispolin")||!passive(p,2))return;
+        if(!(e.getEntity() instanceof ServerPlayer p)||!passive(p,"ispolin",2))return;
         var effect=e.getEffectInstance();if(effect!=null&&effect.getEffect().equals(MobEffects.MOVEMENT_SLOWDOWN)&&!effect.isInfiniteDuration())effect.duration=Math.max(1,effect.getDuration()/2);
     }
     private DruzhinnikCombat(){}
