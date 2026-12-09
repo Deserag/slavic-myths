@@ -28,6 +28,7 @@ import org.slavicmyths.world.structures.SiteFootprint;
 public final class LighthouseGenerationJobs {
     private static final Map<ServerLevel,Job> ACTIVE=new HashMap<>();
     private static final ResourceLocation ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","great_lighthouse");
+    private static final ResourceLocation PALACE_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","sirin_palace");
     private static final Set<String> END_NATURE=Set.of(
         "silent_stone","silver_scree","silent_moss","silvergrass","moon_flower","silent_stone_rubble","silent_stone_growth",
         "ridge_crystal_stone","ridge_crystal_growth","ridge_moss","shadowgrass","ridge_flower",
@@ -48,16 +49,20 @@ public final class LighthouseGenerationJobs {
         return id.getNamespace().equals("slavicmyths")&&END_NATURE.contains(id.getPath());
     }
     public static int start(CommandSourceStack source,BlockPos origin){return start(source,origin,false);}
-    public static int start(CommandSourceStack source,BlockPos origin,boolean force){
+    public static int start(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false);}
+    public static BlockPos palaceOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:SirinPalacePlan.FLOOR_Y);}
+    public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true);}
+    private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace){
+        String title=palace?"Дворец Сирина":"Великий маяк";
         ServerLevel w=source.getLevel();
-        if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){source.sendFailure(Component.literal("Великий маяк: генерация доступна в Крае и обычном мире."));return 0;}
-        if(ACTIVE.containsKey(w)){source.sendFailure(Component.literal("Генерация Великого маяка уже выполняется. Используйте generation status или cancel."));return 0;}
+        if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){source.sendFailure(Component.literal(title+": генерация доступна в Крае и обычном мире."));return 0;}
+        if(ACTIVE.containsKey(w)){source.sendFailure(Component.literal("Генерация сооружения Энда уже выполняется. Используйте generation status или cancel."));return 0;}
         try{
-            var job=new Job(source,origin,force);
+            var job=new Job(source,origin,force,palace);
             ACTIVE.put(w,job);
-            source.sendSuccess(()->Component.literal("Великий маяк: подготовка площадки "+origin.toShortString()+" (201 × 201 блоков)."),false);
+            source.sendSuccess(()->Component.literal(title+": подготовка площадки "+origin.toShortString()+" ("+(palace?"251 × 251":"201 × 201")+" блоков)."),false);
             return 1;
-        }catch(RuntimeException e){source.sendFailure(Component.literal("Великий маяк: "+e.getMessage()));return 0;}
+        }catch(RuntimeException e){source.sendFailure(Component.literal(title+": "+e.getMessage()));return 0;}
     }
     public static int control(CommandSourceStack source,boolean cancel){
         Job job=ACTIVE.get(source.getLevel());if(job==null)return 0;
@@ -68,21 +73,30 @@ public final class LighthouseGenerationJobs {
     }
     private static final class Job {
         final CommandSourceStack source;final ServerLevel w;final BlockPos origin,arrival;
-        final UUID token=UUID.randomUUID();final SiteChunks chunks;final GreatLighthousePiece piece;
+        final UUID token=UUID.randomUUID();final SiteChunks chunks;final StructurePiece piece;
+        final boolean palace;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
         final boolean force;final Structure structure;final BoundingBox box;final List<ChunkPos> footprint=new ArrayList<>();
         final List<BoundingBox> clips=new ArrayList<>();
         int phase,chunk,scanColumn,scanY,clip;long changed;boolean reserved;long nextNotice;
-        Job(CommandSourceStack source,BlockPos origin,boolean force){
+        Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace){
+            this.palace=palace;this.title=palace?"Дворец Сирина":"Великий маяк";
             this.force=force;
             this.source=source;this.w=source.getLevel();this.origin=origin.immutable();
-            arrival=origin.offset(30,1,0);chunks=new SiteChunks(w);
-            piece=new GreatLighthousePiece(origin,w.getSeed()^origin.asLong());box=piece.getBoundingBox();
+            arrival=origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
+            if(palace){
+                var p=new SirinPalacePiece(origin,w.getSeed()^origin.asLong());piece=p;
+                columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualState(col,y);};
+            }else{
+                var p=new GreatLighthousePiece(origin,w.getSeed()^origin.asLong());piece=p;
+                columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualAffects(col,y)?p.manualState(col,y):null;};
+            }
+            box=piece.getBoundingBox();
             if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight())throw new IllegalArgumentException("Недопустимая высота основания: остров и башня должны помещаться в границах мира.");
             if(!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),origin.getY(),box.minZ()))||
                 !w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),origin.getY(),box.maxZ())))throw new IllegalArgumentException("Площадка выходит за границу мира.");
             if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalArgumentException("Площадка уже зарезервирована другой постройкой.");
-            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ID);
-            if(!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация Великого маяка.");
+            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(palace?PALACE_ID:ID);
+            if(palace?!(structure instanceof SirinPalaceStructure):!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация: "+title);
             SiteFootprint.appendChunks(box,footprint);
             // Put the heart/arena chunk last, preventing the resident from spawning during most of construction.
             ChunkPos owner=new ChunkPos(origin);footprint.remove(owner);footprint.add(owner);
@@ -90,7 +104,7 @@ public final class LighthouseGenerationJobs {
                 clips.add(SiteFootprint.clip(cp,y,Math.min(y+7,box.maxY())));
             scanY=box.minY();
         }
-        String progress(){return "Великий маяк: "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
+        String progress(){return title+": "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
         void check(BlockPos pos,BlockState old,BlockState desired){
             if(old.equals(desired))return;
             if(w.getBlockEntity(pos)!=null||!replaceable(old,force))
@@ -113,15 +127,15 @@ public final class LighthouseGenerationJobs {
                         // References to neighboring structures are not physical collisions.
                         if(cp.equals(new ChunkPos(origin))&&scanColumn==0&&scanY==box.minY()){
                             var existing=w.getChunkSource().getChunkNow(cp.x,cp.z).getAllStarts().get(structure);
-                            if(existing!=null&&existing.isValid())throw new IllegalStateException("В центральном чанке уже есть Великий маяк.");
+                            if(existing!=null&&existing.isValid())throw new IllegalStateException("В центральном чанке уже есть это сооружение.");
                         }
                         int x=cp.getMinBlockX()+(scanColumn&15),z=cp.getMinBlockZ()+(scanColumn>>4);
                         if(x>=box.minX()&&x<=box.maxX()&&z>=box.minZ()&&z<=box.maxZ()){
                             int top=Math.min(box.maxY(),w.getHeight(Heightmap.Types.WORLD_SURFACE,x,z)-1);
                             if(scanY<=top){
                                 var pos=new BlockPos(x,scanY,z);
-                                var column=piece.manualColumn(x,z);
-                                if(piece.manualAffects(column,scanY))check(pos,w.getBlockState(pos),piece.manualState(column,scanY));
+                                var desired=columnStates.apply(x,z).apply(scanY);
+                                if(desired!=null)check(pos,w.getBlockState(pos),desired);
                                 scanY++;continue;
                             }
                         }
@@ -138,10 +152,10 @@ public final class LighthouseGenerationJobs {
                     ChunkPos cp=new ChunkPos(new BlockPos(c.minX(),origin.getY(),c.minZ()));
                     for(int x=Math.max(c.minX(),box.minX());x<=Math.min(c.maxX(),box.maxX());x++)
                         for(int z=Math.max(c.minZ(),box.minZ());z<=Math.min(c.maxZ(),box.maxZ());z++){
-                            var column=piece.manualColumn(x,z);
+                            var column=columnStates.apply(x,z);
                             for(int y=c.minY();y<=c.maxY();y++){
-                                if(!piece.manualAffects(column,y))continue;
-                                var pos=new BlockPos(x,y,z);var old=w.getBlockState(pos);var desired=piece.manualState(column,y);
+                                var desired=column.apply(y);if(desired==null)continue;
+                                var pos=new BlockPos(x,y,z);var old=w.getBlockState(pos);
                                 if(old.equals(desired))continue;
                                 check(pos,old,desired);
                                 if(!w.setBlock(pos,desired,2))throw new IllegalStateException("Не удалось разместить блок: "+pos.toShortString());
@@ -156,7 +170,8 @@ public final class LighthouseGenerationJobs {
                 center.setStartForStructure(structure,new StructureStart(structure,owner,0,new PiecesContainer(List.of(piece))));
                 center.setUnsaved(true);
                 for(ChunkPos cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
-                ManualStructureRecords.get(w).replace(token,"site/great_lighthouse",0,arrival,box);
+                ManualStructureRecords.get(w).replace(token,palace?"site/sirin_palace":"site/great_lighthouse",0,arrival,box);
+                if(palace){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; покои: "+origin.above(SirinPalacePlan.ARENA_Y+1).toShortString()+". Босс пока не реализован.");return;}
                 var heart=origin.above(112);
                 boolean resident=w.getBlockEntity(heart) instanceof LighthouseCoreBlock.Tile tile&&tile.spawnGuardianForCommand(w);
                 finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; центр: "+origin.toShortString()+
@@ -165,8 +180,8 @@ public final class LighthouseGenerationJobs {
         }
         void finish(boolean success,String message){
             chunks.close();ACTIVE.remove(w,this);
-            if(success)source.sendSuccess(()->Component.literal("Великий маяк: "+message),true);
-            else source.sendFailure(Component.literal("Великий маяк: "+message+(reserved?" Частично построенная площадка остаётся зарезервированной.":"")));
+            if(success)source.sendSuccess(()->Component.literal(title+": "+message),true);
+            else source.sendFailure(Component.literal(title+": "+message+(reserved?" Частично построенная площадка остаётся зарезервированной.":"")));
         }
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){for(Job j:List.copyOf(ACTIVE.values()))if(j.w.getServer()==e.getServer())j.step();}
