@@ -1,7 +1,14 @@
 name: Star Observatory QA
 on:
   push:
-    branches: [feature/end-star-observatory]
+    branches: [main, feature/end-star-observatory]
+    paths:
+      - '.github/workflows/star-observatory-qa.yml'
+      - '**/*Observatory*.java'
+      - '**/stargazer/**'
+      - 'tools/stargazer*/**'
+      - 'tools/star-observatory-qa/**'
+      - 'gradle/stargazer-assets.gradle'
   workflow_dispatch:
 permissions:
   contents: read

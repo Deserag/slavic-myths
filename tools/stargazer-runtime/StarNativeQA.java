@@ -49,6 +49,10 @@ public final class StarNativeQA {
             spawn.invoke(tile,w);check(w.getEntitiesOfClass(Stargazer.class,new AABB(home,home).inflate(20)).size()==1,"duplicate resident");
             check(boss.getHealth()==3000&&boss.getMaxHealth()==3000,"uncapped 3000 HP");
             boss.aiStep();check(boss.getTarget()==null&&boss.phase()==1,"not neutral before provocation");
+            var barField=Stargazer.class.getDeclaredField("bar");barField.setAccessible(true);
+            var bossBar=(net.minecraft.server.level.ServerBossEvent)barField.get(boss);
+            boss.startSeenByPlayer(p);
+            check(bossBar.isVisible()&&bossBar.getPlayers().contains(p)&&bossBar.getProgress()==1F,"neutral bossbar not visible");
             check(boss.hurt(p.damageSources().playerAttack(p),10),"survival provocation rejected");
             boss.aiStep();check(boss.getTarget()==p,"provocation did not engage");
             boss.setHealth(3000*.65F);boss.aiStep();check(boss.phase()==2,"phase II");
