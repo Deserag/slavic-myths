@@ -71,3 +71,45 @@ for path in old_paths:
     for field in ('criteria', 'requirements', 'rewards'):
         assert a.get(field) == b.get(field), ('changed saved semantics', path, field)
 print('v4 legacy save and recipe contracts: PASS; runtime NOT RUN')
+
+# Regional expansion manifest, exact criterion graph and bilingual localization.
+catalog=read(R/'docs/implementation/advancements-v4/REGIONAL_IMPLEMENTATION.json')
+entries={row['id']:row for row in catalog['entries']}
+assert len(entries)==len(catalog['entries'])
+icons=[row['icon'] for row in entries.values()]
+assert len(icons)==len(set(icons)), 'duplicate new achievement art'
+languages={lang:read(res/f'assets/slavicmyths_advancements_v4/lang/{lang}.json') for lang in ('ru_ru','en_us')}
+for id,row in entries.items():
+    node=nodes[id]
+    assert node['parent']=='slavicmyths:'+row['parent']
+    assert node['display']['icon']['id']==row['icon']
+    assert list(node['criteria'])==row['criteria']
+    assert node['requirements']==[[c] for c in row['criteria']]
+    assert all(c['trigger']=='minecraft:impossible' for c in node['criteria'].values())
+    for field in ('title','description'):
+        key=node['display'][field]['translate']
+        assert all(languages[lang][key].strip() for lang in languages), (id,key)
+    if row['icon'].startswith('slavicmyths:'):
+        assert (res/f"assets/slavicmyths/models/item/{row['icon'].split(':')[1]}.json").is_file()
+for id,conditions in catalog['composites'].items():
+    assert conditions==entries[id]['criteria']
+    assert all(k in nodes and k!=id for k in conditions)
+    def visit(k,path):
+        assert k not in path, ('composite cycle',k)
+        for child in catalog['composites'].get(k,[]):
+            visit(child,path|{k})
+    visit(id,set())
+for entity,id in catalog['direct'].items():
+    assert id=='victory_'+entity and id in entries
+assert len(catalog['composites']['conquer_desert'])==6
+assert len(catalog['composites']['conquer_seas'])==6
+assert len(catalog['composites']['conquer_depths'])==7
+assert len(catalog['composites']['conquer_nether'])==7
+assert len(catalog['composites']['explore_end_biomes'])==8
+for subject,id in catalog.get('discoveries',{}).items():
+    assert id in entries
+    kind,resource=subject.split('/',1)
+    if kind in ('biome','structure'):
+        ns,path=resource.split(':',1)
+        assert (res/f'data/{ns}/worldgen/{kind}/{path}.json').is_file(), subject
+print(f"REGIONAL_ADVANCEMENTS_PASS entries={len(entries)} composites={len(catalog['composites'])} direct={len(catalog['direct'])} discoveries={len(catalog.get('discoveries',{}))}")

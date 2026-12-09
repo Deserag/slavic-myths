@@ -66,6 +66,50 @@ public final class UnifiedClassGameTests {
         System.out.println("TALE_EXPANSION_PASS entries="+ids.size()+" creatures="+entities.size()+" items="+items.size()+" pages="+pages+" recipeLinks="+recipeLinks+" wireBytes="+bytes);
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200) public static void regionalAdvancementContract(GameTestHelper h){
+        var p=player(h,"mage");
+        var other=player(h,"okhotnik");
+        var region=org.slavicmyths.progression.RegionalAdvancements.COMPOSITES;
+        var direct=org.slavicmyths.progression.RegionalAdvancements.DIRECT;
+        for(var e:direct.entrySet()){
+            var key=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",e.getKey());
+            h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(key),"Unknown direct boss "+e.getKey());
+            h.assertTrue(p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",e.getValue()))!=null,"Missing direct achievement "+e.getValue());
+        }
+        for(var e:region.entrySet()){
+            var key=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",e.getKey());
+            var holder=p.server.getAdvancements().get(key);
+            h.assertTrue(holder!=null,"Missing composite "+e.getKey());
+            h.assertTrue(holder.value().criteria().keySet().equals(new HashSet<>(e.getValue())),"Composite criteria mismatch "+e.getKey());
+        }
+        var requirements=region.get("conquer_desert");
+        var composite=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","conquer_desert"));
+        var progress=p.getAdvancements().getOrStartProgress(composite);
+        h.assertTrue(!progress.isDone(),"Fresh composite already completed");
+        // Test actual server award dispatch in reverse order, independently of display parents.
+        for(int i=requirements.size()-1;i>=0;i--){
+            org.slavicmyths.progression.AdvancementMilestones.award(p,requirements.get(i));
+            h.assertTrue(progress.isDone()==(i==0),"Composite completed early or failed "+i);
+        }
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"conquer_desert"),"Progress leaked to another player");
+        p.setGameMode(GameType.CREATIVE);
+        org.slavicmyths.progression.RegionalAdvancements.discover(p,"biome/slavicmyths:dead_bog");
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(p,"discover_dead_bog"),"Creative discovery credited");
+        p.setGameMode(GameType.SURVIVAL);
+        org.slavicmyths.progression.RegionalAdvancements.discover(p,"biome/slavicmyths:dead_bog");
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"discover_dead_bog"),"Survival discovery failed");
+        // Exercise the post-death hook using a registered direct marine boss.
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","tsar_pike"));
+        var entity=type.create(h.getLevel());h.assertTrue(entity instanceof net.minecraft.world.entity.LivingEntity,"Missing pike test fixture");
+        var boss=(net.minecraft.world.entity.LivingEntity)entity;boss.setHealth(0);boss.die(p.damageSources().playerAttack(p));
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"victory_tsar_pike"),"Accepted death was not credited");
+        var summoned=(net.minecraft.world.entity.LivingEntity)type.create(h.getLevel());summoned.getPersistentData().putBoolean("RuneSummoned",true);summoned.setHealth(0);summoned.die(other.damageSources().playerAttack(other));
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"victory_tsar_pike"),"Summoned boss granted achievement");
+        var administrative=(net.minecraft.world.entity.LivingEntity)type.create(h.getLevel());administrative.setHealth(0);administrative.die(administrative.damageSources().genericKill());
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"victory_tsar_pike"),"Administrative death granted achievement");
+        System.out.println("REGIONAL_NATIVE_PASS direct="+direct.size()+" composites="+region.size());
+        h.succeed();
+    }
     @GameTest(template="empty") public static void allClassPaths(GameTestHelper h){
         for(String base:ClassDefinitions.SELECTABLE_BASES){
             var p=player(h,base);var d=ClassState.data(p);var root=ClassCatalog.current(d);var next=ClassCatalog.next(d).getFirst();
