@@ -99,3 +99,46 @@ for y in range(16):
 save_img(t,OUT/'textures/item/sirin_guard_trident.png')
 save_json({'parent':'minecraft:item/template_spawn_egg'},OUT/'models/item/sirin_guard_spawn_egg.json')
 print('SIRIN_GUARD_ASSETS_PASS: one egg, three reused weapon meshes, one 256px guard atlas')
+
+# Prototype Sirin texture: same approved palace palette, royal gold highlights.
+queen=im.copy()
+qd=ImageDraw.Draw(queen)
+qd.point((9,12),fill=(255,250,195,255));qd.point((13,12),fill=(255,250,195,255))
+save_img(queen,OUT/'textures/entity/sirin.png')
+save_json({'parent':'minecraft:item/template_spawn_egg'},OUT/'models/item/sirin_spawn_egg.json')
+# Original procedural prototype audio, not sampled from copyrighted recordings.
+import numpy as np
+import soundfile as sf
+sr=44100
+rng_audio=np.random.default_rng(572)
+def synth(name,seconds,notes,airy=.1):
+    t=np.arange(int(sr*seconds))/sr
+    f=np.interp(t,np.linspace(0,seconds,len(notes)),notes)
+    phase=2*np.pi*np.cumsum(f)/sr+0.07*np.sin(2*np.pi*5.2*t)
+    env=np.minimum(1,t/.09)*np.minimum(1,(seconds-t)/.22)
+    voice=np.zeros_like(t)
+    for k in range(1,15):
+        freq=k*f
+        formant=(.25+np.exp(-((freq-800)/300)**2)+.55*np.exp(-((freq-1550)/430)**2))
+        voice+=np.sin(k*phase)*formant/(k**1.25)
+    noise=rng_audio.normal(0,1,len(t))
+    noise=np.convolve(noise,np.ones(10)/10,mode='same')
+    out=(voice*.7+noise*airy)*env
+    delay=int(sr*.12)
+    out[delay:]+=out[:-delay]*.22
+    out/=max(1,np.max(np.abs(out))/.72)
+    dest=OUT/f'sounds/sirin/{name}.ogg'
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    sf.write(dest,out,sr,format='OGG',subtype='VORBIS')
+spec={
+    'ambient':(2.6,[330,392,440,392],.08),'hurt':(.55,[540,330,250],.3),
+    'death':(4.0,[440,392,330,220],.13),'phase':(2.2,[220,330,440,660],.18),
+    'wind':(1.15,[180,260,125],.9),'void':(1.6,[105,90,75],.32),
+    'wing':(.85,[140,200,95],1.3),'trident':(.75,[380,640,270],.22),
+    'spear':(.85,[360,550,300],.35),'song':(4.6,[330,330,392,440,392,349,330,294,330],.05)
+}
+for cue,(duration,notes,airy) in spec.items():
+    synth(cue,duration,notes,airy)
+# Fragment is merged with the canonical resource by Gradle, never replaces the existing sound registry.
+save_json({f'sirin.{cue}':{'sounds':[{'name':f'slavicmyths:sirin/{cue}','stream':False}]} for cue in spec},OUT.parent.parent/'sirin_sound_fragment.json')
+print('SIRIN_BOSS_ASSETS_PASS: royal atlas, boss egg, 10 original synthesized cues')
