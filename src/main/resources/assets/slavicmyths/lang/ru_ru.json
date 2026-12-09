@@ -8699,5 +8699,9 @@
   "item.slavicmyths.end_family_dragon_spawn_egg": "Яйцо призыва дракона Энда",
   "entity.slavicmyths.end_family_dragon.young": "Молодой дракон Энда",
   "entity.slavicmyths.end_family_dragon.juvenile": "Подрастающий дракон Энда",
-  "entity.slavicmyths.end_family_dragon.adult": "Взрослый дракон Энда"
+  "entity.slavicmyths.end_family_dragon.adult": "Взрослый дракон Энда",
+  "entity.slavicmyths.mother_of_dragons": "Мать драконов",
+  "item.slavicmyths.mother_of_dragons_spawn_egg": "Яйцо призыва Матери драконов",
+  "effect.slavicmyths.bone_resonance": "Костяной резонанс",
+  "effect.slavicmyths.ossification": "Окостенение"
 }

@@ -224,6 +224,10 @@ public final class EndFamilyDragon extends Monster {
     }
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
+        if(getPersistentData().hasUUID("MotherDragonSummon")){
+            var owner=w.getEntity(getPersistentData().getUUID("MotherDragonSummon"));
+            if(getPersistentData().getLong("MotherDragonUntil")<=w.getGameTime()||!(owner instanceof org.slavicmyths.entity.boss.end.dragonmother.MotherDragon mother)||!mother.fighting()){discard();return;}
+        }
         if(!configured)configure(EndDragonProfile.weighted(random.nextInt(100)),blockPosition());
         if(cooldown>0)cooldown--;
         if(flying()){

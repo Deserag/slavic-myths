@@ -8683,5 +8683,9 @@
   "item.slavicmyths.end_family_dragon_spawn_egg": "End Dragon Spawn Egg",
   "entity.slavicmyths.end_family_dragon.young": "Young End Dragon",
   "entity.slavicmyths.end_family_dragon.juvenile": "Juvenile End Dragon",
-  "entity.slavicmyths.end_family_dragon.adult": "Adult End Dragon"
+  "entity.slavicmyths.end_family_dragon.adult": "Adult End Dragon",
+  "entity.slavicmyths.mother_of_dragons": "Mother of Dragons",
+  "item.slavicmyths.mother_of_dragons_spawn_egg": "Mother of Dragons Spawn Egg",
+  "effect.slavicmyths.bone_resonance": "Bone Resonance",
+  "effect.slavicmyths.ossification": "Ossification"
 }

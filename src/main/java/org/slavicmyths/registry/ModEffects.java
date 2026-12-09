@@ -47,5 +47,7 @@ public final class ModEffects {
  public static final DeferredHolder<MobEffect,MobEffect> RUNE_FRACTURE=EFFECTS.register("rune_fracture",org.slavicmyths.content.runes.sisters.SisterRunes.FractureRuneEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> RUNE_SILENCE=EFFECTS.register("rune_silence",org.slavicmyths.content.runes.sisters.SisterRunes.SilenceEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> RUNE_HARVEST=EFFECTS.register("rune_harvest",org.slavicmyths.content.runes.sisters.SisterRunes.HarvestEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> BONE_RESONANCE=EFFECTS.register("bone_resonance",org.slavicmyths.entity.boss.end.dragonmother.MotherDragonEffects.Resonance::new);
+ public static final DeferredHolder<MobEffect,MobEffect> OSSIFICATION=EFFECTS.register("ossification",org.slavicmyths.entity.boss.end.dragonmother.MotherDragonEffects.Ossification::new);
  private ModEffects(){}
 }

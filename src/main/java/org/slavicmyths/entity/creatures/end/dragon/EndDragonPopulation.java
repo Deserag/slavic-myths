@@ -92,6 +92,25 @@ public final class EndDragonPopulation extends SavedData {
         int budget=4;
         for(var origin:origins){
             long key=origin.asLong(),mask=data.spawned.getOrDefault(key,0L);
+            long motherBit=1L<<16;
+            if((mask&motherBit)==0){
+                var at=origin.offset(DragonMotherIslandPlan.ARENA_X+24,DragonMotherIslandPlan.ARENA_Y+1,DragonMotherIslandPlan.ARENA_Z);
+                if(w.hasChunkAt(at)&&w.players().stream().anyMatch(p->!p.isSpectator()&&p.isAlive()&&p.distanceToSqr(at.getX()+.5,at.getY(),at.getZ()+.5)<56*56)){
+                    var existing=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.dragonmother.MotherDragon.class,new net.minecraft.world.phys.AABB(at).inflate(85),
+                        e->e.getPersistentData().getLong("MotherIsland")==key);
+                    boolean placed=!existing.isEmpty();
+                    if(!placed){
+                        var mother=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonContent.TYPE.get().create(w);
+                        if(mother!=null){
+                            mother.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);mother.setHome(at);
+                            mother.getPersistentData().putLong("MotherIsland",key);
+                            if(w.noCollision(mother)&&w.getBlockState(at.below()).isFaceSturdy(w,at.below(),net.minecraft.core.Direction.UP))placed=w.addFreshEntity(mother);
+                            if(!placed)mother.discard();
+                        }
+                    }
+                    if(placed){mask|=motherBit;data.spawned.put(key,mask);data.setDirty();}
+                }
+            }
             for(var post:POSTS){
                 long bit=1L<<post.id();if((mask&bit)!=0)continue;
                 var at=origin.offset(post.x(),post.y(),post.z());if(!w.hasChunkAt(at))continue;
