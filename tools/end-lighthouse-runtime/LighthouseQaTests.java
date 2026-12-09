@@ -40,8 +40,8 @@ public final class LighthouseQaTests {
         p.connection=new MotherCombatListener(p);
         p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         p.setNoGravity(true);
-        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);
-        p.setHealth(100);
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+        p.setHealth(200);
         p.moveTo(mother.getX(),mother.getY(),mother.getZ()+2.8,180,0);
         w.addNewPlayer(p);
         try{
@@ -50,12 +50,15 @@ public final class LighthouseQaTests {
             p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(Items.DIAMOND_CHESTPLATE));
             p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(Items.DIAMOND_LEGGINGS));
             p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(Items.DIAMOND_BOOTS));
+            // Equipment modifiers are refreshed by a real entity tick, not by setItemSlot alone.
+            p.tick();p.doTick();
+            check(p.getArmorValue()>=20,"diamond armor attributes active: "+p.getArmorValue());
             var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
             var absorption=net.minecraft.world.effect.MobEffects.ABSORPTION;
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(resistance,1200,0));
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(absorption,1200,3));
             p.setAbsorptionAmount(16);
-            p.setHealth(100);
+            p.setHealth(200);
             var begin=mother.getClass().getDeclaredMethod("begin",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.class,net.minecraft.server.level.ServerPlayer.class);begin.setAccessible(true);
             var cast=mother.getClass().getDeclaredMethod("cast",net.minecraft.server.level.ServerLevel.class);cast.setAccessible(true);
             var field=mother.getClass().getDeclaredField("AGE");field.setAccessible(true);
@@ -80,7 +83,8 @@ public final class LighthouseQaTests {
                 total+=loss;
                 System.out.println("MOTHER_DRAGON_NATIVE_HIT "+skill+" effectiveLoss="+loss+" health="+p.getHealth()+" absorption="+p.getAbsorptionAmount());
             }
-            check(total>16&&p.getHealth()<100,"attacks must exhaust enchanted apple absorption and affect health: "+total);
+            check(total>16&&p.getHealth()<200,"attacks must exhaust enchanted apple absorption and affect health: "+total);
+            check(p.isAlive(),"fixture must remain alive for autonomous selection");
             var ready=mother.getClass().getDeclaredField("ready");ready.setAccessible(true);java.util.Arrays.fill((long[])ready.get(mother),0);
             var rest=mother.getClass().getDeclaredField("rest");rest.setAccessible(true);rest.setInt(mother,0);
             p.moveTo(mother.getX(),mother.getY(),mother.getZ()+3,180,0);
