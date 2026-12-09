@@ -109,7 +109,7 @@ public final class LighthouseQaTests {
             check(tile.spawnGuardianForCommand(w),"manual owner creates guardian without survival player");
             check(tile.spawnGuardianForCommand(w),"repeat command spawn idempotent");
             var residents=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().filter(e->!before.contains(e.getUUID())).toList();
-            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2000,"one bound manual guardian");
+            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2700&&residents.getFirst().getMaxHealth()==2700,"one bound manual guardian");
             check(residents.getFirst().home().equals(arena),"manual guardian home");
             System.out.println("LIGHTHOUSE_MANUAL_RESIDENT_PASS Overworld central heart creates exactly one neutral guardian independently of survival players");
         }finally{
@@ -221,6 +221,61 @@ public final class LighthouseQaTests {
         }
         System.out.println("END_CRYSTAL_GROWTH_PASS all six mounts, stage/size/light, obstruction, single loot, anchor/support cleanup");
         t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeDragonMotherIsland(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var registered=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","dragon_mother_island"));
+        check(registered instanceof DragonMotherIslandStructure,"dragon island registry");
+        var src=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2);
+        var dispatcher=world.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate dragon_mother_island","slavicmyths dev generate dragon_mother_island 5000 145 5000","slavicmyths dev generate dragon_mother_island force 5000 145 5000"}){
+            var parsed=dispatcher.parse(command,src);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"manual command "+command);
+        }
+        var structure=(DragonMotherIslandStructure)registered;
+        var placement=StructureCandidates.placement(world,structure);check(placement!=null,"native random spread");
+        var generator=world.getChunkSource().getGenerator();
+        int sampled=0;
+        for(int ring=0;ring<=12;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
+            if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
+            var cp=placement.getPotentialStructureChunk(world.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+            if(!placement.applyAdditionalChunkRestrictions(cp.x,cp.z,world.getSeed()))continue;
+            sampled++;
+            var c=new Structure.GenerationContext(world.registryAccess(),generator,generator.getBiomeSource(),
+                world.getChunkSource().randomState(),world.getStructureManager(),world.getSeed(),cp,world,structure.biomes()::contains);
+            if(structure.findGenerationPoint(c).isEmpty())continue;
+            var chunk=world.getChunk(cp.x,cp.z);var start=chunk.getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"accepted native start missing "+cp);
+            var piece=(DragonMotherIslandPiece)start.getPieces().getFirst();
+            var origin=piece.origin();
+            check(piece.formationCount()>=20,"planned crystal formations "+piece.formationCount());
+            var floor=new BlockPos[]{origin,origin.offset(-30,0,0),origin.offset(0,0,30),origin.offset(44,57,0),
+                origin.offset(-70,0,-24),origin.offset(-108,9,-32),origin.offset(-48,-18,-8)};
+            for(var at:floor){
+                world.getChunk(at.getX()>>4,at.getZ()>>4);
+                check(!world.getBlockState(at).isAir(),"missing physical island floor "+at);
+            }
+            for(var at:new BlockPos[]{origin.above(20),origin.offset(0,6,30),origin.offset(44,64,0),origin.offset(-48,-12,-8)}){
+                world.getChunk(at.getX()>>4,at.getZ()>>4);
+                check(world.isEmptyBlock(at),"blocked cavity "+at);
+            }
+            var crystal=origin.offset(17,1,-11);
+            world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
+            var state=world.getBlockState(crystal);
+            check(state.is(LighthouseBlocks.CRYSTALS.get())&&state.getValue(GrowingEndCrystalBlock.STAGE)==5,"missing generated giant crystal");
+            for(int i=0;i<18;i++){
+                var at=crystal.offset(EndCrystalGeometry.offset(i,Direction.UP));var cell=world.getBlockState(at);
+                check(cell.is(LighthouseBlocks.CRYSTALS.get())&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getLightEmission()==15,"incomplete native crystal "+i);
+            }
+            check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
+            System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
+            t.succeed();return;
+        }
+        throw new GameTestAssertException("No accepted dragon island in bounded 25x25 grid seed="+world.getSeed()+" sampled="+sampled);
     }
 
     @GameTest(template="empty",timeoutTicks=2400)

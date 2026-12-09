@@ -27,6 +27,12 @@ jobs:
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
         run: bash tools/refactoring/end/verify.sh
+      - name: Dragon Mother island layout contracts
+        if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
+        run: |
+          mkdir -p build/dragon-mother-plan-qa
+          javac -d build/dragon-mother-plan-qa src/main/java/org/slavicmyths/world/dimensions/end/DragonMotherIslandPlan.java tools/dragon-mother-qa/DragonMotherIslandCheck.java
+          java -cp build/dragon-mother-plan-qa org.slavicmyths.world.dimensions.end.DragonMotherIslandCheck
   native-build:
     runs-on: ubuntu-latest
     timeout-minutes: 45

@@ -41,7 +41,7 @@ public final class DragonMotherIslandStructure extends Structure {
         try(var samples=StructureCoverageService.sampleTerrain(c)){
             for(int dx=-r;dx<=r;dx+=8)for(int dz=-r;dz<=r;dz+=8){
                 var col=plan.column(dx,dz);int bottom=plan.bottomAt(col);
-                if(col.top()<bottom&&col.satFloor()<-90&&col.mainPath()<-90&&col.lowerPath()<-90)continue;
+                if(plan.topAt(col)<bottom)continue;
                 if(StructureTerrain.rawHeight(c,x+dx,z+dz,Heightmap.Types.WORLD_SURFACE_WG)>=y+bottom-2)return Optional.empty();
             }
         }

@@ -48,12 +48,12 @@ public final class DragonMotherIslandPiece extends StructurePiece {
             BlockPos local=new BlockPos(site.x(),site.y(),site.z());
             var support=local.relative(tip.getOpposite());
             var supportMaterial=plan.material(plan.column(support.getX(),support.getZ()),support.getY());
-            if(supportMaterial==null||supportMaterial==DragonMotherIslandPlan.Material.ROOT)continue;
+            if(supportMaterial==null||supportMaterial==DragonMotherIslandPlan.Material.ROOT||supportMaterial==DragonMotherIslandPlan.Material.ASCENDING_STEP)continue;
             for(int stage=site.stage();stage>=1;stage--){
                 boolean fits=true;
                 for(int i=0;i<EndCrystalGeometry.count(stage);i++){
                     var p=local.offset(EndCrystalGeometry.offset(i,tip));
-                    if(Math.abs(p.getX())>DragonMotherIslandPlan.RADIUS||Math.abs(p.getZ())>DragonMotherIslandPlan.RADIUS
+                    if(p.getY()<DragonMotherIslandPlan.BOTTOM||p.getY()>DragonMotherIslandPlan.TOP||Math.abs(p.getX())>DragonMotherIslandPlan.RADIUS||Math.abs(p.getZ())>DragonMotherIslandPlan.RADIUS
                         ||plan.material(plan.column(p.getX(),p.getZ()),p.getY())!=null||result.containsKey(p.asLong())){
                         fits=false;break;
                     }
@@ -90,7 +90,7 @@ public final class DragonMotherIslandPiece extends StructurePiece {
         case ROOT->CelestialGroveBlocks.ROOT.get().defaultBlockState();
         case WOOD->Blocks.DARK_OAK_LOG.defaultBlockState();
         case DARK_BRICK->Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-        case CRYSTAL->LighthouseBlocks.CRYSTALS.get().defaultBlockState();
+        case ASCENDING_STEP->Blocks.END_STONE_BRICK_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
     };}
     private final EnumMap<DragonMotherIslandPlan.Material,BlockState> palette=new EnumMap<>(DragonMotherIslandPlan.Material.class);
     public DragonMotherIslandPlan.Column manualColumn(int x,int z){return plan.column(x-origin.getX(),z-origin.getZ());}
@@ -105,6 +105,8 @@ public final class DragonMotherIslandPiece extends StructurePiece {
         if(col.mainPath()>-100&&h>col.mainPath()&&h<=col.mainPath()+8)return Blocks.AIR.defaultBlockState();
         if(col.galleryPath()>-100&&h>col.galleryPath()&&h<=col.galleryPath()+5)return Blocks.AIR.defaultBlockState();
         if(col.lowerPath()>-100&&h>col.lowerPath()&&h<=col.lowerPath()+6)return Blocks.AIR.defaultBlockState();
+        if(col.arenaR()<=DragonMotherIslandPlan.ARENA_RADIUS&&h>DragonMotherIslandPlan.ARENA_Y&&h<=DragonMotherIslandPlan.ARENA_Y+20)return Blocks.AIR.defaultBlockState();
+        if(((Math.abs(col.z())<=7&&Math.abs(col.x())<=83)||(Math.abs(col.x())<=7&&Math.abs(col.z())<=69))&&h>=1&&h<=12)return Blocks.AIR.defaultBlockState();
         return null;
     }
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
@@ -119,7 +121,7 @@ public final class DragonMotherIslandPiece extends StructurePiece {
             for(int z=Math.max(b.minZ(),clip.minZ());z<=Math.min(b.maxZ(),clip.maxZ());z++){
                 var col=manualColumn(x,z);
                 int start=Math.max(lo,origin.getY()+plan.bottomAt(col));
-                for(int y=start;y<=hi;y++){
+                for(int y=start;y<=Math.min(hi,origin.getY()+plan.topAt(col));y++){
                     var m=plan.material(col,y-origin.getY());if(m==null)continue;p.set(x,y,z);
                     if(world.ensureCanWrite(p)&&world.getBlockState(p).isAir())world.setBlock(p,states.get(m),Block.UPDATE_CLIENTS);
                 }

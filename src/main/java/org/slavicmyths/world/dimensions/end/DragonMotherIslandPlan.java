@@ -1,12 +1,13 @@
 package org.slavicmyths.world.dimensions.end;
 
 import java.util.List;
+import java.util.ArrayList;
 
 /** Versioned, immutable terrain and dwelling blueprint. Local Y=0 is the main cavern floor. */
 public final class DragonMotherIslandPlan {
     public static final int VERSION=1,RADIUS=125,FLOOR_Y=145,BOTTOM=-58,TOP=96;
     public static final int ARENA_X=44,ARENA_Z=0,ARENA_Y=57,ARENA_RADIUS=36;
-    public enum Material { LAND, OBSIDIAN, BASALT, DARK_ROCK, BRICK, COLUMN, BONE, ROOT, WOOD, DARK_BRICK, CRYSTAL }
+    public enum Material { LAND, OBSIDIAN, BASALT, DARK_ROCK, BRICK, COLUMN, BONE, ROOT, WOOD, DARK_BRICK, ASCENDING_STEP }
     public record Satellite(int x,int z,int y,int radius,int depth) {}
     public static final List<Satellite> SATELLITES=List.of(
         new Satellite(-108,-32,7,13,16),new Satellite(107,33,39,13,17),
@@ -14,7 +15,7 @@ public final class DragonMotherIslandPlan {
         new Satellite(87,-82,35,10,14),new Satellite(-88,78,25,11,15));
     public record CrystalSite(int x,int y,int z,int stage,boolean down) {}
     public record Column(int x,int z,double r,double angle,int bottom,int top,
-                         double hallR,double arenaR,int mainPath,int galleryPath,int lowerPath,
+                         double hallR,int hallCeiling,double arenaR,int mainPath,int galleryPath,int lowerPath,
                          int satFloor,int satBottom,int satRadius,boolean nearRoom,boolean nearLower,
                          int texture,int coarse) {}
     private final long seed;
@@ -48,7 +49,7 @@ public final class DragonMotherIslandPlan {
         double ar=Math.hypot(x-ARENA_X,z-ARENA_Z);
         if(ar<=ARENA_RADIUS+3){
             int d=5+(int)(30*Math.pow(clamp(1-ar/(ARENA_RADIUS+3)),.7));
-            bottom=Math.min(bottom,ARENA_Y-d);
+            bottom=top<bottom?ARENA_Y-d:Math.min(bottom,ARENA_Y-d);
             top=Math.max(top,ARENA_Y);
         }
         double hall=ellipse(x,z,51,39);
@@ -71,10 +72,10 @@ public final class DragonMotherIslandPlan {
             double edge=s.radius+1.4*Math.sin(4*Math.atan2(z-s.z,x-s.x));
             if(d<=edge){sy=s.y+(int)(2*clamp(1-d/edge));sb=s.y-2-(int)(s.depth*Math.pow(clamp(1-d/edge),.74));sr=(int)d;break;}
         }
-        return new Column(x,z,r,a,bottom,top,hall,ar,path,gal,low,sy,sb,sr,room,lower,texture,coarse);
+        return new Column(x,z,r,a,bottom,top,hall,42-(int)(7*Math.pow(hall,5)),ar,path,gal,low,sy,sb,sr,room,lower,texture,coarse);
     }
-    private static Material route(int y,int level,boolean natural,int brace){
-        if(y==level)return natural?Material.LAND:Material.BRICK;
+    private static Material route(int y,int level,boolean natural,int brace,boolean nextHigher){
+        if(y==level)return nextHigher?Material.ASCENDING_STEP:natural?Material.LAND:Material.BRICK;
         if(y==level-1)return natural?Material.DARK_ROCK:Material.BRICK;
         if(!natural&&brace<=1&&y>=level-7&&y<level-1)return Material.COLUMN;
         return null;
@@ -108,15 +109,15 @@ public final class DragonMotherIslandPlan {
         // Main, lower and gallery passages override the terrain shell and have explicit headroom.
         if(c.mainPath>-100){
             if(y>c.mainPath&&y<=c.mainPath+8)return null;
-            Material m=route(y,c.mainPath,false,Math.floorMod(x,14));if(m!=null)return m;
+            Material m=route(y,c.mainPath,false,Math.floorMod(x,14),x>=-62&&x<52&&Math.floorMod(x+62,2)==1);if(m!=null)return m;
         }
         if(c.galleryPath>-100){
             if(y>c.galleryPath&&y<=c.galleryPath+5)return null;
-            Material m=route(y,c.galleryPath,false,Math.floorMod(x,11));if(m!=null)return m;
+            Material m=route(y,c.galleryPath,false,Math.floorMod(x,11),x<-7&&Math.floorMod(x+43,2)==1);if(m!=null)return m;
         }
         if(c.lowerPath>-100){
             if(y>c.lowerPath&&y<=c.lowerPath+6)return null;
-            Material m=route(y,c.lowerPath,true,0);if(m!=null)return m;
+            Material m=route(y,c.lowerPath,true,0,x>=-52&&x<-16&&Math.floorMod(x+52,2)==1);if(m!=null)return m;
         }
         // Four large ground-level mouths and tunnels through to the central floor.
         boolean entrance=(Math.abs(z)<=7&&Math.abs(x)<=83)||(Math.abs(x)<=7&&Math.abs(z)<=69);
@@ -139,7 +140,7 @@ public final class DragonMotherIslandPlan {
         // Main chamber: one vast open volume, with a continuous floor and inhabitable wall ledges.
         if(c.hallR<=1){
             if(y==0)return c.texture%7==0?Material.DARK_BRICK:Material.LAND;
-            int ceiling=42-(int)(7*Math.pow(c.hallR,5));
+            int ceiling=c.hallCeiling;
             if(y>=1&&y<=ceiling){
                 boolean ring=c.hallR>=.76;
                 if(ring&&y==18)return c.texture%3==0?Material.LAND:Material.BRICK;
@@ -169,7 +170,7 @@ public final class DragonMotherIslandPlan {
         return Material.LAND;
     }
     public List<CrystalSite> crystals(){
-        return List.of(
+        List<CrystalSite> sites=new ArrayList<>(List.of(
             new CrystalSite(-36,1,6,5,false),new CrystalSite(-17,1,16,4,false),
             new CrystalSite(17,1,-11,5,false),new CrystalSite(34,1,8,4,false),
             new CrystalSite(-16,1,-11,3,false),new CrystalSite(4,1,27,3,false),
@@ -184,7 +185,34 @@ public final class DragonMotherIslandPlan {
             new CrystalSite(ARENA_X,ARENA_Y+1,-28,3,false),
             new CrystalSite(-108,10,-32,3,false),new CrystalSite(107,42,33,4,false),
             new CrystalSite(-49,-1,104,2,false),new CrystalSite(31,20,-107,3,false),
-            new CrystalSite(87,38,-82,1,false),new CrystalSite(-88,28,78,2,false));
+            new CrystalSite(87,38,-82,1,false),new CrystalSite(-88,28,78,2,false)));
+        // Natural growth on external outcrops; avoid the open nest and all three access paths.
+        for(int x=-64;x<=64;x+=16)for(int z=-48;z<=48;z+=16){
+            var c=column(x,z);
+            if(c.r<.52||c.r>.98||c.top<c.bottom||c.top>TOP-2||c.arenaR<ARENA_RADIUS+5||c.mainPath>-100||c.galleryPath>-100||c.lowerPath>-100)continue;
+            if(Math.floorMod(hash(x,z),3)==0)continue;
+            sites.add(new CrystalSite(x,c.top+1,z,1+Math.floorMod(hash(z,x),3),false));
+        }
+        // Extra dispersed sources in the wide hall (small/medium clusters leave flight space free).
+        for(int x=-24;x<=24;x+=16)for(int z=-24;z<=24;z+=16){
+            var c=column(x,z);
+            if(c.hallR<.82&&c.mainPath<-90&&c.galleryPath<-90&&c.lowerPath<-90)
+                sites.add(new CrystalSite(x,1,z,1+Math.floorMod(hash(x,z),3),false));
+        }
+        return List.copyOf(sites);
+    }
+    public int topAt(Column c){
+        if(c.satFloor>-100)return c.satFloor;
+        int top=c.top;
+        if(c.arenaR<=ARENA_RADIUS)top=Math.max(top,ARENA_Y+15);
+        if(c.mainPath>-100)top=Math.max(top,c.mainPath);
+        if(c.galleryPath>-100)top=Math.max(top,c.galleryPath);
+        if(c.lowerPath>-100)top=Math.max(top,c.lowerPath);
+        if(c.nearRoom)top=Math.max(top,18);
+        if(c.nearLower)top=Math.max(top,-18);
+        if((Math.abs(c.z)<=7&&Math.abs(c.x)<=83)||(Math.abs(c.x)<=7&&Math.abs(c.z)<=69))top=Math.max(top,0);
+        if(c.hallR<=1)top=Math.max(top,18);
+        return Math.min(TOP,top);
     }
     public int bottomAt(Column c){
         if(c.satFloor>-100)return c.satBottom;
