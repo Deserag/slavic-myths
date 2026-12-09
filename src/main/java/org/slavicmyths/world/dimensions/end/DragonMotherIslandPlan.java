@@ -88,6 +88,8 @@ public final class DragonMotherIslandPlan {
                 (c.texture<3?Material.OBSIDIAN:Material.DARK_ROCK);
             return null;
         }
+        // The ascent emerges through a deliberate opening in the plateau, not into a solid ceiling.
+        if(c.mainPath>-100&&c.mainPath<ARENA_Y&&y>c.mainPath&&y<=c.mainPath+8)return null;
         // Open plateau: the nest is on top of the rock, not in a tower.
         if(c.arenaR<=ARENA_RADIUS){
             int nx=x-ARENA_X,nz=z-ARENA_Z;

@@ -80,7 +80,7 @@ public final class LighthouseGenerationJobs {
         final boolean palace,dragon;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
         final boolean force;final Structure structure;final BoundingBox box;final List<ChunkPos> footprint=new ArrayList<>();
         final List<BoundingBox> clips=new ArrayList<>();
-        int phase,chunk,scanColumn,scanY,clip;long changed;boolean reserved;long nextNotice;
+        int phase,chunk,scanColumn,scanY,clip;java.util.function.IntFunction<BlockState> scanStates;long changed;boolean reserved;long nextNotice;
         Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
             this.palace=palace;this.dragon=dragon;this.title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
             this.force=force;
@@ -142,12 +142,13 @@ public final class LighthouseGenerationJobs {
                             int top=Math.min(box.maxY(),w.getHeight(Heightmap.Types.WORLD_SURFACE,x,z)-1);
                             if(scanY<=top){
                                 var pos=new BlockPos(x,scanY,z);
-                                var desired=columnStates.apply(x,z).apply(scanY);
+                                if(scanStates==null)scanStates=columnStates.apply(x,z);
+                                var desired=scanStates.apply(scanY);
                                 if(desired!=null)check(pos,w.getBlockState(pos),desired);
                                 scanY++;continue;
                             }
                         }
-                        scanY=box.minY();if(++scanColumn==256){scanColumn=0;chunk++;}
+                        scanY=box.minY();scanStates=null;if(++scanColumn==256){scanColumn=0;chunk++;}
                     }
                     if(chunk==footprint.size()){
                         if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка была занята во время подготовки.");

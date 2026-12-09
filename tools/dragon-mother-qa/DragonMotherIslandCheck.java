@@ -30,6 +30,8 @@ public final class DragonMotherIslandCheck {
                 previous=h;
             }
             check(previous==DragonMotherIslandPlan.ARENA_Y,"route joins arena");
+            check(m(p,48,57,-24)==null,"opening through plateau for final ascent");
+            check(m(p,52,57,-24)!=null,"level landing onto arena");
             for(int x=-43;x<=-7;x++){var c=p.column(x,27);int h=c.galleryPath();check(m(p,x,h,27)!=null&&m(p,x,h+1,27)==null,"gallery access "+x);}
             for(int x=-52;x<=-16;x++){var c=p.column(x,-11);int h=c.lowerPath();check(m(p,x,h,-11)!=null&&m(p,x,h+1,-11)==null,"lower access "+x);}
             check(m(p,-48,-18,-8)!=null,"lower den floor");
