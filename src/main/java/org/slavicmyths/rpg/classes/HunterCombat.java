@@ -37,7 +37,7 @@ public final class HunterCombat {
     private static boolean root(LivingEntity t){return t.hasEffect(ModEffects.CLASS_ROOT);}
     private static boolean boss(LivingEntity t){return t.getType().is(CombatTargeting.BOSS)||t.getMaxHealth()>=100;}
     private static boolean chance(ServerPlayer p,double v){return p.getRandom().nextDouble()<v;}
-    private static List<HunterClasses.Skill> passives(ServerPlayer p){var n=node(p);return n==null?List.of():n.skills().stream().filter(s->!s.active()&&ClassState.passive(p,s.id())>0).toList();}
+    private static List<HunterClasses.Skill> passives(ServerPlayer p){var n=node(p);return n==null?List.of():HunterClasses.ALL.values().stream().flatMap(v->v.skills().stream()).filter(s->!s.active()&&ClassState.passive(p,s.id())>0).toList();}
     private static boolean armed(ServerPlayer p,String key){return state(p).getLong("Until_"+key)>now(p);}
     private static void arm(ServerPlayer p,String key,int ticks,double power){var s=state(p);s.putLong("Until_"+key,now(p)+ticks);s.putDouble("Power_"+key,power);}
     private static double power(ServerPlayer p,String key){return state(p).getDouble("Power_"+key);}
@@ -97,7 +97,7 @@ public final class HunterCombat {
     }
     public static boolean activate(ServerPlayer p,ClassDefinitions.Skill definition){
         var n=node(p);if(n==null)return false;
-        var skill=n.skills().stream().filter(s->s.id().equals(definition.id())&&s.active()).findFirst().orElse(null);if(skill==null)return false;
+        var skill=HunterClasses.ALL.values().stream().flatMap(v->v.skills().stream()).filter(s->s.id().equals(definition.id())&&s.active()&&ClassState.rank(p,s.id())>0).findFirst().orElse(null);if(skill==null)return false;
         String m=skill.mechanic();int d=skill.duration();double v=skill.power();
         switch(m){
             case "stealth","blink_stealth","mor_stealth","mist"->{stealth(p,d,m.equals("blink_stealth"));if(m.equals("mor_stealth"))arm(p,"mor_hit",d,.25);if(m.equals("mist"))for(var t:enemies(p,6))t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,d,0),p);}

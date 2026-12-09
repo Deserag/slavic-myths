@@ -43,7 +43,14 @@ public final class ClassState {
         return blocker(d,id,false);
     }
     public static String blocker(CompoundTag d,String id,boolean creative){
-        if(fixedSlots(d))return available(d,id)?"max_rank":"wrong_class";
+        if(fixedSlots(d)){
+            var skill=ClassDefinitions.SKILLS.get(id);
+            if(skill==null||!skill.base().equals(d.getString("Base")))return "wrong_class";
+            if(!available(d,id))return "branch_required";
+            if(d.getCompound("Ranks").getInt(id)>=skill.maxRank())return "max_rank";
+            if(!creative&&d.getInt("Level")<skill.level())return "level_required";
+            return creative||d.getInt("Points")>0?"":"no_points";
+        }
         var s=ClassDefinitions.SKILLS.get(id);return ClassLearningRules.blocker(d.getString("Base"),s,d.getCompound("Ranks").getInt(id),d.getInt("Level"),s==null?0:d.getCompound("Ranks").getInt(s.prerequisite()),s!=null&&(s.branch().isEmpty()||s.branch().equals(d.getString("First"))||s.branch().equals(d.getString("Second"))),d.getInt("Points"),creative);
     }
     public static boolean choose(ServerPlayer p,String base){
@@ -68,9 +75,9 @@ public final class ClassState {
         else {d.putInt("Level",1);d.putLong("Xp",0);d.putInt("Points",1);d.put("Ranks",new CompoundTag());d.put("Cooldowns",new CompoundTag());}
         d.putString("Base",next);initialize(d);
     }
-    public static boolean learn(ServerPlayer p,String id){var d=data(p);if(!blocker(d,id,p.isCreative()).isEmpty())return false;d.getCompound("Ranks").putInt(id,d.getCompound("Ranks").getInt(id)+1);d.putInt("Points",ClassLearningRules.pointsAfterLearning(d.getInt("Points"),p.isCreative()));restore(p);sync(p);return true;}
+    public static boolean learn(ServerPlayer p,String id){if(!p.isAlive()||p.isSpectator())return false;var d=data(p);if(!blocker(d,id,p.isCreative()).isEmpty())return false;d.getCompound("Ranks").putInt(id,d.getCompound("Ranks").getInt(id)+1);d.putInt("Points",ClassLearningRules.pointsAfterLearning(d.getInt("Points"),p.isCreative()));restore(p);sync(p);return true;}
     public static boolean equip(ServerPlayer p,String id,int slot){
-        var d=data(p);if(fixedSlots(d)||slot<0||slot>4||slot==4&&!secondPassive(d))return false;
+        if(!p.isAlive()||p.isSpectator())return false;var d=data(p);if(slot<0||slot>4||fixedSlots(d)&&slot==2||slot==4&&!secondPassive(d))return false;
         String key=slot==4?"Passive2":slot==3?"Passive":"Active"+slot;
         if(id.isEmpty()){d.remove(key);restore(p);sync(p);return true;}
         var def=ClassDefinitions.SKILLS.get(id);
@@ -101,7 +108,14 @@ public final class ClassState {
         if((warrior||hunter)&&!d.contains("LegacyClassBackup",10)){var snapshot=new CompoundTag();snapshot.putString("Base",d.getString("Base"));for(String key:PATH_FIELDS)if(d.contains(key))snapshot.put(key,d.get(key).copy());d.put("LegacyClassBackup",snapshot);}
         DruzhinnikClasses.initialize(d);HunterClasses.initialize(d);MageClasses.initialize(d);
     }
-    private static boolean available(CompoundTag d,String id){if(fixedSlots(d)){var n=ClassCatalog.current(d);return n!=null&&n.skills().contains(id);}return !id.startsWith("druzhinnik_")&&!id.startsWith("hunter_")&&!id.startsWith("mage_skill_");}
+    public static boolean available(CompoundTag d,String id){if(fixedSlots(d)){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.base().equals(d.getString("Base"))&&ClassCatalog.onPath(d,s.branch());}return !id.startsWith("druzhinnik_")&&!id.startsWith("hunter_")&&!id.startsWith("mage_skill_");}
+    /** Only abilities of the chosen lineage can be used, even if a Creative switch retains old ranks. */
+    public static void reconcileSlots(CompoundTag d){
+        for(String key:List.of("Active0","Active1","Passive","Passive2")){
+            String id=d.getString(key);if(!id.isEmpty()&&(!available(d,id)||d.getCompound("Ranks").getInt(id)<=0))d.remove(key);
+        }
+        d.remove("Active2");
+    }
     public static String currentCombatClass(ServerPlayer p){var n=ClassCatalog.current(data(p));return n==null?"":n.id();}
     private ClassState(){}
 }

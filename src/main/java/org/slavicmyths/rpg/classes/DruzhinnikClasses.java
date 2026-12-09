@@ -52,7 +52,7 @@ public final class DruzhinnikClasses {
     public static boolean skill(String id){return id.startsWith("druzhinnik_");}
     public static boolean available(CompoundTag d,String id){
         var node=current(d);
-        return node==null?!skill(id):node.skills().contains(id);
+        return node==null?!skill(id):ClassState.available(d,id);
     }
     public static List<Node> next(CompoundTag d){var n=current(d);return n==null?List.of():ALL.values().stream().filter(c->c.parent().equals(n.id())).toList();}
     public static boolean canAdvance(CompoundTag d,String id,boolean creative){
@@ -68,12 +68,11 @@ public final class DruzhinnikClasses {
         select(d,ALL.get(BASE));
     }
     public static void select(CompoundTag d,Node node){
-        for(Node n:ALL.values())for(String id:n.skills())d.getCompound("Ranks").remove(id);
         d.putString(CURRENT,node.id());d.remove("WarriorCombat");d.remove("ClassDruzhinnikStanceUntil");d.remove("DruzhinnikHardeningHits");
         d.remove("Active2");d.remove("Ultimate");
         for(String key:List.of("First","Second","Third","Fourth"))d.remove(key);
         for(var ancestor=node;ancestor!=null&&ancestor.stage()>1;ancestor=ALL.get(ancestor.parent()))d.putString(List.of("","Base","First","Second","Third","Fourth").get(ancestor.stage()),ancestor.id());
-        for(int i=0;i<4;i++){String id=node.skills().get(i);d.getCompound("Ranks").putInt(id,1);d.putString(SLOT_KEYS[i],id);}
+        ClassState.reconcileSlots(d);
     }
     static void registerSkills(Map<String,ClassDefinitions.Skill> m){
         add(m,"druzhinnik_secha","druzhinnik",true,1,240,0,3,1.25);

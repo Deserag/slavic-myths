@@ -64,7 +64,7 @@ public final class MageClasses {
     public static boolean owns(CompoundTag d){return BASE.equals(d.getString("Base"));}
     public static Node current(CompoundTag d){return owns(d)?ALL.getOrDefault(d.getString(KEY),ALL.get(BASE)):null;}
     public static List<Node> next(CompoundTag d){var n=current(d);return n==null?List.of():ALL.values().stream().filter(v->v.parent().equals(n.id())).toList();}
-    public static boolean available(CompoundTag d,String id){var n=current(d);return SKILLS.containsKey(id)?n!=null&&n.skills().stream().anyMatch(s->s.id().equals(id)):n==null;}
+    public static boolean available(CompoundTag d,String id){var n=current(d);return SKILLS.containsKey(id)?n!=null&&ClassState.available(d,id):n==null;}
     public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var target=ALL.get(id);return n!=null&&target!=null&&!n.id().equals(target.id())&&(creative||target.parent().equals(n.id())&&d.getInt("Level")>=target.level());}
     public static void initialize(CompoundTag d){if(owns(d)&&!ALL.containsKey(d.getString(KEY)))select(d,ALL.get(BASE));}
     public static void select(CompoundTag d,Node n){
@@ -72,9 +72,7 @@ public final class MageClasses {
         d.putString(KEY,n.id());d.remove("First");d.remove("Second");d.remove("Third");d.remove("Fourth");d.remove("Ultimate");d.remove("Active2");
         if(!d.contains("Ranks",10))d.put("Ranks",new CompoundTag());
         if(!d.contains("Cooldowns",10))d.put("Cooldowns",new CompoundTag());
-        var ranks=d.getCompound("Ranks");for(String id:SKILLS.keySet())ranks.remove(id);
-        String[] slots={"Active0","Active1","Passive","Passive2"};
-        for(int i=0;i<4;i++){var skill=n.skills().get(i);ranks.putInt(skill.id(),1);d.putString(slots[i],skill.id());}
+        ClassState.reconcileSlots(d);
     }
     public static void registerSkills(Map<String,ClassDefinitions.Skill> m){
         for(var n:ALL.values())for(var s:n.skills()){
@@ -87,7 +85,7 @@ public final class MageClasses {
     }
     public static double passive(CompoundTag d,String mechanic){
         var n=current(d);if(n==null)return 0;
-        return n.skills().stream().filter(s->!s.active()&&s.mechanic().equals(mechanic)&&ClassState.passiveRank(d,s.id())>0).mapToDouble(Skill::power).sum();
+        return SKILLS.values().stream().filter(s->!s.active()&&s.mechanic().equals(mechanic)&&ClassState.passiveRank(d,s.id())>0).mapToDouble(Skill::power).sum();
     }
     public static int classIconIndex(String id){int i=0;for(var n:ALL.values()){if(n.id().equals(id))return i;i++;}return -1;}
     public static int skillIconIndex(String id){int i=0;for(var s:SKILLS.values()){if(s.id().equals(id))return i;i++;}return -1;}

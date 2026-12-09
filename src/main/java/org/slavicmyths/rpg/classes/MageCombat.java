@@ -219,7 +219,7 @@ public final class MageCombat {
         var source=e.getSource().getEntity();var direct=e.getSource().getDirectEntity();
         if(source instanceof Mob mob&&controlled(mob.getUUID())){for(var entry:ACTIVE.entrySet())for(var c:entry.getValue().puppets)if(c.mob().equals(mob.getUUID())&&!c.target().equals(e.getEntity().getUUID())){e.setCanceled(true);return;}}
         if(e.getEntity() instanceof ServerPlayer p&&owns(p)&&source instanceof LivingEntity&&source!=p){
-            var n=MageClasses.current(ClassState.data(p));for(var skill:n.skills())if(!skill.active()&&skill.mechanic().equals("dodge")&&ClassState.passive(p,skill.id())>0&&p.getRandom().nextDouble()<skill.chance()){e.setCanceled(true);burst(p,"veil",p.getEyePosition(),8);return;}
+            var n=MageClasses.current(ClassState.data(p));for(var skill:MageClasses.SKILLS.values())if(!skill.active()&&skill.mechanic().equals("dodge")&&ClassState.passive(p,skill.id())>0&&p.getRandom().nextDouble()<skill.chance()){e.setCanceled(true);burst(p,"veil",p.getEyePosition(),8);return;}
             double reduction=passive(p,"defense")+buff(p,"armor")+buff(p,"veil");e.setAmount((float)(e.getAmount()*(1-Math.clamp(reduction,0,.60))));
         }
         if(source instanceof LivingEntity attacker&&direct!=null&&!(source instanceof ServerPlayer p&&SECONDARY.contains(p.getUUID()))){
@@ -232,7 +232,7 @@ public final class MageCombat {
     @SubscribeEvent public static void after(LivingDamageEvent.Post e){
         if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p)||!owns(p)||SECONDARY.contains(p.getUUID())||MageSummons.owned(e.getSource().getDirectEntity())||!legal(p,e.getEntity()))return;
         var t=e.getEntity();focus(p,t);var s=state(p);long now=ClassState.now(p);
-        var node=MageClasses.current(ClassState.data(p));for(var skill:node.skills()){
+        var node=MageClasses.current(ClassState.data(p));for(var skill:MageClasses.SKILLS.values()){
             if(skill.active()||ClassState.passive(p,skill.id())==0)continue;
             if(skill.mechanic().equals("leech"))p.heal(Math.min(4,e.getNewDamage()*(float)skill.power()));
             if(s.passiveReady>now||p.getRandom().nextDouble()>=skill.chance())continue;

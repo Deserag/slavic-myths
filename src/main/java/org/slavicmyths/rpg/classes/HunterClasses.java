@@ -56,7 +56,7 @@ public final class HunterClasses {
     public static List<Node> next(String id){return ALL.values().stream().filter(n->n.parent().equals(id)).toList();}
     public static boolean owns(CompoundTag d){return BASE.equals(d.getString("Base"));}
     public static Node current(CompoundTag d){return owns(d)?ALL.getOrDefault(d.getString("HunterClass"),ALL.get(BASE)):null;}
-    public static boolean available(CompoundTag d,String id){var n=current(d);return id.startsWith("hunter_")?n!=null&&n.skills().stream().anyMatch(s->s.id().equals(id)):n==null;}
+    public static boolean available(CompoundTag d,String id){var n=current(d);return id.startsWith("hunter_")?n!=null&&ClassState.available(d,id):n==null;}
     public static boolean canAdvance(CompoundTag d,String id,boolean creative){var n=current(d);var next=ALL.get(id);return n!=null&&next!=null&&!next.id().equals(n.id())&&(creative||next.parent().equals(n.id())&&d.getInt("Level")>=next.level());}
     public static void initialize(CompoundTag d){
         if("razboinik".equals(d.getString("Base")))d.putString("Base",BASE);
@@ -66,12 +66,10 @@ public final class HunterClasses {
         d.put("Ranks",new CompoundTag());d.put("Cooldowns",new CompoundTag());select(d,ALL.get(BASE));
     }
     public static void select(CompoundTag d,Node n){
-        for(var node:ALL.values())for(var skill:node.skills())d.getCompound("Ranks").remove(skill.id());
         d.putString("HunterClass",n.id());d.remove("HunterCombat");d.remove("Active2");d.remove("Ultimate");
         for(String key:List.of("First","Second","Third","Fourth"))d.remove(key);
         for(var ancestor=n;ancestor!=null&&ancestor.stage()>1;ancestor=ALL.get(ancestor.parent()))d.putString(List.of("","Base","First","Second","Third","Fourth").get(ancestor.stage()),ancestor.id());
-        String[] slots={"Active0","Active1","Passive","Passive2"};
-        for(int i=0;i<4;i++){var skill=n.skills().get(i);d.getCompound("Ranks").putInt(skill.id(),1);d.putString(slots[i],skill.id());}
+        ClassState.reconcileSlots(d);
     }
     static void registerSkills(Map<String,ClassDefinitions.Skill> m){
         for(var n:ALL.values())for(var s:n.skills()){

@@ -45,7 +45,8 @@ public final class DruzhinnikCombat {
     static long now(ServerPlayer p){return ClassState.now(p);}
     static boolean buff(ServerPlayer p,String slot){return state(p).getLong("Buff"+slot)>now(p);}
     static void buff(ServerPlayer p,String slot,int duration){state(p).putLong("Buff"+slot,now(p)+duration);}
-    static boolean passive(ServerPlayer p,int slot){var n=node(p);return n!=null&&ClassState.passive(p,n.skills().get(slot))>0;}
+    static boolean passive(ServerPlayer p,int slot){return passive(p,id(p),slot);}
+    static boolean passive(ServerPlayer p,String owner,int slot){var n=DruzhinnikClasses.ALL.get(owner);return n!=null&&ClassState.passive(p,n.skills().get(slot))>0;}
     static boolean secondary(ServerPlayer p){return SECONDARY.contains(p.getUUID());}
     static boolean legal(ServerPlayer p,LivingEntity t){return t!=null&&Abilities.canHit(p,t)&&CombatTargeting.canAttack(p,t)&&!CombatTargeting.sceneProtected(t);}
     static boolean hostile(ServerPlayer p,LivingEntity t){return legal(p,t)&&CombatTargeting.isHostileTo(p,t); }
@@ -170,7 +171,7 @@ public final class DruzhinnikCombat {
     static boolean rage(ServerPlayer p,int duration,boolean cost){if(cost){if(p.getHealth()<=5)return false;p.setHealth(p.getHealth()-4);}buff(p,"B",duration);particles(p,false);tickModifiers(p);return true;}
     static boolean mark(ServerPlayer p,double range,int duration){var t=target(p,range);if(t==null||!mor(t))return false;var s=state(p);s.putUUID("Mark",t.getUUID());s.putLong("MarkUntil",now(p)+duration);return true;}
     public static boolean activate(ServerPlayer p,ClassDefinitions.Skill skill){
-        var n=node(p);if(n==null)return false;int slot=n.skills().indexOf(skill.id());if(slot<0||slot>1)return false;
+        if(node(p)==null||ClassState.rank(p,skill.id())<=0)return false;var n=DruzhinnikClasses.ALL.get(skill.branch());if(n==null)return false;int slot=n.skills().indexOf(skill.id());if(slot<0||slot>1)return false;
         boolean a=slot==0;int duration=skill.duration(1);double range=skill.range(1),power=skill.power(1);
         String id=n.id();
         boolean needsWeapon=a&&!Set.of("velikii_voevoda","vladyka_rati","strazh_mora","voploshchenie_mora","predvestnik_pogibeli","nesokrushimyi","khranitel_rubezhei","pozhiratel_zhizni","dushegub","zhnec_dush").contains(id)
