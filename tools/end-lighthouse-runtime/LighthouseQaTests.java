@@ -24,6 +24,73 @@ import org.slavicmyths.worldgen.StructureCandidates;
 public final class LighthouseQaTests {
     private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
 
+    private static final class MotherCombatConnection extends net.minecraft.network.Connection{
+        private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();
+        MotherCombatConnection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}
+        @Override public io.netty.channel.Channel channel(){return channel;}
+    }
+    private static final class MotherCombatListener extends net.minecraft.server.network.ServerGamePacketListenerImpl{
+        MotherCombatListener(net.minecraft.server.level.ServerPlayer p){super(p.getServer(),new MotherCombatConnection(),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet){}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet,net.minecraft.network.PacketSendListener listener){}
+    }
+    /** Actual native casts against a connected-to-level survival fixture, armor and apple buffs. */
+    private static void motherCombatPressure(net.minecraft.server.level.ServerLevel w,org.slavicmyths.entity.boss.end.dragonmother.MotherDragon mother){
+        var p=new net.minecraft.server.level.ServerPlayer(w.getServer(),w,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"MotherCombatQA"),net.minecraft.server.level.ClientInformation.createDefault());
+        p.connection=new MotherCombatListener(p);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.setNoGravity(true);
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(100);
+        p.setHealth(100);
+        p.moveTo(mother.getX(),mother.getY(),mother.getZ()+2.8,180,0);
+        w.addNewPlayer(p);
+        try{
+            for(int i=0;i<65;i++){p.tick();p.doTick();}
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(Items.DIAMOND_HELMET));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(Items.DIAMOND_CHESTPLATE));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(Items.DIAMOND_LEGGINGS));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(Items.DIAMOND_BOOTS));
+            var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
+            var absorption=net.minecraft.world.effect.MobEffects.ABSORPTION;
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(resistance,1200,0));
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(absorption,1200,3));
+            p.setAbsorptionAmount(16);
+            p.setHealth(100);
+            var begin=mother.getClass().getDeclaredMethod("begin",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.class,net.minecraft.server.level.ServerPlayer.class);begin.setAccessible(true);
+            var cast=mother.getClass().getDeclaredMethod("cast",net.minecraft.server.level.ServerLevel.class);cast.setAccessible(true);
+            var field=mother.getClass().getDeclaredField("AGE");field.setAccessible(true);
+            @SuppressWarnings("unchecked") var age=(net.minecraft.network.syncher.EntityDataAccessor<Integer>)field.get(null);
+            float total=0;
+            for(var skill:new org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill[]{
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.AXE,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.HAMMER,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.LIGHT,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.DARK}){
+                p.moveTo(mother.getX(),mother.getY(),mother.getZ()+2.8,180,0);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.invulnerableTime=0;
+                float before=p.getHealth()+p.getAbsorptionAmount();
+                begin.invoke(mother,w,skill,p);
+                for(int tick=1;tick<=skill.duration;tick++){
+                    mother.getEntityData().set(age,tick);
+                    if(p.invulnerableTime>0)p.invulnerableTime--;
+                    cast.invoke(mother,w);
+                    if(tick<12)check(p.getHealth()+p.getAbsorptionAmount()==before,"damage before windup "+skill);
+                }
+                float loss=before-p.getHealth()-p.getAbsorptionAmount();
+                check(loss>0,"armored survival player received no damage from "+skill);
+                total+=loss;
+                System.out.println("MOTHER_DRAGON_NATIVE_HIT "+skill+" effectiveLoss="+loss+" health="+p.getHealth()+" absorption="+p.getAbsorptionAmount());
+            }
+            check(total>16&&p.getHealth()<100,"attacks must exhaust enchanted apple absorption and affect health: "+total);
+            var ready=mother.getClass().getDeclaredField("ready");ready.setAccessible(true);java.util.Arrays.fill((long[])ready.get(mother),0);
+            var rest=mother.getClass().getDeclaredField("rest");rest.setAccessible(true);rest.setInt(mother,0);
+            p.moveTo(mother.getX(),mother.getY(),mother.getZ()+3,180,0);
+            mother.aiStep();
+            check(mother.skill()!=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.IDLE,"autonomous attack selection");
+            System.out.println("MOTHER_DRAGON_COMBAT_PASS armored survival, apple absorption, physical/magic hits, autonomous selection, total="+total);
+        }catch(ReflectiveOperationException ex){throw new GameTestAssertException("Mother combat fixture: "+ex);}
+        finally{w.removePlayerImmediately(p,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);}
+    }
+
     @GameTest(template="empty",timeoutTicks=200)
     public static void sirinGuardBlockedPatrol(GameTestHelper t){
         var w=t.getLevel();
@@ -402,6 +469,7 @@ public final class LighthouseQaTests {
                 check(bone!=null&&bone.isPickable(),"destructible bone hands registered");
                 check(bone.hurt(world.damageSources().playerAttack(attacker),25)&&!bone.isRemoved(),"phase one bone durability");
                 check(bone.hurt(world.damageSources().playerAttack(attacker),1)&&bone.isRemoved(),"bone breaks at 26 HP");
+                motherCombatPressure(world,mother);
                 mother.setHealth(2700);
                 for(int i=0;i<70;i++)mother.aiStep();
                 check(mother.phase()==2&&mother.dragon()&&mother.getParts()[0].isPickable(),"phase two transition");

@@ -14,3 +14,5 @@ Creative attacks are accepted independently of survival target selection. Phase 
 
 ## Owner rejection / model correction
 Replaced overlapping cuboid membrane panels with a non-overlapping quad mesh with scalloped edge, bone spars and articulated wrists. Three pairs use different root positions, elevations and yaw; head shrunk, neck elongated and torso/legs/tails rebuilt with separated surfaces. The model enforces a combined triangle cap (cuboids × 12 + actual membrane quads × 2); previous raw polygon count was not a visual quality measure. Family dragon heads also scaled by profile. Phase-I axe remains visible in idle/magic and hammer is selected for hammer actions. Actual screenshots still required.
+
+Added controlled native combat fixture against a real level-registered survival player with full diamond armor, 16 absorption HP and resistance I. Exercises actual axe, hammer, light, dark casts, verifies no damage before windup, effective loss of absorption/health and autonomous attack selection. This is a stationary controlled fixture, not a complete moving-player fight.
