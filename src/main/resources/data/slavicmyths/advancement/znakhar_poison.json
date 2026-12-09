@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:znakhar_first",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_coating_poison"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_poison.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_poison.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

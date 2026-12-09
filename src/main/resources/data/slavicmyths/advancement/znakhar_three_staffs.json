@@ -1,0 +1,58 @@
+{
+  "parent": "slavicmyths:znakhar_first",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_staff_heal"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_three_staffs.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_three_staffs.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "staff_heal": {
+      "trigger": "minecraft:impossible"
+    },
+    "charge_heal": {
+      "trigger": "minecraft:impossible"
+    },
+    "staff_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "charge_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "staff_vital": {
+      "trigger": "minecraft:impossible"
+    },
+    "charge_vital": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "staff_heal"
+    ],
+    [
+      "charge_heal"
+    ],
+    [
+      "staff_cleanse"
+    ],
+    [
+      "charge_cleanse"
+    ],
+    [
+      "staff_vital"
+    ],
+    [
+      "charge_vital"
+    ]
+  ]
+}

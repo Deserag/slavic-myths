@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:farm_all_crops",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_hoe"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.master_peaceful_life.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.master_peaceful_life.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "farm_all_crops": {
+      "trigger": "minecraft:impossible"
+    },
+    "full_yard": {
+      "trigger": "minecraft:impossible"
+    },
+    "generous_table": {
+      "trigger": "minecraft:impossible"
+    },
+    "winter_stores": {
+      "trigger": "minecraft:impossible"
+    },
+    "self_brewed_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "bind_hearth": {
+      "trigger": "minecraft:impossible"
+    },
+    "net_catch": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "farm_all_crops"
+    ],
+    [
+      "full_yard"
+    ],
+    [
+      "generous_table"
+    ],
+    [
+      "winter_stores"
+    ],
+    [
+      "self_brewed_beer"
+    ],
+    [
+      "bind_hearth"
+    ],
+    [
+      "net_catch"
+    ]
+  ]
+}

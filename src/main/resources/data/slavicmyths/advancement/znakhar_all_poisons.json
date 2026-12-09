@@ -1,0 +1,76 @@
+{
+  "parent": "slavicmyths:znakhar_poison_iii",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_coating_mor_3"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_all_poisons.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_all_poisons.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "coating_poison_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_paralysis_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_weakness_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_necrotic_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_sleep_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_mor_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_bleed_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_exhaustion_3": {
+      "trigger": "minecraft:impossible"
+    },
+    "coating_frost_3": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "coating_poison_3"
+    ],
+    [
+      "coating_paralysis_3"
+    ],
+    [
+      "coating_weakness_3"
+    ],
+    [
+      "coating_necrotic_3"
+    ],
+    [
+      "coating_sleep_3"
+    ],
+    [
+      "coating_mor_3"
+    ],
+    [
+      "coating_bleed_3"
+    ],
+    [
+      "coating_exhaustion_3"
+    ],
+    [
+      "coating_frost_3"
+    ]
+  ]
+}

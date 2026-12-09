@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:tab_crafting",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_boat"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.raft_built.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.raft_built.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

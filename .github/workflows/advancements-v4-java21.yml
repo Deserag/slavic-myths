@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install asset generation dependencies
+        run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - name: Advancement graph, armor recipe and save compatibility
         run: python tools/verify_advancements4.py
       - uses: actions/setup-java@v4

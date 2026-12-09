@@ -79,7 +79,13 @@ public final class RegionalAdvancements {
         Map.entry("explore_bog_nav",List.of("discover_dead_bog","discover_navya_grove","discover_deadbog_root_shrine","discover_deadbog_ruined_gate","discover_navya_heart")),
         Map.entry("explore_nether",List.of("discover_black_cinder","discover_burning_islands","discover_lost_halls","discover_nether_posad","discover_nether_watchpost","discover_broken_nether_bridge","discover_trizna_pyre","discover_zharenitsa_arena")),
         Map.entry("visit_three_dimensions",List.of("visit_dimension_overworld","visit_dimension_the_nether","visit_dimension_the_end")),
-        Map.entry("great_explorer",List.of("discover_winter_trial_dungeon","discover_desert_trial_dungeon","discover_lost_oasis","discover_sun_temple","discover_four_winds_palace","discover_savanna_trial_dungeon","discover_badlands_trial_dungeon","discover_badlands_mountain_mine","discover_basilisk_temple","discover_indrik_lair","discover_malachite_kingdom","discover_ancestor_shrine","discover_forgotten_shrine","discover_wayfarer_camp","discover_deadbog_root_shrine","discover_deadbog_ruined_gate","discover_navya_heart","discover_nether_posad","discover_nether_watchpost","discover_broken_nether_bridge","discover_trizna_pyre","discover_zharenitsa_arena","discover_morovoy_raven_arena","discover_morovoy_fire_zmey_arena","discover_great_lighthouse","bog_explorer","explore_chud_city","explore_chud_abandoned","chud_halls","chud_labyrinth","found_two_sanctuaries","find_small_camp","find_medium_camp","find_large_camp","explore_kurgan","explore_gorodishche"))
+        Map.entry("great_explorer",List.of("discover_winter_trial_dungeon","discover_desert_trial_dungeon","discover_lost_oasis","discover_sun_temple","discover_four_winds_palace","discover_savanna_trial_dungeon","discover_badlands_trial_dungeon","discover_badlands_mountain_mine","discover_basilisk_temple","discover_indrik_lair","discover_malachite_kingdom","discover_ancestor_shrine","discover_forgotten_shrine","discover_wayfarer_camp","discover_deadbog_root_shrine","discover_deadbog_ruined_gate","discover_navya_heart","discover_nether_posad","discover_nether_watchpost","discover_broken_nether_bridge","discover_trizna_pyre","discover_zharenitsa_arena","discover_morovoy_raven_arena","discover_morovoy_fire_zmey_arena","discover_great_lighthouse","bog_explorer","explore_chud_city","explore_chud_abandoned","chud_halls","chud_labyrinth","found_two_sanctuaries","find_small_camp","find_medium_camp","find_large_camp","explore_kurgan","explore_gorodishche")),
+        Map.entry("master_peaceful_life",List.of("farm_all_crops","full_yard","generous_table","winter_stores","self_brewed_beer","bind_hearth","net_catch")),
+        Map.entry("living_legend",List.of("defend_native_land","conquer_winter","conquer_desert","conquer_savanna","conquer_badlands","conquer_seas","conquer_depths","conquer_nether","conquer_bog_nav","conquer_mor","conquer_seasons","victory_lighthouse_guardian")),
+        Map.entry("embodiment_of_tales",List.of("hero_brotherhood","friends_of_tales","wolf_companion","mor_story_complete","defeat_idolishche","defeat_marinka","defeat_skim","defeat_kartaus","defeat_kalin")),
+        Map.entry("class_mastery",List.of("class_v","learn_twenty_skills")),
+        Map.entry("znakhar_master",List.of("znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","znakhar_reflection")),
+        Map.entry("master_shipwright",List.of("raft_built","raft_launched","raft_cargo","ship_built","ship_launched"))
     );
     public static final Map<String,String> DISCOVERIES=Map.ofEntries(
         Map.entry("biome/slavicmyths:dead_bog","discover_dead_bog"),
@@ -166,6 +172,23 @@ public final class RegionalAdvancements {
         if(progress.isDone())return;
         for(String required:COMPOSITES.get(target))if(Knowledge.knows(p,required))
             p.getAdvancements().award(holder,required);
+    }
+    /** Award a single criterion of a real action, never Knowledge.award's all-criteria helper. */
+    public static void criterion(ServerPlayer p,String id,String key){
+        if(!AdvancementMilestones.eligible(p))return;
+        var holder=p.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));
+        if(holder!=null&&holder.value().criteria().containsKey(key))p.getAdvancements().award(holder,key);
+    }
+    public static void craftedZnakhar(ServerPlayer p,String recipe){
+        if(!AdvancementMilestones.eligible(p))return;
+        AdvancementMilestones.award(p,"znakhar_first");
+        criterion(p,"znakhar_remedies",recipe);
+        criterion(p,"znakhar_three_staffs",recipe);
+        if(recipe.equals("staff_reflection"))AdvancementMilestones.award(p,"znakhar_reflection");
+        if(recipe.startsWith("coating_")){
+            AdvancementMilestones.award(p,"znakhar_poison");
+            if(recipe.endsWith("_3")){AdvancementMilestones.award(p,"znakhar_poison_iii");criterion(p,"znakhar_all_poisons",recipe);}
+        }
     }
     private RegionalAdvancements(){}
 }

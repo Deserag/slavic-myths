@@ -244,6 +244,57 @@
       "find_large_camp",
       "explore_kurgan",
       "explore_gorodishche"
+    ],
+    "master_peaceful_life": [
+      "farm_all_crops",
+      "full_yard",
+      "generous_table",
+      "winter_stores",
+      "self_brewed_beer",
+      "bind_hearth",
+      "net_catch"
+    ],
+    "living_legend": [
+      "defend_native_land",
+      "conquer_winter",
+      "conquer_desert",
+      "conquer_savanna",
+      "conquer_badlands",
+      "conquer_seas",
+      "conquer_depths",
+      "conquer_nether",
+      "conquer_bog_nav",
+      "conquer_mor",
+      "conquer_seasons",
+      "victory_lighthouse_guardian"
+    ],
+    "embodiment_of_tales": [
+      "hero_brotherhood",
+      "friends_of_tales",
+      "wolf_companion",
+      "mor_story_complete",
+      "defeat_idolishche",
+      "defeat_marinka",
+      "defeat_skim",
+      "defeat_kartaus",
+      "defeat_kalin"
+    ],
+    "class_mastery": [
+      "class_v",
+      "learn_twenty_skills"
+    ],
+    "znakhar_master": [
+      "znakhar_remedies",
+      "znakhar_all_poisons",
+      "znakhar_three_staffs",
+      "znakhar_reflection"
+    ],
+    "master_shipwright": [
+      "raft_built",
+      "raft_launched",
+      "raft_cargo",
+      "ship_built",
+      "ship_launched"
     ]
   },
   "entries": [
@@ -1432,6 +1483,337 @@
         "explore_gorodishche"
       ],
       "icon": "minecraft:compass"
+    },
+    {
+      "id": "farm_all_crops",
+      "parent": "own_harvest",
+      "title": "Земля кормит",
+      "criteria": [
+        "rye_crop",
+        "barley_crop",
+        "oat_crop",
+        "turnip_crop",
+        "cabbage_crop",
+        "pea_crop",
+        "flax_crop",
+        "garlic_crop",
+        "horseradish_crop",
+        "black_radish_crop",
+        "mustard_crop",
+        "onion_crop"
+      ],
+      "icon": "slavicmyths:rye_grain"
+    },
+    {
+      "id": "master_peaceful_life",
+      "parent": "farm_all_crops",
+      "title": "Хозяин земли русской",
+      "criteria": [
+        "farm_all_crops",
+        "full_yard",
+        "generous_table",
+        "winter_stores",
+        "self_brewed_beer",
+        "bind_hearth",
+        "net_catch"
+      ],
+      "icon": "minecraft:golden_hoe"
+    },
+    {
+      "id": "living_legend",
+      "parent": "conquer_nether",
+      "title": "Живая легенда",
+      "criteria": [
+        "defend_native_land",
+        "conquer_winter",
+        "conquer_desert",
+        "conquer_savanna",
+        "conquer_badlands",
+        "conquer_seas",
+        "conquer_depths",
+        "conquer_nether",
+        "conquer_bog_nav",
+        "conquer_mor",
+        "conquer_seasons",
+        "victory_lighthouse_guardian"
+      ],
+      "icon": "minecraft:netherite_sword"
+    },
+    {
+      "id": "embodiment_of_tales",
+      "parent": "hero_brotherhood",
+      "title": "Воплощение преданий",
+      "criteria": [
+        "hero_brotherhood",
+        "friends_of_tales",
+        "wolf_companion",
+        "mor_story_complete",
+        "defeat_idolishche",
+        "defeat_marinka",
+        "defeat_skim",
+        "defeat_kartaus",
+        "defeat_kalin"
+      ],
+      "icon": "minecraft:writable_book"
+    },
+    {
+      "id": "class_ii",
+      "parent": "own_path",
+      "title": "Первые шаги мастерства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:wooden_sword"
+    },
+    {
+      "id": "class_iii",
+      "parent": "class_ii",
+      "title": "Избранное направление",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:stone_sword"
+    },
+    {
+      "id": "class_v",
+      "parent": "class_iv",
+      "title": "На вершине мастерства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:diamond"
+    },
+    {
+      "id": "class_v_warrior",
+      "parent": "class_v",
+      "title": "Несокрушимая воля",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:netherite_chestplate"
+    },
+    {
+      "id": "class_v_mage",
+      "parent": "class_v",
+      "title": "Тайны мироздания",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:enchanted_book"
+    },
+    {
+      "id": "class_v_hunter",
+      "parent": "class_v",
+      "title": "Безупречный охотник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:bow"
+    },
+    {
+      "id": "learn_first_skill",
+      "parent": "own_path",
+      "title": "Первое умение",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:book"
+    },
+    {
+      "id": "learn_ten_skills",
+      "parent": "learn_first_skill",
+      "title": "Познание искусства",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:bookshelf"
+    },
+    {
+      "id": "learn_twenty_skills",
+      "parent": "learn_ten_skills",
+      "title": "Совершенное мастерство",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:experience_bottle"
+    },
+    {
+      "id": "equip_four_skills",
+      "parent": "learn_first_skill",
+      "title": "Вооружён знаниями",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:iron_chestplate"
+    },
+    {
+      "id": "equip_mixed_skills",
+      "parent": "equip_four_skills",
+      "title": "Собственный стиль",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:iron_sword"
+    },
+    {
+      "id": "class_mastery",
+      "parent": "learn_twenty_skills",
+      "title": "Достойный легенды",
+      "criteria": [
+        "class_v",
+        "learn_twenty_skills"
+      ],
+      "icon": "minecraft:diamond_chestplate"
+    },
+    {
+      "id": "znakhar_first",
+      "parent": "tab_crafting",
+      "title": "Тайны целебных трав",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_table"
+    },
+    {
+      "id": "znakhar_remedies",
+      "parent": "znakhar_first",
+      "title": "Искусство исцеления",
+      "criteria": [
+        "bandage_heal",
+        "bandage_food",
+        "bandage_cleanse",
+        "decoction_cleanse",
+        "decoction_food"
+      ],
+      "icon": "slavicmyths:znakhar_bandage_heal"
+    },
+    {
+      "id": "znakhar_poison",
+      "parent": "znakhar_first",
+      "title": "Тёмная сторона ремесла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_coating_poison"
+    },
+    {
+      "id": "znakhar_poison_iii",
+      "parent": "znakhar_poison",
+      "title": "Коварная смесь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_coating_poison_3"
+    },
+    {
+      "id": "znakhar_all_poisons",
+      "parent": "znakhar_poison_iii",
+      "title": "Знаток ядов",
+      "criteria": [
+        "coating_poison_3",
+        "coating_paralysis_3",
+        "coating_weakness_3",
+        "coating_necrotic_3",
+        "coating_sleep_3",
+        "coating_mor_3",
+        "coating_bleed_3",
+        "coating_exhaustion_3",
+        "coating_frost_3"
+      ],
+      "icon": "slavicmyths:znakhar_coating_mor_3"
+    },
+    {
+      "id": "znakhar_three_staffs",
+      "parent": "znakhar_first",
+      "title": "Три проводника",
+      "criteria": [
+        "staff_heal",
+        "charge_heal",
+        "staff_cleanse",
+        "charge_cleanse",
+        "staff_vital",
+        "charge_vital"
+      ],
+      "icon": "slavicmyths:znakhar_staff_heal"
+    },
+    {
+      "id": "znakhar_reflection",
+      "parent": "znakhar_three_staffs",
+      "title": "Зеркало скверны",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:znakhar_staff_reflection"
+    },
+    {
+      "id": "znakhar_master",
+      "parent": "znakhar_reflection",
+      "title": "Великий знахарь",
+      "criteria": [
+        "znakhar_remedies",
+        "znakhar_all_poisons",
+        "znakhar_three_staffs",
+        "znakhar_reflection"
+      ],
+      "icon": "minecraft:brewing_stand"
+    },
+    {
+      "id": "raft_built",
+      "parent": "tab_crafting",
+      "title": "Палуба над водой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:oak_boat"
+    },
+    {
+      "id": "raft_launched",
+      "parent": "raft_built",
+      "title": "Первый спуск на воду",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:oak_planks"
+    },
+    {
+      "id": "raft_cargo",
+      "parent": "raft_launched",
+      "title": "Плавучий дом",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:chest"
+    },
+    {
+      "id": "ship_built",
+      "parent": "raft_cargo",
+      "title": "Киль и паруса",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:spruce_boat"
+    },
+    {
+      "id": "ship_launched",
+      "parent": "ship_built",
+      "title": "Под полными парусами",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:white_banner"
+    },
+    {
+      "id": "master_shipwright",
+      "parent": "ship_launched",
+      "title": "Настоящий корабел",
+      "criteria": [
+        "raft_built",
+        "raft_launched",
+        "raft_cargo",
+        "ship_built",
+        "ship_launched"
+      ],
+      "icon": "minecraft:oak_chest_boat"
     }
   ],
   "discoveries": {
@@ -1476,5 +1858,47 @@
     "dimension/minecraft:overworld": "visit_dimension_overworld",
     "dimension/minecraft:the_nether": "visit_dimension_the_nether",
     "dimension/minecraft:the_end": "visit_dimension_the_end"
+  },
+  "manualCriteria": {
+    "farm_all_crops": [
+      "rye_crop",
+      "barley_crop",
+      "oat_crop",
+      "turnip_crop",
+      "cabbage_crop",
+      "pea_crop",
+      "flax_crop",
+      "garlic_crop",
+      "horseradish_crop",
+      "black_radish_crop",
+      "mustard_crop",
+      "onion_crop"
+    ],
+    "znakhar_remedies": [
+      "bandage_heal",
+      "bandage_food",
+      "bandage_cleanse",
+      "decoction_cleanse",
+      "decoction_food"
+    ],
+    "znakhar_all_poisons": [
+      "coating_poison_3",
+      "coating_paralysis_3",
+      "coating_weakness_3",
+      "coating_necrotic_3",
+      "coating_sleep_3",
+      "coating_mor_3",
+      "coating_bleed_3",
+      "coating_exhaustion_3",
+      "coating_frost_3"
+    ],
+    "znakhar_three_staffs": [
+      "staff_heal",
+      "charge_heal",
+      "staff_cleanse",
+      "charge_cleanse",
+      "staff_vital",
+      "charge_vital"
+    ]
   }
 }

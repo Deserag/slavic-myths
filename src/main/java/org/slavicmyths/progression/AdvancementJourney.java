@@ -44,7 +44,7 @@ public final class AdvancementJourney {
     public static void harvested(ServerPlayer p,BlockPos pos,BlockState before,boolean removed){
         if(!removed||!(before.getBlock() instanceof CropBlock))return;
         var records=crops(p);String key=cropKey(p,pos),planted=records.getString(key);records.remove(key);
-        if(before.getBlock() instanceof CropBlock crop&&crop.isMaxAge(before)&&planted.equals(BuiltInRegistries.BLOCK.getKey(crop).toString()))award(p,"own_harvest");
+        if(before.getBlock() instanceof CropBlock crop&&crop.isMaxAge(before)&&planted.equals(BuiltInRegistries.BLOCK.getKey(crop).toString())){award(p,"own_harvest");RegionalAdvancements.criterion(p,"farm_all_crops",BuiltInRegistries.BLOCK.getKey(crop).getPath());}
     }
     /** Called by the book's existing 1 Hz moved-position loaded-start sampler. */
     public static void structure(ServerPlayer p,StructureStart start){

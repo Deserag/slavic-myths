@@ -117,6 +117,7 @@ public final class FirstShipItem extends Item {
         // Creative placement must leave the exact blueprint (and its custom data)
         // intact: removing CUSTOM_DATA changes the next modular placement to 7x11.
         if (!player.getAbilities().instabuild) held.shrink(1);
+        if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.AdvancementMilestones.award(p,"ship_launched");
         player.displayClientMessage(Component.literal(
                 "Корабль установлен. ПКМ по штурвалу на корме — управление W/S и A/D; Shift — выход."), true);
         return InteractionResultHolder.sidedSuccess(held, false);

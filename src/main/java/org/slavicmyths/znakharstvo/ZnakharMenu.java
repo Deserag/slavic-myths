@@ -178,6 +178,7 @@ public final class ZnakharMenu extends AbstractContainerMenu {
             for(var catalyst:r.catalysts())spendCatalyst(player,catalyst);
             ItemStack current=result.getItem(0);
             if (current.isEmpty()) result.setItem(0,made); else { current.grow(made.getCount());result.setChanged(); }
+            if(player instanceof net.minecraft.server.level.ServerPlayer p)org.slavicmyths.progression.RegionalAdvancements.craftedZnakhar(p,r.id());
         } else return false;
         broadcastChanges();return true;
     }

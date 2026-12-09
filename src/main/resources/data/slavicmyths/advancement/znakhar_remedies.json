@@ -1,0 +1,52 @@
+{
+  "parent": "slavicmyths:znakhar_first",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_bandage_heal"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_remedies.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_remedies.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "bandage_heal": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_food": {
+      "trigger": "minecraft:impossible"
+    },
+    "bandage_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_cleanse": {
+      "trigger": "minecraft:impossible"
+    },
+    "decoction_food": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "bandage_heal"
+    ],
+    [
+      "bandage_food"
+    ],
+    [
+      "bandage_cleanse"
+    ],
+    [
+      "decoction_cleanse"
+    ],
+    [
+      "decoction_food"
+    ]
+  ]
+}
