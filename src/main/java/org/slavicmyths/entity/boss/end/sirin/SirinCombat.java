@@ -81,6 +81,10 @@ final class SirinCombat {
     }
     private void impact(ServerLevel w){
         Vec3 c=center();int stage=(age-skill.impact)/12;var type=particles();
+        if(skill==SirinSkill.TRIDENT_THROW||skill==SirinSkill.WIND_SPEAR||skill==SirinSkill.VOID_SPEAR){
+            boss.throwWeapon(w,focus,skill==SirinSkill.VOID_SPEAR,skill.damage);
+            line(w,source,dir,27,type);return;
+        }
         switch(skill){
             case WIND_BLADES,FEATHER_VOLLEY,VOID_STORM->{for(int i=-2;i<=2;i++)line(w,source,fan(i),24,type);}
             case VOID_BEAM,TRIDENT_THROW,WIND_SPEAR,VOID_SPEAR,TRIDENT_THRUST,DOUBLE_THRUST->line(w,source,dir,skill==SirinSkill.TRIDENT_THRUST||skill==SirinSkill.DOUBLE_THRUST?12:27,type);
