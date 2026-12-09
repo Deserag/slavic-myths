@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "slavicmyths:block/observatory_projector"
+    },
+    "active=true": {
+      "model": "slavicmyths:block/observatory_projector_active"
+    }
+  }
+}

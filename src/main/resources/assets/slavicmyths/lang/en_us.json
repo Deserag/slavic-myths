@@ -8372,5 +8372,16 @@
   "item.slavicmyths.lighthouse_guardian_spawn_egg": "Great Lighthouse Guardian Spawn Egg",
   "entity.slavicmyths.lighthouse_guardian.phase.1": "Eternal Watcher",
   "entity.slavicmyths.lighthouse_guardian.phase.2": "Architect of Light",
-  "entity.slavicmyths.lighthouse_guardian.phase.3": "Great Eclipse"
+  "entity.slavicmyths.lighthouse_guardian.phase.3": "Great Eclipse",
+  "block.slavicmyths.observatory_brass": "Astral Brass",
+  "block.slavicmyths.observatory_brass_fence": "Astral Brass Fence",
+  "block.slavicmyths.observatory_limestone_column": "Star Limestone Column",
+  "block.slavicmyths.observatory_star_tile": "Star Mosaic",
+  "block.slavicmyths.observatory_astral_bricks": "Astral Bricks",
+  "block.slavicmyths.observatory_cyan_glass": "Cyan Star Glass",
+  "block.slavicmyths.observatory_projector": "Star Projector",
+  "block.slavicmyths.observatory_vault_gate": "Star Vault Gate",
+  "slavicmyths.observatory.calibrated": "Projectors calibrated: %s/3",
+  "slavicmyths.observatory.locked": "Vault sealed. Projectors calibrated: %s/3",
+  "slavicmyths.observatory.open": "The Star Vault is open"
 }

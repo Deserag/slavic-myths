@@ -8388,5 +8388,16 @@
   "item.slavicmyths.lighthouse_guardian_spawn_egg": "Яйцо призыва Хранителя Великого маяка",
   "entity.slavicmyths.lighthouse_guardian.phase.1": "Вечный смотритель",
   "entity.slavicmyths.lighthouse_guardian.phase.2": "Архитектор света",
-  "entity.slavicmyths.lighthouse_guardian.phase.3": "Великое затмение"
+  "entity.slavicmyths.lighthouse_guardian.phase.3": "Великое затмение",
+  "block.slavicmyths.observatory_brass": "Астролатунь",
+  "block.slavicmyths.observatory_brass_fence": "Ограда из астролатуни",
+  "block.slavicmyths.observatory_limestone_column": "Колонна из звёздного известняка",
+  "block.slavicmyths.observatory_star_tile": "Звёздная мозаика",
+  "block.slavicmyths.observatory_astral_bricks": "Астральные кирпичи",
+  "block.slavicmyths.observatory_cyan_glass": "Лазурное звёздное стекло",
+  "block.slavicmyths.observatory_projector": "Звёздный проектор",
+  "block.slavicmyths.observatory_vault_gate": "Врата звёздного хранилища",
+  "slavicmyths.observatory.calibrated": "Приборы настроены: %s/3",
+  "slavicmyths.observatory.locked": "Врата запечатаны. Настроено приборов: %s/3",
+  "slavicmyths.observatory.open": "Звёздное хранилище открыто"
 }
