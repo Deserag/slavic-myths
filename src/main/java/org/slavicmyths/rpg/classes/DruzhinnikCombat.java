@@ -399,7 +399,7 @@ public final class DruzhinnikCombat {
     }
     public static void block(ServerPlayer p,LivingEntity enemy,float prevented){
         String id=id(p);if(id.isEmpty()||!hostile(p,enemy)||prevented<=0)return;var s=state(p);
-        s.putLong("BlockReady",now(p)+100);if(id.equals("voevoda"))s.putLong("SpiritBlock",now(p)+100);
+        s.putLong("BlockReady",now(p)+100);if(id.equals("voevoda")||passive(p,"voevoda",3))s.putLong("SpiritBlock",now(p)+100);
         if((Set.of("khranitel","zastupnik","nesokrushimyi").contains(id)||learnedFrom(p,"khranitel",0)||learnedFrom(p,"zastupnik",1)||learnedFrom(p,"nesokrushimyi",1))&&s.getInt("Blocks")<5){s.putInt("Blocks",s.getInt("Blocks")+1);s.putDouble("Blocked",Math.min(120,s.getDouble("Blocked")+prevented));}
         if(id.equals("velikii_voevoda"))s.putInt("Blocks",Math.min(3,s.getInt("Blocks")+1));
         if(passive(p,"khranitel",2)){s.putInt("StoneArmor",Math.min(3,s.getLong("StoneArmorUntil")>now(p)?s.getInt("StoneArmor")+1:1));s.putLong("StoneArmorUntil",now(p)+120);}

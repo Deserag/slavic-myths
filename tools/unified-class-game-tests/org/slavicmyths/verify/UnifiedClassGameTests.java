@@ -36,6 +36,7 @@ public final class UnifiedClassGameTests {
             h.assertTrue(ClassState.equip(p,active,0)&&!ClassState.equip(p,active,3),"Active slot typing");
             p.setGameMode(GameType.CREATIVE);
             h.assertTrue(ClassState.learn(p,passive)&&ClassState.equip(p,passive,3)&&d.getInt("Points")==0,"Creative learning and passive slot");
+            h.assertTrue(ClassState.equip(p,passive,4)&&d.getString("Passive").isEmpty()&&d.getString("Passive2").equals(passive)&&ClassState.equip(p,passive,3)&&d.getString("Passive2").isEmpty(),"Moving passive between slots");
             h.assertTrue(!ClassState.learn(p,foreign)&&!ClassState.equip(p,foreign,1)&&!ClassState.learn(p,next.skills().getFirst()),"Preview grants foreign/unreached ability");
             for(var n:ClassCatalog.nodes(base)){
                 var before=ClassCatalog.current(d);if(!before.id().equals(n.id()))h.assertTrue(ClassState.advance(p,n.id()),"Creative choose "+n.id());
@@ -57,7 +58,8 @@ public final class UnifiedClassGameTests {
             p.setGameMode(GameType.SURVIVAL);
             h.assertTrue(!ClassState.choose(p,other),"Survival path change accepted");
             var leaf=ClassCatalog.nodes(base).stream().filter(n->n.stage()==5).findFirst().orElseThrow();h.assertTrue(!ClassState.advance(p,leaf.id()),"Survival skipped stages");
-            if(base.equals("druzhinnik")||base.equals("okhotnik")){h.assertTrue(ClassRuntime.activate(p,0),"Learned root active cannot cast after promotion");h.assertTrue(ClassState.remaining(p,active)>0,"Cooldown not recorded");}
+            if(base.equals("mage")){p.setGameMode(GameType.CREATIVE);String fire=root.skills().getFirst();h.assertTrue(ClassState.learn(p,fire)&&ClassState.equip(p,fire,0),"Select root fire after promotion");h.assertTrue(ClassRuntime.activate(p,0)&&ClassState.remaining(p,fire)>0,"Root spell execution after promotion");}
+            else {h.assertTrue(ClassRuntime.activate(p,0),"Learned root active cannot cast after promotion");h.assertTrue(ClassState.remaining(p,active)>0,"Cooldown not recorded");}
         }
         h.succeed();
     }

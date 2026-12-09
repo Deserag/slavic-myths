@@ -82,7 +82,7 @@ public final class ClassState {
         if(id.isEmpty()){d.remove(key);restore(p);sync(p);return true;}
         var def=ClassDefinitions.SKILLS.get(id);
         if(def==null||rank(p,id)==0||(slot>=3?def.kind()!=ClassDefinitions.Kind.PASSIVE:def.kind()!=ClassDefinitions.Kind.ACTIVE))return false;
-        if(slot>=3&&d.getString(slot==3?"Passive2":"Passive").equals(id))return false;
+        if(slot>=3&&d.getString(slot==3?"Passive2":"Passive").equals(id)){if(!fixedSlots(d))return false;d.remove(slot==3?"Passive2":"Passive");}
         if(slot<3)for(int i=0;i<3;i++)if(d.getString("Active"+i).equals(id))d.remove("Active"+i);
         d.putString(key,id);restore(p);sync(p);return true;
     }
@@ -108,7 +108,7 @@ public final class ClassState {
         if((warrior||hunter)&&!d.contains("LegacyClassBackup",10)){var snapshot=new CompoundTag();snapshot.putString("Base",d.getString("Base"));for(String key:PATH_FIELDS)if(d.contains(key))snapshot.put(key,d.get(key).copy());d.put("LegacyClassBackup",snapshot);}
         DruzhinnikClasses.initialize(d);HunterClasses.initialize(d);MageClasses.initialize(d);
     }
-    public static boolean available(CompoundTag d,String id){if(fixedSlots(d)){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.base().equals(d.getString("Base"))&&ClassCatalog.onPath(d,s.branch());}return !id.startsWith("druzhinnik_")&&!id.startsWith("hunter_")&&!id.startsWith("mage_skill_");}
+    public static boolean available(CompoundTag d,String id){if(fixedSlots(d)){var s=ClassDefinitions.SKILLS.get(id);var n=s==null?null:ClassCatalog.node(d,s.branch());return n!=null&&s.base().equals(d.getString("Base"))&&n.skills().contains(id)&&ClassCatalog.onPath(d,s.branch());}return !id.startsWith("druzhinnik_")&&!id.startsWith("hunter_")&&!id.startsWith("mage_skill_");}
     /** Only abilities of the chosen lineage can be used, even if a Creative switch retains old ranks. */
     public static void reconcileSlots(CompoundTag d){
         for(String key:List.of("Active0","Active1","Passive","Passive2")){

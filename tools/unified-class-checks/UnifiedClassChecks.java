@@ -5,6 +5,7 @@ import javax.imageio.ImageIO;
 import com.google.gson.JsonParser;
 import net.minecraft.nbt.CompoundTag;
 import org.slavicmyths.client.ClassTreeLayout;
+import org.slavicmyths.client.ClassPathsLayout;
 import org.slavicmyths.client.ClassTreeViewport;
 import org.slavicmyths.rpg.classes.*;
 
@@ -68,6 +69,9 @@ public final class UnifiedClassChecks {
             check(Arrays.equals(tiers,new int[]{1,2,4,8,16}),"Tier widths "+base);
             for(int[] res:new int[][]{{1280,720},{1649,928},{1920,1080}})for(int scale:new int[]{2,3,4}){
                 int width=(int)Math.ceil(res[0]/(double)scale),height=(int)Math.ceil(res[1]/(double)scale);
+                var skills=ClassPathsLayout.create(width,height,true);check(!skills.list().overlaps(skills.details()),"Skill catalog separation");
+                for(int r=0;r<skills.rowCount();r++)for(int col=0;col<4;col++){var hit=skills.icon(r,col);check(hit.x()>=skills.list().x()&&hit.right()<=skills.list().right(),"Skill icon horizontal bounds");check(hit.bottom()<=skills.list().bottom(),"Skill icon vertical bounds");}
+                for(int j=0;j<4;j++)check(!ClassPathsLayout.slot(width,height,j).overlaps(skills.list())&&!ClassPathsLayout.slot(width,height,j).overlaps(skills.details()),"Skill slots separate from content");
                 var canvas=ClassTreeViewport.canvas(width,height,false);var dock=ClassTreeViewport.inspector(width,height);var narrow=ClassTreeViewport.canvas(width,height,true);
                 check(!dock.overlaps(narrow)&&dock.bottom()<=height-46&&dock.y()>=68,"Inspector separation");
                 var camera=new ClassTreeViewport();camera.resize(canvas);camera.overview(tree);
