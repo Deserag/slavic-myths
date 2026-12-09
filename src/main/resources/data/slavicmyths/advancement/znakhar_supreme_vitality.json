@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:znakhar_remedies",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:znakhar_vitality_4_4"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.znakhar_supreme_vitality.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.znakhar_supreme_vitality.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "vitality_4_4": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "vitality_4_4"
+    ]
+  ]
+}

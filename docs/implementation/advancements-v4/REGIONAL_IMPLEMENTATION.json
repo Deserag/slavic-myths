@@ -295,6 +295,10 @@
       "raft_cargo",
       "ship_built",
       "ship_launched"
+    ],
+    "master_brewer": [
+      "brew_classic_beers",
+      "brew_special_beers"
     ]
   },
   "entries": [
@@ -1814,6 +1818,99 @@
         "ship_launched"
       ],
       "icon": "minecraft:oak_chest_boat"
+    },
+    {
+      "id": "brew_classic_beers",
+      "parent": "self_brewed_beer",
+      "icon": "slavicmyths:light_beer_mug",
+      "criteria": [
+        "light_beer",
+        "dark_beer",
+        "hopped_beer",
+        "honey_beer",
+        "forest_beer",
+        "thunder_beer",
+        "veles_dark_beer",
+        "witch_berry_beer"
+      ],
+      "source": "Fermentation.completed -> AdvancementJourney.deliverBeer",
+      "title": "Секреты старой пивоварни"
+    },
+    {
+      "id": "brew_special_beers",
+      "parent": "self_brewed_beer",
+      "icon": "slavicmyths:mor_beer_mug",
+      "criteria": [
+        "rye_beer",
+        "wheat_beer",
+        "juniper_beer",
+        "spiced_beer",
+        "nettle_beer",
+        "bogatyr_beer",
+        "miner_beer",
+        "traveller_beer",
+        "honey_spiced_beer",
+        "mor_beer"
+      ],
+      "source": "Fermentation.completed -> AdvancementJourney.deliverBeer",
+      "title": "От ржи до Мора"
+    },
+    {
+      "id": "master_brewer",
+      "parent": "brew_special_beers",
+      "icon": "slavicmyths:fermentation_vat",
+      "criteria": [
+        "brew_classic_beers",
+        "brew_special_beers"
+      ],
+      "source": "RegionalAdvancements.COMPOSITES",
+      "title": "Великий пивовар"
+    },
+    {
+      "id": "znakhar_all_remedies",
+      "parent": "znakhar_remedies",
+      "icon": "slavicmyths:znakhar_bandage_guard",
+      "criteria": [
+        "bandage_heal",
+        "bandage_food",
+        "bandage_cleanse",
+        "bandage_guard",
+        "bandage_swift",
+        "bandage_warm",
+        "decoction_strength",
+        "decoction_guard",
+        "decoction_swift",
+        "decoction_cleanse",
+        "decoction_food"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "На все случаи жизни"
+    },
+    {
+      "id": "znakhar_ritual_mixtures",
+      "parent": "znakhar_first",
+      "icon": "slavicmyths:znakhar_ritual_needle",
+      "criteria": [
+        "ritual_weakness",
+        "ritual_immobility",
+        "ritual_hunger",
+        "ritual_nightmare",
+        "ritual_lift",
+        "ritual_heal",
+        "ritual_death"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "Тайны обрядовых составов"
+    },
+    {
+      "id": "znakhar_supreme_vitality",
+      "parent": "znakhar_remedies",
+      "icon": "slavicmyths:znakhar_vitality_4_4",
+      "criteria": [
+        "vitality_4_4"
+      ],
+      "source": "RegionalAdvancements.craftedZnakhar",
+      "title": "Неугасимая жизненная сила"
     }
   ],
   "discoveries": {
@@ -1899,6 +1996,53 @@
       "charge_cleanse",
       "staff_vital",
       "charge_vital"
+    ],
+    "brew_classic_beers": [
+      "light_beer",
+      "dark_beer",
+      "hopped_beer",
+      "honey_beer",
+      "forest_beer",
+      "thunder_beer",
+      "veles_dark_beer",
+      "witch_berry_beer"
+    ],
+    "brew_special_beers": [
+      "rye_beer",
+      "wheat_beer",
+      "juniper_beer",
+      "spiced_beer",
+      "nettle_beer",
+      "bogatyr_beer",
+      "miner_beer",
+      "traveller_beer",
+      "honey_spiced_beer",
+      "mor_beer"
+    ],
+    "znakhar_all_remedies": [
+      "bandage_heal",
+      "bandage_food",
+      "bandage_cleanse",
+      "bandage_guard",
+      "bandage_swift",
+      "bandage_warm",
+      "decoction_strength",
+      "decoction_guard",
+      "decoction_swift",
+      "decoction_cleanse",
+      "decoction_food"
+    ],
+    "znakhar_ritual_mixtures": [
+      "ritual_weakness",
+      "ritual_immobility",
+      "ritual_hunger",
+      "ritual_nightmare",
+      "ritual_lift",
+      "ritual_heal",
+      "ritual_death"
+    ],
+    "znakhar_supreme_vitality": [
+      "vitality_4_4"
     ]
   }
 }

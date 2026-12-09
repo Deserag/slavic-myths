@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 /** Per-vessel state; no manager, unloaded blocks cannot age. Legacy NBT is unchanged. */
 public final class Fermentation {
  public String beverage="";public int age,servings;private java.util.UUID starter;private boolean journeyAwarded;
- public void completed(net.minecraft.server.level.ServerLevel world){if(!journeyAwarded&&starter!=null&&active()&&BrewRules.quality(age).equals("ready")&&(java.util.Arrays.asList(Brewing.BEERS).contains(beverage)||DrinkCatalog.get(beverage)!=null&&DrinkCatalog.get(beverage).kind()==DrinkCatalog.Kind.BEER)){journeyAwarded=org.slavicmyths.progression.AdvancementJourney.beerReady(world,starter);}}
+ public void completed(net.minecraft.server.level.ServerLevel world){if(!journeyAwarded&&starter!=null&&active()&&BrewRules.quality(age).equals("ready")&&(java.util.Arrays.asList(Brewing.BEERS).contains(beverage)||DrinkCatalog.get(beverage)!=null&&DrinkCatalog.get(beverage).kind()==DrinkCatalog.Kind.BEER)){journeyAwarded=org.slavicmyths.progression.AdvancementJourney.beerReady(world,starter,beverage);}}
  public boolean active(){return servings>0;}
 
     public enum AgeStep {

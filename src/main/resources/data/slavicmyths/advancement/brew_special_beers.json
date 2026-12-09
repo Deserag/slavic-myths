@@ -1,0 +1,82 @@
+{
+  "parent": "slavicmyths:self_brewed_beer",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:mor_beer_mug"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.brew_special_beers.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.brew_special_beers.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "rye_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "wheat_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "juniper_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "spiced_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "nettle_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "bogatyr_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "miner_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "traveller_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "honey_spiced_beer": {
+      "trigger": "minecraft:impossible"
+    },
+    "mor_beer": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "rye_beer"
+    ],
+    [
+      "wheat_beer"
+    ],
+    [
+      "juniper_beer"
+    ],
+    [
+      "spiced_beer"
+    ],
+    [
+      "nettle_beer"
+    ],
+    [
+      "bogatyr_beer"
+    ],
+    [
+      "miner_beer"
+    ],
+    [
+      "traveller_beer"
+    ],
+    [
+      "honey_spiced_beer"
+    ],
+    [
+      "mor_beer"
+    ]
+  ]
+}

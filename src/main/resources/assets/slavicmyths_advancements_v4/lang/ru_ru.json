@@ -304,5 +304,17 @@
   "advancements.slavicmyths.craft_malachite_armor.title": "Малахитовый венец",
   "advancements.slavicmyths.craft_malachite_armor.description": "Самостоятельно изготовьте все четыре части малахитового комплекта.",
   "advancements.slavicmyths.craft_zhara_armor.title": "Закалённый жаром",
-  "advancements.slavicmyths.craft_zhara_armor.description": "Самостоятельно изготовьте все четыре части жарового алатырного комплекта."
+  "advancements.slavicmyths.craft_zhara_armor.description": "Самостоятельно изготовьте все четыре части жарового алатырного комплекта.",
+  "advancements.slavicmyths.brew_classic_beers.title": "Секреты старой пивоварни",
+  "advancements.slavicmyths.brew_classic_beers.description": "Доведите до готовности все восемь традиционных сортов пива.",
+  "advancements.slavicmyths.brew_special_beers.title": "От ржи до Мора",
+  "advancements.slavicmyths.brew_special_beers.description": "Доведите до готовности все десять дополнительных сортов пива, включая моровое.",
+  "advancements.slavicmyths.master_brewer.title": "Великий пивовар",
+  "advancements.slavicmyths.master_brewer.description": "Самостоятельно сварите все 18 сортов пива.",
+  "advancements.slavicmyths.znakhar_all_remedies.title": "На все случаи жизни",
+  "advancements.slavicmyths.znakhar_all_remedies.description": "Изготовьте все шесть видов повязок и пять видов отваров.",
+  "advancements.slavicmyths.znakhar_ritual_mixtures.title": "Тайны обрядовых составов",
+  "advancements.slavicmyths.znakhar_ritual_mixtures.description": "Изготовьте все семь обрядовых составов на знахарском столе.",
+  "advancements.slavicmyths.znakhar_supreme_vitality.title": "Неугасимая жизненная сила",
+  "advancements.slavicmyths.znakhar_supreme_vitality.description": "Изготовьте состав жизненной силы IV ступени максимальной длительности."
 }

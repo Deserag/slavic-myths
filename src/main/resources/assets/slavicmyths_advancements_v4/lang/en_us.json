@@ -304,5 +304,17 @@
   "advancements.slavicmyths.craft_malachite_armor.title": "Malachite Crown",
   "advancements.slavicmyths.craft_malachite_armor.description": "Craft all four pieces of the Malachite armor set yourself.",
   "advancements.slavicmyths.craft_zhara_armor.title": "Tempered by Fire",
-  "advancements.slavicmyths.craft_zhara_armor.description": "Craft all four pieces of the Heat Alatyr armor set yourself."
+  "advancements.slavicmyths.craft_zhara_armor.description": "Craft all four pieces of the Heat Alatyr armor set yourself.",
+  "advancements.slavicmyths.brew_classic_beers.title": "Secrets of the Old Brewery",
+  "advancements.slavicmyths.brew_classic_beers.description": "Brew all eight traditional beers to ready quality.",
+  "advancements.slavicmyths.brew_special_beers.title": "From Rye to Mor",
+  "advancements.slavicmyths.brew_special_beers.description": "Brew all ten additional beer varieties to ready quality, including Mor beer.",
+  "advancements.slavicmyths.master_brewer.title": "Master Brewer",
+  "advancements.slavicmyths.master_brewer.description": "Personally brew all 18 beer varieties.",
+  "advancements.slavicmyths.znakhar_all_remedies.title": "A Remedy for Every Need",
+  "advancements.slavicmyths.znakhar_all_remedies.description": "Prepare all six bandages and five decoctions.",
+  "advancements.slavicmyths.znakhar_ritual_mixtures.title": "Secrets of Ritual Mixtures",
+  "advancements.slavicmyths.znakhar_ritual_mixtures.description": "Prepare all seven ritual mixtures at the folk alchemy table.",
+  "advancements.slavicmyths.znakhar_supreme_vitality.title": "Undying Vitality",
+  "advancements.slavicmyths.znakhar_supreme_vitality.description": "Prepare the maximum-duration tier IV vitality mixture."
 }

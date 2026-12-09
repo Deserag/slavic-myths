@@ -121,6 +121,13 @@ for id,conditions in catalog.get('manualCriteria',{}).items():
     if id=='farm_all_crops':
         for crop in conditions:
             assert (res/f'assets/slavicmyths/blockstates/{crop}.json').is_file(),crop
+    elif id in ('brew_classic_beers','brew_special_beers'):
+        import re
+        brewing=(R/'src/main/java/org/slavicmyths/brewing/Brewing.java').read_text(encoding='utf-8')
+        drinks=(R/'src/main/java/org/slavicmyths/brewing/DrinkCatalog.java').read_text(encoding='utf-8')
+        classic=re.findall(r'"([a-z_]+)"',re.search(r'BEERS=\{([^}]+)\}',brewing).group(1))
+        special=re.findall(r'new Drink\("([a-z_]+)","[^"]*","[^"]*",Kind\.BEER,',drinks)
+        assert set(conditions)==set(classic if id=='brew_classic_beers' else special),id
     else:
         recipes=(R/'src/main/java/org/slavicmyths/znakharstvo/ZnakharRecipes.java').read_text(encoding='utf-8')
         for recipe in conditions:
