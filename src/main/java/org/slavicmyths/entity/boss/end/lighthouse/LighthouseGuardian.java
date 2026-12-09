@@ -23,7 +23,7 @@ import org.slavicmyths.world.dimensions.end.LighthouseCoreBlock;
 
 /** Neutral resident until provoked. The encounter never forces chunks or regenerates health. */
 public final class LighthouseGuardian extends PathfinderMob {
-    public static final float HP=2000F;
+    public static final float HP=2700F;
     private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MAIN=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MAIN_TICK=SynchedEntityData.defineId(LighthouseGuardian.class,EntityDataSerializers.INT);
@@ -159,7 +159,15 @@ public final class LighthouseGuardian extends PathfinderMob {
         if(provoker!=null)tag.putUUID("Provoker",provoker);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
-        super.readAdditionalSaveData(tag);home=tag.contains("Arena")?BlockPos.of(tag.getLong("Arena")):null;
+        super.readAdditionalSaveData(tag);
+        // Upgrade only the former default, preserving custom bases, modifiers and the HP fraction.
+        var healthAttribute=getAttribute(Attributes.MAX_HEALTH);
+        if(healthAttribute!=null&&healthAttribute.getBaseValue()==2000D){
+            float oldHealth=getHealth(),oldMaximum=getMaxHealth();
+            healthAttribute.setBaseValue(HP);
+            setHealth(CreatureHealthBalance.proportional(oldHealth,oldMaximum,getMaxHealth()));
+        }
+        home=tag.contains("Arena")?BlockPos.of(tag.getLong("Arena")):null;
         core=tag.contains("Heart")?BlockPos.of(tag.getLong("Heart")):null;provoker=tag.hasUUID("Provoker")?tag.getUUID("Provoker"):null;
         entityData.set(PHASE,GuardianSkill.phase(getHealth(),getMaxHealth()));rest=35;
     }
