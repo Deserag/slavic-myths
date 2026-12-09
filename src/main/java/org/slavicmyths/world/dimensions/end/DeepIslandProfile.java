@@ -34,6 +34,7 @@ public final class DeepIslandProfile {
         var islands=new ArrayList<Island>();
         int x=region.centerX(),z=region.centerZ(),count=random.nextInt(3,6);
         islands.add(new Island(x,z,random.nextInt(130,171),random.nextInt(49,62),random.nextInt(35,44),random.nextLong()));
+        if(region.entry()) return new Plan(region,islands);
         double phase=random.nextDouble(2*Math.PI);
         for(int i=0;i<count;i++) {
             double a=phase+2*Math.PI*i/count;

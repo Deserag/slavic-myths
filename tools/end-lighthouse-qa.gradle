@@ -1,0 +1,23 @@
+allprojects { afterEvaluate {
+ sourceSets { lighthouseQa {
+  java.srcDirs 'tools/hell-qa-runtime','tools/end-lighthouse-runtime'
+  java.include 'HellQaMod.java','LighthouseQaTests.java','GuardianNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  resources.srcDir 'tools/hell-qa-runtime-resources'
+ } }
+ sourceSets.lighthouseQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.lighthouseQa.runtimeClasspath += sourceSets.main.runtimeClasspath - sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_hellqa'){sourceSet sourceSets.lighthouseQa}
+ neoForge.runs { lighthouseQa {
+  type='gameTestServer';sourceSet=sourceSets.lighthouseQa;loadedMods.set([qa])
+  jvmArgument '-Xmx2G';jvmArgument '-XX:ActiveProcessorCount=2';jvmArgument '-Djava.awt.headless=true'
+  gameDirectory=file(project.findProperty('lighthouseQaDir') ?: 'work/end-lighthouse-qa')
+  systemProperty 'hellqa.seed',project.findProperty('lighthouseQaSeed') ?: '20261024'
+  systemProperty 'neoforge.enabledGameTestNamespaces','slavicmyths_hellqa'
+ } }
+ tasks.named('runLighthouseQa'){dependsOn tasks.named('jar');doFirst {
+  def dir=neoForge.runs.lighthouseQa.gameDirectory.get().asFile
+  def mods=new File(dir,'mods');mods.mkdirs()
+  copy {from tasks.named('jar').get().archiveFile.get().asFile;into mods}
+  new File(dir,'server.properties').text='server-ip=127.0.0.1\nserver-port=25589\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\n'
+ }}
+} }

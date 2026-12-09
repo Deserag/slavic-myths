@@ -211,3 +211,6 @@ if (project.hasProperty('unifiedClassGameCheck')) {
         systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_classes'
     } }
 }
+
+// Original End fauna voxel geometry, textures and voice assets.
+apply from: 'gradle/end-fauna-assets.gradle'

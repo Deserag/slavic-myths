@@ -28,7 +28,7 @@ public final class EndLayoutCheck {
                     require(r.equals(EndRegionLayout.region(seed, cx, cz)), "seed stability");
                     require(r.kind() == (slot == EndRegionLayout.Kind.SILENT_ISLANDS || slot == EndRegionLayout.Kind.OBSIDIAN_RIDGES || slot == EndRegionLayout.Kind.FORGOTTEN_LANDS || slot == EndRegionLayout.Kind.STAR_WASTELAND || slot == EndRegionLayout.Kind.CELESTIAL_GROVE || slot == EndRegionLayout.Kind.CELESTIAL_LAKES || slot == EndRegionLayout.Kind.CRIMSON_ARCHIPELAGO || slot == EndRegionLayout.Kind.DEEP_ISLANDS
                         ? slot : EndRegionLayout.Kind.VANILLA), "only approved slots active");
-                    if (cx >= -2 && cx <= 2 && cz >= -2 && cz <= 2) {
+                    if (Math.hypot((double)r.centerX(),(double)r.centerZ()) < EndRegionLayout.OUTER_CENTER_MIN) {
                         require(r.kind() == EndRegionLayout.Kind.VANILLA, "central protection");
                     }
                     if (r.kind() == EndRegionLayout.Kind.OBSIDIAN_RIDGES) {

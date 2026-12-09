@@ -1,8 +1,4 @@
 {
   "feature": "slavicmyths:celestial_grove_nature",
-  "placement": [
-    {
-      "type": "minecraft:biome"
-    }
-  ]
+  "placement": []
 }

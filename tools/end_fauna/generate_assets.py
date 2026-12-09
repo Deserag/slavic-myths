@@ -1,0 +1,195 @@
+"""Deterministic original artwork and synthesized calls, using existing project build dependencies."""
+from pathlib import Path
+import json
+import math
+import sys
+import hashlib
+import random
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageColor
+import soundfile as sf
+
+SOURCE = Path(__file__).with_name("layout.json")
+OUTPUT = Path(sys.argv[1]) / "assets/slavicmyths"
+SAMPLE_RATE = 24000
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+def texture(spec, ident):
+    width, height = spec["width"], spec["height"]
+    base = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pixels, lights = base.load(), glow.load()
+    palette = spec["palette"]
+    rng = random.Random(ident)
+    seen = set()
+    occupied = set()
+    positions = {}
+    lows = [float("inf")]*3
+    highs = [-float("inf")]*3
+    for part in spec["parts"]:
+        parent = part["parent"]
+        assert part["name"] not in seen and (parent is None or parent in seen)
+        seen.add(part["name"])
+        position = [a+b for a,b in zip(part["pos"],positions.get(parent,[0,0,0]))]
+        positions[part["name"]]=position
+        for cube in part["boxes"]:
+            u, v = cube["uv"]
+            cx,cy,cz,wf,hf,df = cube["box"]
+            for i,(start,size) in enumerate(zip((cx,cy,cz),(wf,hf,df))):
+                lows[i]=min(lows[i],position[i]+start)
+                highs[i]=max(highs[i],position[i]+start+size)
+            assert min(wf, hf, df) > 0
+            w, h, d = (max(1, math.ceil(i)) for i in (wf, hf, df))
+            assert u + 2 * (w+d) <= width and v + h + d <= height
+            footprint={(xx,yy) for xx in range(u,u+2*(w+d)) for yy in range(v,v+h+d)}
+            assert not (footprint & occupied), f"overlapping UV: {ident}"
+            occupied.update(footprint)
+            rgb = ImageColor.getrgb(palette[cube["material"]])
+            pattern = cube["pattern"]
+            # Vanilla box UV faces: top/bottom plus the four sides.
+            faces = [(u+d,v,w,d,1.08),(u+d+w,v,w,d,.72),
+                     (u,v+d,d,h,.78),(u+d,v+d,w,h,.97),
+                     (u+d+w,v+d,d,h,.87),(u+2*d+w,v+d,w,h,.92)]
+            for fx,fy,fw,fh,shade in faces:
+                for yy in range(fh):
+                    for xx in range(fw):
+                        grain = rng.randint(-10,10)
+                        if pattern == "mottled": grain += int(8*math.sin(xx*.7+yy*.6))
+                        if pattern == "feather": grain += 9 if yy%3 == 0 else -2
+                        color = tuple(int(max(0,min(255,c*shade+grain))) for c in rgb)
+                        luminous = False
+                        if pattern == "glow":
+                            luminous = True
+                            color = rgb
+                        elif pattern == "glow_tip":
+                            luminous = (xx+yy)%4 != 0
+                        elif pattern == "crystal":
+                            luminous = (xx==fw//2 or yy==0)
+                        elif pattern == "rune":
+                            # Broken square glyph and seam instead of a uniform neon grid.
+                            a,b=fw//2,fh//2
+                            if fw>=5 and fh>=4:
+                                luminous = (abs(xx-a)==2 and abs(yy-b)<=1) or (abs(yy-b)==2 and abs(xx-a)<=1) or (xx==a and yy==b)
+                            else:
+                                luminous = (xx+yy)%7==0
+                            if luminous: color=(83,217,225)
+                        elif pattern == "stripe":
+                            luminous = fw>=5 and (xx==fw//2 or yy==fh//2) and (xx+yy)%3!=0
+                            if luminous: color=(65,193,201)
+                        pos=(fx+xx,fy+yy)
+                        pixels[pos]=(*color,155 if ident=="void_spirit" and not luminous else 255)
+                        if luminous: lights[pos]=(*color,255)
+    assert base.getbbox() and glow.getbbox()
+    limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10),"void_spirit":(.4,.65),"sky_whale":(20,35),"stonewalker":(1.5,2),"rocktooth":(1.625,4),"forgotten_wanderer":(0.65,1.6),"celestial_deer":(1.4300000000000002,3.5200000000000005),"azure_fish":(0.52,1.2800000000000002),"crimson_pollinator":(0.78,1.92),"void_angler":(2.08,5.120000000000001)}
+    dims=[(hi-lo)*spec["scale"]/16 for lo,hi in zip(lows,highs)]
+    measure=dims[0] if ident=="void_ray" else dims[2]
+    assert limits[ident][0]<=measure<=limits[ident][1], f"wrong model scale: {ident}: {dims}"
+    print(f"{ident} rest width/height/length: "+"/".join(f"{d:.2f}" for d in dims))
+    target=OUTPUT/"textures/entity/end_fauna"
+    target.mkdir(parents=True,exist_ok=True)
+    base.save(target/(ident+".png"))
+    glow.save(target/(ident+"_emissive.png"))
+
+VOICES = {
+    # root Hz, duration, timbre; distinct calls rather than pitched vanilla assets.
+    "silverwing": (1220, .66, "chirp"),
+    "void_ray": (235, 1.24, "ray"),
+    "void_turtle": (69, 2.45, "turtle"),
+    "air_serpent": (176, 1.42, "serpent"),
+    "void_spirit": (630, 1.8, "spirit"),
+    "sky_whale": (42, 4.2, "whale"),
+    "stonewalker": (105, 1.1, "stone"),
+    "rocktooth": (96, 1.3, "stone"),
+    "forgotten_wanderer": (142, 1.9, "wanderer"),
+    "celestial_deer": (420, 1.1, "deer"),
+    "azure_fish": (540, 0.5, "ray"),
+    "crimson_pollinator": (310, 0.8, "buzz"),
+    "void_angler": (82, 1.8, "angler"),
+}
+
+def voice(ident, cue):
+    root, duration, timbre = VOICES[ident]
+    if cue == "hurt": duration *= .48; root *= 1.28
+    elif cue == "death": duration *= 1.30; root *= .65
+    elif cue == "attack": duration *= .72; root *= 1.16
+    seed=int.from_bytes(hashlib.sha256((ident+"/"+cue).encode()).digest()[:8],"big")
+    rng=np.random.default_rng(seed)
+    t=np.arange(int(SAMPLE_RATE*duration),dtype=np.float64)/SAMPLE_RATE
+    u=t/duration
+    if timbre == "chirp":
+        frequency=root*(1+.35*np.sin(2*np.pi*3.2*u)-.12*u)
+        envelope=np.maximum(0,np.sin(2*np.pi*(2.5*u+.07)))**1.5
+        harmonics=(1,.34,.12)
+        noise_mix=.018
+    elif timbre == "ray":
+        frequency=root*(1+.11*np.sin(2*np.pi*1.6*u)-.20*u)
+        envelope=.65+.35*np.sin(np.pi*u)
+        harmonics=(1,.19,.28,.09)
+        noise_mix=.045
+    elif timbre == "turtle":
+        frequency=root*(1-.18*u+.065*np.sin(2*np.pi*2*u))
+        envelope=.7+.3*np.sin(np.pi*u)
+        harmonics=(1,.65,.31,.16,.08)
+        noise_mix=.07
+    elif timbre == "spirit":
+        frequency=root*(1+.05*np.sin(2*np.pi*2*u)+.18*u)
+        envelope=np.sin(np.pi*u)**2
+        harmonics=(1,.1,.35)
+        noise_mix=.025
+    elif timbre == "whale":
+        frequency=root*(1+.5*np.sin(np.pi*u)-.12*u)
+        envelope=np.sin(np.pi*u)**.6
+        harmonics=(1,.7,.42,.18,.09)
+        noise_mix=.035
+    elif timbre == "stone":
+        frequency=root*(1-.35*u)
+        envelope=np.exp(-3*u)*(.65+.35*np.sin(2*np.pi*3*u)**2)
+        harmonics=(1,.24,.1)
+        noise_mix=.45
+    elif timbre == "buzz":
+        frequency=root*(1+.08*np.sin(2*np.pi*12*u))
+        envelope=.6+.4*np.sin(np.pi*u)
+        harmonics=(1,.7,.5,.3,.2)
+        noise_mix=.12
+    elif timbre in ("wanderer","deer","angler"):
+        frequency=root*(1+.19*np.sin(2*np.pi*2*u)-.18*u)
+        envelope=np.sin(np.pi*u)**.8
+        harmonics=(1,.35,.2,.08)
+        noise_mix=.06 if timbre=="deer" else .18
+    else:
+        frequency=root*(1+.20*np.sin(2*np.pi*4*u)-.25*u)
+        envelope=.6+.4*np.sin(np.pi*u)
+        harmonics=(1,.54,.33,.23,.13)
+        noise_mix=.24
+    if cue=="death": frequency*=1-.4*u
+    if cue=="hurt": envelope*=np.exp(-2.2*u)
+    if cue=="attack": envelope*=.6+.4*np.sin(np.pi*u)
+    phase=2*np.pi*np.cumsum(frequency)/SAMPLE_RATE
+    signal=sum(amp*np.sin((i+1)*phase+.16*np.sin(phase*.17)) for i,amp in enumerate(harmonics))
+    noise=rng.normal(0,1,len(t))
+    noise=np.convolve(noise,np.ones(5)/5,mode="same")
+    signal=(signal+noise_mix*noise)*envelope
+    fade=np.minimum(1,t/.045)*np.minimum(1,(duration-t)/.10)
+    signal*=np.clip(fade,0,1)
+    signal/=max(.001,np.max(np.abs(signal)))
+    signal*=.68 if cue=="attack" else .56
+    path=OUTPUT/"sounds/end_fauna"/ident/(cue+".ogg")
+    path.parent.mkdir(parents=True,exist_ok=True)
+    sf.write(path,signal.astype(np.float32),SAMPLE_RATE,format="OGG",subtype="VORBIS")
+    info=sf.info(path)
+    assert info.channels==1 and info.frames>0 and info.format=="OGG"
+    return path
+
+layout=json.loads(SOURCE.read_text(encoding="utf-8"))
+files=[]
+for ident,spec in layout.items():
+    write(OUTPUT/"end_fauna"/(ident+".json"),spec)
+    texture(spec,ident)
+    for cue in ("ambient","hurt","death",*(("attack",) if ident in ("void_ray","air_serpent","rocktooth","forgotten_wanderer","void_angler") else ())):
+        files.append(voice(ident,cue))
+assert len(files)==44 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==44
+print("PASS End fauna generated: 13 models, 26 PNG atlases, 44 original OGG calls")

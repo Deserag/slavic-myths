@@ -46,6 +46,7 @@ public final class SilentIslandProfile {
         List<Island> islands = new ArrayList<>(count);
         islands.add(new Island(x, z, rng.nextInt(90, MAX_RADIUS + 1),
             rng.nextInt(64, 89), rng.nextInt(32, 49), rng.nextLong()));
+        if(region.entry()) return new Plan(region,islands);
         int satellites = count - 1;
         double angle = rng.nextDouble(2 * Math.PI);
         for (int i = 0; i < satellites; i++) {

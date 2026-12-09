@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "tip_direction=up": {
+      "model": "slavicmyths:block/end_crystal_block"
+    },
+    "tip_direction=down": {
+      "model": "slavicmyths:block/end_crystal_block",
+      "x": 180
+    }
+  }
+}

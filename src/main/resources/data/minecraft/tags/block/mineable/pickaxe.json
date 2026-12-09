@@ -275,6 +275,12 @@
     "slavicmyths:deep_island_crystal",
     "slavicmyths:deep_island_stone_slab",
     "slavicmyths:deep_island_stone_stairs",
-    "slavicmyths:deep_island_stone_wall"
+    "slavicmyths:deep_island_stone_wall",
+    "slavicmyths:lighthouse_luminous_stone",
+    "slavicmyths:lighthouse_runic_block",
+    "slavicmyths:lighthouse_luminous_glass",
+    "slavicmyths:lighthouse_lantern",
+    "slavicmyths:great_lighthouse_core",
+    "slavicmyths:end_crystal_block"
   ]
 }

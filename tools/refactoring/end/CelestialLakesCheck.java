@@ -6,7 +6,7 @@ public final class CelestialLakesCheck {
         int[][] neighbors={{1,0},{-1,0},{0,1},{0,-1}};
         for(long seed:new long[]{0,1,-1,42,987654321L,Long.MIN_VALUE}) {
             int selected=0;
-            for(int cx=-8;cx<=8 && selected<3;cx++) for(int cz=-8;cz<=8 && selected<3;cz++) {
+            for(int cx=-30;cx<=30 && selected<40;cx++) for(int cz=-30;cz<=30 && selected<40;cz++) {
                 if(EndRegionLayout.reservedKind(seed,cx,cz)!=EndRegionLayout.Kind.CELESTIAL_LAKES) continue;
                 var region=new EndRegionLayout.Region(seed,cx,cz,EndRegionLayout.Kind.CELESTIAL_LAKES);
                 var plan=CelestialLakesProfile.create(region);
@@ -22,12 +22,13 @@ public final class CelestialLakesCheck {
                     else {
                         for(int t=outlet.start();t<=outlet.end();t++) {
                             var c=plan.columnAt(island.x()+t*outlet.dx(),island.z()+t*outlet.dz()).orElseThrow();
-                            if(!c.hasLake() || !c.waterAt(island.level())) throw new AssertionError("broken spillway");
+                            if(!plan.spillwayAt(island.x()+t*outlet.dx(),island.z()+t*outlet.dz()) || !c.hasLake() || !c.waterAt(island.level())) throw new AssertionError("broken spillway");
                             checks++;
                         }
                     }
                     long islandWet=0, islandFalls=0,islandLips=0;
                     for(int x=island.x()-island.radius();x<=island.x()+island.radius();x++) for(int z=island.z()-island.radius();z<=island.z()+island.radius();z++) {
+                        if(Math.hypot((double)x-island.x(),(double)z-island.z())>island.radius()) continue;
                         var col=plan.columnAt(x,z).orElse(null);
                         if(col==null) continue;
                         if(!region.contains(x,z)) throw new AssertionError("outside region");
@@ -41,7 +42,7 @@ public final class CelestialLakesCheck {
                         if(!col.hasLake()) continue;
                         islandWet++; wet++;
                         if(col.spillLip()) {islandLips++;lips++;}
-                        if(col.lakeLevel()!=island.level() || col.lakeLevel()>=128 || col.waterAt(col.topY())) throw new AssertionError("lake level");
+                        if(col.lakeLevel()!=island.level() || col.lakeLevel()>=128 || col.waterAt(col.topY())) throw new AssertionError("lake level seed="+seed+" region="+cx+","+cz+" island="+island+" pos="+x+","+z+" col="+col);
                         for(var d:neighbors) {
                             var adjacent=plan.columnAt(x+d[0],z+d[1]).orElse(null);
                             boolean contained=adjacent!=null && (adjacent.waterAt(col.lakeLevel()) || adjacent.solid(col.lakeLevel()));
@@ -54,7 +55,7 @@ public final class CelestialLakesCheck {
                 }
                 if(plan.columnAt(cx*EndRegionLayout.CELL_SIZE,cz*EndRegionLayout.CELL_SIZE).isPresent()) throw new AssertionError("buffer occupied");
             }
-            if(selected!=3) throw new AssertionError("insufficient samples");
+            if(selected!=40) throw new AssertionError("insufficient samples");
         }
         if(falls==0 || closed==0) throw new AssertionError("missing variety");
         System.out.printf("PASS checks=%d regions=%d lakeColumns=%d waterfalls=%d closed=%d lips=%d%n",checks,regions,wet,falls,closed,lips);

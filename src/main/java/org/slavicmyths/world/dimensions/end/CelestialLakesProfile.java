@@ -19,6 +19,16 @@ public final class CelestialLakesProfile {
     }
     public record Plan(EndRegionLayout.Region region,List<Island> islands) implements EndTerrainProfile {
         public Plan { islands=List.copyOf(islands); }
+        /** Protect the whole source-water channel, including its submerged start in the basin. */
+        public boolean spillwayAt(int x,int z) {
+            for(var island:islands) {
+                var outlet=island.outlet();
+                if(outlet==null) continue;
+                int along=outlet.along(x-island.x(),z-island.z());
+                if(along>=outlet.start()&&along<=outlet.end()&&Math.abs(outlet.side(x-island.x(),z-island.z()))<=1) return true;
+            }
+            return false;
+        }
         @Override public Optional<CelestialLakesProfile.Column> columnAt(int x,int z) {
             if(!region.contains(x,z)) return Optional.empty();
             for(var island:islands) {
@@ -34,6 +44,7 @@ public final class CelestialLakesProfile {
         var islands=new ArrayList<Island>();
         int x=region.centerX(),z=region.centerZ(),count=random.nextInt(3,6);
         islands.add(island(x,z,random.nextInt(126,171),random.nextInt(94,110),random.nextInt(43,56),random.nextInt(9,15),random.nextLong(),true));
+        if(region.entry()) return new Plan(region,islands);
         double phase=random.nextDouble(2*Math.PI);
         for(int i=0;i<count;i++) {
             double angle=phase+2*Math.PI*i/count;

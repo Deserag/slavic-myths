@@ -1,0 +1,6164 @@
+{
+  "silverwing": {
+    "scale": 0.6736842105263158,
+    "palette": {
+      "silver": "#c4cbdc",
+      "shade": "#9190ad",
+      "white": "#e3e7ed",
+      "dark": "#42415c",
+      "cyan": "#83d8df",
+      "eye": "#d6f4ff"
+    },
+    "width": 256,
+    "height": 256,
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -6,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -3,
+              -3,
+              -5,
+              6,
+              6,
+              10
+            ],
+            "material": "silver",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              34,
+              0
+            ],
+            "box": [
+              -2,
+              1,
+              -5,
+              4,
+              3,
+              7
+            ],
+            "material": "white",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -2,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              58,
+              0
+            ],
+            "box": [
+              -2,
+              -3,
+              -3,
+              4,
+              5,
+              5
+            ],
+            "material": "white",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              78,
+              0
+            ],
+            "box": [
+              -1,
+              -1,
+              -6,
+              2,
+              2,
+              3
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              90,
+              0
+            ],
+            "box": [
+              -2.1,
+              -2,
+              -2,
+              0.2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              96,
+              0
+            ],
+            "box": [
+              1.9,
+              -2,
+              -2,
+              0.2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              102,
+              0
+            ],
+            "box": [
+              -2.5,
+              -1,
+              0,
+              2,
+              1,
+              4
+            ],
+            "material": "shade",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              116,
+              0
+            ],
+            "box": [
+              -1,
+              -1,
+              0,
+              2,
+              1,
+              5
+            ],
+            "material": "white",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              132,
+              0
+            ],
+            "box": [
+              0.5,
+              -1,
+              0,
+              2,
+              1,
+              4
+            ],
+            "material": "shade",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              146,
+              0
+            ],
+            "box": [
+              -1,
+              -1,
+              4,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -3,
+          -1,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              156,
+              0
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              2,
+              5
+            ],
+            "material": "silver",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "left_tip",
+        "parent": "left",
+        "pos": [
+          -4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              178,
+              0
+            ],
+            "box": [
+              -5,
+              0,
+              0,
+              5,
+              1,
+              3
+            ],
+            "material": "white",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              196,
+              0
+            ],
+            "box": [
+              -5,
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              204,
+              0
+            ],
+            "box": [
+              -4,
+              0,
+              1.4,
+              4,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              220,
+              0
+            ],
+            "box": [
+              -4,
+              0,
+              1.4,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              228,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              2.8,
+              3,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              242,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              2.8,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              0,
+              18
+            ],
+            "box": [
+              -2,
+              0,
+              4.199999999999999,
+              2,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              12,
+              18
+            ],
+            "box": [
+              -2,
+              0,
+              4.199999999999999,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "left_leg",
+        "parent": "body",
+        "pos": [
+          -1.5,
+          2,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              20,
+              18
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              3,
+              1
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              26,
+              18
+            ],
+            "box": [
+              -1,
+              2,
+              -2,
+              2,
+              1,
+              2
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          3,
+          -1,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              36,
+              18
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              2,
+              5
+            ],
+            "material": "silver",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right_tip",
+        "parent": "right",
+        "pos": [
+          4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              58,
+              18
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              5,
+              1,
+              3
+            ],
+            "material": "white",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              76,
+              18
+            ],
+            "box": [
+              4,
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              84,
+              18
+            ],
+            "box": [
+              0,
+              0,
+              1.4,
+              4,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              100,
+              18
+            ],
+            "box": [
+              3,
+              0,
+              1.4,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              108,
+              18
+            ],
+            "box": [
+              0,
+              0,
+              2.8,
+              3,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              122,
+              18
+            ],
+            "box": [
+              2,
+              0,
+              2.8,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              130,
+              18
+            ],
+            "box": [
+              0,
+              0,
+              4.199999999999999,
+              2,
+              1,
+              3
+            ],
+            "material": "silver",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              142,
+              18
+            ],
+            "box": [
+              1,
+              0,
+              4.199999999999999,
+              1,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "right_leg",
+        "parent": "body",
+        "pos": [
+          1.5,
+          2,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              150,
+              18
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              3,
+              1
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              156,
+              18
+            ],
+            "box": [
+              -1,
+              2,
+              -2,
+              2,
+              1,
+              2
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      }
+    ]
+  },
+  "void_ray": {
+    "scale": 2.070588235294118,
+    "palette": {
+      "back": "#302047",
+      "plate": "#59417d",
+      "belly": "#55c2bc",
+      "edge": "#7dede3",
+      "dark": "#1c1730",
+      "eye": "#b4ffff"
+    },
+    "width": 256,
+    "height": 256,
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -3,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -5,
+              -3,
+              -6,
+              10,
+              5,
+              13
+            ],
+            "material": "back",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              48,
+              0
+            ],
+            "box": [
+              -4,
+              1,
+              -5,
+              8,
+              2,
+              10
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              86,
+              0
+            ],
+            "box": [
+              -3,
+              -4,
+              -7,
+              6,
+              2,
+              12
+            ],
+            "material": "plate",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              124,
+              0
+            ],
+            "box": [
+              -4,
+              -1,
+              -4,
+              8,
+              3,
+              5
+            ],
+            "material": "back",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              152,
+              0
+            ],
+            "box": [
+              -3,
+              1,
+              -4,
+              6,
+              1,
+              4
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              174,
+              0
+            ],
+            "box": [
+              -3,
+              -0.5,
+              -4.1,
+              1.5,
+              1,
+              0.2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              182,
+              0
+            ],
+            "box": [
+              1.5,
+              -0.5,
+              -4.1,
+              1.5,
+              1,
+              0.2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -4,
+          -1,
+          -4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              190,
+              0
+            ],
+            "box": [
+              -4,
+              0,
+              0,
+              4,
+              2,
+              11
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              222,
+              0
+            ],
+            "box": [
+              -4,
+              1.8,
+              0,
+              4,
+              0.5,
+              11
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              0,
+              20
+            ],
+            "box": [
+              -8,
+              0,
+              1,
+              4,
+              2,
+              9
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              28,
+              20
+            ],
+            "box": [
+              -8,
+              1.8,
+              1,
+              4,
+              0.5,
+              9
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              56,
+              20
+            ],
+            "box": [
+              -12,
+              0,
+              2,
+              4,
+              2,
+              7
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              80,
+              20
+            ],
+            "box": [
+              -12,
+              1.8,
+              2,
+              4,
+              0.5,
+              7
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "left_tip",
+        "parent": "left",
+        "pos": [
+          -10,
+          0,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              104,
+              20
+            ],
+            "box": [
+              -3,
+              0,
+              0,
+              3,
+              1,
+              5
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          4,
+          -1,
+          -4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              122,
+              20
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              4,
+              2,
+              11
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              154,
+              20
+            ],
+            "box": [
+              0,
+              1.8,
+              0,
+              4,
+              0.5,
+              11
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              186,
+              20
+            ],
+            "box": [
+              4,
+              0,
+              1,
+              4,
+              2,
+              9
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              214,
+              20
+            ],
+            "box": [
+              4,
+              1.8,
+              1,
+              4,
+              0.5,
+              9
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              0,
+              35
+            ],
+            "box": [
+              8,
+              0,
+              2,
+              4,
+              2,
+              7
+            ],
+            "material": "back",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              24,
+              35
+            ],
+            "box": [
+              8,
+              1.8,
+              2,
+              4,
+              0.5,
+              7
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "right_tip",
+        "parent": "right",
+        "pos": [
+          10,
+          0,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              48,
+              35
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              3,
+              1,
+              5
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              66,
+              35
+            ],
+            "box": [
+              -1.1,
+              0,
+              0,
+              2,
+              1,
+              4
+            ],
+            "material": "back",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              80,
+              35
+            ],
+            "box": [
+              -0.9400000000000001,
+              0,
+              0,
+              1.7,
+              1,
+              4
+            ],
+            "material": "back",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "tail2",
+        "parent": "tail1",
+        "pos": [
+          0,
+          0,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              94,
+              35
+            ],
+            "box": [
+              -0.78,
+              0,
+              0,
+              1.4,
+              1,
+              4
+            ],
+            "material": "back",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "tail3",
+        "parent": "tail2",
+        "pos": [
+          0,
+          0,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              108,
+              35
+            ],
+            "box": [
+              -0.6200000000000001,
+              0,
+              0,
+              1.1,
+              1,
+              4
+            ],
+            "material": "back",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              122,
+              35
+            ],
+            "box": [
+              -2,
+              0,
+              3,
+              4,
+              1,
+              2
+            ],
+            "material": "edge",
+            "pattern": "glow_tip"
+          }
+        ]
+      }
+    ]
+  },
+  "void_turtle": {
+    "scale": 5.684210526315789,
+    "palette": {
+      "stone": "#403151",
+      "plate": "#5f4b73",
+      "rim": "#2a233e",
+      "belly": "#9a839b",
+      "skin": "#756485",
+      "cyan": "#60dfe5",
+      "crystal": "#a37ee1",
+      "eye": "#d6ffff"
+    },
+    "width": 256,
+    "height": 256,
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -6,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -8,
+              1,
+              -11,
+              16,
+              3,
+              22
+            ],
+            "material": "belly",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              78,
+              0
+            ],
+            "box": [
+              -10,
+              -3,
+              -12,
+              20,
+              5,
+              24
+            ],
+            "material": "rim",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              168,
+              0
+            ],
+            "box": [
+              -9,
+              -7,
+              -10,
+              18,
+              5,
+              20
+            ],
+            "material": "stone",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              0,
+              31
+            ],
+            "box": [
+              -6,
+              -10,
+              -7,
+              12,
+              4,
+              14
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              54,
+              31
+            ],
+            "box": [
+              -4,
+              -11,
+              -4,
+              8,
+              2,
+              8
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              88,
+              31
+            ],
+            "box": [
+              -10,
+              -6,
+              -10,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              110,
+              31
+            ],
+            "box": [
+              -10,
+              -6,
+              -3,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              132,
+              31
+            ],
+            "box": [
+              -10,
+              -6,
+              4,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              154,
+              31
+            ],
+            "box": [
+              6,
+              -6,
+              -10,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              176,
+              31
+            ],
+            "box": [
+              6,
+              -6,
+              -3,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              198,
+              31
+            ],
+            "box": [
+              6,
+              -6,
+              4,
+              4,
+              3,
+              6
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              220,
+              31
+            ],
+            "box": [
+              -5,
+              -12,
+              3,
+              2,
+              3,
+              2
+            ],
+            "material": "crystal",
+            "pattern": "crystal"
+          },
+          {
+            "uv": [
+              230,
+              31
+            ],
+            "box": [
+              -1,
+              -14,
+              -1,
+              2,
+              5,
+              2
+            ],
+            "material": "crystal",
+            "pattern": "crystal"
+          },
+          {
+            "uv": [
+              240,
+              31
+            ],
+            "box": [
+              3,
+              -12,
+              3,
+              2,
+              3,
+              2
+            ],
+            "material": "crystal",
+            "pattern": "crystal"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -11
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              51
+            ],
+            "box": [
+              -3,
+              -1,
+              -4,
+              6,
+              4,
+              5
+            ],
+            "material": "skin",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              24,
+              51
+            ],
+            "box": [
+              -3,
+              -2,
+              -7,
+              6,
+              5,
+              4
+            ],
+            "material": "skin",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              46,
+              51
+            ],
+            "box": [
+              -3,
+              1,
+              -7,
+              6,
+              2,
+              4
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              68,
+              51
+            ],
+            "box": [
+              -3.1,
+              -1,
+              -5,
+              0.2,
+              1,
+              2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              76,
+              51
+            ],
+            "box": [
+              2.9,
+              -1,
+              -5,
+              0.2,
+              1,
+              2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          1,
+          11
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              84,
+              51
+            ],
+            "box": [
+              -1.5,
+              -1,
+              0,
+              3,
+              3,
+              5
+            ],
+            "material": "skin",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              102,
+              51
+            ],
+            "box": [
+              -0.8,
+              -0.5,
+              0,
+              1.6,
+              1.5,
+              4
+            ],
+            "material": "rim",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -8,
+          0,
+          -7
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              116,
+              51
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              2,
+              7
+            ],
+            "material": "stone",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "left_tip",
+        "parent": "left",
+        "pos": [
+          -4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              142,
+              51
+            ],
+            "box": [
+              -5,
+              0,
+              0,
+              5,
+              1,
+              5
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              164,
+              51
+            ],
+            "box": [
+              -6,
+              0,
+              1,
+              2,
+              1,
+              4
+            ],
+            "material": "rim",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "left_rear",
+        "parent": "body",
+        "pos": [
+          -8,
+          0,
+          7
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              178,
+              51
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              2,
+              5
+            ],
+            "material": "stone",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "left_rear_tip",
+        "parent": "left_rear",
+        "pos": [
+          -4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              200,
+              51
+            ],
+            "box": [
+              -5,
+              0,
+              0,
+              5,
+              1,
+              3
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              218,
+              51
+            ],
+            "box": [
+              -6,
+              0,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "rim",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          8,
+          0,
+          -7
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              228,
+              51
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              2,
+              7
+            ],
+            "material": "stone",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "right_tip",
+        "parent": "right",
+        "pos": [
+          4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              62
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              5,
+              1,
+              5
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              22,
+              62
+            ],
+            "box": [
+              4,
+              0,
+              1,
+              2,
+              1,
+              4
+            ],
+            "material": "rim",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right_rear",
+        "parent": "body",
+        "pos": [
+          8,
+          0,
+          7
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              36,
+              62
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              2,
+              5
+            ],
+            "material": "stone",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "right_rear_tip",
+        "parent": "right_rear",
+        "pos": [
+          4,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              58,
+              62
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              5,
+              1,
+              3
+            ],
+            "material": "plate",
+            "pattern": "rune"
+          },
+          {
+            "uv": [
+              76,
+              62
+            ],
+            "box": [
+              4,
+              0,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "rim",
+            "pattern": "plain"
+          }
+        ]
+      }
+    ]
+  },
+  "air_serpent": {
+    "scale": 2.6122448979591835,
+    "palette": {
+      "black": "#262139",
+      "body": "#3c2c56",
+      "belly": "#705088",
+      "violet": "#8b4db8",
+      "light": "#b47bdc",
+      "cyan": "#62e6e2",
+      "fang": "#c3c4d7",
+      "eye": "#abffff"
+    },
+    "width": 256,
+    "height": 256,
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -7,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -3,
+              -3,
+              -4,
+              6,
+              6,
+              8
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              30,
+              0
+            ],
+            "box": [
+              -3,
+              -3,
+              -5,
+              6,
+              5,
+              6
+            ],
+            "material": "black",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              56,
+              0
+            ],
+            "box": [
+              -2.5,
+              -2,
+              -9,
+              5,
+              3,
+              5
+            ],
+            "material": "black",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              78,
+              0
+            ],
+            "box": [
+              -3.1,
+              -2,
+              -4,
+              0.2,
+              1,
+              2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              86,
+              0
+            ],
+            "box": [
+              -2,
+              1,
+              -8,
+              1,
+              2,
+              1
+            ],
+            "material": "fang",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              92,
+              0
+            ],
+            "box": [
+              2.9,
+              -2,
+              -4,
+              0.2,
+              1,
+              2
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              100,
+              0
+            ],
+            "box": [
+              1,
+              1,
+              -8,
+              1,
+              2,
+              1
+            ],
+            "material": "fang",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "jaw",
+        "parent": "head",
+        "pos": [
+          0,
+          1,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              106,
+              0
+            ],
+            "box": [
+              -2.5,
+              0,
+              -6,
+              5,
+              1,
+              7
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              132,
+              0
+            ],
+            "box": [
+              -2,
+              -1,
+              -5,
+              1,
+              1,
+              1
+            ],
+            "material": "fang",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              138,
+              0
+            ],
+            "box": [
+              1,
+              -1,
+              -5,
+              1,
+              1,
+              1
+            ],
+            "material": "fang",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "head",
+        "pos": [
+          -2,
+          -1,
+          -1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              144,
+              0
+            ],
+            "box": [
+              -5,
+              -2,
+              1,
+              5,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              164,
+              0
+            ],
+            "box": [
+              -6,
+              -1,
+              3,
+              6,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              186,
+              0
+            ],
+            "box": [
+              -5,
+              0,
+              5,
+              5,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              206,
+              0
+            ],
+            "box": [
+              -6,
+              1,
+              7,
+              6,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "head",
+        "pos": [
+          2,
+          -1,
+          -1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              228,
+              0
+            ],
+            "box": [
+              0,
+              -2,
+              1,
+              5,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              0,
+              16
+            ],
+            "box": [
+              0,
+              -1,
+              3,
+              6,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              22,
+              16
+            ],
+            "box": [
+              0,
+              0,
+              5,
+              5,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              42,
+              16
+            ],
+            "box": [
+              0,
+              1,
+              7,
+              6,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              64,
+              16
+            ],
+            "box": [
+              -3,
+              -3,
+              0,
+              6,
+              6,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              88,
+              16
+            ],
+            "box": [
+              -3,
+              2.4,
+              0,
+              6,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              112,
+              16
+            ],
+            "box": [
+              -1,
+              -3.5,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail0_left",
+        "parent": "tail0",
+        "pos": [
+          -3,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              122,
+              16
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              142,
+              16
+            ],
+            "box": [
+              -6,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail0_right",
+        "parent": "tail0",
+        "pos": [
+          3,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              154,
+              16
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              174,
+              16
+            ],
+            "box": [
+              4,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              186,
+              16
+            ],
+            "box": [
+              -2.75,
+              -2.75,
+              0,
+              5.5,
+              5.5,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              210,
+              16
+            ],
+            "box": [
+              -2.75,
+              2.15,
+              0,
+              5.5,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              234,
+              16
+            ],
+            "box": [
+              -1,
+              -3.25,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail2",
+        "parent": "tail1",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              29
+            ],
+            "box": [
+              -2.5,
+              -2.5,
+              0,
+              5,
+              5,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              22,
+              29
+            ],
+            "box": [
+              -2.5,
+              1.9,
+              0,
+              5,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              44,
+              29
+            ],
+            "box": [
+              -1,
+              -3,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail2_left",
+        "parent": "tail2",
+        "pos": [
+          -2.5,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              54,
+              29
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              74,
+              29
+            ],
+            "box": [
+              -6,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail2_right",
+        "parent": "tail2",
+        "pos": [
+          2.5,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              86,
+              29
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              106,
+              29
+            ],
+            "box": [
+              4,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail3",
+        "parent": "tail2",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              118,
+              29
+            ],
+            "box": [
+              -2.25,
+              -2.25,
+              0,
+              4.5,
+              4.5,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              140,
+              29
+            ],
+            "box": [
+              -2.25,
+              1.65,
+              0,
+              4.5,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              162,
+              29
+            ],
+            "box": [
+              -1,
+              -2.75,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail4",
+        "parent": "tail3",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              172,
+              29
+            ],
+            "box": [
+              -2,
+              -2,
+              0,
+              4,
+              4,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              192,
+              29
+            ],
+            "box": [
+              -2,
+              1.4,
+              0,
+              4,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              212,
+              29
+            ],
+            "box": [
+              -1,
+              -2.5,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail4_left",
+        "parent": "tail4",
+        "pos": [
+          -2,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              222,
+              29
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              242,
+              29
+            ],
+            "box": [
+              -6,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail4_right",
+        "parent": "tail4",
+        "pos": [
+          2,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              41
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              20,
+              41
+            ],
+            "box": [
+              4,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail5",
+        "parent": "tail4",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              32,
+              41
+            ],
+            "box": [
+              -1.75,
+              -1.75,
+              0,
+              3.5,
+              3.5,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              52,
+              41
+            ],
+            "box": [
+              -1.75,
+              1.15,
+              0,
+              3.5,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              72,
+              41
+            ],
+            "box": [
+              -1,
+              -2.25,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail6",
+        "parent": "tail5",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              82,
+              41
+            ],
+            "box": [
+              -1.5,
+              -1.5,
+              0,
+              3,
+              3,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              100,
+              41
+            ],
+            "box": [
+              -1.5,
+              0.9,
+              0,
+              3,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              118,
+              41
+            ],
+            "box": [
+              -1,
+              -2,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail6_left",
+        "parent": "tail6",
+        "pos": [
+          -1.5,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              128,
+              41
+            ],
+            "box": [
+              -5,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              148,
+              41
+            ],
+            "box": [
+              -6,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail6_right",
+        "parent": "tail6",
+        "pos": [
+          1.5,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              160,
+              41
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              5,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              180,
+              41
+            ],
+            "box": [
+              4,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail7",
+        "parent": "tail6",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              192,
+              41
+            ],
+            "box": [
+              -1.25,
+              -1.25,
+              0,
+              2.5,
+              2.5,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              210,
+              41
+            ],
+            "box": [
+              -1.25,
+              0.65,
+              0,
+              2.5,
+              0.7,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              228,
+              41
+            ],
+            "box": [
+              -1,
+              -1.75,
+              1,
+              2,
+              1,
+              2
+            ],
+            "material": "cyan",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail7_left",
+        "parent": "tail7",
+        "pos": [
+          -1.25,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              238,
+              41
+            ],
+            "box": [
+              -4,
+              -1,
+              0,
+              4,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              0,
+              52
+            ],
+            "box": [
+              -5,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "tail7_right",
+        "parent": "tail7",
+        "pos": [
+          1.25,
+          0,
+          1
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              12,
+              52
+            ],
+            "box": [
+              0,
+              -1,
+              0,
+              4,
+              1,
+              4
+            ],
+            "material": "violet",
+            "pattern": "feather"
+          },
+          {
+            "uv": [
+              30,
+              52
+            ],
+            "box": [
+              3,
+              -1,
+              2,
+              2,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      }
+    ]
+  },
+  "void_spirit": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#6588a9",
+      "light": "#acd9ef",
+      "glow": "#b6f9ff",
+      "dark": "#334b70"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -6,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -3,
+              -4,
+              -3,
+              6,
+              6,
+              6
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              25,
+              0
+            ],
+            "box": [
+              -2,
+              -5,
+              -2,
+              4,
+              1,
+              4
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              42,
+              0
+            ],
+            "box": [
+              -2,
+              -2,
+              -4,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              47,
+              0
+            ],
+            "box": [
+              1,
+              -2,
+              -4,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tendril0",
+        "parent": "body",
+        "pos": [
+          -2,
+          2,
+          -2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              52,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril1",
+        "parent": "body",
+        "pos": [
+          2,
+          2,
+          -2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              57,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril2",
+        "parent": "body",
+        "pos": [
+          -2,
+          2,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              62,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "tendril3",
+        "parent": "body",
+        "pos": [
+          2,
+          2,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              67,
+              0
+            ],
+            "box": [
+              -0.5,
+              0,
+              -0.5,
+              1,
+              4,
+              1
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      }
+    ]
+  },
+  "sky_whale": {
+    "width": 256,
+    "height": 256,
+    "scale": 8,
+    "palette": {
+      "body": "#344767",
+      "belly": "#8296b4",
+      "dark": "#25344e",
+      "glow": "#75cee9",
+      "light": "#587da1"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -10,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -10,
+              -9,
+              -18,
+              20,
+              16,
+              30
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              101,
+              0
+            ],
+            "box": [
+              -8,
+              6,
+              -17,
+              16,
+              2,
+              27
+            ],
+            "material": "belly",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              188,
+              0
+            ],
+            "box": [
+              -9,
+              -5,
+              -22,
+              18,
+              10,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              0,
+              47
+            ],
+            "box": [
+              -7,
+              4,
+              -22,
+              14,
+              2,
+              5
+            ],
+            "material": "belly",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              39,
+              47
+            ],
+            "box": [
+              -10,
+              -2,
+              -17,
+              1,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              46,
+              47
+            ],
+            "box": [
+              9,
+              -2,
+              -17,
+              1,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -9,
+          2,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              53,
+              47
+            ],
+            "box": [
+              -13,
+              0,
+              0,
+              13,
+              2,
+              8
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              96,
+              47
+            ],
+            "box": [
+              -17,
+              0,
+              4,
+              4,
+              1,
+              4
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          9,
+          2,
+          -5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              113,
+              47
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              13,
+              2,
+              8
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              156,
+              47
+            ],
+            "box": [
+              13,
+              0,
+              4,
+              4,
+              1,
+              4
+            ],
+            "material": "dark",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          12
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              173,
+              47
+            ],
+            "box": [
+              -6,
+              -5,
+              0,
+              12,
+              10,
+              11
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          11
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              220,
+              47
+            ],
+            "box": [
+              -3,
+              -3,
+              0,
+              6,
+              6,
+              6
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              0,
+              69
+            ],
+            "box": [
+              -13,
+              -1,
+              5,
+              13,
+              2,
+              7
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              41,
+              69
+            ],
+            "box": [
+              0,
+              -1,
+              5,
+              13,
+              2,
+              7
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          }
+        ]
+      }
+    ]
+  },
+  "stonewalker": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "stone": "#716c78",
+      "ridge": "#514f5b",
+      "eye": "#c9b29a"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -10,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -7,
+              -6,
+              -10,
+              14,
+              9,
+              20
+            ],
+            "material": "stone",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              69,
+              0
+            ],
+            "box": [
+              -5,
+              -10,
+              -6,
+              10,
+              5,
+              12
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              114,
+              0
+            ],
+            "box": [
+              -7,
+              -7,
+              3,
+              14,
+              3,
+              5
+            ],
+            "material": "ridge",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -10
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              153,
+              0
+            ],
+            "box": [
+              -5,
+              -4,
+              -7,
+              10,
+              7,
+              8
+            ],
+            "material": "stone",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              190,
+              0
+            ],
+            "box": [
+              -3,
+              -2,
+              -8,
+              2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              197,
+              0
+            ],
+            "box": [
+              1,
+              -2,
+              -8,
+              2,
+              1,
+              1
+            ],
+            "material": "eye",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "leg0",
+        "parent": "body",
+        "pos": [
+          -5,
+          2,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              204,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg1",
+        "parent": "body",
+        "pos": [
+          5,
+          2,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              229,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg2",
+        "parent": "body",
+        "pos": [
+          -5,
+          2,
+          6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              30
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg3",
+        "parent": "body",
+        "pos": [
+          5,
+          2,
+          6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              25,
+              30
+            ],
+            "box": [
+              -3,
+              0,
+              -3,
+              6,
+              8,
+              6
+            ],
+            "material": "ridge",
+            "pattern": "mottled"
+          }
+        ]
+      }
+    ]
+  },
+  "rocktooth": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#39343e",
+      "light": "#66536e",
+      "glow": "#c286e7"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -12,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -9,
+              -7,
+              -13,
+              18,
+              12,
+              26
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              89,
+              0
+            ],
+            "box": [
+              -7,
+              -11,
+              -7,
+              14,
+              6,
+              14
+            ],
+            "material": "light",
+            "pattern": "crystal"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -1,
+          -13
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              146,
+              0
+            ],
+            "box": [
+              -7,
+              -5,
+              -9,
+              14,
+              9,
+              10
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              195,
+              0
+            ],
+            "box": [
+              -6,
+              3,
+              -10,
+              12,
+              3,
+              7
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              234,
+              0
+            ],
+            "box": [
+              -5,
+              -2,
+              -10,
+              2,
+              2,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              241,
+              0
+            ],
+            "box": [
+              3,
+              -2,
+              -10,
+              2,
+              2,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "leg0",
+        "parent": "body",
+        "pos": [
+          -7,
+          4,
+          -9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              39
+            ],
+            "box": [
+              -4,
+              0,
+              -4,
+              8,
+              8,
+              8
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg1",
+        "parent": "body",
+        "pos": [
+          7,
+          4,
+          -9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              33,
+              39
+            ],
+            "box": [
+              -4,
+              0,
+              -4,
+              8,
+              8,
+              8
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg2",
+        "parent": "body",
+        "pos": [
+          -7,
+          4,
+          9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              66,
+              39
+            ],
+            "box": [
+              -4,
+              0,
+              -4,
+              8,
+              8,
+              8
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "leg3",
+        "parent": "body",
+        "pos": [
+          7,
+          4,
+          9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              99,
+              39
+            ],
+            "box": [
+              -4,
+              0,
+              -4,
+              8,
+              8,
+              8
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      }
+    ]
+  },
+  "forgotten_wanderer": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#4a4656",
+      "light": "#77727f",
+      "glow": "#d4ddeb"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -5,
+              -10,
+              -3,
+              10,
+              19,
+              6
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              33,
+              0
+            ],
+            "box": [
+              -6,
+              -11,
+              -4,
+              12,
+              4,
+              8
+            ],
+            "material": "light",
+            "pattern": "rune"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -11,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              74,
+              0
+            ],
+            "box": [
+              -5,
+              -8,
+              -5,
+              10,
+              9,
+              10
+            ],
+            "material": "light",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              115,
+              0
+            ],
+            "box": [
+              -3,
+              -5,
+              -6,
+              2,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              122,
+              0
+            ],
+            "box": [
+              1,
+              -5,
+              -6,
+              2,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left_arm",
+        "parent": "body",
+        "pos": [
+          -6,
+          -8,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              129,
+              0
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              4,
+              18,
+              4
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "leg0",
+        "parent": "body",
+        "pos": [
+          -3,
+          8,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              146,
+              0
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              4,
+              16,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "right_arm",
+        "parent": "body",
+        "pos": [
+          6,
+          -8,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              165,
+              0
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              4,
+              18,
+              4
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "leg1",
+        "parent": "body",
+        "pos": [
+          3,
+          8,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              182,
+              0
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              4,
+              16,
+              5
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      }
+    ]
+  },
+  "celestial_deer": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#427b85",
+      "light": "#9bc9c2",
+      "glow": "#f5dfaa"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -17,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -5,
+              -5,
+              -12,
+              10,
+              9,
+              24
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              69,
+              0
+            ],
+            "box": [
+              -4,
+              2,
+              -10,
+              8,
+              3,
+              20
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              126,
+              0
+            ],
+            "box": [
+              -4,
+              -3,
+              12,
+              8,
+              5,
+              4
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "parent": "body",
+        "pos": [
+          0,
+          -5,
+          -10
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              151,
+              0
+            ],
+            "box": [
+              -3,
+              -11,
+              -4,
+              6,
+              12,
+              7
+            ],
+            "material": "body",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              178,
+              0
+            ],
+            "box": [
+              -4,
+              -15,
+              -9,
+              8,
+              7,
+              9
+            ],
+            "material": "light",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              213,
+              0
+            ],
+            "box": [
+              -3,
+              -12,
+              -10,
+              2,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              220,
+              0
+            ],
+            "box": [
+              1,
+              -12,
+              -10,
+              2,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "antler0",
+        "parent": "head",
+        "pos": [
+          -3,
+          -15,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              227,
+              0
+            ],
+            "box": [
+              -1,
+              -10,
+              -1,
+              2,
+              10,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              236,
+              0
+            ],
+            "box": [
+              -5,
+              -9,
+              -1,
+              5,
+              2,
+              2
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              0,
+              34
+            ],
+            "box": [
+              -1,
+              -13,
+              -1,
+              2,
+              4,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "antler1",
+        "parent": "head",
+        "pos": [
+          3,
+          -15,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              9,
+              34
+            ],
+            "box": [
+              -1,
+              -10,
+              -1,
+              2,
+              10,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              18,
+              34
+            ],
+            "box": [
+              0,
+              -9,
+              -1,
+              5,
+              2,
+              2
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          },
+          {
+            "uv": [
+              33,
+              34
+            ],
+            "box": [
+              -1,
+              -13,
+              -1,
+              2,
+              4,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "leg0",
+        "parent": "body",
+        "pos": [
+          -4,
+          3,
+          -8
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              42,
+              34
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              3,
+              14,
+              3
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "leg1",
+        "parent": "body",
+        "pos": [
+          4,
+          3,
+          -8
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              55,
+              34
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              3,
+              14,
+              3
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "leg2",
+        "parent": "body",
+        "pos": [
+          -4,
+          3,
+          8
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              68,
+              34
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              3,
+              14,
+              3
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "leg3",
+        "parent": "body",
+        "pos": [
+          4,
+          3,
+          8
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              81,
+              34
+            ],
+            "box": [
+              -2,
+              0,
+              -2,
+              3,
+              14,
+              3
+            ],
+            "material": "body",
+            "pattern": "plain"
+          }
+        ]
+      }
+    ]
+  },
+  "azure_fish": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#285f9a",
+      "light": "#5aaed9",
+      "glow": "#86e7fc"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -4,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -3,
+              -3,
+              -5,
+              6,
+              6,
+              9
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              31,
+              0
+            ],
+            "box": [
+              -2,
+              2,
+              -4,
+              4,
+              1,
+              8
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              56,
+              0
+            ],
+            "box": [
+              -3,
+              -1,
+              -6,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              61,
+              0
+            ],
+            "box": [
+              2,
+              -1,
+              -6,
+              1,
+              1,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              66,
+              0
+            ],
+            "box": [
+              -1,
+              -1,
+              0,
+              2,
+              2,
+              3
+            ],
+            "material": "light",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              77,
+              0
+            ],
+            "box": [
+              -0.5,
+              -3,
+              0,
+              1,
+              6,
+              3
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -3,
+          1,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              86,
+              0
+            ],
+            "box": [
+              -3,
+              0,
+              0,
+              3,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          3,
+          1,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              99,
+              0
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              3,
+              1,
+              3
+            ],
+            "material": "light",
+            "pattern": "plain"
+          }
+        ]
+      }
+    ]
+  },
+  "crimson_pollinator": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#982e51",
+      "light": "#d76073",
+      "glow": "#ffc475"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -6,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -4,
+              -4,
+              -7,
+              8,
+              7,
+              14
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              45,
+              0
+            ],
+            "box": [
+              -3,
+              -3,
+              5,
+              6,
+              6,
+              5
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              68,
+              0
+            ],
+            "box": [
+              -3,
+              -2,
+              -9,
+              2,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              77,
+              0
+            ],
+            "box": [
+              1,
+              -2,
+              -9,
+              2,
+              2,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -3,
+          -3,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              86,
+              0
+            ],
+            "box": [
+              -9,
+              0,
+              0,
+              9,
+              1,
+              7
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "left_rear",
+        "parent": "body",
+        "pos": [
+          -3,
+          -2,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              119,
+              0
+            ],
+            "box": [
+              -7,
+              0,
+              0,
+              7,
+              1,
+              6
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "antenna0",
+        "parent": "body",
+        "pos": [
+          -2,
+          -3,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              146,
+              0
+            ],
+            "box": [
+              -0.5,
+              -4,
+              -2,
+              1,
+              4,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          3,
+          -3,
+          -3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              151,
+              0
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              9,
+              1,
+              7
+            ],
+            "material": "light",
+            "pattern": "feather"
+          }
+        ]
+      },
+      {
+        "name": "right_rear",
+        "parent": "body",
+        "pos": [
+          3,
+          -2,
+          3
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              184,
+              0
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              7,
+              1,
+              6
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          }
+        ]
+      },
+      {
+        "name": "antenna1",
+        "parent": "body",
+        "pos": [
+          2,
+          -3,
+          -6
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              211,
+              0
+            ],
+            "box": [
+              -0.5,
+              -4,
+              -2,
+              1,
+              4,
+              1
+            ],
+            "material": "glow",
+            "pattern": "glow_tip"
+          }
+        ]
+      }
+    ]
+  },
+  "void_angler": {
+    "width": 256,
+    "height": 256,
+    "scale": 1,
+    "palette": {
+      "body": "#252342",
+      "light": "#535079",
+      "glow": "#78e4c9"
+    },
+    "parts": [
+      {
+        "name": "root",
+        "parent": null,
+        "pos": [
+          0,
+          24,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": []
+      },
+      {
+        "name": "body",
+        "parent": "root",
+        "pos": [
+          0,
+          -12,
+          0
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              0
+            ],
+            "box": [
+              -12,
+              -11,
+              -16,
+              24,
+              21,
+              30
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          },
+          {
+            "uv": [
+              109,
+              0
+            ],
+            "box": [
+              -9,
+              7,
+              -14,
+              18,
+              4,
+              25
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          },
+          {
+            "uv": [
+              196,
+              0
+            ],
+            "box": [
+              -9,
+              -3,
+              -17,
+              3,
+              3,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          },
+          {
+            "uv": [
+              207,
+              0
+            ],
+            "box": [
+              6,
+              -3,
+              -17,
+              3,
+              3,
+              2
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "jaw",
+        "parent": "body",
+        "pos": [
+          0,
+          6,
+          -14
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              52
+            ],
+            "box": [
+              -10,
+              0,
+              -7,
+              20,
+              4,
+              10
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              61,
+              52
+            ],
+            "box": [
+              -8,
+              -3,
+              -6,
+              2,
+              3,
+              2
+            ],
+            "material": "glow",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              70,
+              52
+            ],
+            "box": [
+              6,
+              -3,
+              -6,
+              2,
+              3,
+              2
+            ],
+            "material": "glow",
+            "pattern": "plain"
+          }
+        ]
+      },
+      {
+        "name": "lure",
+        "parent": "body",
+        "pos": [
+          0,
+          -9,
+          -9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              79,
+              52
+            ],
+            "box": [
+              -1,
+              -9,
+              -3,
+              2,
+              10,
+              2
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              88,
+              52
+            ],
+            "box": [
+              -1,
+              -10,
+              -10,
+              2,
+              2,
+              8
+            ],
+            "material": "light",
+            "pattern": "plain"
+          },
+          {
+            "uv": [
+              109,
+              52
+            ],
+            "box": [
+              -3,
+              -12,
+              -13,
+              6,
+              5,
+              5
+            ],
+            "material": "glow",
+            "pattern": "glow"
+          }
+        ]
+      },
+      {
+        "name": "left",
+        "parent": "body",
+        "pos": [
+          -11,
+          0,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              132,
+              52
+            ],
+            "box": [
+              -7,
+              0,
+              0,
+              7,
+              2,
+              9
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "right",
+        "parent": "body",
+        "pos": [
+          11,
+          0,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              165,
+              52
+            ],
+            "box": [
+              0,
+              0,
+              0,
+              7,
+              2,
+              9
+            ],
+            "material": "light",
+            "pattern": "stripe"
+          }
+        ]
+      },
+      {
+        "name": "tail0",
+        "parent": "body",
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              198,
+              52
+            ],
+            "box": [
+              -5,
+              -5,
+              0,
+              10,
+              10,
+              9
+            ],
+            "material": "body",
+            "pattern": "mottled"
+          }
+        ]
+      },
+      {
+        "name": "tail1",
+        "parent": "tail0",
+        "pos": [
+          0,
+          0,
+          9
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          {
+            "uv": [
+              0,
+              72
+            ],
+            "box": [
+              -2,
+              -8,
+              0,
+              4,
+              16,
+              6
+            ],
+            "material": "light",
+            "pattern": "glow_tip"
+          }
+        ]
+      }
+    ]
+  }
+}

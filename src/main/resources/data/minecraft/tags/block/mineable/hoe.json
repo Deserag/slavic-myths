@@ -2,6 +2,20 @@
   "replace": false,
   "values": [
     "slavicmyths:mor_oak_leaves",
-    "slavicmyths:mor_moss_block"
+    "slavicmyths:mor_moss_block",
+    "slavicmyths:silent_moss",
+    "slavicmyths:ridge_moss",
+    "slavicmyths:forgotten_moss",
+    "slavicmyths:luminous_grove_moss",
+    "slavicmyths:lake_moss",
+    "slavicmyths:crimson_island_moss",
+    "slavicmyths:deep_island_moss",
+    "slavicmyths:crimson_bloom_stem",
+    "slavicmyths:crimson_bloom_petal",
+    "slavicmyths:crimson_bloom_heart",
+    "slavicmyths:crimson_coral_branch",
+    "slavicmyths:celestial_giant_leaves",
+    "slavicmyths:azure_willow_leaves",
+    "slavicmyths:star_conifer_leaves"
   ]
 }

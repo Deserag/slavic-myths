@@ -44,6 +44,9 @@ public final class SlavicMyths {
         org.slavicmyths.wood.Woodlands.init();
         org.slavicmyths.world.regions.deadbog.DeadBogContent.init();
         org.slavicmyths.world.regions.deadbog.DeadBogSounds.init();
+        org.slavicmyths.entity.creatures.end.EndFaunaContent.init();
+        bus.addListener(org.slavicmyths.entity.creatures.end.EndFaunaContent::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.EndFaunaSpawner::tick);
         org.slavicmyths.buyan.BuyanFlora.init();
         org.slavicmyths.netherores.NetherOres.init();
         org.slavicmyths.nethersmithing.NetherSmithing.init();
@@ -65,6 +68,10 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.CelestialLakeBlocks.init();
         org.slavicmyths.world.dimensions.end.CrimsonIslandBlocks.init();
         org.slavicmyths.world.dimensions.end.DeepIslandBlocks.init();
+        org.slavicmyths.world.dimensions.end.LighthouseBlocks.init();
+        org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
+        org.slavicmyths.entity.boss.end.lighthouse.GuardianContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);

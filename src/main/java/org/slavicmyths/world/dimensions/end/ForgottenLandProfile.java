@@ -41,8 +41,9 @@ public final class ForgottenLandProfile {
         int z = region.centerZ();
         int count = random.nextInt(2, 5);
         var islands = new ArrayList<Island>(count + 1);
-        islands.add(new Island(x, z, random.nextInt(195, 231), random.nextInt(86, 102),
+        islands.add(new Island(x, z, region.entry() ? random.nextInt(165, 201) : random.nextInt(195, 231), random.nextInt(86, 102),
             random.nextInt(58, 76), random.nextLong(), true));
+        if(region.entry()) return new Plan(region,islands);
         double phase = random.nextDouble(2 * Math.PI);
         for (int i = 0; i < count; i++) {
             double angle = phase + 2 * Math.PI * i / count;

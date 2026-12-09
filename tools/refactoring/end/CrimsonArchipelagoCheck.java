@@ -3,7 +3,38 @@ package org.slavicmyths.world.dimensions.end;
 public final class CrimsonArchipelagoCheck {
     private static long checks;
     private static void require(boolean value,String message) {checks++; if(!value) throw new AssertionError(message);}
+    private record Cell(int x,int y,int z) {}
+    private static void shapeConnectivity() {
+        int variants=0;
+        for(var kind:CrimsonPlantLayout.Kind.values()) {
+            boolean bloom=kind==CrimsonPlantLayout.Kind.BLOOM;
+            for(int h=bloom?12:6;h<=(bloom?20:10);h++)
+                for(int r=bloom?6:3;r<=(bloom?8:5);r++)
+                    for(int rotation=0;rotation<4;rotation++) {
+                        var plant=new CrimsonPlantLayout.Plant(0,0,0,h,r,kind,rotation);
+                        var cells=new java.util.HashSet<Cell>();
+                        for(int x=-r;x<=r;x++) for(int z=-r;z<=r;z++) for(int y=0;y<=h+3;y++)
+                            if(plant.partAt(x,y,z)!=null) cells.add(new Cell(x,y,z));
+                        var queue=new java.util.ArrayDeque<Cell>();
+                        var root=new Cell(0,0,0);
+                        require(cells.remove(root),"plant root");
+                        queue.add(root);
+                        int[][] dirs={{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
+                        while(!queue.isEmpty()) {
+                            var c=queue.remove();
+                            for(var d:dirs) {
+                                var neighbor=new Cell(c.x()+d[0],c.y()+d[1],c.z()+d[2]);
+                                if(cells.remove(neighbor)) queue.add(neighbor);
+                            }
+                        }
+                        require(cells.isEmpty(),"disconnected flower/coral geometry");
+                        variants++;
+                    }
+        }
+        require(variants==168,"all shape combinations");
+    }
     public static void main(String[] args) {
+        shapeConnectivity();
         long regions=0,islands=0,blooms=0,corals=0,shared=0;
         for(long seed:new long[]{0,1,-1,42,987654321L,Long.MIN_VALUE,Long.MAX_VALUE}) {
             int selected=0;

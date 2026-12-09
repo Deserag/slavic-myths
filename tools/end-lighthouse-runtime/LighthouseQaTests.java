@@ -1,0 +1,114 @@
+package org.slavicmyths.hellqa;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.slavicmyths.world.dimensions.end.*;
+import org.slavicmyths.worldgen.StructureCandidates;
+
+/** Disposable native runtime QA. Neither this class nor its test data enter the production jar. */
+@GameTestHolder("slavicmyths_hellqa")
+@PrefixGameTestTemplate(false)
+public final class LighthouseQaTests {
+    private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void realCrystalLootAndHeart(GameTestHelper t){
+        var world=t.getLevel();
+        var pos=t.absolutePos(new BlockPos(2,2,2));
+        var lookup=world.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        var fortune=lookup.getOrThrow(Enchantments.FORTUNE);
+        var silk=lookup.getOrThrow(Enchantments.SILK_TOUCH);
+        var block=LighthouseBlocks.CRYSTALS.get();
+        var state=block.defaultBlockState();
+        world.setBlock(pos.below(),Blocks.END_STONE.defaultBlockState(),3);
+        world.setBlock(pos.above(),Blocks.END_STONE.defaultBlockState(),3);
+        for(var tip:new Direction[]{Direction.UP,Direction.DOWN}){
+            var oriented=state.setValue(SilentStoneGrowthBlock.TIP,tip);
+            check(oriented.canSurvive(world,pos),"crystal missing "+tip+" support");
+            check(!oriented.getShape(world,pos).isEmpty(),"empty cluster model collision");
+        }
+        var pick=new ItemStack(Items.DIAMOND_PICKAXE);
+        for(int level=0;level<=3;level++){
+            var tool=pick.copy();
+            if(level>0)tool.enchant(fortune,level);
+            int min=99,max=0;
+            for(int trial=0;trial<128;trial++){
+                var loot=Block.getDrops(state,world,pos,null,null,tool);
+                int shards=loot.stream().filter(s->s.is(LighthouseBlocks.SHARD.get())).mapToInt(ItemStack::getCount).sum();
+                check(loot.stream().allMatch(s->s.is(LighthouseBlocks.SHARD.get())),"unexpected Fortune loot");
+                check(shards>=1&&shards<=level+1,"Fortune range "+level+": "+shards);
+                min=Math.min(min,shards);max=Math.max(max,shards);
+            }
+            check(max==level+1&&min==1,"native Fortune distribution level "+level+" range "+min+".."+max);
+        }
+        var silkTool=pick.copy();silkTool.enchant(silk,1);
+        var silkDrops=Block.getDrops(state,world,pos,null,null,silkTool);
+        check(silkDrops.size()==1&&silkDrops.getFirst().is(block.asItem())&&silkDrops.getFirst().getCount()==1,"Silk Touch must preserve one cluster");
+        check(pick.isCorrectToolForDrops(state),"diamond harvest tier");
+        check(!new ItemStack(Items.IRON_PICKAXE).isCorrectToolForDrops(state),"iron must not harvest");
+        world.setBlock(pos,LighthouseBlocks.CORE.get().defaultBlockState(),3);
+        check(world.getBlockEntity(pos) instanceof LighthouseCoreBlock.Tile,"crafted heart BlockEntity missing");
+        check(!world.getBlockState(pos).getValue(LighthouseCoreBlock.MONUMENT),"crafted heart must not spawn great rings");
+        System.out.println("LIGHTHOUSE_QA_PASS native loot 512 rolls, Fortune 0..3, Silk Touch, mining tier, both orientations and crafted heart");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeEndLighthouse(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var registered=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","great_lighthouse"));
+        check(registered instanceof GreatLighthouseStructure,"native lighthouse structure registry");
+        var structure=(GreatLighthouseStructure)registered;
+        var placement=StructureCandidates.placement(world,structure);
+        check(placement!=null,"native random-spread set");
+        var generator=world.getChunkSource().getGenerator();
+        int sampled=0;
+        for(int ring=0;ring<=8;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
+            if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
+            ChunkPos cp=placement.getPotentialStructureChunk(world.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+            if(!placement.applyAdditionalChunkRestrictions(cp.x,cp.z,world.getSeed()))continue;
+            sampled++;
+            var c=new Structure.GenerationContext(world.registryAccess(),generator,generator.getBiomeSource(),
+                world.getChunkSource().randomState(),world.getStructureManager(),world.getSeed(),cp,world,structure.biomes()::contains);
+            if(structure.findGenerationPoint(c).isEmpty())continue;
+            var chunk=world.getChunk(cp.x,cp.z);
+            var start=chunk.getAllStarts().get(structure);
+            check(start!=null&&start.isValid(),"accepted candidate missing actual native start "+cp);
+            var piece=start.getPieces().stream().filter(GreatLighthousePiece.class::isInstance)
+                .findFirst().orElseThrow();
+            var origin=new BlockPos(cp.getMiddleBlockX(),LighthousePlan.FLOOR_Y,cp.getMiddleBlockZ());
+            // Sample physical generation in several distinct chunks, not just the abstract plan.
+            for(var p:new BlockPos[]{origin,origin.offset(20,45,0),origin.offset(43,0,0),origin.offset(-84,81,0),origin.offset(-64,81,0)}){
+                world.getChunk(p.getX()>>4,p.getZ()>>4);
+                check(!world.getBlockState(p).isAir(),"missing physical lighthouse block "+p);
+            }
+            check(world.isEmptyBlock(origin.offset(20,5,0)),"ground entrance blocked");
+            check(world.isEmptyBlock(origin.offset(-20,85,0)),"upper entrance blocked");
+            check(world.isEmptyBlock(origin.offset(0,40,0)),"tower shaft not hollow");
+            var core=origin.above(112);
+            check(world.getBlockState(core).is(LighthouseBlocks.CORE.get()),"generated heart absent "+core);
+            check(world.getBlockEntity(core) instanceof LighthouseCoreBlock.Tile tile&&tile.monument(),"generated optical crown missing");
+            check(piece.getBoundingBox().maxY()<world.getMaxBuildHeight(),"crown exceeds world height");
+            check(world.isEmptyBlock(origin.offset(25,125,25)),"animated ring must not have physical collision");
+            System.out.println("LIGHTHOUSE_QA_PASS physical native End structure seed="+world.getSeed()+" chunk="+cp+" origin="+origin+" sampled="+sampled+" core="+core+" bbox="+piece.getBoundingBox());
+            GuardianNativeQA.run(world,origin, (LighthouseCoreBlock.Tile)world.getBlockEntity(core));
+            t.succeed();return;
+        }
+        throw new GameTestAssertException("No accepted lighthouse in bounded 17x17 placement grid seed="+world.getSeed()+" sampled="+sampled);
+    }
+}
