@@ -64,6 +64,20 @@ public final class SirinGuardPopulation extends SavedData {
         int budget=8;
         for(var origin:origins){
             long key=origin.asLong(),mask=data.spawned.getOrDefault(key,0L);
+            // Bit 56 is reserved for the single palace ruler; never respawn after defeat.
+            long bossBit=1L<<56;
+            var floor=origin.above(SirinPalacePlan.ARENA_Y+1);
+            if((mask&bossBit)==0&&w.hasChunkAt(floor)){
+                boolean nearby=false;for(var p:w.players())if(!p.isSpectator()&&p.isAlive()&&p.distanceToSqr(floor.getX()+.5,floor.getY(),floor.getZ()+.5)<48*48){nearby=true;break;}
+                if(nearby){
+                    var at=net.minecraft.world.phys.Vec3.atBottomCenterOf(floor).add(0,2.5,0);
+                    var boss=org.slavicmyths.entity.boss.end.sirin.SirinContent.TYPE.get().create(w);
+                    if(boss!=null){boss.moveTo(at.x,at.y,at.z,0,0);boss.bind(floor);
+                        boolean existing=!w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.sirin.Sirin.class,new net.minecraft.world.phys.AABB(floor).inflate(29),b->b.arena().equals(floor)).isEmpty();
+                        if(existing||w.noCollision(boss,boss.getBoundingBox())&&w.addFreshEntity(boss)){mask|=bossBit;data.spawned.put(key,mask);data.setDirty();}
+                    }
+                }
+            }
             for(var post:SirinGuardPosts.POSTS){
                 long bit=1L<<post.id();if((mask&bit)!=0)continue;
                 var at=origin.offset(post.x(),post.y(),post.z());
