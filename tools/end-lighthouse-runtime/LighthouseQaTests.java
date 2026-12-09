@@ -388,12 +388,25 @@ public final class LighthouseQaTests {
                 check(mother.getHealth()==3600&&mother.getMaxHealth()==3600,"uncapped 3600 HP");
                 check(mother.phase()==1&&!mother.dragon()&&Math.abs(mother.getBbHeight()-3.5F)<.01,"human rig");
                 check(mother.getParts().length==12&&!mother.getParts()[0].isPickable(),"human does not expose dragon parts");
+                var attacker=net.neoforged.neoforge.common.util.FakePlayerFactory.get(world,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"MotherDragonQA"));
+                attacker.moveTo(bossHome.getX()+.5,bossHome.getY(),bossHome.getZ()+4.5,0,0);
+                attacker.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                check(world.addFreshEntity(mother),"boss fixture add");
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10)&&mother.fighting(),"player attack activates neutral mother");
+                var bone=org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.spawn(mother,world,attacker.position(),
+                    org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.HANDS,45);
+                check(bone!=null&&bone.isPickable(),"destructible bone hands registered");
+                check(bone.hurt(world.damageSources().playerAttack(attacker),25)&&!bone.isRemoved(),"phase one bone durability");
+                check(bone.hurt(world.damageSources().playerAttack(attacker),1)&&bone.isRemoved(),"bone breaks at 26 HP");
                 mother.setHealth(2700);
                 for(int i=0;i<70;i++)mother.aiStep();
                 check(mother.phase()==2&&mother.dragon()&&mother.getParts()[0].isPickable(),"phase two transition");
                 mother.setHealth(1800);mother.aiStep();check(mother.phase()==3,"phase three");
                 mother.setHealth(900);mother.aiStep();check(mother.phase()==4,"phase four");
-                mother.setHealth(-500);for(int i=0;i<70;i++)mother.aiStep();
+                attacker.moveTo(mother.getX()+4,mother.getY(),mother.getZ(),0,0);
+                mother.invulnerableTime=0;
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10000),"lethal-sized survival attack accepted");
+                for(int i=0;i<70;i++)mother.aiStep();
                 check(mother.getHealth()==150&&mother.passed()&&!mother.dragon()&&!mother.flying()&&!mother.fighting(),"nonlethal return");
                 check(!mother.hurt(world.damageSources().generic(),1000),"post-victory invulnerability");
                 var nbt=mother.saveWithoutId(new net.minecraft.nbt.CompoundTag());
@@ -401,7 +414,7 @@ public final class LighthouseQaTests {
                 try{restored.load(nbt);check(restored.passed()&&restored.getHealth()==150&&!restored.dragon()&&restored.home().equals(bossHome),"victory persisted");}
                 finally{restored.discard();}
             }finally{mother.discard();}
-            System.out.println("MOTHER_DRAGON_PASS HP 3600/150, 4 phases, forms, multipart, nonlethal yield and saved victory");
+            System.out.println("MOTHER_DRAGON_PASS HP 3600/150, 4 phases, forms, multipart, player damage, destructible bones, nonlethal yield and saved victory");
             check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
             System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
             t.succeed();return;

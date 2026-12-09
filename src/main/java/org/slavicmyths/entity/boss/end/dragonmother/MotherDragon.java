@@ -190,8 +190,9 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private static ParticleOptions bones(){return new BlockParticleOption(ParticleTypes.BLOCK,Blocks.BONE_BLOCK.defaultBlockState());}
     private void hit(ServerPlayer p,float damage,boolean bone,boolean crush){
         if(!valid(p))return;
-        if(p.hurt(damageSources().mobAttack(this),bone?MotherDragonEffects.boneDamage(p,damage,crush):damage)&&crush){
-            FractureHooks.apply(p);MotherDragonEffects.ossify(p);
+        if(p.hurt(damageSources().mobAttack(this),bone?MotherDragonEffects.boneDamage(p,damage,crush):damage)){
+            if(bone)MotherDragonEffects.onBoneHit(p,crush);
+            if(crush){FractureHooks.apply(p);MotherDragonEffects.ossify(p);}
         }
     }
     private void area(ServerLevel w,Vec3 at,double r,float damage,boolean bone,boolean crush){

@@ -16,11 +16,14 @@ public final class MotherDragonEffects {
     }
     public static float boneDamage(LivingEntity victim,float base,boolean crush){
         var old=victim.getEffect(ModEffects.BONE_RESONANCE);
-        if(old==null){victim.addEffect(new MobEffectInstance(ModEffects.BONE_RESONANCE,360));return base;}
+        if(old==null)return base;
         int level=Math.min(3,old.getAmplifier()+1);
-        if(crush&&level==3){victim.removeEffect(ModEffects.BONE_RESONANCE);return base+12;}
-        victim.addEffect(new MobEffectInstance(ModEffects.BONE_RESONANCE,360,Math.min(2,level)));
-        return base*(1+.1F*Math.min(2,level));
+        return crush&&level==3?base+12:base*(1+.1F*Math.min(2,level));
+    }
+    public static void onBoneHit(LivingEntity victim,boolean crush){
+        var old=victim.getEffect(ModEffects.BONE_RESONANCE);
+        if(old!=null&&old.getAmplifier()>=2&&crush){victim.removeEffect(ModEffects.BONE_RESONANCE);return;}
+        victim.addEffect(new MobEffectInstance(ModEffects.BONE_RESONANCE,360,old==null?0:Math.min(2,old.getAmplifier()+1)));
     }
     public static void ossify(LivingEntity victim){
         var old=victim.getEffect(ModEffects.OSSIFICATION);
