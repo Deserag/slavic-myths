@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:conquer_sisters",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:viy_eye"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_viy.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_viy.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

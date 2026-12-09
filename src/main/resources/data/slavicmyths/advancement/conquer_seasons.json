@@ -1,0 +1,40 @@
+{
+  "parent": "slavicmyths:victory_dozhinnik",
+  "display": {
+    "icon": {
+      "id": "minecraft:sunflower"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_seasons.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_seasons.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_maslenitsa": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_kupala": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_dozhinnik": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_maslenitsa"
+    ],
+    [
+      "victory_kupala"
+    ],
+    [
+      "victory_dozhinnik"
+    ]
+  ]
+}

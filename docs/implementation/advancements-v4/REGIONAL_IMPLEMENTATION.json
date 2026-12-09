@@ -1,0 +1,809 @@
+{
+  "baseline": "103840920ad4a7f40408d6611c53575a4cacc1e0",
+  "source": "Recovered original catalog subset, plus candidate names from subsequent owner-approved work; exact missing original names remain unresolved",
+  "direct": {
+    "auka": "victory_auka",
+    "winter_owl": "victory_winter_owl",
+    "northern_wolverine": "victory_northern_wolverine",
+    "ship_captain": "victory_ship_captain",
+    "sand_king": "victory_sand_king",
+    "hala": "victory_hala",
+    "indrik_zmey": "victory_indrik_zmey",
+    "lamya": "victory_lamya",
+    "ant_queen": "victory_ant_queen",
+    "storm_idol": "victory_storm_idol",
+    "skarapeya": "victory_skarapeya",
+    "div": "victory_div",
+    "polkan": "victory_polkan",
+    "great_griffon_vulture": "victory_great_griffon_vulture",
+    "clay_ivanushka": "victory_clay_ivanushka",
+    "basilisk": "victory_basilisk",
+    "aspid": "victory_aspid",
+    "tsar_pike": "victory_tsar_pike",
+    "deep_sea_serpent": "victory_deep_sea_serpent",
+    "zhelva": "victory_zhelva",
+    "pharaohka_leader": "victory_pharaohka_leader",
+    "stratim_bird": "victory_stratim_bird",
+    "ocean_zmey": "victory_ocean_zmey",
+    "gneteya": "victory_gneteya",
+    "tryaseya": "victory_tryaseya",
+    "ledeya": "victory_ledeya",
+    "agneya": "victory_agneya",
+    "neveya": "victory_neveya",
+    "lomeya": "victory_lomeya",
+    "gluheya": "victory_gluheya",
+    "viy": "victory_viy",
+    "morovoy_raven": "victory_morovoy_raven",
+    "nine_mor_serpent": "victory_nine_mor_serpent",
+    "deadbog_master": "victory_deadbog_master",
+    "grove_guardian": "victory_grove_guardian",
+    "maslenitsa": "victory_maslenitsa",
+    "kupala": "victory_kupala",
+    "dozhinnik": "victory_dozhinnik",
+    "lighthouse_guardian": "victory_lighthouse_guardian"
+  },
+  "composites": {
+    "conquer_winter": [
+      "victory_auka",
+      "victory_winter_owl",
+      "victory_northern_wolverine",
+      "victory_ship_captain",
+      "victory_ice_queen",
+      "endured_frost",
+      "endured_last_night"
+    ],
+    "conquer_desert": [
+      "victory_sand_king",
+      "victory_hala",
+      "victory_indrik_zmey",
+      "victory_lamya",
+      "victory_ant_queen",
+      "victory_storm_idol"
+    ],
+    "conquer_savanna": [
+      "victory_skarapeya",
+      "victory_div",
+      "victory_polkan"
+    ],
+    "conquer_badlands": [
+      "victory_great_griffon_vulture",
+      "victory_clay_ivanushka",
+      "victory_basilisk",
+      "victory_aspid",
+      "copper_mistress_trial"
+    ],
+    "conquer_seas": [
+      "victory_tsar_pike",
+      "victory_deep_sea_serpent",
+      "victory_zhelva",
+      "victory_pharaohka_leader",
+      "victory_stratim_bird",
+      "victory_ocean_zmey"
+    ],
+    "conquer_depths": [
+      "victory_kurgan_voevoda",
+      "victory_kladovik",
+      "victory_large_podzemnik",
+      "victory_extinguished_flame_guardian",
+      "victory_defiled_spring_keeper",
+      "earth_heart",
+      "great_poloz_fall"
+    ],
+    "conquer_sisters": [
+      "victory_gneteya",
+      "victory_tryaseya",
+      "victory_ledeya",
+      "victory_agneya",
+      "victory_neveya",
+      "victory_lomeya",
+      "victory_gluheya"
+    ],
+    "conquer_calamities": [
+      "conquer_sisters",
+      "victory_viy"
+    ],
+    "conquer_mor": [
+      "conquer_calamities",
+      "victory_morovoy_raven",
+      "victory_morovoy_fire_zmey",
+      "victory_nine_mor_serpent"
+    ],
+    "conquer_bog_nav": [
+      "victory_deadbog_master",
+      "victory_grove_guardian"
+    ],
+    "conquer_seasons": [
+      "victory_maslenitsa",
+      "victory_kupala",
+      "victory_dozhinnik"
+    ],
+    "defend_native_land": [
+      "defeat_leshy",
+      "without_ataman",
+      "defeat_depth_master",
+      "defeat_nightingale",
+      "extinguish_the_barn",
+      "silver_remedy",
+      "fire_in_the_sky",
+      "catch_the_wind",
+      "name_your_misfortune",
+      "steppe_champion",
+      "curse_resolved",
+      "defeat_gorynych",
+      "defeat_idolishche",
+      "defeat_marinka",
+      "defeat_skim",
+      "defeat_kartaus",
+      "defeat_kalin"
+    ],
+    "hero_brotherhood": [
+      "ilya_friendship",
+      "dobrynya_nikitich_friendship",
+      "alyosha_popovich_friendship",
+      "finist_friendship"
+    ],
+    "friends_of_tales": [
+      "friend_domovoy",
+      "friend_of_bayun",
+      "trusted_by_yaga"
+    ],
+    "wolf_companion": [
+      "wolf_trial_passed",
+      "grey_wolf_bandits",
+      "grey_wolf_kurgan",
+      "grey_wolf_likho"
+    ]
+  },
+  "entries": [
+    {
+      "id": "victory_auka",
+      "parent": "tab_combat",
+      "title": "Хозяин больше не вернётся",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:auka_crown"
+    },
+    {
+      "id": "victory_winter_owl",
+      "parent": "victory_auka",
+      "title": "Крылья зимы",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:winter_owl_feather"
+    },
+    {
+      "id": "victory_northern_wolverine",
+      "parent": "victory_winter_owl",
+      "title": "Клыки вечной стужи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:northern_wolverine_fang"
+    },
+    {
+      "id": "victory_ship_captain",
+      "parent": "victory_northern_wolverine",
+      "title": "Последний ледяной рейс",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:ice_captain_belt"
+    },
+    {
+      "id": "victory_ice_queen",
+      "parent": "victory_ship_captain",
+      "title": "Растаявшая корона",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:snow_queen_heart"
+    },
+    {
+      "id": "conquer_winter",
+      "parent": "victory_ice_queen",
+      "title": "Сильнее вечной зимы",
+      "criteria": [
+        "victory_auka",
+        "victory_winter_owl",
+        "victory_northern_wolverine",
+        "victory_ship_captain",
+        "victory_ice_queen",
+        "endured_frost",
+        "endured_last_night"
+      ],
+      "icon": "minecraft:snowball"
+    },
+    {
+      "id": "victory_sand_king",
+      "parent": "tab_combat",
+      "title": "Песчаный трон опустел",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:buried_hammer"
+    },
+    {
+      "id": "victory_hala",
+      "parent": "victory_sand_king",
+      "title": "Гнев песков",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:hala_spawn_egg"
+    },
+    {
+      "id": "victory_indrik_zmey",
+      "parent": "victory_hala",
+      "title": "Древний змей повержен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:indrik_venom_gland"
+    },
+    {
+      "id": "victory_lamya",
+      "parent": "victory_indrik_zmey",
+      "title": "Кошмар среди барханов",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:lamya_spawn_egg"
+    },
+    {
+      "id": "victory_ant_queen",
+      "parent": "victory_lamya",
+      "title": "Павшая колония",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:colony_scepter"
+    },
+    {
+      "id": "victory_storm_idol",
+      "parent": "victory_ant_queen",
+      "title": "Разбитый идол",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:four_winds_fists"
+    },
+    {
+      "id": "conquer_desert",
+      "parent": "victory_storm_idol",
+      "title": "Покоритель песчаного царства",
+      "criteria": [
+        "victory_sand_king",
+        "victory_hala",
+        "victory_indrik_zmey",
+        "victory_lamya",
+        "victory_ant_queen",
+        "victory_storm_idol"
+      ],
+      "icon": "minecraft:golden_helmet"
+    },
+    {
+      "id": "victory_skarapeya",
+      "parent": "tab_combat",
+      "title": "Последний яд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:skarapeya_fang"
+    },
+    {
+      "id": "victory_div",
+      "parent": "victory_skarapeya",
+      "title": "Дикий крик",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:div_eye"
+    },
+    {
+      "id": "victory_polkan",
+      "parent": "victory_div",
+      "title": "Сломанное копьё",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:polkan_seal"
+    },
+    {
+      "id": "conquer_savanna",
+      "parent": "victory_polkan",
+      "title": "Гроза бескрайней степи",
+      "criteria": [
+        "victory_skarapeya",
+        "victory_div",
+        "victory_polkan"
+      ],
+      "icon": "minecraft:acacia_sapling"
+    },
+    {
+      "id": "victory_great_griffon_vulture",
+      "parent": "tab_combat",
+      "title": "Падение с небес",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:great_griffon_vulture_spawn_egg"
+    },
+    {
+      "id": "victory_clay_ivanushka",
+      "parent": "victory_great_griffon_vulture",
+      "title": "Разбитая глина",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:clay_ivanushka_spawn_egg"
+    },
+    {
+      "id": "victory_basilisk",
+      "parent": "victory_clay_ivanushka",
+      "title": "Каменный взгляд",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:basilisk_eye"
+    },
+    {
+      "id": "victory_aspid",
+      "parent": "victory_basilisk",
+      "title": "Змеиное пламя",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:aspid_heart"
+    },
+    {
+      "id": "conquer_badlands",
+      "parent": "victory_aspid",
+      "title": "Владыка каменных земель",
+      "criteria": [
+        "victory_great_griffon_vulture",
+        "victory_clay_ivanushka",
+        "victory_basilisk",
+        "victory_aspid",
+        "copper_mistress_trial"
+      ],
+      "icon": "minecraft:raw_copper_block"
+    },
+    {
+      "id": "victory_tsar_pike",
+      "parent": "tab_combat",
+      "title": "Без короны и чешуи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:tsar_pike_spawn_egg"
+    },
+    {
+      "id": "victory_deep_sea_serpent",
+      "parent": "victory_tsar_pike",
+      "title": "Ужас морских глубин",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:deep_sea_serpent_spawn_egg"
+    },
+    {
+      "id": "victory_zhelva",
+      "parent": "victory_deep_sea_serpent",
+      "title": "Расколотый панцирь",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:zhelva_spawn_egg"
+    },
+    {
+      "id": "victory_pharaohka_leader",
+      "parent": "victory_zhelva",
+      "title": "Последняя песнь моря",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:pharaohka_leader_spawn_egg"
+    },
+    {
+      "id": "victory_stratim_bird",
+      "parent": "victory_pharaohka_leader",
+      "title": "Морское небо",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:stratim_bird_head"
+    },
+    {
+      "id": "victory_ocean_zmey",
+      "parent": "victory_stratim_bird",
+      "title": "Буря утихла",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:ocean_zmey_spawn_egg"
+    },
+    {
+      "id": "conquer_seas",
+      "parent": "victory_ocean_zmey",
+      "title": "Властелин семи морей",
+      "criteria": [
+        "victory_tsar_pike",
+        "victory_deep_sea_serpent",
+        "victory_zhelva",
+        "victory_pharaohka_leader",
+        "victory_stratim_bird",
+        "victory_ocean_zmey"
+      ],
+      "icon": "minecraft:conduit"
+    },
+    {
+      "id": "victory_kurgan_voevoda",
+      "parent": "kurgan_rest",
+      "title": "Воевода обрёл покой",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:kurgan_voevoda_spawn_egg"
+    },
+    {
+      "id": "victory_kladovik",
+      "parent": "victory_kurgan_voevoda",
+      "title": "Страж сокровищ",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:kladovik_spawn_egg"
+    },
+    {
+      "id": "victory_large_podzemnik",
+      "parent": "victory_kladovik",
+      "title": "Подземный исполин",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:large_podzemnik_spawn_egg"
+    },
+    {
+      "id": "victory_extinguished_flame_guardian",
+      "parent": "earth_heart",
+      "title": "Очищенное сердце огня",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:mor_fire_amulet_fragment"
+    },
+    {
+      "id": "victory_defiled_spring_keeper",
+      "parent": "victory_extinguished_flame_guardian",
+      "title": "Возвращение чистой воды",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:mor_water_amulet_fragment"
+    },
+    {
+      "id": "conquer_depths",
+      "parent": "victory_defiled_spring_keeper",
+      "title": "Тот, кому покорились глубины",
+      "criteria": [
+        "victory_kurgan_voevoda",
+        "victory_kladovik",
+        "victory_large_podzemnik",
+        "victory_extinguished_flame_guardian",
+        "victory_defiled_spring_keeper",
+        "earth_heart",
+        "great_poloz_fall"
+      ],
+      "icon": "minecraft:echo_shard"
+    },
+    {
+      "id": "victory_gneteya",
+      "parent": "tab_combat",
+      "title": "Гнёт рассеян",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:gneteya_great_hammer"
+    },
+    {
+      "id": "victory_tryaseya",
+      "parent": "victory_gneteya",
+      "title": "Дрожь унялась",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:tryaseya_boots"
+    },
+    {
+      "id": "victory_ledeya",
+      "parent": "victory_tryaseya",
+      "title": "Лёд растаял",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:ledeya_helmet"
+    },
+    {
+      "id": "victory_agneya",
+      "parent": "victory_ledeya",
+      "title": "Жар отступил",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:agneya_leggings"
+    },
+    {
+      "id": "victory_neveya",
+      "parent": "victory_agneya",
+      "title": "Невеяна беда",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:neveya_scythe"
+    },
+    {
+      "id": "victory_lomeya",
+      "parent": "victory_neveya",
+      "title": "Кости больше не ломит",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:lomeya_hammer"
+    },
+    {
+      "id": "victory_gluheya",
+      "parent": "victory_lomeya",
+      "title": "Вернувшийся голос",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:gluheya_charm"
+    },
+    {
+      "id": "conquer_sisters",
+      "parent": "victory_gluheya",
+      "title": "Конец лихорадкам",
+      "criteria": [
+        "victory_gneteya",
+        "victory_tryaseya",
+        "victory_ledeya",
+        "victory_agneya",
+        "victory_neveya",
+        "victory_lomeya",
+        "victory_gluheya"
+      ],
+      "icon": "minecraft:golden_apple"
+    },
+    {
+      "id": "victory_viy",
+      "parent": "conquer_sisters",
+      "title": "Не поднимая век",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:viy_eye"
+    },
+    {
+      "id": "conquer_calamities",
+      "parent": "victory_viy",
+      "title": "Избавитель от бедствий",
+      "criteria": [
+        "conquer_sisters",
+        "victory_viy"
+      ],
+      "icon": "minecraft:totem_of_undying"
+    },
+    {
+      "id": "victory_morovoy_raven",
+      "parent": "tab_combat",
+      "title": "Чёрные крылья пали",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:morovoy_raven_spawn_egg"
+    },
+    {
+      "id": "victory_morovoy_fire_zmey",
+      "parent": "victory_morovoy_raven",
+      "title": "Погасшее моровое пламя",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:morovoy_fire_zmey_spawn_egg"
+    },
+    {
+      "id": "victory_nine_mor_serpent",
+      "parent": "victory_morovoy_fire_zmey",
+      "title": "Последний вестник",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:dragon_head"
+    },
+    {
+      "id": "conquer_mor",
+      "parent": "victory_nine_mor_serpent",
+      "title": "Наперекор Мору",
+      "criteria": [
+        "conquer_calamities",
+        "victory_morovoy_raven",
+        "victory_morovoy_fire_zmey",
+        "victory_nine_mor_serpent"
+      ],
+      "icon": "minecraft:nether_star"
+    },
+    {
+      "id": "victory_deadbog_master",
+      "parent": "tab_combat",
+      "title": "Топь больше не властвует",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:deadbog_master_spawn_egg"
+    },
+    {
+      "id": "victory_grove_guardian",
+      "parent": "victory_deadbog_master",
+      "title": "Покой мёртвой рощи",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:grove_guardian_spawn_egg"
+    },
+    {
+      "id": "conquer_bog_nav",
+      "parent": "victory_grove_guardian",
+      "title": "Страж границы миров",
+      "criteria": [
+        "victory_deadbog_master",
+        "victory_grove_guardian"
+      ],
+      "icon": "minecraft:sculk_catalyst"
+    },
+    {
+      "id": "victory_maslenitsa",
+      "parent": "tab_combat",
+      "title": "Пепел праздника",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:hay_block"
+    },
+    {
+      "id": "victory_kupala",
+      "parent": "victory_maslenitsa",
+      "title": "Единство стихий",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:lily_pad"
+    },
+    {
+      "id": "victory_dozhinnik",
+      "parent": "victory_kupala",
+      "title": "Жатва завершена",
+      "criteria": [
+        "done"
+      ],
+      "icon": "minecraft:wheat"
+    },
+    {
+      "id": "conquer_seasons",
+      "parent": "victory_dozhinnik",
+      "title": "Хранитель годового круга",
+      "criteria": [
+        "victory_maslenitsa",
+        "victory_kupala",
+        "victory_dozhinnik"
+      ],
+      "icon": "minecraft:sunflower"
+    },
+    {
+      "id": "victory_lighthouse_guardian",
+      "parent": "tab_combat",
+      "title": "Свет больше не страшит",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:lighthouse_guardian_spawn_egg"
+    },
+    {
+      "id": "victory_cursed_mytar",
+      "parent": "tab_combat",
+      "title": "Долг уплачен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:mytar_chain"
+    },
+    {
+      "id": "victory_bauk",
+      "parent": "victory_cursed_mytar",
+      "title": "Ненасытный повержен",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:bauk_fang"
+    },
+    {
+      "id": "victory_morova_deva",
+      "parent": "victory_bauk",
+      "title": "Сорванная пелена",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:morova_silence_pendant"
+    },
+    {
+      "id": "victory_trizna_prince",
+      "parent": "victory_morova_deva",
+      "title": "Последняя тризна",
+      "criteria": [
+        "done"
+      ],
+      "icon": "slavicmyths:fallen_druzhina_horn"
+    },
+    {
+      "id": "defend_native_land",
+      "parent": "defeat_kalin",
+      "title": "Защитник земли родной",
+      "criteria": [
+        "defeat_leshy",
+        "without_ataman",
+        "defeat_depth_master",
+        "defeat_nightingale",
+        "extinguish_the_barn",
+        "silver_remedy",
+        "fire_in_the_sky",
+        "catch_the_wind",
+        "name_your_misfortune",
+        "steppe_champion",
+        "curse_resolved",
+        "defeat_gorynych",
+        "defeat_idolishche",
+        "defeat_marinka",
+        "defeat_skim",
+        "defeat_kartaus",
+        "defeat_kalin"
+      ],
+      "icon": "minecraft:shield"
+    },
+    {
+      "id": "hero_brotherhood",
+      "parent": "tab_stories",
+      "title": "Богатырское братство",
+      "criteria": [
+        "ilya_friendship",
+        "dobrynya_nikitich_friendship",
+        "alyosha_popovich_friendship",
+        "finist_friendship"
+      ],
+      "icon": "minecraft:diamond_sword"
+    },
+    {
+      "id": "friends_of_tales",
+      "parent": "tab_stories",
+      "title": "Друзья из сказаний",
+      "criteria": [
+        "friend_domovoy",
+        "friend_of_bayun",
+        "trusted_by_yaga"
+      ],
+      "icon": "minecraft:bread"
+    },
+    {
+      "id": "wolf_companion",
+      "parent": "wolf_trial_passed",
+      "title": "Верный спутник",
+      "criteria": [
+        "wolf_trial_passed",
+        "grey_wolf_bandits",
+        "grey_wolf_kurgan",
+        "grey_wolf_likho"
+      ],
+      "icon": "minecraft:wolf_armor"
+    }
+  ]
+}

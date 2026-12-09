@@ -64,7 +64,7 @@ public final class MorovoyFireZmey extends Monster {
  private void nextState(int value){entityData.set(STATE,value);entityData.set(STATE_AGE,0);entityData.set(ACTION,IDLE);entityData.set(ACTION_AGE,0);combat.clearGrab();if(value==WAKING||value==DYING){setDeltaMovement(Vec3.ZERO);entityData.set(AIRBORNE,false);setNoGravity(false);}}
  private void act(int value){entityData.set(ACTION,value);entityData.set(ACTION_AGE,0);}
  @Override public boolean hurt(DamageSource source,float amount){if(state()==DYING)return false;if(state()==SLEEPING&&source.getEntity() instanceof Player)nextState(WAKING);return super.hurt(source,amount*getMaxHealth()/EFFECTIVE_HP);}
- @Override public void die(DamageSource source){if(state()!=DYING){nextState(DYING);setHealth(1);bar.setProgress(0);return;}super.die(source);}
+ @Override public void die(DamageSource source){if(state()!=DYING){nextState(DYING);setHealth(1);bar.setProgress(0);org.slavicmyths.progression.EncounterMilestoneCredit.victory(this,source,"victory_morovoy_fire_zmey");return;}super.die(source);}
  @Override public void tick(){super.tick();if(level().isClientSide)return;
   if(anchor==null)anchor=position();int age=stateAge()+1;entityData.set(STATE_AGE,age);
   bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0f,1f));

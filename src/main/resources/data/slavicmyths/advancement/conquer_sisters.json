@@ -1,0 +1,64 @@
+{
+  "parent": "slavicmyths:victory_gluheya",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_sisters.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_sisters.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_gneteya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_tryaseya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_ledeya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_agneya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_neveya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_lomeya": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_gluheya": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_gneteya"
+    ],
+    [
+      "victory_tryaseya"
+    ],
+    [
+      "victory_ledeya"
+    ],
+    [
+      "victory_agneya"
+    ],
+    [
+      "victory_neveya"
+    ],
+    [
+      "victory_lomeya"
+    ],
+    [
+      "victory_gluheya"
+    ]
+  ]
+}

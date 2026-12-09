@@ -1,0 +1,34 @@
+{
+  "parent": "slavicmyths:victory_grove_guardian",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk_catalyst"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_bog_nav.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_bog_nav.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_deadbog_master": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_grove_guardian": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_deadbog_master"
+    ],
+    [
+      "victory_grove_guardian"
+    ]
+  ]
+}

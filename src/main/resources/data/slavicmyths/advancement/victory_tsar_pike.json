@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:tab_combat",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:tsar_pike_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_tsar_pike.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_tsar_pike.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

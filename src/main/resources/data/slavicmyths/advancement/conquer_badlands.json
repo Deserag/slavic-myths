@@ -1,0 +1,52 @@
+{
+  "parent": "slavicmyths:victory_aspid",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_copper_block"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_badlands.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_badlands.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "victory_great_griffon_vulture": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_clay_ivanushka": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_basilisk": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_aspid": {
+      "trigger": "minecraft:impossible"
+    },
+    "copper_mistress_trial": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "victory_great_griffon_vulture"
+    ],
+    [
+      "victory_clay_ivanushka"
+    ],
+    [
+      "victory_basilisk"
+    ],
+    [
+      "victory_aspid"
+    ],
+    [
+      "copper_mistress_trial"
+    ]
+  ]
+}

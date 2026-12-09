@@ -77,3 +77,6 @@ config="slavicmyths.deadbog.mixins.json"
 
 [[mixins]]
 config="slavicmyths.end.mixins.json"
+
+[[mixins]]
+config="slavicmyths.advancements.mixins.json"

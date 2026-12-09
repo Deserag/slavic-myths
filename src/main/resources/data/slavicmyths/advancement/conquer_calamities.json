@@ -1,0 +1,34 @@
+{
+  "parent": "slavicmyths:victory_viy",
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_calamities.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_calamities.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "conquer_sisters": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_viy": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "conquer_sisters"
+    ],
+    [
+      "victory_viy"
+    ]
+  ]
+}

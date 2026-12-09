@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.slavicmyths.progression.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RegionalBossDeathMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

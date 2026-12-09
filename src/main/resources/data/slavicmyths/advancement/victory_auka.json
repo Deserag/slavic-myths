@@ -1,0 +1,28 @@
+{
+  "parent": "slavicmyths:tab_combat",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:auka_crown"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.victory_auka.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.victory_auka.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

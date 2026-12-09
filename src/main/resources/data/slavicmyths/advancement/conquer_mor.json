@@ -1,0 +1,46 @@
+{
+  "parent": "slavicmyths:victory_nine_mor_serpent",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.conquer_mor.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.conquer_mor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "conquer_calamities": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_morovoy_raven": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_morovoy_fire_zmey": {
+      "trigger": "minecraft:impossible"
+    },
+    "victory_nine_mor_serpent": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "conquer_calamities"
+    ],
+    [
+      "victory_morovoy_raven"
+    ],
+    [
+      "victory_morovoy_fire_zmey"
+    ],
+    [
+      "victory_nine_mor_serpent"
+    ]
+  ]
+}
