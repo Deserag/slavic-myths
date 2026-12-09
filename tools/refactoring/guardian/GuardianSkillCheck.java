@@ -4,9 +4,9 @@ public final class GuardianSkillCheck {
     private static void require(boolean value,String what){if(!value)throw new AssertionError(what);}
     public static void main(String[] args){
         require(GuardianSkill.values().length==19,"18 skills + idle");
-        require(GuardianSkill.phase(2000,2000)==1&&GuardianSkill.phase(1300.01F,2000)==1,"phase I");
-        require(GuardianSkill.phase(1300,2000)==2&&GuardianSkill.phase(600.01F,2000)==2,"phase II");
-        require(GuardianSkill.phase(600,2000)==3&&GuardianSkill.phase(1,2000)==3,"phase III");
+        require(GuardianSkill.phase(2700,2700)==1&&GuardianSkill.phase(2700*.65F+.01F,2700)==1,"phase I");
+        require(GuardianSkill.phase(2700*.65F,2700)==2&&GuardianSkill.phase(2700*.30F+.01F,2700)==2,"phase II");
+        require(GuardianSkill.phase(2700*.30F,2700)==3&&GuardianSkill.phase(1,2700)==3,"phase III");
         int main=0,halo=0,beacon=0;
         for(var s:GuardianSkill.values())if(s!=GuardianSkill.NONE){
             require(s.windup>=18&&s.duration>s.windup,"readable telegraph "+s);
