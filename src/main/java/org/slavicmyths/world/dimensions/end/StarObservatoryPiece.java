@@ -42,15 +42,21 @@ public final class StarObservatoryPiece extends StructurePiece {
             case ROCK -> DeepIslandBlocks.SLATE.get().defaultBlockState();
             case VEIN -> DeepIslandBlocks.MINERAL.get().defaultBlockState();
             case BRICK -> Blocks.END_STONE_BRICKS.defaultBlockState();
-            case PURPLE -> Blocks.PURPUR_BLOCK.defaultBlockState();
-            case BRASS -> Blocks.YELLOW_TERRACOTTA.defaultBlockState(); // replace with approved non-precious construction brass
+            case PURPLE -> StarObservatoryBlocks.PURPLE.get().defaultBlockState();
+            case BRASS -> StarObservatoryBlocks.BRASS.get().defaultBlockState();
             case GLASS -> LighthouseBlocks.LUMINOUS_GLASS.get().defaultBlockState();
             case GLOW -> LighthouseBlocks.LUMINOUS_STONE.get().defaultBlockState();
             case WOOD -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
             case CHEST -> Blocks.CHEST.defaultBlockState();
-            case DEVICE -> LighthouseBlocks.RUNIC_BLOCK.get().defaultBlockState(); // reserved puzzle anchor, not active yet
-            case GATE -> Blocks.IRON_BLOCK.defaultBlockState(); // reserved gate, not active yet
+            case DEVICE, LOCK -> StarObservatoryBlocks.PROJECTOR.get().defaultBlockState();
+            case GATE -> StarObservatoryBlocks.GATE.get().defaultBlockState();
+            case COLUMN -> StarObservatoryBlocks.COLUMN.get().defaultBlockState();
+            case TILE -> StarObservatoryBlocks.TILE.get().defaultBlockState();
+            case DESK -> Blocks.DARK_OAK_SLAB.defaultBlockState();
+            case LANTERN -> LighthouseBlocks.LANTERN.get().defaultBlockState();
+            case FENCE -> StarObservatoryBlocks.BRASS_FENCE.get().defaultBlockState();
+            case CYAN_GLASS -> StarObservatoryBlocks.CYAN_GLASS.get().defaultBlockState();
             case LADDER -> Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING,Direction.EAST);
         };
     }
@@ -81,7 +87,17 @@ public final class StarObservatoryPiece extends StructurePiece {
                             break;
                         }
                     }
-                    if(m==StarObservatoryPlan.Material.LADDER)world.getChunk(p).markPosForPostprocessing(p.immutable());
+                    if((m==StarObservatoryPlan.Material.DEVICE||m==StarObservatoryPlan.Material.LOCK)&&world.getBlockEntity(p) instanceof ObservatoryProjectorBlock.Tile tile){
+                        int slot=3;
+                        if(m==StarObservatoryPlan.Material.DEVICE){
+                            for(int i=0;i<StarObservatoryPlan.DEVICES.size();i++){
+                                var a=StarObservatoryPlan.DEVICES.get(i);
+                                if(a.x()==column.x()&&a.z()==column.z()&&a.y()==y-origin.getY()){slot=i;break;}
+                            }
+                        }
+                        tile.bind(origin,slot);
+                    }
+                    if(m==StarObservatoryPlan.Material.LADDER||m==StarObservatoryPlan.Material.FENCE||m==StarObservatoryPlan.Material.LANTERN)world.getChunk(p).markPosForPostprocessing(p.immutable());
                 }
             }
     }
