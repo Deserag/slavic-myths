@@ -1,0 +1,15 @@
+def sirinGuardRoot = layout.buildDirectory.dir('generated/sirin-guard-resources')
+def sirinGuardPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def sirinGuardAssets = tasks.register('generateSirinGuardAssets', Exec) {
+    inputs.file('tools/sirin_guard/generate_assets.py')
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths/models/item') { include 'silver_sword.json', 'silver_spear.json', 'pharaohka_trident.json' })
+    inputs.files(fileTree('src/main/resources/assets/slavicmyths/textures/item') { include 'silver_sword.png', 'silver_spear.png' })
+    inputs.property('pythonExecutable', sirinGuardPython)
+    outputs.dir(sirinGuardRoot)
+    workingDir rootProject.projectDir
+    commandLine sirinGuardPython.get(), 'tools/sirin_guard/generate_assets.py', sirinGuardRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn sirinGuardAssets
+    from(sirinGuardRoot)
+}
