@@ -1,4 +1,4 @@
-# Great Lighthouse — #570 (geometry v3)
+# Great Lighthouse — #570 (geometry v4)
 
 - Dedicated native End structure: `slavicmyths:great_lighthouse`, random-spread, spacing 96 chunks, separation 64.
 - Radius 20 tower, flared entrance, 136-block crown, base at Y112; 201×201 bounding area. One connected island and rising 1.5-turn causeway, upper bridge, internal staircase, hollow shaft, observation room.
@@ -12,3 +12,6 @@
 
 ## Geometry V3 / feedback
 One central monument heart plus four auxiliary crystals at cardinal offsets ±2, feeding one expanded beam (outer radius 3.55 blocks). Only the central heart owns the encounter. Old V1/V2 saved pieces retain their geometry, but no rotating renderer rings remain. New upper landing at relative Y100 connects to the last helical tread through an opening; upper bridge gains an internal gallery. Manual generation immediately attempts to create a bound Guardian even in creative/spectator/peaceful, and reports failure explicitly. Native generation retains proximity-based spawn. Existing blocks in generated worlds are not automatically rebuilt.
+
+## Geometry V4 — lighting and stair connector
+Permanent block light, using the existing luminous stone: floor grid in the arena and crown, luminous stair edges, inner-wall inlays, two additional edge strips on the outer spiral and bridge markers. No new blocks or ticking lights. Explicit four-block-wide stair extension from relative (0,94,-11) to (9,100,-11), merging with the crown floor; the old angular opening is replaced by a clearance aligned with the actual ascending treads. Manual and native use the same plan. Tests require fixed tread continuity, headroom, route reachability from the entrance and upper bridge, and native emitted light. Existing generated V1–V3 structures retain their saved plan; generate a new V4 site for inspection.

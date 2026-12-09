@@ -158,6 +158,20 @@ public final class LighthouseQaTests {
             check(world.isEmptyBlock(origin.offset(20,5,0)),"ground entrance blocked");
             check(world.isEmptyBlock(origin.offset(-20,85,0)),"upper entrance blocked");
             check(world.isEmptyBlock(origin.offset(0,40,0)),"tower shaft not hollow");
+            // Exercise the new physical connector and emitted light, not only plan math.
+            BlockPos previous=origin.offset(0,94,-11);
+            for(int x=0;x<=9;x++){
+                var tread=x==0?previous:origin.offset(x,LighthousePlan.crownRampFloor(x),-11);
+                world.getChunk(tread.getX()>>4,tread.getZ()>>4);
+                check(world.getBlockState(tread).isFaceSturdy(world,tread,Direction.UP),"missing crown tread "+tread);
+                check(world.isEmptyBlock(tread.above())&&world.isEmptyBlock(tread.above(2)),"blocked crown tread "+tread);
+                if(tread.getY()>previous.getY())check(world.isEmptyBlock(previous.above(3)),"blocked step headroom "+previous);
+                previous=tread;
+            }
+            for(var lightPos:new BlockPos[]{origin,origin.offset(7,0,7),origin.offset(7,100,7),origin.offset(5,LighthousePlan.crownRampFloor(5),-12)}){
+                world.getChunk(lightPos.getX()>>4,lightPos.getZ()>>4);
+                check(world.getBlockState(lightPos).getLightEmission()>=12,"missing permanent light "+lightPos);
+            }
             var core=origin.above(112);
             check(world.getBlockState(core).is(LighthouseBlocks.CORE.get()),"generated heart absent "+core);
             check(world.getBlockEntity(core) instanceof LighthouseCoreBlock.Tile tile&&tile.monument(),"generated optical crown missing");

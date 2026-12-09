@@ -2,7 +2,7 @@ package org.slavicmyths.world.dimensions.end;
 
 /** Pure, versioned voxel plan. Coordinates are relative to the main island's walkable floor. */
 public final class LighthousePlan {
-    public static final int VERSION = 3, RADIUS = 100, BOTTOM = -37, TOP = 136;
+    public static final int VERSION = 4, RADIUS = 100, BOTTOM = -37, TOP = 136;
     public static final int TOWER_RADIUS = 20, FLOOR_Y = 112;
     private static final double TAU = Math.PI * 2;
     public enum Material { LAND, DARK_ROCK, BRICK, DARK_BRICK, RUNIC, GLOW, GLASS, LANTERN, CORE, AUX_CORE, CRYSTAL_UP, CRYSTAL_DOWN, PURPUR }
@@ -11,6 +11,10 @@ public final class LighthousePlan {
     public LighthousePlan(long seed) { this(seed,VERSION); }
     public LighthousePlan(long seed,int version) { this.seed=seed; this.version=Math.max(1,Math.min(version,VERSION)); }
     public int version(){return version;}
+    // Dedicated upper landing, wide enough for a normal walking player to turn around.
+    public static boolean crownRamp(int x,int z){return x>=1&&x<=9&&z>=-12&&z<=-9;}
+    public static int crownRampFloor(int x){return Math.min(100,93+x);}
+    private static boolean floorLight(int x,int z){return Math.floorMod(x,7)==0&&Math.floorMod(z,7)==0;}
     public static boolean satellite(int x,int z){return (Math.abs(x)==2&&z==0)||(Math.abs(z)==2&&x==0);}
 
     public record Column(int x, int z, double r, double theta, int landDepth, int spiralY,
@@ -56,14 +60,14 @@ public final class LighthousePlan {
         if(tower!=null)return tower;
         // Final west-facing bridge reaches the tower's upper gallery from the second half-turn.
         if(c.bridge()){
-            if(y==81)return Math.abs(z)<=1?Material.GLOW:Material.BRICK;
+            if(y==81)return Math.abs(z)<=1||(version>=4&&Math.abs(z)==4&&Math.floorMod(x,6)==0)?Material.GLOW:Material.BRICK;
             if(y>=77&&y<81)return Material.DARK_ROCK;
             if(y==82&&Math.abs(z)==6)return Material.PURPUR;
             if(y==83&&Math.abs(z)==6&&Math.floorMod(x,12)==0)return Material.LANTERN;
         }
         if(c.spiralY()>=0){
             int d=c.spiralY()-y;
-            if(d==0)return Math.abs(c.spiralOffset())<1.15?Material.GLOW:Material.BRICK;
+            if(d==0)return Math.abs(c.spiralOffset())<1.15||(version>=4&&Math.abs(c.spiralOffset())>=4.5&&Math.abs(c.spiralOffset())<=5.6)?Material.GLOW:Material.BRICK;
             if(d>0&&d<=c.spiralDepth())return d<3?Material.LAND:Material.DARK_ROCK;
             if(d==c.spiralDepth()+1&&Math.floorMod(hash(x,z),23)==0)return Material.CRYSTAL_DOWN;
             // Occasional ceremonial arches across the road, clear central walking lane.
@@ -79,7 +83,7 @@ public final class LighthousePlan {
             if(d==-1&&off>4&&off<6&&Math.floorMod(hash(x,z),47)==0)return Material.CRYSTAL_UP;
         }
         if(c.landDepth()>=0){
-            if(y==0)return r<31||Math.abs(z)<3||Math.abs(x)<3?Material.BRICK:Material.LAND;
+            if(y==0){if(version>=4&&floorLight(x,z))return Material.GLOW;return r<31||Math.abs(z)<3||Math.abs(x)<3?Material.BRICK:Material.LAND;}
             if(y<0&&y>=-c.landDepth())return y>=-3?Material.LAND:Material.DARK_ROCK;
             if(y==-c.landDepth()-1&&Math.floorMod(hash(x,z),19)==0)return Material.CRYSTAL_DOWN;
             if(y==1&&r>32&&Math.floorMod(hash(x,z),83)==0)return Material.CRYSTAL_UP;
@@ -91,14 +95,24 @@ public final class LighthousePlan {
         double r=c.r(),a=c.theta();int x=c.x(),z=c.z();
         if(y<0||r>41)return null;
         // Solid entrance floor, hollow shaft, a walkable internal helical staircase.
-        if(y==0&&r<=27)return Material.BRICK;
+        if(y==0&&r<=27)return version>=4&&floorLight(x,z)?Material.GLOW:Material.BRICK;
+        // An explicit four-block-wide staircase extension replaces the last angular
+        // treads and opens the ceiling exactly above the rising path. Unlike the
+        // former angular hole, it shares full block faces with the old stair and floor.
+        if(version>=4&&crownRamp(x,z)&&y>=94&&y<=104){
+            int floor=crownRampFloor(x);
+            if(y==floor)return z==-12?Material.GLOW:Material.BRICK;
+            if(y==floor-1)return Material.BRICK;
+            return null;
+        }
         if(y>=1&&y<=99){
-            if(version>=3&&y==81&&r>=14.5&&r<16)return Material.BRICK;
+            if(version>=3&&y==81&&r>=14.5&&r<16)return version>=4?Material.GLOW:Material.BRICK;
             double radius=y<=12?26-y*.5:TOWER_RADIUS;
             boolean eastDoor=x>0&&Math.abs(z)<=4&&y<=11;
             boolean westDoor=x<0&&Math.abs(z)<=4&&y>=82&&y<=92;
             if(r>=radius-4&&r<=radius){
                 if(eastDoor||westDoor)return null;
+                if(version>=4&&r<radius-2.7&&Math.floorMod(y,8)==4&&Math.abs(Math.sin(a*4))<.38)return Material.GLOW;
                 if(y==13||y==44||y==78||y==98)return Material.BRICK;
                 double sector=Math.abs(Math.sin(a*4));
                 int h=Math.floorMod(y-16,32);
@@ -113,13 +127,17 @@ public final class LighthousePlan {
             if(r>=9.5&&r<=14.5){
                 for(int turn=0;turn<4;turn++){
                     int step=(int)Math.floor((a+turn*TAU)*4.0);
-                    if(y==step&&step<100)return Material.BRICK;
+                    if(y==step&&step<100)return version>=4&&(r<=10.8||r>=13.3)?Material.GLOW:Material.BRICK;
                     if(y==step+1&&r>13.6&&Math.floorMod(step,13)==0)return Material.LANTERN;
                 }
             }
         }
         // Crown and observation platform: an opening above the last internal stair.
         if(y>=100&&y<=104&&r<=25){
+            if(version>=4){
+                if(y==100)return floorLight(x,z)||(r>=19&&r<=20.3)?Material.GLOW:Material.BRICK;
+                return r>=23?(y==101?Material.RUNIC:Material.BRICK):null;
+            }
             if(version>=3){
                 // The last helical steps rise through a slot, then meet the Y100 floor.
                 // Keep the entire walkable room at a single floor height.

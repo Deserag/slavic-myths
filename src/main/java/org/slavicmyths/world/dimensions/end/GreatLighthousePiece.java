@@ -51,6 +51,7 @@ public final class GreatLighthousePiece extends StructurePiece {
     public boolean manualAffects(LighthousePlan.Column c,int y){
         int dy=y-origin.getY();
         if(plan.material(c,dy)!=null)return true;
+        if(plan.version()>=4&&LighthousePlan.crownRamp(c.x(),c.z())&&dy>=94&&dy<=104)return true;
         if(dy>=1&&dy<=123&&c.r()< (dy<=12?22-dy*.5:dy<=99?16:21))return true;
         if(dy>=1&&dy<=11&&c.x()>0&&c.x()<=27&&Math.abs(c.z())<=4)return true;
         if(dy>=82&&dy<=92&&c.bridge()&&Math.abs(c.z())<=4)return true;
