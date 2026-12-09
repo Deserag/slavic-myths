@@ -361,6 +361,22 @@ public final class BuyanFullCityGameTests {
                 require(found, "nine-block avenue missing at x=" + x + " z=" + z);
             }
         }
+        // Exercise the new temple against the real, already generated city.
+        BlockPos templeOrigin = new BlockPos(cx, cy, cz);
+        String templeError = BuyanGateTemple.placeAt(helper.getLevel(), templeOrigin);
+        require(templeError == null, "gate temple does not fit the real reserved plaza: " + templeError);
+        try {
+            for (var entry : BuyanGateTemple.blueprint().entrySet())
+                require(helper.getLevel().getBlockState(templeOrigin.offset(entry.getKey())).equals(entry.getValue()),
+                    "gate temple missing block " + entry.getKey());
+            checkAllCityRoadSurfaces(helper, layout);
+        } finally {
+            // Existing tests share the generated city; restore the reserved marker.
+            for (BlockPos relative : BuyanGateTemple.blueprint().keySet())
+                helper.getLevel().setBlock(templeOrigin.offset(relative), relative.getY()==0
+                    ? BuyanGateTemple.plaza(relative.getX(), relative.getZ())
+                    : Blocks.AIR.defaultBlockState(), 2);
+        }
         helper.succeed();
     }
 }
