@@ -37,6 +37,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install numpy pillow soundfile
+      - run: python3 -m pip install numpy pillow soundfile scipy
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew && ./gradlew --no-daemon build --console=plain
