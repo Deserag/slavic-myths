@@ -9,6 +9,16 @@ public final class BuyanCommands {
 
     public static void register(CommandTree tree) {
         tree.add(Commands.literal("slavicmyths")
+            .then(Commands.literal("buyan")
+                .then(Commands.literal("submit_orders")
+                    .requires(source -> source.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && player.isCreative())
+                    .executes(ctx -> BuyanGateTemple.submitCreativeOrders(ctx.getSource())))));
+        tree.add(Commands.literal("slavicmyths")
+            .then(Commands.literal("dev").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("generate")
+                    .then(Commands.literal("buyan_gate")
+                        .executes(ctx -> BuyanGateTemple.generate(ctx.getSource()))))));
+        tree.add(Commands.literal("slavicmyths")
             .then(Commands.literal("dev").requires(source -> source.hasPermission(2))
                 .then(Commands.literal("generate")
                     .then(Commands.literal("buyan")
