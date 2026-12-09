@@ -122,7 +122,13 @@ public final class SirinGuard extends PathfinderMob {
                 if(pos.distanceToSqr(anchor)<=PATROL_RADIUS*PATROL_RADIUS&&clear(w,pos.subtract(position()))){destination=pos;break;}
             }
         }
-        if(destination!=null){steer(w,destination,profile().speed*.7);look(destination);}else setDeltaMovement(getDeltaMovement().scale(.6));
+        // steer() may invalidate the shared destination when both forward and upward movement are blocked.
+        // Look only at the stable target of this tick; never read the cleared field after steering.
+        Vec3 patrolAim=destination;
+        if(patrolAim!=null){
+            steer(w,patrolAim,profile().speed*.7);
+            if(destination!=null)look(patrolAim);
+        }else setDeltaMovement(getDeltaMovement().scale(.6));
     }
     private void cancelCast(){if(cast>0){cast=0;entityData.set(CAST,0);cooldown=Math.max(cooldown,12);}}
     private void throwTrident(ServerLevel w,LivingEntity target){
@@ -146,7 +152,7 @@ public final class SirinGuard extends PathfinderMob {
         }
         setDeltaMovement(next);
     }
-    private void look(Vec3 aim){Vec3 d=aim.subtract(position());if(d.horizontalDistanceSqr()<.001)return;
+    private void look(Vec3 aim){if(aim==null)return;Vec3 d=aim.subtract(position());if(d.horizontalDistanceSqr()<.001)return;
         setYRot(Mth.approachDegrees(getYRot(),(float)Math.toDegrees(Math.atan2(-d.x,d.z)),12));yBodyRot=getYRot();yHeadRot=getYRot();}
     @Override public void die(DamageSource source){
         if(level() instanceof ServerLevel w&&projectile!=null&&w.getEntity(projectile) instanceof WeaponProjectile shot)shot.discard();
