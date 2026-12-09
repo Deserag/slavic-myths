@@ -113,3 +113,15 @@ for subject,id in catalog.get('discoveries',{}).items():
         ns,path=resource.split(':',1)
         assert (res/f'data/{ns}/worldgen/{kind}/{path}.json').is_file(), subject
 print(f"REGIONAL_ADVANCEMENTS_PASS entries={len(entries)} composites={len(catalog['composites'])} direct={len(catalog['direct'])} discoveries={len(catalog.get('discoveries',{}))}")
+
+for id,conditions in catalog.get('manualCriteria',{}).items():
+    assert conditions==entries[id]['criteria']
+    assert len(conditions)==len(set(conditions))
+    if id=='farm_all_crops':
+        for crop in conditions:
+            assert (res/f'assets/slavicmyths/blockstates/{crop}.json').is_file(),crop
+    else:
+        recipes=(R/'src/main/java/org/slavicmyths/znakharstvo/ZnakharRecipes.java').read_text(encoding='utf-8')
+        for recipe in conditions:
+            assert 'recipe("'+recipe+'",' in recipes, recipe
+print('manual criterion contracts: PASS')

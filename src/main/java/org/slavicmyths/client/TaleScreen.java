@@ -289,8 +289,9 @@ public final class TaleScreen extends Screen {
     private Map<String,int[]> positions(){String key=deedGroup+"|"+query;if(positionCache!=null&&key.equals(positionKey))return positionCache;var visible=new LinkedHashMap<String,String>();for(var n:nodes.values()){String id=n.getString("Id");if(!deedGroup.isEmpty()&&!group(id).equals(deedGroup))continue;if(!query.isBlank()&&!UiSearch.matches(query,component(n.getString("Title")).getString()+" "+component(n.getString("Description")).getString()))continue;String at=id;var seen=new HashSet<String>();while(nodes.containsKey(at)&&seen.add(at)){var parent=nodes.get(at);if(!deedGroup.isEmpty()&&!group(at).equals(deedGroup))break;visible.put(at,parent.getString("Parent"));at=parent.getString("Parent");}}positionKey=key;positionCache=TaleTreeLayout.create(visible);return positionCache;}
     private Component deedDescription(CompoundTag node){
         if(deedContent!=null)return deedContent;
-        var text=component(node.getString("Title")).copy().append("\n\n").append(component(node.getString("Description"))).append("\n\n").append(Component.translatable(node.getBoolean("Done")?"tales.done":node.getBoolean("Available")?"tales.available":"tales.unearned"));
-        var parent=nodes.get(node.getString("Parent"));if(parent!=null)text.append("\n").append(Component.translatable("tales.requires")).append(": ").append(component(parent.getString("Title")));
+        var text=component(node.getString("Title")).copy().append("\n\n").append(component(node.getString("Description"))).append("\n\n").append(Component.translatable(node.getBoolean("Done")?"tales.done":"tales.unearned"));
+        if(node.getInt("CriteriaTotal")>1){text.append("\n\n").append(Component.translatable("tales.criteria_progress",node.getInt("CriteriaDone"),node.getInt("CriteriaTotal")));for(var raw:node.getList("CriteriaRows",10)){var row=(CompoundTag)raw;text.append("\n").append(row.getBoolean("Done")?"[✓] ":"[ ] ").append(component(row.getString("Title")));}}
+        var parent=nodes.get(node.getString("Parent"));if(parent!=null)text.append("\n\n").append(Component.translatable("tales.preceding_node")).append(": ").append(component(parent.getString("Title")));
         deedContent=text;return text;
     }
     private void renderDeeds(GuiGraphics g,int x,int width,int mx,int my){

@@ -110,6 +110,30 @@ public final class UnifiedClassGameTests {
         System.out.println("REGIONAL_NATIVE_PASS direct="+direct.size()+" composites="+region.size());
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200) public static void craftAndClassAchievementContract(GameTestHelper h){
+        var p=player(h,"mage");var q=player(h,"druzhinnik");
+        var holder=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","farm_all_crops"));
+        var progress=p.getAdvancements().getOrStartProgress(holder);
+        org.slavicmyths.progression.RegionalAdvancements.criterion(p,"farm_all_crops","rye_crop");
+        org.slavicmyths.progression.RegionalAdvancements.criterion(p,"farm_all_crops","rye_crop");
+        h.assertTrue(!progress.isDone()&&progress.getPercent()>0&&progress.getPercent()<.10f,"Repeated harvest inflated distinct criterion");
+        for(var raw:org.slavicmyths.tales.TaleService.advancements(p)){var n=(net.minecraft.nbt.CompoundTag)raw;if(n.getString("Id").equals("slavicmyths:farm_all_crops"))h.assertTrue(n.getInt("CriteriaDone")==1&&n.getInt("CriteriaTotal")==12,"Book criterion counter");}
+        for(String key:holder.value().criteria().keySet())org.slavicmyths.progression.RegionalAdvancements.criterion(p,"farm_all_crops",key);
+        h.assertTrue(progress.isDone(),"Complete crop set not credited");
+        org.slavicmyths.progression.RegionalAdvancements.craftedZnakhar(p,"coating_frost_3");
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"znakhar_poison_iii")&&!org.slavicmyths.progression.Knowledge.knows(p,"znakhar_all_poisons"),"Poison milestones");
+        for(String key:List.of("poison","paralysis","weakness","necrotic","sleep","mor","bleed","exhaustion","frost"))org.slavicmyths.progression.RegionalAdvancements.craftedZnakhar(p,"coating_"+key+"_3");
+        h.assertTrue(org.slavicmyths.progression.Knowledge.knows(p,"znakhar_all_poisons"),"All poison recipes did not complete");
+        var d=ClassState.data(q);var root=ClassCatalog.current(d);String first=root.skills().getFirst();
+        d.putInt("Points",1);h.assertTrue(ClassState.learn(q,first)&&org.slavicmyths.progression.Knowledge.knows(q,"learn_first_skill"),"Survival learning hook");
+        var next=ClassCatalog.next(d).getFirst();d.putInt("Level",10);
+        h.assertTrue(ClassState.advance(q,next.id())&&org.slavicmyths.progression.Knowledge.knows(q,"class_ii"),"Survival promotion hook");
+        q.setGameMode(GameType.CREATIVE);
+        h.assertTrue(ClassState.advance(q,ClassCatalog.nodes("druzhinnik").stream().filter(n->n.stage()==5).findFirst().orElseThrow().id()),"Creative test promotion failed");
+        h.assertTrue(!org.slavicmyths.progression.Knowledge.knows(q,"class_v"),"Creative class achievement");
+        System.out.println("CRAFT_CLASS_ADVANCEMENT_PASS");
+        h.succeed();
+    }
     @GameTest(template="empty") public static void allClassPaths(GameTestHelper h){
         for(String base:ClassDefinitions.SELECTABLE_BASES){
             var p=player(h,base);var d=ClassState.data(p);var root=ClassCatalog.current(d);var next=ClassCatalog.next(d).getFirst();

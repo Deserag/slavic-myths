@@ -86,11 +86,30 @@ public final class TaleService {
     }
     public static ListTag advancements(ServerPlayer p){ListTag list=new ListTag();for(var a:p.server.getAdvancements().getAllAdvancements()){
         if(!a.id().getNamespace().equals("slavicmyths")||a.value().display().isEmpty())continue;var d=a.value().display().get();var progress=p.getAdvancements().getOrStartProgress(a);boolean parentDone=a.value().parent().map(id->{var parent=p.server.getAdvancements().get(id);return parent!=null&&p.getAdvancements().getOrStartProgress(parent).isDone();}).orElse(true);
-        if(d.isHidden()&&!progress.isDone()&&!parentDone)continue;CompoundTag n=new CompoundTag();n.putString("Id",a.id().toString());n.putString("Group",advancementGroup(p,a.id().toString()));n.putString("Parent",a.value().parent().map(Object::toString).orElse(""));n.putBoolean("Done",progress.isDone());n.putBoolean("Available",parentDone);n.putFloat("Progress",progress.getPercent());n.putString("Title",Component.Serializer.toJson(d.getTitle(),p.registryAccess()));n.putString("Description",Component.Serializer.toJson(d.getDescription(),p.registryAccess()));n.putString("Icon",BuiltInRegistries.ITEM.getKey(d.getIcon().getItem()).toString());list.add(n);
+        if(d.isHidden()&&!progress.isDone()&&!parentDone)continue;CompoundTag n=new CompoundTag();n.putString("Id",a.id().toString());n.putString("Group",advancementGroup(p,a.id().toString()));n.putString("Parent",a.value().parent().map(Object::toString).orElse(""));n.putBoolean("Done",progress.isDone());n.putBoolean("Available",parentDone);n.putFloat("Progress",progress.getPercent());appendCriteria(p,a,progress,n);n.putString("Title",Component.Serializer.toJson(d.getTitle(),p.registryAccess()));n.putString("Description",Component.Serializer.toJson(d.getDescription(),p.registryAccess()));n.putString("Icon",BuiltInRegistries.ITEM.getKey(d.getIcon().getItem()).toString());list.add(n);
     }
         var visible=new HashSet<String>();for(var raw:list)visible.add(((CompoundTag)raw).getString("Id"));
         for(var raw:list){var n=(CompoundTag)raw;n.putString("Parent",displayedParent(p,n.getString("Parent"),visible));}
         return list;
+    }
+    private static void appendCriteria(ServerPlayer p,net.minecraft.advancements.AdvancementHolder a,net.minecraft.advancements.AdvancementProgress progress,CompoundTag n){
+        String id=a.id().getPath();var requirements=org.slavicmyths.progression.RegionalAdvancements.COMPOSITES.get(id);
+        boolean manual=Set.of("farm_all_crops","znakhar_remedies","znakhar_all_poisons","znakhar_three_staffs","craft_earth_world","craft_sisters_armor").contains(id);
+        if(requirements==null&&!manual)return;
+        var completed=new HashSet<String>();for(String key:progress.getCompletedCriteria())completed.add(key);
+        n.putInt("CriteriaTotal",a.value().criteria().size());n.putInt("CriteriaDone",completed.size());
+        if(requirements==null)return;
+        var rows=new ListTag();for(String key:requirements){
+            var prerequisite=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",key));
+            if(prerequisite==null||prerequisite.value().display().isEmpty())continue;
+            var row=new CompoundTag();row.putBoolean("Done",completed.contains(key));row.putString("Title",Component.Serializer.toJson(prerequisite.value().display().get().getTitle(),p.registryAccess()));rows.add(row);
+        }
+        n.put("CriteriaRows",rows);
+    }
+    /** Send a targeted refresh for a partially completed manual criterion. */
+    public static void advancementPartial(ServerPlayer p,String id){
+        var rows=new ListTag();for(var raw:advancements(p)){var n=(CompoundTag)raw;if(n.getString("Id").equals("slavicmyths:"+id)){rows.add(n);break;}}
+        if(!rows.isEmpty()){var delta=new CompoundTag();delta.put("Advancements",rows);TaleNetwork.send(p,delta,false,false);}
     }
     /** Serialize actual loaded recipes through their installed serializers. */
     public static CompoundTag recipeSnapshot(ServerPlayer p){var manager=p.serverLevel().getRecipeManager();var cached=recipeCache.get(manager);if(cached!=null)return cached.copy();CompoundTag recipes=new CompoundTag();var ops=p.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);for(var holder:manager.getRecipes()){if(!holder.id().getNamespace().equals("slavicmyths"))continue;var json=net.minecraft.world.item.crafting.Recipe.CODEC.encodeStart(ops,holder.value()).getOrThrow();recipes.putString(holder.id().toString(),json.toString());}TaleReferenceRecipes.addZnakhar(recipes);recipeCache.put(manager,recipes);return recipes.copy();}

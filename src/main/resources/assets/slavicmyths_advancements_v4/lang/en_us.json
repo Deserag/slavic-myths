@@ -292,5 +292,7 @@
   "advancements.slavicmyths.ship_launched.title": "Under Full Sail",
   "advancements.slavicmyths.ship_launched.description": "Successfully launch a ship.",
   "advancements.slavicmyths.master_shipwright.title": "True Shipwright",
-  "advancements.slavicmyths.master_shipwright.description": "Build and launch a raft, master the cargo raft, and build and launch a ship."
+  "advancements.slavicmyths.master_shipwright.description": "Build and launch a raft, master the cargo raft, and build and launch a ship.",
+  "tales.criteria_progress": "Conditions completed: %s/%s",
+  "tales.preceding_node": "Previous tree node"
 }

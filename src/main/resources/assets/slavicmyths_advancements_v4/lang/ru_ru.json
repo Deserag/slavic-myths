@@ -292,5 +292,7 @@
   "advancements.slavicmyths.ship_launched.title": "Под полными парусами",
   "advancements.slavicmyths.ship_launched.description": "Успешно спустите корабль на воду.",
   "advancements.slavicmyths.master_shipwright.title": "Настоящий корабел",
-  "advancements.slavicmyths.master_shipwright.description": "Постройте и спустите плот, освойте грузовой плот, постройте и спустите корабль."
+  "advancements.slavicmyths.master_shipwright.description": "Постройте и спустите плот, освойте грузовой плот, постройте и спустите корабль.",
+  "tales.criteria_progress": "Выполнено условий: %s/%s",
+  "tales.preceding_node": "Предыдущий узел дерева"
 }

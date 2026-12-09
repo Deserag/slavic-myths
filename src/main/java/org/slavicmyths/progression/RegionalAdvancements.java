@@ -170,14 +170,14 @@ public final class RegionalAdvancements {
         if(holder==null)return;
         var progress=p.getAdvancements().getOrStartProgress(holder);
         if(progress.isDone())return;
-        for(String required:COMPOSITES.get(target))if(Knowledge.knows(p,required))
-            p.getAdvancements().award(holder,required);
+        boolean changed=false;for(String required:COMPOSITES.get(target))if(Knowledge.knows(p,required))changed|=p.getAdvancements().award(holder,required);
+        if(changed&&!progress.isDone())org.slavicmyths.tales.TaleService.advancementPartial(p,target);
     }
     /** Award a single criterion of a real action, never Knowledge.award's all-criteria helper. */
     public static void criterion(ServerPlayer p,String id,String key){
         if(!AdvancementMilestones.eligible(p))return;
         var holder=p.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));
-        if(holder!=null&&holder.value().criteria().containsKey(key))p.getAdvancements().award(holder,key);
+        if(holder!=null&&holder.value().criteria().containsKey(key)&&p.getAdvancements().award(holder,key)&&!p.getAdvancements().getOrStartProgress(holder).isDone())org.slavicmyths.tales.TaleService.advancementPartial(p,id);
     }
     public static void craftedZnakhar(ServerPlayer p,String recipe){
         if(!AdvancementMilestones.eligible(p))return;
