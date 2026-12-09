@@ -55,6 +55,9 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     @Override protected EntityHitResult findHitEntity(Vec3 start,Vec3 end){return dealtDamage||returning?null:super.findHitEntity(start,end);}
     @Override protected boolean canHitEntity(Entity entity) {
         Entity owner=getOwner();
+        if(getItem().is(org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.TRIDENT.get())) {
+            if(!(owner instanceof org.slavicmyths.entity.creatures.end.sirin.SirinGuard guard)||!guard.ownsProjectile(getUUID())||!(entity instanceof Player p)||p.isCreative()||p.isSpectator()||!p.isAlive())return false;
+        }
         if(desertDamage>0&&(!(owner instanceof net.minecraft.server.level.ServerPlayer p)||!(entity instanceof LivingEntity t)||desertHits.contains(t.getUUID())||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE)))return false;
         if(pairThrow&&owner instanceof net.minecraft.server.level.ServerPlayer p&&org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(getItem())!=null&&entity instanceof LivingEntity t&&!CombatTargeting.canAttack(p,t,CombatTargeting.Context.PROJECTILE))return false;
         if(summonedTarget!=null&&!summonedTarget.equals(entity.getUUID()))return false;
@@ -118,6 +121,7 @@ public final class WeaponProjectile extends AbstractArrow implements ItemSupplie
     }
     @Override public void tick() {
         if(resolved){discard();return;}
+        if(!level().isClientSide&&getItem().is(org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.TRIDENT.get())&&(!(getOwner() instanceof org.slavicmyths.entity.creatures.end.sirin.SirinGuard guard)||!guard.isAlive()||!guard.ownsProjectile(getUUID()))){discard();return;}
         if(entityData.get(CLASS_ORBIT)){
             setNoPhysics(true);setNoGravity(true);setDeltaMovement(Vec3.ZERO);
             if(!level().isClientSide){if(!(getOwner() instanceof net.minecraft.server.level.ServerPlayer p)||!org.slavicmyths.rpg.classes.DruzhinnikSummons.orbitValid(p,getUUID(),getPersistentData().getString("WarriorOrbitClass"),getPersistentData().getLong("WarriorOrbitUntil"))){discard();return;}
