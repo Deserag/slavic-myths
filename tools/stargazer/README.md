@@ -1,0 +1,2 @@
+# Approved V2 source
+The compressed Base64 file is the exact original build.py from the owner-approved V2 archive, not a replacement model. Exporter validates SHA-256 before execution. Decode with Python base64 + zlib to inspect/edit the original source. Python numpy and Pillow are already required for the existing End asset generators. Runtime uses the original rig and atlas with no additional rendering library.

@@ -1,0 +1,12 @@
+def starRoot = layout.buildDirectory.dir('generated/stargazer-resources')
+def starPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def generateStar = tasks.register('generateStargazerAssets', Exec) {
+    inputs.files(fileTree('tools/stargazer') { include '*.py', '*.b64' })
+    inputs.property('pythonExecutable',starPython)
+    outputs.dir(starRoot)
+    commandLine starPython.get(), 'tools/stargazer/export.py', starRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn generateStar
+    from(starRoot)
+}

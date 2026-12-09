@@ -185,3 +185,6 @@ tasks.named('check') { dependsOn tasks.named('verifyDeadBogResources') }
 
 // Original End fauna voxel geometry, textures and voice assets.
 apply from: 'gradle/end-fauna-assets.gradle'
+
+// Accepted Stargazer V2 authoring asset.
+apply from: 'gradle/stargazer-assets.gradle'
