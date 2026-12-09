@@ -25,6 +25,34 @@ public final class LighthouseQaTests {
     private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
 
     @GameTest(template="empty",timeoutTicks=200)
+    public static void manualGenerationPolicy(GameTestHelper t){
+        var w=t.getLevel();
+        var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
+        var dispatcher=w.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate great_lighthouse","slavicmyths dev generate great_lighthouse 5000 180 5000","slavicmyths dev generate great_lighthouse force","slavicmyths dev generate great_lighthouse force 5000 180 5000"}){
+            var parsed=dispatcher.parse(command,src);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"manual command not registered: "+command);
+        }
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.defaultOrigin(src).getY()==180,"Overworld default height");
+        var end=w.getServer().getLevel(Level.END);
+        check(end!=null&&org.slavicmyths.worldgen.LighthouseGenerationJobs.defaultOrigin(src.withLevel(end)).getY()==112,"End default height");
+        var piece=new GreatLighthousePiece(new BlockPos(0,180,0),570L);
+        check(piece.manualAffects(piece.manualColumn(0,0),180),"floor planned");
+        check(piece.manualAffects(piece.manualColumn(0,0),220)&&piece.manualState(piece.manualColumn(0,0),220).isAir(),"hollow shaft clearance");
+        check(!piece.manualAffects(piece.manualColumn(99,99),220),"outside actual footprint ignored");
+        check(piece.manualState(piece.manualColumn(0,0),292).is(LighthouseBlocks.CORE.get()),"manual heart");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.END_STONE.defaultBlockState(),false),"natural End terrain");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState(),false),"mod End terrain");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIRT.defaultBlockState(),false),"Overworld terrain");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIAMOND_BLOCK.defaultBlockState(),false),"ordinary construction protected");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.DIAMOND_BLOCK.defaultBlockState(),true),"explicit force");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.CHEST.defaultBlockState(),true),"container protection");
+        check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.replaceable(Blocks.BEDROCK.defaultBlockState(),true),"bedrock protection");
+        System.out.println("LIGHTHOUSE_MANUAL_QA_PASS command registration, dimension defaults, footprint, natural terrain and force protections");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
     public static void realCrystalLootAndHeart(GameTestHelper t){
         var world=t.getLevel();
         var pos=t.absolutePos(new BlockPos(2,2,2));
