@@ -55,7 +55,7 @@ public final class CursedShipEncounter {
         if(world.dimension()!=Level.OVERWORLD)return null;
         if(natural && nearby(world,origin,SEPARATION)!=null)return null;
         for(int i=0;i<ATTEMPTS;i++){
-            int radius=natural?64+world.random.nextInt(25):48+world.random.nextInt(17);
+            int radius=natural?76+world.random.nextInt(21):70+world.random.nextInt(17);
             double angle=world.random.nextDouble()*Math.PI*2;
             int x=origin.getX()+(int)(Math.cos(angle)*radius),z=origin.getZ()+(int)(Math.sin(angle)*radius);
             BlockPos probe=new BlockPos(x,world.getSeaLevel(),z);
@@ -65,7 +65,7 @@ public final class CursedShipEncounter {
             if(!world.getFluidState(anchor).is(FluidTags.WATER)
                     || natural && !world.getBiome(anchor).is(BiomeTags.IS_OCEAN))continue;
             // Do not overlap another moving ship (which has no physical world blocks).
-            if(!world.getEntitiesOfClass(FirstShipEntity.class,new AABB(anchor).inflate(85,30,85)).isEmpty())continue;
+            if(!world.getEntitiesOfClass(FirstShipEntity.class,new AABB(anchor).inflate(125,40,125)).isEmpty())continue;
             var ship=RaftContent.FIRST_SHIP.get().create(world);
             if(ship==null)return null;
             if(!ship.initializeCursedShip(world,anchor,world.random.nextInt(4)))continue;
