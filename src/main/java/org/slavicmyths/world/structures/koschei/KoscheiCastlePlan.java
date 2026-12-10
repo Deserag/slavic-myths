@@ -128,6 +128,7 @@ public final class KoscheiCastlePlan {
                 if(f==2&&windowOffset==3)return Material.IVORY;
                 return (a+b+y)%11==0?Material.BLACK:Material.DARK;
             }
+            if(floor==0&&a<=3&&c.tz*Integer.signum(c.z)>=8&&f<=6)return Material.AIR;
             Material stairs=stair(c.tx,c.tz,y,0,10,-7,0,7);
             if(stairs!=null)return stairs;
             // Keep the entire alternating stair lane and its turnaround free of furniture.
