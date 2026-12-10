@@ -47,7 +47,7 @@ public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,Great
         Model(){
             super(RenderType::entityCutoutNoCull);
             JsonObject spec;
-            try(var in=Minecraft.getInstance().getResourceManager().open(id("end_fauna/sky_whale.json"));
+            try(var in=Minecraft.getInstance().getResourceManager().open(id("end_fauna/great_sky_whale.json"));
                 var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){
                 spec=JsonParser.parseReader(reader).getAsJsonObject();
             }catch(Exception e){throw new IllegalStateException("Missing sky whale geometry",e);}
@@ -70,7 +70,7 @@ public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,Great
             // Dense crystals on shoulders, flanks, tail and fins. Keep the centre of the back walkable.
             for(int side:new int[]{-1,1}){
                 for(int i=0;i<36;i++){
-                    float x=side*(7.8F+random.nextFloat()*1.7F),z=-20+random.nextFloat()*31;
+                    float x=side*(7.8F+random.nextFloat()*1.7F),z=-17+random.nextFloat()*28;
                     cluster("body",x,-8.7F,z,.35F+random.nextFloat()*1.15F,1.1F+random.nextFloat()*3.5F,side*.12F,random);
                 }
                 for(int i=0;i<23;i++){
@@ -84,7 +84,7 @@ public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,Great
                     cluster("tail1",side*(4+random.nextFloat()*8),-1.1F,8+random.nextFloat()*3,.35F+random.nextFloat()*.7F,.8F+random.nextFloat()*1.8F,side*.25F,random);
                 }
             }
-            for(int i=0;i<22;i++)cluster("body",-6+random.nextFloat()*12,-5.1F,-21.5F+random.nextFloat()*3,.4F+random.nextFloat(),1.5F+random.nextFloat()*3.4F,0,random);
+            for(int i=0;i<22;i++)cluster("body",-6+random.nextFloat()*12,-7.95F,-20.8F+random.nextFloat()*1.5F,.4F+random.nextFloat(),1.5F+random.nextFloat()*3.4F,0,random);
         }
         private void cluster(String parent,float x,float y,float z,float width,float height,float roll,Random r){
             crystalShard(parent,x,y,z,width,height,roll,r);
