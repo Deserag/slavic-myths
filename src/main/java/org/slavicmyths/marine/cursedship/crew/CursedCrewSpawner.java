@@ -6,7 +6,7 @@ import net.minecraft.world.phys.AABB;
 import org.slavicmyths.ships.FirstShipEntity;
 
 public final class CursedCrewSpawner {
-    private static final int[][] POSTS={{1,-4,-10},{1,4,-10},{1,-4,-5},{1,4,-5},{1,-4,0},{1,4,0},{1,-3,6},{1,3,6},{2,-2,-10},{2,2,-10},{0,-3,-5},{0,3,5}};
+    private static final int[][] POSTS={{2,-4,-14},{2,4,-14},{2,-4,-5},{2,4,-5},{2,-4,3},{2,4,3},{2,-3,14},{2,3,14},{1,-3,-12},{1,3,-12},{1,-3,4},{1,3,12}};
     private static final CrewRole[] ROLES={CrewRole.GUARD,CrewRole.CROSSBOWMAN,CrewRole.SWORDSMAN,CrewRole.SPEARMAN,CrewRole.ARCHER,CrewRole.CROSSBOWMAN,CrewRole.BOATSWAIN,CrewRole.SPEARMAN,CrewRole.ARCHER,CrewRole.GUARD,CrewRole.SWORDSMAN,CrewRole.SWORDSMAN};
     public static boolean populate(ServerLevel world,FirstShipEntity ship){return spawn(world,ship,0,POSTS.length)==POSTS.length;}
     public static void reinforce(ServerLevel world,FirstShipEntity ship){spawn(world,ship,2,6);}
@@ -39,12 +39,13 @@ public final class CursedCrewSpawner {
         return added;
     }
     public static void carry(ServerLevel world,FirstShipEntity ship,double oldX,double oldY,double oldZ){
-        for(var mob:world.getEntitiesOfClass(Mob.class,new AABB(oldX-22,oldY-2,oldZ-22,oldX+22,oldY+18,oldZ+22),
+        double radius=ship.modularConfiguration().physicalRadius()+3D;
+        for(var mob:world.getEntitiesOfClass(Mob.class,new AABB(oldX-radius,oldY-2,oldZ-radius,oldX+radius,oldY+18,oldZ+radius),
                 m->m.isAlive()&&m instanceof CrewMember c&&c.crew().belongs(ship)))
             ((CrewMember)mob).crew().sync(mob,ship);
     }
     public static int count(ServerLevel world,FirstShipEntity ship){
-        return world.getEntitiesOfClass(Mob.class,ship.getBoundingBox().inflate(24,18,24),
+        return world.getEntitiesOfClass(Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,18,ship.modularConfiguration().physicalRadius()+3D),
             m->m.isAlive()&&m instanceof CrewMember c&&c.crew().belongs(ship)).size();
     }
     private CursedCrewSpawner(){}
