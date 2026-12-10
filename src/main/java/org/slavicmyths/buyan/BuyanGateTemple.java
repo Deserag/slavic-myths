@@ -157,7 +157,7 @@ public final class BuyanGateTemple {
         }
         AABB volume=new AABB(origin.offset(-R,0,-R),origin.offset(R+1,TOP+1,R+1));
         for(var entity:world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,volume)) {
-            for(var p:plan.keySet())if(entity.getBoundingBox().intersects(new AABB(origin.offset(p))))
+            for(var p:plan.keySet())if(entity.getBoundingBox().intersects(new AABB(origin.offset(p), origin.offset(p).offset(1,1,1))))
                 return "Освободите место строительства от игроков и существ, затем повторите.";
         }
         Map<BlockPos,BlockState> original=new LinkedHashMap<>();
