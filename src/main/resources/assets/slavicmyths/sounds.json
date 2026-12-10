@@ -10971,4 +10971,122 @@
       }
     ]
   }
+,
+  "great_sky_whale.ambient": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.ambient",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/ambient",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.warning": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.warning",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/warning",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.song": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.song",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/song",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.resonance": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.resonance",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/resonance",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.fin": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.fin",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/fin",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.tail": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.tail",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/tail",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.breath": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.breath",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/breath",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.net": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.net",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/net",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.roll": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.roll",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/roll",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.breach": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.breach",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/breach",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.teleport": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.teleport",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/teleport",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.hurt": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.hurt",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/hurt",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "great_sky_whale.death": {
+    "subtitle": "subtitles.slavicmyths.great_sky_whale.death",
+    "sounds": [
+      {
+        "name": "slavicmyths:great_sky_whale/death",
+        "attenuation_distance": 192
+      }
+    ]
+  }
 }
