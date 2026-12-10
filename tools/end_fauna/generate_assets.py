@@ -193,3 +193,57 @@ for ident,spec in layout.items():
         files.append(voice(ident,cue))
 assert len(files)==44 and len({hashlib.sha256(p.read_bytes()).digest() for p in files})==44
 print("PASS End fauna generated: 13 models, 26 PNG atlases, 44 original OGG calls")
+
+# Boss-only materials derived from the ordinary whale, with no change to its resources.
+def great_whale_materials():
+    entity = OUTPUT / "textures/entity/end_fauna"
+    base = Image.open(entity / "sky_whale.png").convert("RGBA")
+    glow = Image.open(entity / "sky_whale_emissive.png").convert("RGBA")
+    bd, gd = ImageDraw.Draw(base), ImageDraw.Draw(glow)
+    # The long sides of the main body have two independent UV islands.
+    for u in (0, 50):
+        for x in range(2, 28):
+            y = 30 + 7 + round(4 * math.sin(x * .24))
+            bd.point((u+x, y), fill=(124, 219, 239, 255))
+            gd.point((u+x, y), fill=(124, 219, 239, 255))
+            if x % 4:
+                bd.point((u+x, y+1), fill=(56, 117, 153, 255))
+            y2 = 30 + 10 + round(2 * math.sin(x * .35 + 1))
+            if y2 != y and x % 3:
+                bd.point((u+x, y2), fill=(101, 79, 156, 255))
+    # Pleated light belly, with alternating cold-blue rib shading.
+    for y in range(27):
+        for x in range(16):
+            shade = 19 if y % 3 == 0 else -12 if y % 3 == 1 else 0
+            c = tuple(max(0, min(255, v + shade)) for v in (130, 150, 180))
+            bd.point((144+x,y), fill=(*c,255))
+    base.resize((1024,1024), Image.Resampling.NEAREST).save(entity/"great_sky_whale.png")
+    glow.resize((1024,1024), Image.Resampling.NEAREST).save(entity/"great_sky_whale_emissive.png")
+    # Pixel-art mineral atlas, with alternating violet facets and subtle highlights.
+    crystal = Image.new("RGBA",(64,64))
+    light = Image.new("RGBA",(64,64))
+    rng = random.Random(573)
+    for y in range(64):
+        for x in range(64):
+            facet = (x + (y//5)) % 8
+            c = (119,65,194) if facet<2 else (176,108,235) if facet<5 else (216,170,255)
+            grain = rng.randint(-7,7)
+            crystal.putpixel((x,y),tuple(max(0,min(255,v+grain)) for v in c)+(255,))
+            if facet==6 and y%4!=0:
+                light.putpixel((x,y),(183,112,249,210))
+    crystal.save(entity/"great_sky_whale_crystals.png")
+    light.save(entity/"great_sky_whale_crystals_emissive.png")
+    # Status icon: pixelated cyan/violet sound waves around a stunned face.
+    icon = Image.new("RGBA",(18,18))
+    d = ImageDraw.Draw(icon)
+    d.rectangle((5,5,12,12),fill=(59,41,97,255))
+    d.rectangle((6,6,11,11),fill=(171,136,219,255))
+    d.point((7,8),fill=(36,24,60,255))
+    d.point((10,8),fill=(36,24,60,255))
+    d.line([(7,10),(10,10)],fill=(36,24,60,255))
+    for points in ([(3,5),(2,7),(2,10),(3,12)],[(14,5),(15,7),(15,10),(14,12)],[(1,3),(0,5),(0,12),(1,14)],[(16,3),(17,5),(17,12),(16,14)]):
+        d.line(points,fill=(107,218,237,255),width=1)
+    target=OUTPUT/"textures/mob_effect"/"whale_stun.png"
+    target.parent.mkdir(parents=True,exist_ok=True)
+    icon.save(target)
+great_whale_materials()
