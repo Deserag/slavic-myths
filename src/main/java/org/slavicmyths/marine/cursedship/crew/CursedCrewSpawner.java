@@ -8,9 +8,11 @@ import org.slavicmyths.ships.FirstShipEntity;
 public final class CursedCrewSpawner {
     private static final int[][] POSTS={{1,-4,-10},{1,4,-10},{1,-4,-5},{1,4,-5},{1,-4,0},{1,4,0},{1,-3,6},{1,3,6},{2,-2,-10},{2,2,-10},{0,-3,-5},{0,3,5}};
     private static final CrewRole[] ROLES={CrewRole.GUARD,CrewRole.CROSSBOWMAN,CrewRole.SWORDSMAN,CrewRole.SPEARMAN,CrewRole.ARCHER,CrewRole.CROSSBOWMAN,CrewRole.BOATSWAIN,CrewRole.SPEARMAN,CrewRole.ARCHER,CrewRole.GUARD,CrewRole.SWORDSMAN,CrewRole.SWORDSMAN};
-    public static void populate(ServerLevel world,FirstShipEntity ship){
+    public static void populate(ServerLevel world,FirstShipEntity ship){spawn(world,ship,0,POSTS.length);}
+    public static void reinforce(ServerLevel world,FirstShipEntity ship){spawn(world,ship,2,6);}
+    private static void spawn(ServerLevel world,FirstShipEntity ship,int first,int end){
         var occupied=new java.util.HashSet<net.minecraft.core.BlockPos>();
-        for(int i=0;i<POSTS.length;i++){
+        for(int i=first;i<end;i++){
             int floor=POSTS[i][0],x=POSTS[i][1],z=POSTS[i][2];
             net.minecraft.core.BlockPos chosen=null;
             for(int r=0;r<=4&&chosen==null;r++)for(int dx=-r;dx<=r&&chosen==null;dx++)for(int dz=-r;dz<=r;dz++){

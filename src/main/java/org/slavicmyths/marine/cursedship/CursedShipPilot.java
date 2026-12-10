@@ -35,7 +35,7 @@ public final class CursedShipPilot {
             if(nearest(world,ship,ACTIVE_RADIUS)==null) farTicks+=20;
             else farTicks=0;
         }
-        if(farTicks>=GRACE_TICKS)return false;
+        if(farTicks>=GRACE_TICKS && !org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.protectFromVanish(ship))return false;
         org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.tick(world,ship);
         if(farTicks==0 && ship.tickCount%10==0) {
             double spread=Math.min(8,ship.modularConfiguration().width()/2D);

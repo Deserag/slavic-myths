@@ -38,6 +38,7 @@ public final class CursedShipCommands {
         switch(action){
             case "stop" -> {ship.setCursedStopped(true);s.sendSuccess(()->Component.literal("Корабль проклятых останавливается."),true);}
             case "vanish" -> {
+                if(org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.protectFromVanish(ship)){s.sendFailure(Component.literal("Нельзя удалить корабль во время битвы или сбора наград."));return 0;}
                 // Refuse to remove a ship while someone is aboard or close to the hull.
                 if(s.getLevel().players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(ship)<24D*24D)){
                     s.sendFailure(Component.literal("Отойдите от корабля минимум на 24 блока."));return 0;

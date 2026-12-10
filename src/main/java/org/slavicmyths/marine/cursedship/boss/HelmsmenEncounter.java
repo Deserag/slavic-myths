@@ -12,7 +12,7 @@ public final class HelmsmenEncounter {
     private static final class State {
         final UUID captain,navigator;
         boolean captainDead,navigatorDead,engaged;
-        int lootTicks;
+        int lootTicks, lastCombatTick, summons;
         State(Helmsman a,Helmsman b){captain=a.getUUID();navigator=b.getUUID();}
     }
     public static boolean populate(ServerLevel w,FirstShipEntity ship){
@@ -28,7 +28,7 @@ public final class HelmsmenEncounter {
     }
     public static boolean victorious(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.captainDead&&state.navigatorDead;}
     public static boolean engaged(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.engaged&&!victorious(s);}
-    public static void engage(FirstShipEntity s){var state=ACTIVE.get(s);if(state!=null)state.engaged=true;}
+    public static void engage(FirstShipEntity s){var state=ACTIVE.get(s);if(state!=null){state.engaged=true;state.lastCombatTick=s.tickCount;}}
     public static void defeated(Helmsman mob){
         var s=mob.ship();var state=ACTIVE.get(s);if(state==null)return;
         if(mob.getUUID().equals(state.captain))state.captainDead=true;
@@ -38,8 +38,10 @@ public final class HelmsmenEncounter {
     public static void tick(ServerLevel w,FirstShipEntity s){
         var state=ACTIVE.get(s);if(state==null)return;
         if(victorious(s)&&state.lootTicks>0)state.lootTicks--;
+        if(state.engaged&&!victorious(s)&&s.tickCount-state.lastCombatTick>600)state.engaged=false;
     }
     public static boolean protectFromVanish(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&(engaged(s)||state.lootTicks>0);}
+    public static boolean reinforce(ServerLevel w,FirstShipEntity s){var state=ACTIVE.get(s);if(state==null||state.summons>=2)return false;state.summons++;org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.reinforce(w,s);return true;}
     public static void carry(ServerLevel w,FirstShipEntity s){
         var state=ACTIVE.get(s);if(state==null)return;
         for(var id:List.of(state.captain,state.navigator))if(w.getEntity(id) instanceof Helmsman h)h.carry(s);
