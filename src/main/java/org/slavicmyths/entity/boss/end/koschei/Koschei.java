@@ -25,6 +25,7 @@ public final class Koschei extends PathfinderMob {
     private static final EntityDataAccessor<Integer> SKILL=SynchedEntityData.defineId(Koschei.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> AGE=SynchedEntityData.defineId(Koschei.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BLOOD=SynchedEntityData.defineId(Koschei.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<CompoundTag> AXE=SynchedEntityData.defineId(Koschei.class,EntityDataSerializers.COMPOUND_TAG);
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
     private final KoscheiCombat combat=new KoscheiCombat(this);
     private final Set<UUID> contributors=new LinkedHashSet<>();
@@ -39,14 +40,17 @@ public final class Koschei extends PathfinderMob {
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?KoscheiRules.HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
     @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)&&getAttribute(a)!=null?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
     @Override protected void registerGoals(){}
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(AGE,0);b.define(BLOOD,0);}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(AGE,0);b.define(BLOOD,0);b.define(AXE,new CompoundTag());}
     public int phase(){return entityData.get(PHASE);}
     public KoscheiSkill skill(){return KoscheiSkill.byId(entityData.get(SKILL));}
     public int skillTick(){return entityData.get(AGE);}
     public int bloodDisplay(){return entityData.get(BLOOD);}
+    public int[] axePosition(){return entityData.get(AXE).getIntArray("Offset");}
+    void axePosition(Vec3 p){var tag=new CompoundTag();if(p!=null){Vec3 d=p.subtract(position());tag.putIntArray("Offset",new int[]{(int)Math.round(d.x*256),(int)Math.round(d.y*256),(int)Math.round(d.z*256)});}if(!java.util.Arrays.equals(axePosition(),tag.getIntArray("Offset")))entityData.set(AXE,tag);}
     void publish(KoscheiSkill s,int t){entityData.set(SKILL,s.ordinal());entityData.set(AGE,t);}
     public BlockPos arena(){return arena==null?blockPosition():arena;}
     public void bind(BlockPos pos){arena=pos.immutable();}
+    void previewPhase(int p){if(p<1||p>4)throw new IllegalArgumentException("phase");entityData.set(PHASE,p);profile();setHealth(KoscheiRules.ceiling(p,getMaxHealth()));rest=30;refreshBar();}
     float blood(){return blood;}
     void spend(int amount){blood=Math.max(0,blood-amount);entityData.set(BLOOD,(int)blood);}
     void creditBlood(float actual){if(phase()==1){blood=KoscheiRules.blood(blood,actual);entityData.set(BLOOD,(int)blood);}}
@@ -96,17 +100,14 @@ public final class Koschei extends PathfinderMob {
         }
         combat.cancel();combat.clearSummons();bar.setVisible(false);bar.removeAllPlayers();super.die(s);
         AdvancementMilestones.endDeath(this,dead,s);
-        if(dead&&level() instanceof ServerLevel w){
-            var advancement=w.getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","defeat_koschei"));
-            if(advancement!=null)for(UUID id:contributors){var p=w.getServer().getPlayerList().getPlayer(id);if(p!=null&&eligible(p))p.getAdvancements().award(advancement,"needle");}
-        }
+
     }
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean removeWhenFarAway(double d){return false;}
     @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
     private void refreshBar(){
         bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.koschei.phase."+phase()))
-            .append(phase()==1?Component.literal(" ["+bloodDisplay()+"/100]"):Component.empty()));
+            .append(phase()==1?Component.literal(" ["+bloodDisplay()+"/100]"):phase()==5?Component.literal(" • 1 / "+(int)getMaxHealth()):Component.empty()));
         bar.setProgress(phase()==5?1:Mth.clamp(getHealth()/getMaxHealth(),0,1));bar.setVisible(isAlive());}
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);refreshBar();bar.addPlayer(p);}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}

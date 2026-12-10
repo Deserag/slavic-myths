@@ -3,7 +3,9 @@ tasks.register('generateKoscheiAssets', Exec) {
     inputs.file('tools/koschei-boss/export_rig.py')
     outputs.dir(koscheiAssets)
     workingDir projectDir
-    commandLine (project.findProperty('pythonExecutable') ?: (System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3')), 'tools/koschei-boss/export_rig.py', koscheiAssets.get().dir('assets/slavicmyths/koschei').asFile.absolutePath
+    def python = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3')
+    inputs.property('pythonExecutable',python)
+    commandLine (project.findProperty('pythonExecutable') ?: python.get()), 'tools/koschei-boss/export_rig.py', koscheiAssets.get().dir('assets/slavicmyths/koschei').asFile.absolutePath
 }
 sourceSets.main.resources.srcDir(koscheiAssets)
 tasks.named('processResources') { dependsOn tasks.named('generateKoscheiAssets') }

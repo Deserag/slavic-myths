@@ -275,7 +275,7 @@ def export(dest):
  # Finite data, stable handedness and real cuboid geometry.
  assert len(parts)>60 and all(len(m)>0 for m in parts)
  assert all(len(c)==18 and min(c[3:6])>0 for part in parts for c in part)
- (dest/'rig.json').write_text(json.dumps({'version':1,'parts':parts,'phases':phases},separators=(',',':'),allow_nan=False),encoding='utf-8')
+ (dest/'rig.json').write_text(json.dumps({'version':2,'parts':parts,'phases':phases,'chainPart':ids[id(LINK)],'axePart':ids[id(WP['chainaxe'])],'fistPart':ids[id(FISTS[3])]},separators=(',',':'),allow_nan=False),encoding='utf-8')
  texture=Image.new('RGBA',(16,16))
  for y in range(16):
   for x in range(16):

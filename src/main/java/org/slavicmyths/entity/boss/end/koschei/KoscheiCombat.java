@@ -29,6 +29,9 @@ final class KoscheiCombat {
     private final Map<UUID,Long> pullImmunity=new HashMap<>();
     private final List<Shot> shots=new ArrayList<>();
     private Cast cast;
+    private AxeFlight axe;
+    private final Map<UUID,Integer> pulling=new HashMap<>();
+    private static final class AxeFlight {Vec3 pos,dir;double distance;boolean returning;final Cast cast;AxeFlight(Vec3 p,Vec3 d,Cast c){pos=p;dir=d;cast=c;}}
     private int rest=12,mode;
     private boolean counter;
     private static final class Cast {
@@ -45,7 +48,7 @@ final class KoscheiCombat {
     boolean guarding(){return cast!=null&&cast.s==KoscheiSkill.ROYAL_GUARD&&cast.age>=10&&cast.age<50;}
     void blocked(){counter=true;}
     boolean owned(Entity e){return e!=null&&summons.containsKey(e.getUUID());}
-    void cancel(){cast=null;shots.clear();counter=false;rest=12;boss.publish(KoscheiSkill.NONE,0);}
+    void cancel(){cast=null;shots.clear();axe=null;pulling.clear();boss.axePosition(null);counter=false;rest=12;boss.publish(KoscheiSkill.NONE,0);}
     void clearSummons(){
         if(boss.level() instanceof ServerLevel w)for(UUID id:summons.keySet()){var e=w.getEntity(id);if(e!=null)e.discard();}
         summons.clear();
@@ -69,6 +72,7 @@ final class KoscheiCombat {
     }
     void tick(ServerLevel w,ServerPlayer target){
         updateShots(w);
+        updateAxe(w);updatePulls(w);
         if(cast==null){
             if(--rest>0)return;
             var s=choose(w,target);if(s==KoscheiSkill.NONE){rest=5;return;}
@@ -81,7 +85,7 @@ final class KoscheiCombat {
         boss.publish(c.s,++c.age);
         if(c.age<c.s.impact&&c.age%5==0)warn(w,c);
         advance(w,c);
-        if(c.age>=c.s.duration){cast=null;boss.publish(KoscheiSkill.NONE,0);rest=boss.phase()==3?5:8;}
+        if(c.age>=c.s.duration&&axe==null){cast=null;boss.publish(KoscheiSkill.NONE,0);rest=boss.phase()==3?5:8;}
     }
     private Vec3 center(Entity p){return p.position().add(0,p.getBbHeight()*.5,0);}
     private Vec3 source(){return boss.position().add(0,1.35,0);}
@@ -154,15 +158,44 @@ final class KoscheiCombat {
             else s.pos=next;
         }
     }
+    private Vec3 axeHand(){Vec3 look=boss.getLookAngle();Vec3 flat=new Vec3(look.x,0,look.z).normalize();return boss.position().add(0,1.08,0).add(flat.scale(.30)).add(new Vec3(flat.z,0,-flat.x).scale(.48));}
+    private void launchAxe(Cast c){Vec3 start=axeHand();Vec3 dir=c.aim.subtract(start).normalize();if(dir.lengthSqr()<.01)return;axe=new AxeFlight(start,dir,c);boss.axePosition(start);}
+    private void updateAxe(ServerLevel w){
+        if(axe==null)return;var f=axe;
+        if(!f.returning){
+            Vec3 from=f.pos,next=from.add(f.dir.scale(Math.min(1.35,16-f.distance))),end=clip(w,from,next);
+            ServerPlayer nearest=null;double best=Double.MAX_VALUE;
+            for(var p:players(w)){
+                var intersection=p.getBoundingBox().inflate(.42).clip(from,end);
+                if(intersection.isPresent()){double ds=from.distanceToSqr(intersection.get());if(ds<best){best=ds;nearest=p;}}
+            }
+            if(nearest!=null){f.pos=from.add(f.dir.scale(Math.sqrt(best)));if(damage(f.cast,nearest,f.cast.s.damage,false,0,1)>0)pull(w,nearest);f.returning=true;}
+            else{f.distance+=from.distanceTo(end);f.pos=end;if(end.distanceToSqr(next)>.02||f.distance>=15.99)f.returning=true;}
+        }else{
+            Vec3 hand=axeHand(),delta=hand.subtract(f.pos);
+            if(delta.length()<1.5){axe=null;boss.axePosition(null);return;}
+            f.pos=f.pos.add(delta.normalize().scale(1.5));
+        }
+        boss.axePosition(f.pos);
+    }
+    private void updatePulls(ServerLevel w){
+        for(var it=pulling.entrySet().iterator();it.hasNext();){var row=it.next();var p=w.getServer().getPlayerList().getPlayer(row.getKey());
+            if(p==null||!boss.eligible(p)||row.getValue()<=0||boss.distanceToSqr(p)<=2.5*2.5){it.remove();continue;}
+            if(!pullStep(w,p)){it.remove();continue;}row.setValue(row.getValue()-1);
+        }
+    }
+    private boolean pullStep(ServerLevel w,ServerPlayer p){
+        Vec3 d=boss.position().subtract(p.position());if(d.length()<=2.5)return false;
+        Vec3 v=d.normalize().scale(Math.min(1.05,(d.length()-2.5)*.24));v=new Vec3(v.x,Math.clamp(v.y,-.35,.35),v.z);
+        Vec3 next=p.position().add(v);
+        boolean support=false;
+        for(int i=1;i<=3;i++)if(w.getBlockState(BlockPos.containing(next).below(i)).isFaceSturdy(w,BlockPos.containing(next).below(i),net.minecraft.core.Direction.UP)){support=true;break;}
+        if(!boss.eligible(p)||!w.hasChunkAt(BlockPos.containing(next))||!w.noCollision(p,p.getBoundingBox().move(v))||!support)return false;
+        p.setDeltaMovement(v);p.hurtMarked=true;return true;
+    }
     private void pull(ServerLevel w,ServerPlayer p){
         if(w.getGameTime()<pullImmunity.getOrDefault(p.getUUID(),0L))return;
-        Vec3 d=boss.position().subtract(p.position());if(d.length()<=2.5)return;
-        Vec3 v=d.normalize().scale(Math.min(1.15,(d.length()-2.5)*.24));v=new Vec3(v.x,Math.clamp(v.y,-.35,.35),v.z);
-        Vec3 next=p.position().add(v);
-        if(boss.eligible(p)&&w.hasChunkAt(BlockPos.containing(next))&&w.noCollision(p,p.getBoundingBox().move(v))&&
-            !w.getBlockState(BlockPos.containing(next).below()).isAir()){
-            p.setDeltaMovement(v);p.hurtMarked=true;pullImmunity.put(p.getUUID(),w.getGameTime()+60);
-        }
+        if(pullStep(w,p)){pulling.put(p.getUUID(),15);pullImmunity.put(p.getUUID(),w.getGameTime()+60);}
     }
     private int cap(){return switch(boss.phase()){case 1->6;case 2->2;case 3->4;case 4->8;default->0;};}
     private long kindCount(int kind){return summons.values().stream().filter(x->x==kind).count();}
@@ -210,7 +243,7 @@ final class KoscheiCombat {
             case NECROMANCER_BEAM -> {if(t==i)ray(w,c,a,a.add(d.scale(30)),raw,true,2,1.1,1,false);}
             case DARK_GATES -> {if(t==i||t==i+14){Vec3 from=ground(c.aim).add(t==i?5:-5,3,0);launch(c,from,c.aim.subtract(from),raw,true,2);}}
             case COMMAND_GIANTS -> {if(t==i)for(var row:summons.entrySet())if(row.getValue()==1&&w.getEntity(row.getKey()) instanceof LivingEntity mob)mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,120,0),boss);}
-            case CHAIN_AXE -> {if(t==i)ray(w,c,a,a.add(d.scale(16)),raw,false,0,.9,1,true);}
+            case CHAIN_AXE -> {if(t==i)launchAxe(c);}
             case AXE_COMBO -> {if(t==i||t==i+12||t==i+24)strike(w,c,raw,4.5,75,0,3);}
             case BONE_CRUSH -> {if(t==i)strike(w,c,raw,5,75,16,1);}
             case AXE_WHIRL -> {if(t==i||t==i+15)strike(w,c,raw,5,180,0,2);}

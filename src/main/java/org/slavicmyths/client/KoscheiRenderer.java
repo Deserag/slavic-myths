@@ -32,6 +32,7 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
     private static final int[][] NORMALS={{0,0,-1},{0,0,1},{-1,0,0},{1,0,0},{0,-1,0},{0,1,0}};
     private record Vertex(float x,float y,float z,float u,float v,float nx,float ny,float nz,int r,int g,int b,boolean glow){}
     private record Transform(int part,Vector3f position,Quaternionf rotation){}
+    private final int chainPart,axePart,fistPart;
     private final List<List<Vertex>> parts=new ArrayList<>();
     private final List<Map<String,List<List<Transform>>>> phases=new ArrayList<>();
     private final Vector3f point=new Vector3f(),normal=new Vector3f(),offset=new Vector3f();
@@ -45,7 +46,8 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
         try(var stream=Minecraft.getInstance().getResourceManager().open(RIG);var reader=new InputStreamReader(stream,StandardCharsets.UTF_8)){
             model=JsonParser.parseReader(reader).getAsJsonObject();
         }catch(Exception e){throw new IllegalStateException("Cannot read exported Koschei rig",e);}
-        if(model.get("version").getAsInt()!=1)throw new IllegalStateException("Koschei rig version");
+        if(model.get("version").getAsInt()!=2)throw new IllegalStateException("Koschei rig version");
+        chainPart=model.get("chainPart").getAsInt();axePart=model.get("axePart").getAsInt();fistPart=model.get("fistPart").getAsInt();
         for(var part:model.getAsJsonArray("parts")){
             List<Vertex> mesh=new ArrayList<>();
             for(var item:part.getAsJsonArray()){
@@ -90,7 +92,7 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
         if(!e.isInvisible()){
             int p=Math.clamp(e.phase(),1,4)-1;String clip;float t;
             if(e.phase()==5||!e.isAlive()){clip="punch";t=0;}
-            else if(e.skill()!=KoscheiSkill.NONE){clip=e.skill().clip;t=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1);}
+            else if(e.skill()!=KoscheiSkill.NONE){clip=e.skill()==KoscheiSkill.CHAIN_AXE&&e.axePosition().length==3?"attack":e.skill().clip;t=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1);}
             else if(e.getDeltaMovement().horizontalDistanceSqr()>.002){clip="walk";t=((e.tickCount+partial)/20F)%1;}
             else{clip="idle";t=((e.tickCount+partial)/40F)%1;}
             var frames=phases.get(p).get(clip);float sample=t*(frames.size()-1);
@@ -100,12 +102,37 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
             if(e.deathTime>0)pose.mulPose(Axis.ZP.rotationDegrees(Math.min(90,(e.deathTime+partial)*4)));
             pose.scale(1/16F,1/16F,1/16F);
             var out=buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS));
-            for(int j=0;j<left.size();j++)emit(pose,out,light,left.get(j),j<right.size()?right.get(j):null,sample-i,1);
+            int[] axe=e.axePosition();boolean thrown=p==2&&axe.length==3;
+            Transform chainAxe=null,hand=null;
+            for(int j=0;j<left.size();j++){
+                var node=left.get(j);var next=j<right.size()?right.get(j):null;
+                if(thrown&&node.part==fistPart){if(hand==null||node.position.x>hand.position.x)hand=node;}
+                if(thrown&&node.part==axePart){chainAxe=node;continue;}
+                if(thrown&&node.part==chainPart)continue;
+                emit(pose,out,light,node,next,sample-i,1);
+            }
+            if(thrown&&chainAxe!=null&&hand!=null){
+                float angle=Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)*Mth.DEG_TO_RAD;
+                var worldOffset=new Vector3f(axe[0]/16F,axe[1]/16F,axe[2]/16F);
+                new Quaternionf().rotationY(angle).transform(worldOffset);
+                var spin=new Quaternionf(chainAxe.rotation).rotateY((e.skillTick()+partial)*.26F);
+                emit(pose,out,light,new Transform(axePart,worldOffset,spin),null,0,1);
+                var end=spin.transform(new Vector3f(0,-7.1F,0)).add(worldOffset);
+                drawChain(pose,out,light,new Vector3f(hand.position).add(0,-.2F,1.2F),end);
+            }
             pose.popPose();
         }
         super.render(e,yaw,partial,pose,buffers,light);
     }
-    @Override public boolean shouldRender(Koschei e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(4,3,4));}
+    private void drawChain(PoseStack pose,VertexConsumer out,int light,Vector3f from,Vector3f to){
+        Vector3f delta=new Vector3f(to).sub(from);int links=Math.clamp((int)(delta.length()/.85F),3,320);
+        for(int i=0;i<links;i++){
+            float t=(i+.5F)/links;var pos=new Vector3f(from).lerp(to,t);pos.y-=(float)Math.sin(t*Math.PI)*Math.min(5,delta.length()*.04F);
+            var axis=new Vector3f(delta).normalize();var q=new Quaternionf().rotationTo(new Vector3f(0,-1,0),axis).rotateY(i%2==0?0:(float)Math.PI/2);
+            emit(pose,out,light,new Transform(chainPart,pos,q),null,0,1);
+        }
+    }
+    @Override public boolean shouldRender(Koschei e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(e.axePosition().length==3?18:4,6,e.axePosition().length==3?18:4));}
     @Override public ResourceLocation getTextureLocation(Koschei e){return ATLAS;}
     public static void register(EntityRenderersEvent.RegisterRenderers event){event.registerEntityRenderer(KoscheiContent.TYPE.get(),KoscheiRenderer::new);}
 }

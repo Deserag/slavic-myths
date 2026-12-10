@@ -44,7 +44,7 @@ public final class ManualStructureCommands {
         .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
             .executes(c->KoscheiCastleJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
   tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory).then(palace).then(koschei))));
-  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("spawn").then(Commands.literal("koschei").executes(c->org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawn(c.getSource()))))));
+  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("spawn").then(Commands.literal("koschei").executes(c->org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawn(c.getSource())).then(Commands.argument("phase",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,4)).executes(c->org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawn(c.getSource(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"phase"))))))));
   var generate=Commands.literal("generate").requires(s->s.hasPermission(2));
   var kurgan=Commands.literal("kurgan");var camps=Commands.literal("bandit_camp");
   String[] k={"small","warrior","great"},b={"small","fortified","large"};
