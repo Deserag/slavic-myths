@@ -174,6 +174,7 @@ public final class ClientSetup {
         bus.addListener(SirinGuardRenderer::register);
         bus.addListener(EndFamilyDragonRenderer::register);
         bus.addListener(MotherDragonRenderer::register);
+        bus.addListener(ChernorizetsRenderer::register);
         bus.addListener(MotherBoneConstructRenderer::register);
         bus.addListener(SirinRenderer::register);
         bus.addListener(GreatLighthouseRenderer::register);
