@@ -49,6 +49,8 @@ public final class SlavicMyths {
         org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent.init();
         bus.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardContent::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.creatures.end.sirin.SirinGuardPopulation::tick);
+        org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent::attributes);
         org.slavicmyths.entity.boss.end.dragonmother.MotherDragonContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.dragonmother.MotherDragonContent::attributes);
         org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.init();

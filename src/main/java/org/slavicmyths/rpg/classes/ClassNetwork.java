@@ -29,6 +29,7 @@ public final class ClassNetwork {
     }
     public static boolean handle(ServerPlayer p,Intent i){
         if(!p.isAlive()||p.isSpectator()||i.id().length()>64||i.action()<CHOOSE_BASE||i.action()>ULTIMATE||i.action()==ACTIVATE&&(i.slot()<0||i.slot()>2))return false;
+        if((i.action()==ACTIVATE||i.action()==ULTIMATE)&&p.hasEffect(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.SILENCE))return false;
         long now=ClassState.now(p);var temp=p.getPersistentData();String gate=i.action()==ACTIVATE?"ClassSkillRequest"+i.slot()+"Until":"ClassRequestUntil";if(temp.getLong(gate)>now)return false;temp.putLong(gate,now+2);
         return switch(i.action()){
             case CHOOSE_BASE -> ClassDefinitions.SELECTABLE_BASES.contains(i.id())&&ClassState.choose(p,i.id());

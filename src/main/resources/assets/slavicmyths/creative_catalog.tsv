@@ -2267,3 +2267,5 @@ sirin_guard_trident	hidden	sirin_guard_equipment
 sirin_spawn_egg	mobs	sirin_palace
 end_family_dragon_spawn_egg	mobs	dragon_mother_island
 mother_of_dragons_spawn_egg	mobs	dragon_mother_island
+
+chernorizets_spawn_egg	mobs	chernorizets_temple

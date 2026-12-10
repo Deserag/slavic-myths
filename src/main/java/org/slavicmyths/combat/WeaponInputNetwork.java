@@ -31,6 +31,7 @@ public final class WeaponInputNetwork {
                     WeaponInputHandler.Action action =
                             WeaponInputHandler.Action.fromId(payload.action());
                     if (!validInputState(player, action)) return;
+                    if (player.hasEffect(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.SILENCE)) return;
                     ItemStack held = player.getMainHandItem();
                     if (held.isEmpty()) return;
                     if (LegendaryExtraSkills.supports(held, action)) {
