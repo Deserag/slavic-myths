@@ -21,7 +21,6 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slavicmyths.hunt.HuntRecords;
 import org.slavicmyths.world.structures.SiteFootprint;
-import org.slavicmyths.world.structures.WorldgenStructureGuard;
 import org.slavicmyths.world.structures.koschei.KoscheiCastlePlan;
 import org.slavicmyths.world.structures.koschei.KoscheiFoundationPlan;
 import org.slavicmyths.world.structures.koschei.KoscheiCastlePalette;
@@ -50,13 +49,14 @@ public final class KoscheiCastleJobs {
         else source.sendSuccess(()->Component.literal("Замок Кощея: "+j.progress()),false);
         return 1;
     }
-    private enum Phase { CHUNKS, SURVEY, PREFLIGHT, TERRAFORM, BUILD }
+    private enum Phase { CHUNKS, STRUCTURES, SURVEY, PREFLIGHT, TERRAFORM, BUILD }
     private static final class Job {
         final CommandSourceStack source;
         final ServerLevel w;
         final BlockPos origin,arrival;
         final BoundingBox box;
         final SiteChunks chunks;
+        final KoscheiNativeConflicts nativeConflicts;
         final List<ChunkPos> footprint=new ArrayList<>();
         final UUID id=UUID.randomUUID();
         final EnumMap<KoscheiCastlePlan.Material,BlockState> palette=new EnumMap<>(KoscheiCastlePlan.Material.class);
@@ -82,6 +82,7 @@ public final class KoscheiCastleJobs {
             checkReservations();
             SiteFootprint.appendChunks(box,footprint);
             chunks=new SiteChunks(w);
+            nativeConflicts=new KoscheiNativeConflicts(w,box);
             for(var m:KoscheiCastlePlan.Material.values())palette.put(m,KoscheiCastlePalette.state(m));
         }
         void checkReservations(){
@@ -104,6 +105,7 @@ public final class KoscheiCastleJobs {
         }
         String progress(){return switch(phase){
             case CHUNKS -> "чанки "+chunk+"/"+footprint.size();
+            case STRUCTURES -> "проверка границ существующих сооружений "+nativeConflicts.progress();
             case SURVEY -> "обследование "+chunk+"/"+footprint.size()+"; запланировано "+terrain.size();
             case PREFLIGHT -> "предварительная проверка "+chunk+"/"+footprint.size();
             case TERRAFORM -> "подготовка грунта "+terrainCursor+"/"+terrain.size();
@@ -117,12 +119,14 @@ public final class KoscheiCastleJobs {
                     if(!chunks.ready(footprint.get(chunk)))return;
                     var c=w.getChunkSource().getChunkNow(footprint.get(chunk).x,footprint.get(chunk).z);
                     if(c==null)return;
-                    if(WorldgenStructureGuard.hasReferences(c)||c.getAllStarts().values().stream().anyMatch(s->s.isValid()))
-                        throw new IllegalStateException("Существующая структура в чанке "+footprint.get(chunk));
-                    if(++chunk==footprint.size()){
-                        if(!prepare)checkGround();
-                        phase=prepare?Phase.SURVEY:Phase.PREFLIGHT;reset();
-                    }
+                    nativeConflicts.collect(c,footprint.get(chunk));
+                    if(++chunk==footprint.size()){phase=Phase.STRUCTURES;reset();}
+                    return;
+                }
+                if(phase==Phase.STRUCTURES){
+                    if(!nativeConflicts.resolveNext(chunks))return;
+                    if(!prepare)checkGround();
+                    phase=prepare?Phase.SURVEY:Phase.PREFLIGHT;reset();
                     return;
                 }
                 long deadline=System.nanoTime()+Math.min(3_000_000L,chunks.budgetNanos());
@@ -132,6 +136,7 @@ public final class KoscheiCastleJobs {
                         if(w.getChunkSource().getChunkNow(cp.x,cp.z)==null)throw new IllegalStateException("Чанк недоступен.");
                         int x=cp.getMinBlockX()+(column&15),z=cp.getMinBlockZ()+(column>>4);
                         for(var change:KoscheiTerrainPreparation.survey(w,origin,x,z)){
+                            nativeConflicts.check(change.pos());
                             if(terrain.size()>=KoscheiFoundationPlan.MAX_CHANGES)throw new IllegalStateException("Превышен бюджет терраформирования.");
                             if(terrainByPos.putIfAbsent(change.pos().asLong(),change)!=null)throw new IllegalStateException("Повторная операция подготовки.");
                             terrain.add(change);
@@ -144,6 +149,7 @@ public final class KoscheiCastleJobs {
                 if(phase==Phase.TERRAFORM){
                     for(int operations=0;terrainCursor<terrain.size()&&operations<2048&&System.nanoTime()<deadline;operations++){
                         var c=terrain.get(terrainCursor);
+                        nativeConflicts.check(c.pos());
                         if(w.getChunkSource().getChunkNow(c.pos().getX()>>4,c.pos().getZ()>>4)==null||
                             !KoscheiTerrainPreparation.unchanged(w,c))throw new IllegalStateException("Грунт изменился после проверки: "+c.pos().toShortString());
                         if(!w.setBlock(c.pos(),c.after(),2))throw new IllegalStateException("Не удалось подготовить грунт: "+c.pos().toShortString());
@@ -161,10 +167,12 @@ public final class KoscheiCastleJobs {
                     var m=KoscheiCastlePlan.material(planColumn,y);
                     if(m!=null){
                         pos.set(x,origin.getY()+y,z);
+                        nativeConflicts.check(pos);
                         var old=w.getBlockState(pos);
                         var desired=palette.get(m);
                         if(y==0&&!desired.isAir()){
                             BlockPos support=pos.below();
+                            nativeConflicts.check(support);
                             BlockState ground=w.getBlockState(support);
                             if(phase==Phase.PREFLIGHT){
                                 var c=terrainByPos.get(support.asLong());
