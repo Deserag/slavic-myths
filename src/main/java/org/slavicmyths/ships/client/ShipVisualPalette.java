@@ -72,7 +72,12 @@ final class ShipVisualPalette {
                 || state.is(Blocks.STRIPPED_SPRUCE_LOG)
                 || state.is(Blocks.STRIPPED_DARK_OAK_LOG)
                 || state.is(Blocks.DARK_OAK_LOG)
-                || state.is(Blocks.WHITE_WOOL);
+                || state.is(Blocks.WHITE_WOOL)
+                || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS)
+                || state.is(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS)
+                || state.is(Blocks.DARK_PRISMARINE)
+                || state.is(Blocks.BLACKSTONE)
+                || state.is(Blocks.BONE_BLOCK);
     }
 
     private static boolean hiddenOpaque(BlockPos pos, BlockState state,
