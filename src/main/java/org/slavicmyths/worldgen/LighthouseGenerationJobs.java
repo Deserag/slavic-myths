@@ -29,6 +29,7 @@ public final class LighthouseGenerationJobs {
     private static final Map<ServerLevel,Job> ACTIVE=new HashMap<>();
     private static final ResourceLocation ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","great_lighthouse");
     private static final ResourceLocation PALACE_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","sirin_palace");
+    private static final ResourceLocation DRAGON_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","dragon_mother_island");
     private static final Set<String> END_NATURE=Set.of(
         "silent_stone","silver_scree","silent_moss","silvergrass","moon_flower","silent_stone_rubble","silent_stone_growth",
         "ridge_crystal_stone","ridge_crystal_growth","ridge_moss","shadowgrass","ridge_flower",
@@ -49,18 +50,20 @@ public final class LighthouseGenerationJobs {
         return id.getNamespace().equals("slavicmyths")&&END_NATURE.contains(id.getPath());
     }
     public static int start(CommandSourceStack source,BlockPos origin){return start(source,origin,false);}
-    public static int start(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false);}
+    public static int start(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,false);}
     public static BlockPos palaceOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:SirinPalacePlan.FLOOR_Y);}
-    public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true);}
-    private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace){
-        String title=palace?"Дворец Сирина":"Великий маяк";
+    public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true,false);}
+    public static BlockPos dragonOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:DragonMotherIslandPlan.FLOOR_Y);}
+    public static int startDragon(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,true);}
+    private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
+        String title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
         ServerLevel w=source.getLevel();
         if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){source.sendFailure(Component.literal(title+": генерация доступна в Крае и обычном мире."));return 0;}
         if(ACTIVE.containsKey(w)||ObservatoryGenerationJobs.busy(w)){source.sendFailure(Component.literal("Генерация сооружения Энда уже выполняется. Используйте generation status или cancel."));return 0;}
         try{
-            var job=new Job(source,origin,force,palace);
+            var job=new Job(source,origin,force,palace,dragon);
             ACTIVE.put(w,job);
-            source.sendSuccess(()->Component.literal(title+": подготовка площадки "+origin.toShortString()+" ("+(palace?"251 × 251":"201 × 201")+" блоков)."),false);
+            source.sendSuccess(()->Component.literal(title+": подготовка площадки "+origin.toShortString()+" ("+(palace||dragon?"251 × 251":"201 × 201")+" блоков)."),false);
             return 1;
         }catch(RuntimeException e){source.sendFailure(Component.literal(title+": "+e.getMessage()));return 0;}
     }
@@ -74,16 +77,20 @@ public final class LighthouseGenerationJobs {
     private static final class Job {
         final CommandSourceStack source;final ServerLevel w;final BlockPos origin,arrival;
         final UUID token=UUID.randomUUID();final SiteChunks chunks;final StructurePiece piece;
-        final boolean palace;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
+        final boolean palace,dragon;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
         final boolean force;final Structure structure;final BoundingBox box;final List<ChunkPos> footprint=new ArrayList<>();
         final List<BoundingBox> clips=new ArrayList<>();
-        int phase,chunk,scanColumn,scanY,clip;long changed;boolean reserved;long nextNotice;
-        Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace){
-            this.palace=palace;this.title=palace?"Дворец Сирина":"Великий маяк";
+        List<DragonMotherIslandPiece.CrystalPlacement> dragonCrystals=List.of();int crystalIndex;
+        int phase,chunk,scanColumn,scanY,clip;java.util.function.IntFunction<BlockState> scanStates;long changed;boolean reserved;long nextNotice;
+        Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
+            this.palace=palace;this.dragon=dragon;this.title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
             this.force=force;
             this.source=source;this.w=source.getLevel();this.origin=origin.immutable();
-            arrival=origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
-            if(palace){
+            arrival=dragon?origin.offset(-70,1,-24):origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
+            if(dragon){
+                var p=new DragonMotherIslandPiece(origin,w.getSeed()^origin.asLong());piece=p;dragonCrystals=p.crystalPlacements();
+                columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualState(col,y);};
+            }else if(palace){
                 var p=new SirinPalacePiece(origin,w.getSeed()^origin.asLong());piece=p;
                 columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualState(col,y);};
             }else{
@@ -95,8 +102,8 @@ public final class LighthouseGenerationJobs {
             if(!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),origin.getY(),box.minZ()))||
                 !w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),origin.getY(),box.maxZ())))throw new IllegalArgumentException("Площадка выходит за границу мира.");
             if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalArgumentException("Площадка уже зарезервирована другой постройкой.");
-            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(palace?PALACE_ID:ID);
-            if(palace?!(structure instanceof SirinPalaceStructure):!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация: "+title);
+            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(dragon?DRAGON_ID:palace?PALACE_ID:ID);
+            if(dragon?!(structure instanceof DragonMotherIslandStructure):palace?!(structure instanceof SirinPalaceStructure):!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация: "+title);
             SiteFootprint.appendChunks(box,footprint);
             // Put the heart/arena chunk last, preventing the resident from spawning during most of construction.
             ChunkPos owner=new ChunkPos(origin);footprint.remove(owner);footprint.add(owner);
@@ -104,7 +111,7 @@ public final class LighthouseGenerationJobs {
                 clips.add(SiteFootprint.clip(cp,y,Math.min(y+7,box.maxY())));
             scanY=box.minY();
         }
-        String progress(){return title+": "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
+        String progress(){if(phase==3)return title+": кристаллы "+crystalIndex+"/"+dragonCrystals.size()+", изменено блоков: "+changed;return title+": "+(phase==0?"загрузка чанков ":phase==1?"проверка площадки ": "строительство ")+(phase==2?clip+"/"+clips.size():chunk+"/"+footprint.size())+", изменено блоков: "+changed;}
         void check(BlockPos pos,BlockState old,BlockState desired){
             if(old.equals(desired))return;
             if(w.getBlockEntity(pos)!=null||!replaceable(old,force))
@@ -125,6 +132,8 @@ public final class LighthouseGenerationJobs {
                         ChunkPos cp=footprint.get(chunk);
                         if(w.getChunkSource().getChunkNow(cp.x,cp.z)==null)throw new IllegalStateException("Подготовленный чанк недоступен.");
                         // References to neighboring structures are not physical collisions.
+                        if(dragon&&scanColumn==0&&scanY==box.minY()&&w.getChunkSource().getChunkNow(cp.x,cp.z).getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))
+                            throw new IllegalStateException("Обнаружена существующая структура в пределах острова.");
                         if(cp.equals(new ChunkPos(origin))&&scanColumn==0&&scanY==box.minY()){
                             var existing=w.getChunkSource().getChunkNow(cp.x,cp.z).getAllStarts().get(structure);
                             if(existing!=null&&existing.isValid())throw new IllegalStateException("В центральном чанке уже есть это сооружение.");
@@ -134,12 +143,13 @@ public final class LighthouseGenerationJobs {
                             int top=Math.min(box.maxY(),w.getHeight(Heightmap.Types.WORLD_SURFACE,x,z)-1);
                             if(scanY<=top){
                                 var pos=new BlockPos(x,scanY,z);
-                                var desired=columnStates.apply(x,z).apply(scanY);
+                                if(scanStates==null)scanStates=columnStates.apply(x,z);
+                                var desired=scanStates.apply(scanY);
                                 if(desired!=null)check(pos,w.getBlockState(pos),desired);
                                 scanY++;continue;
                             }
                         }
-                        scanY=box.minY();if(++scanColumn==256){scanColumn=0;chunk++;}
+                        scanY=box.minY();scanStates=null;if(++scanColumn==256){scanColumn=0;chunk++;}
                     }
                     if(chunk==footprint.size()){
                         if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка была занята во время подготовки.");
@@ -147,7 +157,7 @@ public final class LighthouseGenerationJobs {
                     }
                     return;
                 }
-                while(clip<clips.size()&&System.nanoTime()<deadline){
+                if(phase==2)while(clip<clips.size()&&System.nanoTime()<deadline){
                     BoundingBox c=clips.get(clip++);
                     ChunkPos cp=new ChunkPos(new BlockPos(c.minX(),origin.getY(),c.minZ()));
                     for(int x=Math.max(c.minX(),box.minX());x<=Math.min(c.maxX(),box.maxX());x++)
@@ -155,22 +165,34 @@ public final class LighthouseGenerationJobs {
                             var column=columnStates.apply(x,z);
                             for(int y=c.minY();y<=c.maxY();y++){
                                 var desired=column.apply(y);if(desired==null)continue;
+                                // Clear planned formation cells now, place the complete crystals only after all supports exist.
+                                if(dragon&&desired.is(LighthouseBlocks.CRYSTALS.get()))desired=Blocks.AIR.defaultBlockState();
                                 var pos=new BlockPos(x,y,z);var old=w.getBlockState(pos);
                                 if(old.equals(desired))continue;
                                 check(pos,old,desired);
-                                if(!w.setBlock(pos,desired,2))throw new IllegalStateException("Не удалось разместить блок: "+pos.toShortString());
+                                if(!w.setBlock(pos,desired,dragon?net.minecraft.world.level.block.Block.UPDATE_CLIENTS|net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE:2))throw new IllegalStateException("Не удалось разместить блок: "+pos.toShortString());
                                 changed++;
                             }
                         }
                 }
                 if(clip<clips.size())return;
+                if(dragon){
+                    phase=3;
+                    while(crystalIndex<dragonCrystals.size()&&System.nanoTime()<deadline){
+                        var formation=dragonCrystals.get(crystalIndex);
+                        if(!DragonMotherIslandPiece.placeCrystal(w,formation))throw new IllegalStateException("Не удалось установить кристалл в "+formation.root().toShortString());
+                        changed+=EndCrystalGeometry.count(formation.stage());crystalIndex++;
+                    }
+                    if(crystalIndex<dragonCrystals.size())return;
+                }
                 ChunkPos owner=new ChunkPos(origin);
                 var center=w.getChunkSource().getChunkNow(owner.x,owner.z);
                 if(center==null)throw new IllegalStateException("Центральный чанк недоступен.");
                 center.setStartForStructure(structure,new StructureStart(structure,owner,0,new PiecesContainer(List.of(piece))));
                 center.setUnsaved(true);
                 for(ChunkPos cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
-                ManualStructureRecords.get(w).replace(token,palace?"site/sirin_palace":"site/great_lighthouse",0,arrival,box);
+                ManualStructureRecords.get(w).replace(token,dragon?"site/dragon_mother_island":palace?"site/sirin_palace":"site/great_lighthouse",0,arrival,box);
+                if(dragon){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; гнездо: "+origin.offset(DragonMotherIslandPlan.ARENA_X,DragonMotherIslandPlan.ARENA_Y+1,DragonMotherIslandPlan.ARENA_Z).toShortString()+".");return;}
                 if(palace){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; покои: "+origin.above(SirinPalacePlan.ARENA_Y+1).toShortString()+".");return;}
                 var heart=origin.above(112);
                 boolean resident=w.getBlockEntity(heart) instanceof LighthouseCoreBlock.Tile tile&&tile.spawnGuardianForCommand(w);

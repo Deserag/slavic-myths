@@ -210,7 +210,28 @@ for lang, translations in langs.items():
 model(f"slavicmyths:item/{shard}")
 require("slavicmyths:end_crystal_block" in diamond, "crystal diamond tool tag")
 cluster_state = load(ASSETS / "blockstates/end_crystal_block.json")
-require(set(cluster_state.get("variants", {})) == {"tip_direction=up", "tip_direction=down"}, "natural ceiling and floor orientations")
+# Each of the 33 occupied stage/cell combinations must have exactly six mount variants.
+cluster_variants = cluster_state.get("multipart", [])
+counts = (1, 1, 4, 9, 18)
+orientations = (("up", "up", 0, 0), ("down", "up", 180, 0), ("up", "north", 90, 0),
+                ("up", "south", 90, 180), ("up", "east", 90, 90), ("up", "west", 90, 270))
+expected_variants = {
+    (str(stage), str(part), tip, mount, x, y,
+     "slavicmyths:block/" + ("end_crystal_block" if stage == 1 else f"end_crystal_stage_{stage}_part_{part}"))
+    for stage, count in enumerate(counts, 1) for part in range(count) for tip, mount, x, y in orientations
+}
+actual_variants = {
+    (entry["when"]["stage"], entry["when"]["part"], entry["when"]["tip_direction"], entry["when"]["mount"],
+     entry["apply"].get("x", 0), entry["apply"].get("y", 0), entry["apply"]["model"])
+    for entry in cluster_variants
+}
+require(len(cluster_variants) == len(expected_variants) and actual_variants == expected_variants, "crystal growth state and orientation coverage")
+for stage, count in enumerate(counts, 1):
+    for part in range(count):
+        name = "end_crystal_block" if stage == 1 else f"end_crystal_stage_{stage}_part_{part}"
+        elements = load(ASSETS / f"models/block/{name}.json")["elements"]
+        require(bool(elements) and all(all(0 <= a < b <= 16 for a, b in zip(e["from"], e["to"])) for e in elements), f"crystal cell geometry: {name}")
+
 cluster_model = load(ASSETS / "models/block/end_crystal_block.json")
 require(len(cluster_model.get("elements", [])) >= 3, "natural multi-crystal shape")
 cluster_loot = load(DATA / "loot_table/blocks/end_crystal_block.json")

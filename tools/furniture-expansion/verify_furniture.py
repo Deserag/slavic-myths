@@ -12,8 +12,10 @@ def read(path):
 def check():
     rows = [line.split("\t") for line in (A / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
     furniture = [row for row in rows if row[1] == "furniture"]
-    assert len(furniture) == 72 and len({row[0] for row in furniture}) == 72
-    assert [r[0] for r in furniture] == [w + "_" + k for k in KINDS for w in ("pine", "linden", *WOODS)]
+    assert len(furniture) == 89 and len({row[0] for row in furniture}) == 89
+    expected = [w + "_" + k for k in KINDS for w in ("pine", "linden", *WOODS, "crimson", "warped")]
+    expected.insert(11, "posad_throne")
+    assert [r[0] for r in furniture] == expected
     assert not any(r[1] == "decor" and r[0].endswith(tuple("_" + k for k in KINDS)) and r[0].startswith(("pine_", "linden_")) for r in rows)
     # Owner decision 31.10.2026: no charred_blackwood planks or furniture variants.
     excluded = {"charred_blackwood_" + kind for kind in KINDS}
@@ -56,7 +58,9 @@ def check():
                 model = val["model"].split(":", 1)[1].removeprefix("block/")
                 assert (A / "models/block" / (model + ".json")).is_file()
             model = read(A / "models/item" / (item + ".json"))
-            assert model["parent"] == "slavicmyths:block/" + item + ("_lower" if kind == "wardrobe" else "")
+            assert model["parent"] == ("slavicmyths:item/pine_wardrobe" if kind == "wardrobe" else "slavicmyths:block/" + item)
+            if kind in ("bedside_cabinet", "shelf", "weapon_rack"):
+                assert model["display"]["gui"]["rotation"] == [30, 225, 0]
             actual = read(D / "recipe" / (item + ".json"))
             baseline = read(D / "recipe" / ("pine_" + kind + ".json"))
             assert actual["type"] == baseline["type"] == "minecraft:crafting_shaped"
@@ -70,6 +74,6 @@ def check():
             assert entry["name"] == "slavicmyths:" + item
             if kind == "wardrobe":
                 assert entry["conditions"][0]["properties"]["half"] == "lower"
-    print("FURNITURE_369_OFFLINE_PASS variants=56 total_furniture=72 java_build=NOT_RUN game_starts=0")
+    print("FURNITURE_369_OFFLINE_PASS variants=56 total_furniture=89 java_build=NOT_RUN game_starts=0")
 if __name__ == "__main__":
     check()

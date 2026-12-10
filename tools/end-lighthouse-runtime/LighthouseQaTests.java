@@ -24,6 +24,77 @@ import org.slavicmyths.worldgen.StructureCandidates;
 public final class LighthouseQaTests {
     private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
 
+    private static final class MotherCombatConnection extends net.minecraft.network.Connection{
+        private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();
+        MotherCombatConnection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}
+        @Override public io.netty.channel.Channel channel(){return channel;}
+    }
+    private static final class MotherCombatListener extends net.minecraft.server.network.ServerGamePacketListenerImpl{
+        MotherCombatListener(net.minecraft.server.level.ServerPlayer p){super(p.getServer(),new MotherCombatConnection(),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet){}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet,net.minecraft.network.PacketSendListener listener){}
+    }
+    /** Actual native casts against a connected-to-level survival fixture, armor and apple buffs. */
+    private static void motherCombatPressure(net.minecraft.server.level.ServerLevel w,org.slavicmyths.entity.boss.end.dragonmother.MotherDragon mother){
+        var p=new net.minecraft.server.level.ServerPlayer(w.getServer(),w,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"MotherCombatQA"),net.minecraft.server.level.ClientInformation.createDefault());
+        p.connection=new MotherCombatListener(p);
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.setNoGravity(true);
+        p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+        p.setHealth(200);
+        p.moveTo(mother.getX(),mother.getY(),mother.getZ()+2.8,180,0);
+        w.addNewPlayer(p);
+        try{
+            for(int i=0;i<65;i++){p.tick();p.doTick();}
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(Items.DIAMOND_HELMET));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(Items.DIAMOND_CHESTPLATE));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(Items.DIAMOND_LEGGINGS));
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(Items.DIAMOND_BOOTS));
+            // Equipment modifiers are refreshed by a real entity tick, not by setItemSlot alone.
+            p.tick();p.doTick();
+            check(p.getArmorValue()>=20,"diamond armor attributes active: "+p.getArmorValue());
+            var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
+            var absorption=net.minecraft.world.effect.MobEffects.ABSORPTION;
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(resistance,1200,0));
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(absorption,1200,3));
+            p.setAbsorptionAmount(16);
+            p.setHealth(200);
+            var begin=mother.getClass().getDeclaredMethod("begin",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.class,net.minecraft.server.level.ServerPlayer.class);begin.setAccessible(true);
+            var cast=mother.getClass().getDeclaredMethod("cast",net.minecraft.server.level.ServerLevel.class);cast.setAccessible(true);
+            var field=mother.getClass().getDeclaredField("AGE");field.setAccessible(true);
+            @SuppressWarnings("unchecked") var age=(net.minecraft.network.syncher.EntityDataAccessor<Integer>)field.get(null);
+            float total=0;
+            for(var skill:new org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill[]{
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.AXE,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.HAMMER,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.LIGHT,
+                org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.DARK}){
+                p.moveTo(mother.getX(),mother.getY(),mother.getZ()+2.8,180,0);p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.invulnerableTime=0;
+                float before=p.getHealth()+p.getAbsorptionAmount();
+                begin.invoke(mother,w,skill,p);
+                for(int tick=1;tick<=skill.duration;tick++){
+                    mother.getEntityData().set(age,tick);
+                    if(p.invulnerableTime>0)p.invulnerableTime--;
+                    cast.invoke(mother,w);
+                    if(tick<12)check(p.getHealth()+p.getAbsorptionAmount()==before,"damage before windup "+skill);
+                }
+                float loss=before-p.getHealth()-p.getAbsorptionAmount();
+                check(loss>0,"armored survival player received no damage from "+skill);
+                total+=loss;
+                System.out.println("MOTHER_DRAGON_NATIVE_HIT "+skill+" effectiveLoss="+loss+" health="+p.getHealth()+" absorption="+p.getAbsorptionAmount());
+            }
+            check(total>16&&p.getHealth()<200,"attacks must exhaust enchanted apple absorption and affect health: "+total);
+            check(p.isAlive(),"fixture must remain alive for autonomous selection");
+            var ready=mother.getClass().getDeclaredField("ready");ready.setAccessible(true);java.util.Arrays.fill((long[])ready.get(mother),0);
+            var rest=mother.getClass().getDeclaredField("rest");rest.setAccessible(true);rest.setInt(mother,0);
+            p.moveTo(mother.getX(),mother.getY(),mother.getZ()+3,180,0);
+            mother.aiStep();
+            check(mother.skill()!=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.IDLE,"autonomous attack selection");
+            System.out.println("MOTHER_DRAGON_COMBAT_PASS armored survival, apple absorption, physical/magic hits, autonomous selection, total="+total);
+        }catch(ReflectiveOperationException ex){throw new GameTestAssertException("Mother combat fixture: "+ex);}
+        finally{w.removePlayerImmediately(p,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);}
+    }
+
     @GameTest(template="empty",timeoutTicks=200)
     public static void sirinGuardBlockedPatrol(GameTestHelper t){
         var w=t.getLevel();
@@ -109,7 +180,7 @@ public final class LighthouseQaTests {
             check(tile.spawnGuardianForCommand(w),"manual owner creates guardian without survival player");
             check(tile.spawnGuardianForCommand(w),"repeat command spawn idempotent");
             var residents=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian.class,box).stream().filter(e->!before.contains(e.getUUID())).toList();
-            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2000,"one bound manual guardian");
+            check(residents.size()==1&&residents.getFirst().bound()&&residents.getFirst().getHealth()==2700&&residents.getFirst().getMaxHealth()==2700,"one bound manual guardian");
             check(residents.getFirst().home().equals(arena),"manual guardian home");
             System.out.println("LIGHTHOUSE_MANUAL_RESIDENT_PASS Overworld central heart creates exactly one neutral guardian independently of survival players");
         }finally{
@@ -159,6 +230,272 @@ public final class LighthouseQaTests {
         check(!world.getBlockState(pos).getValue(LighthouseCoreBlock.MONUMENT),"crafted heart must not spawn great rings");
         System.out.println("LIGHTHOUSE_QA_PASS native loot 512 rolls, Fortune 0..3, Silk Touch, mining tier, both orientations and crafted heart");
         t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void growingCrystalFormation(GameTestHelper t){
+        var world=t.getLevel();
+        var root=t.absolutePos(new BlockPos(2,2,2));
+        var block=(GrowingEndCrystalBlock)LighthouseBlocks.CRYSTALS.get();
+        var pick=new ItemStack(Items.DIAMOND_PICKAXE);
+        for(var direction:Direction.values()){
+            var old=new java.util.LinkedHashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            var support=root.relative(direction.getOpposite());
+            old.put(support,world.getBlockState(support));
+            for(int i=0;i<18;i++){
+                var p=root.offset(EndCrystalGeometry.offset(i,direction));
+                old.putIfAbsent(p,world.getBlockState(p));
+            }
+            try{
+                for(var p:old.keySet())world.setBlock(p,Blocks.AIR.defaultBlockState(),3);
+                world.setBlock(support,Blocks.END_STONE.defaultBlockState(),3);
+                var state=block.defaultBlockState().setValue(GrowingEndCrystalBlock.TIP,direction==Direction.DOWN?Direction.DOWN:Direction.UP)
+                    .setValue(GrowingEndCrystalBlock.MOUNT,direction.getAxis().isHorizontal()?direction:Direction.UP);
+                check(state.canSurvive(world,root),"support "+direction);
+                world.setBlock(root,state,3);
+                check(block.growTo(world,root,2,null),"stage 2 "+direction);
+                var obstacle=root.offset(EndCrystalGeometry.offset(1,direction));
+                world.setBlock(obstacle,Blocks.DIAMOND_BLOCK.defaultBlockState(),3);
+                check(!block.growTo(world,root,3,null),"obstruction must reject growth");
+                check(world.getBlockState(root).getValue(GrowingEndCrystalBlock.STAGE)==2&&world.getBlockState(obstacle).is(Blocks.DIAMOND_BLOCK),"failed growth is atomic");
+                world.removeBlock(obstacle,false);
+                for(int stage=3;stage<=5;stage++){
+                    check(block.growTo(world,root,stage,null),"growth "+direction+" "+stage);
+                    var core=world.getBlockState(root);
+                    var drops=Block.getDrops(core,world,root,null,null,pick);
+                    check(drops.size()==1&&drops.getFirst().is(block.asItem())&&drops.getFirst().getCount()==stage,"single anchor loot "+stage);
+                    var unique=new java.util.HashSet<BlockPos>();
+                    for(int i=0;i<EndCrystalGeometry.count(stage);i++){
+                        var at=root.offset(EndCrystalGeometry.offset(i,direction));
+                        check(unique.add(at),"duplicate cell");
+                        var cell=world.getBlockState(at);
+                        check(cell.is(block)&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getValue(GrowingEndCrystalBlock.STAGE)==stage,"cell state "+direction+" "+i);
+                        check(cell.getLightEmission()==EndCrystalGeometry.light(stage)&&!cell.getShape(world,at).isEmpty(),"cell light/shape "+i);
+                        if(i!=0)check(Block.getDrops(cell,world,at,null,null,pick).isEmpty(),"satellite must not drop");
+                    }
+                }
+                check(!block.growTo(world,root,6,null),"growth cap");
+                world.removeBlock(root,false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"anchor removal orphan "+i);
+                world.setBlock(root,state,3);
+                check(block.growTo(world,root,5,null),"server generator growth");
+                world.removeBlock(root.offset(EndCrystalGeometry.offset(17,direction)),false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"satellite removal orphan "+i);
+                if(direction==Direction.UP||direction==Direction.DOWN){
+                    check(DragonMotherIslandPiece.placeCrystal(world,new DragonMotherIslandPiece.CrystalPlacement(root,5,direction)),
+                        "manual island crystal pass "+direction);
+                }else{
+                    world.setBlock(root,state,3);
+                    check(block.growTo(world,root,5,null),"support removal fixture");
+                }
+                world.removeBlock(support,false);
+                for(int i=0;i<18;i++)check(!world.getBlockState(root.offset(EndCrystalGeometry.offset(i,direction))).is(block),"support removal orphan "+i);
+            }finally{
+                if(world.getBlockState(root).is(block))world.removeBlock(root,false);
+                for(var e:old.entrySet())world.setBlock(e.getKey(),e.getValue(),3);
+            }
+        }
+        System.out.println("END_CRYSTAL_GROWTH_PASS all six mounts, stage/size/light, obstruction, single loot, anchor/support cleanup");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void endDragonFamilyProfiles(GameTestHelper t){
+        var w=t.getLevel();var root=t.absolutePos(new BlockPos(2,2,2));
+        var type=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get();
+        var counts=new int[3];
+        for(int roll=0;roll<100;roll++)counts[org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.weighted(roll).id]++;
+        check(java.util.Arrays.equals(counts,new int[]{50,35,15}),"spawn egg probability contract");
+        var seen=new java.util.HashSet<Integer>();
+        for(int i=0;i<120;i++){
+            var mob=type.create(w);check(mob!=null,"dragon entity registry");
+            mob.moveTo(root.getX()+.5,root.getY(),root.getZ()+.5,0,0);
+            mob.getRandom().setSeed(i*341873128712L+568);
+            mob.finalizeSpawn(w,w.getCurrentDifficultyAt(root),net.minecraft.world.entity.MobSpawnType.SPAWN_EGG,null);
+            seen.add(mob.profile().id);
+            check(mob.getHealth()==mob.profile().health&&mob.getMaxHealth()==mob.profile().health,"profile spawn HP");
+            mob.discard();
+        }
+        check(seen.size()==3,"all three profiles from egg spawn initialization");
+        for(var profile:org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.values()){
+            var mob=type.create(w);check(mob!=null,"dragon create");
+            mob.moveTo(root.getX()+.5,root.getY(),root.getZ()+.5,0,0);mob.configure(profile,root);
+            check(mob.getParts().length==6&&mob.isMultipartEntity(),"multipart parts");
+            check(Math.abs(mob.getBbWidth()-1.7F*profile.scale())<.01,"scaled collision");
+            check(mob.getParts()[4].isPickable()==profile.winged(),"wing hitbox on winged only");
+            check(!mob.flying()&&!mob.isNoGravity(),"initial ground state");
+            if(!profile.winged())check(!mob.tryTakeOff(w),"wingless cannot take off");
+            mob.setHealth(profile.health-13);
+            var saved=mob.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            var loaded=type.create(w);loaded.load(saved);
+            check(loaded.profile()==profile&&loaded.home().equals(root),"profile/home saved");
+            check(loaded.getHealth()==profile.health-13&&loaded.getMaxHealth()==profile.health,"health persisted");
+            check(!loaded.hurt(w.damageSources().mobAttack(mob),10),"family immunity");
+            mob.discard();loaded.discard();
+        }
+        System.out.println("END_DRAGON_FAMILY_PASS three egg profiles, 50/35/15, HP/size, multipart, no young flight, saved home/health, family immunity");
+        t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeDragonMotherIsland(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var registered=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","dragon_mother_island"));
+        check(registered instanceof DragonMotherIslandStructure,"dragon island registry");
+        var src=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2);
+        var dispatcher=world.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate dragon_mother_island","slavicmyths dev generate dragon_mother_island 5000 145 5000","slavicmyths dev generate dragon_mother_island force 5000 145 5000"}){
+            var parsed=dispatcher.parse(command,src);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"manual command "+command);
+        }
+        var structure=(DragonMotherIslandStructure)registered;
+        var placement=StructureCandidates.placement(world,structure);check(placement!=null,"native random spread");
+        var generator=world.getChunkSource().getGenerator();
+        int sampled=0;
+        for(int ring=0;ring<=12;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
+            if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
+            var cp=placement.getPotentialStructureChunk(world.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+            if(!placement.applyAdditionalChunkRestrictions(cp.x,cp.z,world.getSeed()))continue;
+            sampled++;
+            var c=new Structure.GenerationContext(world.registryAccess(),generator,generator.getBiomeSource(),
+                world.getChunkSource().randomState(),world.getStructureManager(),world.getSeed(),cp,world,structure.biomes()::contains);
+            if(structure.findGenerationPoint(c).isEmpty())continue;
+            var chunk=world.getChunk(cp.x,cp.z);var start=chunk.getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"accepted native start missing "+cp);
+            var piece=(DragonMotherIslandPiece)start.getPieces().getFirst();
+            var origin=piece.origin();
+            check(piece.formationCount()>=20,"planned crystal formations "+piece.formationCount());
+            var floor=new BlockPos[]{origin,origin.offset(-30,0,0),origin.offset(0,0,30),origin.offset(44,57,0),
+                origin.offset(-70,0,-24),origin.offset(-108,9,-32),origin.offset(-48,-18,-8)};
+            for(var at:floor){
+                world.getChunk(at.getX()>>4,at.getZ()>>4);
+                check(!world.getBlockState(at).isAir(),"missing physical island floor "+at);
+            }
+            for(var at:new BlockPos[]{origin.above(20),origin.offset(0,6,30),origin.offset(44,64,0),origin.offset(-48,-12,-8)}){
+                world.getChunk(at.getX()>>4,at.getZ()>>4);
+                check(world.isEmptyBlock(at),"blocked cavity "+at);
+            }
+            var crystal=origin.offset(17,1,-11);
+            world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
+            var state=world.getBlockState(crystal);
+            check(state.is(LighthouseBlocks.CRYSTALS.get())&&state.getValue(GrowingEndCrystalBlock.STAGE)==5,"missing generated giant crystal");
+            for(int i=0;i<18;i++){
+                var at=crystal.offset(EndCrystalGeometry.offset(i,Direction.UP));var cell=world.getBlockState(at);
+                check(cell.is(LighthouseBlocks.CRYSTALS.get())&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getLightEmission()==15,"incomplete native crystal "+i);
+            }
+            var ceilingCrystal=origin.offset(-12,42,4);
+            world.getChunk(ceilingCrystal.getX()>>4,ceilingCrystal.getZ()>>4);
+            var ceilingState=world.getBlockState(ceilingCrystal);
+            check(ceilingState.is(LighthouseBlocks.CRYSTALS.get())&&ceilingState.getValue(GrowingEndCrystalBlock.STAGE)==5
+                &&ceilingState.getValue(GrowingEndCrystalBlock.TIP)==Direction.DOWN,"native hanging giant crystal");
+            check(ceilingState.canSurvive(world,ceilingCrystal),"native hanging crystal support");
+            for(int i=0;i<18;i++){
+                var at=ceilingCrystal.offset(EndCrystalGeometry.offset(i,Direction.DOWN));var cell=world.getBlockState(at);
+                check(cell.is(LighthouseBlocks.CRYSTALS.get())&&cell.getValue(GrowingEndCrystalBlock.PART)==i&&cell.getLightEmission()==15,"incomplete hanging crystal "+i);
+            }
+            var roof=origin.offset(16,41,34);
+            world.getChunk(roof.getX()>>4,roof.getZ()>>4);
+            check(!world.isEmptyBlock(roof),"continuous natural roof");
+            int[] residents=new int[3];int total=0;
+            for(var post:org.slavicmyths.entity.creatures.end.dragon.EndDragonPopulation.POSTS){
+                var at=origin.offset(post.x(),post.y(),post.z());
+                for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                    world.getChunk((at.getX()>>4)+dx,(at.getZ()>>4)+dz);
+                var resident=org.slavicmyths.entity.creatures.end.dragon.EndDragonPopulation.createResident(world,origin,post);
+                if(resident!=null){
+                    check(resident.profile()==post.profile()&&resident.spawnSpaceClear(world),"resident profile/clearance "+post.id());
+                    residents[resident.profile().id]++;total++;
+                    if(resident.profile().winged()&&post.id()==13){
+                        check(resident.tryTakeOff(world),"adult takeoff in actual chamber");
+                        check(resident.flying()&&resident.isNoGravity(),"flight state");
+                    }
+                    resident.discard();
+                }
+            }
+            // Exercise full-sized flight above the actual nest. A block intersecting only
+            // the extended wing must prevent pure vertical movement (the body itself is clear).
+            var air=origin.offset(44,80,0);
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                world.getChunk((air.getX()>>4)+dx,(air.getZ()>>4)+dz);
+            var adult=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get().create(world);
+            check(adult!=null,"adult flight fixture");
+            var obstruction=air.offset(8,5,0);
+            var oldObstruction=world.getBlockState(obstruction);
+            try{
+                check(oldObstruction.isAir(),"flight fixture starts clear");
+                adult.moveTo(air.getX()+.5,air.getY(),air.getZ()+.5,0,0);
+                adult.configure(org.slavicmyths.entity.creatures.end.dragon.EndDragonProfile.ADULT,air);
+                check(adult.tryTakeOff(world),"open-air wing clearance");
+                world.setBlock(obstruction,Blocks.END_STONE.defaultBlockState(),3);
+                double before=adult.getY();
+                adult.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(0,1,0));
+                check(Math.abs(adult.getY()-before)<.001,"vertical motion must not cross wing-only obstruction");
+                world.removeBlock(obstruction,false);
+                adult.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(0,1,0));
+                check(adult.getY()>before+.9,"clear vertical flight");
+                var nbt=adult.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+                var restored=org.slavicmyths.entity.creatures.end.dragon.EndDragonContent.TYPE.get().create(world);
+                check(restored!=null,"restore flying dragon");
+                try{
+                    restored.load(nbt);
+                    check(restored.flying()&&restored.isNoGravity()&&restored.home().equals(air),"saved flight and anchor");
+                }finally{restored.discard();}
+            }finally{
+                adult.discard();world.setBlock(obstruction,oldObstruction,3);
+            }
+            System.out.println("END_DRAGON_FLIGHT_PASS vertical wing collision, clear flight, saved flight state");
+            check(total>=12&&residents[0]>=6&&residents[1]>=3&&residents[2]>=2,
+                "resident post clearance "+java.util.Arrays.toString(residents));
+            System.out.println("END_DRAGON_POSTS_PASS actual island clear resident positions "+java.util.Arrays.toString(residents));
+            // Exercise the nonlethal boss on the real island, including the actual phase-II rig state.
+            var motherType=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonContent.TYPE.get();
+            var mother=motherType.create(world);check(mother!=null,"mother entity registered");
+            var bossHome=origin.offset(68,58,0);
+            for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)world.getChunk((bossHome.getX()>>4)+dx,(bossHome.getZ()>>4)+dz);
+            mother.moveTo(bossHome.getX()+.5,bossHome.getY(),bossHome.getZ()+.5,0,0);mother.setHome(bossHome);
+            try{
+                check(mother.getHealth()==3600&&mother.getMaxHealth()==3600,"uncapped 3600 HP");
+                check(mother.phase()==1&&!mother.dragon()&&Math.abs(mother.getBbHeight()-3.5F)<.01,"human rig");
+                check(mother.getParts().length==12&&!mother.getParts()[0].isPickable(),"human does not expose dragon parts");
+                var attacker=net.neoforged.neoforge.common.util.FakePlayerFactory.get(world,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"MotherDragonQA"));
+                attacker.moveTo(bossHome.getX()+.5,bossHome.getY(),bossHome.getZ()+4.5,0,0);
+                attacker.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                check(world.addFreshEntity(mother),"boss fixture add");
+                attacker.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10)&&mother.getHealth()<3600&&!mother.fighting(),"creative damage accepted, no combat target");
+                mother.invulnerableTime=0;
+                attacker.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10)&&mother.fighting(),"player attack activates neutral mother");
+                var bone=org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.spawn(mother,world,attacker.position(),
+                    org.slavicmyths.entity.boss.end.dragonmother.MotherBoneConstruct.HANDS,45);
+                check(bone!=null&&bone.isPickable(),"destructible bone hands registered");
+                check(bone.hurt(world.damageSources().playerAttack(attacker),25)&&!bone.isRemoved(),"phase one bone durability");
+                check(bone.hurt(world.damageSources().playerAttack(attacker),1)&&bone.isRemoved(),"bone breaks at 26 HP");
+                motherCombatPressure(world,mother);
+                mother.setHealth(2700);
+                for(int i=0;i<70;i++)mother.aiStep();
+                check(mother.phase()==2&&mother.dragon()&&mother.getParts()[0].isPickable(),"phase two transition");
+                mother.setHealth(1800);mother.aiStep();check(mother.phase()==3,"phase three");
+                mother.setHealth(900);mother.aiStep();check(mother.phase()==4,"phase four");
+                attacker.moveTo(mother.getX()+4,mother.getY(),mother.getZ(),0,0);
+                mother.invulnerableTime=0;
+                check(mother.hurt(world.damageSources().playerAttack(attacker),10000),"lethal-sized survival attack accepted");
+                for(int i=0;i<70;i++)mother.aiStep();
+                check(mother.getHealth()==150&&mother.passed()&&!mother.dragon()&&!mother.flying()&&!mother.fighting(),"nonlethal return");
+                check(!mother.hurt(world.damageSources().generic(),1000),"post-victory invulnerability");
+                var nbt=mother.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+                var restored=motherType.create(world);check(restored!=null,"mother reload fixture");
+                try{restored.load(nbt);check(restored.passed()&&restored.getHealth()==150&&!restored.dragon()&&restored.home().equals(bossHome),"victory persisted");}
+                finally{restored.discard();}
+            }finally{mother.discard();}
+            System.out.println("MOTHER_DRAGON_PASS HP 3600/150, 4 phases, forms, multipart, player damage, destructible bones, nonlethal yield and saved victory");
+            check(start.getBoundingBox().maxY()<world.getMaxBuildHeight(),"island outside world");
+            System.out.println("DRAGON_MOTHER_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+origin+" formations="+piece.formationCount());
+            t.succeed();return;
+        }
+        throw new GameTestAssertException("No accepted dragon island in bounded 25x25 grid seed="+world.getSeed()+" sampled="+sampled);
     }
 
     @GameTest(template="empty",timeoutTicks=2400)

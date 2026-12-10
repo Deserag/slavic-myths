@@ -103,3 +103,6 @@ runpy.run_path(str(__import__("pathlib").Path(__file__).with_name("kitchen_resou
 # Preserve owner-reported decor fixes after this historical pipeline.
 from decor108_assets import apply as apply_decor108
 apply_decor108()
+
+from furniture_inventory_visuals import apply as apply_furniture_inventory_visuals
+apply_furniture_inventory_visuals()

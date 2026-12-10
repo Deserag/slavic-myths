@@ -22,8 +22,9 @@ public final class LighthouseBlocks {
     public static final DeferredHolder<Block, Block> CORE = add("great_lighthouse_core",
         () -> new LighthouseCoreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).strength(5F, 12F).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 15)));
     public static final DeferredHolder<Block, Block> CRYSTALS = add("end_crystal_block",
-        () -> new SilentStoneGrowthBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK)
-            .noOcclusion().strength(2F, 4F).requiresCorrectToolForDrops().lightLevel(s -> 10)));
+        () -> new GrowingEndCrystalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK)
+            .noOcclusion().strength(2F, 4F).requiresCorrectToolForDrops().randomTicks()
+            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).lightLevel(GrowingEndCrystalBlock::light)));
     public static final DeferredHolder<Item, Item> SHARD = ModItems.ITEMS.register("end_crystal_shard",
         () -> new Item(new Item.Properties()));
 

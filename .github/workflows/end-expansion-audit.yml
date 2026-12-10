@@ -1,7 +1,7 @@
 name: End expansion verification
 on:
   push:
-    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna]
+    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,18 @@ jobs:
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
         run: bash tools/refactoring/end/verify.sh
+      - name: Dragon Mother island layout contracts
+        if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
+        run: |
+          mkdir -p build/dragon-mother-plan-qa
+          javac -d build/dragon-mother-plan-qa src/main/java/org/slavicmyths/world/dimensions/end/DragonMotherIslandPlan.java tools/dragon-mother-qa/DragonMotherIslandCheck.java
+          java -cp build/dragon-mother-plan-qa org.slavicmyths.world.dimensions.end.DragonMotherIslandCheck
+      - name: Mother Dragon contextual attack contracts
+        if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
+        run: |
+          mkdir -p build/dragon-attack-qa
+          javac -d build/dragon-attack-qa src/main/java/org/slavicmyths/entity/boss/end/dragonmother/MotherDragonRules.java src/main/java/org/slavicmyths/entity/boss/end/dragonmother/MotherDragonAttackAI.java tools/dragon-mother-qa/MotherDragonAttackCheck.java
+          java -cp build/dragon-attack-qa org.slavicmyths.entity.boss.end.dragonmother.MotherDragonAttackCheck
   native-build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -44,5 +56,5 @@ jobs:
       - name: Native NeoForge compilation and resource packaging
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Native Great Lighthouse and crystal loot smoke test
-        if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main'
+        if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main' || github.ref_name == 'feature/end-dragon-mother'
         run: ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PlighthouseQaDir=work/end-lighthouse-qa/ci -PlighthouseQaSeed=20261024 --console=plain

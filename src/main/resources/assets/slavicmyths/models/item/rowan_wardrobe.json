@@ -1,3 +1,8 @@
 {
-  "parent": "slavicmyths:block/rowan_wardrobe_lower"
+  "parent": "slavicmyths:item/pine_wardrobe",
+  "textures": {
+    "wood": "slavicmyths:block/rowan_planks",
+    "beam": "slavicmyths:block/rowan_stripped_log",
+    "particle": "slavicmyths:block/rowan_planks"
+  }
 }

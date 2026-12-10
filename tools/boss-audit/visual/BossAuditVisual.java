@@ -33,6 +33,12 @@ public final class BossAuditVisual {
   for(int x=36;x<=164;x++)for(int z=36;z<=164;z++)w.setBlock(new BlockPos(x,69,z),Blocks.STONE.defaultBlockState(),2);
   target=AuditPlayers.create(w,"VisualPoseTarget");target.setGameMode(GameType.SURVIVAL);target.getAbilities().invulnerable=true;target.setNoGravity(true);target.setPos(100,72,106);w.addNewPlayer(target);
   for(String id:System.getProperty("bossaudit.ids").split(",")){
+   if(id.equals("mother_of_dragons")){
+    for(String mode:new String[]{"mother_1_IDLE","mother_1_AXE","mother_1_HAMMER","mother_1_COMBO"})for(String view:new String[]{"front","right"})SHOTS.add(new Shot(id,view,7,mode));
+    for(int phase=2;phase<=4;phase++)for(String view:new String[]{"front","right","back","top","bottom","threequarter"})SHOTS.add(new Shot(id,view,phase==4?36:33,"mother_"+phase+"_FLY"));
+    for(String mode:new String[]{"mother_2_GROUND","mother_3_JAWS","mother_4_WINGS"})SHOTS.add(new Shot(id,"threequarter",30,mode));
+    continue;
+   }
    if(Boolean.getBoolean("bossaudit.posesOnly")){int[] actions=switch(id){case "gneteya"->new int[]{1,2,3,4,5};case "tryaseya"->new int[]{6,7,8,9,10};case "agneya"->new int[]{1};case "ledeya"->new int[]{0,1,2};case "lomeya"->new int[]{1,2,3,4,5};default->new int[]{1,2,3,4,5,6,7,8,9};};for(int a:actions)for(int f:new int[]{1,8,14})for(String view:new String[]{"front","right"})SHOTS.add(new Shot(id,view,8,"pose_"+a+"_"+f));continue;}
    if(Boolean.getBoolean("bossaudit.performance")){for(int n:new int[]{0,1,5,10})SHOTS.add(new Shot(id,"front",16,"performance_"+n));continue;}
    if(Boolean.getBoolean("bossaudit.metadataOnly")){SHOTS.add(new Shot(id,"front",8,"model_metadata"));continue;}
@@ -105,8 +111,22 @@ public final class BossAuditVisual {
     }
    }
   }
-  double radius=actor.getBbWidth()/2.,h=actor.getBbHeight(),x=100,z=100,y=70+h*.5,d=radius+shot.distance,tx=x,ty=y,tz=z;
-  switch(shot.view){case "back"->z-=d;case "left"->x-=d;case "right"->x+=d;case "top"->y=70+h+shot.distance;case "head"->{z+=radius+3;y=70+h*.88;ty=y;}case "body"->{z+=radius+3;y=70+h*.45;ty=y;}default->z+=d;}
+  if(actor instanceof org.slavicmyths.entity.boss.end.dragonmother.MotherDragon mother&&shot.mode.startsWith("mother_")){
+    var bits=shot.mode.split("_");int phase=Integer.parseInt(bits[1]);String pose=bits[2];
+    var nbt=mother.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+    nbt.putInt("MotherPhase",phase);nbt.putBoolean("MotherDragonForm",phase>1);nbt.putBoolean("MotherAir",phase>1&&!pose.equals("GROUND"));
+    nbt.putFloat("Health",switch(phase){case 1->3600F;case 2->2600F;case 3->1700F;default->800F;});
+    mother.load(nbt);mother.setNoAi(true);mother.setNoGravity(true);mother.moveTo(100,phase>1&&!pose.equals("GROUND")?84:70,100,0,0);
+    if(!Set.of("FLY","GROUND").contains(pose)){
+      var type=mother.getClass();var skill=org.slavicmyths.entity.boss.end.dragonmother.MotherDragonRules.Skill.valueOf(pose);
+      var action=type.getDeclaredMethod("action",skill.getClass());action.setAccessible(true);action.invoke(mother,skill);
+      var field=type.getDeclaredField("AGE");field.setAccessible(true);
+      @SuppressWarnings("unchecked") var accessor=(net.minecraft.network.syncher.EntityDataAccessor<Integer>)field.get(null);
+      mother.getEntityData().set(accessor,pose.equals("COMBO")?40:pose.equals("HAMMER")?25:20);
+    }
+  }
+  double radius=actor.getBbWidth()/2.,h=actor.getBbHeight(),x=100,z=100,y=actor.getY()+h*.5,d=radius+shot.distance,tx=x,ty=y,tz=z;
+  switch(shot.view){case "back"->z-=d;case "left"->x-=d;case "right"->x+=d;case "top"->y=actor.getY()+h+shot.distance;case "bottom"->y=actor.getY()-10;case "threequarter"->{x+=d*.72;z+=d*.72;y+=d*.22;}case "head"->{z+=radius+3;y=70+h*.88;ty=y;}case "body"->{z+=radius+3;y=70+h*.45;ty=y;}default->z+=d;}
   var p=s.getPlayerList().getPlayers().getFirst();double dx=tx-x,dz=tz-z,dy=ty-y;p.teleportTo(w,x,y-p.getEyeHeight(),z,(float)Math.toDegrees(Math.atan2(-dx,dz)),(float)-Math.toDegrees(Math.atan2(dy,Math.hypot(dx,dz))));prepared=true;
  }
  @SubscribeEvent public static void tick(ClientTickEvent.Post e){if(finished)return;try{
@@ -120,7 +140,7 @@ public final class BossAuditVisual {
   if(index<0){index=0;next();}if(prepared)age++;
  }catch(Throwable ex){ex.printStackTrace();finish(ex.toString());}}
  static void next(){prepared=false;age=0;if(index==SHOTS.size()){finish(null);return;}var mc=Minecraft.getInstance();mc.getEntityRenderDispatcher().setRenderHitBoxes(SHOTS.get(index).mode.equals("hitboxes"));mc.getSingleplayerServer().execute(()->{try{prepare(SHOTS.get(index));}catch(Throwable ex){error=ex.toString();ex.printStackTrace();}});}
- @SubscribeEvent public static void render(RenderFrameEvent.Post e){if(finished||!ready||!prepared||index<0)return;try{var shot=SHOTS.get(index);int wait=(shot.mode.equals("controlled_attack_pose")||shot.mode.startsWith("pose_"))?2:shot.mode.equals("death")||shot.mode.equals("hurt")?5:25;if(shot.mode.startsWith("performance_"))wait=60;if(age<wait)return;if(shot.mode.startsWith("performance_")){long now=System.nanoTime();if(lastFrame!=0)frameIntervals.add(now-lastFrame);lastFrame=now;if(frameIntervals.size()<120)return;}var mc=Minecraft.getInstance();var rendered=mc.level.getEntity(actor.getId()) instanceof Mob mob?mob:null;if(shot.mode.startsWith("pose_")&&!clientPoseMatches(shot,rendered)&&age<40)return;String file=String.format("%04d-%s-%s-d%.0f-%s.png",index,shot.id,shot.view,shot.distance,shot.mode);try(var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(out().resolve(file));}
+ @SubscribeEvent public static void render(RenderFrameEvent.Post e){if(finished||!ready||!prepared||index<0)return;try{var shot=SHOTS.get(index);int wait=(shot.mode.equals("controlled_attack_pose")||shot.mode.startsWith("pose_"))?2:shot.mode.equals("death")||shot.mode.equals("hurt")?5:25;if(shot.mode.startsWith("performance_"))wait=60;if(age<wait)return;if(shot.mode.startsWith("performance_")){long now=System.nanoTime();if(lastFrame!=0)frameIntervals.add(now-lastFrame);lastFrame=now;if(frameIntervals.size()<120)return;}var mc=Minecraft.getInstance();var rendered=mc.level.getEntity(actor.getId()) instanceof Mob mob?mob:null;if(shot.mode.startsWith("mother_")){if(!(rendered instanceof org.slavicmyths.entity.boss.end.dragonmother.MotherDragon mother)){if(age<120)return;throw new IllegalStateException("Mother Dragon missing from client");}int phase=Integer.parseInt(shot.mode.split("_")[1]);if(mother.phase()!=phase){if(age<120)return;throw new IllegalStateException("Mother Dragon phase not synchronized");}}if(shot.mode.startsWith("pose_")&&!clientPoseMatches(shot,rendered)&&age<40)return;String file=String.format("%04d-%s-%s-d%.0f-%s.png",index,shot.id,shot.view,shot.distance,shot.mode);try(var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(out().resolve(file));}
   var row=new JsonObject();row.addProperty("file",file);row.addProperty("id",shot.id);row.addProperty("view",shot.view);row.addProperty("camera_distance_beyond_aabb_radius",shot.distance);row.addProperty("mode",shot.mode);row.addProperty("renderer",mc.getEntityRenderDispatcher().getRenderer(actor).getClass().getName());row.addProperty("hp_before",hpBefore);row.addProperty("hp_at_capture",actor.getHealth());row.addProperty("removed_at_capture",actor.isRemoved());row.addProperty("fps_sample_not_performance_acceptance",mc.getFps());row.addProperty("note","Controlled geometry/pose capture, not live combat or owner art acceptance; death pose is forced health0; frames need human review");if(shot.mode.equals("controlled_attack_pose")||shot.mode.startsWith("pose_"))row.addProperty("server_action_at_capture",InterruptionAudit.state(actor));if(shot.mode.startsWith("pose_")){row.addProperty("client_actor_present",rendered!=null);row.addProperty("client_frame_at_capture",rendered==null?-1:clientFrame(rendered));row.addProperty("client_pose_matches_requested",clientPoseMatches(shot,rendered));if(rendered!=null&&!shot.id.equals("agneya"))row.addProperty("client_action_at_capture",InterruptionAudit.state(rendered));}row.add("model_metadata",modelInfo(rendered==null?actor:rendered));if(shot.mode.startsWith("performance_")){var intervals=new JsonArray();frameIntervals.forEach(intervals::add);row.add("render_frame_intervals_ns",intervals);row.addProperty("requested_count",Integer.parseInt(shot.mode.substring(12)));row.addProperty("alive_count",sceneActors.stream().filter(Mob::isAlive).count());row.addProperty("client_loaded_actors",sceneActors.stream().filter(m->mc.level.getEntity(m.getId())!=null).count());row.addProperty("visible_scene_note","60 client tick warmup;120 frame intervals; llvmpipe software rendering; NoAI controlled scene; not hardware FPS or full combat load; camera may cull large actors");}RESULTS.add(row);Files.writeString(out().resolve("partial.json"),new GsonBuilder().setPrettyPrinting().create().toJson(RESULTS));System.out.println("BOSS_AUDIT_FRAME "+file);index++;next();
  }catch(Throwable ex){ex.printStackTrace();finish(ex.toString());}}
 }
