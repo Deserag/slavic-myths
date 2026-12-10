@@ -2,14 +2,16 @@ package org.slavicmyths.world.dimensions.end;
 
 /** Pure, versioned voxel plan. Y=0 is the finished ceremonial court. No new block IDs. */
 public final class ChernorizetsTemplePlan {
-    public static final int VERSION=1,RADIUS=50,BOTTOM=-18,TOP=42;
+    public static final int VERSION=2,RADIUS=50,BOTTOM=-18,TOP=42;
     public enum Material { AIR, RIDGE, OBSIDIAN, STONE, COBBLE, MOSSY_COBBLE, ANDESITE, STONE_BRICK,
         CRACKED_BRICK, MOSSY_BRICK, CHISELED_BRICK, CLAY_BRICK, BLACKSTONE, BLACK_BRICK,
         DARK_LOG, SPRUCE, OAK, STRIPPED_DARK, STRIPPED_OAK, SANDSTONE, AMETHYST, LIGHT, CRYSTAL,
-        ROOF_N, ROOF_S, ROOF_E, ROOF_W, STEP_N }
+        ROOF_N, ROOF_S, ROOF_E, ROOF_W, STEP_N, BENCH_N, BENCH_S, BENCH_E, BENCH_W, WOOD_SLAB, DARK_SLAB, STONE_SLAB, FENCE, PURPLE_CARPET, RED_CARPET, TABLE, CAULDRON, BOOKS, BARREL, LANTERN, CHAIN, SOUL_LANTERN, PURPLE_GLASS, GOLD_BLOCK, DARK_TRAPDOOR, WALL }
     private final long seed;
+    private final int version;
+    public int version(){return version;}
     public ChernorizetsTemplePlan(long seed){this(seed,VERSION);}
-    public ChernorizetsTemplePlan(long seed,int version){if(version!=VERSION)throw new IllegalArgumentException("Unknown temple plan "+version);this.seed=seed;}
+    public ChernorizetsTemplePlan(long seed,int version){if(version<1||version>VERSION)throw new IllegalArgumentException("Unknown temple plan "+version);this.seed=seed;this.version=version;}
     private int hash(int x,int y,int z){long h=seed^(x*341873128712L)^(z*132897987541L)^(y*42317861L);h=(h^(h>>>30))*0xbf58476d1ce4e5b9L;return (int)Math.floorMod(h^(h>>>27),100);}
     public static double oct(int x,int z){return Math.max(Math.max(Math.abs(x),Math.abs(z)),(Math.abs(x)+Math.abs(z))*.70710678118);}
     public static boolean footprint(int x,int z){return Math.hypot(x,z)<=RADIUS;}
@@ -34,6 +36,82 @@ public final class ChernorizetsTemplePlan {
     }
     private static Material inward(int x,int z){return Math.abs(x)>Math.abs(z)?x>0?Material.ROOF_W:Material.ROOF_E:z>0?Material.ROOF_N:Material.ROOF_S;}
     public Material material(Column c,int y){
+        Material shell=architecture(c,y);
+        if(version==1||shell==null)return shell;
+        Material detail=interior(c,y,shell);
+        return detail==null?shell:detail;
+    }
+    /** Furniture occupies side bays, not the central fighting floor or entry aisle. */
+    private Material interior(Column c,int y,Material shell){
+        int x=c.x,z=c.z,a=Math.abs(x);
+        if(y<0)return null;
+        if(c.o<=20){
+            // Four rows per side, oriented toward the northern ritual dais.
+            if(a>=13&&a<=18&&z>=-7&&z<=11&&Math.floorMod(z+7,5)==0){
+                if(y==1)return Material.BENCH_N;
+                if(y==2&&(a==13||a==18))return Material.DARK_SLAB;
+            }
+            // Separate side aisles and a continuous ceremonial runner.
+            if(y==1&&((a<=2&&z>=-12&&z<=20)||(a>=11&&a<=12&&z>=-10&&z<=14)))
+                return Material.PURPLE_CARPET;
+            // Raised sanctuary with a central table, offerings and carved timber screen.
+            if(z>=-20&&z<=-14&&a<=9){
+                if(y==1)return z==-14?Material.STONE_SLAB:Material.STONE_BRICK;
+                if(z>=-19&&z<=-17&&a<=3){
+                    if(y==2)return a==3?Material.CHISELED_BRICK:Material.DARK_LOG;
+                    if(y==3)return Material.STONE_SLAB;
+                    if(y==4&&a==2&&z==-18)return Material.CAULDRON;
+                    if(y==4&&x==0&&z==-18)return Material.CRYSTAL;
+                }
+                if(a>=6&&a<=8&&z==-19){
+                    if(y<=7&&y>=2)return y%3==0?Material.STRIPPED_OAK:Material.DARK_LOG;
+                    if(y==8)return Material.LANTERN;
+                }
+            }
+            // Wall cabinets and low offering benches; keep a gap from main arcade.
+            if(a>=18&&a<=20&&z>=-12&&z<=12&&Math.floorMod(z,6)<=2){
+                if(y==1)return Material.DARK_LOG;
+                if(y==2)return Material.WOOD_SLAB;
+                if(y==3&&Math.floorMod(z,6)==1)return Material.LANTERN;
+            }
+            // Suspended lamps at the side of the arena, safely above combat.
+            if((a==8||a==16)&&(z==-9||z==6||z==14)){
+                if(y==10)return Material.SOUL_LANTERN;
+                if(y>=11&&y<=16)return Material.CHAIN;
+                if(y==17)return Material.DARK_LOG;
+            }
+            // Corner banners rendered as colored glass in timber frames, no block entity.
+            if(a>=14&&a<=15&&z<=-13&&z>=-16&&y>=5&&y<=9)
+                return y==5||y==9?Material.STRIPPED_OAK:Material.PURPLE_GLASS;
+        }
+        // Open side pavilions for attendants: two 7x9 rooms in the ritual courtyard.
+        if(a>=26&&a<=34&&Math.abs(z)<=4){
+            int u=a-30,v=z;
+            if(y==0)return Material.STONE_BRICK;
+            if(y==6||y==7&&Math.abs(v)<=2)return Material.BLACK_BRICK;
+            if(y==1&&Math.abs(u)==4&&Math.abs(v)==4)return Material.STONE_BRICK;
+            if(y>=2&&y<=5&&Math.abs(u)==4&&Math.abs(v)==4)return Material.DARK_LOG;
+            if(y>=1&&y<=4&&v==-4&&Math.abs(u)<=3)return y==3?Material.PURPLE_GLASS:Material.SPRUCE;
+            if(y>=1&&y<=3&&v==4&&Math.abs(u)>=2)return Material.SPRUCE;
+            if(v==-2&&Math.abs(u)<=2){
+                if(y==1)return Material.DARK_LOG;
+                if(y==2)return Material.WOOD_SLAB;
+                if(y==3&&u==0)return Material.LANTERN;
+            }
+            if(v==-3&&u==-3&&y>=1&&y<=3)return Material.BOOKS;
+            if(v==2&&Math.abs(u)==3&&y==1)return x>0?Material.BENCH_W:Material.BENCH_E;
+        }
+        // Gallery seating against the outer wall, leaving its central lane open.
+        if(c.r>=43&&c.r<=44.5&&!c.path&&c.post==0&&hash(Math.floorDiv(x,4),0,Math.floorDiv(z,4))<65){
+            if(y==1)return Math.abs(x)>Math.abs(z)?x>0?Material.BENCH_W:Material.BENCH_E:z>0?Material.BENCH_N:Material.BENCH_S;
+        }
+        if(c.r>=39&&c.r<=42&&c.post==1&&!c.entrance){
+            if(y==5)return Material.SOUL_LANTERN;
+            if(y==6)return Material.CHAIN;
+        }
+        return null;
+    }
+    private Material architecture(Column c,int y){
         int x=c.x,z=c.z;double r=c.r,o=c.o;
         if(r>RADIUS||y<BOTTOM||y>TOP)return null;
         if(c.entrance&&z>=45&&Math.abs(x)<=4){
@@ -43,8 +121,8 @@ public final class ChernorizetsTemplePlan {
         }
         // Full court foundation; taper outer edge into the existing ridge terrain.
         if(y<0){
-            if(r>48&&y<-3)return null;
-            if(r>46&&y<-8)return null;
+            if(version==1&&r>48&&y<-3)return null;
+            if(version==1&&r>46&&y<-8)return null;
             return y<=-4?masonry(x,y,z,false):masonry(x,y,z,true);
         }
         // Broad stair approach on the southern axis, four steps below the court.

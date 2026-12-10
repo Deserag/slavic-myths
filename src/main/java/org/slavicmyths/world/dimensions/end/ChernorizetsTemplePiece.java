@@ -20,8 +20,9 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
     private final long seed;
     private final ChernorizetsTemplePlan plan;
     private final EnumMap<ChernorizetsTemplePlan.Material,BlockState> states=new EnumMap<>(ChernorizetsTemplePlan.Material.class);
-    public ChernorizetsTemplePiece(BlockPos origin,long seed){
-        super(ChernorizetsTempleStructure.PIECE.get(),0,new BoundingBox(origin.getX()-50,origin.getY()-18,origin.getZ()-50,origin.getX()+50,origin.getY()+42,origin.getZ()+50));
+    public ChernorizetsTemplePiece(BlockPos origin,long seed){this(origin,seed,origin.getY()-18);}
+    public ChernorizetsTemplePiece(BlockPos origin,long seed,int minimumY){
+        super(ChernorizetsTempleStructure.PIECE.get(),0,new BoundingBox(origin.getX()-50,Math.max(origin.getY()-18,minimumY),origin.getZ()-50,origin.getX()+50,origin.getY()+42,origin.getZ()+50));
         this.origin=origin.immutable();this.seed=seed;plan=new ChernorizetsTemplePlan(seed);initStates();
     }
     public ChernorizetsTemplePiece(CompoundTag n){
@@ -31,7 +32,7 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
     private void initStates(){for(var m:ChernorizetsTemplePlan.Material.values())states.put(m,state(m));}
     public BlockPos origin(){return origin;}
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag n){
-        n.putLong("Origin",origin.asLong());n.putLong("Seed",seed);n.putInt("PlanVersion",ChernorizetsTemplePlan.VERSION);
+        n.putLong("Origin",origin.asLong());n.putLong("Seed",seed);n.putInt("PlanVersion",plan.version());
     }
     private static BlockState stairs(Block block,Direction dir){return block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,dir);}
     private static BlockState state(ChernorizetsTemplePlan.Material m){return switch(m){
@@ -53,6 +54,20 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
         case ROOF_E->stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,Direction.EAST);
         case ROOF_W->stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,Direction.WEST);
         case STEP_N->stairs(Blocks.STONE_BRICK_STAIRS,Direction.NORTH);
+        case BENCH_N->stairs(Blocks.DARK_OAK_STAIRS,Direction.SOUTH);
+        case BENCH_S->stairs(Blocks.DARK_OAK_STAIRS,Direction.NORTH);
+        case BENCH_E->stairs(Blocks.DARK_OAK_STAIRS,Direction.WEST);
+        case BENCH_W->stairs(Blocks.DARK_OAK_STAIRS,Direction.EAST);
+        case WOOD_SLAB->Blocks.SPRUCE_SLAB.defaultBlockState();case DARK_SLAB->Blocks.DARK_OAK_SLAB.defaultBlockState();
+        case STONE_SLAB->Blocks.STONE_BRICK_SLAB.defaultBlockState();case FENCE->Blocks.DARK_OAK_FENCE.defaultBlockState();
+        case PURPLE_CARPET->Blocks.PURPLE_CARPET.defaultBlockState();case RED_CARPET->Blocks.RED_CARPET.defaultBlockState();
+        case TABLE->Blocks.SPRUCE_PLANKS.defaultBlockState();case CAULDRON->Blocks.CAULDRON.defaultBlockState();
+        case BOOKS->Blocks.BOOKSHELF.defaultBlockState();case BARREL->Blocks.BARREL.defaultBlockState();
+        case LANTERN->Blocks.LANTERN.defaultBlockState();
+        case CHAIN->Blocks.CHAIN.defaultBlockState();
+        case SOUL_LANTERN->Blocks.SOUL_LANTERN.defaultBlockState().setValue(BlockStateProperties.HANGING,true);
+        case PURPLE_GLASS->Blocks.PURPLE_STAINED_GLASS.defaultBlockState();case GOLD_BLOCK->Blocks.GOLD_BLOCK.defaultBlockState();
+        case DARK_TRAPDOOR->Blocks.DARK_OAK_TRAPDOOR.defaultBlockState();case WALL->Blocks.STONE_BRICK_WALL.defaultBlockState();
     };}
     public java.util.function.IntFunction<BlockState> manualColumn(int x,int z){
         var col=plan.column(x-origin.getX(),z-origin.getZ());

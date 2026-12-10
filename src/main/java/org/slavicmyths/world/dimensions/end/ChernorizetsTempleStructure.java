@@ -30,26 +30,26 @@ public final class ChernorizetsTempleStructure extends Structure {
         // Reject nearby existing large-structure candidates; avoid recursive acceptance checks.
         if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"end_city")?12:
             id!=null&&id.getNamespace().equals("slavicmyths")&&List.of("great_lighthouse","star_observatory","sirin_palace","dragon_mother_island").contains(id.getPath())?18:0))return Optional.empty();
-        int[] heights=new int[441];int n=0;
-        for(int dx=-50;dx<=50;dx+=5)for(int dz=-50;dz<=50;dz+=5){
-            if(!ChernorizetsTemplePlan.footprint(dx,dz))continue;
-            var col=ridge.columnAt(x+dx,z+dz).orElse(null);if(col==null)return Optional.empty();
-            heights[n++]=col.topY();
-        }
-        Arrays.sort(heights,0,n);int y=heights[n/2]+1;
-        if(y-18<c.heightAccessor().getMinBuildHeight()||y+42>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        // Check every column, not only the sampling grid: never extend the foundation over void.
-        int support=0,area=0;
+        // Use the entire footprint's height range; a median alone rejects nearly every ridge slope.
+        int min=Integer.MAX_VALUE,max=Integer.MIN_VALUE;
+        int[] heights=new int[8000];int n=0;
         for(int dx=-50;dx<=50;dx++)for(int dz=-50;dz<=50;dz++){
             if(!ChernorizetsTemplePlan.footprint(dx,dz))continue;
-            var col=ridge.columnAt(x+dx,z+dz).orElse(null);
-            if(col==null||col.topY()<y-11||col.topY()>y+22)return Optional.empty();
-            double r=Math.hypot(dx,dz);
-            if(r>48&&col.topY()<y-4||r>46&&col.topY()<y-9)return Optional.empty();
-            if(col.solid(y-18)||col.solid(y-12))support++;
-            area++;
+            var col=ridge.columnAt(x+dx,z+dz).orElse(null);if(col==null)return Optional.empty();
+            int h=col.topY();min=Math.min(min,h);max=Math.max(max,h);heights[n++]=h;
         }
-        if(support*100<area*65)return Optional.empty();
+        if(max-min>37)return Optional.empty();
+        Arrays.sort(heights,0,n);
+        int y=Math.max(max-22,Math.min(min+15,heights[n/2]+1));
+        if(y-18<c.heightAccessor().getMinBuildHeight()||y+42>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
+        // Reject unsupported islands, preserve the native solid shell. Deep ravines are filled only within the footprint.
+        int support=0;
+        for(int dx=-50;dx<=50;dx++)for(int dz=-50;dz<=50;dz++){
+            if(!ChernorizetsTemplePlan.footprint(dx,dz))continue;
+            var col=ridge.columnAt(x+dx,z+dz).orElseThrow();
+            for(int sy=y-18;sy<=Math.min(y,col.topY());sy++)if(col.solid(sy)){support++;break;}
+        }
+        if(support*100<n*90)return Optional.empty();
         var at=new BlockPos(x,y,z);var piece=new ChernorizetsTemplePiece(at,c.random().nextLong());
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(at,b->b.addPiece(piece)));

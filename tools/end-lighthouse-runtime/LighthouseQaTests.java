@@ -352,6 +352,13 @@ public final class LighthouseQaTests {
             var parsed=dispatcher.parse(command,source);
             check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"temple command "+command);
         }
+        var overworld=world.getServer().getLevel(Level.OVERWORLD);
+        check(overworld!=null,"missing Overworld");
+        var overworldSource=source.withLevel(overworld);
+        var parsedOverworld=dispatcher.parse("slavicmyths dev generate chernorizets_temple",overworldSource);
+        check(!parsedOverworld.getReader().canRead()&&parsedOverworld.getContext().getCommand()!=null,"overworld temple command");
+        var low=new ChernorizetsTemplePiece(new BlockPos(0,overworld.getMinBuildHeight()+4,0),576,overworld.getMinBuildHeight()+1);
+        check(low.getBoundingBox().minY()==overworld.getMinBuildHeight()+1,"flat world foundation clips above bedrock");
         var structure=(ChernorizetsTempleStructure)registered;
         var placement=StructureCandidates.placement(world,structure);check(placement!=null,"temple random spread");
         var generator=world.getChunkSource().getGenerator();
@@ -379,6 +386,10 @@ public final class LighthouseQaTests {
             var crystal=at.offset(17,2,0);world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
             var state=world.getBlockState(crystal);
             check(state.is(LighthouseBlocks.CRYSTALS.get())&&state.canSurvive(world,crystal)&&state.getLightEmission()>0,"existing lit crystal");
+            var bench=at.offset(14,1,3);world.getChunk(bench.getX()>>4,bench.getZ()>>4);
+            check(world.getBlockState(bench).is(Blocks.DARK_OAK_STAIRS),"native seating");
+            var altar=at.offset(0,4,-18);world.getChunk(altar.getX()>>4,altar.getZ()>>4);
+            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get()),"native altar");
             System.out.println("CHERNORIZETS_TEMPLE_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+at);
             t.succeed();return;
         }

@@ -56,7 +56,11 @@ public final class LighthouseGenerationJobs {
     public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true,false,false);}
     public static BlockPos dragonOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:DragonMotherIslandPlan.FLOOR_Y);}
     public static int startDragon(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,true,false);}
-    public static BlockPos templeOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).below();}
+    public static BlockPos templeOrigin(CommandSourceStack source){
+        var at=BlockPos.containing(source.getPosition());var world=source.getLevel();
+        int surface=world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ())-1;
+        return at.atY(surface>=world.getMinBuildHeight()?surface:at.getY()-1);
+    }
     public static int startTemple(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,false,true);}
     private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon,boolean temple){
         String title=temple?"Храм Черноризца":dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
@@ -91,7 +95,8 @@ public final class LighthouseGenerationJobs {
             this.source=source;this.w=source.getLevel();this.origin=origin.immutable();
             arrival=temple?origin.offset(0,1,35):dragon?origin.offset(-70,1,-24):origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
             if(temple){
-                var p=new ChernorizetsTemplePiece(origin,w.getSeed()^origin.asLong());piece=p;
+                if(origin.getY()<=w.getMinBuildHeight())throw new IllegalArgumentException("Пол храма должен находиться выше коренной породы.");
+                var p=new ChernorizetsTemplePiece(origin,w.getSeed()^origin.asLong(),w.getMinBuildHeight()+1);piece=p;
                 columnStates=p::manualColumn;
             }else if(dragon){
                 var p=new DragonMotherIslandPiece(origin,w.getSeed()^origin.asLong());piece=p;dragonCrystals=p.crystalPlacements();
@@ -139,7 +144,7 @@ public final class LighthouseGenerationJobs {
                         if(w.getChunkSource().getChunkNow(cp.x,cp.z)==null)throw new IllegalStateException("Подготовленный чанк недоступен.");
                         // References to neighboring structures are not physical collisions.
                         if((dragon||temple)&&scanColumn==0&&scanY==box.minY()&&w.getChunkSource().getChunkNow(cp.x,cp.z).getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))
-                            throw new IllegalStateException("Обнаружена существующая структура в пределах острова.");
+                            throw new IllegalStateException("Обнаружена существующая структура в пределах площадки.");
                         if(cp.equals(new ChunkPos(origin))&&scanColumn==0&&scanY==box.minY()){
                             var existing=w.getChunkSource().getChunkNow(cp.x,cp.z).getAllStarts().get(structure);
                             if(existing!=null&&existing.isValid())throw new IllegalStateException("В центральном чанке уже есть это сооружение.");
@@ -176,7 +181,7 @@ public final class LighthouseGenerationJobs {
                                 var pos=new BlockPos(x,y,z);var old=w.getBlockState(pos);
                                 if(old.equals(desired))continue;
                                 check(pos,old,desired);
-                                if(!w.setBlock(pos,desired,dragon?net.minecraft.world.level.block.Block.UPDATE_CLIENTS|net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE:2))throw new IllegalStateException("Не удалось разместить блок: "+pos.toShortString());
+                                if(!w.setBlock(pos,desired,dragon||temple?net.minecraft.world.level.block.Block.UPDATE_CLIENTS|net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE:2))throw new IllegalStateException("Не удалось разместить блок: "+pos.toShortString());
                                 changed++;
                             }
                         }
