@@ -35,7 +35,7 @@ public final class ForbiddenCityStructure extends Structure {
         }
         int y=Math.min(sea-24,high+1);
         if(y-low>17||high-y>3||y-18<c.heightAccessor().getMinBuildHeight()||sea+37>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"monument","ocean_ruin","shipwreck")?11:id!=null&&id.getPath().equals("underwater_ruins")?9:0))return Optional.empty();
+        if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"monument")?10:0))return Optional.empty();
         var origin=new BlockPos(x,y,z);
         var piece=new ForbiddenCityPiece(origin,c.random().nextLong(),sea-y);
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();

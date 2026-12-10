@@ -4,6 +4,7 @@ package org.slavicmyths.world.structures.forbiddencity;
 public final class ForbiddenCityPlan {
     public static final int RADIUS=120, VERSION=1;
     public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR }
+    private static final int[] TOWER_X={-103,103}, TOWER_Z={-76,76};
     private final long seed;
     private final int water;
     public ForbiddenCityPlan(long seed,int water){this.seed=seed;this.water=water;}
@@ -19,7 +20,7 @@ public final class ForbiddenCityPlan {
         // Palace at the end of the north boulevard. Wide unobstructed boss hall.
         Material m=palace(x,y,z+96);if(m!=null)return m;
         // Four repeated watchtower presets, two with artificial surface islets.
-        for(int tx:new int[]{-103,103})for(int tz:new int[]{-76,76}){
+        for(int tx:TOWER_X)for(int tz:TOWER_Z){
             int dx=x-tx,dz=z-tz;
             m=tower(dx,y,dz,tz>0?1:0,tx<0&&tz<0);
             if(m!=null)return m;
@@ -33,10 +34,11 @@ public final class ForbiddenCityPlan {
         // Enclosed glass street network: main north/south axis and two east/west streets.
         boolean main=ax<=5&&z>=-76&&z<=105;
         boolean branch=az>=41&&az<=51&&ax<=103;
+        boolean outer=abs(ax-103)<=4&&az>=46&&az<=76;
         boolean junction=ax<=9&&abs(az-46)<=9;
-        if(main||branch||junction){
-            int cross=junction?Math.max(ax,abs(az-46)):main?ax:abs(az-46);
-            int r=junction?9:5;
+        if(main||branch||outer||junction){
+            int cross=junction?Math.max(ax,abs(az-46)):main?ax:outer?abs(ax-103):abs(az-46);
+            int r=junction?9:outer?4:5;
             if(y>=-2&&y<=0)return y==0&&cross%4==0?Material.TRIM:Material.DARK;
             if(y>0&&y<=7){
                 boolean rim=cross==r||y==7||(cross==r-1&&y==6);
@@ -91,7 +93,7 @@ public final class ForbiddenCityPlan {
         }
         if(y>h&&y<=h+5&&abs(z)<=l+1){
             int edge=w+1-(y-h-1)*2;
-            if(abs(x)<=Math.max(1,edge)&&abs(x)>=Math.max(0,edge-1))return Material.DARK;
+            if(abs(x)<=Math.max(1,edge)&&(abs(x)>=Math.max(0,edge-2)||abs(z)==l+1))return Material.DARK;
             if(abs(x)<edge)return empty(y);
         }
         return null;
@@ -104,9 +106,9 @@ public final class ForbiddenCityPlan {
         if(y<=h){
             int r=(y<=4||y%10==0||y>=h-3)?7:5;
             if(d>r)return null;
-            if(y%10==0&&d<=r&&!(abs(x)<=1&&z>=0))return Material.TRIM;
+            if(y%10==0&&d<=r&&d>=4)return Material.TRIM;
             if(d==r){
-                if(z==r&&abs(x)<=1&&(y<=4||(island==1&&abs(y-water)<=3)))return empty(y);
+                if(abs(z)==r&&abs(x)<=2&&(y<=5||(island==1&&abs(y-water)<=3)))return empty(y);
                 if(abs(x)==r&&abs(z)==r||y%10==1||y%10==9)return Material.TRIM;
                 if((abs(x)<=2||abs(z)<=2)&&y%10>=3&&y%10<=7)return Material.GLASS;
                 return masonry(x,y,z);
@@ -147,7 +149,7 @@ public final class ForbiddenCityPlan {
             return empty(y);
         }
         int r=Math.max(0,23-(y-h)*2);
-        if(ax<=r&&az<=Math.min(22,r))return ax==r||az==Math.min(22,r)||r==0?Material.COPPER:empty(y);
+        if(ax<=r&&az<=Math.min(22,r))return ax>=r-1||az>=Math.min(22,r)-1||r==0?Material.COPPER:empty(y);
         return null;
     }
     private Material gate(int x,int y,int z){
