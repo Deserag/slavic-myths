@@ -30,7 +30,7 @@ public final class GreatSkyWhale extends PathfinderMob {
     private static final EntityDataAccessor<Integer> SKILL=SynchedEntityData.defineId(GreatSkyWhale.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> AGE=SynchedEntityData.defineId(GreatSkyWhale.class,EntityDataSerializers.INT);
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
-    private final Section[] parts=new Section[6];
+    private final Section[] parts=new Section[WhaleGeometry.HIT_SECTIONS.size()];
     private Vec3 destination;
     private int anger,rest=60,sequence,migration=2400;
     private final Set<UUID> riders=new HashSet<>();
@@ -66,43 +66,53 @@ public final class GreatSkyWhale extends PathfinderMob {
     private static Vec3 right(float yaw){double a=Math.toRadians(yaw);return new Vec3(Math.cos(a),0,Math.sin(a));}
     private Vec3 local(Vec3 p,Vec3 origin,float yaw){Vec3 d=p.subtract(origin);return new Vec3(d.dot(right(yaw)),d.y,d.dot(forward(yaw)));}
     private Vec3 at(double x,double y,double z){return position().add(right(getYRot()).scale(x)).add(forward(getYRot()).scale(z)).add(0,y,0);}
+    public WhaleGeometry.Pose bodyPose(){return new WhaleGeometry.Pose(position(),yBodyRot,tickCount,skill(),skillAge());}
+    @Override public boolean isPickable(){return false;}
+    @Override public boolean isPushable(){return false;}
+    @Override public boolean canBeCollidedWith(){return false;}
     private double bodyDistance(Vec3 p){
-        Vec3 q=local(p,position(),getYRot());
-        double d=WhaleRules.distanceToBox(q.x,q.y,q.z,20,6,38,-24,44);
-        d=Math.min(d,WhaleRules.distanceToBox(q.x,q.y,q.z,12,14,34,-46,-24));
-        d=Math.min(d,WhaleRules.distanceToBox(q.x,q.y,q.z,26,18,26,-66,-46));
-        for(int side:new int[]{-1,1})d=Math.min(d,WhaleRules.distanceToBox(q.x-side*34,q.y,q.z-4,18,18,26,-8,8));
-        return d;
+        return WhaleGeometry.distance(p,bodyPose());
     }
     private void updateParts(){
         if(parts==null)return;
-        double[][] pos={{0,6,32},{0,6,-12},{0,14,-35},{0,18,-55},{-34,18,4},{34,18,4}};
-        for(int i=0;i<parts.length;i++)if(parts[i]!=null){Vec3 p=at(pos[i][0],pos[i][1],pos[i][2]);parts[i].setPos(p.x,p.y,p.z);}
+        WhaleGeometry.Pose pose=bodyPose();
+        for(int i=0;i<parts.length;i++)if(parts[i]!=null){
+            AABB box=WhaleGeometry.worldBox(WhaleGeometry.HIT_SECTIONS.get(i),pose);
+            parts[i].setPos((box.minX+box.maxX)*.5,box.minY,(box.minZ+box.maxZ)*.5);
+            parts[i].setBoundingBox(box);
+        }
     }
     private boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative();}
-    private boolean deck(Vec3 p){return Math.abs(p.x)<19&&p.z>=-23&&p.z<=35&&p.y>=WhaleRules.DECK_Y-1.6&&p.y<=WhaleRules.DECK_Y+.7;}
     @Override public void tick(){
-        Vec3 before=position();float yaw=getYRot();
+        WhaleGeometry.Pose before=bodyPose();
         super.tick();updateParts();
-        if(!(level() instanceof ServerLevel w)||!isAlive())return;
-        bar.setName(getDisplayName().copy().append(" • "+Math.round(getHealth())+"/"+Math.round(getMaxHealth())));
-        bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
-        carryDeck(w,before,yaw);
+        if(!isAlive())return;
+        if(level() instanceof ServerLevel w){
+            bar.setName(getDisplayName().copy().append(" • "+Math.round(getHealth())+"/"+Math.round(getMaxHealth())));
+            bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
+            carryWalkers(before);
+        }else carryWalkers(before);
     }
-    /** Prototype deck transport. Server only; moving client collision prediction is not yet implemented. */
-    private void carryDeck(ServerLevel w,Vec3 before,float yaw){
+    /** Preserve free movement; carry only a player actually in contact with an upward surface. */
+    private void carryWalkers(WhaleGeometry.Pose before){
+        WhaleGeometry.Pose after=bodyPose();
+        boolean teleport=before.origin().distanceToSqr(after.origin())>64;
         Set<UUID> next=new HashSet<>();
-        if(skill()==Skill.ROLL&&skillAge()>28&&skillAge()<78){riders.clear();return;}
-        for(var p:w.players()){
-            if(!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isFallFlying()||p.getAbilities().flying)continue;
-            Vec3 q=local(p.position(),before,yaw);
-            if(!deck(q)||p.getDeltaMovement().y>.12)continue;
-            Vec3 goal=at(q.x,WhaleRules.DECK_Y,q.z);
-            Vec3 delta=goal.subtract(p.position());
-            if(!w.noCollision(p,p.getBoundingBox().move(delta)))continue;
-            if(delta.lengthSqr()>64)p.teleportTo(goal.x,goal.y,goal.z);
-            else p.move(MoverType.SELF,delta);
-            p.setDeltaMovement(p.getDeltaMovement().x,0,p.getDeltaMovement().z);p.setOnGround(true);p.fallDistance=0;
+        for(Player p:level().players()){
+            if(!WhaleCollision.eligible(p)||p.getDeltaMovement().y>.12)continue;
+            if(level().isClientSide&&!p.isLocalPlayer())continue;
+            var contact=WhaleGeometry.contact(p.position(),before);
+            if(contact==null)continue;
+            Vec3 from=WhaleGeometry.world(contact.local(),contact.node(),before);
+            Vec3 to=WhaleGeometry.world(contact.local(),contact.node(),after);
+            if(!teleport&&WhaleGeometry.contact(to,after)==null)continue;
+            Vec3 delta=to.subtract(from);
+            if(teleport){
+                if(p instanceof ServerPlayer server)server.teleportTo(p.getX()+delta.x,p.getY()+delta.y,p.getZ()+delta.z);
+                else continue;
+            }else if(delta.lengthSqr()>1E-8)WhaleCollision.carry(p,this,delta);
+            if(p.getDeltaMovement().y<0)p.setDeltaMovement(p.getDeltaMovement().x,0,p.getDeltaMovement().z);
+            p.setOnGround(true);p.fallDistance=0;
             next.add(p.getUUID());
         }
         riders.clear();riders.addAll(next);
@@ -211,7 +221,7 @@ public final class GreatSkyWhale extends PathfinderMob {
             Vec3 shift=new Vec3(Math.cos(a)*r,0,Math.sin(a)*r);
             if(!clear(w,shift))continue;
             boolean safe=true;
-            for(var p:w.players())if(riders.contains(p.getUUID())&&!w.noCollision(p,p.getBoundingBox().move(shift))){safe=false;break;}
+            for(var p:w.players())if(WhaleCollision.eligible(p)&&WhaleGeometry.contact(p.position(),bodyPose())!=null&&!w.noCollision(p,p.getBoundingBox().move(shift))){safe=false;break;}
             if(!safe)continue;
             Vec3 dest=position().add(shift);teleportTo(dest.x,dest.y,dest.z);
             // Deck carry in tick uses the original position and applies the same displacement once.
@@ -223,7 +233,8 @@ public final class GreatSkyWhale extends PathfinderMob {
     public static final class Section extends PartEntity<GreatSkyWhale>{
         private final int index;
         Section(GreatSkyWhale p,int i){super(p);index=i;noPhysics=true;refreshDimensions();}
-        @Override public EntityDimensions getDimensions(Pose p){return switch(index){case 0,1->EntityDimensions.scalable(36,32);case 2->EntityDimensions.scalable(24,20);case 3->EntityDimensions.scalable(28,8);default->EntityDimensions.scalable(32,8);};}
+        @Override public EntityDimensions getDimensions(Pose p){return EntityDimensions.scalable(1,1);}
+        @Override public boolean canBeCollidedWith(){return false;}
         @Override public boolean isPickable(){return getParent().isAlive();}
         @Override public boolean is(Entity other){return other==this||other==getParent();}
         @Override public boolean hurt(DamageSource s,float a){return isPickable()&&getParent().hurt(s,a);}
