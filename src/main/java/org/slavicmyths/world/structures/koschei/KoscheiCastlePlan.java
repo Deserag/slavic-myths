@@ -348,6 +348,34 @@ public final class KoscheiCastlePlan {
         if(y<=103&&a>=10&&b>=43)return Material.RED;
         return Material.DARK;
     }
+    /** Stone ribs and recessed fixtures in the circulation halls. The central
+     * arena remains open, and every stair/door clearance takes precedence. */
+    private static Material hallRibs(Column c,int y,int floor){
+        if(floor==ARENA_Y||floor==134)return null;
+        int f=y-floor,a=c.ax,b=c.az;
+        int cross=-1;
+        if(b%12==6&&a<=11)cross=a;
+        if(a%12==6&&b<=11)cross=b;
+        if(cross<0)return null;
+        int ribY=14-Math.max(0,cross-4)/2;
+        if(f==ribY||f==ribY-1){
+            if(f==ribY&&cross%4==0)return Material.BONE;
+            return f==ribY-1&&cross==6?Material.CRIMSON:Material.DARK;
+        }
+        if(cross==11&&f>=1&&f<=ribY)return f==1||f==ribY-2?Material.BONE:Material.BLACK;
+        return null;
+    }
+    /** Small solid architectural finials, not inaccessible hollow towers.
+     * Each stands directly on the sealed top-story cap. */
+    private static Material roofCrown(Column c,int y){
+        if(y<145||y>166)return null;
+        int dx=Math.abs(c.ax-16),dz=Math.abs(c.az-16);
+        int r=y<153?3:y<160?2:y<164?1:0;
+        if(dx+dz>r)return null;
+        if(y==145||y==153||y==160||dx+dz==r&&y%4==0)return Material.BONE;
+        if(y>=164)return Material.CRIMSON;
+        return dx+dz==r?Material.RED:Material.BLACK;
+    }
     private static Material palace(Column c,int y) {
         if(!c.core||y<22)return null;
         int a=c.ax,b=c.az;
@@ -400,7 +428,9 @@ public final class KoscheiCastlePlan {
             Material stairs=stair(c.x,c.z,y,44,15,-11,19,6);
             if(stairs!=null)return stairs;
             if(stairZone(c))return Material.AIR;
-            // Recessed floor lights already illuminate circulation. Use fewer attached ceiling fixtures.
+            Material rib=hallRibs(c,y,floor);
+            if(rib!=null)return rib;
+            // Small ceiling insets outside the central aisles.
             if(a%14==7&&b%14==7&&floor!=134&&(f==13||f==14))return f==13?Material.CRIMSON:Material.BONE;
             if(f==14||floor==134&&f==10){
                 if(a==13||b==13||a==0||b==0)return Material.BLACK;
@@ -409,6 +439,7 @@ public final class KoscheiCastlePlan {
         }
         // Multi-tiered steep royal roof: folded ridges and crown-like points.
         if(y==145&&palaceShape(c,palaceRadius(144),0))return Material.BLACK;
+        Material crown=roofCrown(c,y);if(crown!=null)return crown;
         if(y>=146&&y<=163){
             int t=y-146,r=Math.max(3,30-t*3/2);
             if(shape(a,b,r,r*7/4)){

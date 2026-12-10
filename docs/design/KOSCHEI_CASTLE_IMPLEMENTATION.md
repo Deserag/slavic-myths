@@ -15,3 +15,5 @@ This is the first block-scale implementation, not a finished visual acceptance. 
 
 ## Revision 3 — corrections after in-game feedback
 Fixed variable-radius mid-story gaps using constant story envelopes and union slabs at profile transitions; roof cap covers the entire top story. Partitions now extend to ceilings. Four connected palace corner wings start at the lower suspended body, with seven accessible floor levels and independent roofs. Central facade receives projecting portal/gable, bone framing and red vertical accents; regular ceiling fixtures reduced and integrated. Exterior bridge algorithm unchanged. Pure geometry checks expanded for wall/floor joints, upper-wing access and partition height. No overwrite of existing constructions. No native worldgen, boss or reward changes. Visual acceptance requires fresh game capture.
+
+- Interior circulation halls receive stepped stone/bone ceiling ribs with inset red accents instead of only a grid of isolated ceiling cubes; four solid red/bone roof finials articulate the crown. The arena and stair clearances are excluded from hall ribs.

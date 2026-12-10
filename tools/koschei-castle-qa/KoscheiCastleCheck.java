@@ -93,6 +93,9 @@ public final class KoscheiCastleCheck {
             int ceiling=floor==134?145:floor+15;
             for(int y=floor+1;y<ceiling;y++)require(solid(at(13,y,-16)),"open partition top "+y);
         }
+        require(at(0,58,6)==Material.BONE,"missing hall rib");
+        require(at(16,166,16)==Material.CRIMSON,"missing crown finial");
+        require(solid(at(16,145,16)),"unsupported crown");
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
             Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;
