@@ -10,10 +10,25 @@ public final class KoscheiCastleCheck {
         require(solid(at(x,y,z)),"missing floor "+x+","+y+","+z);
         require(!solid(at(x,y+1,z))&&!solid(at(x,y+2,z)),"blocked headroom "+x+","+y+","+z);
     }
+    private static void internalFlight(int tx,int tz,int base,int height,int start,int lane,int flights){
+        for(int f=0;f<flights;f++){
+            int z=tz+lane+f%2*4+1;
+            for(int step=1;step<height;step++){
+                int x=tx+(f%2==0?start+step:start+height-step);
+                int y=base+f*height+step;
+                Material expected=f%2==0?Material.STEP_EAST:Material.STEP_WEST;
+                require(at(x,y,z)==expected,"missing internal stair "+x+","+y+","+z);
+                walk(x,y,z);
+            }
+            int end=tx+(f%2==0?start+height:start);
+            walk(end,base+(f+1)*height,z);
+        }
+    }
     public static void main(String[] args){
         for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
             int x=sx*TOWER_CENTER,z=sz*TOWER_CENTER;
             for(int f=0;f<TOWER_FLOORS;f++)walk(x+4,f*10,z);
+            internalFlight(x,z,0,10,-7,4,7);
             for(boolean upper:new boolean[]{false,true}){
                 int previous=bridgeY(90,upper);
                 for(int u=90;u>=35;u--){
@@ -33,6 +48,7 @@ public final class KoscheiCastleCheck {
         for(int x=-30;x<=30;x++)for(int z=-30;z<=30;z++)
             require(at(x,0,z)==null,"central ground support");
         walk(0,ARENA_Y,0);
+        internalFlight(0,0,44,15,-11,19,6);
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
             Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;

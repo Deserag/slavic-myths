@@ -17,7 +17,7 @@ public final class KoscheiCastlePlan {
     public static Column column(int x,int z) {
         int a=Math.abs(x),b=Math.abs(z),tx=x-(x<0?-TOWER_CENTER:TOWER_CENTER),tz=z-(z<0?-TOWER_CENTER:TOWER_CENTER);
         int u=Math.min(a,b),d=Math.abs(a-b);
-        return new Column(x,z,a,b,u,d,tx,tz,shape(Math.abs(tx),Math.abs(tz),16,28),
+        return new Column(x,z,a,b,u,d,tx,tz,shape(Math.abs(tx),Math.abs(tz),17,29),
             u>=35&&u<=90&&d<=5,shape(a,b,42,74),shape(a,b,47,83));
     }
     public static boolean active(Column c) {
@@ -83,6 +83,7 @@ public final class KoscheiCastlePlan {
         boolean inside=shape(a,b,13,24);
         if(y<0)return null;
         if(y<=80) {
+            if(!shape(a,b,16,28))return null;
             if(y%10==0) {
                 if(stairHole(c.tx,c.tz,y,0,10,-7,4,7))return Material.AIR;
                 return !inside?Material.IVORY:Material.TILE;
@@ -95,7 +96,10 @@ public final class KoscheiCastlePlan {
                 if(y%10==9||y%10==1&&edge==16)return Material.IVORY;
                 boolean pillar=(a==b||Math.min(a,b)==9||Math.min(a,b)==0);
                 if(pillar&&y%10<=8)return Material.BONE;
-                if(y%10>=3&&y%10<=7&&(edge>=15||sum>=27)&&Math.min(a,b)%8<=3)return Material.RED_GLASS;
+                if(y%10>=3&&y%10<=7&&Math.min(a,b)%8<=3){
+                    if(shape(a,b,14,25)&&y%10==5)return Material.LIGHT;
+                    return Material.RED_GLASS;
+                }
                 return (a+b+y)%7==0?Material.BLACK:Material.DARK;
             }
             Material stair=stair(c.tx,c.tz,y,0,10,-7,4,7);
@@ -136,15 +140,15 @@ public final class KoscheiCastlePlan {
         "...BBIIIIIIIIIIIBB...",
         "..BIIIIIIIIIIIIIIIB..",
         ".BIIIIIIIIIIIIIIIIIB.",
-        ".BIIKKKKIIIKKKKIIIB.",
-        ".BIIKKKKIIIKKKKIIIB.",
-        ".BIIIKKIIIIIKKIIIIB.",
-        "..BIIIIIKKKIIIIIB....",
-        "...BIIIIKKKIIIIB.....",
-        "...BIIIIIIIIIIIB.....",
-        "....BIKIKIKIKIB......",
-        ".....BIIIIIIIB.......",
-        "......BIBIBIB........"
+        ".BIIKKKKIIIIIKKKKIIB.",
+        ".BIIKKKKIIIIIKKKKIIB.",
+        ".BIIIKKIIIIIIIKKIIIB.",
+        "..BIIIIIKKKKKIIIIIB..",
+        "...BIIIIIKKKIIIIIB...",
+        "...BIIIIIIIIIIIIIB...",
+        "....BIKIKIKIKIKIB....",
+        ".....BIIIIIIIIIB.....",
+        "......BIBIBIBIB......"
     };
     private static Material skull(Column c,int y) {
         if(!skullColumn(c))return null;
@@ -185,7 +189,10 @@ public final class KoscheiCastlePlan {
                 if(f==1||f==14)return Material.IVORY;
                 if(Math.min(a,b)%11==0||a==b)return Material.BONE;
                 boolean window=f>=3&&f<=12&&(Math.min(a,b)%13<=5);
-                if(window)return f>=11&&Math.min(a,b)%13==5?Material.IVORY:Material.RED_GLASS;
+                if(window){
+                    if(shape(a,b,radius-2,diagonal-4)&&(f==5||f==10))return Material.LIGHT;
+                    return f>=11&&Math.min(a,b)%13==5?Material.IVORY:Material.RED_GLASS;
+                }
                 return (a+b+y)%9==0?Material.BLACK:Material.DARK;
             }
             Material stairs=stair(c.x,c.z,y,44,15,-11,19,6);
