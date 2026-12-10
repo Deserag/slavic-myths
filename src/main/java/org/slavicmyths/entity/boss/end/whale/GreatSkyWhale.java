@@ -21,7 +21,8 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.entity.PartEntity;
 import org.slavicmyths.combat.CreatureHealthBalance;
 import org.slavicmyths.entity.boss.shared.CreatureBossBar;
-import org.slavicmyths.entity.creatures.end.*;
+import net.minecraft.sounds.SoundSource;
+import org.slavicmyths.entity.boss.end.whale.WhaleContent.Voice;
 import org.slavicmyths.registry.ModEffects;
 import org.slavicmyths.entity.boss.end.whale.WhaleRules.Skill;
 
@@ -56,12 +57,12 @@ public final class GreatSkyWhale extends PathfinderMob {
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean hurt(DamageSource s,float a){
         boolean hit=super.hurt(s,a);
-        if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity&&isAlive())anger=1200;
+        if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity&&isAlive()){anger=1200;if(tickCount%4==0)voice(Voice.HURT,75);}
         return hit;
     }
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
-    @Override public void die(DamageSource s){riders.clear();bar.removeAllPlayers();super.die(s);}
+    @Override public void die(DamageSource s){voice(Voice.DEATH,150);riders.clear();bar.removeAllPlayers();super.die(s);}
     private static Vec3 forward(float yaw){double a=Math.toRadians(yaw);return new Vec3(-Math.sin(a),0,Math.cos(a));}
     private static Vec3 right(float yaw){double a=Math.toRadians(yaw);return new Vec3(Math.cos(a),0,Math.sin(a));}
     private Vec3 local(Vec3 p,Vec3 origin,float yaw){Vec3 d=p.subtract(origin);return new Vec3(d.dot(right(yaw)),d.y,d.dot(forward(yaw)));}
@@ -99,7 +100,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         boolean teleport=before.origin().distanceToSqr(after.origin())>64;
         Set<UUID> next=new HashSet<>();
         for(Player p:level().players()){
-            if(!WhaleCollision.eligible(p)||p.getDeltaMovement().y>.12)continue;
+            if(!WhaleCollision.eligible(p)||p.isFallFlying()||p.getDeltaMovement().y>.12)continue;
             if(level().isClientSide&&!p.isLocalPlayer())continue;
             var contact=WhaleGeometry.contact(p.position(),before);
             if(contact==null)continue;
@@ -122,6 +123,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
         setNoGravity(true);
         if(anger>0)anger--;
+        if(anger==0&&skill()==Skill.NONE&&tickCount%360==0)voice(Voice.AMBIENT,150);
         boolean active=anger>0&&w.getDifficulty()!=Difficulty.PEACEFUL&&w.players().stream().anyMatch(p->eligible(p)&&bodyDistance(p.position())<110);
         if(active)anger=Math.max(anger,80);
         if(skill()!=Skill.NONE){
@@ -139,7 +141,21 @@ public final class GreatSkyWhale extends PathfinderMob {
         roam(w);
     }
     private void begin(Skill s){entityData.set(SKILL,s.ordinal());entityData.set(AGE,0);
-        playSound(EndFaunaContent.sound(EndFaunaSpecies.SKY_WHALE,EndFaunaContent.Cue.AMBIENT),5F,s==Skill.RESONANCE?.55F:.8F);}
+        voice(s==Skill.TELEPORT?Voice.TELEPORT:Voice.WARNING,150);
+    }
+    /** Each listener hears one event, attenuated from the closest point of this huge animal.
+     * A 112-block creature cannot use ordinary point-source sound at its entity origin.
+     */
+    private void voice(Voice cue,double radius){
+        if(!(level() instanceof ServerLevel w))return;
+        for(var p:w.players()){
+            if(p.isSpectator())continue;
+            double d=bodyDistance(p.position());
+            if(d>radius)continue;
+            float volume=(float)Math.max(.16,1.0-.82*d/radius);
+            p.playNotifySound(WhaleContent.voice(cue),SoundSource.HOSTILE,volume,1F);
+        }
+    }
     private void finish(){entityData.set(SKILL,0);entityData.set(AGE,0);rest=phase()==3?45:75;}
     private AABB envelope(Vec3 offset){return new AABB(getX()-67,getY(),getZ()-67,getX()+67,getY()+43,getZ()+67).move(offset);}
     boolean clear(ServerLevel w,Vec3 offset){
@@ -182,7 +198,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         for(int i=0;i<36;i++){double a=i*Math.PI/18;w.sendParticles(type,c.x+Math.cos(a)*r,c.y,c.z+Math.sin(a)*r,1,0,0,0,.01);}
     }
     private void soundPulse(ServerLevel w,float damage){
-        playSound(EndFaunaContent.sound(EndFaunaSpecies.SKY_WHALE,EndFaunaContent.Cue.AMBIENT),6F,.6F);
+        voice(skill()==Skill.RESONANCE?Voice.RESONANCE:Voice.SONG,125);
         for(var p:w.players()){
             if(!eligible(p))continue;double d=bodyDistance(p.position());int level=WhaleRules.stun(d);
             if(level==0)continue;
@@ -199,6 +215,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         }
     }
     private void physical(ServerLevel w,Skill s){
+        if(s!=Skill.NET||skillAge()==40)voice(switch(s){case LEFT_FIN,RIGHT_FIN->Voice.FIN;case TAIL->Voice.TAIL;case BREATH->Voice.BREATH;case NET->Voice.NET;case ROLL->Voice.ROLL;case BREACH->Voice.BREACH;default->Voice.WARNING;},100);
         for(var p:w.players()){
             if(!eligible(p)||bodyDistance(p.position())>55)continue;
             Vec3 q=local(p.position(),position(),getYRot());
@@ -223,7 +240,7 @@ public final class GreatSkyWhale extends PathfinderMob {
             boolean safe=true;
             for(var p:w.players())if(WhaleCollision.eligible(p)&&WhaleGeometry.contact(p.position(),bodyPose())!=null&&!w.noCollision(p,p.getBoundingBox().move(shift))){safe=false;break;}
             if(!safe)continue;
-            Vec3 dest=position().add(shift);teleportTo(dest.x,dest.y,dest.z);
+            voice(Voice.TELEPORT,125);Vec3 dest=position().add(shift);teleportTo(dest.x,dest.y,dest.z);voice(Voice.TELEPORT,125);
             // Deck carry in tick uses the original position and applies the same displacement once.
             destination=null;setDeltaMovement(Vec3.ZERO);return;
         }
