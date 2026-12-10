@@ -1,5 +1,6 @@
 package org.slavicmyths.marine.forbiddencity;
 
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.item.*;
