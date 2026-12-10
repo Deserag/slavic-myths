@@ -62,6 +62,11 @@ public final class CursedShipHull {
             for(int sign:new int[]{-1,1}){
                 int x=sign*beam;
                 boolean boarding=Math.abs(z)==8;
+                // Solid low bulwarks instead of disconnected fences, with a
+                // continuous dark rim and a deliberately uneven upper edge.
+                if(!boarding && source.containsKey(new BlockPos(x,11,z))){
+                    put(out,x,12,z,Math.floorMod(z,7)==0?STONE:WOOD);
+                }
                 if(Math.floorMod(z,7)==0 && !boarding){
                     for(int y=4;y<=11;y++)if(source.containsKey(new BlockPos(x,y,z)))
                         put(out,x+sign,y,z,y==5||y==9||y==11?STONE:LOG);
@@ -69,11 +74,24 @@ public final class CursedShipHull {
                         put(out,x,12,z,STONE);
                         put(out,x,13,z,SOUL);
                     }
+                    if(Math.floorMod(z,14)==0){
+                        // Side-facing skull relief, three blocks across, bolted
+                        // to the bulwark. Dark sockets use real blackstone.
+                        for(int dz=-1;dz<=1;dz++)if(source.containsKey(new BlockPos(x,11,z+dz))){
+                            put(out,x+sign,12,z+dz,BONE);
+                            out.put(new BlockPos(x+sign,11,z+dz),dz==0?BONE:Blocks.BLACKSTONE.defaultBlockState());
+                        }
+                        out.put(new BlockPos(x+sign,10,z),BONE);
+                    }
                     // Stepped ivory ribs lean outward at the bottom, flush at the top.
                     if(source.containsKey(new BlockPos(x,3,z))){
-                        put(out,x+sign,3,z,BONE);put(out,x+sign,4,z,BONE);
-                        put(out,x+sign,5,z,BONE);put(out,x+sign,6,z,BONE);
-                        put(out,x+sign,7,z,Blocks.BONE_BLOCK.defaultBlockState());
+                        // Replace the outer rib trim, not the structural shell.
+                        out.put(new BlockPos(x+sign,3,z),BONE);
+                        out.put(new BlockPos(x+sign,4,z),BONE);
+                        out.put(new BlockPos(x+sign,5,z),BONE);
+                        out.put(new BlockPos(x+sign,6,z),BONE);
+                        put(out,x+2*sign,3,z,BONE);
+                        put(out,x+2*sign,4,z,BONE);
                     }
                 }
                 if(Math.floorMod(z,9)==3&&!boarding){
@@ -109,6 +127,27 @@ public final class CursedShipHull {
             put(out,sign*(2+i/2),y,z,BONE);
             put(out,sign*(2+i/2),y-1,z,BONE);
         }
+        // The figurehead is visible from broadside as well as from ahead.
+        // Each profile is only one voxel thick and attached to the stem.
+        for(int sign:new int[]{-1,1}){
+            int x=sign*2;
+            String[] profile={" BBB ","BBBBB","BLBBB","BBDBB"," B B "};
+            for(int row=0;row<profile.length;row++)for(int col=0;col<5;col++){
+                char ch=profile[row].charAt(col);
+                if(ch!=' ')out.put(new BlockPos(x,20-row,end+11+col),
+                        ch=='L'?SOUL:ch=='D'?Blocks.BLACKSTONE.defaultBlockState():BONE);
+            }
+        }
+        // Crown the stern with an actual supported low stone parapet. Avoid
+        // both staircase exit columns on the starboard approach.
+        for(int z=rear;z<=rear+15;z++){
+            int beam=ShipHullVoxelLayout.halfBeam(plan,z);
+            for(int x:new int[]{-beam,beam})
+                if(source.containsKey(new BlockPos(x,16,z))&&!(x>0&&z>=rear+13))
+                    put(out,x,17,z,STONE);
+        }
+        for(int x=-5;x<=5;x++)if(source.containsKey(new BlockPos(x,16,rear)))
+            put(out,x,17,rear,STONE);
         int tip=end+18;
         if(source.containsKey(new BlockPos(0,13,tip))){
             put(out,0,12,tip,CHAIN);put(out,0,11,tip,CHAIN);put(out,0,10,tip,HANGING);
