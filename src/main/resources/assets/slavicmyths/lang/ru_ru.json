@@ -8703,5 +8703,10 @@
   "entity.slavicmyths.mother_of_dragons": "Мать драконов",
   "item.slavicmyths.mother_of_dragons_spawn_egg": "Яйцо призыва Матери драконов",
   "effect.slavicmyths.bone_resonance": "Костяной резонанс",
-  "effect.slavicmyths.ossification": "Окостенение"
+  "effect.slavicmyths.ossification": "Окостенение",
+  "item.slavicmyths.buyan_return_stone": "Камень возвращения на Буян",
+  "item.slavicmyths.buyan_return_stone.desc": "ПКМ: перемещение на Буян. Врата возвращают в исходную точку.",
+  "buyan.gate.claimed": "Камень возвращения уже получен.",
+  "buyan.gate.inventory_full": "Освободите место в инвентаре и снова сдайте заказы.",
+  "buyan.gate.reward": "Получена награда: Камень возвращения на Буян."
 }
