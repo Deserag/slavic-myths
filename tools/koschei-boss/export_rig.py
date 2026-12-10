@@ -191,10 +191,51 @@ def axe_grip(side,forearm,preferred,body):
  f=unit(forearm); y=unit(preferred-f*np.dot(preferred,f))
  forward=body@v(0,0,1); x=unit(forward-y*np.dot(forward,y)); z=unit(np.cross(x,y)); x=np.cross(y,z)
  return np.column_stack((x,y,z))
+SKILL_CLIPS={
+ 'harvest':(1,'attack',17/34,12,0,0),
+ 'reaper_sweep':(1,'attack',23/44,35,0,8),
+ 'blood_crescent':(1,'attack',20/44,-22,0,4),
+ 'raise_skeletons':(1,'special',27/50,0,30,0),
+ 'blood_volley':(1,'attack',20/57,15,10,8),
+ 'blood_spikes':(1,'special',30/47,0,-25,0),
+ 'blood_circle':(1,'special',30/60,28,20,0),
+ 'great_harvest':(1,'attack',36/64,48,-10,12),
+ 'raise_giants':(2,'special',32/60,0,34,0),
+ 'dark_orb':(2,'special',20/39,-12,0,8),
+ 'dark_barrage':(2,'special',20/62,20,12,10),
+ 'poison_blight':(2,'special',28/50,0,-25,5),
+ 'dark_veil':(2,'special',24/45,0,18,-5),
+ 'necromancer_beam':(2,'attack',34/58,10,0,15),
+ 'dark_gates':(2,'special',30/65,30,22,0),
+ 'command_giants':(2,'special',26/44,-25,12,0),
+ 'chain_axe':(3,'chain_ready',24/58,0,0,0),
+ 'axe_combo':(3,'attack',20/64,32,0,10),
+ 'bone_crush':(3,'attack',26/46,-18,-20,0),
+ 'axe_whirl':(3,'attack',24/58,65,0,8),
+ 'space_cut':(3,'attack',23/44,30,12,0),
+ 'earth_rift':(3,'attack',33/55,-25,-15,0),
+ 'space_dash':(3,'attack',20/42,10,0,20),
+ 'reality_rupture':(3,'special',34/66,45,22,0),
+ 'raise_warriors':(3,'special',30/52,0,32,0),
+ 'defiled_strike':(4,'attack',19/36,15,0,8),
+ 'royal_guard':(4,'special',10/80,0,20,0),
+ 'counter':(4,'attack',22/42,-35,0,10),
+ 'shield_bash':(4,'special',22/42,0,-18,14),
+ 'crimson_cut':(4,'attack',25/45,30,0,0),
+ 'dark_cut':(4,'attack',25/48,-25,12,8),
+ 'space_split':(4,'attack',30/52,45,-8,0),
+ 'verdict':(4,'attack',36/68,55,20,12),
+ 'raise_host':(4,'special',34/62,0,35,0),
+}
 def pose(p,act,t):
+ profile=SKILL_CLIPS.get(act)
+ if profile:
+  _,act,impact,turn,lift,reach=profile
+  t=.5*t/impact if t<=impact else .5+.5*(t-impact)/(1-impact)
+ else:turn=lift=reach=0
  hd,tor,arms,legs,cap=Q[p];m=Capture();walk=act=='walk';atk=act=='attack';sp=act in ('special','chain_ready');punch=act=='punch';wave=math.sin(t*math.tau);a=max(0,math.sin(t*math.pi))**1.5
  r=rot(x=4 if walk else 0,y=16*wave if atk else 0,z=3*wave if walk else -6*a if atk else 0);T=v(0,24+(.3*abs(wave) if walk else .07*wave)+(3*a if p==2 and sp else 0),0)
- world=lambda x:T+r@np.array(x);m.add(tor,r,T);m.add(hd,r@rot(y=5*wave if walk else 6*a),T)
+ r=r@rot(y=turn*a);world=lambda x:T+r@np.array(x);m.add(tor,r,T);m.add(hd,r@rot(y=5*wave if walk else 6*a),T)
  for s in (-1,1):
   hip=world((s*2.15,-11.7,0));ang=s*wave*31 if walk else s*9*a if atk else 0;r1=rot(x=ang,z=s*3);knee=hip+r1@v(0,-6,0);r2=r1@rot(x=-max(0,-ang)*.65-(12*a if atk else 0));m.add(legs[s,True],r1,hip);m.add(legs[s,False],r2,knee)
  for i,cp in enumerate(cap):m.add(cp,r@rot(x=13+12*abs(wave) if walk else 12+18*a if atk else 11+6*wave,y=(i-2)*5,z=(i-2)*2+3*wave),world(((i-2)*2.38,-1,-2.85)))
@@ -223,6 +264,8 @@ def pose(p,act,t):
   if atk:hr=v(-6,-8+8*a,2+4.4*a);wr=rot(z=125-118*a,x=-43*a);hl=v(6,-6,4)
   if sp:hl=v(2.4,-3.9,7.1);wl=rot(y=-10);hr=v(-6,-6,3.5);wr=rot(z=100,x=-35)
  if punch:hr=v(-5.4,-7+5*a,2+9*a);hl=v(5.5,-8,2)
+ if profile:
+  hr+=v(0,lift*.08*a,reach*.12*a);hl+=v(0,lift*.08*a,reach*.12*a)
  hands={};handframes={}
  for side,h in ((-1,hr),(1,hl)):
   shoulder=world((side*6.05,-.8,0));elbow,hand=ik(shoulder,world(h),side,(p==3 or p==4 and side==1) and not punch)
@@ -271,6 +314,8 @@ def export(dest):
   clips={}
   for name in ('idle','walk','punch','attack','special','chain_ready'):
    clips[name]=[pose(phase,name,i/40).a for i in range(41)]
+  for name,profile in SKILL_CLIPS.items():
+   if profile[0]==phase:clips[name]=[pose(phase,name,i/40).a for i in range(41)]
   phases.append(clips)
  # Finite data, stable handedness and real cuboid geometry.
  assert len(parts)>60 and all(len(m)>0 for m in parts)
