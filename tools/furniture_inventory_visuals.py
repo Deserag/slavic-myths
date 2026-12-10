@@ -548,7 +548,38 @@ def element(spec):
           "west": [z,16-Y,Z,16-y], "east": [16-Z,16-Y,16-z,16-y]}
     return {"from": a, "to": b, "faces": {f: {"texture": "#"+texture, "uv": u} for f,u in uv.items()}}
 
+
+def table_specs(connection):
+    c = connection
+    result = []
+    def box(a, b, t="beam"):
+        result.append([a,b,t])
+    box([0,14,0],[16,16,16],"wood")
+    box([0 if c=="west" else 1,13,0 if c=="north" else 1],[16 if c=="east" else 15,14,16 if c=="south" else 15],"wood")
+    for x in (1,12):
+        for z in (1,12):
+            if (c=="west" and x==1 or c=="east" and x==12 or c=="north" and z==1 or c=="south" and z==12):
+                continue
+            box([x,0,z],[x+3,2,z+3])
+            box([x+.5,2,z+.5],[x+2.5,10,z+2.5])
+            box([x,10,z],[x+3,13,z+3])
+    if c!="north": box([0 if c=="west" else 4,11,1],[16 if c=="east" else 12,13,3])
+    if c!="south": box([0 if c=="west" else 4,11,13],[16 if c=="east" else 12,13,15])
+    if c!="west": box([1,11,0 if c=="north" else 4],[3,13,16 if c=="south" else 12])
+    if c!="east": box([13,11,0 if c=="north" else 4],[15,13,16 if c=="south" else 12])
+    return result
+
+def apply_tables(root):
+    for connection in ("none","north","south","east","west"):
+        kind = "table" if connection == "none" else "table_pair_" + connection
+        for wood in ("pine","linden"):
+            rel = f"models/block/{wood}_{kind}.json"
+            textures = {"wood":f"slavicmyths:block/{wood}_planks","beam":f"slavicmyths:block/{wood}_stripped_log","particle":f"slavicmyths:block/{wood}_planks"}
+            model = {"textures":textures,"elements":[element(spec) for spec in table_specs(connection)]} if wood=="pine" else {"parent":f"slavicmyths:block/pine_{kind}","textures":textures}
+            write(root,rel,model)
+
 def apply(root=A):
+    apply_tables(root)
     geometry = {k: [element(spec) for spec in specs] for k, specs in GEOMETRY.items()}
     for wood in ("pine", "linden"):
         for kind, elements in geometry.items():
@@ -571,10 +602,13 @@ def apply(root=A):
                  if wood == "pine" else {"parent": "slavicmyths:item/pine_wardrobe", "textures": materials})
         write(root, f"models/item/{wood}_wardrobe.json", model)
         for kind in (k for k in KINDS if k != "wardrobe"):
-            scale = {"chair": .61, "stool": .65, "bench": .62, "table": .54, "bedside_cabinet": .58, "shelf": .68, "weapon_rack": .56}[kind]
-            y = {"stool": 2, "bench": 2, "shelf": 1}.get(kind, 0)
-            gui = {"rotation": [30,225,0], "translation": [0,y,0], "scale": [scale]*3}
+            gui = {"chair":{"rotation":[30,225,0],"translation":[0,-0.3235,0],"scale":[0.61,0.61,0.61]},"stool":{"rotation":[30,225,0],"translation":[0,1.344,0],"scale":[0.65,0.65,0.65]},"bench":{"rotation":[30,225,0],"translation":[0,1.282,0],"scale":[0.62,0.62,0.62]},"table":{"rotation":[30,225,0],"translation":[0,-0.1909,0],"scale":[0.54,0.54,0.54]},"bedside_cabinet":{"rotation":[30,225,0],"translation":[0,-0.3076,0],"scale":[0.58,0.58,0.58]},"shelf":{"rotation":[30,225,0],"translation":[2.4042,-0.3309,0],"scale":[0.68,0.68,0.68]},"weapon_rack":{"rotation":[30,225,0],"translation":[-0.198,0.693,0],"scale":[0.56,0.56,0.56]}}[kind]
             write(root, f"models/item/{wood}_{kind}.json", {"parent": f"slavicmyths:block/{wood}_{kind}", "gui_light": "side", "display": {"gui": gui}})
+    for stone in ("stone_brick","polished_deepslate","sandstone"):
+        for kind in ("chair","stool","bench","table","shelf"):
+            if (root / f"models/block/{stone}_{kind}.json").exists():
+                gui = {"chair":{"rotation":[30,225,0],"translation":[0,-0.3235,0],"scale":[0.61,0.61,0.61]},"stool":{"rotation":[30,225,0],"translation":[0,1.344,0],"scale":[0.65,0.65,0.65]},"bench":{"rotation":[30,225,0],"translation":[0,1.282,0],"scale":[0.62,0.62,0.62]},"table":{"rotation":[30,225,0],"translation":[0,-0.1909,0],"scale":[0.54,0.54,0.54]},"bedside_cabinet":{"rotation":[30,225,0],"translation":[0,-0.3076,0],"scale":[0.58,0.58,0.58]},"shelf":{"rotation":[30,225,0],"translation":[2.4042,-0.3309,0],"scale":[0.68,0.68,0.68]},"weapon_rack":{"rotation":[30,225,0],"translation":[-0.198,0.693,0],"scale":[0.56,0.56,0.56]}}[kind]
+                write(root, f"models/item/{stone}_{kind}.json", {"parent": f"slavicmyths:block/{stone}_{kind}", "gui_light":"side", "display":{"gui":gui}})
     path = root / "creative_catalog.tsv"
     if path.exists():
         lines = path.read_text(encoding="utf-8").splitlines()

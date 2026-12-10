@@ -12,9 +12,10 @@ def read(path):
 def check():
     rows = [line.split("\t") for line in (A / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
     furniture = [row for row in rows if row[1] == "furniture"]
-    assert len(furniture) == 89 and len({row[0] for row in furniture}) == 89
-    expected = [w + "_" + k for k in KINDS for w in ("pine", "linden", *WOODS, "crimson", "warped")]
-    expected.insert(11, "posad_throne")
+    assert len(furniture) == 128 and len({row[0] for row in furniture}) == 128
+    expected = [w + "_" + k for k in KINDS for w in ("pine", "linden", *WOODS, "crimson", "warped", "grove", "deadbog_rotten", "deadbog_vined")]
+    expected.insert(14, "posad_throne")
+    expected += [w + "_" + k for k in ("chair", "stool", "bench", "table", "shelf") for w in ("stone_brick", "polished_deepslate", "sandstone")]
     assert [r[0] for r in furniture] == expected
     assert not any(r[1] == "decor" and r[0].endswith(tuple("_" + k for k in KINDS)) and r[0].startswith(("pine_", "linden_")) for r in rows)
     # Owner decision 31.10.2026: no charred_blackwood planks or furniture variants.
@@ -74,6 +75,6 @@ def check():
             assert entry["name"] == "slavicmyths:" + item
             if kind == "wardrobe":
                 assert entry["conditions"][0]["properties"]["half"] == "lower"
-    print("FURNITURE_369_OFFLINE_PASS variants=56 total_furniture=89 java_build=NOT_RUN game_starts=0")
+    print("FURNITURE_369_OFFLINE_PASS variants=56 total_furniture=128 java_build=NOT_RUN game_starts=0")
 if __name__ == "__main__":
     check()
