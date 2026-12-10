@@ -361,7 +361,8 @@ public final class LighthouseQaTests {
     public static void manualChernorizetsOverworld(GameTestHelper t){
         var world=t.getLevel();
         check(world.dimension().equals(Level.OVERWORLD),"manual fixture is Overworld");
-        var test=t.absolutePos(new BlockPos(2,2,2)).offset(512,0,512);
+        // A fixed clear superflat site from the previously successful seed-20261024 test.
+        var test=new BlockPos(5271650,0,11739691);
         world.getChunk(test.getX()>>4,test.getZ()>>4);
         int y=world.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,test.getX(),test.getZ())-1;
         var origin=test.atY(y);

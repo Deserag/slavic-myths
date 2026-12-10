@@ -29,7 +29,7 @@ public final class ChernorizetsPopulation extends SavedData{
         var existing=w.getEntitiesOfClass(Chernorizets.class,new AABB(at).inflate(24),e->e.bound()&&e.home().equals(at));
         if(!existing.isEmpty()){data.spawned.add(key);data.setDirty();return true;}
         var boss=ChernorizetsContent.TYPE.get().create(w);if(boss==null)return false;
-        boss.bind(at);boss.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);
+        boss.bind(at);boss.moveTo(at.getX()+.5,at.getY()+.125,at.getZ()+.5,0,0);
         if(!w.noCollision(boss,boss.getBoundingBox())||!w.addFreshEntity(boss)){boss.discard();return false;}
         data.spawned.add(key);data.setDirty();return true;
     }

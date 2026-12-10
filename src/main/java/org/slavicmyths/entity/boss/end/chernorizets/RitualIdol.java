@@ -30,7 +30,7 @@ public final class RitualIdol extends Entity {
         hp-=amount;if(hp<=0){boss.suppress(slot(),160);state(EXHAUSTED);hp=60;return true;}return true;
     }
     public boolean request(Chernorizets boss,ServerPlayer target,boolean forced){
-        if(state()!=READY||!boss.canIdolAttack(slot())||(!forced&&cooldown>0))return false;
+        if(state()!=READY||!boss.canIdolAttack(slot())||(cooldown>(forced?25:0)))return false;
         aim=target.position().add(target.getDeltaMovement().scale(3));state(WARN);return true;
     }
     @Override public void tick(){
@@ -38,7 +38,7 @@ public final class RitualIdol extends Entity {
         if(owner==null||!(w.getEntity(owner) instanceof Chernorizets boss)||!boss.isAlive()){discard();return;}
         entityData.set(AGE,age()+1);if(cooldown>0)cooldown--;
         if(boss.suppressed(slot())){state(EXHAUSTED);return;}
-        if(!boss.fighting()||slot()>=ChernorizetsRules.awakened(boss.phase())&&boss.skill()!=ChernorizetsRules.Skill.MANIFEST){state(SLEEP);return;}
+        if(!boss.fighting()||slot()>=ChernorizetsRules.awakened(boss.phase())){state(SLEEP);return;}
         if(boss.skill().channel()){state(CHANNEL);if(age()%5==0)boss.beam(w,position().add(0,2.7,0),boss.position().add(0,2,0));return;}
         if(state()==WARN){if(age()%5==0)boss.ring(w,aim,2.8);if(age()>=26){boss.idolStrike(w,this,aim);state(STRIKE);}return;}
         if(state()==STRIKE&&age()<12)return;

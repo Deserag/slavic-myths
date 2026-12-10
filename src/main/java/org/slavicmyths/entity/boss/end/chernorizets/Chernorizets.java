@@ -72,15 +72,26 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
     }
     private void ensureIdols(ServerLevel w){
         for(int i=0;i<8;i++){if(idol(w,i)!=null)continue;
-            BlockPos at;
-            if(bound)at=home().offset(ChernorizetsRules.postX(i),1,ChernorizetsRules.postZ(i));
-            else{double a=(i+.5)*Math.PI/4;at=home().offset((int)Math.round(9*Math.cos(a)),0,(int)Math.round(9*Math.sin(a)));}
-            if(!w.hasChunkAt(at))continue;
-            if(bound&&!w.getBlockState(at.below()).isFaceSturdy(w,at.below(),Direction.UP))continue;
-            if(!bound){int y=w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ());if(Math.abs(y-home().getY())>6)continue;at=at.atY(y);}
+            BlockPos center;
+            if(bound)center=home().offset(ChernorizetsRules.postX(i),1,ChernorizetsRules.postZ(i));
+            else{double a=(i+.5)*Math.PI/4;center=home().offset((int)Math.round(9*Math.cos(a)),0,(int)Math.round(9*Math.sin(a)));}
+            if(!w.hasChunkAt(center))continue;
+            if(!bound){int y=w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,center.getX(),center.getZ());if(Math.abs(y-home().getY())>6)continue;center=center.atY(y);}
             var e=ChernorizetsContent.IDOL.get().create(w);if(e==null)continue;e.bind(this,i);
-            e.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,(float)(Math.toDegrees(Math.atan2(- (home().getX()-at.getX()),home().getZ()-at.getZ()))),0);
-            if(w.noCollision(e,e.getBoundingBox())&&w.addFreshEntity(e))idols[i]=e.getUUID();else e.discard();
+            boolean placed=false;
+            // Exact reserved v3 pedestal first. For older temples, find a nearby clear supported cell
+            // without replacing furnishings or other blocks.
+            for(int offset=0;offset<=9&&!placed;offset++){
+                int dx=offset==0?0:(offset-1)%3-1,dz=offset==0?0:(offset-1)/3-1;
+                for(int dy:new int[]{0,-1,1}){
+                    var at=center.offset(dx,dy,dz);
+                    if(!w.hasChunkAt(at)||!w.getBlockState(at.below()).isFaceSturdy(w,at.below(),Direction.UP))continue;
+                    e.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,(float)Math.toDegrees(Math.atan2(-(home().getX()-at.getX()),home().getZ()-at.getZ())),0);
+                    if(!w.noCollision(e,e.getBoundingBox())||!w.getEntitiesOfClass(RitualIdol.class,e.getBoundingBox().inflate(.2),other->other!=e).isEmpty())continue;
+                    if(w.addFreshEntity(e)){idols[i]=e.getUUID();placed=true;break;}
+                }
+            }
+            if(!placed)e.discard();
         }
     }
     private void clearOwned(ServerLevel w){for(int i=0;i<8;i++){var e=idol(w,i);if(e!=null)e.discard();idols[i]=null;}clearSpirits(w);}
@@ -97,7 +108,7 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
             if(!p.isAlive())com.mojang.logging.LogUtils.getLogger().info("Chernorizets fatal hit phase={} skill={} magic={} raw={}",phase(),skill(),magic,amount);
         }
     }
-    public void spiritHit(ServerPlayer p){hit(p,7,false);}
+    public void spiritHit(ServerPlayer p,boolean mirror){hit(p,mirror?11:7,mirror);}
     private void area(ServerLevel w,Vec3 at,double radius,float damage,boolean magic){
         for(var p:w.players())if(eligible(p)&&p.position().distanceToSqr(at)<=radius*radius&&sight(w,at.add(0,1,0),p.getEyePosition()))hit(p,damage,magic);}
     private void melee(ServerLevel w,double radius,float damage,boolean all){
@@ -156,6 +167,7 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
     private void execute(ServerLevel w,ServerPlayer p){
         Skill s=skill();int t=age();if(s==Skill.EXHAUSTED){if(t>=s.duration){action(Skill.IDLE);rest=12;}return;}
         if(!s.channel()&&t<=12){aim=p.position().add(p.getDeltaMovement().scale(2));face(aim);}
+        if(t==28&&s==Skill.DOUBLE)face(p.position());
         if(s.melee()&&t<15&&distanceToSqr(p)>9)getNavigation().moveTo(p,1.2);else getNavigation().stop();
         if(t%6==0&&t<24)ring(w,s.melee()?position():aim,s.melee()?4:3);
         switch(s){

@@ -254,7 +254,7 @@ public final class ChernorizetsRenderer extends MobRenderer<Chernorizets,Chernor
     @Override public void render(Chernorizets e,float yaw,float partial,PoseStack pose,MultiBufferSource out,int light){
         super.render(e,yaw,partial,pose,out,light);
         if(getModel().manifestation){
-            pose.pushPose();pose.translate(0,6.2,0);pose.mulPose(new Quaternionf().rotationY(-yaw*Mth.DEG_TO_RAD));pose.scale(2.4F,-2.4F,-2.4F);
+            pose.pushPose();pose.translate(0,6.2,0);pose.mulPose(new Quaternionf().rotationY(-yaw*Mth.DEG_TO_RAD));float scale=e.phase()==1?1.55F:e.phase()==2?1.95F:2.4F;pose.scale(scale,-scale,-scale);
             getModel().apparition.render(pose,out.getBuffer(RenderType.entityTranslucent(TEX)),FULL,OverlayTexture.NO_OVERLAY,0xa0e6bfff);pose.popPose();
         }
     }
@@ -289,11 +289,14 @@ public final class ChernorizetsRenderer extends MobRenderer<Chernorizets,Chernor
         @Override public ResourceLocation getTextureLocation(RitualSpirit e){return TEX;}
     }
     private static final class SpiritModel extends EntityModel<RitualSpirit>{
-        private final FolkModelGeometry g=new FolkModelGeometry();private final ModelPart root=p(g,null,0,24,0),l,r,head;
+        private final FolkModelGeometry g=new FolkModelGeometry();private final ModelPart root=p(g,null,0,24,0),l,r,head;private final ModelPart mirrorCrown;
         SpiritModel(){box(g,root,PLUM,-4,-17,-3,8,12,6);box(g,root,BLACK,-5,-7,-3.5F,10,6,7);
             head=p(g,root,0,-17,0);box(g,head,OBSIDIAN,-4,-8,-4,8,8,8);box(g,head,CRYSTAL,-3,-4,-4.2F,2,1.1F,.5F);box(g,head,CRYSTAL,1,-4,-4.2F,2,1.1F,.5F);
-            l=p(g,root,-5,-15,0);r=p(g,root,5,-15,0);for(var q:new ModelPart[]{l,r}){box(g,q,PLUM,-1.6F,0,-1.6F,3.2F,10,3.2F);box(g,q,IVORY,-1.4F,10,-1.4F,2.8F,2.5F,2.8F);}}
-        @Override public void setupAnim(RitualSpirit e,float walk,float amount,float age,float yaw,float pitch){l.xRot=-.7F+.2F*Mth.sin(age*.16F);r.xRot=-.7F-.2F*Mth.sin(age*.16F);head.yRot=yaw*Mth.DEG_TO_RAD;root.y=24+.8F*Mth.sin(age*.14F);}
+            l=p(g,root,-5,-15,0);r=p(g,root,5,-15,0);for(var q:new ModelPart[]{l,r}){box(g,q,PLUM,-1.6F,0,-1.6F,3.2F,10,3.2F);box(g,q,IVORY,-1.4F,10,-1.4F,2.8F,2.5F,2.8F);}
+            mirrorCrown=p(g,head,0,-8,0);box(g,mirrorCrown,GOLD,-5,-1,-4.5F,10,1.4F,9);
+            for(int s:new int[]{-1,1}){var horn=p(g,mirrorCrown,s*4,0,0);horn.zRot=s*.52F;box(g,horn,CRYSTAL,-.9F,-4,-.9F,1.8F,4,1.8F);}
+        }
+        @Override public void setupAnim(RitualSpirit e,float walk,float amount,float age,float yaw,float pitch){mirrorCrown.visible=e.mirror();l.xRot=-.7F+.2F*Mth.sin(age*.16F);r.xRot=-.7F-.2F*Mth.sin(age*.16F);head.yRot=yaw*Mth.DEG_TO_RAD;root.y=24+.8F*Mth.sin(age*.14F);}
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){root.render(pose,out,FULL,overlay,color);}
     }
 }

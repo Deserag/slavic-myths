@@ -24,11 +24,13 @@ public final class RitualSpirit extends Monster {
     @Override public void aiStep(){super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Chernorizets boss)||!boss.fighting()){discard();return;}
         var p=boss.targetPlayer(w);if(p==null){setDeltaMovement(Vec3.ZERO);return;}
-        var d=p.position().add(0,.8,0).subtract(position());var step=d.normalize().scale(Math.min(.27,d.length()));
+        var d=p.position().add(0,.8,0).subtract(position());
+        double desired=mirror()?5:1.6;var step=d.normalize().scale(Math.clamp((d.length()-desired)*.20,-.16,.27));
         setDeltaMovement(w.noCollision(this,getBoundingBox().move(step))?step:Vec3.ZERO);
         if(d.lengthSqr()>0.01){setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=yHeadRot=getYRot();}
         if(attack>0)attack--;
-        if(d.lengthSqr()<5&&attack==0&&hasLineOfSight(p)){boss.spiritHit(p);attack=35;}
+        if(d.lengthSqr()<(mirror()?64:5)&&attack==0&&hasLineOfSight(p)){
+            if(mirror())boss.beam(w,getEyePosition(),p.getEyePosition());boss.spiritHit(p,mirror());attack=mirror()?60:35;}
     }
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);life=0;}
