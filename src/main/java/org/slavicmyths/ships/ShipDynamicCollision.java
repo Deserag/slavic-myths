@@ -74,11 +74,11 @@ public final class ShipDynamicCollision {
 
     private static boolean shipLadder(FirstShipEntity ship, double x, double z, double y) {
         var config = ship.modularConfiguration();
-        if (ship.isCursedShip() && config != null && config.shipClass() == ShipSectionPlan.ShipClass.LARGE) {
-            int station = z < 0D ? -8 : 8;
-            int side = ShipHullVoxelLayout.halfBeam(config.structure(), station);
+        if (ship.isCursedShip() && config != null && config.shipClass() == ShipSectionPlan.ShipClass.LARGEST) {
+            int station=z<0D?-8:8;
+            int side=ShipHullVoxelLayout.halfBeam(config.structure(),station)+1;
             return Math.abs(Math.abs(x)-side)<.49D && Math.abs(z-station)<.49D
-                    && y>=.9D && y<=11.35D;
+                    && y>=.1D && y<=12.35D;
         }
         if (config == null) return FirstShipHull.onLadder(x, z)
                 && y >= .9D && y <= 5.3D;
