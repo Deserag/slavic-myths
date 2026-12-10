@@ -1591,6 +1591,8 @@ public final class FirstShipEntity extends Boat {
                     mining -> level().getGameTime() - mining.tick() > 40L);
         }
         ShipRigidMotion.Control control = isCursedShip() ? cursedPilot.control(server, this) : helm.controlAt(level().getGameTime());
+        if (isCursedShip() && control.equals(ShipRigidMotion.Control.IDLE))
+            movingBody.motion().restore(movingBody.pose(), 0D, 0D);
         double oldX = getX(), oldY = getY(), oldZ = getZ();
         float oldYaw = getYRot();
         ShipRigidMotion.Control propulsion = modularConfiguration == null
