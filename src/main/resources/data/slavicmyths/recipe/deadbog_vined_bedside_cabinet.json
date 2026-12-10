@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP",
+    "SS"
+  ],
+  "key": {
+    "P": {
+      "item": "slavicmyths:deadbog_vined_planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_vined_bedside_cabinet"
+  }
+}

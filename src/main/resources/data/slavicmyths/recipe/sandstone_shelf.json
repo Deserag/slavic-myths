@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "S  "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:smooth_sandstone"
+    },
+    "S": {
+      "item": "minecraft:cut_sandstone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:sandstone_shelf"
+  }
+}

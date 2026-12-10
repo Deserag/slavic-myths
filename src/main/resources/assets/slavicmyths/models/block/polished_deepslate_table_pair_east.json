@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_table_pair_east",
+  "textures": {
+    "wood": "minecraft:block/polished_deepslate",
+    "beam": "minecraft:block/deepslate_bricks",
+    "particle": "minecraft:block/polished_deepslate",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

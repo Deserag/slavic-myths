@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_table",
+  "textures": {
+    "wood": "slavicmyths:block/grove_planks",
+    "beam": "slavicmyths:block/grove_stripped_log",
+    "particle": "slavicmyths:block/grove_planks",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

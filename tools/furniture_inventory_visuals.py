@@ -4,7 +4,7 @@ from pathlib import Path
 from copy import deepcopy
 
 A = Path(__file__).resolve().parents[1] / "src/main/resources/assets/slavicmyths"
-WOODS = ["pine","linden","apple","rowan","willow","darkened","mor_oak","navya","blackwood","crimson","warped"]
+WOODS = ["pine","linden","apple","rowan","willow","darkened","mor_oak","navya","blackwood","crimson","warped","grove","deadbog_rotten","deadbog_vined"]
 KINDS = ["chair","stool","bench","table","bedside_cabinet","shelf","wardrobe","weapon_rack"]
 GEOMETRY = {
   "bedside_cabinet": [
@@ -452,13 +452,13 @@ BIG_DISPLAY = {
     ],
     "translation": [
       0,
-      -3,
+      -2.4,
       0
     ],
     "scale": [
-      0.42,
-      0.42,
-      0.42
+      0.34,
+      0.34,
+      0.34
     ]
   },
   "ground": {
@@ -570,9 +570,10 @@ def apply(root=A):
         model = ({"gui_light": "side", "textures": dict(materials, iron="slavicmyths:block/furniture_metal"), "elements": full, "display": BIG_DISPLAY}
                  if wood == "pine" else {"parent": "slavicmyths:item/pine_wardrobe", "textures": materials})
         write(root, f"models/item/{wood}_wardrobe.json", model)
-        for kind in ("bedside_cabinet", "shelf", "weapon_rack"):
-            scale = .95 if kind == "shelf" else .76
-            gui = {"rotation": [30,225,0], "translation": [0,1 if kind == "shelf" else 0,0], "scale": [scale]*3}
+        for kind in (k for k in KINDS if k != "wardrobe"):
+            scale = {"chair": .61, "stool": .65, "bench": .62, "table": .54, "bedside_cabinet": .58, "shelf": .68, "weapon_rack": .56}[kind]
+            y = {"stool": 2, "bench": 2, "shelf": 1}.get(kind, 0)
+            gui = {"rotation": [30,225,0], "translation": [0,y,0], "scale": [scale]*3}
             write(root, f"models/item/{wood}_{kind}.json", {"parent": f"slavicmyths:block/{wood}_{kind}", "gui_light": "side", "display": {"gui": gui}})
     path = root / "creative_catalog.tsv"
     if path.exists():
@@ -580,6 +581,7 @@ def apply(root=A):
         rows = {line.split("\t")[0]: line for line in lines if line.split("\t")[1:2] == ["furniture"]}
         order = [f"{wood}_{kind}" for kind in KINDS for wood in WOODS]
         order.insert(len(WOODS), "posad_throne")
+        order += [f"{stone}_{kind}" for kind in ("chair","stool","bench","table","shelf") for stone in ("stone_brick","polished_deepslate","sandstone")]
         ordered = iter([rows.pop(key) for key in order if key in rows] + list(rows.values()))
         path.write_text("\n".join(next(ordered) if line.split("\t")[1:2] == ["furniture"] else line for line in lines) + "\n", encoding="utf-8")
 

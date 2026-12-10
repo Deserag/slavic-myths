@@ -292,6 +292,21 @@
     "slavicmyths:observatory_astral_bricks_slab",
     "slavicmyths:observatory_astral_bricks_stairs",
     "slavicmyths:observatory_astral_bricks_wall",
-    "slavicmyths:koschei_crimson_carved_stone"
+    "slavicmyths:koschei_crimson_carved_stone",
+    "slavicmyths:stone_brick_chair",
+    "slavicmyths:stone_brick_stool",
+    "slavicmyths:stone_brick_bench",
+    "slavicmyths:stone_brick_table",
+    "slavicmyths:stone_brick_shelf",
+    "slavicmyths:polished_deepslate_chair",
+    "slavicmyths:polished_deepslate_stool",
+    "slavicmyths:polished_deepslate_bench",
+    "slavicmyths:polished_deepslate_table",
+    "slavicmyths:polished_deepslate_shelf",
+    "slavicmyths:sandstone_chair",
+    "slavicmyths:sandstone_stool",
+    "slavicmyths:sandstone_bench",
+    "slavicmyths:sandstone_table",
+    "slavicmyths:sandstone_shelf"
   ]
 }

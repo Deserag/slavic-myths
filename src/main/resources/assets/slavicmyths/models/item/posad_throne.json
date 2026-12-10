@@ -1,3 +1,23 @@
 {
-  "parent": "slavicmyths:block/posad_throne"
+  "parent": "slavicmyths:block/posad_throne",
+  "gui_light": "side",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    }
+  }
 }

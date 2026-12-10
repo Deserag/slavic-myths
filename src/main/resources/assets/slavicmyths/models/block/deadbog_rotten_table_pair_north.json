@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_table_pair_north",
+  "textures": {
+    "wood": "slavicmyths:block/deadbog_rotten_planks",
+    "beam": "slavicmyths:block/deadbog_rotten_log",
+    "particle": "slavicmyths:block/deadbog_rotten_planks",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

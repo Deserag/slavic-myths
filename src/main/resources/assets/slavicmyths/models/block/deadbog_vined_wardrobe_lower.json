@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_wardrobe_lower",
+  "textures": {
+    "wood": "slavicmyths:block/deadbog_vined_planks",
+    "beam": "slavicmyths:block/deadbog_rotten_log",
+    "particle": "slavicmyths:block/deadbog_vined_planks",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

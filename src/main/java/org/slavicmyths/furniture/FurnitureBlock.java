@@ -26,7 +26,7 @@ import net.minecraft.world.BossEvent;
 public class FurnitureBlock extends HorizontalDirectionalBlock {
  public final String kind;
  public static FurnitureBlock create(String kind){return create(kind,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2).noOcclusion());}
- private static FurnitureBlock create(String kind,Properties properties){return kind.equals("weapon_rack")||kind.equals("wooden_crate")?new Storage(kind,properties):new FurnitureBlock(kind,properties);}
+ static FurnitureBlock create(String kind,Properties properties){return kind.equals("weapon_rack")||kind.equals("wooden_crate")?new Storage(kind,properties):new FurnitureBlock(kind,properties);}
  private static final class Storage extends FurnitureBlock implements EntityBlock {Storage(String kind,Properties properties){super(kind,properties);}}
  public FurnitureBlock(String kind){this(kind,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2).noOcclusion());}
  protected FurnitureBlock(String kind,Properties properties){super(properties);this.kind=kind;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH));}
@@ -68,7 +68,7 @@ public class FurnitureBlock extends HorizontalDirectionalBlock {
  @Override public void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving){if(!s.is(next.getBlock())&&w.getBlockEntity(p)instanceof RackTile){RackTile rack=(RackTile)w.getBlockEntity(p);if(!w.isClientSide&&!rack.weapon.isEmpty()){popResource(w,p,rack.weapon);rack.weapon=ItemStack.EMPTY;}}if(!s.is(next.getBlock())&&w.getBlockEntity(p) instanceof CrateTile crate){if(!w.isClientSide)net.minecraft.world.Containers.dropContents(w,p,crate);}super.onRemove(s,w,p,next,moving);}
  private boolean fireproof(){
   String id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(this).getPath();
-  return kind.equals("signal_bell")||id.equals("posad_throne")||id.startsWith("crimson_")||id.startsWith("warped_");
+  return kind.equals("signal_bell")||id.equals("posad_throne")||id.startsWith("crimson_")||id.startsWith("warped_")||id.startsWith("stone_brick_")||id.startsWith("polished_deepslate_")||id.startsWith("sandstone_");
  }
  @Override public int getFlammability(BlockState s,BlockGetter w,BlockPos p,Direction d){return fireproof()?0:20;}
  @Override public int getFireSpreadSpeed(BlockState s,BlockGetter w,BlockPos p,Direction d){return fireproof()?0:5;}

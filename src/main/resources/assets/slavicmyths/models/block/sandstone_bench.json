@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_bench",
+  "textures": {
+    "wood": "minecraft:block/smooth_sandstone",
+    "beam": "minecraft:block/cut_sandstone",
+    "particle": "minecraft:block/smooth_sandstone",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

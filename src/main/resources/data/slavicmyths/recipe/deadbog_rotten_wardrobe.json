@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PLP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "slavicmyths:deadbog_rotten_planks"
+    },
+    "L": {
+      "item": "slavicmyths:deadbog_rotten_log"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:deadbog_rotten_wardrobe"
+  }
+}

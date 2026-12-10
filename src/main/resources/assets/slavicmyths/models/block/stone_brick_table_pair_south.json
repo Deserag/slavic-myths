@@ -1,0 +1,9 @@
+{
+  "parent": "slavicmyths:block/pine_table_pair_south",
+  "textures": {
+    "wood": "minecraft:block/stone_bricks",
+    "beam": "minecraft:block/stone",
+    "particle": "minecraft:block/stone_bricks",
+    "iron": "slavicmyths:block/furniture_metal"
+  }
+}

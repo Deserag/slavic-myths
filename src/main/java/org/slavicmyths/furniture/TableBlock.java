@@ -17,10 +17,23 @@ public final class TableBlock extends FurnitureBlock implements EntityBlock {
  public static final EnumProperty<Connection> CONNECTION=EnumProperty.create("connection",Connection.class);
  private static final com.mojang.serialization.MapCodec<TableBlock> CODEC=simpleCodec(TableBlock::new);
  public TableBlock(){this(Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2).noOcclusion());}
- private TableBlock(Properties p){super("table",p);registerDefaultState(defaultBlockState().setValue(CONNECTION,Connection.NONE));}
+ TableBlock(Properties p){super("table",p);registerDefaultState(defaultBlockState().setValue(CONNECTION,Connection.NONE));}
  protected com.mojang.serialization.MapCodec<? extends TableBlock> codec(){return CODEC;}
  protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){super.createBlockStateDefinition(b);b.add(CONNECTION);}
- public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){Connection con=s.getValue(CONNECTION);if(con==Connection.NONE)return super.getShape(s,w,p,c);var shape=net.minecraft.world.phys.shapes.Shapes.box(0,.75,0,1,1,1);for(int x:new int[]{1,12})for(int z:new int[]{1,12}){if(con==Connection.WEST&&x==1||con==Connection.EAST&&x==12||con==Connection.NORTH&&z==1||con==Connection.SOUTH&&z==12)continue;shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(x,0,z,x+3,12,z+3));}return shape;}
+ public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,net.minecraft.world.phys.shapes.CollisionContext c){
+  Connection con=s.getValue(CONNECTION);
+  var shape=box(0,14,0,16,16,16);
+  shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(con==Connection.WEST?0:1,13,con==Connection.NORTH?0:1,con==Connection.EAST?16:15,14,con==Connection.SOUTH?16:15));
+  for(int x:new int[]{1,12})for(int z:new int[]{1,12}){
+   if(con==Connection.WEST&&x==1||con==Connection.EAST&&x==12||con==Connection.NORTH&&z==1||con==Connection.SOUTH&&z==12)continue;
+   shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(x,0,z,x+3,2,z+3),box(x+.5,2,z+.5,x+2.5,10,z+2.5),box(x,10,z,x+3,13,z+3));
+  }
+  if(con!=Connection.NORTH)shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(con==Connection.WEST?0:4,11,1,con==Connection.EAST?16:12,13,3));
+  if(con!=Connection.SOUTH)shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(con==Connection.WEST?0:4,11,13,con==Connection.EAST?16:12,13,15));
+  if(con!=Connection.WEST)shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(1,11,con==Connection.NORTH?0:4,3,13,con==Connection.SOUTH?16:12));
+  if(con!=Connection.EAST)shape=net.minecraft.world.phys.shapes.Shapes.or(shape,box(13,11,con==Connection.NORTH?0:4,15,13,con==Connection.SOUTH?16:12));
+  return shape;
+ }
  public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new TableTile(p,s);}
  public void onPlace(BlockState s,Level w,BlockPos p,BlockState old,boolean moving){super.onPlace(s,w,p,old,moving);if(!old.is(this))connect(w,p);}
  private List<Direction> eligible(Level w,BlockPos p){List<Direction>a=new ArrayList<>();for(Direction d:Direction.Plane.HORIZONTAL){BlockState s=w.getBlockState(p.relative(d));if(s.is(this)&&s.getValue(CONNECTION)==Connection.NONE)a.add(d);}return a;}

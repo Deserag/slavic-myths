@@ -1,3 +1,23 @@
 {
-  "parent": "slavicmyths:block/willow_bench"
+  "parent": "slavicmyths:block/willow_bench",
+  "gui_light": "side",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
 }
