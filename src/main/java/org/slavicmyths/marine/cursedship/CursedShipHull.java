@@ -8,97 +8,217 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import org.slavicmyths.ships.*;
 
-/** Encounter-only decoration of the two-deck brigantine; identical on client and server. */
+/** Deterministic encounter-only flagship palette, shared by renderer and physics. */
 public final class CursedShipHull {
-    private static final ShipBuildConfiguration CONFIG = ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGE)
-            .resize(0, 1).withDecks(1).withSail(0, 2).withSail(1, 2)
+    private static final ShipBuildConfiguration CONFIG = ShipBuildConfiguration.initial(ShipSectionPlan.ShipClass.LARGEST)
+            .resize(0,0).withDecks(1).withSail(0,2).withSail(1,3).withSail(2,3).withSail(3,2)
             .withWood("minecraft:dark_oak_planks")
-            .withSails(new ShipSailAppearance(DyeColor.GRAY.getId(), 0, List.of()));
-    public static ShipBuildConfiguration configuration() { return CONFIG; }
+            .withSails(new ShipSailAppearance(DyeColor.GRAY.getId(),0,List.of()));
 
-    public static Map<BlockPos, BlockState> decorate(ShipBuildConfiguration config, Map<BlockPos, BlockState> source) {
-        var result = new LinkedHashMap<>(source);
-        // Keep old medium configurations safe if one is still being rendered during a reload.
-        if (config.shipClass() != ShipSectionPlan.ShipClass.LARGE) return result;
-        var plan = config.structure();
-        int end = config.length()/2;
-        for (var entry : source.entrySet()) {
-            BlockPos p = entry.getKey();
-            BlockState s = entry.getValue();
-            int y = p.getY(), z = p.getZ(), x = p.getX();
-            int side = ShipHullVoxelLayout.halfBeam(plan,z)-1;
-            if (s.getBlock() instanceof LanternBlock) {
-                result.put(p, Blocks.SOUL_LANTERN.defaultBlockState()
-                        .setValue(LanternBlock.HANGING,s.getValue(LanternBlock.HANGING)));
-            } else if (s.getBlock() instanceof FenceBlock) {
-                // A detached hull cannot ask the actual world to connect fences.
-                // Solid timber bulwarks avoid disconnected and floating posts.
-                result.put(p, Blocks.DARK_OAK_PLANKS.defaultBlockState());
-            } else if (s.is(Blocks.GLASS)) {
-                result.put(p,Blocks.CYAN_STAINED_GLASS.defaultBlockState());
-            } else if (side >= 2 && Math.abs(x) == side && y >= 2 && y <= 11
-                    && s.is(Blocks.DARK_OAK_PLANKS)) {
-                if (y == 6 || y == 9) result.put(p,Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
-                else if (Math.floorMod(z,6)==0) result.put(p,Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState());
-                else if (y <= 4 && Math.floorMod(z*7+x*3+y,11)==0)
-                    result.put(p,Blocks.DARK_PRISMARINE.defaultBlockState());
-            }
+    private static final BlockState WOOD=Blocks.DARK_OAK_PLANKS.defaultBlockState();
+    private static final BlockState LOG=Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState();
+    private static final BlockState STONE=Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+    private static final BlockState CRACKED=Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+    private static final BlockState BONE=Blocks.BONE_BLOCK.defaultBlockState();
+    private static final BlockState SOUL=Blocks.SOUL_LANTERN.defaultBlockState();
+    private static final BlockState DARK=Blocks.DARK_PRISMARINE.defaultBlockState();
+    private static final BlockState CHAIN=Blocks.CHAIN.defaultBlockState();
+    private static final BlockState HANGING=SOUL.setValue(LanternBlock.HANGING,true);
+    public static ShipBuildConfiguration configuration(){return CONFIG;}
+
+    public static Map<BlockPos,BlockState> decorate(ShipBuildConfiguration config,Map<BlockPos,BlockState> source){
+        var out=new LinkedHashMap<>(source);
+        if(config.shipClass()!=ShipSectionPlan.ShipClass.LARGEST)return out;
+        var plan=config.structure();
+        var layout=ShipHullVoxelLayout.generate(plan);
+        int end=config.length()/2,rear=-end+4;
+        for(var e:source.entrySet()){
+            BlockPos p=e.getKey();BlockState s=e.getValue();
+            int x=p.getX(),y=p.getY(),z=p.getZ(),beam=ShipHullVoxelLayout.halfBeam(plan,z);
+            var part=layout.get(new ShipHullVoxelLayout.Cell(x,y,z));
+            if(s.getBlock() instanceof LanternBlock)out.put(p,SOUL.setValue(LanternBlock.HANGING,s.getValue(LanternBlock.HANGING)));
+            else if(s.getBlock() instanceof FenceBlock)out.put(p,WOOD);
+            else if(s.is(Blocks.GLASS))out.put(p,Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+            else if(s.getBlock() instanceof DoorBlock)out.remove(p);
+            else if(part==ShipHullVoxelLayout.Part.HULL && beam>0 && Math.abs(x)>=beam-1 && y>=2 && y<=11){
+                if(y<=3)out.put(p,Math.floorMod(x+z*3+y,7)==0?STONE:DARK);
+                else if(y==5||y==9||y==11)out.put(p,Math.floorMod(z,7)==0?CRACKED:STONE);
+                else if(Math.floorMod(z,7)==0)out.put(p,LOG);
+            }else if(part==ShipHullVoxelLayout.Part.MAST && (y==12||y==15||y==19||y==24))
+                out.put(p,STONE);
+            else if(part==ShipHullVoxelLayout.Part.CABIN_WALL && (y==12||y==15))
+                out.put(p,STONE);
+            else if(part==ShipHullVoxelLayout.Part.TRIM)out.put(p,STONE);
         }
-        // Layered ribs and dark metal gunport trim, attached to real hull cells.
-        for(int z=-end+5;z<=end-5;z++) {
-            int side=ShipHullVoxelLayout.halfBeam(plan,z)-1;
-            if(side<3)continue;
-            for(int sign:new int[]{-1,1}) {
-                int x=sign*side;
-                if(Math.floorMod(z,6)==0) {
-                    for(int y=3;y<=9;y++) if(source.containsKey(new BlockPos(x,y,z)))
-                        result.putIfAbsent(new BlockPos(x+sign,y,z),y==6||y==9
-                                ? Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState()
-                                : Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState());
-                    if(source.containsKey(new BlockPos(x,11,z)))
-                        result.putIfAbsent(new BlockPos(x,12,z),Blocks.SOUL_LANTERN.defaultBlockState());
+
+        // Repeating blackstone pilasters, bone ribs and soul lanterns along the outside.
+        for(int z=-end+9;z<=end-10;z++){
+            int beam=ShipHullVoxelLayout.halfBeam(plan,z);
+            if(beam<5)continue;
+            for(int sign:new int[]{-1,1}){
+                int x=sign*beam;
+                boolean boarding=Math.abs(z)==8;
+                if(Math.floorMod(z,7)==0 && !boarding){
+                    for(int y=4;y<=11;y++)if(source.containsKey(new BlockPos(x,y,z)))
+                        put(out,x+sign,y,z,y==5||y==9||y==11?STONE:LOG);
+                    if(source.containsKey(new BlockPos(x,11,z))){
+                        put(out,x,12,z,STONE);
+                        put(out,x,13,z,SOUL);
+                    }
+                    // Stepped ivory ribs lean outward at the bottom, flush at the top.
+                    if(source.containsKey(new BlockPos(x,3,z))){
+                        put(out,x+sign,3,z,BONE);put(out,x+sign,4,z,BONE);
+                        put(out,x+sign,5,z,BONE);put(out,x+sign,6,z,BONE);
+                        put(out,x+sign,7,z,Blocks.BONE_BLOCK.defaultBlockState());
+                    }
                 }
-                if(Math.floorMod(z,9)==2 && source.containsKey(new BlockPos(x,4,z))) {
+                if(Math.floorMod(z,9)==3&&!boarding){
                     var vine=Blocks.VINE.defaultBlockState().setValue(sign>0?VineBlock.WEST:VineBlock.EAST,true);
-                    result.putIfAbsent(new BlockPos(x+sign,4,z),vine);
-                    if(source.containsKey(new BlockPos(x,3,z)))result.putIfAbsent(new BlockPos(x+sign,3,z),vine);
+                    for(int y=4;y<=8;y++)if(source.containsKey(new BlockPos(x,y,z)))put(out,x+sign,y,z,vine);
                 }
-                // Boarding gaps in the weather-deck bulwark, not arbitrary fences.
-                if(Math.abs(z)==8 && source.containsKey(new BlockPos(x,10,z))) {
-                    result.remove(new BlockPos(x,11,z));
-                    for(int y=2;y<=10;y++)
-                        result.putIfAbsent(new BlockPos(x+sign,y,z),Blocks.LADDER.defaultBlockState()
+                if(boarding){
+                    // Outside ladder has a real backing and unobstructed upper landing.
+                    for(int y=1;y<=11;y++){
+                        BlockPos backing=new BlockPos(x,y,z);
+                        if(!out.containsKey(backing))out.put(backing,WOOD);
+                        out.put(new BlockPos(x+sign,y,z),Blocks.LADDER.defaultBlockState()
                                 .setValue(LadderBlock.FACING,sign>0?Direction.EAST:Direction.WEST));
+                    }
+                    for(int lane=0;lane<=1;lane++)
+                        for(int y=12;y<=13;y++)out.remove(new BlockPos(x-sign*lane,y,z));
                 }
             }
         }
-        // A bone figurehead below the existing bowsprit and paired soul lights.
-        for(int z=end-4;z<=end+3;z++) {
-            if(source.containsKey(new BlockPos(0,9,z)))
-                result.putIfAbsent(new BlockPos(0,10,z),Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState()
-                        .setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z));
+
+        // Block-built skull figurehead mounted on the existing rising stem.
+        // Five-wide face: eyes, nose, jaw and separated teeth.
+        String[] face={" BBB ","BBBBB","BLBLB","BBBBB"," BDB "," B B "};
+        int faceZ=end+15;
+        for(int row=0;row<face.length;row++)for(int col=0;col<5;col++){
+            char ch=face[row].charAt(col);int x=col-2,y=21-row;
+            if(ch==' ')continue;
+            out.put(new BlockPos(x,y,faceZ),ch=='L'?SOUL:ch=='D'?Blocks.BLACKSTONE.defaultBlockState():BONE);
+            if(ch=='B')put(out,x,y,faceZ-1,BONE);
         }
-        for(int sign:new int[]{-1,1}) {
-            BlockPos p=new BlockPos(sign,8,end);
-            if(source.containsKey(new BlockPos(0,8,end)))result.putIfAbsent(p,Blocks.BONE_BLOCK.defaultBlockState());
+        for(int sign:new int[]{-1,1})for(int i=0;i<5;i++){
+            int z=end+10-i,y=15-i/2;
+            put(out,sign*(2+i/2),y,z,BONE);
+            put(out,sign*(2+i/2),y-1,z,BONE);
         }
-        BlockPos tip=new BlockPos(0,8,end+5);
-        if(source.containsKey(tip)) {
-            result.putIfAbsent(tip.below(),Blocks.CHAIN.defaultBlockState());
-            result.putIfAbsent(tip.below(2),Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING,true));
+        int tip=end+18;
+        if(source.containsKey(new BlockPos(0,13,tip))){
+            put(out,0,12,tip,CHAIN);put(out,0,11,tip,CHAIN);put(out,0,10,tip,HANGING);
         }
-        // Dark pennants rooted in the existing masts; no floating fence stubs.
-        for(int mast=0;mast<plan.mastPositions().size();mast++){
-            int z=plan.mastPositions().get(mast), y=ShipHullVoxelLayout.sailTop(plan,plan.sailTiers().get(mast))+1;
-            result.putIfAbsent(new BlockPos(0,y,z),Blocks.DARK_OAK_LOG.defaultBlockState());
-            for(int i=1;i<=3;i++)result.putIfAbsent(new BlockPos(0,y,z-i),Blocks.BLACK_WOOL.defaultBlockState());
-            result.putIfAbsent(new BlockPos(0,y-1,z-1),Blocks.GRAY_WOOL.defaultBlockState());
+        // Masts use the same four stations as the frigate rig. Strong collar,
+        // solid crow's nest, lanterns at both yard tips and short black pennants.
+        for(int i=0;i<plan.mastPositions().size();i++){
+            int z=plan.mastPositions().get(i),tier=plan.sailTiers().get(i);
+            boolean central=i==1||i==2;
+            int span=(central?8:6)+tier-1,head=Math.min(46,(central?43:40)+(tier-1)*2);
+            for(int x=-2;x<=2;x++)for(int dz=-2;dz<=2;dz++)
+                if(Math.abs(x)==2||Math.abs(dz)==2)put(out,x,head-2,z+dz,STONE);
+            for(int x=-1;x<=1;x++)for(int dz=-1;dz<=1;dz++)put(out,x,head-2,z+dz,WOOD);
+            for(int x:new int[]{-2,2})put(out,x,head-1,z,SOUL);
+            put(out,0,head+1,z,LOG);
+            put(out,0,head+2,z,Blocks.BLACK_WOOL.defaultBlockState());
+            for(int j=1;j<=3;j++)put(out,0,head+2,z-j,Blocks.BLACK_WOOL.defaultBlockState());
+            put(out,0,head+1,z-1,Blocks.GRAY_WOOL.defaultBlockState());
+            for(int side:new int[]{-1,1}){
+                put(out,side*span,38,z,CHAIN);put(out,side*span,37,z,HANGING);
+            }
         }
-        result.entrySet().removeIf(e->e.getValue().getBlock() instanceof DoorBlock);
-        return result;
+
+        furnish(out,layout,end,rear);
+        return out;
     }
 
-    private CursedShipHull() {}
+    private static void furnish(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int end,int rear){
+        // Keep the entire port stair lane and a broad central combat corridor open.
+        // Upper weather deck: cargo stacks and low workstations at the edges.
+        for(int z=-end+19;z<=end-13;z+=9){
+            prop(out,layout,6,12,z,Blocks.BARREL.defaultBlockState());
+            prop(out,layout,-6,12,z,Blocks.CHEST.defaultBlockState());
+            if(clear(out,layout,7,12,z+1))put(out,7,12,z+1,Blocks.CRAFTING_TABLE.defaultBlockState());
+        }
+        // Captain's cabin, on the weather deck under the existing quarterdeck roof.
+        table(out,layout,2,12,rear+7);
+        chair(out,layout,2,12,rear+9,Direction.NORTH);
+        prop(out,layout,3,12,rear+5,Blocks.BOOKSHELF.defaultBlockState());
+        prop(out,layout,3,12,rear+6,Blocks.BOOKSHELF.defaultBlockState());
+        prop(out,layout,3,12,rear+11,Blocks.CHEST.defaultBlockState());
+        for(int x=0;x<=2;x++)for(int z=rear+5;z<=rear+6;z++)
+            prop(out,layout,x,12,z,Blocks.RED_CARPET.defaultBlockState());
+        // Raised stern command area, no additions in the wheel or stair landing.
+        prop(out,layout,3,17,rear+9,Blocks.BARREL.defaultBlockState());
+        prop(out,layout,4,17,rear+9,SOUL);
+
+        // Enclosed gun deck: sleeping quarters aft, dining and storage midship.
+        for(int z=-end+13;z<=-end+25;z+=4){
+            bed(out,layout,5,7,z);
+            prop(out,layout,7,7,z,Blocks.BARREL.defaultBlockState());
+            prop(out,layout,-6,7,z,Blocks.CHEST.defaultBlockState());
+        }
+        for(int z=-8;z<=8;z+=8){
+            table(out,layout,5,7,z);
+            chair(out,layout,5,7,z-2,Direction.SOUTH);
+            chair(out,layout,5,7,z+2,Direction.NORTH);
+            prop(out,layout,-6,7,z,Blocks.BARREL.defaultBlockState());
+        }
+        // Forward shrine: bone arch framing a soul-lit blackstone altar.
+        int shrine=end-15;
+        if(clear(out,layout,0,7,shrine)){
+            put(out,0,7,shrine,STONE);put(out,0,8,shrine,SOUL);
+            for(int side:new int[]{-1,1}){
+                if(clear(out,layout,side*3,7,shrine)){
+                    put(out,side*3,7,shrine,BONE);put(out,side*3,8,shrine,BONE);
+                    put(out,side*2,9,shrine,BONE);
+                    put(out,side,9,shrine,BONE);
+                }
+            }
+        }
+        // Hold: stacked supplies, crafting bench and an open longitudinal aisle.
+        for(int z=-end+12;z<=end-13;z+=6){
+            for(int x:new int[]{-4,4}){
+                if(clear(out,layout,x,2,z)){
+                    put(out,x,2,z,Blocks.BARREL.defaultBlockState());
+                    put(out,x,3,z,Blocks.BARREL.defaultBlockState());
+                }
+            }
+            prop(out,layout,3,2,z+2,Blocks.CHEST.defaultBlockState());
+        }
+        prop(out,layout,4,2,2,Blocks.CRAFTING_TABLE.defaultBlockState());
+    }
+
+    private static boolean clear(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int x,int y,int z){
+        var floor=layout.get(new ShipHullVoxelLayout.Cell(x,y-1,z));
+        if(floor!=ShipHullVoxelLayout.Part.DECK&&floor!=ShipHullVoxelLayout.Part.BRIDGE&&floor!=ShipHullVoxelLayout.Part.HULL)return false;
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)for(int dy=-1;dy<=2;dy++)
+            if(layout.get(new ShipHullVoxelLayout.Cell(x+dx,y+dy,z+dz))==ShipHullVoxelLayout.Part.STAIR)return false;
+        return !out.containsKey(new BlockPos(x,y,z))&&!out.containsKey(new BlockPos(x,y+1,z));
+    }
+    private static void prop(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int x,int y,int z,BlockState state){
+        if(clear(out,layout,x,y,z))put(out,x,y,z,state);
+    }
+    private static void chair(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int x,int y,int z,Direction dir){
+        prop(out,layout,x,y,z,Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,dir));
+    }
+    private static void table(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int x,int y,int z){
+        if(!clear(out,layout,x,y,z)||!clear(out,layout,x,y,z+1))return;
+        put(out,x,y,z,Blocks.DARK_OAK_FENCE.defaultBlockState());
+        put(out,x,y,z+1,Blocks.DARK_OAK_FENCE.defaultBlockState());
+        put(out,x,y+1,z,Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+        put(out,x,y+1,z+1,Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.BOTTOM));
+    }
+    private static void bed(Map<BlockPos,BlockState> out,Map<ShipHullVoxelLayout.Cell,ShipHullVoxelLayout.Part> layout,int x,int y,int z){
+        if(!clear(out,layout,x,y,z)||!clear(out,layout,x,y,z+1))return;
+        var state=Blocks.CYAN_BED.defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH);
+        put(out,x,y,z,state.setValue(BedBlock.PART,BedPart.FOOT));
+        put(out,x,y,z+1,state.setValue(BedBlock.PART,BedPart.HEAD));
+    }
+    private static void put(Map<BlockPos,BlockState> out,int x,int y,int z,BlockState state){out.putIfAbsent(new BlockPos(x,y,z),state);}
+    private CursedShipHull(){}
 }
