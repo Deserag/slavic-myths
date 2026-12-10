@@ -28,7 +28,7 @@ public final class CursedShipCommands {
         var ship=CursedShipEncounter.nearby(s.getLevel(),BlockPos.containing(s.getPosition()),160);
         if(ship==null)return spawn(s);
         ship.setCursedStopped(false);
-        s.sendSuccess(()->Component.literal("Корабль проклятых продолжает патрулирование."),true);
+        s.sendSuccess(()->Component.literal("Патрулирование разрешено; корабль тронется, когда закончится бой и путь будет свободен."),true);
         return 1;
     }
 
@@ -40,12 +40,12 @@ public final class CursedShipCommands {
             case "vanish" -> {
                 if(org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.protectFromVanish(ship)){s.sendFailure(Component.literal("Нельзя удалить корабль во время битвы или сбора наград."));return 0;}
                 // Refuse to remove a ship while someone is aboard or close to the hull.
-                if(s.getLevel().players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(ship)<24D*24D)){
-                    s.sendFailure(Component.literal("Отойдите от корабля минимум на 24 блока."));return 0;
+                if(s.getLevel().players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(ship)<Math.pow(ship.modularConfiguration().physicalRadius()+6D,2))){
+                    s.sendFailure(Component.literal("Отойдите от корпуса корабля на безопасное расстояние."));return 0;
                 }
                 ship.discard();s.sendSuccess(()->Component.literal("Корабль проклятых исчез."),true);
             }
-            default -> s.sendSuccess(()->Component.literal("Корабль проклятых: "+(ship.cursedStopped()?"остановлен":"патрулирует")
+            default -> s.sendSuccess(()->Component.literal("Корабль проклятых: "+(org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.engaged(ship)?"бой, на якоре":ship.cursedStopped()||Math.abs(ship.serverMovingSpeed())<.001D?"остановлен":"патрулирует")
                     +"; экипаж "+org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.count(s.getLevel(),ship)
                     +"; координаты "+ship.blockPosition().toShortString()+"; скорость "+String.format(java.util.Locale.ROOT,"%.2f",ship.serverMovingSpeed()*20)+" бл/с."),false);
         }
