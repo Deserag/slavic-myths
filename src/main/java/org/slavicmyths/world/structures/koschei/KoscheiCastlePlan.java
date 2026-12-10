@@ -32,6 +32,9 @@ public final class KoscheiCastlePlan {
     }
     private static Material bridge(Column c,int y,boolean upper) {
         if(!c.bridge)return null;
+        // The extra landing ends at the tower interior; never erase internal stair flights.
+        int inner=upper?9:10;
+        if(c.u>90&&c.tx*c.tx+c.tz*c.tz<=inner*inner)return null;
         int h=bridgeY(c.u,upper);
         boolean rail=c.diff>=4&&c.u>=43&&c.u<=83;
         if(y==h) {
@@ -98,6 +101,7 @@ public final class KoscheiCastlePlan {
             int outer=level==20?17:level==50?15:13;
             if(y==level+1&&rr<=outer*outer&&rr>(outer-1)*(outer-1))return Material.RAIL;
             if(y==level+2&&rr<=outer*outer&&rr>(outer-1)*(outer-1)&&(a<=1||b<=1||Math.abs(a-b)<=1))return Material.CRIMSON;
+            if(level!=80&&y>=level+1&&y<=level+4&&rr<=(outer-1)*(outer-1)&&rr>(outer-3)*(outer-3)&&(a<=1||b<=1||Math.abs(a-b)<=1))return y==level+3?Material.CRIMSON:Material.BONE;
             if(y>=level+4&&y<=level+8&&level!=80){
                 int r=outer-(y-level-4);
                 if(rr<=r*r&&rr>(r-2)*(r-2)&&rr>=(radius+1)*(radius+1))
@@ -128,7 +132,7 @@ public final class KoscheiCastlePlan {
             if(stairs!=null)return stairs;
             // Keep the entire alternating stair lane and its turnaround free of furniture.
             if(c.tx>=-9&&c.tx<=5&&c.tz>=-1&&c.tz<=7)return Material.AIR;
-            if(f==8&&a%4==0&&b%4==0)return Material.CRIMSON;
+            if(a%4==0&&b%4==0&&(f==8||f==9))return f==8?Material.CRIMSON:Material.BONE;
             if(f<=4&&c.tz<=-(radius-4)&&a<=radius-6&&a%4!=3)return floor%30==0?Material.WOOD:Material.BOOKS;
             if(f==1&&c.tx>=6&&c.tx<=8&&Math.abs(c.tz)<=2)return Material.TABLE;
             if(f==2&&c.tx==7&&c.tz==0)return Material.CRIMSON;
@@ -252,8 +256,20 @@ public final class KoscheiCastlePlan {
         }
         if(f<=4&&a>=radius-7&&a<=radius-5&&b>=17&&b<=radius-7&&b%5!=0)
             return floor%30==14?Material.BOOKS:Material.WOOD;
-        if(f==1&&a>=19&&a<=23&&b>=24&&b<=26)return Material.TABLE;
-        if(f==2&&a==21&&b==25)return Material.CRIMSON;
+        int room=(c.x>0?1:0)+(c.z>0?2:0),theme=(room+(floor-44)/15)%4;
+        if(a>=17&&b>=17&&a<=radius-6&&b<=radius-6){
+            // Distinct rooms: archives, ceremonial council, reliquary, magical study.
+            if(theme==0&&f<=4&&(a==19||a==25)&&b%6!=0)return Material.BOOKS;
+            if(theme==1&&f==1&&a>=19&&a<=23&&b>=21&&b<=28)return Material.TABLE;
+            if(theme==1&&f==1&&(a==17||a==25)&&b>=21&&b<=28&&b%2==1)return a==17?(c.x>0?Material.STEP_EAST:Material.STEP_WEST):(c.x>0?Material.STEP_WEST:Material.STEP_EAST);
+            if(theme==1&&f==2&&a==21&&b%4==0)return Material.CRIMSON;
+            if(theme==2&&a>=20&&a<=24&&b>=20&&b<=24&&f==1)return Material.BLACK;
+            if(theme==2&&a==22&&b==22&&f<=4)return f==4?Material.CRIMSON:Material.BONE;
+            if(theme==2&&a==b&&(a==18||a==27)&&f<=6)return f==6?Material.CRIMSON:Material.BONE;
+            if(theme==3&&f==1&&a>=19&&a<=23&&b>=24&&b<=26)return Material.TABLE;
+            if(theme==3&&f==2&&a==21&&b==25)return Material.CRIMSON;
+            if(theme==3&&f<=3&&b==18&&a%4!=3)return Material.BOOKS;
+        }
         if(f==1&&a<=3&&b<=radius-5)return Material.CARPET;
         if(f==1&&a==18&&b==18)return Material.STEP_EAST;
         return Material.AIR;
@@ -302,7 +318,7 @@ public final class KoscheiCastlePlan {
             Material stairs=stair(c.x,c.z,y,44,15,-11,19,6);
             if(stairs!=null)return stairs;
             if(stairZone(c))return Material.AIR;
-            if(f==13&&a%7==0&&b%7==0)return Material.CRIMSON;
+            if(a%7==0&&b%7==0&&(f==13||f==14))return f==13?Material.CRIMSON:Material.BONE;
             return furnishing(c,y,floor,radius);
         }
         // Multi-tiered steep royal roof: folded ridges and crown-like points.

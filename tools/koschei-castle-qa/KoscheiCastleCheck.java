@@ -29,6 +29,7 @@ public final class KoscheiCastleCheck {
             int x=sx*TOWER_CENTER,z=sz*TOWER_CENTER;
             for(int f=0;f<TOWER_FLOORS;f++)walk(x+4,f*10,z);
             internalFlight(x,z,0,10,-7,0,7);
+            for(int offset=13;offset<=17;offset++)walk(x,0,z+sz*offset);
             for(boolean upper:new boolean[]{false,true}){
                 int previous=bridgeY(95,upper);
                 for(int u=95;u>=35;u--){
