@@ -609,14 +609,32 @@ def apply(root=A):
             if (root / f"models/block/{stone}_{kind}.json").exists():
                 gui = {"chair":{"rotation":[30,225,0],"translation":[0,-0.3235,0],"scale":[0.61,0.61,0.61]},"stool":{"rotation":[30,225,0],"translation":[0,1.344,0],"scale":[0.65,0.65,0.65]},"bench":{"rotation":[30,225,0],"translation":[0,1.282,0],"scale":[0.62,0.62,0.62]},"table":{"rotation":[30,225,0],"translation":[0,-0.1909,0],"scale":[0.54,0.54,0.54]},"bedside_cabinet":{"rotation":[30,225,0],"translation":[0,-0.3076,0],"scale":[0.58,0.58,0.58]},"shelf":{"rotation":[30,225,0],"translation":[2.4042,-0.3309,0],"scale":[0.68,0.68,0.68]},"weapon_rack":{"rotation":[30,225,0],"translation":[-0.198,0.693,0],"scale":[0.56,0.56,0.56]}}[kind]
                 write(root, f"models/item/{stone}_{kind}.json", {"parent": f"slavicmyths:block/{stone}_{kind}", "gui_light":"side", "display":{"gui":gui}})
+    # Smooth sandstone is a block ID, not a sprite. Vanilla uses sandstone_top.
+    for kind in ("chair","stool","bench","table","shelf","table_pair_north","table_pair_south","table_pair_east","table_pair_west"):
+        rel = f"models/block/sandstone_{kind}.json"
+        if (root / rel).exists():
+            model = read(root, rel)
+            model["textures"].update(wood="minecraft:block/sandstone_top", particle="minecraft:block/sandstone_top")
+            write(root, rel, model)
     path = root / "creative_catalog.tsv"
     if path.exists():
         lines = path.read_text(encoding="utf-8").splitlines()
         rows = {line.split("\t")[0]: line for line in lines if line.split("\t")[1:2] == ["furniture"]}
-        order = [f"{wood}_{kind}" for kind in KINDS for wood in WOODS]
-        order.insert(len(WOODS), "posad_throne")
-        order += [f"{stone}_{kind}" for kind in ("chair","stool","bench","table","shelf") for stone in ("stone_brick","polished_deepslate","sandstone")]
-        ordered = iter([rows.pop(key) for key in order if key in rows] + list(rows.values()))
+        order = []
+        for kind in KINDS:
+            order.extend(f"{wood}_{kind}" for wood in WOODS)
+            if kind in ("chair","stool","bench","table","shelf"):
+                order.extend(f"{stone}_{kind}" for stone in ("stone_brick","polished_deepslate","sandstone"))
+            if kind == "chair":
+                order.append("posad_throne")
+        grouped = []
+        for key in order:
+            if key not in rows:
+                continue
+            row = rows.pop(key)
+            kind = "chair" if key == "posad_throne" else next(k for k in KINDS if key.endswith("_" + k))
+            grouped.append(f"{key}\tfurniture\tfurniture_{kind}")
+        ordered = iter(grouped + list(rows.values()))
         path.write_text("\n".join(next(ordered) if line.split("\t")[1:2] == ["furniture"] else line for line in lines) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":

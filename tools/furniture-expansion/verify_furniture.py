@@ -13,10 +13,22 @@ def check():
     rows = [line.split("\t") for line in (A / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
     furniture = [row for row in rows if row[1] == "furniture"]
     assert len(furniture) == 128 and len({row[0] for row in furniture}) == 128
-    expected = [w + "_" + k for k in KINDS for w in ("pine", "linden", *WOODS, "crimson", "warped", "grove", "deadbog_rotten", "deadbog_vined")]
-    expected.insert(14, "posad_throne")
-    expected += [w + "_" + k for k in ("chair", "stool", "bench", "table", "shelf") for w in ("stone_brick", "polished_deepslate", "sandstone")]
+    expected = []
+    wood_palettes = ("pine", "linden", *WOODS, "crimson", "warped", "grove", "deadbog_rotten", "deadbog_vined")
+    stone_palettes = ("stone_brick", "polished_deepslate", "sandstone")
+    stone_kinds = ("chair", "stool", "bench", "table", "shelf")
+    for kind in KINDS:
+        expected.extend(w + "_" + kind for w in wood_palettes)
+        if kind in stone_kinds:
+            expected.extend(w + "_" + kind for w in stone_palettes)
+        if kind == "chair":
+            expected.append("posad_throne")
     assert [r[0] for r in furniture] == expected
+    assert all(r[2] == "furniture_" + ("chair" if r[0] == "posad_throne" else next(k for k in KINDS if r[0].endswith("_" + k))) for r in furniture)
+    for kind in (*stone_kinds, "table_pair_north", "table_pair_south", "table_pair_east", "table_pair_west"):
+        textures = read(A / "models/block" / ("sandstone_" + kind + ".json"))["textures"]
+        assert textures["wood"] == textures["particle"] == "minecraft:block/sandstone_top"
+        assert textures["beam"] == "minecraft:block/cut_sandstone"
     assert not any(r[1] == "decor" and r[0].endswith(tuple("_" + k for k in KINDS)) and r[0].startswith(("pine_", "linden_")) for r in rows)
     # Owner decision 31.10.2026: no charred_blackwood planks or furniture variants.
     excluded = {"charred_blackwood_" + kind for kind in KINDS}
