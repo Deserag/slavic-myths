@@ -66,8 +66,12 @@ public final class CursedShipHull {
                     if(source.containsKey(new BlockPos(x,3,z)))result.putIfAbsent(new BlockPos(x+sign,3,z),vine);
                 }
                 // Boarding gaps in the weather-deck bulwark, not arbitrary fences.
-                if(Math.abs(z)==8 && source.containsKey(new BlockPos(x,10,z)))
+                if(Math.abs(z)==8 && source.containsKey(new BlockPos(x,10,z))) {
                     result.remove(new BlockPos(x,11,z));
+                    for(int y=2;y<=10;y++)
+                        result.putIfAbsent(new BlockPos(x+sign,y,z),Blocks.LADDER.defaultBlockState()
+                                .setValue(LadderBlock.FACING,sign>0?Direction.EAST:Direction.WEST));
+                }
             }
         }
         // A bone figurehead below the existing bowsprit and paired soul lights.
