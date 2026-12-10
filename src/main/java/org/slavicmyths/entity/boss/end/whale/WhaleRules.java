@@ -1,9 +1,9 @@
 package org.slavicmyths.entity.boss.end.whale;
 
-/** Distances in blocks measured from the nearest point of the body, not the entity origin. */
+/** Distances in blocks measured from the nearest point of the articulated body, not the entity origin. */
 public final class WhaleRules {
     public static final float HP=3000;
-    public static final double LENGTH=112, DECK_Y=38;
+    public static final double LENGTH=126;
     public static int phase(float health,float max){return health>max*.7?1:health>max*.3?2:3;}
     public static int stun(double d){return d<=10?4:d<=30?3:d<=60?2:d<=100?1:0;}
     public static int bleeding(int level){return Math.max(0,level-2);}
