@@ -73,6 +73,17 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
         var col=plan.column(x-origin.getX(),z-origin.getZ());
         return y->{var m=plan.material(col,y-origin.getY());return m==null?null:states.get(m);};
     }
+    /** Natural ridge geology includes reused Nether rock outside the generic End whitelist.
+     * Only the native temple footprint may use this extra permission; never replace protected blocks.
+     */
+    public static boolean canReplaceNativeTerrain(BlockState state){
+        if(state.hasBlockEntity()||state.is(Blocks.BEDROCK)||state.is(Blocks.END_PORTAL)
+            ||state.is(Blocks.END_GATEWAY)||state.is(Blocks.NETHER_PORTAL)||state.is(Blocks.BARRIER))return false;
+        if(LighthouseGenerationJobs.replaceable(state,false))return true;
+        for(var material:ObsidianRidgeRules.Material.values())
+            if(state.is(ObsidianRidgeMaterials.state(material).getBlock()))return true;
+        return false;
+    }
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         if(!world.getLevel().dimension().equals(Level.END))return;
         var b=getBoundingBox();var p=new BlockPos.MutableBlockPos();
@@ -86,7 +97,7 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
                     var old=world.getBlockState(p);
                     // Preserve existing deep native rock; fill only gaps beneath the foundation.
                     if(y<origin.getY()-3&&!old.isAir()&&!desired.isAir())continue;
-                    if(!old.equals(desired)&&LighthouseGenerationJobs.replaceable(old,false))
+                    if(!old.equals(desired)&&canReplaceNativeTerrain(old))
                         world.setBlock(p,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
                 }
             }
