@@ -43,5 +43,10 @@ def generate():
         for model in MODELS:
             tex = {"wood": "slavicmyths:block/" + wood + "_planks", "beam": "slavicmyths:block/" + beam, "iron": "slavicmyths:block/furniture_metal", "cloth": "slavicmyths:block/furniture_cloth", "rope": "slavicmyths:block/furniture_rope", "straw": "minecraft:block/hay_block_side", "log": "slavicmyths:block/" + wood + "_log_top", "particle": "slavicmyths:block/" + wood + "_planks"}
             write(A / "models/block" / (wood + "_" + model + ".json"), {"parent": "slavicmyths:block/pine_" + model, "textures": tex})
+    # Apply the canonical inventory visuals after rebuilding wood variants.
+    import sys
+    sys.path.insert(0, str(R / "tools"))
+    from furniture_inventory_visuals import apply
+    apply(A)
 if __name__ == "__main__":
     generate()

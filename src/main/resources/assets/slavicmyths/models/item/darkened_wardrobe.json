@@ -1,3 +1,8 @@
 {
-  "parent": "slavicmyths:block/darkened_wardrobe_lower"
+  "parent": "slavicmyths:item/pine_wardrobe",
+  "textures": {
+    "wood": "slavicmyths:block/darkened_planks",
+    "beam": "slavicmyths:block/darkened_stripped_log",
+    "particle": "slavicmyths:block/darkened_planks"
+  }
 }

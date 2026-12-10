@@ -1,3 +1,8 @@
 {
-  "parent": "slavicmyths:block/navya_wardrobe_lower"
+  "parent": "slavicmyths:item/pine_wardrobe",
+  "textures": {
+    "wood": "slavicmyths:block/navya_planks",
+    "beam": "slavicmyths:block/stripped_navya_log",
+    "particle": "slavicmyths:block/navya_planks"
+  }
 }
