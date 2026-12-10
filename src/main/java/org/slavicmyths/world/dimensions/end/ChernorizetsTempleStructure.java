@@ -31,11 +31,8 @@ public final class ChernorizetsTempleStructure extends Structure {
         // within the native 8-chunk reference window; never create a new island.
         int towardsX=ridge.region().centerX()-x,towardsZ=ridge.region().centerZ()-z;
         double distance=Math.hypot(towardsX,towardsZ);
-        if(distance>75)return Optional.empty();
-        if(distance>1){double shift=Math.min(40,distance);x+=(int)Math.round(towardsX/distance*shift);z+=(int)Math.round(towardsZ/distance*shift);}
-        // Reject nearby existing large-structure candidates; avoid recursive acceptance checks.
-        if(!StructureCandidates.clear(c,new net.minecraft.world.level.ChunkPos(x>>4,z>>4),id->StructureCandidates.vanilla(id,"end_city")?9:
-            id!=null&&id.getNamespace().equals("slavicmyths")?switch(id.getPath()){case "great_lighthouse","star_observatory"->11;case "sirin_palace","dragon_mother_island"->13;default->0;}:0))return Optional.empty();
+        if(distance>108)return Optional.empty();
+        if(distance>1){double shift=Math.min(70,distance);x+=(int)Math.round(towardsX/distance*shift);z+=(int)Math.round(towardsZ/distance*shift);}
         // Use the entire footprint's height range; a median alone rejects nearly every ridge slope.
         int min=Integer.MAX_VALUE,max=Integer.MIN_VALUE;
         int[] heights=new int[8000];int n=0;
@@ -58,6 +55,10 @@ public final class ChernorizetsTempleStructure extends Structure {
         if(support*100<n*90)return Optional.empty();
         var at=new BlockPos(x,y,z);var piece=new ChernorizetsTemplePiece(at,c.random().nextLong());
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
+        // Nearby random-spread candidates are not actual structures: many are discarded by
+        // their own terrain and biome tests. Only accepted native bounding boxes can veto this site.
+        if(!StructureCandidates.clearAccepted(c,c.chunkPos(),id->StructureCandidates.vanilla(id,"end_city")?1:
+            id!=null&&id.getNamespace().equals("slavicmyths")&&List.of("great_lighthouse","star_observatory","sirin_palace","dragon_mother_island").contains(id.getPath())?1:0,List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(at,b->b.addPiece(piece)));
     }
 }

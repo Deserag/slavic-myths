@@ -1,7 +1,7 @@
 name: Chernorizets isolated client visual QA
 on:
   push:
-    branches: [feature/end-dragon-mother]
+    branches: [feature/end-chernorizets]
     paths:
       - 'src/main/java/org/slavicmyths/client/ChernorizetsRenderer.java'
       - 'src/main/java/org/slavicmyths/entity/boss/end/chernorizets/**'
