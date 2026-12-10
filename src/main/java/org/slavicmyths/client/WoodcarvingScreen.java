@@ -4,74 +4,147 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import org.slavicmyths.woodcarving.Woodcarving;
 import org.slavicmyths.woodcarving.WoodcarvingMenu;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class WoodcarvingScreen extends AbstractContainerScreen<WoodcarvingMenu> {
-    private static final int PAGE_SIZE=6;
-    private static final int PAGE_COUNT=(Woodcarving.PATTERNS.size()+PAGE_SIZE-1)/PAGE_SIZE;
-    private int page;
+    private static final int COLS = 4, ROWS = 3, CELL = 18;
+    private static final int GRID_X = 49, GRID_Y = 24, BAR_X = 123, BAR_HEIGHT = 54, THUMB = 15;
+    private final List<Integer> options = new ArrayList<>();
+    private ItemStack lastInput = ItemStack.EMPTY;
+    private int firstRow;
+    private boolean dragging;
+
     public WoodcarvingScreen(WoodcarvingMenu menu, Inventory inv, Component title) {
-        super(menu,inv,title);
-        imageWidth=176; imageHeight=178; inventoryLabelY=84;
+        super(menu, inv, title);
+        imageWidth = 176;
+        imageHeight = 178;
+        inventoryLabelY = 84;
     }
-    private int optionX(int i) { return leftPos+49+(i%3)*25; }
-    private int optionY(int i) { return topPos+25+(i/3)*25; }
-    private int hoveredOption(double x,double y) {
-        for (int i=0;i<PAGE_SIZE;i++)
-            if (inside(x,y,optionX(i),optionY(i),21,21)) {
-                int index=page*PAGE_SIZE+i;
-                return index<Woodcarving.PATTERNS.size()?index:-1;
+
+    private void updateOptions() {
+        ItemStack input = menu.getSlot(0).getItem();
+        if (ItemStack.isSameItemSameComponents(input, lastInput)) return;
+        lastInput = input.copy();
+        options.clear();
+        for (int i = 0; i < Woodcarving.PATTERNS.size(); i++) {
+            if (!menu.preview(i).isEmpty()) options.add(i);
+        }
+        firstRow = 0;
+        dragging = false;
+    }
+
+    private int maxRow() {
+        return Math.max(0, (options.size() + COLS - 1) / COLS - ROWS);
+    }
+
+    private boolean inside(double x, double y, int sx, int sy, int w, int h) {
+        return x >= sx && x < sx + w && y >= sy && y < sy + h;
+    }
+
+    private int hoveredOption(double x, double y) {
+        if (!inside(x, y, leftPos + GRID_X, topPos + GRID_Y, COLS * CELL, ROWS * CELL)) return -1;
+        int col = (int)(x - leftPos - GRID_X) / CELL;
+        int row = (int)(y - topPos - GRID_Y) / CELL;
+        int index = (firstRow + row) * COLS + col;
+        return index < options.size() ? options.get(index) : -1;
+    }
+
+    private int thumbY() {
+        return topPos + GRID_Y + (maxRow() == 0 ? 0 : Math.round(firstRow * (BAR_HEIGHT - THUMB) / (float)maxRow()));
+    }
+
+    private void scrollTo(double y) {
+        double fraction = (y - topPos - GRID_Y - THUMB / 2.0) / (BAR_HEIGHT - THUMB);
+        firstRow = Math.max(0, Math.min(maxRow(), (int)Math.round(fraction * maxRow())));
+    }
+
+    @Override protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
+        updateOptions();
+        g.fill(leftPos, topPos, leftPos + 176, topPos + 178, 0xff373737);
+        g.fill(leftPos + 1, topPos + 1, leftPos + 175, topPos + 177, 0xffc6c6c6);
+        for (var slot : menu.slots) {
+            int x = leftPos + slot.x, y = topPos + slot.y;
+            g.fill(x - 1, y - 1, x + 17, y + 17, 0xff555555);
+            g.fill(x, y, x + 16, y + 16, 0xff8b8b8b);
+        }
+        int hovered = hoveredOption(mouseX, mouseY);
+        for (int i = 0; i < COLS * ROWS; i++) {
+            int index = firstRow * COLS + i;
+            int x = leftPos + GRID_X + (i % COLS) * CELL;
+            int y = topPos + GRID_Y + (i / COLS) * CELL;
+            g.fill(x, y, x + CELL, y + CELL, 0xff555555);
+            if (index >= options.size()) {
+                g.fill(x + 1, y + 1, x + CELL - 1, y + CELL - 1, 0xff8b8b8b);
+                continue;
             }
-        return -1;
-    }
-    private boolean inside(double x,double y,int sx,int sy,int width,int height) {
-        return x>=sx&&x<sx+width&&y>=sy&&y<sy+height;
-    }
-    @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY) {
-        g.fill(leftPos,topPos,leftPos+176,topPos+178,0xff373737);
-        g.fill(leftPos+1,topPos+1,leftPos+175,topPos+177,0xffc6c6c6);
-        for (var slot:menu.slots) {
-            int x=leftPos+slot.x,y=topPos+slot.y;
-            g.fill(x-1,y-1,x+17,y+17,0xff555555);
-            g.fill(x,y,x+16,y+16,0xff8b8b8b);
+            int option = options.get(index);
+            g.fill(x + 1, y + 1, x + CELL - 1, y + CELL - 1,
+                    option == menu.selection() ? 0xffd5ab62 : option == hovered ? 0xffdedede : 0xffa4a4a4);
+            g.renderItem(menu.preview(option), x + 1, y + 1);
         }
-        int hovered=hoveredOption(mouseX,mouseY);
-        for (int i=0;i<PAGE_SIZE;i++) {
-            int index=page*PAGE_SIZE+i;
-            if(index>=Woodcarving.PATTERNS.size()) break;
-            int x=optionX(i),y=optionY(i);
-            var stack=menu.preview(index);
-            g.fill(x,y,x+21,y+21,0xff555555);
-            g.fill(x+1,y+1,x+20,y+20,index==menu.selection()?0xffd5ab62:index==hovered&&!stack.isEmpty()?0xffdedede:0xffa4a4a4);
-            if (!stack.isEmpty()) g.renderItem(stack,x+2,y+2);
-        }
-        int y=topPos+72;
-        arrow(g,leftPos+49,y,"<",page>0);
-        arrow(g,leftPos+108,y,">",page+1<PAGE_COUNT);
-        g.drawCenteredString(font,Component.literal((page+1)+"/"+PAGE_COUNT),leftPos+86,y+1,0xff404040);
+        int bx = leftPos + BAR_X, by = topPos + GRID_Y, ty = thumbY();
+        g.fill(bx, by, bx + 12, by + BAR_HEIGHT, 0xff555555);
+        g.fill(bx + 1, by + 1, bx + 11, by + BAR_HEIGHT - 1, 0xff8b8b8b);
+        g.fill(bx + 1, ty, bx + 11, ty + THUMB, maxRow() > 0 ? 0xffdedede : 0xffa4a4a4);
+        g.fill(bx + 2, ty + 1, bx + 10, ty + THUMB - 1, maxRow() > 0 ? 0xffc6c6c6 : 0xff999999);
     }
-    private void arrow(GuiGraphics g,int x,int y,String symbol,boolean active) {
-        g.fill(x,y,x+15,y+11,0xff555555);
-        g.fill(x+1,y+1,x+14,y+10,active?0xffdedede:0xffa4a4a4);
-        g.drawCenteredString(font,Component.literal(symbol),x+7,y+1,0xff404040);
+
+    @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
+        g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
     }
-    @Override public boolean mouseClicked(double x,double y,int button) {
-        if(button==0) {
-            if(inside(x,y,leftPos+49,topPos+72,15,11)&&page>0) {page--;return true;}
-            if(inside(x,y,leftPos+108,topPos+72,15,11)&&page+1<PAGE_COUNT) {page++;return true;}
+
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        updateOptions();
+        if (button == 0) {
+            if (maxRow() > 0 && inside(x, y, leftPos + BAR_X, topPos + GRID_Y, 12, BAR_HEIGHT)) {
+                dragging = true;
+                if (y < thumbY() || y >= thumbY() + THUMB) scrollTo(y);
+                return true;
+            }
+            int option = hoveredOption(x, y);
+            if (option >= 0 && !menu.preview(option).isEmpty() && minecraft.gameMode != null) {
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, option);
+                return true;
+            }
         }
-        int option=hoveredOption(x,y);
-        if (button==0 && option>=0 && !menu.preview(option).isEmpty() && minecraft.gameMode!=null) {
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId,option);
+        return super.mouseClicked(x, y, button);
+    }
+
+    @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+        if (button == 0 && dragging) {
+            scrollTo(y);
             return true;
         }
-        return super.mouseClicked(x,y,button);
+        return super.mouseDragged(x, y, button, dx, dy);
     }
-    @Override public void render(GuiGraphics g,int x,int y,float partial) {
-        super.render(g,x,y,partial);
-        renderTooltip(g,x,y);
-        int i=hoveredOption(x,y);
-        if (i>=0 && !menu.preview(i).isEmpty()) g.renderTooltip(font,menu.preview(i),x,y);
+
+    @Override public boolean mouseReleased(double x, double y, int button) {
+        if (button == 0 && dragging) {
+            dragging = false;
+            return true;
+        }
+        return super.mouseReleased(x, y, button);
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+        updateOptions();
+        if (maxRow() > 0 && inside(x, y, leftPos + GRID_X, topPos + GRID_Y, BAR_X + 12 - GRID_X, BAR_HEIGHT) && vertical != 0) {
+            firstRow = Math.max(0, Math.min(maxRow(), firstRow + (vertical > 0 ? -1 : 1)));
+            return true;
+        }
+        return super.mouseScrolled(x, y, horizontal, vertical);
+    }
+
+    @Override public void render(GuiGraphics g, int x, int y, float partial) {
+        super.render(g, x, y, partial);
+        renderTooltip(g, x, y);
+        int i = hoveredOption(x, y);
+        if (i >= 0 && !menu.preview(i).isEmpty()) g.renderTooltip(font, menu.preview(i), x, y);
     }
 }
