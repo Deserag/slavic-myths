@@ -1,7 +1,7 @@
 name: End expansion verification
 on:
   push:
-    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother]
+    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother, feature/end-chernorizets]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,12 @@ jobs:
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
         run: bash tools/refactoring/end/verify.sh
+      - name: Chernorizets temple geometry contracts
+        if: github.ref_name == 'feature/end-chernorizets' || github.ref_name == 'main'
+        run: |
+          mkdir -p build/chernorizets-qa
+          javac -d build/chernorizets-qa src/main/java/org/slavicmyths/world/dimensions/end/ChernorizetsTemplePlan.java tools/chernorizets-qa/ChernorizetsTempleCheck.java
+          java -cp build/chernorizets-qa org.slavicmyths.world.dimensions.end.ChernorizetsTempleCheck
       - name: Dragon Mother island layout contracts
         if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
         run: |

@@ -30,6 +30,7 @@ public final class LighthouseGenerationJobs {
     private static final ResourceLocation ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","great_lighthouse");
     private static final ResourceLocation PALACE_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","sirin_palace");
     private static final ResourceLocation DRAGON_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","dragon_mother_island");
+    private static final ResourceLocation TEMPLE_ID=ResourceLocation.fromNamespaceAndPath("slavicmyths","chernorizets_temple");
     private static final Set<String> END_NATURE=Set.of(
         "silent_stone","silver_scree","silent_moss","silvergrass","moon_flower","silent_stone_rubble","silent_stone_growth",
         "ridge_crystal_stone","ridge_crystal_growth","ridge_moss","shadowgrass","ridge_flower",
@@ -50,20 +51,22 @@ public final class LighthouseGenerationJobs {
         return id.getNamespace().equals("slavicmyths")&&END_NATURE.contains(id.getPath());
     }
     public static int start(CommandSourceStack source,BlockPos origin){return start(source,origin,false);}
-    public static int start(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,false);}
+    public static int start(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,false,false);}
     public static BlockPos palaceOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:SirinPalacePlan.FLOOR_Y);}
-    public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true,false);}
+    public static int startPalace(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,true,false,false);}
     public static BlockPos dragonOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).atY(source.getLevel().dimension().equals(Level.OVERWORLD)?180:DragonMotherIslandPlan.FLOOR_Y);}
-    public static int startDragon(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,true);}
-    private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
-        String title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
+    public static int startDragon(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,true,false);}
+    public static BlockPos templeOrigin(CommandSourceStack source){return BlockPos.containing(source.getPosition()).below();}
+    public static int startTemple(CommandSourceStack source,BlockPos origin,boolean force){return startMonument(source,origin,force,false,false,true);}
+    private static int startMonument(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon,boolean temple){
+        String title=temple?"Храм Черноризца":dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
         ServerLevel w=source.getLevel();
         if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){source.sendFailure(Component.literal(title+": генерация доступна в Крае и обычном мире."));return 0;}
         if(ACTIVE.containsKey(w)||ObservatoryGenerationJobs.busy(w)){source.sendFailure(Component.literal("Генерация сооружения Энда уже выполняется. Используйте generation status или cancel."));return 0;}
         try{
-            var job=new Job(source,origin,force,palace,dragon);
+            var job=new Job(source,origin,force,palace,dragon,temple);
             ACTIVE.put(w,job);
-            source.sendSuccess(()->Component.literal(title+": подготовка площадки "+origin.toShortString()+" ("+(palace||dragon?"251 × 251":"201 × 201")+" блоков)."),false);
+            source.sendSuccess(()->Component.literal(title+": подготовка площадки "+origin.toShortString()+" ("+(temple?"101 × 101":palace||dragon?"251 × 251":"201 × 201")+" блоков)."),false);
             return 1;
         }catch(RuntimeException e){source.sendFailure(Component.literal(title+": "+e.getMessage()));return 0;}
     }
@@ -77,17 +80,20 @@ public final class LighthouseGenerationJobs {
     private static final class Job {
         final CommandSourceStack source;final ServerLevel w;final BlockPos origin,arrival;
         final UUID token=UUID.randomUUID();final SiteChunks chunks;final StructurePiece piece;
-        final boolean palace,dragon;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
+        final boolean palace,dragon,temple;final String title;final java.util.function.BiFunction<Integer,Integer,java.util.function.IntFunction<BlockState>> columnStates;
         final boolean force;final Structure structure;final BoundingBox box;final List<ChunkPos> footprint=new ArrayList<>();
         final List<BoundingBox> clips=new ArrayList<>();
         List<DragonMotherIslandPiece.CrystalPlacement> dragonCrystals=List.of();int crystalIndex;
         int phase,chunk,scanColumn,scanY,clip;java.util.function.IntFunction<BlockState> scanStates;long changed;boolean reserved;long nextNotice;
-        Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon){
-            this.palace=palace;this.dragon=dragon;this.title=dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
+        Job(CommandSourceStack source,BlockPos origin,boolean force,boolean palace,boolean dragon,boolean temple){
+            this.palace=palace;this.dragon=dragon;this.temple=temple;this.title=temple?"Храм Черноризца":dragon?"Остров прародительницы":palace?"Дворец Сирина":"Великий маяк";
             this.force=force;
             this.source=source;this.w=source.getLevel();this.origin=origin.immutable();
-            arrival=dragon?origin.offset(-70,1,-24):origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
-            if(dragon){
+            arrival=temple?origin.offset(0,1,35):dragon?origin.offset(-70,1,-24):origin.offset(palace?103:30,1,0);chunks=new SiteChunks(w);
+            if(temple){
+                var p=new ChernorizetsTemplePiece(origin,w.getSeed()^origin.asLong());piece=p;
+                columnStates=p::manualColumn;
+            }else if(dragon){
                 var p=new DragonMotherIslandPiece(origin,w.getSeed()^origin.asLong());piece=p;dragonCrystals=p.crystalPlacements();
                 columnStates=(x,z)->{var col=p.manualColumn(x,z);return y->p.manualState(col,y);};
             }else if(palace){
@@ -102,8 +108,8 @@ public final class LighthouseGenerationJobs {
             if(!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),origin.getY(),box.minZ()))||
                 !w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),origin.getY(),box.maxZ())))throw new IllegalArgumentException("Площадка выходит за границу мира.");
             if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalArgumentException("Площадка уже зарезервирована другой постройкой.");
-            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(dragon?DRAGON_ID:palace?PALACE_ID:ID);
-            if(dragon?!(structure instanceof DragonMotherIslandStructure):palace?!(structure instanceof SirinPalaceStructure):!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация: "+title);
+            structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(temple?TEMPLE_ID:dragon?DRAGON_ID:palace?PALACE_ID:ID);
+            if(temple?!(structure instanceof ChernorizetsTempleStructure):dragon?!(structure instanceof DragonMotherIslandStructure):palace?!(structure instanceof SirinPalaceStructure):!(structure instanceof GreatLighthouseStructure))throw new IllegalStateException("Не найдена регистрация: "+title);
             SiteFootprint.appendChunks(box,footprint);
             // Put the heart/arena chunk last, preventing the resident from spawning during most of construction.
             ChunkPos owner=new ChunkPos(origin);footprint.remove(owner);footprint.add(owner);
@@ -132,7 +138,7 @@ public final class LighthouseGenerationJobs {
                         ChunkPos cp=footprint.get(chunk);
                         if(w.getChunkSource().getChunkNow(cp.x,cp.z)==null)throw new IllegalStateException("Подготовленный чанк недоступен.");
                         // References to neighboring structures are not physical collisions.
-                        if(dragon&&scanColumn==0&&scanY==box.minY()&&w.getChunkSource().getChunkNow(cp.x,cp.z).getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))
+                        if((dragon||temple)&&scanColumn==0&&scanY==box.minY()&&w.getChunkSource().getChunkNow(cp.x,cp.z).getAllReferences().values().stream().anyMatch(ref->!ref.isEmpty()))
                             throw new IllegalStateException("Обнаружена существующая структура в пределах острова.");
                         if(cp.equals(new ChunkPos(origin))&&scanColumn==0&&scanY==box.minY()){
                             var existing=w.getChunkSource().getChunkNow(cp.x,cp.z).getAllStarts().get(structure);
@@ -191,7 +197,8 @@ public final class LighthouseGenerationJobs {
                 center.setStartForStructure(structure,new StructureStart(structure,owner,0,new PiecesContainer(List.of(piece))));
                 center.setUnsaved(true);
                 for(ChunkPos cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
-                ManualStructureRecords.get(w).replace(token,dragon?"site/dragon_mother_island":palace?"site/sirin_palace":"site/great_lighthouse",0,arrival,box);
+                ManualStructureRecords.get(w).replace(token,temple?"site/chernorizets_temple":dragon?"site/dragon_mother_island":palace?"site/sirin_palace":"site/great_lighthouse",0,arrival,box);
+                if(temple){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; зал: "+origin.above().toShortString()+".");return;}
                 if(dragon){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; гнездо: "+origin.offset(DragonMotherIslandPlan.ARENA_X,DragonMotherIslandPlan.ARENA_Y+1,DragonMotherIslandPlan.ARENA_Z).toShortString()+".");return;}
                 if(palace){finish(true,"Постройка создана. Вход: "+arrival.toShortString()+"; покои: "+origin.above(SirinPalacePlan.ARENA_Y+1).toShortString()+".");return;}
                 var heart=origin.above(112);

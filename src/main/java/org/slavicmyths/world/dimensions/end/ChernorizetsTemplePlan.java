@@ -1,0 +1,127 @@
+package org.slavicmyths.world.dimensions.end;
+
+/** Pure, versioned voxel plan. Y=0 is the finished ceremonial court. No new block IDs. */
+public final class ChernorizetsTemplePlan {
+    public static final int VERSION=1,RADIUS=50,BOTTOM=-18,TOP=42;
+    public enum Material { AIR, RIDGE, OBSIDIAN, STONE, COBBLE, MOSSY_COBBLE, ANDESITE, STONE_BRICK,
+        CRACKED_BRICK, MOSSY_BRICK, CHISELED_BRICK, CLAY_BRICK, BLACKSTONE, BLACK_BRICK,
+        DARK_LOG, SPRUCE, OAK, STRIPPED_DARK, STRIPPED_OAK, SANDSTONE, AMETHYST, LIGHT,
+        ROOF_N, ROOF_S, ROOF_E, ROOF_W, STEP_N }
+    private final long seed;
+    public ChernorizetsTemplePlan(long seed){this(seed,VERSION);}
+    public ChernorizetsTemplePlan(long seed,int version){if(version!=VERSION)throw new IllegalArgumentException("Unknown temple plan "+version);this.seed=seed;}
+    private int hash(int x,int y,int z){long h=seed^(x*341873128712L)^(z*132897987541L)^(y*42317861L);h=(h^(h>>>30))*0xbf58476d1ce4e5b9L;return (int)Math.floorMod(h^(h>>>27),100);}
+    public static double oct(int x,int z){return Math.max(Math.max(Math.abs(x),Math.abs(z)),(Math.abs(x)+Math.abs(z))*.70710678118);}
+    public static boolean footprint(int x,int z){return Math.hypot(x,z)<=RADIUS;}
+    public record Column(int x,int z,double r,double o,int post,int idolX,int idolZ,boolean entrance,boolean path){}
+    private static final int[][] POSTS=positions(40,32), INNER=positions(23,16), IDOLS=positions(31,8);
+    private static int[][] positions(int radius,int n){int[][] a=new int[n][2];for(int i=0;i<n;i++){double t=2*Math.PI*(i+.5)/n;a[i][0]=(int)Math.round(radius*Math.cos(t));a[i][1]=(int)Math.round(radius*Math.sin(t));}return a;}
+    public Column column(int x,int z){
+        int post=0,ix=100,iz=100;
+        for(var p:POSTS)if(Math.abs(x-p[0])<=1&&Math.abs(z-p[1])<=1){post=1;break;}
+        for(var p:INNER)if(Math.abs(x-p[0])<=1&&Math.abs(z-p[1])<=1){post=2;break;}
+        for(var p:IDOLS)if(Math.abs(x-p[0])<=3&&Math.abs(z-p[1])<=3){ix=x-p[0];iz=z-p[1];break;}
+        boolean entry=Math.abs(x)<=5&&z>=0;
+        boolean path=Math.abs(x)<=3||Math.abs(z)<=3;
+        return new Column(x,z,Math.hypot(x,z),oct(x,z),post,ix,iz,entry,path);
+    }
+    private Material masonry(int x,int y,int z,boolean formal){
+        int h=hash(x,y,z);
+        if(formal)return h<52?Material.STONE_BRICK:h<65?Material.CRACKED_BRICK:h<73?Material.MOSSY_BRICK:h<82?Material.ANDESITE:h<89?Material.STONE:h<96?Material.COBBLE:Material.CLAY_BRICK;
+        return h<30?Material.COBBLE:h<52?Material.STONE:h<70?Material.ANDESITE:h<80?Material.MOSSY_COBBLE:h<92?Material.RIDGE:Material.OBSIDIAN;
+    }
+    private static Material inward(int x,int z){return Math.abs(x)>Math.abs(z)?x>0?Material.ROOF_W:Material.ROOF_E:z>0?Material.ROOF_N:Material.ROOF_S;}
+    public Material material(Column c,int y){
+        int x=c.x,z=c.z;double r=c.r,o=c.o;
+        if(r>RADIUS||y<BOTTOM||y>TOP)return null;
+        if(c.entrance&&z>=45&&Math.abs(x)<=4){
+            int step=-((z-44)/2);
+            if(y==step)return Material.STEP_N;
+            if(y>step&&y<=0)return Material.AIR;
+        }
+        // Full court foundation; taper outer edge into the existing ridge terrain.
+        if(y<0){
+            if(r>48&&y<-3)return null;
+            if(r>46&&y<-8)return null;
+            return y<=-4?masonry(x,y,z,false):masonry(x,y,z,true);
+        }
+        // Broad stair approach on the southern axis, four steps below the court.
+        if(c.entrance&&z>=45){
+            int level=-(z-44)/2;
+            if(y==0&&level==0)return Material.STONE_BRICK;
+            if(y>=1&&y<=6&&Math.abs(x)==5&&z<=48)return y==6?Material.LIGHT:Material.CHISELED_BRICK;
+            return Material.AIR;
+        }
+        if(y==0){
+            if(o<=24)return (o>=19&&o<=20||Math.abs(x)==Math.abs(z)&&o<17)?Material.CHISELED_BRICK:masonry(x,y,z,true);
+            if(c.path||r>=36&&r<=46)return masonry(x,y,z,true);
+            return masonry(x,y,z,false);
+        }
+        // Roof finial: geometric solar sign built from logs and sandstone, not a new block.
+        if(y>=33&&o<=4){
+            if(y<=36&&Math.abs(x)<=1&&Math.abs(z)<=1)return Material.STRIPPED_OAK;
+            if(z==0&&y>=35&&y<=42&&(x==0||y==38&&Math.abs(x)<=4||Math.abs(x)==Math.abs(y-38)&&Math.abs(x)<=3))return Material.SANDSTONE;
+        }
+        // Main octagonal roof. Each receding course has a two-block overlap.
+        if(o<=25&&y>=16&&y<=32){
+            int roof=16+(int)Math.floor((25-o)*.64);
+            if(y==roof||y==roof-1)return y==roof&&Math.abs(x)!=Math.abs(z)?inward(x,z):Material.BLACK_BRICK;
+            if(y==roof-2&&(Math.abs(x)<=1||Math.abs(z)<=1||Math.abs(Math.abs(x)-Math.abs(z))<=1))return Material.DARK_LOG;
+        }
+        // Open central combat volume, wall shell and entrance facing south.
+        if(o<=24&&y<=16){
+            boolean door=Math.abs(x)<=4&&z>=0&&y<=10;
+            if(o>=21&&o<=23.5&&!door){
+                if(c.post==2)return y%5==0?Material.STRIPPED_OAK:Material.DARK_LOG;
+                if(y<=2)return masonry(x,y,z,true);
+                if(y==12||y==15||y==16)return y==15?Material.STRIPPED_OAK:Material.SPRUCE;
+                if(y>=3&&y<=11){
+                    int u=Math.abs(x)+Math.abs(z);
+                    if(u%7<=1)return Material.STRIPPED_DARK;
+                    if(y<=4||y>=10)return Material.SPRUCE;
+                    if(u%7==3&&y==7)return Material.LIGHT;
+                }
+            }
+            if(o<=18&&y==1&&((Math.abs(x)==17&&Math.abs(z)<=1)||(Math.abs(z)==17&&Math.abs(x)<=1)))return Material.LIGHT;
+            if(o>=20&&y==13&&hash(x,0,z)<13)return Material.LIGHT;
+            if(door&&o>=20&&y==11)return Material.STRIPPED_OAK;
+            return Material.AIR;
+        }
+        // Eight free-standing carved idols, built from ordinary logs and planks.
+        if(Math.abs(c.idolX)<=3&&Math.abs(c.idolZ)<=3){
+            int a=c.idolX,b=c.idolZ;
+            if(y<=2)return y==2?Material.CHISELED_BRICK:masonry(x,y,z,true);
+            if(y==3&&Math.abs(a)<=2&&Math.abs(b)<=2)return Material.RIDGE;
+            if(y>=4&&y<=16&&Math.abs(a)<=1&&Math.abs(b)<=1)return y%4==0?Material.STRIPPED_OAK:Material.STRIPPED_DARK;
+            if(y>=12&&y<=16&&Math.abs(a)<=2&&Math.abs(b)<=1){
+                if(y==15&&Math.abs(a)==2)return Material.DARK_LOG;
+                if(y==14&&Math.abs(a)==2)return Material.OBSIDIAN;
+                return Material.STRIPPED_OAK;
+            }
+            if(y==17&&Math.abs(a)<=2&&Math.abs(b)<=2)return Material.DARK_LOG;
+            if(y==18&&a==0&&b==0)return Material.SANDSTONE;
+            if(y==3&&Math.abs(a)==3&&b==0)return Material.LIGHT;
+        }
+        // Ring gallery: a two-sided pitched roof, open arcade and low masonry railing.
+        if(r>=36&&r<=47){
+            int roof=12-(int)Math.floor(Math.abs(r-41.5)*.8);
+            if(y==roof||y==roof-1)return y==roof?Material.BLACKSTONE:Material.BLACK_BRICK;
+            if(c.post==1&&!c.entrance&&y>=2&&y<roof-1)return y==3||y==roof-2?Material.STRIPPED_OAK:Material.DARK_LOG;
+            if(!c.entrance&&(r>=45||r<=37)&&y<=2)return masonry(x,y,z,true);
+            if(!c.entrance&&(r>=45||r<=37)&&y==3&&((x+z)&3)==0)return Material.STRIPPED_OAK;
+            if(y==7&&r>=39&&r<=44)return Material.SPRUCE;
+            if(y==6&&c.post==1&&!c.entrance)return Material.LIGHT;
+        }
+        // Gate, paired timber posts and stepped lintel.
+        if(z>=40&&z<=44&&Math.abs(x)<=7){
+            if(Math.abs(x)>=5&&y<=9)return y==1||y==9?Material.CHISELED_BRICK:Material.DARK_LOG;
+            if(y==9||y==10&&Math.abs(x)<=5||y==11&&Math.abs(x)<=2)return Material.STRIPPED_OAK;
+        }
+        // Low crystal plinths in the courtyard and around the exterior wall.
+        if(y<=2&&r>=26&&r<=35&&!c.path&&((Math.abs(x)%11==0&&Math.abs(z)%11==0))){
+            return y==1?Material.RIDGE:Material.AMETHYST;
+        }
+        if(y==1&&r>=47&&r<=49&&hash(x,0,z)<9)return Material.RIDGE;
+        return Material.AIR;
+    }
+}

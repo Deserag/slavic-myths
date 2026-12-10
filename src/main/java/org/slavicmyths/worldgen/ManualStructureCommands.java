@@ -45,7 +45,15 @@ public final class ManualStructureCommands {
         .executes(c->LighthouseGenerationJobs.startDragon(c.getSource(),LighthouseGenerationJobs.dragonOrigin(c.getSource()),true))
         .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
             .executes(c->LighthouseGenerationJobs.startDragon(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
-  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory).then(palace).then(dragon))));
+  var temple=Commands.literal("chernorizets_temple")
+    .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),LighthouseGenerationJobs.templeOrigin(c.getSource()),false))
+    .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+        .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),false)))
+    .then(Commands.literal("force")
+        .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),LighthouseGenerationJobs.templeOrigin(c.getSource()),true))
+        .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+            .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
+  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory).then(palace).then(dragon).then(temple))));
   var generate=Commands.literal("generate").requires(s->s.hasPermission(2));
   var kurgan=Commands.literal("kurgan");var camps=Commands.literal("bandit_camp");
   String[] k={"small","warrior","great"},b={"small","fortified","large"};
