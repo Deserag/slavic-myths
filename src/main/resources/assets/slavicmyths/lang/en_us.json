@@ -8692,5 +8692,19 @@
   "item.slavicmyths.buyan_return_stone.desc": "Right-click to travel to Buyan. The gate returns you to your departure point.",
   "buyan.gate.claimed": "You have already received the Return Stone.",
   "buyan.gate.inventory_full": "Free an inventory slot and submit your orders again.",
-  "buyan.gate.reward": "Reward received: Buyan Return Stone."
+  "buyan.gate.reward": "Reward received: Buyan Return Stone.",
+  "item.slavicmyths.koschei_primordial_dragon_fragment": "Primordial Dragon Bone Fragment",
+  "entity.slavicmyths.koschei_skeleton": "Koschei's Skeleton",
+  "entity.slavicmyths.koschei": "Koschei the Deathless",
+  "item.slavicmyths.koschei_spawn_egg": "Koschei Spawn Egg",
+  "item.slavicmyths.koschei_death_needle": "Needle of Death",
+  "entity.slavicmyths.koschei.phase.1": "Soul Reaper",
+  "entity.slavicmyths.koschei.phase.2": "Lord of the Dead",
+  "entity.slavicmyths.koschei.phase.3": "Bone Executioner",
+  "entity.slavicmyths.koschei.phase.4": "Deathless Tsar",
+  "entity.slavicmyths.koschei.phase.5": "Immortality • Needle of Death required",
+  "advancements.slavicmyths.defeat_koschei.title": "Defender of Human Worlds",
+  "advancements.slavicmyths.defeat_koschei.description": "Destroy Koschei's immortality.",
+  "block.slavicmyths.koschei_crimson_carved_stone": "Crimson Carved Stone",
+  "block.slavicmyths.koschei_crimson_luminous_glass": "Luminous Crimson Glass"
 }

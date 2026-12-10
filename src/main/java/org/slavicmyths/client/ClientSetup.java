@@ -178,6 +178,9 @@ public final class ClientSetup {
         bus.addListener(SirinRenderer::register);
         bus.addListener(GreatLighthouseRenderer::register);
         bus.addListener(LighthouseGuardianRenderer::register);
+        bus.addListener(KoscheiRenderer::register);
+        bus.addListener(KoscheiMinionRenderer::register);
+        bus.addListener(KoscheiMinionRenderer::layers);
         bus.addListener(StargazerRenderer::register);
 
         bus.addListener(KuzyaClient::renderers);

@@ -79,12 +79,15 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.CrimsonIslandBlocks.init();
         org.slavicmyths.world.dimensions.end.DeepIslandBlocks.init();
         org.slavicmyths.world.dimensions.end.LighthouseBlocks.init();
+        org.slavicmyths.world.structures.koschei.KoscheiCastleBlocks.init();
         org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryStructure.init();
         org.slavicmyths.world.dimensions.end.SirinPalaceStructure.init();
         org.slavicmyths.world.dimensions.end.DragonMotherIslandStructure.init();
         org.slavicmyths.entity.boss.end.lighthouse.GuardianContent.init();
+        org.slavicmyths.entity.boss.end.koschei.KoscheiContent.init();
+        bus.addListener(org.slavicmyths.entity.boss.end.koschei.KoscheiContent::attributes);
         org.slavicmyths.entity.boss.end.stargazer.StargazerContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.stargazer.StargazerContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);

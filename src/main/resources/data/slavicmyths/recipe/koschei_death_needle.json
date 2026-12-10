@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "slavicmyths:ancient_serpent_steel"
+    },
+    {
+      "item": "slavicmyths:gorynych_scale"
+    },
+    {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    {
+      "item": "slavicmyths:morovoy_fire_zmey_bone"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "slavicmyths:koschei_primordial_dragon_fragment"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:koschei_death_needle",
+    "count": 1
+  }
+}

@@ -1,0 +1,40 @@
+name: Koschei castle geometry and Java 21 build
+on:
+  push:
+    branches: [feature/koschei-castle]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: koschei-castle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          mkdir -p build/koschei-plan-qa
+          javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/world/structures/koschei/KoscheiCastlePlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiInteriorPlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiFoundationPlan.java tools/koschei-castle-qa/KoscheiCastleCheck.java
+          java -cp build/koschei-plan-qa org.slavicmyths.world.structures.koschei.KoscheiCastleCheck
+          javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/entity/boss/end/koschei/KoscheiRules.java src/main/java/org/slavicmyths/entity/boss/end/koschei/KoscheiSkill.java tools/koschei-boss/KoscheiRulesCheck.java
+          java -cp build/koschei-plan-qa org.slavicmyths.entity.boss.end.koschei.KoscheiRulesCheck
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy pillow matplotlib soundfile scipy
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew --no-daemon build --console=plain
