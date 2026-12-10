@@ -444,7 +444,13 @@ public final class FirstShipEntity extends Boat {
     }
 
     @Override public boolean canCollideWith(Entity other) {
-        return !(other instanceof Player) && super.canCollideWith(other);
+        return !isCursedShip() && !(other instanceof Player) && super.canCollideWith(other);
+    }
+
+    @Override public boolean isPushable() { return !isCursedShip() && super.isPushable(); }
+
+    @Override public void push(Entity other) {
+        if (!isCursedShip()) super.push(other);
     }
 
     @Override public boolean hurt(DamageSource source, float damage) { return false; }
